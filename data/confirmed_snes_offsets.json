@@ -1,0 +1,203 @@
+{
+  "file_size": 8192,
+  "source_ids": [
+    "SRC-03",
+    "SRC-04",
+    "SRC-06"
+  ],
+  "slots": [
+    {
+      "index": 0,
+      "offset": 0,
+      "size": 2560
+    },
+    {
+      "index": 1,
+      "offset": 2560,
+      "size": 2560
+    },
+    {
+      "index": 2,
+      "offset": 5120,
+      "size": 2560
+    }
+  ],
+  "last_save_offset": 8160,
+  "checksum_offsets": [
+    8176,
+    8178,
+    8180
+  ],
+  "slot_fields": {
+    "item_type": {
+      "offset": 0,
+      "length": 256
+    },
+    "item_count": {
+      "offset": 256,
+      "length": 256
+    },
+    "characters": {
+      "offset": 512,
+      "length": 560,
+      "entry_size": 80,
+      "entry_count": 8,
+      "notes": "Playable cast plus Epoch pseudo-entry per Data Crystal description."
+    },
+    "party_members": {
+      "offset": 1408,
+      "length": 3
+    },
+    "save_count": {
+      "offset": 1436,
+      "length": 1
+    },
+    "names": {
+      "offset": 1456,
+      "length": 48,
+      "entry_size": 6,
+      "entry_count": 8,
+      "encoding": "Chrono Trigger SNES custom table / C-style strings"
+    },
+    "gold": {
+      "offset": 1504,
+      "length": 3
+    },
+    "time": {
+      "offset": 1507,
+      "length": 6,
+      "order": [
+        "ms",
+        "ss",
+        "mm",
+        "hh"
+      ]
+    },
+    "world": {
+      "offset": 1523,
+      "length": 2
+    },
+    "player_xy": {
+      "offset": 1525,
+      "length": 2
+    }
+  },
+  "character_entry": {
+    "size": 80,
+    "fields": {
+      "name_id": {
+        "offset": 0,
+        "length": 1
+      },
+      "character_id": {
+        "offset": 1,
+        "length": 1
+      },
+      "current_hp": {
+        "offset": 3,
+        "length": 2
+      },
+      "max_hp": {
+        "offset": 5,
+        "length": 2
+      },
+      "current_mp": {
+        "offset": 7,
+        "length": 2
+      },
+      "base_max_hp": {
+        "offset": 9,
+        "length": 2
+      },
+      "base_power": {
+        "offset": 11,
+        "length": 1
+      },
+      "base_stamina": {
+        "offset": 12,
+        "length": 1
+      },
+      "base_speed": {
+        "offset": 13,
+        "length": 1
+      },
+      "base_magic": {
+        "offset": 14,
+        "length": 1
+      },
+      "base_hit": {
+        "offset": 15,
+        "length": 1
+      },
+      "base_evade": {
+        "offset": 16,
+        "length": 1
+      },
+      "base_magic_defence": {
+        "offset": 17,
+        "length": 1
+      },
+      "level": {
+        "offset": 18,
+        "length": 1
+      },
+      "experience": {
+        "offset": 19,
+        "length": 3
+      },
+      "equipment": {
+        "offset": 39,
+        "length": 4
+      },
+      "exp_to_level": {
+        "offset": 43,
+        "length": 2
+      },
+      "current_power": {
+        "offset": 54,
+        "length": 1
+      },
+      "current_stamina": {
+        "offset": 55,
+        "length": 1
+      },
+      "current_speed": {
+        "offset": 56,
+        "length": 1
+      },
+      "current_magic": {
+        "offset": 57,
+        "length": 1
+      },
+      "current_hit": {
+        "offset": 58,
+        "length": 1
+      },
+      "current_evade": {
+        "offset": 59,
+        "length": 1
+      },
+      "current_magic_defence": {
+        "offset": 60,
+        "length": 1
+      },
+      "current_attack": {
+        "offset": 61,
+        "length": 1
+      },
+      "current_defence": {
+        "offset": 62,
+        "length": 1
+      },
+      "current_max_hp": {
+        "offset": 63,
+        "length": 2
+      }
+    }
+  },
+  "checksum_algorithm": {
+    "type": "folded_16bit_little_endian_sum",
+    "description": "For each slot, sum 16-bit little-endian words across the 0x0A00-byte slot, subtracting 0xFFFF on overflow before the next add, then store checksum & 0xFFFF at 0x1FF0 + slot_index*2.",
+    "reference_source": "SRC-06"
+  }
+}

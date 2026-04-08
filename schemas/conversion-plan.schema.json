@@ -1,0 +1,459 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.invalid/conversion-plan.schema.json",
+  "title": "Chrono Trigger Conversion Plan",
+  "type": "object",
+  "required": [
+    "meta",
+    "owned_field_groups",
+    "writes",
+    "preserve_regions",
+    "warnings",
+    "issues",
+    "questions",
+    "assumptions",
+    "losses",
+    "decision_requests",
+    "applied_decisions",
+    "preserved_target_features"
+  ],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": [
+        "game",
+        "source_format",
+        "target_format",
+        "target_profile"
+      ],
+      "properties": {
+        "game": {
+          "const": "chrono-trigger"
+        },
+        "source_format": {
+          "type": "string"
+        },
+        "target_format": {
+          "type": "string"
+        },
+        "target_profile": {
+          "type": "string"
+        },
+        "source_slot": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "target_slot": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        }
+      },
+      "additionalProperties": true
+    },
+    "owned_field_groups": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "blocked_field_groups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "group",
+          "reason"
+        ],
+        "properties": {
+          "group": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "writes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "space",
+          "field",
+          "offset",
+          "length",
+          "encoding",
+          "planner"
+        ],
+        "properties": {
+          "space": {
+            "type": "string"
+          },
+          "field": {
+            "type": "string"
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "length": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "encoding": {
+            "type": "string"
+          },
+          "planner": {
+            "type": "string"
+          },
+          "value_preview": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "preserve_regions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "space",
+          "start",
+          "end"
+        ],
+        "properties": {
+          "space": {
+            "type": "string"
+          },
+          "start": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "end": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "field_group",
+          "classification",
+          "severity",
+          "message"
+        ],
+        "properties": {
+          "field_group": {
+            "type": "string"
+          },
+          "field": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "classification": {
+            "type": "string",
+            "enum": [
+              "exact",
+              "derived",
+              "defaulted",
+              "lossy",
+              "ambiguous",
+              "blocked"
+            ]
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "info",
+              "warning",
+              "error"
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "default_action": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sidecar_key": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "field_group",
+          "message"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "field_group": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "choices": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "default_choice": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "defaults_applied": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "field_group",
+          "field",
+          "source"
+        ],
+        "properties": {
+          "field_group": {
+            "type": "string"
+          },
+          "field": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "template",
+              "policy_default",
+              "derived"
+            ]
+          },
+          "value_preview": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "sidecar": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "recommended": {
+          "type": "boolean"
+        },
+        "filename_suffix": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "payload_keys": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "field",
+          "class",
+          "reason"
+        ],
+        "properties": {
+          "field": {
+            "type": "string"
+          },
+          "class": {
+            "enum": [
+              "assumed_default"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          },
+          "chosen_value": {},
+          "source_value": {}
+        },
+        "additionalProperties": true
+      }
+    },
+    "losses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "field",
+          "class",
+          "reason"
+        ],
+        "properties": {
+          "field": {
+            "type": "string"
+          },
+          "class": {
+            "enum": [
+              "transformed_map",
+              "drop_source",
+              "blocked_unknown"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          },
+          "source_value": {},
+          "written_value": {},
+          "severity": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "decision_requests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "decision_id",
+          "field",
+          "reason",
+          "options"
+        ],
+        "properties": {
+          "decision_id": {
+            "type": "string"
+          },
+          "field": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "fallback_behavior": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "applied_decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "decision_id",
+          "field",
+          "resolution"
+        ],
+        "properties": {
+          "decision_id": {
+            "type": "string"
+          },
+          "field": {
+            "type": "string"
+          },
+          "resolution": {},
+          "source": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "preserved_target_features": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "field",
+          "class",
+          "reason"
+        ],
+        "properties": {
+          "field": {
+            "type": "string"
+          },
+          "class": {
+            "enum": [
+              "preserve_target"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          },
+          "target_value_preview": {}
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": false
+}

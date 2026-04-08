@@ -1,0 +1,212 @@
+version: 2
+project: chrono-trigger-conversion
+focus: Chrono Trigger only, reverse-ready architecture
+tasks:
+  - id: CT-000
+    title: Establish core repository boundaries and contracts
+    priority: P0
+    depends_on: []
+    done_when:
+      - Core conversion-plan model exists
+      - Capability-profile model exists
+      - Adapter, planner, and writer contracts are documented in code
+      - Chrono Trigger direction registry exists
+    sources: []
+
+  - id: CT-001
+    title: Implement SNES raw save adapter
+    priority: P0
+    depends_on: [CT-000]
+    done_when:
+      - Can validate 0x2000-byte file size
+      - Can expose 3 slots of 0x0A00 bytes
+      - Can validate and recompute checksum table
+      - Can decode names, gold, save count, and party
+      - Emits Chrono Trigger canonical IR plus native metadata
+    sources: [SRC-03, SRC-04, SRC-05, SRC-06]
+
+  - id: CT-002
+    title: Implement DS raw save adapter
+    priority: P0
+    depends_on: [CT-000]
+    done_when:
+      - Validates DS header marker
+      - Resolves local-to-absolute addresses using 0x28 + slot*0x2800
+      - Can read names, Epoch name, party, money, and save count
+      - Can recompute target-slot checksum
+      - Emits Chrono Trigger canonical IR for confirmed fields
+    sources: [SRC-07, SRC-08, SRC-09, SRC-10, SRC-11, SRC-12]
+
+  - id: CT-003
+    title: Implement DeSmuME .dsv unwrap/rewrap adapter
+    priority: P0
+    depends_on: [CT-000]
+    done_when:
+      - Detects DSV footer cookie
+      - Unwraps raw save bytes
+      - Re-wraps updated raw bytes
+    sources: [SRC-13]
+
+  - id: CT-004
+    title: Define direction-neutral Chrono Trigger IR
+    priority: P1
+    depends_on: [CT-001, CT-002]
+    done_when:
+      - IR schema exists in code
+      - Canonical and native sections are distinct
+      - Unknown fields can remain null/opaque
+      - Nothing in the IR assumes SNES is always the source
+    sources: []
+
+  - id: CT-005
+    title: Define field-group planners and target capability profiles
+    priority: P1
+    depends_on: [CT-004]
+    done_when:
+      - Names planner exists
+      - Resources planner exists
+      - Party planner exists
+      - Inventory, characters, and progress planners can block cleanly
+      - chrono_trigger.ds.safe_v1 profile exists
+      - chrono_trigger.snes.safe_v1 profile exists
+    sources: []
+
+
+  - id: CT-005A
+    title: Implement mismatch policy, loss reporting, and user-decision plumbing
+    priority: P1
+    depends_on: [CT-004, CT-005]
+    done_when:
+      - strict, compatible, and permissive policy profiles exist
+      - planners can emit assumptions, losses, preserved-target features, and decision requests
+      - conversion plans serialize unresolved and resolved decisions
+      - CLI can accept per-run decisions and a decisions file
+      - reports surface all lossy or ambiguous behavior explicitly
+    sources: []
+
+  - id: CT-006
+    title: Build safe SNES-to-DS template patcher
+    priority: P1
+    depends_on: [CT-002, CT-004, CT-005]
+    done_when:
+      - Patches exactly one DS target slot
+      - Applies only writes named in the conversion plan
+      - Recomputes only target-slot checksum
+      - Preserves all other bytes
+    sources: [SRC-07, SRC-08, SRC-09, SRC-10]
+
+  - id: CT-007
+    title: Implement CLI and structured reports
+    priority: P2
+    depends_on: [CT-003, CT-006]
+    done_when:
+      - Supports raw .sav and .dsv inputs
+      - Supports slot selection
+      - Emits machine-readable report
+      - Emits conversion plan in dry-run mode
+      - Fails loudly on malformed input
+    sources: []
+
+  - id: CT-008
+    title: Add byte-diff, contract, and regression tests
+    priority: P1
+    depends_on: [CT-001, CT-002, CT-003, CT-005, CT-006]
+    done_when:
+      - Non-target bytes are proven unchanged
+      - Wrapper roundtrip is tested
+      - Known fields re-parse correctly after write
+      - Field planners are tested independently
+      - Writers cannot mutate bytes outside the plan
+    sources: []
+
+  - id: CT-009
+    title: Verify DS party ID ordering with controlled fixtures
+    priority: P2
+    depends_on: [CT-002, CT-008]
+    done_when:
+      - Party bytes mapped to concrete roster identities
+      - Empty sentinel behavior confirmed
+      - Mapping documented and tested
+    sources: [SRC-08, SRC-10, SRC-11]
+
+  - id: CT-010
+    title: Reverse engineer DS item dictionaries
+    priority: P3
+    depends_on: [CT-002, CT-008]
+    done_when:
+      - DS item/category ID tables exist
+      - Inventory fixtures prove those IDs
+      - Crosswalk staging can begin
+    sources: [SRC-09, SRC-12]
+
+  - id: CT-011
+    title: Reverse engineer DS status blocks
+    priority: P3
+    depends_on: [CT-002, CT-008]
+    done_when:
+      - Level/HP/MP/equipment offsets are verified
+      - At least one stat fixture per field exists
+      - Mapping documented and tested
+    sources: [SRC-09]
+
+  - id: CT-012
+    title: Reverse engineer DS story and location fields
+    priority: P4
+    depends_on: [CT-002, CT-008]
+    done_when:
+      - Story/event fields are identified
+      - Location/map/coordinate fields are identified
+      - DS-only feature interaction risks are documented
+    sources: [SRC-01, SRC-14, SRC-15]
+
+  - id: CT-013
+    title: Add DS-to-SNES direction scaffold using existing contracts
+    priority: P4
+    depends_on: [CT-004, CT-005, CT-008]
+    done_when:
+      - DS-to-SNES orchestration module exists
+      - SNES target writer stub shares the same writer contract as DS
+      - Reverse direction can run in dry-run plan-only mode
+    sources: []
+
+  - id: CT-014
+    title: Add partial roundtrip invariants for future reverse work
+    priority: P4
+    depends_on: [CT-013]
+    done_when:
+      - SNES→DS→SNES owned-field invariants are defined
+      - DS→SNES→DS owned-field invariants are defined
+      - Disabled field groups are proven preserved in templates
+    sources: []
+
+  - id: CT-015
+    title: Preserve a clean game boundary for future multi-game expansion
+    priority: P4
+    depends_on: [CT-000, CT-008]
+    done_when:
+      - Generic utilities live under core rather than chrono_trigger
+      - Chrono Trigger code lives under games/chrono_trigger
+      - Adding a second game would require a sibling package, not edits to core Chrono Trigger files
+    sources: []
+
+release_gates:
+  v1-safe:
+    requires:
+      - CT-000
+      - CT-001
+      - CT-002
+      - CT-003
+      - CT-004
+      - CT-005
+      - CT-005A
+      - CT-006
+      - CT-007
+      - CT-008
+    forbids:
+      - inventory_write
+      - status_write
+      - story_write
+      - reverse_shipping_mode
+    notes:
+      - Party mapping may stay disabled until CT-009 is complete
+      - DS-to-SNES may exist only as dry-run scaffolding before later research completes

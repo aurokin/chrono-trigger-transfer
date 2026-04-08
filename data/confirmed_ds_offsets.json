@@ -1,0 +1,167 @@
+{
+  "source_ids": [
+    "SRC-07",
+    "SRC-08",
+    "SRC-09",
+    "SRC-10",
+    "SRC-11",
+    "SRC-12",
+    "SRC-13",
+    "SRC-16"
+  ],
+  "canonical_raw_format": {
+    "preferred_extension": ".sav",
+    "notes": "Use raw save bytes internally. DeSmuME .dsv is raw save data plus a footer.",
+    "wrapper_source": "SRC-13"
+  },
+  "file_header": {
+    "known_marker": {
+      "absolute_offset": 4,
+      "length": 30,
+      "encoding": "Shift_JIS",
+      "value": "フォーマット済みファイルデータ",
+      "source": "SRC-07"
+    },
+    "notes": "Bytes outside the known marker should be preserved unless future research maps them."
+  },
+  "visible_slots": {
+    "count": 3,
+    "base_offset": 40,
+    "slot_size": 10240,
+    "address_formula": "absolute = 0x28 + slot_index * 0x2800 + local_offset",
+    "sources": [
+      "SRC-07",
+      "SRC-10"
+    ]
+  },
+  "slot_checksum": {
+    "offset": 0,
+    "size": 4,
+    "endianness": "little",
+    "algorithm": "sum of bytes from local 0x0004 through local 0x27FF inclusive",
+    "source": "SRC-07"
+  },
+  "local_fields": {
+    "silver_points": {
+      "offset": 634,
+      "size": 1,
+      "source": "SRC-08"
+    },
+    "cat_food": {
+      "offset": 647,
+      "size": 1,
+      "source": "SRC-08"
+    },
+    "character_status_blocks": {
+      "offset": 1116,
+      "entry_size": 96,
+      "entry_count": 7,
+      "source": "SRC-09",
+      "status": "range_confirmed_field_map_unknown"
+    },
+    "weapons": {
+      "offset": 1788,
+      "entry_size": 4,
+      "entry_count": 111,
+      "source": "SRC-09"
+    },
+    "armors": {
+      "offset": 2232,
+      "entry_size": 4,
+      "entry_count": 50,
+      "source": "SRC-09"
+    },
+    "helmets": {
+      "offset": 2432,
+      "entry_size": 4,
+      "entry_count": 39,
+      "source": "SRC-09"
+    },
+    "accessories": {
+      "offset": 2588,
+      "entry_size": 4,
+      "entry_count": 59,
+      "source": "SRC-09"
+    },
+    "items": {
+      "offset": 2824,
+      "entry_size": 4,
+      "entry_count": 43,
+      "source": "SRC-09"
+    },
+    "important_items": {
+      "offset": 2996,
+      "entry_size": 4,
+      "entry_count": 45,
+      "source": "SRC-09"
+    },
+    "character_names": {
+      "offset": 3224,
+      "entry_size": 16,
+      "text_length": 10,
+      "entry_count": 7,
+      "encoding": "Shift_JIS",
+      "sources": [
+        "SRC-09",
+        "SRC-16"
+      ]
+    },
+    "airship_name": {
+      "offset": 3336,
+      "text_length": 10,
+      "encoding": "Shift_JIS",
+      "source": "SRC-08"
+    },
+    "party_1": {
+      "offset": 3384,
+      "size": 1,
+      "source": "SRC-08"
+    },
+    "party_2": {
+      "offset": 3385,
+      "size": 1,
+      "source": "SRC-08"
+    },
+    "party_3": {
+      "offset": 3386,
+      "size": 1,
+      "source": "SRC-08"
+    },
+    "money": {
+      "offset": 3396,
+      "size": 4,
+      "source": "SRC-08"
+    },
+    "save_count": {
+      "offset": 3400,
+      "size": 4,
+      "source": "SRC-08"
+    }
+  },
+  "inventory_entry": {
+    "id_offset": 0,
+    "id_size": 2,
+    "count_offset": 2,
+    "count_size": 2,
+    "count_max_observed_in_editor": 99,
+    "source": "SRC-12"
+  },
+  "party_empty_sentinel": {
+    "value": 128,
+    "status": "observed_in_editor_ui",
+    "source": "SRC-11"
+  },
+  "write_policy_v1": {
+    "owned_fields": [
+      "slot_checksum",
+      "character_names",
+      "airship_name",
+      "party_1",
+      "party_2",
+      "party_3",
+      "money",
+      "save_count"
+    ],
+    "preserve_everything_else": true
+  }
+}

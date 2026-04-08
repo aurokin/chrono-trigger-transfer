@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.invalid/conversion-policy.schema.json",
+  "title": "Chrono Trigger Conversion Policy",
+  "type": "object",
+  "required": [
+    "mode"
+  ],
+  "properties": {
+    "mode": {
+      "enum": [
+        "strict",
+        "compatible",
+        "permissive"
+      ]
+    },
+    "allow_documented_assumptions": {
+      "type": "boolean"
+    },
+    "allow_downgrades": {
+      "type": "boolean"
+    },
+    "allow_clamp": {
+      "type": "boolean"
+    },
+    "allow_truncate": {
+      "type": "boolean"
+    },
+    "preserve_target_only_features": {
+      "type": "boolean"
+    },
+    "fail_on_unresolved_choice": {
+      "type": "boolean"
+    },
+    "interactive": {
+      "type": "boolean"
+    },
+    "decision_overrides": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}

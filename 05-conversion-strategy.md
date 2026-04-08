@@ -1,0 +1,249 @@
+# Conversion Strategy
+
+This file is the core implementation recommendation.
+
+## Recommended v1 strategy
+
+Use **SNES IR + DS template slot patching**.
+
+### Inputs
+- SNES raw save (`.srm` or raw `.sav`)
+- source SNES slot index (`0..2`)
+- DS template save (raw `.sav` or `.dsv`)
+- target DS slot index (`0..2`)
+
+### Output
+- DS save of the same wrapper type as the input template, unless the CLI explicitly asks for raw output.
+
+## Pipeline
+
+### Step 1 — parse and validate SNES
+- file size / slot count checks
+- checksum validation
+- decode the chosen SNES slot into IR
+
+### Step 2 — parse and normalize DS template
+- if `.dsv`, unwrap to raw
+- validate header marker
+- extract target slot view
+- keep a full copy of the original raw bytes for later byte-preservation assertions
+
+### Step 3 — build an explicit patch plan
+The patch plan should list exactly which DS fields will be written and which fields are preserved, dropped, assumed, or require user choice.
+
+For v1, the patch plan should only include:
+- character names
+- Epoch name
+- active party
+- money
+- save count
+
+Everything else is `preserve`.
+
+### Step 4 — apply patch plan to exactly one target slot
+Patch only the chosen target slot inside the DS template.
+
+### Step 5 — recompute that slot checksum
+Do not touch other slot checksums unless those slots changed.
+
+### Step 6 — rewrap if needed
+If the input DS file was `.dsv`, wrap the updated raw bytes back into a `.dsv`.
+
+### Step 7 — run byte-preservation assertions
+Assert:
+- non-target slots unchanged
+- unknown header bytes unchanged
+- unknown tail bytes unchanged
+
+## Why template-first is the right default
+
+The DS save has:
+- known owned bytes,
+- likely shared/global bytes,
+- DS-only extra-content state,
+- unknown/unmapped regions.
+
+A template-first approach preserves all of that while still enabling useful migration.
+
+## Initial mapping policy
+
+## 1. Money / gold
+Map SNES gold directly into DS `Money` with range clamp to DS editor’s observed bounds.
+
+### Recommended rule
+- read SNES gold as unsigned integer
+- clamp to `[0, 9_999_999]`
+- write DS local offset `0x0D44`
+
+## 2. Save count
+Map SNES save count to DS local offset `0x0D48`.
+
+### Recommended rule
+- widen to DS `u32`
+- preserve numeric value if possible
+- clamp only if a UI/storage limit is observed in testing
+
+## 3. Active party
+Map SNES active party to DS party slots at:
+- `0x0D38`
+- `0x0D39`
+- `0x0D3A`
+
+### Important caution
+The DS editor proves these are the party bytes, but public sources do not fully audit the roster ID ordering. The most likely roster order is:
+
+```text
+0 Crono
+1 Marle
+2 Lucca
+3 Robo
+4 Frog
+5 Ayla
+6 Magus
+0x80 empty
+```
+
+Treat this ordering as **provisional until verified with one controlled DS fixture**.
+
+### Shipping rule
+Do not ship party mapping without a one-time fixture verification.
+
+## 4. Character names
+Map the 7 playable character names from SNES name storage into the 7 DS character-name buffers.
+
+### Recommended rule
+- decode SNES 6-byte custom names to Unicode
+- encode to Shift_JIS
+- truncate to at most 10 bytes
+- zero-pad remaining bytes in the 10-byte field
+- leave the unused bytes in the 16-byte name stride alone unless a stronger source later says they are safe to zero
+
+## 5. Epoch name
+Map the 8th SNES name slot to DS local offset `0x0D08`, text length 10.
+
+
+## Cross-version mismatch policy
+
+The planner must classify every candidate field using the mismatch policy from `12-feature-mismatch-and-loss-policy.md`.
+
+Allowed per-field outcomes:
+- `lossless_map`
+- `assumed_default`
+- `transformed_map`
+- `preserve_target`
+- `drop_source`
+- `require_choice`
+- `blocked_unknown`
+
+### Default recommendation
+Use policy profile `compatible` unless the caller explicitly requested `strict` or `permissive`.
+
+### Required planning behavior
+For each field group, the plan generator must emit not only writes but also:
+- assumptions made automatically,
+- losses or downgrades,
+- target-only features preserved from the template,
+- decision requests for ambiguous mappings,
+- blocked reasons for fields not yet safe to map.
+
+### Important implementation rule
+If a field is materially ambiguous and there is no documented low-risk default, the converter must not silently pick one. It must either:
+- emit `require_choice`, or
+- skip the field with a clear warning, depending on the selected policy.
+
+## Recommended v1 exclusions
+
+### Do not map location / world / coordinates yet
+The SNES side is known, but the DS side is not confirmed enough.
+
+### Do not map timer/play time yet
+SNES timer bytes are known; DS timer storage is not confirmed in this source set.
+
+### Do not map DS stat blocks yet
+The DS editor exposes status-block strides, but not a confirmed field layout.
+
+### Do not map inventory/equipment yet
+The DS slot ranges are known, but a trustworthy SNES↔DS ID crosswalk is not yet in this folder.
+
+## Patch ownership table
+
+| Field | SNES source confidence | DS target confidence | Write in v1? |
+|---|---|---|---|
+| Gold | high | high | yes |
+| Save count | high | high | yes |
+| Character names | high | high | yes |
+| Epoch name | high | high | yes |
+| Active party | high | medium | yes, after fixture verification |
+| Inventory | high | medium-low | no |
+| Equipment | high | medium-low | no |
+| Character stats | high | low | no |
+| Story flags | low in this folder | low | no |
+| Map position | medium | low | no |
+| Timer | medium | low | no |
+
+## Required verification before enabling more fields
+
+### Inventory
+Need:
+- DS item dictionaries,
+- renamed-item normalization,
+- category placement rules,
+- evidence that all relevant IDs are stable.
+
+### Stats
+Need:
+- DS block field map,
+- controlled-save diff confirmation,
+- safe handling for temporary buffs/current-vs-base values.
+
+### Story progress
+Need:
+- DS story/event flag map,
+- understanding of DS-only flags,
+- safe rules for NG+/postgame/extras.
+
+## Failure modes to prevent
+
+- writing to the wrong DS slot
+- recalculating the wrong checksum scope
+- zeroing unknown name-stride bytes without proof
+- carrying SNES assumptions into DS-only fields
+- discarding DS tail data
+- silently treating `.dsv` footer bytes as part of the raw game payload
+
+
+
+## Mismatch and lossiness handling
+
+The conversion strategy must explicitly classify every non-trivial mapping as one of:
+- `exact`
+- `derived`
+- `defaulted`
+- `lossy`
+- `ambiguous`
+- `blocked`
+
+### Rules
+- **exact / derived**: apply automatically
+- **defaulted**: keep the target template default and report it
+- **lossy**: warn and optionally write a sidecar
+- **ambiguous**: ask the user in interactive mode, or follow the configured unattended policy
+- **blocked**: preserve bytes and refuse to guess
+
+### Important example for future DS -> SNES
+When DS-only state cannot fit into SNES, the output should be:
+- a valid SNES save, and
+- optionally a sidecar containing the dropped DS-only meaning and the resolution decisions used during conversion.
+
+That design preserves portability while keeping future reverse expansion possible.
+
+## Recommended preflight UX
+
+Before applying writes, build and show a structured preflight summary:
+- writes that will occur
+- defaults that will remain in the target template
+- lossy fields that will be removed or transformed
+- questions that need user answers
+- blocked groups that are intentionally untouched
+
+The writer should only run after the ambiguity set is empty or resolved by policy.

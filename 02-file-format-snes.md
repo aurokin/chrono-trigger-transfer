@@ -1,0 +1,148 @@
+# File Format — Chrono Trigger SNES
+
+This file is normative for the SNES adapter.
+
+## Canonical input
+
+Use raw SRAM files:
+- `.srm`
+- raw `.sav`
+
+Do **not** use emulator savestates as the primary input format.
+
+## Confirmed file-level structure
+
+Data Crystal documents the Chrono Trigger SNES SRAM file as `0x2000` bytes total with:
+- Slot 1 at `0x0000`, length `0x0A00`
+- Slot 2 at `0x0A00`, length `0x0A00`
+- Slot 3 at `0x1400`, length `0x0A00`
+- Last-save marker at `0x1FE0`
+- Three 16-bit slot checksums at `0x1FF0`..`0x1FF5` [SRC-04]
+
+Data Crystal also lists Chrono Trigger SNES as using `SRAM 8 KiB`. [SRC-03]
+
+## Confirmed slot structure
+
+Per Data Crystal, each save slot is `0x0A00` bytes and includes at least the following fields: [SRC-04]
+
+| Local offset | Length | Meaning |
+|---|---:|---|
+| `0x000` | 256 | Item Type array |
+| `0x100` | 256 | Item Count array |
+| `0x200` | 560 | Character block array (`8 * 0x50`) |
+| `0x580` | 3 | Active party members |
+| `0x59C` | 1 | Save count |
+| `0x5B0` | 48 | Name area (`8 * 6`) |
+| `0x5E0` | 3 | Gold |
+| `0x5E3` | 6 | Time (`MS, SS, MM, HH`) |
+| `0x5F3` | 2 | World |
+| `0x5F5` | 2 | Player X/Y |
+
+## Confirmed character block structure
+
+Data Crystal describes each SNES character block as `0x50` bytes and lists these stable fields: [SRC-04]
+
+| Local offset within character block | Length | Meaning |
+|---|---:|---|
+| `0x00` | 1 | Name ID |
+| `0x01` | 1 | Character ID |
+| `0x03` | 2 | Current HP |
+| `0x05` | 2 | Max HP |
+| `0x07` | 2 | Current MP |
+| `0x09` | 2 | Base Max HP |
+| `0x0B` | 1 | Base Power |
+| `0x0C` | 1 | Base Stamina |
+| `0x0D` | 1 | Base Speed |
+| `0x0E` | 1 | Base Magic |
+| `0x0F` | 1 | Base Hit |
+| `0x10` | 1 | Base Evade |
+| `0x11` | 1 | Base Magic Defence |
+| `0x12` | 1 | Level |
+| `0x13` | 3 | Experience |
+| `0x27` | 4 | Equipped items |
+| `0x2B` | 2 | Exp to level |
+| `0x36` | 1 | Current Power |
+| `0x37` | 1 | Current Stamina |
+| `0x38` | 1 | Current Speed |
+| `0x39` | 1 | Current Magic |
+| `0x3A` | 1 | Current Hit |
+| `0x3B` | 1 | Current Evade |
+| `0x3C` | 1 | Current Magic Defence |
+| `0x3D` | 1 | Current Attack |
+| `0x3E` | 1 | Current Defence |
+| `0x3F` | 2 | Current Max HP |
+
+## Checksum behavior
+
+The open-source SNES save editor loads Chrono Trigger SNES saves as **3 slots of `0x0A00` bytes** and recomputes each checksum into the `0x1FF0` area. [SRC-06]
+
+### Implement this checksum algorithm
+
+For each slot:
+1. iterate over the slot as little-endian 16-bit words from the slot start to the slot end,
+2. maintain a running unsigned sum,
+3. if the running sum exceeds `0xFFFF`, subtract `0xFFFF` before adding the next word,
+4. write the final `checksum & 0xFFFF` into that slot’s checksum entry at `0x1FF0 + slot_index * 2`. [SRC-06]
+
+See `appendices/pseudocode.md` for implementation pseudocode.
+
+## Name encoding
+
+The SNES save stores names as **8 C-style strings of 6 bytes each**. [SRC-04]
+
+Data Crystal’s Chrono Trigger text table is the best practical source found for decoding those bytes. It documents:
+- space as `0xEF`,
+- printable A–Z / a–z / 0–9 mappings,
+- punctuation,
+- common tokens such as built-in name shortcuts. [SRC-05]
+
+### Practical rule for the coding agent
+
+Implement a **name-safe decoder**, not a full script decoder.
+
+For save-name purposes, support:
+- A–Z
+- a–z
+- 0–9
+- space
+- `. , ! ? : ' &`
+- ellipsis
+- known built-in name tokens when encountered
+
+Unknown bytes should not crash parsing. Use either:
+- a replacement placeholder such as `�`, or
+- an escaped form such as `<0xXX>` in debug mode.
+
+## Numeric interpretation
+
+Use little-endian numeric reads for multi-byte scalar fields unless a field-specific source contradicts that. The open-source SNES editor uses little-endian 16-bit word reads in its checksum logic. [SRC-06]
+
+## Adapter API recommendation
+
+```text
+parse_snes_file(raw_bytes) -> SnesSaveFile
+extract_snes_slot(raw_bytes, slot_index) -> SnesSlot
+validate_snes_checksums(raw_bytes) -> ValidationResult
+write_snes_checksums(raw_bytes) -> raw_bytes
+decode_snes_name(name_bytes[6]) -> unicode_string
+encode_snes_name(unicode_string) -> name_bytes[6]
+```
+
+## Things the SNES adapter can expose confidently
+
+- slot bytes
+- party order
+- names
+- gold
+- save count
+- timer bytes
+- world / coordinates
+- raw character blocks
+- raw inventory arrays
+
+## Things the SNES adapter should expose as raw, not over-interpret yet
+
+- any field not explicitly listed in this file
+- story flags unless and until a dedicated mapping is added
+- higher-level semantics derived from undocumented bits
+

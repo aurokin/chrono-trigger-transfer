@@ -1,0 +1,166 @@
+# File Format — Chrono Trigger DS
+
+This file is normative for the DS adapter.
+
+## Canonical input
+
+Use raw DS cart-save bytes internally.
+
+Accept:
+- raw `.sav`
+- DeSmuME `.dsv`
+
+Normalize `.dsv` to raw bytes immediately on read, and optionally re-wrap on write. DeSmuME documents `.dsv` as a raw save file with a footer, with game data beginning at offset `0x0000`. [SRC-13]
+
+## DS-only content matters
+
+Nintendo’s official DS page confirms the DS release adds:
+- a new dungeon,
+- DS Wireless Play,
+- touch-screen functionality,
+- classic mode. [SRC-01]
+
+Community material around Arena of the Ages shows additional state that is not identical to ordinary field/map progress. [SRC-14] Chrono Compendium also notes the DS/Steam versions include a separate block of memory for new variables/event flags outside the original memory assignment space. [SRC-15]
+
+**Therefore:** unknown DS bytes must be preserved unless explicitly mapped.
+
+## Confirmed header / slot layout
+
+The DS save editor source (`SaveData.cs`) is the most useful public source found. It confirms:
+
+- a 30-byte Shift_JIS string check at absolute file offset `0x04`,
+- expected text value: `フォーマット済みファイルデータ`,
+- visible slot-local addressing rule  
+  `absolute = 0x28 + slot_index * 0x2800 + local_offset`. [SRC-07]
+
+### Engineering interpretation
+
+From that addressing rule, the visible adventure-slot region begins at absolute `0x28`.  
+Anything before `0x28` is **header / non-slot data** and should be preserved from the input/template save.
+
+### Visible slot count
+
+The DS editor UI exposes exactly:
+- Slot 1
+- Slot 2
+- Slot 3 [SRC-10]
+
+Treat the DS save as having **three visible adventure slots** for converter purposes.
+
+## Confirmed per-slot checksum
+
+`SaveData.cs` computes a checksum for the currently selected slot by:
+- summing every byte from local offset `0x0004` through `0x27FF`,
+- writing the 32-bit sum to local offset `0x0000`. [SRC-07]
+
+### Normative checksum rule
+
+For one DS slot:
+- `checksum = sum(slot_bytes[0x0004:0x2800])`
+- write that value as little-endian `u32` at local offset `0x0000`
+
+Do **not** generalize beyond this until another source confirms it.
+
+## Confirmed general-field offsets
+
+`General.cs` exposes the following confirmed local offsets inside a DS slot: [SRC-08]
+
+| Local offset | Size | Meaning |
+|---|---:|---|
+| `0x027A` | 1 | Silver Points |
+| `0x0287` | 1 | Cat Food |
+| `0x0D08` | 10 bytes text | Epoch / airship name |
+| `0x0D38` | 1 | Party slot 1 |
+| `0x0D39` | 1 | Party slot 2 |
+| `0x0D3A` | 1 | Party slot 3 |
+| `0x0D44` | 4 | Money |
+| `0x0D48` | 4 | Save count |
+
+### Party empty sentinel
+
+`PartyIDConverter.cs` maps party value `0x80` to an empty UI selection. [SRC-11]
+
+**Practical rule:** treat `0x80` as the currently observed empty/unused party sentinel on DS.
+
+## Confirmed character-name and inventory ranges
+
+`ViewModel.cs` builds DS slot views from these local offsets: [SRC-09]
+
+### Character-related
+- 7 character status blocks starting at `0x045C`, stride `96`
+- 7 character name entries starting at `0x0C98`, stride `16`
+
+`Character.cs` reads each character name as text length `10`. [SRC-16]
+
+### Inventory-related
+Each inventory entry is 4 bytes (`u16 id`, `u16 count`) according to `Item.cs`. [SRC-12]
+
+The editor groups them into these ranges: [SRC-09]
+
+| Category | Start | Entry count | Entry size |
+|---|---:|---:|---:|
+| Weapons | `0x06FC` | 111 | 4 |
+| Armors | `0x08B8` | 50 | 4 |
+| Helmets | `0x0980` | 39 | 4 |
+| Accessories | `0x0A1C` | 59 | 4 |
+| Items | `0x0B08` | 43 | 4 |
+| Important items | `0x0BB4` | 45 | 4 |
+
+## What is confirmed vs not confirmed
+
+### Confirmed
+- visible slot base: `0x28`
+- slot stride: `0x2800`
+- slot-local checksum rule
+- format marker string
+- 3 visible slots
+- money, save count, party, silver points, cat food, airship name
+- name storage area
+- item-category block ranges
+- per-item entry size and count field size
+
+### Not confirmed enough for production mapping
+- complete semantics of the status blocks at `0x045C + i*96`
+- DS-native story/event flags
+- DS location/world/coordinate fields
+- DS play-time/timer field
+- exact meaning of all bytes before absolute `0x28`
+- exact meaning of any bytes beyond the 3 visible slot blocks
+- audited item-ID dictionaries for all DS categories
+- audited SNES↔DS item/equipment crosswalks
+
+## Hard safety rule for the writer
+
+When writing DS output:
+1. preserve every input byte by default,
+2. modify only bytes whose ownership is explicitly assigned to the converter,
+3. recompute only the target slot checksum,
+4. keep all non-target slots byte-identical,
+5. keep the header and unknown tail byte-identical,
+6. if input is `.dsv`, update only the raw save payload before re-wrapping.
+
+## Adapter API recommendation
+
+```text
+parse_ds_raw(raw_bytes) -> DsSaveFile
+validate_ds_header(raw_bytes) -> ValidationResult
+extract_ds_slot(raw_bytes, slot_index) -> DsSlotView
+patch_ds_slot(raw_bytes, slot_index, patch_plan) -> raw_bytes
+write_ds_slot_checksum(raw_bytes, slot_index) -> raw_bytes
+
+unwrap_dsv(dsv_bytes) -> raw_save_bytes
+wrap_dsv(raw_save_bytes, previous_dsv_footer_or_policy) -> dsv_bytes
+```
+
+## Recommended ownership map for v1
+
+The converter may own only these DS fields in v1:
+- target slot checksum
+- target slot character names
+- target slot Epoch name
+- target slot party members
+- target slot money
+- target slot save count
+
+Everything else stays preserved from the DS template.
+

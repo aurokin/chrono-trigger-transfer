@@ -46,10 +46,10 @@ from saveconv.core.policies.mismatch_policy import (
     strict_policy,
 )
 from saveconv.games.chrono_trigger.registry import (
-    DEFAULT_REGISTRY,
     DirectionRegistration,
     DirectionRegistry,
     build_registry,
+    get_default_registry,
 )
 
 
@@ -427,7 +427,25 @@ def test_direction_registry_contains_both_scaffolded_directions() -> None:
     assert registry.get("chrono_trigger.snes_to_ds").default_target_profile == (
         "chrono_trigger.ds.safe_v1"
     )
-    assert DEFAULT_REGISTRY.get("chrono_trigger.ds_to_snes").target_format == "snes-raw"
+    assert get_default_registry().get("chrono_trigger.ds_to_snes").target_format == "snes-raw"
+
+
+def test_default_registry_is_cached() -> None:
+    assert get_default_registry() is get_default_registry()
+
+
+def test_default_registry_is_read_only() -> None:
+    registry = get_default_registry()
+
+    with pytest.raises(RegistryError, match="read-only"):
+        registry.register(
+            DirectionRegistration(
+                direction_id="chrono_trigger.extra_direction",
+                source_format="extra-src",
+                target_format="extra-dst",
+                default_target_profile="extra-profile",
+            )
+        )
 
 
 def test_direction_registry_rejects_duplicates_and_unknown_lookups() -> None:

@@ -1,0 +1,507 @@
+"""SNES raw save adapter for Chrono Trigger."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import Final
+
+from saveconv.core.errors import SaveconvError
+from saveconv.games.chrono_trigger.ir import (
+    CanonicalDict,
+    CharacterCanonical,
+    CharactersCanonicalDict,
+    ChronoTriggerIr,
+    FormatSpecificDict,
+    MetaDict,
+    NamesCharactersDict,
+    NativeDict,
+    OpaqueDict,
+    PositionDict,
+    ProgressCanonicalDict,
+)
+
+FILE_SIZE: Final[int] = 0x2000
+SLOT_SIZE: Final[int] = 0x0A00
+SLOT_COUNT: Final[int] = 3
+LAST_SAVE_OFFSET: Final[int] = 0x1FE0
+CHECKSUM_BASE: Final[int] = 0x1FF0
+NAME_AREA_OFFSET: Final[int] = 0x5B0
+NAME_ENTRY_SIZE: Final[int] = 6
+PARTY_OFFSET: Final[int] = 0x580
+SAVE_COUNT_OFFSET: Final[int] = 0x59C
+GOLD_OFFSET: Final[int] = 0x5E0
+TIME_OFFSET: Final[int] = 0x5E3
+TIME_SIZE: Final[int] = 6
+WORLD_OFFSET: Final[int] = 0x5F3
+PLAYER_XY_OFFSET: Final[int] = 0x5F5
+CHARACTER_BLOCK_OFFSET: Final[int] = 0x200
+CHARACTER_BLOCK_SIZE: Final[int] = 0x50
+
+CHARACTER_NAMES: Final[tuple[str, ...]] = (
+    "Crono",
+    "Marle",
+    "Lucca",
+    "Robo",
+    "Frog",
+    "Ayla",
+    "Magus",
+)
+
+PARTY_ID_TO_NAME: Final[dict[int, str]] = {
+    0: "Crono",
+    1: "Marle",
+    2: "Lucca",
+    3: "Robo",
+    4: "Frog",
+    5: "Ayla",
+    6: "Magus",
+}
+
+NAME_DECODE_TABLE: Final[dict[int, str]] = {
+    **{0xA0 + index: chr(ord("A") + index) for index in range(26)},
+    **{0xBA + index: chr(ord("a") + index) for index in range(26)},
+    **{0xD4 + index: chr(ord("0") + index) for index in range(10)},
+    0xDE: "!",
+    0xDF: "?",
+    0xE1: "`",
+    0xE2: "'",
+    0xE3: ":",
+    0xE4: "&",
+    0xE7: "'",
+    0xE8: ".",
+    0xE9: ",",
+    0xEF: " ",
+    0xF1: "...",
+    0x13: "Crono",
+    0x14: "Marle",
+    0x15: "Lucca",
+    0x16: "Robo",
+    0x17: "Frog",
+    0x18: "Ayla",
+    0x19: "Magus",
+    0x1E: "Nadia",
+    0x20: "Epoch",
+}
+
+
+class SnesAdapterError(SaveconvError):
+    """Raised when SNES save parsing or validation fails."""
+
+
+@dataclass(frozen=True, slots=True)
+class SnesSlot:
+    """One extracted SNES save slot."""
+
+    index: int
+    offset: int
+    data: bytes
+
+
+@dataclass(frozen=True, slots=True)
+class SnesChecksumStatus:
+    """Checksum validation results for all SNES slots."""
+
+    expected: tuple[int, ...]
+    actual: tuple[int, ...]
+
+    def is_valid(self) -> bool:
+        """Return whether all checksum entries match."""
+
+        return self.expected == self.actual
+
+
+@dataclass(frozen=True, slots=True)
+class SnesSaveFile:
+    """Parsed SNES file-level view."""
+
+    raw_bytes: bytes
+    slots: tuple[SnesSlot, ...]
+    last_save_marker: int
+    checksum_status: SnesChecksumStatus
+
+
+@dataclass(frozen=True, slots=True)
+class DecodedParty:
+    """Active party names plus any raw IDs that remain unknown."""
+
+    active: tuple[str, ...]
+    raw_ids: tuple[int, int, int]
+    unknown_ids: tuple[int, ...]
+
+
+class SnesSaveAdapter:
+    """Parser/validator for raw Chrono Trigger SNES save files."""
+
+    format_id = "snes-raw"
+
+    def parse(self, raw_bytes: bytes) -> SnesSaveFile:
+        """Parse a raw 0x2000-byte SNES SRAM file."""
+
+        validate_file_size(raw_bytes)
+        slots = extract_slots(raw_bytes)
+        checksum_status = validate_snes_checksums(raw_bytes, slots=slots)
+        last_save_marker = parse_last_save_marker(raw_bytes)
+        return SnesSaveFile(
+            raw_bytes=raw_bytes,
+            slots=slots,
+            last_save_marker=last_save_marker,
+            checksum_status=checksum_status,
+        )
+
+    def extract_ir(self, save_file: SnesSaveFile, slot_index: int) -> ChronoTriggerIr:
+        """Decode one SNES slot into the direction-neutral Chrono Trigger IR."""
+
+        validate_slot_index(slot_index)
+        slot = save_file.slots[slot_index]
+        empty_slot = is_empty_slot(slot.data)
+        names = decode_slot_names(slot.data)
+        party = decode_party(slot.data)
+        characters = (
+            decode_empty_character_stats() if empty_slot else decode_character_stats(slot.data)
+        )
+        checksum_valid = (
+            save_file.checksum_status.expected[slot_index]
+            == save_file.checksum_status.actual[slot_index]
+        )
+        timer_bytes = list(slot.data[TIME_OFFSET : TIME_OFFSET + TIME_SIZE])
+        world_raw = read_u16le(slot.data, WORLD_OFFSET)
+        warnings: list[str] = []
+        if party.unknown_ids:
+            warnings.append(
+                "unknown SNES party member IDs preserved in "
+                "native.source.format_specific.unknown_party_ids"
+            )
+        if empty_slot:
+            warnings.append("empty SNES slot decoded conservatively")
+        elif names_have_unknown_bytes(names):
+            warnings.append("unsupported SNES name bytes rendered as placeholder text")
+        save_count = slot.data[SAVE_COUNT_OFFSET]
+        gold = read_u24le(slot.data, GOLD_OFFSET)
+        position = None if empty_slot else build_position(slot.data)
+        active_party = [] if empty_slot else list(party.active)
+        names_confidence = (
+            "unknown"
+            if empty_slot
+            else ("provisional" if names_have_unknown_bytes(names) else "confirmed")
+        )
+        resource_confidence = "unknown" if empty_slot else "confirmed"
+        party_confidence = (
+            "unknown" if empty_slot else ("confirmed" if not party.unknown_ids else "provisional")
+        )
+        character_confidence = "unknown" if empty_slot else "provisional"
+        character_field_confidence = "unknown" if empty_slot else "confirmed"
+        progress_position_confidence = "unknown" if empty_slot else "confirmed"
+        name_characters: NamesCharactersDict = {
+            "Crono": None if empty_slot else names[0],
+            "Marle": None if empty_slot else names[1],
+            "Lucca": None if empty_slot else names[2],
+            "Robo": None if empty_slot else names[3],
+            "Frog": None if empty_slot else names[4],
+            "Ayla": None if empty_slot else names[5],
+            "Magus": None if empty_slot else names[6],
+        }
+        canonical_characters: CharactersCanonicalDict = {
+            "Crono": characters["Crono"].to_dict(),
+            "Marle": characters["Marle"].to_dict(),
+            "Lucca": characters["Lucca"].to_dict(),
+            "Robo": characters["Robo"].to_dict(),
+            "Frog": characters["Frog"].to_dict(),
+            "Ayla": characters["Ayla"].to_dict(),
+            "Magus": characters["Magus"].to_dict(),
+        }
+        progress: ProgressCanonicalDict = {
+            "timer": None,
+            "world": None,
+            "position": position,
+            "story_state": None,
+        }
+        format_specific: FormatSpecificDict = {
+            "slot_offset": slot.offset,
+            "last_save_marker": save_file.last_save_marker,
+            "is_empty_slot": empty_slot,
+            "party_ids": list(party.raw_ids),
+            "unknown_party_ids": list(party.unknown_ids),
+            "timer_bytes": timer_bytes,
+            "world_raw": world_raw,
+        }
+        meta: MetaDict = {
+            "game": "chrono-trigger",
+            "source": {
+                "format": self.format_id,
+                "slot": slot_index,
+                "region": None,
+            },
+            "parser_version": "v1",
+            "checksum_valid": checksum_valid,
+            "warnings": warnings,
+        }
+        canonical: CanonicalDict = {
+            "names": {
+                "characters": name_characters,
+                "epoch": None if empty_slot else names[7],
+            },
+            "resources": {
+                "gold": None if empty_slot else gold,
+                # Native save count wraps at 0xFF; preserve the raw byte value.
+                "save_count": None if empty_slot else save_count,
+                "silver_points": None,
+                "cat_food": None,
+            },
+            "party": {
+                "active": active_party,
+            },
+            "characters": canonical_characters,
+            "inventory": {
+                "native_items": [],
+                "canonical_items": [],
+                "mapping_ready": False,
+            },
+            "progress": progress,
+        }
+        native: NativeDict = {
+            "source": {
+                "format_specific": format_specific,
+                "offsets": {
+                    "party": [
+                        slot.offset + PARTY_OFFSET,
+                        slot.offset + PARTY_OFFSET + 1,
+                        slot.offset + PARTY_OFFSET + 2,
+                    ],
+                    "save_count": [slot.offset + SAVE_COUNT_OFFSET],
+                    "gold": list(range(slot.offset + GOLD_OFFSET, slot.offset + GOLD_OFFSET + 3)),
+                    "timer": list(
+                        range(slot.offset + TIME_OFFSET, slot.offset + TIME_OFFSET + TIME_SIZE)
+                    ),
+                    "world": [slot.offset + WORLD_OFFSET, slot.offset + WORLD_OFFSET + 1],
+                    "position": [
+                        slot.offset + PLAYER_XY_OFFSET,
+                        slot.offset + PLAYER_XY_OFFSET + 1,
+                    ],
+                    "names": [
+                        slot.offset + NAME_AREA_OFFSET + index * NAME_ENTRY_SIZE
+                        for index in range(8)
+                    ],
+                },
+                "raw_checksum": {
+                    "expected": save_file.checksum_status.expected[slot_index],
+                    "actual": save_file.checksum_status.actual[slot_index],
+                },
+            },
+            "target_templates": {},
+        }
+        opaque: OpaqueDict = {
+            "notes": [],
+            "unknown_regions": [],
+        }
+
+        return ChronoTriggerIr(
+            meta=meta,
+            canonical=canonical,
+            native=native,
+            confidence={
+                "canonical.names": names_confidence,
+                "canonical.resources.gold": resource_confidence,
+                "canonical.resources.save_count": resource_confidence,
+                "canonical.party.active": party_confidence,
+                "canonical.characters": character_confidence,
+                "canonical.characters.level": character_field_confidence,
+                "canonical.characters.exp": character_field_confidence,
+                "canonical.characters.current_hp": character_field_confidence,
+                "canonical.characters.max_hp": character_field_confidence,
+                "canonical.characters.current_mp": character_field_confidence,
+                "canonical.inventory": "unknown",
+                "canonical.progress.timer": "unknown",
+                "canonical.progress.world": "unknown",
+                "canonical.progress.position": progress_position_confidence,
+                "canonical.progress.story_state": "unknown",
+            },
+            opaque=opaque,
+        )
+
+
+def validate_file_size(raw_bytes: bytes) -> None:
+    """Validate the fixed SNES SRAM file size."""
+
+    if len(raw_bytes) != FILE_SIZE:
+        raise SnesAdapterError(
+            f"invalid SNES save size: expected 0x{FILE_SIZE:04X}, got 0x{len(raw_bytes):04X}"
+        )
+
+
+def extract_slots(raw_bytes: bytes) -> tuple[SnesSlot, ...]:
+    """Extract the three fixed-size SNES save slots."""
+
+    validate_file_size(raw_bytes)
+    return tuple(
+        SnesSlot(
+            index=slot_index,
+            offset=slot_index * SLOT_SIZE,
+            data=raw_bytes[slot_index * SLOT_SIZE : (slot_index + 1) * SLOT_SIZE],
+        )
+        for slot_index in range(SLOT_COUNT)
+    )
+
+
+def parse_last_save_marker(raw_bytes: bytes) -> int:
+    """Return the raw last-save marker byte without semantic interpretation."""
+
+    return raw_bytes[LAST_SAVE_OFFSET]
+
+
+def read_u16le(data: bytes, offset: int) -> int:
+    """Read an unsigned 16-bit little-endian value."""
+
+    return int.from_bytes(read_bytes(data, offset, 2), "little")
+
+
+def read_u24le(data: bytes, offset: int) -> int:
+    """Read an unsigned 24-bit little-endian value."""
+
+    return int.from_bytes(read_bytes(data, offset, 3), "little")
+
+
+def read_bytes(data: bytes, offset: int, length: int) -> bytes:
+    """Read a fixed-width byte slice or raise when it is out of bounds."""
+
+    if offset < 0 or length < 0 or offset + length > len(data):
+        raise SnesAdapterError(
+            f"read out of bounds: offset=0x{offset:X}, length=0x{length:X}, size=0x{len(data):X}"
+        )
+    return data[offset : offset + length]
+
+
+def compute_slot_checksum(slot_bytes: bytes) -> int:
+    """Compute the folded 16-bit checksum used by the SNES save file."""
+
+    if len(slot_bytes) % 2 != 0:
+        raise SnesAdapterError(f"invalid SNES slot checksum input length: 0x{len(slot_bytes):X}")
+
+    checksum = 0
+    for pos in range(len(slot_bytes) - 2, -1, -2):
+        word = slot_bytes[pos] | (slot_bytes[pos + 1] << 8)
+        # The documented/editor-compatible fold happens before the next add.
+        if checksum > 0xFFFF:
+            checksum -= 0xFFFF
+        checksum += word
+    return checksum & 0xFFFF
+
+
+def validate_snes_checksums(
+    raw_bytes: bytes, *, slots: tuple[SnesSlot, ...] | None = None
+) -> SnesChecksumStatus:
+    """Validate the three slot checksums stored in the file."""
+
+    validate_file_size(raw_bytes)
+    extracted_slots = slots if slots is not None else extract_slots(raw_bytes)
+    expected = tuple(
+        read_u16le(raw_bytes, CHECKSUM_BASE + slot_index * 2) for slot_index in range(SLOT_COUNT)
+    )
+    actual = tuple(compute_slot_checksum(slot.data) for slot in extracted_slots)
+    return SnesChecksumStatus(expected=expected, actual=actual)
+
+
+def write_snes_checksums(raw_bytes: bytes) -> bytes:
+    """Return a copy of ``raw_bytes`` with all three checksum entries rewritten."""
+
+    validate_file_size(raw_bytes)
+    out = bytearray(raw_bytes)
+    for slot in extract_slots(raw_bytes):
+        checksum = compute_slot_checksum(slot.data)
+        offset = CHECKSUM_BASE + slot.index * 2
+        out[offset : offset + 2] = checksum.to_bytes(2, "little")
+    return bytes(out)
+
+
+def decode_snes_name(name_bytes: bytes) -> str:
+    """Decode one 6-byte SNES name field into a Unicode string."""
+
+    decoded: list[str] = []
+    for value in name_bytes:
+        if value == 0x00:
+            break
+        decoded.append(NAME_DECODE_TABLE.get(value, f"<0x{value:02X}>"))
+    return "".join(decoded).rstrip(" ")
+
+
+def decode_slot_names(slot_bytes: bytes) -> tuple[str, ...]:
+    """Decode all eight name entries from a slot."""
+
+    return tuple(
+        decode_snes_name(
+            slot_bytes[
+                NAME_AREA_OFFSET + index * NAME_ENTRY_SIZE : NAME_AREA_OFFSET
+                + (index + 1) * NAME_ENTRY_SIZE
+            ]
+        )
+        for index in range(8)
+    )
+
+
+def names_have_unknown_bytes(names: tuple[str, ...]) -> bool:
+    """Return whether any decoded name still contains placeholder escapes."""
+
+    return any("<0x" in name for name in names)
+
+
+def decode_party(slot_bytes: bytes) -> DecodedParty:
+    """Decode the active party ordering from the slot."""
+
+    party: list[str] = []
+    raw_ids = tuple(slot_bytes[PARTY_OFFSET : PARTY_OFFSET + 3])
+    unknown_ids: list[int] = []
+    for value in raw_ids:
+        name = PARTY_ID_TO_NAME.get(value)
+        if name is not None:
+            party.append(name)
+            continue
+        unknown_ids.append(value)
+    return DecodedParty(
+        active=tuple(party),
+        raw_ids=(raw_ids[0], raw_ids[1], raw_ids[2]),
+        unknown_ids=tuple(unknown_ids),
+    )
+
+
+def validate_slot_index(slot_index: int) -> None:
+    """Reject slot indexes outside the fixed SNES slot range."""
+
+    if not 0 <= slot_index < SLOT_COUNT:
+        raise SnesAdapterError(f"slot index out of range: {slot_index}")
+
+
+def is_empty_slot(slot_bytes: bytes) -> bool:
+    """Return whether a slot is fully zeroed and should be treated as empty."""
+
+    return all(value == 0x00 for value in slot_bytes)
+
+
+def build_position(slot_bytes: bytes) -> PositionDict:
+    """Decode the confirmed raw player X/Y bytes."""
+
+    return {
+        "x": slot_bytes[PLAYER_XY_OFFSET],
+        "y": slot_bytes[PLAYER_XY_OFFSET + 1],
+    }
+
+
+def decode_empty_character_stats() -> dict[str, CharacterCanonical]:
+    """Return empty canonical character entries for an unused slot."""
+
+    return {name: CharacterCanonical() for name in CHARACTER_NAMES}
+
+
+def decode_character_stats(slot_bytes: bytes) -> dict[str, CharacterCanonical]:
+    """Decode the confirmed subset of the seven playable character blocks."""
+
+    characters: dict[str, CharacterCanonical] = {}
+    for index, name in enumerate(CHARACTER_NAMES):
+        start = CHARACTER_BLOCK_OFFSET + index * CHARACTER_BLOCK_SIZE
+        block = slot_bytes[start : start + CHARACTER_BLOCK_SIZE]
+        characters[name] = CharacterCanonical(
+            level=block[0x12],
+            exp=read_u24le(block, 0x13),
+            current_hp=read_u16le(block, 0x03),
+            max_hp=read_u16le(block, 0x05),
+            current_mp=read_u16le(block, 0x07),
+        )
+    return characters

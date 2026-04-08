@@ -1,6 +1,18 @@
 version: 2
 project: chrono-trigger-conversion
 focus: Chrono Trigger only, reverse-ready architecture
+progress:
+  completed:
+    - CT-000
+    - CT-001
+  implemented_early:
+    - CT-004
+  next_up:
+    - CT-002
+    - CT-003
+  notes:
+    - SNES raw adapter work is implemented with contract, regression, and schema coverage.
+    - The direction-neutral IR is in code now, ahead of the DS adapter task it also depends on.
 tasks:
   - id: CT-000
     title: Establish core repository boundaries and contracts

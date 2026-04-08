@@ -6,6 +6,12 @@
 - Preferred implementation mode: patch one DS slot inside a known-good template, then recompute only that slot checksum.
 - Reverse work and multi-game support stay scaffolded, not enabled by default.
 
+## Current Progress
+
+- Implemented: core contracts/registry scaffold, SNES raw save adapter, and the direction-neutral Chrono Trigger IR.
+- Validated locally with `uv run pytest -q`, `uv run basedpyright`, and `uv run ruff check src tests`.
+- Next planned work: DS raw adapter, `.dsv` wrapper support, planners, and writer/orchestration flow.
+
 ## Progressive Read Order
 
 1. Read [docs/INDEX.md](/home/auro/code/chrono_trigger_transfer/docs/INDEX.md).

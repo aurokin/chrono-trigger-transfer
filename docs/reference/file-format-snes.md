@@ -79,10 +79,12 @@ The open-source SNES save editor loads Chrono Trigger SNES saves as **3 slots of
 ### Implement this checksum algorithm
 
 For each slot:
-1. iterate over the slot as little-endian 16-bit words from the slot start to the slot end,
+1. iterate over the slot as little-endian 16-bit words from the last aligned word (`slot_end - 2`) back to the slot start,
 2. maintain a running unsigned sum,
 3. if the running sum exceeds `0xFFFF`, subtract `0xFFFF` before adding the next word,
 4. write the final `checksum & 0xFFFF` into that slot’s checksum entry at `0x1FF0 + slot_index * 2`. [SRC-06]
+
+That reverse iteration order is intentional and should match the reference pseudocode and editor behavior.
 
 See `../appendices/pseudocode.md` for implementation pseudocode.
 

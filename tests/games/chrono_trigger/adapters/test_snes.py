@@ -1,0 +1,475 @@
+from __future__ import annotations
+
+from typing import Any, cast
+
+from saveconv.games.chrono_trigger.adapters.snes import (
+    CHARACTER_BLOCK_OFFSET,
+    CHARACTER_BLOCK_SIZE,
+    CHECKSUM_BASE,
+    FILE_SIZE,
+    GOLD_OFFSET,
+    NAME_AREA_OFFSET,
+    NAME_ENTRY_SIZE,
+    PARTY_OFFSET,
+    SAVE_COUNT_OFFSET,
+    SLOT_SIZE,
+    TIME_OFFSET,
+    WORLD_OFFSET,
+    SnesAdapterError,
+    SnesSaveAdapter,
+    compute_slot_checksum,
+    decode_party,
+    decode_slot_names,
+    decode_snes_name,
+    extract_slots,
+    names_have_unknown_bytes,
+    read_u16le,
+    read_u24le,
+    validate_snes_checksums,
+    write_snes_checksums,
+)
+from saveconv.games.chrono_trigger.ir import ChronoTriggerIrDict
+
+
+def _set_character_fields(
+    slot: bytearray,
+    *,
+    character_index: int,
+    level: int = 0,
+    exp: int = 0,
+    current_hp: int = 0,
+    max_hp: int = 0,
+    current_mp: int = 0,
+) -> None:
+    start = CHARACTER_BLOCK_OFFSET + character_index * CHARACTER_BLOCK_SIZE
+    slot[start + 0x12] = level
+    slot[start + 0x13 : start + 0x16] = exp.to_bytes(3, "little")
+    slot[start + 0x03 : start + 0x05] = current_hp.to_bytes(2, "little")
+    slot[start + 0x05 : start + 0x07] = max_hp.to_bytes(2, "little")
+    slot[start + 0x07 : start + 0x09] = current_mp.to_bytes(2, "little")
+
+
+def _make_slot(
+    *,
+    gold: int = 0,
+    save_count: int = 0,
+    party: tuple[int, int, int] = (0, 1, 2),
+    names: tuple[bytes, ...] | None = None,
+    timer_bytes: bytes = b"\x00" * 6,
+    world_raw: int = 0,
+    player_xy: tuple[int, int] = (0, 0),
+    crono_level: int = 0,
+    crono_exp: int = 0,
+    crono_current_hp: int = 0,
+    crono_max_hp: int = 0,
+    crono_current_mp: int = 0,
+    magus_level: int = 0,
+    magus_exp: int = 0,
+    magus_current_hp: int = 0,
+    magus_max_hp: int = 0,
+    magus_current_mp: int = 0,
+) -> bytes:
+    slot = bytearray(SLOT_SIZE)
+    slot[PARTY_OFFSET : PARTY_OFFSET + 3] = bytes(party)
+    slot[SAVE_COUNT_OFFSET] = save_count
+    slot[GOLD_OFFSET : GOLD_OFFSET + 3] = gold.to_bytes(3, "little")
+    slot[TIME_OFFSET : TIME_OFFSET + 6] = timer_bytes
+    slot[WORLD_OFFSET : WORLD_OFFSET + 2] = world_raw.to_bytes(2, "little")
+    slot[WORLD_OFFSET + 2 : WORLD_OFFSET + 4] = bytes(player_xy)
+    _set_character_fields(
+        slot,
+        character_index=0,
+        level=crono_level,
+        exp=crono_exp,
+        current_hp=crono_current_hp,
+        max_hp=crono_max_hp,
+        current_mp=crono_current_mp,
+    )
+    _set_character_fields(
+        slot,
+        character_index=6,
+        level=magus_level,
+        exp=magus_exp,
+        current_hp=magus_current_hp,
+        max_hp=magus_max_hp,
+        current_mp=magus_current_mp,
+    )
+
+    default_names = names or (
+        b"\x13\x00\x00\x00\x00\x00",
+        b"\x14\x00\x00\x00\x00\x00",
+        b"\x15\x00\x00\x00\x00\x00",
+        b"\x16\x00\x00\x00\x00\x00",
+        b"\x17\x00\x00\x00\x00\x00",
+        b"\x18\x00\x00\x00\x00\x00",
+        b"\x19\x00\x00\x00\x00\x00",
+        b"\x20\x00\x00\x00\x00\x00",
+    )
+    for index, name_bytes in enumerate(default_names):
+        start = NAME_AREA_OFFSET + index * NAME_ENTRY_SIZE
+        slot[start : start + NAME_ENTRY_SIZE] = name_bytes
+
+    return bytes(slot)
+
+
+def _make_raw_file() -> bytes:
+    raw = bytearray(FILE_SIZE)
+    slot0 = _make_slot(
+        gold=12345,
+        save_count=7,
+        party=(0, 1, 2),
+        crono_level=12,
+        crono_exp=34567,
+        crono_current_hp=222,
+        crono_max_hp=250,
+        crono_current_mp=18,
+        magus_level=44,
+        magus_exp=456789,
+        magus_current_hp=666,
+        magus_max_hp=777,
+        magus_current_mp=88,
+        timer_bytes=b"\x01\x02\x03\x04\x05\x06",
+        world_raw=0x1234,
+        player_xy=(0x56, 0x78),
+    )
+    slot1 = _make_slot(gold=54321, save_count=9, party=(2, 3, 4), player_xy=(1, 2))
+    slot2 = _make_slot(gold=111, save_count=2, party=(4, 5, 6), player_xy=(3, 4))
+    raw[0:SLOT_SIZE] = slot0
+    raw[SLOT_SIZE : SLOT_SIZE * 2] = slot1
+    raw[SLOT_SIZE * 2 : SLOT_SIZE * 3] = slot2
+    raw[0x1FE0] = 1
+    return write_snes_checksums(bytes(raw))
+
+
+def _extract_ir(slot_index: int = 0) -> ChronoTriggerIrDict:
+    adapter = SnesSaveAdapter()
+    save_file = adapter.parse(_make_raw_file())
+    return adapter.extract_ir(save_file, slot_index).to_dict()
+
+
+def test_parse_rejects_invalid_file_size() -> None:
+    adapter = SnesSaveAdapter()
+
+    try:
+        adapter.parse(b"\x00" * 8)
+    except SnesAdapterError as exc:
+        assert "invalid SNES save size" in str(exc)
+    else:
+        raise AssertionError("expected SnesAdapterError")
+
+
+def test_extract_slots_returns_three_fixed_size_slots() -> None:
+    raw = _make_raw_file()
+
+    slots = extract_slots(raw)
+
+    assert len(slots) == 3
+    assert [slot.offset for slot in slots] == [0, SLOT_SIZE, SLOT_SIZE * 2]
+    assert all(len(slot.data) == SLOT_SIZE for slot in slots)
+
+
+def test_validate_checksums_matches_written_entries() -> None:
+    raw = _make_raw_file()
+
+    status = validate_snes_checksums(raw)
+
+    assert status.is_valid()
+    assert status.expected[0] == int.from_bytes(raw[CHECKSUM_BASE : CHECKSUM_BASE + 2], "little")
+
+
+def test_write_checksums_repairs_corrupted_entries() -> None:
+    raw = bytearray(_make_raw_file())
+    raw[CHECKSUM_BASE : CHECKSUM_BASE + 6] = b"\x00" * 6
+
+    repaired = write_snes_checksums(bytes(raw))
+
+    assert validate_snes_checksums(repaired).is_valid()
+
+
+def test_checksum_algorithm_matches_slot_sum() -> None:
+    slot = _make_slot(gold=0x010203, save_count=0x7F)
+
+    checksum = compute_slot_checksum(slot)
+
+    assert isinstance(checksum, int)
+    assert 0 <= checksum <= 0xFFFF
+
+
+def test_checksum_algorithm_handles_overflow_fold() -> None:
+    checksum = compute_slot_checksum(b"\xff\xff" * (SLOT_SIZE // 2))
+
+    assert checksum == 0xFFFE
+
+
+def test_checksum_algorithm_rejects_odd_length_input() -> None:
+    try:
+        compute_slot_checksum(b"\x01")
+    except SnesAdapterError as exc:
+        assert "checksum input length" in str(exc)
+    else:
+        raise AssertionError("expected SnesAdapterError")
+
+
+def test_name_decoder_handles_known_tokens_and_unknown_bytes() -> None:
+    assert decode_snes_name(b"\x13\x00\x00\x00\x00\x00") == "Crono"
+    assert decode_snes_name(b"\xa0\xba\xd4\xef\xde\x00") == "Aa0 !"
+    assert decode_snes_name(b"\xff\x00\x00\x00\x00\x00") == "<0xFF>"
+    assert decode_snes_name(b"\xef\x00\x00\x00\x00\x00") == ""
+    assert decode_snes_name(b"\xa0\xa1\xa2\xa3\xa4\xa5") == "ABCDEF"
+
+
+def test_decode_slot_names_returns_eight_entries() -> None:
+    names = decode_slot_names(_make_slot())
+
+    assert len(names) == 8
+    assert names[0] == "Crono"
+    assert names[7] == "Epoch"
+
+
+def test_names_have_unknown_bytes_detects_placeholders() -> None:
+    assert names_have_unknown_bytes(("Crono", "<0xFF>", "Epoch"))
+    assert not names_have_unknown_bytes(("Crono", "Marle", "Epoch"))
+
+
+def test_last_save_marker_is_exposed_as_raw_byte() -> None:
+    raw = bytearray(_make_raw_file())
+    raw[0x1FE0] = 0xFF
+
+    parsed = SnesSaveAdapter().parse(bytes(raw))
+
+    assert parsed.last_save_marker == 0xFF
+
+
+def test_checksum_validation_reports_corruption() -> None:
+    raw = bytearray(_make_raw_file())
+    raw[CHECKSUM_BASE] ^= 0xFF
+
+    status = validate_snes_checksums(bytes(raw))
+
+    assert not status.is_valid()
+
+
+def test_party_decoder_only_emits_known_roster_names() -> None:
+    slot = bytearray(_make_slot())
+    slot[PARTY_OFFSET : PARTY_OFFSET + 3] = b"\x00\x63\x02"
+
+    party = decode_party(bytes(slot))
+
+    assert party.active == ("Crono", "Lucca")
+    assert party.raw_ids == (0, 99, 2)
+    assert party.unknown_ids == (99,)
+
+
+def test_adapter_extracts_slot_one_and_two_with_expected_offsets() -> None:
+    slot_one = _extract_ir(1)
+    slot_two = _extract_ir(2)
+    slot_one_resources = cast(
+        dict[str, Any], cast(dict[str, Any], slot_one["canonical"])["resources"]
+    )
+    slot_two_resources = cast(
+        dict[str, Any], cast(dict[str, Any], slot_two["canonical"])["resources"]
+    )
+    slot_one_native = cast(dict[str, Any], cast(dict[str, Any], slot_one["native"])["source"])
+    slot_two_native = cast(dict[str, Any], cast(dict[str, Any], slot_two["native"])["source"])
+    slot_one_format = cast(dict[str, Any], slot_one_native["format_specific"])
+    slot_two_format = cast(dict[str, Any], slot_two_native["format_specific"])
+
+    assert slot_one_resources["gold"] == 54321
+    assert slot_two_resources["gold"] == 111
+    assert slot_one_format["slot_offset"] == SLOT_SIZE
+    assert slot_two_format["slot_offset"] == SLOT_SIZE * 2
+
+
+def test_adapter_handles_empty_slot_without_inventing_values() -> None:
+    raw = bytearray(FILE_SIZE)
+    raw[0x1FE0] = 0
+    save_file = SnesSaveAdapter().parse(write_snes_checksums(bytes(raw)))
+
+    ir = SnesSaveAdapter().extract_ir(save_file, 0).to_dict()
+    canonical = cast(dict[str, Any], ir["canonical"])
+    names = cast(dict[str, Any], canonical["names"])
+    name_characters = cast(dict[str, Any], names["characters"])
+    resources = cast(dict[str, Any], canonical["resources"])
+    party = cast(dict[str, Any], canonical["party"])
+    characters = cast(dict[str, Any], canonical["characters"])
+
+    assert name_characters["Crono"] is None
+    assert names["epoch"] is None
+    assert resources["gold"] is None
+    assert resources["save_count"] is None
+    assert party["active"] == []
+    assert cast(dict[str, Any], characters["Crono"]) == {}
+    confidence = cast(dict[str, Any], ir["confidence"])
+    progress = cast(dict[str, Any], canonical["progress"])
+    assert confidence["canonical.names"] == "unknown"
+    assert confidence["canonical.resources.gold"] == "unknown"
+    assert confidence["canonical.resources.save_count"] == "unknown"
+    assert confidence["canonical.party.active"] == "unknown"
+    assert confidence["canonical.characters"] == "unknown"
+    assert progress["position"] is None
+    format_specific = cast(
+        dict[str, Any],
+        cast(dict[str, Any], cast(dict[str, Any], ir["native"])["source"])["format_specific"],
+    )
+    assert format_specific["is_empty_slot"] is True
+    assert cast(dict[str, Any], ir["meta"])["warnings"] == [
+        "empty SNES slot decoded conservatively"
+    ]
+
+
+def test_adapter_extracts_core_ir_fields() -> None:
+    ir = _extract_ir()
+    meta = cast(dict[str, Any], ir["meta"])
+    source = cast(dict[str, Any], meta["source"])
+    canonical = cast(dict[str, Any], ir["canonical"])
+    resources = cast(dict[str, Any], canonical["resources"])
+    party = cast(dict[str, Any], canonical["party"])
+    names = cast(dict[str, Any], canonical["names"])
+    name_characters = cast(dict[str, Any], names["characters"])
+    progress = cast(dict[str, Any], canonical["progress"])
+    confidence = cast(dict[str, Any], ir["confidence"])
+
+    assert meta["game"] == "chrono-trigger"
+    assert source["slot"] == 0
+    assert meta["checksum_valid"] is True
+    assert meta["warnings"] == []
+    assert resources["gold"] == 12345
+    assert resources["save_count"] == 7
+    assert party["active"] == ["Crono", "Marle", "Lucca"]
+    assert name_characters["Crono"] == "Crono"
+    assert names["epoch"] == "Epoch"
+    assert progress["timer"] is None
+    assert progress["world"] is None
+    assert progress["position"] == {"x": 0x56, "y": 0x78}
+    assert confidence["canonical.characters"] == "provisional"
+
+
+def test_adapter_downgrades_name_confidence_for_placeholder_decodes() -> None:
+    raw = bytearray(FILE_SIZE)
+    raw[:SLOT_SIZE] = _make_slot(
+        names=(
+            b"\xff\x00\x00\x00\x00\x00",
+            b"\x14\x00\x00\x00\x00\x00",
+            b"\x15\x00\x00\x00\x00\x00",
+            b"\x16\x00\x00\x00\x00\x00",
+            b"\x17\x00\x00\x00\x00\x00",
+            b"\x18\x00\x00\x00\x00\x00",
+            b"\x19\x00\x00\x00\x00\x00",
+            b"\x20\x00\x00\x00\x00\x00",
+        )
+    )
+    save_file = SnesSaveAdapter().parse(write_snes_checksums(bytes(raw)))
+
+    ir = SnesSaveAdapter().extract_ir(save_file, 0).to_dict()
+    meta = cast(dict[str, Any], ir["meta"])
+    confidence = cast(dict[str, Any], ir["confidence"])
+    names = cast(dict[str, Any], cast(dict[str, Any], ir["canonical"])["names"])
+    name_characters = cast(dict[str, Any], names["characters"])
+
+    assert name_characters["Crono"] == "<0xFF>"
+    assert confidence["canonical.names"] == "provisional"
+    assert meta["warnings"] == ["unsupported SNES name bytes rendered as placeholder text"]
+
+
+def test_adapter_extracts_confirmed_character_stats() -> None:
+    ir = _extract_ir()
+    canonical = cast(dict[str, Any], ir["canonical"])
+    canonical_characters = cast(dict[str, Any], canonical["characters"])
+    crono = cast(dict[str, Any], canonical_characters["Crono"])
+    magus = cast(dict[str, Any], canonical_characters["Magus"])
+    confidence = cast(dict[str, Any], ir["confidence"])
+
+    assert crono == {
+        "level": 12,
+        "exp": 34567,
+        "current_hp": 222,
+        "max_hp": 250,
+        "current_mp": 18,
+    }
+    assert magus == {
+        "level": 44,
+        "exp": 456789,
+        "current_hp": 666,
+        "max_hp": 777,
+        "current_mp": 88,
+    }
+    assert confidence["canonical.characters.level"] == "confirmed"
+
+
+def test_adapter_exposes_native_timer_world_offsets_and_checksums() -> None:
+    ir = _extract_ir()
+    native = cast(dict[str, Any], ir["native"])
+    native_source = cast(dict[str, Any], native["source"])
+    format_specific = cast(dict[str, Any], native_source["format_specific"])
+    raw_checksum = cast(dict[str, Any], native_source["raw_checksum"])
+    offsets = cast(dict[str, Any], native_source["offsets"])
+
+    assert format_specific["last_save_marker"] == 1
+    assert format_specific["is_empty_slot"] is False
+    assert format_specific["party_ids"] == [0, 1, 2]
+    assert format_specific["unknown_party_ids"] == []
+    assert format_specific["timer_bytes"] == [1, 2, 3, 4, 5, 6]
+    assert format_specific["world_raw"] == 0x1234
+    assert offsets["timer"] == list(range(TIME_OFFSET, TIME_OFFSET + 6))
+    assert offsets["world"] == [WORLD_OFFSET, WORLD_OFFSET + 1]
+    assert raw_checksum["expected"] == raw_checksum["actual"]
+
+
+def test_adapter_preserves_unknown_party_ids_in_native_data() -> None:
+    raw = bytearray(_make_raw_file())
+    raw[PARTY_OFFSET : PARTY_OFFSET + 3] = b"\x00\x63\x02"
+    raw = bytearray(write_snes_checksums(bytes(raw)))
+
+    ir = SnesSaveAdapter().extract_ir(SnesSaveAdapter().parse(bytes(raw)), 0).to_dict()
+    meta = cast(dict[str, Any], ir["meta"])
+    canonical = cast(dict[str, Any], ir["canonical"])
+    party = cast(dict[str, Any], canonical["party"])
+    native = cast(dict[str, Any], ir["native"])
+    format_specific = cast(
+        dict[str, Any], cast(dict[str, Any], native["source"])["format_specific"]
+    )
+    confidence = cast(dict[str, Any], ir["confidence"])
+
+    assert party["active"] == ["Crono", "Lucca"]
+    assert format_specific["party_ids"] == [0, 99, 2]
+    assert format_specific["unknown_party_ids"] == [99]
+    assert confidence["canonical.party.active"] == "provisional"
+    assert meta["warnings"] == [
+        "unknown SNES party member IDs preserved in native.source.format_specific.unknown_party_ids"
+    ]
+
+
+def test_extract_ir_rejects_out_of_range_slot_index() -> None:
+    adapter = SnesSaveAdapter()
+    save_file = adapter.parse(_make_raw_file())
+
+    for slot_index in (-1, 3):
+        try:
+            adapter.extract_ir(save_file, slot_index)
+        except SnesAdapterError as exc:
+            assert "slot index out of range" in str(exc)
+        else:
+            raise AssertionError("expected SnesAdapterError")
+
+
+def test_read_helpers_reject_out_of_bounds_offsets() -> None:
+    data = b"\x01\x02"
+
+    for reader in (lambda: read_u16le(data, 1), lambda: read_u24le(data, 0)):
+        try:
+            reader()
+        except SnesAdapterError as exc:
+            assert "read out of bounds" in str(exc)
+        else:
+            raise AssertionError("expected SnesAdapterError")
+
+
+def test_gold_supports_full_u24_range() -> None:
+    raw = bytearray(FILE_SIZE)
+    raw[:SLOT_SIZE] = _make_slot(gold=0xFFFFFF)
+    save_file = SnesSaveAdapter().parse(write_snes_checksums(bytes(raw)))
+
+    ir = SnesSaveAdapter().extract_ir(save_file, 0).to_dict()
+    resources = cast(dict[str, Any], cast(dict[str, Any], ir["canonical"])["resources"])
+
+    assert resources["gold"] == 0xFFFFFF

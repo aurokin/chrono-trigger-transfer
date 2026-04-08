@@ -55,7 +55,7 @@ Each group should be independently plannable, testable, and disable-able.
   "meta": {
     "game": "chrono-trigger",
     "source": {
-      "format": "snes-sram",
+      "format": "snes-raw",
       "slot": 0,
       "region": null
     },
@@ -91,9 +91,7 @@ Each group should be independently plannable, testable, and disable-able.
         "exp": 34567,
         "current_hp": 222,
         "max_hp": 222,
-        "current_mp": 18,
-        "stats": {},
-        "equipment": {}
+        "current_mp": 18
       }
     },
     "inventory": {

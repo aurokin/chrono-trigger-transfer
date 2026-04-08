@@ -2,11 +2,10 @@
 
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass
+from dataclasses import dataclass
+from functools import lru_cache
 
 from saveconv.core.errors import RegistryError
-from saveconv.games.chrono_trigger.directions.ds_to_snes import DsToSnesDirectionSpec
-from saveconv.games.chrono_trigger.directions.snes_to_ds import SnesToDsDirectionSpec
 
 
 @dataclass(frozen=True, slots=True)
@@ -24,10 +23,19 @@ class DirectionRegistry:
 
     def __init__(self) -> None:
         self._entries: dict[str, DirectionRegistration] = {}
+        self._frozen = False
+
+    def freeze(self) -> DirectionRegistry:
+        """Prevent future registrations and return ``self`` for chaining."""
+
+        self._frozen = True
+        return self
 
     def register(self, entry: DirectionRegistration) -> None:
         """Register a direction and reject duplicates."""
 
+        if self._frozen:
+            raise RegistryError("direction registry is read-only")
         if entry.direction_id in self._entries:
             raise RegistryError(f"direction already registered: {entry.direction_id}")
         self._entries[entry.direction_id] = entry
@@ -49,10 +57,38 @@ class DirectionRegistry:
 def build_registry() -> DirectionRegistry:
     """Build the default Chrono Trigger direction registry."""
 
+    from saveconv.games.chrono_trigger.directions.ds_to_snes import DsToSnesDirectionSpec
+    from saveconv.games.chrono_trigger.directions.snes_to_ds import SnesToDsDirectionSpec
+
     registry = DirectionRegistry()
-    registry.register(DirectionRegistration(**asdict(SnesToDsDirectionSpec())))
-    registry.register(DirectionRegistration(**asdict(DsToSnesDirectionSpec())))
+    snes_to_ds = SnesToDsDirectionSpec()
+    registry.register(
+        DirectionRegistration(
+            direction_id=snes_to_ds.direction_id,
+            source_format=snes_to_ds.source_format,
+            target_format=snes_to_ds.target_format,
+            default_target_profile=snes_to_ds.default_target_profile,
+        )
+    )
+    ds_to_snes = DsToSnesDirectionSpec()
+    registry.register(
+        DirectionRegistration(
+            direction_id=ds_to_snes.direction_id,
+            source_format=ds_to_snes.source_format,
+            target_format=ds_to_snes.target_format,
+            default_target_profile=ds_to_snes.default_target_profile,
+        )
+    )
     return registry
 
 
-DEFAULT_REGISTRY = build_registry()
+@lru_cache(maxsize=1)
+def get_default_registry() -> DirectionRegistry:
+    """Return the cached default Chrono Trigger registry.
+
+    The cached registry is frozen so callers cannot mutate shared global state.
+    Code that needs a fresh mutable registry should call ``build_registry()``
+    directly.
+    """
+
+    return build_registry().freeze()

@@ -124,16 +124,16 @@ Map the 8th SNES name slot to DS local offset `0x0D08`, text length 10.
 
 ## Cross-version mismatch policy
 
-The planner must classify every candidate field using the mismatch policy from `12-feature-mismatch-and-loss-policy.md`.
+The planner must classify every candidate field using the mismatch policy from `../implementation/mismatch-policy.md`.
 
 Allowed per-field outcomes:
-- `lossless_map`
-- `assumed_default`
-- `transformed_map`
+- `exact`
+- `derived`
+- `defaulted`
 - `preserve_target`
-- `drop_source`
-- `require_choice`
-- `blocked_unknown`
+- `lossy`
+- `ambiguous`
+- `blocked`
 
 ### Default recommendation
 Use policy profile `compatible` unless the caller explicitly requested `strict` or `permissive`.
@@ -148,7 +148,7 @@ For each field group, the plan generator must emit not only writes but also:
 
 ### Important implementation rule
 If a field is materially ambiguous and there is no documented low-risk default, the converter must not silently pick one. It must either:
-- emit `require_choice`, or
+- emit `ambiguous`, or
 - skip the field with a clear warning, depending on the selected policy.
 
 ## Recommended v1 exclusions

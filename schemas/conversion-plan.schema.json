@@ -327,7 +327,7 @@
           },
           "class": {
             "enum": [
-              "assumed_default"
+              "defaulted"
             ]
           },
           "reason": {
@@ -354,9 +354,8 @@
           },
           "class": {
             "enum": [
-              "transformed_map",
-              "drop_source",
-              "blocked_unknown"
+              "lossy",
+              "blocked"
             ]
           },
           "reason": {

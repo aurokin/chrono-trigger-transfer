@@ -84,7 +84,7 @@ For each slot:
 3. if the running sum exceeds `0xFFFF`, subtract `0xFFFF` before adding the next word,
 4. write the final `checksum & 0xFFFF` into that slot’s checksum entry at `0x1FF0 + slot_index * 2`. [SRC-06]
 
-See `appendices/pseudocode.md` for implementation pseudocode.
+See `../appendices/pseudocode.md` for implementation pseudocode.
 
 ## Name encoding
 
@@ -145,4 +145,3 @@ encode_snes_name(unicode_string) -> name_bytes[6]
 - any field not explicitly listed in this file
 - story flags unless and until a dedicated mapping is added
 - higher-level semantics derived from undocumented bits
-

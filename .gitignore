@@ -1,0 +1,8 @@
+/local-data/*
+!/local-data/README.md
+!/local-data/roms/
+!/local-data/saves/
+/local-data/roms/*
+!/local-data/roms/.gitignore
+/local-data/saves/*
+!/local-data/saves/.gitignore

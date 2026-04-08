@@ -1,0 +1,44 @@
+# Documentation Index
+
+## Layer 0: Start Here
+
+- [README.md](/home/auro/code/chrono_trigger_transfer/README.md) for scope, repo map, and operating rules.
+- [../plans/task-board.yaml](/home/auro/code/chrono_trigger_transfer/plans/task-board.yaml) for the current implementation sequence.
+
+## Layer 1: MVP Decisions
+
+- [overview/scope-and-goals.md](/home/auro/code/chrono_trigger_transfer/docs/overview/scope-and-goals.md)
+- [overview/conversion-strategy.md](/home/auro/code/chrono_trigger_transfer/docs/overview/conversion-strategy.md)
+- [overview/mapping-matrix.md](/home/auro/code/chrono_trigger_transfer/docs/overview/mapping-matrix.md)
+
+Stop after Layer 1 if the task is high-level planning, repo setup, or architecture scaffolding.
+
+## Layer 2: Implementation Contracts
+
+- [implementation/implementation-plan.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/implementation-plan.md)
+- [implementation/test-plan.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/test-plan.md)
+- [implementation/mismatch-policy.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/mismatch-policy.md)
+- [schemas/chrono-trigger-ir.schema.json](/home/auro/code/chrono_trigger_transfer/schemas/chrono-trigger-ir.schema.json)
+- [schemas/conversion-plan.schema.json](/home/auro/code/chrono_trigger_transfer/schemas/conversion-plan.schema.json)
+
+Read Layer 2 before implementing adapters, planners, writers, reports, or CLI behavior.
+
+## Layer 3: Deep Reference
+
+- [reference/research-summary.md](/home/auro/code/chrono_trigger_transfer/docs/reference/research-summary.md)
+- [reference/file-format-snes.md](/home/auro/code/chrono_trigger_transfer/docs/reference/file-format-snes.md)
+- [reference/file-format-ds.md](/home/auro/code/chrono_trigger_transfer/docs/reference/file-format-ds.md)
+- [reference/canonical-ir.md](/home/auro/code/chrono_trigger_transfer/docs/reference/canonical-ir.md)
+- [appendices/](/home/auro/code/chrono_trigger_transfer/docs/appendices)
+- [data/](/home/auro/code/chrono_trigger_transfer/data)
+
+Use Layer 3 only when touching a specific field family, offset range, checksum rule, or encoding detail.
+
+## Layer 4: Future Work
+
+- [future/phases-and-architecture.md](/home/auro/code/chrono_trigger_transfer/docs/future/phases-and-architecture.md)
+- [future/ds-to-snes-plan.md](/home/auro/code/chrono_trigger_transfer/docs/future/ds-to-snes-plan.md)
+- [future/architecture-addendum.md](/home/auro/code/chrono_trigger_transfer/docs/future/architecture-addendum.md)
+- [../plans/task-board-future.yaml](/home/auro/code/chrono_trigger_transfer/plans/task-board-future.yaml)
+
+Ignore Layer 4 unless the task expands beyond the shipping SNES -> DS MVP.

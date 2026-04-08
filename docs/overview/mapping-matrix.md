@@ -90,18 +90,18 @@ Add exactly one item in DS, export raw save, and diff the category ranges to con
 ## Mismatch handling classes
 
 Every row in this matrix should eventually carry one of these handling classes in code, even if the markdown table stays concise:
-- `lossless_map`
-- `assumed_default`
-- `transformed_map`
+- `exact`
+- `derived`
+- `defaulted`
 - `preserve_target`
-- `drop_source`
-- `require_choice`
-- `blocked_unknown`
+- `lossy`
+- `ambiguous`
+- `blocked`
 
 ### Current Chrono Trigger examples
 - DS-only side-content state during SNES → DS: `preserve_target`
-- Arena/Lost Sanctum/Dimensional Vortex during future DS → SNES: `drop_source`
-- gold overflow when moving into a smaller target range: `transformed_map`
-- long names that exceed target encoding/length: `transformed_map` or `require_choice` depending on policy
-- party mapping before fixture verification: `blocked_unknown`
-- inventory crosswalk entries with multiple plausible targets: `require_choice`
+- Arena/Lost Sanctum/Dimensional Vortex during future DS → SNES: `lossy`
+- gold overflow when moving into a smaller target range: `lossy`
+- long names that exceed target encoding/length: `lossy` or `ambiguous` depending on policy
+- party mapping before fixture verification: `blocked`
+- inventory crosswalk entries with multiple plausible targets: `ambiguous`

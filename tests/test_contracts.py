@@ -1,0 +1,447 @@
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import Any, cast
+
+import pytest
+
+from saveconv.core.contracts import (
+    Direction,
+    FieldPlanner,
+    SaveAdapter,
+    TargetWriter,
+    protocol_names,
+)
+from saveconv.core.errors import RegistryError
+from saveconv.core.plans.conversion_plan import (
+    AppliedDecision,
+    BlockedFieldGroup,
+    ConversionPlan,
+    DecisionRequest,
+    PatchWrite,
+    PlanAssumption,
+    PlanIssue,
+    PlanLoss,
+    PlanMeta,
+    PreservedTargetFeature,
+    PreserveRegion,
+    SidecarPlan,
+    empty_plan,
+)
+from saveconv.core.plans.report import ConversionReport
+from saveconv.core.policies.capability_profiles import (
+    CHRONO_TRIGGER_DS_SAFE_V1,
+    CHRONO_TRIGGER_SNES_SAFE_V1,
+    CapabilityProfile,
+    default_profiles,
+)
+from saveconv.core.policies.mismatch_policy import (
+    AmbiguousBehavior,
+    ConversionPolicy,
+    LossyBehavior,
+    PolicyMode,
+    SidecarMode,
+    compatible_policy,
+    permissive_policy,
+    strict_policy,
+)
+from saveconv.games.chrono_trigger.registry import (
+    DEFAULT_REGISTRY,
+    DirectionRegistration,
+    DirectionRegistry,
+    build_registry,
+)
+
+
+class DummyAdapter:
+    format_id = "dummy"
+
+    def parse(self, raw_bytes: bytes) -> object:
+        return {"size": len(raw_bytes)}
+
+
+@dataclass
+class DummyPlanner:
+    field_group: str = "names"
+
+    def build_plan(
+        self,
+        *,
+        source: object,
+        source_slot: int | None,
+        target: object,
+        target_slot: int | None,
+        profile: CapabilityProfile,
+        policy: ConversionPolicy,
+    ) -> ConversionPlan:
+        del source, source_slot, target, target_slot, profile, policy
+        return empty_plan(
+            PlanMeta(
+                game="chrono-trigger",
+                source_format="snes-raw",
+                target_format="ds-raw",
+                target_profile="chrono_trigger.ds.safe_v1",
+            )
+        )
+
+
+class DummyWriter:
+    format_id = "dummy-target"
+
+    def apply_plan(self, raw_bytes: bytes, plan: ConversionPlan) -> bytes:
+        del plan
+        return raw_bytes
+
+
+class DummyDirection:
+    direction_id = "dummy.direction"
+    source_format = "src"
+    target_format = "dst"
+    default_target_profile = "profile"
+
+    def build_plan(
+        self,
+        *,
+        source: object,
+        source_slot: int | None,
+        target: object,
+        target_slot: int | None,
+        profile: CapabilityProfile,
+        policy: ConversionPolicy,
+    ) -> ConversionPlan:
+        del source, source_slot, target, target_slot, profile, policy
+        return empty_plan(
+            PlanMeta(
+                game="chrono-trigger",
+                source_format="src",
+                target_format="dst",
+                target_profile="profile",
+            )
+        )
+
+    def execute(
+        self,
+        *,
+        source_bytes: bytes,
+        source_slot: int | None,
+        target_bytes: bytes,
+        target_slot: int | None,
+        profile: CapabilityProfile,
+        policy: ConversionPolicy,
+    ) -> tuple[bytes, ConversionReport]:
+        del source_bytes, source_slot, target_slot, profile, policy
+        return (
+            target_bytes,
+            ConversionReport(
+                status="ok",
+                meta=PlanMeta(
+                    game="chrono-trigger",
+                    source_format="src",
+                    target_format="dst",
+                    target_profile="profile",
+                ),
+                mapped_fields=(),
+            ),
+        )
+
+
+def test_public_protocol_names_are_stable() -> None:
+    assert protocol_names() == ("SaveAdapter", "FieldPlanner", "TargetWriter", "Direction")
+
+
+def test_protocols_are_runtime_checkable() -> None:
+    assert isinstance(DummyAdapter(), SaveAdapter)
+    assert isinstance(DummyPlanner(), FieldPlanner)
+    assert isinstance(DummyWriter(), TargetWriter)
+    assert isinstance(DummyDirection(), Direction)
+
+
+def test_capability_profiles_expose_safe_v1_defaults() -> None:
+    assert CHRONO_TRIGGER_DS_SAFE_V1.can_write("names")
+    assert CHRONO_TRIGGER_DS_SAFE_V1.can_write("resources")
+    assert not CHRONO_TRIGGER_DS_SAFE_V1.can_write("party")
+    assert not CHRONO_TRIGGER_SNES_SAFE_V1.can_write("names")
+    assert [profile.profile_id for profile in default_profiles()] == [
+        "chrono_trigger.ds.safe_v1",
+        "chrono_trigger.snes.safe_v1",
+    ]
+
+
+def test_capability_profile_serialization_is_sorted() -> None:
+    profile = CapabilityProfile(
+        profile_id="example",
+        game="chrono-trigger",
+        target_format="ds-raw",
+        write_enabled_field_groups=frozenset({"resources", "names"}),
+        description="example profile",
+    )
+
+    assert profile.to_dict() == {
+        "profile_id": "example",
+        "game": "chrono-trigger",
+        "target_format": "ds-raw",
+        "write_enabled_field_groups": ["names", "resources"],
+        "description": "example profile",
+    }
+
+
+def test_policy_factories_match_expected_behaviors() -> None:
+    assert compatible_policy().to_dict()["mode"] == PolicyMode.COMPATIBLE.value
+    assert strict_policy().to_dict()["on_ambiguous"] == AmbiguousBehavior.FAIL.value
+    assert permissive_policy().to_dict()["on_lossy"] == LossyBehavior.WARN.value
+
+
+def test_policy_serialization_includes_all_schema_fields() -> None:
+    policy = ConversionPolicy(
+        mode=PolicyMode.COMPATIBLE,
+        allow_documented_assumptions=True,
+        allow_downgrades=True,
+        allow_clamp=True,
+        allow_truncate=False,
+        preserve_target_only_features=True,
+        on_ambiguous=AmbiguousBehavior.ASK,
+        on_lossy=LossyBehavior.WARN,
+        sidecar=SidecarMode.AUTO,
+        interactive=True,
+        decision_overrides={"party": "off"},
+    )
+
+    assert policy.to_dict() == {
+        "mode": "compatible",
+        "allow_documented_assumptions": True,
+        "allow_downgrades": True,
+        "allow_clamp": True,
+        "allow_truncate": False,
+        "preserve_target_only_features": True,
+        "on_ambiguous": "ask",
+        "on_lossy": "warn",
+        "sidecar": "auto",
+        "interactive": True,
+        "decision_overrides": {"party": "off"},
+    }
+
+
+def test_conversion_plan_serializes_schema_shape() -> None:
+    meta = PlanMeta(
+        game="chrono-trigger",
+        source_format="snes-raw",
+        target_format="ds-raw",
+        target_profile="chrono_trigger.ds.safe_v1",
+        source_slot=0,
+        target_slot=1,
+    )
+    plan = ConversionPlan(
+        meta=meta,
+        owned_field_groups=("names", "resources"),
+        writes=(
+            PatchWrite(
+                space="slot",
+                field="gold",
+                offset=0x0D44,
+                length=4,
+                encoding="u32le",
+                planner="resources",
+                value_preview=12345,
+            ),
+            PatchWrite(
+                space="slot",
+                field="epoch_name",
+                offset=0x0D08,
+                length=10,
+                encoding="shift_jis",
+                planner="names",
+                value_preview="Epoch",
+            ),
+            PatchWrite(
+                space="slot",
+                field="gold",
+                offset=0x0D44,
+                length=4,
+                encoding="u32le",
+                planner="resources",
+                value_preview=12345,
+            ),
+        ),
+        preserve_regions=(PreserveRegion(space="slot", start=0, end=0x27FF),),
+        blocked_field_groups=(BlockedFieldGroup(group="party", reason="fixture pending"),),
+        warnings=("party mapping disabled",),
+        issues=(
+            PlanIssue(
+                field_group="party",
+                classification="blocked",
+                severity="warning",
+                message="fixture pending",
+            ),
+        ),
+        assumptions=(
+            PlanAssumption(
+                field="names.epoch",
+                class_="derived",
+                reason="Shift_JIS encoding",
+                chosen_value="Epoch",
+                source_value="Epoch",
+            ),
+        ),
+        losses=(PlanLoss(field="names.crono", class_="lossy", reason="truncated"),),
+        decision_requests=(
+            DecisionRequest(
+                decision_id="party.toggle",
+                field="party.active",
+                field_group="party",
+                reason="fixture pending",
+                options=({"id": "skip"},),
+                fallback_behavior="skip",
+            ),
+        ),
+        applied_decisions=(
+            AppliedDecision(
+                decision_id="party.toggle",
+                field="party.active",
+                resolution="skip",
+                source="policy_default",
+            ),
+        ),
+        preserved_target_features=(
+            PreservedTargetFeature(
+                field="extras.lost_sanctum",
+                class_="preserve_target",
+                reason="DS-only state",
+            ),
+        ),
+        sidecar=SidecarPlan(
+            recommended=True, filename_suffix=".sidecar.json", payload_keys=("losses",)
+        ),
+    )
+
+    payload = plan.to_dict()
+    assumptions = cast(list[dict[str, Any]], payload["assumptions"])
+    losses = cast(list[dict[str, Any]], payload["losses"])
+    applied_decisions = cast(list[dict[str, Any]], payload["applied_decisions"])
+    preserved_target_features = cast(list[dict[str, Any]], payload["preserved_target_features"])
+    sidecar = cast(dict[str, Any], payload["sidecar"])
+    meta = cast(dict[str, Any], payload["meta"])
+    issues = cast(list[dict[str, Any]], payload["issues"])
+
+    assert plan.mapped_fields() == ("gold", "epoch_name")
+    assert meta["source_slot"] == 0
+    assert issues[0]["classification"] == "blocked"
+    assert assumptions[0]["class"] == "derived"
+    assert losses[0]["class"] == "lossy"
+    assert applied_decisions[0]["source"] == "policy_default"
+    assert preserved_target_features[0]["class"] == "preserve_target"
+    assert sidecar["filename_suffix"] == ".sidecar.json"
+
+
+def test_empty_plan_has_no_writes() -> None:
+    plan = empty_plan(
+        PlanMeta(
+            game="chrono-trigger",
+            source_format="snes-raw",
+            target_format="ds-raw",
+            target_profile="chrono_trigger.ds.safe_v1",
+        )
+    )
+
+    assert plan.mapped_fields() == ()
+    assert plan.to_dict()["writes"] == []
+
+
+def test_conversion_report_serializes_schema_shape() -> None:
+    report = ConversionReport(
+        status="warning",
+        meta=PlanMeta(
+            game="chrono-trigger",
+            source_format="snes-raw",
+            target_format="ds-raw",
+            target_profile="chrono_trigger.ds.safe_v1",
+        ),
+        mapped_fields=("names", "resources"),
+        issues=(
+            PlanIssue(
+                field_group="party",
+                classification="blocked",
+                severity="warning",
+                message="fixture pending",
+            ),
+        ),
+        assumptions=(
+            PlanAssumption(field="resources.gold", class_="defaulted", reason="template"),
+        ),
+        losses=(PlanLoss(field="names.crono", class_="lossy", reason="truncated"),),
+        unresolved_decision_requests=(
+            DecisionRequest(
+                decision_id="party.toggle",
+                field="party.active",
+                field_group="party",
+                reason="fixture pending",
+                options=({"id": "skip"},),
+                fallback_behavior="skip",
+            ),
+        ),
+        applied_decisions=(
+            AppliedDecision(
+                decision_id="party.toggle",
+                field="party.active",
+                resolution="skip",
+                source="interactive",
+            ),
+        ),
+        preserved_target_features=(
+            PreservedTargetFeature(
+                field="extras.arena",
+                class_="preserve_target",
+                reason="DS-only",
+            ),
+        ),
+        blocked_field_groups=(BlockedFieldGroup(group="party", reason="fixture pending"),),
+        warnings=("party mapping disabled",),
+        preserved_regions=("header", "slot0"),
+        sidecar_written=False,
+        byte_diff_summary={"changed_ranges": []},
+    )
+
+    payload = report.to_dict()
+    assumptions = cast(list[dict[str, Any]], payload["assumptions"])
+    losses = cast(list[dict[str, Any]], payload["losses"])
+    preserved_target_features = cast(list[dict[str, Any]], payload["preserved_target_features"])
+    unresolved_decision_requests = cast(
+        list[dict[str, Any]], payload["unresolved_decision_requests"]
+    )
+
+    assert payload["status"] == "warning"
+    assert payload["mapped_fields"] == ["names", "resources"]
+    assert assumptions[0]["class"] == "defaulted"
+    assert losses[0]["class"] == "lossy"
+    assert preserved_target_features[0]["class"] == "preserve_target"
+    assert unresolved_decision_requests[0]["decision_id"] == "party.toggle"
+    assert payload["preserved_regions"] == ["header", "slot0"]
+
+
+def test_direction_registry_contains_both_scaffolded_directions() -> None:
+    registry = build_registry()
+
+    assert registry.list_ids() == (
+        "chrono_trigger.ds_to_snes",
+        "chrono_trigger.snes_to_ds",
+    )
+    assert registry.get("chrono_trigger.snes_to_ds").default_target_profile == (
+        "chrono_trigger.ds.safe_v1"
+    )
+    assert DEFAULT_REGISTRY.get("chrono_trigger.ds_to_snes").target_format == "snes-raw"
+
+
+def test_direction_registry_rejects_duplicates_and_unknown_lookups() -> None:
+    registry = DirectionRegistry()
+    entry = DirectionRegistration(
+        direction_id="chrono_trigger.snes_to_ds",
+        source_format="snes-raw",
+        target_format="ds-raw",
+        default_target_profile="chrono_trigger.ds.safe_v1",
+    )
+    registry.register(entry)
+
+    with pytest.raises(RegistryError, match="already registered"):
+        registry.register(entry)
+
+    with pytest.raises(RegistryError, match="unknown direction"):
+        registry.get("missing")

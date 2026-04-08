@@ -6,3 +6,14 @@
 !/local-data/roms/.gitignore
 /local-data/saves/*
 !/local-data/saves/.gitignore
+
+# Python / tooling
+/.venv/
+/__pycache__/
+/.pytest_cache/
+/.ruff_cache/
+/.hypothesis/
+/.coverage
+/htmlcov/
+/build/
+/dist/

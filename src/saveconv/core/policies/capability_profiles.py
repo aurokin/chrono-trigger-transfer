@@ -1,0 +1,63 @@
+"""Capability-profile model describing allowed field-group ownership."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+from saveconv.core.types import GameId
+
+
+@dataclass(frozen=True, slots=True)
+class CapabilityProfile:
+    """Declare which field groups a target version may safely own."""
+
+    profile_id: str
+    game: GameId
+    target_format: str
+    write_enabled_field_groups: frozenset[str]
+    description: str
+
+    def can_write(self, field_group: str) -> bool:
+        """Return whether ``field_group`` is owned by this profile."""
+
+        return field_group in self.write_enabled_field_groups
+
+    def to_dict(self) -> dict[str, object]:
+        """Serialize to a stable diagnostics-friendly dictionary."""
+
+        return {
+            "profile_id": self.profile_id,
+            "game": self.game,
+            "target_format": self.target_format,
+            "write_enabled_field_groups": sorted(self.write_enabled_field_groups),
+            "description": self.description,
+        }
+
+
+CHRONO_TRIGGER_DS_SAFE_V1 = CapabilityProfile(
+    profile_id="chrono_trigger.ds.safe_v1",
+    game="chrono-trigger",
+    target_format="ds-raw",
+    write_enabled_field_groups=frozenset({"names", "resources"}),
+    description=(
+        "Safe SNES->DS write ownership for character names, Epoch name, money, and save count. "
+        "Party remains disabled until fixture verification completes."
+    ),
+)
+
+CHRONO_TRIGGER_SNES_SAFE_V1 = CapabilityProfile(
+    profile_id="chrono_trigger.snes.safe_v1",
+    game="chrono-trigger",
+    target_format="snes-raw",
+    write_enabled_field_groups=frozenset(),
+    description="Parse-first SNES target profile reserved for future reverse scaffolding.",
+)
+
+
+def default_profiles() -> tuple[CapabilityProfile, ...]:
+    """Return the built-in capability profiles shipped by the package."""
+
+    return (
+        CHRONO_TRIGGER_DS_SAFE_V1,
+        CHRONO_TRIGGER_SNES_SAFE_V1,
+    )

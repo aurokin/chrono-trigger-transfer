@@ -10,8 +10,8 @@ Each field-group planner must end every non-trivial mapping in one explicit outc
 
 1. `exact`
 2. `derived`
-3. `defaulted`
-4. `preserve_target`
+3. `preserve_target`
+4. `defaulted`
 5. `lossy`
 6. `ambiguous`
 7. `blocked`
@@ -69,8 +69,8 @@ For every candidate field, planners should resolve in this order:
 
 1. `exact`
 2. `derived`
-3. `defaulted`
-4. `preserve_target`
+3. `preserve_target`
+4. `defaulted`
 5. `ambiguous`
 6. `lossy`
 7. `blocked`
@@ -113,9 +113,12 @@ Every conversion plan must include:
 - `decision_requests`
 - `applied_decisions`
 - `blocked_field_groups`
+- `preserved_target_features`
 - `warnings`
 
 The plan must say what will not be written and why, not just what will be written.
+
+User-facing interactive prompts may be rendered from `decision_requests`, but `decision_requests` is the normative serialized field.
 
 ## Report Requirements
 

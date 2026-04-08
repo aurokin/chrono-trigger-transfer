@@ -29,7 +29,7 @@ These tests should live under `tests/core/` and have no game-direction knowledge
 ### DS raw adapter tests
 - rejects invalid header marker
 - computes slot-local absolute addresses correctly
-- reads and writes money/save count/party/name fields correctly
+- reads money/save count/party/name fields correctly
 - recomputes the slot checksum correctly
 - emits Chrono Trigger IR for confirmed fields
 
@@ -163,22 +163,27 @@ Recommended structured report per run:
 ```json
 {
   "status": "ok",
-  "source": {
-    "format": "snes",
-    "slot": 1
-  },
-  "target": {
-    "format": "ds-sav",
-    "slot": 2,
-    "profile": "chrono_trigger.ds.safe_v1"
+  "meta": {
+    "game": "chrono-trigger",
+    "source_format": "snes",
+    "source_slot": 1,
+    "target_format": "ds-sav",
+    "target_slot": 2,
+    "target_profile": "chrono_trigger.ds.safe_v1"
   },
   "mapped_fields": ["names", "epoch_name", "gold", "save_count"],
+  "issues": [],
+  "assumptions": [],
+  "losses": [],
+  "unresolved_decision_requests": [],
+  "applied_decisions": [],
+  "preserved_target_features": [],
+  "blocked_field_groups": [
+    {"group": "inventory", "reason": "crosswalk not verified"},
+    {"group": "progress", "reason": "mapping not verified"}
+  ],
   "preserved_regions": ["header", "slot0", "slot1", "tail"],
   "warnings": [],
-  "plan_summary": {
-    "writes": 12,
-    "blocked_groups": ["inventory", "progress"]
-  },
   "byte_diff_summary": {
     "changed_ranges": []
   }
@@ -202,10 +207,10 @@ Recommended structured report per run:
 Add contract tests around the mismatch layer itself.
 
 ### Required cases
-- exact mapping produces writes and no questions
+- exact mapping produces writes and no decision requests
 - defaulted target-only field produces a report entry but no fake source provenance
 - lossy mapping emits a warning and can produce sidecar payload
-- ambiguous mapping produces a question bundle in interactive mode
+- ambiguous mapping produces a `decision_requests` entry and an interactive prompt bundle can be derived from it
 - unattended `default` mode resolves ambiguity according to policy and records the answer source
 - strict mode fails on unresolved ambiguity
 - `on_lossy=fail` rejects lossy conversion before writes occur
@@ -216,9 +221,6 @@ When reverse work starts, add fixtures specifically for:
 - DS-only content present -> SNES output + sidecar
 - long DS names -> SNES shortened name with recorded warning or explicit user choice
 - unresolved progress ambiguity -> preflight question or strict failure
-
-
-## Mismatch-policy tests
 
 ### Policy contract tests
 - strict mode rejects any plan containing lossy writes, dropped source fields, or unresolved decision requests

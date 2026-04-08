@@ -31,14 +31,15 @@ Use **SNES IR + DS template slot patching**.
 ### Step 3 — build an explicit patch plan
 The patch plan should list exactly which DS fields will be written and which fields are preserved, dropped, assumed, or require user choice.
 
-For v1, the patch plan should only include:
+For v1-safe, the patch plan should only include:
 - character names
 - Epoch name
-- active party
 - money
 - save count
 
-Everything else is `preserve`.
+Active party may be included only after the controlled fixture verification described below is complete.
+
+Everything else is `preserve_target` or `blocked`, depending on the mismatch policy outcome.
 
 ### Step 4 — apply patch plan to exactly one target slot
 Patch only the chosen target slot inside the DS template.
@@ -143,7 +144,7 @@ For each field group, the plan generator must emit not only writes but also:
 - assumptions made automatically,
 - losses or downgrades,
 - target-only features preserved from the template,
-- decision requests for ambiguous mappings,
+- `decision_requests` for ambiguous mappings,
 - blocked reasons for fields not yet safe to map.
 
 ### Important implementation rule
@@ -219,6 +220,7 @@ The conversion strategy must explicitly classify every non-trivial mapping as on
 - `exact`
 - `derived`
 - `defaulted`
+- `preserve_target`
 - `lossy`
 - `ambiguous`
 - `blocked`
@@ -226,6 +228,7 @@ The conversion strategy must explicitly classify every non-trivial mapping as on
 ### Rules
 - **exact / derived**: apply automatically
 - **defaulted**: keep the target template default and report it
+- **preserve_target**: keep the target/template bytes unchanged and report the preserved feature
 - **lossy**: warn and optionally write a sidecar
 - **ambiguous**: ask the user in interactive mode, or follow the configured unattended policy
 - **blocked**: preserve bytes and refuse to guess
@@ -243,7 +246,7 @@ Before applying writes, build and show a structured preflight summary:
 - writes that will occur
 - defaults that will remain in the target template
 - lossy fields that will be removed or transformed
-- questions that need user answers
+- decision requests that need user answers
 - blocked groups that are intentionally untouched
 
 The writer should only run after the ambiguity set is empty or resolved by policy.

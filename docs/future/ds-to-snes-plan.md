@@ -46,11 +46,13 @@ Only decode fields with explicit confidence.
 
 ### Step 3 — build SNES write plan
 The planner must classify each candidate field:
-- writable now
-- writable with clamp
-- writable with downgrade
-- not writable
-- unknown
+- `exact`
+- `derived`
+- `defaulted`
+- `preserve_target`
+- `lossy`
+- `ambiguous`
+- `blocked`
 
 ### Step 4 — patch exactly one SNES slot
 Write only owned fields.
@@ -64,10 +66,10 @@ Required in reverse mode because loss is more likely.
 ## Recommended reverse-mode policy levels
 
 ### `strict`
-Fail if any requested field is lossy or unrepresentable.
+Fail if any requested field is lossy, ambiguous, or blocked.
 
 ### `compatible`
-Write only lossless fields and skip everything else with warnings.
+Write only `exact`, `derived`, `defaulted`, or `preserve_target` outcomes and skip everything else with warnings.
 
 ### `permissive`
 Allow clamped or downgraded fields with explicit warnings.
@@ -98,14 +100,14 @@ Do not enable these until proven:
 
 | Semantic field | SNES support | Expected class |
 |---|---|---|
-| Character names | yes | lossless |
-| Epoch name | yes | lossless |
-| Gold | yes | lossless or clamped |
-| Active party | yes | lossless once roster IDs verified |
-| Arena state | no | unrepresentable |
-| Lost Sanctum progress | no | unrepresentable |
-| Unknown DS stat bytes | unknown | unknown |
-| DS-only system bytes | no target slot equivalent | preserve_only on source, not writable |
+| Character names | yes | `derived` |
+| Epoch name | yes | `derived` |
+| Gold | yes | `exact` or `lossy` if clamped |
+| Active party | yes | `exact` once roster IDs are verified |
+| Arena state | no | `lossy` |
+| Lost Sanctum progress | no | `lossy` |
+| Unknown DS stat bytes | unknown | `blocked` |
+| SNES target-template bytes with no DS equivalent | preserve target bytes | `preserve_target` |
 
 ## Reverse-specific acceptance criteria
 
@@ -145,7 +147,7 @@ A reverse build counts as minimally useful when:
 To avoid a later refactor, the current Chrono Trigger implementation should add:
 - a direction-neutral semantic model,
 - a serializable patch-plan type,
-- a representability/loss enum,
+- shared mismatch-policy outcome types,
 - a game registry shell,
 - separate planner/applier modules per direction.
 

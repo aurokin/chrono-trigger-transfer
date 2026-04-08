@@ -55,6 +55,9 @@ It is likely:
 
 But that must be confirmed with a controlled DS fixture before enabling party writes in a release build.
 
+### Current policy
+Keep party mapping disabled in the v1-safe default profile until the fixture is complete.
+
 ## Q5 — What is the meaning of the DS bytes outside the visible slot region?
 What we know:
 - the visible slot base is `0x28`
@@ -65,6 +68,19 @@ What we do not know:
 
 ### Current policy
 Preserve these bytes exactly.
+
+## Q6 — What are the exact DS name-buffer termination and padding rules?
+What we know:
+- the visible character-name buffers start at `0x0C98 + i*16`
+- the Epoch-name buffer starts at `0x0D08`
+- currently trusted sources support writing at most 10 bytes of Shift_JIS payload
+What we do not know:
+- whether the 10-byte visible payload is null-terminated, length-prefixed, or fixed-width only
+- whether the remaining 6 bytes of the 16-byte stride are always padding
+- whether any of those remaining bytes carry metadata that must be preserved
+
+### Current policy
+Write only the confirmed visible text payload and preserve the remainder of each DS name stride unchanged.
 
 ## Recommended experiments
 
@@ -146,4 +162,3 @@ No field graduates from “preserve” to “write” until:
 2. the behavior is reproduced on a controlled fixture,
 3. the field is covered by an automated test,
 4. the field is documented in this folder.
-

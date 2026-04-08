@@ -8,9 +8,9 @@
     "owned_field_groups",
     "writes",
     "preserve_regions",
+    "blocked_field_groups",
     "warnings",
     "issues",
-    "questions",
     "assumptions",
     "losses",
     "decision_requests",
@@ -184,6 +184,7 @@
               "exact",
               "derived",
               "defaulted",
+              "preserve_target",
               "lossy",
               "ambiguous",
               "blocked"
@@ -209,78 +210,6 @@
           "sidecar_key": {
             "type": [
               "string",
-              "null"
-            ]
-          }
-        },
-        "additionalProperties": true
-      }
-    },
-    "questions": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": [
-          "id",
-          "field_group",
-          "message"
-        ],
-        "properties": {
-          "id": {
-            "type": "string"
-          },
-          "field_group": {
-            "type": "string"
-          },
-          "message": {
-            "type": "string"
-          },
-          "choices": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "default_choice": {
-            "type": [
-              "string",
-              "null"
-            ]
-          }
-        },
-        "additionalProperties": true
-      }
-    },
-    "defaults_applied": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": [
-          "field_group",
-          "field",
-          "source"
-        ],
-        "properties": {
-          "field_group": {
-            "type": "string"
-          },
-          "field": {
-            "type": "string"
-          },
-          "source": {
-            "type": "string",
-            "enum": [
-              "template",
-              "policy_default",
-              "derived"
-            ]
-          },
-          "value_preview": {
-            "type": [
-              "string",
-              "number",
-              "integer",
-              "boolean",
               "null"
             ]
           }
@@ -327,6 +256,7 @@
           },
           "class": {
             "enum": [
+              "derived",
               "defaulted"
             ]
           },
@@ -354,8 +284,7 @@
           },
           "class": {
             "enum": [
-              "lossy",
-              "blocked"
+              "lossy"
             ]
           },
           "reason": {
@@ -383,6 +312,12 @@
         "properties": {
           "decision_id": {
             "type": "string"
+          },
+          "field_group": {
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "field": {
             "type": "string"
@@ -421,7 +356,13 @@
           },
           "resolution": {},
           "source": {
-            "type": "string"
+            "type": "string",
+            "enum": [
+              "interactive",
+              "policy_default",
+              "decision_file",
+              "cli_override"
+            ]
           }
         },
         "additionalProperties": true

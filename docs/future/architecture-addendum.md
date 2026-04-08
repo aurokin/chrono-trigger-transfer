@@ -18,10 +18,10 @@ The current folder already has good primitives for reverse conversion:
 - byte-preservation tests.
 
 However, the current spec is still biased toward **SNES → DS** in these ways:
-- the repository shape only names `convert/snes_to_ds.py`,
-- the writer contract is defined primarily around the DS writer,
+- the shipping task board and examples still prioritize SNES → DS first,
+- the only release gate defined today is the safe SNES → DS MVP,
 - the scope document explicitly marks reverse conversion as out of scope,
-- no representability/loss policy is defined for DS-only fields.
+- reverse-direction planners and reports are still future work even though the shared mismatch policy now exists.
 
 So the answer is: **the current design is a strong base, but not yet a complete reverse-conversion spec.**
 
@@ -122,28 +122,30 @@ Example planners:
 - `chrono_trigger.ds_to_snes.Planner`
 
 Each planner owns:
-- representability checks,
+- mismatch-policy classification,
 - clamps,
 - lossy conversions,
 - warnings,
 - target-specific exclusions.
 
-## Rule D — model representability and loss explicitly
+## Rule D — model mismatch outcomes explicitly
 
 DS → SNES will inevitably encounter DS-only concepts that have no SNES equivalent.
 
 Every field in a patch plan should be classified as one of:
-- `lossless`
+- `exact`
+- `derived`
+- `defaulted`
+- `preserve_target`
 - `lossy`
-- `unrepresentable`
-- `preserve_only`
-- `unknown`
+- `ambiguous`
+- `blocked`
 
 Examples:
-- character names: usually `lossless`
-- gold: likely `lossless` or clamped
-- DS-only extras: `unrepresentable`
-- partially mapped stat fields: `unknown`
+- character names: usually `derived`
+- gold: likely `exact` or `lossy` if clamped
+- DS-only extras: `lossy`
+- partially mapped stat fields: `blocked`
 
 This prevents silent truncation.
 
@@ -298,9 +300,9 @@ Every conversion run should emit a structured report with:
 - source slot
 - target slot
 - fields written
-- fields skipped
+- blocked field groups
 - lossy fields
-- unrepresentable fields
+- preserved target-only features
 - checksum actions
 - byte-diff summary
 
@@ -310,10 +312,10 @@ Before writing bytes, the tool should be able to print a plan like:
 ```json
 {
   "writes": [
-    {"field": "gold", "target_offset": "slot+0x0D44", "value": 12345, "loss": "lossless"}
+    {"field": "gold", "target_offset": "slot+0x0D44", "value": 12345, "classification": "exact"}
   ],
-  "skips": [
-    {"field": "lost_sanctum_progress", "reason": "unrepresentable"}
+  "blocked_field_groups": [
+    {"group": "progress", "reason": "lost_sanctum_progress is lossy and not enabled in this profile"}
   ]
 }
 ```
@@ -331,7 +333,7 @@ The current pack can evolve safely with minimal disruption.
 
 ### Phase A — keep scope the same, add abstractions now
 Do this immediately:
-- rename `convert/snes_to_ds.py` into `directions/snes_to_ds/planner.py` plus `applier.py`
+- keep direction logic under `directions/` rather than a one-off converter module
 - define core interfaces
 - make reports first-class
 - make patch plans serializable

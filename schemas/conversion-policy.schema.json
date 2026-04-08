@@ -8,6 +8,7 @@
   ],
   "properties": {
     "mode": {
+      "type": "string",
       "enum": [
         "strict",
         "compatible",
@@ -29,8 +30,28 @@
     "preserve_target_only_features": {
       "type": "boolean"
     },
-    "fail_on_unresolved_choice": {
-      "type": "boolean"
+    "on_ambiguous": {
+      "type": "string",
+      "enum": [
+        "ask",
+        "default",
+        "fail"
+      ]
+    },
+    "on_lossy": {
+      "type": "string",
+      "enum": [
+        "warn",
+        "fail"
+      ]
+    },
+    "sidecar": {
+      "type": "string",
+      "enum": [
+        "auto",
+        "off",
+        "required"
+      ]
     },
     "interactive": {
       "type": "boolean"

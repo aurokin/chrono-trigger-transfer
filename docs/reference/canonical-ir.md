@@ -197,7 +197,7 @@ That means:
 - conversion-time mismatch decisions belong in the **conversion plan/report**, not in the IR itself.
 
 However, the IR should expose enough structure for planners to make those decisions, including:
-- target-unrepresentable source details in `native` or `canonical`,
+- source details that may later become `lossy` or `blocked` outcomes in `native` or `canonical`,
 - parser warnings in `meta.warnings`,
 - opaque notes that may later be copied into a sidecar for lossy reverse conversions.
 

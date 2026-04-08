@@ -33,16 +33,17 @@ This matrix separates what is ready now from what is blocked.
 | X/Y position | `0x5F5` | unknown | Blocked | DS counterpart not confirmed |
 | Story / event flags | not confirmed here | not confirmed here | Blocked | needs dedicated reverse engineering |
 
-## Current v1 write set
+## Current v1-safe default write set
 
 The converter should own exactly these DS writes in v1:
 
 - target slot checksum
 - target slot save count
 - target slot money
-- target slot party bytes (after one fixture verification)
 - target slot character-name buffers
 - target slot Epoch-name buffer
+
+Party bytes remain outside the default write set until the roster-ID fixture verification is complete.
 
 ## Preserve-only set in v1
 

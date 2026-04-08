@@ -23,7 +23,6 @@ saveconv/
           mapping_policy.py
           mismatch_policy.py
           decisions.py
-          mismatch_policy.py
           resolution_policy.py
         sidecars/
           manifest.py
@@ -200,7 +199,7 @@ Turn on:
 - Epoch name,
 - money,
 - save count,
-- party (only after fixture verification).
+- party only after CT-009 fixture verification.
 
 ### Task P2.2 — CLI
 Suggested CLI:
@@ -315,6 +314,7 @@ Defines the classification vocabulary:
 - `exact`
 - `derived`
 - `defaulted`
+- `preserve_target`
 - `lossy`
 - `ambiguous`
 - `blocked`
@@ -326,7 +326,7 @@ Defines unattended/interactive behavior such as:
 - `sidecar = auto | off | required`
 
 ### `questions.py`
-Builds a stable question bundle from planner output.
+Builds a stable interactive prompt bundle from `decision_requests`.
 The direction orchestrator should resolve these questions **before** any writer mutates bytes.
 
 ### `sidecars/manifest.py`
@@ -338,8 +338,9 @@ A planner should now return a structured result containing:
 - `writes`
 - `preserve_regions`
 - `issues`
-- `questions`
-- `blocked_reasons`
+- `decision_requests`
+- `blocked_field_groups`
+- `preserved_target_features`
 - `sidecar_payload` (optional)
 
 That contract is what makes ambiguity handling and lossy reporting testable at small-unit scope.

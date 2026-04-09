@@ -11,11 +11,12 @@ progress:
     - CT-005
     - CT-005A
     - CT-006
+    - CT-007
   implemented_early:
     - CT-004
   next_up:
-    - CT-007
     - CT-008
+    - CT-009
   notes:
     - SNES raw adapter work is implemented with contract, regression, and schema coverage.
     - External research now independently corroborates the SNES SRAM layout and checksum model through `EpochEditor`.
@@ -27,10 +28,11 @@ progress:
     - A DS-only raw save diff helper now reports changed absolute offsets, slot-local offsets, and known decoded field deltas for controlled-fixture work.
     - Local DS fixture work now has documented naming, snapshot, and compare workflows so future manual captures can be promoted into evidence quickly.
     - One real before/after DS party-order pair now corroborates `0 = Crono`, `2 = Lucca`, and `4 = Frog`, but the pair is contaminated by save-count, unknown-byte, and tail changes, so CT-009 remains open.
-    - A read-only DS research CLI exists early for inspect/snapshot/compare workflows; the broader conversion CLI in CT-007 remains pending because slot selection, conversion planning, and `.dsv` support are not implemented yet.
+    - A read-only DS research CLI exists alongside the shipping `snes-to-ds` conversion CLI for inspect/snapshot/compare workflows and controlled-fixture work.
     - CT-005 is now implemented with tested field-group planners, plan merging, and capability-profile-gated ownership for safe DS name/resource writes.
     - CT-005A is now implemented with decisions-file loading, CLI decision parsing helpers, prompt-bundle generation, policy-aware plan resolution, report construction, and sidecar manifest scaffolding.
     - CT-006 is now implemented with a strict DS slot writer that applies only explicit plan writes, rejects unsafe/unresolved plans, recomputes only the target-slot checksum, and preserves all other bytes.
+    - CT-007 is now implemented with a real `snes-to-ds` CLI path that supports slot selection, raw and `.dsv` DS templates, dry-run plan output, policy/decision resolution, machine-readable report files, and wrapped/raw output selection.
 tasks:
   - id: CT-000
     title: Establish core repository boundaries and contracts
@@ -157,6 +159,8 @@ tasks:
       - Emits machine-readable report
       - Emits conversion plan in dry-run mode
       - Fails loudly on malformed input
+    notes:
+      - Implemented as the `ct-convert snes-to-ds` subcommand plus the supporting SNES-to-DS direction/orchestration module.
     sources: []
 
   - id: CT-008

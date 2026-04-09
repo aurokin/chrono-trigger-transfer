@@ -4,10 +4,14 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
+import tempfile
 from collections.abc import Sequence
-from dataclasses import replace
+from contextlib import suppress
+from dataclasses import dataclass, replace
 from pathlib import Path
+from typing import Literal
 
 from saveconv import __version__
 from saveconv.core.errors import SaveconvError
@@ -32,6 +36,10 @@ from saveconv.games.chrono_trigger.adapters.ds_analysis import (
     build_ds_raw_inspection_report,
     default_snapshot_path,
     write_ds_raw_inspection_snapshot,
+)
+from saveconv.games.chrono_trigger.directions.snes_to_ds import (
+    SnesToDsDirection,
+    get_default_target_profile,
 )
 
 
@@ -144,6 +152,68 @@ def build_parser() -> argparse.ArgumentParser:
         version=f"%(prog)s {__version__}",
     )
     subparsers = parser.add_subparsers(dest="command")
+    snes_to_ds = add_resolution_args(
+        subparsers.add_parser(
+            "snes-to-ds",
+            help="Convert one SNES slot into one DS template slot.",
+        )
+    )
+    snes_to_ds.add_argument("--snes", required=True, help="Path to a raw Chrono Trigger SNES save.")
+    snes_to_ds.add_argument(
+        "--snes-slot",
+        required=True,
+        type=int,
+        choices=(1, 2, 3),
+        help="1-based SNES source slot number.",
+    )
+    snes_to_ds.add_argument(
+        "--ds-template",
+        required=True,
+        help="Path to a raw DS .sav or DeSmuME .dsv template save.",
+    )
+    snes_to_ds.add_argument(
+        "--ds-slot",
+        required=True,
+        type=int,
+        choices=(1, 2, 3),
+        help="1-based DS target slot number.",
+    )
+    snes_to_ds.add_argument(
+        "--out",
+        help="Output path for the converted DS save. Required unless --dry-run is used.",
+    )
+    snes_to_ds.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Print the resolved conversion plan JSON instead of writing an output save.",
+    )
+    snes_to_ds.add_argument(
+        "--json-report",
+        help="Optional path to write a machine-readable conversion report JSON.",
+    )
+    wrapper_group = snes_to_ds.add_mutually_exclusive_group()
+    wrapper_group.add_argument(
+        "--output-raw",
+        action="store_true",
+        help="Force raw .sav output even when the template input is wrapped.",
+    )
+    wrapper_group.add_argument(
+        "--output-dsv",
+        action="store_true",
+        help="Force DeSmuME .dsv output even when the template input is raw.",
+    )
+    input_wrapper_group = snes_to_ds.add_mutually_exclusive_group()
+    input_wrapper_group.add_argument(
+        "--template-raw",
+        action="store_true",
+        help="Treat --ds-template as a raw DS save if wrapper detection is ambiguous.",
+    )
+    input_wrapper_group.add_argument(
+        "--template-dsv",
+        action="store_true",
+        help="Treat --ds-template as a DeSmuME .dsv wrapper if detection is ambiguous.",
+    )
+    snes_to_ds.set_defaults(handler=run_snes_to_ds)
     inspect_ds_raw = subparsers.add_parser(
         "inspect-ds-raw",
         help="Inspect one raw Chrono Trigger DS save and print a JSON summary.",
@@ -168,6 +238,280 @@ def build_parser() -> argparse.ArgumentParser:
     compare_ds_raw.add_argument("after", help="Path to the changed raw Chrono Trigger DS .sav.")
     compare_ds_raw.set_defaults(handler=run_compare_ds_raw)
     return parser
+
+
+def _selected_output_wrapper(args: argparse.Namespace) -> Literal["match_input", "raw", "dsv"]:
+    if args.output_raw:
+        return "raw"
+    if args.output_dsv:
+        return "dsv"
+    return "match_input"
+
+
+def _selected_input_wrapper_hint(args: argparse.Namespace) -> Literal["ds-raw", "ds-dsv"] | None:
+    if getattr(args, "template_raw", False):
+        return "ds-raw"
+    if getattr(args, "template_dsv", False):
+        return "ds-dsv"
+    return None
+
+
+@dataclass(frozen=True, slots=True)
+class _PendingFileWrite:
+    """One staged CLI file write that can be committed atomically."""
+
+    final_path: Path
+    temp_path: Path
+
+
+def _normalized_path(path: Path) -> Path:
+    """Return one normalized path for collision detection."""
+
+    return path.expanduser().resolve(strict=False)
+
+
+def _validate_distinct_paths(paths: Sequence[tuple[str, Path]]) -> None:
+    """Reject CLI path reuse that would overwrite inputs or sibling outputs."""
+
+    seen: dict[Path, str] = {}
+    for label, path in paths:
+        normalized = _normalized_path(path)
+        previous = seen.get(normalized)
+        if previous is not None:
+            raise SaveconvError(f"{label} must not reuse the same path as {previous}")
+        seen[normalized] = label
+    for index, (left_label, left_path) in enumerate(paths):
+        if not left_path.exists():
+            continue
+        for right_label, right_path in paths[index + 1 :]:
+            if not right_path.exists():
+                continue
+            try:
+                if left_path.samefile(right_path):
+                    raise SaveconvError(
+                        f"{right_label} must not reuse the same path as {left_label}"
+                    )
+            except OSError:
+                continue
+
+
+def _stage_file_write(path: Path, payload: bytes) -> _PendingFileWrite:
+    """Write payload bytes to one temporary file beside the final path."""
+
+    file_descriptor, temp_name = tempfile.mkstemp(
+        prefix=f".{path.name}.",
+        suffix=".tmp",
+        dir=path.parent,
+    )
+    try:
+        with os.fdopen(file_descriptor, "wb") as handle:
+            handle.write(payload)
+    except Exception:
+        with suppress(OSError):
+            Path(temp_name).unlink()
+        raise
+    return _PendingFileWrite(final_path=path, temp_path=Path(temp_name))
+
+
+def _json_bytes(payload: dict[str, object]) -> bytes:
+    """Return stable UTF-8 JSON bytes for staged report writes."""
+
+    return (json.dumps(payload, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+
+
+def _stage_pending_writes(items: Sequence[tuple[Path, bytes]]) -> tuple[_PendingFileWrite, ...]:
+    """Stage multiple file writes and clean up partial temp files on failure."""
+
+    pending_writes: list[_PendingFileWrite] = []
+    try:
+        for path, payload in items:
+            pending_writes.append(_stage_file_write(path, payload))
+    except OSError:
+        _cleanup_staged_paths(pending_writes, ())
+        raise
+    return tuple(pending_writes)
+
+
+def _backup_existing_targets(
+    pending_writes: Sequence[_PendingFileWrite],
+) -> list[tuple[Path, Path | None]]:
+    """Move pre-existing targets aside so staged writes can roll back cleanly."""
+
+    backup_paths: list[tuple[Path, Path | None]] = []
+    try:
+        for pending in pending_writes:
+            backup_path: Path | None = None
+            try:
+                if pending.final_path.exists():
+                    file_descriptor, backup_name = tempfile.mkstemp(
+                        prefix=f".{pending.final_path.name}.",
+                        suffix=".bak",
+                        dir=pending.final_path.parent,
+                    )
+                    os.close(file_descriptor)
+                    backup_path = Path(backup_name)
+                    os.replace(pending.final_path, backup_path)
+            except OSError:
+                if backup_path is not None:
+                    with suppress(OSError):
+                        backup_path.unlink()
+                raise
+            backup_paths.append((pending.final_path, backup_path))
+    except OSError as exc:
+        restore_failures = _restore_backups(backup_paths, ())
+        _cleanup_staged_paths((), backup_paths, keep_backups=bool(restore_failures))
+        if restore_failures:
+            preserved = ", ".join(str(path) for path in restore_failures)
+            raise SaveconvError(
+                f"staged write rollback failed; backup files preserved at: {preserved}"
+            ) from exc
+        raise
+    return backup_paths
+
+
+def _restore_backups(
+    backup_paths: Sequence[tuple[Path, Path | None]],
+    committed_paths: Sequence[Path],
+) -> tuple[Path, ...]:
+    """Restore previously backed-up targets after a failed staged commit."""
+
+    backups_by_final = {
+        final_path: backup_path
+        for final_path, backup_path in backup_paths
+        if backup_path is not None
+    }
+    restore_failures: list[Path] = []
+    for final_path, backup_path in reversed(backup_paths):
+        if backup_path is not None and backup_path.exists():
+            try:
+                os.replace(backup_path, final_path)
+            except OSError:
+                restore_failures.append(backup_path)
+    for committed in committed_paths:
+        if committed in backups_by_final:
+            continue
+        try:
+            committed.unlink()
+        except OSError:
+            restore_failures.append(committed)
+    return tuple(restore_failures)
+
+
+def _cleanup_staged_paths(
+    pending_writes: Sequence[_PendingFileWrite],
+    backup_paths: Sequence[tuple[Path, Path | None]],
+    *,
+    keep_backups: bool = False,
+) -> None:
+    """Remove leftover temporary paths from staged CLI writes."""
+
+    for pending in pending_writes:
+        with suppress(OSError):
+            pending.temp_path.unlink()
+    if keep_backups:
+        return
+    for _, backup_path in backup_paths:
+        if backup_path is not None:
+            with suppress(OSError):
+                backup_path.unlink()
+
+
+def _commit_staged_writes(pending_writes: Sequence[_PendingFileWrite]) -> None:
+    """Commit staged files while restoring overwritten targets on failure."""
+
+    backup_paths: list[tuple[Path, Path | None]] = []
+    committed_paths: list[Path] = []
+    restore_failures: tuple[Path, ...] = ()
+    try:
+        backup_paths = _backup_existing_targets(pending_writes)
+        for pending in pending_writes:
+            os.replace(pending.temp_path, pending.final_path)
+            committed_paths.append(pending.final_path)
+    except OSError as exc:
+        restore_failures = _restore_backups(backup_paths, committed_paths)
+        if restore_failures:
+            preserved = ", ".join(str(path) for path in restore_failures)
+            raise SaveconvError(
+                f"staged write rollback failed; backup files preserved at: {preserved}"
+            ) from exc
+        raise
+    finally:
+        _cleanup_staged_paths(
+            pending_writes,
+            backup_paths,
+            keep_backups=bool(restore_failures),
+        )
+
+
+def run_snes_to_ds(args: argparse.Namespace) -> int:
+    """Convert one SNES source slot into one DS template slot."""
+
+    if not args.dry_run and args.out is None:
+        print("error: --out is required unless --dry-run is used", file=sys.stderr)
+        return 2
+    snes_path = Path(args.snes)
+    template_path = Path(args.ds_template)
+    output_path = Path(args.out) if args.out is not None else None
+    report_path = Path(args.json_report) if args.json_report is not None else None
+    decisions_path = (
+        Path(args.decisions_file) if getattr(args, "decisions_file", None) is not None else None
+    )
+    direction = SnesToDsDirection()
+    policy = build_policy_from_args(args)
+    try:
+        collision_paths: list[tuple[str, Path]] = [
+            ("--snes", snes_path),
+            ("--ds-template", template_path),
+        ]
+        if decisions_path is not None:
+            collision_paths.append(("--decisions-file", decisions_path))
+        if output_path is not None:
+            collision_paths.append(("--out", output_path))
+        if report_path is not None:
+            collision_paths.append(("--json-report", report_path))
+        _validate_distinct_paths(collision_paths)
+        file_decisions, cli_decisions = load_decision_inputs_from_args(args)
+        execution = direction.execute_conversion(
+            source_bytes=snes_path.read_bytes(),
+            source_slot=args.snes_slot - 1,
+            target_bytes=template_path.read_bytes(),
+            target_slot=args.ds_slot - 1,
+            profile=get_default_target_profile(),
+            policy=policy,
+            supplied_decisions=file_decisions,
+            cli_overrides=cli_decisions,
+            output_wrapper=_selected_output_wrapper(args),
+            dry_run=args.dry_run,
+            input_wrapper_hint=_selected_input_wrapper_hint(args),
+        )
+    except (OSError, SaveconvError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    try:
+        if args.dry_run:
+            if report_path is not None:
+                pending_writes = _stage_pending_writes(
+                    (
+                        (report_path, _json_bytes(execution.report.to_dict())),
+                    ),
+                )
+                _commit_staged_writes(pending_writes)
+            print(json.dumps(execution.plan.to_dict(), ensure_ascii=False, indent=2))
+            return 0
+        assert output_path is not None
+        assert execution.output_bytes is not None
+        staged_items: list[tuple[Path, bytes]] = [(output_path, execution.output_bytes)]
+        if report_path is not None:
+            staged_items.append(
+                (report_path, _json_bytes(execution.report.to_dict()))
+            )
+        pending_writes = _stage_pending_writes(staged_items)
+        _commit_staged_writes(pending_writes)
+        print(str(output_path))
+        return 0
+    except (OSError, SaveconvError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
 
 
 def run_inspect_ds_raw(args: argparse.Namespace) -> int:

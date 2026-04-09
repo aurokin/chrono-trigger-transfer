@@ -10,6 +10,7 @@ from saveconv.games.chrono_trigger.adapters.ds_dsv import (
     DsDsvAdapter,
     DsDsvAdapterError,
     build_dsv_footer_bytes,
+    classify_dsv_candidate,
     is_dsv_file,
     unwrap_dsv,
     wrap_dsv,
@@ -53,6 +54,27 @@ def test_is_dsv_file_detects_cookie_at_end() -> None:
     assert is_dsv_file(wrapped) is True
     assert is_dsv_file(wrapped[:-1]) is False
     assert is_dsv_file(raw + DSV_COOKIE) is False
+
+
+def test_classify_dsv_candidate_distinguishes_wrapper_states() -> None:
+    raw = bytes(range(32))
+    valid = _make_dsv_fixture(raw)
+    malformed = bytearray(valid)
+    malformed[-36:-32] = (0xFFFFFFFF).to_bytes(4, "little")
+    false_positive = raw + (b"\xAA" * 24) + DSV_COOKIE
+
+    assert classify_dsv_candidate(valid) == "valid_dsv"
+    assert classify_dsv_candidate(bytes(malformed)) == "ambiguous_dsv_candidate"
+    assert classify_dsv_candidate(false_positive) == "raw_false_positive"
+    assert classify_dsv_candidate(raw) == "not_dsv"
+
+
+def test_classify_dsv_candidate_treats_zero_padded_size_as_ambiguous_wrapper() -> None:
+    raw = bytes(range(32))
+    malformed = bytearray(_make_dsv_fixture(raw))
+    malformed[-36:-32] = (0).to_bytes(4, "little")
+
+    assert classify_dsv_candidate(bytes(malformed)) == "ambiguous_dsv_candidate"
 
 
 def test_unwrap_dsv_returns_raw_prefix() -> None:

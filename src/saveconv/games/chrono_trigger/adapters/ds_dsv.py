@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from struct import pack, unpack_from
-from typing import Final
+from typing import Final, Literal
 
 from saveconv.core.errors import SaveconvError
 
@@ -12,6 +12,13 @@ DSV_COOKIE: Final[bytes] = b"|-DESMUME SAVE-|"
 DSV_FOOTER_FIELD_COUNT: Final[int] = 6
 DSV_FOOTER_SIZE: Final[int] = DSV_FOOTER_FIELD_COUNT * 4 + len(DSV_COOKIE)
 DSV_VERSION_NUMBER: Final[int] = 0
+
+DsDsvCandidateKind = Literal[
+    "not_dsv",
+    "valid_dsv",
+    "raw_false_positive",
+    "ambiguous_dsv_candidate",
+]
 
 
 class DsDsvAdapterError(SaveconvError):
@@ -74,6 +81,51 @@ def parse_dsv_footer(raw_bytes: bytes) -> DsDsvFooter:
         version_number=version_number,
         extra_bytes=extra_bytes,
     )
+
+
+def _footer_fields(raw_bytes: bytes) -> tuple[int, int, int, int, int, int]:
+    """Return the raw footer fields from one cookie-terminated candidate."""
+
+    footer_offset = len(raw_bytes) - DSV_FOOTER_SIZE
+    return unpack_from("<6I", raw_bytes, footer_offset)
+
+
+def _looks_like_real_dsv_candidate(raw_bytes: bytes) -> bool:
+    """Return whether footer fields look like a plausible `.dsv` wrapper."""
+
+    footer_offset = len(raw_bytes) - DSV_FOOTER_SIZE
+    (
+        actually_written_size,
+        padded_size,
+        save_type,
+        address_size,
+        save_size,
+        version_number,
+    ) = _footer_fields(raw_bytes)
+    return (
+        version_number == DSV_VERSION_NUMBER
+        and address_size in {0, 1, 2, 4}
+        and save_type <= 0xFF
+        and 0 <= save_size <= max(footer_offset, 1 << 20)
+        and 0 < actually_written_size <= footer_offset
+        and padded_size >= 0
+    )
+
+
+def classify_dsv_candidate(raw_bytes: bytes) -> DsDsvCandidateKind:
+    """Classify one cookie-terminated buffer as valid, ambiguous, or raw."""
+
+    if not is_dsv_file(raw_bytes):
+        return "not_dsv"
+    try:
+        parse_dsv_footer(raw_bytes)
+    except DsDsvAdapterError:
+        return (
+            "ambiguous_dsv_candidate"
+            if _looks_like_real_dsv_candidate(raw_bytes)
+            else "raw_false_positive"
+        )
+    return "valid_dsv"
 
 
 def unwrap_dsv(raw_bytes: bytes) -> bytes:

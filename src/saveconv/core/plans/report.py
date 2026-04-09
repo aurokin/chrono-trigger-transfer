@@ -89,6 +89,7 @@ def derive_report_status(plan: ConversionPlan) -> ReportStatus:
 def build_conversion_report(
     plan: ConversionPlan,
     *,
+    meta: PlanMeta | None = None,
     status: ReportStatus | None = None,
     sidecar_written: bool | None = None,
     byte_diff_summary: dict[str, object] | None = None,
@@ -97,7 +98,7 @@ def build_conversion_report(
 
     return ConversionReport(
         status=derive_report_status(plan) if status is None else status,
-        meta=plan.meta,
+        meta=plan.meta if meta is None else meta,
         mapped_fields=plan.mapped_fields(),
         issues=plan.issues,
         assumptions=plan.assumptions,

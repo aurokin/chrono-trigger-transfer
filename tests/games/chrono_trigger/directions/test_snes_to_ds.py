@@ -1,0 +1,701 @@
+from __future__ import annotations
+
+from dataclasses import replace
+
+import pytest
+
+from saveconv.core.errors import SaveconvError
+from saveconv.core.plans.conversion_plan import (
+    ConversionPlan,
+    DecisionRequest,
+    PlanMeta,
+)
+from saveconv.core.policies.capability_profiles import CHRONO_TRIGGER_DS_SAFE_V1
+from saveconv.core.policies.mismatch_policy import compatible_policy
+from saveconv.games.chrono_trigger.adapters.ds import (
+    EPOCH_NAME_OFFSET,
+    FILE_HEADER_MARKER_BYTES,
+    FILE_HEADER_MARKER_OFFSET,
+    MIN_FILE_SIZE,
+    MONEY_OFFSET,
+    NAME_OFFSET,
+    NAME_STRIDE,
+    NAME_TEXT_LENGTH,
+    PARTY_OFFSET,
+    SAVE_COUNT_OFFSET,
+    SLOT_SIZE,
+    DsSaveAdapter,
+    ds_abs,
+    write_ds_slot_checksum,
+)
+from saveconv.games.chrono_trigger.adapters.ds_dsv import DsDsvAdapter, build_dsv_footer_bytes
+from saveconv.games.chrono_trigger.adapters.snes import (
+    CHECKSUM_BASE,
+    GOLD_OFFSET,
+    NAME_AREA_OFFSET,
+    NAME_ENTRY_SIZE,
+    SnesSaveAdapter,
+    write_snes_checksums,
+)
+from saveconv.games.chrono_trigger.adapters.snes import (
+    FILE_SIZE as SNES_FILE_SIZE,
+)
+from saveconv.games.chrono_trigger.adapters.snes import (
+    PARTY_OFFSET as SNES_PARTY_OFFSET,
+)
+from saveconv.games.chrono_trigger.adapters.snes import (
+    SAVE_COUNT_OFFSET as SNES_SAVE_COUNT_OFFSET,
+)
+from saveconv.games.chrono_trigger.adapters.snes import (
+    SLOT_SIZE as SNES_SLOT_SIZE,
+)
+from saveconv.games.chrono_trigger.directions.snes_to_ds import (
+    SnesToDsDirection,
+    SnesToDsDirectionError,
+    build_changed_ranges,
+    get_default_target_profile,
+)
+
+
+def _encode_ds_text(text: str) -> bytes:
+    payload = text.encode("shift_jis")
+    if len(payload) > NAME_TEXT_LENGTH:
+        raise AssertionError("test fixture text exceeds DS text length")
+    return payload + b"\x00" * (NAME_TEXT_LENGTH - len(payload))
+
+
+def _make_ds_slot(
+    *,
+    epoch_name: str = "Epoch",
+    money: int = 0,
+    save_count: int = 0,
+    party: tuple[int, int, int] = (0, 1, 2),
+    names: tuple[str, ...] | None = None,
+) -> bytes:
+    slot = bytearray(SLOT_SIZE)
+    slot[EPOCH_NAME_OFFSET : EPOCH_NAME_OFFSET + NAME_TEXT_LENGTH] = _encode_ds_text(epoch_name)
+    slot[PARTY_OFFSET : PARTY_OFFSET + 3] = bytes(party)
+    slot[MONEY_OFFSET : MONEY_OFFSET + 4] = money.to_bytes(4, "little")
+    slot[SAVE_COUNT_OFFSET : SAVE_COUNT_OFFSET + 4] = save_count.to_bytes(4, "little")
+    default_names = names or ("Crono", "Marle", "Lucca", "Robo", "Frog", "Ayla", "Magus")
+    for index, name in enumerate(default_names):
+        start = NAME_OFFSET + index * NAME_STRIDE
+        slot[start : start + NAME_TEXT_LENGTH] = _encode_ds_text(name)
+    return bytes(slot)
+
+
+def _make_ds_raw_file() -> bytes:
+    raw = bytearray(MIN_FILE_SIZE)
+    raw[FILE_HEADER_MARKER_OFFSET : FILE_HEADER_MARKER_OFFSET + len(FILE_HEADER_MARKER_BYTES)] = (
+        FILE_HEADER_MARKER_BYTES
+    )
+    slots = (
+        _make_ds_slot(money=111, save_count=1),
+        _make_ds_slot(
+            epoch_name="Ship",
+            money=222,
+            save_count=2,
+            names=("A", "B", "C", "D", "E", "F", "G"),
+        ),
+        _make_ds_slot(money=333, save_count=3),
+    )
+    for index, slot in enumerate(slots):
+        start = ds_abs(index, 0)
+        raw[start : start + SLOT_SIZE] = slot
+    out = bytes(raw)
+    for slot_index in range(3):
+        out = write_ds_slot_checksum(out, slot_index)
+    return out
+
+
+def _make_matching_ds_raw_file() -> bytes:
+    raw = bytearray(MIN_FILE_SIZE)
+    raw[FILE_HEADER_MARKER_OFFSET : FILE_HEADER_MARKER_OFFSET + len(FILE_HEADER_MARKER_BYTES)] = (
+        FILE_HEADER_MARKER_BYTES
+    )
+    slots = (
+        _make_ds_slot(money=111, save_count=1),
+        _make_ds_slot(
+            epoch_name="WINGS",
+            money=654321,
+            save_count=9,
+            names=("NOVA", "MIRA", "LUNA", "BOLT", "GLEN", "AYLA", "JANUS"),
+        ),
+        _make_ds_slot(money=333, save_count=3),
+    )
+    for index, slot in enumerate(slots):
+        start = ds_abs(index, 0)
+        raw[start : start + SLOT_SIZE] = slot
+    out = bytes(raw)
+    for slot_index in range(3):
+        out = write_ds_slot_checksum(out, slot_index)
+    return out
+
+
+def _make_snes_slot(
+    *,
+    gold: int = 0,
+    save_count: int = 0,
+    party: tuple[int, int, int] = (0, 1, 2),
+    names: tuple[bytes, ...] | None = None,
+) -> bytes:
+    slot = bytearray(SNES_SLOT_SIZE)
+    slot[SNES_PARTY_OFFSET : SNES_PARTY_OFFSET + 3] = bytes(party)
+    slot[SNES_SAVE_COUNT_OFFSET] = save_count
+    slot[GOLD_OFFSET : GOLD_OFFSET + 3] = gold.to_bytes(3, "little")
+    default_names = names or (
+        b"\xa0\xae\xb5\xa0\x00\x00",  # Ayla
+        b"\xac\xa8\xb1\xa0\x00\x00",  # Mara (arbitrary)
+        b"\xab\xb4\xad\xa0\x00\x00",  # Luna
+        b"\xa1\xae\xab\xb3\x00\x00",  # Bolt
+        b"\xa6\xab\xa4\xad\x00\x00",  # Glen
+        b"\xa0\xb8\xab\xa0\x00\x00",  # Ayla
+        b"\xa9\xa0\xad\xb4\xb2\x00",  # Janus
+        b"\xb6\xa8\xad\xa6\xb2\x00",  # Wings
+    )
+    for index, name_bytes in enumerate(default_names):
+        start = NAME_AREA_OFFSET + index * NAME_ENTRY_SIZE
+        slot[start : start + NAME_ENTRY_SIZE] = name_bytes
+    return bytes(slot)
+
+
+def _make_snes_raw_file() -> bytes:
+    raw = bytearray(SNES_FILE_SIZE)
+    raw[0:SNES_SLOT_SIZE] = _make_snes_slot(
+        gold=654321,
+        save_count=9,
+        party=(0, 1, 2),
+        names=(
+            b"\xad\xae\xb5\xa0\x00\x00",  # Nova
+            b"\xac\xa8\xb1\xa0\x00\x00",  # Mira
+            b"\xab\xb4\xad\xa0\x00\x00",  # Luna
+            b"\xa1\xae\xab\xb3\x00\x00",  # Bolt
+            b"\xa6\xab\xa4\xad\x00\x00",  # Glen
+            b"\xa0\xb8\xab\xa0\x00\x00",  # Ayla
+            b"\xa9\xa0\xad\xb4\xb2\x00",  # Janus
+            b"\xb6\xa8\xad\xa6\xb2\x00",  # Wings
+        ),
+    )
+    raw[SNES_SLOT_SIZE : SNES_SLOT_SIZE * 2] = _make_snes_slot(gold=111, save_count=2)
+    raw[SNES_SLOT_SIZE * 2 : SNES_SLOT_SIZE * 3] = _make_snes_slot(gold=222, save_count=3)
+    return write_snes_checksums(bytes(raw))
+
+
+def test_get_default_target_profile_returns_ds_safe_v1() -> None:
+    assert get_default_target_profile().profile_id == CHRONO_TRIGGER_DS_SAFE_V1.profile_id
+
+
+def test_get_default_target_profile_raises_when_missing(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(
+        "saveconv.games.chrono_trigger.directions.snes_to_ds.default_profiles",
+        lambda: (),
+    )
+
+    with pytest.raises(SnesToDsDirectionError, match="unknown default target profile"):
+        get_default_target_profile()
+
+
+def test_get_default_target_profile_skips_nonmatching_profile(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    alternate = replace(
+        CHRONO_TRIGGER_DS_SAFE_V1,
+        profile_id="chrono_trigger.ds.other",
+    )
+    monkeypatch.setattr(
+        "saveconv.games.chrono_trigger.directions.snes_to_ds.default_profiles",
+        lambda: (alternate, CHRONO_TRIGGER_DS_SAFE_V1),
+    )
+
+    assert get_default_target_profile().profile_id == CHRONO_TRIGGER_DS_SAFE_V1.profile_id
+
+
+def test_build_plan_from_bytes_emits_names_and_resource_writes() -> None:
+    direction = SnesToDsDirection()
+
+    plan = direction.build_plan_from_bytes(
+        source_bytes=_make_snes_raw_file(),
+        source_slot=0,
+        target_bytes=_make_ds_raw_file(),
+        target_slot=1,
+        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        policy=compatible_policy(),
+    )
+
+    assert plan.meta.source_slot == 0
+    assert plan.meta.target_slot == 1
+    assert len(plan.writes) == 10
+    assert plan.writes[0].field == "canonical.names.characters.Crono"
+    assert plan.writes[-1].field == "canonical.resources.save_count"
+
+
+def test_build_plan_type_checks_source_and_target() -> None:
+    direction = SnesToDsDirection()
+    source_ir = SnesSaveAdapter().extract_ir(SnesSaveAdapter().parse(_make_snes_raw_file()), 0)
+    target_ir = DsSaveAdapter().extract_ir(DsSaveAdapter().parse(_make_ds_raw_file()), 0)
+
+    with pytest.raises(TypeError, match="ChronoTriggerIr source"):
+        direction.build_plan(
+            source=object(),
+            source_slot=0,
+            target=target_ir,
+            target_slot=1,
+            profile=CHRONO_TRIGGER_DS_SAFE_V1,
+            policy=compatible_policy(),
+        )
+    with pytest.raises(TypeError, match="ChronoTriggerIr target"):
+        direction.build_plan(
+            source=source_ir,
+            source_slot=0,
+            target=object(),
+            target_slot=1,
+            profile=CHRONO_TRIGGER_DS_SAFE_V1,
+            policy=compatible_policy(),
+        )
+
+
+def test_execute_conversion_raw_template_patches_names_and_resources_only() -> None:
+    direction = SnesToDsDirection()
+
+    execution = direction.execute_conversion(
+        source_bytes=_make_snes_raw_file(),
+        source_slot=0,
+        target_bytes=_make_ds_raw_file(),
+        target_slot=1,
+        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        policy=compatible_policy(),
+    )
+
+    assert execution.output_bytes is not None
+    assert execution.output_format == "ds-raw"
+    reparsed = DsSaveAdapter().extract_ir(DsSaveAdapter().parse(execution.output_bytes), 1)
+    assert reparsed.canonical["names"]["characters"]["Crono"] == "NOVA"
+    assert reparsed.canonical["names"]["epoch"] == "WINGS"
+    assert reparsed.canonical["resources"]["gold"] == 654321
+    assert reparsed.canonical["resources"]["save_count"] == 9
+    summary = execution.report.byte_diff_summary
+    assert summary is not None
+    assert summary["comparison_space"] == "raw"
+    assert summary["input_format"] == "ds-raw"
+    assert summary["output_format"] == "ds-raw"
+    assert summary["before_size"] == MIN_FILE_SIZE
+    assert summary["after_size"] == MIN_FILE_SIZE
+    assert isinstance(summary["changed_byte_count"], int)
+    assert summary["changed_byte_count"] > 0
+    assert summary["changed_ranges"]
+
+
+def test_execute_conversion_dsv_template_preserves_wrapper_by_default() -> None:
+    direction = SnesToDsDirection()
+    wrapped_template = DsDsvAdapter().wrap(_make_ds_raw_file())
+
+    execution = direction.execute_conversion(
+        source_bytes=_make_snes_raw_file(),
+        source_slot=0,
+        target_bytes=wrapped_template,
+        target_slot=1,
+        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        policy=compatible_policy(),
+    )
+
+    assert execution.output_bytes is not None
+    assert execution.output_format == "ds-dsv"
+    reparsed = DsDsvAdapter().parse(execution.output_bytes)
+    assert reparsed.raw_bytes != _make_ds_raw_file()
+    assert execution.report.byte_diff_summary is not None
+    assert execution.report.meta.target_format == "ds-dsv"
+    assert execution.report.byte_diff_summary["comparison_space"] == "wrapped"
+    assert execution.report.byte_diff_summary["input_format"] == "ds-dsv"
+    assert execution.report.byte_diff_summary["output_format"] == "ds-dsv"
+
+
+def test_execute_conversion_can_force_raw_output_from_dsv_template() -> None:
+    direction = SnesToDsDirection()
+
+    execution = direction.execute_conversion(
+        source_bytes=_make_snes_raw_file(),
+        source_slot=0,
+        target_bytes=DsDsvAdapter().wrap(_make_ds_raw_file()),
+        target_slot=1,
+        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        policy=compatible_policy(),
+        output_wrapper="raw",
+    )
+
+    assert execution.output_bytes is not None
+    assert execution.output_format == "ds-raw"
+    assert not execution.output_bytes.endswith(b"|-DESMUME SAVE-|")
+    assert execution.report.byte_diff_summary is not None
+    assert execution.report.meta.target_format == "ds-raw"
+    assert execution.report.byte_diff_summary["comparison_space"] == "artifact"
+
+
+def test_execute_conversion_can_force_dsv_output_from_raw_template() -> None:
+    direction = SnesToDsDirection()
+
+    execution = direction.execute_conversion(
+        source_bytes=_make_snes_raw_file(),
+        source_slot=0,
+        target_bytes=_make_ds_raw_file(),
+        target_slot=1,
+        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        policy=compatible_policy(),
+        output_wrapper="dsv",
+    )
+
+    assert execution.output_bytes is not None
+    assert execution.output_format == "ds-dsv"
+    reparsed = DsDsvAdapter().parse(execution.output_bytes)
+    converted = DsSaveAdapter().extract_ir(DsSaveAdapter().parse(reparsed.raw_bytes), 1)
+    assert converted.canonical["resources"]["gold"] == 654321
+    assert execution.report.byte_diff_summary is not None
+    assert execution.report.meta.target_format == "ds-dsv"
+    assert execution.report.byte_diff_summary["comparison_space"] == "artifact"
+    before_size = execution.report.byte_diff_summary["before_size"]
+    assert isinstance(before_size, int)
+    assert before_size == MIN_FILE_SIZE
+    assert execution.report.byte_diff_summary["output_format"] == "ds-dsv"
+
+
+def test_execute_conversion_dry_run_returns_report_and_no_output() -> None:
+    direction = SnesToDsDirection()
+
+    execution = direction.execute_conversion(
+        source_bytes=_make_snes_raw_file(),
+        source_slot=0,
+        target_bytes=_make_ds_raw_file(),
+        target_slot=1,
+        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        policy=compatible_policy(),
+        dry_run=True,
+    )
+
+    assert execution.output_bytes is None
+    assert execution.output_format == "ds-raw"
+    assert execution.plan.writes
+    assert execution.report.meta.target_format == "ds-raw"
+    assert execution.report.byte_diff_summary is None
+
+
+def test_execute_conversion_dry_run_reports_forced_dsv_output_format() -> None:
+    direction = SnesToDsDirection()
+
+    execution = direction.execute_conversion(
+        source_bytes=_make_snes_raw_file(),
+        source_slot=0,
+        target_bytes=_make_ds_raw_file(),
+        target_slot=1,
+        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        policy=compatible_policy(),
+        output_wrapper="dsv",
+        dry_run=True,
+    )
+
+    assert execution.output_bytes is None
+    assert execution.output_format == "ds-dsv"
+    assert execution.report.meta.target_format == "ds-dsv"
+    assert execution.report.byte_diff_summary is None
+
+
+def test_execute_conversion_dry_run_rejects_invalid_ds_template() -> None:
+    direction = SnesToDsDirection()
+    raw = bytearray(_make_ds_raw_file())
+    raw[ds_abs(1, MONEY_OFFSET)] ^= 0x01
+
+    with pytest.raises(SaveconvError, match="checksum-valid"):
+        direction.execute_conversion(
+            source_bytes=_make_snes_raw_file(),
+            source_slot=0,
+            target_bytes=bytes(raw),
+            target_slot=1,
+            profile=CHRONO_TRIGGER_DS_SAFE_V1,
+            policy=compatible_policy(),
+            dry_run=True,
+        )
+
+
+def test_changed_ranges_returns_empty_tuple_for_identical_bytes() -> None:
+    assert build_changed_ranges(b"\x01\x02", b"\x01\x02") == ()
+
+
+def test_execute_conversion_rejects_invalid_source_checksum() -> None:
+    direction = SnesToDsDirection()
+    raw = bytearray(_make_snes_raw_file())
+    raw[CHECKSUM_BASE] ^= 0xFF
+
+    with pytest.raises(SnesToDsDirectionError, match="source slot checksum is invalid"):
+        direction.execute_conversion(
+            source_bytes=bytes(raw),
+            source_slot=0,
+            target_bytes=_make_ds_raw_file(),
+            target_slot=1,
+            profile=CHRONO_TRIGGER_DS_SAFE_V1,
+            policy=compatible_policy(),
+        )
+
+
+def test_execute_conversion_rejects_out_of_range_source_slot() -> None:
+    direction = SnesToDsDirection()
+
+    with pytest.raises(SaveconvError, match="slot index out of range"):
+        direction.execute_conversion(
+            source_bytes=_make_snes_raw_file(),
+            source_slot=99,
+            target_bytes=_make_ds_raw_file(),
+            target_slot=1,
+            profile=CHRONO_TRIGGER_DS_SAFE_V1,
+            policy=compatible_policy(),
+        )
+
+
+def test_execute_conversion_treats_invalid_dsv_cookie_tail_as_raw_template() -> None:
+    direction = SnesToDsDirection()
+    raw_template = _make_ds_raw_file() + b"\xAA|-DESMUME SAVE-|"
+
+    execution = direction.execute_conversion(
+        source_bytes=_make_snes_raw_file(),
+        source_slot=0,
+        target_bytes=raw_template,
+        target_slot=1,
+        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        policy=compatible_policy(),
+    )
+
+    assert execution.output_bytes is not None
+    assert execution.output_format == "ds-raw"
+
+
+def test_execute_conversion_rejects_invalid_dsv_cookie_tail_with_dsv_hint() -> None:
+    direction = SnesToDsDirection()
+    raw_template = _make_ds_raw_file() + b"\xAA|-DESMUME SAVE-|"
+
+    with pytest.raises(SaveconvError, match=r"malformed DeSmuME \.dsv template"):
+        direction.execute_conversion(
+            source_bytes=_make_snes_raw_file(),
+            source_slot=0,
+            target_bytes=raw_template,
+            target_slot=1,
+            profile=CHRONO_TRIGGER_DS_SAFE_V1,
+            policy=compatible_policy(),
+            input_wrapper_hint="ds-dsv",
+        )
+
+
+def test_execute_conversion_treats_long_cookie_terminated_raw_tail_as_raw_template() -> None:
+    direction = SnesToDsDirection()
+    raw_template = _make_ds_raw_file() + (b"\xAA" * 24) + b"|-DESMUME SAVE-|"
+
+    execution = direction.execute_conversion(
+        source_bytes=_make_snes_raw_file(),
+        source_slot=0,
+        target_bytes=raw_template,
+        target_slot=1,
+        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        policy=compatible_policy(),
+    )
+
+    assert execution.output_bytes is not None
+    assert execution.output_format == "ds-raw"
+
+
+def test_execute_conversion_rejects_malformed_dsv_template() -> None:
+    direction = SnesToDsDirection()
+    wrapped_template = bytearray(DsDsvAdapter().wrap(_make_ds_raw_file()))
+    wrapped_template[-36:-32] = (0xFFFFFFFF).to_bytes(4, "little")
+
+    with pytest.raises(SaveconvError, match=r"ambiguous DS template"):
+        direction.execute_conversion(
+            source_bytes=_make_snes_raw_file(),
+            source_slot=0,
+            target_bytes=bytes(wrapped_template),
+            target_slot=1,
+            profile=CHRONO_TRIGGER_DS_SAFE_V1,
+            policy=compatible_policy(),
+        )
+
+
+def test_execute_conversion_rejects_zero_padded_size_dsv_template() -> None:
+    direction = SnesToDsDirection()
+    wrapped_template = bytearray(DsDsvAdapter().wrap(_make_ds_raw_file()))
+    wrapped_template[-36:-32] = (0).to_bytes(4, "little")
+
+    with pytest.raises(SaveconvError, match=r"ambiguous DS template"):
+        direction.execute_conversion(
+            source_bytes=_make_snes_raw_file(),
+            source_slot=0,
+            target_bytes=bytes(wrapped_template),
+            target_slot=1,
+            profile=CHRONO_TRIGGER_DS_SAFE_V1,
+            policy=compatible_policy(),
+        )
+
+
+def test_execute_conversion_rejects_structured_invalid_footer_tail_without_hint() -> None:
+    direction = SnesToDsDirection()
+    raw_template = _make_ds_raw_file() + build_dsv_footer_bytes(
+        actually_written_size=MIN_FILE_SIZE,
+        padded_size=0xFFFFFFFF,
+        save_type=7,
+        address_size=2,
+        save_size=65536,
+        version_number=0,
+    )
+
+    with pytest.raises(SaveconvError, match=r"ambiguous DS template"):
+        direction.execute_conversion(
+            source_bytes=_make_snes_raw_file(),
+            source_slot=0,
+            target_bytes=raw_template,
+            target_slot=1,
+            profile=CHRONO_TRIGGER_DS_SAFE_V1,
+            policy=compatible_policy(),
+        )
+
+
+def test_execute_conversion_treats_structured_invalid_footer_tail_as_raw_with_hint() -> None:
+    direction = SnesToDsDirection()
+    raw_template = _make_ds_raw_file() + build_dsv_footer_bytes(
+        actually_written_size=MIN_FILE_SIZE,
+        padded_size=0xFFFFFFFF,
+        save_type=7,
+        address_size=2,
+        save_size=65536,
+        version_number=0,
+    )
+
+    execution = direction.execute_conversion(
+        source_bytes=_make_snes_raw_file(),
+        source_slot=0,
+        target_bytes=raw_template,
+        target_slot=1,
+        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        policy=compatible_policy(),
+        input_wrapper_hint="ds-raw",
+    )
+
+    assert execution.output_bytes is not None
+    assert execution.output_format == "ds-raw"
+
+
+def test_execute_conversion_rejects_structured_invalid_footer_tail_as_dsv_with_hint() -> None:
+    direction = SnesToDsDirection()
+    raw_template = _make_ds_raw_file() + build_dsv_footer_bytes(
+        actually_written_size=MIN_FILE_SIZE,
+        padded_size=0xFFFFFFFF,
+        save_type=7,
+        address_size=2,
+        save_size=65536,
+        version_number=0,
+    )
+
+    with pytest.raises(SaveconvError, match=r"malformed DeSmuME \.dsv template"):
+        direction.execute_conversion(
+            source_bytes=_make_snes_raw_file(),
+            source_slot=0,
+            target_bytes=raw_template,
+            target_slot=1,
+            profile=CHRONO_TRIGGER_DS_SAFE_V1,
+            policy=compatible_policy(),
+            input_wrapper_hint="ds-dsv",
+        )
+
+
+def test_execute_conversion_preserves_noop_wrapped_output_bytes() -> None:
+    direction = SnesToDsDirection()
+    raw_template = _make_matching_ds_raw_file()
+    wrapped_template = (
+        raw_template
+        + b"\xAA\xBB"
+        + build_dsv_footer_bytes(
+            actually_written_size=len(raw_template) - 16,
+            padded_size=len(raw_template),
+            save_type=7,
+            address_size=2,
+            save_size=len(raw_template),
+            version_number=0,
+        )
+    )
+
+    execution = direction.execute_conversion(
+        source_bytes=_make_snes_raw_file(),
+        source_slot=0,
+        target_bytes=wrapped_template,
+        target_slot=1,
+        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        policy=compatible_policy(),
+    )
+
+    assert execution.output_format == "ds-dsv"
+    assert execution.output_bytes == wrapped_template
+    assert execution.report.byte_diff_summary is not None
+    assert execution.report.byte_diff_summary["changed_byte_count"] == 0
+
+
+def test_execute_conversion_rejects_unresolved_plan_before_writer(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    direction = SnesToDsDirection()
+    unresolved_plan = ConversionPlan(
+        meta=PlanMeta(
+            game="chrono-trigger",
+            source_format="snes-raw",
+            target_format="ds-raw",
+            target_profile=CHRONO_TRIGGER_DS_SAFE_V1.profile_id,
+            source_slot=0,
+            target_slot=1,
+        ),
+        decision_requests=(
+            DecisionRequest(
+                decision_id="party.choice",
+                field="canonical.party.active",
+                reason="ambiguous",
+                options=({"id": "preserve"}, {"id": "drop"}),
+            ),
+        ),
+    )
+
+    def _mock_build_plan(**_: object) -> ConversionPlan:
+        return unresolved_plan
+
+    monkeypatch.setattr(direction, "build_plan", _mock_build_plan)
+
+    with pytest.raises(Exception, match="unresolved conversion plan"):
+        direction.execute_conversion(
+            source_bytes=_make_snes_raw_file(),
+            source_slot=0,
+            target_bytes=_make_ds_raw_file(),
+            target_slot=1,
+            profile=CHRONO_TRIGGER_DS_SAFE_V1,
+            policy=replace(compatible_policy(), interactive=True),
+        )
+
+
+def test_protocol_execute_requires_explicit_slots() -> None:
+    direction = SnesToDsDirection()
+
+    with pytest.raises(SnesToDsDirectionError, match="explicit source and target slots"):
+        direction.execute(
+            source_bytes=_make_snes_raw_file(),
+            source_slot=None,
+            target_bytes=_make_ds_raw_file(),
+            target_slot=1,
+            profile=CHRONO_TRIGGER_DS_SAFE_V1,
+            policy=compatible_policy(),
+        )
+
+
+def test_protocol_execute_returns_raw_output_and_report() -> None:
+    direction = SnesToDsDirection()
+
+    output_bytes, report = direction.execute(
+        source_bytes=_make_snes_raw_file(),
+        source_slot=0,
+        target_bytes=_make_ds_raw_file(),
+        target_slot=1,
+        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        policy=compatible_policy(),
+    )
+
+    assert isinstance(output_bytes, bytes)
+    assert report.meta.target_slot == 1
+    assert report.byte_diff_summary is not None

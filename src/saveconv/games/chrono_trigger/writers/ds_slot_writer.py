@@ -28,23 +28,31 @@ class DsSlotWriter:
 
     format_id = "ds-raw"
 
-    def apply_plan(self, raw_bytes: bytes, plan: ConversionPlan) -> bytes:
-        """Patch one DS slot using only explicit plan writes, then refresh its checksum."""
+    def validate_template(self, raw_bytes: bytes, *, target_slot: int) -> None:
+        """Reject malformed or unsafe DS templates before any patch is attempted."""
 
         try:
             validate_file_size(raw_bytes)
             validate_header_marker(raw_bytes)
         except SaveconvError as exc:
             raise DsSlotWriterError("invalid DS target template") from exc
-        self._validate_plan(plan)
-        target_slot = plan.meta.target_slot
-
+        try:
+            validate_slot_index(target_slot)
+        except SaveconvError as exc:
+            raise DsSlotWriterError("DS slot writer target_slot is out of range") from exc
         checksum_status = validate_ds_checksums(raw_bytes)
         if not checksum_status.is_valid():
             raise DsSlotWriterError(
                 "DS target template must be checksum-valid in all visible slots"
             )
+
+    def apply_plan(self, raw_bytes: bytes, plan: ConversionPlan) -> bytes:
+        """Patch one DS slot using only explicit plan writes, then refresh its checksum."""
+
+        self._validate_plan(plan)
+        target_slot = plan.meta.target_slot
         assert target_slot is not None
+        self.validate_template(raw_bytes, target_slot=target_slot)
 
         out = bytearray(raw_bytes)
         slot_base = ds_abs(target_slot, 0)
@@ -62,10 +70,6 @@ class DsSlotWriter:
             )
         if plan.meta.target_slot is None:
             raise DsSlotWriterError("DS slot writer requires plan.meta.target_slot")
-        try:
-            validate_slot_index(plan.meta.target_slot)
-        except SaveconvError as exc:
-            raise DsSlotWriterError("DS slot writer target_slot is out of range") from exc
         if plan.decision_requests:
             raise DsSlotWriterError("cannot apply unresolved conversion plan")
         if any(issue.severity == "error" for issue in plan.issues):

@@ -1,8 +1,41 @@
-"""SNES-to-DS direction scaffold."""
+"""SNES-to-DS orchestration for Chrono Trigger."""
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+from itertools import pairwise
+from typing import Literal
+
+from saveconv.core.errors import PlanResolutionError, SaveconvError
+from saveconv.core.plans.conversion_plan import AppliedDecision, ConversionPlan
+from saveconv.core.plans.report import ConversionReport, build_conversion_report
+from saveconv.core.plans.resolve import resolve_conversion_plan
+from saveconv.core.policies.capability_profiles import CapabilityProfile, default_profiles
+from saveconv.core.policies.decisions import DecisionOverride
+from saveconv.core.policies.mismatch_policy import ConversionPolicy
+from saveconv.games.chrono_trigger.adapters.ds import DsSaveAdapter, DsSaveFile
+from saveconv.games.chrono_trigger.adapters.ds_dsv import (
+    DsDsvAdapter,
+    DsDsvFile,
+    classify_dsv_candidate,
+)
+from saveconv.games.chrono_trigger.adapters.snes import (
+    SnesSaveAdapter,
+    SnesSaveFile,
+)
+from saveconv.games.chrono_trigger.adapters.snes import (
+    validate_slot_index as validate_snes_slot_index,
+)
+from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
+from saveconv.games.chrono_trigger.planners.profiled import build_profiled_plan
+from saveconv.games.chrono_trigger.writers.ds_slot_writer import DsSlotWriter
+
+OutputWrapperMode = Literal["match_input", "raw", "dsv"]
+InputWrapperHint = Literal["ds-raw", "ds-dsv"] | None
+
+
+class SnesToDsDirectionError(SaveconvError):
+    """Raised when SNES-to-DS orchestration fails before or during patching."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -13,3 +46,338 @@ class SnesToDsDirectionSpec:
     source_format: str = "snes-raw"
     target_format: str = "ds-raw"
     default_target_profile: str = "chrono_trigger.ds.safe_v1"
+
+
+@dataclass(frozen=True, slots=True)
+class LoadedDsTemplate:
+    """Normalized DS template state for planning and writing."""
+
+    raw_bytes: bytes
+    input_format: Literal["ds-raw", "ds-dsv"]
+    raw_save: DsSaveFile
+    target_ir: ChronoTriggerIr
+    previous_wrapper: DsDsvFile | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class SnesToDsExecution:
+    """Result of one SNES-to-DS orchestration run."""
+
+    plan: ConversionPlan
+    report: ConversionReport
+    output_bytes: bytes | None
+    output_format: Literal["ds-raw", "ds-dsv"]
+
+
+def get_default_target_profile() -> CapabilityProfile:
+    """Return the shipping default profile for SNES-to-DS conversion."""
+
+    profile_id = SnesToDsDirectionSpec().default_target_profile
+    for profile in default_profiles():
+        if profile.profile_id == profile_id:
+            return profile
+    raise SnesToDsDirectionError(f"unknown default target profile: {profile_id}")
+
+
+def _load_source_ir(
+    adapter: SnesSaveAdapter,
+    source_bytes: bytes,
+    source_slot: int,
+) -> ChronoTriggerIr:
+    validate_snes_slot_index(source_slot)
+    save_file: SnesSaveFile = adapter.parse(source_bytes)
+    if (
+        save_file.checksum_status.expected[source_slot]
+        != save_file.checksum_status.actual[source_slot]
+    ):
+        raise SnesToDsDirectionError("selected SNES source slot checksum is invalid")
+    return adapter.extract_ir(save_file, source_slot)
+
+
+def _load_ds_template(
+    ds_adapter: DsSaveAdapter,
+    dsv_adapter: DsDsvAdapter,
+    target_bytes: bytes,
+    target_slot: int,
+    *,
+    input_wrapper_hint: InputWrapperHint = None,
+) -> LoadedDsTemplate:
+    candidate_kind = classify_dsv_candidate(target_bytes)
+    if candidate_kind == "valid_dsv":
+        try:
+            previous_wrapper = dsv_adapter.parse(target_bytes)
+        except SaveconvError as exc:  # pragma: no cover - classifier already parsed successfully
+            raise SnesToDsDirectionError("malformed DeSmuME .dsv template") from exc
+        raw_bytes = previous_wrapper.raw_bytes
+        input_format = "ds-dsv"
+        raw_save = ds_adapter.parse(raw_bytes)
+    else:
+        if input_wrapper_hint == "ds-dsv":
+            raise SnesToDsDirectionError("malformed DeSmuME .dsv template")
+        if candidate_kind == "ambiguous_dsv_candidate" and input_wrapper_hint is None:
+            raise SnesToDsDirectionError(
+                "ambiguous DS template: rerun with --template-raw or --template-dsv"
+            )
+        previous_wrapper = None
+        raw_bytes = target_bytes
+        input_format = "ds-raw"
+        raw_save = ds_adapter.parse(raw_bytes)
+    target_ir = ds_adapter.extract_ir(raw_save, target_slot)
+    return LoadedDsTemplate(
+        raw_bytes=raw_bytes,
+        input_format=input_format,
+        raw_save=raw_save,
+        target_ir=target_ir,
+        previous_wrapper=previous_wrapper,
+    )
+
+
+def _resolve_output_format(
+    template: LoadedDsTemplate,
+    output_wrapper: OutputWrapperMode,
+) -> Literal["ds-raw", "ds-dsv"]:
+    if output_wrapper == "raw":
+        return "ds-raw"
+    if output_wrapper == "dsv":
+        return "ds-dsv"
+    return template.input_format
+
+
+def build_changed_ranges(before: bytes, after: bytes) -> tuple[dict[str, int], ...]:
+    """Return contiguous changed byte ranges between two byte strings."""
+
+    changed_offsets = [
+        index
+        for index in range(max(len(before), len(after)))
+        if (before[index] if index < len(before) else None)
+        != (after[index] if index < len(after) else None)
+    ]
+    if not changed_offsets:
+        return ()
+    ranges: list[dict[str, int]] = []
+    start = changed_offsets[0]
+    end = start + 1
+    for previous, current in pairwise(changed_offsets):
+        if current == previous + 1:
+            end = current + 1
+            continue
+        ranges.append({"start": start, "end": end})
+        start = current
+        end = current + 1
+    ranges.append({"start": start, "end": end})
+    return tuple(ranges)
+
+
+def _build_byte_diff_summary(
+    before_bytes: bytes,
+    after_bytes: bytes,
+    *,
+    comparison_space: Literal["raw", "wrapped", "artifact"],
+    input_format: Literal["ds-raw", "ds-dsv"],
+    output_format: Literal["ds-raw", "ds-dsv"],
+) -> dict[str, object]:
+    ranges = build_changed_ranges(before_bytes, after_bytes)
+    return {
+        "comparison_space": comparison_space,
+        "input_format": input_format,
+        "output_format": output_format,
+        "before_size": len(before_bytes),
+        "after_size": len(after_bytes),
+        "changed_byte_count": sum(item["end"] - item["start"] for item in ranges),
+        "changed_ranges": list(ranges),
+    }
+
+
+class SnesToDsDirection:
+    """Build and execute the shipping SNES-to-DS conversion path."""
+
+    direction_id = SnesToDsDirectionSpec.direction_id
+    source_format = SnesToDsDirectionSpec.source_format
+    target_format = SnesToDsDirectionSpec.target_format
+    default_target_profile = SnesToDsDirectionSpec.default_target_profile
+
+    def __init__(self) -> None:
+        self._snes_adapter = SnesSaveAdapter()
+        self._ds_adapter = DsSaveAdapter()
+        self._dsv_adapter = DsDsvAdapter()
+        self._writer = DsSlotWriter()
+
+    def build_plan(
+        self,
+        *,
+        source: object,
+        source_slot: int | None,
+        target: object,
+        target_slot: int | None,
+        profile: CapabilityProfile,
+        policy: ConversionPolicy,
+    ) -> ConversionPlan:
+        """Build a field-planner-driven plan from parsed source and target IR."""
+
+        if not isinstance(source, ChronoTriggerIr):
+            raise TypeError("SNES-to-DS direction expects ChronoTriggerIr source")
+        if not isinstance(target, ChronoTriggerIr):
+            raise TypeError("SNES-to-DS direction expects ChronoTriggerIr target")
+        return build_profiled_plan(
+            source=source,
+            source_slot=source_slot,
+            target=target,
+            target_slot=target_slot,
+            profile=profile,
+            policy=policy,
+        )
+
+    def build_plan_from_bytes(
+        self,
+        *,
+        source_bytes: bytes,
+        source_slot: int,
+        target_bytes: bytes,
+        target_slot: int,
+        profile: CapabilityProfile,
+        policy: ConversionPolicy,
+        input_wrapper_hint: InputWrapperHint = None,
+    ) -> ConversionPlan:
+        """Parse source/template bytes and return the unresolved conversion plan."""
+
+        source_ir = _load_source_ir(self._snes_adapter, source_bytes, source_slot)
+        template = _load_ds_template(
+            self._ds_adapter,
+            self._dsv_adapter,
+            target_bytes,
+            target_slot,
+            input_wrapper_hint=input_wrapper_hint,
+        )
+        return self.build_plan(
+            source=source_ir,
+            source_slot=source_slot,
+            target=template.target_ir,
+            target_slot=target_slot,
+            profile=profile,
+            policy=policy,
+        )
+
+    def execute_conversion(
+        self,
+        *,
+        source_bytes: bytes,
+        source_slot: int,
+        target_bytes: bytes,
+        target_slot: int,
+        profile: CapabilityProfile,
+        policy: ConversionPolicy,
+        supplied_decisions: tuple[AppliedDecision, ...] = (),
+        cli_overrides: tuple[DecisionOverride, ...] = (),
+        output_wrapper: OutputWrapperMode = "match_input",
+        dry_run: bool = False,
+        input_wrapper_hint: InputWrapperHint = None,
+    ) -> SnesToDsExecution:
+        """Run SNES-to-DS planning, resolution, and optional patch execution."""
+
+        source_ir = _load_source_ir(self._snes_adapter, source_bytes, source_slot)
+        template = _load_ds_template(
+            self._ds_adapter,
+            self._dsv_adapter,
+            target_bytes,
+            target_slot,
+            input_wrapper_hint=input_wrapper_hint,
+        )
+        plan = self.build_plan(
+            source=source_ir,
+            source_slot=source_slot,
+            target=template.target_ir,
+            target_slot=target_slot,
+            profile=profile,
+            policy=policy,
+        )
+        resolved = resolve_conversion_plan(
+            plan,
+            policy=policy,
+            supplied_decisions=supplied_decisions,
+            cli_overrides=cli_overrides,
+        )
+        output_format = _resolve_output_format(template, output_wrapper)
+        report_meta = replace(resolved.meta, target_format=output_format)
+        self._writer.validate_template(template.raw_bytes, target_slot=target_slot)
+        if dry_run:
+            return SnesToDsExecution(
+                plan=resolved,
+                report=build_conversion_report(resolved, meta=report_meta),
+                output_bytes=None,
+                output_format=output_format,
+            )
+        if resolved.decision_requests:
+            unresolved_ids = ", ".join(item.decision_id for item in resolved.decision_requests)
+            raise PlanResolutionError(
+                f"cannot execute unresolved conversion plan: {unresolved_ids}"
+            )
+        output_raw = self._writer.apply_plan(template.raw_bytes, resolved)
+        if output_format == "ds-dsv":
+            if template.input_format == "ds-dsv" and output_raw == template.raw_bytes:
+                output_bytes = target_bytes
+            else:
+                output_bytes = self._dsv_adapter.wrap(
+                    output_raw,
+                    previous=template.previous_wrapper,
+                )
+            comparison_before = target_bytes
+            comparison_after = output_bytes
+            comparison_space: Literal["raw", "wrapped", "artifact"] = (
+                "wrapped" if template.input_format == "ds-dsv" else "artifact"
+            )
+        else:
+            output_bytes = output_raw
+            if template.input_format == "ds-dsv":
+                comparison_before = target_bytes
+                comparison_after = output_raw
+                comparison_space = "artifact"
+            else:
+                comparison_before = template.raw_bytes
+                comparison_after = output_raw
+                comparison_space = "raw"
+        report = build_conversion_report(
+            resolved,
+            meta=report_meta,
+            byte_diff_summary=_build_byte_diff_summary(
+                comparison_before,
+                comparison_after,
+                comparison_space=comparison_space,
+                input_format=template.input_format,
+                output_format=output_format,
+            ),
+        )
+        return SnesToDsExecution(
+            plan=resolved,
+            report=report,
+            output_bytes=output_bytes,
+            output_format=output_format,
+        )
+
+    def execute(
+        self,
+        *,
+        source_bytes: bytes,
+        source_slot: int | None,
+        target_bytes: bytes,
+        target_slot: int | None,
+        profile: CapabilityProfile,
+        policy: ConversionPolicy,
+    ) -> tuple[bytes, ConversionReport]:
+        """Run the protocol-level SNES-to-DS execution path on raw target bytes."""
+
+        if source_slot is None or target_slot is None:
+            raise SnesToDsDirectionError(
+                "SNES-to-DS execution requires explicit source and target slots"
+            )
+        execution = self.execute_conversion(
+            source_bytes=source_bytes,
+            source_slot=source_slot,
+            target_bytes=target_bytes,
+            target_slot=target_slot,
+            profile=profile,
+            policy=policy,
+            output_wrapper="raw",
+            input_wrapper_hint="ds-raw",
+        )
+        assert execution.output_bytes is not None
+        return execution.output_bytes, execution.report

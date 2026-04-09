@@ -105,6 +105,29 @@ def test_build_parser_accepts_resolution_flags_on_real_cli_surface() -> None:
             ]
         )
 
+    args = parser.parse_args(
+        [
+            "snes-to-ds",
+            "--policy",
+            "strict",
+            "--decision",
+            "party.toggle=skip",
+            "--snes",
+            "source.srm",
+            "--snes-slot",
+            "1",
+            "--ds-template",
+            "template.sav",
+            "--ds-slot",
+            "2",
+            "--dry-run",
+        ]
+    )
+
+    assert args.command == "snes-to-ds"
+    assert args.policy == "strict"
+    assert args.decision == ["party.toggle=skip"]
+
 
 def test_root_help_does_not_advertise_resolution_flags(
     capsys: pytest.CaptureFixture[str],

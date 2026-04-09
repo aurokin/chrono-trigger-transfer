@@ -34,7 +34,7 @@ We checked public GitHub codebases, issue/search surfaces, and archive/download 
 
 - no repo-embedded DS save samples were found in the inspected save-editor / converter repositories
 - no usable GitHub issue attachment or release-asset sample surfaced during the hunt
-- at least one live public raw DS `.sav` fixture now exists and has been validated locally
+- multiple public raw DS fixtures now exist and have been validated locally
 - archive/catalog pages are still useful because they may yield more controlled fixture variants
 
 ### Candidate DS sample pages
@@ -42,7 +42,8 @@ We checked public GitHub codebases, issue/search surfaces, and archive/download 
 | URL | Artifact type | Directly downloadable? | Reusable in our repo? | Notes |
 |---|---|---|---|---|
 | http://www.dethguild.com/wp-content/uploads/files/misc_games/saves_DS/CHRONO%20TRIGGER%20SQUARE%20ENIX_01.sav | Raw DS `.sav`, 65,536 bytes | Yes | Yes | Best public DS fixture found so far. Downloaded locally, validated by `probe-fixture`, and currently tracked as an exploration fixture with sibling inspection output. |
-| https://gamefaqs.gamespot.com/ds/950181-chrono-trigger/saves | Action Replay Max DS `.dst` and `.duc` save listings | Not directly from the accessible HTML; the page exposes save entries but not a captured file URL during crawl | Yes, if a file can be captured with provenance and hash | Best public DS sample corpus found so far; labeled saves exist, but download flow may require site UI/login interaction |
+| https://gamefaqs.gamespot.com/ds/950181-chrono-trigger/saves | Action Replay Max DS `.dst` and `.duc` save listings | Yes, once the container files are captured and the 500-byte ARDS header is stripped | Yes | We now have locally extracted raw DS saves from multiple GameFAQs entries, including 18484, 18485, 18486, and 18490 as standard 65,536-byte raw fixtures plus larger padded variants that can be trimmed safely. |
+| https://drive.google.com/file/d/17fUixfyTI9gUn52EmLLXJ0pEaO8Gj0JF/view?usp=sharing | Raw DS `.sav` / DraStic-origin battery save, 65,536 bytes | Yes | Yes | Downloaded locally and validated as `ds-raw`. Useful as a public single-populated-slot fixture with custom names. |
 | https://www.thetechgame.com/Downloads/id%3D67023/chrono-trigger-ds-j-r4-save.html | Archived DS save listing / likely save package | Not directly accessible during crawl; the page redirected without exposing a usable file URL | Possibly, if a mirrored download can be recovered | Useful lead, but currently lower confidence than GameFAQs because the page surface was not reachable and the site indicates a registered-user download gate |
 
 ### GitHub codebases checked for embedded samples
@@ -104,9 +105,12 @@ Multiple public raw SNES save archives are usable as regression inputs after loc
 
 These archives can strengthen byte-preservation and parser/regression coverage without changing the ship target or requiring manual save generation.
 
-### 6) Public DS fixtures now exist, but controlled DS evidence is still thinner
+### 6) Public DS fixtures now exist as a small raw-save corpus, but controlled DS evidence is still thinner
 Public DS save listings and small archive entries exist on GameFAQs and The Tech Game. [SRC-22] [SRC-23]
-More importantly, the research pass now found one live direct-download raw Chrono Trigger DS `.sav`, which was downloaded and validated locally as `ds-raw`. [SRC-24]
+More importantly, the research pass now yielded several locally validated public DS raw fixtures:
+- one live direct-download raw Chrono Trigger DS `.sav` from Deth Guild, [SRC-24]
+- one public Reddit/Google Drive binary that validates locally as `ds-raw`, [SRC-25]
+- and multiple raw saves extracted from public GameFAQs Action Replay `.duc` / `.dst` containers. [SRC-22]
 
 **Engineering consequence:** DS work is no longer blocked on the existence of any public raw fixture; it is blocked on getting the right variety of controlled fixtures for specific mapping questions.
 

@@ -34,7 +34,7 @@
 - One contaminated-but-useful real-save party-order pair now corroborates DS party IDs `0 = Crono`, `2 = Lucca`, and `4 = Frog`; the rest of the DS roster remains unverified.
 - DS real-save validation is now documented in [docs/implementation/real-save-validation.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/real-save-validation.md), and the remaining unresolved DS semantics are explicitly deferred to later tickets.
 - Public SNES raw fixture archives are now available for regression hardening, and the repo now has a matching SNES inspection/snapshot workflow plus a validated local public-fixture manifest.
-- Public DS save sample candidates have been identified on GameFAQs and The Tech Game, and one live public direct-download raw DS `.sav` fixture is now validated locally as an exploration input.
+- Public DS save samples now include a small validated local corpus: the Deth Guild direct `.sav`, the Reddit / Google Drive raw save, and multiple raw saves extracted from GameFAQs Action Replay containers.
 - CI is now an explicit deliverable for the current quality bar, and operator/provenance docs exist for the shipped SNES -> DS path.
 - Next planned work: ingest more public SNES fixtures through the provenance workflow, keep DS save-file hunting active for better controlled variants, and use controlled-fixture work to unlock more DS field ownership starting with CT-009.
 

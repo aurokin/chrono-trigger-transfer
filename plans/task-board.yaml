@@ -37,8 +37,8 @@ progress:
     - Fixture provenance intake is now anchored by a committed schema, an example manifest, and CLI validation/fingerprinting commands so public and local save files can be promoted into evidence without committing the raw payloads.
     - Operator-facing docs now cover the shipped `snes-to-ds` workflow, report interpretation, and the fixture intake process.
     - CI can now lock the current quality bar to the same Ruff, BasedPyright, and pytest commands used locally.
-    - Public SNES raw fixture archives are now available for regression hardening, and at least one public direct-download DS raw `.sav` fixture is now validated locally as an exploration input.
-    - Public DS save sample candidates now exist on GameFAQs and The Tech Game, and the Deth Guild direct `.sav` provides one reusable public raw DS fixture even though the inspected GitHub save-editor / converter codebases did not yield embedded samples.
+    - Public SNES raw fixture archives are now available for regression hardening, and a small public DS raw fixture corpus is now validated locally as exploration input.
+    - Public DS evidence now includes the Deth Guild direct `.sav`, the Reddit / Google Drive raw save, and multiple raw saves extracted from GameFAQs Action Replay `.duc` / `.dst` containers even though the inspected GitHub save-editor / converter codebases did not yield embedded samples.
     - CT-010 remains a data-gathering track after CT-009, not an implementation-unblocked task.
 tasks:
   - id: CT-000

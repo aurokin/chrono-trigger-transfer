@@ -2,10 +2,13 @@
 !/local-data/README.md
 !/local-data/roms/
 !/local-data/saves/
+!/local-data/references/
 /local-data/roms/*
 !/local-data/roms/.gitignore
 /local-data/saves/*
 !/local-data/saves/.gitignore
+/local-data/references/*
+!/local-data/references/.gitignore
 
 # Python / tooling
 /.venv/

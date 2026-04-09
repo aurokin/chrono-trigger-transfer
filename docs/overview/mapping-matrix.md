@@ -60,6 +60,7 @@ The converter should preserve these without attempting semantic edits:
 ## Future expansion order
 
 ### Phase 2
+- build field planners and capability profiles on top of the now-confirmed SNES map and `.dsv` wrapper model
 - verify roster ID ordering
 - verify name-buffer padding behavior
 - expand the read-only DS research CLI only where it materially improves fixture validation

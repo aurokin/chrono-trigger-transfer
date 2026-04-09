@@ -14,9 +14,11 @@ progress:
     - CT-005
   notes:
     - SNES raw adapter work is implemented with contract, regression, and schema coverage.
+    - External research now independently corroborates the SNES SRAM layout and checksum model through `EpochEditor`.
     - The direction-neutral IR landed early and is already integrated with both raw adapters.
     - DS raw adapter work is implemented with synthetic coverage and documented real-save validation.
     - The DeSmuME `.dsv` wrapper adapter is implemented with footer detection, raw unwrap, and rewrap coverage.
+    - External research now independently corroborates the `.dsv` wrapper model through `dsv2sav` and DeSmuME docs.
     - A local DS inspection command now baselines raw `.sav` fixtures, and mixed valid/invalid slot checksum states are covered synthetically with one real-save baseline already captured.
     - A DS-only raw save diff helper now reports changed absolute offsets, slot-local offsets, and known decoded field deltas for controlled-fixture work.
     - Local DS fixture work now has documented naming, snapshot, and compare workflows so future manual captures can be promoted into evidence quickly.
@@ -105,6 +107,8 @@ tasks:
       - Inventory, characters, and progress planners can block cleanly
       - chrono_trigger.ds.safe_v1 profile exists
       - chrono_trigger.snes.safe_v1 profile exists
+    notes:
+      - This work is now better grounded by externally corroborated SNES offsets/checksum behavior and the completed `.dsv` wrapper layer.
     sources: []
 
 

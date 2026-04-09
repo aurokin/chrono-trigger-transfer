@@ -21,6 +21,9 @@ Data Crystal documents the Chrono Trigger SNES SRAM file as `0x2000` bytes total
 
 Data Crystal also lists Chrono Trigger SNES as using `SRAM 8 KiB`. [SRC-03]
 
+`EpochEditor` independently uses the same file size, slot size, checksum region,
+party offsets, save-count offset, and gold offset. [SRC-17]
+
 ## Confirmed slot structure
 
 Per Data Crystal, each save slot is `0x0A00` bytes and includes at least the following fields: [SRC-04]
@@ -74,7 +77,7 @@ Data Crystal describes each SNES character block as `0x50` bytes and lists these
 
 ## Checksum behavior
 
-The open-source SNES save editor loads Chrono Trigger SNES saves as **3 slots of `0x0A00` bytes** and recomputes each checksum into the `0x1FF0` area. [SRC-06]
+The open-source SNES save editor loads Chrono Trigger SNES saves as **3 slots of `0x0A00` bytes** and recomputes each checksum into the `0x1FF0` area. `EpochEditor` independently corroborates the same checksum location and slot-local read model. [SRC-06] [SRC-17]
 
 ### Implement this checksum algorithm
 
@@ -118,6 +121,10 @@ Unknown bytes should not crash parsing. Use either:
 ## Numeric interpretation
 
 Use little-endian numeric reads for multi-byte scalar fields unless a field-specific source contradicts that. The open-source SNES editor uses little-endian 16-bit word reads in its checksum logic. [SRC-06]
+
+### Party empty sentinel
+
+`EpochEditor` also treats `0x80` as the empty-party sentinel in SNES SRAM party slots. [SRC-17]
 
 ## Adapter API recommendation
 

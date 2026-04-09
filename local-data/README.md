@@ -1,6 +1,7 @@
 # Local Data
 
 Put ROMs in `local-data/roms/` and save files in `local-data/saves/`.
+Put cloned external reference repos in `local-data/references/`.
 Organize save files by game and platform when they start to accumulate, for example
 `local-data/saves/chrono-trigger-ds/chrono-trigger-ds-raw-early-slot1.sav`.
 For repeated experiments, prefer a subdirectory per experiment family, for example
@@ -19,5 +20,6 @@ as heuristic triage derived from checksum state, placeholder patterns,
 and warnings, not as confirmed DS semantic fields.
 Also read the paired `confidence` values in the inspection output: some decoded fields outside
 `exploration`, especially DS party names, are still provisional and should not be treated as verified.
+The `references/` folder is for local clones of external codebases we want to study in depth.
 
 The contents of those folders are ignored by Git.

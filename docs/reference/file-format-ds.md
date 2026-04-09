@@ -12,6 +12,10 @@ Accept:
 
 Normalize `.dsv` to raw bytes immediately on read, and optionally re-wrap on write. DeSmuME documents `.dsv` as a raw save file with a footer, with game data beginning at offset `0x0000`. [SRC-13]
 
+An independent converter script (`dsv2sav`) corroborates the same wrapper model:
+`DSV` is raw save payload plus footer, and `DSV ⇔ SAV` is wrapper removal/addition
+rather than semantic conversion. [SRC-18]
+
 ## DS-only content matters
 
 Nintendo’s official DS page confirms the DS release adds:
@@ -163,4 +167,3 @@ The converter may own only these DS fields in v1:
 - target slot save count
 
 Everything else stays preserved from the DS template.
-

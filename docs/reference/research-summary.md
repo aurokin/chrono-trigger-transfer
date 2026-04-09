@@ -11,7 +11,9 @@ This document turns the collected research into actionable engineering conclusio
 
 ### Tier B — open-source tooling with inspectable code
 - SNES save editor source (`mcred/chrono-trigger-save-editor`). [SRC-06]
+- SNES SRAM editor source (`codergal6502/EpochEditor`). [SRC-17]
 - DS save editor source (`turtle-insect/ChronoTrigger`). [SRC-07] [SRC-08] [SRC-09] [SRC-10] [SRC-11] [SRC-12]
+- `.dsv` conversion script (`j-tai/dsv2sav`). [SRC-18]
 
 ### Tier C — community reverse-engineering and guides
 - Data Crystal SNES technical pages. [SRC-03] [SRC-04] [SRC-05]
@@ -26,6 +28,8 @@ Public technical sources and an open-source save editor agree on:
 - three slots of 0x0A00 bytes each,
 - checksum storage near the end of the file,
 - stable offsets for inventory, party, names, gold, time, world, coordinates, and character blocks. [SRC-03] [SRC-04] [SRC-06]
+
+External corroboration is now stronger than before: `EpochEditor` independently matches the same slot lengths, checksum storage, active-party offsets, save-count offset, gold offset, and empty-party sentinel behavior. [SRC-17]
 
 **Engineering consequence:** the SNES side can be treated as a solved parser problem for an MVP.
 
@@ -49,7 +53,7 @@ But the same public sources do **not** provide a complete, authoritative map for
 **Engineering consequence:** a full destructive rewrite of a DS slot is too risky for v1.
 
 ### 3) `.dsv` is a wrapper, not the canonical DS payload
-DeSmuME documents its `.dsv` as raw save data plus emulator-specific footer data, and explicitly says game data starts at offset `0x0000`. [SRC-13]
+DeSmuME documents its `.dsv` as raw save data plus emulator-specific footer data, and explicitly says game data starts at offset `0x0000`. An independent conversion script (`dsv2sav`) and public converter tooling corroborate the same wrapper model in practice. [SRC-13] [SRC-18]
 
 **Engineering consequence:** normalize `.dsv` to raw `.sav` internally, and re-wrap only on output if needed.
 
@@ -80,6 +84,18 @@ while leaving:
 - extras
 
 untouched until each mapping is verified.
+
+### D) Planner and writer work is now better grounded than the remaining DS reverse engineering
+The external research materially reduces source risk for:
+- SNES planner inputs,
+- DS `.dsv` unwrap/rewrap support,
+- safe template-first orchestration.
+
+But it does **not** eliminate the need for local controlled fixtures for:
+- DS party verification,
+- DS item dictionaries,
+- DS status blocks,
+- DS story/location mapping.
 
 ### C) Preserve every unowned byte
 The writer should follow a strict ownership model:
@@ -117,3 +133,9 @@ Add controlled-diff tooling and fixture generation so that remaining DS offsets 
 
 That sequencing keeps the first delivery useful while making later expansion much easier.
 
+## Immediate planning impact
+
+This source pass does not close the remaining DS semantic questions, but it does strengthen the basis for:
+- proceeding with field planners and capability profiles (`CT-005`)
+- keeping `.dsv` handling as a dedicated wrapper layer
+- optionally tightening SNES reference docs and invariants further using `EpochEditor` as an independent cross-check

@@ -5,14 +5,21 @@ progress:
   completed:
     - CT-000
     - CT-001
+    - CT-002
   implemented_early:
     - CT-004
   next_up:
-    - CT-002
+    - CT-002A
     - CT-003
   notes:
     - SNES raw adapter work is implemented with contract, regression, and schema coverage.
-    - The direction-neutral IR is in code now, ahead of the DS adapter task it also depends on.
+    - The direction-neutral IR landed early and is already integrated with both raw adapters.
+    - DS raw adapter work is implemented with synthetic parse/IR/checksum coverage; the next follow-up is controlled real-save validation before CT-003.
+    - A local DS inspection command now baselines raw `.sav` fixtures, and mixed valid/invalid slot checksum states are covered synthetically with one real-save baseline already captured.
+    - A DS-only raw save diff helper now reports changed absolute offsets, slot-local offsets, and known decoded field deltas for controlled-fixture work.
+    - Local DS fixture work now has documented naming, snapshot, and compare workflows so future manual captures can be promoted into evidence quickly.
+    - One real before/after DS party-order pair now corroborates `0 = Crono`, `2 = Lucca`, and `4 = Frog`, but the pair is contaminated by save-count, unknown-byte, and tail changes, so CT-009 remains open.
+    - A read-only DS research CLI exists early for inspect/snapshot/compare workflows; the broader conversion CLI in CT-007 remains pending because slot selection, conversion planning, and `.dsv` support are not implemented yet.
 tasks:
   - id: CT-000
     title: Establish core repository boundaries and contracts
@@ -49,10 +56,23 @@ tasks:
       - Emits Chrono Trigger canonical IR for confirmed fields
     sources: [SRC-07, SRC-08, SRC-09, SRC-10, SRC-11, SRC-12]
 
+  - id: CT-002A
+    title: Validate DS raw adapter against real raw-save fixtures
+    priority: P0
+    depends_on: [CT-002]
+    done_when:
+      - At least one real raw DS save baseline is captured with inspection output
+      - At least one controlled before/after raw DS save pair is compared and documented
+      - Real-save validation boundaries are explicit before CT-003 starts
+    notes:
+      - A contaminated real before/after party-order pair is already captured locally and documented.
+      - That pair corroborates `0 = Crono`, `2 = Lucca`, and `4 = Frog`, but it is not clean enough to close CT-009.
+    sources: []
+
   - id: CT-003
     title: Implement DeSmuME .dsv unwrap/rewrap adapter
     priority: P0
-    depends_on: [CT-000]
+    depends_on: [CT-000, CT-002A]
     done_when:
       - Detects DSV footer cookie
       - Unwraps raw save bytes
@@ -139,6 +159,9 @@ tasks:
       - Party bytes mapped to concrete roster identities
       - Empty sentinel behavior confirmed
       - Mapping documented and tested
+    notes:
+      - Real-save evidence now corroborates `0 = Crono`, `2 = Lucca`, and `4 = Frog`.
+      - Remaining roster IDs and clean single-variable confirmation are still pending.
     sources: [SRC-08, SRC-10, SRC-11]
 
   - id: CT-010

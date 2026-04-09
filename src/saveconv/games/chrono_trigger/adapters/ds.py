@@ -1,0 +1,433 @@
+"""DS raw save adapter for Chrono Trigger."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import Final
+
+from saveconv.core.errors import SaveconvError
+from saveconv.games.chrono_trigger.adapters.snes import CHARACTER_NAMES
+from saveconv.games.chrono_trigger.ir import (
+    CanonicalDict,
+    CharactersCanonicalDict,
+    ChronoTriggerIr,
+    FormatSpecificDict,
+    MetaDict,
+    NamesCharactersDict,
+    NativeDict,
+    OpaqueDict,
+    ProgressCanonicalDict,
+)
+
+HEADER_SIZE: Final[int] = 0x28
+FILE_HEADER_MARKER_OFFSET: Final[int] = 0x04
+FILE_HEADER_MARKER_TEXT: Final[str] = "フォーマット済みファイルデータ"
+FILE_HEADER_MARKER_BYTES: Final[bytes] = FILE_HEADER_MARKER_TEXT.encode("shift_jis")
+SLOT_BASE: Final[int] = 0x28
+SLOT_SIZE: Final[int] = 0x2800
+SLOT_COUNT: Final[int] = 3
+MIN_FILE_SIZE: Final[int] = SLOT_BASE + SLOT_COUNT * SLOT_SIZE
+CHECKSUM_OFFSET: Final[int] = 0x0000
+CHECKSUM_SIZE: Final[int] = 4
+SILVER_POINTS_OFFSET: Final[int] = 0x027A
+CAT_FOOD_OFFSET: Final[int] = 0x0287
+STATUS_BLOCK_OFFSET: Final[int] = 0x045C
+STATUS_BLOCK_SIZE: Final[int] = 96
+NAME_OFFSET: Final[int] = 0x0C98
+NAME_STRIDE: Final[int] = 16
+NAME_TEXT_LENGTH: Final[int] = 10
+EPOCH_NAME_OFFSET: Final[int] = 0x0D08
+PARTY_OFFSET: Final[int] = 0x0D38
+PARTY_SIZE: Final[int] = 3
+PARTY_EMPTY_SENTINEL: Final[int] = 0x80
+MONEY_OFFSET: Final[int] = 0x0D44
+SAVE_COUNT_OFFSET: Final[int] = 0x0D48
+
+PARTY_ID_TO_NAME: Final[dict[int, str]] = {
+    # Local raw-save diffs corroborate 0=Crono, 2=Lucca, and 4=Frog.
+    # The remaining IDs stay provisional until CT-009 controlled fixtures
+    # cover the rest of the roster.
+    0: "Crono",
+    1: "Marle",
+    2: "Lucca",
+    3: "Robo",
+    4: "Frog",
+    5: "Ayla",
+    6: "Magus",
+}
+
+
+class DsAdapterError(SaveconvError):
+    """Raised when DS save parsing or validation fails."""
+
+
+@dataclass(frozen=True, slots=True)
+class DsSlot:
+    """One extracted DS save slot."""
+
+    index: int
+    offset: int
+    data: bytes
+
+
+@dataclass(frozen=True, slots=True)
+class DsChecksumStatus:
+    """Checksum validation results for all visible DS slots."""
+
+    expected: tuple[int, ...]
+    actual: tuple[int, ...]
+
+    def is_valid(self) -> bool:
+        """Return whether all slot checksum entries match."""
+
+        return self.expected == self.actual
+
+
+@dataclass(frozen=True, slots=True)
+class DecodedParty:
+    """Decoded party names plus raw IDs that remain unknown."""
+
+    active: tuple[str, ...]
+    raw_ids: tuple[int, int, int]
+    unknown_ids: tuple[int, ...]
+
+
+@dataclass(frozen=True, slots=True)
+class DsSaveFile:
+    """Parsed DS file-level view."""
+
+    raw_bytes: bytes
+    slots: tuple[DsSlot, ...]
+    header_marker: str
+    checksum_status: DsChecksumStatus
+
+
+class DsSaveAdapter:
+    """Parser/validator for raw Chrono Trigger DS save files."""
+
+    format_id = "ds-raw"
+
+    def parse(self, raw_bytes: bytes) -> DsSaveFile:
+        """Parse a raw DS save file with three visible adventure slots."""
+
+        validate_file_size(raw_bytes)
+        header_marker = validate_header_marker(raw_bytes)
+        slots = extract_slots(raw_bytes)
+        checksum_status = validate_ds_checksums(raw_bytes, slots=slots)
+        return DsSaveFile(
+            raw_bytes=raw_bytes,
+            slots=slots,
+            header_marker=header_marker,
+            checksum_status=checksum_status,
+        )
+
+    def extract_ir(self, save_file: DsSaveFile, slot_index: int) -> ChronoTriggerIr:
+        """Decode one DS slot into the direction-neutral Chrono Trigger IR."""
+
+        validate_slot_index(slot_index)
+        slot = save_file.slots[slot_index]
+        names = decode_slot_names(slot.data)
+        epoch_name = decode_ds_text(
+            slot.data[EPOCH_NAME_OFFSET : EPOCH_NAME_OFFSET + NAME_TEXT_LENGTH]
+        )
+        party = decode_party(slot.data)
+        checksum_valid = (
+            save_file.checksum_status.expected[slot_index]
+            == save_file.checksum_status.actual[slot_index]
+        )
+        warnings: list[str] = []
+        if names_have_replacement_characters(names) or text_has_replacement_characters(epoch_name):
+            warnings.append("unsupported DS Shift_JIS bytes rendered as replacement text")
+        if party.unknown_ids:
+            warnings.append(
+                "unknown DS party IDs preserved in native.source.format_specific.unknown_party_ids"
+            )
+        name_confidence = (
+            "provisional"
+            if names_have_replacement_characters(names)
+            or text_has_replacement_characters(epoch_name)
+            else "confirmed"
+        )
+        party_confidence = (
+            "confirmed"
+            if not party.active and not party.unknown_ids
+            else "provisional"
+        )
+        name_characters: NamesCharactersDict = {
+            "Crono": names[0],
+            "Marle": names[1],
+            "Lucca": names[2],
+            "Robo": names[3],
+            "Frog": names[4],
+            "Ayla": names[5],
+            "Magus": names[6],
+        }
+        canonical_characters: CharactersCanonicalDict = {
+            "Crono": {},
+            "Marle": {},
+            "Lucca": {},
+            "Robo": {},
+            "Frog": {},
+            "Ayla": {},
+            "Magus": {},
+        }
+        progress: ProgressCanonicalDict = {
+            "timer": None,
+            "world": None,
+            "position": None,
+            "story_state": None,
+        }
+        format_specific: FormatSpecificDict = {
+            "header_marker": save_file.header_marker,
+            "slot_offset": slot.offset,
+            "party_ids": list(party.raw_ids),
+            "unknown_party_ids": list(party.unknown_ids),
+        }
+        meta: MetaDict = {
+            "game": "chrono-trigger",
+            "source": {
+                "format": self.format_id,
+                "slot": slot_index,
+                "region": None,
+            },
+            "parser_version": "v1",
+            "checksum_valid": checksum_valid,
+            "warnings": warnings,
+        }
+        canonical: CanonicalDict = {
+            "names": {
+                "characters": name_characters,
+                "epoch": epoch_name,
+            },
+            "resources": {
+                "gold": read_u32le(slot.data, MONEY_OFFSET),
+                "save_count": read_u32le(slot.data, SAVE_COUNT_OFFSET),
+                "silver_points": slot.data[SILVER_POINTS_OFFSET],
+                "cat_food": slot.data[CAT_FOOD_OFFSET],
+            },
+            "party": {
+                "active": list(party.active),
+            },
+            "characters": canonical_characters,
+            "inventory": {
+                "native_items": [],
+                "canonical_items": [],
+                "mapping_ready": False,
+            },
+            "progress": progress,
+        }
+        native: NativeDict = {
+            "source": {
+                "format_specific": format_specific,
+                "offsets": {
+                    "silver_points": [slot.offset + SILVER_POINTS_OFFSET],
+                    "cat_food": [slot.offset + CAT_FOOD_OFFSET],
+                    "character_status_blocks": [
+                        slot.offset + STATUS_BLOCK_OFFSET + index * STATUS_BLOCK_SIZE
+                        for index in range(len(CHARACTER_NAMES))
+                    ],
+                    "character_names": [
+                        slot.offset + NAME_OFFSET + index * NAME_STRIDE
+                        for index in range(len(CHARACTER_NAMES))
+                    ],
+                    "epoch_name": [slot.offset + EPOCH_NAME_OFFSET],
+                    "party": [
+                        slot.offset + PARTY_OFFSET,
+                        slot.offset + PARTY_OFFSET + 1,
+                        slot.offset + PARTY_OFFSET + 2,
+                    ],
+                    "gold": list(range(slot.offset + MONEY_OFFSET, slot.offset + MONEY_OFFSET + 4)),
+                    "save_count": list(
+                        range(slot.offset + SAVE_COUNT_OFFSET, slot.offset + SAVE_COUNT_OFFSET + 4)
+                    ),
+                },
+                "raw_checksum": {
+                    "expected": save_file.checksum_status.expected[slot_index],
+                    "actual": save_file.checksum_status.actual[slot_index],
+                },
+            },
+            "target_templates": {},
+        }
+        opaque: OpaqueDict = {
+            "notes": [],
+            "unknown_regions": [],
+        }
+
+        return ChronoTriggerIr(
+            meta=meta,
+            canonical=canonical,
+            native=native,
+            confidence={
+                "canonical.names": name_confidence,
+                "canonical.resources.gold": "confirmed",
+                "canonical.resources.save_count": "confirmed",
+                "canonical.resources.silver_points": "confirmed",
+                "canonical.resources.cat_food": "confirmed",
+                "canonical.party.active": party_confidence,
+                "canonical.characters": "unknown",
+                "canonical.inventory": "unknown",
+                "canonical.progress.timer": "unknown",
+                "canonical.progress.world": "unknown",
+                "canonical.progress.position": "unknown",
+                "canonical.progress.story_state": "unknown",
+            },
+            opaque=opaque,
+        )
+
+
+def validate_file_size(raw_bytes: bytes) -> None:
+    """Reject DS save buffers that are too short for the visible slot region."""
+
+    if len(raw_bytes) < MIN_FILE_SIZE:
+        raise DsAdapterError(
+            f"invalid DS save size: expected at least 0x{MIN_FILE_SIZE:X}, got 0x{len(raw_bytes):X}"
+        )
+
+
+def validate_header_marker(raw_bytes: bytes) -> str:
+    """Return the expected header marker or raise if it does not match."""
+
+    validate_file_size(raw_bytes)
+    actual = raw_bytes[
+        FILE_HEADER_MARKER_OFFSET : FILE_HEADER_MARKER_OFFSET + len(FILE_HEADER_MARKER_BYTES)
+    ]
+    if actual != FILE_HEADER_MARKER_BYTES:
+        raise DsAdapterError("invalid DS header marker")
+    return FILE_HEADER_MARKER_TEXT
+
+
+def ds_abs(slot_index: int, local_offset: int) -> int:
+    """Convert one slot-local address to its absolute file offset."""
+
+    validate_slot_index(slot_index)
+    if not 0 <= local_offset < SLOT_SIZE:
+        raise DsAdapterError(f"local offset out of range: 0x{local_offset:X}")
+    return SLOT_BASE + slot_index * SLOT_SIZE + local_offset
+
+
+def extract_slots(raw_bytes: bytes) -> tuple[DsSlot, ...]:
+    """Extract the three visible DS save slots."""
+
+    validate_file_size(raw_bytes)
+    return tuple(
+        DsSlot(
+            index=slot_index,
+            offset=ds_abs(slot_index, 0),
+            data=raw_bytes[ds_abs(slot_index, 0) : ds_abs(slot_index, 0) + SLOT_SIZE],
+        )
+        for slot_index in range(SLOT_COUNT)
+    )
+
+
+def read_bytes(data: bytes, offset: int, length: int) -> bytes:
+    """Read a fixed-width byte slice or raise when it is out of bounds."""
+
+    if offset < 0 or length < 0 or offset + length > len(data):
+        raise DsAdapterError(
+            f"read out of bounds: offset=0x{offset:X}, length=0x{length:X}, size=0x{len(data):X}"
+        )
+    return data[offset : offset + length]
+
+
+def read_u32le(data: bytes, offset: int) -> int:
+    """Read an unsigned 32-bit little-endian value."""
+
+    return int.from_bytes(read_bytes(data, offset, 4), "little")
+
+
+def compute_slot_checksum(slot_bytes: bytes) -> int:
+    """Compute the DS slot checksum from local offset 0x0004 onward."""
+
+    if len(slot_bytes) != SLOT_SIZE:
+        raise DsAdapterError(f"invalid DS slot checksum input length: 0x{len(slot_bytes):X}")
+    return sum(slot_bytes[CHECKSUM_OFFSET + CHECKSUM_SIZE :])
+
+
+def validate_ds_checksums(
+    raw_bytes: bytes, *, slots: tuple[DsSlot, ...] | None = None
+) -> DsChecksumStatus:
+    """Validate the visible DS slot checksums stored in the file."""
+
+    validate_file_size(raw_bytes)
+    extracted_slots = slots if slots is not None else extract_slots(raw_bytes)
+    expected = tuple(read_u32le(slot.data, CHECKSUM_OFFSET) for slot in extracted_slots)
+    actual = tuple(compute_slot_checksum(slot.data) for slot in extracted_slots)
+    return DsChecksumStatus(expected=expected, actual=actual)
+
+
+def write_ds_slot_checksum(raw_bytes: bytes, slot_index: int) -> bytes:
+    """Return a copy of ``raw_bytes`` with one visible slot checksum rewritten."""
+
+    validate_file_size(raw_bytes)
+    validate_slot_index(slot_index)
+    out = bytearray(raw_bytes)
+    slot_offset = ds_abs(slot_index, 0)
+    slot_bytes = raw_bytes[slot_offset : slot_offset + SLOT_SIZE]
+    checksum = compute_slot_checksum(slot_bytes)
+    out[slot_offset + CHECKSUM_OFFSET : slot_offset + CHECKSUM_SIZE] = checksum.to_bytes(
+        4, "little"
+    )
+    return bytes(out)
+
+
+def decode_ds_text(text_bytes: bytes) -> str:
+    """Decode one fixed-width Shift_JIS text field conservatively."""
+
+    raw_text = text_bytes.split(b"\x00", 1)[0]
+    return raw_text.decode("shift_jis", errors="replace")
+
+
+def decode_slot_names(slot_bytes: bytes) -> tuple[str, ...]:
+    """Decode the seven playable-character name fields from a DS slot."""
+
+    return tuple(
+        decode_ds_text(
+            slot_bytes[
+                NAME_OFFSET
+                + index * NAME_STRIDE : NAME_OFFSET
+                + index * NAME_STRIDE
+                + NAME_TEXT_LENGTH
+            ]
+        )
+        for index in range(len(CHARACTER_NAMES))
+    )
+
+
+def text_has_replacement_characters(text: str) -> bool:
+    """Return whether Shift_JIS decoding inserted replacement characters."""
+
+    return "\ufffd" in text
+
+
+def names_have_replacement_characters(names: tuple[str, ...]) -> bool:
+    """Return whether any decoded DS name contains replacement characters."""
+
+    return any(text_has_replacement_characters(name) for name in names)
+
+
+def decode_party(slot_bytes: bytes) -> DecodedParty:
+    """Decode the active party ordering from a DS slot."""
+
+    raw_ids = tuple(slot_bytes[PARTY_OFFSET : PARTY_OFFSET + PARTY_SIZE])
+    active: list[str] = []
+    unknown_ids: list[int] = []
+    for value in raw_ids:
+        if value == PARTY_EMPTY_SENTINEL:
+            continue
+        name = PARTY_ID_TO_NAME.get(value)
+        if name is None:
+            unknown_ids.append(value)
+            continue
+        active.append(name)
+    return DecodedParty(
+        active=tuple(active),
+        raw_ids=(raw_ids[0], raw_ids[1], raw_ids[2]),
+        unknown_ids=tuple(unknown_ids),
+    )
+
+
+def validate_slot_index(slot_index: int) -> None:
+    """Reject slot indexes outside the visible DS slot range."""
+
+    if not 0 <= slot_index < SLOT_COUNT:
+        raise DsAdapterError(f"slot index out of range: {slot_index}")

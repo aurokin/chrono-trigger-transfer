@@ -14,9 +14,9 @@ This matrix separates what is ready now from what is blocked.
 |---|---|---|---|---|
 | Save count | `0x59C` (1 byte) | `0x0D48` (u32) | Confirmed | Direct numeric widening |
 | Gold | `0x5E0` (3 bytes) | `0x0D44` (u32) | Confirmed | Clamp to DS-safe range if needed |
-| Party slot 1 | `0x580` | `0x0D38` | Provisional | DS party bytes confirmed; roster ordering needs fixture |
-| Party slot 2 | `0x581` | `0x0D39` | Provisional | same caution |
-| Party slot 3 | `0x582` | `0x0D3A` | Provisional | same caution |
+| Party slot 1 | `0x580` | `0x0D38` | Provisional | DS party bytes confirmed; ID `0 = Crono` corroborated by real-save diff, full roster still needs controlled fixtures |
+| Party slot 2 | `0x581` | `0x0D39` | Provisional | ID `2 = Lucca` corroborated by real-save diff, but pair was contaminated by extra changes |
+| Party slot 3 | `0x582` | `0x0D3A` | Provisional | ID `4 = Frog` corroborated by real-save diff, but pair was contaminated by extra changes |
 | Character names (7) | `0x5B0 + i*6` | `0x0C98 + i*16` | Confirmed | Decode SNES text, encode Shift_JIS up to 10 bytes |
 | Epoch name | `0x5B0 + 7*6` | `0x0D08` | Confirmed | Treat as separate name field on DS |
 | Silver Points | no confirmed SNES mapping in this folder | `0x027A` | Blocked | DS target known; SNES source not confirmed here |
@@ -62,7 +62,7 @@ The converter should preserve these without attempting semantic edits:
 ### Phase 2
 - verify roster ID ordering
 - verify name-buffer padding behavior
-- add CLI diff/debug output
+- expand the read-only DS research CLI only where it materially improves fixture validation
 
 ### Phase 3
 - inventory/equipment crosswalk
@@ -76,6 +76,9 @@ The converter should preserve these without attempting semantic edits:
 
 ### Party verification
 Create one DS save per possible active-party member in slot 1, diff the target byte, and confirm roster ordering.
+Current evidence:
+- one real-save pair corroborates `0 = Crono`, `2 = Lucca`, and `4 = Frog`
+- that pair also changed save count, unknown slot-local bytes near `0x0D4C`, `0x0D5C`, `0x0D70`, `0x21E8`, and tail bytes, so it is not sufficient to close CT-009
 
 ### Name verification
 Rename one character at a time in DS, export raw saves, and confirm:

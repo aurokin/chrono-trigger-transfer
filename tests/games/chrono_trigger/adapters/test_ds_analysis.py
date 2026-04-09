@@ -1,0 +1,257 @@
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Any
+
+from saveconv.games.chrono_trigger.adapters.ds import MONEY_OFFSET, SLOT_BASE, SLOT_SIZE
+from saveconv.games.chrono_trigger.adapters.ds_analysis import (
+    build_diagnostic_changes,
+    build_experiment_assessment,
+    build_offset_ranges,
+    build_semantic_value_units_changed,
+    build_slot_change_report,
+    classify_ds_slot_state,
+    default_snapshot_path,
+)
+
+
+def test_build_offset_ranges_collapses_contiguous_runs() -> None:
+    assert build_offset_ranges([]) == []
+    assert build_offset_ranges([5, 6, 8, 10, 11, 11]) == [
+        {"start": 5, "end": 6},
+        {"start": 8, "end": 8},
+        {"start": 10, "end": 11},
+    ]
+
+
+def test_default_snapshot_path_replaces_suffix() -> None:
+    assert default_snapshot_path(Path("fixture.sav")) == Path("fixture.inspect.json")
+
+
+def test_classify_ds_slot_state_detects_valid_placeholder_and_unknown() -> None:
+    valid_slot: dict[str, Any] = {
+        "checksum_valid": True,
+        "warnings": [],
+        "resources": {
+            "gold": 123,
+            "save_count": 1,
+            "silver_points": 4,
+            "cat_food": 0,
+        },
+        "party_ids": [0, 1, 2],
+        "unknown_party_ids": [],
+        "epoch_name": "Epoch",
+        "character_names": {"Crono": "Crono"},
+    }
+    placeholder_slot: dict[str, Any] = {
+        "checksum_valid": False,
+        "warnings": ["unsupported DS Shift_JIS bytes rendered as replacement text"],
+        "resources": {
+            "gold": 0xFFFFFFFF,
+            "save_count": 0xFFFFFFFF,
+            "silver_points": 0xFF,
+            "cat_food": 0xFF,
+        },
+        "party_ids": [0xFF, 0xFF, 0xFF],
+        "unknown_party_ids": [0xFF, 0xFF, 0xFF],
+        "epoch_name": "\ufffd" * 10,
+        "character_names": {"Crono": "\ufffd" * 10},
+    }
+    unknown_slot: dict[str, Any] = {
+        "checksum_valid": True,
+        "warnings": ["unexpected but decodable slot state"],
+        "resources": {
+            "gold": 123,
+            "save_count": 1,
+            "silver_points": 4,
+            "cat_food": 0,
+        },
+        "party_ids": [0, 1, 2],
+        "unknown_party_ids": [],
+        "epoch_name": "Epoch",
+        "character_names": {"Crono": "Crono"},
+    }
+    invalid_checksum_slot: dict[str, Any] = {
+        "checksum_valid": False,
+        "warnings": ["checksum mismatch"],
+        "resources": {
+            "gold": 123,
+            "save_count": 1,
+            "silver_points": 4,
+            "cat_food": 0,
+        },
+        "party_ids": [0, 1, 2],
+        "unknown_party_ids": [],
+        "epoch_name": "Epoch",
+        "character_names": {"Crono": "Crono"},
+    }
+
+    assert classify_ds_slot_state(valid_slot) == "valid"
+    assert classify_ds_slot_state(placeholder_slot) == "placeholder_like"
+    assert classify_ds_slot_state(invalid_checksum_slot) == "invalid_checksum"
+    assert classify_ds_slot_state(unknown_slot) == "unknown"
+
+
+def test_build_slot_change_report_separates_checksum_known_and_unknown_offsets() -> None:
+    slot_zero_money = SLOT_BASE + MONEY_OFFSET
+    slot_one_unknown = SLOT_BASE + SLOT_SIZE + 0x0200
+
+    slot_changes = build_slot_change_report(
+        [SLOT_BASE, SLOT_BASE + 1, slot_zero_money, slot_zero_money + 1, slot_one_unknown]
+    )
+
+    assert slot_changes[0]["changed_local_offsets"] == [0, 1, MONEY_OFFSET, MONEY_OFFSET + 1]
+    assert slot_changes[0]["checksum_local_offsets"] == [0, 1]
+    assert slot_changes[0]["known_field_local_offsets"] == [MONEY_OFFSET, MONEY_OFFSET + 1]
+    assert slot_changes[0]["unknown_local_offsets"] == []
+    assert slot_changes[0]["checksum_only"] is False
+    assert slot_changes[1]["changed_local_offsets"] == [0x0200]
+    assert slot_changes[1]["checksum_local_offsets"] == []
+    assert slot_changes[1]["known_field_local_offsets"] == []
+    assert slot_changes[1]["unknown_local_offsets"] == [0x0200]
+    assert slot_changes[2]["changed_local_offsets"] == []
+
+
+def test_build_experiment_assessment_marks_clean_and_contaminated_pairs() -> None:
+    clean = build_experiment_assessment(
+        header_changed_offsets=[],
+        tail_changed_offsets=[],
+        unknown_slot_changed_offsets=[],
+        known_field_changes=[{"field": "epoch_name"}],
+        diagnostic_changes=[],
+    )
+    contaminated = build_experiment_assessment(
+        header_changed_offsets=[],
+        tail_changed_offsets=[0x7828],
+        unknown_slot_changed_offsets=[0x0D4C],
+        known_field_changes=[{"field": "party_ids"}, {"field": "resources"}],
+        diagnostic_changes=[],
+    )
+
+    assert clean == {
+        "status": "clean_candidate",
+        "semantic_fields_changed": ["epoch_name"],
+        "semantic_value_units_changed": ["epoch_name"],
+        "semantic_domains_changed": ["names"],
+        "reasons": [],
+        "note": "heuristic experiment assessment for fixture triage, not a confirmed save semantic",
+    }
+    assert contaminated["status"] == "contaminated"
+    assert contaminated["semantic_fields_changed"] == ["party_ids", "resources"]
+    assert contaminated["semantic_value_units_changed"] == ["party", "resources"]
+    assert contaminated["semantic_domains_changed"] == ["party", "resources"]
+    assert contaminated["reasons"] == [
+        "tail bytes changed",
+        "unknown slot-region bytes changed",
+        "multiple semantic values changed",
+    ]
+
+
+def test_build_experiment_assessment_collapses_party_fields_into_one_domain() -> None:
+    assessment = build_experiment_assessment(
+        header_changed_offsets=[],
+        tail_changed_offsets=[],
+        unknown_slot_changed_offsets=[],
+        known_field_changes=[
+            {"field": "party_active"},
+            {"field": "party_ids"},
+            {"field": "unknown_party_ids"},
+        ],
+        diagnostic_changes=[],
+    )
+
+    assert assessment == {
+        "status": "clean_candidate",
+        "semantic_fields_changed": ["party_active", "party_ids", "unknown_party_ids"],
+        "semantic_value_units_changed": ["party"],
+        "semantic_domains_changed": ["party"],
+        "reasons": [],
+        "note": "heuristic experiment assessment for fixture triage, not a confirmed save semantic",
+    }
+
+
+def test_build_semantic_value_units_changed_expands_composite_fields() -> None:
+    units = build_semantic_value_units_changed(
+        [
+            {
+                "field": "resources",
+                "before": {"gold": 10, "save_count": 1, "silver_points": 2, "cat_food": 3},
+                "after": {"gold": 11, "save_count": 4, "silver_points": 2, "cat_food": 3},
+            },
+            {
+                "field": "character_names",
+                "before": {"Crono": "Crono", "Marle": "Marle"},
+                "after": {"Crono": "Hero", "Marle": "Nadia"},
+            },
+            {
+                "field": "party_ids",
+                "before": [0, 1, 2],
+                "after": [0, 2, 1],
+            },
+        ]
+    )
+
+    assert units == [
+        "character_names.Crono",
+        "character_names.Marle",
+        "party",
+        "resources.gold",
+        "resources.save_count",
+    ]
+
+
+def test_build_semantic_value_units_changed_falls_back_without_value_payloads() -> None:
+    units = build_semantic_value_units_changed(
+        [
+            {"field": "resources"},
+            {"field": "party_ids"},
+            {"field": "epoch_name"},
+        ]
+    )
+
+    assert units == ["epoch_name", "party", "resources"]
+
+
+def test_build_diagnostic_changes_preserves_field_order_across_levels() -> None:
+    before_report: dict[str, Any] = {
+        "slots": [
+            {
+                "checksum_valid": True,
+                "warnings": [],
+                "confidence": {
+                    "canonical.names": "confirmed",
+                    "canonical.party.active": "provisional",
+                },
+                "exploration": {
+                    "slot_state": "valid",
+                    "slot_state_note": "before",
+                },
+            }
+        ]
+    }
+    after_report: dict[str, Any] = {
+        "slots": [
+            {
+                "checksum_valid": False,
+                "warnings": ["checksum mismatch"],
+                "confidence": {
+                    "canonical.names": "provisional",
+                    "canonical.party.active": "unknown",
+                },
+                "exploration": {
+                    "slot_state": "invalid_checksum",
+                    "slot_state_note": "after",
+                },
+            }
+        ]
+    }
+
+    changes = build_diagnostic_changes(before_report, after_report)
+
+    assert [change["field"] for change in changes] == [
+        "checksum_valid",
+        "warnings",
+        "confidence",
+        "exploration.slot_state",
+        "exploration.slot_state_note",
+    ]

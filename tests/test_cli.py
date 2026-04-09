@@ -1,9 +1,120 @@
 from __future__ import annotations
 
+import json
+from pathlib import Path
+
 import pytest
 
 from saveconv import __version__
 from saveconv.cli import build_parser, main
+from saveconv.games.chrono_trigger.adapters.ds import (
+    CAT_FOOD_OFFSET,
+    EPOCH_NAME_OFFSET,
+    FILE_HEADER_MARKER_BYTES,
+    FILE_HEADER_MARKER_OFFSET,
+    MIN_FILE_SIZE,
+    MONEY_OFFSET,
+    NAME_OFFSET,
+    NAME_STRIDE,
+    NAME_TEXT_LENGTH,
+    PARTY_ID_TO_NAME,
+    PARTY_OFFSET,
+    SAVE_COUNT_OFFSET,
+    SILVER_POINTS_OFFSET,
+    SLOT_BASE,
+    SLOT_SIZE,
+    write_ds_slot_checksum,
+)
+
+
+def _encode_ds_text(text: str) -> bytes:
+    payload = text.encode("shift_jis")
+    if len(payload) > NAME_TEXT_LENGTH:
+        raise AssertionError("test fixture text exceeds DS text length")
+    return payload + b"\x00" * (NAME_TEXT_LENGTH - len(payload))
+
+
+def _make_ds_slot(*, money: int, save_count: int, silver_points: int, cat_food: int) -> bytes:
+    slot = bytearray(SLOT_SIZE)
+    slot[SILVER_POINTS_OFFSET] = silver_points
+    slot[CAT_FOOD_OFFSET] = cat_food
+    slot[EPOCH_NAME_OFFSET : EPOCH_NAME_OFFSET + NAME_TEXT_LENGTH] = _encode_ds_text("Epoch")
+    slot[PARTY_OFFSET : PARTY_OFFSET + 3] = b"\x00\x01\x02"
+    slot[MONEY_OFFSET : MONEY_OFFSET + 4] = money.to_bytes(4, "little")
+    slot[SAVE_COUNT_OFFSET : SAVE_COUNT_OFFSET + 4] = save_count.to_bytes(4, "little")
+    for index, name in enumerate(("Crono", "Marle", "Lucca", "Robo", "Frog", "Ayla", "Magus")):
+        start = NAME_OFFSET + index * NAME_STRIDE
+        slot[start : start + NAME_TEXT_LENGTH] = _encode_ds_text(name)
+    return bytes(slot)
+
+
+def _write_ds_raw_fixture(path: Path) -> None:
+    raw = bytearray(MIN_FILE_SIZE)
+    raw[FILE_HEADER_MARKER_OFFSET : FILE_HEADER_MARKER_OFFSET + len(FILE_HEADER_MARKER_BYTES)] = (
+        FILE_HEADER_MARKER_BYTES
+    )
+    for slot_index, slot in enumerate(
+        (
+            _make_ds_slot(money=12345, save_count=7, silver_points=9, cat_food=1),
+            _make_ds_slot(money=54321, save_count=8, silver_points=4, cat_food=2),
+            _make_ds_slot(money=111, save_count=9, silver_points=0, cat_food=3),
+        )
+    ):
+        start = SLOT_BASE + slot_index * SLOT_SIZE
+        raw[start : start + SLOT_SIZE] = slot
+    out = bytes(raw)
+    for slot_index in range(3):
+        out = write_ds_slot_checksum(out, slot_index)
+    path.write_bytes(out)
+
+
+def _mutate_ds_raw_fixture(path: Path) -> None:
+    raw = bytearray(path.read_bytes())
+    raw[0] = 0xAA
+    money_start = SLOT_BASE + MONEY_OFFSET
+    raw[money_start : money_start + 4] = (54321).to_bytes(4, "little")
+    out = write_ds_slot_checksum(bytes(raw), 0)
+    path.write_bytes(out)
+
+
+def _mutate_ds_epoch_and_tail_fixture(path: Path) -> None:
+    raw = bytearray(path.read_bytes() + b"\xaa\xbb")
+    epoch_start = SLOT_BASE + EPOCH_NAME_OFFSET
+    raw[epoch_start : epoch_start + NAME_TEXT_LENGTH] = _encode_ds_text("Skyway")
+    out = write_ds_slot_checksum(bytes(raw), 0)
+    path.write_bytes(out)
+
+
+def _mutate_ds_epoch_fixture(path: Path) -> None:
+    raw = bytearray(path.read_bytes())
+    epoch_start = SLOT_BASE + EPOCH_NAME_OFFSET
+    raw[epoch_start : epoch_start + NAME_TEXT_LENGTH] = _encode_ds_text("Skyway")
+    out = write_ds_slot_checksum(bytes(raw), 0)
+    path.write_bytes(out)
+
+
+def _mutate_ds_resources_only_fixture(path: Path) -> None:
+    raw = bytearray(path.read_bytes())
+    money_start = SLOT_BASE + MONEY_OFFSET
+    raw[money_start : money_start + 4] = (54321).to_bytes(4, "little")
+    save_count_start = SLOT_BASE + SAVE_COUNT_OFFSET
+    raw[save_count_start : save_count_start + 4] = (8).to_bytes(4, "little")
+    out = write_ds_slot_checksum(bytes(raw), 0)
+    path.write_bytes(out)
+
+
+def _mutate_ds_party_only_fixture(path: Path) -> None:
+    raw = bytearray(path.read_bytes())
+    party_start = SLOT_BASE + PARTY_OFFSET
+    raw[party_start : party_start + 3] = bytes((0, 2, 1))
+    out = write_ds_slot_checksum(bytes(raw), 0)
+    path.write_bytes(out)
+
+
+def _corrupt_ds_slot_checksum(path: Path) -> None:
+    raw = bytearray(path.read_bytes())
+    raw[SLOT_BASE : SLOT_BASE + 4] = b"\x00" * 4
+    path.write_bytes(raw)
 
 
 def test_version_constant_is_semverish() -> None:
@@ -20,5 +131,339 @@ def test_cli_version_flag_prints_version(capsys: pytest.CaptureFixture[str]) -> 
     assert f"ct-convert {__version__}" in capsys.readouterr().out
 
 
-def test_main_returns_success_for_empty_args() -> None:
-    assert main([]) == 0
+def test_main_returns_usage_error_for_empty_args(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    assert main([]) == 2
+    assert "usage:" in capsys.readouterr().err
+
+
+def test_main_inspect_ds_raw_prints_json(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    raw_path = tmp_path / "fixture.sav"
+    _write_ds_raw_fixture(raw_path)
+
+    assert main(["inspect-ds-raw", str(raw_path)]) == 0
+
+    report = json.loads(capsys.readouterr().out)
+    assert report["path"] == str(raw_path)
+    assert report["file_size"] == MIN_FILE_SIZE
+    assert report["header_marker"] == "フォーマット済みファイルデータ"
+    assert report["checksum_expected"] == report["checksum_actual"]
+    assert len(report["slots"]) == 3
+    assert report["slots"][0]["resources"] == {
+        "gold": 12345,
+        "save_count": 7,
+        "silver_points": 9,
+        "cat_food": 1,
+    }
+    assert report["slots"][0]["party_ids"] == [0, 1, 2]
+    assert report["slots"][0]["party_active"] == [
+        PARTY_ID_TO_NAME[value] for value in report["slots"][0]["party_ids"]
+    ]
+    assert report["slots"][0]["exploration"]["slot_state"] == "valid"
+    assert (
+        "heuristic classification"
+        in report["slots"][0]["exploration"]["slot_state_note"]
+    )
+    assert report["slots"][0]["confidence"] == {
+        "canonical.names": "confirmed",
+        "canonical.party.active": "provisional",
+    }
+
+
+def test_main_inspect_ds_raw_returns_error_for_invalid_input(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    raw_path = tmp_path / "invalid.sav"
+    raw_path.write_bytes(b"\x00" * 8)
+
+    assert main(["inspect-ds-raw", str(raw_path)]) == 2
+    assert "error:" in capsys.readouterr().err
+
+
+def test_main_compare_ds_raw_prints_diff_json(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    before_path = tmp_path / "before.sav"
+    after_path = tmp_path / "after.sav"
+    _write_ds_raw_fixture(before_path)
+    after_path.write_bytes(before_path.read_bytes())
+    _mutate_ds_raw_fixture(after_path)
+
+    assert main(["compare-ds-raw", str(before_path), str(after_path)]) == 0
+
+    report = json.loads(capsys.readouterr().out)
+    assert report["before"]["path"] == str(before_path)
+    assert report["after"]["path"] == str(after_path)
+    assert report["changed_counts"] == {
+        "total": 5,
+        "header": 1,
+        "checksum": 2,
+        "known_field": 2,
+        "unknown_slot": 0,
+        "tail": 0,
+    }
+    assert report["header_changed_offsets"] == [0]
+    assert report["checksum_changed_offsets"] == [SLOT_BASE, SLOT_BASE + 1]
+    assert report["known_field_changed_offsets"] == [
+        SLOT_BASE + MONEY_OFFSET,
+        SLOT_BASE + MONEY_OFFSET + 1,
+    ]
+    assert report["unknown_slot_changed_offsets"] == []
+    assert report["slot_changes"][0]["changed_local_offsets"] == [
+        0,
+        1,
+        MONEY_OFFSET,
+        MONEY_OFFSET + 1,
+    ]
+    assert report["slot_changes"][0]["checksum_only"] is False
+    assert report["slot_changes"][0]["checksum_local_offsets"] == [0, 1]
+    assert report["slot_changes"][0]["known_field_local_offsets"] == [
+        MONEY_OFFSET,
+        MONEY_OFFSET + 1,
+    ]
+    assert report["slot_changes"][0]["unknown_local_offsets"] == []
+    assert report["slot_changes"][1]["changed_local_offsets"] == []
+    assert report["slot_changes"][2]["changed_local_offsets"] == []
+    assert report["known_field_changes"] == [
+        {
+            "slot_index": 0,
+            "slot_number": 1,
+            "field": "resources",
+            "before": {
+                "gold": 12345,
+                "save_count": 7,
+                "silver_points": 9,
+                "cat_food": 1,
+            },
+            "after": {
+                "gold": 54321,
+                "save_count": 7,
+                "silver_points": 9,
+                "cat_food": 1,
+            },
+        }
+    ]
+    assert report["diagnostic_changes"] == []
+    assert report["exploration"]["experiment_assessment"] == {
+        "status": "contaminated",
+        "semantic_fields_changed": ["resources"],
+        "semantic_value_units_changed": ["resources.gold"],
+        "semantic_domains_changed": ["resources"],
+        "reasons": ["header bytes changed"],
+        "note": "heuristic experiment assessment for fixture triage, not a confirmed save semantic",
+    }
+
+
+def test_main_compare_ds_raw_returns_error_for_invalid_input(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    before_path = tmp_path / "before.sav"
+    after_path = tmp_path / "after.sav"
+    before_path.write_bytes(b"\x00" * 8)
+    after_path.write_bytes(b"\x00" * 8)
+
+    assert main(["compare-ds-raw", str(before_path), str(after_path)]) == 2
+    assert "error:" in capsys.readouterr().err
+
+
+def test_main_snapshot_ds_raw_writes_default_snapshot(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    raw_path = tmp_path / "fixture.sav"
+    _write_ds_raw_fixture(raw_path)
+
+    assert main(["snapshot-ds-raw", str(raw_path)]) == 0
+
+    output_path = Path(capsys.readouterr().out.strip())
+    assert output_path == tmp_path / "fixture.inspect.json"
+    report = json.loads(output_path.read_text(encoding="utf-8"))
+    assert report["path"] == str(raw_path)
+    assert report["slots"][0]["exploration"]["slot_state"] == "valid"
+
+
+def test_main_snapshot_ds_raw_honors_custom_output(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    raw_path = tmp_path / "fixture.sav"
+    output_path = tmp_path / "custom.json"
+    _write_ds_raw_fixture(raw_path)
+
+    assert main(["snapshot-ds-raw", str(raw_path), "--out", str(output_path)]) == 0
+
+    assert Path(capsys.readouterr().out.strip()) == output_path
+    assert output_path.exists()
+
+
+def test_main_compare_ds_raw_separates_diagnostic_changes_from_known_fields(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    before_path = tmp_path / "before.sav"
+    after_path = tmp_path / "after.sav"
+    _write_ds_raw_fixture(before_path)
+    after_path.write_bytes(before_path.read_bytes())
+    _corrupt_ds_slot_checksum(after_path)
+
+    assert main(["compare-ds-raw", str(before_path), str(after_path)]) == 0
+
+    report = json.loads(capsys.readouterr().out)
+    assert report["known_field_changes"] == []
+    assert [change["field"] for change in report["diagnostic_changes"]] == [
+        "checksum_valid",
+        "exploration.slot_state",
+    ]
+    assert report["exploration"]["experiment_assessment"] == {
+        "status": "contaminated",
+        "semantic_fields_changed": [],
+        "semantic_value_units_changed": [],
+        "semantic_domains_changed": [],
+        "reasons": ["diagnostic metadata changed"],
+        "note": "heuristic experiment assessment for fixture triage, not a confirmed save semantic",
+    }
+
+
+def test_main_compare_ds_raw_reports_tail_and_epoch_changes(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    before_path = tmp_path / "before.sav"
+    after_path = tmp_path / "after.sav"
+    _write_ds_raw_fixture(before_path)
+    after_path.write_bytes(before_path.read_bytes())
+    _mutate_ds_epoch_and_tail_fixture(after_path)
+
+    assert main(["compare-ds-raw", str(before_path), str(after_path)]) == 0
+
+    report = json.loads(capsys.readouterr().out)
+    assert report["changed_counts"]["tail"] == 2
+    assert report["tail_changed_offsets"] == [MIN_FILE_SIZE, MIN_FILE_SIZE + 1]
+    assert report["known_field_changes"] == [
+        {
+            "slot_index": 0,
+            "slot_number": 1,
+            "field": "epoch_name",
+            "before": "Epoch",
+            "after": "Skyway",
+        }
+    ]
+    assert report["diagnostic_changes"] == []
+    assert report["exploration"]["experiment_assessment"] == {
+        "status": "contaminated",
+        "semantic_fields_changed": ["epoch_name"],
+        "semantic_value_units_changed": ["epoch_name"],
+        "semantic_domains_changed": ["names"],
+        "reasons": ["tail bytes changed"],
+        "note": "heuristic experiment assessment for fixture triage, not a confirmed save semantic",
+    }
+
+
+def test_main_compare_ds_raw_marks_clean_candidate_for_isolated_epoch_change(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    before_path = tmp_path / "before.sav"
+    after_path = tmp_path / "after.sav"
+    _write_ds_raw_fixture(before_path)
+    after_path.write_bytes(before_path.read_bytes())
+    _mutate_ds_epoch_fixture(after_path)
+
+    assert main(["compare-ds-raw", str(before_path), str(after_path)]) == 0
+
+    report = json.loads(capsys.readouterr().out)
+    assert report["known_field_changes"] == [
+        {
+            "slot_index": 0,
+            "slot_number": 1,
+            "field": "epoch_name",
+            "before": "Epoch",
+            "after": "Skyway",
+        }
+    ]
+    assert report["diagnostic_changes"] == []
+    assert report["exploration"]["experiment_assessment"] == {
+        "status": "clean_candidate",
+        "semantic_fields_changed": ["epoch_name"],
+        "semantic_value_units_changed": ["epoch_name"],
+        "semantic_domains_changed": ["names"],
+        "reasons": [],
+        "note": "heuristic experiment assessment for fixture triage, not a confirmed save semantic",
+    }
+
+
+def test_main_compare_ds_raw_marks_clean_candidate_for_party_only_change(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    before_path = tmp_path / "before.sav"
+    after_path = tmp_path / "after.sav"
+    _write_ds_raw_fixture(before_path)
+    after_path.write_bytes(before_path.read_bytes())
+    _mutate_ds_party_only_fixture(after_path)
+
+    assert main(["compare-ds-raw", str(before_path), str(after_path)]) == 0
+
+    report = json.loads(capsys.readouterr().out)
+    assert [change["field"] for change in report["known_field_changes"]] == [
+        "party_active",
+        "party_ids",
+    ]
+    assert report["diagnostic_changes"] == []
+    assert report["exploration"]["experiment_assessment"] == {
+        "status": "clean_candidate",
+        "semantic_fields_changed": ["party_active", "party_ids"],
+        "semantic_value_units_changed": ["party"],
+        "semantic_domains_changed": ["party"],
+        "reasons": [],
+        "note": "heuristic experiment assessment for fixture triage, not a confirmed save semantic",
+    }
+
+
+def test_main_compare_ds_raw_marks_multiple_resource_changes_as_contaminated(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    before_path = tmp_path / "before.sav"
+    after_path = tmp_path / "after.sav"
+    _write_ds_raw_fixture(before_path)
+    after_path.write_bytes(before_path.read_bytes())
+    _mutate_ds_resources_only_fixture(after_path)
+
+    assert main(["compare-ds-raw", str(before_path), str(after_path)]) == 0
+
+    report = json.loads(capsys.readouterr().out)
+    assert report["known_field_changes"] == [
+        {
+            "slot_index": 0,
+            "slot_number": 1,
+            "field": "resources",
+            "before": {
+                "gold": 12345,
+                "save_count": 7,
+                "silver_points": 9,
+                "cat_food": 1,
+            },
+            "after": {
+                "gold": 54321,
+                "save_count": 8,
+                "silver_points": 9,
+                "cat_food": 1,
+            },
+        }
+    ]
+    assert report["diagnostic_changes"] == []
+    assert report["exploration"]["experiment_assessment"] == {
+        "status": "contaminated",
+        "semantic_fields_changed": ["resources"],
+        "semantic_value_units_changed": ["resources.gold", "resources.save_count"],
+        "semantic_domains_changed": ["resources"],
+        "reasons": ["multiple semantic values changed"],
+        "note": "heuristic experiment assessment for fixture triage, not a confirmed save semantic",
+    }
+
+
+def test_main_snapshot_ds_raw_returns_error_for_invalid_input(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    raw_path = tmp_path / "invalid.sav"
+    raw_path.write_bytes(b"\x00" * 8)
+
+    assert main(["snapshot-ds-raw", str(raw_path)]) == 2
+    assert "error:" in capsys.readouterr().err

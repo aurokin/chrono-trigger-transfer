@@ -8,9 +8,18 @@
 
 ## Current Progress
 
-- Implemented: core contracts/registry scaffold, SNES raw save adapter, and the direction-neutral Chrono Trigger IR.
+- Implemented: core contracts/registry scaffold, SNES raw save adapter, DS raw save adapter, and the direction-neutral Chrono Trigger IR.
 - Validated locally with `uv run pytest -q`, `uv run basedpyright`, and `uv run ruff check src tests`.
-- Next planned work: DS raw adapter, `.dsv` wrapper support, planners, and writer/orchestration flow.
+- Current CT-002 scope stops at raw DS parse, IR extraction, and adapter tests. `.dsv` wrapper work is intentionally still pending.
+- Stable DS comparison workflow:
+  `uv run ct-convert inspect-ds-raw <path>`,
+  `uv run ct-convert snapshot-ds-raw <path>`,
+  `uv run ct-convert compare-ds-raw before.sav after.sav`
+- This read-only DS research CLI landed early; the broader conversion CLI and reporting work in CT-007 is still pending.
+- Heuristic reverse-engineering hints are kept under the `exploration` section in DS JSON output. They are useful for fixture triage, not confirmed save semantics.
+- Provisional decoded fields can still appear outside `exploration`; use the paired `confidence` values when interpreting names or party output from DS inspection reports.
+- One contaminated-but-useful real-save party-order pair now corroborates DS party IDs `0 = Crono`, `2 = Lucca`, and `4 = Frog`; the rest of the DS roster remains unverified.
+- Next planned work: the DS real-save validation follow-up, then `.dsv` wrapper support, planners, and writer/orchestration flow.
 
 ## Progressive Read Order
 

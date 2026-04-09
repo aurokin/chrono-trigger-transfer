@@ -86,4 +86,12 @@ def load_decision_bundle(path: Path) -> tuple[AppliedDecision, ...]:
     decision_items = cast(list[object], raw_decisions)
 
     seen_ids: set[str] = set()
-    return tuple(_parse_bundle_entry(item, seen_ids=seen_ids) for item in decision_items)
+    seen_fields: set[str] = set()
+    decisions: list[AppliedDecision] = []
+    for item in decision_items:
+        decision = _parse_bundle_entry(item, seen_ids=seen_ids)
+        if decision.field in seen_fields:
+            raise DecisionInputError(f"duplicate field in decisions file: {decision.field}")
+        seen_fields.add(decision.field)
+        decisions.append(decision)
+    return tuple(decisions)

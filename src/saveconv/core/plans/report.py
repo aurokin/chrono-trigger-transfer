@@ -74,7 +74,14 @@ def derive_report_status(plan: ConversionPlan) -> ReportStatus:
 
     if any(issue.severity == "error" for issue in plan.issues):
         return "error"
-    if plan.losses or plan.blocked_field_groups or plan.warnings or plan.decision_requests:
+    if (
+        plan.issues
+        or plan.losses
+        or plan.blocked_field_groups
+        or plan.warnings
+        or plan.decision_requests
+        or plan.preserved_target_features
+    ):
         return "warning"
     return "ok"
 

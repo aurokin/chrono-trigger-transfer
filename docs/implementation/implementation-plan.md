@@ -353,7 +353,7 @@ Recommended additional flags:
 --on-ambiguous ask|default|fail
 --on-lossy warn|fail
 --sidecar auto|off|required
---answers answers.json
+--decisions-file decisions.json
 ```
 
 The library API should expose the same decision points without requiring CLI parsing.

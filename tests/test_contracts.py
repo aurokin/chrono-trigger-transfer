@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any, cast
 
 import pytest
@@ -330,6 +332,18 @@ def test_conversion_plan_serializes_schema_shape() -> None:
     assert applied_decisions[0]["source"] == "policy_default"
     assert preserved_target_features[0]["class"] == "preserve_target"
     assert sidecar["filename_suffix"] == ".sidecar.json"
+
+
+def test_conversion_plan_schema_requires_nonempty_option_ids() -> None:
+    schema = json.loads(
+        Path("schemas/conversion-plan.schema.json").read_text(encoding="utf-8")
+    )
+    decision_request = schema["properties"]["decision_requests"]["items"]
+    options = decision_request["properties"]["options"]
+    option_item = options["items"]
+
+    assert options["minItems"] == 1
+    assert "id" in option_item["required"]
 
 
 def test_empty_plan_has_no_writes() -> None:

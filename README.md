@@ -12,12 +12,12 @@
 - Validated locally with `uv run pytest -q`, `uv run basedpyright`, and `uv run ruff check src tests`.
 - DS adapter work now covers raw `.sav` parsing, IR extraction, real-save validation notes, and `.dsv` unwrap/rewrap support.
 - CT-005 is now in place: names and resources can emit explicit DS slot writes under `chrono_trigger.ds.safe_v1`, while party, characters, inventory, and progress stay blocked until their DS mappings are verified.
-- CT-005A is now in place: policy-aware plan resolution, decisions-file loading, CLI decision parsing helpers, prompt-bundle derivation, sidecar manifest scaffolding, and report construction from resolved plans.
+- CT-005A is now in place: policy-aware plan resolution, decisions-file loading, reusable CLI decision parsing helpers for future conversion commands, prompt-bundle derivation, sidecar manifest scaffolding, and report construction from resolved plans.
 - Stable DS comparison workflow:
   `uv run ct-convert inspect-ds-raw <path>`,
   `uv run ct-convert snapshot-ds-raw <path>`,
   `uv run ct-convert compare-ds-raw before.sav after.sav`
-- This read-only DS research CLI landed early; the broader end-user conversion CLI in CT-007 is still pending even though the underlying policy/report plumbing now exists.
+- This read-only DS research CLI landed early; the broader end-user conversion CLI in CT-007 is still pending even though the underlying policy/report plumbing now exists. The shipped `ct-convert` surface does not expose conversion-policy flags yet because no conversion subcommand exists to own them.
 - Heuristic reverse-engineering hints are kept under the `exploration` section in DS JSON output. They are useful for fixture triage, not confirmed save semantics.
 - Provisional decoded fields can still appear outside `exploration`; use the paired `confidence` values when interpreting names or party output from DS inspection reports.
 - One contaminated-but-useful real-save party-order pair now corroborates DS party IDs `0 = Crono`, `2 = Lucca`, and `4 = Frog`; the rest of the DS roster remains unverified.

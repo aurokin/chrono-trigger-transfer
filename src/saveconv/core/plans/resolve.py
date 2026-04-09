@@ -20,6 +20,30 @@ from saveconv.core.policies.mismatch_policy import (
 )
 
 
+def _valid_resolutions(request: DecisionRequest) -> tuple[object, ...]:
+    option_ids: list[object] = []
+    if not request.options:
+        raise PlanResolutionError(
+            f"invalid decision options for {request.decision_id}: must not be empty"
+        )
+    for option in request.options:
+        if "id" not in option:
+            raise PlanResolutionError(
+                f"invalid decision options for {request.decision_id}: missing id"
+            )
+        option_ids.append(option["id"])
+    return tuple(option_ids)
+
+
+def _validated_resolution(request: DecisionRequest, resolution: object) -> object:
+    valid = _valid_resolutions(request)
+    if valid and not any(resolution == value for value in valid):
+        raise PlanResolutionError(
+            f"invalid resolution for {request.decision_id}: {resolution!r}"
+        )
+    return resolution
+
+
 def _applied_from_request(
     request: DecisionRequest,
     *,
@@ -29,9 +53,73 @@ def _applied_from_request(
     return AppliedDecision(
         decision_id=request.decision_id,
         field=request.field,
-        resolution=resolution,
+        resolution=_validated_resolution(request, resolution),
         source=source,
     )
+
+
+def _match_cli_override(
+    request: DecisionRequest,
+    cli_overrides: tuple[DecisionOverride, ...],
+) -> AppliedDecision | None:
+    for override in reversed(cli_overrides):
+        if override.key == request.decision_id:
+            return _applied_from_request(
+                request,
+                resolution=override.resolution,
+                source=override.source,
+            )
+    for override in reversed(cli_overrides):
+        if override.key == request.field:
+            return _applied_from_request(
+                request,
+                resolution=override.resolution,
+                source=override.source,
+            )
+    return None
+
+
+def _match_supplied_decision(
+    request: DecisionRequest,
+    supplied_decisions: tuple[AppliedDecision, ...],
+) -> AppliedDecision | None:
+    for decision in reversed(supplied_decisions):
+        if decision.decision_id == request.decision_id:
+            return _applied_from_request(
+                request,
+                resolution=decision.resolution,
+                source=decision.source,
+            )
+    for decision in reversed(supplied_decisions):
+        if decision.field == request.field:
+            return _applied_from_request(
+                request,
+                resolution=decision.resolution,
+                source=decision.source,
+            )
+    return None
+
+
+def _match_policy_override(
+    request: DecisionRequest,
+    policy: ConversionPolicy,
+) -> AppliedDecision | None:
+    overrides = tuple(policy.decision_overrides.items())
+    for key, resolution in reversed(overrides):
+        if key == request.decision_id:
+            return _applied_from_request(
+                request,
+                resolution=resolution,
+                source="policy_default",
+            )
+    for key, resolution in reversed(overrides):
+        if key == request.field:
+            return _applied_from_request(
+                request,
+                resolution=resolution,
+                source="policy_default",
+            )
+    return None
 
 
 def _match_override(
@@ -41,28 +129,11 @@ def _match_override(
     supplied_decisions: tuple[AppliedDecision, ...],
     policy: ConversionPolicy,
 ) -> AppliedDecision | None:
-    for override in reversed(cli_overrides):
-        if override.key == request.decision_id or override.key == request.field:
-            return _applied_from_request(
-                request,
-                resolution=override.resolution,
-                source=override.source,
-            )
-    for decision in reversed(supplied_decisions):
-        if decision.decision_id == request.decision_id or decision.field == request.field:
-            return _applied_from_request(
-                request,
-                resolution=decision.resolution,
-                source=decision.source,
-            )
-    for key, resolution in reversed(tuple(policy.decision_overrides.items())):
-        if key == request.decision_id or key == request.field:
-            return _applied_from_request(
-                request,
-                resolution=resolution,
-                source="policy_default",
-            )
-    return None
+    return (
+        _match_cli_override(request, cli_overrides)
+        or _match_supplied_decision(request, supplied_decisions)
+        or _match_policy_override(request, policy)
+    )
 
 
 def resolve_conversion_plan(
@@ -87,6 +158,7 @@ def resolve_conversion_plan(
     applied = list(plan.applied_decisions)
     warnings = list(plan.warnings)
     for request in plan.decision_requests:
+        _valid_resolutions(request)
         matched = _match_override(
             request,
             cli_overrides=cli_overrides,
@@ -111,7 +183,7 @@ def resolve_conversion_plan(
         unresolved.append(request)
 
     if unresolved:
-        if policy.on_ambiguous is AmbiguousBehavior.FAIL and not policy.interactive:
+        if not policy.interactive:
             unresolved_ids = ", ".join(request.decision_id for request in unresolved)
             raise PlanResolutionError(
                 f"unresolved decision requests rejected by active policy: {unresolved_ids}"

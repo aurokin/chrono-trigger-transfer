@@ -150,6 +150,10 @@ def test_load_decision_bundle_reads_valid_bundle(tmp_path: Path) -> None:
             '{"game":"chrono-trigger","decisions":[{"decision_id":"party.toggle","field":"canonical.party.active","resolution":"skip"},{"decision_id":"party.toggle","field":"canonical.party.active","resolution":"keep"}]}',
             "duplicate decision_id",
         ),
+        (
+            '{"game":"chrono-trigger","decisions":[{"decision_id":"party.toggle","field":"canonical.party.active","resolution":"skip"},{"decision_id":"party.keep","field":"canonical.party.active","resolution":"keep"}]}',
+            "duplicate field",
+        ),
     ],
 )
 def test_load_decision_bundle_rejects_invalid_shapes(
@@ -220,15 +224,15 @@ def test_resolve_conversion_plan_prefers_cli_then_file_then_policy() -> None:
             AppliedDecision(
                 decision_id="party.toggle",
                 field="canonical.party.active",
-                resolution="file-skip",
+                resolution="skip",
                 source="decision_file",
             ),
         ),
-        cli_overrides=(DecisionOverride(key="party.toggle", resolution="cli-skip"),),
+        cli_overrides=(DecisionOverride(key="party.toggle", resolution="skip"),),
     )
 
     assert resolved.decision_requests == ()
-    assert resolved.applied_decisions[-1].resolution == "cli-skip"
+    assert resolved.applied_decisions[-1].resolution == "skip"
     assert resolved.applied_decisions[-1].source == "cli_override"
 
 
@@ -249,18 +253,21 @@ def test_resolve_conversion_plan_matches_file_and_policy_by_field() -> None:
             AppliedDecision(
                 decision_id="other.id",
                 field="canonical.party.active",
-                resolution="file-field",
+                resolution="skip",
                 source="decision_file",
             ),
         ),
     )
     from_policy = resolve_conversion_plan(
         plan,
-        policy=replace(compatible_policy(), decision_overrides={"canonical.party.active": "keep"}),
+        policy=replace(
+            compatible_policy(),
+            decision_overrides={"canonical.party.active": "skip"},
+        ),
     )
 
-    assert from_file.applied_decisions[-1].resolution == "file-field"
-    assert from_policy.applied_decisions[-1].resolution == "keep"
+    assert from_file.applied_decisions[-1].resolution == "skip"
+    assert from_policy.applied_decisions[-1].resolution == "skip"
     assert from_policy.applied_decisions[-1].source == "policy_default"
 
 
@@ -277,7 +284,7 @@ def test_resolve_conversion_plan_matches_cli_by_field_and_file_policy_by_id() ->
     from_cli = resolve_conversion_plan(
         plan,
         policy=compatible_policy(),
-        cli_overrides=(DecisionOverride(key="canonical.party.active", resolution="cli-field"),),
+        cli_overrides=(DecisionOverride(key="canonical.party.active", resolution="skip"),),
     )
     from_file = resolve_conversion_plan(
         plan,
@@ -286,19 +293,18 @@ def test_resolve_conversion_plan_matches_cli_by_field_and_file_policy_by_id() ->
             AppliedDecision(
                 decision_id="party.toggle",
                 field="other.field",
-                resolution="file-id",
+                resolution="skip",
                 source="decision_file",
             ),
         ),
     )
     from_policy = resolve_conversion_plan(
-        plan,
-        policy=replace(compatible_policy(), decision_overrides={"party.toggle": "policy-id"}),
+        plan, policy=replace(compatible_policy(), decision_overrides={"party.toggle": "skip"})
     )
 
-    assert from_cli.applied_decisions[-1].resolution == "cli-field"
-    assert from_file.applied_decisions[-1].resolution == "file-id"
-    assert from_policy.applied_decisions[-1].resolution == "policy-id"
+    assert from_cli.applied_decisions[-1].resolution == "skip"
+    assert from_file.applied_decisions[-1].resolution == "skip"
+    assert from_policy.applied_decisions[-1].resolution == "skip"
 
 
 def test_resolve_conversion_plan_uses_fallback_in_default_mode() -> None:
@@ -320,6 +326,145 @@ def test_resolve_conversion_plan_uses_fallback_in_default_mode() -> None:
     assert resolved.decision_requests == ()
     assert resolved.applied_decisions[-1].resolution == "truncate"
     assert resolved.applied_decisions[-1].source == "policy_default"
+
+
+def test_resolve_conversion_plan_rejects_invalid_override_resolution() -> None:
+    plan = _make_plan(
+        decision_requests=(
+            DecisionRequest(
+                decision_id="party.toggle",
+                field="canonical.party.active",
+                field_group="party",
+                reason="fixture pending",
+                options=({"id": "skip"}, {"id": "keep"}),
+            ),
+        )
+    )
+
+    with pytest.raises(PlanResolutionError, match="invalid resolution"):
+        resolve_conversion_plan(
+            plan,
+            policy=compatible_policy(),
+            cli_overrides=(DecisionOverride(key="party.toggle", resolution="bogus"),),
+        )
+
+
+def test_resolve_conversion_plan_rejects_malformed_option_ids() -> None:
+    plan = _make_plan(
+        decision_requests=(
+            DecisionRequest(
+                decision_id="party.toggle",
+                field="canonical.party.active",
+                field_group="party",
+                reason="fixture pending",
+                options=({"label": "skip"},),
+            ),
+        )
+    )
+
+    with pytest.raises(PlanResolutionError, match="missing id"):
+        resolve_conversion_plan(
+            plan,
+            policy=compatible_policy(),
+            cli_overrides=(DecisionOverride(key="party.toggle", resolution="skip"),),
+        )
+
+
+def test_resolve_conversion_plan_rejects_malformed_option_ids_in_interactive_mode() -> None:
+    plan = _make_plan(
+        decision_requests=(
+            DecisionRequest(
+                decision_id="party.toggle",
+                field="canonical.party.active",
+                field_group="party",
+                reason="fixture pending",
+                options=({"label": "skip"},),
+            ),
+        )
+    )
+
+    with pytest.raises(PlanResolutionError, match="missing id"):
+        resolve_conversion_plan(
+            plan,
+            policy=replace(compatible_policy(), interactive=True),
+        )
+
+
+def test_resolve_conversion_plan_rejects_empty_option_sets() -> None:
+    plan = _make_plan(
+        decision_requests=(
+            DecisionRequest(
+                decision_id="party.toggle",
+                field="canonical.party.active",
+                field_group="party",
+                reason="fixture pending",
+                options=(),
+            ),
+        )
+    )
+
+    with pytest.raises(PlanResolutionError, match="must not be empty"):
+        resolve_conversion_plan(
+            plan,
+            policy=replace(compatible_policy(), interactive=True),
+        )
+
+
+def test_resolve_conversion_plan_accepts_structured_option_ids() -> None:
+    structured_id = {"mode": "skip"}
+    plan = _make_plan(
+        decision_requests=(
+            DecisionRequest(
+                decision_id="party.toggle",
+                field="canonical.party.active",
+                field_group="party",
+                reason="fixture pending",
+                options=({"id": structured_id},),
+            ),
+        )
+    )
+
+    resolved = resolve_conversion_plan(
+        plan,
+        policy=compatible_policy(),
+        cli_overrides=(DecisionOverride(key="party.toggle", resolution={"mode": "skip"}),),
+    )
+
+    assert resolved.applied_decisions[-1].resolution == structured_id
+
+
+def test_resolve_conversion_plan_rejects_invalid_policy_fallback_resolution() -> None:
+    plan = _make_plan(
+        decision_requests=(
+            DecisionRequest(
+                decision_id="names.truncate",
+                field="canonical.names.characters.Crono",
+                field_group="names",
+                reason="fixed-width output",
+                options=({"id": "truncate"}, {"id": "fail"}),
+                fallback_behavior="bogus",
+            ),
+        )
+    )
+
+    with pytest.raises(PlanResolutionError, match="invalid resolution"):
+        resolve_conversion_plan(plan, policy=permissive_policy())
+
+
+def test_resolve_conversion_plan_rejects_unattended_compatible_ambiguity() -> None:
+    plan = _make_plan(
+        decision_requests=(
+            DecisionRequest(
+                decision_id="party.toggle",
+                field="canonical.party.active",
+                reason="fixture pending",
+                options=({"id": "skip"}, {"id": "keep"}),
+            ),
+        )
+    )
+
+    with pytest.raises(PlanResolutionError, match="unresolved decision requests"):
+        resolve_conversion_plan(plan, policy=compatible_policy())
 
 
 def test_resolve_conversion_plan_rejects_strict_unresolved_ambiguity() -> None:
@@ -459,10 +604,24 @@ def test_build_conversion_report_derives_ok_error_and_manual_statuses() -> None:
             )
         )
     )
+    preserve_report = build_conversion_report(
+        _make_plan(
+            issues=(
+                PlanIssue(
+                    field_group="resources",
+                    classification="preserve_target",
+                    severity="info",
+                    message="preserve target",
+                ),
+            ),
+            blocked_field_groups=(),
+        )
+    )
     manual_report = build_conversion_report(_make_plan(), status="warning")
 
     assert ok_report.status == "ok"
     assert error_report.status == "error"
+    assert preserve_report.status == "warning"
     assert manual_report.status == "warning"
 
 

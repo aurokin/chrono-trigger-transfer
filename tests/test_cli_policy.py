@@ -4,10 +4,14 @@ import argparse
 import json
 from pathlib import Path
 
+import pytest
+
 from saveconv.cli import (
     add_resolution_args,
+    build_parser,
     build_policy_from_args,
     load_decision_inputs_from_args,
+    main,
 )
 
 
@@ -69,3 +73,74 @@ def test_cli_resolution_helpers_use_permissive_and_default_paths() -> None:
     assert default_policy.mode.value == "compatible"
     assert permissive_inputs == ((), ())
     assert default_inputs == ((), ())
+
+
+def test_build_parser_accepts_resolution_flags_on_real_cli_surface() -> None:
+    parser = build_parser()
+
+    with pytest.raises(SystemExit):
+        parser.parse_args(["--policy", "strict"])
+
+    with pytest.raises(SystemExit):
+        parser.parse_args(
+            [
+                "--policy",
+                "strict",
+                "--decision",
+                "party.toggle=skip",
+                "inspect-ds-raw",
+                "example.sav",
+            ]
+        )
+
+    with pytest.raises(SystemExit):
+        parser.parse_args(
+            [
+                "inspect-ds-raw",
+                "example.sav",
+                "--policy",
+                "permissive",
+                "--decision",
+                "party.toggle=skip",
+            ]
+        )
+
+
+def test_root_help_does_not_advertise_resolution_flags(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    parser = build_parser()
+
+    with pytest.raises(SystemExit):
+        parser.parse_args(["--help"])
+
+    help_text = capsys.readouterr().out
+    assert "--policy" not in help_text
+    assert "--decision" not in help_text
+
+
+def test_inspect_ds_raw_help_does_not_advertise_resolution_flags(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    parser = build_parser()
+
+    with pytest.raises(SystemExit):
+        parser.parse_args(["inspect-ds-raw", "--help"])
+
+    help_text = capsys.readouterr().out
+    assert "--policy" not in help_text
+    assert "--decision" not in help_text
+
+
+def test_main_rejects_future_resolution_flags_on_current_cli_surface(
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    save_path = tmp_path / "example.sav"
+    save_path.write_bytes(b"not-a-real-save")
+
+    with pytest.raises(SystemExit) as exc_info:
+        main(["--policy", "strict", "inspect-ds-raw", str(save_path)])
+
+    assert exc_info.value.code == 2
+    assert "invalid choice" in capsys.readouterr().err

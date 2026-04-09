@@ -41,39 +41,44 @@ def add_resolution_args(parser: argparse.ArgumentParser) -> argparse.ArgumentPar
     parser.add_argument(
         "--policy",
         choices=[mode.value for mode in PolicyMode],
-        default=PolicyMode.COMPATIBLE.value,
         help="Base mismatch-policy profile.",
+        default=argparse.SUPPRESS,
     )
     parser.add_argument(
         "--on-ambiguous",
         choices=[behavior.value for behavior in AmbiguousBehavior],
         help="Override how unresolved ambiguity is handled.",
+        default=argparse.SUPPRESS,
     )
     parser.add_argument(
         "--on-lossy",
         choices=[behavior.value for behavior in LossyBehavior],
         help="Override how lossy mappings are handled.",
+        default=argparse.SUPPRESS,
     )
     parser.add_argument(
         "--sidecar",
         choices=[mode.value for mode in SidecarMode],
         help="Override sidecar behavior for lossy runs.",
+        default=argparse.SUPPRESS,
     )
     parser.add_argument(
         "--interactive",
         action="store_true",
         help="Leave unresolved prompts available for future interactive resolution.",
+        default=argparse.SUPPRESS,
     )
     parser.add_argument(
         "--decision",
         action="append",
-        default=[],
         metavar="KEY=VALUE",
         help="Apply one per-run decision override by decision id or field path.",
+        default=argparse.SUPPRESS,
     )
     parser.add_argument(
         "--decisions-file",
         help="Load decision overrides from a JSON bundle file.",
+        default=argparse.SUPPRESS,
     )
     return parser
 

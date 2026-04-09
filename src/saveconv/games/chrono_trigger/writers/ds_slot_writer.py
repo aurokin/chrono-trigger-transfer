@@ -1,0 +1,144 @@
+"""Safe DS target-slot writer for Chrono Trigger conversion plans."""
+
+from __future__ import annotations
+
+from itertools import pairwise
+
+from saveconv.core.errors import SaveconvError
+from saveconv.core.plans.conversion_plan import ConversionPlan, PatchWrite
+from saveconv.games.chrono_trigger.adapters.ds import (
+    CHECKSUM_OFFSET,
+    CHECKSUM_SIZE,
+    SLOT_SIZE,
+    ds_abs,
+    validate_ds_checksums,
+    validate_file_size,
+    validate_header_marker,
+    validate_slot_index,
+    write_ds_slot_checksum,
+)
+
+
+class DsSlotWriterError(SaveconvError):
+    """Raised when a DS target-slot patch plan is invalid or unsafe to apply."""
+
+
+class DsSlotWriter:
+    """Apply explicit plan writes to exactly one DS target slot."""
+
+    format_id = "ds-raw"
+
+    def apply_plan(self, raw_bytes: bytes, plan: ConversionPlan) -> bytes:
+        """Patch one DS slot using only explicit plan writes, then refresh its checksum."""
+
+        try:
+            validate_file_size(raw_bytes)
+            validate_header_marker(raw_bytes)
+        except SaveconvError as exc:
+            raise DsSlotWriterError("invalid DS target template") from exc
+        self._validate_plan(plan)
+        target_slot = plan.meta.target_slot
+
+        checksum_status = validate_ds_checksums(raw_bytes)
+        if not checksum_status.is_valid():
+            raise DsSlotWriterError(
+                "DS target template must be checksum-valid in all visible slots"
+            )
+        assert target_slot is not None
+
+        out = bytearray(raw_bytes)
+        slot_base = ds_abs(target_slot, 0)
+        for write in plan.writes:
+            encoded = self._encode_write(write)
+            start = slot_base + write.offset
+            out[start : start + write.length] = encoded
+        return write_ds_slot_checksum(bytes(out), target_slot)
+
+    def _validate_plan(self, plan: ConversionPlan) -> None:
+        if plan.meta.target_format != self.format_id:
+            raise DsSlotWriterError(
+                f"DS slot writer requires target format {self.format_id!r}, "
+                f"got {plan.meta.target_format!r}"
+            )
+        if plan.meta.target_slot is None:
+            raise DsSlotWriterError("DS slot writer requires plan.meta.target_slot")
+        try:
+            validate_slot_index(plan.meta.target_slot)
+        except SaveconvError as exc:
+            raise DsSlotWriterError("DS slot writer target_slot is out of range") from exc
+        if plan.decision_requests:
+            raise DsSlotWriterError("cannot apply unresolved conversion plan")
+        if any(issue.severity == "error" for issue in plan.issues):
+            raise DsSlotWriterError("cannot apply conversion plan with error-level issues")
+        for write in plan.writes:
+            self._validate_write(write)
+        self._validate_non_overlapping_writes(plan.writes)
+
+    def _validate_write(self, write: PatchWrite) -> None:
+        if write.space != "slot":
+            raise DsSlotWriterError(f"unsupported write space for DS slot writer: {write.space!r}")
+        if write.offset < 0 or write.length <= 0 or write.offset + write.length > SLOT_SIZE:
+            raise DsSlotWriterError(
+                "DS slot write is out of bounds: "
+                f"offset=0x{write.offset:X}, length=0x{write.length:X}"
+            )
+        if _overlaps_range(
+            write.offset,
+            write.length,
+            CHECKSUM_OFFSET,
+            CHECKSUM_SIZE,
+        ):
+            raise DsSlotWriterError(
+                "conversion plans must not write the DS checksum field directly"
+            )
+        if write.encoding not in {"shift_jis", "u32le"}:
+            raise DsSlotWriterError(f"unsupported DS slot write encoding: {write.encoding!r}")
+
+    def _encode_write(self, write: PatchWrite) -> bytes:
+        if write.encoding == "shift_jis":
+            value = write.value_preview
+            if not isinstance(value, str):
+                raise DsSlotWriterError(
+                    f"DS shift_jis write requires string value for {write.field!r}"
+                )
+            encoded = value.encode("shift_jis")
+            if len(encoded) > write.length:
+                raise DsSlotWriterError(
+                    f"DS text write exceeds field length for {write.field!r}: "
+                    f"{len(encoded)} > {write.length}"
+                )
+            return encoded + b"\x00" * (write.length - len(encoded))
+        assert write.encoding == "u32le"
+        value = write.value_preview
+        if type(value) is not int:
+            raise DsSlotWriterError(
+                f"DS u32le write requires integer value for {write.field!r}"
+            )
+        if not 0 <= value <= 0xFFFFFFFF:
+            raise DsSlotWriterError(
+                f"DS u32le write is out of range for {write.field!r}: {value}"
+            )
+        if write.length != 4:
+            raise DsSlotWriterError(
+                f"DS u32le write must have length 4 for {write.field!r}, got {write.length}"
+            )
+        return value.to_bytes(4, "little")
+
+    def _validate_non_overlapping_writes(self, writes: tuple[PatchWrite, ...]) -> None:
+        """Reject conflicting writes that touch the same slot-local byte range."""
+
+        ordered = sorted(writes, key=lambda item: (item.offset, item.length, item.field))
+        for previous, current in pairwise(ordered):
+            if _overlaps_range(previous.offset, previous.length, current.offset, current.length):
+                raise DsSlotWriterError(
+                    "conversion plan contains overlapping slot writes: "
+                    f"{previous.field!r} overlaps {current.field!r}"
+                )
+
+
+def _overlaps_range(offset: int, length: int, other_start: int, other_length: int) -> bool:
+    """Return whether two half-open byte ranges overlap."""
+
+    end = offset + length
+    other_end = other_start + other_length
+    return offset < other_end and other_start < end

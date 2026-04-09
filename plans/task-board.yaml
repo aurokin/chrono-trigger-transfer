@@ -10,11 +10,12 @@ progress:
     - CT-003
     - CT-005
     - CT-005A
+    - CT-006
   implemented_early:
     - CT-004
   next_up:
-    - CT-006
     - CT-007
+    - CT-008
   notes:
     - SNES raw adapter work is implemented with contract, regression, and schema coverage.
     - External research now independently corroborates the SNES SRAM layout and checksum model through `EpochEditor`.
@@ -29,6 +30,7 @@ progress:
     - A read-only DS research CLI exists early for inspect/snapshot/compare workflows; the broader conversion CLI in CT-007 remains pending because slot selection, conversion planning, and `.dsv` support are not implemented yet.
     - CT-005 is now implemented with tested field-group planners, plan merging, and capability-profile-gated ownership for safe DS name/resource writes.
     - CT-005A is now implemented with decisions-file loading, CLI decision parsing helpers, prompt-bundle generation, policy-aware plan resolution, report construction, and sidecar manifest scaffolding.
+    - CT-006 is now implemented with a strict DS slot writer that applies only explicit plan writes, rejects unsafe/unresolved plans, recomputes only the target-slot checksum, and preserves all other bytes.
 tasks:
   - id: CT-000
     title: Establish core repository boundaries and contracts
@@ -141,6 +143,8 @@ tasks:
       - Applies only writes named in the conversion plan
       - Recomputes only target-slot checksum
       - Preserves all other bytes
+    notes:
+      - Implemented as the `games/chrono_trigger/writers/ds_slot_writer.py` target writer with byte-preservation and safety-contract coverage.
     sources: [SRC-07, SRC-08, SRC-09, SRC-10]
 
   - id: CT-007

@@ -8,10 +8,11 @@
 
 ## Current Progress
 
-- Implemented: core contracts/registry scaffold, SNES raw save adapter, DS raw save adapter, DeSmuME `.dsv` wrapper adapter, the direction-neutral Chrono Trigger IR, the first safe field-planner bundle with target capability profiles, and the mismatch/loss decision plumbing that planners and reports depend on.
+- Implemented: core contracts/registry scaffold, SNES raw save adapter, DS raw save adapter, DeSmuME `.dsv` wrapper adapter, the direction-neutral Chrono Trigger IR, the first safe field-planner bundle with target capability profiles, the safe DS target-slot patch writer, and the mismatch/loss decision plumbing that planners and reports depend on.
 - Validated locally with `uv run pytest -q`, `uv run basedpyright`, and `uv run ruff check src tests`.
 - DS adapter work now covers raw `.sav` parsing, IR extraction, real-save validation notes, and `.dsv` unwrap/rewrap support.
 - CT-005 is now in place: names and resources can emit explicit DS slot writes under `chrono_trigger.ds.safe_v1`, while party, characters, inventory, and progress stay blocked until their DS mappings are verified.
+- CT-006 is now in place: the DS slot writer patches exactly one target slot, applies only explicit plan writes, recomputes only that slot checksum, and preserves all other bytes including non-target slots, DS header bytes, and unknown tail bytes.
 - CT-005A is now in place: policy-aware plan resolution, decisions-file loading, reusable CLI decision parsing helpers for future conversion commands, prompt-bundle derivation, sidecar manifest scaffolding, and report construction from resolved plans.
 - Stable DS comparison workflow:
   `uv run ct-convert inspect-ds-raw <path>`,
@@ -22,7 +23,7 @@
 - Provisional decoded fields can still appear outside `exploration`; use the paired `confidence` values when interpreting names or party output from DS inspection reports.
 - One contaminated-but-useful real-save party-order pair now corroborates DS party IDs `0 = Crono`, `2 = Lucca`, and `4 = Frog`; the rest of the DS roster remains unverified.
 - DS real-save validation is now documented in [docs/implementation/real-save-validation.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/real-save-validation.md), and the remaining unresolved DS semantics are explicitly deferred to later tickets.
-- Next planned work: the safe DS slot patch writer, then broader conversion orchestration and CLI/report surface work.
+- Next planned work: broader conversion orchestration and the end-user CLI/report surface, then expanded byte-diff and regression coverage around actual writes.
 
 ## Progressive Read Order
 

@@ -20,6 +20,37 @@ This document turns the collected research into actionable engineering conclusio
 - GameFAQs Arena guide. [SRC-14]
 - Chrono Compendium event-flag note. [SRC-15]
 
+### Tier D — public fixture archives
+- RetroMaggedon SNES save archive. [SRC-19]
+- FantasyAnime SNES save archive. [SRC-20]
+- Zophar Chrono Trigger save archive. [SRC-21]
+- GameFAQs Chrono Trigger DS save listing. [SRC-22]
+- The Tech Game Chrono Trigger DS save listing. [SRC-23]
+
+## Chrono Trigger DS save sample hunt status
+
+We checked public GitHub codebases, issue/search surfaces, and archive/download pages for machine-usable Chrono Trigger DS save samples. The outcome so far is:
+
+- no repo-embedded DS save samples were found in the inspected save-editor / converter repositories
+- no usable GitHub issue attachment or release-asset sample surfaced during the hunt
+- the strongest public DS sample candidates are archive pages, not repo fixtures
+
+### Candidate DS sample pages
+
+| URL | Artifact type | Directly downloadable? | Reusable in our repo? | Notes |
+|---|---|---|---|---|
+| https://gamefaqs.gamespot.com/ds/950181-chrono-trigger/saves | Action Replay Max DS `.dst` and `.duc` save listings | Not directly from the accessible HTML; the page exposes save entries but not a captured file URL during crawl | Yes, if a file can be captured with provenance and hash | Best public DS sample corpus found so far; labeled saves exist, but download flow may require site UI/login interaction |
+| https://www.thetechgame.com/Downloads/id%3D67023/chrono-trigger-ds-j-r4-save.html | Archived DS save listing / likely save package | Not directly accessible during crawl; the page redirected without exposing a usable file URL | Possibly, if a mirrored download can be recovered | Useful lead, but currently lower confidence than GameFAQs because the page surface was not reachable and the site indicates a registered-user download gate |
+
+### GitHub codebases checked for embedded samples
+
+| Repository | What it contributes | Embedded DS save sample found? | Reusable in our repo? |
+|---|---|---|---|
+| `mcred/chrono-trigger-save-editor` | SNES save-editor source and checksum logic | No | Yes, as a format-reference source |
+| `codergal6502/EpochEditor` | SNES editor source confirming slot size, checksum, and offsets | No | Yes, as an independent SNES corroboration source |
+| `turtle-insect/ChronoTrigger` | DS editor source exposing the raw layout and offsets | No | Yes, as the best current DS raw-layout reference |
+| `j-tai/dsv2sav` | `.dsv` wrapper conversion logic | No | Yes, as wrapper-model corroboration |
+
 ## High-confidence conclusions
 
 ### 1) The SNES save format is mature enough to parse confidently
@@ -61,6 +92,18 @@ DeSmuME documents its `.dsv` as raw save data plus emulator-specific footer data
 Nintendo’s official DS page confirms DS-only additions such as a new dungeon, DS Wireless Play, touch-screen support, and classic mode. [SRC-01] Community material around the Arena also shows extra gameplay state that is treated differently from the normal main-game flow. [SRC-14] Chrono Compendium additionally notes that DS/Steam versions have a separate block for new variables/event flags beyond the original memory space. [SRC-15]
 
 **Engineering consequence:** preserve unknown DS bytes and DS-only state byte-for-byte unless a field is specifically mapped and tested.
+
+### 5) Public fixture archives are now available for SNES-side hardening
+Multiple public raw SNES save archives are usable as regression inputs after local validation. The highest-value candidate fixtures are:
+- RetroMaggedon SNES save zips. [SRC-19]
+- FantasyAnime raw `.srm` save sets. [SRC-20]
+- Zophar raw `.srm` fixtures on the Chrono Trigger save list. [SRC-21]
+
+These archives can strengthen byte-preservation and parser/regression coverage without changing the ship target or requiring manual save generation.
+
+### 6) Public DS sample corpora exist, but raw usable DS fixtures are still thinner
+Public DS save listings and small archive entries exist on GameFAQs and The Tech Game. [SRC-22] [SRC-23]
+They are useful leads and may yield usable export formats, but the research team has not yet found a clean, directly reusable raw Chrono Trigger DS `.sav` fixture set.
 
 ## Important derived conclusions
 
@@ -139,3 +182,5 @@ This source pass does not close the remaining DS semantic questions, but it does
 - proceeding with field planners and capability profiles (`CT-005`)
 - keeping `.dsv` handling as a dedicated wrapper layer
 - optionally tightening SNES reference docs and invariants further using `EpochEditor` as an independent cross-check
+- hardening SNES-side regression coverage with public raw save fixtures
+- treating DS save-file hunting as a separate evidence-gathering track rather than a blocker for all repo work

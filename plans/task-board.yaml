@@ -17,7 +17,6 @@ progress:
     - CT-004
   next_up:
     - CT-009
-    - CT-010
   notes:
     - SNES raw adapter work is implemented with contract, regression, and schema coverage.
     - External research now independently corroborates the SNES SRAM layout and checksum model through `EpochEditor`.
@@ -35,6 +34,9 @@ progress:
     - CT-006 is now implemented with a strict DS slot writer that applies only explicit plan writes, rejects unsafe/unresolved plans, recomputes only the target-slot checksum, and preserves all other bytes.
     - CT-007 is now implemented with a real `snes-to-ds` CLI path that supports slot selection, raw and `.dsv` DS templates, dry-run plan output, policy/decision resolution, machine-readable report files, and wrapped/raw output selection.
     - CT-008 is now implemented with end-to-end byte-diff invariants around actual writes, explicit non-target byte preservation checks for raw and wrapped outputs, post-write reparse coverage for owned fields, and strengthened regression coverage for ambiguous wrapper handling.
+    - Public SNES raw fixture archives are now available for regression hardening, but DS raw fixture hunting is still the main evidence gap before CT-010 and later DS mapping work can move from planning to implementation.
+    - Public DS save sample candidates now exist on GameFAQs and The Tech Game, but the inspected GitHub save-editor / converter codebases did not yield reusable embedded DS save fixtures.
+    - CT-010 remains a data-gathering track after CT-009, not an implementation-unblocked task.
 tasks:
   - id: CT-000
     title: Establish core repository boundaries and contracts

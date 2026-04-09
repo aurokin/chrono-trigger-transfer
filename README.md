@@ -25,7 +25,9 @@
 - Provisional decoded fields can still appear outside `exploration`; use the paired `confidence` values when interpreting names or party output from DS inspection reports.
 - One contaminated-but-useful real-save party-order pair now corroborates DS party IDs `0 = Crono`, `2 = Lucca`, and `4 = Frog`; the rest of the DS roster remains unverified.
 - DS real-save validation is now documented in [docs/implementation/real-save-validation.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/real-save-validation.md), and the remaining unresolved DS semantics are explicitly deferred to later tickets.
-- Next planned work: controlled-fixture work to unlock more DS field ownership, starting with CT-009 party verification.
+- Public SNES raw fixture archives are now available for regression hardening, so SNES-side parser and preservation coverage can improve in parallel with the DS work.
+- Public DS save sample candidates have been identified on GameFAQs and The Tech Game, but no reusable repo-embedded DS fixture was found in the inspected GitHub codebases.
+- Next planned work: controlled-fixture work to unlock more DS field ownership, starting with CT-009 party verification; DS save-file hunting remains the main evidence gap for later DS mapping tickets.
 
 ## Progressive Read Order
 

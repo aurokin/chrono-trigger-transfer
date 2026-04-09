@@ -21,5 +21,16 @@ and warnings, not as confirmed DS semantic fields.
 Also read the paired `confidence` values in the inspection output: some decoded fields outside
 `exploration`, especially DS party names, are still provisional and should not be treated as verified.
 The `references/` folder is for local clones of external codebases we want to study in depth.
+Current key reference mirrors include:
+- `references/EpochEditor`
+- `references/dsv2sav`
+- `references/turtle-insect-ChronoTrigger`
+- `references/mcred-chrono-trigger-save-editor`
+Public DS save sample candidates are tracked in the research docs first:
+- `docs/reference/research-summary.md`
+Public save archives and download pages should be treated as provenance sources first:
+- record the origin URL and file hash before relying on a downloaded fixture
+- keep any downloaded save files under `local-data/saves/` with sibling notes or manifests
+- prefer promoting what a fixture proves into docs/tests over committing the raw file itself
 
 The contents of those folders are ignored by Git.

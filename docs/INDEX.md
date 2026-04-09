@@ -18,6 +18,8 @@ Stop after Layer 1 if the task is high-level planning, repo setup, or architectu
 - [implementation/implementation-plan.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/implementation-plan.md)
 - [implementation/test-plan.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/test-plan.md)
 - [implementation/mismatch-policy.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/mismatch-policy.md)
+- [implementation/operator-guide.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/operator-guide.md)
+- [implementation/fixture-provenance.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/fixture-provenance.md)
 - [implementation/open-questions-and-experiments.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/open-questions-and-experiments.md)
 - [implementation/real-save-validation.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/real-save-validation.md)
 - [schemas/chrono-trigger-ir.schema.json](/home/auro/code/chrono_trigger_transfer/schemas/chrono-trigger-ir.schema.json)

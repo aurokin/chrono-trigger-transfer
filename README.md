@@ -20,20 +20,29 @@
   `uv run ct-convert inspect-ds-raw <path>`,
   `uv run ct-convert snapshot-ds-raw <path>`,
   `uv run ct-convert compare-ds-raw before.sav after.sav`
+- Stable SNES inspection workflow:
+  `uv run ct-convert inspect-snes-raw <path>`,
+  `uv run ct-convert snapshot-snes-raw <path>`
+- Fixture intake workflow is now anchored by:
+  `uv run ct-convert probe-fixture <path>` and
+  `uv run ct-convert validate-fixture-manifest <manifest.json>`
+  The manifest validator now treats `slot_summary` as file-backed evidence and rejects extra keys that fall outside the schema contract.
+  `probe-fixture` also fails fast on ambiguous cookie-terminated DS inputs instead of guessing raw vs wrapped.
 - The read-only DS research CLI still exists alongside the shipping conversion path. Conversion-policy flags now belong to the `snes-to-ds` subcommand rather than the top-level parser.
 - Heuristic reverse-engineering hints are kept under the `exploration` section in DS JSON output. They are useful for fixture triage, not confirmed save semantics.
 - Provisional decoded fields can still appear outside `exploration`; use the paired `confidence` values when interpreting names or party output from DS inspection reports.
 - One contaminated-but-useful real-save party-order pair now corroborates DS party IDs `0 = Crono`, `2 = Lucca`, and `4 = Frog`; the rest of the DS roster remains unverified.
 - DS real-save validation is now documented in [docs/implementation/real-save-validation.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/real-save-validation.md), and the remaining unresolved DS semantics are explicitly deferred to later tickets.
-- Public SNES raw fixture archives are now available for regression hardening, so SNES-side parser and preservation coverage can improve in parallel with the DS work.
-- Public DS save sample candidates have been identified on GameFAQs and The Tech Game, but no reusable repo-embedded DS fixture was found in the inspected GitHub codebases.
-- Next planned work: controlled-fixture work to unlock more DS field ownership, starting with CT-009 party verification; DS save-file hunting remains the main evidence gap for later DS mapping tickets.
+- Public SNES raw fixture archives are now available for regression hardening, and the repo now has a matching SNES inspection/snapshot workflow plus a validated local public-fixture manifest.
+- Public DS save sample candidates have been identified on GameFAQs and The Tech Game, and one live public direct-download raw DS `.sav` fixture is now validated locally as an exploration input.
+- CI is now an explicit deliverable for the current quality bar, and operator/provenance docs exist for the shipped SNES -> DS path.
+- Next planned work: ingest more public SNES fixtures through the provenance workflow, keep DS save-file hunting active for better controlled variants, and use controlled-fixture work to unlock more DS field ownership starting with CT-009.
 
 ## Progressive Read Order
 
 1. Read [docs/INDEX.md](/home/auro/code/chrono_trigger_transfer/docs/INDEX.md).
 2. Read [docs/overview/conversion-strategy.md](/home/auro/code/chrono_trigger_transfer/docs/overview/conversion-strategy.md), [docs/overview/mapping-matrix.md](/home/auro/code/chrono_trigger_transfer/docs/overview/mapping-matrix.md), and [plans/task-board.yaml](/home/auro/code/chrono_trigger_transfer/plans/task-board.yaml).
-3. Read [docs/implementation/implementation-plan.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/implementation-plan.md), [docs/implementation/test-plan.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/test-plan.md), [docs/implementation/mismatch-policy.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/mismatch-policy.md), and [docs/implementation/real-save-validation.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/real-save-validation.md) before changing architecture or write behavior.
+3. Read [docs/implementation/implementation-plan.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/implementation-plan.md), [docs/implementation/test-plan.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/test-plan.md), [docs/implementation/mismatch-policy.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/mismatch-policy.md), [docs/implementation/operator-guide.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/operator-guide.md), [docs/implementation/fixture-provenance.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/fixture-provenance.md), and [docs/implementation/real-save-validation.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/real-save-validation.md) before changing architecture or write behavior.
 4. Read format references only when touching that layer: [docs/reference/file-format-snes.md](/home/auro/code/chrono_trigger_transfer/docs/reference/file-format-snes.md), [docs/reference/file-format-ds.md](/home/auro/code/chrono_trigger_transfer/docs/reference/file-format-ds.md), [docs/reference/canonical-ir.md](/home/auro/code/chrono_trigger_transfer/docs/reference/canonical-ir.md).
 5. Read [docs/future/](/home/auro/code/chrono_trigger_transfer/docs/future) only for DS -> SNES or multi-game expansion.
 
@@ -46,7 +55,7 @@
 - `docs/appendices/`: name encoding and pseudocode details.
 - `plans/`: machine-readable task boards.
 - `schemas/`: machine-readable contracts for IR, plans, policy, reports, and decisions.
-- `data/`: confirmed offsets and example decision payloads.
+- `data/`: confirmed offsets and example payloads for decisions and fixture manifests.
 
 ## Operating Rules
 

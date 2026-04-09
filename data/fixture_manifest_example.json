@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "fixtures": [
+    {
+      "fixture_id": "ct-snes-public-example-slot1",
+      "path": "local-data/saves/chrono-trigger-snes/example-slot1.srm",
+      "format": "snes-raw",
+      "wrapper": "raw",
+      "size_bytes": 8192,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "origin": {
+        "kind": "public_archive",
+        "source_url": "https://example.invalid/chrono-trigger/example-slot1.srm",
+        "detail": "Example shape only. Replace with the real source URL and hash."
+      },
+      "slot_summary": {
+        "slot_count": 3,
+        "occupied_slots": [
+          1
+        ]
+      },
+      "proves": [
+        "Example manifest entry shape for a public SNES raw fixture."
+      ],
+      "confidence": "medium",
+      "usage": [
+        "regression"
+      ],
+      "notes": [
+        "This file is illustrative only and will not validate until a real fixture is downloaded."
+      ]
+    }
+  ]
+}

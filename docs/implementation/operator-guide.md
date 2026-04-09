@@ -1,0 +1,105 @@
+# Operator Guide
+
+This is the shortest reliable path for using the shipped SNES -> DS converter.
+
+## Quality Gate
+
+Before trusting a local change, the repo standard is:
+
+```bash
+uv run ruff check src tests docs
+uv run basedpyright
+uv run pytest -q
+```
+
+## Dry Run First
+
+Use dry-run to see the resolved plan without writing a save:
+
+```bash
+uv run ct-convert snes-to-ds \
+  --snes source.srm \
+  --snes-slot 1 \
+  --ds-template template.sav \
+  --ds-slot 1 \
+  --dry-run
+```
+
+This prints the resolved conversion plan JSON.
+
+## Write a Raw DS Save
+
+```bash
+uv run ct-convert snes-to-ds \
+  --snes source.srm \
+  --snes-slot 1 \
+  --ds-template template.sav \
+  --ds-slot 1 \
+  --out result.sav \
+  --json-report result.report.json
+```
+
+## Write a Wrapped `.dsv`
+
+When the template is already wrapped, output matches the input by default:
+
+```bash
+uv run ct-convert snes-to-ds \
+  --snes source.srm \
+  --snes-slot 1 \
+  --ds-template template.dsv \
+  --ds-slot 1 \
+  --out result.dsv
+```
+
+Overrides:
+
+```bash
+uv run ct-convert snes-to-ds ... --output-raw
+uv run ct-convert snes-to-ds ... --output-dsv
+```
+
+## Ambiguous Template Inputs
+
+If wrapper detection is ambiguous, use an explicit override:
+
+```bash
+uv run ct-convert snes-to-ds ... --template-raw
+uv run ct-convert snes-to-ds ... --template-dsv
+```
+
+If the input looks like a malformed real `.dsv`, the command fails loudly instead of silently treating it as raw.
+
+## Report Shape
+
+`--json-report` writes the machine-readable conversion report described by:
+- [conversion-report.schema.json](/home/auro/code/chrono_trigger_transfer/schemas/conversion-report.schema.json)
+
+High-value fields:
+- `status`: `ok`, `warning`, or `error`
+- `meta`: source/target format, target profile, source slot, target slot
+- `mapped_fields`: what the plan actually owned
+- `issues`, `assumptions`, `losses`, `warnings`: why the run was not exact
+- `byte_diff_summary`: changed ranges for the emitted artifact
+
+## Byte-Diff Interpretation
+
+For the current safe write set, the expected pattern is:
+- target-slot owned bytes change
+- target-slot checksum changes
+- non-target raw bytes stay unchanged
+- `.dsv` footer/wrapper bytes stay stable unless the output artifact actually changes format
+
+If a no-op owned-field conversion produces changed bytes outside that pattern, treat it as a regression.
+
+## Read-Only DS Research Commands
+
+These are still useful while DS semantic work is incomplete:
+
+```bash
+uv run ct-convert inspect-ds-raw local-data/saves/chrono-trigger-ds/example.sav
+uv run ct-convert snapshot-ds-raw local-data/saves/chrono-trigger-ds/example.sav
+uv run ct-convert compare-ds-raw before.sav after.sav
+```
+
+Treat `exploration` output as heuristic research support, not a stable semantic contract.

@@ -346,6 +346,32 @@ def test_conversion_plan_schema_requires_nonempty_option_ids() -> None:
     assert "id" in option_item["required"]
 
 
+def test_fixture_manifest_schema_requires_hash_origin_and_usage() -> None:
+    schema = json.loads(
+        Path("schemas/fixture-manifest.schema.json").read_text(encoding="utf-8")
+    )
+    fixture = schema["properties"]["fixtures"]["items"]
+    origin = fixture["properties"]["origin"]
+    usage = fixture["properties"]["usage"]
+    slot_summary = fixture["properties"]["slot_summary"]
+
+    assert schema["properties"]["fixtures"]["minItems"] == 1
+    assert "sha256" in fixture["required"]
+    assert "origin" in fixture["required"]
+    assert "slot_summary" in fixture["required"]
+    assert "usage" in fixture["required"]
+    assert slot_summary["properties"]["occupied_slots"]["uniqueItems"] is True
+    assert usage["uniqueItems"] is True
+    assert origin["properties"]["kind"]["enum"] == [
+        "public_archive",
+        "public_page",
+        "local_capture",
+        "generated",
+        "external_repo",
+    ]
+    assert usage["items"]["enum"] == ["regression", "exploration"]
+
+
 def test_empty_plan_has_no_writes() -> None:
     plan = empty_plan(
         PlanMeta(

@@ -15,6 +15,7 @@ from typing import Literal
 
 from saveconv import __version__
 from saveconv.core.errors import SaveconvError
+from saveconv.core.fixtures import probe_fixture_file, validate_fixture_manifest
 from saveconv.core.plans.conversion_plan import AppliedDecision
 from saveconv.core.policies.decisions import (
     DecisionOverride,
@@ -36,6 +37,13 @@ from saveconv.games.chrono_trigger.adapters.ds_analysis import (
     build_ds_raw_inspection_report,
     default_snapshot_path,
     write_ds_raw_inspection_snapshot,
+)
+from saveconv.games.chrono_trigger.adapters.snes_analysis import (
+    build_snes_raw_inspection_report,
+    write_snes_raw_inspection_snapshot,
+)
+from saveconv.games.chrono_trigger.adapters.snes_analysis import (
+    default_snapshot_path as default_snes_snapshot_path,
 )
 from saveconv.games.chrono_trigger.directions.snes_to_ds import (
     SnesToDsDirection,
@@ -237,6 +245,34 @@ def build_parser() -> argparse.ArgumentParser:
     compare_ds_raw.add_argument("before", help="Path to the baseline raw Chrono Trigger DS .sav.")
     compare_ds_raw.add_argument("after", help="Path to the changed raw Chrono Trigger DS .sav.")
     compare_ds_raw.set_defaults(handler=run_compare_ds_raw)
+    inspect_snes_raw = subparsers.add_parser(
+        "inspect-snes-raw",
+        help="Inspect one raw Chrono Trigger SNES save and print a JSON summary.",
+    )
+    inspect_snes_raw.add_argument("path", help="Path to a raw Chrono Trigger SNES .srm file.")
+    inspect_snes_raw.set_defaults(handler=run_inspect_snes_raw)
+    snapshot_snes_raw = subparsers.add_parser(
+        "snapshot-snes-raw",
+        help="Write a JSON inspection snapshot next to one raw Chrono Trigger SNES save.",
+    )
+    snapshot_snes_raw.add_argument("path", help="Path to a raw Chrono Trigger SNES .srm file.")
+    snapshot_snes_raw.add_argument(
+        "--out",
+        help="Optional output path for the JSON snapshot. Defaults to <input>.inspect.json.",
+    )
+    snapshot_snes_raw.set_defaults(handler=run_snapshot_snes_raw)
+    probe_fixture = subparsers.add_parser(
+        "probe-fixture",
+        help="Fingerprint one local save fixture and report which known formats parse.",
+    )
+    probe_fixture.add_argument("path", help="Path to one local save fixture file.")
+    probe_fixture.set_defaults(handler=run_probe_fixture)
+    validate_fixture = subparsers.add_parser(
+        "validate-fixture-manifest",
+        help="Validate one fixture provenance manifest against local files.",
+    )
+    validate_fixture.add_argument("path", help="Path to one fixture manifest JSON file.")
+    validate_fixture.set_defaults(handler=run_validate_fixture_manifest)
     return parser
 
 
@@ -286,13 +322,38 @@ def _validate_distinct_paths(paths: Sequence[tuple[str, Path]]) -> None:
         for right_label, right_path in paths[index + 1 :]:
             if not right_path.exists():
                 continue
-            try:
-                if left_path.samefile(right_path):
-                    raise SaveconvError(
-                        f"{right_label} must not reuse the same path as {left_label}"
-                    )
-            except OSError:
-                continue
+            _raise_for_existing_alias(
+                left_label=left_label,
+                left_path=left_path,
+                right_label=right_label,
+                right_path=right_path,
+            )
+
+
+def _raise_for_existing_alias(
+    *,
+    left_label: str,
+    left_path: Path,
+    right_label: str,
+    right_path: Path,
+) -> None:
+    """Reject existing paths that resolve to the same file identity."""
+
+    try:
+        if left_path.samefile(right_path):
+            raise SaveconvError(
+                f"{right_label} must not reuse the same path as {left_label}"
+            )
+    except OSError:
+        try:
+            if os.path.samestat(left_path.stat(), right_path.stat()):
+                raise SaveconvError(
+                    f"{right_label} must not reuse the same path as {left_label}"
+                )
+        except OSError as exc:
+            raise SaveconvError(
+                f"could not verify whether {right_label} reuses the same path as {left_label}"
+            ) from exc
 
 
 def _stage_file_write(path: Path, payload: bytes) -> _PendingFileWrite:
@@ -532,6 +593,7 @@ def run_snapshot_ds_raw(args: argparse.Namespace) -> int:
     input_path = Path(args.path)
     output_path = Path(args.out) if args.out is not None else default_snapshot_path(input_path)
     try:
+        _validate_distinct_paths((("input", input_path), ("--out", output_path)))
         written_path = write_ds_raw_inspection_snapshot(input_path, output_path=output_path)
     except (OSError, SaveconvError) as exc:
         print(f"error: {exc}", file=sys.stderr)
@@ -545,6 +607,59 @@ def run_compare_ds_raw(args: argparse.Namespace) -> int:
 
     try:
         report = build_ds_raw_diff_report(Path(args.before), Path(args.after))
+    except (OSError, SaveconvError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+    return 0
+
+
+def run_inspect_snes_raw(args: argparse.Namespace) -> int:
+    """Inspect one raw SNES save and print a JSON report."""
+
+    try:
+        report = build_snes_raw_inspection_report(Path(args.path))
+    except (OSError, SaveconvError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+    return 0
+
+
+def run_snapshot_snes_raw(args: argparse.Namespace) -> int:
+    """Write one SNES inspection report to disk and print the output path."""
+
+    input_path = Path(args.path)
+    output_path = (
+        Path(args.out) if args.out is not None else default_snes_snapshot_path(input_path)
+    )
+    try:
+        _validate_distinct_paths((("input", input_path), ("--out", output_path)))
+        written_path = write_snes_raw_inspection_snapshot(input_path, output_path=output_path)
+    except (OSError, SaveconvError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    print(str(written_path))
+    return 0
+
+
+def run_probe_fixture(args: argparse.Namespace) -> int:
+    """Probe one local fixture file and print a fingerprint report."""
+
+    try:
+        report = probe_fixture_file(Path(args.path)).to_dict()
+    except (OSError, SaveconvError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+    return 0
+
+
+def run_validate_fixture_manifest(args: argparse.Namespace) -> int:
+    """Validate one fixture manifest and print a JSON summary."""
+
+    try:
+        report = validate_fixture_manifest(Path(args.path))
     except (OSError, SaveconvError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2

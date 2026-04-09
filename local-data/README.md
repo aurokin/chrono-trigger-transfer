@@ -12,6 +12,10 @@ Write a sibling JSON snapshot with:
 `uv run ct-convert snapshot-ds-raw local-data/saves/chrono-trigger-ds/chrono-trigger-ds-raw-early-slot1.sav`
 Compare two local DS raw saves with:
 `uv run ct-convert compare-ds-raw before.sav after.sav`
+Inspect a local SNES raw save with:
+`uv run ct-convert inspect-snes-raw local-data/saves/chrono-trigger-snes/example.srm`
+Write a sibling SNES JSON snapshot with:
+`uv run ct-convert snapshot-snes-raw local-data/saves/chrono-trigger-snes/example.srm`
 Keep generated `.inspect.json` files next to the raw saves they describe.
 If you want a saved compare artifact, redirect `compare-ds-raw` output to a sibling `.compare.json` file.
 Treat these three commands as the stable comparison workflow.
@@ -28,9 +32,14 @@ Current key reference mirrors include:
 - `references/mcred-chrono-trigger-save-editor`
 Public DS save sample candidates are tracked in the research docs first:
 - `docs/reference/research-summary.md`
+Current local public SNES archive intake is tracked under:
+- `local-data/saves/chrono-trigger-snes/public-archives/fixtures.manifest.json`
 Public save archives and download pages should be treated as provenance sources first:
 - record the origin URL and file hash before relying on a downloaded fixture
 - keep any downloaded save files under `local-data/saves/` with sibling notes or manifests
 - prefer promoting what a fixture proves into docs/tests over committing the raw file itself
+- use `uv run ct-convert probe-fixture <path>` to capture size and SHA-256 before writing a manifest entry
+- use `uv run ct-convert validate-fixture-manifest <manifest.json>` before treating a local fixture set as stable evidence
+- keep `slot_summary` honest: the validator now checks it against the actual local file
 
 The contents of those folders are ignored by Git.

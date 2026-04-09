@@ -15,3 +15,7 @@ class PlanResolutionError(SaveconvError):
 
 class RegistryError(SaveconvError):
     """Raised when a direction registry lookup or registration fails."""
+
+
+class FixtureManifestError(SaveconvError):
+    """Raised when fixture provenance data is malformed or mismatched."""

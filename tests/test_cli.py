@@ -1,12 +1,15 @@
 from __future__ import annotations
 
+# pyright: reportPrivateUsage=false
+import hashlib
 import json
 from pathlib import Path
 
 import pytest
 
 from saveconv import __version__
-from saveconv.cli import build_parser, main
+from saveconv.cli import _raise_for_existing_alias, build_parser, main
+from saveconv.core.errors import SaveconvError
 from saveconv.games.chrono_trigger.adapters.ds import (
     CAT_FOOD_OFFSET,
     EPOCH_NAME_OFFSET,
@@ -24,6 +27,24 @@ from saveconv.games.chrono_trigger.adapters.ds import (
     SLOT_BASE,
     SLOT_SIZE,
     write_ds_slot_checksum,
+)
+from saveconv.games.chrono_trigger.adapters.snes import (
+    FILE_SIZE as SNES_FILE_SIZE,
+)
+from saveconv.games.chrono_trigger.adapters.snes import (
+    GOLD_OFFSET,
+    NAME_AREA_OFFSET,
+    NAME_ENTRY_SIZE,
+    write_snes_checksums,
+)
+from saveconv.games.chrono_trigger.adapters.snes import (
+    PARTY_OFFSET as SNES_PARTY_OFFSET,
+)
+from saveconv.games.chrono_trigger.adapters.snes import (
+    SAVE_COUNT_OFFSET as SNES_SAVE_COUNT_OFFSET,
+)
+from saveconv.games.chrono_trigger.adapters.snes import (
+    SLOT_SIZE as SNES_SLOT_SIZE,
 )
 
 
@@ -66,6 +87,40 @@ def _write_ds_raw_fixture(path: Path) -> None:
     for slot_index in range(3):
         out = write_ds_slot_checksum(out, slot_index)
     path.write_bytes(out)
+
+
+def _make_snes_slot(
+    *,
+    gold: int = 0,
+    save_count: int = 0,
+    party: tuple[int, int, int] = (0, 1, 2),
+) -> bytes:
+    slot = bytearray(SNES_SLOT_SIZE)
+    slot[SNES_PARTY_OFFSET : SNES_PARTY_OFFSET + 3] = bytes(party)
+    slot[SNES_SAVE_COUNT_OFFSET] = save_count
+    slot[GOLD_OFFSET : GOLD_OFFSET + 3] = gold.to_bytes(3, "little")
+    default_names = (
+        b"\xad\xae\xb5\xa0\x00\x00",
+        b"\xac\xa8\xb1\xa0\x00\x00",
+        b"\xab\xb4\xad\xa0\x00\x00",
+        b"\xa1\xae\xab\xb3\x00\x00",
+        b"\xa6\xab\xa4\xad\x00\x00",
+        b"\xa0\xb8\xab\xa0\x00\x00",
+        b"\xa9\xa0\xad\xb4\xb2\x00",
+        b"\xb6\xa8\xad\xa6\xb2\x00",
+    )
+    for index, name_bytes in enumerate(default_names):
+        start = NAME_AREA_OFFSET + index * NAME_ENTRY_SIZE
+        slot[start : start + NAME_ENTRY_SIZE] = name_bytes
+    return bytes(slot)
+
+
+def _write_snes_fixture(path: Path) -> None:
+    raw = bytearray(SNES_FILE_SIZE)
+    raw[0:SNES_SLOT_SIZE] = _make_snes_slot(gold=654321, save_count=9)
+    raw[SNES_SLOT_SIZE : SNES_SLOT_SIZE * 2] = _make_snes_slot(gold=111, save_count=2)
+    raw[SNES_SLOT_SIZE * 2 : SNES_SLOT_SIZE * 3] = _make_snes_slot(gold=222, save_count=3)
+    path.write_bytes(write_snes_checksums(bytes(raw)))
 
 
 def _mutate_ds_raw_fixture(path: Path) -> None:
@@ -466,4 +521,272 @@ def test_main_snapshot_ds_raw_returns_error_for_invalid_input(
     raw_path.write_bytes(b"\x00" * 8)
 
     assert main(["snapshot-ds-raw", str(raw_path)]) == 2
+    assert "error:" in capsys.readouterr().err
+
+
+def test_main_inspect_snes_raw_prints_json(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    snes_path = tmp_path / "fixture.srm"
+    _write_snes_fixture(snes_path)
+
+    assert main(["inspect-snes-raw", str(snes_path)]) == 0
+
+    report = json.loads(capsys.readouterr().out)
+    assert report["path"] == str(snes_path)
+    assert report["file_size"] == SNES_FILE_SIZE
+    assert report["checksum_expected"] == report["checksum_actual"]
+    assert report["slots"][0]["resources"] == {
+        "gold": 654321,
+        "save_count": 9,
+        "silver_points": None,
+        "cat_food": None,
+    }
+    assert report["slots"][0]["party_ids"] == [0, 1, 2]
+    assert report["slots"][0]["party_active"] == ["Crono", "Marle", "Lucca"]
+    assert report["slots"][2]["is_empty_slot"] is False
+    assert report["slots"][2]["resources"]["gold"] == 222
+
+
+def test_main_inspect_snes_raw_returns_error_for_invalid_input(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    snes_path = tmp_path / "invalid.srm"
+    snes_path.write_bytes(b"\x00" * 8)
+
+    assert main(["inspect-snes-raw", str(snes_path)]) == 2
+    assert "error:" in capsys.readouterr().err
+
+
+def test_main_snapshot_snes_raw_writes_default_snapshot(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    snes_path = tmp_path / "fixture.srm"
+    _write_snes_fixture(snes_path)
+
+    assert main(["snapshot-snes-raw", str(snes_path)]) == 0
+
+    output_path = Path(capsys.readouterr().out.strip())
+    assert output_path == tmp_path / "fixture.inspect.json"
+    report = json.loads(output_path.read_text(encoding="utf-8"))
+    assert report["path"] == str(snes_path)
+    assert report["slots"][0]["resources"]["gold"] == 654321
+
+
+def test_main_snapshot_snes_raw_honors_custom_output(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    snes_path = tmp_path / "fixture.srm"
+    output_path = tmp_path / "custom.json"
+    _write_snes_fixture(snes_path)
+
+    assert main(["snapshot-snes-raw", str(snes_path), "--out", str(output_path)]) == 0
+
+    assert Path(capsys.readouterr().out.strip()) == output_path
+    assert output_path.exists()
+
+
+def test_main_snapshot_snes_raw_rejects_output_collision(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    snes_path = tmp_path / "fixture.srm"
+    _write_snes_fixture(snes_path)
+    before_bytes = snes_path.read_bytes()
+
+    assert main(["snapshot-snes-raw", str(snes_path), "--out", str(snes_path)]) == 2
+
+    captured = capsys.readouterr()
+    assert "must not reuse the same path as input" in captured.err
+    assert snes_path.read_bytes() == before_bytes
+
+
+def test_main_snapshot_ds_raw_rejects_output_collision(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    raw_path = tmp_path / "fixture.sav"
+    _write_ds_raw_fixture(raw_path)
+    before_bytes = raw_path.read_bytes()
+
+    assert main(["snapshot-ds-raw", str(raw_path), "--out", str(raw_path)]) == 2
+
+    captured = capsys.readouterr()
+    assert "must not reuse the same path as input" in captured.err
+    assert raw_path.read_bytes() == before_bytes
+
+
+def test_raise_for_existing_alias_rejects_identity_probe_oserror(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    left_path = tmp_path / "left.sav"
+    right_path = tmp_path / "right.sav"
+    left_path.write_bytes(b"left")
+    right_path.write_bytes(b"right")
+
+    def broken_samefile(self: Path, other: Path) -> bool:
+        del self, other
+        raise OSError("simulated samefile failure")
+
+    def broken_samestat(left: object, right: object) -> bool:
+        del left, right
+        raise OSError("simulated samestat failure")
+
+    monkeypatch.setattr(Path, "samefile", broken_samefile)
+    monkeypatch.setattr("saveconv.cli.os.path.samestat", broken_samestat)
+
+    with pytest.raises(
+        SaveconvError,
+        match="could not verify whether --out reuses the same path as input",
+    ):
+        _raise_for_existing_alias(
+            left_label="input",
+            left_path=left_path,
+            right_label="--out",
+            right_path=right_path,
+        )
+
+
+def test_raise_for_existing_alias_uses_samestat_fallback(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    left_path = tmp_path / "left.sav"
+    right_path = tmp_path / "right.sav"
+    left_path.write_bytes(b"left")
+    right_path.hardlink_to(left_path)
+
+    def broken_samefile(self: Path, other: Path) -> bool:
+        del self, other
+        raise OSError("simulated samefile failure")
+
+    monkeypatch.setattr(Path, "samefile", broken_samefile)
+
+    with pytest.raises(SaveconvError, match="--out must not reuse the same path as input"):
+        _raise_for_existing_alias(
+            left_label="input",
+            left_path=left_path,
+            right_label="--out",
+            right_path=right_path,
+        )
+
+
+def test_main_snapshot_snes_raw_returns_error_for_invalid_input(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    snes_path = tmp_path / "invalid.srm"
+    snes_path.write_bytes(b"\x00" * 8)
+
+    assert main(["snapshot-snes-raw", str(snes_path)]) == 2
+    assert "error:" in capsys.readouterr().err
+
+
+def test_main_probe_fixture_reports_hash_and_detected_formats(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    snes_path = tmp_path / "fixture.srm"
+    _write_snes_fixture(snes_path)
+
+    assert main(["probe-fixture", str(snes_path)]) == 0
+
+    report = json.loads(capsys.readouterr().out)
+    assert report["path"] == str(snes_path)
+    assert report["size_bytes"] == SNES_FILE_SIZE
+    assert report["detected_formats"] == ["snes-raw"]
+    assert len(report["sha256"]) == 64
+
+
+def test_main_validate_fixture_manifest_reports_matching_local_fixture(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    snes_path = tmp_path / "fixture.srm"
+    _write_snes_fixture(snes_path)
+    raw_bytes = snes_path.read_bytes()
+    manifest_path = tmp_path / "fixtures.manifest.json"
+    manifest_path.write_text(
+        json.dumps(
+            {
+                "version": 1,
+                "fixtures": [
+                    {
+                        "fixture_id": "ct-snes-local-test",
+                        "path": snes_path.name,
+                        "format": "snes-raw",
+                        "wrapper": "raw",
+                        "size_bytes": len(raw_bytes),
+                        "sha256": hashlib.sha256(raw_bytes).hexdigest(),
+                        "origin": {
+                            "kind": "generated",
+                            "source_url": None,
+                            "detail": "pytest local fixture",
+                        },
+                        "slot_summary": {
+                            "slot_count": 3,
+                            "occupied_slots": [1, 2, 3],
+                        },
+                        "proves": ["CLI manifest validation path"],
+                        "confidence": "high",
+                        "usage": ["regression"],
+                        "notes": ["generated during test"],
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    assert main(["validate-fixture-manifest", str(manifest_path)]) == 0
+
+    report = json.loads(capsys.readouterr().out)
+    assert report["fixture_count"] == 1
+    assert report["format_counts"] == {"snes-raw": 1, "ds-raw": 0, "ds-dsv": 0}
+    assert report["usage_counts"] == {"exploration": 0, "regression": 1}
+    assert report["fixtures"][0]["fixture_id"] == "ct-snes-local-test"
+
+
+def test_main_validate_fixture_manifest_returns_error_for_hash_mismatch(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    snes_path = tmp_path / "fixture.srm"
+    _write_snes_fixture(snes_path)
+    manifest_path = tmp_path / "fixtures.manifest.json"
+    manifest_path.write_text(
+        json.dumps(
+            {
+                "version": 1,
+                "fixtures": [
+                    {
+                        "fixture_id": "ct-snes-local-test",
+                        "path": str(snes_path),
+                        "format": "snes-raw",
+                        "wrapper": "raw",
+                        "size_bytes": SNES_FILE_SIZE,
+                        "sha256": "0" * 64,
+                        "origin": {
+                            "kind": "generated",
+                            "source_url": None,
+                            "detail": "pytest local fixture",
+                        },
+                        "slot_summary": {
+                            "slot_count": 3,
+                            "occupied_slots": [1],
+                        },
+                        "proves": ["CLI manifest validation path"],
+                        "confidence": "high",
+                        "usage": ["regression"],
+                        "notes": ["generated during test"],
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    assert main(["validate-fixture-manifest", str(manifest_path)]) == 2
+    assert "error:" in capsys.readouterr().err
+
+
+def test_main_probe_fixture_returns_error_for_missing_input(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    missing_path = tmp_path / "missing.sav"
+
+    assert main(["probe-fixture", str(missing_path)]) == 2
     assert "error:" in capsys.readouterr().err

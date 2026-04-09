@@ -26,6 +26,7 @@ This document turns the collected research into actionable engineering conclusio
 - Zophar Chrono Trigger save archive. [SRC-21]
 - GameFAQs Chrono Trigger DS save listing. [SRC-22]
 - The Tech Game Chrono Trigger DS save listing. [SRC-23]
+- Deth Guild direct Chrono Trigger DS raw save. [SRC-24]
 
 ## Chrono Trigger DS save sample hunt status
 
@@ -33,12 +34,14 @@ We checked public GitHub codebases, issue/search surfaces, and archive/download 
 
 - no repo-embedded DS save samples were found in the inspected save-editor / converter repositories
 - no usable GitHub issue attachment or release-asset sample surfaced during the hunt
-- the strongest public DS sample candidates are archive pages, not repo fixtures
+- at least one live public raw DS `.sav` fixture now exists and has been validated locally
+- archive/catalog pages are still useful because they may yield more controlled fixture variants
 
 ### Candidate DS sample pages
 
 | URL | Artifact type | Directly downloadable? | Reusable in our repo? | Notes |
 |---|---|---|---|---|
+| http://www.dethguild.com/wp-content/uploads/files/misc_games/saves_DS/CHRONO%20TRIGGER%20SQUARE%20ENIX_01.sav | Raw DS `.sav`, 65,536 bytes | Yes | Yes | Best public DS fixture found so far. Downloaded locally, validated by `probe-fixture`, and currently tracked as an exploration fixture with sibling inspection output. |
 | https://gamefaqs.gamespot.com/ds/950181-chrono-trigger/saves | Action Replay Max DS `.dst` and `.duc` save listings | Not directly from the accessible HTML; the page exposes save entries but not a captured file URL during crawl | Yes, if a file can be captured with provenance and hash | Best public DS sample corpus found so far; labeled saves exist, but download flow may require site UI/login interaction |
 | https://www.thetechgame.com/Downloads/id%3D67023/chrono-trigger-ds-j-r4-save.html | Archived DS save listing / likely save package | Not directly accessible during crawl; the page redirected without exposing a usable file URL | Possibly, if a mirrored download can be recovered | Useful lead, but currently lower confidence than GameFAQs because the page surface was not reachable and the site indicates a registered-user download gate |
 
@@ -101,9 +104,11 @@ Multiple public raw SNES save archives are usable as regression inputs after loc
 
 These archives can strengthen byte-preservation and parser/regression coverage without changing the ship target or requiring manual save generation.
 
-### 6) Public DS sample corpora exist, but raw usable DS fixtures are still thinner
+### 6) Public DS fixtures now exist, but controlled DS evidence is still thinner
 Public DS save listings and small archive entries exist on GameFAQs and The Tech Game. [SRC-22] [SRC-23]
-They are useful leads and may yield usable export formats, but the research team has not yet found a clean, directly reusable raw Chrono Trigger DS `.sav` fixture set.
+More importantly, the research pass now found one live direct-download raw Chrono Trigger DS `.sav`, which was downloaded and validated locally as `ds-raw`. [SRC-24]
+
+**Engineering consequence:** DS work is no longer blocked on the existence of any public raw fixture; it is blocked on getting the right variety of controlled fixtures for specific mapping questions.
 
 ## Important derived conclusions
 
@@ -183,4 +188,4 @@ This source pass does not close the remaining DS semantic questions, but it does
 - keeping `.dsv` handling as a dedicated wrapper layer
 - optionally tightening SNES reference docs and invariants further using `EpochEditor` as an independent cross-check
 - hardening SNES-side regression coverage with public raw save fixtures
-- treating DS save-file hunting as a separate evidence-gathering track rather than a blocker for all repo work
+- treating DS save-file hunting as a source of better controlled variants rather than as a blocker on any public DS raw fixture at all

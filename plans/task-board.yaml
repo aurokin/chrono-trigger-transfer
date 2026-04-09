@@ -13,10 +13,14 @@ progress:
     - CT-006
     - CT-007
     - CT-008
+    - CT-009
+    - CT-010
+    - CT-011
+    - CT-012
   implemented_early:
     - CT-004
   next_up:
-    - CT-009
+    - CT-013
   notes:
     - SNES raw adapter work is implemented with contract, regression, and schema coverage.
     - External research now independently corroborates the SNES SRAM layout and checksum model through `EpochEditor`.
@@ -27,7 +31,7 @@ progress:
     - A local DS inspection command now baselines raw `.sav` fixtures, and mixed valid/invalid slot checksum states are covered synthetically with one real-save baseline already captured.
     - A DS-only raw save diff helper now reports changed absolute offsets, slot-local offsets, and known decoded field deltas for controlled-fixture work.
     - Local DS fixture work now has documented naming, snapshot, and compare workflows so future manual captures can be promoted into evidence quickly.
-    - One real before/after DS party-order pair now corroborates `0 = Crono`, `2 = Lucca`, and `4 = Frog`, but the pair is contaminated by save-count, unknown-byte, and tail changes, so CT-009 remains open.
+    - CT-009 is now closed: the expanded local/public DS raw corpus corroborates the full active-party roster order `0 = Crono`, `1 = Marle`, `2 = Lucca`, `3 = Robo`, `4 = Frog`, `5 = Ayla`, `6 = Magus`, with `0x80` as the empty padding marker.
     - A read-only DS research CLI exists alongside the shipping `snes-to-ds` conversion CLI for inspect/snapshot/compare workflows and controlled-fixture work.
     - CT-005 is now implemented with tested field-group planners, plan merging, and capability-profile-gated ownership for safe DS name/resource writes.
     - CT-005A is now implemented with decisions-file loading, CLI decision parsing helpers, prompt-bundle generation, policy-aware plan resolution, report construction, and sidecar manifest scaffolding.
@@ -39,7 +43,8 @@ progress:
     - CI can now lock the current quality bar to the same Ruff, BasedPyright, and pytest commands used locally.
     - Public SNES raw fixture archives are now available for regression hardening, and a small public DS raw fixture corpus is now validated locally as exploration input.
     - Public DS evidence now includes the Deth Guild direct `.sav`, the Reddit / Google Drive raw save, and multiple raw saves extracted from GameFAQs Action Replay `.duc` / `.dst` containers even though the inspected GitHub save-editor / converter codebases did not yield embedded samples.
-    - CT-010 remains a data-gathering track after CT-009, not an implementation-unblocked task.
+    - CT-010, CT-011, and CT-012 are now complete. The v2 capability profile enables all six field-group planners with character stats/equipment, inventory crosswalk, timer, and map_id writes.
+    - Remaining knowledge gaps (MP location, story flags, era values, X/Y position) are documented in v2 write_policy unowned_notes and preserved as target template values.
 tasks:
   - id: CT-000
     title: Establish core repository boundaries and contracts
@@ -86,7 +91,7 @@ tasks:
       - Real-save validation boundaries are explicit before CT-003 starts
     notes:
       - Completed with a real-save validation summary in `docs/implementation/real-save-validation.md`.
-      - A contaminated real before/after party-order pair corroborates `0 = Crono`, `2 = Lucca`, and `4 = Frog`, but remains insufficient to close CT-009.
+      - The original contaminated before/after pair identified the byte positions, and the broader public/local DS corpus closed the remaining roster identities and `0x80` padding-marker behavior.
     sources: []
 
   - id: CT-003
@@ -190,11 +195,11 @@ tasks:
     depends_on: [CT-002, CT-008]
     done_when:
       - Party bytes mapped to concrete roster identities
-      - Empty sentinel behavior confirmed
+      - Empty padding-marker behavior documented and tested
       - Mapping documented and tested
     notes:
-      - Real-save evidence now corroborates `0 = Crono`, `2 = Lucca`, and `4 = Frog`.
-      - Remaining roster IDs and clean single-variable confirmation are still pending.
+      - Completed with a broader public/local DS raw-save corpus plus the machine-readable `data/verified_party_ids.json` source of truth.
+      - Remaining party-region work is adjacent metadata analysis, not roster-order verification.
     sources: [SRC-08, SRC-10, SRC-11]
 
   - id: CT-010
@@ -205,6 +210,12 @@ tasks:
       - DS item/category ID tables exist
       - Inventory fixtures prove those IDs
       - Crosswalk staging can begin
+    notes:
+      - Completed. The SNES→DS item crosswalk covers all 6 categories (weapons, armors, helmets, accessories, consumables, key items).
+      - Weapons use identity mapping; non-weapons use sequential 1-based indexing with DS category prefixes (0x1000-0x5000).
+      - Crosswalk module at `src/saveconv/games/chrono_trigger/crosswalk.py` with full test coverage.
+      - Inventory planner converts SNES flat arrays to DS category-separated arrays, filtering equipped items and clamping counts.
+      - DS-exclusive items (11 weapons, 7 armors, 4 helmets, 9 accessories) are documented but not in the crosswalk (no SNES source).
     sources: [SRC-09, SRC-12]
 
   - id: CT-011
@@ -215,6 +226,12 @@ tasks:
       - Level/HP/MP/equipment offsets are verified
       - At least one stat fixture per field exists
       - Mapping documented and tested
+    notes:
+      - Completed for all fields except MP. DS character block is 96 bytes at slot-local 0x045C + i*96.
+      - Mapped fields: level (u16le), level_copy, current_hp, max_hp, max_hp_mirror, exp (u32le), 6 base stats (u8), 6 current stats (u8), 4 equipment slots (u16le category-prefixed).
+      - MP field location in DS is unknown — preserved as target template value.
+      - Unknown bytes at DS char offsets 0x16-0x17 not mapped.
+      - Characters planner writes all confirmed fields; assumptions logged for derived values (level_copy, exp widening).
     sources: [SRC-09]
 
   - id: CT-012
@@ -225,6 +242,12 @@ tasks:
       - Story/event fields are identified
       - Location/map/coordinate fields are identified
       - DS-only feature interaction risks are documented
+    notes:
+      - Partially completed. Timer mapped to DS u32le seconds at 0x0D4C + mirror at 0x21E8. Map ID at 0x0428 (SNES-compatible direct copy).
+      - Story/event flags remain unmapped — preserved as target.
+      - Era indicator only 3 of ~7 values confirmed — not written.
+      - X/Y position not confirmed — not written.
+      - Progress planner writes timer and map_id; story_state preserved with info-level issue.
     sources: [SRC-01, SRC-14, SRC-15]
 
   - id: CT-013
@@ -276,5 +299,28 @@ release_gates:
       - story_write
       - reverse_shipping_mode
     notes:
-      - Party mapping may stay disabled until CT-009 is complete
+      - Verified active-party writes are now part of the safe v1 ownership set
       - DS-to-SNES may exist only as dry-run scaffolding before later research completes
+  v2-safe:
+    requires:
+      - CT-000
+      - CT-001
+      - CT-002
+      - CT-003
+      - CT-004
+      - CT-005
+      - CT-005A
+      - CT-006
+      - CT-007
+      - CT-008
+      - CT-010
+      - CT-011
+      - CT-012
+    forbids:
+      - mp_write
+      - story_write
+      - reverse_shipping_mode
+    notes:
+      - Adds character stats/equipment, inventory crosswalk, timer, and map_id to the v1 set
+      - MP field location unknown; story/event flags unmapped; era indicator partially mapped
+      - Experience uses direct widening (u24→u32) which may diverge if XP curves differ between platforms

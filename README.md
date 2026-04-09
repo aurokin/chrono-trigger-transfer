@@ -11,7 +11,7 @@
 - Implemented: core contracts/registry scaffold, SNES raw save adapter, DS raw save adapter, DeSmuME `.dsv` wrapper adapter, the direction-neutral Chrono Trigger IR, the first safe field-planner bundle with target capability profiles, the safe DS target-slot patch writer, the mismatch/loss decision plumbing that planners and reports depend on, and the first real SNES -> DS conversion CLI path.
 - Validated locally with `uv run pytest -q`, `uv run basedpyright`, and `uv run ruff check src tests`.
 - DS adapter work now covers raw `.sav` parsing, IR extraction, real-save validation notes, and `.dsv` unwrap/rewrap support.
-- CT-005 is now in place: names and resources can emit explicit DS slot writes under `chrono_trigger.ds.safe_v1`, while party, characters, inventory, and progress stay blocked until their DS mappings are verified.
+- CT-005 is now in place: names, resources, and verified active-party bytes can emit explicit DS slot writes under `chrono_trigger.ds.safe_v1`, while characters, inventory, and progress stay blocked until their DS mappings are verified.
 - CT-006 is now in place: the DS slot writer patches exactly one target slot, applies only explicit plan writes, recomputes only that slot checksum, and preserves all other bytes including non-target slots, DS header bytes, and unknown tail bytes.
 - CT-005A is now in place: policy-aware plan resolution, decisions-file loading, reusable CLI decision parsing helpers for future conversion commands, prompt-bundle derivation, sidecar manifest scaffolding, and report construction from resolved plans.
 - CT-007 is now in place: `ct-convert snes-to-ds` can parse one SNES slot, normalize a raw or `.dsv` DS template, build and resolve the conversion plan, dry-run the plan as JSON, apply the DS writer, rewrap `.dsv` output when needed, and emit a machine-readable report file.
@@ -31,12 +31,12 @@
 - The read-only DS research CLI still exists alongside the shipping conversion path. Conversion-policy flags now belong to the `snes-to-ds` subcommand rather than the top-level parser.
 - Heuristic reverse-engineering hints are kept under the `exploration` section in DS JSON output. They are useful for fixture triage, not confirmed save semantics.
 - Provisional decoded fields can still appear outside `exploration`; use the paired `confidence` values when interpreting names or party output from DS inspection reports.
-- One contaminated-but-useful real-save party-order pair now corroborates DS party IDs `0 = Crono`, `2 = Lucca`, and `4 = Frog`; the rest of the DS roster remains unverified.
-- DS real-save validation is now documented in [docs/implementation/real-save-validation.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/real-save-validation.md), and the remaining unresolved DS semantics are explicitly deferred to later tickets.
+- CT-009 is now closed: the expanded public/local DS raw corpus corroborates the full active-party roster order `0 = Crono`, `1 = Marle`, `2 = Lucca`, `3 = Robo`, `4 = Frog`, `5 = Ayla`, `6 = Magus`, with `0x80` as the empty padding marker. The machine-readable source of truth lives in [verified_party_ids.json](/home/auro/code/chrono_trigger_transfer/data/verified_party_ids.json).
+- DS real-save validation is now documented in [docs/implementation/real-save-validation.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/real-save-validation.md). Remaining unresolved DS semantics are adjacent metadata near the party region plus later item, status, and progress tickets.
 - Public SNES raw fixture archives are now available for regression hardening, and the repo now has a matching SNES inspection/snapshot workflow plus a validated local public-fixture manifest.
 - Public DS save samples now include a small validated local corpus: the Deth Guild direct `.sav`, the Reddit / Google Drive raw save, and multiple raw saves extracted from GameFAQs Action Replay containers.
 - CI is now an explicit deliverable for the current quality bar, and operator/provenance docs exist for the shipped SNES -> DS path.
-- Next planned work: ingest more public SNES fixtures through the provenance workflow, keep DS save-file hunting active for better controlled variants, and use controlled-fixture work to unlock more DS field ownership starting with CT-009.
+- Next planned work: keep ingesting public fixtures through the provenance workflow, harden SNES-side regression coverage with the public corpus, and move into read-side DS item/status/location verification now that CT-009 is complete.
 
 ## Progressive Read Order
 

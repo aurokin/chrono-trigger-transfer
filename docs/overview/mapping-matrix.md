@@ -14,72 +14,71 @@ This matrix separates what is ready now from what is blocked.
 |---|---|---|---|---|
 | Save count | `0x59C` (1 byte) | `0x0D48` (u32) | Confirmed | Direct numeric widening |
 | Gold | `0x5E0` (3 bytes) | `0x0D44` (u32) | Confirmed | Clamp to DS-safe range if needed |
-| Party slot 1 | `0x580` | `0x0D38` | Provisional | DS party bytes confirmed; ID `0 = Crono` corroborated by real-save diff, full roster still needs controlled fixtures |
-| Party slot 2 | `0x581` | `0x0D39` | Provisional | ID `2 = Lucca` corroborated by real-save diff, but pair was contaminated by extra changes |
-| Party slot 3 | `0x582` | `0x0D3A` | Provisional | ID `4 = Frog` corroborated by real-save diff, but pair was contaminated by extra changes |
+| Party slot 1 | `0x580` | `0x0D38` | Confirmed | Current DS corpus corroborates playable roster ordering and `0x80` empty padding marker |
+| Party slot 2 | `0x581` | `0x0D39` | Confirmed | Same verified roster ordering as slot 1 |
+| Party slot 3 | `0x582` | `0x0D3A` | Confirmed | Same verified roster ordering as slot 1 |
 | Character names (7) | `0x5B0 + i*6` | `0x0C98 + i*16` | Confirmed | Decode SNES text, encode Shift_JIS up to 10 bytes |
 | Epoch name | `0x5B0 + 7*6` | `0x0D08` | Confirmed | Treat as separate name field on DS |
 | Silver Points | no confirmed SNES mapping in this folder | `0x027A` | Blocked | DS target known; SNES source not confirmed here |
 | Cat Food | no known SNES equivalent | `0x0287` | Blocked | DS-only / preserve |
-| Character stat blocks | `0x200 + i*0x50` | `0x045C + i*96` | Blocked | SNES side known, DS block semantics not mapped |
-| Weapons inventory | raw item arrays | `0x06FC ..` | Blocked | DS block range known, ID crosswalk missing |
-| Armor inventory | raw item arrays | `0x08B8 ..` | Blocked | same |
-| Helmet inventory | raw item arrays | `0x0980 ..` | Blocked | same |
-| Accessories inventory | raw item arrays | `0x0A1C ..` | Blocked | same |
-| Consumable items | raw item arrays | `0x0B08 ..` | Blocked | same |
-| Important items | raw item arrays | `0x0BB4 ..` | Blocked | same |
-| Play time | `0x5E3` | unknown | Blocked | DS timer field not confirmed |
-| World / era | `0x5F3` | unknown | Blocked | DS counterpart not confirmed |
+| Character level | `0x200 + i*0x50 + 0x12` (u8) | `0x045C + i*96 + 0x0C` (u16le) | Confirmed | Widened to u16; level_copy mirror at +0x0E |
+| Character HP | `0x200 + i*0x50 + 0x0A` (u16le) | `0x045C + i*96 + 0x08` (u16le) | Confirmed | max_hp mirror at +0x10 |
+| Character base stats | 6 u8 at `+0x0B..+0x10` | 6 u8 at `+0x12..+0x15,+0x18..+0x19` | Confirmed | Direct byte copy |
+| Character current stats | 6 u8 at `+0x36..+0x3B` | 6 u8 at `+0x44..+0x47,+0x4A..+0x4B` | Confirmed | Direct byte copy |
+| Character equipment | 4 u8 at `+0x27..+0x2A` | 4 u16le at `+0x32..+0x38` | Confirmed | SNES u8→DS u16 via category-prefix crosswalk |
+| Character experience | `+0x15` (u24le) | `+0x1C` (u32le) | Provisional | Direct widening; XP curves may differ |
+| Character MP | `+0x0E` (u16le) | unknown | Blocked | DS MP offset not located |
+| Weapons inventory | `0x000 + 0x100` flat arrays | `0x06FC`, 111 × 4B | Confirmed | SNES→DS crosswalk via category prefix |
+| Armor inventory | same flat arrays | `0x08B8`, 50 × 4B | Confirmed | Sequential 1-based from 0x1001 |
+| Helmet inventory | same flat arrays | `0x0980`, 39 × 4B | Confirmed | Sequential 1-based from 0x2001 |
+| Accessories inventory | same flat arrays | `0x0A1C`, 59 × 4B | Confirmed | Sequential 1-based from 0x3001 |
+| Consumable items | same flat arrays | `0x0B08`, 43 × 4B | Confirmed | Sequential 1-based from 0x4001 |
+| Important items | same flat arrays | `0x0BB4`, 45 × 4B | Confirmed | Sequential 1-based from 0x5001 |
+| Play time | `0x5E3` (6-byte h/m/s) | `0x0D4C` (u32le seconds) | Confirmed | Mirror at `0x21E8`; sub-second precision lost |
+| Map ID | `0x5F3` (u16le) | `0x0428` (u16le) | Confirmed | SNES-compatible direct copy |
+| World / era | `0x5F3` | partially mapped | Provisional | Only 3 of ~7 era values confirmed |
 | X/Y position | `0x5F5` | unknown | Blocked | DS counterpart not confirmed |
-| Story / event flags | not confirmed here | not confirmed here | Blocked | needs dedicated reverse engineering |
+| Story / event flags | not confirmed here | not confirmed here | Blocked | Needs dedicated reverse engineering |
 
 ## Current v1-safe default write set
 
-The converter should own exactly these DS writes in v1:
+The converter owns exactly these DS writes in v1:
 
 - target slot checksum
 - target slot save count
 - target slot money
 - target slot character-name buffers
 - target slot Epoch-name buffer
+- target slot active-party bytes
 
-Party bytes remain outside the default write set until the roster-ID fixture verification is complete.
+## Current v2-safe default write set
 
-## Preserve-only set in v1
+The v2 profile (`chrono_trigger.ds.safe_v2`) adds all confirmed field groups:
 
-The converter should preserve these without attempting semantic edits:
+- everything in v1, plus:
+- target slot character status blocks (level, HP, base stats, current stats, equipment, exp)
+- target slot inventory arrays (weapons, armors, helmets, accessories, consumables, key items)
+- target slot timer + mirror
+- target slot map ID
+
+## Preserve-only set (both v1 and v2)
+
+The converter preserves these without attempting semantic edits:
 
 - DS header bytes
 - other DS slots
-- DS status blocks
-- DS inventory blocks
-- DS-only feature state
+- DS-only feature state (Arena, Lost Sanctum, Dimensional Vortex)
+- character MP (DS offset unknown)
+- story/event flags (not mapped)
+- era indicator (partially mapped, not written)
+- X/Y position (not mapped)
 - unknown tail bytes
 - `.dsv` footer metadata except what must change to reflect new raw payload size/wrapping
-
-## Future expansion order
-
-### Phase 2
-- build field planners and capability profiles on top of the now-confirmed SNES map and `.dsv` wrapper model
-- verify roster ID ordering
-- verify name-buffer padding behavior
-- expand the read-only DS research CLI only where it materially improves fixture validation
-
-### Phase 3
-- inventory/equipment crosswalk
-- selected stat mapping
-
-### Phase 4
-- location/timer/story mapping
-- DS-only progression compatibility rules
 
 ## Suggested controlled-fixture tasks
 
 ### Party verification
-Create one DS save per possible active-party member in slot 1, diff the target byte, and confirm roster ordering.
-Current evidence:
-- one real-save pair corroborates `0 = Crono`, `2 = Lucca`, and `4 = Frog`
-- that pair also changed save count, unknown slot-local bytes near `0x0D4C`, `0x0D5C`, `0x0D70`, `0x21E8`, and tail bytes, so it is not sufficient to close CT-009
+CT-009 is complete. Current evidence spans the Deth Guild raw save, Reddit / Google Drive raw save, multiple GameFAQs extractions, the GBAtemp JP save, and the earlier local before/after pair. Remaining work around the party region is limited to adjacent unknown metadata, not roster ordering itself.
 
 ### Name verification
 Rename one character at a time in DS, export raw saves, and confirm:
@@ -108,5 +107,5 @@ Every row in this matrix should eventually carry one of these handling classes i
 - Arena/Lost Sanctum/Dimensional Vortex during future DS → SNES: `lossy`
 - gold overflow when moving into a smaller target range: `lossy`
 - long names that exceed target encoding/length: `lossy` or `ambiguous` depending on policy
-- party mapping before fixture verification: `blocked`
+- party mapping in `chrono_trigger.ds.safe_v1`: `exact`
 - inventory crosswalk entries with multiple plausible targets: `ambiguous`

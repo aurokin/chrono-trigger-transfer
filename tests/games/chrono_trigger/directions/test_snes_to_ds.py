@@ -253,9 +253,10 @@ def test_build_plan_from_bytes_emits_names_and_resource_writes() -> None:
 
     assert plan.meta.source_slot == 0
     assert plan.meta.target_slot == 1
-    assert len(plan.writes) == 10
+    assert len(plan.writes) == 13
+    assert plan.owned_field_groups == ("names", "resources", "party")
     assert plan.writes[0].field == "canonical.names.characters.Crono"
-    assert plan.writes[-1].field == "canonical.resources.save_count"
+    assert plan.writes[-1].field == "canonical.party.active[2]"
 
 
 def test_build_plan_type_checks_source_and_target() -> None:

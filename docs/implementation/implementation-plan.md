@@ -199,7 +199,7 @@ Turn on:
 - Epoch name,
 - money,
 - save count,
-- party only after CT-009 fixture verification.
+- party.
 
 ### Task P2.2 — CLI
 Suggested CLI:

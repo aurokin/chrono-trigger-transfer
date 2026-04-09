@@ -18,6 +18,10 @@ from saveconv.games.chrono_trigger.ir import (
     OpaqueDict,
     ProgressCanonicalDict,
 )
+from saveconv.games.chrono_trigger.verified_party import (
+    PARTY_EMPTY_SENTINEL,
+    PARTY_ID_TO_NAME,
+)
 
 HEADER_SIZE: Final[int] = 0x28
 FILE_HEADER_MARKER_OFFSET: Final[int] = 0x04
@@ -39,23 +43,51 @@ NAME_TEXT_LENGTH: Final[int] = 10
 EPOCH_NAME_OFFSET: Final[int] = 0x0D08
 PARTY_OFFSET: Final[int] = 0x0D38
 PARTY_SIZE: Final[int] = 3
-PARTY_EMPTY_SENTINEL: Final[int] = 0x80
 MONEY_OFFSET: Final[int] = 0x0D44
 SAVE_COUNT_OFFSET: Final[int] = 0x0D48
+TIMER_OFFSET: Final[int] = 0x0D4C
+TIMER_MIRROR_OFFSET: Final[int] = 0x21E8
+MAP_ID_OFFSET: Final[int] = 0x0428
 
-PARTY_ID_TO_NAME: Final[dict[int, str]] = {
-    # Local raw-save diffs corroborate 0=Crono, 2=Lucca, and 4=Frog.
-    # The remaining IDs stay provisional until CT-009 controlled fixtures
-    # cover the rest of the roster.
-    0: "Crono",
-    1: "Marle",
-    2: "Lucca",
-    3: "Robo",
-    4: "Frog",
-    5: "Ayla",
-    6: "Magus",
-}
+# DS character status block field offsets (relative to each 96-byte character block)
+CHAR_ID_OFFSET: Final[int] = 0x00
+CHAR_HP_OFFSET: Final[int] = 0x08
+CHAR_MAX_HP_OFFSET: Final[int] = 0x0A
+CHAR_LEVEL_OFFSET: Final[int] = 0x0C
+CHAR_LEVEL_COPY_OFFSET: Final[int] = 0x0E
+CHAR_MAX_HP_MIRROR_OFFSET: Final[int] = 0x10
+CHAR_BASE_POWER_OFFSET: Final[int] = 0x12
+CHAR_BASE_STAMINA_OFFSET: Final[int] = 0x13
+CHAR_BASE_SPEED_OFFSET: Final[int] = 0x14
+CHAR_BASE_MAGIC_OFFSET: Final[int] = 0x15
+CHAR_BASE_HIT_OFFSET: Final[int] = 0x18
+CHAR_BASE_EVADE_OFFSET: Final[int] = 0x19
+CHAR_EXP_OFFSET: Final[int] = 0x1C
+CHAR_WEAPON_OFFSET: Final[int] = 0x32
+CHAR_ARMOR_OFFSET: Final[int] = 0x34
+CHAR_HELMET_OFFSET: Final[int] = 0x36
+CHAR_ACCESSORY_OFFSET: Final[int] = 0x38
+CHAR_CURRENT_POWER_OFFSET: Final[int] = 0x44
+CHAR_CURRENT_STAMINA_OFFSET: Final[int] = 0x45
+CHAR_CURRENT_SPEED_OFFSET: Final[int] = 0x46
+CHAR_CURRENT_MAGIC_OFFSET: Final[int] = 0x47
+CHAR_CURRENT_HIT_OFFSET: Final[int] = 0x4A
+CHAR_CURRENT_EVADE_OFFSET: Final[int] = 0x4B
 
+# DS inventory category offsets and max entries (slot-local)
+WEAPONS_OFFSET: Final[int] = 0x06FC
+WEAPONS_MAX: Final[int] = 111
+ARMORS_OFFSET: Final[int] = 0x08B8
+ARMORS_MAX: Final[int] = 50
+HELMETS_OFFSET: Final[int] = 0x0980
+HELMETS_MAX: Final[int] = 39
+ACCESSORIES_OFFSET: Final[int] = 0x0A1C
+ACCESSORIES_MAX: Final[int] = 59
+CONSUMABLES_OFFSET: Final[int] = 0x0B08
+CONSUMABLES_MAX: Final[int] = 43
+KEY_ITEMS_OFFSET: Final[int] = 0x0BB4
+KEY_ITEMS_MAX: Final[int] = 45
+INVENTORY_ENTRY_SIZE: Final[int] = 4
 
 class DsAdapterError(SaveconvError):
     """Raised when DS save parsing or validation fails."""
@@ -148,11 +180,7 @@ class DsSaveAdapter:
             or text_has_replacement_characters(epoch_name)
             else "confirmed"
         )
-        party_confidence = (
-            "confirmed"
-            if not party.active and not party.unknown_ids
-            else "provisional"
-        )
+        party_confidence = "confirmed" if not party.unknown_ids else "provisional"
         name_characters: NamesCharactersDict = {
             "Crono": names[0],
             "Marle": names[1],
@@ -411,9 +439,14 @@ def decode_party(slot_bytes: bytes) -> DecodedParty:
     raw_ids = tuple(slot_bytes[PARTY_OFFSET : PARTY_OFFSET + PARTY_SIZE])
     active: list[str] = []
     unknown_ids: list[int] = []
-    for value in raw_ids:
+    trailing_padding = False
+    for index, value in enumerate(raw_ids):
         if value == PARTY_EMPTY_SENTINEL:
+            trailing_padding = True
             continue
+        if trailing_padding:
+            unknown_ids.extend(raw_ids[index:])
+            break
         name = PARTY_ID_TO_NAME.get(value)
         if name is None:
             unknown_ids.append(value)

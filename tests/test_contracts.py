@@ -47,6 +47,8 @@ from saveconv.core.policies.mismatch_policy import (
     permissive_policy,
     strict_policy,
 )
+from saveconv.games.chrono_trigger.adapters.ds import PARTY_EMPTY_SENTINEL, PARTY_ID_TO_NAME
+from saveconv.games.chrono_trigger.planners.party import PARTY_NAME_TO_ID
 from saveconv.games.chrono_trigger.registry import (
     DirectionRegistration,
     DirectionRegistry,
@@ -161,10 +163,11 @@ def test_protocols_are_runtime_checkable() -> None:
 def test_capability_profiles_expose_safe_v1_defaults() -> None:
     assert CHRONO_TRIGGER_DS_SAFE_V1.can_write("names")
     assert CHRONO_TRIGGER_DS_SAFE_V1.can_write("resources")
-    assert not CHRONO_TRIGGER_DS_SAFE_V1.can_write("party")
+    assert CHRONO_TRIGGER_DS_SAFE_V1.can_write("party")
     assert not CHRONO_TRIGGER_SNES_SAFE_V1.can_write("names")
     assert [profile.profile_id for profile in default_profiles()] == [
         "chrono_trigger.ds.safe_v1",
+        "chrono_trigger.ds.safe_v2",
         "chrono_trigger.snes.safe_v1",
     ]
 
@@ -265,14 +268,14 @@ def test_conversion_plan_serializes_schema_shape() -> None:
             ),
         ),
         preserve_regions=(PreserveRegion(space="slot", start=0, end=0x27FF),),
-        blocked_field_groups=(BlockedFieldGroup(group="party", reason="fixture pending"),),
-        warnings=("party mapping disabled",),
+        blocked_field_groups=(BlockedFieldGroup(group="inventory", reason="crosswalk pending"),),
+        warnings=("inventory crosswalk pending",),
         issues=(
             PlanIssue(
-                field_group="party",
+                field_group="inventory",
                 classification="blocked",
                 severity="warning",
-                message="fixture pending",
+                message="crosswalk pending",
             ),
         ),
         assumptions=(
@@ -287,18 +290,18 @@ def test_conversion_plan_serializes_schema_shape() -> None:
         losses=(PlanLoss(field="names.crono", class_="lossy", reason="truncated"),),
         decision_requests=(
             DecisionRequest(
-                decision_id="party.toggle",
-                field="party.active",
-                field_group="party",
-                reason="fixture pending",
+                decision_id="inventory.policy",
+                field="inventory.native_items",
+                field_group="inventory",
+                reason="crosswalk pending",
                 options=({"id": "skip"},),
                 fallback_behavior="skip",
             ),
         ),
         applied_decisions=(
             AppliedDecision(
-                decision_id="party.toggle",
-                field="party.active",
+                decision_id="inventory.policy",
+                field="inventory.native_items",
                 resolution="skip",
                 source="policy_default",
             ),
@@ -326,6 +329,7 @@ def test_conversion_plan_serializes_schema_shape() -> None:
 
     assert plan.mapped_fields() == ("gold", "epoch_name")
     assert meta["source_slot"] == 0
+    assert issues[0]["field_group"] == "inventory"
     assert issues[0]["classification"] == "blocked"
     assert assumptions[0]["class"] == "derived"
     assert losses[0]["class"] == "lossy"
@@ -395,13 +399,13 @@ def test_conversion_report_serializes_schema_shape() -> None:
             target_format="ds-raw",
             target_profile="chrono_trigger.ds.safe_v1",
         ),
-        mapped_fields=("names", "resources"),
+        mapped_fields=("names", "party", "resources"),
         issues=(
             PlanIssue(
-                field_group="party",
+                field_group="inventory",
                 classification="blocked",
                 severity="warning",
-                message="fixture pending",
+                message="crosswalk pending",
             ),
         ),
         assumptions=(
@@ -410,18 +414,18 @@ def test_conversion_report_serializes_schema_shape() -> None:
         losses=(PlanLoss(field="names.crono", class_="lossy", reason="truncated"),),
         unresolved_decision_requests=(
             DecisionRequest(
-                decision_id="party.toggle",
-                field="party.active",
-                field_group="party",
-                reason="fixture pending",
+                decision_id="inventory.policy",
+                field="inventory.native_items",
+                field_group="inventory",
+                reason="crosswalk pending",
                 options=({"id": "skip"},),
                 fallback_behavior="skip",
             ),
         ),
         applied_decisions=(
             AppliedDecision(
-                decision_id="party.toggle",
-                field="party.active",
+                decision_id="inventory.policy",
+                field="inventory.native_items",
                 resolution="skip",
                 source="interactive",
             ),
@@ -433,8 +437,8 @@ def test_conversion_report_serializes_schema_shape() -> None:
                 reason="DS-only",
             ),
         ),
-        blocked_field_groups=(BlockedFieldGroup(group="party", reason="fixture pending"),),
-        warnings=("party mapping disabled",),
+        blocked_field_groups=(BlockedFieldGroup(group="inventory", reason="crosswalk pending"),),
+        warnings=("inventory crosswalk pending",),
         preserved_regions=("header", "slot0"),
         sidecar_written=False,
         byte_diff_summary={"changed_ranges": []},
@@ -449,12 +453,35 @@ def test_conversion_report_serializes_schema_shape() -> None:
     )
 
     assert payload["status"] == "warning"
-    assert payload["mapped_fields"] == ["names", "resources"]
+    assert payload["mapped_fields"] == ["names", "party", "resources"]
     assert assumptions[0]["class"] == "defaulted"
     assert losses[0]["class"] == "lossy"
     assert preserved_target_features[0]["class"] == "preserve_target"
-    assert unresolved_decision_requests[0]["decision_id"] == "party.toggle"
+    assert unresolved_decision_requests[0]["decision_id"] == "inventory.policy"
     assert payload["preserved_regions"] == ["header", "slot0"]
+
+
+def test_verified_party_ids_data_matches_ds_adapter_mapping() -> None:
+    payload = json.loads(Path("data/verified_party_ids.json").read_text(encoding="utf-8"))
+
+    assert payload["field"] == "canonical.party.active"
+    assert payload["confidence"] == "confirmed"
+    assert payload["empty_sentinel"] == PARTY_EMPTY_SENTINEL
+    assert payload["verified_party_ids"] == {
+        str(key): value for key, value in PARTY_ID_TO_NAME.items()
+    } | {str(PARTY_EMPTY_SENTINEL): None}
+
+
+def test_verified_party_ids_data_matches_planner_mapping() -> None:
+    payload = json.loads(Path("data/verified_party_ids.json").read_text(encoding="utf-8"))
+
+    verified_names = {
+        value: int(key)
+        for key, value in payload["verified_party_ids"].items()
+        if value is not None and int(key) != payload["empty_sentinel"]
+    }
+
+    assert verified_names == PARTY_NAME_TO_ID
 
 
 def test_direction_registry_contains_both_scaffolded_directions() -> None:

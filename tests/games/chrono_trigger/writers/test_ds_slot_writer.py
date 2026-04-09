@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import pytest
+
 from saveconv.core.plans.conversion_plan import (
     ConversionPlan,
     DecisionRequest,
@@ -7,7 +9,10 @@ from saveconv.core.plans.conversion_plan import (
     PlanIssue,
     PlanMeta,
 )
-from saveconv.core.policies.capability_profiles import CHRONO_TRIGGER_DS_SAFE_V1
+from saveconv.core.policies.capability_profiles import (
+    CHRONO_TRIGGER_DS_SAFE_V1,
+    CHRONO_TRIGGER_DS_SAFE_V2,
+)
 from saveconv.core.policies.mismatch_policy import compatible_policy
 from saveconv.games.chrono_trigger.adapters.ds import (
     CHECKSUM_OFFSET,
@@ -157,7 +162,7 @@ def _make_source_ir() -> ChronoTriggerIr:
         },
         confidence={
             "canonical.names": "confirmed",
-            "canonical.party.active": "provisional",
+            "canonical.party.active": "confirmed",
         },
         opaque={"notes": [], "unknown_regions": []},
     )
@@ -198,6 +203,7 @@ def test_ds_slot_writer_patches_one_slot_and_preserves_everything_else() -> None
     assert reparsed.canonical["names"]["epoch"] == "Wings"
     assert reparsed.canonical["resources"]["gold"] == 987654
     assert reparsed.canonical["resources"]["save_count"] == 44
+    assert reparsed.canonical["party"]["active"] == ["Crono", "Marle", "Lucca"]
     assert out[ds_abs(0, 0) : ds_abs(0, 0) + SLOT_SIZE] == raw[
         ds_abs(0, 0) : ds_abs(0, 0) + SLOT_SIZE
     ]
@@ -218,6 +224,25 @@ def test_ds_slot_writer_patches_one_slot_and_preserves_everything_else() -> None
     assert out[ds_abs(2, CHECKSUM_OFFSET) : ds_abs(2, CHECKSUM_OFFSET + CHECKSUM_SIZE)] == raw[
         ds_abs(2, CHECKSUM_OFFSET) : ds_abs(2, CHECKSUM_OFFSET + CHECKSUM_SIZE)
     ]
+
+
+def test_ds_slot_writer_roundtrips_verified_full_roster_trio() -> None:
+    raw = _make_raw_file()
+    source = _make_source_ir()
+    source.canonical["party"]["active"] = ["Robo", "Ayla", "Magus"]
+    plan = build_profiled_plan(
+        source=source,
+        source_slot=0,
+        target=None,
+        target_slot=1,
+        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        policy=compatible_policy(),
+    )
+
+    out = DsSlotWriter().apply_plan(raw, plan)
+    reparsed = DsSaveAdapter().extract_ir(DsSaveAdapter().parse(out), 1)
+
+    assert reparsed.canonical["party"]["active"] == ["Robo", "Ayla", "Magus"]
 
 
 def test_ds_slot_writer_is_noop_for_plan_without_writes() -> None:
@@ -265,6 +290,34 @@ def test_ds_slot_writer_rejects_unresolved_plan() -> None:
         assert "unresolved" in str(exc)
     else:
         raise AssertionError("expected DsSlotWriterError")
+
+
+def test_ds_slot_writer_rejects_invalid_u8_write_payload() -> None:
+    raw = _make_raw_file()
+    plan = ConversionPlan(
+        meta=PlanMeta(
+            game="chrono-trigger",
+            source_format="snes-raw",
+            target_format="ds-raw",
+            target_profile=CHRONO_TRIGGER_DS_SAFE_V1.profile_id,
+            source_slot=0,
+            target_slot=1,
+        ),
+        writes=(
+            PatchWrite(
+                space="slot",
+                field="canonical.party.active[0]",
+                offset=PARTY_OFFSET,
+                length=1,
+                encoding="u8",
+                planner="party",
+                value_preview=999,
+            ),
+        ),
+    )
+
+    with pytest.raises(DsSlotWriterError, match="u8 write is out of range"):
+        DsSlotWriter().apply_plan(raw, plan)
 
 
 def test_ds_slot_writer_rejects_wrong_target_format() -> None:
@@ -557,7 +610,7 @@ def test_ds_slot_writer_rejects_unsupported_encoding() -> None:
                 field="canonical.resources.gold",
                 offset=MONEY_OFFSET,
                 length=4,
-                encoding="u16le",
+                encoding="u64le",
                 planner="resources",
                 value_preview=123,
             ),
@@ -570,6 +623,175 @@ def test_ds_slot_writer_rejects_unsupported_encoding() -> None:
         assert "encoding" in str(exc)
     else:
         raise AssertionError("expected DsSlotWriterError")
+
+
+def test_ds_slot_writer_rejects_non_integer_u8_payload() -> None:
+    raw = _make_raw_file()
+    plan = ConversionPlan(
+        meta=PlanMeta(
+            game="chrono-trigger",
+            source_format="snes-raw",
+            target_format="ds-raw",
+            target_profile=CHRONO_TRIGGER_DS_SAFE_V1.profile_id,
+            source_slot=0,
+            target_slot=1,
+        ),
+        writes=(
+            PatchWrite(
+                space="slot",
+                field="canonical.party.active[0]",
+                offset=PARTY_OFFSET,
+                length=1,
+                encoding="u8",
+                planner="party",
+                value_preview="Crono",
+            ),
+        ),
+    )
+
+    with pytest.raises(DsSlotWriterError, match="u8 write requires integer"):
+        DsSlotWriter().apply_plan(raw, plan)
+
+
+def test_ds_slot_writer_rejects_wrong_length_u8_payload() -> None:
+    raw = _make_raw_file()
+    plan = ConversionPlan(
+        meta=PlanMeta(
+            game="chrono-trigger",
+            source_format="snes-raw",
+            target_format="ds-raw",
+            target_profile=CHRONO_TRIGGER_DS_SAFE_V1.profile_id,
+            source_slot=0,
+            target_slot=1,
+        ),
+        writes=(
+            PatchWrite(
+                space="slot",
+                field="canonical.party.active[0]",
+                offset=PARTY_OFFSET,
+                length=2,
+                encoding="u8",
+                planner="party",
+                value_preview=1,
+            ),
+        ),
+    )
+
+    with pytest.raises(DsSlotWriterError, match="length 1"):
+        DsSlotWriter().apply_plan(raw, plan)
+
+
+def test_ds_slot_writer_writes_u16le_fields() -> None:
+    raw = _make_raw_file()
+    plan = ConversionPlan(
+        meta=PlanMeta(
+            game="chrono-trigger",
+            source_format="snes-raw",
+            target_format="ds-raw",
+            target_profile=CHRONO_TRIGGER_DS_SAFE_V1.profile_id,
+            source_slot=0,
+            target_slot=1,
+        ),
+        writes=(
+            PatchWrite(
+                space="slot",
+                field="native.test.u16",
+                offset=0x0200,
+                length=2,
+                encoding="u16le",
+                planner="tests",
+                value_preview=0x1234,
+            ),
+        ),
+    )
+
+    converted = DsSlotWriter().apply_plan(raw, plan)
+
+    assert converted[ds_abs(1, 0x0200) : ds_abs(1, 0x0202)] == b"\x34\x12"
+
+
+def test_ds_slot_writer_rejects_non_integer_u16le_payload() -> None:
+    raw = _make_raw_file()
+    plan = ConversionPlan(
+        meta=PlanMeta(
+            game="chrono-trigger",
+            source_format="snes-raw",
+            target_format="ds-raw",
+            target_profile=CHRONO_TRIGGER_DS_SAFE_V1.profile_id,
+            source_slot=0,
+            target_slot=1,
+        ),
+        writes=(
+            PatchWrite(
+                space="slot",
+                field="native.test.u16",
+                offset=0x0200,
+                length=2,
+                encoding="u16le",
+                planner="tests",
+                value_preview="0x1234",
+            ),
+        ),
+    )
+
+    with pytest.raises(DsSlotWriterError, match="u16le write requires integer"):
+        DsSlotWriter().apply_plan(raw, plan)
+
+
+def test_ds_slot_writer_rejects_out_of_range_u16le_payload() -> None:
+    raw = _make_raw_file()
+    plan = ConversionPlan(
+        meta=PlanMeta(
+            game="chrono-trigger",
+            source_format="snes-raw",
+            target_format="ds-raw",
+            target_profile=CHRONO_TRIGGER_DS_SAFE_V1.profile_id,
+            source_slot=0,
+            target_slot=1,
+        ),
+        writes=(
+            PatchWrite(
+                space="slot",
+                field="native.test.u16",
+                offset=0x0200,
+                length=2,
+                encoding="u16le",
+                planner="tests",
+                value_preview=0x1_0000,
+            ),
+        ),
+    )
+
+    with pytest.raises(DsSlotWriterError, match="u16le write is out of range"):
+        DsSlotWriter().apply_plan(raw, plan)
+
+
+def test_ds_slot_writer_rejects_wrong_length_u16le_payload() -> None:
+    raw = _make_raw_file()
+    plan = ConversionPlan(
+        meta=PlanMeta(
+            game="chrono-trigger",
+            source_format="snes-raw",
+            target_format="ds-raw",
+            target_profile=CHRONO_TRIGGER_DS_SAFE_V1.profile_id,
+            source_slot=0,
+            target_slot=1,
+        ),
+        writes=(
+            PatchWrite(
+                space="slot",
+                field="native.test.u16",
+                offset=0x0200,
+                length=4,
+                encoding="u16le",
+                planner="tests",
+                value_preview=0x1234,
+            ),
+        ),
+    )
+
+    with pytest.raises(DsSlotWriterError, match="length 2"):
+        DsSlotWriter().apply_plan(raw, plan)
 
 
 def test_ds_slot_writer_rejects_overlong_shift_jis_text() -> None:
@@ -784,3 +1006,146 @@ def test_ds_slot_writer_rejects_invalid_template_header() -> None:
         assert "invalid DS target template" in str(exc)
     else:
         raise AssertionError("expected header validation failure")
+
+
+def test_v2_end_to_end_writes_stats_inventory_progress() -> None:
+    """Full v2 pipeline: SNES IR -> profiled plan -> DS writer -> verify bytes."""
+
+    from saveconv.games.chrono_trigger.adapters.ds import (
+        CHAR_BASE_POWER_OFFSET,
+        CHAR_HP_OFFSET,
+        CHAR_LEVEL_OFFSET,
+        CHAR_WEAPON_OFFSET,
+        CONSUMABLES_OFFSET,
+        MAP_ID_OFFSET,
+        STATUS_BLOCK_OFFSET,
+        TIMER_MIRROR_OFFSET,
+        TIMER_OFFSET,
+        WEAPONS_OFFSET,
+    )
+
+    raw = _make_raw_file()
+    source = ChronoTriggerIr(
+        meta={
+            "game": "chrono-trigger",
+            "source": {"format": "snes-raw", "slot": 0, "region": None},
+            "parser_version": "v1",
+            "checksum_valid": True,
+            "warnings": [],
+        },
+        canonical={
+            "names": {
+                "characters": {
+                    "Crono": "NOVA", "Marle": "MIRA", "Lucca": "LUNA",
+                    "Robo": "BOLT", "Frog": "GLEN", "Ayla": "AYLA", "Magus": "JANUS",
+                },
+                "epoch": "Wings",
+            },
+            "resources": {"gold": 9999, "save_count": 10, "silver_points": None, "cat_food": None},
+            "party": {"active": ["Crono", "Marle", "Lucca"]},
+            "characters": {
+                "Crono": {
+                    "level": 36, "exp": 6882, "current_hp": 262, "max_hp": 262,
+                    "stats": {
+                        "base_power": 25, "base_stamina": 31, "base_speed": 12,
+                        "base_magic": 10, "base_hit": 24, "base_evade": 15,
+                        "current_power": 27, "current_stamina": 31, "current_speed": 12,
+                        "current_magic": 10, "current_hit": 24, "current_evade": 49,
+                    },
+                    "equipment": {
+                        "weapon": 0x0F, "helmet": 0x7C, "armor": 0x5B, "accessory": 0x95,
+                    },
+                },
+                "Marle": {"level": 38, "exp": 6524, "current_hp": 214, "max_hp": 214},
+                "Lucca": {"level": 38, "exp": 6117, "current_hp": 235, "max_hp": 235},
+                "Robo": {"level": 32, "exp": 5392, "current_hp": 295, "max_hp": 295},
+                "Frog": {"level": 35, "exp": 5627, "current_hp": 244, "max_hp": 244},
+                "Ayla": {"level": 38, "exp": 11520, "current_hp": 335, "max_hp": 335},
+                "Magus": {"level": 84, "exp": 97780, "current_hp": 650, "max_hp": 650},
+            },
+            "inventory": {
+                "native_items": [
+                    {"snes_id": 0xBD, "count": 10},
+                    {"snes_id": 0x01, "count": 1},
+                ],
+                "canonical_items": [],
+                "mapping_ready": True,
+            },
+            "progress": {
+                "timer": {"seconds": 23904},
+                "world": {"map_id": 200},
+                "position": {"x": 0x56, "y": 0x78},
+                "story_state": None,
+            },
+        },
+        native={
+            "source": {
+                "format_specific": {},
+                "offsets": {},
+                "raw_checksum": {"expected": 0, "actual": 0},
+            },
+            "target_templates": {},
+        },
+        confidence={
+            "canonical.names": "confirmed",
+            "canonical.party.active": "confirmed",
+            "canonical.characters.stats": "confirmed",
+            "canonical.characters.equipment": "confirmed",
+            "canonical.inventory": "confirmed",
+            "canonical.progress.timer": "derived",
+            "canonical.progress.world": "confirmed",
+        },
+        opaque={"notes": [], "unknown_regions": []},
+    )
+    plan = build_profiled_plan(
+        source=source,
+        source_slot=0,
+        target=None,
+        target_slot=1,
+        profile=CHRONO_TRIGGER_DS_SAFE_V2,
+        policy=compatible_policy(),
+    )
+
+    assert plan.blocked_field_groups == ()
+    out = DsSlotWriter().apply_plan(raw, plan)
+
+    # Character stats
+    crono_block = ds_abs(1, STATUS_BLOCK_OFFSET)
+    assert int.from_bytes(
+        out[crono_block + CHAR_LEVEL_OFFSET : crono_block + CHAR_LEVEL_OFFSET + 2],
+        "little",
+    ) == 36
+    assert int.from_bytes(
+        out[crono_block + CHAR_HP_OFFSET : crono_block + CHAR_HP_OFFSET + 2],
+        "little",
+    ) == 262
+    assert out[crono_block + CHAR_BASE_POWER_OFFSET] == 25
+    assert int.from_bytes(
+        out[crono_block + CHAR_WEAPON_OFFSET : crono_block + CHAR_WEAPON_OFFSET + 2],
+        "little",
+    ) == 0x0F
+
+    # Timer
+    timer_abs = ds_abs(1, TIMER_OFFSET)
+    mirror_abs = ds_abs(1, TIMER_MIRROR_OFFSET)
+    assert int.from_bytes(out[timer_abs : timer_abs + 4], "little") == 23904
+    assert int.from_bytes(out[mirror_abs : mirror_abs + 4], "little") == 23904
+
+    # Map ID
+    map_abs = ds_abs(1, MAP_ID_OFFSET)
+    assert int.from_bytes(out[map_abs : map_abs + 2], "little") == 200
+
+    # Inventory
+    cons_abs = ds_abs(1, CONSUMABLES_OFFSET)
+    assert int.from_bytes(out[cons_abs : cons_abs + 2], "little") == 0x4001
+    assert int.from_bytes(out[cons_abs + 2 : cons_abs + 4], "little") == 10
+    weap_abs = ds_abs(1, WEAPONS_OFFSET)
+    assert int.from_bytes(out[weap_abs : weap_abs + 2], "little") == 0x0001
+
+    # Untouched slots preserved
+    assert out[ds_abs(0, 0) : ds_abs(0, 0) + SLOT_SIZE] == raw[
+        ds_abs(0, 0) : ds_abs(0, 0) + SLOT_SIZE
+    ]
+    assert out[ds_abs(2, 0) : ds_abs(2, 0) + SLOT_SIZE] == raw[
+        ds_abs(2, 0) : ds_abs(2, 0) + SLOT_SIZE
+    ]

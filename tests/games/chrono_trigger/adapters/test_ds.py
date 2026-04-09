@@ -248,6 +248,17 @@ def test_party_decoder_handles_empty_sentinel() -> None:
     assert party.unknown_ids == ()
 
 
+def test_party_decoder_rejects_non_trailing_empty_padding_marker() -> None:
+    slot = bytearray(_make_slot())
+    slot[PARTY_OFFSET : PARTY_OFFSET + 3] = bytes((PARTY_EMPTY_SENTINEL, 2, 4))
+
+    party = decode_party(bytes(slot))
+
+    assert party.raw_ids == (PARTY_EMPTY_SENTINEL, 2, 4)
+    assert party.active == ()
+    assert party.unknown_ids == (2, 4)
+
+
 def test_party_decoder_preserves_unknown_ids() -> None:
     slot = bytearray(_make_slot())
     slot[PARTY_OFFSET : PARTY_OFFSET + 3] = b"\x00\x63\x02"
@@ -261,6 +272,17 @@ def test_party_decoder_preserves_unknown_ids() -> None:
         if value != PARTY_EMPTY_SENTINEL and value in PARTY_ID_TO_NAME
     )
     assert party.unknown_ids == (99,)
+
+
+def test_party_decoder_maps_full_verified_roster_order() -> None:
+    slot = bytearray(_make_slot())
+    slot[PARTY_OFFSET : PARTY_OFFSET + 3] = b"\x03\x05\x06"
+
+    party = decode_party(bytes(slot))
+
+    assert party.raw_ids == (3, 5, 6)
+    assert party.active == ("Robo", "Ayla", "Magus")
+    assert party.unknown_ids == ()
 
 
 def test_adapter_extracts_slot_one_and_two_with_expected_offsets() -> None:
@@ -309,7 +331,7 @@ def test_adapter_extracts_core_ir_fields() -> None:
     }
     assert party["active"] == [PARTY_ID_TO_NAME[value] for value in (0, 1, 2)]
     assert confidence["canonical.names"] == "confirmed"
-    assert confidence["canonical.party.active"] == "provisional"
+    assert confidence["canonical.party.active"] == "confirmed"
     assert confidence["canonical.characters"] == "unknown"
 
 

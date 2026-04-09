@@ -1,11 +1,10 @@
 # Real-Save Validation
 
 This document records what the current Chrono Trigger DS adapter has been validated
-against using real local raw `.sav` files.
+against using real raw `.sav` files from both local captures and public fixture intake.
 
-It is intentionally narrower than full reverse engineering. The goal here is to
-decide whether the raw-adapter gate is complete enough to unblock wrapper work,
-not to claim that all DS field semantics are solved.
+It began as the raw-adapter gate needed to unblock wrapper work. It now also
+records the evidence that closed CT-009 and verified active-party roster ordering.
 
 ## Scope
 
@@ -18,17 +17,24 @@ This validation pass covers:
 - explicit boundaries for what remains unverified
 
 This validation pass does **not** close:
-- full DS party roster verification
 - DS item/status/progress reverse engineering
 - any write behavior beyond checksum recomputation in controlled tests
 
 ## Local Fixtures Used
 
-Ignored local fixtures under `local-data/saves/chrono-trigger-ds/`:
+Ignored local fixtures under `local-data/saves/chrono-trigger-ds/` plus the
+validated public corpus under `local-data/agent-ingest/claude-findings/saves/`:
 
 - `chrono-trigger-ds-raw-early-slot1.sav`
 - `party-order/ct-ds-party-order-crono-frog-lucca.sav`
 - `party-order/ct-ds-party-order-crono-lucca-frog.sav`
+- `public-candidates/dethguild-ct.sav`
+- `public-candidates/reddit-drastic-ct.sav`
+- `gamefaqs/chrono-trigger.18484.sav`
+- `gamefaqs/chrono-trigger.18485.sav`
+- `gamefaqs/chrono-trigger.18486.sav`
+- `gamefaqs/chrono-trigger.18490.sav`
+- `gbatemp-jp-ct.trimmed.sav`
 
 Generated local artifacts:
 - sibling `.inspect.json` snapshots for each raw save
@@ -65,8 +71,11 @@ Observed real values include:
 - early save slot 1: `gold=619`, `save_count=1`, `party_ids=[0, 2, 128]`
 - party-order save A slot 1: `gold=1035`, `save_count=3`, `party_ids=[0, 4, 2]`
 - party-order save B slot 1: `gold=1035`, `save_count=2`, `party_ids=[0, 2, 4]`
+- GBAtemp JP slot 1: solo `Crono`
+- GBAtemp JP slot 2: `Crono, Marle, Frog`
+- public corpus coverage also includes `Robo`, `Ayla`, and `Magus`
 
-## Controlled-Pair Result
+## Party Verification Result
 
 One real before/after pair was captured for party-order work:
 - before: `Crono, Frog, Lucca`
@@ -83,14 +92,19 @@ What that pair does **not** prove cleanly:
 - it changed unknown slot-local bytes at `0x0D4C`, `0x0D5C`, `0x0D70`, and `0x21E8`
 - it changed bytes in the raw tail outside the visible slot region
 
-So the pair is useful real evidence, but not a clean single-variable proof for CT-009.
+That pair was not enough by itself, but the later public corpus filled in the remaining roster identities:
+- `1 = Marle`
+- `3 = Robo`
+- `5 = Ayla`
+- `6 = Magus`
+- `0x80 = empty padding marker`
+
+Result: CT-009 is now closed for active-party decoding and writing. The remaining open work near this region is the meaning of adjacent unknown metadata, not the party-byte roster order.
 
 ## Explicit Boundaries
 
 The following remain unresolved and are intentionally deferred:
 
-- full DS party roster verification beyond the corroborated IDs above
-- empty-sentinel behavior across all party positions
 - semantics of the unknown slot-local bytes near the party/resource region
 - semantics of the tail bytes outside the visible slot region
 - DS item dictionaries
@@ -109,7 +123,9 @@ Reasoning:
 
 ## Follow-On Tickets
 
-Still pending after this validation pass:
+Completed since the original adapter gate:
 - `CT-003` for `.dsv` unwrap/rewrap
-- `CT-009` for controlled party-ID verification
+- `CT-009` for active-party roster verification
+
+Still pending after this validation pass:
 - `CT-010` through `CT-012` for DS field reverse engineering

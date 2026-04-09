@@ -4,46 +4,60 @@ This document is intentionally blunt. These are the parts that are **not solved 
 
 ## Open technical questions
 
-## Q1 — What is the full DS item/equipment ID dictionary?
+## Q1 — What is the full DS item/equipment ID dictionary? **[RESOLVED]**
 What we know:
 - DS inventory categories and ranges are known.
 - Each entry is `u16 id + u16 count`.
-What we do not know:
-- the complete ID→item-name tables in a reliable, extractable form
-- whether any IDs differ by region
-- which DS items correspond to which SNES items when names changed
+- The SNES→DS crosswalk covers all 6 categories: weapons (identity mapping), armors/helmets/accessories/consumables/key items (sequential 1-based with DS category prefixes 0x1000-0x5000).
+- DS-exclusive items exist (11 weapons, 7 armors, 4 helmets, 9 accessories) but are not in the crosswalk since they have no SNES source.
+- Crosswalk is implemented in `src/saveconv/games/chrono_trigger/crosswalk.py` and verified against real saves.
+
+What we still do not know:
+- whether any IDs differ by region (DS JP vs DS US)
+- complete ID→item-name tables (we have ID mappings but not a full name dictionary)
 
 ### Current policy
-Do not write DS inventory in v1.
+v2 writes DS inventory via the crosswalk. DS-exclusive items cannot be created from SNES source data.
 
-## Q2 — What is the exact field map of the DS character status blocks?
+## Q2 — What is the exact field map of the DS character status blocks? **[MOSTLY RESOLVED]**
 What we know:
-- there are 7 blocks
-- each block starts at `0x045C + i*96`
-What we do not know:
-- level offset
-- HP/MP offsets
-- equipment offsets
-- temp/base stat layout
-- per-block padding or flags
+- 7 blocks, each 96 bytes at `0x045C + i*96`
+- Mapped fields within each block:
+  - `+0x00`: char_id (u8)
+  - `+0x08`: current_hp (u16le), `+0x0A`: max_hp (u16le)
+  - `+0x0C`: level (u16le), `+0x0E`: level_copy (u16le), `+0x10`: max_hp_mirror (u16le)
+  - `+0x12`: base_power, `+0x13`: base_stamina, `+0x14`: base_speed, `+0x15`: base_magic
+  - `+0x18`: base_hit, `+0x19`: base_evade
+  - `+0x1C`: exp (u32le, status: probable)
+  - `+0x32`: weapon (u16le), `+0x34`: armor (u16le), `+0x36`: helmet (u16le), `+0x38`: accessory (u16le)
+  - `+0x44`: current_power, `+0x45`: current_stamina, `+0x46`: current_speed, `+0x47`: current_magic
+  - `+0x4A`: current_hit, `+0x4B`: current_evade
+
+What we still do not know:
+- MP field offset (not located in DS)
+- bytes at `+0x16` and `+0x17` (purpose unknown)
+- per-block padding or flags in unmapped regions
 
 ### Current policy
-Preserve DS status blocks in v1.
+v2 writes all confirmed fields. MP preserved as target. Unknown bytes within the block are untouched.
 
-## Q3 — Where are DS story flags and location fields?
+## Q3 — Where are DS story flags and location fields? **[PARTIALLY RESOLVED]**
 What we know:
-- the DS version added new event/variable space according to Chrono Compendium’s note
-- the official DS release adds extra content
-What we do not know:
-- a trustworthy map for the flag blocks
-- location/era/coordinate fields
+- Timer is at slot-local `0x0D4C` (u32le, total seconds) with a mirror at `0x21E8`
+- Map ID is at slot-local `0x0428` (u16le, SNES-compatible direct copy)
+- The DS version added new event/variable space according to Chrono Compendium’s note
+
+What we still do not know:
+- a trustworthy map for the story/event flag blocks
+- era/world indicator (only 3 of ~7 values confirmed)
+- X/Y coordinate fields
 - postgame / NG+ semantics
 
 ### Current policy
-Preserve story/location data from the DS template in v1.
+v2 writes timer and map_id. Story flags, era, and coordinates preserved as target template values.
 
-## Q4 — Is the provisional DS party ordering exactly the playable-character order?
-It is partially corroborated:
+## Q4 — What are the adjacent DS metadata fields near the confirmed party region? **[PARTIALLY RESOLVED]**
+The active-party roster order is now verified:
 - 0 Crono
 - 1 Marle
 - 2 Lucca
@@ -51,56 +65,35 @@ It is partially corroborated:
 - 4 Frog
 - 5 Ayla
 - 6 Magus
-- 0x80 empty
+- 0x80 empty padding marker
 
-What we now know from one real before/after party-order pair:
-- `0 = Crono`
-- `2 = Lucca`
-- `4 = Frog`
-- slot-local party bytes live at `0x0D38..0x0D3A`
+What we now know:
+- `0x0D4C` is the play-time timer (u32le, total seconds) — confirmed by SRC-08 and empirical observation
+- `0x21E8` is the timer mirror — same value, written in lockstep
+- The observed lockstep change in the contaminated pair was a timer increment between saves, not pointer-like metadata
 
 What we still do not know:
-- whether `1 = Marle`, `3 = Robo`, `5 = Ayla`, and `6 = Magus` are correct
-- whether empty-sentinel behavior is fully characterized across all party positions
-- whether adjacent unknown bytes always stay stable in a truly clean party-only experiment
-
-The current real pair is useful but contaminated. Alongside the party-byte swap, it also changed:
-- save count at local `0x0D48`
-- unknown slot-local bytes at `0x0D4C`, `0x0D5C`, `0x0D70`, and `0x21E8`
-- tail bytes outside the visible slot region
-
-Extra observations from that pair:
-- local `0x0D4C` and `0x21E8` changed in lockstep from `0x0D94` to `0x0D67`, which suggests duplicated metadata or a cached pointer-like value rather than an isolated party byte
-- local `0x0D5C` and `0x0D70` sit in the dense structured region immediately after the known party and resource fields, so future party experiments should watch that neighborhood carefully
-- the pair remained checksum-valid before and after, so the contamination is semantic, not file-corruption noise
-
-So it is not enough to enable party writes in a release build.
+- the semantics of `0x0D5C` and `0x0D70` (adjacent to party/resource fields)
+- what the observed tail changes mean outside the visible slot region
 
 ### Current policy
-Keep party mapping disabled in the v1-safe default profile until the fixture is complete.
+v2 writes timer at `0x0D4C` and mirror at `0x21E8`. Party bytes at `0x0D38-0x0D3A`. Adjacent unknown bytes preserved exactly.
 
 ## Q5 — What is the meaning of the DS bytes outside the visible slot region?
 What we know:
 - the visible slot base is `0x28`
 - there are 3 visible slots of `0x2800`
-What we do not know:
+- `0x0D4C` and `0x21E8` are now confirmed as the play-time timer and its mirror (u32le seconds)
+- the lockstep change in the party-order experiment was simply the timer incrementing between saves
+
+What we still do not know:
 - the full semantics of bytes before `0x28`
 - the full semantics of any remaining bytes beyond the visible slot blocks in a larger raw save
+- the meaning of `0x0D5C` and `0x0D70` (adjacent metadata)
 - whether the observed tail changes during party-order experimentation are save metadata, emulator bookkeeping, or a mirror of slot-local state
 
-Current exploratory evidence:
-- local `0x0D4C` and local `0x21E8` have matched as the same 32-bit value across every real save inspected so far
-- one party-order save pair changed both of those locations in lockstep from `0x00000D94` to `0x00000D67`
-- that same pair also changed local `0x0D5C`, local `0x0D70`, and tail bytes outside the visible slot region
-- the early-game save and one member of the party-order pair share the same values for `0x0D4C`, `0x21E8`, `0x0D5C`, `0x0D70`, and the observed tail words even though their visible party layouts differ
-
-Inference:
-- `0x0D4C` and `0x21E8` are likely duplicated metadata, cached pointers, or save-session state rather than direct encodings of the visible active-party order
-- `0x0D5C` and `0x0D70` are likely adjacent metadata or menu/session fields near the known party/resource region, not primary party bytes themselves
-- the observed tail changes are more likely bookkeeping or mirrored metadata than the actual party-order source of truth
-
 ### Current policy
-Preserve these bytes exactly.
+Preserve these bytes exactly (except timer at `0x0D4C` and mirror at `0x21E8`, which are now owned by the progress planner in v2).
 
 ## Q6 — What are the exact DS name-buffer termination and padding rules?
 What we know:
@@ -117,20 +110,19 @@ Write only the confirmed visible text payload and preserve the remainder of each
 
 ## Recommended experiments
 
-## Experiment E1 — verify DS party IDs
+## Experiment E1 — characterize metadata adjacent to the DS party region
 Method:
-1. create a DS save where only party slot 1 changes,
+1. create DS saves where party order changes but save slot, map, and inventory are held as constant as possible,
 2. export raw save after each change,
 3. diff the target slot,
-4. confirm byte values and roster order.
+4. isolate the repeated non-party changes near `0x0D4C`, `0x0D5C`, `0x0D70`, `0x21E8`, and the tail.
 
 Current evidence:
-- one real save pair changed party order from `[0, 4, 2]` to `[0, 2, 4]`
-- that corroborates `0 = Crono`, `2 = Lucca`, and `4 = Frog`
-- the pair also changed save count, unknown slot-local bytes, and tail bytes, so it must be treated as contaminated evidence rather than a closing proof
+- roster ordering is already closed by the broader public/local corpus
+- one real save pair still shows repeated adjacent metadata changes worth isolating further
 
 Deliverable:
-- `verified_party_ids.json`
+- `ds_party_region_notes.md`
 
 ## Experiment E2 — verify name-buffer semantics
 Method:
@@ -143,26 +135,11 @@ Method:
 Deliverable:
 - `verified_name_buffers.md`
 
-## Experiment E3 — map one DS stat block
-Method:
-1. capture raw save,
-2. level up one character or change exactly one stat via controlled play/editor,
-3. diff the relevant 96-byte block,
-4. repeat for HP, MP, equipment, and level.
+## Experiment E3 — map one DS stat block **[RESOLVED]**
+Resolved via source analysis (SRC-09) and binary diffing of the DS save corpus. Full field map in `data/confirmed_ds_offsets.json` under `character_status_blocks.field_map`. Remaining gap: MP offset unknown.
 
-Deliverable:
-- `verified_status_block_map.json`
-
-## Experiment E4 — derive DS item IDs
-Method:
-1. make a clean DS template,
-2. add exactly one item of a chosen type,
-3. export raw save,
-4. diff the category ranges,
-5. build ID tables progressively.
-
-Deliverable:
-- `ds_item_dictionary.tsv`
+## Experiment E4 — derive DS item IDs **[RESOLVED]**
+Resolved via crosswalk analysis of SNES→DS category ranges, verified against real save data. Full crosswalk in `claude-findings/phase2-conversion/item-crosswalk.json` and implemented in `src/saveconv/games/chrono_trigger/crosswalk.py`.
 
 ## Experiment E5 — discover story/location fields
 Method:
@@ -174,15 +151,8 @@ Method:
 Deliverable:
 - `ds_progress_notes.md`
 
-## Experiment E6 — SNES↔DS item crosswalk
-Method:
-1. obtain authoritative or verified item name lists from both versions,
-2. normalize renamed labels manually where needed,
-3. confirm edge cases by controlled-save tests,
-4. emit a crosswalk table with confidence labels.
-
-Deliverable:
-- `snes_to_ds_item_crosswalk.tsv`
+## Experiment E6 — SNES↔DS item crosswalk **[RESOLVED]**
+Resolved. The crosswalk uses structural rules (identity for weapons, sequential 1-based for all other categories) rather than name-matching, which sidesteps the renamed-label problem entirely. Implemented in `src/saveconv/games/chrono_trigger/crosswalk.py`. Verification: consumable IDs name-matched 22/24 against 100% save extraction; equipment decoded across 3 real saves.
 
 ## Data collection discipline
 
@@ -218,8 +188,8 @@ Interpretation rule:
 - `exploration.slot_state` is a heuristic triage label based on checksum state,
   placeholder-like byte patterns, and warnings. It is not a verified DS semantic field.
 - `exploration.experiment_assessment` is a fixture-cleanliness hint, not a confirmed save semantic.
-- Some decoded values outside `exploration` are still provisional. In particular, DS `party_active`
-  names should be interpreted together with `confidence["canonical.party.active"]`, not as verified roster proof.
+- Some decoded values outside `exploration` are still provisional, but DS `party_active`
+  is now treated as verified when `confidence["canonical.party.active"] == "confirmed"`.
 
 Valid single-variable experiment rules:
 1. Change exactly one thing between the two saves.

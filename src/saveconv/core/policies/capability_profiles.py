@@ -38,10 +38,23 @@ CHRONO_TRIGGER_DS_SAFE_V1 = CapabilityProfile(
     profile_id="chrono_trigger.ds.safe_v1",
     game="chrono-trigger",
     target_format="ds-raw",
-    write_enabled_field_groups=frozenset({"names", "resources"}),
+    write_enabled_field_groups=frozenset({"names", "resources", "party"}),
     description=(
-        "Safe SNES->DS write ownership for character names, Epoch name, money, and save count. "
-        "Party remains disabled until fixture verification completes."
+        "Safe SNES->DS write ownership for character names, Epoch name, money, "
+        "save count, and verified active-party bytes."
+    ),
+)
+
+CHRONO_TRIGGER_DS_SAFE_V2 = CapabilityProfile(
+    profile_id="chrono_trigger.ds.safe_v2",
+    game="chrono-trigger",
+    target_format="ds-raw",
+    write_enabled_field_groups=frozenset({
+        "names", "resources", "party", "characters", "inventory", "progress",
+    }),
+    description=(
+        "Full SNES->DS write ownership for names, resources, party, character stats "
+        "and equipment, inventory (category-converted), timer, and map location."
     ),
 )
 
@@ -59,5 +72,6 @@ def default_profiles() -> tuple[CapabilityProfile, ...]:
 
     return (
         CHRONO_TRIGGER_DS_SAFE_V1,
+        CHRONO_TRIGGER_DS_SAFE_V2,
         CHRONO_TRIGGER_SNES_SAFE_V1,
     )

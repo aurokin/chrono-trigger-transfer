@@ -1,0 +1,39 @@
+{
+  "game": "chrono-trigger",
+  "format": "ds-raw",
+  "field": "canonical.party.active",
+  "version": 1,
+  "verified_party_ids": {
+    "0": "Crono",
+    "1": "Marle",
+    "2": "Lucca",
+    "3": "Robo",
+    "4": "Frog",
+    "5": "Ayla",
+    "6": "Magus",
+    "128": null
+  },
+  "empty_sentinel": 128,
+  "evidence": {
+    "public_corpus": [
+      "Deth Guild direct raw save",
+      "Reddit / Google Drive raw save",
+      "GameFAQs 18484 extracted raw save",
+      "GameFAQs 18485 extracted raw save",
+      "GameFAQs 18486 extracted raw save",
+      "GameFAQs 18490 extracted raw save",
+      "GBAtemp JP R4 trimmed raw save"
+    ],
+    "local_before_after_pair": "party-order contaminated pair corroborating byte positions at 0x0D39 and 0x0D3A",
+    "public_sources": [
+      "SRC-08",
+      "SRC-10",
+      "SRC-11"
+    ]
+  },
+  "confidence": "confirmed",
+  "notes": [
+    "The roster order is treated as verified for active-party byte decoding and planning.",
+    "Adjacent unknown metadata near the party region remains unresolved and preserved."
+  ]
+}

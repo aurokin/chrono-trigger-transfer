@@ -179,6 +179,7 @@ def test_main_snes_to_ds_converts_raw_template_and_writes_report(
     assert converted.canonical["names"]["epoch"] == "WINGS"
     assert converted.canonical["resources"]["gold"] == 654321
     assert converted.canonical["resources"]["save_count"] == 9
+    assert converted.canonical["party"]["active"] == ["Crono", "Marle", "Lucca"]
 
 
 def test_main_snes_to_ds_defaults_to_dsv_output_for_dsv_template(
@@ -248,7 +249,7 @@ def test_main_snes_to_ds_dry_run_prints_plan_json(
     payload = json.loads(capsys.readouterr().out)
     assert payload["meta"]["source_slot"] == 0
     assert payload["meta"]["target_slot"] == 1
-    assert len(payload["writes"]) == 10
+    assert len(payload["writes"]) == 13
 
 
 def test_main_snes_to_ds_dry_run_can_write_report_file(

@@ -95,24 +95,56 @@ class DsSlotWriter:
             raise DsSlotWriterError(
                 "conversion plans must not write the DS checksum field directly"
             )
-        if write.encoding not in {"shift_jis", "u32le"}:
+        if write.encoding not in {"shift_jis", "u8", "u16le", "u32le"}:
             raise DsSlotWriterError(f"unsupported DS slot write encoding: {write.encoding!r}")
 
     def _encode_write(self, write: PatchWrite) -> bytes:
         if write.encoding == "shift_jis":
-            value = write.value_preview
-            if not isinstance(value, str):
-                raise DsSlotWriterError(
-                    f"DS shift_jis write requires string value for {write.field!r}"
-                )
-            encoded = value.encode("shift_jis")
-            if len(encoded) > write.length:
-                raise DsSlotWriterError(
-                    f"DS text write exceeds field length for {write.field!r}: "
-                    f"{len(encoded)} > {write.length}"
-                )
-            return encoded + b"\x00" * (write.length - len(encoded))
+            return self._encode_shift_jis_write(write)
+        if write.encoding == "u8":
+            return self._encode_u8_write(write)
+        if write.encoding == "u16le":
+            return self._encode_u16le_write(write)
         assert write.encoding == "u32le"
+        return self._encode_u32le_write(write)
+
+    def _encode_shift_jis_write(self, write: PatchWrite) -> bytes:
+        value = write.value_preview
+        if not isinstance(value, str):
+            raise DsSlotWriterError(f"DS shift_jis write requires string value for {write.field!r}")
+        encoded = value.encode("shift_jis")
+        if len(encoded) > write.length:
+            raise DsSlotWriterError(
+                f"DS text write exceeds field length for {write.field!r}: "
+                f"{len(encoded)} > {write.length}"
+            )
+        return encoded + b"\x00" * (write.length - len(encoded))
+
+    def _encode_u8_write(self, write: PatchWrite) -> bytes:
+        value = write.value_preview
+        if type(value) is not int:
+            raise DsSlotWriterError(f"DS u8 write requires integer value for {write.field!r}")
+        if not 0 <= value <= 0xFF:
+            raise DsSlotWriterError(f"DS u8 write is out of range for {write.field!r}: {value}")
+        if write.length != 1:
+            raise DsSlotWriterError(
+                f"DS u8 write must have length 1 for {write.field!r}, got {write.length}"
+            )
+        return bytes((value,))
+
+    def _encode_u16le_write(self, write: PatchWrite) -> bytes:
+        value = write.value_preview
+        if type(value) is not int:
+            raise DsSlotWriterError(f"DS u16le write requires integer value for {write.field!r}")
+        if not 0 <= value <= 0xFFFF:
+            raise DsSlotWriterError(f"DS u16le write is out of range for {write.field!r}: {value}")
+        if write.length != 2:
+            raise DsSlotWriterError(
+                f"DS u16le write must have length 2 for {write.field!r}, got {write.length}"
+            )
+        return value.to_bytes(2, "little")
+
+    def _encode_u32le_write(self, write: PatchWrite) -> bytes:
         value = write.value_preview
         if type(value) is not int:
             raise DsSlotWriterError(

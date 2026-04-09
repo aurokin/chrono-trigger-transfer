@@ -2,14 +2,25 @@
 
 from __future__ import annotations
 
+from saveconv.core.plans.conversion_plan import PatchWrite
 from saveconv.core.policies.capability_profiles import CapabilityProfile
 from saveconv.core.policies.mismatch_policy import ConversionPolicy
+from saveconv.games.chrono_trigger.adapters.ds import PARTY_OFFSET
 from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
-from saveconv.games.chrono_trigger.planners.common import blocked_plan, planner_meta
+from saveconv.games.chrono_trigger.planners.common import (
+    blocked_plan,
+    exact_write_plan,
+    planner_meta,
+    preserve_target_plan,
+)
+from saveconv.games.chrono_trigger.verified_party import (
+    PARTY_EMPTY_SENTINEL,
+    PARTY_NAME_TO_ID,
+)
 
 
 class PartyPlanner:
-    """Keep party writes blocked until CT-009 verification is complete."""
+    """Plan active-party writes once DS roster ordering is verified."""
 
     field_group = "party"
 
@@ -40,8 +51,47 @@ class PartyPlanner:
                 field_group=self.field_group,
                 reason="target profile does not allow party writes",
             )
-        return blocked_plan(
-            meta,
-            field_group=self.field_group,
-            reason="party mapping remains blocked pending CT-009 controlled-fixture verification",
+        if source_ir.confidence.get("canonical.party.active") != "confirmed":
+            return preserve_target_plan(
+                meta,
+                field_group=self.field_group,
+                field="canonical.party.active",
+                reason="source party ordering is not confirmed; preserve target/template values",
+            )
+        active_party = source_ir.canonical["party"]["active"]
+        if len(active_party) > 3:
+            return preserve_target_plan(
+                meta,
+                field_group=self.field_group,
+                field="canonical.party.active",
+                reason=(
+                    "source party contains more than three active members; "
+                    "preserve target/template values"
+                ),
+            )
+        try:
+            encoded_party = tuple(PARTY_NAME_TO_ID[name] for name in active_party)
+        except KeyError:
+            return preserve_target_plan(
+                meta,
+                field_group=self.field_group,
+                field="canonical.party.active",
+                reason=(
+                    "source party contains an unmapped roster name; "
+                    "preserve target/template values"
+                ),
+            )
+        padded_party = encoded_party + (PARTY_EMPTY_SENTINEL,) * (3 - len(encoded_party))
+        writes = tuple(
+            PatchWrite(
+                space="slot",
+                field=f"canonical.party.active[{index}]",
+                offset=PARTY_OFFSET + index,
+                length=1,
+                encoding="u8",
+                planner=self.field_group,
+                value_preview=value,
+            )
+            for index, value in enumerate(padded_party)
         )
+        return exact_write_plan(meta, field_group=self.field_group, writes=writes)

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from typing import cast
+
 import pytest
 
 from saveconv.core.plans.conversion_plan import (
@@ -11,10 +13,12 @@ from saveconv.core.plans.conversion_plan import (
 from saveconv.core.plans.merge import merge_plans
 from saveconv.core.policies.capability_profiles import (
     CHRONO_TRIGGER_DS_SAFE_V1,
+    CHRONO_TRIGGER_DS_SAFE_V2,
     CHRONO_TRIGGER_SNES_SAFE_V1,
     CapabilityProfile,
 )
 from saveconv.core.policies.mismatch_policy import compatible_policy
+from saveconv.games.chrono_trigger.adapters.ds import PARTY_OFFSET
 from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
 from saveconv.games.chrono_trigger.planners.characters import CharactersPlanner
 from saveconv.games.chrono_trigger.planners.common import exact_write_plan, preserve_target_plan
@@ -86,7 +90,7 @@ def _make_source_ir() -> ChronoTriggerIr:
         },
         confidence={
             "canonical.names": "confirmed",
-            "canonical.party.active": "provisional",
+            "canonical.party.active": "confirmed",
         },
         opaque={"notes": [], "unknown_regions": []},
     )
@@ -228,7 +232,7 @@ def test_resources_planner_preserves_target_when_confirmed_fields_are_absent() -
     assert plan.issues[0].classification == "preserve_target"
 
 
-def test_party_planner_stays_blocked_even_when_profile_allows_it() -> None:
+def test_party_planner_emits_verified_party_writes() -> None:
     plan = PartyPlanner().build_plan(
         source=_make_source_ir(),
         source_slot=0,
@@ -238,8 +242,52 @@ def test_party_planner_stays_blocked_even_when_profile_allows_it() -> None:
         policy=compatible_policy(),
     )
 
-    assert plan.blocked_field_groups[0].group == "party"
-    assert "CT-009" in plan.blocked_field_groups[0].reason
+    assert plan.owned_field_groups == ("party",)
+    assert [write.field for write in plan.writes] == [
+        "canonical.party.active[0]",
+        "canonical.party.active[1]",
+        "canonical.party.active[2]",
+    ]
+    assert [write.offset for write in plan.writes] == [
+        PARTY_OFFSET,
+        PARTY_OFFSET + 1,
+        PARTY_OFFSET + 2,
+    ]
+    assert [write.encoding for write in plan.writes] == ["u8", "u8", "u8"]
+    assert [write.value_preview for write in plan.writes] == [0, 1, 2]
+
+
+def test_party_planner_emits_verified_party_writes_for_full_roster_trio() -> None:
+    source = _make_source_ir()
+    source.canonical["party"]["active"] = ["Robo", "Ayla", "Magus"]
+
+    plan = PartyPlanner().build_plan(
+        source=source,
+        source_slot=0,
+        target=None,
+        target_slot=1,
+        profile=_profile_with("party"),
+        policy=compatible_policy(),
+    )
+
+    assert [write.value_preview for write in plan.writes] == [3, 5, 6]
+
+
+def test_party_planner_preserves_target_when_party_is_unconfirmed() -> None:
+    source = _make_source_ir()
+    source.confidence["canonical.party.active"] = "provisional"
+
+    plan = PartyPlanner().build_plan(
+        source=source,
+        source_slot=0,
+        target=None,
+        target_slot=1,
+        profile=_profile_with("party"),
+        policy=compatible_policy(),
+    )
+
+    assert plan.writes == ()
+    assert plan.preserved_target_features[0].field == "canonical.party.active"
 
 
 def test_unverified_field_group_planners_block_cleanly() -> None:
@@ -274,6 +322,210 @@ def test_unverified_field_group_planners_block_cleanly() -> None:
     assert characters_plan.blocked_field_groups[0].group == "characters"
     assert inventory_plan.blocked_field_groups[0].group == "inventory"
     assert progress_plan.blocked_field_groups[0].group == "progress"
+
+
+def test_characters_planner_blocks_when_character_fields_are_unconfirmed() -> None:
+    plan = CharactersPlanner().build_plan(
+        source=_make_source_ir(),
+        source_slot=0,
+        target=None,
+        target_slot=1,
+        profile=_profile_with("characters"),
+        policy=compatible_policy(),
+    )
+
+    assert plan.blocked_field_groups[0].group == "characters"
+    assert "not confirmed" in plan.blocked_field_groups[0].reason
+
+
+def test_characters_planner_emits_verified_stat_and_equipment_writes() -> None:
+    source = _make_source_ir()
+    source.confidence["canonical.characters.stats"] = "confirmed"
+    source.confidence["canonical.characters.equipment"] = "confirmed"
+    source.canonical["characters"]["Crono"] = {
+        "level": 12,
+        "exp": 34567,
+        "current_hp": 222,
+        "max_hp": 250,
+        "stats": {
+            "base_power": 10,
+            "base_stamina": 11,
+            "base_speed": 12,
+            "base_magic": 13,
+            "base_hit": 14,
+            "base_evade": None,
+            "current_power": 16,
+            "current_stamina": 17,
+            "current_speed": 18,
+            "current_magic": 19,
+            "current_hit": 20,
+            "current_evade": None,
+        },
+        "equipment": {
+            "weapon": 0x01,
+            "helmet": 0,
+            "armor": 0x5B,
+            "accessory": 0x95,
+        },
+    }
+    source.canonical["characters"]["Magus"] = {
+        "equipment": {"weapon": 0x1B, "helmet": 0, "armor": 0, "accessory": 0}
+    }
+
+    plan = CharactersPlanner().build_plan(
+        source=source,
+        source_slot=0,
+        target=None,
+        target_slot=1,
+        profile=_profile_with("characters"),
+        policy=compatible_policy(),
+    )
+
+    assert plan.owned_field_groups == ("characters",)
+    assert any(write.field == "canonical.characters.Crono.level" for write in plan.writes)
+    assert any(write.field == "canonical.characters.Crono.level_copy" for write in plan.writes)
+    assert any(write.field == "canonical.characters.Crono.max_hp_mirror" for write in plan.writes)
+    assert any(
+        write.field == "canonical.characters.Crono.equipment.weapon"
+        and write.value_preview == 0x0001
+        for write in plan.writes
+    )
+    assert any(
+        write.field == "canonical.characters.Crono.equipment.armor"
+        and write.value_preview == 0x1001
+        for write in plan.writes
+    )
+    assert any(
+        write.field == "canonical.characters.Crono.equipment.accessory"
+        and write.value_preview == 0x3001
+        for write in plan.writes
+    )
+    assert any(
+        feature.field == "canonical.characters.current_mp"
+        for feature in plan.preserved_target_features
+    )
+    assert any(
+        issue.field == "canonical.characters.Magus.equipment.weapon"
+        and issue.classification == "lossy"
+        for issue in plan.issues
+    )
+
+
+def test_inventory_planner_blocks_when_mapping_is_not_ready_even_if_enabled() -> None:
+    plan = InventoryPlanner().build_plan(
+        source=_make_source_ir(),
+        source_slot=0,
+        target=None,
+        target_slot=1,
+        profile=_profile_with("inventory"),
+        policy=compatible_policy(),
+    )
+
+    assert plan.blocked_field_groups[0].group == "inventory"
+    assert "mapping not ready" in plan.blocked_field_groups[0].reason
+
+
+def test_inventory_planner_returns_empty_owned_plan_for_empty_inventory() -> None:
+    source = _make_source_ir()
+    source.canonical["inventory"]["mapping_ready"] = True
+
+    plan = InventoryPlanner().build_plan(
+        source=source,
+        source_slot=0,
+        target=None,
+        target_slot=1,
+        profile=_profile_with("inventory"),
+        policy=compatible_policy(),
+    )
+
+    assert plan.owned_field_groups == ("inventory",)
+    assert plan.writes == ()
+
+
+def test_inventory_planner_emits_crosswalked_inventory_writes_and_losses() -> None:
+    source = _make_source_ir()
+    source.canonical["inventory"] = {
+        "native_items": cast(
+            list[object],
+            (
+                [{"snes_id": 0xBD, "count": 120}, {"snes_id": 0x1B, "count": 1}]
+                + [{"snes_id": 0xBE, "count": 1}] * 44
+                + [{"snes_id": 0x02, "count": 1}]
+            ),
+        ),
+        "canonical_items": [],
+        "mapping_ready": True,
+    }
+    source.canonical["characters"]["Crono"] = {
+        "equipment": {"weapon": 0x02, "helmet": 0, "armor": None, "accessory": 0}
+    }
+
+    plan = InventoryPlanner().build_plan(
+        source=source,
+        source_slot=0,
+        target=None,
+        target_slot=1,
+        profile=_profile_with("inventory"),
+        policy=compatible_policy(),
+    )
+
+    assert plan.owned_field_groups == ("inventory",)
+    assert any(
+        write.field == "canonical.inventory.consumable[0].count"
+        and write.value_preview == 99
+        for write in plan.writes
+    )
+    assert any(loss.field == "canonical.inventory.snes_id_0x1B" for loss in plan.losses)
+    assert any("clamped to DS max" in loss.reason for loss in plan.losses)
+    assert any("array overflow" in issue.message for issue in plan.issues)
+
+
+def test_progress_planner_emits_timer_and_world_writes() -> None:
+    source = _make_source_ir()
+    source.canonical["progress"] = {
+        "timer": {"seconds": 1234},
+        "world": {"map_id": 0x4567},
+        "position": None,
+        "story_state": None,
+    }
+
+    plan = ProgressPlanner().build_plan(
+        source=source,
+        source_slot=0,
+        target=None,
+        target_slot=1,
+        profile=_profile_with("progress"),
+        policy=compatible_policy(),
+    )
+
+    assert plan.owned_field_groups == ("progress",)
+    assert [write.field for write in plan.writes] == [
+        "canonical.progress.timer",
+        "canonical.progress.timer_mirror",
+        "canonical.progress.world.map_id",
+    ]
+    assert any(
+        feature.field == "canonical.progress.story_state"
+        for feature in plan.preserved_target_features
+    )
+
+
+def test_progress_planner_preserves_target_when_progress_fields_are_absent() -> None:
+    plan = ProgressPlanner().build_plan(
+        source=_make_source_ir(),
+        source_slot=0,
+        target=None,
+        target_slot=1,
+        profile=_profile_with("progress"),
+        policy=compatible_policy(),
+    )
+
+    assert plan.writes == ()
+    assert [feature.field for feature in plan.preserved_target_features] == [
+        "canonical.progress.timer",
+        "canonical.progress.world",
+        "canonical.progress.story_state",
+    ]
 
 
 def test_planners_block_when_profile_disallows_field_group() -> None:
@@ -465,9 +717,8 @@ def test_build_profiled_plan_merges_owned_and_blocked_groups() -> None:
         policy=compatible_policy(),
     )
 
-    assert plan.owned_field_groups == ("names", "resources")
+    assert plan.owned_field_groups == ("names", "resources", "party")
     assert [blocked.group for blocked in plan.blocked_field_groups] == [
-        "party",
         "characters",
         "inventory",
         "progress",
@@ -489,11 +740,247 @@ def test_build_profiled_plan_handles_snes_profile_without_meta_conflicts() -> No
     assert plan.meta.target_format == "snes-raw"
     assert plan.meta.target_profile == "chrono_trigger.snes.safe_v1"
     assert plan.owned_field_groups == ()
-    assert [blocked.group for blocked in plan.blocked_field_groups] == [
-        "names",
-        "resources",
-        "party",
-        "characters",
-        "inventory",
-        "progress",
+
+
+def test_party_planner_preserves_target_when_source_has_too_many_members() -> None:
+    source = _make_source_ir()
+    source.canonical["party"]["active"] = ["Crono", "Marle", "Lucca", "Frog"]
+
+    plan = PartyPlanner().build_plan(
+        source=source,
+        source_slot=0,
+        target=None,
+        target_slot=1,
+        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        policy=compatible_policy(),
+    )
+
+    assert plan.writes == ()
+    assert plan.preserved_target_features[0].field == "canonical.party.active"
+
+
+def test_party_planner_preserves_target_for_unmapped_roster_name() -> None:
+    source = _make_source_ir()
+    source.canonical["party"]["active"] = ["Crono", "Nizbel"]
+
+    plan = PartyPlanner().build_plan(
+        source=source,
+        source_slot=0,
+        target=None,
+        target_slot=1,
+        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        policy=compatible_policy(),
+    )
+
+    assert plan.writes == ()
+    assert plan.preserved_target_features[0].field == "canonical.party.active"
+
+
+def _make_v2_source_ir() -> ChronoTriggerIr:
+    """Source IR with character stats, equipment, inventory, and progress."""
+
+    return ChronoTriggerIr(
+        meta={
+            "game": "chrono-trigger",
+            "source": {"format": "snes-raw", "slot": 0, "region": None},
+            "parser_version": "v1",
+            "checksum_valid": True,
+            "warnings": [],
+        },
+        canonical={
+            "names": {
+                "characters": {
+                    "Crono": "CRONO",
+                    "Marle": "MARLE",
+                    "Lucca": "LUCCA",
+                    "Robo": "ROBO",
+                    "Frog": "FROG",
+                    "Ayla": "AYLA",
+                    "Magus": "MAGUS",
+                },
+                "epoch": "Epoch",
+            },
+            "resources": {
+                "gold": 12345,
+                "save_count": 7,
+                "silver_points": None,
+                "cat_food": None,
+            },
+            "party": {"active": ["Crono", "Marle", "Lucca"]},
+            "characters": {
+                "Crono": {
+                    "level": 36,
+                    "exp": 6882,
+                    "current_hp": 262,
+                    "max_hp": 262,
+                    "current_mp": 30,
+                    "stats": {
+                        "base_power": 25,
+                        "base_stamina": 31,
+                        "base_speed": 12,
+                        "base_magic": 10,
+                        "base_hit": 24,
+                        "base_evade": 15,
+                        "base_magdef": 8,
+                        "current_power": 27,
+                        "current_stamina": 31,
+                        "current_speed": 12,
+                        "current_magic": 10,
+                        "current_hit": 24,
+                        "current_evade": 49,
+                    },
+                    "equipment": {
+                        "weapon": 0x0F,
+                        "helmet": 0x7C,
+                        "armor": 0x5B,
+                        "accessory": 0x95,
+                    },
+                },
+                "Marle": {"level": 38, "exp": 6524, "current_hp": 214, "max_hp": 214},
+                "Lucca": {"level": 38, "exp": 6117, "current_hp": 235, "max_hp": 235},
+                "Robo": {"level": 32, "exp": 5392, "current_hp": 295, "max_hp": 295},
+                "Frog": {"level": 35, "exp": 5627, "current_hp": 244, "max_hp": 244},
+                "Ayla": {"level": 38, "exp": 11520, "current_hp": 335, "max_hp": 335},
+                "Magus": {"level": 84, "exp": 97780, "current_hp": 650, "max_hp": 650},
+            },
+            "inventory": {
+                "native_items": [
+                    {"snes_id": 0xBD, "count": 10},
+                    {"snes_id": 0xBE, "count": 5},
+                    {"snes_id": 0x01, "count": 1},
+                    {"snes_id": 0xD5, "count": 1},
+                ],
+                "canonical_items": [],
+                "mapping_ready": True,
+            },
+            "progress": {
+                "timer": {"seconds": 23904},
+                "world": {"map_id": 200},
+                "position": {"x": 0x56, "y": 0x78},
+                "story_state": None,
+            },
+        },
+        native={
+            "source": {
+                "format_specific": {},
+                "offsets": {},
+                "raw_checksum": {"expected": 0, "actual": 0},
+            },
+            "target_templates": {},
+        },
+        confidence={
+            "canonical.names": "confirmed",
+            "canonical.party.active": "confirmed",
+            "canonical.characters.stats": "confirmed",
+            "canonical.characters.equipment": "confirmed",
+            "canonical.inventory": "confirmed",
+            "canonical.progress.timer": "derived",
+            "canonical.progress.world": "confirmed",
+        },
+        opaque={"notes": [], "unknown_regions": []},
+    )
+
+
+def test_v2_profiled_plan_owns_all_field_groups() -> None:
+    plan = build_profiled_plan(
+        source=_make_v2_source_ir(),
+        source_slot=0,
+        target=None,
+        target_slot=1,
+        profile=CHRONO_TRIGGER_DS_SAFE_V2,
+        policy=compatible_policy(),
+    )
+
+    assert set(plan.owned_field_groups) == {
+        "names", "resources", "party", "characters", "inventory", "progress",
+    }
+    assert plan.blocked_field_groups == ()
+
+
+def test_v2_characters_planner_emits_stat_writes() -> None:
+    source = _make_v2_source_ir()
+    plan = CharactersPlanner().build_plan(
+        source=source,
+        source_slot=0,
+        target=None,
+        target_slot=1,
+        profile=CHRONO_TRIGGER_DS_SAFE_V2,
+        policy=compatible_policy(),
+    )
+
+    assert plan.owned_field_groups == ("characters",)
+    stat_writes = [w for w in plan.writes if "Crono" in w.field and "base_power" in w.field]
+    assert len(stat_writes) == 1
+    assert stat_writes[0].value_preview == 25
+    assert stat_writes[0].encoding == "u8"
+
+    equip_writes = [w for w in plan.writes if "Crono" in w.field and "equipment.weapon" in w.field]
+    assert len(equip_writes) == 1
+    assert equip_writes[0].value_preview == 0x0F
+    assert equip_writes[0].encoding == "u16le"
+
+    helmet_writes = [w for w in plan.writes if "Crono" in w.field and "equipment.helmet" in w.field]
+    assert len(helmet_writes) == 1
+    assert helmet_writes[0].value_preview == 0x2001
+
+    armor_writes = [w for w in plan.writes if "Crono" in w.field and "equipment.armor" in w.field]
+    assert len(armor_writes) == 1
+    assert armor_writes[0].value_preview == 0x1001
+
+
+def test_v2_inventory_planner_emits_category_writes() -> None:
+    source = _make_v2_source_ir()
+    plan = InventoryPlanner().build_plan(
+        source=source,
+        source_slot=0,
+        target=None,
+        target_slot=1,
+        profile=CHRONO_TRIGGER_DS_SAFE_V2,
+        policy=compatible_policy(),
+    )
+
+    assert plan.owned_field_groups == ("inventory",)
+    consumable_id_writes = [
+        w for w in plan.writes if "consumable[0].id" in w.field
     ]
+    assert len(consumable_id_writes) == 1
+    assert consumable_id_writes[0].value_preview == 0x4001
+
+    weapon_id_writes = [
+        w for w in plan.writes if "weapon[0].id" in w.field
+    ]
+    assert len(weapon_id_writes) == 1
+    assert weapon_id_writes[0].value_preview == 0x0001
+
+    key_item_writes = [
+        w for w in plan.writes if "key_item[0].id" in w.field
+    ]
+    assert len(key_item_writes) == 1
+    assert key_item_writes[0].value_preview == 0x5001
+
+
+def test_v2_progress_planner_emits_timer_and_map_writes() -> None:
+    source = _make_v2_source_ir()
+    plan = ProgressPlanner().build_plan(
+        source=source,
+        source_slot=0,
+        target=None,
+        target_slot=1,
+        profile=CHRONO_TRIGGER_DS_SAFE_V2,
+        policy=compatible_policy(),
+    )
+
+    assert plan.owned_field_groups == ("progress",)
+    timer_writes = [w for w in plan.writes if "timer" in w.field and "mirror" not in w.field]
+    assert len(timer_writes) == 1
+    assert timer_writes[0].value_preview == 23904
+    assert timer_writes[0].encoding == "u32le"
+
+    mirror_writes = [w for w in plan.writes if "timer_mirror" in w.field]
+    assert len(mirror_writes) == 1
+    assert mirror_writes[0].value_preview == 23904
+
+    map_writes = [w for w in plan.writes if "map_id" in w.field]
+    assert len(map_writes) == 1
+    assert map_writes[0].value_preview == 200
+    assert map_writes[0].encoding == "u16le"

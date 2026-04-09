@@ -224,7 +224,7 @@ def test_main_inspect_ds_raw_prints_json(
     )
     assert report["slots"][0]["confidence"] == {
         "canonical.names": "confirmed",
-        "canonical.party.active": "provisional",
+        "canonical.party.active": "confirmed",
     }
 
 

@@ -36,8 +36,7 @@ For v1-safe, the patch plan should only include:
 - Epoch name
 - money
 - save count
-
-Active party may be included only after the controlled fixture verification described below is complete.
+- active party
 
 Everything else is `preserve_target` or `blocked`, depending on the mismatch policy outcome.
 
@@ -90,8 +89,8 @@ Map SNES active party to DS party slots at:
 - `0x0D39`
 - `0x0D3A`
 
-### Important caution
-The DS editor proves these are the party bytes, but public sources do not fully audit the roster ID ordering. The most likely roster order is:
+### Verified roster order
+The DS editor proves these are the party bytes, and the current public/local raw-save corpus now corroborates the playable roster order:
 
 ```text
 0 Crono
@@ -101,13 +100,11 @@ The DS editor proves these are the party bytes, but public sources do not fully 
 4 Frog
 5 Ayla
 6 Magus
-0x80 empty
+0x80 empty padding marker
 ```
 
-Treat this ordering as **provisional until verified with one controlled DS fixture**.
-
 ### Shipping rule
-Do not ship party mapping without a one-time fixture verification.
+Ship party mapping under `chrono_trigger.ds.safe_v1` and preserve only adjacent unknown metadata outside the 3 owned party bytes.
 
 ## 4. Character names
 Map the 7 playable character names from SNES name storage into the 7 DS character-name buffers.
@@ -174,7 +171,7 @@ The DS slot ranges are known, but a trustworthy SNES↔DS ID crosswalk is not ye
 | Save count | high | high | yes |
 | Character names | high | high | yes |
 | Epoch name | high | high | yes |
-| Active party | high | medium | yes, after fixture verification |
+| Active party | high | high | yes |
 | Inventory | high | medium-low | no |
 | Equipment | high | medium-low | no |
 | Character stats | high | low | no |

@@ -8,20 +8,21 @@
 
 ## Current Progress
 
-- Implemented: core contracts/registry scaffold, SNES raw save adapter, DS raw save adapter, DeSmuME `.dsv` wrapper adapter, the direction-neutral Chrono Trigger IR, and the first safe field-planner bundle with target capability profiles.
+- Implemented: core contracts/registry scaffold, SNES raw save adapter, DS raw save adapter, DeSmuME `.dsv` wrapper adapter, the direction-neutral Chrono Trigger IR, the first safe field-planner bundle with target capability profiles, and the mismatch/loss decision plumbing that planners and reports depend on.
 - Validated locally with `uv run pytest -q`, `uv run basedpyright`, and `uv run ruff check src tests`.
 - DS adapter work now covers raw `.sav` parsing, IR extraction, real-save validation notes, and `.dsv` unwrap/rewrap support.
 - CT-005 is now in place: names and resources can emit explicit DS slot writes under `chrono_trigger.ds.safe_v1`, while party, characters, inventory, and progress stay blocked until their DS mappings are verified.
+- CT-005A is now in place: policy-aware plan resolution, decisions-file loading, CLI decision parsing helpers, prompt-bundle derivation, sidecar manifest scaffolding, and report construction from resolved plans.
 - Stable DS comparison workflow:
   `uv run ct-convert inspect-ds-raw <path>`,
   `uv run ct-convert snapshot-ds-raw <path>`,
   `uv run ct-convert compare-ds-raw before.sav after.sav`
-- This read-only DS research CLI landed early; the broader conversion CLI and reporting work in CT-007 is still pending.
+- This read-only DS research CLI landed early; the broader end-user conversion CLI in CT-007 is still pending even though the underlying policy/report plumbing now exists.
 - Heuristic reverse-engineering hints are kept under the `exploration` section in DS JSON output. They are useful for fixture triage, not confirmed save semantics.
 - Provisional decoded fields can still appear outside `exploration`; use the paired `confidence` values when interpreting names or party output from DS inspection reports.
 - One contaminated-but-useful real-save party-order pair now corroborates DS party IDs `0 = Crono`, `2 = Lucca`, and `4 = Frog`; the rest of the DS roster remains unverified.
 - DS real-save validation is now documented in [docs/implementation/real-save-validation.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/real-save-validation.md), and the remaining unresolved DS semantics are explicitly deferred to later tickets.
-- Next planned work: mismatch/loss decision plumbing, then the safe DS slot patch writer and broader conversion orchestration.
+- Next planned work: the safe DS slot patch writer, then broader conversion orchestration and CLI/report surface work.
 
 ## Progressive Read Order
 

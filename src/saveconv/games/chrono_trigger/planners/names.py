@@ -14,6 +14,7 @@ from saveconv.games.chrono_trigger.planners.common import (
     blocked_plan,
     exact_write_plan,
     planner_meta,
+    preserve_target_plan,
 )
 
 
@@ -51,6 +52,20 @@ class NamesPlanner:
             )
         names = source_ir.canonical["names"]
         character_names = cast(dict[str, str | None], names["characters"])
+        if source_ir.confidence.get("canonical.names") != "confirmed":
+            return preserve_target_plan(
+                meta,
+                field_group=self.field_group,
+                field="canonical.names",
+                reason="source names are not confirmed; preserve target/template values",
+            )
+        if names["epoch"] is None or any(character_names[name] is None for name in CHARACTER_NAMES):
+            return preserve_target_plan(
+                meta,
+                field_group=self.field_group,
+                field="canonical.names",
+                reason="source names are incomplete; preserve target/template values",
+            )
         writes = [
             PatchWrite(
                 space="slot",

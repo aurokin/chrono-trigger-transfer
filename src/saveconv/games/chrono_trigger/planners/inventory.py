@@ -23,14 +23,14 @@ class InventoryPlanner:
         profile: CapabilityProfile,
         policy: ConversionPolicy,
     ):
-        del target, profile, policy
+        del target, policy
         source_ir = source
         if not isinstance(source_ir, ChronoTriggerIr):
             raise TypeError("inventory planner expects ChronoTriggerIr source")
         meta = planner_meta(
             source_format=source_ir.meta["source"]["format"],
-            target_format="ds-raw",
-            target_profile="chrono_trigger.ds.safe_v1",
+            target_format=profile.target_format,
+            target_profile=profile.profile_id,
             source_slot=source_slot,
             target_slot=target_slot,
         )

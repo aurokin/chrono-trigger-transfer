@@ -2,14 +2,18 @@
 
 from __future__ import annotations
 
-from saveconv.core.plans.conversion_plan import PatchWrite
+from saveconv.core.plans.conversion_plan import (
+    ConversionPlan,
+    PatchWrite,
+    PlanIssue,
+    PreservedTargetFeature,
+)
 from saveconv.core.policies.capability_profiles import CapabilityProfile
 from saveconv.core.policies.mismatch_policy import ConversionPolicy
 from saveconv.games.chrono_trigger.adapters.ds import MONEY_OFFSET, SAVE_COUNT_OFFSET
 from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
 from saveconv.games.chrono_trigger.planners.common import (
     blocked_plan,
-    exact_write_plan,
     planner_meta,
     preserve_target_plan,
 )
@@ -49,6 +53,33 @@ class ResourcesPlanner:
             )
         resources = source_ir.canonical["resources"]
         writes: list[PatchWrite] = []
+        issues: list[PlanIssue] = []
+        preserved_target_features: list[PreservedTargetFeature] = []
+        for field_name in ("silver_points", "cat_food"):
+            if resources[field_name] is None:
+                continue
+            field_path = f"canonical.resources.{field_name}"
+            reason = (
+                f"{field_name.replace('_', ' ')} mapping remains blocked; "
+                "preserve target/template values"
+            )
+            issues.append(
+                PlanIssue(
+                    field_group=self.field_group,
+                    field=field_path,
+                    classification="preserve_target",
+                    severity="info",
+                    message=reason,
+                    default_action="preserve_target",
+                )
+            )
+            preserved_target_features.append(
+                PreservedTargetFeature(
+                    field=field_path,
+                    class_="preserve_target",
+                    reason=reason,
+                )
+            )
         if resources["gold"] is not None:
             writes.append(
                 PatchWrite(
@@ -74,10 +105,23 @@ class ResourcesPlanner:
                 )
             )
         if writes:
-            return exact_write_plan(meta, field_group=self.field_group, writes=tuple(writes))
-        return preserve_target_plan(
+            return ConversionPlan(
+                meta=meta,
+                owned_field_groups=(self.field_group,),
+                writes=tuple(writes),
+                issues=tuple(issues),
+                preserved_target_features=tuple(preserved_target_features),
+            )
+        base_plan = preserve_target_plan(
             meta,
             field_group=self.field_group,
             field="canonical.resources",
             reason="source resources are absent; preserve target/template values",
+        )
+        return ConversionPlan(
+            meta=base_plan.meta,
+            issues=base_plan.issues + tuple(issues),
+            preserved_target_features=(
+                base_plan.preserved_target_features + tuple(preserved_target_features)
+            ),
         )

@@ -6,16 +6,124 @@ import argparse
 import json
 import sys
 from collections.abc import Sequence
+from dataclasses import replace
 from pathlib import Path
 
 from saveconv import __version__
 from saveconv.core.errors import SaveconvError
+from saveconv.core.plans.conversion_plan import AppliedDecision
+from saveconv.core.policies.decisions import (
+    DecisionOverride,
+    load_decision_bundle,
+    parse_cli_decision,
+)
+from saveconv.core.policies.mismatch_policy import (
+    AmbiguousBehavior,
+    ConversionPolicy,
+    LossyBehavior,
+    PolicyMode,
+    SidecarMode,
+    compatible_policy,
+    permissive_policy,
+    strict_policy,
+)
 from saveconv.games.chrono_trigger.adapters.ds_analysis import (
     build_ds_raw_diff_report,
     build_ds_raw_inspection_report,
     default_snapshot_path,
     write_ds_raw_inspection_snapshot,
 )
+
+
+def add_resolution_args(parser: argparse.ArgumentParser) -> argparse.ArgumentParser:
+    """Add shared policy and decision flags for future conversion commands."""
+
+    parser.add_argument(
+        "--policy",
+        choices=[mode.value for mode in PolicyMode],
+        default=PolicyMode.COMPATIBLE.value,
+        help="Base mismatch-policy profile.",
+    )
+    parser.add_argument(
+        "--on-ambiguous",
+        choices=[behavior.value for behavior in AmbiguousBehavior],
+        help="Override how unresolved ambiguity is handled.",
+    )
+    parser.add_argument(
+        "--on-lossy",
+        choices=[behavior.value for behavior in LossyBehavior],
+        help="Override how lossy mappings are handled.",
+    )
+    parser.add_argument(
+        "--sidecar",
+        choices=[mode.value for mode in SidecarMode],
+        help="Override sidecar behavior for lossy runs.",
+    )
+    parser.add_argument(
+        "--interactive",
+        action="store_true",
+        help="Leave unresolved prompts available for future interactive resolution.",
+    )
+    parser.add_argument(
+        "--decision",
+        action="append",
+        default=[],
+        metavar="KEY=VALUE",
+        help="Apply one per-run decision override by decision id or field path.",
+    )
+    parser.add_argument(
+        "--decisions-file",
+        help="Load decision overrides from a JSON bundle file.",
+    )
+    return parser
+
+
+def _base_policy_from_name(name: str) -> ConversionPolicy:
+    if name == PolicyMode.STRICT.value:
+        return strict_policy()
+    if name == PolicyMode.PERMISSIVE.value:
+        return permissive_policy()
+    return compatible_policy()
+
+
+def build_policy_from_args(args: argparse.Namespace) -> ConversionPolicy:
+    """Build one conversion policy from parsed CLI arguments."""
+
+    policy = _base_policy_from_name(getattr(args, "policy", PolicyMode.COMPATIBLE.value))
+    return replace(
+        policy,
+        on_ambiguous=(
+            policy.on_ambiguous
+            if getattr(args, "on_ambiguous", None) is None
+            else AmbiguousBehavior(args.on_ambiguous)
+        ),
+        on_lossy=(
+            policy.on_lossy
+            if getattr(args, "on_lossy", None) is None
+            else LossyBehavior(args.on_lossy)
+        ),
+        sidecar=(
+            policy.sidecar
+            if getattr(args, "sidecar", None) is None
+            else SidecarMode(args.sidecar)
+        ),
+        interactive=bool(getattr(args, "interactive", False)),
+    )
+
+
+def load_decision_inputs_from_args(
+    args: argparse.Namespace,
+) -> tuple[tuple[AppliedDecision, ...], tuple[DecisionOverride, ...]]:
+    """Load file-based and direct CLI decision inputs from parsed args."""
+
+    file_decisions: tuple[AppliedDecision, ...] = ()
+    decisions_file = getattr(args, "decisions_file", None)
+    if decisions_file is not None:
+        file_decisions = load_decision_bundle(Path(decisions_file))
+    cli_decisions = tuple(
+        parse_cli_decision(value) for value in getattr(args, "decision", []) or []
+    )
+    return file_decisions, cli_decisions
 
 
 def build_parser() -> argparse.ArgumentParser:

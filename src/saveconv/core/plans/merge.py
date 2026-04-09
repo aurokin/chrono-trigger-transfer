@@ -2,7 +2,16 @@
 
 from __future__ import annotations
 
-from saveconv.core.plans.conversion_plan import ConversionPlan, PlanMeta
+from saveconv.core.plans.conversion_plan import ConversionPlan, PlanMeta, SidecarPlan
+
+
+def _merge_sidecar(plans: tuple[ConversionPlan, ...]) -> SidecarPlan | None:
+    sidecars = tuple(plan.sidecar for plan in plans if plan.sidecar is not None)
+    if not sidecars:
+        return None
+    if all(sidecar == sidecars[0] for sidecar in sidecars[1:]):
+        return sidecars[0]
+    raise ValueError("cannot merge plans with conflicting sidecar metadata")
 
 
 def merge_plans(meta: PlanMeta, *plans: ConversionPlan) -> ConversionPlan:
@@ -37,5 +46,5 @@ def merge_plans(meta: PlanMeta, *plans: ConversionPlan) -> ConversionPlan:
         preserved_target_features=tuple(
             feature for plan in plans for feature in plan.preserved_target_features
         ),
-        sidecar=None,
+        sidecar=_merge_sidecar(plans),
     )

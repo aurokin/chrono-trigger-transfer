@@ -7,12 +7,14 @@ from dataclasses import asdict, dataclass
 from saveconv.core.plans.conversion_plan import (
     AppliedDecision,
     BlockedFieldGroup,
+    ConversionPlan,
     DecisionRequest,
     PlanAssumption,
     PlanIssue,
     PlanLoss,
     PlanMeta,
     PreservedTargetFeature,
+    PreserveRegion,
 )
 from saveconv.core.types import ReportStatus
 
@@ -59,3 +61,48 @@ class ConversionReport:
             "sidecar_written": self.sidecar_written,
             "byte_diff_summary": self.byte_diff_summary,
         }
+
+
+def _format_preserve_region(region: PreserveRegion) -> str:
+    """Render one preserve-region range for structured reports."""
+
+    return f"{region.space}:0x{region.start:04X}-0x{region.end:04X}"
+
+
+def derive_report_status(plan: ConversionPlan) -> ReportStatus:
+    """Derive a stable report status from one conversion plan."""
+
+    if any(issue.severity == "error" for issue in plan.issues):
+        return "error"
+    if plan.losses or plan.blocked_field_groups or plan.warnings or plan.decision_requests:
+        return "warning"
+    return "ok"
+
+
+def build_conversion_report(
+    plan: ConversionPlan,
+    *,
+    status: ReportStatus | None = None,
+    sidecar_written: bool | None = None,
+    byte_diff_summary: dict[str, object] | None = None,
+) -> ConversionReport:
+    """Build a conversion report directly from one resolved conversion plan."""
+
+    return ConversionReport(
+        status=derive_report_status(plan) if status is None else status,
+        meta=plan.meta,
+        mapped_fields=plan.mapped_fields(),
+        issues=plan.issues,
+        assumptions=plan.assumptions,
+        losses=plan.losses,
+        unresolved_decision_requests=plan.decision_requests,
+        applied_decisions=plan.applied_decisions,
+        preserved_target_features=plan.preserved_target_features,
+        blocked_field_groups=plan.blocked_field_groups,
+        warnings=plan.warnings,
+        preserved_regions=tuple(
+            _format_preserve_region(region) for region in plan.preserve_regions
+        ),
+        sidecar_written=sidecar_written,
+        byte_diff_summary=byte_diff_summary,
+    )

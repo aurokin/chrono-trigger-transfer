@@ -2,7 +2,12 @@ from __future__ import annotations
 
 import pytest
 
-from saveconv.core.plans.conversion_plan import ConversionPlan, PatchWrite, PlanMeta
+from saveconv.core.plans.conversion_plan import (
+    ConversionPlan,
+    PatchWrite,
+    PlanMeta,
+    SidecarPlan,
+)
 from saveconv.core.plans.merge import merge_plans
 from saveconv.core.policies.capability_profiles import (
     CHRONO_TRIGGER_DS_SAFE_V1,
@@ -113,6 +118,35 @@ def test_names_planner_emits_character_and_epoch_writes() -> None:
     assert plan.writes[-1].field == "canonical.names.epoch"
 
 
+def test_names_planner_preserves_target_when_names_are_unconfirmed_or_incomplete() -> None:
+    unconfirmed_source = _make_source_ir()
+    unconfirmed_source.confidence["canonical.names"] = "unknown"
+    incomplete_source = _make_source_ir()
+    incomplete_source.canonical["names"]["characters"]["Crono"] = None
+
+    unconfirmed_plan = NamesPlanner().build_plan(
+        source=unconfirmed_source,
+        source_slot=0,
+        target=None,
+        target_slot=1,
+        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        policy=compatible_policy(),
+    )
+    incomplete_plan = NamesPlanner().build_plan(
+        source=incomplete_source,
+        source_slot=0,
+        target=None,
+        target_slot=1,
+        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        policy=compatible_policy(),
+    )
+
+    assert unconfirmed_plan.writes == ()
+    assert incomplete_plan.writes == ()
+    assert unconfirmed_plan.preserved_target_features[0].field == "canonical.names"
+    assert incomplete_plan.preserved_target_features[0].field == "canonical.names"
+
+
 def test_resources_planner_emits_gold_and_save_count_writes() -> None:
     plan = ResourcesPlanner().build_plan(
         source=_make_source_ir(),
@@ -127,6 +161,50 @@ def test_resources_planner_emits_gold_and_save_count_writes() -> None:
     assert [write.field for write in plan.writes] == [
         "canonical.resources.gold",
         "canonical.resources.save_count",
+    ]
+    assert [feature.field for feature in plan.preserved_target_features] == [
+        "canonical.resources.silver_points",
+        "canonical.resources.cat_food",
+    ]
+
+
+def test_resources_planner_reports_preserved_unsupported_fields_without_writes() -> None:
+    source = _make_source_ir()
+    source.canonical["resources"]["gold"] = None
+    source.canonical["resources"]["save_count"] = None
+
+    plan = ResourcesPlanner().build_plan(
+        source=source,
+        source_slot=0,
+        target=None,
+        target_slot=1,
+        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        policy=compatible_policy(),
+    )
+
+    assert plan.writes == ()
+    assert plan.preserved_target_features[0].field == "canonical.resources"
+    assert [feature.field for feature in plan.preserved_target_features[1:]] == [
+        "canonical.resources.silver_points",
+        "canonical.resources.cat_food",
+    ]
+
+
+def test_resources_planner_skips_absent_unsupported_fields() -> None:
+    source = _make_source_ir()
+    source.canonical["resources"]["cat_food"] = None
+
+    plan = ResourcesPlanner().build_plan(
+        source=source,
+        source_slot=0,
+        target=None,
+        target_slot=1,
+        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        policy=compatible_policy(),
+    )
+
+    assert [feature.field for feature in plan.preserved_target_features] == [
+        "canonical.resources.silver_points",
     ]
 
 
@@ -317,6 +395,28 @@ def test_merge_plans_deduplicates_owned_field_groups_in_first_seen_order() -> No
     ]
 
 
+def test_merge_plans_preserves_matching_sidecar_and_rejects_conflicts() -> None:
+    meta = PlanMeta(
+        game="chrono-trigger",
+        source_format="snes-raw",
+        target_format="ds-raw",
+        target_profile="chrono_trigger.ds.safe_v1",
+        source_slot=0,
+        target_slot=1,
+    )
+    shared_sidecar = SidecarPlan(recommended=True, filename_suffix=".sidecar.json")
+    first = ConversionPlan(meta=meta, sidecar=shared_sidecar)
+    second = ConversionPlan(meta=meta, sidecar=shared_sidecar)
+    conflict = ConversionPlan(
+        meta=meta,
+        sidecar=SidecarPlan(recommended=True, filename_suffix=".other.json"),
+    )
+
+    assert merge_plans(meta, first, second).sidecar == shared_sidecar
+    with pytest.raises(ValueError, match="conflicting sidecar"):
+        merge_plans(meta, first, conflict)
+
+
 def test_helper_plans_preserve_expected_metadata() -> None:
     meta = PlanMeta(
         game="chrono-trigger",
@@ -374,3 +474,26 @@ def test_build_profiled_plan_merges_owned_and_blocked_groups() -> None:
     ]
     assert any(write.field == "canonical.names.epoch" for write in plan.writes)
     assert any(write.field == "canonical.resources.gold" for write in plan.writes)
+
+
+def test_build_profiled_plan_handles_snes_profile_without_meta_conflicts() -> None:
+    plan = build_profiled_plan(
+        source=_make_source_ir(),
+        source_slot=0,
+        target=None,
+        target_slot=1,
+        profile=CHRONO_TRIGGER_SNES_SAFE_V1,
+        policy=compatible_policy(),
+    )
+
+    assert plan.meta.target_format == "snes-raw"
+    assert plan.meta.target_profile == "chrono_trigger.snes.safe_v1"
+    assert plan.owned_field_groups == ()
+    assert [blocked.group for blocked in plan.blocked_field_groups] == [
+        "names",
+        "resources",
+        "party",
+        "characters",
+        "inventory",
+        "progress",
+    ]

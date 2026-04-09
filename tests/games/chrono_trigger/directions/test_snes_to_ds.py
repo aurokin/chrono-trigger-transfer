@@ -8,11 +8,14 @@ from saveconv.core.errors import SaveconvError
 from saveconv.core.plans.conversion_plan import (
     ConversionPlan,
     DecisionRequest,
+    PatchWrite,
     PlanMeta,
 )
 from saveconv.core.policies.capability_profiles import CHRONO_TRIGGER_DS_SAFE_V1
 from saveconv.core.policies.mismatch_policy import compatible_policy
 from saveconv.games.chrono_trigger.adapters.ds import (
+    CHECKSUM_OFFSET,
+    CHECKSUM_SIZE,
     EPOCH_NAME_OFFSET,
     FILE_HEADER_MARKER_BYTES,
     FILE_HEADER_MARKER_OFFSET,
@@ -181,6 +184,32 @@ def _make_snes_raw_file() -> bytes:
     return write_snes_checksums(bytes(raw))
 
 
+def _changed_offsets(before: bytes, after: bytes) -> set[int]:
+    return {
+        index
+        for index, (lhs, rhs) in enumerate(zip(before, after, strict=True))
+        if lhs != rhs
+    }
+
+
+def _allowed_offsets_from_writes(
+    *,
+    target_slot: int,
+    writes: tuple[PatchWrite, ...],
+) -> set[int]:
+    target_base = ds_abs(target_slot, 0)
+    allowed_offsets: set[int] = {
+        target_base + absolute
+        for write in writes
+        for absolute in range(write.offset, write.offset + write.length)
+    }
+    allowed_offsets.update(
+        target_base + absolute
+        for absolute in range(CHECKSUM_OFFSET, CHECKSUM_OFFSET + CHECKSUM_SIZE)
+    )
+    return allowed_offsets
+
+
 def test_get_default_target_profile_returns_ds_safe_v1() -> None:
     assert get_default_target_profile().profile_id == CHRONO_TRIGGER_DS_SAFE_V1.profile_id
 
@@ -285,6 +314,43 @@ def test_execute_conversion_raw_template_patches_names_and_resources_only() -> N
     assert summary["changed_ranges"]
 
 
+def test_execute_conversion_raw_template_preserves_non_target_bytes_and_reports_exact_diff(
+) -> None:
+    direction = SnesToDsDirection()
+    target_bytes = _make_ds_raw_file()
+
+    execution = direction.execute_conversion(
+        source_bytes=_make_snes_raw_file(),
+        source_slot=0,
+        target_bytes=target_bytes,
+        target_slot=1,
+        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        policy=compatible_policy(),
+    )
+
+    assert execution.output_bytes is not None
+    changed_offsets = _changed_offsets(target_bytes, execution.output_bytes)
+    allowed_offsets = _allowed_offsets_from_writes(
+        target_slot=1,
+        writes=execution.plan.writes,
+    )
+    summary = execution.report.byte_diff_summary
+
+    assert changed_offsets <= allowed_offsets
+    assert execution.output_bytes[: ds_abs(0, 0)] == target_bytes[: ds_abs(0, 0)]
+    assert execution.output_bytes[ds_abs(0, 0) : ds_abs(0, 0) + SLOT_SIZE] == target_bytes[
+        ds_abs(0, 0) : ds_abs(0, 0) + SLOT_SIZE
+    ]
+    assert execution.output_bytes[ds_abs(2, 0) : ds_abs(2, 0) + SLOT_SIZE] == target_bytes[
+        ds_abs(2, 0) : ds_abs(2, 0) + SLOT_SIZE
+    ]
+    assert summary is not None
+    assert summary["changed_byte_count"] == len(changed_offsets)
+    assert summary["changed_ranges"] == list(
+        build_changed_ranges(target_bytes, execution.output_bytes)
+    )
+
+
 def test_execute_conversion_dsv_template_preserves_wrapper_by_default() -> None:
     direction = SnesToDsDirection()
     wrapped_template = DsDsvAdapter().wrap(_make_ds_raw_file())
@@ -307,6 +373,61 @@ def test_execute_conversion_dsv_template_preserves_wrapper_by_default() -> None:
     assert execution.report.byte_diff_summary["comparison_space"] == "wrapped"
     assert execution.report.byte_diff_summary["input_format"] == "ds-dsv"
     assert execution.report.byte_diff_summary["output_format"] == "ds-dsv"
+
+
+def test_execute_conversion_dsv_template_preserves_non_target_and_wrapper_bytes() -> None:
+    direction = SnesToDsDirection()
+    wrapped_template = (
+        _make_ds_raw_file()
+        + b"\xAA\xBB\xCC\xDD"
+        + build_dsv_footer_bytes(
+            actually_written_size=MIN_FILE_SIZE,
+            padded_size=MIN_FILE_SIZE,
+            save_type=7,
+            address_size=2,
+            save_size=65536,
+            version_number=0,
+        )
+    )
+
+    execution = direction.execute_conversion(
+        source_bytes=_make_snes_raw_file(),
+        source_slot=0,
+        target_bytes=wrapped_template,
+        target_slot=1,
+        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        policy=compatible_policy(),
+    )
+
+    assert execution.output_bytes is not None
+    wrapped_before = DsDsvAdapter().parse(wrapped_template)
+    wrapped_after = DsDsvAdapter().parse(execution.output_bytes)
+    changed_offsets = _changed_offsets(wrapped_template, execution.output_bytes)
+    allowed_offsets = _allowed_offsets_from_writes(
+        target_slot=1,
+        writes=execution.plan.writes,
+    )
+    summary = execution.report.byte_diff_summary
+
+    assert wrapped_after.footer == wrapped_before.footer
+    assert wrapped_after.raw_bytes[: ds_abs(0, 0)] == wrapped_before.raw_bytes[: ds_abs(0, 0)]
+    assert wrapped_after.raw_bytes[ds_abs(0, 0) : ds_abs(0, 0) + SLOT_SIZE] == (
+        wrapped_before.raw_bytes[ds_abs(0, 0) : ds_abs(0, 0) + SLOT_SIZE]
+    )
+    assert wrapped_after.raw_bytes[ds_abs(2, 0) : ds_abs(2, 0) + SLOT_SIZE] == (
+        wrapped_before.raw_bytes[ds_abs(2, 0) : ds_abs(2, 0) + SLOT_SIZE]
+    )
+    assert wrapped_after.wrapped_bytes[MIN_FILE_SIZE:] == (
+        wrapped_before.wrapped_bytes[MIN_FILE_SIZE:]
+    )
+    assert {
+        offset for offset in changed_offsets if offset < MIN_FILE_SIZE
+    } <= allowed_offsets
+    assert summary is not None
+    assert summary["changed_byte_count"] == len(changed_offsets)
+    assert summary["changed_ranges"] == list(
+        build_changed_ranges(wrapped_template, execution.output_bytes)
+    )
 
 
 def test_execute_conversion_can_force_raw_output_from_dsv_template() -> None:
@@ -412,6 +533,25 @@ def test_execute_conversion_dry_run_rejects_invalid_ds_template() -> None:
             policy=compatible_policy(),
             dry_run=True,
         )
+
+
+def test_execute_conversion_raw_template_noop_reports_zero_changed_bytes() -> None:
+    direction = SnesToDsDirection()
+    target_bytes = _make_matching_ds_raw_file()
+
+    execution = direction.execute_conversion(
+        source_bytes=_make_snes_raw_file(),
+        source_slot=0,
+        target_bytes=target_bytes,
+        target_slot=1,
+        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        policy=compatible_policy(),
+    )
+
+    assert execution.output_bytes == target_bytes
+    assert execution.report.byte_diff_summary is not None
+    assert execution.report.byte_diff_summary["changed_byte_count"] == 0
+    assert execution.report.byte_diff_summary["changed_ranges"] == []
 
 
 def test_changed_ranges_returns_empty_tuple_for_identical_bytes() -> None:

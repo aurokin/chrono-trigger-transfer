@@ -15,6 +15,7 @@
 - CT-006 is now in place: the DS slot writer patches exactly one target slot, applies only explicit plan writes, recomputes only that slot checksum, and preserves all other bytes including non-target slots, DS header bytes, and unknown tail bytes.
 - CT-005A is now in place: policy-aware plan resolution, decisions-file loading, reusable CLI decision parsing helpers for future conversion commands, prompt-bundle derivation, sidecar manifest scaffolding, and report construction from resolved plans.
 - CT-007 is now in place: `ct-convert snes-to-ds` can parse one SNES slot, normalize a raw or `.dsv` DS template, build and resolve the conversion plan, dry-run the plan as JSON, apply the DS writer, rewrap `.dsv` output when needed, and emit a machine-readable report file.
+- CT-008 is now in place: byte-diff and regression coverage proves non-target bytes remain unchanged across raw and wrapped conversion outputs, known owned fields re-parse correctly after writes, and wrapper/ambiguity edge cases are covered end to end.
 - Stable DS comparison workflow:
   `uv run ct-convert inspect-ds-raw <path>`,
   `uv run ct-convert snapshot-ds-raw <path>`,
@@ -24,7 +25,7 @@
 - Provisional decoded fields can still appear outside `exploration`; use the paired `confidence` values when interpreting names or party output from DS inspection reports.
 - One contaminated-but-useful real-save party-order pair now corroborates DS party IDs `0 = Crono`, `2 = Lucca`, and `4 = Frog`; the rest of the DS roster remains unverified.
 - DS real-save validation is now documented in [docs/implementation/real-save-validation.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/real-save-validation.md), and the remaining unresolved DS semantics are explicitly deferred to later tickets.
-- Next planned work: expanded byte-diff and regression coverage around actual writes, then controlled-fixture work to unlock more DS field ownership.
+- Next planned work: controlled-fixture work to unlock more DS field ownership, starting with CT-009 party verification.
 
 ## Progressive Read Order
 

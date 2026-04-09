@@ -12,11 +12,12 @@ progress:
     - CT-005A
     - CT-006
     - CT-007
+    - CT-008
   implemented_early:
     - CT-004
   next_up:
-    - CT-008
     - CT-009
+    - CT-010
   notes:
     - SNES raw adapter work is implemented with contract, regression, and schema coverage.
     - External research now independently corroborates the SNES SRAM layout and checksum model through `EpochEditor`.
@@ -33,6 +34,7 @@ progress:
     - CT-005A is now implemented with decisions-file loading, CLI decision parsing helpers, prompt-bundle generation, policy-aware plan resolution, report construction, and sidecar manifest scaffolding.
     - CT-006 is now implemented with a strict DS slot writer that applies only explicit plan writes, rejects unsafe/unresolved plans, recomputes only the target-slot checksum, and preserves all other bytes.
     - CT-007 is now implemented with a real `snes-to-ds` CLI path that supports slot selection, raw and `.dsv` DS templates, dry-run plan output, policy/decision resolution, machine-readable report files, and wrapped/raw output selection.
+    - CT-008 is now implemented with end-to-end byte-diff invariants around actual writes, explicit non-target byte preservation checks for raw and wrapped outputs, post-write reparse coverage for owned fields, and strengthened regression coverage for ambiguous wrapper handling.
 tasks:
   - id: CT-000
     title: Establish core repository boundaries and contracts
@@ -173,6 +175,8 @@ tasks:
       - Known fields re-parse correctly after write
       - Field planners are tested independently
       - Writers cannot mutate bytes outside the plan
+    notes:
+      - Completed with direction-level byte-diff and preservation invariants layered on top of the existing writer and planner unit suites.
     sources: []
 
   - id: CT-009

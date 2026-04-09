@@ -8,9 +8,9 @@
 
 ## Current Progress
 
-- Implemented: core contracts/registry scaffold, SNES raw save adapter, DS raw save adapter, and the direction-neutral Chrono Trigger IR.
+- Implemented: core contracts/registry scaffold, SNES raw save adapter, DS raw save adapter, DeSmuME `.dsv` wrapper adapter, and the direction-neutral Chrono Trigger IR.
 - Validated locally with `uv run pytest -q`, `uv run basedpyright`, and `uv run ruff check src tests`.
-- Current CT-002 scope stops at raw DS parse, IR extraction, and adapter tests. `.dsv` wrapper work is intentionally still pending.
+- DS adapter work now covers raw `.sav` parsing, IR extraction, real-save validation notes, and `.dsv` unwrap/rewrap support.
 - Stable DS comparison workflow:
   `uv run ct-convert inspect-ds-raw <path>`,
   `uv run ct-convert snapshot-ds-raw <path>`,
@@ -19,13 +19,14 @@
 - Heuristic reverse-engineering hints are kept under the `exploration` section in DS JSON output. They are useful for fixture triage, not confirmed save semantics.
 - Provisional decoded fields can still appear outside `exploration`; use the paired `confidence` values when interpreting names or party output from DS inspection reports.
 - One contaminated-but-useful real-save party-order pair now corroborates DS party IDs `0 = Crono`, `2 = Lucca`, and `4 = Frog`; the rest of the DS roster remains unverified.
-- Next planned work: the DS real-save validation follow-up, then `.dsv` wrapper support, planners, and writer/orchestration flow.
+- DS real-save validation is now documented in [docs/implementation/real-save-validation.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/real-save-validation.md), and the remaining unresolved DS semantics are explicitly deferred to later tickets.
+- Next planned work: field planners, capability profiles, and writer/orchestration flow.
 
 ## Progressive Read Order
 
 1. Read [docs/INDEX.md](/home/auro/code/chrono_trigger_transfer/docs/INDEX.md).
 2. Read [docs/overview/conversion-strategy.md](/home/auro/code/chrono_trigger_transfer/docs/overview/conversion-strategy.md), [docs/overview/mapping-matrix.md](/home/auro/code/chrono_trigger_transfer/docs/overview/mapping-matrix.md), and [plans/task-board.yaml](/home/auro/code/chrono_trigger_transfer/plans/task-board.yaml).
-3. Read [docs/implementation/implementation-plan.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/implementation-plan.md), [docs/implementation/test-plan.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/test-plan.md), and [docs/implementation/mismatch-policy.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/mismatch-policy.md) before changing architecture or write behavior.
+3. Read [docs/implementation/implementation-plan.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/implementation-plan.md), [docs/implementation/test-plan.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/test-plan.md), [docs/implementation/mismatch-policy.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/mismatch-policy.md), and [docs/implementation/real-save-validation.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/real-save-validation.md) before changing architecture or write behavior.
 4. Read format references only when touching that layer: [docs/reference/file-format-snes.md](/home/auro/code/chrono_trigger_transfer/docs/reference/file-format-snes.md), [docs/reference/file-format-ds.md](/home/auro/code/chrono_trigger_transfer/docs/reference/file-format-ds.md), [docs/reference/canonical-ir.md](/home/auro/code/chrono_trigger_transfer/docs/reference/canonical-ir.md).
 5. Read [docs/future/](/home/auro/code/chrono_trigger_transfer/docs/future) only for DS -> SNES or multi-game expansion.
 

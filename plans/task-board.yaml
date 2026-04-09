@@ -6,15 +6,17 @@ progress:
     - CT-000
     - CT-001
     - CT-002
+    - CT-002A
+    - CT-003
   implemented_early:
     - CT-004
   next_up:
-    - CT-002A
-    - CT-003
+    - CT-005
   notes:
     - SNES raw adapter work is implemented with contract, regression, and schema coverage.
     - The direction-neutral IR landed early and is already integrated with both raw adapters.
-    - DS raw adapter work is implemented with synthetic parse/IR/checksum coverage; the next follow-up is controlled real-save validation before CT-003.
+    - DS raw adapter work is implemented with synthetic coverage and documented real-save validation.
+    - The DeSmuME `.dsv` wrapper adapter is implemented with footer detection, raw unwrap, and rewrap coverage.
     - A local DS inspection command now baselines raw `.sav` fixtures, and mixed valid/invalid slot checksum states are covered synthetically with one real-save baseline already captured.
     - A DS-only raw save diff helper now reports changed absolute offsets, slot-local offsets, and known decoded field deltas for controlled-fixture work.
     - Local DS fixture work now has documented naming, snapshot, and compare workflows so future manual captures can be promoted into evidence quickly.
@@ -65,8 +67,8 @@ tasks:
       - At least one controlled before/after raw DS save pair is compared and documented
       - Real-save validation boundaries are explicit before CT-003 starts
     notes:
-      - A contaminated real before/after party-order pair is already captured locally and documented.
-      - That pair corroborates `0 = Crono`, `2 = Lucca`, and `4 = Frog`, but it is not clean enough to close CT-009.
+      - Completed with a real-save validation summary in `docs/implementation/real-save-validation.md`.
+      - A contaminated real before/after party-order pair corroborates `0 = Crono`, `2 = Lucca`, and `4 = Frog`, but remains insufficient to close CT-009.
     sources: []
 
   - id: CT-003
@@ -77,6 +79,8 @@ tasks:
       - Detects DSV footer cookie
       - Unwraps raw save bytes
       - Re-wraps updated raw bytes
+    notes:
+      - Implemented as a dedicated wrapper adapter so raw DS parsing remains separate from `.dsv` handling.
     sources: [SRC-13]
 
   - id: CT-004

@@ -1,0 +1,49 @@
+"""Planner bundle for Chrono Trigger field groups."""
+
+from __future__ import annotations
+
+from saveconv.core.plans.conversion_plan import ConversionPlan
+from saveconv.core.plans.merge import merge_plans
+from saveconv.core.policies.capability_profiles import CapabilityProfile
+from saveconv.core.policies.mismatch_policy import ConversionPolicy
+from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
+from saveconv.games.chrono_trigger.planners.characters import CharactersPlanner
+from saveconv.games.chrono_trigger.planners.inventory import InventoryPlanner
+from saveconv.games.chrono_trigger.planners.names import NamesPlanner
+from saveconv.games.chrono_trigger.planners.party import PartyPlanner
+from saveconv.games.chrono_trigger.planners.progress import ProgressPlanner
+from saveconv.games.chrono_trigger.planners.resources import ResourcesPlanner
+
+DEFAULT_PLANNERS = (
+    NamesPlanner(),
+    ResourcesPlanner(),
+    PartyPlanner(),
+    CharactersPlanner(),
+    InventoryPlanner(),
+    ProgressPlanner(),
+)
+
+
+def build_profiled_plan(
+    *,
+    source: ChronoTriggerIr,
+    source_slot: int | None,
+    target: object,
+    target_slot: int | None,
+    profile: CapabilityProfile,
+    policy: ConversionPolicy,
+) -> ConversionPlan:
+    """Run the default field-group planners and merge their outputs."""
+
+    plans = tuple(
+        planner.build_plan(
+            source=source,
+            source_slot=source_slot,
+            target=target,
+            target_slot=target_slot,
+            profile=profile,
+            policy=policy,
+        )
+        for planner in DEFAULT_PLANNERS
+    )
+    return merge_plans(plans[0].meta, *plans)

@@ -8,10 +8,12 @@ progress:
     - CT-002
     - CT-002A
     - CT-003
+    - CT-005
   implemented_early:
     - CT-004
   next_up:
-    - CT-005
+    - CT-005A
+    - CT-006
   notes:
     - SNES raw adapter work is implemented with contract, regression, and schema coverage.
     - External research now independently corroborates the SNES SRAM layout and checksum model through `EpochEditor`.
@@ -24,6 +26,7 @@ progress:
     - Local DS fixture work now has documented naming, snapshot, and compare workflows so future manual captures can be promoted into evidence quickly.
     - One real before/after DS party-order pair now corroborates `0 = Crono`, `2 = Lucca`, and `4 = Frog`, but the pair is contaminated by save-count, unknown-byte, and tail changes, so CT-009 remains open.
     - A read-only DS research CLI exists early for inspect/snapshot/compare workflows; the broader conversion CLI in CT-007 remains pending because slot selection, conversion planning, and `.dsv` support are not implemented yet.
+    - CT-005 is now implemented with tested field-group planners, plan merging, and capability-profile-gated ownership for safe DS name/resource writes.
 tasks:
   - id: CT-000
     title: Establish core repository boundaries and contracts
@@ -109,6 +112,7 @@ tasks:
       - chrono_trigger.snes.safe_v1 profile exists
     notes:
       - This work is now better grounded by externally corroborated SNES offsets/checksum behavior and the completed `.dsv` wrapper layer.
+      - Implemented with a profiled planner bundle, explicit merge helper coverage, and blocked placeholders for still-unverified DS field groups.
     sources: []
 
 

@@ -442,6 +442,27 @@ def test_conversion_report_serializes_schema_shape() -> None:
         preserved_regions=("header", "slot0"),
         sidecar_written=False,
         byte_diff_summary={"changed_ranges": []},
+        template_compatibility={
+            "classification": "compatible",
+            "score": 100,
+            "source_band": {
+                "band_id": "early_present",
+                "label": "Early Present",
+                "confidence": "strong",
+                "map_id": 496,
+                "position": {"x": 53, "y": 29},
+                "reasons": ["seed set match"],
+            },
+            "target_band": {
+                "band_id": "early_present",
+                "label": "Early Present",
+                "confidence": "strong",
+                "map_id": 496,
+                "position": {"x": 55, "y": 35},
+                "reasons": ["seed set match"],
+            },
+            "reasons": ["same trusted progression band"],
+        },
     )
 
     payload = report.to_dict()
@@ -451,6 +472,7 @@ def test_conversion_report_serializes_schema_shape() -> None:
     unresolved_decision_requests = cast(
         list[dict[str, Any]], payload["unresolved_decision_requests"]
     )
+    template_compatibility = cast(dict[str, Any], payload["template_compatibility"])
 
     assert payload["status"] == "warning"
     assert payload["mapped_fields"] == ["names", "party", "resources"]
@@ -459,6 +481,10 @@ def test_conversion_report_serializes_schema_shape() -> None:
     assert preserved_target_features[0]["class"] == "preserve_target"
     assert unresolved_decision_requests[0]["decision_id"] == "inventory.policy"
     assert payload["preserved_regions"] == ["header", "slot0"]
+    assert template_compatibility["classification"] == "compatible"
+    assert template_compatibility["score"] == 100
+    assert template_compatibility["source_band"]["band_id"] == "early_present"
+    assert template_compatibility["target_band"]["band_id"] == "early_present"
 
 
 def test_verified_party_ids_data_matches_ds_adapter_mapping() -> None:

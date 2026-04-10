@@ -134,7 +134,118 @@
         "object",
         "null"
       ]
+    },
+    "template_compatibility": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "required": [
+        "classification",
+        "score",
+        "source_band",
+        "target_band",
+        "reasons"
+      ],
+      "properties": {
+        "classification": {
+          "type": "string",
+          "enum": [
+            "compatible",
+            "risky",
+            "incompatible",
+            "unknown"
+          ]
+        },
+        "score": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "source_band": {
+          "$ref": "#/$defs/progressionBand"
+        },
+        "target_band": {
+          "$ref": "#/$defs/progressionBand"
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
     }
   },
-  "additionalProperties": false
+  "additionalProperties": false,
+  "$defs": {
+    "progressionBand": {
+      "type": "object",
+      "required": [
+        "band_id",
+        "label",
+        "confidence",
+        "map_id",
+        "position",
+        "reasons"
+      ],
+      "properties": {
+        "band_id": {
+          "type": "string",
+          "enum": [
+            "early_present",
+            "late_open_hub",
+            "final_approach",
+            "present_secondary",
+            "unknown"
+          ]
+        },
+        "label": {
+          "type": "string"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "strong",
+            "moderate",
+            "weak",
+            "unknown"
+          ]
+        },
+        "map_id": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "position": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "x",
+            "y"
+          ],
+          "properties": {
+            "x": {
+              "type": "integer"
+            },
+            "y": {
+              "type": "integer"
+            }
+          },
+          "additionalProperties": false
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
 }

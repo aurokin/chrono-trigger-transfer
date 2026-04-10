@@ -44,6 +44,13 @@
   use progression-band-aware DS templates and compatibility scoring so the
   converter can produce DS saves that are actually continue-able before full
   story/event ownership is solved.
+- `snes-to-ds` reports now include a `template_compatibility` summary. The
+  first implementation scores the chosen DS template against the SNES source
+  using the currently trusted progression anchors (`496`, `464`, `474`) plus
+  the supporting-only `502` band, so runs with `--json-report` can tell you
+  whether a template looks compatible, risky, or clearly mismatched before any
+  bytes are written. Plain `--dry-run` still prints the resolved plan JSON
+  only.
 - Public SNES raw fixture archives are now available for regression hardening, and the repo now has a matching SNES inspection/snapshot workflow plus a validated local public-fixture manifest.
 - The broader Claude-derived SNES archive now also has a shortlist-backed local regression corpus spanning early, mid, late, endgame, and one mixed valid/invalid-slot edge case.
 - Public DS save samples now include a small validated local corpus: the Deth Guild direct `.sav`, the Reddit / Google Drive raw save, and multiple raw saves extracted from GameFAQs Action Replay containers.

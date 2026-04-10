@@ -45,6 +45,8 @@ uv run ct-convert snes-to-ds \
 
 Use this when you want template-aware inventory writes plus the existing
 confirmed status/timer writes. `safe_v2` is intentionally not the CLI default.
+Add `--json-report` if you want the new `template_compatibility` summary; plain
+dry-run still prints only the resolved plan JSON.
 
 ## Write a Raw DS Save
 
@@ -100,12 +102,29 @@ High-value fields:
 - `mapped_fields`: what the plan actually owned
 - `issues`, `assumptions`, `losses`, `warnings`: why the run was not exact
 - `byte_diff_summary`: changed ranges for the emitted artifact
+- `template_compatibility`: progression-band-aware scoring of the selected DS
+  template against the SNES source
 
 For `safe_v2` inventory runs, pay special attention to:
 - `meta.target_profile`: should read `chrono_trigger.ds.safe_v2`
 - `issues`: preserve-target cases such as DS-exclusive template items
 - `losses`: clamped counts, unmapped SNES IDs, and capacity overflow
 - `preserved_target_features`: target items kept intentionally instead of deleted
+
+For progression-aware runs, also pay attention to:
+- `template_compatibility.classification`: `compatible`, `risky`,
+  `incompatible`, or `unknown`
+- `template_compatibility.source_band` and `target_band`: the current coarse
+  progression buckets inferred from trusted map/position anchors, with map
+  `502` treated only as supporting evidence
+- `template_compatibility.reasons`: why the template was considered safe or risky
+
+Right now this scoring is conservative and template-oriented. It does not mean
+the converter owns DS story/event writes; it means the chosen template looks
+more or less believable as a preserved progression anchor.
+
+Any non-`compatible` template verdict now raises report severity to at least
+`warning`, even when the owned write plan itself is otherwise clean.
 
 ## Byte-Diff Interpretation
 

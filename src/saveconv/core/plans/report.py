@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
+from typing import Literal, TypedDict, cast
 
 from saveconv.core.plans.conversion_plan import (
     AppliedDecision,
@@ -17,6 +18,38 @@ from saveconv.core.plans.conversion_plan import (
     PreserveRegion,
 )
 from saveconv.core.types import ReportStatus
+
+TemplateBandId = Literal[
+    "early_present",
+    "late_open_hub",
+    "final_approach",
+    "present_secondary",
+    "unknown",
+]
+TemplateBandConfidence = Literal["strong", "moderate", "weak", "unknown"]
+TemplateClassification = Literal["compatible", "risky", "incompatible", "unknown"]
+
+
+class TemplateCompatibilityPosition(TypedDict):
+    x: int
+    y: int
+
+
+class TemplateCompatibilityBand(TypedDict):
+    band_id: TemplateBandId
+    label: str
+    confidence: TemplateBandConfidence
+    map_id: int | None
+    position: TemplateCompatibilityPosition | None
+    reasons: list[str]
+
+
+class TemplateCompatibilityPayload(TypedDict):
+    classification: TemplateClassification
+    score: int
+    source_band: TemplateCompatibilityBand
+    target_band: TemplateCompatibilityBand
+    reasons: list[str]
 
 
 @dataclass(frozen=True, slots=True)
@@ -37,6 +70,7 @@ class ConversionReport:
     preserved_regions: tuple[str, ...] = ()
     sidecar_written: bool | None = None
     byte_diff_summary: dict[str, object] | None = None
+    template_compatibility: TemplateCompatibilityPayload | None = None
 
     def to_dict(self) -> dict[str, object]:
         """Serialize to a schema-shaped dictionary."""
@@ -60,6 +94,7 @@ class ConversionReport:
             "preserved_regions": list(self.preserved_regions),
             "sidecar_written": self.sidecar_written,
             "byte_diff_summary": self.byte_diff_summary,
+            "template_compatibility": self.template_compatibility,
         }
 
 
@@ -86,6 +121,90 @@ def derive_report_status(plan: ConversionPlan) -> ReportStatus:
     return "ok"
 
 
+def _status_rank(status: ReportStatus) -> int:
+    return {"ok": 0, "warning": 1, "error": 2}[status]
+
+
+def _compatibility_status(
+    template_compatibility: TemplateCompatibilityPayload | None,
+) -> ReportStatus:
+    if template_compatibility is None:
+        return "ok"
+    classification = template_compatibility.get("classification")
+    return "ok" if classification == "compatible" else "warning"
+
+
+def _is_progression_band_payload(payload: object) -> bool:
+    if not isinstance(payload, dict):
+        return False
+    mapping = cast(dict[str, object], payload)
+    band_id: object = mapping.get("band_id")
+    label: object = mapping.get("label")
+    confidence: object = mapping.get("confidence")
+    map_id: object = mapping.get("map_id")
+    position: object = mapping.get("position")
+    reasons: object = mapping.get("reasons")
+    if band_id not in {
+        "early_present",
+        "late_open_hub",
+        "final_approach",
+        "present_secondary",
+        "unknown",
+    }:
+        return False
+    if confidence not in {"strong", "moderate", "weak", "unknown"}:
+        return False
+    if not isinstance(label, str):
+        return False
+    if map_id is not None and type(map_id) is not int:
+        return False
+    if position is not None:
+        if not isinstance(position, dict):
+            return False
+        position_mapping = cast(dict[str, object], position)
+        x: object = position_mapping.get("x")
+        y: object = position_mapping.get("y")
+        if type(x) is not int or type(y) is not int:
+            return False
+    return isinstance(reasons, list) and not any(
+        not isinstance(item, str) for item in cast(list[object], reasons)
+    )
+
+
+def _normalize_template_compatibility(
+    template_compatibility: object | None,
+) -> TemplateCompatibilityPayload | None:
+    payload = template_compatibility
+    if payload is None:
+        return None
+    if not isinstance(payload, dict):
+        to_dict = getattr(payload, "to_dict", None)
+        if not callable(to_dict):
+            return None
+        payload = to_dict()
+    if not isinstance(payload, dict):
+        return None
+    mapping = cast(dict[str, object], payload)
+    classification: object = mapping.get("classification")
+    score: object = mapping.get("score")
+    source_band: object = mapping.get("source_band")
+    target_band: object = mapping.get("target_band")
+    reasons: object = mapping.get("reasons")
+    if classification not in {"compatible", "risky", "incompatible", "unknown"}:
+        return None
+    if type(score) is not int or score < 0 or score > 100:
+        return None
+    if not _is_progression_band_payload(source_band) or not _is_progression_band_payload(
+        target_band
+    ):
+        return None
+    if not isinstance(reasons, list) or any(
+        not isinstance(item, str) for item in cast(list[object], reasons)
+    ):
+        return None
+    return cast(TemplateCompatibilityPayload, payload)
+
+
 def build_conversion_report(
     plan: ConversionPlan,
     *,
@@ -93,11 +212,22 @@ def build_conversion_report(
     status: ReportStatus | None = None,
     sidecar_written: bool | None = None,
     byte_diff_summary: dict[str, object] | None = None,
+    template_compatibility: object | None = None,
 ) -> ConversionReport:
     """Build a conversion report directly from one resolved conversion plan."""
 
+    derived_status = derive_report_status(plan) if status is None else status
+    normalized_template_compatibility = _normalize_template_compatibility(
+        template_compatibility
+    )
+    compatibility_status = _compatibility_status(normalized_template_compatibility)
+    final_status = (
+        compatibility_status
+        if _status_rank(compatibility_status) > _status_rank(derived_status)
+        else derived_status
+    )
     return ConversionReport(
-        status=derive_report_status(plan) if status is None else status,
+        status=final_status,
         meta=plan.meta if meta is None else meta,
         mapped_fields=plan.mapped_fields(),
         issues=plan.issues,
@@ -113,4 +243,5 @@ def build_conversion_report(
         ),
         sidecar_written=sidecar_written,
         byte_diff_summary=byte_diff_summary,
+        template_compatibility=normalized_template_compatibility,
     )

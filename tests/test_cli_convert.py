@@ -16,12 +16,14 @@ from saveconv.games.chrono_trigger.adapters.ds import (
     FILE_HEADER_MARKER_OFFSET,
     INVENTORY_ENTRY_SIZE,
     KEY_ITEMS_OFFSET,
+    MAP_ID_OFFSET,
     MIN_FILE_SIZE,
     MONEY_OFFSET,
     NAME_OFFSET,
     NAME_STRIDE,
     NAME_TEXT_LENGTH,
     PARTY_OFFSET,
+    POSITION_WORD_OFFSET,
     SAVE_COUNT_OFFSET,
     SLOT_BASE,
     SLOT_SIZE,
@@ -39,6 +41,8 @@ from saveconv.games.chrono_trigger.adapters.snes import (
     ITEM_TYPE_OFFSET,
     NAME_AREA_OFFSET,
     NAME_ENTRY_SIZE,
+    PLAYER_XY_OFFSET,
+    WORLD_OFFSET,
     write_snes_checksums,
 )
 from saveconv.games.chrono_trigger.adapters.snes import (
@@ -65,6 +69,8 @@ def _make_ds_slot(*, epoch_name: str = "Epoch", money: int = 0, save_count: int 
     slot[PARTY_OFFSET : PARTY_OFFSET + 3] = b"\x00\x01\x02"
     slot[MONEY_OFFSET : MONEY_OFFSET + 4] = money.to_bytes(4, "little")
     slot[SAVE_COUNT_OFFSET : SAVE_COUNT_OFFSET + 4] = save_count.to_bytes(4, "little")
+    slot[MAP_ID_OFFSET : MAP_ID_OFFSET + 2] = (496).to_bytes(2, "little")
+    slot[POSITION_WORD_OFFSET : POSITION_WORD_OFFSET + 2] = (53 | (29 << 8)).to_bytes(2, "little")
     for index, name in enumerate(("Crono", "Marle", "Lucca", "Robo", "Frog", "Ayla", "Magus")):
         start = NAME_OFFSET + index * NAME_STRIDE
         slot[start : start + NAME_TEXT_LENGTH] = _encode_ds_text(name)
@@ -103,6 +109,9 @@ def _make_snes_slot(
     slot[SNES_PARTY_OFFSET : SNES_PARTY_OFFSET + 3] = bytes(party)
     slot[SNES_SAVE_COUNT_OFFSET] = save_count
     slot[GOLD_OFFSET : GOLD_OFFSET + 3] = gold.to_bytes(3, "little")
+    slot[WORLD_OFFSET : WORLD_OFFSET + 2] = (496).to_bytes(2, "little")
+    slot[PLAYER_XY_OFFSET] = 53
+    slot[PLAYER_XY_OFFSET + 1] = 29
     for index, (snes_id, count) in enumerate(inventory_items):
         slot[ITEM_TYPE_OFFSET + index] = snes_id
         slot[ITEM_COUNT_OFFSET + index] = count
@@ -245,6 +254,7 @@ def test_main_snes_to_ds_converts_raw_template_and_writes_report(
     assert report["meta"]["target_format"] == "ds-raw"
     assert report["status"] == "warning"
     assert report["byte_diff_summary"]["comparison_space"] == "raw"
+    assert report["template_compatibility"]["classification"] == "risky"
     assert converted.canonical["names"]["epoch"] == "WINGS"
     assert converted.canonical["resources"]["gold"] == 654321
     assert converted.canonical["resources"]["save_count"] == 9
@@ -357,6 +367,7 @@ def test_main_snes_to_ds_dry_run_supports_safe_v2_target_profile(
     report = json.loads(report_path.read_text(encoding="utf-8"))
     assert payload["meta"]["target_profile"] == "chrono_trigger.ds.safe_v2"
     assert "inventory" in payload["owned_field_groups"]
+    assert report["template_compatibility"]["classification"] == "risky"
     assert any(
         write["field"] == "canonical.inventory.consumable[0].count"
         for write in payload["writes"]

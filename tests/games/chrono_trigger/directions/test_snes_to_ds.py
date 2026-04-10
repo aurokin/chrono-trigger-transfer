@@ -19,12 +19,14 @@ from saveconv.games.chrono_trigger.adapters.ds import (
     EPOCH_NAME_OFFSET,
     FILE_HEADER_MARKER_BYTES,
     FILE_HEADER_MARKER_OFFSET,
+    MAP_ID_OFFSET,
     MIN_FILE_SIZE,
     MONEY_OFFSET,
     NAME_OFFSET,
     NAME_STRIDE,
     NAME_TEXT_LENGTH,
     PARTY_OFFSET,
+    POSITION_WORD_OFFSET,
     SAVE_COUNT_OFFSET,
     SLOT_SIZE,
     DsSaveAdapter,
@@ -37,6 +39,8 @@ from saveconv.games.chrono_trigger.adapters.snes import (
     GOLD_OFFSET,
     NAME_AREA_OFFSET,
     NAME_ENTRY_SIZE,
+    PLAYER_XY_OFFSET,
+    WORLD_OFFSET,
     SnesSaveAdapter,
     write_snes_checksums,
 )
@@ -76,12 +80,17 @@ def _make_ds_slot(
     save_count: int = 0,
     party: tuple[int, int, int] = (0, 1, 2),
     names: tuple[str, ...] | None = None,
+    map_id: int = 496,
+    position: tuple[int, int] = (53, 29),
 ) -> bytes:
     slot = bytearray(SLOT_SIZE)
     slot[EPOCH_NAME_OFFSET : EPOCH_NAME_OFFSET + NAME_TEXT_LENGTH] = _encode_ds_text(epoch_name)
     slot[PARTY_OFFSET : PARTY_OFFSET + 3] = bytes(party)
     slot[MONEY_OFFSET : MONEY_OFFSET + 4] = money.to_bytes(4, "little")
     slot[SAVE_COUNT_OFFSET : SAVE_COUNT_OFFSET + 4] = save_count.to_bytes(4, "little")
+    slot[MAP_ID_OFFSET : MAP_ID_OFFSET + 2] = map_id.to_bytes(2, "little")
+    position_word = position[0] | (position[1] << 8)
+    slot[POSITION_WORD_OFFSET : POSITION_WORD_OFFSET + 2] = position_word.to_bytes(2, "little")
     default_names = names or ("Crono", "Marle", "Lucca", "Robo", "Frog", "Ayla", "Magus")
     for index, name in enumerate(default_names):
         start = NAME_OFFSET + index * NAME_STRIDE
@@ -137,17 +146,74 @@ def _make_matching_ds_raw_file() -> bytes:
     return out
 
 
+def _make_late_open_ds_raw_file() -> bytes:
+    raw = bytearray(MIN_FILE_SIZE)
+    raw[FILE_HEADER_MARKER_OFFSET : FILE_HEADER_MARKER_OFFSET + len(FILE_HEADER_MARKER_BYTES)] = (
+        FILE_HEADER_MARKER_BYTES
+    )
+    slots = (
+        _make_ds_slot(money=111, save_count=1),
+        _make_ds_slot(
+            epoch_name="Ship",
+            money=222,
+            save_count=2,
+            names=("A", "B", "C", "D", "E", "F", "G"),
+            map_id=464,
+            position=(24, 22),
+        ),
+        _make_ds_slot(money=333, save_count=3),
+    )
+    for index, slot in enumerate(slots):
+        start = ds_abs(index, 0)
+        raw[start : start + SLOT_SIZE] = slot
+    out = bytes(raw)
+    for slot_index in range(3):
+        out = write_ds_slot_checksum(out, slot_index)
+    return out
+
+
+def _make_final_approach_ds_raw_file() -> bytes:
+    raw = bytearray(MIN_FILE_SIZE)
+    raw[FILE_HEADER_MARKER_OFFSET : FILE_HEADER_MARKER_OFFSET + len(FILE_HEADER_MARKER_BYTES)] = (
+        FILE_HEADER_MARKER_BYTES
+    )
+    slots = (
+        _make_ds_slot(money=111, save_count=1),
+        _make_ds_slot(
+            epoch_name="Ship",
+            money=222,
+            save_count=2,
+            names=("A", "B", "C", "D", "E", "F", "G"),
+            map_id=474,
+            position=(11, 60),
+        ),
+        _make_ds_slot(money=333, save_count=3),
+    )
+    for index, slot in enumerate(slots):
+        start = ds_abs(index, 0)
+        raw[start : start + SLOT_SIZE] = slot
+    out = bytes(raw)
+    for slot_index in range(3):
+        out = write_ds_slot_checksum(out, slot_index)
+    return out
+
+
 def _make_snes_slot(
     *,
     gold: int = 0,
     save_count: int = 0,
     party: tuple[int, int, int] = (0, 1, 2),
     names: tuple[bytes, ...] | None = None,
+    map_id: int = 496,
+    position: tuple[int, int] = (53, 29),
 ) -> bytes:
     slot = bytearray(SNES_SLOT_SIZE)
     slot[SNES_PARTY_OFFSET : SNES_PARTY_OFFSET + 3] = bytes(party)
     slot[SNES_SAVE_COUNT_OFFSET] = save_count
     slot[GOLD_OFFSET : GOLD_OFFSET + 3] = gold.to_bytes(3, "little")
+    slot[WORLD_OFFSET : WORLD_OFFSET + 2] = map_id.to_bytes(2, "little")
+    slot[PLAYER_XY_OFFSET] = position[0]
+    slot[PLAYER_XY_OFFSET + 1] = position[1]
     default_names = names or (
         b"\xa0\xae\xb5\xa0\x00\x00",  # Ayla
         b"\xac\xa8\xb1\xa0\x00\x00",  # Mara (arbitrary)
@@ -179,6 +245,30 @@ def _make_snes_raw_file() -> bytes:
             b"\xa0\xb8\xab\xa0\x00\x00",  # Ayla
             b"\xa9\xa0\xad\xb4\xb2\x00",  # Janus
             b"\xb6\xa8\xad\xa6\xb2\x00",  # Wings
+        ),
+    )
+    raw[SNES_SLOT_SIZE : SNES_SLOT_SIZE * 2] = _make_snes_slot(gold=111, save_count=2)
+    raw[SNES_SLOT_SIZE * 2 : SNES_SLOT_SIZE * 3] = _make_snes_slot(gold=222, save_count=3)
+    return write_snes_checksums(bytes(raw))
+
+
+def _make_late_open_snes_raw_file() -> bytes:
+    raw = bytearray(SNES_FILE_SIZE)
+    raw[0:SNES_SLOT_SIZE] = _make_snes_slot(
+        gold=654321,
+        save_count=9,
+        party=(0, 1, 2),
+        map_id=464,
+        position=(24, 22),
+        names=(
+            b"\xad\xae\xb5\xa0\x00\x00",
+            b"\xac\xa8\xb1\xa0\x00\x00",
+            b"\xab\xb4\xad\xa0\x00\x00",
+            b"\xa1\xae\xab\xb3\x00\x00",
+            b"\xa6\xab\xa4\xad\x00\x00",
+            b"\xa0\xb8\xab\xa0\x00\x00",
+            b"\xa9\xa0\xad\xb4\xb2\x00",
+            b"\xb6\xa8\xad\xa6\xb2\x00",
         ),
     )
     raw[SNES_SLOT_SIZE : SNES_SLOT_SIZE * 2] = _make_snes_slot(gold=111, save_count=2)
@@ -858,3 +948,39 @@ def test_protocol_execute_returns_raw_output_and_report() -> None:
     assert isinstance(output_bytes, bytes)
     assert report.meta.target_slot == 1
     assert report.byte_diff_summary is not None
+    assert report.template_compatibility is not None
+    assert report.template_compatibility["classification"] == "risky"
+
+
+def test_execute_conversion_reports_risky_template_band_match() -> None:
+    direction = SnesToDsDirection()
+
+    execution = direction.execute_conversion(
+        source_bytes=_make_late_open_snes_raw_file(),
+        source_slot=0,
+        target_bytes=_make_late_open_ds_raw_file(),
+        target_slot=1,
+        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        policy=compatible_policy(),
+        dry_run=True,
+    )
+
+    assert execution.report.template_compatibility is not None
+    assert execution.report.template_compatibility["classification"] == "risky"
+
+
+def test_execute_conversion_reports_risky_related_template_band_match() -> None:
+    direction = SnesToDsDirection()
+
+    execution = direction.execute_conversion(
+        source_bytes=_make_late_open_snes_raw_file(),
+        source_slot=0,
+        target_bytes=_make_final_approach_ds_raw_file(),
+        target_slot=1,
+        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        policy=compatible_policy(),
+        dry_run=True,
+    )
+
+    assert execution.report.template_compatibility is not None
+    assert execution.report.template_compatibility["classification"] == "risky"

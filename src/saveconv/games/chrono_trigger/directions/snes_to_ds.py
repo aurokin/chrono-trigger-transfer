@@ -28,6 +28,7 @@ from saveconv.games.chrono_trigger.adapters.snes import (
 )
 from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
 from saveconv.games.chrono_trigger.planners.profiled import build_profiled_plan
+from saveconv.games.chrono_trigger.template_compatibility import score_template_compatibility
 from saveconv.games.chrono_trigger.writers.ds_slot_writer import DsSlotWriter
 
 OutputWrapperMode = Literal["match_input", "raw", "dsv"]
@@ -317,13 +318,21 @@ class SnesToDsDirection:
             supplied_decisions=supplied_decisions,
             cli_overrides=cli_overrides,
         )
+        template_compatibility = score_template_compatibility(
+            source=source_ir,
+            target=template.target_ir,
+        )
         output_format = _resolve_output_format(template, output_wrapper)
         report_meta = replace(resolved.meta, target_format=output_format)
         self._writer.validate_template(template.raw_bytes, target_slot=target_slot)
         if dry_run:
             return SnesToDsExecution(
                 plan=resolved,
-                report=build_conversion_report(resolved, meta=report_meta),
+                report=build_conversion_report(
+                    resolved,
+                    meta=report_meta,
+                    template_compatibility=template_compatibility,
+                ),
                 output_bytes=None,
                 output_format=output_format,
             )
@@ -366,6 +375,7 @@ class SnesToDsDirection:
                 input_format=template.input_format,
                 output_format=output_format,
             ),
+            template_compatibility=template_compatibility,
         )
         return SnesToDsExecution(
             plan=resolved,

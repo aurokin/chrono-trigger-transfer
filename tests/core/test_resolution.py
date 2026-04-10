@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 from dataclasses import replace
 from pathlib import Path
+from typing import cast
 
 import pytest
 
@@ -34,6 +35,34 @@ from saveconv.core.policies.mismatch_policy import (
 )
 from saveconv.core.policies.questions import build_question_bundle
 from saveconv.core.sidecars.manifest import build_sidecar_manifest
+
+
+def _template_compatibility_payload(
+    *,
+    classification: str = "compatible",
+    score: int = 100,
+) -> dict[str, object]:
+    return {
+        "classification": classification,
+        "score": score,
+        "source_band": {
+            "band_id": "early_present",
+            "label": "Early Present",
+            "confidence": "strong",
+            "map_id": 496,
+            "position": {"x": 53, "y": 29},
+            "reasons": ["trusted anchor match"],
+        },
+        "target_band": {
+            "band_id": "early_present",
+            "label": "Early Present",
+            "confidence": "strong",
+            "map_id": 496,
+            "position": {"x": 55, "y": 35},
+            "reasons": ["trusted anchor match"],
+        },
+        "reasons": ["same trusted progression band"],
+    }
 
 
 def _make_plan(
@@ -581,6 +610,7 @@ def test_build_conversion_report_uses_resolved_plan_shape() -> None:
         resolved,
         byte_diff_summary={"changed_ranges": []},
         sidecar_written=False,
+        template_compatibility=_template_compatibility_payload(),
     )
 
     assert report.status == "warning"
@@ -588,6 +618,7 @@ def test_build_conversion_report_uses_resolved_plan_shape() -> None:
     assert report.unresolved_decision_requests[0].decision_id == "party.toggle"
     assert report.preserved_regions == ("slot:0x0000-0x27FF",)
     assert report.byte_diff_summary == {"changed_ranges": []}
+    assert report.template_compatibility == _template_compatibility_payload()
 
 
 def test_build_conversion_report_derives_ok_error_and_manual_statuses() -> None:
@@ -623,6 +654,221 @@ def test_build_conversion_report_derives_ok_error_and_manual_statuses() -> None:
     assert error_report.status == "error"
     assert preserve_report.status == "warning"
     assert manual_report.status == "warning"
+
+
+def test_build_conversion_report_raises_warning_for_risky_template_compatibility() -> None:
+    report = build_conversion_report(
+        _make_plan(),
+        template_compatibility={
+            "classification": "risky",
+            "score": 70,
+            "source_band": {
+                "band_id": "late_open_hub",
+                "label": "End of Time / Late-Open Hub",
+                "confidence": "strong",
+                "map_id": 464,
+                "position": {"x": 24, "y": 22},
+                "reasons": [],
+            },
+            "target_band": {
+                "band_id": "final_approach",
+                "label": "Final Approach / Lavos Area",
+                "confidence": "strong",
+                "map_id": 474,
+                "position": {"x": 11, "y": 60},
+                "reasons": [],
+            },
+            "reasons": ["related progression families"],
+        },
+    )
+
+    assert report.status == "warning"
+
+
+def test_build_conversion_report_drops_invalid_template_compatibility_shape() -> None:
+    report = build_conversion_report(
+        _make_plan(),
+        template_compatibility={"classification": "unexpected"},
+    )
+
+    assert report.status == "ok"
+    assert report.template_compatibility is None
+
+
+def test_build_conversion_report_accepts_valid_template_compatibility_without_positions() -> None:
+    payload = _template_compatibility_payload()
+    source_band = cast(dict[str, object], payload["source_band"])
+    target_band = cast(dict[str, object], payload["target_band"])
+    source_band["position"] = None
+    target_band["position"] = None
+
+    report = build_conversion_report(_make_plan(), template_compatibility=payload)
+
+    assert report.status == "ok"
+    assert report.template_compatibility == payload
+
+
+@pytest.mark.parametrize(
+    "payload",
+    [
+        object(),
+        type("BadCompatibility", (), {"to_dict": staticmethod(lambda: [])})(),
+        {
+            "classification": "compatible",
+            "score": 100,
+            "source_band": [],
+            "target_band": _template_compatibility_payload()["target_band"],
+            "reasons": [],
+        },
+        {
+            "classification": "compatible",
+            "score": 100,
+            "source_band": {
+                "band_id": "bad",
+                "label": "Bad",
+                "confidence": "strong",
+                "map_id": 1,
+                "position": {"x": 1, "y": 2},
+                "reasons": [],
+            },
+            "target_band": {
+                "band_id": "early_present",
+                "label": "Early Present",
+                "confidence": "strong",
+                "map_id": 496,
+                "position": {"x": 53, "y": 29},
+                "reasons": [],
+            },
+            "reasons": [],
+        },
+        {
+            "classification": "compatible",
+            "score": 100,
+            "source_band": {
+                "band_id": "early_present",
+                "label": 1,
+                "confidence": "strong",
+                "map_id": 496,
+                "position": {"x": 53, "y": 29},
+                "reasons": [],
+            },
+            "target_band": {
+                "band_id": "early_present",
+                "label": "Early Present",
+                "confidence": "strong",
+                "map_id": 496,
+                "position": {"x": 53, "y": 29},
+                "reasons": [],
+            },
+            "reasons": [],
+        },
+        {
+            "classification": "compatible",
+            "score": 100,
+            "source_band": {
+                "band_id": "early_present",
+                "label": "Early Present",
+                "confidence": "bad",
+                "map_id": 496,
+                "position": {"x": 53, "y": 29},
+                "reasons": [],
+            },
+            "target_band": {
+                "band_id": "early_present",
+                "label": "Early Present",
+                "confidence": "strong",
+                "map_id": 496,
+                "position": {"x": 53, "y": 29},
+                "reasons": [],
+            },
+            "reasons": [],
+        },
+        {
+            "classification": "compatible",
+            "score": 100,
+            "source_band": {
+                "band_id": "early_present",
+                "label": "Early Present",
+                "confidence": "strong",
+                "map_id": "bad",
+                "position": {"x": 53, "y": 29},
+                "reasons": [],
+            },
+            "target_band": {
+                "band_id": "early_present",
+                "label": "Early Present",
+                "confidence": "strong",
+                "map_id": 496,
+                "position": {"x": 53, "y": 29},
+                "reasons": [],
+            },
+            "reasons": [],
+        },
+        {
+            "classification": "compatible",
+            "score": 100,
+            "source_band": {
+                "band_id": "early_present",
+                "label": "Early Present",
+                "confidence": "strong",
+                "map_id": 496,
+                "position": [],
+                "reasons": [],
+            },
+            "target_band": {
+                "band_id": "early_present",
+                "label": "Early Present",
+                "confidence": "strong",
+                "map_id": 496,
+                "position": {"x": 53, "y": 29},
+                "reasons": [],
+            },
+            "reasons": [],
+        },
+        {
+            "classification": "compatible",
+            "score": 100,
+            "source_band": {
+                "band_id": "early_present",
+                "label": "Early Present",
+                "confidence": "strong",
+                "map_id": 496,
+                "position": {"x": "bad", "y": 29},
+                "reasons": [],
+            },
+            "target_band": {
+                "band_id": "early_present",
+                "label": "Early Present",
+                "confidence": "strong",
+                "map_id": 496,
+                "position": {"x": 53, "y": 29},
+                "reasons": [],
+            },
+            "reasons": [],
+        },
+        {
+            "classification": "compatible",
+            "score": 101,
+            "source_band": _template_compatibility_payload()["source_band"],
+            "target_band": _template_compatibility_payload()["target_band"],
+            "reasons": [],
+        },
+        {
+            "classification": "compatible",
+            "score": 100,
+            "source_band": _template_compatibility_payload()["source_band"],
+            "target_band": _template_compatibility_payload()["target_band"],
+            "reasons": [1],
+        },
+    ],
+)
+def test_build_conversion_report_drops_all_other_invalid_template_compatibility_shapes(
+    payload: object,
+) -> None:
+    report = build_conversion_report(_make_plan(), template_compatibility=payload)
+
+    assert report.status == "ok"
+    assert report.template_compatibility is None
 
 
 def test_build_sidecar_manifest_serializes_plan_details() -> None:

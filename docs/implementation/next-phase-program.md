@@ -15,6 +15,12 @@ This program is the bridge between:
   `local-data/agent-ingest/claude-findings/`,
 - and the remaining roadmap items from `CT-011` onward.
 
+The current product-facing objective is now documented separately in
+[playable-migration-plan.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/playable-migration-plan.md).
+That note should drive prioritization whenever there is a tradeoff between
+generic reverse engineering and making the converter produce a genuinely useful
+DS continuation save.
+
 ## Inputs We Already Have
 
 ### Tracked repo truth
@@ -220,6 +226,24 @@ Unlocks:
 ## Pass 2: Pick The Next Implementation Branch
 
 Pass 2 starts only after Pass 1 produces a stable evidence summary.
+
+## Current product branch: Playable migration
+
+The current evidence says the biggest user-facing gap is not player-state
+transfer. It is progression compatibility.
+
+That means the immediate next branch should focus on:
+
+- progression-band-aware DS template selection
+- compatibility scoring between SNES source slots and DS templates
+- end-to-end validation of “playable but template-dependent” DS outputs
+
+The working local evidence note for that effort is:
+
+- `local-data/agent-ingest/claude-findings/ct-012-progression-bands.md`
+
+This branch should precede any broader story/event ownership push unless new
+controlled fixtures arrive.
 
 ### Branch 1 — Inventory Write Enablement
 

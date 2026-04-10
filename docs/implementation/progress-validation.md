@@ -134,3 +134,19 @@ A broader compare sweep over additional public pairs still did not isolate a
 cleaner story-only region than that original lead. In practice, the current
 archive now looks close to exhausted for CT-012 story/event narrowing unless we
 obtain cleaner before/after fixtures that hold map, party, and resources steadier.
+
+## Current Product Consequence
+
+This pushes the current product strategy toward template compatibility rather
+than direct story-byte ownership.
+
+With the current evidence, the most realistic near-term path to a useful DS
+migration is:
+
+- preserve story/event bytes from a compatible DS template
+- migrate owned player-state fields from SNES
+- select that template from a small progression-band-aware catalog
+
+The current local banding note for that approach is:
+
+- `local-data/agent-ingest/claude-findings/ct-012-progression-bands.md`

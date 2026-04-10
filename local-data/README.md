@@ -42,6 +42,10 @@ The ingest audit and local manifests there are the prerequisite to safely deleti
 The current archive disposition pass lives at:
 - `local-data/agent-ingest/claude-findings/archive-usage-plan.md`
 Use that note to distinguish active validation inputs from supporting-only or archival artifacts.
+The current DS progression-template banding note lives at:
+- `local-data/agent-ingest/claude-findings/ct-012-progression-bands.md`
+Use that note when evaluating whether a DS template is a believable migration
+anchor while story/event bytes remain preserve-target.
 The current SNES regression shortlist inside that archive lives at:
 - `local-data/agent-ingest/claude-findings/snes-regression-shortlist.md`
 - `local-data/agent-ingest/claude-findings/saves/fixtures.snes.manifest.json`

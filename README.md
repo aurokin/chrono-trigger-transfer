@@ -38,11 +38,17 @@
 - DS real-save validation is now documented in [docs/implementation/real-save-validation.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/real-save-validation.md). Remaining unresolved DS semantics are adjacent metadata near the party region plus later item, status, and progress tickets.
 - CT-011 and CT-012 validation now have dedicated tracking notes in [docs/implementation/status-block-validation.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/status-block-validation.md) and [docs/implementation/progress-validation.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/progress-validation.md) so future profile widening can be evidence-driven instead of speculative.
 - The inventory merge contract is captured in [docs/implementation/inventory-merge-design.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/inventory-merge-design.md), and the current non-default `safe_v2` profile now implements that merge for the six DS category arrays.
+- The current product gap is no longer basic player-state transfer. It is
+  progression compatibility. The next user-value push is documented in
+  [docs/implementation/playable-migration-plan.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/playable-migration-plan.md):
+  use progression-band-aware DS templates and compatibility scoring so the
+  converter can produce DS saves that are actually continue-able before full
+  story/event ownership is solved.
 - Public SNES raw fixture archives are now available for regression hardening, and the repo now has a matching SNES inspection/snapshot workflow plus a validated local public-fixture manifest.
 - The broader Claude-derived SNES archive now also has a shortlist-backed local regression corpus spanning early, mid, late, endgame, and one mixed valid/invalid-slot edge case.
 - Public DS save samples now include a small validated local corpus: the Deth Guild direct `.sav`, the Reddit / Google Drive raw save, and multiple raw saves extracted from GameFAQs Action Replay containers.
 - CI is now an explicit deliverable for the current quality bar, and operator/provenance docs exist for the shipped SNES -> DS path.
-- Next planned work is now captured in [docs/implementation/next-phase-program.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/next-phase-program.md). The current follow-on pass is: keep closing CT-011 / CT-012 as far as the current corpus supports, harden SNES public-fixture coverage, validate the new non-default inventory write surface, and then choose whether to widen that v2 capability or shift to productization/platform work.
+- Next planned work is now captured in [docs/implementation/next-phase-program.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/next-phase-program.md). The current follow-on pass is now more product-focused: use the existing DS corpus to build progression bands, template compatibility rules, and end-to-end “playable migration” validation before spending more effort on blind story-byte hunting.
 
 ## Progressive Read Order
 

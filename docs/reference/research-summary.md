@@ -156,6 +156,15 @@ These are not direct quotes from any one source; they are engineering inferences
 ### A) Use a DS template save
 Because the DS file contains known slot-local data plus unknown/opaque data, the converter should require a known-good template DS save and modify only one target slot inside it.
 
+### A1) Prefer progression-band-aware templates over blind story-byte guesses
+The current archive is now strong enough to cluster DS saves into a few coarse
+progression/template bands even though story/event ownership remains incomplete.
+
+**Engineering consequence:** the next user-facing bridge should be a
+progression-band-aware template workflow rather than more blind CT-012 byte
+hunting. Preserve unresolved DS story/event bytes from a compatible template,
+then migrate owned player-state fields onto it.
+
 ### B) Ship a “safe transplant” before a “full migration”
 The shipped default should continue to move only the safest fields:
 - names,

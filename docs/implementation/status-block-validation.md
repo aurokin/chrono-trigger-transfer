@@ -132,7 +132,10 @@ The corpus is now strong enough to narrow the remaining CT-011 unknowns:
   observations; the single mismatch is a real populated-slot Marle block in the
   JP fixture, not just corruption. For now they remain read-only exploratory bytes.
 - MP is still the largest hard gap. We have not found a candidate DS field with
-  enough evidence to promote beyond `unknown`.
+  enough evidence to promote beyond `unknown`. A coarse corpus scan of the
+  remaining non-owned `u16` fields still failed to surface a plausible current-MP
+  candidate; the strongest remaining offsets are either too small, too sparse, or
+  obviously tied to other unknown clusters.
 - the EXP spread is still too large for direct ownership. Same-level populated
   blocks now show spreads above 1.3 million EXP for several level-99 characters,
   which is far beyond what we should trust without a stronger level-curve model.

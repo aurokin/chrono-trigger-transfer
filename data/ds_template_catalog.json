@@ -1,0 +1,363 @@
+{
+  "version": 1,
+  "source_ids": [
+    "local:fixtures.ds.manifest",
+    "local:ct-012-progression-bands",
+    "tracked:progression_band_model"
+  ],
+  "templates": [
+    {
+      "template_id": "gbatemp_jp_slot1",
+      "fixture_id": "ct-ds-claude-gbatemp-jp-trimmed",
+      "path": "local-data/agent-ingest/claude-findings/saves/gbatemp-jp-ct.trimmed.sav",
+      "slot_number": 1,
+      "band_id": "early_present",
+      "support_level": "trusted",
+      "selection_role": "primary",
+      "map_id": 496,
+      "position": [55, 35],
+      "notes": [
+        "Strong early-present anchor from the curated DS corpus.",
+        "Preferred primary template for early-band ranking until a broader template set exists."
+      ]
+    },
+    {
+      "template_id": "gamefaqs_18484_slot1",
+      "fixture_id": "ct-ds-claude-gamefaqs-18484",
+      "path": "local-data/agent-ingest/claude-findings/saves/gamefaqs/chrono-trigger.18484.raw.sav",
+      "slot_number": 1,
+      "band_id": "early_present",
+      "support_level": "trusted",
+      "selection_role": "alternate",
+      "map_id": 496,
+      "position": [53, 29],
+      "notes": [
+        "Trusted early-present alternate with a corroborated anchor position."
+      ]
+    },
+    {
+      "template_id": "gamefaqs_18484_slot2",
+      "fixture_id": "ct-ds-claude-gamefaqs-18484",
+      "path": "local-data/agent-ingest/claude-findings/saves/gamefaqs/chrono-trigger.18484.raw.sav",
+      "slot_number": 2,
+      "band_id": "early_present",
+      "support_level": "trusted",
+      "selection_role": "alternate",
+      "map_id": 496,
+      "position": [53, 29],
+      "notes": [
+        "Trusted early-present alternate from the staged 18484 corpus fixture."
+      ]
+    },
+    {
+      "template_id": "reddit_drastic_slot1",
+      "fixture_id": "ct-ds-claude-reddit-drastic-slotset-01",
+      "path": "local-data/agent-ingest/claude-findings/saves/reddit-drastic-ct.sav",
+      "slot_number": 1,
+      "band_id": "early_present",
+      "support_level": "supporting_only",
+      "selection_role": "supporting_only",
+      "map_id": 496,
+      "position": [116, 47],
+      "notes": [
+        "Noisier early-present supporting template with an off-anchor position.",
+        "Useful for corroboration, not a preferred selection candidate."
+      ]
+    },
+    {
+      "template_id": "dethguild_slot1",
+      "fixture_id": "ct-ds-claude-dethguild-slotset-01",
+      "path": "local-data/agent-ingest/claude-findings/saves/dethguild-ct.sav",
+      "slot_number": 1,
+      "band_id": "late_open_hub",
+      "support_level": "trusted",
+      "selection_role": "primary",
+      "map_id": 464,
+      "position": [24, 22],
+      "notes": [
+        "Primary late-open hub anchor from the broadest current DS fixture family."
+      ]
+    },
+    {
+      "template_id": "dethguild_slot2",
+      "fixture_id": "ct-ds-claude-dethguild-slotset-01",
+      "path": "local-data/agent-ingest/claude-findings/saves/dethguild-ct.sav",
+      "slot_number": 2,
+      "band_id": "late_open_hub",
+      "support_level": "trusted",
+      "selection_role": "alternate",
+      "map_id": 464,
+      "position": [24, 22],
+      "notes": [
+        "Trusted late-open hub alternate from the same clean slotset."
+      ]
+    },
+    {
+      "template_id": "dethguild_slot3",
+      "fixture_id": "ct-ds-claude-dethguild-slotset-01",
+      "path": "local-data/agent-ingest/claude-findings/saves/dethguild-ct.sav",
+      "slot_number": 3,
+      "band_id": "late_open_hub",
+      "support_level": "trusted",
+      "selection_role": "alternate",
+      "map_id": 464,
+      "position": [24, 22],
+      "notes": [
+        "Trusted late-open hub alternate from the same clean slotset."
+      ]
+    },
+    {
+      "template_id": "gbatemp_jp_slot2",
+      "fixture_id": "ct-ds-claude-gbatemp-jp-trimmed",
+      "path": "local-data/agent-ingest/claude-findings/saves/gbatemp-jp-ct.trimmed.sav",
+      "slot_number": 2,
+      "band_id": "late_open_hub",
+      "support_level": "trusted",
+      "selection_role": "alternate",
+      "map_id": 464,
+      "position": [24, 22],
+      "notes": [
+        "Trusted late-open hub alternate from the JP corroboration fixture."
+      ]
+    },
+    {
+      "template_id": "gamefaqs_18490_slot3",
+      "fixture_id": "ct-ds-claude-gamefaqs-18490",
+      "path": "local-data/agent-ingest/claude-findings/saves/gamefaqs/chrono-trigger.18490.raw.sav",
+      "slot_number": 3,
+      "band_id": "late_open_hub",
+      "support_level": "trusted",
+      "selection_role": "alternate",
+      "map_id": 464,
+      "position": [24, 22],
+      "notes": [
+        "Trusted late-open hub alternate from the GameFAQs corpus."
+      ]
+    },
+    {
+      "template_id": "gamefaqs_18311_slot1",
+      "fixture_id": "ct-ds-claude-gamefaqs-18311-trimmed",
+      "path": "local-data/agent-ingest/claude-findings/saves/gamefaqs/chrono-trigger.18311.trimmed.sav",
+      "slot_number": 1,
+      "band_id": "late_open_hub",
+      "support_level": "trusted",
+      "selection_role": "alternate",
+      "map_id": 464,
+      "position": [24, 22],
+      "notes": [
+        "Single-slot trusted late-open hub alternate."
+      ]
+    },
+    {
+      "template_id": "gamefaqs_18394_slot1",
+      "fixture_id": "ct-ds-claude-gamefaqs-18394-trimmed",
+      "path": "local-data/agent-ingest/claude-findings/saves/gamefaqs/chrono-trigger.18394.trimmed.sav",
+      "slot_number": 1,
+      "band_id": "late_open_hub",
+      "support_level": "trusted",
+      "selection_role": "alternate",
+      "map_id": 464,
+      "position": [24, 22],
+      "notes": [
+        "Trusted late-open hub alternate from the three-slot perfect-file fixture."
+      ]
+    },
+    {
+      "template_id": "gamefaqs_18394_slot2",
+      "fixture_id": "ct-ds-claude-gamefaqs-18394-trimmed",
+      "path": "local-data/agent-ingest/claude-findings/saves/gamefaqs/chrono-trigger.18394.trimmed.sav",
+      "slot_number": 2,
+      "band_id": "late_open_hub",
+      "support_level": "trusted",
+      "selection_role": "alternate",
+      "map_id": 464,
+      "position": [24, 22],
+      "notes": [
+        "Trusted late-open hub alternate from the three-slot perfect-file fixture."
+      ]
+    },
+    {
+      "template_id": "gamefaqs_18394_slot3",
+      "fixture_id": "ct-ds-claude-gamefaqs-18394-trimmed",
+      "path": "local-data/agent-ingest/claude-findings/saves/gamefaqs/chrono-trigger.18394.trimmed.sav",
+      "slot_number": 3,
+      "band_id": "late_open_hub",
+      "support_level": "trusted",
+      "selection_role": "alternate",
+      "map_id": 464,
+      "position": [24, 22],
+      "notes": [
+        "Trusted late-open hub alternate from the three-slot perfect-file fixture."
+      ]
+    },
+    {
+      "template_id": "gamefaqs_22851_slot1",
+      "fixture_id": "ct-ds-claude-gamefaqs-22851-trimmed",
+      "path": "local-data/agent-ingest/claude-findings/saves/gamefaqs/chrono-trigger.22851.trimmed.sav",
+      "slot_number": 1,
+      "band_id": "late_open_hub",
+      "support_level": "trusted",
+      "selection_role": "alternate",
+      "map_id": 464,
+      "position": [24, 22],
+      "notes": [
+        "Trusted late-open hub alternate from the trimmed GameFAQs corpus."
+      ]
+    },
+    {
+      "template_id": "gamefaqs_22851_slot3",
+      "fixture_id": "ct-ds-claude-gamefaqs-22851-trimmed",
+      "path": "local-data/agent-ingest/claude-findings/saves/gamefaqs/chrono-trigger.22851.trimmed.sav",
+      "slot_number": 3,
+      "band_id": "late_open_hub",
+      "support_level": "trusted",
+      "selection_role": "alternate",
+      "map_id": 464,
+      "position": [24, 22],
+      "notes": [
+        "Trusted late-open hub alternate from the trimmed GameFAQs corpus."
+      ]
+    },
+    {
+      "template_id": "gamefaqs_18485_slot1",
+      "fixture_id": "ct-ds-claude-gamefaqs-18485",
+      "path": "local-data/agent-ingest/claude-findings/saves/gamefaqs/chrono-trigger.18485.raw.sav",
+      "slot_number": 1,
+      "band_id": "final_approach",
+      "support_level": "trusted",
+      "selection_role": "primary",
+      "map_id": 474,
+      "position": [11, 60],
+      "notes": [
+        "Primary final-approach anchor from the cleanest current endgame cluster."
+      ]
+    },
+    {
+      "template_id": "gamefaqs_18484_slot3",
+      "fixture_id": "ct-ds-claude-gamefaqs-18484",
+      "path": "local-data/agent-ingest/claude-findings/saves/gamefaqs/chrono-trigger.18484.raw.sav",
+      "slot_number": 3,
+      "band_id": "final_approach",
+      "support_level": "trusted",
+      "selection_role": "alternate",
+      "map_id": 474,
+      "position": [11, 60],
+      "notes": [
+        "Trusted final-approach alternate from the staged before-state fixture."
+      ]
+    },
+    {
+      "template_id": "gamefaqs_18485_slot2",
+      "fixture_id": "ct-ds-claude-gamefaqs-18485",
+      "path": "local-data/agent-ingest/claude-findings/saves/gamefaqs/chrono-trigger.18485.raw.sav",
+      "slot_number": 2,
+      "band_id": "final_approach",
+      "support_level": "trusted",
+      "selection_role": "alternate",
+      "map_id": 474,
+      "position": [11, 60],
+      "notes": [
+        "Trusted final-approach alternate from the same clean cluster."
+      ]
+    },
+    {
+      "template_id": "gamefaqs_18485_slot3",
+      "fixture_id": "ct-ds-claude-gamefaqs-18485",
+      "path": "local-data/agent-ingest/claude-findings/saves/gamefaqs/chrono-trigger.18485.raw.sav",
+      "slot_number": 3,
+      "band_id": "final_approach",
+      "support_level": "trusted",
+      "selection_role": "alternate",
+      "map_id": 474,
+      "position": [11, 60],
+      "notes": [
+        "Trusted final-approach alternate from the same clean cluster."
+      ]
+    },
+    {
+      "template_id": "gamefaqs_18486_slot1",
+      "fixture_id": "ct-ds-claude-gamefaqs-18486",
+      "path": "local-data/agent-ingest/claude-findings/saves/gamefaqs/chrono-trigger.18486.raw.sav",
+      "slot_number": 1,
+      "band_id": "final_approach",
+      "support_level": "trusted",
+      "selection_role": "alternate",
+      "map_id": 474,
+      "position": [11, 60],
+      "notes": [
+        "Trusted final-approach alternate from a separate GameFAQs fixture."
+      ]
+    },
+    {
+      "template_id": "gamefaqs_18486_slot2",
+      "fixture_id": "ct-ds-claude-gamefaqs-18486",
+      "path": "local-data/agent-ingest/claude-findings/saves/gamefaqs/chrono-trigger.18486.raw.sav",
+      "slot_number": 2,
+      "band_id": "final_approach",
+      "support_level": "trusted",
+      "selection_role": "alternate",
+      "map_id": 474,
+      "position": [11, 60],
+      "notes": [
+        "Trusted final-approach alternate from a separate GameFAQs fixture."
+      ]
+    },
+    {
+      "template_id": "gamefaqs_18486_slot3",
+      "fixture_id": "ct-ds-claude-gamefaqs-18486",
+      "path": "local-data/agent-ingest/claude-findings/saves/gamefaqs/chrono-trigger.18486.raw.sav",
+      "slot_number": 3,
+      "band_id": "final_approach",
+      "support_level": "trusted",
+      "selection_role": "alternate",
+      "map_id": 474,
+      "position": [11, 60],
+      "notes": [
+        "Trusted final-approach alternate from a separate GameFAQs fixture."
+      ]
+    },
+    {
+      "template_id": "gamefaqs_18490_slot1",
+      "fixture_id": "ct-ds-claude-gamefaqs-18490",
+      "path": "local-data/agent-ingest/claude-findings/saves/gamefaqs/chrono-trigger.18490.raw.sav",
+      "slot_number": 1,
+      "band_id": "final_approach",
+      "support_level": "trusted",
+      "selection_role": "alternate",
+      "map_id": 474,
+      "position": [11, 60],
+      "notes": [
+        "Trusted final-approach alternate from the mixed-band 18490 fixture."
+      ]
+    },
+    {
+      "template_id": "gamefaqs_18490_slot2",
+      "fixture_id": "ct-ds-claude-gamefaqs-18490",
+      "path": "local-data/agent-ingest/claude-findings/saves/gamefaqs/chrono-trigger.18490.raw.sav",
+      "slot_number": 2,
+      "band_id": "present_secondary",
+      "support_level": "supporting_only",
+      "selection_role": "supporting_only",
+      "map_id": 502,
+      "position": [133, 33],
+      "notes": [
+        "Supporting-only present-secondary template.",
+        "Should not outrank trusted early-present anchors."
+      ]
+    },
+    {
+      "template_id": "gamefaqs_22851_slot2",
+      "fixture_id": "ct-ds-claude-gamefaqs-22851-trimmed",
+      "path": "local-data/agent-ingest/claude-findings/saves/gamefaqs/chrono-trigger.22851.trimmed.sav",
+      "slot_number": 2,
+      "band_id": "present_secondary",
+      "support_level": "supporting_only",
+      "selection_role": "supporting_only",
+      "map_id": 502,
+      "position": [145, 53],
+      "notes": [
+        "Supporting-only present-secondary corroboration slot."
+      ]
+    }
+  ]
+}

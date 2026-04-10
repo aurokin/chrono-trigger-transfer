@@ -463,6 +463,16 @@ def test_conversion_report_serializes_schema_shape() -> None:
             },
             "reasons": ["same trusted progression band"],
         },
+        template_selection={
+            "template_id": "gbatemp_jp_slot1",
+            "fixture_id": "ct-ds-claude-gbatemp-jp-trimmed",
+            "path": "local-data/agent-ingest/claude-findings/saves/gbatemp-jp-ct.trimmed.sav",
+            "slot_number": 1,
+            "selection_role": "primary",
+            "support_level": "trusted",
+            "rank": 1,
+            "auto_selected": True,
+        },
     )
 
     payload = report.to_dict()
@@ -473,6 +483,7 @@ def test_conversion_report_serializes_schema_shape() -> None:
         list[dict[str, Any]], payload["unresolved_decision_requests"]
     )
     template_compatibility = cast(dict[str, Any], payload["template_compatibility"])
+    template_selection = cast(dict[str, Any], payload["template_selection"])
 
     assert payload["status"] == "warning"
     assert payload["mapped_fields"] == ["names", "party", "resources"]
@@ -485,6 +496,9 @@ def test_conversion_report_serializes_schema_shape() -> None:
     assert template_compatibility["score"] == 100
     assert template_compatibility["source_band"]["band_id"] == "early_present"
     assert template_compatibility["target_band"]["band_id"] == "early_present"
+    assert template_selection["template_id"] == "gbatemp_jp_slot1"
+    assert template_selection["slot_number"] == 1
+    assert template_selection["auto_selected"] is True
 
 
 def test_verified_party_ids_data_matches_ds_adapter_mapping() -> None:

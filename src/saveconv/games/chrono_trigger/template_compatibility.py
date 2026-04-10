@@ -35,6 +35,7 @@ BandConfidence = Literal["strong", "moderate", "weak", "unknown"]
 CompatibilityClassification = Literal["compatible", "risky", "incompatible", "unknown"]
 EvidenceConfidence = Literal["confirmed", "provisional", "unknown"]
 BandSupportLevel = Literal["trusted", "source_only", "supporting_only", "unknown"]
+TemplateSelectionRole = Literal["primary", "alternate", "supporting_only"]
 _BAND_CONFIDENCES = frozenset({"strong", "moderate", "weak", "unknown"})
 _CLASSIFICATIONS = frozenset({"compatible", "risky", "incompatible", "unknown"})
 _EVIDENCE_CONFIDENCES = frozenset({"confirmed", "provisional", "unknown"})
@@ -42,6 +43,7 @@ _FORMAT_FAMILIES = frozenset({"snes", "ds"})
 _TARGET_BAND_IDS = frozenset(
     {"early_present", "late_open_hub", "final_approach", "present_secondary", "unknown"}
 )
+_TEMPLATE_SELECTION_ROLES = frozenset({"primary", "alternate", "supporting_only"})
 
 
 def _load_progression_band_model() -> dict[str, object]:
@@ -49,7 +51,13 @@ def _load_progression_band_model() -> dict[str, object]:
     return cast(dict[str, object], json.loads(data_path.read_text(encoding="utf-8")))
 
 
+def _load_ds_template_catalog() -> dict[str, object]:
+    data_path = Path(__file__).resolve().parents[4] / "data" / "ds_template_catalog.json"
+    return cast(dict[str, object], json.loads(data_path.read_text(encoding="utf-8")))
+
+
 _PROGRESSION_BAND_MODEL = _load_progression_band_model()
+_DS_TEMPLATE_CATALOG = _load_ds_template_catalog()
 _BAND_DEFINITIONS = cast(dict[BandId, dict[str, object]], _PROGRESSION_BAND_MODEL["bands"])
 _BAND_LABELS: dict[BandId, str] = {
     band_id: cast(str, definition["label"])
@@ -129,6 +137,26 @@ class TemplateCompatibilityPayload(TypedDict):
     reasons: list[str]
 
 
+class TemplateCandidatePayload(TypedDict):
+    template_id: str
+    fixture_id: str
+    path: str
+    slot_number: int
+    band_id: TargetBandId
+    support_level: Literal["trusted", "supporting_only"]
+    selection_role: TemplateSelectionRole
+    map_id: int
+    position: PositionPayload
+    notes: list[str]
+
+
+class RankedTemplateCandidatePayload(TypedDict):
+    rank: int
+    candidate: TemplateCandidatePayload
+    compatibility: TemplateCompatibilityPayload
+    reasons: list[str]
+
+
 @dataclass(frozen=True, slots=True)
 class ProgressionBand:
     """One inferred coarse progression band."""
@@ -162,6 +190,45 @@ class TemplateCompatibility:
         payload["target_band"] = self.target_band.to_dict()
         payload["reasons"] = list(self.reasons)
         return payload
+
+
+@dataclass(frozen=True, slots=True)
+class TemplateCandidate:
+    """One curated DS template candidate for ranking and selection."""
+
+    template_id: str
+    fixture_id: str
+    path: str
+    slot_number: int
+    band_id: TargetBandId
+    support_level: Literal["trusted", "supporting_only"]
+    selection_role: TemplateSelectionRole
+    map_id: int
+    position: dict[str, int]
+    notes: tuple[str, ...]
+
+    def to_dict(self) -> TemplateCandidatePayload:
+        payload = cast(TemplateCandidatePayload, asdict(self))
+        payload["notes"] = list(self.notes)
+        return payload
+
+
+@dataclass(frozen=True, slots=True)
+class RankedTemplateCandidate:
+    """One ranked DS template candidate for a given SNES source slot."""
+
+    rank: int
+    candidate: TemplateCandidate
+    compatibility: TemplateCompatibility
+    reasons: tuple[str, ...]
+
+    def to_dict(self) -> RankedTemplateCandidatePayload:
+        return {
+            "rank": self.rank,
+            "candidate": self.candidate.to_dict(),
+            "compatibility": self.compatibility.to_dict(),
+            "reasons": list(self.reasons),
+        }
 
 
 def _extract_progress_mapping(ir: ChronoTriggerIr) -> dict[str, object] | None:
@@ -546,6 +613,167 @@ def score_template_compatibility(
     )
 
 
+def _catalog_target_band(candidate: TemplateCandidate) -> ProgressionBand:
+    confidence: BandConfidence = "strong" if candidate.support_level == "trusted" else "weak"
+    reasons = [
+        "catalog template "
+        f"{candidate.template_id} is assigned to the {candidate.band_id} target band",
+    ]
+    if candidate.support_level == "trusted":
+        reasons.append("catalog marks this template as a trusted anchor")
+    else:
+        reasons.append("catalog marks this template as supporting-only")
+    if candidate.selection_role == "primary":
+        reasons.append("catalog marks this template as the primary candidate for its band")
+    return ProgressionBand(
+        band_id=candidate.band_id,
+        label=_BAND_LABELS[candidate.band_id],
+        confidence=confidence,
+        map_id=candidate.map_id,
+        position=candidate.position,
+        reasons=tuple(reasons),
+    )
+
+
+def score_template_candidate(
+    *,
+    source: ChronoTriggerIr,
+    candidate: TemplateCandidate,
+) -> TemplateCompatibility:
+    """Score one curated DS template candidate against one SNES source slot."""
+
+    source_band = infer_progression_band(source)
+    target_band = _catalog_target_band(candidate)
+    source_support = _support_level(
+        format_family=_infer_format_family(source),
+        band_id=source_band.band_id,
+    )
+    target_support = cast(BandSupportLevel, candidate.support_level)
+    if source_band.band_id == "unknown" or target_band.band_id == "unknown":
+        unknown_reasons: list[str] = []
+        if source_band.band_id == "unknown":
+            unknown_reasons.append("source progression band is still unknown")
+        if target_band.band_id == "unknown":
+            unknown_reasons.append("target template progression band is still unknown")
+        return TemplateCompatibility(
+            classification="unknown",
+            score=40,
+            source_band=source_band,
+            target_band=target_band,
+            reasons=tuple(unknown_reasons),
+        )
+
+    if "present_secondary" in {source_band.band_id, target_band.band_id}:
+        reasons: list[str] = []
+        if source_band.band_id == target_band.band_id == "present_secondary":
+            reasons.append("source and target share the same sparse supporting-only present band")
+            reasons.append("that band is not yet trusted enough for a fully compatible verdict")
+            return TemplateCompatibility(
+                classification="risky",
+                score=55,
+                source_band=source_band,
+                target_band=target_band,
+                reasons=tuple(reasons),
+            )
+        reasons.append("one side falls in the sparse supporting-only present-secondary band")
+        reasons.append("cross-band comparisons involving that support band stay unknown for now")
+        return TemplateCompatibility(
+            classification="unknown",
+            score=35,
+            source_band=source_band,
+            target_band=target_band,
+            reasons=tuple(reasons),
+        )
+
+    if source_band.band_id == target_band.band_id:
+        return _same_band_result(
+            source_band=source_band,
+            target_band=target_band,
+            source_support=source_support,
+            target_support=target_support,
+        )
+
+    related_result = _related_pair_result(source_band=source_band, target_band=target_band)
+    if related_result is not None:
+        return related_result
+
+    mismatch_reasons = ["source and target belong to different progression families"]
+    return TemplateCompatibility(
+        classification="incompatible",
+        score=20,
+        source_band=source_band,
+        target_band=target_band,
+        reasons=tuple(mismatch_reasons),
+    )
+
+
+def _classification_rank(classification: CompatibilityClassification) -> int:
+    return {
+        "compatible": 3,
+        "risky": 2,
+        "unknown": 1,
+        "incompatible": 0,
+    }[classification]
+
+
+def _selection_role_rank(selection_role: TemplateSelectionRole) -> int:
+    return {
+        "primary": 2,
+        "alternate": 1,
+        "supporting_only": 0,
+    }[selection_role]
+
+
+def rank_template_candidates(
+    *,
+    source: ChronoTriggerIr,
+    candidates: tuple[TemplateCandidate, ...] | None = None,
+    include_supporting_only: bool = True,
+) -> tuple[RankedTemplateCandidate, ...]:
+    """Rank curated DS template candidates for one SNES source slot."""
+
+    selected_candidates = (
+        catalog_template_candidates(include_supporting_only=include_supporting_only)
+        if candidates is None
+        else candidates
+    )
+    scored: list[tuple[TemplateCandidate, TemplateCompatibility]] = []
+    for candidate in selected_candidates:
+        scored.append(
+            (
+                candidate,
+                score_template_candidate(source=source, candidate=candidate),
+            )
+        )
+    scored.sort(
+        key=lambda item: (
+            -_classification_rank(item[1].classification),
+            -item[1].score,
+            -_selection_role_rank(item[0].selection_role),
+            0 if item[0].support_level == "trusted" else 1,
+            item[0].template_id,
+        )
+    )
+    ranked: list[RankedTemplateCandidate] = []
+    for index, (candidate, compatibility) in enumerate(scored, start=1):
+        reasons = list(compatibility.reasons)
+        if candidate.selection_role == "primary":
+            reasons.append("catalog prefers this candidate as the primary anchor for its band")
+        elif candidate.selection_role == "alternate":
+            reasons.append("catalog marks this candidate as a trusted alternate")
+        else:
+            reasons.append("catalog marks this candidate as supporting-only")
+        ranked.append(
+            RankedTemplateCandidate(
+                rank=index,
+                candidate=candidate,
+                compatibility=compatibility,
+                reasons=tuple(reasons),
+            )
+        )
+    return tuple(ranked)
+
+
 def _parse_progression_band(payload: object) -> ProgressionBand | None:
     if not isinstance(payload, dict):
         return None
@@ -595,6 +823,90 @@ def _parse_target_progression_band(payload: object) -> ProgressionBand | None:
     if band is None or band.band_id not in _TARGET_BAND_IDS:
         return None
     return band
+
+
+def _parse_template_candidate_position(payload: object) -> dict[str, int] | None:
+    if isinstance(payload, dict):
+        position_mapping = cast(dict[str, object], payload)
+        x = position_mapping.get("x")
+        y = position_mapping.get("y")
+        if type(x) is not int or type(y) is not int:
+            return None
+        return {"x": x, "y": y}
+    if isinstance(payload, list):
+        position_items = cast(list[object], payload)
+        if len(position_items) != 2:
+            return None
+        x = position_items[0]
+        y = position_items[1]
+        if type(x) is not int or type(y) is not int:
+            return None
+        return {"x": x, "y": y}
+    return None
+
+
+def parse_template_candidate(payload: object) -> TemplateCandidate | None:
+    """Parse a machine-readable curated DS template candidate conservatively."""
+
+    if isinstance(payload, TemplateCandidate):
+        return payload
+    if not isinstance(payload, dict):
+        return None
+    mapping = cast(dict[str, object], payload)
+    template_id = mapping.get("template_id")
+    fixture_id = mapping.get("fixture_id")
+    path = mapping.get("path")
+    slot_number = mapping.get("slot_number")
+    band_id = mapping.get("band_id")
+    support_level = mapping.get("support_level")
+    selection_role = mapping.get("selection_role")
+    map_id = mapping.get("map_id")
+    position = _parse_template_candidate_position(mapping.get("position"))
+    notes = mapping.get("notes")
+    if (
+        not isinstance(template_id, str)
+        or not isinstance(fixture_id, str)
+        or not isinstance(path, str)
+        or type(slot_number) is not int
+        or slot_number < 1
+        or band_id not in _TARGET_BAND_IDS
+        or support_level not in {"trusted", "supporting_only"}
+        or selection_role not in _TEMPLATE_SELECTION_ROLES
+        or type(map_id) is not int
+        or position is None
+        or not isinstance(notes, list)
+        or any(not isinstance(item, str) for item in cast(list[object], notes))
+    ):
+        return None
+    return TemplateCandidate(
+        template_id=template_id,
+        fixture_id=fixture_id,
+        path=path,
+        slot_number=slot_number,
+        band_id=cast(TargetBandId, band_id),
+        support_level=cast(Literal["trusted", "supporting_only"], support_level),
+        selection_role=cast(TemplateSelectionRole, selection_role),
+        map_id=map_id,
+        position=position,
+        notes=tuple(cast(list[str], notes)),
+    )
+
+
+def catalog_template_candidates(
+    *,
+    include_supporting_only: bool = True,
+) -> tuple[TemplateCandidate, ...]:
+    """Return curated DS template candidates from the tracked catalog."""
+
+    parsed: list[TemplateCandidate] = []
+    for payload in cast(list[object], _DS_TEMPLATE_CATALOG.get("templates", [])):
+        candidate = parse_template_candidate(payload)
+        if candidate is None:
+            continue
+        if not include_supporting_only and candidate.support_level == "supporting_only":
+            continue
+        parsed.append(candidate)
+    return tuple(parsed)
 
 
 def parse_template_compatibility(payload: object) -> TemplateCompatibility | None:

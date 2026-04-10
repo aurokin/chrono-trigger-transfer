@@ -248,6 +248,11 @@ The working local evidence note for that effort is:
 
 - `local-data/agent-ingest/claude-findings/ct-012-progression-bands.md`
 
+The first tracked DS template pool for that branch now exists in:
+
+- [data/ds_template_catalog.json](/home/auro/code/chrono_trigger_transfer/data/ds_template_catalog.json)
+- [docs/implementation/template-catalog.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/template-catalog.md)
+
 This branch should precede any broader story/event ownership push unless new
 controlled fixtures arrive.
 

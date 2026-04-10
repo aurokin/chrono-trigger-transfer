@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 from dataclasses import replace
 from pathlib import Path
-from typing import cast
+from typing import ClassVar, cast
 
 import pytest
 
@@ -62,6 +62,19 @@ def _template_compatibility_payload(
             "reasons": ["trusted anchor match"],
         },
         "reasons": ["same trusted progression band"],
+    }
+
+
+def _template_selection_payload() -> dict[str, object]:
+    return {
+        "template_id": "gbatemp_jp_slot1",
+        "fixture_id": "ct-ds-claude-gbatemp-jp-trimmed",
+        "path": "local-data/agent-ingest/claude-findings/saves/gbatemp-jp-ct.trimmed.sav",
+        "slot_number": 1,
+        "selection_role": "primary",
+        "support_level": "trusted",
+        "rank": 1,
+        "auto_selected": True,
     }
 
 
@@ -611,6 +624,7 @@ def test_build_conversion_report_uses_resolved_plan_shape() -> None:
         byte_diff_summary={"changed_ranges": []},
         sidecar_written=False,
         template_compatibility=_template_compatibility_payload(),
+        template_selection=_template_selection_payload(),
     )
 
     assert report.status == "warning"
@@ -619,6 +633,7 @@ def test_build_conversion_report_uses_resolved_plan_shape() -> None:
     assert report.preserved_regions == ("slot:0x0000-0x27FF",)
     assert report.byte_diff_summary == {"changed_ranges": []}
     assert report.template_compatibility == _template_compatibility_payload()
+    assert report.template_selection == _template_selection_payload()
 
 
 def test_build_conversion_report_derives_ok_error_and_manual_statuses() -> None:
@@ -706,6 +721,60 @@ def test_build_conversion_report_accepts_valid_template_compatibility_without_po
 
     assert report.status == "ok"
     assert report.template_compatibility == payload
+
+
+def test_build_conversion_report_accepts_valid_template_selection() -> None:
+    payload = _template_selection_payload()
+
+    report = build_conversion_report(_make_plan(), template_selection=payload)
+
+    assert report.status == "ok"
+    assert report.template_selection == payload
+
+
+def test_build_conversion_report_drops_invalid_template_selection_shape() -> None:
+    report = build_conversion_report(
+        _make_plan(),
+        template_selection={"template_id": "bad"},
+    )
+
+    assert report.status == "ok"
+    assert report.template_selection is None
+
+
+def test_build_conversion_report_accepts_template_selection_object_with_to_dict() -> None:
+    payload = _template_selection_payload()
+
+    class _SelectionObject:
+        def to_dict(self) -> dict[str, object]:
+            return payload
+
+    report = build_conversion_report(_make_plan(), template_selection=_SelectionObject())
+
+    assert report.template_selection == payload
+
+
+def test_build_conversion_report_drops_template_selection_with_bad_to_dict_shape() -> None:
+    class _BadSelectionObject:
+        def to_dict(self) -> list[object]:
+            return []
+
+    report = build_conversion_report(_make_plan(), template_selection=_BadSelectionObject())
+
+    assert report.template_selection is None
+
+
+def test_build_conversion_report_drops_template_selection_with_noncallable_to_dict(
+) -> None:
+    class _NonCallableSelectionObject:
+        to_dict: ClassVar[dict[str, str]] = {"template_id": "bad"}
+
+    report = build_conversion_report(
+        _make_plan(),
+        template_selection=_NonCallableSelectionObject(),
+    )
+
+    assert report.template_selection is None
 
 
 def test_build_conversion_report_drops_template_compatibility_with_source_only_target_band(

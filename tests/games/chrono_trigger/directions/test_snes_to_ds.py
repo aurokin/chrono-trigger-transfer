@@ -984,3 +984,20 @@ def test_execute_conversion_reports_risky_related_template_band_match() -> None:
 
     assert execution.report.template_compatibility is not None
     assert execution.report.template_compatibility["classification"] == "risky"
+
+
+def test_rank_templates_returns_late_open_source_band_and_honors_top() -> None:
+    direction = SnesToDsDirection()
+
+    ranking = direction.rank_templates(
+        source_bytes=_make_late_open_snes_raw_file(),
+        source_slot=0,
+        include_supporting_only=False,
+        top=2,
+    )
+
+    assert ranking.source_band.band_id == "late_open_hub"
+    assert len(ranking.ranked_candidates) == 2
+    assert ranking.ranked_candidates[0].rank == 1
+    assert ranking.ranked_candidates[1].rank == 2
+    assert ranking.ranked_candidates[0].candidate.band_id == "late_open_hub"

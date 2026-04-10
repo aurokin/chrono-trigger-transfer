@@ -8,8 +8,10 @@ from pathlib import Path
 import pytest
 
 from saveconv import __version__
-from saveconv.cli import _raise_for_existing_alias, build_parser, main
+from saveconv.cli import _finalize_execution_output, _raise_for_existing_alias, build_parser, main
 from saveconv.core.errors import SaveconvError
+from saveconv.core.plans.conversion_plan import ConversionPlan, PlanMeta
+from saveconv.core.plans.report import ConversionReport
 from saveconv.games.chrono_trigger.adapters.ds import (
     CAT_FOOD_OFFSET,
     CHAR_ACCESSORY_OFFSET,
@@ -74,6 +76,17 @@ from saveconv.games.chrono_trigger.adapters.snes import (
 )
 from saveconv.games.chrono_trigger.adapters.snes import (
     SLOT_SIZE as SNES_SLOT_SIZE,
+)
+from saveconv.games.chrono_trigger.directions.snes_to_ds import (
+    SnesTemplateRanking,
+    SnesToDsDirection,
+    SnesToDsExecution,
+)
+from saveconv.games.chrono_trigger.template_compatibility import (
+    ProgressionBand,
+    RankedTemplateCandidate,
+    TemplateCandidate,
+    TemplateCompatibility,
 )
 
 
@@ -267,6 +280,37 @@ def _mutate_ds_party_only_fixture(path: Path) -> None:
     path.write_bytes(out)
 
 
+def _mock_execution(*, output_bytes: bytes | None) -> SnesToDsExecution:
+    return SnesToDsExecution(
+        plan=ConversionPlan(
+            meta=PlanMeta(
+                game="chrono-trigger",
+                source_format="snes-raw",
+                target_format="ds-raw",
+                target_profile="chrono_trigger.ds.safe_v1",
+                source_slot=0,
+                target_slot=1,
+            ),
+            owned_field_groups=("names",),
+            writes=(),
+        ),
+        report=ConversionReport(
+            status="ok",
+            meta=PlanMeta(
+                game="chrono-trigger",
+                source_format="snes-raw",
+                target_format="ds-raw",
+                target_profile="chrono_trigger.ds.safe_v1",
+                source_slot=0,
+                target_slot=1,
+            ),
+            mapped_fields=(),
+        ),
+        output_bytes=output_bytes,
+        output_format="ds-raw",
+    )
+
+
 def _corrupt_ds_slot_checksum(path: Path) -> None:
     raw = bytearray(path.read_bytes())
     raw[SLOT_BASE : SLOT_BASE + 4] = b"\x00" * 4
@@ -411,6 +455,214 @@ def test_main_inspect_ds_raw_prints_json(
         "canonical.progress.position": "confirmed",
         "canonical.progress.story_state": "unknown",
     }
+
+
+def test_main_rank_ds_templates_prints_ranked_json(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    snes_path = tmp_path / "source.srm"
+    _write_snes_fixture(snes_path)
+
+    def _mock_rank_templates(
+        self: SnesToDsDirection,
+        *,
+        source_bytes: bytes,
+        source_slot: int,
+        include_supporting_only: bool = True,
+        top: int | None = None,
+    ) -> SnesTemplateRanking:
+        del self, source_bytes, source_slot, include_supporting_only, top
+        return SnesTemplateRanking(
+            source_band=ProgressionBand(
+                band_id="early_present",
+                label="Early Present",
+                confidence="weak",
+                map_id=496,
+                position={"x": 55, "y": 35},
+                reasons=("source world matches an early-present planning band",),
+            ),
+            ranked_candidates=(
+                RankedTemplateCandidate(
+                    rank=1,
+                    candidate=TemplateCandidate(
+                        template_id="gbatemp_jp_slot1",
+                        fixture_id="fixture",
+                        path="template.sav",
+                        slot_number=1,
+                        band_id="early_present",
+                        support_level="trusted",
+                        selection_role="primary",
+                        map_id=496,
+                        position={"x": 55, "y": 35},
+                        notes=(),
+                    ),
+                    compatibility=TemplateCompatibility(
+                        classification="risky",
+                        score=80,
+                        source_band=ProgressionBand(
+                            band_id="early_present",
+                            label="Early Present",
+                            confidence="weak",
+                            map_id=496,
+                            position={"x": 55, "y": 35},
+                            reasons=("source world matches an early-present planning band",),
+                        ),
+                        target_band=ProgressionBand(
+                            band_id="early_present",
+                            label="Early Present",
+                            confidence="strong",
+                            map_id=496,
+                            position={"x": 55, "y": 35},
+                            reasons=("catalog template belongs to early-present band",),
+                        ),
+                        reasons=("same band but weaker source evidence",),
+                    ),
+                    reasons=("catalog prefers this candidate as the primary anchor for its band",),
+                ),
+            ),
+        )
+
+    monkeypatch.setattr(SnesToDsDirection, "rank_templates", _mock_rank_templates)
+
+    assert main(["rank-ds-templates", "--snes", str(snes_path), "--snes-slot", "1"]) == 0
+
+    report = json.loads(capsys.readouterr().out)
+    assert report["source"]["path"] == str(snes_path)
+    assert report["source"]["slot_number"] == 1
+    assert report["source_band"]["band_id"] == "early_present"
+    assert report["ranked_templates"][0]["rank"] == 1
+    assert report["ranked_templates"][0]["candidate"]["template_id"] == "gbatemp_jp_slot1"
+    assert report["ranked_templates"][0]["compatibility"]["classification"] == "risky"
+
+
+def test_main_rank_ds_templates_can_exclude_supporting_only(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    snes_path = tmp_path / "source.srm"
+    _write_snes_fixture(snes_path)
+
+    assert (
+        main(
+            [
+                "rank-ds-templates",
+                "--snes",
+                str(snes_path),
+                "--snes-slot",
+                "1",
+                "--exclude-supporting-only",
+            ]
+        )
+        == 0
+    )
+
+    report = json.loads(capsys.readouterr().out)
+    assert all(
+        item["candidate"]["support_level"] == "trusted"
+        for item in report["ranked_templates"]
+    )
+
+
+def test_main_rank_ds_templates_rejects_bad_top(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    snes_path = tmp_path / "source.srm"
+    _write_snes_fixture(snes_path)
+
+    assert (
+        main(
+            [
+                "rank-ds-templates",
+                "--snes",
+                str(snes_path),
+                "--snes-slot",
+                "1",
+                "--top",
+                "0",
+            ]
+        )
+        == 2
+    )
+    assert "--top must be >= 1" in capsys.readouterr().err
+
+
+def test_main_auto_snes_to_ds_requires_out_without_dry_run(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    snes_path = tmp_path / "source.srm"
+    _write_snes_fixture(snes_path)
+
+    assert main(["auto-snes-to-ds", "--snes", str(snes_path), "--snes-slot", "1"]) == 2
+    assert "--out is required unless --dry-run is used" in capsys.readouterr().err
+
+
+def test_finalize_execution_output_requires_outside_dry_run() -> None:
+    with pytest.raises(SaveconvError, match="--out is required"):
+        _finalize_execution_output(
+            _mock_execution(output_bytes=b"abc"),
+            output_path=None,
+            report_path=None,
+            dry_run=False,
+        )
+
+
+def test_finalize_execution_output_requires_output_bytes() -> None:
+    with pytest.raises(SaveconvError, match="did not produce output bytes"):
+        _finalize_execution_output(
+            _mock_execution(output_bytes=None),
+            output_path=Path("result.sav"),
+            report_path=None,
+            dry_run=False,
+        )
+
+
+def test_main_auto_snes_to_ds_returns_error_when_finalize_fails(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    snes_path = tmp_path / "source.srm"
+    out_path = tmp_path / "result.sav"
+    _write_snes_fixture(snes_path)
+
+    def _prepare_execution(_args: object) -> tuple[SnesToDsExecution, Path, None]:
+        return _mock_execution(output_bytes=b"abc"), out_path, None
+
+    monkeypatch.setattr(
+        "saveconv.cli._prepare_auto_snes_to_ds_execution",
+        _prepare_execution,
+    )
+
+    def _raise_finalize(*_args: object, **_kwargs: object) -> int:
+        raise SaveconvError("finalize failed")
+
+    monkeypatch.setattr("saveconv.cli._finalize_execution_output", _raise_finalize)
+
+    assert (
+        main(
+            [
+                "auto-snes-to-ds",
+                "--snes",
+                str(snes_path),
+                "--snes-slot",
+                "1",
+                "--out",
+                str(out_path),
+            ]
+        )
+        == 2
+    )
+    assert "error: finalize failed" in capsys.readouterr().err
+
+
+def test_main_rank_ds_templates_returns_error_for_missing_input(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    missing_path = tmp_path / "missing.srm"
+
+    assert (
+        main(["rank-ds-templates", "--snes", str(missing_path), "--snes-slot", "1"]) == 2
+    )
+    assert "error:" in capsys.readouterr().err
 
 
 def test_main_inspect_ds_raw_returns_error_for_invalid_input(

@@ -176,6 +176,60 @@
         }
       },
       "additionalProperties": false
+    },
+    "template_selection": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "required": [
+        "template_id",
+        "fixture_id",
+        "path",
+        "slot_number",
+        "selection_role",
+        "support_level",
+        "rank",
+        "auto_selected"
+      ],
+      "properties": {
+        "template_id": {
+          "type": "string"
+        },
+        "fixture_id": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        },
+        "slot_number": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "selection_role": {
+          "type": "string",
+          "enum": [
+            "primary",
+            "alternate",
+            "supporting_only"
+          ]
+        },
+        "support_level": {
+          "type": "string",
+          "enum": [
+            "trusted",
+            "supporting_only"
+          ]
+        },
+        "rank": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "auto_selected": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
     }
   },
   "additionalProperties": false,

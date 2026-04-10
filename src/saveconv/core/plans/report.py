@@ -38,6 +38,8 @@ TargetTemplateBandId = Literal[
 ]
 TemplateBandConfidence = Literal["strong", "moderate", "weak", "unknown"]
 TemplateClassification = Literal["compatible", "risky", "incompatible", "unknown"]
+TemplateSelectionRole = Literal["primary", "alternate", "supporting_only"]
+TemplateSupportLevel = Literal["trusted", "supporting_only"]
 
 
 class TemplateCompatibilityPosition(TypedDict):
@@ -71,6 +73,17 @@ class TemplateCompatibilityPayload(TypedDict):
     reasons: list[str]
 
 
+class TemplateSelectionPayload(TypedDict):
+    template_id: str
+    fixture_id: str
+    path: str
+    slot_number: int
+    selection_role: TemplateSelectionRole
+    support_level: TemplateSupportLevel
+    rank: int
+    auto_selected: bool
+
+
 @dataclass(frozen=True, slots=True)
 class ConversionReport:
     """Structured report describing a conversion attempt."""
@@ -90,6 +103,7 @@ class ConversionReport:
     sidecar_written: bool | None = None
     byte_diff_summary: dict[str, object] | None = None
     template_compatibility: TemplateCompatibilityPayload | None = None
+    template_selection: TemplateSelectionPayload | None = None
 
     def to_dict(self) -> dict[str, object]:
         """Serialize to a schema-shaped dictionary."""
@@ -114,6 +128,7 @@ class ConversionReport:
             "sidecar_written": self.sidecar_written,
             "byte_diff_summary": self.byte_diff_summary,
             "template_compatibility": self.template_compatibility,
+            "template_selection": self.template_selection,
         }
 
 
@@ -245,6 +260,44 @@ def _normalize_template_compatibility(
     return cast(TemplateCompatibilityPayload, payload)
 
 
+def _normalize_template_selection(
+    template_selection: object | None,
+) -> TemplateSelectionPayload | None:
+    if template_selection is None:
+        return None
+    payload = template_selection
+    if not isinstance(payload, dict):
+        to_dict = getattr(payload, "to_dict", None)
+        if not callable(to_dict):
+            return None
+        payload = to_dict()
+    if not isinstance(payload, dict):
+        return None
+    mapping = cast(dict[str, object], payload)
+    template_id = mapping.get("template_id")
+    fixture_id = mapping.get("fixture_id")
+    path = mapping.get("path")
+    slot_number = mapping.get("slot_number")
+    selection_role = mapping.get("selection_role")
+    support_level = mapping.get("support_level")
+    rank = mapping.get("rank")
+    auto_selected = mapping.get("auto_selected")
+    if (
+        not isinstance(template_id, str)
+        or not isinstance(fixture_id, str)
+        or not isinstance(path, str)
+        or type(slot_number) is not int
+        or slot_number < 1
+        or selection_role not in {"primary", "alternate", "supporting_only"}
+        or support_level not in {"trusted", "supporting_only"}
+        or type(rank) is not int
+        or rank < 1
+        or type(auto_selected) is not bool
+    ):
+        return None
+    return cast(TemplateSelectionPayload, payload)
+
+
 def build_conversion_report(
     plan: ConversionPlan,
     *,
@@ -253,6 +306,7 @@ def build_conversion_report(
     sidecar_written: bool | None = None,
     byte_diff_summary: dict[str, object] | None = None,
     template_compatibility: object | None = None,
+    template_selection: object | None = None,
 ) -> ConversionReport:
     """Build a conversion report directly from one resolved conversion plan."""
 
@@ -260,6 +314,7 @@ def build_conversion_report(
     normalized_template_compatibility = _normalize_template_compatibility(
         template_compatibility
     )
+    normalized_template_selection = _normalize_template_selection(template_selection)
     compatibility_status = _compatibility_status(normalized_template_compatibility)
     final_status = (
         compatibility_status
@@ -284,4 +339,5 @@ def build_conversion_report(
         sidecar_written=sidecar_written,
         byte_diff_summary=byte_diff_summary,
         template_compatibility=normalized_template_compatibility,
+        template_selection=normalized_template_selection,
     )

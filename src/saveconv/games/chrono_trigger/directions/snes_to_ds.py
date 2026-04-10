@@ -8,7 +8,11 @@ from typing import Literal
 
 from saveconv.core.errors import PlanResolutionError, SaveconvError
 from saveconv.core.plans.conversion_plan import AppliedDecision, ConversionPlan
-from saveconv.core.plans.report import ConversionReport, build_conversion_report
+from saveconv.core.plans.report import (
+    ConversionReport,
+    TemplateSelectionPayload,
+    build_conversion_report,
+)
 from saveconv.core.plans.resolve import resolve_conversion_plan
 from saveconv.core.policies.capability_profiles import CapabilityProfile, default_profiles
 from saveconv.core.policies.decisions import DecisionOverride
@@ -28,7 +32,13 @@ from saveconv.games.chrono_trigger.adapters.snes import (
 )
 from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
 from saveconv.games.chrono_trigger.planners.profiled import build_profiled_plan
-from saveconv.games.chrono_trigger.template_compatibility import score_template_compatibility
+from saveconv.games.chrono_trigger.template_compatibility import (
+    ProgressionBand,
+    RankedTemplateCandidate,
+    infer_progression_band,
+    rank_template_candidates,
+    score_template_compatibility,
+)
 from saveconv.games.chrono_trigger.writers.ds_slot_writer import DsSlotWriter
 
 OutputWrapperMode = Literal["match_input", "raw", "dsv"]
@@ -68,6 +78,14 @@ class SnesToDsExecution:
     report: ConversionReport
     output_bytes: bytes | None
     output_format: Literal["ds-raw", "ds-dsv"]
+
+
+@dataclass(frozen=True, slots=True)
+class SnesTemplateRanking:
+    """Ranked DS template candidates for one SNES source slot."""
+
+    source_band: ProgressionBand
+    ranked_candidates: tuple[RankedTemplateCandidate, ...]
 
 
 def get_default_target_profile() -> CapabilityProfile:
@@ -279,6 +297,28 @@ class SnesToDsDirection:
             policy=policy,
         )
 
+    def rank_templates(
+        self,
+        *,
+        source_bytes: bytes,
+        source_slot: int,
+        include_supporting_only: bool = True,
+        top: int | None = None,
+    ) -> SnesTemplateRanking:
+        """Rank curated DS templates for one SNES source slot."""
+
+        source_ir = _load_source_ir(self._snes_adapter, source_bytes, source_slot)
+        ranked_candidates = rank_template_candidates(
+            source=source_ir,
+            include_supporting_only=include_supporting_only,
+        )
+        if top is not None:
+            ranked_candidates = ranked_candidates[:top]
+        return SnesTemplateRanking(
+            source_band=infer_progression_band(source_ir),
+            ranked_candidates=ranked_candidates,
+        )
+
     def execute_conversion(
         self,
         *,
@@ -293,6 +333,7 @@ class SnesToDsDirection:
         output_wrapper: OutputWrapperMode = "match_input",
         dry_run: bool = False,
         input_wrapper_hint: InputWrapperHint = None,
+        template_selection: TemplateSelectionPayload | None = None,
     ) -> SnesToDsExecution:
         """Run SNES-to-DS planning, resolution, and optional patch execution."""
 
@@ -332,6 +373,7 @@ class SnesToDsDirection:
                     resolved,
                     meta=report_meta,
                     template_compatibility=template_compatibility,
+                    template_selection=template_selection,
                 ),
                 output_bytes=None,
                 output_format=output_format,
@@ -376,6 +418,7 @@ class SnesToDsDirection:
                 output_format=output_format,
             ),
             template_compatibility=template_compatibility,
+            template_selection=template_selection,
         )
         return SnesToDsExecution(
             plan=resolved,

@@ -7,8 +7,13 @@ import pytest
 import saveconv.games.chrono_trigger.template_compatibility as tc
 from saveconv.games.chrono_trigger.ir import CanonicalDict, ChronoTriggerIr, PositionDict
 from saveconv.games.chrono_trigger.template_compatibility import (
+    TemplateCandidate,
+    catalog_template_candidates,
     infer_progression_band,
+    parse_template_candidate,
     parse_template_compatibility,
+    rank_template_candidates,
+    score_template_candidate,
     score_template_compatibility,
 )
 
@@ -199,6 +204,107 @@ def test_support_level_returns_unknown_for_invalid_data_value(
     )
 
     assert support_level(format_family="ds", band_id="early_present") == "unknown"
+
+
+def test_catalog_template_candidates_includes_primary_templates_for_trusted_bands() -> None:
+    candidates = catalog_template_candidates(include_supporting_only=False)
+    primary_by_band = {
+        candidate.band_id: candidate.template_id
+        for candidate in candidates
+        if candidate.selection_role == "primary"
+    }
+
+    assert primary_by_band["early_present"] == "gbatemp_jp_slot1"
+    assert primary_by_band["late_open_hub"] == "dethguild_slot1"
+    assert primary_by_band["final_approach"] == "gamefaqs_18485_slot1"
+    assert "present_secondary" not in primary_by_band
+
+
+def test_catalog_template_candidates_can_exclude_supporting_only_entries() -> None:
+    candidates = catalog_template_candidates(include_supporting_only=False)
+
+    assert all(candidate.support_level == "trusted" for candidate in candidates)
+    assert all(candidate.band_id != "present_secondary" for candidate in candidates)
+
+
+def test_parse_template_candidate_round_trips_valid_payload() -> None:
+    candidate = catalog_template_candidates()[0]
+
+    parsed = parse_template_candidate(candidate.to_dict())
+
+    assert parsed == candidate
+
+
+def test_parse_template_candidate_returns_existing_object() -> None:
+    candidate = catalog_template_candidates()[0]
+
+    parsed = parse_template_candidate(candidate)
+
+    assert parsed is candidate
+
+
+def test_parse_template_candidate_rejects_non_mapping_payload() -> None:
+    assert parse_template_candidate("bad") is None
+
+
+@pytest.mark.parametrize(
+    ("payload", "expected"),
+    [
+        ({"x": 55, "y": 35}, {"x": 55, "y": 35}),
+        ({"x": "bad", "y": 35}, None),
+        ([55], None),
+        ([55, "bad"], None),
+    ],
+)
+def test_parse_template_candidate_position_parses_supported_shapes(
+    payload: object,
+    expected: dict[str, int] | None,
+) -> None:
+    parse_position = cast(
+        Any,
+        tc._parse_template_candidate_position,  # pyright: ignore[reportPrivateUsage]
+    )
+
+    assert parse_position(payload) == expected
+
+
+def test_parse_template_candidate_rejects_invalid_payload() -> None:
+    assert (
+        parse_template_candidate(
+            {
+                "template_id": "bad",
+                "fixture_id": "fixture",
+                "path": "path.sav",
+                "slot_number": 0,
+                "band_id": "prehistoric_arc",
+                "support_level": "source_only",
+                "selection_role": "primary",
+                "map_id": 496,
+                "position": [55, 35],
+                "notes": [],
+            }
+        )
+        is None
+    )
+
+
+def test_catalog_template_candidates_skips_invalid_entries(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(
+        tc,
+        "_DS_TEMPLATE_CATALOG",
+        {
+            "templates": [
+                {"template_id": "bad"},
+                catalog_template_candidates()[0].to_dict(),
+            ]
+        },
+    )
+
+    candidates = catalog_template_candidates()
+
+    assert len(candidates) == 1
 
 
 def test_anchor_band_confidence_marks_supporting_only_confirmed_world_as_weak() -> None:
@@ -405,6 +511,114 @@ def test_score_template_compatibility_marks_same_band_as_compatible() -> None:
 
     assert result.classification == "compatible"
     assert result.score == 100
+
+
+def test_score_template_candidate_marks_primary_early_template_as_compatible() -> None:
+    source = _make_ir(map_id=496, position=(55, 35), format_id="snes-raw")
+    candidate = next(
+        item for item in catalog_template_candidates() if item.template_id == "gbatemp_jp_slot1"
+    )
+
+    result = score_template_candidate(source=source, candidate=candidate)
+
+    assert result.classification == "risky"
+    assert result.target_band.band_id == "early_present"
+
+
+def test_rank_template_candidates_prefers_primary_same_band_template() -> None:
+    source = _make_ir(map_id=496, position=(55, 35), format_id="ds-raw")
+
+    ranked = rank_template_candidates(source=source, include_supporting_only=True)
+
+    assert ranked[0].candidate.template_id == "gbatemp_jp_slot1"
+    assert ranked[0].rank == 1
+    assert ranked[0].compatibility.classification == "compatible"
+    assert "primary anchor" in ranked[0].reasons[-1]
+    assert ranked[0].to_dict()["rank"] == 1
+
+
+def test_rank_template_candidates_prefers_trusted_alternate_over_supporting_only() -> None:
+    source = _make_ir(map_id=496, position=(53, 29), format_id="ds-raw")
+    candidates = tuple(
+        item
+        for item in catalog_template_candidates()
+        if item.template_id in {"gamefaqs_18484_slot1", "reddit_drastic_slot1"}
+    )
+
+    ranked = rank_template_candidates(source=source, candidates=candidates)
+
+    assert ranked[0].candidate.template_id == "gamefaqs_18484_slot1"
+    assert ranked[1].candidate.template_id == "reddit_drastic_slot1"
+
+
+def test_rank_template_candidates_can_exclude_supporting_only_candidates() -> None:
+    source = _make_ir(map_id=496, position=(55, 35), format_id="ds-raw")
+
+    ranked = rank_template_candidates(source=source, include_supporting_only=False)
+
+    assert all(item.candidate.support_level == "trusted" for item in ranked)
+
+
+def test_rank_template_candidates_sorts_unknown_above_incompatible() -> None:
+    source = _make_ir(map_id=404, position=(10, 23), format_id="snes-raw")
+    candidates = tuple(
+        item
+        for item in catalog_template_candidates()
+        if item.template_id in {"dethguild_slot1", "gbatemp_jp_slot1"}
+    )
+
+    ranked = rank_template_candidates(source=source, candidates=candidates)
+
+    assert ranked[0].candidate.template_id == "dethguild_slot1"
+    assert ranked[0].compatibility.classification == "unknown"
+    assert ranked[1].compatibility.classification == "incompatible"
+
+
+def test_score_template_candidate_marks_unknown_when_source_band_missing() -> None:
+    source = _make_ir(map_id=None, position=None, format_id="snes-raw")
+    candidate = next(
+        item for item in catalog_template_candidates() if item.template_id == "dethguild_slot1"
+    )
+
+    result = score_template_candidate(source=source, candidate=candidate)
+
+    assert result.classification == "unknown"
+    assert result.reasons == ("source progression band is still unknown",)
+
+
+def test_score_template_candidate_marks_same_supporting_band_as_risky() -> None:
+    source = _make_ir(map_id=502, position=(145, 53), format_id="ds-raw")
+    candidate = next(
+        item
+        for item in catalog_template_candidates()
+        if item.template_id == "gamefaqs_22851_slot2"
+    )
+
+    result = score_template_candidate(source=source, candidate=candidate)
+
+    assert result.classification == "risky"
+    assert result.score == 55
+
+
+def test_score_template_candidate_marks_unknown_when_target_band_missing() -> None:
+    source = _make_ir(map_id=496, position=(55, 35), format_id="snes-raw")
+    candidate = TemplateCandidate(
+        template_id="unknown_target",
+        fixture_id="fixture",
+        path="template.sav",
+        slot_number=1,
+        band_id="unknown",
+        support_level="supporting_only",
+        selection_role="supporting_only",
+        map_id=999,
+        position={"x": 1, "y": 2},
+        notes=(),
+    )
+
+    result = score_template_candidate(source=source, candidate=candidate)
+
+    assert result.classification == "unknown"
+    assert result.reasons == ("target template progression band is still unknown",)
 
 
 def test_score_template_compatibility_marks_weaker_same_band_as_risky() -> None:

@@ -47,6 +47,13 @@ Repo-facing outputs:
 - one tracked note describing the curated DS template set by band
 - one machine-readable template catalog if the note stabilizes
 
+Current status:
+- the first tracked catalog now exists in
+  [template-catalog.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/template-catalog.md)
+  and [ds_template_catalog.json](/home/auro/code/chrono_trigger_transfer/data/ds_template_catalog.json)
+- the next code-bearing step is to consume that catalog through a real template
+  candidate model instead of more prose-only planning
+
 Acceptance:
 - each recommended template is assigned to a DS target band
 - supporting-only templates are explicitly marked as such
@@ -66,6 +73,14 @@ Required behavior:
 - normalize template metadata into a small candidate shape
 - keep track of target band, support level, map/position anchor, and source file
 - preserve enough detail for later report serialization
+
+Current status:
+- the first runtime candidate model now lives alongside the compatibility code
+- the curated catalog is available through
+  [ds_template_catalog.json](/home/auro/code/chrono_trigger_transfer/data/ds_template_catalog.json)
+  and the `TemplateCandidate` parsing/loading helpers
+- ranking is now implemented through deterministic candidate scoring helpers
+  and the curated catalog loader
 
 Acceptance:
 - candidate construction works from decoded DS template slots
@@ -88,6 +103,12 @@ Required behavior:
 - score each candidate against the same SNES source slot
 - sort best-to-worst deterministically
 - expose machine-readable reasons for the ranking
+
+Current status:
+- ranking helpers now exist in the runtime layer
+- the CLI now exposes `rank-ds-templates` for one SNES source slot
+- the next follow-on is playable-output validation and policy hardening around
+  the ranked result
 
 Acceptance:
 - clearly better templates sort ahead of weaker same-family templates
@@ -116,6 +137,12 @@ Required behavior:
   - a trusted template
   - a supporting-only template
   - a risky fallback
+
+Current status:
+- `rank-ds-templates` now exposes the ranking path directly
+- `auto-snes-to-ds` now picks the best curated template, runs the conversion,
+  and records `template_selection` in the report
+- the next step is to validate those outputs as believable playable migrations
 
 Acceptance:
 - operator docs show the shortest path to ranking and selecting a template

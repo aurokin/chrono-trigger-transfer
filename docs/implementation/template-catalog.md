@@ -1,0 +1,117 @@
+# DS Template Catalog
+
+This note defines the first curated DS template pool for playable migration.
+
+It is intentionally conservative. The goal is not to catalog every checksum-
+valid DS slot in the archive. The goal is to define the candidate set that
+template ranking and selection are allowed to treat as real migration anchors.
+
+Machine-readable source of truth:
+
+- [ds_template_catalog.json](/home/auro/code/chrono_trigger_transfer/data/ds_template_catalog.json)
+
+Supporting evidence:
+
+- [progression_band_model.json](/home/auro/code/chrono_trigger_transfer/data/progression_band_model.json)
+- [real-save-validation.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/real-save-validation.md)
+- `local-data/agent-ingest/claude-findings/ct-012-progression-bands.md`
+- `local-data/agent-ingest/claude-findings/saves/fixtures.ds.manifest.json`
+
+## Selection Roles
+
+- `primary`: preferred anchor for a band when ranking has an equally plausible
+  same-band choice
+- `alternate`: trusted same-band fallback that can still participate in ranking
+- `supporting_only`: supporting evidence only; may be shown, but should not be
+  treated like a trusted anchor
+
+## Current Catalog
+
+### Early Present
+
+Primary:
+- `gbatemp_jp_slot1`
+
+Trusted alternates:
+- `gamefaqs_18484_slot1`
+- `gamefaqs_18484_slot2`
+
+Supporting only:
+- `reddit_drastic_slot1`
+
+Why:
+- `496` with anchor positions near `(53, 29)` and `(55, 35)` is the cleanest
+  current early-game DS family
+- the Reddit fixture is still useful evidence, but its off-anchor position and
+  noisier state make it a bad primary template
+
+### Late-Open Hub
+
+Primary:
+- `dethguild_slot1`
+
+Trusted alternates:
+- `dethguild_slot2`
+- `dethguild_slot3`
+- `gbatemp_jp_slot2`
+- `gamefaqs_18490_slot3`
+- `gamefaqs_18311_slot1`
+- `gamefaqs_18394_slot1`
+- `gamefaqs_18394_slot2`
+- `gamefaqs_18394_slot3`
+- `gamefaqs_22851_slot1`
+- `gamefaqs_22851_slot3`
+
+Why:
+- `464 @ (24, 22)` is the broadest and strongest current DS template family
+- this band is the best current default for late/open progression templates
+
+### Final Approach
+
+Primary:
+- `gamefaqs_18485_slot1`
+
+Trusted alternates:
+- `gamefaqs_18484_slot3`
+- `gamefaqs_18485_slot2`
+- `gamefaqs_18485_slot3`
+- `gamefaqs_18486_slot1`
+- `gamefaqs_18486_slot2`
+- `gamefaqs_18486_slot3`
+- `gamefaqs_18490_slot1`
+
+Why:
+- `474 @ (11, 60)` is the clearest current final-approach family
+- it is good enough for preserved-template endgame migration, even though era
+  semantics inside that family are still unresolved for writes
+
+### Present Secondary
+
+Supporting only:
+- `gamefaqs_18490_slot2`
+- `gamefaqs_22851_slot2`
+
+Why:
+- `502` looks real, but the corpus is still too sparse to elevate it into the
+  trusted catalog
+- these entries should remain fallback context until more compatible fixtures
+  appear
+
+## Current Rules
+
+- ranking should prefer `primary` over equally plausible `alternate`
+  candidates in the same band
+- ranking should prefer any trusted same-band template over a
+  `supporting_only` template
+- `present_secondary` should not outrank `early_present` unless the trusted
+  early-present family is unavailable
+- source-side SNES progression bands remain planning signals; this catalog does
+  not widen DS write ownership for world, era, map, position, or story bytes
+
+## Next Step
+
+This catalog is the input for the next code-bearing phase:
+
+- build a template candidate model
+- rank multiple templates for one SNES source slot
+- validate the emitted output as "playable but template-dependent"

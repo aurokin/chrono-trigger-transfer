@@ -126,6 +126,62 @@ more or less believable as a preserved progression anchor.
 Any non-`compatible` template verdict now raises report severity to at least
 `warning`, even when the owned write plan itself is otherwise clean.
 
+## Rank Curated DS Templates
+
+Use the curated catalog when you want the tool to compare known-good DS
+templates for one SNES source slot before you pick a target:
+
+```bash
+uv run ct-convert rank-ds-templates \
+  --snes source.srm \
+  --snes-slot 1
+```
+
+Useful flags:
+
+```bash
+uv run ct-convert rank-ds-templates ... --top 3
+uv run ct-convert rank-ds-templates ... --exclude-supporting-only
+```
+
+The output is JSON with:
+- `source`: the SNES input path and slot
+- `source_band`: the inferred coarse SNES progression band
+- `ranked_templates`: best-to-worst curated DS template candidates
+
+Use this when you want to inspect the ranked options yourself before writing.
+
+## Auto-Select A Curated Template
+
+When the curated pool is good enough, let the tool pick the best catalog
+template and run the conversion for you:
+
+```bash
+uv run ct-convert auto-snes-to-ds \
+  --snes source.srm \
+  --snes-slot 1 \
+  --out result.sav \
+  --json-report result.report.json
+```
+
+Optional flags:
+
+```bash
+uv run ct-convert auto-snes-to-ds ... --target-profile chrono_trigger.ds.safe_v2
+uv run ct-convert auto-snes-to-ds ... --exclude-supporting-only
+uv run ct-convert auto-snes-to-ds ... --output-dsv
+uv run ct-convert auto-snes-to-ds ... --dry-run
+```
+
+`auto-snes-to-ds` currently uses the curated catalog in
+[ds_template_catalog.json](/home/auro/code/chrono_trigger_transfer/data/ds_template_catalog.json).
+It rejects a best-ranked template when the compatibility result is clearly
+`incompatible`.
+
+For auto-selected runs, `--json-report` now includes:
+- `template_compatibility`: why the chosen template was compatible, risky, or unknown
+- `template_selection`: which curated template was selected, its rank, and whether it was auto-selected
+
 ## Byte-Diff Interpretation
 
 For the current safe write set, the expected pattern is:

@@ -17,6 +17,7 @@ from saveconv import __version__
 from saveconv.core.errors import SaveconvError
 from saveconv.core.fixtures import probe_fixture_file, validate_fixture_manifest
 from saveconv.core.plans.conversion_plan import AppliedDecision
+from saveconv.core.plans.report import TemplateSelectionPayload
 from saveconv.core.policies.decisions import (
     DecisionOverride,
     load_decision_bundle,
@@ -47,9 +48,11 @@ from saveconv.games.chrono_trigger.adapters.snes_analysis import (
 )
 from saveconv.games.chrono_trigger.directions.snes_to_ds import (
     SnesToDsDirection,
+    SnesToDsExecution,
     available_target_profiles,
     get_target_profile,
 )
+from saveconv.games.chrono_trigger.template_compatibility import RankedTemplateCandidate
 
 
 def add_resolution_args(parser: argparse.ArgumentParser) -> argparse.ArgumentParser:
@@ -231,6 +234,89 @@ def build_parser() -> argparse.ArgumentParser:
         help="Treat --ds-template as a DeSmuME .dsv wrapper if detection is ambiguous.",
     )
     snes_to_ds.set_defaults(handler=run_snes_to_ds)
+    rank_ds_templates = subparsers.add_parser(
+        "rank-ds-templates",
+        help="Rank curated DS templates for one SNES source slot.",
+    )
+    rank_ds_templates.add_argument(
+        "--snes",
+        required=True,
+        help="Path to a raw Chrono Trigger SNES save.",
+    )
+    rank_ds_templates.add_argument(
+        "--snes-slot",
+        required=True,
+        type=int,
+        choices=(1, 2, 3),
+        help="1-based SNES source slot number.",
+    )
+    rank_ds_templates.add_argument(
+        "--top",
+        type=int,
+        help="Optional maximum number of ranked templates to print.",
+    )
+    rank_ds_templates.add_argument(
+        "--exclude-supporting-only",
+        action="store_true",
+        help="Exclude supporting-only catalog templates from the ranking output.",
+    )
+    rank_ds_templates.set_defaults(handler=run_rank_ds_templates)
+    auto_snes_to_ds = add_resolution_args(
+        subparsers.add_parser(
+            "auto-snes-to-ds",
+            help="Auto-pick the best curated DS template and convert one SNES slot.",
+        )
+    )
+    auto_snes_to_ds.add_argument(
+        "--snes",
+        required=True,
+        help="Path to a raw Chrono Trigger SNES save.",
+    )
+    auto_snes_to_ds.add_argument(
+        "--snes-slot",
+        required=True,
+        type=int,
+        choices=(1, 2, 3),
+        help="1-based SNES source slot number.",
+    )
+    auto_snes_to_ds.add_argument(
+        "--target-profile",
+        choices=[profile.profile_id for profile in available_target_profiles()],
+        help=(
+            "Target capability profile. Defaults to the shipping safe_v1 profile; "
+            "use chrono_trigger.ds.safe_v2 for the advanced non-default write surface."
+        ),
+    )
+    auto_snes_to_ds.add_argument(
+        "--exclude-supporting-only",
+        action="store_true",
+        help="Do not auto-pick supporting-only catalog templates.",
+    )
+    auto_snes_to_ds.add_argument(
+        "--out",
+        help="Output path for the converted DS save. Required unless --dry-run is used.",
+    )
+    auto_snes_to_ds.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Print the resolved conversion plan JSON instead of writing an output save.",
+    )
+    auto_snes_to_ds.add_argument(
+        "--json-report",
+        help="Optional path to write a machine-readable conversion report JSON.",
+    )
+    auto_output_group = auto_snes_to_ds.add_mutually_exclusive_group()
+    auto_output_group.add_argument(
+        "--output-raw",
+        action="store_true",
+        help="Force raw .sav output. This is also the default for auto-selected templates.",
+    )
+    auto_output_group.add_argument(
+        "--output-dsv",
+        action="store_true",
+        help="Wrap the selected raw template output as DeSmuME .dsv.",
+    )
+    auto_snes_to_ds.set_defaults(handler=run_auto_snes_to_ds)
     inspect_ds_raw = subparsers.add_parser(
         "inspect-ds-raw",
         help="Inspect one raw Chrono Trigger DS save and print a JSON summary.",
@@ -402,6 +488,34 @@ def _stage_pending_writes(items: Sequence[tuple[Path, bytes]]) -> tuple[_Pending
     return tuple(pending_writes)
 
 
+def _finalize_execution_output(
+    execution: SnesToDsExecution,
+    *,
+    output_path: Path | None,
+    report_path: Path | None,
+    dry_run: bool,
+) -> int:
+    if dry_run:
+        if report_path is not None:
+            pending_writes = _stage_pending_writes(
+                ((report_path, _json_bytes(execution.report.to_dict())),)
+            )
+            _commit_staged_writes(pending_writes)
+        print(json.dumps(execution.plan.to_dict(), ensure_ascii=False, indent=2))
+        return 0
+    if output_path is None:
+        raise SaveconvError("--out is required unless --dry-run is used")
+    if execution.output_bytes is None:
+        raise SaveconvError("conversion did not produce output bytes")
+    staged_items: list[tuple[Path, bytes]] = [(output_path, execution.output_bytes)]
+    if report_path is not None:
+        staged_items.append((report_path, _json_bytes(execution.report.to_dict())))
+    pending_writes = _stage_pending_writes(staged_items)
+    _commit_staged_writes(pending_writes)
+    print(str(output_path))
+    return 0
+
+
 def _backup_existing_targets(
     pending_writes: Sequence[_PendingFileWrite],
 ) -> list[tuple[Path, Path | None]]:
@@ -558,27 +672,134 @@ def run_snes_to_ds(args: argparse.Namespace) -> int:
         print(f"error: {exc}", file=sys.stderr)
         return 2
     try:
-        if args.dry_run:
-            if report_path is not None:
-                pending_writes = _stage_pending_writes(
-                    (
-                        (report_path, _json_bytes(execution.report.to_dict())),
-                    ),
-                )
-                _commit_staged_writes(pending_writes)
-            print(json.dumps(execution.plan.to_dict(), ensure_ascii=False, indent=2))
-            return 0
-        assert output_path is not None
-        assert execution.output_bytes is not None
-        staged_items: list[tuple[Path, bytes]] = [(output_path, execution.output_bytes)]
-        if report_path is not None:
-            staged_items.append(
-                (report_path, _json_bytes(execution.report.to_dict()))
-            )
-        pending_writes = _stage_pending_writes(staged_items)
-        _commit_staged_writes(pending_writes)
-        print(str(output_path))
-        return 0
+        return _finalize_execution_output(
+            execution,
+            output_path=output_path,
+            report_path=report_path,
+            dry_run=args.dry_run,
+        )
+    except (OSError, SaveconvError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+
+
+def run_rank_ds_templates(args: argparse.Namespace) -> int:
+    """Rank curated DS templates for one SNES source slot and print JSON."""
+
+    if args.top is not None and args.top < 1:
+        print("error: --top must be >= 1", file=sys.stderr)
+        return 2
+    snes_path = Path(args.snes)
+    direction = SnesToDsDirection()
+    try:
+        ranking = direction.rank_templates(
+            source_bytes=snes_path.read_bytes(),
+            source_slot=args.snes_slot - 1,
+            include_supporting_only=not args.exclude_supporting_only,
+            top=args.top,
+        )
+    except (OSError, SaveconvError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    payload = {
+        "source": {
+            "path": str(snes_path),
+            "slot_number": args.snes_slot,
+        },
+        "source_band": ranking.source_band.to_dict(),
+        "ranked_templates": [item.to_dict() for item in ranking.ranked_candidates],
+    }
+    print(json.dumps(payload, ensure_ascii=False, indent=2))
+    return 0
+
+
+def _selected_template_selection_payload(
+    ranked_candidate: RankedTemplateCandidate,
+) -> TemplateSelectionPayload:
+    return {
+        "template_id": ranked_candidate.candidate.template_id,
+        "fixture_id": ranked_candidate.candidate.fixture_id,
+        "path": ranked_candidate.candidate.path,
+        "slot_number": ranked_candidate.candidate.slot_number,
+        "selection_role": ranked_candidate.candidate.selection_role,
+        "support_level": ranked_candidate.candidate.support_level,
+        "rank": ranked_candidate.rank,
+        "auto_selected": True,
+    }
+
+
+def _prepare_auto_snes_to_ds_execution(
+    args: argparse.Namespace,
+) -> tuple[SnesToDsExecution, Path | None, Path | None]:
+    snes_path = Path(args.snes)
+    output_path = Path(args.out) if args.out is not None else None
+    report_path = Path(args.json_report) if args.json_report is not None else None
+    decisions_path = (
+        Path(args.decisions_file) if getattr(args, "decisions_file", None) is not None else None
+    )
+    direction = SnesToDsDirection()
+    policy = build_policy_from_args(args)
+    collision_paths: list[tuple[str, Path]] = [("--snes", snes_path)]
+    if decisions_path is not None:
+        collision_paths.append(("--decisions-file", decisions_path))
+    if output_path is not None:
+        collision_paths.append(("--out", output_path))
+    if report_path is not None:
+        collision_paths.append(("--json-report", report_path))
+    _validate_distinct_paths(collision_paths)
+    file_decisions, cli_decisions = load_decision_inputs_from_args(args)
+    source_bytes = snes_path.read_bytes()
+    ranking = direction.rank_templates(
+        source_bytes=source_bytes,
+        source_slot=args.snes_slot - 1,
+        include_supporting_only=not args.exclude_supporting_only,
+    )
+    if not ranking.ranked_candidates:
+        raise SaveconvError("no curated DS templates are available for auto-selection")
+    selected = ranking.ranked_candidates[0]
+    if selected.compatibility.classification == "incompatible":
+        raise SaveconvError(
+            "best curated DS template is incompatible; "
+            "run rank-ds-templates to inspect candidates"
+        )
+    template_path = Path(selected.candidate.path)
+    collision_paths.append(("--auto-template", template_path))
+    _validate_distinct_paths(collision_paths)
+    execution = direction.execute_conversion(
+        source_bytes=source_bytes,
+        source_slot=args.snes_slot - 1,
+        target_bytes=template_path.read_bytes(),
+        target_slot=selected.candidate.slot_number - 1,
+        profile=get_target_profile(getattr(args, "target_profile", None)),
+        policy=policy,
+        supplied_decisions=file_decisions,
+        cli_overrides=cli_decisions,
+        output_wrapper="dsv" if args.output_dsv else "raw",
+        dry_run=args.dry_run,
+        input_wrapper_hint="ds-raw",
+        template_selection=_selected_template_selection_payload(selected),
+    )
+    return execution, output_path, report_path
+
+
+def run_auto_snes_to_ds(args: argparse.Namespace) -> int:
+    """Auto-pick the best curated DS template and run SNES->DS conversion."""
+
+    if not args.dry_run and args.out is None:
+        print("error: --out is required unless --dry-run is used", file=sys.stderr)
+        return 2
+    try:
+        execution, output_path, report_path = _prepare_auto_snes_to_ds_execution(args)
+    except (OSError, SaveconvError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    try:
+        return _finalize_execution_output(
+            execution,
+            output_path=output_path,
+            report_path=report_path,
+            dry_run=args.dry_run,
+        )
     except (OSError, SaveconvError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2

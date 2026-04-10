@@ -68,6 +68,15 @@
   [docs/implementation/template-selection-and-playable-validation-plan.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/template-selection-and-playable-validation-plan.md):
   build a curated DS template set, rank candidate templates for one SNES slot,
   and validate "playable but template-dependent" outputs end to end.
+- The first curated DS template pool for that work now lives in
+  [data/ds_template_catalog.json](/home/auro/code/chrono_trigger_transfer/data/ds_template_catalog.json)
+  with a human-readable summary in
+  [docs/implementation/template-catalog.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/template-catalog.md).
+- The CLI can now rank curated DS templates for one SNES slot with
+  `uv run ct-convert rank-ds-templates --snes source.srm --snes-slot 1`, and
+  can auto-pick the best curated template with `uv run ct-convert auto-snes-to-ds ...`.
+  Auto-selected runs now record both `template_compatibility` and
+  `template_selection` in the JSON report path.
 
 ## Progressive Read Order
 

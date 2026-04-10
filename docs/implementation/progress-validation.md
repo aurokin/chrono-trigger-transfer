@@ -129,3 +129,8 @@ The strongest current lead for the story/event side is still the staged
 `18484 -> 18485` public pair, but it is a mixed progression change rather than a
 story-only change. It is useful for narrowing hotspot regions, not for closing
 story/event semantics by itself.
+
+A broader compare sweep over additional public pairs still did not isolate a
+cleaner story-only region than that original lead. In practice, the current
+archive now looks close to exhausted for CT-012 story/event narrowing unless we
+obtain cleaner before/after fixtures that hold map, party, and resources steadier.

@@ -129,6 +129,10 @@ The normalized local archive has now been dispositioned more explicitly:
   roadmap input
 - the broader SNES chapter corpus is now explicitly a live regression-hardening
   input rather than just archival preservation
+- a broader CT-012 compare sweep over the expanded DS corpus did not yield a
+  cleaner story-only hotspot than the original `18484 -> 18485` pair, which
+  suggests the current archive is near-exhausted for story/event narrowing
+  without better controlled fixtures
 
 ## Important derived conclusions
 

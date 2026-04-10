@@ -48,6 +48,7 @@ progress:
     - Remaining knowledge gaps (MP location, story flags, and fuller era values) are documented in v2 write_policy unowned_notes and preserved as target template values.
     - Current CT-011 corpus totals now cover 25 checksum-valid DS slots / 175 populated character blocks; `char_id` is fully stable in that set, EXP still diverges too widely for ownership, and the extra status bytes now show multiple real populated-slot mismatches rather than a one-off anomaly.
     - Current CT-012 corpus totals now cover 25 checksum-valid DS slots; maps `464`, `496`, and `502` each still pair cleanly with one era value, while map `474` still appears with both era `2` and `3`.
+    - A broader CT-012 compare sweep across the expanded public DS corpus did not isolate a cleaner story/event-heavy region than the original `18484 -> 18485` pair, so the current archive is now close to exhausted for story/event narrowing without better controlled fixtures.
     - CT-011 and CT-012 now have dedicated validation notes so future write-surface expansion can be justified field by field instead of by broad profile claims.
     - The normalized local evidence archive under `local-data/agent-ingest/claude-findings/` is now the preserved source for DS corpus analysis, phase2 inventory notes, DeSmuME artifacts, and the larger SNES/Steam fixture sets.
 tasks:

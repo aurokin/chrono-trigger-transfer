@@ -170,6 +170,14 @@ Expected outputs:
 - stronger real-fixture parser invariants
 - better confidence in SNES-side progress interpretation
 
+Current status:
+- the normalized local archive now has a shortlist-backed SNES regression subset
+  under `local-data/agent-ingest/claude-findings/saves/fixtures.snes.manifest.json`
+- that shortlist spans early, midgame, late, endgame, and one mixed
+  valid/invalid-slot public edge case
+- the next Stream D work should build invariants on top of that subset rather than
+  keep mining the full archive blindly
+
 Unlocks:
 - safer future roundtrip invariants
 - less risk when later widening SNES-side planner assumptions

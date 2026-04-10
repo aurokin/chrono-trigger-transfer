@@ -42,6 +42,9 @@ The ingest audit and local manifests there are the prerequisite to safely deleti
 The current archive disposition pass lives at:
 - `local-data/agent-ingest/claude-findings/archive-usage-plan.md`
 Use that note to distinguish active validation inputs from supporting-only or archival artifacts.
+The current SNES regression shortlist inside that archive lives at:
+- `local-data/agent-ingest/claude-findings/snes-regression-shortlist.md`
+- `local-data/agent-ingest/claude-findings/saves/fixtures.snes.manifest.json`
 Public save archives and download pages should be treated as provenance sources first:
 - record the origin URL and file hash before relying on a downloaded fixture
 - keep any downloaded save files under `local-data/saves/` with sibling notes or manifests

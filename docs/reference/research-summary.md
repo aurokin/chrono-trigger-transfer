@@ -105,6 +105,15 @@ Multiple public raw SNES save archives are usable as regression inputs after loc
 
 These archives can strengthen byte-preservation and parser/regression coverage without changing the ship target or requiring manual save generation.
 
+The normalized local archive now has a shortlist-backed SNES working subset:
+- the baseline public seeds remain in `fixtures.snes.manifest.json`
+- the FantasyAnime chapter saves now give clean early, midgame, late, Black Omen,
+  and Lavos progression coverage
+- the Zophar `bester` save adds a useful mixed valid/invalid-slot edge case
+
+**Engineering consequence:** SNES hardening no longer needs blind archive mining
+before it can produce useful regression work.
+
 ### 6) Public DS fixtures now exist as a small raw-save corpus, but controlled DS evidence is still thinner
 Public DS save listings and small archive entries exist on GameFAQs and The Tech Game. [SRC-22] [SRC-23]
 More importantly, the research pass now yielded several locally validated public DS raw fixtures:

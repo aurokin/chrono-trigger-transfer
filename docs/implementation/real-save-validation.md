@@ -148,3 +148,10 @@ Current status after later follow-on work:
 Dedicated follow-on validation notes now exist for the partially integrated work:
 - [status-block-validation.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/status-block-validation.md)
 - [progress-validation.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/progress-validation.md)
+
+For the SNES side, the normalized local archive now also carries a shortlist-backed
+regression corpus under:
+- `local-data/agent-ingest/claude-findings/saves/fixtures.snes.manifest.json`
+
+That shortlist spans early, midgame, late, endgame, and one mixed valid/invalid-slot
+edge case, and is the current Stream D input for SNES parser/inspection hardening.

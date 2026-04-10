@@ -7,12 +7,24 @@ anchor for one SNES source slot using only currently corroborated signals.
 
 from __future__ import annotations
 
+import json
 from dataclasses import asdict, dataclass
+from pathlib import Path
 from typing import Literal, TypedDict, cast
 
 from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
 
 BandId = Literal[
+    "early_present",
+    "prehistoric_arc",
+    "ocean_palace_crisis",
+    "late_open_hub",
+    "late_endgame_open",
+    "final_approach",
+    "present_secondary",
+    "unknown",
+]
+TargetBandId = Literal[
     "early_present",
     "late_open_hub",
     "final_approach",
@@ -22,18 +34,77 @@ BandId = Literal[
 BandConfidence = Literal["strong", "moderate", "weak", "unknown"]
 CompatibilityClassification = Literal["compatible", "risky", "incompatible", "unknown"]
 EvidenceConfidence = Literal["confirmed", "provisional", "unknown"]
-
-_BAND_LABELS: dict[BandId, str] = {
-    "early_present": "Early Present",
-    "late_open_hub": "End of Time / Late-Open Hub",
-    "final_approach": "Final Approach / Lavos Area",
-    "present_secondary": "Present Secondary",
-    "unknown": "Unknown",
-}
-_BAND_IDS = frozenset(_BAND_LABELS)
+BandSupportLevel = Literal["trusted", "source_only", "supporting_only", "unknown"]
 _BAND_CONFIDENCES = frozenset({"strong", "moderate", "weak", "unknown"})
 _CLASSIFICATIONS = frozenset({"compatible", "risky", "incompatible", "unknown"})
 _EVIDENCE_CONFIDENCES = frozenset({"confirmed", "provisional", "unknown"})
+_FORMAT_FAMILIES = frozenset({"snes", "ds"})
+_TARGET_BAND_IDS = frozenset(
+    {"early_present", "late_open_hub", "final_approach", "present_secondary", "unknown"}
+)
+
+
+def _load_progression_band_model() -> dict[str, object]:
+    data_path = Path(__file__).resolve().parents[4] / "data" / "progression_band_model.json"
+    return cast(dict[str, object], json.loads(data_path.read_text(encoding="utf-8")))
+
+
+_PROGRESSION_BAND_MODEL = _load_progression_band_model()
+_BAND_DEFINITIONS = cast(dict[BandId, dict[str, object]], _PROGRESSION_BAND_MODEL["bands"])
+_BAND_LABELS: dict[BandId, str] = {
+    band_id: cast(str, definition["label"])
+    for band_id, definition in _BAND_DEFINITIONS.items()
+}
+_BAND_LABELS["unknown"] = "Unknown"
+_BAND_IDS = frozenset(_BAND_LABELS)
+_RELATED_PAIR_RULES: dict[frozenset[str], tuple[CompatibilityClassification, int, str]] = {
+    frozenset(cast(list[str], rule["bands"])): (
+        cast(CompatibilityClassification, rule["classification"]),
+        int(cast(int, rule["score"])),
+        cast(str, rule["reason"]),
+    )
+    for rule in cast(list[dict[str, object]], _PROGRESSION_BAND_MODEL["compatibility_pairs"])
+}
+_BAND_ANCHOR_LABELS: dict[BandId, str] = {
+    "early_present": "early-present",
+    "prehistoric_arc": "prehistoric",
+    "ocean_palace_crisis": "Ocean Palace",
+    "late_open_hub": "End of Time",
+    "late_endgame_open": "late-endgame",
+    "final_approach": "Lavos-area",
+    "present_secondary": "present-secondary",
+    "unknown": "unknown",
+}
+_MAP_REASON_PREFIXES: dict[tuple[str, BandId], str] = {
+    ("snes", "early_present"): "world_raw 496 matches the current early-present source band",
+    ("ds", "early_present"): "map_id 496 matches the current early-present corpus band",
+    ("snes", "prehistoric_arc"): "world_raw 499 matches the current prehistoric source band",
+    (
+        "snes",
+        "ocean_palace_crisis",
+    ): "world_raw matches the current Ocean Palace crisis source cluster",
+    (
+        "snes",
+        "late_open_hub",
+    ): "world_raw 464 matches the current End of Time / late-open source band",
+    (
+        "ds",
+        "late_open_hub",
+    ): "map_id 464 matches the End of Time / late-open hub corpus band",
+    (
+        "snes",
+        "late_endgame_open",
+    ): "world_raw matches the current late-endgame / open-finale source cluster",
+    (
+        "snes",
+        "final_approach",
+    ): "world_raw 474 matches the current final-approach / Lavos-area source band",
+    (
+        "ds",
+        "final_approach",
+    ): "map_id 474 matches the current final-approach / Lavos-area band",
+    ("ds", "present_secondary"): "map_id 502 is a sparse supporting-only present-era band",
+}
 
 
 class PositionPayload(TypedDict):
@@ -133,6 +204,119 @@ def _extract_position(ir: ChronoTriggerIr) -> dict[str, int] | None:
     return {"x": x, "y": y}
 
 
+def _infer_format_family(ir: ChronoTriggerIr) -> str | None:
+    format_id = ir.meta["source"]["format"]
+    if format_id.startswith("snes"):
+        return "snes"
+    if format_id.startswith("ds"):
+        return "ds"
+    format_specific = ir.native["source"].get("format_specific", {})
+    if "world_raw" in format_specific:
+        return "snes"
+    if "slot_checksums" in format_specific or "game_counter" in format_specific:
+        return "ds"
+    return None
+
+
+def _known_anchor(
+    *,
+    format_family: str,
+    band_id: BandId,
+) -> tuple[set[int], set[tuple[int, int]]]:
+    band_definition = _BAND_DEFINITIONS.get(band_id)
+    if band_definition is None:
+        return set(), set()
+    anchors = cast(dict[str, object], band_definition.get("anchors", {}))
+    anchor_payload = cast(dict[str, object] | None, anchors.get(format_family))
+    if anchor_payload is None:
+        return set(), set()
+    world_values = {
+        int(value)
+        for value in cast(list[object], anchor_payload.get("world_values", []))
+        if type(value) is int
+    }
+    positions: set[tuple[int, int]] = set()
+    for item in cast(list[list[object]], anchor_payload.get("positions", [])):
+        if len(item) != 2 or type(item[0]) is not int or type(item[1]) is not int:
+            continue
+        positions.add((int(item[0]), int(item[1])))
+    return world_values, positions
+
+
+def _support_level(*, format_family: str | None, band_id: BandId) -> BandSupportLevel:
+    if format_family not in _FORMAT_FAMILIES:
+        return "unknown"
+    band_definition = _BAND_DEFINITIONS.get(band_id)
+    if band_definition is None:
+        return "unknown"
+    support_mapping = cast(dict[str, object], band_definition.get("support_by_format", {}))
+    level = support_mapping.get(format_family, "unknown")
+    if level in {"trusted", "source_only", "supporting_only", "unknown"}:
+        return cast(BandSupportLevel, level)
+    return "unknown"
+
+
+def _same_band_result(
+    *,
+    source_band: ProgressionBand,
+    target_band: ProgressionBand,
+    source_support: BandSupportLevel,
+    target_support: BandSupportLevel,
+) -> TemplateCompatibility:
+    reasons: list[str] = []
+    if source_support == "trusted" and target_support == "trusted":
+        reasons.append("source and target belong to the same trusted progression band")
+    else:
+        reasons.append("source and target belong to the same progression band")
+        reasons.append(
+            "at least one side is still source-derived or otherwise weaker than "
+            "a trusted template anchor"
+        )
+    if (
+        source_support == "trusted"
+        and target_support == "trusted"
+        and source_band.confidence == "strong"
+        and target_band.confidence == "strong"
+    ):
+        return TemplateCompatibility(
+            classification="compatible",
+            score=100,
+            source_band=source_band,
+            target_band=target_band,
+            reasons=tuple(reasons),
+        )
+    if source_support == "trusted" and target_support == "trusted":
+        reasons.append(
+            "at least one side has weaker progression evidence than a trusted anchor"
+        )
+    return TemplateCompatibility(
+        classification="risky",
+        score=80,
+        source_band=source_band,
+        target_band=target_band,
+        reasons=tuple(reasons),
+    )
+
+
+def _related_pair_result(
+    *,
+    source_band: ProgressionBand,
+    target_band: ProgressionBand,
+) -> TemplateCompatibility | None:
+    pair = frozenset({source_band.band_id, target_band.band_id})
+    related_rule = _RELATED_PAIR_RULES.get(pair)
+    if related_rule is None:
+        return None
+    classification, score, reason = related_rule
+    return TemplateCompatibility(
+        classification=classification,
+        score=score,
+        source_band=source_band,
+        target_band=target_band,
+        reasons=(reason,),
+    )
+
+
 def _position_matches(position: dict[str, int] | None, *, expected: set[tuple[int, int]]) -> bool:
     if position is None:
         return False
@@ -144,7 +328,20 @@ def _anchor_band_confidence(
     world_confidence: EvidenceConfidence,
     position_confidence: EvidenceConfidence,
     position_matches_anchor: bool,
+    support_level: BandSupportLevel,
 ) -> BandConfidence:
+    if support_level == "source_only":
+        if (
+            world_confidence == "provisional"
+            and position_matches_anchor
+            and position_confidence == "confirmed"
+        ):
+            return "weak"
+        if world_confidence in {"confirmed", "provisional"}:
+            return "weak"
+        return "unknown"
+    if support_level == "supporting_only":
+        return "weak" if world_confidence == "confirmed" else "unknown"
     if world_confidence == "confirmed":
         if position_matches_anchor and position_confidence == "confirmed":
             return "strong"
@@ -169,11 +366,13 @@ def _build_anchor_band(
 ) -> ProgressionBand:
     world_confidence = _extract_evidence_confidence(ir, "canonical.progress.world")
     position_confidence = _extract_evidence_confidence(ir, "canonical.progress.position")
+    support_level = _support_level(format_family=_infer_format_family(ir), band_id=band_id)
     position_matches_anchor = _position_matches(position, expected=expected_positions)
     band_confidence = _anchor_band_confidence(
         world_confidence=world_confidence,
         position_confidence=position_confidence,
         position_matches_anchor=position_matches_anchor,
+        support_level=support_level,
     )
     reasons = [map_reason]
     if position_matches_anchor:
@@ -199,76 +398,69 @@ def _build_anchor_band(
 def infer_progression_band(ir: ChronoTriggerIr) -> ProgressionBand:
     """Infer a conservative progression band from current canonical progress fields."""
 
+    format_family = _infer_format_family(ir)
     map_id = _extract_map_id(ir)
     position = _extract_position(ir)
 
-    if map_id == 496:
-        if position is not None:
-            match_reason = (
-                f"position ({position['x']}, {position['y']}) "
-                "matches a trusted early-present anchor"
+    if format_family in _FORMAT_FAMILIES and map_id is not None:
+        for band_id in _BAND_DEFINITIONS:
+            world_values, expected_positions = _known_anchor(
+                format_family=format_family,
+                band_id=band_id,
             )
-            mismatch_reason = (
-                f"position ({position['x']}, {position['y']}) "
-                "does not match a trusted early-present anchor"
+            if map_id not in world_values:
+                continue
+            world_confidence = _extract_evidence_confidence(ir, "canonical.progress.world")
+            map_reason = _MAP_REASON_PREFIXES[(format_family, band_id)]
+            if _support_level(format_family=format_family, band_id=band_id) == "supporting_only":
+                reasons = [map_reason]
+                if position is not None:
+                    reasons.append(
+                        "position is informative, but this band is still supporting-only"
+                    )
+                if world_confidence != "confirmed":
+                    reasons.append(
+                        "progress-world signal is not confirmed, so supporting-band inference "
+                        "stays weak"
+                    )
+                return ProgressionBand(
+                    band_id=band_id,
+                    label=_BAND_LABELS[band_id],
+                    confidence="weak" if world_confidence == "confirmed" else "unknown",
+                    map_id=map_id,
+                    position=position,
+                    reasons=tuple(reasons),
+                )
+            anchor_label = _BAND_ANCHOR_LABELS[band_id]
+            if position is not None:
+                match_reason = (
+                    f"position ({position['x']}, {position['y']}) "
+                    f"matches a known {anchor_label} anchor"
+                )
+                mismatch_reason = (
+                    f"position ({position['x']}, {position['y']}) "
+                    f"does not match a known {anchor_label} anchor"
+                )
+            else:
+                match_reason = f"position is unavailable for {anchor_label} anchor confirmation"
+                mismatch_reason = match_reason
+            return _build_anchor_band(
+                ir=ir,
+                band_id=band_id,
+                map_id=map_id,
+                position=position,
+                expected_positions=expected_positions,
+                map_reason=map_reason,
+                match_reason=match_reason,
+                mismatch_reason=mismatch_reason,
             )
-        else:
-            match_reason = "position is unavailable for present-era anchor confirmation"
-            mismatch_reason = "position is unavailable for present-era anchor confirmation"
-        return _build_anchor_band(
-            ir=ir,
-            band_id="early_present",
-            map_id=map_id,
-            position=position,
-            expected_positions={(53, 29), (55, 35)},
-            map_reason="map_id 496 matches the current early-present corpus band",
-            match_reason=match_reason,
-            mismatch_reason=mismatch_reason,
-        )
-    if map_id == 464:
-        return _build_anchor_band(
-            ir=ir,
-            band_id="late_open_hub",
-            map_id=map_id,
-            position=position,
-            expected_positions={(24, 22)},
-            map_reason="map_id 464 matches the End of Time / late-open hub corpus band",
-            match_reason="position matches the trusted End of Time anchor",
-            mismatch_reason="position does not match the trusted End of Time anchor",
-        )
-    if map_id == 474:
-        return _build_anchor_band(
-            ir=ir,
-            band_id="final_approach",
-            map_id=map_id,
-            position=position,
-            expected_positions={(11, 60)},
-            map_reason="map_id 474 matches the current final-approach / Lavos-area band",
-            match_reason="position matches the trusted Lavos-area anchor",
-            mismatch_reason="position does not match the trusted Lavos-area anchor",
-        )
-    if map_id == 502:
-        world_confidence = _extract_evidence_confidence(ir, "canonical.progress.world")
-        reasons = ["map_id 502 is a sparse supporting-only present-era band"]
-        if position is not None:
-            reasons.append("position is informative, but this band is still supporting-only")
-        if world_confidence != "confirmed":
-            reasons.append(
-                "progress-world signal is not confirmed, so supporting-band inference stays weak"
-            )
-        return ProgressionBand(
-            band_id="present_secondary",
-            label=_BAND_LABELS["present_secondary"],
-            confidence="weak" if world_confidence == "confirmed" else "unknown",
-            map_id=map_id,
-            position=position,
-            reasons=tuple(reasons),
-        )
 
     if map_id is not None:
-        reasons = (f"map_id {map_id} is not yet mapped to a trusted progression band",)
+        field_name = "world_raw" if format_family == "snes" else "map_id"
+        reasons = (f"{field_name} {map_id} is not yet mapped to a trusted progression band",)
     else:
-        reasons = ("map_id is unavailable for progression-band inference",)
+        field_name = "world_raw" if format_family == "snes" else "map_id"
+        reasons = (f"{field_name} is unavailable for progression-band inference",)
     return ProgressionBand(
         band_id="unknown",
         label=_BAND_LABELS["unknown"],
@@ -288,22 +480,30 @@ def score_template_compatibility(
 
     source_band = infer_progression_band(source)
     target_band = infer_progression_band(target)
-    reasons: list[str] = []
-
+    source_support = _support_level(
+        format_family=_infer_format_family(source),
+        band_id=source_band.band_id,
+    )
+    target_support = _support_level(
+        format_family=_infer_format_family(target),
+        band_id=target_band.band_id,
+    )
     if source_band.band_id == "unknown" or target_band.band_id == "unknown":
+        unknown_reasons: list[str] = []
         if source_band.band_id == "unknown":
-            reasons.append("source progression band is still unknown")
+            unknown_reasons.append("source progression band is still unknown")
         if target_band.band_id == "unknown":
-            reasons.append("target template progression band is still unknown")
+            unknown_reasons.append("target template progression band is still unknown")
         return TemplateCompatibility(
             classification="unknown",
             score=40,
             source_band=source_band,
             target_band=target_band,
-            reasons=tuple(reasons),
+            reasons=tuple(unknown_reasons),
         )
 
     if "present_secondary" in {source_band.band_id, target_band.band_id}:
+        reasons: list[str] = []
         if source_band.band_id == target_band.band_id == "present_secondary":
             reasons.append("source and target share the same sparse supporting-only present band")
             reasons.append("that band is not yet trusted enough for a fully compatible verdict")
@@ -325,45 +525,24 @@ def score_template_compatibility(
         )
 
     if source_band.band_id == target_band.band_id:
-        reasons.append("source and target belong to the same trusted progression band")
-        if source_band.confidence == "strong" and target_band.confidence == "strong":
-            return TemplateCompatibility(
-                classification="compatible",
-                score=100,
-                source_band=source_band,
-                target_band=target_band,
-                reasons=tuple(reasons),
-            )
-        reasons.append("at least one side has weaker progression evidence than a trusted anchor")
-        return TemplateCompatibility(
-            classification="risky",
-            score=80,
+        return _same_band_result(
             source_band=source_band,
             target_band=target_band,
-            reasons=tuple(reasons),
+            source_support=source_support,
+            target_support=target_support,
         )
 
-    related_pairs = {frozenset({"late_open_hub", "final_approach"})}
-    pair = frozenset({source_band.band_id, target_band.band_id})
-    if pair in related_pairs:
-        reasons.append(
-            "source and target are in related late-game progression families, but not the same band"
-        )
-        return TemplateCompatibility(
-            classification="risky",
-            score=70,
-            source_band=source_band,
-            target_band=target_band,
-            reasons=tuple(reasons),
-        )
+    related_result = _related_pair_result(source_band=source_band, target_band=target_band)
+    if related_result is not None:
+        return related_result
 
-    reasons.append("source and target belong to different progression families")
+    mismatch_reasons = ["source and target belong to different progression families"]
     return TemplateCompatibility(
         classification="incompatible",
         score=20,
         source_band=source_band,
         target_band=target_band,
-        reasons=tuple(reasons),
+        reasons=tuple(mismatch_reasons),
     )
 
 
@@ -411,6 +590,13 @@ def _parse_progression_band(payload: object) -> ProgressionBand | None:
     )
 
 
+def _parse_target_progression_band(payload: object) -> ProgressionBand | None:
+    band = _parse_progression_band(payload)
+    if band is None or band.band_id not in _TARGET_BAND_IDS:
+        return None
+    return band
+
+
 def parse_template_compatibility(payload: object) -> TemplateCompatibility | None:
     """Parse a machine-readable template-compatibility payload conservatively."""
 
@@ -422,7 +608,7 @@ def parse_template_compatibility(payload: object) -> TemplateCompatibility | Non
     classification: object = mapping.get("classification")
     score: object = mapping.get("score")
     source_band = _parse_progression_band(mapping.get("source_band"))
-    target_band = _parse_progression_band(mapping.get("target_band"))
+    target_band = _parse_target_progression_band(mapping.get("target_band"))
     reasons: object = mapping.get("reasons")
     if classification not in _CLASSIFICATIONS or type(score) is not int:
         return None

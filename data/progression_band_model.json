@@ -1,0 +1,135 @@
+{
+  "source_ids": [
+    "local:ct-012-progression-bands",
+    "local:ct-011-ct-012-corpus-matrix",
+    "local:snes-regression-shortlist",
+    "local:snes-additional.inspect"
+  ],
+  "bands": {
+    "early_present": {
+      "label": "Early Present",
+      "support_by_format": {
+        "snes": "trusted",
+        "ds": "trusted"
+      },
+      "anchors": {
+        "snes": {
+          "world_values": [496],
+          "positions": [[55, 35]]
+        },
+        "ds": {
+          "world_values": [496],
+          "positions": [[53, 29], [55, 35]]
+        }
+      }
+    },
+    "prehistoric_arc": {
+      "label": "Prehistoric Arc",
+      "support_by_format": {
+        "snes": "source_only"
+      },
+      "anchors": {
+        "snes": {
+          "world_values": [499],
+          "positions": [[68, 90], [68, 104]]
+        }
+      }
+    },
+    "ocean_palace_crisis": {
+      "label": "Ocean Palace Crisis",
+      "support_by_format": {
+        "snes": "source_only"
+      },
+      "anchors": {
+        "snes": {
+          "world_values": [404, 410, 413],
+          "positions": [[10, 23], [3, 10], [13, 6]]
+        }
+      }
+    },
+    "late_open_hub": {
+      "label": "End of Time / Late-Open Hub",
+      "support_by_format": {
+        "snes": "source_only",
+        "ds": "trusted"
+      },
+      "anchors": {
+        "snes": {
+          "world_values": [464],
+          "positions": [[24, 22]]
+        },
+        "ds": {
+          "world_values": [464],
+          "positions": [[24, 22]]
+        }
+      }
+    },
+    "late_endgame_open": {
+      "label": "Late Endgame / Open Finale",
+      "support_by_format": {
+        "snes": "source_only"
+      },
+      "anchors": {
+        "snes": {
+          "world_values": [315, 325, 450],
+          "positions": [[4, 17], [2, 23], [3, 9]]
+        }
+      }
+    },
+    "final_approach": {
+      "label": "Final Approach / Lavos Area",
+      "support_by_format": {
+        "snes": "source_only",
+        "ds": "trusted"
+      },
+      "anchors": {
+        "snes": {
+          "world_values": [474],
+          "positions": [[11, 60]]
+        },
+        "ds": {
+          "world_values": [474],
+          "positions": [[11, 60]]
+        }
+      }
+    },
+    "present_secondary": {
+      "label": "Present Secondary",
+      "support_by_format": {
+        "ds": "supporting_only"
+      },
+      "anchors": {
+        "ds": {
+          "world_values": [502],
+          "positions": []
+        }
+      }
+    }
+  },
+  "compatibility_pairs": [
+    {
+      "bands": ["late_open_hub", "final_approach"],
+      "classification": "risky",
+      "score": 70,
+      "reason": "source and target are in related late-game progression families, but not the same band"
+    },
+    {
+      "bands": ["ocean_palace_crisis", "late_open_hub"],
+      "classification": "unknown",
+      "score": 45,
+      "reason": "source looks like Ocean Palace progression, but the current corpus does not yet prove late-open hub templates are a safe substitute family"
+    },
+    {
+      "bands": ["late_endgame_open", "late_open_hub"],
+      "classification": "unknown",
+      "score": 45,
+      "reason": "source and target share late-endgame cues, but the current corpus does not yet prove these template families are interchangeable"
+    },
+    {
+      "bands": ["late_endgame_open", "final_approach"],
+      "classification": "unknown",
+      "score": 40,
+      "reason": "source looks close to the final approach, but the current corpus does not yet prove a final-approach template is a safe substitute family"
+    }
+  ]
+}

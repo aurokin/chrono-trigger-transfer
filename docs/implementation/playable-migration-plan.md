@@ -65,12 +65,13 @@ The fastest route to a useful migration tool is not full story-flag ownership
 first. It is:
 
 1. keep migrating player state well
-2. preserve unresolved DS story state from a compatible template
-3. make template compatibility explicit and evidence-based
-4. only widen direct DS progression ownership when the evidence is strong enough
+2. model coarse progression and safe-spawn state on the source side
+3. preserve unresolved DS story state from a compatible template
+4. make template compatibility explicit and evidence-based
+5. only widen direct DS progression ownership when the evidence is strong enough
 
 That means the next product bridge is a progression-band-aware template
-workflow.
+workflow built on a portability-first model, not on template UX alone.
 
 ## Definition Of Done
 
@@ -86,17 +87,34 @@ true:
 
 ## Workstreams
 
-### 1. Progression-band matrix
+### 1. Portability matrix
 
-Use the current DS corpus to group valid slots into coarse progression bands
-instead of chasing exact story flags first.
+Use the current evidence to rank unresolved field groups by:
+
+- current ownership
+- user value
+- bidirectional reuse
+- evidence quality
+- next action
 
 Immediate output:
 
-- one local note describing trusted DS template bands
+- one machine-readable portability matrix in `data/`
+
+### 2. Progression-band matrix
+
+Use the current SNES and DS corpora to group slots into coarse progression
+bands instead of chasing exact story flags first.
+
+Immediate output:
+
+- one machine-readable source/target progression-band model in `data/`
 - one conservative mapping between current public fixtures and those bands
 
-### 2. Template compatibility model
+This model is a portability/planning aid, not a direct claim that those bands
+are now write-safe progression ownership.
+
+### 3. Template compatibility model
 
 Build a deterministic compatibility scorer between:
 
@@ -116,7 +134,7 @@ Immediate output:
 
 - a design note for compatibility scoring and reporting
 
-### 3. Safe-spawn boundary
+### 4. Safe-spawn boundary
 
 Push the current read-side progress work toward one practical question:
 
@@ -128,7 +146,7 @@ Immediate output:
 - a shortlist of trusted DS template anchors
 - an explicit “safe to use as template band” vs “supporting only” distinction
 
-### 4. End-to-end playable validation
+### 5. End-to-end playable validation
 
 Once progression bands and compatibility exist, validate the output the way a
 user experiences it:
@@ -143,7 +161,7 @@ Immediate output:
 - fixture-driven end-to-end tests
 - clearer report semantics for “playable but template-dependent”
 
-### 5. Controlled-fixture escalation
+### 6. Controlled-fixture escalation
 
 Only after the banded-template workflow is in place should the roadmap spend
 more heavily on direct story/event ownership.
@@ -158,9 +176,10 @@ At that point, the remaining research target becomes narrower:
 
 This changes the priority order of the remaining work:
 
-1. progression-band-aware template migration
-2. compatibility scoring and reporting
-3. fixture-driven playable-output validation
-4. only then broader story/event ownership
+1. portability-first progression modeling
+2. progression-band-aware template migration
+3. compatibility scoring and reporting
+4. fixture-driven playable-output validation
+5. only then broader story/event ownership
 
 That sequencing is more aligned with what users actually expect from the tool.

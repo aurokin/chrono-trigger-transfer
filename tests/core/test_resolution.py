@@ -708,6 +708,17 @@ def test_build_conversion_report_accepts_valid_template_compatibility_without_po
     assert report.template_compatibility == payload
 
 
+def test_build_conversion_report_drops_template_compatibility_with_source_only_target_band(
+) -> None:
+    payload = _template_compatibility_payload()
+    target_band = cast(dict[str, object], payload["target_band"])
+    target_band["band_id"] = "prehistoric_arc"
+
+    report = build_conversion_report(_make_plan(), template_compatibility=payload)
+
+    assert report.template_compatibility is None
+
+
 @pytest.mark.parametrize(
     "payload",
     [

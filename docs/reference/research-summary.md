@@ -165,6 +165,13 @@ progression-band-aware template workflow rather than more blind CT-012 byte
 hunting. Preserve unresolved DS story/event bytes from a compatible template,
 then migrate owned player-state fields onto it.
 
+The new missed-value pass sharpened one more conclusion: the SNES chapter corpus
+already carries stable source-side `world_raw` clusters and spawn coordinates
+that should feed the same progression model. The biggest remaining leverage is
+therefore not more DS-only template UX, but a shared SNES↔DS coarse
+progression-band model plus a portability-first matrix for high-value unresolved
+fields.
+
 ### B) Ship a “safe transplant” before a “full migration”
 The shipped default should continue to move only the safest fields:
 - names,

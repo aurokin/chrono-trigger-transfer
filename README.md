@@ -45,17 +45,25 @@
   converter can produce DS saves that are actually continue-able before full
   story/event ownership is solved.
 - `snes-to-ds` reports now include a `template_compatibility` summary. The
-  first implementation scores the chosen DS template against the SNES source
-  using the currently trusted progression anchors (`496`, `464`, `474`) plus
-  the supporting-only `502` band, so runs with `--json-report` can tell you
-  whether a template looks compatible, risky, or clearly mismatched before any
-  bytes are written. Plain `--dry-run` still prints the resolved plan JSON
-  only.
+  current implementation now uses a machine-readable progression-band model in
+  [data/progression_band_model.json](/home/auro/code/chrono_trigger_transfer/data/progression_band_model.json),
+  including source-side SNES chapter bands and current DS template anchors, so
+  runs with `--json-report` can tell you whether a template looks compatible,
+  risky, or clearly mismatched before any bytes are written. Plain `--dry-run`
+  still prints the resolved plan JSON only.
+- Those source-side SNES bands are portability/planning signals derived from the
+  local chapter corpus. They improve template choice and migration reasoning,
+  but they do not by themselves widen write ownership for world/era/story bytes.
+- Portability priorities are now tracked explicitly in
+  [data/portability_matrix.json](/home/auro/code/chrono_trigger_transfer/data/portability_matrix.json),
+  so coarse progression bands, safe spawn semantics, era/world, and story/event
+  ownership are ranked by user value and bidirectional reuse instead of being
+  left as an undifferentiated “remaining research” bucket.
 - Public SNES raw fixture archives are now available for regression hardening, and the repo now has a matching SNES inspection/snapshot workflow plus a validated local public-fixture manifest.
 - The broader Claude-derived SNES archive now also has a shortlist-backed local regression corpus spanning early, mid, late, endgame, and one mixed valid/invalid-slot edge case.
 - Public DS save samples now include a small validated local corpus: the Deth Guild direct `.sav`, the Reddit / Google Drive raw save, and multiple raw saves extracted from GameFAQs Action Replay containers.
 - CI is now an explicit deliverable for the current quality bar, and operator/provenance docs exist for the shipped SNES -> DS path.
-- Next planned work is now captured in [docs/implementation/next-phase-program.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/next-phase-program.md). The current follow-on pass is now more product-focused: use the existing DS corpus to build progression bands, template compatibility rules, and end-to-end “playable migration” validation before spending more effort on blind story-byte hunting.
+- Next planned work is now captured in [docs/implementation/next-phase-program.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/next-phase-program.md). The current follow-on pass is now more portability-focused: use the existing SNES and DS corpora to build a shared progression-band model, safe-spawn semantics, and end-to-end “playable migration” validation before spending more effort on blind story-byte hunting.
 
 ## Progressive Read Order
 

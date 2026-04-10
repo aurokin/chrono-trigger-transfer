@@ -510,6 +510,37 @@ def test_verified_party_ids_data_matches_planner_mapping() -> None:
     assert verified_names == PARTY_NAME_TO_ID
 
 
+def test_progression_band_model_contains_expected_source_side_bands() -> None:
+    payload = json.loads(Path("data/progression_band_model.json").read_text(encoding="utf-8"))
+
+    bands = cast(dict[str, Any], payload["bands"])
+    assert set(bands) == {
+        "early_present",
+        "prehistoric_arc",
+        "ocean_palace_crisis",
+        "late_open_hub",
+        "late_endgame_open",
+        "final_approach",
+        "present_secondary",
+    }
+    assert bands["prehistoric_arc"]["anchors"]["snes"]["world_values"] == [499]
+    assert bands["ocean_palace_crisis"]["anchors"]["snes"]["world_values"] == [404, 410, 413]
+    assert bands["late_endgame_open"]["anchors"]["snes"]["world_values"] == [315, 325, 450]
+    assert bands["present_secondary"]["support_by_format"]["ds"] == "supporting_only"
+    assert bands["late_open_hub"]["support_by_format"]["snes"] == "source_only"
+    assert bands["late_open_hub"]["support_by_format"]["ds"] == "trusted"
+
+
+def test_portability_matrix_marks_progression_and_spawn_as_high_value() -> None:
+    payload = json.loads(Path("data/portability_matrix.json").read_text(encoding="utf-8"))
+
+    field_groups = cast(dict[str, dict[str, Any]], payload["field_groups"])
+    assert field_groups["coarse_progression_band"]["user_value"] == "very_high"
+    assert field_groups["safe_spawn_model"]["user_value"] == "very_high"
+    assert field_groups["story_event_flags"]["current_state"] == "blocked"
+    assert field_groups["inventory"]["current_state"] == "owned_safe_v2_template_aware"
+
+
 def test_direction_registry_contains_both_scaffolded_directions() -> None:
     registry = build_registry()
 

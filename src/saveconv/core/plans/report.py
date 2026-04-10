@@ -21,6 +21,16 @@ from saveconv.core.types import ReportStatus
 
 TemplateBandId = Literal[
     "early_present",
+    "prehistoric_arc",
+    "ocean_palace_crisis",
+    "late_open_hub",
+    "late_endgame_open",
+    "final_approach",
+    "present_secondary",
+    "unknown",
+]
+TargetTemplateBandId = Literal[
+    "early_present",
     "late_open_hub",
     "final_approach",
     "present_secondary",
@@ -44,11 +54,20 @@ class TemplateCompatibilityBand(TypedDict):
     reasons: list[str]
 
 
+class TargetTemplateCompatibilityBand(TypedDict):
+    band_id: TargetTemplateBandId
+    label: str
+    confidence: TemplateBandConfidence
+    map_id: int | None
+    position: TemplateCompatibilityPosition | None
+    reasons: list[str]
+
+
 class TemplateCompatibilityPayload(TypedDict):
     classification: TemplateClassification
     score: int
     source_band: TemplateCompatibilityBand
-    target_band: TemplateCompatibilityBand
+    target_band: TargetTemplateCompatibilityBand
     reasons: list[str]
 
 
@@ -134,7 +153,11 @@ def _compatibility_status(
     return "ok" if classification == "compatible" else "warning"
 
 
-def _is_progression_band_payload(payload: object) -> bool:
+def _is_progression_band_payload(
+    payload: object,
+    *,
+    allowed_band_ids: set[str],
+) -> bool:
     if not isinstance(payload, dict):
         return False
     mapping = cast(dict[str, object], payload)
@@ -144,13 +167,7 @@ def _is_progression_band_payload(payload: object) -> bool:
     map_id: object = mapping.get("map_id")
     position: object = mapping.get("position")
     reasons: object = mapping.get("reasons")
-    if band_id not in {
-        "early_present",
-        "late_open_hub",
-        "final_approach",
-        "present_secondary",
-        "unknown",
-    }:
+    if band_id not in allowed_band_ids:
         return False
     if confidence not in {"strong", "moderate", "weak", "unknown"}:
         return False
@@ -194,9 +211,32 @@ def _normalize_template_compatibility(
         return None
     if type(score) is not int or score < 0 or score > 100:
         return None
-    if not _is_progression_band_payload(source_band) or not _is_progression_band_payload(
-        target_band
-    ):
+    source_band_ids = {
+        "early_present",
+        "prehistoric_arc",
+        "ocean_palace_crisis",
+        "late_open_hub",
+        "late_endgame_open",
+        "final_approach",
+        "present_secondary",
+        "unknown",
+    }
+    target_band_ids = {
+        "early_present",
+        "late_open_hub",
+        "final_approach",
+        "present_secondary",
+        "unknown",
+    }
+    valid_source_band = _is_progression_band_payload(
+        source_band,
+        allowed_band_ids=source_band_ids,
+    )
+    valid_target_band = _is_progression_band_payload(
+        target_band,
+        allowed_band_ids=target_band_ids,
+    )
+    if not valid_source_band or not valid_target_band:
         return None
     if not isinstance(reasons, list) or any(
         not isinstance(item, str) for item in cast(list[object], reasons)

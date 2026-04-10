@@ -163,10 +163,10 @@
           "maximum": 100
         },
         "source_band": {
-          "$ref": "#/$defs/progressionBand"
+          "$ref": "#/$defs/sourceProgressionBand"
         },
         "target_band": {
-          "$ref": "#/$defs/progressionBand"
+          "$ref": "#/$defs/targetProgressionBand"
         },
         "reasons": {
           "type": "array",
@@ -180,7 +180,77 @@
   },
   "additionalProperties": false,
   "$defs": {
-    "progressionBand": {
+    "sourceProgressionBand": {
+      "type": "object",
+      "required": [
+        "band_id",
+        "label",
+        "confidence",
+        "map_id",
+        "position",
+        "reasons"
+      ],
+      "properties": {
+        "band_id": {
+          "type": "string",
+          "enum": [
+            "early_present",
+            "prehistoric_arc",
+            "ocean_palace_crisis",
+            "late_open_hub",
+            "late_endgame_open",
+            "final_approach",
+            "present_secondary",
+            "unknown"
+          ]
+        },
+        "label": {
+          "type": "string"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "strong",
+            "moderate",
+            "weak",
+            "unknown"
+          ]
+        },
+        "map_id": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "position": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "x",
+            "y"
+          ],
+          "properties": {
+            "x": {
+              "type": "integer"
+            },
+            "y": {
+              "type": "integer"
+            }
+          },
+          "additionalProperties": false
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "targetProgressionBand": {
       "type": "object",
       "required": [
         "band_id",

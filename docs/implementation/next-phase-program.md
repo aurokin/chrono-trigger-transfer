@@ -234,7 +234,8 @@ transfer. It is progression compatibility.
 
 That means the immediate next branch should focus on:
 
-- progression-band-aware DS template selection
+- progression-band-aware SNES↔DS source/template modeling
+- safe-spawn semantics and coarse progression ownership
 - compatibility scoring between SNES source slots and DS templates
 - end-to-end validation of “playable but template-dependent” DS outputs
 

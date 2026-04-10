@@ -40,6 +40,7 @@ Read Layer 2 before implementing adapters, planners, writers, reports, or CLI be
 - [reference/canonical-ir.md](/home/auro/code/chrono_trigger_transfer/docs/reference/canonical-ir.md)
 - [appendices/](/home/auro/code/chrono_trigger_transfer/docs/appendices)
 - [data/](/home/auro/code/chrono_trigger_transfer/data)
+  especially `progression_band_model.json` and `portability_matrix.json`
 
 Use Layer 3 only when touching a specific field family, offset range, checksum rule, or encoding detail.
 

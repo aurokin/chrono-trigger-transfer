@@ -1,0 +1,76 @@
+{
+  "source_ids": [
+    "docs/implementation/playable-migration-plan.md",
+    "docs/implementation/progress-validation.md",
+    "docs/implementation/status-block-validation.md",
+    "local:ct-012-progression-bands",
+    "local:ct-012-story-hotspots",
+    "local:ct-011-ct-012-corpus-matrix",
+    "local:ct-011-mp-candidate-hunt"
+  ],
+  "field_groups": {
+    "party_names_resources": {
+      "current_state": "owned_safe_v1",
+      "user_value": "high",
+      "bidirectional_value": "high",
+      "evidence": "confirmed",
+      "next_action": "regression_only"
+    },
+    "character_status_subset": {
+      "current_state": "owned_safe_v2_partial",
+      "user_value": "high",
+      "bidirectional_value": "high",
+      "evidence": "confirmed",
+      "next_action": "fixture_validation"
+    },
+    "inventory": {
+      "current_state": "owned_safe_v2_template_aware",
+      "user_value": "high",
+      "bidirectional_value": "high",
+      "evidence": "confirmed",
+      "next_action": "real_fixture_validation"
+    },
+    "coarse_progression_band": {
+      "current_state": "in_progress",
+      "user_value": "very_high",
+      "bidirectional_value": "high",
+      "evidence": "medium",
+      "next_action": "build_snes_to_ds_band_crosswalk"
+    },
+    "safe_spawn_model": {
+      "current_state": "research",
+      "user_value": "very_high",
+      "bidirectional_value": "high",
+      "evidence": "medium",
+      "next_action": "derive_trusted_spawn_anchors_and_dangerous_cases"
+    },
+    "era_world": {
+      "current_state": "partial_read_only",
+      "user_value": "very_high",
+      "bidirectional_value": "high",
+      "evidence": "medium",
+      "next_action": "cluster_current_archive_and_hold_writes"
+    },
+    "story_event_flags": {
+      "current_state": "blocked",
+      "user_value": "very_high",
+      "bidirectional_value": "medium",
+      "evidence": "low",
+      "next_action": "wait_for_controlled_progression_fixtures"
+    },
+    "current_mp": {
+      "current_state": "blocked",
+      "user_value": "medium",
+      "bidirectional_value": "medium",
+      "evidence": "low",
+      "next_action": "wait_for_controlled_mp_fixture"
+    },
+    "experience": {
+      "current_state": "preserve_target",
+      "user_value": "medium",
+      "bidirectional_value": "medium",
+      "evidence": "medium",
+      "next_action": "keep_preserved_until_controlled_fixture_exists"
+    }
+  }
+}

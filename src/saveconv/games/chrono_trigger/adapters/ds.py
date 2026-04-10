@@ -206,8 +206,11 @@ class DsSaveAdapter:
         }
         map_id = read_u16le(slot.data, MAP_ID_OFFSET) if checksum_valid else None
         position = decode_position(slot.data) if checksum_valid else None
+        timer: dict[str, object] | None = (
+            {"seconds": read_u32le(slot.data, TIMER_OFFSET)} if checksum_valid else None
+        )
         progress: ProgressCanonicalDict = {
-            "timer": {"seconds": read_u32le(slot.data, TIMER_OFFSET)},
+            "timer": timer,
             "world": {"map_id": map_id} if map_id is not None else None,
             "position": position,
             "story_state": None,
@@ -324,7 +327,7 @@ class DsSaveAdapter:
                 "canonical.characters.stats": "confirmed",
                 "canonical.characters.equipment": "confirmed",
                 "canonical.inventory": "unknown",
-                "canonical.progress.timer": "confirmed",
+                "canonical.progress.timer": "confirmed" if checksum_valid else "unknown",
                 "canonical.progress.world": "confirmed" if checksum_valid else "unknown",
                 "canonical.progress.position": "confirmed" if checksum_valid else "unknown",
                 "canonical.progress.story_state": "unknown",

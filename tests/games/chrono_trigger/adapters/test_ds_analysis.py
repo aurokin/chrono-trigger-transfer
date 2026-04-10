@@ -1,14 +1,16 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 from saveconv.games.chrono_trigger.adapters.ds import (
     MAP_ID_OFFSET,
     MONEY_OFFSET,
     POSITION_WORD_OFFSET,
     SLOT_BASE,
+    SLOT_COUNT,
     SLOT_SIZE,
+    TIMER_OFFSET,
 )
 from saveconv.games.chrono_trigger.adapters.ds_analysis import (
     build_diagnostic_changes,
@@ -19,6 +21,7 @@ from saveconv.games.chrono_trigger.adapters.ds_analysis import (
     build_slot_change_report,
     classify_ds_slot_state,
     default_snapshot_path,
+    reclassify_conditional_progress_offsets,
 )
 
 
@@ -139,6 +142,51 @@ def test_build_slot_change_report_treats_map_and_position_offsets_as_known() -> 
         POSITION_WORD_OFFSET + 1,
     ]
     assert slot_changes[0]["unknown_local_offsets"] == []
+
+
+def test_reclassify_conditional_progress_offsets_demotes_invalid_slot_progress() -> None:
+    slot_zero_timer = SLOT_BASE + TIMER_OFFSET
+    slot_zero_map = SLOT_BASE + MAP_ID_OFFSET
+    slot_zero_position = SLOT_BASE + POSITION_WORD_OFFSET
+
+    slot_changes = build_slot_change_report(
+        [
+            slot_zero_timer,
+            slot_zero_timer + 1,
+            slot_zero_timer + 2,
+            slot_zero_timer + 3,
+            slot_zero_map,
+            slot_zero_map + 1,
+            slot_zero_position,
+            slot_zero_position + 1,
+        ]
+    )
+
+    before_slots = cast(
+        list[dict[str, object]],
+        [{"checksum_valid": False}] + [{"checksum_valid": True} for _ in range(SLOT_COUNT - 1)],
+    )
+    after_slots = cast(
+        list[dict[str, object]],
+        [{"checksum_valid": True}] + [{"checksum_valid": True} for _ in range(SLOT_COUNT - 1)],
+    )
+    reclassified = reclassify_conditional_progress_offsets(
+        slot_changes=slot_changes,
+        before_slots=before_slots,
+        after_slots=after_slots,
+    )
+
+    assert reclassified[0]["known_field_local_offsets"] == []
+    assert reclassified[0]["unknown_local_offsets"] == [
+        MAP_ID_OFFSET,
+        MAP_ID_OFFSET + 1,
+        POSITION_WORD_OFFSET,
+        POSITION_WORD_OFFSET + 1,
+        TIMER_OFFSET,
+        TIMER_OFFSET + 1,
+        TIMER_OFFSET + 2,
+        TIMER_OFFSET + 3,
+    ]
 
 
 def test_build_experiment_assessment_marks_clean_and_contaminated_pairs() -> None:

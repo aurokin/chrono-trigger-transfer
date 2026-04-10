@@ -55,6 +55,14 @@ KNOWN_FIELD_LOCAL_OFFSETS: Final[frozenset[int]] = frozenset(
         ),
     }
 )
+CONDITIONALLY_KNOWN_PROGRESS_LOCAL_OFFSETS: Final[frozenset[int]] = frozenset(
+    {
+        *range(TIMER_OFFSET, TIMER_OFFSET + 4),
+        *range(TIMER_MIRROR_OFFSET, TIMER_MIRROR_OFFSET + 4),
+        *range(MAP_ID_OFFSET, MAP_ID_OFFSET + 2),
+        *range(POSITION_WORD_OFFSET, POSITION_WORD_OFFSET + 2),
+    }
+)
 SLOT_STATE_NOTE: Final[str] = (
     "heuristic classification based on checksum status, placeholder patterns, and warnings"
 )
@@ -326,6 +334,11 @@ def build_ds_raw_diff_report(before_path: Path, after_path: Path) -> dict[str, o
         offset for offset in changed_absolute_offsets if offset >= slot_region_end
     ]
     slot_changes = build_slot_change_report(changed_absolute_offsets)
+    slot_changes = reclassify_conditional_progress_offsets(
+        slot_changes=slot_changes,
+        before_slots=cast(list[dict[str, object]], before_report["slots"]),
+        after_slots=cast(list[dict[str, object]], after_report["slots"]),
+    )
     checksum_changed_offsets = [
         offset
         for slot_change in slot_changes
@@ -441,6 +454,62 @@ def build_slot_change_report(changed_absolute_offsets: list[int]) -> list[dict[s
             }
         )
     return slot_changes
+
+
+def reclassify_conditional_progress_offsets(
+    *,
+    slot_changes: list[dict[str, object]],
+    before_slots: list[dict[str, object]],
+    after_slots: list[dict[str, object]],
+) -> list[dict[str, object]]:
+    """Demote progress offsets to unknown when either compared slot is checksum-invalid."""
+
+    reclassified: list[dict[str, object]] = []
+    for slot_change, before_slot, after_slot in zip(
+        slot_changes, before_slots, after_slots, strict=True
+    ):
+        if before_slot["checksum_valid"] is True and after_slot["checksum_valid"] is True:
+            reclassified.append(slot_change)
+            continue
+
+        known_field_local_offsets = cast(list[int], slot_change["known_field_local_offsets"])
+        demoted_progress_offsets = [
+            offset
+            for offset in known_field_local_offsets
+            if offset in CONDITIONALLY_KNOWN_PROGRESS_LOCAL_OFFSETS
+        ]
+        if not demoted_progress_offsets:
+            reclassified.append(slot_change)
+            continue
+
+        remaining_known_offsets = [
+            offset
+            for offset in known_field_local_offsets
+            if offset not in CONDITIONALLY_KNOWN_PROGRESS_LOCAL_OFFSETS
+        ]
+        unknown_local_offsets = sorted(
+            [
+                *cast(list[int], slot_change["unknown_local_offsets"]),
+                *demoted_progress_offsets,
+            ]
+        )
+        slot_start = SLOT_BASE + cast(int, slot_change["slot_index"]) * SLOT_SIZE
+        reclassified.append(
+            {
+                **slot_change,
+                "known_field_local_offsets": remaining_known_offsets,
+                "known_field_local_ranges": build_offset_ranges(remaining_known_offsets),
+                "known_field_absolute_offsets": [
+                    slot_start + offset for offset in remaining_known_offsets
+                ],
+                "unknown_local_offsets": unknown_local_offsets,
+                "unknown_local_ranges": build_offset_ranges(unknown_local_offsets),
+                "unknown_absolute_offsets": [
+                    slot_start + offset for offset in unknown_local_offsets
+                ],
+            }
+        )
+    return reclassified
 
 
 def build_known_field_changes(

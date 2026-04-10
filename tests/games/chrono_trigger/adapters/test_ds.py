@@ -684,11 +684,12 @@ def test_extract_ir_suppresses_promoted_progress_fields_for_invalid_slot() -> No
     )
 
     assert progress == {
-        "timer": {"seconds": 21600},
+        "timer": None,
         "world": None,
         "position": None,
         "story_state": None,
     }
+    assert confidence["canonical.progress.timer"] == "unknown"
     assert confidence["canonical.progress.world"] == "unknown"
     assert confidence["canonical.progress.position"] == "unknown"
     assert format_specific["progress_candidates"] == {

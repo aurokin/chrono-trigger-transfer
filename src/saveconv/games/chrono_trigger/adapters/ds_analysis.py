@@ -23,6 +23,8 @@ from saveconv.games.chrono_trigger.adapters.ds import (
     SLOT_BASE,
     SLOT_COUNT,
     SLOT_SIZE,
+    TIMER_MIRROR_OFFSET,
+    TIMER_OFFSET,
     DsSaveAdapter,
 )
 
@@ -37,6 +39,8 @@ KNOWN_FIELD_LOCAL_OFFSETS: Final[frozenset[int]] = frozenset(
         *range(PARTY_OFFSET, PARTY_OFFSET + PARTY_SIZE),
         *range(MONEY_OFFSET, MONEY_OFFSET + 4),
         *range(SAVE_COUNT_OFFSET, SAVE_COUNT_OFFSET + 4),
+        *range(TIMER_OFFSET, TIMER_OFFSET + 4),
+        *range(TIMER_MIRROR_OFFSET, TIMER_MIRROR_OFFSET + 4),
         *(
             offset
             for index in range(7)
@@ -60,6 +64,7 @@ SEMANTIC_FIELD_TO_DOMAIN: Final[dict[str, str]] = {
     "unknown_party_ids": "party",
     "epoch_name": "names",
     "character_names": "names",
+    "progress": "progress",
 }
 
 
@@ -91,6 +96,14 @@ def expand_composite_semantic_value_units(
             f"character_names.{key}"
             for key in sorted(before_names)
             if before_names[key] != after_names[key]
+        ]
+    if field == "progress":
+        before_progress = cast(dict[str, object], before)
+        after_progress = cast(dict[str, object], after)
+        return [
+            f"progress.{key}"
+            for key in sorted(before_progress)
+            if before_progress[key] != after_progress[key]
         ]
     return None
 
@@ -204,6 +217,7 @@ def build_ds_raw_inspection_report(path: Path) -> dict[str, object]:
         resources = cast(dict[str, Any], canonical["resources"])
         party = cast(dict[str, Any], canonical["party"])
         characters = cast(dict[str, Any], canonical["characters"])
+        progress = cast(dict[str, Any], canonical["progress"])
         native = cast(dict[str, Any], ir["native"])
         native_source = cast(dict[str, Any], native["source"])
         format_specific = cast(dict[str, Any], native_source["format_specific"])
@@ -221,6 +235,7 @@ def build_ds_raw_inspection_report(path: Path) -> dict[str, object]:
             "epoch_name": names["epoch"],
             "character_names": names["characters"],
             "characters": characters,
+            "progress": progress,
             "confidence": {
                 "canonical.names": confidence["canonical.names"],
                 "canonical.party.active": confidence["canonical.party.active"],
@@ -229,6 +244,7 @@ def build_ds_raw_inspection_report(path: Path) -> dict[str, object]:
                 "canonical.characters.max_hp": confidence["canonical.characters.max_hp"],
                 "canonical.characters.stats": confidence["canonical.characters.stats"],
                 "canonical.characters.equipment": confidence["canonical.characters.equipment"],
+                "canonical.progress.timer": confidence["canonical.progress.timer"],
             },
         }
         slot_summary["exploration"] = {
@@ -238,6 +254,11 @@ def build_ds_raw_inspection_report(path: Path) -> dict[str, object]:
             "character_status_blocks_note": (
                 "confirmed DS status subset is promoted into canonical.characters; "
                 "exploration entries retain provisional EXP and unknown bytes 0x16/0x17"
+            ),
+            "progress_candidates": format_specific["progress_candidates"],
+            "progress_candidates_note": (
+                "canonical.progress.timer is confirmed; map, position, and era candidates "
+                "remain exploratory until CT-012 closes"
             ),
         }
         slots.append(slot_summary)
@@ -417,6 +438,7 @@ def build_known_field_changes(
         "unknown_party_ids",
         "epoch_name",
         "character_names",
+        "progress",
     )
     for slot_index, (before_slot, after_slot) in enumerate(
         zip(before_slots, after_slots, strict=True)

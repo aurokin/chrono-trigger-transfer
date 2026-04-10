@@ -188,6 +188,21 @@ def test_build_semantic_value_units_changed_expands_composite_fields() -> None:
                 "before": [0, 1, 2],
                 "after": [0, 2, 1],
             },
+            {
+                "field": "progress",
+                "before": {
+                    "timer": {"seconds": 10},
+                    "world": None,
+                    "position": None,
+                    "story_state": None,
+                },
+                "after": {
+                    "timer": {"seconds": 12},
+                    "world": None,
+                    "position": None,
+                    "story_state": None,
+                },
+            },
         ]
     )
 
@@ -195,6 +210,7 @@ def test_build_semantic_value_units_changed_expands_composite_fields() -> None:
         "character_names.Crono",
         "character_names.Marle",
         "party",
+        "progress.timer",
         "resources.gold",
         "resources.save_count",
     ]

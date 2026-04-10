@@ -192,6 +192,8 @@ Interpretation rule:
   is now treated as verified when `confidence["canonical.party.active"] == "confirmed"`.
 - The confirmed DS status subset may appear in `slots[].characters`, but EXP and
   bytes `0x16/0x17` remain exploratory until CT-011 is closed.
+- Confirmed DS timer seconds may appear in `slots[].progress.timer`, but map,
+  position, and era candidates remain exploratory under `exploration.progress_candidates`.
 
 Valid single-variable experiment rules:
 1. Change exactly one thing between the two saves.

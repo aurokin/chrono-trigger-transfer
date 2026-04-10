@@ -106,3 +106,5 @@ Treat `exploration` output as heuristic research support, not a stable semantic 
 The confirmed DS status subset now appears in `slots[].characters`; provisional
 EXP and bytes `0x16/0x17` stay under
 `slots[].exploration.character_status_blocks[*].exploration`.
+Confirmed DS timer seconds now appear in `slots[].progress.timer`; map, packed
+position, and era candidates stay under `slots[].exploration.progress_candidates`.

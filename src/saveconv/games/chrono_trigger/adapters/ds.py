@@ -49,6 +49,8 @@ SAVE_COUNT_OFFSET: Final[int] = 0x0D48
 TIMER_OFFSET: Final[int] = 0x0D4C
 TIMER_MIRROR_OFFSET: Final[int] = 0x21E8
 MAP_ID_OFFSET: Final[int] = 0x0428
+POSITION_WORD_OFFSET: Final[int] = 0x042A
+ERA_INDICATOR_OFFSET: Final[int] = 0x204A
 
 # DS character status block field offsets (relative to each 96-byte character block)
 CHAR_ID_OFFSET: Final[int] = 0x00
@@ -202,7 +204,7 @@ class DsSaveAdapter:
             "Magus": status_blocks["Magus"].to_dict(),
         }
         progress: ProgressCanonicalDict = {
-            "timer": None,
+            "timer": {"seconds": read_u32le(slot.data, TIMER_OFFSET)},
             "world": None,
             "position": None,
             "story_state": None,
@@ -213,6 +215,7 @@ class DsSaveAdapter:
             "party_ids": list(party.raw_ids),
             "unknown_party_ids": list(party.unknown_ids),
             "character_status_blocks": build_status_block_report(slot.data),
+            "progress_candidates": build_progress_candidate_report(slot.data),
         }
         meta: MetaDict = {
             "game": "chrono-trigger",
@@ -304,7 +307,7 @@ class DsSaveAdapter:
                 "canonical.characters.stats": "confirmed",
                 "canonical.characters.equipment": "confirmed",
                 "canonical.inventory": "unknown",
-                "canonical.progress.timer": "unknown",
+                "canonical.progress.timer": "confirmed",
                 "canonical.progress.world": "unknown",
                 "canonical.progress.position": "unknown",
                 "canonical.progress.story_state": "unknown",
@@ -544,6 +547,22 @@ def build_status_block_report(slot_bytes: bytes) -> list[dict[str, object]]:
             }
         )
     return reports
+
+
+def build_progress_candidate_report(slot_bytes: bytes) -> dict[str, object]:
+    """Return read-only DS progress details for inspection workflows."""
+
+    position_word = read_u16le(slot_bytes, POSITION_WORD_OFFSET)
+    return {
+        "timer_mirror_seconds": read_u32le(slot_bytes, TIMER_MIRROR_OFFSET),
+        "map_id_candidate": read_u16le(slot_bytes, MAP_ID_OFFSET),
+        "position_candidate": {
+            "word": position_word,
+            "x": position_word & 0xFF,
+            "y": (position_word >> 8) & 0xFF,
+        },
+        "era_indicator_candidate": read_u16le(slot_bytes, ERA_INDICATOR_OFFSET),
+    }
 
 
 def validate_slot_index(slot_index: int) -> None:

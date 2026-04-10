@@ -28,9 +28,11 @@ from saveconv.games.chrono_trigger.adapters.ds import (
     CHAR_WEAPON_OFFSET,
     CHECKSUM_OFFSET,
     EPOCH_NAME_OFFSET,
+    ERA_INDICATOR_OFFSET,
     FILE_HEADER_MARKER_BYTES,
     FILE_HEADER_MARKER_OFFSET,
     HEADER_SIZE,
+    MAP_ID_OFFSET,
     MIN_FILE_SIZE,
     MONEY_OFFSET,
     NAME_OFFSET,
@@ -39,14 +41,18 @@ from saveconv.games.chrono_trigger.adapters.ds import (
     PARTY_EMPTY_SENTINEL,
     PARTY_ID_TO_NAME,
     PARTY_OFFSET,
+    POSITION_WORD_OFFSET,
     SAVE_COUNT_OFFSET,
     SILVER_POINTS_OFFSET,
     SLOT_BASE,
     SLOT_SIZE,
     STATUS_BLOCK_OFFSET,
     STATUS_BLOCK_SIZE,
+    TIMER_MIRROR_OFFSET,
+    TIMER_OFFSET,
     DsAdapterError,
     DsSaveAdapter,
+    build_progress_candidate_report,
     build_status_block_report,
     compute_slot_checksum,
     decode_character_status_blocks,
@@ -90,6 +96,11 @@ def _make_slot(
     slot[PARTY_OFFSET : PARTY_OFFSET + 3] = bytes(party)
     slot[MONEY_OFFSET : MONEY_OFFSET + 4] = money.to_bytes(4, "little")
     slot[SAVE_COUNT_OFFSET : SAVE_COUNT_OFFSET + 4] = save_count.to_bytes(4, "little")
+    slot[TIMER_OFFSET : TIMER_OFFSET + 4] = (21600).to_bytes(4, "little")
+    slot[TIMER_MIRROR_OFFSET : TIMER_MIRROR_OFFSET + 4] = (21600).to_bytes(4, "little")
+    slot[MAP_ID_OFFSET : MAP_ID_OFFSET + 2] = (464).to_bytes(2, "little")
+    slot[POSITION_WORD_OFFSET : POSITION_WORD_OFFSET + 2] = bytes((24, 22))
+    slot[ERA_INDICATOR_OFFSET : ERA_INDICATOR_OFFSET + 2] = (2).to_bytes(2, "little")
     default_names = names or tuple(
         _encode_ds_text(name)
         for name in ("Crono", "Marle", "Lucca", "Robo", "Frog", "Ayla", "Magus")
@@ -388,6 +399,7 @@ def test_adapter_extracts_core_ir_fields() -> None:
     resources = cast(dict[str, Any], canonical["resources"])
     party = cast(dict[str, Any], canonical["party"])
     characters = cast(dict[str, Any], canonical["characters"])
+    progress = cast(dict[str, Any], canonical["progress"])
     crono = cast(dict[str, Any], characters["Crono"])
     confidence = cast(dict[str, Any], ir["confidence"])
 
@@ -405,6 +417,12 @@ def test_adapter_extracts_core_ir_fields() -> None:
         "cat_food": 3,
     }
     assert party["active"] == [PARTY_ID_TO_NAME[value] for value in (0, 1, 2)]
+    assert progress == {
+        "timer": {"seconds": 21600},
+        "world": None,
+        "position": None,
+        "story_state": None,
+    }
     assert crono == {
         "level": 10,
         "current_hp": 100,
@@ -440,6 +458,7 @@ def test_adapter_extracts_core_ir_fields() -> None:
     assert confidence["canonical.characters.exp"] == "provisional"
     assert confidence["canonical.characters.stats"] == "confirmed"
     assert confidence["canonical.characters.equipment"] == "confirmed"
+    assert confidence["canonical.progress.timer"] == "confirmed"
 
 
 def test_adapter_emits_confirmed_empty_party_from_sentinel_only() -> None:
@@ -504,6 +523,12 @@ def test_adapter_exposes_native_offsets_and_checksums() -> None:
         SLOT_BASE + NAME_OFFSET + index * NAME_STRIDE for index in range(7)
     ]
     assert offsets["epoch_name"] == [SLOT_BASE + EPOCH_NAME_OFFSET]
+    assert format_specific["progress_candidates"] == {
+        "timer_mirror_seconds": 21600,
+        "map_id_candidate": 464,
+        "position_candidate": {"word": 5656, "x": 24, "y": 22},
+        "era_indicator_candidate": 2,
+    }
     assert raw_checksum["expected"] == raw_checksum["actual"]
 
 
@@ -545,6 +570,17 @@ def test_build_status_block_report_keeps_provisional_exp_in_exploration_only() -
         "exp": 1000,
         "unknown_bytes_0x16_0x17": [0x40, 0x50],
         "current_unknown_bytes_0x48_0x49": [0x00, 0x00],
+    }
+
+
+def test_build_progress_candidate_report_exposes_confirmed_timer_and_candidates() -> None:
+    report = build_progress_candidate_report(_make_slot())
+
+    assert report == {
+        "timer_mirror_seconds": 21600,
+        "map_id_candidate": 464,
+        "position_candidate": {"word": 5656, "x": 24, "y": 22},
+        "era_indicator_candidate": 2,
     }
 
 

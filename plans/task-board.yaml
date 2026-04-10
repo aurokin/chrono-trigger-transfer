@@ -247,6 +247,7 @@ tasks:
       - DS-only feature interaction risks are documented
     notes:
       - Partially completed. Timer mapped to DS u32le seconds at 0x0D4C + mirror at 0x21E8.
+      - DS adapter / inspection now decode timer into canonical.progress.timer and expose map/position/era candidates under exploration for corpus validation.
       - Map ID candidate remains provisional because the source world word still carries unresolved era semantics.
       - Story/event flags remain unmapped — preserved as target.
       - Era indicator only 3 of ~7 values confirmed — not written.

@@ -35,8 +35,10 @@ from saveconv.games.chrono_trigger.adapters.ds import (
     CHAR_MAX_HP_OFFSET,
     CHAR_WEAPON_OFFSET,
     EPOCH_NAME_OFFSET,
+    ERA_INDICATOR_OFFSET,
     FILE_HEADER_MARKER_BYTES,
     FILE_HEADER_MARKER_OFFSET,
+    MAP_ID_OFFSET,
     MIN_FILE_SIZE,
     MONEY_OFFSET,
     NAME_OFFSET,
@@ -44,12 +46,15 @@ from saveconv.games.chrono_trigger.adapters.ds import (
     NAME_TEXT_LENGTH,
     PARTY_ID_TO_NAME,
     PARTY_OFFSET,
+    POSITION_WORD_OFFSET,
     SAVE_COUNT_OFFSET,
     SILVER_POINTS_OFFSET,
     SLOT_BASE,
     SLOT_SIZE,
     STATUS_BLOCK_OFFSET,
     STATUS_BLOCK_SIZE,
+    TIMER_MIRROR_OFFSET,
+    TIMER_OFFSET,
     write_ds_slot_checksum,
 )
 from saveconv.games.chrono_trigger.adapters.snes import (
@@ -87,6 +92,11 @@ def _make_ds_slot(*, money: int, save_count: int, silver_points: int, cat_food: 
     slot[PARTY_OFFSET : PARTY_OFFSET + 3] = b"\x00\x01\x02"
     slot[MONEY_OFFSET : MONEY_OFFSET + 4] = money.to_bytes(4, "little")
     slot[SAVE_COUNT_OFFSET : SAVE_COUNT_OFFSET + 4] = save_count.to_bytes(4, "little")
+    slot[TIMER_OFFSET : TIMER_OFFSET + 4] = (21600).to_bytes(4, "little")
+    slot[TIMER_MIRROR_OFFSET : TIMER_MIRROR_OFFSET + 4] = (21600).to_bytes(4, "little")
+    slot[MAP_ID_OFFSET : MAP_ID_OFFSET + 2] = (464).to_bytes(2, "little")
+    slot[POSITION_WORD_OFFSET : POSITION_WORD_OFFSET + 2] = bytes((24, 22))
+    slot[ERA_INDICATOR_OFFSET : ERA_INDICATOR_OFFSET + 2] = (2).to_bytes(2, "little")
     for index, name in enumerate(("Crono", "Marle", "Lucca", "Robo", "Frog", "Ayla", "Magus")):
         start = NAME_OFFSET + index * NAME_STRIDE
         slot[start : start + NAME_TEXT_LENGTH] = _encode_ds_text(name)
@@ -229,6 +239,16 @@ def _mutate_ds_resources_only_fixture(path: Path) -> None:
     path.write_bytes(out)
 
 
+def _mutate_ds_timer_only_fixture(path: Path) -> None:
+    raw = bytearray(path.read_bytes())
+    timer_start = SLOT_BASE + TIMER_OFFSET
+    timer_mirror_start = SLOT_BASE + TIMER_MIRROR_OFFSET
+    raw[timer_start : timer_start + 4] = (21642).to_bytes(4, "little")
+    raw[timer_mirror_start : timer_mirror_start + 4] = (21642).to_bytes(4, "little")
+    out = write_ds_slot_checksum(bytes(raw), 0)
+    path.write_bytes(out)
+
+
 def _mutate_ds_party_only_fixture(path: Path) -> None:
     raw = bytearray(path.read_bytes())
     party_start = SLOT_BASE + PARTY_OFFSET
@@ -313,6 +333,12 @@ def test_main_inspect_ds_raw_prints_json(
             "accessory": 0x400,
         },
     }
+    assert report["slots"][0]["progress"] == {
+        "timer": {"seconds": 21600},
+        "world": None,
+        "position": None,
+        "story_state": None,
+    }
     assert report["slots"][0]["exploration"]["slot_state"] == "valid"
     assert (
         "heuristic classification"
@@ -354,6 +380,12 @@ def test_main_inspect_ds_raw_prints_json(
             "current_unknown_bytes_0x48_0x49": [0, 0],
         },
     }
+    assert report["slots"][0]["exploration"]["progress_candidates"] == {
+        "timer_mirror_seconds": 21600,
+        "map_id_candidate": 464,
+        "position_candidate": {"word": 5656, "x": 24, "y": 22},
+        "era_indicator_candidate": 2,
+    }
     assert report["slots"][0]["confidence"] == {
         "canonical.names": "confirmed",
         "canonical.party.active": "confirmed",
@@ -362,6 +394,7 @@ def test_main_inspect_ds_raw_prints_json(
         "canonical.characters.max_hp": "confirmed",
         "canonical.characters.stats": "confirmed",
         "canonical.characters.equipment": "confirmed",
+        "canonical.progress.timer": "confirmed",
     }
 
 
@@ -390,23 +423,28 @@ def test_main_compare_ds_raw_prints_diff_json(
     assert report["before"]["path"] == str(before_path)
     assert report["after"]["path"] == str(after_path)
     assert report["changed_counts"] == {
-        "total": 4,
+        "total": 5,
         "header": 1,
-        "checksum": 1,
+        "checksum": 2,
         "known_field": 2,
         "unknown_slot": 0,
         "tail": 0,
     }
     assert report["header_changed_offsets"] == [0]
-    assert report["checksum_changed_offsets"] == [SLOT_BASE]
+    assert report["checksum_changed_offsets"] == [SLOT_BASE, SLOT_BASE + 1]
     assert report["known_field_changed_offsets"] == [
         SLOT_BASE + MONEY_OFFSET,
         SLOT_BASE + MONEY_OFFSET + 1,
     ]
     assert report["unknown_slot_changed_offsets"] == []
-    assert report["slot_changes"][0]["changed_local_offsets"] == [0, MONEY_OFFSET, MONEY_OFFSET + 1]
+    assert report["slot_changes"][0]["changed_local_offsets"] == [
+        0,
+        1,
+        MONEY_OFFSET,
+        MONEY_OFFSET + 1,
+    ]
     assert report["slot_changes"][0]["checksum_only"] is False
-    assert report["slot_changes"][0]["checksum_local_offsets"] == [0]
+    assert report["slot_changes"][0]["checksum_local_offsets"] == [0, 1]
     assert report["slot_changes"][0]["known_field_local_offsets"] == [
         MONEY_OFFSET,
         MONEY_OFFSET + 1,
@@ -642,6 +680,47 @@ def test_main_compare_ds_raw_marks_multiple_resource_changes_as_contaminated(
         "semantic_value_units_changed": ["resources.gold", "resources.save_count"],
         "semantic_domains_changed": ["resources"],
         "reasons": ["multiple semantic values changed"],
+        "note": "heuristic experiment assessment for fixture triage, not a confirmed save semantic",
+    }
+
+
+def test_main_compare_ds_raw_recognizes_confirmed_timer_changes(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    before_path = tmp_path / "before.sav"
+    after_path = tmp_path / "after.sav"
+    _write_ds_raw_fixture(before_path)
+    after_path.write_bytes(before_path.read_bytes())
+    _mutate_ds_timer_only_fixture(after_path)
+
+    assert main(["compare-ds-raw", str(before_path), str(after_path)]) == 0
+
+    report = json.loads(capsys.readouterr().out)
+    assert report["known_field_changes"] == [
+        {
+            "slot_index": 0,
+            "slot_number": 1,
+            "field": "progress",
+            "before": {
+                "timer": {"seconds": 21600},
+                "world": None,
+                "position": None,
+                "story_state": None,
+            },
+            "after": {
+                "timer": {"seconds": 21642},
+                "world": None,
+                "position": None,
+                "story_state": None,
+            },
+        }
+    ]
+    assert report["exploration"]["experiment_assessment"] == {
+        "status": "clean_candidate",
+        "semantic_fields_changed": ["progress"],
+        "semantic_value_units_changed": ["progress.timer"],
+        "semantic_domains_changed": ["progress"],
+        "reasons": [],
         "note": "heuristic experiment assessment for fixture triage, not a confirmed save semantic",
     }
 

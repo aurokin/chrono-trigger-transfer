@@ -38,6 +38,14 @@ These fields are already reflected in:
 
 - [confirmed_ds_offsets.json](/home/auro/code/chrono_trigger_transfer/data/confirmed_ds_offsets.json)
 - [progress.py](/home/auro/code/chrono_trigger_transfer/src/saveconv/games/chrono_trigger/planners/progress.py)
+- [ds.py](/home/auro/code/chrono_trigger_transfer/src/saveconv/games/chrono_trigger/adapters/ds.py)
+
+The current read-side boundary now matches that evidence:
+
+- `canonical.progress.timer` is decoded directly from DS raw saves
+- `inspect-ds-raw` exposes timer canonically
+- timer mirror, map, packed position, and era remain inspection-time candidates
+  under `exploration.progress_candidates`
 
 ## Candidate But Not Owned Fields
 
@@ -82,4 +90,3 @@ To close `CT-012` fully, we still need:
 - a validated coordinate contract for `0x042A`
 - a fuller era crosswalk for `0x204A`
 - a trustworthy map of DS story/event fields
-

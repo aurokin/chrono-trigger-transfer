@@ -64,6 +64,10 @@
 - Public DS save samples now include a small validated local corpus: the Deth Guild direct `.sav`, the Reddit / Google Drive raw save, and multiple raw saves extracted from GameFAQs Action Replay containers.
 - CI is now an explicit deliverable for the current quality bar, and operator/provenance docs exist for the shipped SNES -> DS path.
 - Next planned work is now captured in [docs/implementation/next-phase-program.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/next-phase-program.md). The current follow-on pass is now more portability-focused: use the existing SNES and DS corpora to build a shared progression-band model, safe-spawn semantics, and end-to-end “playable migration” validation before spending more effort on blind story-byte hunting.
+- The concrete next implementation phase is now captured in
+  [docs/implementation/template-selection-and-playable-validation-plan.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/template-selection-and-playable-validation-plan.md):
+  build a curated DS template set, rank candidate templates for one SNES slot,
+  and validate "playable but template-dependent" outputs end to end.
 
 ## Progressive Read Order
 

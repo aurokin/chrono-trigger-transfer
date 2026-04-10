@@ -21,6 +21,11 @@ That note should drive prioritization whenever there is a tradeoff between
 generic reverse engineering and making the converter produce a genuinely useful
 DS continuation save.
 
+The concrete implementation sequence for that product branch is now captured in
+[template-selection-and-playable-validation-plan.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/template-selection-and-playable-validation-plan.md).
+That note should drive the next code-bearing phase unless new fixture evidence
+materially changes the progression model.
+
 ## Inputs We Already Have
 
 ### Tracked repo truth

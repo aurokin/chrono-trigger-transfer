@@ -26,6 +26,7 @@ progress:
     - The current product gap is no longer basic player-state transfer; it is playable progression compatibility on the DS side. The next product-facing plan is captured in `docs/implementation/playable-migration-plan.md`.
     - The current bridge toward a genuinely useful DS migration is a portability-first progression model backed by `data/progression_band_model.json`, `data/portability_matrix.json`, and the local DS/SNES band notes under `local-data/agent-ingest/claude-findings/`.
     - Those SNES-side progression bands are currently planning signals derived from the source corpus, not newly owned write-safe progression semantics.
+    - The current code-bearing next step is template selection and playable-output validation, as captured in `docs/implementation/template-selection-and-playable-validation-plan.md`.
     - SNES raw adapter work is implemented with contract, regression, and schema coverage.
     - External research now independently corroborates the SNES SRAM layout and checksum model through `EpochEditor`.
     - The direction-neutral IR landed early and is already integrated with both raw adapters.

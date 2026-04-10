@@ -183,3 +183,15 @@ This changes the priority order of the remaining work:
 5. only then broader story/event ownership
 
 That sequencing is more aligned with what users actually expect from the tool.
+
+## Immediate Execution Note
+
+The next code-bearing phase is now narrowed further in
+[template-selection-and-playable-validation-plan.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/template-selection-and-playable-validation-plan.md).
+That plan turns this product goal into a concrete sequence:
+
+1. define the curated DS template set
+2. model template candidates explicitly
+3. rank and select templates for one SNES source slot
+4. expose that selection flow in CLI/report UX
+5. add end-to-end playable-output validation

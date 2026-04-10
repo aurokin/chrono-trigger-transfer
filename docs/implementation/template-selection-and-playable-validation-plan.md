@@ -1,0 +1,176 @@
+# Template Selection And Playable Validation Plan
+
+This note turns the portability-first model into the next concrete
+implementation sequence.
+
+The product goal is not only "warn about template quality." It is:
+
+- help the operator choose a believable DS template
+- validate that the migrated output still looks playable after the write
+- tighten the boundary between "useful template-assisted migration" and
+  "full progression ownership still missing"
+
+## Scope
+
+This plan assumes the current committed baseline:
+
+- `safe_v1` remains the shipped default
+- `safe_v2` remains the explicit advanced path
+- `template_compatibility` scoring exists in reports
+- `data/progression_band_model.json` and
+  `data/portability_matrix.json` are the machine-readable planning inputs
+
+This phase should improve user value without pretending that world/era/story
+writes are solved.
+
+## Desired Outcome
+
+At the end of this phase, the app should be able to:
+
+- rank candidate DS templates for one SNES source slot
+- explain why one template is better than another
+- validate whether the emitted DS save still lands inside a believable
+  template/progression band
+- surface "playable but template-dependent" outcomes clearly in reports
+
+## Phase 1: Curated Template Set
+
+Objective:
+- define the small DS template pool that template selection is allowed to rank
+
+Inputs:
+- `local-data/agent-ingest/claude-findings/saves/fixtures.ds.manifest.json`
+- `local-data/agent-ingest/claude-findings/ct-012-progression-bands.md`
+- `data/progression_band_model.json`
+
+Repo-facing outputs:
+- one tracked note describing the curated DS template set by band
+- one machine-readable template catalog if the note stabilizes
+
+Acceptance:
+- each recommended template is assigned to a DS target band
+- supporting-only templates are explicitly marked as such
+- obviously weak/outlier templates are excluded from "recommended" ranking
+
+## Phase 2: Template Candidate Model
+
+Objective:
+- represent a candidate DS template independently of one conversion run
+
+Implementation targets:
+- `src/saveconv/games/chrono_trigger/template_compatibility.py`
+- `src/saveconv/games/chrono_trigger/directions/snes_to_ds.py`
+- new focused tests under `tests/games/chrono_trigger/`
+
+Required behavior:
+- normalize template metadata into a small candidate shape
+- keep track of target band, support level, map/position anchor, and source file
+- preserve enough detail for later report serialization
+
+Acceptance:
+- candidate construction works from decoded DS template slots
+- malformed or low-confidence templates fail soft
+- supporting-only templates remain distinguishable from trusted anchors
+
+## Phase 3: Ranking And Selection
+
+Objective:
+- rank multiple DS templates against one SNES source slot
+
+Implementation targets:
+- likely a new helper module near `template_compatibility.py`
+- CLI wiring in `src/saveconv/cli.py`
+- direction wiring in
+  `src/saveconv/games/chrono_trigger/directions/snes_to_ds.py`
+
+Required behavior:
+- accept multiple candidate templates or a manifest/catalog entry set
+- score each candidate against the same SNES source slot
+- sort best-to-worst deterministically
+- expose machine-readable reasons for the ranking
+
+Acceptance:
+- clearly better templates sort ahead of weaker same-family templates
+- supporting-only templates never outrank trusted matches with comparable scores
+- incompatible templates are easy to distinguish from merely risky ones
+
+## Phase 4: CLI And Report UX
+
+Objective:
+- make template choice actionable instead of post-hoc
+
+Implementation targets:
+- `src/saveconv/cli.py`
+- `schemas/conversion-report.schema.json`
+- `src/saveconv/core/plans/report.py`
+- `docs/implementation/operator-guide.md`
+
+Candidate UX shapes:
+- a new command to rank templates for one SNES slot
+- or a `snes-to-ds` mode that accepts a template set and emits ranked candidates
+
+Required behavior:
+- ranking output is machine-readable
+- chosen template identity is recorded in the report
+- report explains when a run used:
+  - a trusted template
+  - a supporting-only template
+  - a risky fallback
+
+Acceptance:
+- operator docs show the shortest path to ranking and selecting a template
+- reports distinguish "selected because best available" from "selected and trusted"
+
+## Phase 5: Playable-Output Validation
+
+Objective:
+- validate the output the way a user experiences it
+
+Implementation targets:
+- direction-level tests
+- CLI integration tests
+- writer-level byte preservation tests where needed
+
+Required scenarios:
+- compatible same-band template
+- risky but same-family template
+- incompatible template rejected or strongly warned
+- `safe_v2` inventory merge plus preserved target-only progression state
+
+Acceptance:
+- the emitted slot reparses cleanly
+- owned player-state fields match expectations
+- unresolved progression/story state remains preserved
+- the report captures whether the result is trusted, risky, or unknown
+
+## Phase 6: Protective Policy Decision
+
+Objective:
+- decide whether the tool should merely warn or actively block bad template use
+
+Decision point:
+- keep risky/incompatible runs allowed with warnings only
+- block clearly incompatible templates by default
+- require an explicit override for incompatible templates
+
+This should happen only after ranking and playable-output validation exist.
+
+## Recommended Execution Order
+
+1. Curated template set
+2. Template candidate model
+3. Ranking and selection
+4. CLI/report UX
+5. Playable-output validation
+6. Protective policy decision
+
+## Not In Scope For This Phase
+
+This phase should not claim:
+
+- owned DS story/event writes
+- owned DS era/world writes
+- owned DS map/position writes
+- fully arbitrary "continue anywhere" migration
+
+If those improve, they should land as separate evidence-backed widening work.

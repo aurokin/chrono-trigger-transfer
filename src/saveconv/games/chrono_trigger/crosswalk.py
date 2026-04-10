@@ -25,6 +25,12 @@ DS_ACCESSORY_PREFIX: Final[int] = 0x3000
 DS_CONSUMABLE_PREFIX: Final[int] = 0x4000
 DS_KEY_ITEM_PREFIX: Final[int] = 0x5000
 
+ARMOR_SHARED_COUNT: Final[int] = ARMOR_RANGE[1] - ARMOR_RANGE[0] + 1
+HELMET_SHARED_COUNT: Final[int] = HELMET_RANGE[1] - HELMET_RANGE[0] + 1
+ACCESSORY_SHARED_COUNT: Final[int] = ACCESSORY_RANGE[1] - ACCESSORY_RANGE[0] + 1
+CONSUMABLE_SHARED_COUNT: Final[int] = CONSUMABLE_RANGE[1] - CONSUMABLE_RANGE[0] + 1
+KEY_ITEM_SHARED_COUNT: Final[int] = KEY_ITEM_RANGE[1] - KEY_ITEM_RANGE[0] + 1
+
 Category = str  # "weapon", "armor", "helmet", "accessory", "consumable", "key_item"
 
 
@@ -99,3 +105,76 @@ def snes_equipment_to_ds(snes_id: int) -> int | None:
     if result is None:
         return None
     return result.ds_id
+
+
+def _shared_prefixed_ds_to_snes(
+    ds_id: int,
+    *,
+    prefix: int,
+    shared_count: int,
+    start_snes_id: int,
+    category: Category,
+) -> CrosswalkResult | None:
+    """Map one prefixed DS ID back to a shared SNES ID for one category."""
+
+    low = ds_id & 0x00FF
+    if (ds_id & 0xF000) != prefix or low == 0 or low > shared_count:
+        return None
+    return CrosswalkResult(ds_id=start_snes_id + low - 1, category=category)
+
+
+def ds_to_snes_shared_item(ds_id: int) -> CrosswalkResult | None:
+    """Return the shared SNES equivalent for one DS item ID.
+
+    Returns None when the DS item has no SNES equivalent, falls into a DS-exclusive
+    range, or is not a recognized category-prefixed DS inventory ID.
+    """
+
+    if ds_id <= 0:
+        return None
+
+    if (ds_id & 0xF000) == DS_WEAPON_PREFIX:
+        low = ds_id & 0x00FF
+        if low in WEAPON_DUMMIES:
+            return None
+        if categorize_snes_id(low) == "weapon":
+            return CrosswalkResult(ds_id=low, category="weapon")
+        return None
+
+    return (
+        _shared_prefixed_ds_to_snes(
+            ds_id,
+            prefix=DS_ARMOR_PREFIX,
+            shared_count=ARMOR_SHARED_COUNT,
+            start_snes_id=ARMOR_RANGE[0],
+            category="armor",
+        )
+        or _shared_prefixed_ds_to_snes(
+            ds_id,
+            prefix=DS_HELMET_PREFIX,
+            shared_count=HELMET_SHARED_COUNT,
+            start_snes_id=HELMET_RANGE[0],
+            category="helmet",
+        )
+        or _shared_prefixed_ds_to_snes(
+            ds_id,
+            prefix=DS_ACCESSORY_PREFIX,
+            shared_count=ACCESSORY_SHARED_COUNT,
+            start_snes_id=ACCESSORY_RANGE[0],
+            category="accessory",
+        )
+        or _shared_prefixed_ds_to_snes(
+            ds_id,
+            prefix=DS_CONSUMABLE_PREFIX,
+            shared_count=CONSUMABLE_SHARED_COUNT,
+            start_snes_id=CONSUMABLE_RANGE[0],
+            category="consumable",
+        )
+        or _shared_prefixed_ds_to_snes(
+            ds_id,
+            prefix=DS_KEY_ITEM_PREFIX,
+            shared_count=KEY_ITEM_SHARED_COUNT,
+            start_snes_id=KEY_ITEM_RANGE[0],
+            category="key_item",
+        )
+    )

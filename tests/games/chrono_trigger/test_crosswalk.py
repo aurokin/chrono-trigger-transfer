@@ -1,14 +1,20 @@
 from __future__ import annotations
 
 from saveconv.games.chrono_trigger.crosswalk import (
+    ACCESSORY_SHARED_COUNT,
+    ARMOR_SHARED_COUNT,
+    CONSUMABLE_SHARED_COUNT,
     DS_ACCESSORY_PREFIX,
     DS_ARMOR_PREFIX,
     DS_CONSUMABLE_PREFIX,
     DS_HELMET_PREFIX,
     DS_KEY_ITEM_PREFIX,
     DS_WEAPON_PREFIX,
+    HELMET_SHARED_COUNT,
+    KEY_ITEM_SHARED_COUNT,
     CrosswalkResult,
     categorize_snes_id,
+    ds_to_snes_shared_item,
     snes_equipment_to_ds,
     snes_to_ds_item,
 )
@@ -52,3 +58,28 @@ def test_snes_equipment_to_ds_delegates_to_item_crosswalk() -> None:
     assert snes_equipment_to_ds(0) is None
     assert snes_equipment_to_ds(0x1B) is None
     assert snes_equipment_to_ds(0x01) == DS_WEAPON_PREFIX | 0x01
+
+
+def test_ds_to_snes_shared_item_maps_shared_ids_back_to_snes() -> None:
+    assert ds_to_snes_shared_item(DS_WEAPON_PREFIX | 0x01) == CrosswalkResult(0x01, "weapon")
+    assert ds_to_snes_shared_item(DS_ARMOR_PREFIX | 0x0001) == CrosswalkResult(0x5B, "armor")
+    assert ds_to_snes_shared_item(DS_HELMET_PREFIX | 0x0001) == CrosswalkResult(0x7C, "helmet")
+    assert ds_to_snes_shared_item(DS_ACCESSORY_PREFIX | 0x0001) == CrosswalkResult(
+        0x95, "accessory"
+    )
+    assert ds_to_snes_shared_item(DS_CONSUMABLE_PREFIX | 0x0001) == CrosswalkResult(
+        0xBD, "consumable"
+    )
+    assert ds_to_snes_shared_item(DS_KEY_ITEM_PREFIX | 0x0001) == CrosswalkResult(
+        0xD5, "key_item"
+    )
+
+
+def test_ds_to_snes_shared_item_rejects_ds_exclusive_dummy_and_unknown_ids() -> None:
+    assert ds_to_snes_shared_item(0) is None
+    assert ds_to_snes_shared_item(DS_WEAPON_PREFIX | 0x1B) is None
+    assert ds_to_snes_shared_item(DS_ARMOR_PREFIX | (ARMOR_SHARED_COUNT + 1)) is None
+    assert ds_to_snes_shared_item(DS_HELMET_PREFIX | (HELMET_SHARED_COUNT + 1)) is None
+    assert ds_to_snes_shared_item(DS_ACCESSORY_PREFIX | (ACCESSORY_SHARED_COUNT + 1)) is None
+    assert ds_to_snes_shared_item(DS_CONSUMABLE_PREFIX | (CONSUMABLE_SHARED_COUNT + 1)) is None
+    assert ds_to_snes_shared_item(DS_KEY_ITEM_PREFIX | (KEY_ITEM_SHARED_COUNT + 1)) is None

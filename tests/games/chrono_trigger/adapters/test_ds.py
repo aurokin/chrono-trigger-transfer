@@ -32,6 +32,8 @@ from saveconv.games.chrono_trigger.adapters.ds import (
     FILE_HEADER_MARKER_BYTES,
     FILE_HEADER_MARKER_OFFSET,
     HEADER_SIZE,
+    INVENTORY_ENTRY_SIZE,
+    INVENTORY_LAYOUT,
     MAP_ID_OFFSET,
     MIN_FILE_SIZE,
     MONEY_OFFSET,
@@ -88,6 +90,7 @@ def _make_slot(
     money: int = 0,
     save_count: int = 0,
     names: tuple[bytes, ...] | None = None,
+    inventory_entries: dict[str, list[tuple[int, int]]] | None = None,
 ) -> bytes:
     slot = bytearray(SLOT_SIZE)
     slot[SILVER_POINTS_OFFSET] = silver_points
@@ -103,6 +106,13 @@ def _make_slot(
     slot[MAP_ID_OFFSET : MAP_ID_OFFSET + 2] = (464).to_bytes(2, "little")
     slot[POSITION_WORD_OFFSET : POSITION_WORD_OFFSET + 2] = bytes((24, 22))
     slot[ERA_INDICATOR_OFFSET : ERA_INDICATOR_OFFSET + 2] = (2).to_bytes(2, "little")
+    entries_by_category = inventory_entries or {}
+    for category, base_offset, capacity in INVENTORY_LAYOUT:
+        category_entries = entries_by_category.get(category, [])[:capacity]
+        for entry_index, (ds_id, count) in enumerate(category_entries):
+            entry_offset = base_offset + entry_index * INVENTORY_ENTRY_SIZE
+            slot[entry_offset : entry_offset + 2] = ds_id.to_bytes(2, "little")
+            slot[entry_offset + 2 : entry_offset + 4] = count.to_bytes(2, "little")
     default_names = names or tuple(
         _encode_ds_text(name)
         for name in ("Crono", "Marle", "Lucca", "Robo", "Frog", "Ayla", "Magus")
@@ -425,6 +435,11 @@ def test_adapter_extracts_core_ir_fields() -> None:
         "position": {"x": 24, "y": 22},
         "story_state": None,
     }
+    assert canonical["inventory"] == {
+        "native_items": [],
+        "canonical_items": [],
+        "mapping_ready": True,
+    }
     assert crono == {
         "level": 10,
         "current_hp": 100,
@@ -464,6 +479,54 @@ def test_adapter_extracts_core_ir_fields() -> None:
     assert confidence["canonical.progress.world"] == "confirmed"
     assert confidence["canonical.progress.position"] == "confirmed"
     assert confidence["canonical.progress.story_state"] == "unknown"
+
+
+def test_adapter_extracts_ds_inventory_entries_on_checksum_valid_slot() -> None:
+    adapter = DsSaveAdapter()
+    raw = bytearray(_make_raw_file())
+    slot_with_items = _make_slot(
+        silver_points=7,
+        cat_food=3,
+        money=12345,
+        save_count=17,
+        party=(0, 1, 2),
+        inventory_entries={
+            "weapon": [(0x0001, 1)],
+            "consumable": [(0x4001, 5), (0x4090, 1)],
+            "key_item": [(0x5002, 1)],
+        },
+    )
+    raw[ds_abs(0, 0) : ds_abs(0, 0) + SLOT_SIZE] = slot_with_items
+    rebuilt = bytes(raw)
+    for slot_index in range(3):
+        rebuilt = write_ds_slot_checksum(rebuilt, slot_index)
+
+    ir = adapter.extract_ir(adapter.parse(rebuilt), 0).to_dict()
+    inventory = cast(dict[str, Any], cast(dict[str, Any], ir["canonical"])["inventory"])
+
+    assert inventory["mapping_ready"] is True
+    assert inventory["canonical_items"] == []
+    assert inventory["native_items"] == [
+        {"category": "weapon", "ds_id": 0x0001, "count": 1},
+        {"category": "consumable", "ds_id": 0x4001, "count": 5},
+        {"category": "consumable", "ds_id": 0x4090, "count": 1},
+        {"category": "key_item", "ds_id": 0x5002, "count": 1},
+    ]
+
+
+def test_adapter_suppresses_inventory_mapping_on_invalid_slot() -> None:
+    adapter = DsSaveAdapter()
+    raw = bytearray(_make_raw_file())
+    raw[ds_abs(0, CHECKSUM_OFFSET) : ds_abs(0, CHECKSUM_OFFSET) + 4] = b"\x00" * 4
+
+    ir = adapter.extract_ir(adapter.parse(bytes(raw)), 0).to_dict()
+    inventory = cast(dict[str, Any], cast(dict[str, Any], ir["canonical"])["inventory"])
+
+    assert inventory == {
+        "native_items": [],
+        "canonical_items": [],
+        "mapping_ready": False,
+    }
 
 
 def test_adapter_emits_confirmed_empty_party_from_sentinel_only() -> None:

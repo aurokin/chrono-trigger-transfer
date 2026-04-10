@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Final
+from typing import Final, cast
 
 from saveconv.core.errors import SaveconvError
 from saveconv.games.chrono_trigger.adapters.snes import CHARACTER_NAMES
@@ -92,6 +92,14 @@ CONSUMABLES_MAX: Final[int] = 43
 KEY_ITEMS_OFFSET: Final[int] = 0x0BB4
 KEY_ITEMS_MAX: Final[int] = 45
 INVENTORY_ENTRY_SIZE: Final[int] = 4
+INVENTORY_LAYOUT: Final[tuple[tuple[str, int, int], ...]] = (
+    ("weapon", WEAPONS_OFFSET, WEAPONS_MAX),
+    ("armor", ARMORS_OFFSET, ARMORS_MAX),
+    ("helmet", HELMETS_OFFSET, HELMETS_MAX),
+    ("accessory", ACCESSORIES_OFFSET, ACCESSORIES_MAX),
+    ("consumable", CONSUMABLES_OFFSET, CONSUMABLES_MAX),
+    ("key_item", KEY_ITEMS_OFFSET, KEY_ITEMS_MAX),
+)
 
 class DsAdapterError(SaveconvError):
     """Raised when DS save parsing or validation fails."""
@@ -209,6 +217,10 @@ class DsSaveAdapter:
         timer: dict[str, object] | None = (
             {"seconds": read_u32le(slot.data, TIMER_OFFSET)} if checksum_valid else None
         )
+        inventory_items: list[object] = cast(
+            list[object],
+            decode_inventory_entries(slot.data) if checksum_valid else [],
+        )
         progress: ProgressCanonicalDict = {
             "timer": timer,
             "world": {"map_id": map_id} if map_id is not None else None,
@@ -250,9 +262,9 @@ class DsSaveAdapter:
             },
             "characters": canonical_characters,
             "inventory": {
-                "native_items": [],
+                "native_items": inventory_items,
                 "canonical_items": [],
-                "mapping_ready": False,
+                "mapping_ready": checksum_valid,
             },
             "progress": progress,
         }
@@ -578,6 +590,27 @@ def build_progress_candidate_report(slot_bytes: bytes) -> dict[str, object]:
         "position_candidate": build_position_candidate(slot_bytes),
         "era_indicator_candidate": read_u16le(slot_bytes, ERA_INDICATOR_OFFSET),
     }
+
+
+def decode_inventory_entries(slot_bytes: bytes) -> list[dict[str, object]]:
+    """Decode non-empty DS inventory entries across all category arrays."""
+
+    entries: list[dict[str, object]] = []
+    for category, base_offset, capacity in INVENTORY_LAYOUT:
+        for entry_index in range(capacity):
+            entry_offset = base_offset + entry_index * INVENTORY_ENTRY_SIZE
+            ds_id = read_u16le(slot_bytes, entry_offset)
+            count = read_u16le(slot_bytes, entry_offset + 2)
+            if ds_id == 0 or count == 0:
+                continue
+            entries.append(
+                {
+                    "category": category,
+                    "ds_id": ds_id,
+                    "count": count,
+                }
+            )
+    return entries
 
 
 def decode_position(slot_bytes: bytes) -> PositionDict:

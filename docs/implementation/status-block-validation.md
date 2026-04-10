@@ -87,8 +87,8 @@ the current non-default v2 write boundary:
 
 The `char_id` observation is now stronger than a one-off note:
 
-- across the current local/public corpus, all 18 checksum-valid slots expose the
-  expected `0,1,2,3,4,5,6` block ordering across all 126 populated character blocks
+- across the current local/public corpus, all 25 checksum-valid slots expose the
+  expected `0,1,2,3,4,5,6` block ordering across all 175 populated character blocks
 - erased/placeholder slots expose `0xFF`
 - corrupted trailing slots in the Reddit fixture expose garbage values instead
 
@@ -128,17 +128,19 @@ The corpus is now strong enough to narrow the remaining CT-011 unknowns:
   without a stronger level-curve cross-check.
 - bytes `+0x16` / `+0x17` and `+0x48` / `+0x49` are clearly stat-like, but they
   are not a simple mirror pair. Across the current checksum-valid corpus,
-  `+0x16/+0x17` matched `+0x48/+0x49` in 125 of 126 populated character-block
-  observations; the single mismatch is a real populated-slot Marle block in the
-  JP fixture, not just corruption. For now they remain read-only exploratory bytes.
+  `+0x16/+0x17` matched `+0x48/+0x49` in 169 of 175 populated character-block
+  observations. The mismatches are no longer a one-off anomaly: they recur in
+  multiple level-99 public slots, especially on Marle, and also appear once on
+  Robo. For now they remain read-only exploratory bytes.
 - MP is still the largest hard gap. We have not found a candidate DS field with
   enough evidence to promote beyond `unknown`. A coarse corpus scan of the
   remaining non-owned `u16` fields still failed to surface a plausible current-MP
   candidate; the strongest remaining offsets are either too small, too sparse, or
   obviously tied to other unknown clusters.
-- the EXP spread is still too large for direct ownership. Same-level populated
-  blocks now show spreads above 1.3 million EXP for several level-99 characters,
-  which is far beyond what we should trust without a stronger level-curve model.
+- the EXP spread is still too large for direct ownership. The promoted public
+  raws widened the same-level divergence further, with level-99 Lucca and Marle
+  now reaching 9,999,999 EXP in edited saves. That makes EXP even less suitable
+  for ownership without a stronger level-curve model or controlled fixtures.
 
 ## Current Shipping Consequence
 
@@ -153,6 +155,20 @@ status-block surface is solved.
 To close `CT-011` fully, we still need:
 
 - a confirmed MP offset
-- stronger EXP confirmation if we want to own that write
+- either controlled fixtures that narrow EXP enough for ownership, or an explicit
+  long-term decision to keep EXP preserve-target
 - a documented decision on whether bytes `+0x16` / `+0x17` are writable or must
   remain permanently preserved
+
+## Current Working Decision
+
+Until better controlled fixtures exist, the practical CT-011 posture is:
+
+- MP remains `unknown`
+- EXP remains preserve-target for the current v2 scope
+- bytes `+0x16/+0x17` and `+0x48/+0x49` are treated as strongly related but not
+  mirrorable enough to write
+
+Given the current corpus, EXP should no longer be treated as a near-term promotion
+candidate. If it moves later, that should come from controlled fixtures or a
+stronger level-curve model, not from additional edited endgame saves.

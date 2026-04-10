@@ -21,6 +21,8 @@ progress:
     - CT-011
     - CT-012
   notes:
+    - The active next-phase execution order is documented in `docs/implementation/next-phase-program.md`.
+    - Pass 1 is now defined as archive exploitation, CT-011 closure, CT-012 closure, SNES public-fixture hardening, and template-aware inventory-merge design before choosing the next implementation branch.
     - SNES raw adapter work is implemented with contract, regression, and schema coverage.
     - External research now independently corroborates the SNES SRAM layout and checksum model through `EpochEditor`.
     - The direction-neutral IR landed early and is already integrated with both raw adapters.
@@ -44,9 +46,10 @@ progress:
     - Public DS evidence now includes the Deth Guild direct `.sav`, the Reddit / Google Drive raw save, and multiple raw saves extracted from GameFAQs Action Replay `.duc` / `.dst` containers even though the inspected GitHub save-editor / converter codebases did not yield embedded samples.
     - CT-010 is complete as a verified crosswalk/research task, and CT-011 / CT-012 are partially integrated behind the non-default `chrono_trigger.ds.safe_v2` profile.
     - Remaining knowledge gaps (MP location, story flags, and fuller era values) are documented in v2 write_policy unowned_notes and preserved as target template values.
-    - Current CT-011 corpus totals now cover 18 checksum-valid DS slots / 126 populated character blocks; `char_id` is fully stable in that set, EXP still diverges too widely for ownership, and the extra status bytes still have one real populated-slot mismatch.
-    - Current CT-012 corpus totals now cover 18 checksum-valid DS slots; map `464`, `496`, and `502` each pair cleanly with one era value, while map `474` still appears with both era `2` and `3`.
+    - Current CT-011 corpus totals now cover 25 checksum-valid DS slots / 175 populated character blocks; `char_id` is fully stable in that set, EXP still diverges too widely for ownership, and the extra status bytes now show multiple real populated-slot mismatches rather than a one-off anomaly.
+    - Current CT-012 corpus totals now cover 25 checksum-valid DS slots; maps `464`, `496`, and `502` each still pair cleanly with one era value, while map `474` still appears with both era `2` and `3`.
     - CT-011 and CT-012 now have dedicated validation notes so future write-surface expansion can be justified field by field instead of by broad profile claims.
+    - The normalized local evidence archive under `local-data/agent-ingest/claude-findings/` is now the preserved source for DS corpus analysis, phase2 inventory notes, DeSmuME artifacts, and the larger SNES/Steam fixture sets.
 tasks:
   - id: CT-000
     title: Establish core repository boundaries and contracts
@@ -232,7 +235,7 @@ tasks:
       - Partially completed. DS character block is 96 bytes at slot-local 0x045C + i*96.
       - Character ID byte at +0x00 is now corroborated as the stable roster index on populated slots; erased slots use 0xFF and corrupted slots can carry garbage.
       - Mapped write-owned fields: level (u16le), level_copy, current_hp, max_hp, max_hp_mirror, 6 base stats (u8), 6 current stats (u8), 4 equipment slots (u16le category-prefixed).
-      - EXP candidate at +0x1C remains provisional and is preserved as the target template value in the current v2 profile.
+      - EXP candidate at +0x1C remains provisional and is preserved as the target template value in the current v2 profile; the current expanded corpus is now strong enough to treat that preserve-target posture as the working decision until controlled fixtures appear.
       - MP field location in DS is unknown — preserved as target template value.
       - Unknown bytes at DS char offsets 0x16-0x17 and 0x48-0x49 remain exploratory; they often correlate but do not behave like a simple confirmed mirror pair.
       - Characters planner writes the confirmed non-EXP fields and logs level_copy as a derived value.

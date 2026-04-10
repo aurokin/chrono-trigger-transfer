@@ -117,6 +117,19 @@ More importantly, the research pass now yielded several locally validated public
 
 **Engineering consequence:** DS work is no longer blocked on the existence of any public raw fixture; it is blocked on getting the right variety of controlled fixtures for specific mapping questions.
 
+The normalized local archive has now been dispositioned more explicitly:
+- the current canonical DS analysis subset is the 64 KB raw corpus tracked by
+  `local-data/agent-ingest/claude-findings/saves/fixtures.ds.manifest.json`
+- that canonical subset now includes the trimmed GameFAQs raws `18311`, `18394`,
+  and `22851` after probe/inspect validation
+- the extracted DeSmuME flash image is preserved as a clean empty template/support
+  artifact, and a final savestate carve pass did not surface any additional usable
+  gameplay save beyond that erased flash blob
+- the Steam `.bin` corpus is preserved as future evidence inventory, not active
+  roadmap input
+- the broader SNES chapter corpus is now explicitly a live regression-hardening
+  input rather than just archival preservation
+
 ## Important derived conclusions
 
 These are not direct quotes from any one source; they are engineering inferences from the source set.
@@ -150,18 +163,20 @@ Recent corpus-wide CT-011 tightening adds three practical conclusions:
 - DS `char_id` at `+0x00` is stable as the roster index `0..6` on populated slots,
   while erased slots use `0xFF` and corrupted slots can carry garbage.
 - DS EXP at `+0x1C` behaves like a real experience field, but public edited saves
-  show same-level divergence large enough that it remains preserve-target.
+  show same-level divergence large enough that it remains preserve-target for the
+  current v2 scope unless controlled fixtures later justify something stronger.
 - DS MP still has no corroborated field candidate, so it remains explicitly
   `unknown` in the machine-readable offset map.
 - DS bytes `+0x16/+0x17` and `+0x48/+0x49` are clearly stat-like, but the current
-  checksum-valid corpus still shows one real populated-slot deviation, so they
-  remain exploratory only.
+  checksum-valid corpus now shows multiple real populated-slot deviations,
+  especially on level-99 Marle blocks, so they remain exploratory only.
 
 Recent corpus-wide CT-012 tightening adds two practical conclusions:
 - DS map ID and packed position now have enough corroboration to be promoted on
   the read side for checksum-valid slots.
 - the era candidate at `0x204A` is still useful but not stable enough to
-  promote, because map `474` currently appears with both era values `2` and `3`.
+  promote, because map `474` still appears with both era values `2` and `3`
+  even after expanding the corpus to 25 checksum-valid slots.
 
 ### D) Planner and writer work is now better grounded than the remaining DS reverse engineering
 The external research materially reduces source risk for:

@@ -87,19 +87,19 @@
           "size": 4,
           "encoding": "u32le",
           "status": "provisional",
-          "notes": "Scales with level across the populated-slot corpus, but public edited saves show widely divergent same-level values. Preserved in safe_v2."
+          "notes": "Scales with level across the populated-slot corpus, but public edited saves show widely divergent same-level values, including multiple level-99 saves at 9,999,999 EXP. Preserved in safe_v2 until controlled fixtures support anything stronger."
         },
         "unknown_stat_0x16": {
           "offset": 22,
           "size": 1,
           "status": "exploratory",
-          "notes": "Stat-like byte between base magic and base hit. Often matches current_unknown_0x48 on populated slots, but real deviations exist."
+          "notes": "Stat-like byte between base magic and base hit. Strongly related to current_unknown_0x48 on populated slots, but repeated level-99 public-save deviations show it is not a simple writable mirror."
         },
         "unknown_stat_0x17": {
           "offset": 23,
           "size": 1,
           "status": "exploratory",
-          "notes": "Stat-like byte between base magic and base hit. Often matches current_unknown_0x49 on populated slots, but real deviations exist."
+          "notes": "Stat-like byte between base magic and base hit. Strongly related to current_unknown_0x49 on populated slots, but repeated level-99 public-save deviations show it is not a simple writable mirror."
         },
         "weapon": {"offset": 50, "size": 2, "encoding": "u16le"},
         "armor": {"offset": 52, "size": 2, "encoding": "u16le"},
@@ -113,13 +113,13 @@
           "offset": 72,
           "size": 1,
           "status": "exploratory",
-          "notes": "Usually equals unknown_stat_0x16, but not consistently enough to write."
+          "notes": "Strongly tracks unknown_stat_0x16, but repeated public-save deviations show it is not consistent enough to treat as a writable mirror."
         },
         "current_unknown_0x49": {
           "offset": 73,
           "size": 1,
           "status": "exploratory",
-          "notes": "Usually equals unknown_stat_0x17, but not consistently enough to write."
+          "notes": "Strongly tracks unknown_stat_0x17, but repeated public-save deviations show it is not consistent enough to treat as a writable mirror."
         },
         "current_hit": {"offset": 74, "size": 1},
         "current_evade": {"offset": 75, "size": 1}
@@ -292,14 +292,14 @@
     ],
     "preserve_everything_else": true,
     "unowned_notes": [
-      "exp: probable DS field; not in safe_v2 owned writes",
+      "exp: probable DS field; current corpus divergence is too large for safe_v2 ownership",
       "inventory arrays: target-aware merge not implemented",
-      "current_mp: DS offset unknown",
+      "current_mp: DS offset unknown; no corroborated candidate in the current corpus",
       "story_state: not mapped",
       "map_id: DS read-side field is confirmed, but SNES source world word still carries unresolved era semantics",
       "position_xy_packed: DS read-side field is confirmed, but SNES->DS write remains preserve-target until CT-012 closes",
       "era_indicator: only 3 of ~7 values confirmed",
-      "unknown_stats_0x16_0x17: not mapped"
+      "unknown_stats_0x16_0x17: strongly related to current 0x48/0x49 bytes, but not a simple writable mirror"
     ]
   }
 }

@@ -39,6 +39,9 @@ The copied Claude research corpus is now normalized under:
 - `local-data/agent-ingest/claude-findings/`
 Use that mirror, not the original ad hoc `claude-findings/` folder, as the local source of truth.
 The ingest audit and local manifests there are the prerequisite to safely deleting the original folder.
+The current archive disposition pass lives at:
+- `local-data/agent-ingest/claude-findings/archive-usage-plan.md`
+Use that note to distinguish active validation inputs from supporting-only or archival artifacts.
 Public save archives and download pages should be treated as provenance sources first:
 - record the origin URL and file hash before relying on a downloaded fixture
 - keep any downloaded save files under `local-data/saves/` with sibling notes or manifests

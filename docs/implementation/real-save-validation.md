@@ -23,7 +23,10 @@ This validation pass does **not** close:
 ## Local Fixtures Used
 
 Ignored local fixtures under `local-data/saves/chrono-trigger-ds/` plus the
-validated public corpus under `local-data/agent-ingest/claude-findings/saves/`:
+validated public corpus under `local-data/agent-ingest/claude-findings/saves/`
+and its manifest-backed working subset:
+
+- `local-data/agent-ingest/claude-findings/saves/fixtures.ds.manifest.json`
 
 - `chrono-trigger-ds-raw-early-slot1.sav`
 - `party-order/ct-ds-party-order-crono-frog-lucca.sav`
@@ -34,12 +37,22 @@ validated public corpus under `local-data/agent-ingest/claude-findings/saves/`:
 - `gamefaqs/chrono-trigger.18485.sav`
 - `gamefaqs/chrono-trigger.18486.sav`
 - `gamefaqs/chrono-trigger.18490.sav`
+- `gamefaqs/chrono-trigger.18311.trimmed.sav`
+- `gamefaqs/chrono-trigger.18394.trimmed.sav`
+- `gamefaqs/chrono-trigger.22851.trimmed.sav`
 - `gbatemp-jp-ct.trimmed.sav`
 
 Generated local artifacts:
 - sibling `.inspect.json` snapshots for each raw save
 - `party-order/ct-ds-party-order-crono-frog-lucca__vs__crono-lucca-frog.compare.json`
 - `party-order/analysis.md`
+
+Additional preserved supporting DS artifacts outside that canonical working subset:
+- `chrono_trigger_desmume.ds1`
+- `chrono_trigger_desmume_flash_extracted.bin`
+
+These are now classified in the local Stream A disposition note:
+- [archive-usage-plan.md](/home/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/archive-usage-plan.md)
 
 ## What Real Saves Confirmed
 

@@ -68,11 +68,11 @@ Representative corpus matches include:
 
 Across the current checksum-valid corpus:
 
-- `18` slots contribute corroborated timer/map/position observations
-- map `464` only appears with era candidate `2`
-- map `496` only appears with era candidate `5`
-- map `502` only appears with era candidate `5`
-- map `474` appears with both era candidates `2` and `3`
+- `25` slots contribute corroborated timer/map/position observations
+- map `464` now appears `11` times and only with era candidate `2`
+- map `496` appears `4` times and only with era candidate `5`
+- map `502` appears `2` times and only with era candidate `5`
+- map `474` appears `8` times and still spans both era candidates `2` and `3`
 
 ## Candidate But Not Owned Fields
 
@@ -89,8 +89,8 @@ Current observed era values are:
 - `5` on present-era / 1000 AD saves
 
 But one public slot still shows a Lavos-area map (`474`) with era `2`, while
-other Lavos-area saves use era `3`. That makes the field informative but not
-stable enough yet for canonical promotion or writes.
+seven other Lavos-area saves use era `3`. That makes the field informative but
+not stable enough yet for canonical promotion or writes.
 
 Why they remain preserved:
 

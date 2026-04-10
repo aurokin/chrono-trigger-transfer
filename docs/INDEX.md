@@ -22,6 +22,8 @@ Stop after Layer 1 if the task is high-level planning, repo setup, or architectu
 - [implementation/fixture-provenance.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/fixture-provenance.md)
 - [implementation/open-questions-and-experiments.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/open-questions-and-experiments.md)
 - [implementation/real-save-validation.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/real-save-validation.md)
+- [implementation/status-block-validation.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/status-block-validation.md)
+- [implementation/progress-validation.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/progress-validation.md)
 - [schemas/chrono-trigger-ir.schema.json](/home/auro/code/chrono_trigger_transfer/schemas/chrono-trigger-ir.schema.json)
 - [schemas/conversion-plan.schema.json](/home/auro/code/chrono_trigger_transfer/schemas/conversion-plan.schema.json)
 

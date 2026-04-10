@@ -44,6 +44,7 @@ progress:
     - Public DS evidence now includes the Deth Guild direct `.sav`, the Reddit / Google Drive raw save, and multiple raw saves extracted from GameFAQs Action Replay `.duc` / `.dst` containers even though the inspected GitHub save-editor / converter codebases did not yield embedded samples.
     - CT-010 is complete as a verified crosswalk/research task, and CT-011 / CT-012 are partially integrated behind the non-default `chrono_trigger.ds.safe_v2` profile.
     - Remaining knowledge gaps (MP location, story flags, era values, X/Y position) are documented in v2 write_policy unowned_notes and preserved as target template values.
+    - CT-011 and CT-012 now have dedicated validation notes so future write-surface expansion can be justified field by field instead of by broad profile claims.
 tasks:
   - id: CT-000
     title: Establish core repository boundaries and contracts
@@ -232,6 +233,7 @@ tasks:
       - MP field location in DS is unknown — preserved as target template value.
       - Unknown bytes at DS char offsets 0x16-0x17 not mapped.
       - Characters planner writes the confirmed non-EXP fields and logs level_copy as a derived value.
+      - Validation boundary is tracked in `docs/implementation/status-block-validation.md`.
     sources: [SRC-09]
 
   - id: CT-012
@@ -249,6 +251,7 @@ tasks:
       - Era indicator only 3 of ~7 values confirmed — not written.
       - X/Y position not confirmed — not written.
       - Progress planner writes timer only; world/map, position, and story_state are preserved with info-level issues.
+      - Validation boundary is tracked in `docs/implementation/progress-validation.md`.
     sources: [SRC-01, SRC-14, SRC-15]
 
   - id: CT-013

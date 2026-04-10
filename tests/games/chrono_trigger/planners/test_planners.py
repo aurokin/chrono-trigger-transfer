@@ -405,6 +405,19 @@ def test_characters_planner_emits_verified_stat_and_equipment_writes() -> None:
         for feature in plan.preserved_target_features
     )
     assert any(
+        assumption.field == "canonical.characters.Crono.level_copy"
+        and assumption.class_ == "derived"
+        for assumption in plan.assumptions
+    )
+    assert any(
+        feature.field == "canonical.characters.Crono.exp"
+        for feature in plan.preserved_target_features
+    )
+    assert any(
+        loss.field == "canonical.characters.Magus.equipment.weapon"
+        for loss in plan.losses
+    )
+    assert any(
         issue.field == "canonical.characters.Magus.equipment.weapon"
         and issue.classification == "lossy"
         for issue in plan.issues

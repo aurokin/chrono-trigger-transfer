@@ -131,3 +131,7 @@ Current status after later follow-on work:
 - `CT-010` is integrated for the item crosswalk
 - `CT-011` is partially integrated; MP remains unresolved and EXP is still treated as provisional
 - `CT-012` is partially integrated; timer work exists, but world/map splitting, story, era, and coordinate fields remain unresolved
+
+Dedicated follow-on validation notes now exist for the partially integrated work:
+- [status-block-validation.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/status-block-validation.md)
+- [progress-validation.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/progress-validation.md)

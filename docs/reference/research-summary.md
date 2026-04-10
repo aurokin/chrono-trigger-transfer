@@ -139,6 +139,10 @@ untouched until each mapping is verified.
 
 The repo can still carry broader opt-in groundwork behind a non-default profile, but the default user path should stay at this safer boundary until each added field group is fully validated. In practice, that means the current integrated v2 branch should not claim destructive inventory writes or world/map writes until template-aware merge and world/era splitting are implemented.
 
+That validation work is now being tracked explicitly in:
+- [status-block-validation.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/status-block-validation.md)
+- [progress-validation.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/progress-validation.md)
+
 ### D) Planner and writer work is now better grounded than the remaining DS reverse engineering
 The external research materially reduces source risk for:
 - SNES planner inputs,

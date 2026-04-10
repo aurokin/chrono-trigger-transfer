@@ -1026,6 +1026,11 @@ def test_v2_end_to_end_writes_confirmed_fields_and_preserves_blocked_ones() -> N
     )
 
     raw = _make_raw_file()
+    raw_mutable = bytearray(raw)
+    crono_block = ds_abs(1, STATUS_BLOCK_OFFSET)
+    raw_mutable[crono_block + 0x16] = 0xAA
+    raw_mutable[crono_block + 0x17] = 0xBB
+    raw = write_ds_slot_checksum(bytes(raw_mutable), 1)
     source = ChronoTriggerIr(
         meta={
             "game": "chrono-trigger",
@@ -1112,7 +1117,6 @@ def test_v2_end_to_end_writes_confirmed_fields_and_preserves_blocked_ones() -> N
     out = DsSlotWriter().apply_plan(raw, plan)
 
     # Character stats
-    crono_block = ds_abs(1, STATUS_BLOCK_OFFSET)
     assert int.from_bytes(
         out[crono_block + CHAR_LEVEL_OFFSET : crono_block + CHAR_LEVEL_OFFSET + 2],
         "little",
@@ -1130,6 +1134,8 @@ def test_v2_end_to_end_writes_confirmed_fields_and_preserves_blocked_ones() -> N
         out[crono_block + CHAR_EXP_OFFSET : crono_block + CHAR_EXP_OFFSET + 4]
         == raw[crono_block + CHAR_EXP_OFFSET : crono_block + CHAR_EXP_OFFSET + 4]
     )
+    assert out[crono_block + 0x16] == 0xAA
+    assert out[crono_block + 0x17] == 0xBB
 
     # Timer
     timer_abs = ds_abs(1, TIMER_OFFSET)

@@ -68,6 +68,10 @@ def test_build_snes_raw_inspection_report_reports_slots_and_checksums(tmp_path: 
     assert len(cast(str, report["sha256"])) == 64
     assert report["last_save_marker"] == 0
     assert report["checksum_expected"] == report["checksum_actual"]
+    assert report["occupied_slots"] == [1, 2]
+    assert report["empty_slots"] == [3]
+    assert report["valid_checksum_slots"] == [1, 2, 3]
+    assert report["invalid_checksum_slots"] == []
     assert cast(dict[str, Any], slot0["resources"])["gold"] == 654321
     assert cast(dict[str, Any], slot0["resources"])["save_count"] == 9
     assert slot0["party_active"] == ["Crono", "Marle", "Lucca"]
@@ -91,3 +95,16 @@ def test_write_snes_raw_inspection_snapshot_writes_json(tmp_path: Path) -> None:
 
     assert written_path == tmp_path / "fixture.inspect.json"
     assert written_path.exists()
+
+
+def test_build_snes_raw_inspection_report_reports_invalid_checksum_slots(tmp_path: Path) -> None:
+    path = tmp_path / "fixture.srm"
+    _write_snes_fixture(path)
+    raw = bytearray(path.read_bytes())
+    raw[0] ^= 0xFF
+    path.write_bytes(bytes(raw))
+
+    report = build_snes_raw_inspection_report(path)
+
+    assert report["valid_checksum_slots"] == [2, 3]
+    assert report["invalid_checksum_slots"] == [1]

@@ -33,11 +33,11 @@ This matrix separates what is ready now from what is blocked.
 | Helmet inventory | same flat arrays | `0x0980`, 39 × 4B | Confirmed | Crosswalk confirmed; safe write merge still blocked |
 | Accessories inventory | same flat arrays | `0x0A1C`, 59 × 4B | Confirmed | Crosswalk confirmed; safe write merge still blocked |
 | Consumable items | same flat arrays | `0x0B08`, 43 × 4B | Confirmed | Crosswalk confirmed; safe write merge still blocked |
-| Important items | same flat arrays | `0x0BB4`, 45 × 4B | Confirmed | Crosswalk confirmed; safe write merge still blocked |
+| Key items | same flat arrays | `0x0BB4`, 45 × 4B | Confirmed | Crosswalk confirmed; safe write merge still blocked |
 | Play time | `0x5E3` (6-byte h/m/s) | `0x0D4C` (u32le seconds) | Confirmed | Mirror at `0x21E8`; sub-second precision lost |
-| Map ID | `0x5F3` (u16le) | `0x0428` (u16le) | Provisional | Candidate field, but source world word still carries unresolved era semantics |
+| Map ID | `0x5F3` (u16le) | `0x0428` (u16le) | Provisional | Candidate field corroborated in corpus, but source world word still carries unresolved era semantics |
 | World / era | `0x5F3` | partially mapped | Provisional | Only 3 of ~7 era values confirmed |
-| X/Y position | `0x5F5` | unknown | Blocked | DS counterpart not confirmed |
+| X/Y position | `0x5F5` | candidate `0x042A` | Blocked | Candidate DS counterpart exists in corpus notes, but not yet safe to ship |
 | Story / event flags | not confirmed here | not confirmed here | Blocked | Needs dedicated reverse engineering |
 
 ## Current v1-safe default write set

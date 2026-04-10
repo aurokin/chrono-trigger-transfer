@@ -17,7 +17,7 @@ What we still do not know:
 - complete ID→item-name tables (we have ID mappings but not a full name dictionary)
 
 ### Current policy
-v2 writes DS inventory via the crosswalk. DS-exclusive items cannot be created from SNES source data.
+The crosswalk is integrated, but inventory writes are still blocked until a safe template-aware DS inventory merge exists. DS-exclusive items cannot be created from SNES source data and must currently be preserved from the target template.
 
 ## Q2 — What is the exact field map of the DS character status blocks? **[MOSTLY RESOLVED]**
 What we know:
@@ -39,7 +39,7 @@ What we still do not know:
 - per-block padding or flags in unmapped regions
 
 ### Current policy
-v2 writes all confirmed fields. MP preserved as target. Unknown bytes within the block are untouched.
+v2 writes the confirmed non-EXP fields in the block. MP and EXP are preserved as target values, and unknown bytes within the block are untouched.
 
 ## Q3 — Where are DS story flags and location fields? **[PARTIALLY RESOLVED]**
 What we know:
@@ -54,7 +54,7 @@ What we still do not know:
 - postgame / NG+ semantics
 
 ### Current policy
-v2 writes timer and map_id. Story flags, era, and coordinates preserved as target template values.
+v2 writes timer only. World/map, story flags, era, and coordinates are preserved as target template values until the source word is split cleanly.
 
 ## Q4 — What are the adjacent DS metadata fields near the confirmed party region? **[PARTIALLY RESOLVED]**
 The active-party roster order is now verified:
@@ -139,7 +139,7 @@ Deliverable:
 Resolved via source analysis (SRC-09) and binary diffing of the DS save corpus. Full field map in `data/confirmed_ds_offsets.json` under `character_status_blocks.field_map`. Remaining gap: MP offset unknown.
 
 ## Experiment E4 — derive DS item IDs **[RESOLVED]**
-Resolved via crosswalk analysis of SNES→DS category ranges, verified against real save data. Full crosswalk in `claude-findings/phase2-conversion/item-crosswalk.json` and implemented in `src/saveconv/games/chrono_trigger/crosswalk.py`.
+Resolved via crosswalk analysis of SNES→DS category ranges, verified against real save data, and implemented in `src/saveconv/games/chrono_trigger/crosswalk.py`.
 
 ## Experiment E5 — discover story/location fields
 Method:
@@ -152,7 +152,7 @@ Deliverable:
 - `ds_progress_notes.md`
 
 ## Experiment E6 — SNES↔DS item crosswalk **[RESOLVED]**
-Resolved. The crosswalk uses structural rules (identity for weapons, sequential 1-based for all other categories) rather than name-matching, which sidesteps the renamed-label problem entirely. Implemented in `src/saveconv/games/chrono_trigger/crosswalk.py`. Verification: consumable IDs name-matched 22/24 against 100% save extraction; equipment decoded across 3 real saves.
+Resolved as a read-side crosswalk. The crosswalk uses structural rules (identity for weapons, sequential 1-based for all other categories) rather than name-matching, which sidesteps the renamed-label problem entirely. Implemented in `src/saveconv/games/chrono_trigger/crosswalk.py`. Verification: consumable IDs name-matched 22/24 against 100% save extraction; equipment decoded across 3 real saves.
 
 ## Data collection discipline
 

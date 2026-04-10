@@ -57,7 +57,32 @@
       "entry_size": 96,
       "entry_count": 7,
       "source": "SRC-09",
-      "status": "range_confirmed_field_map_unknown"
+      "status": "partially_confirmed",
+      "field_map": {
+        "char_id": {"offset": 0, "size": 1},
+        "current_hp": {"offset": 8, "size": 2, "encoding": "u16le"},
+        "max_hp": {"offset": 10, "size": 2, "encoding": "u16le"},
+        "level": {"offset": 12, "size": 2, "encoding": "u16le"},
+        "level_copy": {"offset": 14, "size": 2, "encoding": "u16le"},
+        "max_hp_mirror": {"offset": 16, "size": 2, "encoding": "u16le"},
+        "base_power": {"offset": 18, "size": 1},
+        "base_stamina": {"offset": 19, "size": 1},
+        "base_speed": {"offset": 20, "size": 1},
+        "base_magic": {"offset": 21, "size": 1},
+        "base_hit": {"offset": 24, "size": 1},
+        "base_evade": {"offset": 25, "size": 1},
+        "exp": {"offset": 28, "size": 4, "encoding": "u32le", "status": "probable"},
+        "weapon": {"offset": 50, "size": 2, "encoding": "u16le"},
+        "armor": {"offset": 52, "size": 2, "encoding": "u16le"},
+        "helmet": {"offset": 54, "size": 2, "encoding": "u16le"},
+        "accessory": {"offset": 56, "size": 2, "encoding": "u16le"},
+        "current_power": {"offset": 68, "size": 1},
+        "current_stamina": {"offset": 69, "size": 1},
+        "current_speed": {"offset": 70, "size": 1},
+        "current_magic": {"offset": 71, "size": 1},
+        "current_hit": {"offset": 74, "size": 1},
+        "current_evade": {"offset": 75, "size": 1}
+      }
     },
     "weapons": {
       "offset": 1788,
@@ -83,13 +108,13 @@
       "entry_count": 59,
       "source": "SRC-09"
     },
-    "items": {
+    "consumable": {
       "offset": 2824,
       "entry_size": 4,
       "entry_count": 43,
       "source": "SRC-09"
     },
-    "important_items": {
+    "key_item": {
       "offset": 2996,
       "entry_size": 4,
       "entry_count": 45,
@@ -136,6 +161,28 @@
       "offset": 3400,
       "size": 4,
       "source": "SRC-08"
+    },
+    "timer": {
+      "offset": 3404,
+      "size": 4,
+      "encoding": "u32le",
+      "unit": "seconds",
+      "source": "empirical"
+    },
+    "timer_mirror": {
+      "offset": 8680,
+      "size": 4,
+      "encoding": "u32le",
+      "unit": "seconds",
+      "source": "empirical"
+    },
+    "map_id": {
+      "offset": 1064,
+      "size": 2,
+      "encoding": "u16le",
+      "status": "provisional",
+      "notes": "candidate map field; source world word still carries unresolved era semantics",
+      "source": "empirical"
     }
   },
   "inventory_entry": {
@@ -163,5 +210,38 @@
       "save_count"
     ],
     "preserve_everything_else": true
+  },
+  "write_policy_v2": {
+    "status": "integrated_not_default",
+    "owned_fields": [
+      "slot_checksum",
+      "character_names",
+      "airship_name",
+      "party_1",
+      "party_2",
+      "party_3",
+      "money",
+      "save_count",
+      "character_level",
+      "character_level_copy",
+      "character_current_hp",
+      "character_max_hp",
+      "character_max_hp_mirror",
+      "character_base_stats",
+      "character_current_stats",
+      "character_equipment",
+      "timer",
+      "timer_mirror"
+    ],
+    "preserve_everything_else": true,
+    "unowned_notes": [
+      "exp: probable DS field; not in safe_v2 owned writes",
+      "inventory arrays: target-aware merge not implemented",
+      "current_mp: DS offset unknown",
+      "story_state: not mapped",
+      "map_id: source world word still carries unresolved era semantics",
+      "era_indicator: only 3 of ~7 values confirmed",
+      "unknown_stats_0x16_0x17: not mapped"
+    ]
   }
 }

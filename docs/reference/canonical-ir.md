@@ -33,7 +33,7 @@ The parsed Chrono Trigger IR can contain fields the target writer still does not
 
 Example:
 - the SNES adapter may decode inventory,
-- the DS writer may intentionally ignore inventory until the crosswalk is ready.
+- the shipping `safe_v1` path may still intentionally ignore inventory while a broader non-default profile carries integrated groundwork.
 
 ### 4) Field planners should work by field group
 Do not let one large converter own everything.

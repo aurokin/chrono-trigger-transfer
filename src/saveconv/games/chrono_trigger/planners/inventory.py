@@ -9,7 +9,7 @@ from saveconv.games.chrono_trigger.planners.common import blocked_plan, planner_
 
 
 class InventoryPlanner:
-    """Keep inventory writes blocked until DS item dictionaries are verified."""
+    """Keep DS inventory writes blocked until template-aware merge exists."""
 
     field_group = "inventory"
 
@@ -34,8 +34,17 @@ class InventoryPlanner:
             source_slot=source_slot,
             target_slot=target_slot,
         )
+        if not profile.can_write(self.field_group):
+            return blocked_plan(
+                meta,
+                field_group=self.field_group,
+                reason="target profile does not allow inventory writes",
+            )
         return blocked_plan(
             meta,
             field_group=self.field_group,
-            reason="inventory mapping remains blocked pending CT-010 item dictionaries",
+            reason=(
+                "inventory crosswalk is integrated, but safe template-aware DS inventory merge "
+                "is not implemented"
+            ),
         )

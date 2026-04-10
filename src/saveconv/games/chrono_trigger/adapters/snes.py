@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Final
+from typing import Final, cast
 
 from saveconv.core.errors import SaveconvError
 from saveconv.games.chrono_trigger.ir import (
@@ -17,7 +17,6 @@ from saveconv.games.chrono_trigger.ir import (
     NativeDict,
     OpaqueDict,
     PositionDict,
-    ProgressCanonicalDict,
 )
 
 FILE_SIZE: Final[int] = 0x2000
@@ -36,6 +35,9 @@ WORLD_OFFSET: Final[int] = 0x5F3
 PLAYER_XY_OFFSET: Final[int] = 0x5F5
 CHARACTER_BLOCK_OFFSET: Final[int] = 0x200
 CHARACTER_BLOCK_SIZE: Final[int] = 0x50
+ITEM_TYPE_OFFSET: Final[int] = 0x000
+ITEM_COUNT_OFFSET: Final[int] = 0x100
+INVENTORY_SIZE: Final[int] = 256
 
 CHARACTER_NAMES: Final[tuple[str, ...]] = (
     "Crono",
@@ -164,7 +166,10 @@ class SnesSaveAdapter:
             == save_file.checksum_status.actual[slot_index]
         )
         timer_bytes = list(slot.data[TIME_OFFSET : TIME_OFFSET + TIME_SIZE])
+        timer_seconds = None if empty_slot else decode_timer_seconds(slot.data)
+        inventory_items = [] if empty_slot else cast(list[object], decode_inventory(slot.data))
         world_raw = read_u16le(slot.data, WORLD_OFFSET)
+        map_id = None if empty_slot else read_u16le(slot.data, WORLD_OFFSET)
         warnings: list[str] = []
         if party.unknown_ids:
             warnings.append(
@@ -209,12 +214,6 @@ class SnesSaveAdapter:
             "Ayla": characters["Ayla"].to_dict(),
             "Magus": characters["Magus"].to_dict(),
         }
-        progress: ProgressCanonicalDict = {
-            "timer": None,
-            "world": None,
-            "position": position,
-            "story_state": None,
-        }
         format_specific: FormatSpecificDict = {
             "slot_offset": slot.offset,
             "last_save_marker": save_file.last_save_marker,
@@ -252,11 +251,16 @@ class SnesSaveAdapter:
             },
             "characters": canonical_characters,
             "inventory": {
-                "native_items": [],
+                "native_items": inventory_items,
                 "canonical_items": [],
-                "mapping_ready": False,
+                "mapping_ready": not empty_slot,
             },
-            "progress": progress,
+            "progress": {
+                "timer": {"seconds": timer_seconds} if timer_seconds is not None else None,
+                "world": {"map_id": map_id} if map_id is not None else None,
+                "position": position,
+                "story_state": None,
+            },
         }
         native: NativeDict = {
             "source": {
@@ -309,9 +313,11 @@ class SnesSaveAdapter:
                 "canonical.characters.current_hp": character_field_confidence,
                 "canonical.characters.max_hp": character_field_confidence,
                 "canonical.characters.current_mp": character_field_confidence,
-                "canonical.inventory": "unknown",
-                "canonical.progress.timer": "unknown",
-                "canonical.progress.world": "unknown",
+                "canonical.characters.stats": character_field_confidence,
+                "canonical.characters.equipment": character_field_confidence,
+                "canonical.inventory": "unknown" if empty_slot else "confirmed",
+                "canonical.progress.timer": "unknown" if empty_slot else "derived",
+                "canonical.progress.world": "unknown" if empty_slot else "provisional",
                 "canonical.progress.position": progress_position_confidence,
                 "canonical.progress.story_state": "unknown",
             },
@@ -503,5 +509,57 @@ def decode_character_stats(slot_bytes: bytes) -> dict[str, CharacterCanonical]:
             current_hp=read_u16le(block, 0x03),
             max_hp=read_u16le(block, 0x05),
             current_mp=read_u16le(block, 0x07),
+            stats={
+                "base_power": block[0x0B],
+                "base_stamina": block[0x0C],
+                "base_speed": block[0x0D],
+                "base_magic": block[0x0E],
+                "base_hit": block[0x0F],
+                "base_evade": block[0x10],
+                "base_magdef": block[0x11],
+                "current_power": block[0x36],
+                "current_stamina": block[0x37],
+                "current_speed": block[0x38],
+                "current_magic": block[0x39],
+                "current_hit": block[0x3A],
+                "current_evade": block[0x3B],
+            },
+            equipment={
+                "weapon": block[0x27],
+                "helmet": block[0x28],
+                "armor": block[0x29],
+                "accessory": block[0x2A],
+            },
         )
     return characters
+
+
+def decode_inventory(
+    slot_bytes: bytes,
+) -> list[dict[str, int]]:
+    """Decode the SNES flat inventory into a list of (snes_id, count) entries."""
+
+    items: list[dict[str, int]] = []
+    for i in range(INVENTORY_SIZE):
+        snes_id = slot_bytes[ITEM_TYPE_OFFSET + i]
+        count = slot_bytes[ITEM_COUNT_OFFSET + i]
+        if snes_id == 0 or count == 0:
+            continue
+        items.append({"snes_id": snes_id, "count": count})
+    return items
+
+
+def decode_timer_seconds(slot_bytes: bytes) -> int | None:
+    """Convert the 6-byte SNES timer at TIME_OFFSET to total seconds.
+
+    Format per Data Crystal: MS, SS, MM, HH across 6 bytes.
+    Interpreted as: u16 LE sub-seconds, u8 seconds, u8 minutes, u16 LE hours.
+    """
+
+    timer = slot_bytes[TIME_OFFSET : TIME_OFFSET + TIME_SIZE]
+    if len(timer) < TIME_SIZE:
+        return None
+    seconds = timer[2]
+    minutes = timer[3]
+    hours = read_u16le(timer, 4)
+    return hours * 3600 + minutes * 60 + seconds

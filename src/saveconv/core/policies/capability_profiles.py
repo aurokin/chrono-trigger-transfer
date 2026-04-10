@@ -53,8 +53,10 @@ CHRONO_TRIGGER_DS_SAFE_V2 = CapabilityProfile(
         "names", "resources", "party", "characters", "inventory", "progress",
     }),
     description=(
-        "Full SNES->DS write ownership for names, resources, party, character stats "
-        "and equipment, inventory (category-converted), timer, and map location."
+        "Integrated advanced SNES->DS write ownership for names, resources, party, "
+        "confirmed character stats and equipment plus timer mirroring. Inventory "
+        "crosswalk and map-location work are integrated but still blocked behind "
+        "preservation boundaries. Not the shipping CLI default."
     ),
 )
 

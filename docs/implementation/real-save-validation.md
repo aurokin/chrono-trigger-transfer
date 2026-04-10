@@ -127,5 +127,7 @@ Completed since the original adapter gate:
 - `CT-003` for `.dsv` unwrap/rewrap
 - `CT-009` for active-party roster verification
 
-Still pending after this validation pass:
-- `CT-010` through `CT-012` for DS field reverse engineering
+Current status after later follow-on work:
+- `CT-010` is integrated for the item crosswalk
+- `CT-011` is partially integrated; MP remains unresolved and EXP is still treated as provisional
+- `CT-012` is partially integrated; timer work exists, but world/map splitting, story, era, and coordinate fields remain unresolved

@@ -11,7 +11,7 @@
 - Implemented: core contracts/registry scaffold, SNES raw save adapter, DS raw save adapter, DeSmuME `.dsv` wrapper adapter, the direction-neutral Chrono Trigger IR, the first safe field-planner bundle with target capability profiles, the safe DS target-slot patch writer, the mismatch/loss decision plumbing that planners and reports depend on, and the first real SNES -> DS conversion CLI path.
 - Validated locally with `uv run pytest -q`, `uv run basedpyright`, and `uv run ruff check src tests`.
 - DS adapter work now covers raw `.sav` parsing, IR extraction, real-save validation notes, and `.dsv` unwrap/rewrap support.
-- CT-005 is now in place: names, resources, and verified active-party bytes can emit explicit DS slot writes under `chrono_trigger.ds.safe_v1`, while characters, inventory, and progress stay blocked until their DS mappings are verified.
+- CT-005 is now in place: names, resources, and verified active-party bytes ship under `chrono_trigger.ds.safe_v1`. An integrated `chrono_trigger.ds.safe_v2` profile now exists in code for broader character/progress work, while inventory crosswalk logic and map/location research remain integrated but blocked behind preservation boundaries.
 - CT-006 is now in place: the DS slot writer patches exactly one target slot, applies only explicit plan writes, recomputes only that slot checksum, and preserves all other bytes including non-target slots, DS header bytes, and unknown tail bytes.
 - CT-005A is now in place: policy-aware plan resolution, decisions-file loading, reusable CLI decision parsing helpers for future conversion commands, prompt-bundle derivation, sidecar manifest scaffolding, and report construction from resolved plans.
 - CT-007 is now in place: `ct-convert snes-to-ds` can parse one SNES slot, normalize a raw or `.dsv` DS template, build and resolve the conversion plan, dry-run the plan as JSON, apply the DS writer, rewrap `.dsv` output when needed, and emit a machine-readable report file.
@@ -36,7 +36,7 @@
 - Public SNES raw fixture archives are now available for regression hardening, and the repo now has a matching SNES inspection/snapshot workflow plus a validated local public-fixture manifest.
 - Public DS save samples now include a small validated local corpus: the Deth Guild direct `.sav`, the Reddit / Google Drive raw save, and multiple raw saves extracted from GameFAQs Action Replay containers.
 - CI is now an explicit deliverable for the current quality bar, and operator/provenance docs exist for the shipped SNES -> DS path.
-- Next planned work: keep ingesting public fixtures through the provenance workflow, harden SNES-side regression coverage with the public corpus, and move into read-side DS item/status/location verification now that CT-009 is complete.
+- Next planned work: keep ingesting public fixtures through the provenance workflow, harden SNES-side regression coverage with the public corpus, and finish the remaining CT-011 / CT-012 validation needed before any wider CLI exposure beyond `safe_v1`.
 
 ## Progressive Read Order
 

@@ -18,9 +18,11 @@ from saveconv.games.chrono_trigger.adapters.snes import (
     SnesAdapterError,
     SnesSaveAdapter,
     compute_slot_checksum,
+    decode_inventory,
     decode_party,
     decode_slot_names,
     decode_snes_name,
+    decode_timer_seconds,
     extract_slots,
     names_have_unknown_bytes,
     read_u16le,
@@ -327,6 +329,7 @@ def test_adapter_extracts_core_ir_fields() -> None:
     names = cast(dict[str, Any], canonical["names"])
     name_characters = cast(dict[str, Any], names["characters"])
     progress = cast(dict[str, Any], canonical["progress"])
+    inventory = cast(dict[str, Any], canonical["inventory"])
     confidence = cast(dict[str, Any], ir["confidence"])
 
     assert meta["game"] == "chrono-trigger"
@@ -338,10 +341,17 @@ def test_adapter_extracts_core_ir_fields() -> None:
     assert party["active"] == ["Crono", "Marle", "Lucca"]
     assert name_characters["Crono"] == "Crono"
     assert names["epoch"] == "Epoch"
-    assert progress["timer"] is None
-    assert progress["world"] is None
+    assert progress["timer"] == {"seconds": 1541 * 3600 + 4 * 60 + 3}
+    assert progress["world"] == {"map_id": 0x1234}
     assert progress["position"] == {"x": 0x56, "y": 0x78}
+    assert inventory["native_items"] == []
+    assert inventory["mapping_ready"] is True
     assert confidence["canonical.characters"] == "provisional"
+    assert confidence["canonical.characters.stats"] == "confirmed"
+    assert confidence["canonical.characters.equipment"] == "confirmed"
+    assert confidence["canonical.inventory"] == "confirmed"
+    assert confidence["canonical.progress.timer"] == "derived"
+    assert confidence["canonical.progress.world"] == "provisional"
 
 
 def test_adapter_downgrades_name_confidence_for_placeholder_decodes() -> None:
@@ -379,21 +389,37 @@ def test_adapter_extracts_confirmed_character_stats() -> None:
     magus = cast(dict[str, Any], canonical_characters["Magus"])
     confidence = cast(dict[str, Any], ir["confidence"])
 
-    assert crono == {
-        "level": 12,
-        "exp": 34567,
-        "current_hp": 222,
-        "max_hp": 250,
-        "current_mp": 18,
-    }
-    assert magus == {
-        "level": 44,
-        "exp": 456789,
-        "current_hp": 666,
-        "max_hp": 777,
-        "current_mp": 88,
-    }
+    assert crono["level"] == 12
+    assert crono["exp"] == 34567
+    assert crono["current_hp"] == 222
+    assert crono["max_hp"] == 250
+    assert crono["current_mp"] == 18
+    assert crono["stats"]["base_power"] == 0
+    assert crono["equipment"]["weapon"] == 0
+    assert magus["level"] == 44
+    assert magus["exp"] == 456789
+    assert magus["current_hp"] == 666
+    assert magus["max_hp"] == 777
+    assert magus["current_mp"] == 88
     assert confidence["canonical.characters.level"] == "confirmed"
+
+
+def test_decode_inventory_returns_only_nonzero_entries() -> None:
+    slot = bytearray(SLOT_SIZE)
+    # item_type[5] = 0x10, item_count[5] = 3
+    slot[0x005] = 0x10
+    slot[0x105] = 3
+    # item_type[6] = 0x11, item_count[6] = 0 -> skipped (zero count)
+    slot[0x006] = 0x11
+    slot[0x106] = 0
+
+    assert decode_inventory(bytes(slot)) == [{"snes_id": 0x10, "count": 3}]
+
+
+def test_decode_timer_seconds_returns_none_for_short_input() -> None:
+    # decode_timer_seconds expects a full slot buffer; pass a buffer too short for TIME_OFFSET+6
+    short = bytearray(TIME_OFFSET + 2)
+    assert decode_timer_seconds(bytes(short)) is None
 
 
 def test_adapter_exposes_native_timer_world_offsets_and_checksums() -> None:

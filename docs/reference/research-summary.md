@@ -122,7 +122,7 @@ These are not direct quotes from any one source; they are engineering inferences
 Because the DS file contains known slot-local data plus unknown/opaque data, the converter should require a known-good template DS save and modify only one target slot inside it.
 
 ### B) Ship a “safe transplant” before a “full migration”
-A useful first version can move:
+The shipped default should continue to move only the safest fields:
 - names,
 - party composition,
 - gold,
@@ -136,6 +136,8 @@ while leaving:
 - extras
 
 untouched until each mapping is verified.
+
+The repo can still carry broader opt-in groundwork behind a non-default profile, but the default user path should stay at this safer boundary until each added field group is fully validated. In practice, that means the current integrated v2 branch should not claim destructive inventory writes or world/map writes until template-aware merge and world/era splitting are implemented.
 
 ### D) Planner and writer work is now better grounded than the remaining DS reverse engineering
 The external research materially reduces source risk for:

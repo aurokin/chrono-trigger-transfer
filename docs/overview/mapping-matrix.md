@@ -26,16 +26,16 @@ This matrix separates what is ready now from what is blocked.
 | Character base stats | 6 u8 at `+0x0B..+0x10` | 6 u8 at `+0x12..+0x15,+0x18..+0x19` | Confirmed | Direct byte copy |
 | Character current stats | 6 u8 at `+0x36..+0x3B` | 6 u8 at `+0x44..+0x47,+0x4A..+0x4B` | Confirmed | Direct byte copy |
 | Character equipment | 4 u8 at `+0x27..+0x2A` | 4 u16le at `+0x32..+0x38` | Confirmed | SNES u8→DS u16 via category-prefix crosswalk |
-| Character experience | `+0x15` (u24le) | `+0x1C` (u32le) | Provisional | Direct widening; XP curves may differ |
+| Character experience | `+0x15` (u24le) | `+0x1C` (u32le) | Provisional | Direct widening candidate; preserved in the current v2 profile |
 | Character MP | `+0x0E` (u16le) | unknown | Blocked | DS MP offset not located |
 | Weapons inventory | `0x000 + 0x100` flat arrays | `0x06FC`, 111 × 4B | Confirmed | SNES→DS crosswalk via category prefix |
-| Armor inventory | same flat arrays | `0x08B8`, 50 × 4B | Confirmed | Sequential 1-based from 0x1001 |
-| Helmet inventory | same flat arrays | `0x0980`, 39 × 4B | Confirmed | Sequential 1-based from 0x2001 |
-| Accessories inventory | same flat arrays | `0x0A1C`, 59 × 4B | Confirmed | Sequential 1-based from 0x3001 |
-| Consumable items | same flat arrays | `0x0B08`, 43 × 4B | Confirmed | Sequential 1-based from 0x4001 |
-| Important items | same flat arrays | `0x0BB4`, 45 × 4B | Confirmed | Sequential 1-based from 0x5001 |
+| Armor inventory | same flat arrays | `0x08B8`, 50 × 4B | Confirmed | Crosswalk confirmed; safe write merge still blocked |
+| Helmet inventory | same flat arrays | `0x0980`, 39 × 4B | Confirmed | Crosswalk confirmed; safe write merge still blocked |
+| Accessories inventory | same flat arrays | `0x0A1C`, 59 × 4B | Confirmed | Crosswalk confirmed; safe write merge still blocked |
+| Consumable items | same flat arrays | `0x0B08`, 43 × 4B | Confirmed | Crosswalk confirmed; safe write merge still blocked |
+| Important items | same flat arrays | `0x0BB4`, 45 × 4B | Confirmed | Crosswalk confirmed; safe write merge still blocked |
 | Play time | `0x5E3` (6-byte h/m/s) | `0x0D4C` (u32le seconds) | Confirmed | Mirror at `0x21E8`; sub-second precision lost |
-| Map ID | `0x5F3` (u16le) | `0x0428` (u16le) | Confirmed | SNES-compatible direct copy |
+| Map ID | `0x5F3` (u16le) | `0x0428` (u16le) | Provisional | Candidate field, but source world word still carries unresolved era semantics |
 | World / era | `0x5F3` | partially mapped | Provisional | Only 3 of ~7 era values confirmed |
 | X/Y position | `0x5F5` | unknown | Blocked | DS counterpart not confirmed |
 | Story / event flags | not confirmed here | not confirmed here | Blocked | Needs dedicated reverse engineering |
@@ -51,15 +51,16 @@ The converter owns exactly these DS writes in v1:
 - target slot Epoch-name buffer
 - target slot active-party bytes
 
-## Current v2-safe default write set
-
-The v2 profile (`chrono_trigger.ds.safe_v2`) adds all confirmed field groups:
+## Current integrated v2-safe write set
+The v2 profile (`chrono_trigger.ds.safe_v2`) is integrated in code but is not the shipping CLI default. It currently adds these owned writes on top of v1:
 
 - everything in v1, plus:
-- target slot character status blocks (level, HP, base stats, current stats, equipment, exp)
-- target slot inventory arrays (weapons, armors, helmets, accessories, consumables, key items)
+- target slot character status fields for level, HP, base stats, current stats, and equipment
 - target slot timer + mirror
-- target slot map ID
+
+Integrated but still blocked behind preservation boundaries:
+- target slot inventory arrays (crosswalk exists, but safe template-aware merge is not implemented)
+- target slot map/world word (candidate map field still carries unresolved era semantics)
 
 ## Preserve-only set (both v1 and v2)
 
@@ -68,8 +69,11 @@ The converter preserves these without attempting semantic edits:
 - DS header bytes
 - other DS slots
 - DS-only feature state (Arena, Lost Sanctum, Dimensional Vortex)
+- character EXP (still provisional)
 - character MP (DS offset unknown)
+- inventory arrays (crosswalk exists, but target-aware merge is not implemented)
 - story/event flags (not mapped)
+- world/map word (still mixed with unresolved era semantics)
 - era indicator (partially mapped, not written)
 - X/Y position (not mapped)
 - unknown tail bytes

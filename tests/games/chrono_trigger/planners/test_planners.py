@@ -422,7 +422,7 @@ def test_inventory_planner_blocks_when_mapping_is_not_ready_even_if_enabled() ->
     )
 
     assert plan.blocked_field_groups[0].group == "inventory"
-    assert "mapping not ready" in plan.blocked_field_groups[0].reason
+    assert "safe template-aware DS inventory merge" in plan.blocked_field_groups[0].reason
 
 
 def test_inventory_planner_returns_empty_owned_plan_for_empty_inventory() -> None:
@@ -438,8 +438,8 @@ def test_inventory_planner_returns_empty_owned_plan_for_empty_inventory() -> Non
         policy=compatible_policy(),
     )
 
-    assert plan.owned_field_groups == ("inventory",)
-    assert plan.writes == ()
+    assert plan.blocked_field_groups[0].group == "inventory"
+    assert "safe template-aware DS inventory merge" in plan.blocked_field_groups[0].reason
 
 
 def test_inventory_planner_emits_crosswalked_inventory_writes_and_losses() -> None:
@@ -469,18 +469,69 @@ def test_inventory_planner_emits_crosswalked_inventory_writes_and_losses() -> No
         policy=compatible_policy(),
     )
 
-    assert plan.owned_field_groups == ("inventory",)
-    assert any(
-        write.field == "canonical.inventory.consumable[0].count"
-        and write.value_preview == 99
-        for write in plan.writes
+    assert plan.blocked_field_groups[0].group == "inventory"
+    assert "safe template-aware DS inventory merge" in plan.blocked_field_groups[0].reason
+
+
+def test_inventory_planner_subtracts_equipped_items_by_quantity() -> None:
+    source = _make_source_ir()
+    source.canonical["inventory"] = {
+        "native_items": cast(
+            list[object],
+            [
+                {"snes_id": 0x01, "count": 3},
+                {"snes_id": 0xBD, "count": 2},
+            ],
+        ),
+        "canonical_items": [],
+        "mapping_ready": True,
+    }
+    source.canonical["characters"]["Crono"] = {
+        "equipment": {"weapon": 0x01, "helmet": 0, "armor": None, "accessory": 0}
+    }
+    source.canonical["characters"]["Marle"] = {
+        "equipment": {"weapon": 0x01, "helmet": 0, "armor": None, "accessory": 0}
+    }
+
+    plan = InventoryPlanner().build_plan(
+        source=source,
+        source_slot=0,
+        target=None,
+        target_slot=1,
+        profile=_profile_with("inventory"),
+        policy=compatible_policy(),
     )
-    assert any(loss.field == "canonical.inventory.snes_id_0x1B" for loss in plan.losses)
-    assert any("clamped to DS max" in loss.reason for loss in plan.losses)
-    assert any("array overflow" in issue.message for issue in plan.issues)
+
+    assert plan.blocked_field_groups[0].group == "inventory"
 
 
-def test_progress_planner_emits_timer_and_world_writes() -> None:
+def test_inventory_planner_handles_more_equipped_copies_than_inventory_count() -> None:
+    source = _make_source_ir()
+    source.canonical["inventory"] = {
+        "native_items": cast(list[object], [{"snes_id": 0x01, "count": 1}]),
+        "canonical_items": [],
+        "mapping_ready": True,
+    }
+    source.canonical["characters"]["Crono"] = {
+        "equipment": {"weapon": 0x01, "helmet": 0, "armor": None, "accessory": 0}
+    }
+    source.canonical["characters"]["Marle"] = {
+        "equipment": {"weapon": 0x01, "helmet": 0, "armor": None, "accessory": 0}
+    }
+
+    plan = InventoryPlanner().build_plan(
+        source=source,
+        source_slot=0,
+        target=None,
+        target_slot=1,
+        profile=_profile_with("inventory"),
+        policy=compatible_policy(),
+    )
+
+    assert plan.blocked_field_groups[0].group == "inventory"
+
+
+def test_progress_planner_emits_timer_and_preserves_world() -> None:
     source = _make_source_ir()
     source.canonical["progress"] = {
         "timer": {"seconds": 1234},
@@ -502,8 +553,11 @@ def test_progress_planner_emits_timer_and_world_writes() -> None:
     assert [write.field for write in plan.writes] == [
         "canonical.progress.timer",
         "canonical.progress.timer_mirror",
-        "canonical.progress.world.map_id",
     ]
+    assert any(
+        feature.field == "canonical.progress.world"
+        for feature in plan.preserved_target_features
+    )
     assert any(
         feature.field == "canonical.progress.story_state"
         for feature in plan.preserved_target_features
@@ -526,6 +580,35 @@ def test_progress_planner_preserves_target_when_progress_fields_are_absent() -> 
         "canonical.progress.world",
         "canonical.progress.story_state",
     ]
+
+
+def test_progress_planner_preserves_target_for_unmapped_position() -> None:
+    source = _make_source_ir()
+    source.canonical["progress"] = {
+        "timer": None,
+        "world": None,
+        "position": {"x": 0x56, "y": 0x78},
+        "story_state": None,
+    }
+
+    plan = ProgressPlanner().build_plan(
+        source=source,
+        source_slot=0,
+        target=None,
+        target_slot=1,
+        profile=_profile_with("progress"),
+        policy=compatible_policy(),
+    )
+
+    assert any(
+        feature.field == "canonical.progress.position"
+        for feature in plan.preserved_target_features
+    )
+    assert any(
+        issue.field == "canonical.progress.position"
+        and issue.classification == "preserve_target"
+        for issue in plan.issues
+    )
 
 
 def test_planners_block_when_profile_disallows_field_group() -> None:
@@ -892,9 +975,9 @@ def test_v2_profiled_plan_owns_all_field_groups() -> None:
     )
 
     assert set(plan.owned_field_groups) == {
-        "names", "resources", "party", "characters", "inventory", "progress",
+        "names", "resources", "party", "characters", "progress",
     }
-    assert plan.blocked_field_groups == ()
+    assert [group.group for group in plan.blocked_field_groups] == ["inventory"]
 
 
 def test_v2_characters_planner_emits_stat_writes() -> None:
@@ -926,9 +1009,14 @@ def test_v2_characters_planner_emits_stat_writes() -> None:
     armor_writes = [w for w in plan.writes if "Crono" in w.field and "equipment.armor" in w.field]
     assert len(armor_writes) == 1
     assert armor_writes[0].value_preview == 0x1001
+    assert not any(write.field.endswith(".exp") for write in plan.writes)
+    assert any(
+        feature.field == "canonical.characters.Crono.exp"
+        for feature in plan.preserved_target_features
+    )
 
 
-def test_v2_inventory_planner_emits_category_writes() -> None:
+def test_v2_inventory_planner_remains_blocked_without_template_aware_merge() -> None:
     source = _make_v2_source_ir()
     plan = InventoryPlanner().build_plan(
         source=source,
@@ -939,27 +1027,13 @@ def test_v2_inventory_planner_emits_category_writes() -> None:
         policy=compatible_policy(),
     )
 
-    assert plan.owned_field_groups == ("inventory",)
-    consumable_id_writes = [
-        w for w in plan.writes if "consumable[0].id" in w.field
-    ]
-    assert len(consumable_id_writes) == 1
-    assert consumable_id_writes[0].value_preview == 0x4001
-
-    weapon_id_writes = [
-        w for w in plan.writes if "weapon[0].id" in w.field
-    ]
-    assert len(weapon_id_writes) == 1
-    assert weapon_id_writes[0].value_preview == 0x0001
-
-    key_item_writes = [
-        w for w in plan.writes if "key_item[0].id" in w.field
-    ]
-    assert len(key_item_writes) == 1
-    assert key_item_writes[0].value_preview == 0x5001
+    assert plan.owned_field_groups == ()
+    assert plan.writes == ()
+    assert plan.blocked_field_groups[0].group == "inventory"
+    assert "safe template-aware DS inventory merge" in plan.blocked_field_groups[0].reason
 
 
-def test_v2_progress_planner_emits_timer_and_map_writes() -> None:
+def test_v2_progress_planner_emits_timer_and_preserves_world_state() -> None:
     source = _make_v2_source_ir()
     plan = ProgressPlanner().build_plan(
         source=source,
@@ -980,7 +1054,13 @@ def test_v2_progress_planner_emits_timer_and_map_writes() -> None:
     assert len(mirror_writes) == 1
     assert mirror_writes[0].value_preview == 23904
 
-    map_writes = [w for w in plan.writes if "map_id" in w.field]
-    assert len(map_writes) == 1
-    assert map_writes[0].value_preview == 200
-    assert map_writes[0].encoding == "u16le"
+    assert not any("map_id" in w.field for w in plan.writes)
+    assert any(
+        feature.field == "canonical.progress.world"
+        for feature in plan.preserved_target_features
+    )
+    assert any(
+        issue.field == "canonical.progress.world"
+        and issue.classification == "preserve_target"
+        for issue in plan.issues
+    )

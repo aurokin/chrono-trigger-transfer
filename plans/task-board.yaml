@@ -15,12 +15,11 @@ progress:
     - CT-008
     - CT-009
     - CT-010
-    - CT-011
-    - CT-012
   implemented_early:
     - CT-004
   next_up:
-    - CT-013
+    - CT-011
+    - CT-012
   notes:
     - SNES raw adapter work is implemented with contract, regression, and schema coverage.
     - External research now independently corroborates the SNES SRAM layout and checksum model through `EpochEditor`.
@@ -43,7 +42,7 @@ progress:
     - CI can now lock the current quality bar to the same Ruff, BasedPyright, and pytest commands used locally.
     - Public SNES raw fixture archives are now available for regression hardening, and a small public DS raw fixture corpus is now validated locally as exploration input.
     - Public DS evidence now includes the Deth Guild direct `.sav`, the Reddit / Google Drive raw save, and multiple raw saves extracted from GameFAQs Action Replay `.duc` / `.dst` containers even though the inspected GitHub save-editor / converter codebases did not yield embedded samples.
-    - CT-010, CT-011, and CT-012 are now complete. The v2 capability profile enables all six field-group planners with character stats/equipment, inventory crosswalk, timer, and map_id writes.
+    - CT-010 is complete as a verified crosswalk/research task, and CT-011 / CT-012 are partially integrated behind the non-default `chrono_trigger.ds.safe_v2` profile.
     - Remaining knowledge gaps (MP location, story flags, era values, X/Y position) are documented in v2 write_policy unowned_notes and preserved as target template values.
 tasks:
   - id: CT-000
@@ -214,7 +213,7 @@ tasks:
       - Completed. The SNES→DS item crosswalk covers all 6 categories (weapons, armors, helmets, accessories, consumables, key items).
       - Weapons use identity mapping; non-weapons use sequential 1-based indexing with DS category prefixes (0x1000-0x5000).
       - Crosswalk module at `src/saveconv/games/chrono_trigger/crosswalk.py` with full test coverage.
-      - Inventory planner converts SNES flat arrays to DS category-separated arrays, filtering equipped items and clamping counts.
+      - The crosswalk is integrated in code, but inventory writes remain blocked until a safe template-aware DS inventory merge is implemented.
       - DS-exclusive items (11 weapons, 7 armors, 4 helmets, 9 accessories) are documented but not in the crosswalk (no SNES source).
     sources: [SRC-09, SRC-12]
 
@@ -227,11 +226,12 @@ tasks:
       - At least one stat fixture per field exists
       - Mapping documented and tested
     notes:
-      - Completed for all fields except MP. DS character block is 96 bytes at slot-local 0x045C + i*96.
-      - Mapped fields: level (u16le), level_copy, current_hp, max_hp, max_hp_mirror, exp (u32le), 6 base stats (u8), 6 current stats (u8), 4 equipment slots (u16le category-prefixed).
+      - Partially completed. DS character block is 96 bytes at slot-local 0x045C + i*96.
+      - Mapped write-owned fields: level (u16le), level_copy, current_hp, max_hp, max_hp_mirror, 6 base stats (u8), 6 current stats (u8), 4 equipment slots (u16le category-prefixed).
+      - EXP candidate at +0x1C remains provisional and is preserved as the target template value in the current v2 profile.
       - MP field location in DS is unknown — preserved as target template value.
       - Unknown bytes at DS char offsets 0x16-0x17 not mapped.
-      - Characters planner writes all confirmed fields; assumptions logged for derived values (level_copy, exp widening).
+      - Characters planner writes the confirmed non-EXP fields and logs level_copy as a derived value.
     sources: [SRC-09]
 
   - id: CT-012
@@ -243,11 +243,12 @@ tasks:
       - Location/map/coordinate fields are identified
       - DS-only feature interaction risks are documented
     notes:
-      - Partially completed. Timer mapped to DS u32le seconds at 0x0D4C + mirror at 0x21E8. Map ID at 0x0428 (SNES-compatible direct copy).
+      - Partially completed. Timer mapped to DS u32le seconds at 0x0D4C + mirror at 0x21E8.
+      - Map ID candidate remains provisional because the source world word still carries unresolved era semantics.
       - Story/event flags remain unmapped — preserved as target.
       - Era indicator only 3 of ~7 values confirmed — not written.
       - X/Y position not confirmed — not written.
-      - Progress planner writes timer and map_id; story_state preserved with info-level issue.
+      - Progress planner writes timer only; world/map, position, and story_state are preserved with info-level issues.
     sources: [SRC-01, SRC-14, SRC-15]
 
   - id: CT-013
@@ -321,6 +322,7 @@ release_gates:
       - story_write
       - reverse_shipping_mode
     notes:
-      - Adds character stats/equipment, inventory crosswalk, timer, and map_id to the v1 set
+      - Adds character stats/equipment and timer to the v1 set
+      - Inventory crosswalk and world/map research are integrated but still blocked behind preservation boundaries
       - MP field location unknown; story/event flags unmapped; era indicator partially mapped
-      - Experience uses direct widening (u24→u32) which may diverge if XP curves differ between platforms
+      - Experience remains provisional and preserved as the target template value

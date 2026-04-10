@@ -1008,11 +1008,12 @@ def test_ds_slot_writer_rejects_invalid_template_header() -> None:
         raise AssertionError("expected header validation failure")
 
 
-def test_v2_end_to_end_writes_stats_inventory_progress() -> None:
-    """Full v2 pipeline: SNES IR -> profiled plan -> DS writer -> verify bytes."""
+def test_v2_end_to_end_writes_confirmed_fields_and_preserves_blocked_ones() -> None:
+    """Partial v2 pipeline keeps blocked inventory/world bytes unchanged."""
 
     from saveconv.games.chrono_trigger.adapters.ds import (
         CHAR_BASE_POWER_OFFSET,
+        CHAR_EXP_OFFSET,
         CHAR_HP_OFFSET,
         CHAR_LEVEL_OFFSET,
         CHAR_WEAPON_OFFSET,
@@ -1106,7 +1107,8 @@ def test_v2_end_to_end_writes_stats_inventory_progress() -> None:
         policy=compatible_policy(),
     )
 
-    assert plan.blocked_field_groups == ()
+    assert [group.group for group in plan.blocked_field_groups] == ["inventory"]
+    assert "safe template-aware DS inventory merge" in plan.blocked_field_groups[0].reason
     out = DsSlotWriter().apply_plan(raw, plan)
 
     # Character stats
@@ -1124,6 +1126,10 @@ def test_v2_end_to_end_writes_stats_inventory_progress() -> None:
         out[crono_block + CHAR_WEAPON_OFFSET : crono_block + CHAR_WEAPON_OFFSET + 2],
         "little",
     ) == 0x0F
+    assert (
+        out[crono_block + CHAR_EXP_OFFSET : crono_block + CHAR_EXP_OFFSET + 4]
+        == raw[crono_block + CHAR_EXP_OFFSET : crono_block + CHAR_EXP_OFFSET + 4]
+    )
 
     # Timer
     timer_abs = ds_abs(1, TIMER_OFFSET)
@@ -1131,16 +1137,15 @@ def test_v2_end_to_end_writes_stats_inventory_progress() -> None:
     assert int.from_bytes(out[timer_abs : timer_abs + 4], "little") == 23904
     assert int.from_bytes(out[mirror_abs : mirror_abs + 4], "little") == 23904
 
-    # Map ID
+    # Map ID preserved
     map_abs = ds_abs(1, MAP_ID_OFFSET)
-    assert int.from_bytes(out[map_abs : map_abs + 2], "little") == 200
+    assert out[map_abs : map_abs + 2] == raw[map_abs : map_abs + 2]
 
-    # Inventory
+    # Inventory preserved
     cons_abs = ds_abs(1, CONSUMABLES_OFFSET)
-    assert int.from_bytes(out[cons_abs : cons_abs + 2], "little") == 0x4001
-    assert int.from_bytes(out[cons_abs + 2 : cons_abs + 4], "little") == 10
+    assert out[cons_abs : cons_abs + 4] == raw[cons_abs : cons_abs + 4]
     weap_abs = ds_abs(1, WEAPONS_OFFSET)
-    assert int.from_bytes(out[weap_abs : weap_abs + 2], "little") == 0x0001
+    assert out[weap_abs : weap_abs + 4] == raw[weap_abs : weap_abs + 4]
 
     # Untouched slots preserved
     assert out[ds_abs(0, 0) : ds_abs(0, 0) + SLOT_SIZE] == raw[

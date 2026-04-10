@@ -72,11 +72,32 @@ class SnesToDsExecution:
 def get_default_target_profile() -> CapabilityProfile:
     """Return the shipping default profile for SNES-to-DS conversion."""
 
-    profile_id = SnesToDsDirectionSpec().default_target_profile
-    for profile in default_profiles():
-        if profile.profile_id == profile_id:
+    return get_target_profile()
+
+
+def available_target_profiles() -> tuple[CapabilityProfile, ...]:
+    """Return built-in target profiles compatible with SNES-to-DS conversion."""
+
+    spec = SnesToDsDirectionSpec()
+    return tuple(
+        profile
+        for profile in default_profiles()
+        if profile.game == "chrono-trigger" and profile.target_format == spec.target_format
+    )
+
+
+def get_target_profile(profile_id: str | None = None) -> CapabilityProfile:
+    """Return one compatible target profile by id, or the shipping default."""
+
+    selected_profile_id = (
+        SnesToDsDirectionSpec().default_target_profile if profile_id is None else profile_id
+    )
+    for profile in available_target_profiles():
+        if profile.profile_id == selected_profile_id:
             return profile
-    raise SnesToDsDirectionError(f"unknown default target profile: {profile_id}")
+    if profile_id is None:
+        raise SnesToDsDirectionError(f"unknown default target profile: {selected_profile_id}")
+    raise SnesToDsDirectionError(f"unknown target profile: {selected_profile_id}")
 
 
 def _load_source_ir(

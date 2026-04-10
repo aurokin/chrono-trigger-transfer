@@ -47,7 +47,8 @@ from saveconv.games.chrono_trigger.adapters.snes_analysis import (
 )
 from saveconv.games.chrono_trigger.directions.snes_to_ds import (
     SnesToDsDirection,
-    get_default_target_profile,
+    available_target_profiles,
+    get_target_profile,
 )
 
 
@@ -185,6 +186,14 @@ def build_parser() -> argparse.ArgumentParser:
         type=int,
         choices=(1, 2, 3),
         help="1-based DS target slot number.",
+    )
+    snes_to_ds.add_argument(
+        "--target-profile",
+        choices=[profile.profile_id for profile in available_target_profiles()],
+        help=(
+            "Target capability profile. Defaults to the shipping safe_v1 profile; "
+            "use chrono_trigger.ds.safe_v2 for the advanced non-default write surface."
+        ),
     )
     snes_to_ds.add_argument(
         "--out",
@@ -537,7 +546,7 @@ def run_snes_to_ds(args: argparse.Namespace) -> int:
             source_slot=args.snes_slot - 1,
             target_bytes=template_path.read_bytes(),
             target_slot=args.ds_slot - 1,
-            profile=get_default_target_profile(),
+            profile=get_target_profile(getattr(args, "target_profile", None)),
             policy=policy,
             supplied_decisions=file_decisions,
             cli_overrides=cli_decisions,

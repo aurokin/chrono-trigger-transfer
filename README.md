@@ -15,6 +15,7 @@
 - CT-006 is now in place: the DS slot writer patches exactly one target slot, applies only explicit plan writes, recomputes only that slot checksum, and preserves all other bytes including non-target slots, DS header bytes, and unknown tail bytes.
 - CT-005A is now in place: policy-aware plan resolution, decisions-file loading, reusable CLI decision parsing helpers for future conversion commands, prompt-bundle derivation, sidecar manifest scaffolding, and report construction from resolved plans.
 - CT-007 is now in place: `ct-convert snes-to-ds` can parse one SNES slot, normalize a raw or `.dsv` DS template, build and resolve the conversion plan, dry-run the plan as JSON, apply the DS writer, rewrap `.dsv` output when needed, and emit a machine-readable report file.
+- The CLI now also exposes explicit target-profile selection for advanced runs; use `--target-profile chrono_trigger.ds.safe_v2` to opt into the broader non-default write surface.
 - CT-008 is now in place: byte-diff and regression coverage proves non-target bytes remain unchanged across raw and wrapped conversion outputs, known owned fields re-parse correctly after writes, and wrapper/ambiguity edge cases are covered end to end.
 - Stable DS comparison workflow:
   `uv run ct-convert inspect-ds-raw <path>`,

@@ -10,9 +10,12 @@ import pytest
 import saveconv.cli as cli_module
 from saveconv.cli import build_parser, main
 from saveconv.games.chrono_trigger.adapters.ds import (
+    CONSUMABLES_OFFSET,
     EPOCH_NAME_OFFSET,
     FILE_HEADER_MARKER_BYTES,
     FILE_HEADER_MARKER_OFFSET,
+    INVENTORY_ENTRY_SIZE,
+    KEY_ITEMS_OFFSET,
     MIN_FILE_SIZE,
     MONEY_OFFSET,
     NAME_OFFSET,
@@ -22,6 +25,7 @@ from saveconv.games.chrono_trigger.adapters.ds import (
     SAVE_COUNT_OFFSET,
     SLOT_BASE,
     SLOT_SIZE,
+    WEAPONS_OFFSET,
     DsSaveAdapter,
     write_ds_slot_checksum,
 )
@@ -31,6 +35,8 @@ from saveconv.games.chrono_trigger.adapters.snes import (
 )
 from saveconv.games.chrono_trigger.adapters.snes import (
     GOLD_OFFSET,
+    ITEM_COUNT_OFFSET,
+    ITEM_TYPE_OFFSET,
     NAME_AREA_OFFSET,
     NAME_ENTRY_SIZE,
     write_snes_checksums,
@@ -91,11 +97,15 @@ def _make_snes_slot(
     save_count: int = 0,
     party: tuple[int, int, int] = (0, 1, 2),
     names: tuple[bytes, ...] | None = None,
+    inventory_items: tuple[tuple[int, int], ...] = (),
 ) -> bytes:
     slot = bytearray(SNES_SLOT_SIZE)
     slot[SNES_PARTY_OFFSET : SNES_PARTY_OFFSET + 3] = bytes(party)
     slot[SNES_SAVE_COUNT_OFFSET] = save_count
     slot[GOLD_OFFSET : GOLD_OFFSET + 3] = gold.to_bytes(3, "little")
+    for index, (snes_id, count) in enumerate(inventory_items):
+        slot[ITEM_TYPE_OFFSET + index] = snes_id
+        slot[ITEM_COUNT_OFFSET + index] = count
     default_names = names or (
         b"\xad\xae\xb5\xa0\x00\x00",
         b"\xac\xa8\xb1\xa0\x00\x00",
@@ -120,6 +130,64 @@ def _write_snes_fixture(path: Path) -> None:
     path.write_bytes(write_snes_checksums(bytes(raw)))
 
 
+def _write_snes_v2_inventory_fixture(path: Path) -> None:
+    raw = bytearray(SNES_FILE_SIZE)
+    raw[0:SNES_SLOT_SIZE] = _make_snes_slot(
+        gold=654321,
+        save_count=9,
+        inventory_items=((0x01, 1), (0xBD, 10)),
+    )
+    raw[SNES_SLOT_SIZE : SNES_SLOT_SIZE * 2] = _make_snes_slot(gold=111, save_count=2)
+    raw[SNES_SLOT_SIZE * 2 : SNES_SLOT_SIZE * 3] = _make_snes_slot(gold=222, save_count=3)
+    path.write_bytes(write_snes_checksums(bytes(raw)))
+
+
+def _set_ds_inventory_entry(
+    slot: bytearray,
+    *,
+    base_offset: int,
+    index: int,
+    ds_id: int,
+    count: int,
+) -> None:
+    start = base_offset + index * INVENTORY_ENTRY_SIZE
+    slot[start : start + 2] = ds_id.to_bytes(2, "little")
+    slot[start + 2 : start + 4] = count.to_bytes(2, "little")
+
+
+def _write_ds_v2_inventory_fixture(path: Path) -> None:
+    raw = bytearray(MIN_FILE_SIZE)
+    raw[FILE_HEADER_MARKER_OFFSET : FILE_HEADER_MARKER_OFFSET + len(FILE_HEADER_MARKER_BYTES)] = (
+        FILE_HEADER_MARKER_BYTES
+    )
+    for slot_index, slot in enumerate(
+        (
+            _make_ds_slot(money=111, save_count=1),
+            _make_ds_slot(epoch_name="Ship", money=222, save_count=2),
+            _make_ds_slot(money=333, save_count=3),
+        )
+    ):
+        start = SLOT_BASE + slot_index * SLOT_SIZE
+        raw[start : start + SLOT_SIZE] = slot
+    target_start = SLOT_BASE + SLOT_SIZE
+    target_slot = bytearray(raw[target_start : target_start + SLOT_SIZE])
+    _set_ds_inventory_entry(target_slot, base_offset=WEAPONS_OFFSET, index=0, ds_id=0x0005, count=2)
+    _set_ds_inventory_entry(
+        target_slot, base_offset=CONSUMABLES_OFFSET, index=0, ds_id=0x4001, count=3
+    )
+    _set_ds_inventory_entry(
+        target_slot, base_offset=CONSUMABLES_OFFSET, index=1, ds_id=0x4090, count=1
+    )
+    _set_ds_inventory_entry(
+        target_slot, base_offset=KEY_ITEMS_OFFSET, index=0, ds_id=0x5001, count=1
+    )
+    raw[target_start : target_start + SLOT_SIZE] = target_slot
+    out = bytes(raw)
+    for slot_index in range(3):
+        out = write_ds_slot_checksum(out, slot_index)
+    path.write_bytes(out)
+
+
 def test_snes_to_ds_help_advertises_resolution_flags(
     capsys: pytest.CaptureFixture[str],
 ) -> None:
@@ -132,6 +200,7 @@ def test_snes_to_ds_help_advertises_resolution_flags(
     assert "--policy" in help_text
     assert "--decision" in help_text
     assert "--decisions-file" in help_text
+    assert "--target-profile" in help_text
     assert "--template-raw" in help_text
     assert "--template-dsv" in help_text
 
@@ -250,6 +319,57 @@ def test_main_snes_to_ds_dry_run_prints_plan_json(
     assert payload["meta"]["source_slot"] == 0
     assert payload["meta"]["target_slot"] == 1
     assert len(payload["writes"]) == 13
+
+
+def test_main_snes_to_ds_dry_run_supports_safe_v2_target_profile(
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    snes_path = tmp_path / "source.srm"
+    ds_template_path = tmp_path / "template.sav"
+    report_path = tmp_path / "report.json"
+    _write_snes_v2_inventory_fixture(snes_path)
+    _write_ds_v2_inventory_fixture(ds_template_path)
+
+    assert (
+        main(
+            [
+                "snes-to-ds",
+                "--snes",
+                str(snes_path),
+                "--snes-slot",
+                "1",
+                "--ds-template",
+                str(ds_template_path),
+                "--ds-slot",
+                "2",
+                "--target-profile",
+                "chrono_trigger.ds.safe_v2",
+                "--dry-run",
+                "--json-report",
+                str(report_path),
+            ]
+        )
+        == 0
+    )
+
+    payload = json.loads(capsys.readouterr().out)
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    assert payload["meta"]["target_profile"] == "chrono_trigger.ds.safe_v2"
+    assert "inventory" in payload["owned_field_groups"]
+    assert any(
+        write["field"] == "canonical.inventory.consumable[0].count"
+        for write in payload["writes"]
+    )
+    assert any(
+        issue["classification"] == "preserve_target"
+        and issue["field"] == "canonical.inventory.key_item[0x5001]"
+        for issue in report["issues"]
+    )
+    assert any(
+        feature["field"] == "canonical.inventory.key_item[0x5001]"
+        for feature in report["preserved_target_features"]
+    )
 
 
 def test_main_snes_to_ds_dry_run_can_write_report_file(
@@ -388,6 +508,56 @@ def test_main_snes_to_ds_can_force_raw_output_from_dsv_template(
 
     assert capsys.readouterr().out.strip() == str(out_path)
     assert not out_path.read_bytes().endswith(b"|-DESMUME SAVE-|")
+
+
+def test_main_snes_to_ds_safe_v2_writes_inventory_when_target_profile_selected(
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    snes_path = tmp_path / "source.srm"
+    ds_template_path = tmp_path / "template.sav"
+    out_path = tmp_path / "result.sav"
+    report_path = tmp_path / "report.json"
+    _write_snes_v2_inventory_fixture(snes_path)
+    _write_ds_v2_inventory_fixture(ds_template_path)
+
+    assert (
+        main(
+            [
+                "snes-to-ds",
+                "--snes",
+                str(snes_path),
+                "--snes-slot",
+                "1",
+                "--ds-template",
+                str(ds_template_path),
+                "--ds-slot",
+                "2",
+                "--target-profile",
+                "chrono_trigger.ds.safe_v2",
+                "--out",
+                str(out_path),
+                "--json-report",
+                str(report_path),
+            ]
+        )
+        == 0
+    )
+
+    assert capsys.readouterr().out.strip() == str(out_path)
+    converted = DsSaveAdapter().extract_ir(DsSaveAdapter().parse(out_path.read_bytes()), 1)
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    assert report["meta"]["target_profile"] == "chrono_trigger.ds.safe_v2"
+    assert converted.canonical["inventory"]["native_items"][:4] == [
+        {"category": "weapon", "ds_id": 0x0005, "count": 2},
+        {"category": "weapon", "ds_id": 0x0001, "count": 1},
+        {"category": "consumable", "ds_id": 0x4001, "count": 10},
+        {"category": "consumable", "ds_id": 0x4090, "count": 1},
+    ]
+    assert any(
+        feature["field"] == "canonical.inventory.key_item[0x5001]"
+        for feature in report["preserved_target_features"]
+    )
 
 
 def test_main_snes_to_ds_can_force_dsv_output_from_raw_template(

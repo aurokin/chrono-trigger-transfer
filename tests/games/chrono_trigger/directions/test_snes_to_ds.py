@@ -55,8 +55,10 @@ from saveconv.games.chrono_trigger.adapters.snes import (
 from saveconv.games.chrono_trigger.directions.snes_to_ds import (
     SnesToDsDirection,
     SnesToDsDirectionError,
+    available_target_profiles,
     build_changed_ranges,
     get_default_target_profile,
+    get_target_profile,
 )
 
 
@@ -214,6 +216,13 @@ def test_get_default_target_profile_returns_ds_safe_v1() -> None:
     assert get_default_target_profile().profile_id == CHRONO_TRIGGER_DS_SAFE_V1.profile_id
 
 
+def test_available_target_profiles_excludes_non_ds_targets() -> None:
+    assert [profile.profile_id for profile in available_target_profiles()] == [
+        "chrono_trigger.ds.safe_v1",
+        "chrono_trigger.ds.safe_v2",
+    ]
+
+
 def test_get_default_target_profile_raises_when_missing(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(
         "saveconv.games.chrono_trigger.directions.snes_to_ds.default_profiles",
@@ -237,6 +246,15 @@ def test_get_default_target_profile_skips_nonmatching_profile(
     )
 
     assert get_default_target_profile().profile_id == CHRONO_TRIGGER_DS_SAFE_V1.profile_id
+
+
+def test_get_target_profile_returns_requested_safe_v2() -> None:
+    assert get_target_profile("chrono_trigger.ds.safe_v2").profile_id == "chrono_trigger.ds.safe_v2"
+
+
+def test_get_target_profile_raises_for_unknown_profile() -> None:
+    with pytest.raises(SnesToDsDirectionError, match="unknown target profile"):
+        get_target_profile("chrono_trigger.ds.unknown")
 
 
 def test_build_plan_from_bytes_emits_names_and_resource_writes() -> None:

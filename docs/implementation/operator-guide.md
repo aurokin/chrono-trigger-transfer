@@ -27,6 +27,25 @@ uv run ct-convert snes-to-ds \
 
 This prints the resolved conversion plan JSON.
 
+## Advanced `safe_v2` Dry Run
+
+Use the explicit target-profile flag to inspect the broader non-default write
+surface:
+
+```bash
+uv run ct-convert snes-to-ds \
+  --snes source.srm \
+  --snes-slot 1 \
+  --ds-template template.sav \
+  --ds-slot 1 \
+  --target-profile chrono_trigger.ds.safe_v2 \
+  --dry-run \
+  --json-report result.report.json
+```
+
+Use this when you want template-aware inventory writes plus the existing
+confirmed status/timer writes. `safe_v2` is intentionally not the CLI default.
+
 ## Write a Raw DS Save
 
 ```bash
@@ -81,6 +100,12 @@ High-value fields:
 - `mapped_fields`: what the plan actually owned
 - `issues`, `assumptions`, `losses`, `warnings`: why the run was not exact
 - `byte_diff_summary`: changed ranges for the emitted artifact
+
+For `safe_v2` inventory runs, pay special attention to:
+- `meta.target_profile`: should read `chrono_trigger.ds.safe_v2`
+- `issues`: preserve-target cases such as DS-exclusive template items
+- `losses`: clamped counts, unmapped SNES IDs, and capacity overflow
+- `preserved_target_features`: target items kept intentionally instead of deleted
 
 ## Byte-Diff Interpretation
 

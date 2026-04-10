@@ -12,8 +12,8 @@ This note covers the currently implicated DS progress fields:
 
 - timer at slot-local `0x0D4C`
 - timer mirror at slot-local `0x21E8`
-- candidate map/location word at slot-local `0x0428`
-- candidate packed position word at slot-local `0x042A`
+- map/location word at slot-local `0x0428`
+- packed position word at slot-local `0x042A`
 - candidate era/world word at slot-local `0x204A`
 
 ## Corpus Used
@@ -26,13 +26,15 @@ plus the copied location-analysis note:
 
 That copied note is useful evidence, but not a shipping contract on its own.
 
-## Confirmed Owned Fields
+## Confirmed Read-Side Fields
 
-The current evidence is strong enough to keep only the timer fields in owned
-write territory:
+The current evidence is strong enough to promote these DS fields into canonical
+read-side extraction:
 
 - `0x0D4C`: total seconds (`u32le`)
 - `0x21E8`: mirror of the same timer value
+- `0x0428`: map/location ID (`u16le`)
+- `0x042A`: packed `X | (Y << 8)` position word
 
 These fields are already reflected in:
 
@@ -43,25 +45,49 @@ These fields are already reflected in:
 The current read-side boundary now matches that evidence:
 
 - `canonical.progress.timer` is decoded directly from DS raw saves
-- `inspect-ds-raw` exposes timer canonically
-- timer mirror, map, packed position, and era remain inspection-time candidates
-  under `exploration.progress_candidates`
+- `canonical.progress.world.map_id` is decoded directly from checksum-valid DS raw slots
+- `canonical.progress.position` is decoded directly from checksum-valid DS raw slots
+- `inspect-ds-raw` exposes timer, map, and packed position canonically on
+  checksum-valid slots
+- `exploration.progress_candidates` still carries the raw timer mirror, map,
+  position, and era candidate report for research workflows
+
+The current corpus is strong enough because:
+
+- identical map IDs recur across unrelated saves at the same known locations
+- packed X/Y values are stable across unrelated saves at the same location
+- the DS map IDs align with the SNES ID space used by the current converter
+- the packed-position encoding is consistent with the SNES-side `X | (Y << 8)`
+  layout
+
+Representative corpus matches include:
+
+- End of Time: map `464`, position `(24, 22)`
+- Lavos / final area: map `474`, position `(11, 60)`
+- Leene Square / present-era early game: map `496`, position `(53, 29)`
 
 ## Candidate But Not Owned Fields
 
 The current corpus suggests:
 
-- `0x0428` is a plausible map/location field
-- `0x042A` is a plausible packed X/Y field
 - `0x204A` is a plausible era/world indicator
 
 That is useful for future work, but it is not yet enough for owned writes.
 
+Current observed era values are:
+
+- `2` on End of Time saves
+- `3` on Day of Lavos / 1999 AD saves
+- `5` on present-era / 1000 AD saves
+
+But one public slot still shows an End-of-Time-like era value alongside a Lavos
+map, so the field is not stable enough yet for canonical promotion or writes.
+
 Why they remain preserved:
 
-- the source SNES world word still carries unresolved era semantics
+- the source SNES world word still carries unresolved era semantics even though
+  the DS map field itself is now corroborated on read
 - the era crosswalk is incomplete
-- the position field is not yet validated enough to ship as a write contract
 - story/event flag interactions remain unmapped
 
 ## Current Planner Boundary
@@ -86,7 +112,6 @@ default `safe_v1` narrower still.
 
 To close `CT-012` fully, we still need:
 
-- stronger map/location confirmation at `0x0428`
-- a validated coordinate contract for `0x042A`
 - a fuller era crosswalk for `0x204A`
 - a trustworthy map of DS story/event fields
+- enough evidence to split SNES world semantics from DS era cleanly for writes

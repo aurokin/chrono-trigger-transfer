@@ -130,7 +130,7 @@ Completed since the original adapter gate:
 Current status after later follow-on work:
 - `CT-010` is integrated for the item crosswalk
 - `CT-011` is partially integrated; MP remains unresolved and EXP is still treated as provisional
-- `CT-012` is partially integrated; timer work exists, but world/map splitting, story, era, and coordinate fields remain unresolved
+- `CT-012` is partially integrated; timer, DS map ID, and DS packed position now have read-side extraction on checksum-valid slots, but world/map write splitting, story flags, and era mapping remain unresolved
 
 Dedicated follow-on validation notes now exist for the partially integrated work:
 - [status-block-validation.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/status-block-validation.md)

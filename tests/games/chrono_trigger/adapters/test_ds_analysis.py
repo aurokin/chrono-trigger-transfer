@@ -3,10 +3,17 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from saveconv.games.chrono_trigger.adapters.ds import MONEY_OFFSET, SLOT_BASE, SLOT_SIZE
+from saveconv.games.chrono_trigger.adapters.ds import (
+    MAP_ID_OFFSET,
+    MONEY_OFFSET,
+    POSITION_WORD_OFFSET,
+    SLOT_BASE,
+    SLOT_SIZE,
+)
 from saveconv.games.chrono_trigger.adapters.ds_analysis import (
     build_diagnostic_changes,
     build_experiment_assessment,
+    build_known_field_changes,
     build_offset_ranges,
     build_semantic_value_units_changed,
     build_slot_change_report,
@@ -112,6 +119,28 @@ def test_build_slot_change_report_separates_checksum_known_and_unknown_offsets()
     assert slot_changes[2]["changed_local_offsets"] == []
 
 
+def test_build_slot_change_report_treats_map_and_position_offsets_as_known() -> None:
+    slot_zero_map = SLOT_BASE + MAP_ID_OFFSET
+    slot_zero_position = SLOT_BASE + POSITION_WORD_OFFSET
+
+    slot_changes = build_slot_change_report(
+        [
+            slot_zero_map,
+            slot_zero_map + 1,
+            slot_zero_position,
+            slot_zero_position + 1,
+        ]
+    )
+
+    assert slot_changes[0]["known_field_local_offsets"] == [
+        MAP_ID_OFFSET,
+        MAP_ID_OFFSET + 1,
+        POSITION_WORD_OFFSET,
+        POSITION_WORD_OFFSET + 1,
+    ]
+    assert slot_changes[0]["unknown_local_offsets"] == []
+
+
 def test_build_experiment_assessment_marks_clean_and_contaminated_pairs() -> None:
     clean = build_experiment_assessment(
         header_changed_offsets=[],
@@ -165,6 +194,36 @@ def test_build_experiment_assessment_collapses_party_fields_into_one_domain() ->
         "semantic_fields_changed": ["party_active", "party_ids", "unknown_party_ids"],
         "semantic_value_units_changed": ["party"],
         "semantic_domains_changed": ["party"],
+        "reasons": [],
+        "note": "heuristic experiment assessment for fixture triage, not a confirmed save semantic",
+    }
+
+
+def test_build_experiment_assessment_treats_map_and_position_as_one_movement_bundle() -> None:
+    assessment = build_experiment_assessment(
+        header_changed_offsets=[],
+        tail_changed_offsets=[],
+        unknown_slot_changed_offsets=[],
+        known_field_changes=[
+            {
+                "field": "progress.world",
+                "before": {"map_id": 464},
+                "after": {"map_id": 496},
+            },
+            {
+                "field": "progress.position",
+                "before": {"x": 24, "y": 22},
+                "after": {"x": 53, "y": 29},
+            },
+        ],
+        diagnostic_changes=[],
+    )
+
+    assert assessment == {
+        "status": "clean_candidate",
+        "semantic_fields_changed": ["progress.position", "progress.world"],
+        "semantic_value_units_changed": ["progress.position", "progress.world"],
+        "semantic_domains_changed": ["progress"],
         "reasons": [],
         "note": "heuristic experiment assessment for fixture triage, not a confirmed save semantic",
     }
@@ -271,3 +330,46 @@ def test_build_diagnostic_changes_preserves_field_order_across_levels() -> None:
         "exploration.slot_state",
         "exploration.slot_state_note",
     ]
+
+
+def test_build_known_field_changes_skips_progress_when_slot_is_invalid() -> None:
+    before_report: dict[str, Any] = {
+        "slots": [
+            {
+                "checksum_valid": True,
+                "resources": {"gold": 1, "save_count": 1, "silver_points": 0, "cat_food": 0},
+                "party_active": ["Crono"],
+                "party_ids": [0, 128, 128],
+                "unknown_party_ids": [],
+                "epoch_name": "Epoch",
+                "character_names": {"Crono": "Crono"},
+                "progress": {
+                    "timer": {"seconds": 10},
+                    "world": {"map_id": 464},
+                    "position": {"x": 24, "y": 22},
+                    "story_state": None,
+                },
+            }
+        ]
+    }
+    after_report: dict[str, Any] = {
+        "slots": [
+            {
+                "checksum_valid": False,
+                "resources": {"gold": 1, "save_count": 1, "silver_points": 0, "cat_food": 0},
+                "party_active": ["Crono"],
+                "party_ids": [0, 128, 128],
+                "unknown_party_ids": [],
+                "epoch_name": "Epoch",
+                "character_names": {"Crono": "Crono"},
+                "progress": {
+                    "timer": {"seconds": 10},
+                    "world": None,
+                    "position": None,
+                    "story_state": None,
+                },
+            }
+        ]
+    }
+
+    assert build_known_field_changes(before_report, after_report) == []

@@ -17,6 +17,7 @@ from saveconv.games.chrono_trigger.ir import (
     NamesCharactersDict,
     NativeDict,
     OpaqueDict,
+    PositionDict,
     ProgressCanonicalDict,
 )
 from saveconv.games.chrono_trigger.verified_party import (
@@ -203,10 +204,12 @@ class DsSaveAdapter:
             "Ayla": status_blocks["Ayla"].to_dict(),
             "Magus": status_blocks["Magus"].to_dict(),
         }
+        map_id = read_u16le(slot.data, MAP_ID_OFFSET) if checksum_valid else None
+        position = decode_position(slot.data) if checksum_valid else None
         progress: ProgressCanonicalDict = {
             "timer": {"seconds": read_u32le(slot.data, TIMER_OFFSET)},
-            "world": None,
-            "position": None,
+            "world": {"map_id": map_id} if map_id is not None else None,
+            "position": position,
             "story_state": None,
         }
         format_specific: FormatSpecificDict = {
@@ -274,6 +277,20 @@ class DsSaveAdapter:
                     "save_count": list(
                         range(slot.offset + SAVE_COUNT_OFFSET, slot.offset + SAVE_COUNT_OFFSET + 4)
                     ),
+                    "timer": list(
+                        range(slot.offset + TIMER_OFFSET, slot.offset + TIMER_OFFSET + 4)
+                    ),
+                    "timer_mirror": list(
+                        range(
+                            slot.offset + TIMER_MIRROR_OFFSET,
+                            slot.offset + TIMER_MIRROR_OFFSET + 4,
+                        )
+                    ),
+                    "world": [slot.offset + MAP_ID_OFFSET, slot.offset + MAP_ID_OFFSET + 1],
+                    "position": [
+                        slot.offset + POSITION_WORD_OFFSET,
+                        slot.offset + POSITION_WORD_OFFSET + 1,
+                    ],
                 },
                 "raw_checksum": {
                     "expected": save_file.checksum_status.expected[slot_index],
@@ -308,8 +325,8 @@ class DsSaveAdapter:
                 "canonical.characters.equipment": "confirmed",
                 "canonical.inventory": "unknown",
                 "canonical.progress.timer": "confirmed",
-                "canonical.progress.world": "unknown",
-                "canonical.progress.position": "unknown",
+                "canonical.progress.world": "confirmed" if checksum_valid else "unknown",
+                "canonical.progress.position": "confirmed" if checksum_valid else "unknown",
                 "canonical.progress.story_state": "unknown",
             },
             opaque=opaque,
@@ -552,16 +569,32 @@ def build_status_block_report(slot_bytes: bytes) -> list[dict[str, object]]:
 def build_progress_candidate_report(slot_bytes: bytes) -> dict[str, object]:
     """Return read-only DS progress details for inspection workflows."""
 
-    position_word = read_u16le(slot_bytes, POSITION_WORD_OFFSET)
     return {
         "timer_mirror_seconds": read_u32le(slot_bytes, TIMER_MIRROR_OFFSET),
         "map_id_candidate": read_u16le(slot_bytes, MAP_ID_OFFSET),
-        "position_candidate": {
-            "word": position_word,
-            "x": position_word & 0xFF,
-            "y": (position_word >> 8) & 0xFF,
-        },
+        "position_candidate": build_position_candidate(slot_bytes),
         "era_indicator_candidate": read_u16le(slot_bytes, ERA_INDICATOR_OFFSET),
+    }
+
+
+def decode_position(slot_bytes: bytes) -> PositionDict:
+    """Decode the confirmed packed DS X/Y position word."""
+
+    position_word = read_u16le(slot_bytes, POSITION_WORD_OFFSET)
+    return {
+        "x": position_word & 0xFF,
+        "y": (position_word >> 8) & 0xFF,
+    }
+
+
+def build_position_candidate(slot_bytes: bytes) -> dict[str, int]:
+    """Return the packed-position report used by DS inspection workflows."""
+
+    position = decode_position(slot_bytes)
+    return {
+        "word": read_u16le(slot_bytes, POSITION_WORD_OFFSET),
+        "x": position["x"],
+        "y": position["y"],
     }
 
 

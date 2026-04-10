@@ -249,6 +249,16 @@ def _mutate_ds_timer_only_fixture(path: Path) -> None:
     path.write_bytes(out)
 
 
+def _mutate_ds_map_and_position_fixture(path: Path) -> None:
+    raw = bytearray(path.read_bytes())
+    map_start = SLOT_BASE + MAP_ID_OFFSET
+    position_start = SLOT_BASE + POSITION_WORD_OFFSET
+    raw[map_start : map_start + 2] = (496).to_bytes(2, "little")
+    raw[position_start : position_start + 2] = bytes((53, 29))
+    out = write_ds_slot_checksum(bytes(raw), 0)
+    path.write_bytes(out)
+
+
 def _mutate_ds_party_only_fixture(path: Path) -> None:
     raw = bytearray(path.read_bytes())
     party_start = SLOT_BASE + PARTY_OFFSET
@@ -335,8 +345,8 @@ def test_main_inspect_ds_raw_prints_json(
     }
     assert report["slots"][0]["progress"] == {
         "timer": {"seconds": 21600},
-        "world": None,
-        "position": None,
+        "world": {"map_id": 464},
+        "position": {"x": 24, "y": 22},
         "story_state": None,
     }
     assert report["slots"][0]["exploration"]["slot_state"] == "valid"
@@ -392,9 +402,14 @@ def test_main_inspect_ds_raw_prints_json(
         "canonical.characters.level": "confirmed",
         "canonical.characters.current_hp": "confirmed",
         "canonical.characters.max_hp": "confirmed",
+        "canonical.characters.current_mp": "unknown",
+        "canonical.characters.exp": "provisional",
         "canonical.characters.stats": "confirmed",
         "canonical.characters.equipment": "confirmed",
         "canonical.progress.timer": "confirmed",
+        "canonical.progress.world": "confirmed",
+        "canonical.progress.position": "confirmed",
+        "canonical.progress.story_state": "unknown",
     }
 
 
@@ -537,6 +552,7 @@ def test_main_compare_ds_raw_separates_diagnostic_changes_from_known_fields(
     assert report["known_field_changes"] == []
     assert [change["field"] for change in report["diagnostic_changes"]] == [
         "checksum_valid",
+        "confidence",
         "exploration.slot_state",
     ]
     assert report["exploration"]["experiment_assessment"] == {
@@ -700,25 +716,53 @@ def test_main_compare_ds_raw_recognizes_confirmed_timer_changes(
         {
             "slot_index": 0,
             "slot_number": 1,
-            "field": "progress",
-            "before": {
-                "timer": {"seconds": 21600},
-                "world": None,
-                "position": None,
-                "story_state": None,
-            },
-            "after": {
-                "timer": {"seconds": 21642},
-                "world": None,
-                "position": None,
-                "story_state": None,
-            },
+            "field": "progress.timer",
+            "before": {"seconds": 21600},
+            "after": {"seconds": 21642},
         }
     ]
     assert report["exploration"]["experiment_assessment"] == {
         "status": "clean_candidate",
-        "semantic_fields_changed": ["progress"],
+        "semantic_fields_changed": ["progress.timer"],
         "semantic_value_units_changed": ["progress.timer"],
+        "semantic_domains_changed": ["progress"],
+        "reasons": [],
+        "note": "heuristic experiment assessment for fixture triage, not a confirmed save semantic",
+    }
+
+
+def test_main_compare_ds_raw_recognizes_confirmed_map_and_position_changes(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    before_path = tmp_path / "before.sav"
+    after_path = tmp_path / "after.sav"
+    _write_ds_raw_fixture(before_path)
+    after_path.write_bytes(before_path.read_bytes())
+    _mutate_ds_map_and_position_fixture(after_path)
+
+    assert main(["compare-ds-raw", str(before_path), str(after_path)]) == 0
+
+    report = json.loads(capsys.readouterr().out)
+    assert report["known_field_changes"] == [
+        {
+            "slot_index": 0,
+            "slot_number": 1,
+            "field": "progress.position",
+            "before": {"x": 24, "y": 22},
+            "after": {"x": 53, "y": 29},
+        },
+        {
+            "slot_index": 0,
+            "slot_number": 1,
+            "field": "progress.world",
+            "before": {"map_id": 464},
+            "after": {"map_id": 496},
+        }
+    ]
+    assert report["exploration"]["experiment_assessment"] == {
+        "status": "clean_candidate",
+        "semantic_fields_changed": ["progress.position", "progress.world"],
+        "semantic_value_units_changed": ["progress.position", "progress.world"],
         "semantic_domains_changed": ["progress"],
         "reasons": [],
         "note": "heuristic experiment assessment for fixture triage, not a confirmed save semantic",

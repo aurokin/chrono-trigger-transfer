@@ -84,3 +84,9 @@ That work is unblocked now and does not require widening the DS writer/planner o
 
 The current local seed set lives at:
 - `local-data/saves/chrono-trigger-snes/public-archives/fixtures.manifest.json`
+
+Imported agent-working folders should be mirrored into `local-data/agent-ingest/`
+before the originals are deleted. The Claude-derived corpus is the current example:
+- `local-data/agent-ingest/claude-findings/ingest-audit.md`
+- `local-data/agent-ingest/claude-findings/saves/fixtures.ds.manifest.json`
+- `local-data/agent-ingest/claude-findings/saves/fixtures.snes.manifest.json`

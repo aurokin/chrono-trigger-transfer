@@ -52,12 +52,14 @@ from saveconv.games.chrono_trigger.adapters.ds import (
     TIMER_OFFSET,
     DsAdapterError,
     DsSaveAdapter,
+    build_position_candidate,
     build_progress_candidate_report,
     build_status_block_report,
     compute_slot_checksum,
     decode_character_status_blocks,
     decode_ds_text,
     decode_party,
+    decode_position,
     decode_slot_names,
     ds_abs,
     extract_slots,
@@ -419,8 +421,8 @@ def test_adapter_extracts_core_ir_fields() -> None:
     assert party["active"] == [PARTY_ID_TO_NAME[value] for value in (0, 1, 2)]
     assert progress == {
         "timer": {"seconds": 21600},
-        "world": None,
-        "position": None,
+        "world": {"map_id": 464},
+        "position": {"x": 24, "y": 22},
         "story_state": None,
     }
     assert crono == {
@@ -459,6 +461,9 @@ def test_adapter_extracts_core_ir_fields() -> None:
     assert confidence["canonical.characters.stats"] == "confirmed"
     assert confidence["canonical.characters.equipment"] == "confirmed"
     assert confidence["canonical.progress.timer"] == "confirmed"
+    assert confidence["canonical.progress.world"] == "confirmed"
+    assert confidence["canonical.progress.position"] == "confirmed"
+    assert confidence["canonical.progress.story_state"] == "unknown"
 
 
 def test_adapter_emits_confirmed_empty_party_from_sentinel_only() -> None:
@@ -523,6 +528,15 @@ def test_adapter_exposes_native_offsets_and_checksums() -> None:
         SLOT_BASE + NAME_OFFSET + index * NAME_STRIDE for index in range(7)
     ]
     assert offsets["epoch_name"] == [SLOT_BASE + EPOCH_NAME_OFFSET]
+    assert offsets["timer"] == list(range(SLOT_BASE + TIMER_OFFSET, SLOT_BASE + TIMER_OFFSET + 4))
+    assert offsets["timer_mirror"] == list(
+        range(SLOT_BASE + TIMER_MIRROR_OFFSET, SLOT_BASE + TIMER_MIRROR_OFFSET + 4)
+    )
+    assert offsets["world"] == [SLOT_BASE + MAP_ID_OFFSET, SLOT_BASE + MAP_ID_OFFSET + 1]
+    assert offsets["position"] == [
+        SLOT_BASE + POSITION_WORD_OFFSET,
+        SLOT_BASE + POSITION_WORD_OFFSET + 1,
+    ]
     assert format_specific["progress_candidates"] == {
         "timer_mirror_seconds": 21600,
         "map_id_candidate": 464,
@@ -582,6 +596,14 @@ def test_build_progress_candidate_report_exposes_confirmed_timer_and_candidates(
         "position_candidate": {"word": 5656, "x": 24, "y": 22},
         "era_indicator_candidate": 2,
     }
+
+
+def test_decode_position_returns_confirmed_xy_pair() -> None:
+    assert decode_position(_make_slot()) == {"x": 24, "y": 22}
+
+
+def test_build_position_candidate_includes_raw_word_and_xy() -> None:
+    assert build_position_candidate(_make_slot()) == {"word": 5656, "x": 24, "y": 22}
 
 
 def test_adapter_preserves_unknown_party_ids_in_native_data() -> None:
@@ -644,6 +666,37 @@ def test_extract_ir_rejects_out_of_range_slot_index() -> None:
             assert "slot index out of range" in str(exc)
         else:
             raise AssertionError("expected DsAdapterError")
+
+
+def test_extract_ir_suppresses_promoted_progress_fields_for_invalid_slot() -> None:
+    raw = bytearray(_make_raw_file())
+    slot_start = ds_abs(0, 0)
+    raw[slot_start + MAP_ID_OFFSET : slot_start + MAP_ID_OFFSET + 2] = (999).to_bytes(2, "little")
+    raw[slot_start + POSITION_WORD_OFFSET : slot_start + POSITION_WORD_OFFSET + 2] = bytes((88, 77))
+    raw[slot_start + CHECKSUM_OFFSET : slot_start + CHECKSUM_OFFSET + 4] = b"\x00\x00\x00\x00"
+
+    ir = DsSaveAdapter().extract_ir(DsSaveAdapter().parse(bytes(raw)), 0).to_dict()
+    progress = cast(dict[str, Any], cast(dict[str, Any], ir["canonical"])["progress"])
+    confidence = cast(dict[str, Any], ir["confidence"])
+    native = cast(dict[str, Any], ir["native"])
+    format_specific = cast(
+        dict[str, Any], cast(dict[str, Any], native["source"])["format_specific"]
+    )
+
+    assert progress == {
+        "timer": {"seconds": 21600},
+        "world": None,
+        "position": None,
+        "story_state": None,
+    }
+    assert confidence["canonical.progress.world"] == "unknown"
+    assert confidence["canonical.progress.position"] == "unknown"
+    assert format_specific["progress_candidates"] == {
+        "timer_mirror_seconds": 21600,
+        "map_id_candidate": 999,
+        "position_candidate": {"word": 19800, "x": 88, "y": 77},
+        "era_indicator_candidate": 2,
+    }
 
 
 def test_read_helpers_reject_out_of_bounds_offsets() -> None:

@@ -50,11 +50,12 @@ What we know:
 What we still do not know:
 - a trustworthy map for the story/event flag blocks
 - era/world indicator (only 3 of ~7 values confirmed)
-- X/Y coordinate fields
 - postgame / NG+ semantics
 
 ### Current policy
-v2 writes timer only. World/map, story flags, era, and coordinates are preserved as target template values until the source word is split cleanly.
+v2 writes timer only. DS read-side extraction now exposes map ID and packed
+coordinates canonically, but world/map writes, story flags, and era remain
+preserve-target until the source word is split cleanly.
 
 ## Q4 — What are the adjacent DS metadata fields near the confirmed party region? **[PARTIALLY RESOLVED]**
 The active-party roster order is now verified:
@@ -192,8 +193,10 @@ Interpretation rule:
   is now treated as verified when `confidence["canonical.party.active"] == "confirmed"`.
 - The confirmed DS status subset may appear in `slots[].characters`, but EXP and
   bytes `0x16/0x17` remain exploratory until CT-011 is closed.
-- Confirmed DS timer seconds may appear in `slots[].progress.timer`, but map,
-  position, and era candidates remain exploratory under `exploration.progress_candidates`.
+- Confirmed DS timer seconds may appear in `slots[].progress.timer`.
+- Confirmed DS map ID and packed position may appear in
+  `slots[].progress.world` and `slots[].progress.position`.
+- The era candidate remains exploratory under `exploration.progress_candidates`.
 
 Valid single-variable experiment rules:
 1. Change exactly one thing between the two saves.

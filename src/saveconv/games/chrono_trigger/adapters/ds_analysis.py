@@ -12,12 +12,14 @@ from saveconv.games.chrono_trigger.adapters.ds import (
     CHECKSUM_OFFSET,
     CHECKSUM_SIZE,
     EPOCH_NAME_OFFSET,
+    MAP_ID_OFFSET,
     MONEY_OFFSET,
     NAME_OFFSET,
     NAME_STRIDE,
     NAME_TEXT_LENGTH,
     PARTY_OFFSET,
     PARTY_SIZE,
+    POSITION_WORD_OFFSET,
     SAVE_COUNT_OFFSET,
     SILVER_POINTS_OFFSET,
     SLOT_BASE,
@@ -41,6 +43,8 @@ KNOWN_FIELD_LOCAL_OFFSETS: Final[frozenset[int]] = frozenset(
         *range(SAVE_COUNT_OFFSET, SAVE_COUNT_OFFSET + 4),
         *range(TIMER_OFFSET, TIMER_OFFSET + 4),
         *range(TIMER_MIRROR_OFFSET, TIMER_MIRROR_OFFSET + 4),
+        *range(MAP_ID_OFFSET, MAP_ID_OFFSET + 2),
+        *range(POSITION_WORD_OFFSET, POSITION_WORD_OFFSET + 2),
         *(
             offset
             for index in range(7)
@@ -65,6 +69,10 @@ SEMANTIC_FIELD_TO_DOMAIN: Final[dict[str, str]] = {
     "epoch_name": "names",
     "character_names": "names",
     "progress": "progress",
+    "progress.timer": "progress",
+    "progress.world": "progress",
+    "progress.position": "progress",
+    "progress.story_state": "progress",
 }
 
 
@@ -74,6 +82,12 @@ def fallback_semantic_value_unit(field: str) -> str:
     if field in {"party_active", "party_ids", "unknown_party_ids"}:
         return "party"
     return field
+
+
+def is_progress_movement_bundle(semantic_value_units: list[str]) -> bool:
+    """Return whether changed progress units match one movement-like bundle."""
+
+    return set(semantic_value_units).issubset({"progress.world", "progress.position"})
 
 
 def expand_composite_semantic_value_units(
@@ -242,9 +256,14 @@ def build_ds_raw_inspection_report(path: Path) -> dict[str, object]:
                 "canonical.characters.level": confidence["canonical.characters.level"],
                 "canonical.characters.current_hp": confidence["canonical.characters.current_hp"],
                 "canonical.characters.max_hp": confidence["canonical.characters.max_hp"],
+                "canonical.characters.current_mp": confidence["canonical.characters.current_mp"],
+                "canonical.characters.exp": confidence["canonical.characters.exp"],
                 "canonical.characters.stats": confidence["canonical.characters.stats"],
                 "canonical.characters.equipment": confidence["canonical.characters.equipment"],
                 "canonical.progress.timer": confidence["canonical.progress.timer"],
+                "canonical.progress.world": confidence["canonical.progress.world"],
+                "canonical.progress.position": confidence["canonical.progress.position"],
+                "canonical.progress.story_state": confidence["canonical.progress.story_state"],
             },
         }
         slot_summary["exploration"] = {
@@ -257,8 +276,9 @@ def build_ds_raw_inspection_report(path: Path) -> dict[str, object]:
             ),
             "progress_candidates": format_specific["progress_candidates"],
             "progress_candidates_note": (
-                "canonical.progress.timer is confirmed; map, position, and era candidates "
-                "remain exploratory until CT-012 closes"
+                "canonical.progress.timer is confirmed, and world.map_id/position are corroborated "
+                "on checksum-valid slots; this exploration block retains the raw candidate report "
+                "for timer mirror, map, position, and era until CT-012 closes"
             ),
         }
         slots.append(slot_summary)
@@ -443,7 +463,26 @@ def build_known_field_changes(
     for slot_index, (before_slot, after_slot) in enumerate(
         zip(before_slots, after_slots, strict=True)
     ):
+        before_checksum_valid = before_slot["checksum_valid"] is True
+        after_checksum_valid = after_slot["checksum_valid"] is True
         for field in fields:
+            if field == "progress" and not (before_checksum_valid and after_checksum_valid):
+                continue
+            if field == "progress":
+                before_progress = cast(dict[str, object], before_slot[field])
+                after_progress = cast(dict[str, object], after_slot[field])
+                for key in sorted(before_progress):
+                    if before_progress[key] != after_progress[key]:
+                        changes.append(
+                            {
+                                "slot_index": slot_index,
+                                "slot_number": slot_index + 1,
+                                "field": f"progress.{key}",
+                                "before": before_progress[key],
+                                "after": after_progress[key],
+                            }
+                        )
+                continue
             if before_slot[field] != after_slot[field]:
                 changes.append(
                     {
@@ -523,7 +562,9 @@ def build_experiment_assessment(
         reasons.append("tail bytes changed")
     if unknown_slot_changed_offsets:
         reasons.append("unknown slot-region bytes changed")
-    if len(semantic_value_units_changed) > 1:
+    if len(semantic_value_units_changed) > 1 and not is_progress_movement_bundle(
+        semantic_value_units_changed
+    ):
         reasons.append("multiple semantic values changed")
     if diagnostic_changes:
         reasons.append("diagnostic metadata changed")

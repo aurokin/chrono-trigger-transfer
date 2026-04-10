@@ -35,9 +35,9 @@ This matrix separates what is ready now from what is blocked.
 | Consumable items | same flat arrays | `0x0B08`, 43 × 4B | Confirmed | Crosswalk confirmed; safe write merge still blocked |
 | Key items | same flat arrays | `0x0BB4`, 45 × 4B | Confirmed | Crosswalk confirmed; safe write merge still blocked |
 | Play time | `0x5E3` (6-byte h/m/s) | `0x0D4C` (u32le seconds) | Confirmed | Mirror at `0x21E8`; sub-second precision lost |
-| Map ID | `0x5F3` (u16le) | `0x0428` (u16le) | Provisional | Candidate field corroborated in corpus, but source world word still carries unresolved era semantics |
+| Map ID | `0x5F3` (u16le) | `0x0428` (u16le) | Provisional | DS read-side field is corroborated on checksum-valid slots, but SNES->DS write remains preserve-target until world/era splitting is resolved |
 | World / era | `0x5F3` | partially mapped | Provisional | Only 3 of ~7 era values confirmed |
-| X/Y position | `0x5F5` | candidate `0x042A` | Blocked | Candidate DS counterpart exists in corpus notes, but not yet safe to ship |
+| X/Y position | `0x5F5` | `0x042A` packed `X | (Y << 8)` | Provisional | DS read-side field is corroborated on checksum-valid slots; SNES->DS write remains preserve-target until CT-012 closes |
 | Story / event flags | not confirmed here | not confirmed here | Blocked | Needs dedicated reverse engineering |
 
 ## Current v1-safe default write set
@@ -60,7 +60,8 @@ The v2 profile (`chrono_trigger.ds.safe_v2`) is integrated in code but is not th
 
 Integrated but still blocked behind preservation boundaries:
 - target slot inventory arrays (crosswalk exists, but safe template-aware merge is not implemented)
-- target slot map/world word (candidate map field still carries unresolved era semantics)
+- target slot map/world word (DS field is confirmed on read, but source world word still carries unresolved era semantics)
+- target slot packed X/Y position (DS field is confirmed on read, but write ownership remains blocked)
 
 ## Preserve-only set (both v1 and v2)
 
@@ -73,9 +74,9 @@ The converter preserves these without attempting semantic edits:
 - character MP (DS offset unknown)
 - inventory arrays (crosswalk exists, but target-aware merge is not implemented)
 - story/event flags (not mapped)
-- world/map word (still mixed with unresolved era semantics)
+- world/map word (DS field confirmed on read, but still mixed with unresolved source era semantics for writes)
 - era indicator (partially mapped, not written)
-- X/Y position (not mapped)
+- X/Y position (DS field confirmed on read, but not written)
 - unknown tail bytes
 - `.dsv` footer metadata except what must change to reflect new raw payload size/wrapping
 

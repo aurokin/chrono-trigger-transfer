@@ -43,7 +43,7 @@ progress:
     - Public SNES raw fixture archives are now available for regression hardening, and a small public DS raw fixture corpus is now validated locally as exploration input.
     - Public DS evidence now includes the Deth Guild direct `.sav`, the Reddit / Google Drive raw save, and multiple raw saves extracted from GameFAQs Action Replay `.duc` / `.dst` containers even though the inspected GitHub save-editor / converter codebases did not yield embedded samples.
     - CT-010 is complete as a verified crosswalk/research task, and CT-011 / CT-012 are partially integrated behind the non-default `chrono_trigger.ds.safe_v2` profile.
-    - Remaining knowledge gaps (MP location, story flags, era values, X/Y position) are documented in v2 write_policy unowned_notes and preserved as target template values.
+    - Remaining knowledge gaps (MP location, story flags, and fuller era values) are documented in v2 write_policy unowned_notes and preserved as target template values.
     - CT-011 and CT-012 now have dedicated validation notes so future write-surface expansion can be justified field by field instead of by broad profile claims.
 tasks:
   - id: CT-000
@@ -247,11 +247,11 @@ tasks:
       - DS-only feature interaction risks are documented
     notes:
       - Partially completed. Timer mapped to DS u32le seconds at 0x0D4C + mirror at 0x21E8.
-      - DS adapter / inspection now decode timer into canonical.progress.timer and expose map/position/era candidates under exploration for corpus validation.
-      - Map ID candidate remains provisional because the source world word still carries unresolved era semantics.
+      - DS adapter / inspection now decode timer, map ID, and packed position into canonical progress fields on checksum-valid slots while leaving era under exploration for corpus validation.
+      - Map ID and packed position are corroborated on DS read-side, but SNES->DS write ownership remains blocked because the source world word still carries unresolved era semantics.
       - Story/event flags remain unmapped — preserved as target.
       - Era indicator only 3 of ~7 values confirmed — not written.
-      - X/Y position not confirmed — not written.
+      - X/Y position is now confirmed on DS read-side but is still not written.
       - Progress planner writes timer only; world/map, position, and story_state are preserved with info-level issues.
       - Validation boundary is tracked in `docs/implementation/progress-validation.md`.
     sources: [SRC-01, SRC-14, SRC-15]

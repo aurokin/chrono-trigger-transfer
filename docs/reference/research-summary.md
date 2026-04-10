@@ -111,6 +111,9 @@ More importantly, the research pass now yielded several locally validated public
 - one live direct-download raw Chrono Trigger DS `.sav` from Deth Guild, [SRC-24]
 - one public Reddit/Google Drive binary that validates locally as `ds-raw`, [SRC-25]
 - and multiple raw saves extracted from public GameFAQs Action Replay `.duc` / `.dst` containers. [SRC-22]
+- the current locally preserved Claude-derived mirror now also retains the surrounding Steam corpus,
+  conversion notes, and source inventories under `local-data/agent-ingest/claude-findings/`
+  so the original ad hoc working folder is no longer the only source of that evidence.
 
 **Engineering consequence:** DS work is no longer blocked on the existence of any public raw fixture; it is blocked on getting the right variety of controlled fixtures for specific mapping questions.
 
@@ -137,7 +140,7 @@ while leaving:
 
 untouched until each mapping is verified.
 
-The repo can still carry broader opt-in groundwork behind a non-default profile, but the default user path should stay at this safer boundary until each added field group is fully validated. In practice, that means the current integrated v2 branch should not claim destructive inventory writes or world/map writes until template-aware merge and world/era splitting are implemented.
+The repo can still carry broader opt-in groundwork behind a non-default profile, but the default user path should stay at this safer boundary until each added field group is fully validated. In practice, that means the current integrated v2 branch should not claim destructive inventory writes or world/map writes until template-aware merge and world/era splitting are implemented, even though DS read-side extraction now corroborates timer, map ID, and packed position.
 
 That validation work is now being tracked explicitly in:
 - [status-block-validation.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/status-block-validation.md)
@@ -148,6 +151,8 @@ Recent corpus-wide CT-011 tightening adds three practical conclusions:
   while erased slots use `0xFF` and corrupted slots can carry garbage.
 - DS EXP at `+0x1C` behaves like a real experience field, but public edited saves
   show same-level divergence large enough that it remains preserve-target.
+- DS MP still has no corroborated field candidate, so it remains explicitly
+  `unknown` in the machine-readable offset map.
 - DS bytes `+0x16/+0x17` and `+0x48/+0x49` are clearly stat-like, but the current
   corpus still shows enough real deviations that they remain exploratory only.
 

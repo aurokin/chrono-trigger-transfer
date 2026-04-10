@@ -70,6 +70,9 @@ The current code reflects exactly that subset in:
 - [confirmed_ds_offsets.json](/home/auro/code/chrono_trigger_transfer/data/confirmed_ds_offsets.json)
 - [characters.py](/home/auro/code/chrono_trigger_transfer/src/saveconv/games/chrono_trigger/planners/characters.py)
 
+That machine-readable offset file now also records `current_mp` explicitly as
+`unknown` rather than leaving the gap implicit.
+
 ## Confirmed Behavioral Invariants
 
 Across the current corpus, the following invariants are strong enough to support

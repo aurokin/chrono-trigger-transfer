@@ -2,6 +2,7 @@
 
 Put ROMs in `local-data/roms/` and save files in `local-data/saves/`.
 Put cloned external reference repos in `local-data/references/`.
+Put imported one-off agent corpora in `local-data/agent-ingest/`.
 Organize save files by game and platform when they start to accumulate, for example
 `local-data/saves/chrono-trigger-ds/chrono-trigger-ds-raw-early-slot1.sav`.
 For repeated experiments, prefer a subdirectory per experiment family, for example
@@ -34,6 +35,10 @@ Public DS save sample candidates are tracked in the research docs first:
 - `docs/reference/research-summary.md`
 Current local public SNES archive intake is tracked under:
 - `local-data/saves/chrono-trigger-snes/public-archives/fixtures.manifest.json`
+The copied Claude research corpus is now normalized under:
+- `local-data/agent-ingest/claude-findings/`
+Use that mirror, not the original ad hoc `claude-findings/` folder, as the local source of truth.
+The ingest audit and local manifests there are the prerequisite to safely deleting the original folder.
 Public save archives and download pages should be treated as provenance sources first:
 - record the origin URL and file hash before relying on a downloaded fixture
 - keep any downloaded save files under `local-data/saves/` with sibling notes or manifests

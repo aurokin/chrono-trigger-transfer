@@ -70,6 +70,12 @@
         "level": {"offset": 12, "size": 2, "encoding": "u16le"},
         "level_copy": {"offset": 14, "size": 2, "encoding": "u16le"},
         "max_hp_mirror": {"offset": 16, "size": 2, "encoding": "u16le"},
+        "current_mp": {
+          "offset": null,
+          "size": null,
+          "status": "unknown",
+          "notes": "No DS MP field candidate has been corroborated strongly enough to promote beyond unknown."
+        },
         "base_power": {"offset": 18, "size": 1},
         "base_stamina": {"offset": 19, "size": 1},
         "base_speed": {"offset": 20, "size": 1},
@@ -215,8 +221,24 @@
       "offset": 1064,
       "size": 2,
       "encoding": "u16le",
+      "status": "confirmed_on_read",
+      "notes": "DS read-side field corroborated across the public/local corpus; SNES->DS write remains preserve-target until world/era splitting is resolved",
+      "source": "empirical"
+    },
+    "position_xy_packed": {
+      "offset": 1066,
+      "size": 2,
+      "encoding": "u16le",
+      "status": "confirmed_on_read",
+      "notes": "packed as X | (Y << 8) on DS read-side; SNES->DS write remains preserve-target until CT-012 closes",
+      "source": "empirical"
+    },
+    "era_indicator": {
+      "offset": 8266,
+      "size": 2,
+      "encoding": "u16le",
       "status": "provisional",
-      "notes": "candidate map field; source world word still carries unresolved era semantics",
+      "notes": "candidate era/world indicator with only 3 of ~7 values corroborated so far",
       "source": "empirical"
     }
   },
@@ -274,7 +296,8 @@
       "inventory arrays: target-aware merge not implemented",
       "current_mp: DS offset unknown",
       "story_state: not mapped",
-      "map_id: source world word still carries unresolved era semantics",
+      "map_id: DS read-side field is confirmed, but SNES source world word still carries unresolved era semantics",
+      "position_xy_packed: DS read-side field is confirmed, but SNES->DS write remains preserve-target until CT-012 closes",
       "era_indicator: only 3 of ~7 values confirmed",
       "unknown_stats_0x16_0x17: not mapped"
     ]

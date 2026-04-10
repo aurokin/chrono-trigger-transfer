@@ -52,6 +52,7 @@ progress:
     - The normalized SNES archive now has a shortlist-backed regression subset spanning early, midgame, late, endgame, and one mixed valid/invalid-slot public edge case under `local-data/agent-ingest/claude-findings/saves/fixtures.snes.manifest.json`.
     - CT-011 and CT-012 now have dedicated validation notes so future write-surface expansion can be justified field by field instead of by broad profile claims.
     - The normalized local evidence archive under `local-data/agent-ingest/claude-findings/` is now the preserved source for DS corpus analysis, phase2 inventory notes, DeSmuME artifacts, and the larger SNES/Steam fixture sets.
+    - The next inventory milestone is now explicit: `docs/implementation/inventory-merge-design.md` defines the template-aware DS merge contract needed before inventory writes can move from blocked to owned.
 tasks:
   - id: CT-000
     title: Establish core repository boundaries and contracts

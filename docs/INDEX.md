@@ -20,6 +20,7 @@ Stop after Layer 1 if the task is high-level planning, repo setup, or architectu
 - [implementation/mismatch-policy.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/mismatch-policy.md)
 - [implementation/operator-guide.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/operator-guide.md)
 - [implementation/fixture-provenance.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/fixture-provenance.md)
+- [implementation/inventory-merge-design.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/inventory-merge-design.md)
 - [implementation/next-phase-program.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/next-phase-program.md)
 - [implementation/open-questions-and-experiments.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/open-questions-and-experiments.md)
 - [implementation/real-save-validation.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/real-save-validation.md)

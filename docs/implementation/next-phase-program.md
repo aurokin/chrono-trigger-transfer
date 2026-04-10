@@ -205,6 +205,12 @@ Expected outputs:
   - DS inventory layout correctness
   - merge/write safety
 
+Current status:
+- the design target now exists in
+  [inventory-merge-design.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/inventory-merge-design.md)
+- the next implementation step should build that deterministic merge helper,
+  not revisit the item-ID crosswalk itself
+
 Unlocks:
 - the strongest likely next write-surface expansion after CT-011 / CT-012 flatten
 

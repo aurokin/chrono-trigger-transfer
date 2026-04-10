@@ -97,6 +97,12 @@ Examples:
 - `chrono_trigger.snes.safe_v1`
 - `chrono_trigger.ds.expanded_inventory_v2`
 
+For the current DS inventory expansion path, the merge contract itself is now
+documented separately in
+[inventory-merge-design.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/inventory-merge-design.md).
+That note defines the required planner boundary before any inventory writes move
+from blocked to owned.
+
 ## Work order
 
 ## P0 — establish the seams first

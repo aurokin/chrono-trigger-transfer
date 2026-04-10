@@ -19,6 +19,9 @@ What we still do not know:
 ### Current policy
 The crosswalk is integrated, but inventory writes are still blocked until a safe template-aware DS inventory merge exists. DS-exclusive items cannot be created from SNES source data and must currently be preserved from the target template.
 
+The current design target for that missing piece is now documented in:
+- [inventory-merge-design.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/inventory-merge-design.md)
+
 ## Q2 — What is the exact field map of the DS character status blocks? **[MOSTLY RESOLVED]**
 What we know:
 - 7 blocks, each 96 bytes at `0x045C + i*96`

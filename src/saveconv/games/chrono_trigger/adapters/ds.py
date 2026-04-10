@@ -539,6 +539,7 @@ def build_status_block_report(slot_bytes: bytes) -> list[dict[str, object]]:
                 "exploration": {
                     "exp": read_u32le(block, CHAR_EXP_OFFSET),
                     "unknown_bytes_0x16_0x17": [block[0x16], block[0x17]],
+                    "current_unknown_bytes_0x48_0x49": [block[0x48], block[0x49]],
                 },
             }
         )

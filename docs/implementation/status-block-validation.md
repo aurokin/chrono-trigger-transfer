@@ -75,11 +75,22 @@ The current code reflects exactly that subset in:
 Across the current corpus, the following invariants are strong enough to support
 the current non-default v2 write boundary:
 
+- `char_id` at `+0x00` is a stable roster index (`0..6`) on populated slots
 - `level_copy` tracks `level`
 - `max_hp_mirror` tracks `max_hp` in the observed saves
 - current/base stat ordering is stable across the tested saves
 - DS equipment slots use the category-prefixed `u16` IDs already modeled by the
   committed item/equipment crosswalk
+
+The `char_id` observation is now stronger than a one-off note:
+
+- across the current local/public corpus, all 60 populated slots expose the
+  expected `0,1,2,3,4,5,6` block ordering
+- erased/placeholder slots expose `0xFF`
+- corrupted trailing slots in the Reddit fixture expose garbage values instead
+
+So `char_id` is useful as a read-side sanity marker for populated-slot parsing,
+but it is still not treated as a write-owned field.
 
 The current planner therefore:
 
@@ -93,13 +104,32 @@ The current planner therefore:
 The following fields remain out of write ownership:
 
 - EXP at `+0x1C`
-  Reason: still only `probable` in
+  Reason: still only provisional in
   [confirmed_ds_offsets.json](/home/auro/code/chrono_trigger_transfer/data/confirmed_ds_offsets.json)
+  and public edited saves show widely divergent same-level values
 - current MP
   Reason: DS offset still unknown
 - bytes at `+0x16` and `+0x17`
   Reason: likely stat-like, but not confirmed strongly enough to own
+- bytes at `+0x48` and `+0x49`
+  Reason: often track `+0x16` / `+0x17`, but not consistently enough to own
 - all other unmapped bytes inside each 96-byte block
+
+## Narrowed Open Questions
+
+The corpus is now strong enough to narrow the remaining CT-011 unknowns:
+
+- EXP at `+0x1C` is very likely a real DS experience field because it scales
+  with level across populated slots, but public edited saves show that same-level
+  values can diverge drastically. That makes it unsuitable for write ownership
+  without a stronger level-curve cross-check.
+- bytes `+0x16` / `+0x17` and `+0x48` / `+0x49` are clearly stat-like, but they
+  are not a simple mirror pair. Across the current corpus, `+0x16/+0x17` matched
+  `+0x48/+0x49` exactly in 510 of 546 character-block observations; the remaining
+  36 observations include both corrupted-slot garbage and real populated-slot
+  deviations. For now they remain read-only exploratory bytes.
+- MP is still the largest hard gap. We have not found a candidate DS field with
+  enough evidence to promote beyond `unknown`.
 
 ## Current Shipping Consequence
 
@@ -117,4 +147,3 @@ To close `CT-011` fully, we still need:
 - stronger EXP confirmation if we want to own that write
 - a documented decision on whether bytes `+0x16` / `+0x17` are writable or must
   remain permanently preserved
-

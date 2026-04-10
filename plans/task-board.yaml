@@ -228,10 +228,11 @@ tasks:
       - Mapping documented and tested
     notes:
       - Partially completed. DS character block is 96 bytes at slot-local 0x045C + i*96.
+      - Character ID byte at +0x00 is now corroborated as the stable roster index on populated slots; erased slots use 0xFF and corrupted slots can carry garbage.
       - Mapped write-owned fields: level (u16le), level_copy, current_hp, max_hp, max_hp_mirror, 6 base stats (u8), 6 current stats (u8), 4 equipment slots (u16le category-prefixed).
       - EXP candidate at +0x1C remains provisional and is preserved as the target template value in the current v2 profile.
       - MP field location in DS is unknown — preserved as target template value.
-      - Unknown bytes at DS char offsets 0x16-0x17 not mapped.
+      - Unknown bytes at DS char offsets 0x16-0x17 and 0x48-0x49 remain exploratory; they often correlate but do not behave like a simple confirmed mirror pair.
       - Characters planner writes the confirmed non-EXP fields and logs level_copy as a derived value.
       - Validation boundary is tracked in `docs/implementation/status-block-validation.md`.
     sources: [SRC-09]

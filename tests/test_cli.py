@@ -351,6 +351,7 @@ def test_main_inspect_ds_raw_prints_json(
         "exploration": {
             "exp": 1000,
             "unknown_bytes_0x16_0x17": [0x40, 0x50],
+            "current_unknown_bytes_0x48_0x49": [0, 0],
         },
     }
     assert report["slots"][0]["confidence"] == {

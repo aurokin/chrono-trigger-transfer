@@ -143,6 +143,14 @@ That validation work is now being tracked explicitly in:
 - [status-block-validation.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/status-block-validation.md)
 - [progress-validation.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/progress-validation.md)
 
+Recent corpus-wide CT-011 tightening adds three practical conclusions:
+- DS `char_id` at `+0x00` is stable as the roster index `0..6` on populated slots,
+  while erased slots use `0xFF` and corrupted slots can carry garbage.
+- DS EXP at `+0x1C` behaves like a real experience field, but public edited saves
+  show same-level divergence large enough that it remains preserve-target.
+- DS bytes `+0x16/+0x17` and `+0x48/+0x49` are clearly stat-like, but the current
+  corpus still shows enough real deviations that they remain exploratory only.
+
 ### D) Planner and writer work is now better grounded than the remaining DS reverse engineering
 The external research materially reduces source risk for:
 - SNES planner inputs,

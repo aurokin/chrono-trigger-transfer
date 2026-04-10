@@ -497,6 +497,7 @@ def test_adapter_exposes_native_offsets_and_checksums() -> None:
         "exploration": {
             "exp": 1000,
             "unknown_bytes_0x16_0x17": [0x40, 0x50],
+            "current_unknown_bytes_0x48_0x49": [0x00, 0x00],
         },
     }
     assert offsets["character_names"] == [
@@ -543,6 +544,7 @@ def test_build_status_block_report_keeps_provisional_exp_in_exploration_only() -
     assert report[0]["exploration"] == {
         "exp": 1000,
         "unknown_bytes_0x16_0x17": [0x40, 0x50],
+        "current_unknown_bytes_0x48_0x49": [0x00, 0x00],
     }
 
 

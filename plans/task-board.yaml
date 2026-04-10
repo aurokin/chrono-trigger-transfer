@@ -44,6 +44,8 @@ progress:
     - Public DS evidence now includes the Deth Guild direct `.sav`, the Reddit / Google Drive raw save, and multiple raw saves extracted from GameFAQs Action Replay `.duc` / `.dst` containers even though the inspected GitHub save-editor / converter codebases did not yield embedded samples.
     - CT-010 is complete as a verified crosswalk/research task, and CT-011 / CT-012 are partially integrated behind the non-default `chrono_trigger.ds.safe_v2` profile.
     - Remaining knowledge gaps (MP location, story flags, and fuller era values) are documented in v2 write_policy unowned_notes and preserved as target template values.
+    - Current CT-011 corpus totals now cover 18 checksum-valid DS slots / 126 populated character blocks; `char_id` is fully stable in that set, EXP still diverges too widely for ownership, and the extra status bytes still have one real populated-slot mismatch.
+    - Current CT-012 corpus totals now cover 18 checksum-valid DS slots; map `464`, `496`, and `502` each pair cleanly with one era value, while map `474` still appears with both era `2` and `3`.
     - CT-011 and CT-012 now have dedicated validation notes so future write-surface expansion can be justified field by field instead of by broad profile claims.
 tasks:
   - id: CT-000

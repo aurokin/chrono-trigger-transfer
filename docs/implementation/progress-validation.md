@@ -66,6 +66,14 @@ Representative corpus matches include:
 - Lavos / final area: map `474`, position `(11, 60)`
 - Leene Square / present-era early game: map `496`, position `(53, 29)`
 
+Across the current checksum-valid corpus:
+
+- `18` slots contribute corroborated timer/map/position observations
+- map `464` only appears with era candidate `2`
+- map `496` only appears with era candidate `5`
+- map `502` only appears with era candidate `5`
+- map `474` appears with both era candidates `2` and `3`
+
 ## Candidate But Not Owned Fields
 
 The current corpus suggests:
@@ -80,8 +88,9 @@ Current observed era values are:
 - `3` on Day of Lavos / 1999 AD saves
 - `5` on present-era / 1000 AD saves
 
-But one public slot still shows an End-of-Time-like era value alongside a Lavos
-map, so the field is not stable enough yet for canonical promotion or writes.
+But one public slot still shows a Lavos-area map (`474`) with era `2`, while
+other Lavos-area saves use era `3`. That makes the field informative but not
+stable enough yet for canonical promotion or writes.
 
 Why they remain preserved:
 
@@ -115,3 +124,8 @@ To close `CT-012` fully, we still need:
 - a fuller era crosswalk for `0x204A`
 - a trustworthy map of DS story/event fields
 - enough evidence to split SNES world semantics from DS era cleanly for writes
+
+The strongest current lead for the story/event side is still the staged
+`18484 -> 18485` public pair, but it is a mixed progression change rather than a
+story-only change. It is useful for narrowing hotspot regions, not for closing
+story/event semantics by itself.

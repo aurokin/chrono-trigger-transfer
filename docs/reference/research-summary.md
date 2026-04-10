@@ -154,7 +154,14 @@ Recent corpus-wide CT-011 tightening adds three practical conclusions:
 - DS MP still has no corroborated field candidate, so it remains explicitly
   `unknown` in the machine-readable offset map.
 - DS bytes `+0x16/+0x17` and `+0x48/+0x49` are clearly stat-like, but the current
-  corpus still shows enough real deviations that they remain exploratory only.
+  checksum-valid corpus still shows one real populated-slot deviation, so they
+  remain exploratory only.
+
+Recent corpus-wide CT-012 tightening adds two practical conclusions:
+- DS map ID and packed position now have enough corroboration to be promoted on
+  the read side for checksum-valid slots.
+- the era candidate at `0x204A` is still useful but not stable enough to
+  promote, because map `474` currently appears with both era values `2` and `3`.
 
 ### D) Planner and writer work is now better grounded than the remaining DS reverse engineering
 The external research materially reduces source risk for:

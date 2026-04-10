@@ -87,8 +87,8 @@ the current non-default v2 write boundary:
 
 The `char_id` observation is now stronger than a one-off note:
 
-- across the current local/public corpus, all 60 populated slots expose the
-  expected `0,1,2,3,4,5,6` block ordering
+- across the current local/public corpus, all 18 checksum-valid slots expose the
+  expected `0,1,2,3,4,5,6` block ordering across all 126 populated character blocks
 - erased/placeholder slots expose `0xFF`
 - corrupted trailing slots in the Reddit fixture expose garbage values instead
 
@@ -127,12 +127,15 @@ The corpus is now strong enough to narrow the remaining CT-011 unknowns:
   values can diverge drastically. That makes it unsuitable for write ownership
   without a stronger level-curve cross-check.
 - bytes `+0x16` / `+0x17` and `+0x48` / `+0x49` are clearly stat-like, but they
-  are not a simple mirror pair. Across the current corpus, `+0x16/+0x17` matched
-  `+0x48/+0x49` exactly in 510 of 546 character-block observations; the remaining
-  36 observations include both corrupted-slot garbage and real populated-slot
-  deviations. For now they remain read-only exploratory bytes.
+  are not a simple mirror pair. Across the current checksum-valid corpus,
+  `+0x16/+0x17` matched `+0x48/+0x49` in 125 of 126 populated character-block
+  observations; the single mismatch is a real populated-slot Marle block in the
+  JP fixture, not just corruption. For now they remain read-only exploratory bytes.
 - MP is still the largest hard gap. We have not found a candidate DS field with
   enough evidence to promote beyond `unknown`.
+- the EXP spread is still too large for direct ownership. Same-level populated
+  blocks now show spreads above 1.3 million EXP for several level-99 characters,
+  which is far beyond what we should trust without a stronger level-curve model.
 
 ## Current Shipping Consequence
 

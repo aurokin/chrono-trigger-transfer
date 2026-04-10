@@ -9,6 +9,7 @@ from saveconv.core.errors import SaveconvError
 from saveconv.games.chrono_trigger.adapters.snes import CHARACTER_NAMES
 from saveconv.games.chrono_trigger.ir import (
     CanonicalDict,
+    CharacterCanonical,
     CharactersCanonicalDict,
     ChronoTriggerIr,
     FormatSpecificDict,
@@ -163,6 +164,7 @@ class DsSaveAdapter:
             slot.data[EPOCH_NAME_OFFSET : EPOCH_NAME_OFFSET + NAME_TEXT_LENGTH]
         )
         party = decode_party(slot.data)
+        status_blocks = decode_character_status_blocks(slot.data)
         checksum_valid = (
             save_file.checksum_status.expected[slot_index]
             == save_file.checksum_status.actual[slot_index]
@@ -191,13 +193,13 @@ class DsSaveAdapter:
             "Magus": names[6],
         }
         canonical_characters: CharactersCanonicalDict = {
-            "Crono": {},
-            "Marle": {},
-            "Lucca": {},
-            "Robo": {},
-            "Frog": {},
-            "Ayla": {},
-            "Magus": {},
+            "Crono": status_blocks["Crono"].to_dict(),
+            "Marle": status_blocks["Marle"].to_dict(),
+            "Lucca": status_blocks["Lucca"].to_dict(),
+            "Robo": status_blocks["Robo"].to_dict(),
+            "Frog": status_blocks["Frog"].to_dict(),
+            "Ayla": status_blocks["Ayla"].to_dict(),
+            "Magus": status_blocks["Magus"].to_dict(),
         }
         progress: ProgressCanonicalDict = {
             "timer": None,
@@ -210,6 +212,7 @@ class DsSaveAdapter:
             "slot_offset": slot.offset,
             "party_ids": list(party.raw_ids),
             "unknown_party_ids": list(party.unknown_ids),
+            "character_status_blocks": build_status_block_report(slot.data),
         }
         meta: MetaDict = {
             "game": "chrono-trigger",
@@ -292,7 +295,14 @@ class DsSaveAdapter:
                 "canonical.resources.silver_points": "confirmed",
                 "canonical.resources.cat_food": "confirmed",
                 "canonical.party.active": party_confidence,
-                "canonical.characters": "unknown",
+                "canonical.characters": "provisional",
+                "canonical.characters.level": "confirmed",
+                "canonical.characters.current_hp": "confirmed",
+                "canonical.characters.max_hp": "confirmed",
+                "canonical.characters.current_mp": "unknown",
+                "canonical.characters.exp": "provisional",
+                "canonical.characters.stats": "confirmed",
+                "canonical.characters.equipment": "confirmed",
                 "canonical.inventory": "unknown",
                 "canonical.progress.timer": "unknown",
                 "canonical.progress.world": "unknown",
@@ -361,6 +371,12 @@ def read_u32le(data: bytes, offset: int) -> int:
     """Read an unsigned 32-bit little-endian value."""
 
     return int.from_bytes(read_bytes(data, offset, 4), "little")
+
+
+def read_u16le(data: bytes, offset: int) -> int:
+    """Read an unsigned 16-bit little-endian value."""
+
+    return int.from_bytes(read_bytes(data, offset, 2), "little")
 
 
 def compute_slot_checksum(slot_bytes: bytes) -> int:
@@ -457,6 +473,76 @@ def decode_party(slot_bytes: bytes) -> DecodedParty:
         raw_ids=(raw_ids[0], raw_ids[1], raw_ids[2]),
         unknown_ids=tuple(unknown_ids),
     )
+
+
+def decode_character_status_blocks(slot_bytes: bytes) -> dict[str, CharacterCanonical]:
+    """Decode the confirmed read-only subset of the seven DS status blocks."""
+
+    characters: dict[str, CharacterCanonical] = {}
+    for index, name in enumerate(CHARACTER_NAMES):
+        start = STATUS_BLOCK_OFFSET + index * STATUS_BLOCK_SIZE
+        block = slot_bytes[start : start + STATUS_BLOCK_SIZE]
+        characters[name] = CharacterCanonical(
+            level=read_u16le(block, CHAR_LEVEL_OFFSET),
+            current_hp=read_u16le(block, CHAR_HP_OFFSET),
+            max_hp=read_u16le(block, CHAR_MAX_HP_OFFSET),
+            stats={
+                "base_power": block[CHAR_BASE_POWER_OFFSET],
+                "base_stamina": block[CHAR_BASE_STAMINA_OFFSET],
+                "base_speed": block[CHAR_BASE_SPEED_OFFSET],
+                "base_magic": block[CHAR_BASE_MAGIC_OFFSET],
+                "base_hit": block[CHAR_BASE_HIT_OFFSET],
+                "base_evade": block[CHAR_BASE_EVADE_OFFSET],
+                "current_power": block[CHAR_CURRENT_POWER_OFFSET],
+                "current_stamina": block[CHAR_CURRENT_STAMINA_OFFSET],
+                "current_speed": block[CHAR_CURRENT_SPEED_OFFSET],
+                "current_magic": block[CHAR_CURRENT_MAGIC_OFFSET],
+                "current_hit": block[CHAR_CURRENT_HIT_OFFSET],
+                "current_evade": block[CHAR_CURRENT_EVADE_OFFSET],
+            },
+            equipment={
+                "weapon": read_u16le(block, CHAR_WEAPON_OFFSET),
+                "armor": read_u16le(block, CHAR_ARMOR_OFFSET),
+                "helmet": read_u16le(block, CHAR_HELMET_OFFSET),
+                "accessory": read_u16le(block, CHAR_ACCESSORY_OFFSET),
+            },
+        )
+    return characters
+
+
+def build_status_block_report(slot_bytes: bytes) -> list[dict[str, object]]:
+    """Return per-character status-block details for inspection workflows.
+
+    This includes the confirmed subset promoted into canonical fields plus
+    provisional/exploratory values that remain out of write ownership.
+    """
+
+    characters = decode_character_status_blocks(slot_bytes)
+    reports: list[dict[str, object]] = []
+    for index, name in enumerate(CHARACTER_NAMES):
+        start = STATUS_BLOCK_OFFSET + index * STATUS_BLOCK_SIZE
+        block = slot_bytes[start : start + STATUS_BLOCK_SIZE]
+        character = characters[name]
+        reports.append(
+            {
+                "name": name,
+                "block_index": index,
+                "local_offset": start,
+                "char_id": block[CHAR_ID_OFFSET],
+                "current_hp": character.current_hp,
+                "max_hp": character.max_hp,
+                "level": character.level,
+                "level_copy": read_u16le(block, CHAR_LEVEL_COPY_OFFSET),
+                "max_hp_mirror": read_u16le(block, CHAR_MAX_HP_MIRROR_OFFSET),
+                "stats": character.stats,
+                "equipment": character.equipment,
+                "exploration": {
+                    "exp": read_u32le(block, CHAR_EXP_OFFSET),
+                    "unknown_bytes_0x16_0x17": [block[0x16], block[0x17]],
+                },
+            }
+        )
+    return reports
 
 
 def validate_slot_index(slot_index: int) -> None:

@@ -4,6 +4,28 @@ from typing import Any, cast
 
 from saveconv.games.chrono_trigger.adapters.ds import (
     CAT_FOOD_OFFSET,
+    CHAR_ACCESSORY_OFFSET,
+    CHAR_ARMOR_OFFSET,
+    CHAR_BASE_EVADE_OFFSET,
+    CHAR_BASE_HIT_OFFSET,
+    CHAR_BASE_MAGIC_OFFSET,
+    CHAR_BASE_POWER_OFFSET,
+    CHAR_BASE_SPEED_OFFSET,
+    CHAR_BASE_STAMINA_OFFSET,
+    CHAR_CURRENT_EVADE_OFFSET,
+    CHAR_CURRENT_HIT_OFFSET,
+    CHAR_CURRENT_MAGIC_OFFSET,
+    CHAR_CURRENT_POWER_OFFSET,
+    CHAR_CURRENT_SPEED_OFFSET,
+    CHAR_CURRENT_STAMINA_OFFSET,
+    CHAR_EXP_OFFSET,
+    CHAR_HELMET_OFFSET,
+    CHAR_HP_OFFSET,
+    CHAR_LEVEL_COPY_OFFSET,
+    CHAR_LEVEL_OFFSET,
+    CHAR_MAX_HP_MIRROR_OFFSET,
+    CHAR_MAX_HP_OFFSET,
+    CHAR_WEAPON_OFFSET,
     CHECKSUM_OFFSET,
     EPOCH_NAME_OFFSET,
     FILE_HEADER_MARKER_BYTES,
@@ -21,9 +43,13 @@ from saveconv.games.chrono_trigger.adapters.ds import (
     SILVER_POINTS_OFFSET,
     SLOT_BASE,
     SLOT_SIZE,
+    STATUS_BLOCK_OFFSET,
+    STATUS_BLOCK_SIZE,
     DsAdapterError,
     DsSaveAdapter,
+    build_status_block_report,
     compute_slot_checksum,
+    decode_character_status_blocks,
     decode_ds_text,
     decode_party,
     decode_slot_names,
@@ -71,6 +97,53 @@ def _make_slot(
     for index, name_bytes in enumerate(default_names):
         start = NAME_OFFSET + index * NAME_STRIDE
         slot[start : start + NAME_TEXT_LENGTH] = name_bytes
+    for index in range(7):
+        block_base = STATUS_BLOCK_OFFSET + index * STATUS_BLOCK_SIZE
+        slot[block_base] = index
+        slot[block_base + CHAR_HP_OFFSET : block_base + CHAR_HP_OFFSET + 2] = (
+            100 + index
+        ).to_bytes(2, "little")
+        slot[block_base + CHAR_MAX_HP_OFFSET : block_base + CHAR_MAX_HP_OFFSET + 2] = (
+            150 + index
+        ).to_bytes(2, "little")
+        slot[block_base + CHAR_LEVEL_OFFSET : block_base + CHAR_LEVEL_OFFSET + 2] = (
+            10 + index
+        ).to_bytes(2, "little")
+        slot[
+            block_base + CHAR_LEVEL_COPY_OFFSET : block_base + CHAR_LEVEL_COPY_OFFSET + 2
+        ] = (10 + index).to_bytes(2, "little")
+        slot[
+            block_base + CHAR_MAX_HP_MIRROR_OFFSET : block_base + CHAR_MAX_HP_MIRROR_OFFSET + 2
+        ] = (150 + index).to_bytes(2, "little")
+        slot[block_base + CHAR_BASE_POWER_OFFSET] = 20 + index
+        slot[block_base + CHAR_BASE_STAMINA_OFFSET] = 21 + index
+        slot[block_base + CHAR_BASE_SPEED_OFFSET] = 22 + index
+        slot[block_base + CHAR_BASE_MAGIC_OFFSET] = 23 + index
+        slot[block_base + 0x16] = 0x40 + index
+        slot[block_base + 0x17] = 0x50 + index
+        slot[block_base + CHAR_BASE_HIT_OFFSET] = 24 + index
+        slot[block_base + CHAR_BASE_EVADE_OFFSET] = 25 + index
+        slot[block_base + CHAR_EXP_OFFSET : block_base + CHAR_EXP_OFFSET + 4] = (
+            1000 + index
+        ).to_bytes(4, "little")
+        slot[block_base + CHAR_WEAPON_OFFSET : block_base + CHAR_WEAPON_OFFSET + 2] = (
+            0x100 + index
+        ).to_bytes(2, "little")
+        slot[block_base + CHAR_ARMOR_OFFSET : block_base + CHAR_ARMOR_OFFSET + 2] = (
+            0x200 + index
+        ).to_bytes(2, "little")
+        slot[block_base + CHAR_HELMET_OFFSET : block_base + CHAR_HELMET_OFFSET + 2] = (
+            0x300 + index
+        ).to_bytes(2, "little")
+        slot[
+            block_base + CHAR_ACCESSORY_OFFSET : block_base + CHAR_ACCESSORY_OFFSET + 2
+        ] = (0x400 + index).to_bytes(2, "little")
+        slot[block_base + CHAR_CURRENT_POWER_OFFSET] = 30 + index
+        slot[block_base + CHAR_CURRENT_STAMINA_OFFSET] = 31 + index
+        slot[block_base + CHAR_CURRENT_SPEED_OFFSET] = 32 + index
+        slot[block_base + CHAR_CURRENT_MAGIC_OFFSET] = 33 + index
+        slot[block_base + CHAR_CURRENT_HIT_OFFSET] = 34 + index
+        slot[block_base + CHAR_CURRENT_EVADE_OFFSET] = 35 + index
     return bytes(slot)
 
 
@@ -314,6 +387,8 @@ def test_adapter_extracts_core_ir_fields() -> None:
     name_characters = cast(dict[str, Any], names["characters"])
     resources = cast(dict[str, Any], canonical["resources"])
     party = cast(dict[str, Any], canonical["party"])
+    characters = cast(dict[str, Any], canonical["characters"])
+    crono = cast(dict[str, Any], characters["Crono"])
     confidence = cast(dict[str, Any], ir["confidence"])
 
     assert meta["game"] == "chrono-trigger"
@@ -330,9 +405,41 @@ def test_adapter_extracts_core_ir_fields() -> None:
         "cat_food": 3,
     }
     assert party["active"] == [PARTY_ID_TO_NAME[value] for value in (0, 1, 2)]
+    assert crono == {
+        "level": 10,
+        "current_hp": 100,
+        "max_hp": 150,
+        "stats": {
+            "base_power": 20,
+            "base_stamina": 21,
+            "base_speed": 22,
+            "base_magic": 23,
+            "base_hit": 24,
+            "base_evade": 25,
+            "current_power": 30,
+            "current_stamina": 31,
+            "current_speed": 32,
+            "current_magic": 33,
+            "current_hit": 34,
+            "current_evade": 35,
+        },
+        "equipment": {
+            "weapon": 0x100,
+            "armor": 0x200,
+            "helmet": 0x300,
+            "accessory": 0x400,
+        },
+    }
     assert confidence["canonical.names"] == "confirmed"
     assert confidence["canonical.party.active"] == "confirmed"
-    assert confidence["canonical.characters"] == "unknown"
+    assert confidence["canonical.characters"] == "provisional"
+    assert confidence["canonical.characters.level"] == "confirmed"
+    assert confidence["canonical.characters.current_hp"] == "confirmed"
+    assert confidence["canonical.characters.max_hp"] == "confirmed"
+    assert confidence["canonical.characters.current_mp"] == "unknown"
+    assert confidence["canonical.characters.exp"] == "provisional"
+    assert confidence["canonical.characters.stats"] == "confirmed"
+    assert confidence["canonical.characters.equipment"] == "confirmed"
 
 
 def test_adapter_emits_confirmed_empty_party_from_sentinel_only() -> None:
@@ -357,11 +464,86 @@ def test_adapter_exposes_native_offsets_and_checksums() -> None:
     assert format_specific["header_marker"] == "フォーマット済みファイルデータ"
     assert format_specific["party_ids"] == [0, 1, 2]
     assert format_specific["unknown_party_ids"] == []
+    assert format_specific["character_status_blocks"][0] == {
+        "name": "Crono",
+        "block_index": 0,
+        "local_offset": STATUS_BLOCK_OFFSET,
+        "char_id": 0,
+        "current_hp": 100,
+        "max_hp": 150,
+        "level": 10,
+        "level_copy": 10,
+        "max_hp_mirror": 150,
+        "stats": {
+            "base_power": 20,
+            "base_stamina": 21,
+            "base_speed": 22,
+            "base_magic": 23,
+            "base_hit": 24,
+            "base_evade": 25,
+            "current_power": 30,
+            "current_stamina": 31,
+            "current_speed": 32,
+            "current_magic": 33,
+            "current_hit": 34,
+            "current_evade": 35,
+        },
+        "equipment": {
+            "weapon": 0x100,
+            "armor": 0x200,
+            "helmet": 0x300,
+            "accessory": 0x400,
+        },
+        "exploration": {
+            "exp": 1000,
+            "unknown_bytes_0x16_0x17": [0x40, 0x50],
+        },
+    }
     assert offsets["character_names"] == [
         SLOT_BASE + NAME_OFFSET + index * NAME_STRIDE for index in range(7)
     ]
     assert offsets["epoch_name"] == [SLOT_BASE + EPOCH_NAME_OFFSET]
     assert raw_checksum["expected"] == raw_checksum["actual"]
+
+
+def test_decode_character_status_blocks_returns_confirmed_subset_only() -> None:
+    characters = decode_character_status_blocks(_make_slot())
+
+    assert characters["Crono"].to_dict() == {
+        "level": 10,
+        "current_hp": 100,
+        "max_hp": 150,
+        "stats": {
+            "base_power": 20,
+            "base_stamina": 21,
+            "base_speed": 22,
+            "base_magic": 23,
+            "base_hit": 24,
+            "base_evade": 25,
+            "current_power": 30,
+            "current_stamina": 31,
+            "current_speed": 32,
+            "current_magic": 33,
+            "current_hit": 34,
+            "current_evade": 35,
+        },
+        "equipment": {
+            "weapon": 0x100,
+            "armor": 0x200,
+            "helmet": 0x300,
+            "accessory": 0x400,
+        },
+    }
+
+
+def test_build_status_block_report_keeps_provisional_exp_in_exploration_only() -> None:
+    report = build_status_block_report(_make_slot())
+
+    assert report[0]["name"] == "Crono"
+    assert report[0]["exploration"] == {
+        "exp": 1000,
+        "unknown_bytes_0x16_0x17": [0x40, 0x50],
+    }
 
 
 def test_adapter_preserves_unknown_party_ids_in_native_data() -> None:

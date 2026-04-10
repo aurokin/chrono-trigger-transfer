@@ -190,6 +190,8 @@ Interpretation rule:
 - `exploration.experiment_assessment` is a fixture-cleanliness hint, not a confirmed save semantic.
 - Some decoded values outside `exploration` are still provisional, but DS `party_active`
   is now treated as verified when `confidence["canonical.party.active"] == "confirmed"`.
+- The confirmed DS status subset may appear in `slots[].characters`, but EXP and
+  bytes `0x16/0x17` remain exploratory until CT-011 is closed.
 
 Valid single-variable experiment rules:
 1. Change exactly one thing between the two saves.

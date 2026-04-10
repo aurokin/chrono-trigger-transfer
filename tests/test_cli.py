@@ -12,6 +12,28 @@ from saveconv.cli import _raise_for_existing_alias, build_parser, main
 from saveconv.core.errors import SaveconvError
 from saveconv.games.chrono_trigger.adapters.ds import (
     CAT_FOOD_OFFSET,
+    CHAR_ACCESSORY_OFFSET,
+    CHAR_ARMOR_OFFSET,
+    CHAR_BASE_EVADE_OFFSET,
+    CHAR_BASE_HIT_OFFSET,
+    CHAR_BASE_MAGIC_OFFSET,
+    CHAR_BASE_POWER_OFFSET,
+    CHAR_BASE_SPEED_OFFSET,
+    CHAR_BASE_STAMINA_OFFSET,
+    CHAR_CURRENT_EVADE_OFFSET,
+    CHAR_CURRENT_HIT_OFFSET,
+    CHAR_CURRENT_MAGIC_OFFSET,
+    CHAR_CURRENT_POWER_OFFSET,
+    CHAR_CURRENT_SPEED_OFFSET,
+    CHAR_CURRENT_STAMINA_OFFSET,
+    CHAR_EXP_OFFSET,
+    CHAR_HELMET_OFFSET,
+    CHAR_HP_OFFSET,
+    CHAR_LEVEL_COPY_OFFSET,
+    CHAR_LEVEL_OFFSET,
+    CHAR_MAX_HP_MIRROR_OFFSET,
+    CHAR_MAX_HP_OFFSET,
+    CHAR_WEAPON_OFFSET,
     EPOCH_NAME_OFFSET,
     FILE_HEADER_MARKER_BYTES,
     FILE_HEADER_MARKER_OFFSET,
@@ -26,6 +48,8 @@ from saveconv.games.chrono_trigger.adapters.ds import (
     SILVER_POINTS_OFFSET,
     SLOT_BASE,
     SLOT_SIZE,
+    STATUS_BLOCK_OFFSET,
+    STATUS_BLOCK_SIZE,
     write_ds_slot_checksum,
 )
 from saveconv.games.chrono_trigger.adapters.snes import (
@@ -66,6 +90,53 @@ def _make_ds_slot(*, money: int, save_count: int, silver_points: int, cat_food: 
     for index, name in enumerate(("Crono", "Marle", "Lucca", "Robo", "Frog", "Ayla", "Magus")):
         start = NAME_OFFSET + index * NAME_STRIDE
         slot[start : start + NAME_TEXT_LENGTH] = _encode_ds_text(name)
+    for index in range(7):
+        block_base = STATUS_BLOCK_OFFSET + index * STATUS_BLOCK_SIZE
+        slot[block_base] = index
+        slot[block_base + CHAR_HP_OFFSET : block_base + CHAR_HP_OFFSET + 2] = (
+            100 + index
+        ).to_bytes(2, "little")
+        slot[block_base + CHAR_MAX_HP_OFFSET : block_base + CHAR_MAX_HP_OFFSET + 2] = (
+            150 + index
+        ).to_bytes(2, "little")
+        slot[block_base + CHAR_LEVEL_OFFSET : block_base + CHAR_LEVEL_OFFSET + 2] = (
+            10 + index
+        ).to_bytes(2, "little")
+        slot[
+            block_base + CHAR_LEVEL_COPY_OFFSET : block_base + CHAR_LEVEL_COPY_OFFSET + 2
+        ] = (10 + index).to_bytes(2, "little")
+        slot[
+            block_base + CHAR_MAX_HP_MIRROR_OFFSET : block_base + CHAR_MAX_HP_MIRROR_OFFSET + 2
+        ] = (150 + index).to_bytes(2, "little")
+        slot[block_base + CHAR_BASE_POWER_OFFSET] = 20 + index
+        slot[block_base + CHAR_BASE_STAMINA_OFFSET] = 21 + index
+        slot[block_base + CHAR_BASE_SPEED_OFFSET] = 22 + index
+        slot[block_base + CHAR_BASE_MAGIC_OFFSET] = 23 + index
+        slot[block_base + 0x16] = 0x40 + index
+        slot[block_base + 0x17] = 0x50 + index
+        slot[block_base + CHAR_BASE_HIT_OFFSET] = 24 + index
+        slot[block_base + CHAR_BASE_EVADE_OFFSET] = 25 + index
+        slot[block_base + CHAR_EXP_OFFSET : block_base + CHAR_EXP_OFFSET + 4] = (
+            1000 + index
+        ).to_bytes(4, "little")
+        slot[block_base + CHAR_WEAPON_OFFSET : block_base + CHAR_WEAPON_OFFSET + 2] = (
+            0x100 + index
+        ).to_bytes(2, "little")
+        slot[block_base + CHAR_ARMOR_OFFSET : block_base + CHAR_ARMOR_OFFSET + 2] = (
+            0x200 + index
+        ).to_bytes(2, "little")
+        slot[block_base + CHAR_HELMET_OFFSET : block_base + CHAR_HELMET_OFFSET + 2] = (
+            0x300 + index
+        ).to_bytes(2, "little")
+        slot[
+            block_base + CHAR_ACCESSORY_OFFSET : block_base + CHAR_ACCESSORY_OFFSET + 2
+        ] = (0x400 + index).to_bytes(2, "little")
+        slot[block_base + CHAR_CURRENT_POWER_OFFSET] = 30 + index
+        slot[block_base + CHAR_CURRENT_STAMINA_OFFSET] = 31 + index
+        slot[block_base + CHAR_CURRENT_SPEED_OFFSET] = 32 + index
+        slot[block_base + CHAR_CURRENT_MAGIC_OFFSET] = 33 + index
+        slot[block_base + CHAR_CURRENT_HIT_OFFSET] = 34 + index
+        slot[block_base + CHAR_CURRENT_EVADE_OFFSET] = 35 + index
     return bytes(slot)
 
 
@@ -217,14 +288,79 @@ def test_main_inspect_ds_raw_prints_json(
     assert report["slots"][0]["party_active"] == [
         PARTY_ID_TO_NAME[value] for value in report["slots"][0]["party_ids"]
     ]
+    assert report["slots"][0]["characters"]["Crono"] == {
+        "level": 10,
+        "current_hp": 100,
+        "max_hp": 150,
+        "stats": {
+            "base_power": 20,
+            "base_stamina": 21,
+            "base_speed": 22,
+            "base_magic": 23,
+            "base_hit": 24,
+            "base_evade": 25,
+            "current_power": 30,
+            "current_stamina": 31,
+            "current_speed": 32,
+            "current_magic": 33,
+            "current_hit": 34,
+            "current_evade": 35,
+        },
+        "equipment": {
+            "weapon": 0x100,
+            "armor": 0x200,
+            "helmet": 0x300,
+            "accessory": 0x400,
+        },
+    }
     assert report["slots"][0]["exploration"]["slot_state"] == "valid"
     assert (
         "heuristic classification"
         in report["slots"][0]["exploration"]["slot_state_note"]
     )
+    assert report["slots"][0]["exploration"]["character_status_blocks"][0] == {
+        "name": "Crono",
+        "block_index": 0,
+        "local_offset": STATUS_BLOCK_OFFSET,
+        "char_id": 0,
+        "current_hp": 100,
+        "max_hp": 150,
+        "level": 10,
+        "level_copy": 10,
+        "max_hp_mirror": 150,
+        "stats": {
+            "base_power": 20,
+            "base_stamina": 21,
+            "base_speed": 22,
+            "base_magic": 23,
+            "base_hit": 24,
+            "base_evade": 25,
+            "current_power": 30,
+            "current_stamina": 31,
+            "current_speed": 32,
+            "current_magic": 33,
+            "current_hit": 34,
+            "current_evade": 35,
+        },
+        "equipment": {
+            "weapon": 0x100,
+            "armor": 0x200,
+            "helmet": 0x300,
+            "accessory": 0x400,
+        },
+        "exploration": {
+            "exp": 1000,
+            "unknown_bytes_0x16_0x17": [0x40, 0x50],
+        },
+    }
     assert report["slots"][0]["confidence"] == {
         "canonical.names": "confirmed",
         "canonical.party.active": "confirmed",
+        "canonical.characters.level": "confirmed",
+        "canonical.characters.current_hp": "confirmed",
+        "canonical.characters.max_hp": "confirmed",
+        "canonical.characters.stats": "confirmed",
+        "canonical.characters.equipment": "confirmed",
     }
 
 
@@ -253,28 +389,23 @@ def test_main_compare_ds_raw_prints_diff_json(
     assert report["before"]["path"] == str(before_path)
     assert report["after"]["path"] == str(after_path)
     assert report["changed_counts"] == {
-        "total": 5,
+        "total": 4,
         "header": 1,
-        "checksum": 2,
+        "checksum": 1,
         "known_field": 2,
         "unknown_slot": 0,
         "tail": 0,
     }
     assert report["header_changed_offsets"] == [0]
-    assert report["checksum_changed_offsets"] == [SLOT_BASE, SLOT_BASE + 1]
+    assert report["checksum_changed_offsets"] == [SLOT_BASE]
     assert report["known_field_changed_offsets"] == [
         SLOT_BASE + MONEY_OFFSET,
         SLOT_BASE + MONEY_OFFSET + 1,
     ]
     assert report["unknown_slot_changed_offsets"] == []
-    assert report["slot_changes"][0]["changed_local_offsets"] == [
-        0,
-        1,
-        MONEY_OFFSET,
-        MONEY_OFFSET + 1,
-    ]
+    assert report["slot_changes"][0]["changed_local_offsets"] == [0, MONEY_OFFSET, MONEY_OFFSET + 1]
     assert report["slot_changes"][0]["checksum_only"] is False
-    assert report["slot_changes"][0]["checksum_local_offsets"] == [0, 1]
+    assert report["slot_changes"][0]["checksum_local_offsets"] == [0]
     assert report["slot_changes"][0]["known_field_local_offsets"] == [
         MONEY_OFFSET,
         MONEY_OFFSET + 1,

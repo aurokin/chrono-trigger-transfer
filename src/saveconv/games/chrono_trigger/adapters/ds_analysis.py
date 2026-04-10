@@ -203,6 +203,7 @@ def build_ds_raw_inspection_report(path: Path) -> dict[str, object]:
         names = cast(dict[str, Any], canonical["names"])
         resources = cast(dict[str, Any], canonical["resources"])
         party = cast(dict[str, Any], canonical["party"])
+        characters = cast(dict[str, Any], canonical["characters"])
         native = cast(dict[str, Any], ir["native"])
         native_source = cast(dict[str, Any], native["source"])
         format_specific = cast(dict[str, Any], native_source["format_specific"])
@@ -219,14 +220,25 @@ def build_ds_raw_inspection_report(path: Path) -> dict[str, object]:
             "unknown_party_ids": format_specific["unknown_party_ids"],
             "epoch_name": names["epoch"],
             "character_names": names["characters"],
+            "characters": characters,
             "confidence": {
                 "canonical.names": confidence["canonical.names"],
                 "canonical.party.active": confidence["canonical.party.active"],
+                "canonical.characters.level": confidence["canonical.characters.level"],
+                "canonical.characters.current_hp": confidence["canonical.characters.current_hp"],
+                "canonical.characters.max_hp": confidence["canonical.characters.max_hp"],
+                "canonical.characters.stats": confidence["canonical.characters.stats"],
+                "canonical.characters.equipment": confidence["canonical.characters.equipment"],
             },
         }
         slot_summary["exploration"] = {
             "slot_state": classify_ds_slot_state(slot_summary),
             "slot_state_note": SLOT_STATE_NOTE,
+            "character_status_blocks": format_specific["character_status_blocks"],
+            "character_status_blocks_note": (
+                "confirmed DS status subset is promoted into canonical.characters; "
+                "exploration entries retain provisional EXP and unknown bytes 0x16/0x17"
+            ),
         }
         slots.append(slot_summary)
     return {

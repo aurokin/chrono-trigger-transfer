@@ -301,13 +301,17 @@ successfully elsewhere.
 
 ## Current Working Conclusion
 
-The next realistic inventory milestone is not “turn inventory writes on.”
+This design is now implemented behind the non-default
+`chrono_trigger.ds.safe_v2` profile.
 
-It is:
+Current boundary:
 
-- implement a deterministic template-aware merge helper
-- prove it with planner-level and writer-level tests
-- then decide whether `safe_v2` can own the six category arrays
+- the planner owns the six DS inventory category arrays when source inventory is
+  mapped and the target template inventory decodes cleanly
+- duplicate shared target IDs, DS-exclusive items, and other preserve-target
+  cases remain explicit plan issues instead of silent rewrites
+- the shipping/default `safe_v1` profile still leaves inventory untouched
 
-Until that exists, the current blocked inventory planner remains the correct
-shipping behavior.
+The next inventory milestone is no longer designing the merge contract. It is
+deciding whether the current `safe_v2` inventory write surface is ready for any
+wider exposure after more end-to-end validation and operator polish.

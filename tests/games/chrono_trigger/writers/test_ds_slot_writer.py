@@ -1009,7 +1009,7 @@ def test_ds_slot_writer_rejects_invalid_template_header() -> None:
 
 
 def test_v2_end_to_end_writes_confirmed_fields_and_preserves_blocked_ones() -> None:
-    """Partial v2 pipeline keeps blocked inventory/world bytes unchanged."""
+    """Partial v2 pipeline writes inventory while preserving unresolved world bytes."""
 
     from saveconv.games.chrono_trigger.adapters.ds import (
         CHAR_BASE_POWER_OFFSET,
@@ -1018,6 +1018,7 @@ def test_v2_end_to_end_writes_confirmed_fields_and_preserves_blocked_ones() -> N
         CHAR_LEVEL_OFFSET,
         CHAR_WEAPON_OFFSET,
         CONSUMABLES_OFFSET,
+        KEY_ITEMS_OFFSET,
         MAP_ID_OFFSET,
         STATUS_BLOCK_OFFSET,
         TIMER_MIRROR_OFFSET,
@@ -1030,7 +1031,17 @@ def test_v2_end_to_end_writes_confirmed_fields_and_preserves_blocked_ones() -> N
     crono_block = ds_abs(1, STATUS_BLOCK_OFFSET)
     raw_mutable[crono_block + 0x16] = 0xAA
     raw_mutable[crono_block + 0x17] = 0xBB
+    raw_mutable[ds_abs(1, WEAPONS_OFFSET) : ds_abs(1, WEAPONS_OFFSET) + 4] = (
+        (0x0005).to_bytes(2, "little") + (2).to_bytes(2, "little")
+    )
+    raw_mutable[ds_abs(1, CONSUMABLES_OFFSET) : ds_abs(1, CONSUMABLES_OFFSET) + 4] = (
+        (0x4001).to_bytes(2, "little") + (3).to_bytes(2, "little")
+    )
+    raw_mutable[ds_abs(1, CONSUMABLES_OFFSET + 4) : ds_abs(1, CONSUMABLES_OFFSET + 8)] = (
+        (0x4090).to_bytes(2, "little") + (1).to_bytes(2, "little")
+    )
     raw = write_ds_slot_checksum(bytes(raw_mutable), 1)
+    target_ir = DsSaveAdapter().extract_ir(DsSaveAdapter().parse(raw), 1)
     source = ChronoTriggerIr(
         meta={
             "game": "chrono-trigger",
@@ -1106,14 +1117,14 @@ def test_v2_end_to_end_writes_confirmed_fields_and_preserves_blocked_ones() -> N
     plan = build_profiled_plan(
         source=source,
         source_slot=0,
-        target=None,
+        target=target_ir,
         target_slot=1,
         profile=CHRONO_TRIGGER_DS_SAFE_V2,
         policy=compatible_policy(),
     )
 
-    assert [group.group for group in plan.blocked_field_groups] == ["inventory"]
-    assert "safe template-aware DS inventory merge" in plan.blocked_field_groups[0].reason
+    assert plan.blocked_field_groups == ()
+    assert "inventory" in plan.owned_field_groups
     out = DsSlotWriter().apply_plan(raw, plan)
 
     # Character stats
@@ -1147,11 +1158,25 @@ def test_v2_end_to_end_writes_confirmed_fields_and_preserves_blocked_ones() -> N
     map_abs = ds_abs(1, MAP_ID_OFFSET)
     assert out[map_abs : map_abs + 2] == raw[map_abs : map_abs + 2]
 
-    # Inventory preserved
+    # Inventory merged
     cons_abs = ds_abs(1, CONSUMABLES_OFFSET)
-    assert out[cons_abs : cons_abs + 4] == raw[cons_abs : cons_abs + 4]
     weap_abs = ds_abs(1, WEAPONS_OFFSET)
-    assert out[weap_abs : weap_abs + 4] == raw[weap_abs : weap_abs + 4]
+    key_abs = ds_abs(1, KEY_ITEMS_OFFSET)
+    assert out[weap_abs : weap_abs + 4] == (
+        (0x0005).to_bytes(2, "little") + (2).to_bytes(2, "little")
+    )
+    assert out[weap_abs + 4 : weap_abs + 8] == (
+        (0x0001).to_bytes(2, "little") + (1).to_bytes(2, "little")
+    )
+    assert out[cons_abs : cons_abs + 4] == (
+        (0x4001).to_bytes(2, "little") + (10).to_bytes(2, "little")
+    )
+    assert out[cons_abs + 4 : cons_abs + 8] == (
+        (0x4090).to_bytes(2, "little") + (1).to_bytes(2, "little")
+    )
+    assert out[cons_abs + 8 : cons_abs + 12] == b"\x00\x00\x00\x00"
+    assert out[key_abs : key_abs + 4] == b"\x00\x00\x00\x00"
+    assert out[key_abs + 4 : key_abs + 8] == b"\x00\x00\x00\x00"
 
     # Untouched slots preserved
     assert out[ds_abs(0, 0) : ds_abs(0, 0) + SLOT_SIZE] == raw[

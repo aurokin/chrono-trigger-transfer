@@ -450,7 +450,7 @@ def test_inventory_planner_blocks_when_mapping_is_not_ready_even_if_enabled() ->
     )
 
     assert plan.blocked_field_groups[0].group == "inventory"
-    assert "safe template-aware DS inventory merge" in plan.blocked_field_groups[0].reason
+    assert "source inventory mapping is not ready" in plan.blocked_field_groups[0].reason
 
 
 def test_inventory_planner_blocks_when_target_mapping_is_not_ready() -> None:
@@ -469,11 +469,87 @@ def test_inventory_planner_blocks_when_target_mapping_is_not_ready() -> None:
     )
 
     assert plan.blocked_field_groups[0].group == "inventory"
+    assert "decoded target template inventory" in plan.blocked_field_groups[0].reason
     assert plan.losses == ()
     assert plan.preserved_target_features == ()
 
 
-def test_inventory_planner_returns_empty_owned_plan_for_empty_inventory() -> None:
+def test_inventory_planner_blocks_when_target_inventory_decode_is_malformed() -> None:
+    source = _make_source_ir()
+    source.canonical["inventory"]["mapping_ready"] = True
+    source.canonical["inventory"]["native_items"] = cast(
+        list[object], [{"snes_id": 0xBD, "count": 1}]
+    )
+    target = _make_target_inventory_ir()
+    target.canonical["inventory"]["native_items"] = [object()]
+
+    plan = InventoryPlanner().build_plan(
+        source=source,
+        source_slot=0,
+        target=target,
+        target_slot=1,
+        profile=_profile_with("inventory"),
+        policy=compatible_policy(),
+    )
+
+    assert plan.owned_field_groups == ()
+    assert plan.writes == ()
+    assert plan.blocked_field_groups[0].group == "inventory"
+    assert "target DS inventory decode is malformed" in plan.blocked_field_groups[0].reason
+
+
+def test_inventory_planner_blocks_when_target_inventory_entry_types_are_malformed() -> None:
+    source = _make_source_ir()
+    source.canonical["inventory"]["mapping_ready"] = True
+    source.canonical["inventory"]["native_items"] = cast(
+        list[object], [{"snes_id": 0xBD, "count": 1}]
+    )
+    target = _make_target_inventory_ir()
+    target.canonical["inventory"]["native_items"] = [
+        {"category": 7, "ds_id": 0x0001, "count": 1},
+    ]
+
+    plan = InventoryPlanner().build_plan(
+        source=source,
+        source_slot=0,
+        target=target,
+        target_slot=1,
+        profile=_profile_with("inventory"),
+        policy=compatible_policy(),
+    )
+
+    assert plan.owned_field_groups == ()
+    assert plan.writes == ()
+    assert "target DS inventory decode is malformed" in plan.blocked_field_groups[0].reason
+
+
+def test_inventory_planner_blocks_when_target_inventory_entry_values_are_invalid() -> None:
+    source = _make_source_ir()
+    source.canonical["inventory"]["mapping_ready"] = True
+    source.canonical["inventory"]["native_items"] = cast(
+        list[object], [{"snes_id": 0xBD, "count": 1}]
+    )
+    target = _make_target_inventory_ir()
+    target.canonical["inventory"]["native_items"] = [
+        {"category": "weapon", "ds_id": 0, "count": 1},
+    ]
+
+    plan = InventoryPlanner().build_plan(
+        source=source,
+        source_slot=0,
+        target=target,
+        target_slot=1,
+        profile=_profile_with("inventory"),
+        policy=compatible_policy(),
+    )
+
+    assert plan.owned_field_groups == ()
+    assert plan.writes == ()
+    assert "target DS inventory decode is malformed" in plan.blocked_field_groups[0].reason
+
+
+def test_inventory_planner_emits_preserved_and_zero_fill_writes_for_empty_source_inventory(
+) -> None:
     source = _make_source_ir()
     source.canonical["inventory"]["mapping_ready"] = True
 
@@ -486,38 +562,27 @@ def test_inventory_planner_returns_empty_owned_plan_for_empty_inventory() -> Non
         policy=compatible_policy(),
     )
 
-    assert plan.blocked_field_groups[0].group == "inventory"
-    assert "safe template-aware DS inventory merge" in plan.blocked_field_groups[0].reason
+    assert plan.owned_field_groups == ("inventory",)
+    assert plan.blocked_field_groups == ()
     assert any(
         feature.field == "canonical.inventory.weapon[0x0001]"
         for feature in plan.preserved_target_features
     )
-
-
-def test_inventory_planner_ignores_invalid_target_entry_shapes() -> None:
-    source = _make_source_ir()
-    source.canonical["inventory"]["mapping_ready"] = True
-    target = _make_target_inventory_ir()
-    target.canonical["inventory"]["native_items"] = [
-        object(),
-        {"category": 7, "ds_id": 0x0001, "count": 1},
-        {"category": "weapon", "ds_id": 0, "count": 1},
-        {"category": "weapon", "ds_id": 0x0001, "count": 0},
-        {"category": "weapon", "ds_id": 0x0001, "count": 1},
-    ]
-
-    plan = InventoryPlanner().build_plan(
-        source=source,
-        source_slot=0,
-        target=target,
-        target_slot=1,
-        profile=_profile_with("inventory"),
-        policy=compatible_policy(),
+    assert any(
+        write.field == "canonical.inventory.weapon[0].ds_id"
+        and write.value_preview == 0x0001
+        for write in plan.writes
     )
-
-    assert [feature.field for feature in plan.preserved_target_features] == [
-        "canonical.inventory.weapon[0x0001]"
-    ]
+    assert any(
+        write.field == "canonical.inventory.consumable[0].ds_id"
+        and write.value_preview == 0x4001
+        for write in plan.writes
+    )
+    assert any(
+        write.field == "canonical.inventory.key_item[0].ds_id"
+        and write.value_preview == 0
+        for write in plan.writes
+    )
 
 
 def test_inventory_planner_preserves_duplicate_shared_target_ids() -> None:
@@ -542,6 +607,7 @@ def test_inventory_planner_preserves_duplicate_shared_target_ids() -> None:
         policy=compatible_policy(),
     )
 
+    assert plan.owned_field_groups == ("inventory",)
     assert any(
         issue.field == "canonical.inventory.consumable[0x4001]"
         and issue.classification == "preserve_target"
@@ -553,16 +619,25 @@ def test_inventory_planner_preserves_duplicate_shared_target_ids() -> None:
         for feature in plan.preserved_target_features
     )
     assert not any(loss.field == "canonical.inventory.consumable[0x4001]" for loss in plan.losses)
+    assert any(
+        write.field == "canonical.inventory.consumable[0].count" and write.value_preview == 2
+        for write in plan.writes
+    )
+    assert any(
+        write.field == "canonical.inventory.consumable[1].count" and write.value_preview == 3
+        for write in plan.writes
+    )
 
 
-def test_inventory_planner_emits_crosswalked_inventory_writes_and_losses() -> None:
+def test_inventory_planner_emits_inventory_writes_and_losses() -> None:
     source = _make_source_ir()
     target = _make_target_inventory_ir()
     target.canonical["inventory"]["native_items"] = [
         {"category": "weapon", "ds_id": 0x0001, "count": 1},
+        {"category": "consumable", "ds_id": 0x4001, "count": 3},
         *[
             {"category": "consumable", "ds_id": 0x4100 + index, "count": 1}
-            for index in range(42)
+            for index in range(41)
         ],
     ]
     source.canonical["inventory"] = {
@@ -572,6 +647,7 @@ def test_inventory_planner_emits_crosswalked_inventory_writes_and_losses() -> No
                 {"snes_id": 0xBD, "count": 120},
                 {"snes_id": 0x1B, "count": 1},
                 {"snes_id": 0xBE, "count": 44},
+                {"snes_id": 0xBF, "count": 1},
                 {"snes_id": 0x02, "count": 1},
             ],
         ),
@@ -591,14 +667,19 @@ def test_inventory_planner_emits_crosswalked_inventory_writes_and_losses() -> No
         policy=compatible_policy(),
     )
 
-    assert plan.blocked_field_groups[0].group == "inventory"
-    assert "safe template-aware DS inventory merge" in plan.blocked_field_groups[0].reason
+    assert plan.owned_field_groups == ("inventory",)
+    assert plan.blocked_field_groups == ()
     assert any("0x1B" in loss.reason for loss in plan.losses)
     assert any("target category array is full" in loss.reason for loss in plan.losses)
     assert any(
         feature.field == "canonical.inventory.weapon[0x0001]"
         for feature in plan.preserved_target_features
     )
+    assert any(
+        write.field == "canonical.inventory.consumable[0].count" and write.value_preview == 99
+        for write in plan.writes
+    )
+    assert any("maximum 99" in loss.reason for loss in plan.losses)
 
 
 def test_inventory_planner_subtracts_equipped_items_by_quantity() -> None:
@@ -630,8 +711,12 @@ def test_inventory_planner_subtracts_equipped_items_by_quantity() -> None:
         policy=compatible_policy(),
     )
 
-    assert plan.blocked_field_groups[0].group == "inventory"
+    assert plan.owned_field_groups == ("inventory",)
     assert not any("0x0001" in loss.reason for loss in plan.losses)
+    assert any(
+        write.field == "canonical.inventory.weapon[0].count" and write.value_preview == 1
+        for write in plan.writes
+    )
 
 
 def test_inventory_planner_handles_more_equipped_copies_than_inventory_count() -> None:
@@ -657,8 +742,12 @@ def test_inventory_planner_handles_more_equipped_copies_than_inventory_count() -
         policy=compatible_policy(),
     )
 
-    assert plan.blocked_field_groups[0].group == "inventory"
+    assert plan.owned_field_groups == ("inventory",)
     assert any("exceeds normalized weapon inventory count" in loss.reason for loss in plan.losses)
+    assert any(
+        write.field == "canonical.inventory.weapon[0].count" and write.value_preview == 1
+        for write in plan.writes
+    )
 
 
 def test_progress_planner_emits_timer_and_preserves_world() -> None:
@@ -1098,16 +1187,16 @@ def test_v2_profiled_plan_owns_all_field_groups() -> None:
     plan = build_profiled_plan(
         source=_make_v2_source_ir(),
         source_slot=0,
-        target=None,
+        target=_make_target_inventory_ir(),
         target_slot=1,
         profile=CHRONO_TRIGGER_DS_SAFE_V2,
         policy=compatible_policy(),
     )
 
     assert set(plan.owned_field_groups) == {
-        "names", "resources", "party", "characters", "progress",
+        "names", "resources", "party", "characters", "inventory", "progress",
     }
-    assert [group.group for group in plan.blocked_field_groups] == ["inventory"]
+    assert plan.blocked_field_groups == ()
 
 
 def test_v2_characters_planner_emits_stat_writes() -> None:
@@ -1146,7 +1235,7 @@ def test_v2_characters_planner_emits_stat_writes() -> None:
     )
 
 
-def test_v2_inventory_planner_remains_blocked_without_template_aware_merge() -> None:
+def test_v2_inventory_planner_still_blocks_without_target_template() -> None:
     source = _make_v2_source_ir()
     plan = InventoryPlanner().build_plan(
         source=source,
@@ -1160,7 +1249,25 @@ def test_v2_inventory_planner_remains_blocked_without_template_aware_merge() -> 
     assert plan.owned_field_groups == ()
     assert plan.writes == ()
     assert plan.blocked_field_groups[0].group == "inventory"
-    assert "safe template-aware DS inventory merge" in plan.blocked_field_groups[0].reason
+    assert "decoded target template inventory" in plan.blocked_field_groups[0].reason
+
+
+def test_v2_inventory_planner_emits_owned_inventory_writes_with_target_template() -> None:
+    source = _make_v2_source_ir()
+    target = _make_target_inventory_ir()
+
+    plan = InventoryPlanner().build_plan(
+        source=source,
+        source_slot=0,
+        target=target,
+        target_slot=1,
+        profile=CHRONO_TRIGGER_DS_SAFE_V2,
+        policy=compatible_policy(),
+    )
+
+    assert plan.owned_field_groups == ("inventory",)
+    assert plan.blocked_field_groups == ()
+    assert any(write.field == "canonical.inventory.consumable[0].count" for write in plan.writes)
 
 
 def test_v2_progress_planner_emits_timer_and_preserves_world_state() -> None:

@@ -208,7 +208,10 @@ Expected outputs:
 Current status:
 - the design target now exists in
   [inventory-merge-design.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/inventory-merge-design.md)
-- the next implementation step should build that deterministic merge helper,
+- the deterministic merge helper now exists in code, and the non-default
+  `safe_v2` profile owns the six DS inventory category arrays when a decoded
+  target template inventory is available
+- the next implementation step should validate and productize that boundary,
   not revisit the item-ID crosswalk itself
 
 Unlocks:
@@ -258,7 +261,7 @@ Typical targets:
 - CT-011 validation closure
 - CT-012 validation closure
 - SNES public-fixture hardening
-- inventory merge design
+- inventory write-surface validation and productization
 
 ### Do After Archive Audit
 

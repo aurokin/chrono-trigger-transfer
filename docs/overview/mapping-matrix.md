@@ -28,12 +28,12 @@ This matrix separates what is ready now from what is blocked.
 | Character equipment | 4 u8 at `+0x27..+0x2A` | 4 u16le at `+0x32..+0x38` | Confirmed | SNES u8→DS u16 via category-prefix crosswalk |
 | Character experience | `+0x15` (u24le) | `+0x1C` (u32le) | Provisional | Direct widening candidate; preserved in the current v2 profile |
 | Character MP | `+0x0E` (u16le) | unknown | Blocked | DS MP offset not located |
-| Weapons inventory | `0x000 + 0x100` flat arrays | `0x06FC`, 111 × 4B | Confirmed | SNES→DS crosswalk via category prefix |
-| Armor inventory | same flat arrays | `0x08B8`, 50 × 4B | Confirmed | Crosswalk confirmed; safe write merge still blocked |
-| Helmet inventory | same flat arrays | `0x0980`, 39 × 4B | Confirmed | Crosswalk confirmed; safe write merge still blocked |
-| Accessories inventory | same flat arrays | `0x0A1C`, 59 × 4B | Confirmed | Crosswalk confirmed; safe write merge still blocked |
-| Consumable items | same flat arrays | `0x0B08`, 43 × 4B | Confirmed | Crosswalk confirmed; safe write merge still blocked |
-| Key items | same flat arrays | `0x0BB4`, 45 × 4B | Confirmed | Crosswalk confirmed; safe write merge still blocked |
+| Weapons inventory | `0x000 + 0x100` flat arrays | `0x06FC`, 111 × 4B | Confirmed | Identity crosswalk; template-aware merge implemented in non-default v2 |
+| Armor inventory | same flat arrays | `0x08B8`, 50 × 4B | Confirmed | Crosswalk confirmed; template-aware merge implemented in non-default v2 |
+| Helmet inventory | same flat arrays | `0x0980`, 39 × 4B | Confirmed | Crosswalk confirmed; template-aware merge implemented in non-default v2 |
+| Accessories inventory | same flat arrays | `0x0A1C`, 59 × 4B | Confirmed | Crosswalk confirmed; template-aware merge implemented in non-default v2 |
+| Consumable items | same flat arrays | `0x0B08`, 43 × 4B | Confirmed | Crosswalk confirmed; template-aware merge implemented in non-default v2 |
+| Key items | same flat arrays | `0x0BB4`, 45 × 4B | Confirmed | Crosswalk confirmed; template-aware merge implemented in non-default v2 |
 | Play time | `0x5E3` (6-byte h/m/s) | `0x0D4C` (u32le seconds) | Confirmed | Mirror at `0x21E8`; sub-second precision lost |
 | Map ID | `0x5F3` (u16le) | `0x0428` (u16le) | Provisional | DS read-side field is corroborated on checksum-valid slots, but SNES->DS write remains preserve-target until world/era splitting is resolved |
 | World / era | `0x5F3` | partially mapped | Provisional | Only 3 of ~7 era values confirmed |
@@ -56,10 +56,10 @@ The v2 profile (`chrono_trigger.ds.safe_v2`) is integrated in code but is not th
 
 - everything in v1, plus:
 - target slot character status fields for level, HP, base stats, current stats, and equipment
+- target slot inventory arrays through template-aware merge when a decoded target template inventory is available
 - target slot timer + mirror
 
 Integrated but still blocked behind preservation boundaries:
-- target slot inventory arrays (crosswalk exists, but safe template-aware merge is not implemented)
 - target slot map/world word (DS field is confirmed on read, but source world word still carries unresolved era semantics)
 - target slot packed X/Y position (DS field is confirmed on read, but write ownership remains blocked)
 
@@ -72,7 +72,6 @@ The converter preserves these without attempting semantic edits:
 - DS-only feature state (Arena, Lost Sanctum, Dimensional Vortex)
 - character EXP (still provisional)
 - character MP (DS offset unknown)
-- inventory arrays (crosswalk exists, but target-aware merge is not implemented)
 - story/event flags (not mapped)
 - world/map word (DS field confirmed on read, but still mixed with unresolved source era semantics for writes)
 - era indicator (partially mapped, not written)

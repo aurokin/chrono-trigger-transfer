@@ -87,6 +87,12 @@ But the same public sources do **not** provide a complete, authoritative map for
 
 **Engineering consequence:** a full destructive rewrite of a DS slot is too risky for v1.
 
+For inventory specifically, the earlier crosswalk-only boundary has now moved:
+the non-default `chrono_trigger.ds.safe_v2` profile implements deterministic,
+template-aware writes for the six DS category arrays when a target template
+inventory decodes cleanly. DS-exclusive items and ambiguous template state still
+stay preserve-target.
+
 ### 3) `.dsv` is a wrapper, not the canonical DS payload
 DeSmuME documents its `.dsv` as raw save data plus emulator-specific footer data, and explicitly says game data starts at offset `0x0000`. An independent conversion script (`dsv2sav`) and public converter tooling corroborate the same wrapper model in practice. [SRC-13] [SRC-18]
 
@@ -166,7 +172,7 @@ while leaving:
 
 untouched until each mapping is verified.
 
-The repo can still carry broader opt-in groundwork behind a non-default profile, but the default user path should stay at this safer boundary until each added field group is fully validated. In practice, that means the current integrated v2 branch should not claim destructive inventory writes or world/map writes until template-aware merge and world/era splitting are implemented, even though DS read-side extraction now corroborates timer, map ID, and packed position.
+The repo can still carry broader opt-in groundwork behind a non-default profile, but the default user path should stay at this safer boundary until each added field group is fully validated. In practice, that means the current integrated v2 branch can now claim template-aware inventory writes when a decoded target template inventory is available, but should still avoid world/map writes until world/era splitting is implemented.
 
 That validation work is now being tracked explicitly in:
 - [status-block-validation.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/status-block-validation.md)

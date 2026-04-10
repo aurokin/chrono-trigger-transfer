@@ -100,8 +100,9 @@ Examples:
 For the current DS inventory expansion path, the merge contract itself is now
 documented separately in
 [inventory-merge-design.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/inventory-merge-design.md).
-That note defines the required planner boundary before any inventory writes move
-from blocked to owned.
+That note now describes the planner boundary that the non-default
+`chrono_trigger.ds.safe_v2` profile implements for template-aware inventory
+writes.
 
 ## Work order
 

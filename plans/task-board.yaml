@@ -52,7 +52,7 @@ progress:
     - The normalized SNES archive now has a shortlist-backed regression subset spanning early, midgame, late, endgame, and one mixed valid/invalid-slot public edge case under `local-data/agent-ingest/claude-findings/saves/fixtures.snes.manifest.json`.
     - CT-011 and CT-012 now have dedicated validation notes so future write-surface expansion can be justified field by field instead of by broad profile claims.
     - The normalized local evidence archive under `local-data/agent-ingest/claude-findings/` is now the preserved source for DS corpus analysis, phase2 inventory notes, DeSmuME artifacts, and the larger SNES/Steam fixture sets.
-    - The next inventory milestone is now explicit: `docs/implementation/inventory-merge-design.md` defines the template-aware DS merge contract needed before inventory writes can move from blocked to owned.
+    - The inventory merge contract in `docs/implementation/inventory-merge-design.md` is now implemented under the non-default `chrono_trigger.ds.safe_v2` profile when a decoded target template inventory is available.
 tasks:
   - id: CT-000
     title: Establish core repository boundaries and contracts
@@ -222,7 +222,7 @@ tasks:
       - Completed. The SNES→DS item crosswalk covers all 6 categories (weapons, armors, helmets, accessories, consumables, key items).
       - Weapons use identity mapping; non-weapons use sequential 1-based indexing with DS category prefixes (0x1000-0x5000).
       - Crosswalk module at `src/saveconv/games/chrono_trigger/crosswalk.py` with full test coverage.
-      - The crosswalk is integrated in code, but inventory writes remain blocked until a safe template-aware DS inventory merge is implemented.
+      - The crosswalk is integrated in code, and the non-default `safe_v2` profile now owns template-aware inventory writes when a decoded target template inventory is available.
       - DS-exclusive items (11 weapons, 7 armors, 4 helmets, 9 accessories) are documented but not in the crosswalk (no SNES source).
     sources: [SRC-09, SRC-12]
 

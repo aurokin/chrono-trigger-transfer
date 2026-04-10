@@ -115,7 +115,7 @@ default `safe_v1` narrower still.
 ## Current Shipping Consequence
 
 - `safe_v1`: does not write progress/location fields
-- `safe_v2`: writes only timer + mirror
+- `safe_v2`: for progress/location fields, writes only timer + mirror
 
 ## Remaining CT-012 Work
 

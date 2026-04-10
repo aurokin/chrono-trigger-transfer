@@ -151,7 +151,7 @@ If a field is materially ambiguous and there is no documented low-risk default, 
 
 ## Recommended v1 exclusions
 
-These exclusions still describe the shipped default conversion path. The repo now also carries broader non-default v2 groundwork for confirmed character-status fields and timer mirroring, but that path is intentionally not the CLI default until its remaining validation gates are closed. Inventory crosswalk analysis and map/location research are integrated separately, but safe writes remain blocked there until template-aware merge and world/era splitting are implemented.
+These exclusions still describe the shipped default conversion path. The repo now also carries broader non-default v2 ownership for confirmed character-status fields, timer mirroring, and template-aware inventory writes, but that path is intentionally not the CLI default until its remaining validation gates are closed. Map/location research remains integrated separately, and safe writes remain blocked there until world/era splitting is resolved.
 
 ### Do not map location / world / coordinates yet
 The SNES side is known, but the DS side is not confirmed enough.
@@ -162,8 +162,8 @@ The current non-default v2 profile can write the confirmed DS timer + mirror fie
 ### Do not ship DS stat-block writes in the default profile yet
 The current non-default v2 profile can write the confirmed subset of DS character fields, but MP and EXP remain preserved and the shipped default still avoids these writes.
 
-### Do not map inventory yet
-The item crosswalk is now in the repo, but safe template-aware DS inventory merge is still not implemented.
+### Do not ship inventory writes in the default profile yet
+The non-default v2 profile can now write the six DS inventory arrays through a template-aware merge, but the shipped default path still leaves inventory untouched.
 
 ## Patch ownership table
 

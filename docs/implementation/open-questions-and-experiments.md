@@ -17,7 +17,7 @@ What we still do not know:
 - complete ID→item-name tables (we have ID mappings but not a full name dictionary)
 
 ### Current policy
-The crosswalk is integrated, but inventory writes are still blocked until a safe template-aware DS inventory merge exists. DS-exclusive items cannot be created from SNES source data and must currently be preserved from the target template.
+The crosswalk and deterministic template-aware merge are both integrated. The non-default `safe_v2` profile can now write the six DS inventory category arrays when a decoded target template inventory is available. DS-exclusive items still cannot be created from SNES source data and must be preserved from the target template.
 
 The current design target for that missing piece is now documented in:
 - [inventory-merge-design.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/inventory-merge-design.md)

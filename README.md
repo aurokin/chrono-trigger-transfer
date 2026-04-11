@@ -79,6 +79,11 @@
   `template_selection` in the JSON report path. Real write reports now also
   include `playable_output_validation`, which reparses the emitted DS slot and
   checks whether it still lands in the selected template band.
+- The first protective policy layer is now in place for curated template
+  selection. `auto-snes-to-ds` still blocks `incompatible` templates outright,
+  and now requires `--allow-untrusted-template` for real writes when the best
+  available curated match is only `risky`, `unknown`, or `supporting_only`.
+  Dry-run and report inspection remain available without the override.
 
 ## Progressive Read Order
 

@@ -75,6 +75,14 @@ def _template_selection_payload() -> dict[str, object]:
         "support_level": "trusted",
         "rank": 1,
         "auto_selected": True,
+        "selection_policy": {
+            "action": "allow",
+            "override_flag": None,
+            "reasons": [
+                "compatibility score is trusted enough for default auto-selection",
+            ],
+        },
+        "override_used": False,
     }
 
 

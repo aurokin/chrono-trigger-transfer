@@ -41,6 +41,7 @@ TemplateClassification = Literal["compatible", "risky", "incompatible", "unknown
 PlayableOutputClassification = Literal["matches_template", "shifted", "unknown"]
 TemplateSelectionRole = Literal["primary", "alternate", "supporting_only"]
 TemplateSupportLevel = Literal["trusted", "supporting_only"]
+TemplateSelectionPolicyAction = Literal["allow", "require_override", "block"]
 
 
 class TemplateCompatibilityPosition(TypedDict):
@@ -83,6 +84,14 @@ class TemplateSelectionPayload(TypedDict):
     support_level: TemplateSupportLevel
     rank: int
     auto_selected: bool
+    selection_policy: TemplateSelectionPolicyPayload
+    override_used: bool
+
+
+class TemplateSelectionPolicyPayload(TypedDict):
+    action: TemplateSelectionPolicyAction
+    override_flag: str | None
+    reasons: list[str]
 
 
 class PlayableOutputValidationPayload(TypedDict):
@@ -302,6 +311,22 @@ def _normalize_template_selection(
     support_level = mapping.get("support_level")
     rank = mapping.get("rank")
     auto_selected = mapping.get("auto_selected")
+    selection_policy = mapping.get("selection_policy")
+    override_used = mapping.get("override_used")
+    valid_selection_policy = False
+    if isinstance(selection_policy, dict):
+        policy_mapping = cast(dict[str, object], selection_policy)
+        action = policy_mapping.get("action")
+        override_flag = policy_mapping.get("override_flag")
+        reasons = policy_mapping.get("reasons")
+        valid_selection_policy = (
+            action in {"allow", "require_override", "block"}
+            and (override_flag is None or isinstance(override_flag, str))
+            and isinstance(reasons, list)
+            and not any(
+                not isinstance(item, str) for item in cast(list[object], reasons)
+            )
+        )
     if (
         not isinstance(template_id, str)
         or not isinstance(fixture_id, str)
@@ -313,6 +338,8 @@ def _normalize_template_selection(
         or type(rank) is not int
         or rank < 1
         or type(auto_selected) is not bool
+        or not valid_selection_policy
+        or type(override_used) is not bool
     ):
         return None
     return cast(TemplateSelectionPayload, payload)

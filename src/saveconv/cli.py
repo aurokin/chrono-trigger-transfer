@@ -52,7 +52,10 @@ from saveconv.games.chrono_trigger.directions.snes_to_ds import (
     available_target_profiles,
     get_target_profile,
 )
-from saveconv.games.chrono_trigger.template_compatibility import RankedTemplateCandidate
+from saveconv.games.chrono_trigger.template_compatibility import (
+    RankedTemplateCandidate,
+    assess_template_selection_policy,
+)
 
 
 def add_resolution_args(parser: argparse.ArgumentParser) -> argparse.ArgumentParser:
@@ -291,6 +294,14 @@ def build_parser() -> argparse.ArgumentParser:
         "--exclude-supporting-only",
         action="store_true",
         help="Do not auto-pick supporting-only catalog templates.",
+    )
+    auto_snes_to_ds.add_argument(
+        "--allow-untrusted-template",
+        action="store_true",
+        help=(
+            "Allow real writes when the best curated template is risky, unknown, "
+            "or supporting-only. Incompatible templates remain blocked."
+        ),
     )
     auto_snes_to_ds.add_argument(
         "--out",
@@ -715,6 +726,8 @@ def run_rank_ds_templates(args: argparse.Namespace) -> int:
 
 def _selected_template_selection_payload(
     ranked_candidate: RankedTemplateCandidate,
+    *,
+    override_used: bool,
 ) -> TemplateSelectionPayload:
     return {
         "template_id": ranked_candidate.candidate.template_id,
@@ -725,6 +738,8 @@ def _selected_template_selection_payload(
         "support_level": ranked_candidate.candidate.support_level,
         "rank": ranked_candidate.rank,
         "auto_selected": True,
+        "selection_policy": ranked_candidate.selection_policy.to_dict(),
+        "override_used": override_used,
     }
 
 
@@ -757,10 +772,22 @@ def _prepare_auto_snes_to_ds_execution(
     if not ranking.ranked_candidates:
         raise SaveconvError("no curated DS templates are available for auto-selection")
     selected = ranking.ranked_candidates[0]
-    if selected.compatibility.classification == "incompatible":
+    selection_policy = assess_template_selection_policy(selected)
+    if selection_policy.action == "block":
         raise SaveconvError(
-            "best curated DS template is incompatible; "
+            "best curated DS template is blocked by the current selection policy; "
             "run rank-ds-templates to inspect candidates"
+        )
+    override_used = bool(args.allow_untrusted_template)
+    if (
+        selection_policy.action == "require_override"
+        and not args.dry_run
+        and not override_used
+    ):
+        override_flag = selection_policy.override_flag or "--allow-untrusted-template"
+        raise SaveconvError(
+            "best curated DS template requires an explicit override for real writes; "
+            f"rerun with {override_flag} or run rank-ds-templates to inspect candidates"
         )
     template_path = Path(selected.candidate.path)
     collision_paths.append(("--auto-template", template_path))
@@ -777,7 +804,10 @@ def _prepare_auto_snes_to_ds_execution(
         output_wrapper="dsv" if args.output_dsv else "raw",
         dry_run=args.dry_run,
         input_wrapper_hint="ds-raw",
-        template_selection=_selected_template_selection_payload(selected),
+        template_selection=_selected_template_selection_payload(
+            selected,
+            override_used=override_used,
+        ),
     )
     return execution, output_path, report_path
 

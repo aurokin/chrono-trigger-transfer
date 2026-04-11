@@ -185,6 +185,13 @@ Decision point:
 
 This should happen only after ranking and playable-output validation exist.
 
+Current status:
+- `auto-snes-to-ds` now blocks curated templates whose policy action is `block`
+- real writes now require `--allow-untrusted-template` when the best available
+  curated result is only `risky`, `unknown`, or `supporting_only`
+- dry-run remains available without the override so operators can inspect the
+  selected template and report payload first
+
 ## Recommended Execution Order
 
 1. Curated template set

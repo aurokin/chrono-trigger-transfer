@@ -87,6 +87,7 @@ from saveconv.games.chrono_trigger.template_compatibility import (
     RankedTemplateCandidate,
     TemplateCandidate,
     TemplateCompatibility,
+    assess_template_selection_policy,
 )
 
 
@@ -472,6 +473,39 @@ def test_main_rank_ds_templates_prints_ranked_json(
         top: int | None = None,
     ) -> SnesTemplateRanking:
         del self, source_bytes, source_slot, include_supporting_only, top
+        candidate = TemplateCandidate(
+            template_id="gbatemp_jp_slot1",
+            fixture_id="fixture",
+            path="template.sav",
+            slot_number=1,
+            band_id="early_present",
+            support_level="trusted",
+            selection_role="primary",
+            map_id=496,
+            position={"x": 55, "y": 35},
+            notes=(),
+        )
+        compatibility = TemplateCompatibility(
+            classification="risky",
+            score=80,
+            source_band=ProgressionBand(
+                band_id="early_present",
+                label="Early Present",
+                confidence="weak",
+                map_id=496,
+                position={"x": 55, "y": 35},
+                reasons=("source world matches an early-present planning band",),
+            ),
+            target_band=ProgressionBand(
+                band_id="early_present",
+                label="Early Present",
+                confidence="strong",
+                map_id=496,
+                position={"x": 55, "y": 35},
+                reasons=("catalog template belongs to early-present band",),
+            ),
+            reasons=("same band but weaker source evidence",),
+        )
         return SnesTemplateRanking(
             source_band=ProgressionBand(
                 band_id="early_present",
@@ -484,38 +518,11 @@ def test_main_rank_ds_templates_prints_ranked_json(
             ranked_candidates=(
                 RankedTemplateCandidate(
                     rank=1,
-                    candidate=TemplateCandidate(
-                        template_id="gbatemp_jp_slot1",
-                        fixture_id="fixture",
-                        path="template.sav",
-                        slot_number=1,
-                        band_id="early_present",
-                        support_level="trusted",
-                        selection_role="primary",
-                        map_id=496,
-                        position={"x": 55, "y": 35},
-                        notes=(),
-                    ),
-                    compatibility=TemplateCompatibility(
-                        classification="risky",
-                        score=80,
-                        source_band=ProgressionBand(
-                            band_id="early_present",
-                            label="Early Present",
-                            confidence="weak",
-                            map_id=496,
-                            position={"x": 55, "y": 35},
-                            reasons=("source world matches an early-present planning band",),
-                        ),
-                        target_band=ProgressionBand(
-                            band_id="early_present",
-                            label="Early Present",
-                            confidence="strong",
-                            map_id=496,
-                            position={"x": 55, "y": 35},
-                            reasons=("catalog template belongs to early-present band",),
-                        ),
-                        reasons=("same band but weaker source evidence",),
+                    candidate=candidate,
+                    compatibility=compatibility,
+                    selection_policy=assess_template_selection_policy(
+                        candidate=candidate,
+                        compatibility=compatibility,
                     ),
                     reasons=("catalog prefers this candidate as the primary anchor for its band",),
                 ),
@@ -533,6 +540,7 @@ def test_main_rank_ds_templates_prints_ranked_json(
     assert report["ranked_templates"][0]["rank"] == 1
     assert report["ranked_templates"][0]["candidate"]["template_id"] == "gbatemp_jp_slot1"
     assert report["ranked_templates"][0]["compatibility"]["classification"] == "risky"
+    assert report["ranked_templates"][0]["selection_policy"]["action"] == "require_override"
 
 
 def test_main_rank_ds_templates_can_exclude_supporting_only(

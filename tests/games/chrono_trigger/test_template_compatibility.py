@@ -7,7 +7,10 @@ import pytest
 import saveconv.games.chrono_trigger.template_compatibility as tc
 from saveconv.games.chrono_trigger.ir import CanonicalDict, ChronoTriggerIr, PositionDict
 from saveconv.games.chrono_trigger.template_compatibility import (
+    ProgressionBand,
     TemplateCandidate,
+    TemplateCompatibility,
+    assess_template_selection_policy,
     catalog_template_candidates,
     infer_progression_band,
     parse_template_candidate,
@@ -42,45 +45,45 @@ def _make_ir(
         canonical=cast(
             CanonicalDict,
             {
-            "names": {
-                "characters": {
-                    "Crono": None,
-                    "Marle": None,
-                    "Lucca": None,
-                    "Robo": None,
-                    "Frog": None,
-                    "Ayla": None,
-                    "Magus": None,
+                "names": {
+                    "characters": {
+                        "Crono": None,
+                        "Marle": None,
+                        "Lucca": None,
+                        "Robo": None,
+                        "Frog": None,
+                        "Ayla": None,
+                        "Magus": None,
+                    },
+                    "epoch": None,
                 },
-                "epoch": None,
-            },
-            "resources": {
-                "gold": None,
-                "save_count": None,
-                "silver_points": None,
-                "cat_food": None,
-            },
-            "party": {"active": []},
-            "characters": {
-                "Crono": {},
-                "Marle": {},
-                "Lucca": {},
-                "Robo": {},
-                "Frog": {},
-                "Ayla": {},
-                "Magus": {},
-            },
-            "inventory": {
-                "native_items": [],
-                "canonical_items": [],
-                "mapping_ready": False,
-            },
-            "progress": {
-                "timer": None,
-                "world": world,
-                "position": pos,
-                "story_state": None,
-            },
+                "resources": {
+                    "gold": None,
+                    "save_count": None,
+                    "silver_points": None,
+                    "cat_food": None,
+                },
+                "party": {"active": []},
+                "characters": {
+                    "Crono": {},
+                    "Marle": {},
+                    "Lucca": {},
+                    "Robo": {},
+                    "Frog": {},
+                    "Ayla": {},
+                    "Magus": {},
+                },
+                "inventory": {
+                    "native_items": [],
+                    "canonical_items": [],
+                    "mapping_ready": False,
+                },
+                "progress": {
+                    "timer": None,
+                    "world": world,
+                    "position": pos,
+                    "story_state": None,
+                },
             },
         ),
         native={
@@ -533,8 +536,10 @@ def test_rank_template_candidates_prefers_primary_same_band_template() -> None:
     assert ranked[0].candidate.template_id == "gbatemp_jp_slot1"
     assert ranked[0].rank == 1
     assert ranked[0].compatibility.classification == "compatible"
+    assert ranked[0].selection_policy.action == "allow"
     assert "primary anchor" in ranked[0].reasons[-1]
     assert ranked[0].to_dict()["rank"] == 1
+    assert ranked[0].to_dict()["selection_policy"]["action"] == "allow"
 
 
 def test_rank_template_candidates_prefers_trusted_alternate_over_supporting_only() -> None:
@@ -549,6 +554,156 @@ def test_rank_template_candidates_prefers_trusted_alternate_over_supporting_only
 
     assert ranked[0].candidate.template_id == "gamefaqs_18484_slot1"
     assert ranked[1].candidate.template_id == "reddit_drastic_slot1"
+    assert ranked[0].selection_policy.action == "allow"
+    assert ranked[1].selection_policy.action == "require_override"
+
+
+def test_assess_template_selection_policy_requires_override_for_risky_trusted_template(
+) -> None:
+    source = _make_ir(map_id=496, position=(55, 35), format_id="snes-raw")
+    candidate = next(
+        item for item in catalog_template_candidates() if item.template_id == "gbatemp_jp_slot1"
+    )
+    compatibility = score_template_candidate(source=source, candidate=candidate)
+
+    decision = assess_template_selection_policy(
+        candidate=candidate,
+        compatibility=compatibility,
+    )
+
+    assert decision.action == "require_override"
+    assert decision.override_flag == "--allow-untrusted-template"
+
+
+def test_assess_template_selection_policy_requires_override_for_supporting_only_template(
+) -> None:
+    source = _make_ir(map_id=502, position=(145, 53), format_id="ds-raw")
+    candidate = next(
+        item
+        for item in catalog_template_candidates()
+        if item.template_id == "gamefaqs_22851_slot2"
+    )
+    compatibility = score_template_candidate(source=source, candidate=candidate)
+
+    decision = assess_template_selection_policy(
+        candidate=candidate,
+        compatibility=compatibility,
+    )
+
+    assert decision.action == "require_override"
+    assert "supporting-only" in decision.reasons[-1]
+
+
+def test_assess_template_selection_policy_blocks_incompatible_template() -> None:
+    source = _make_ir(map_id=499, position=(68, 90), format_id="snes-raw")
+    candidate = next(
+        item for item in catalog_template_candidates() if item.template_id == "gbatemp_jp_slot1"
+    )
+    compatibility = score_template_candidate(source=source, candidate=candidate)
+
+    decision = assess_template_selection_policy(
+        candidate=candidate,
+        compatibility=compatibility,
+    )
+
+    assert compatibility.classification == "incompatible"
+    assert decision.action == "block"
+    assert decision.override_flag is None
+
+
+def test_assess_template_selection_policy_supporting_only_requires_override_even_if_compatible(
+) -> None:
+    candidate = TemplateCandidate(
+        template_id="supporting-template",
+        fixture_id="fixture",
+        path="template.sav",
+        slot_number=1,
+        band_id="present_secondary",
+        support_level="supporting_only",
+        selection_role="supporting_only",
+        map_id=502,
+        position={"x": 145, "y": 53},
+        notes=(),
+    )
+    compatibility = TemplateCompatibility(
+        classification="compatible",
+        score=100,
+        source_band=ProgressionBand(
+            band_id="present_secondary",
+            label="Present Secondary",
+            confidence="strong",
+            map_id=502,
+            position={"x": 145, "y": 53},
+            reasons=(),
+        ),
+        target_band=ProgressionBand(
+            band_id="present_secondary",
+            label="Present Secondary",
+            confidence="strong",
+            map_id=502,
+            position={"x": 145, "y": 53},
+            reasons=(),
+        ),
+        reasons=(),
+    )
+
+    decision = assess_template_selection_policy(
+        candidate=candidate,
+        compatibility=compatibility,
+    )
+
+    assert decision.action == "require_override"
+    assert decision.override_flag == "--allow-untrusted-template"
+
+
+def test_assess_template_selection_policy_supporting_only_incompatible_stays_blocked(
+) -> None:
+    candidate = TemplateCandidate(
+        template_id="supporting-template",
+        fixture_id="fixture",
+        path="template.sav",
+        slot_number=1,
+        band_id="present_secondary",
+        support_level="supporting_only",
+        selection_role="supporting_only",
+        map_id=502,
+        position={"x": 145, "y": 53},
+        notes=(),
+    )
+    compatibility = TemplateCompatibility(
+        classification="incompatible",
+        score=0,
+        source_band=ProgressionBand(
+            band_id="prehistoric_arc",
+            label="Prehistoric Arc",
+            confidence="strong",
+            map_id=499,
+            position={"x": 68, "y": 90},
+            reasons=(),
+        ),
+        target_band=ProgressionBand(
+            band_id="present_secondary",
+            label="Present Secondary",
+            confidence="strong",
+            map_id=502,
+            position={"x": 145, "y": 53},
+            reasons=(),
+        ),
+        reasons=(),
+    )
+
+    decision = assess_template_selection_policy(
+        candidate=candidate,
+        compatibility=compatibility,
+    )
+
+    assert decision.action == "block"
+    assert decision.override_flag is None
+
+
+def test_assess_template_selection_policy_requires_candidate_and_compatibility() -> None:
+    with pytest.raises(ValueError, match="candidate and compatibility are required"):
+        assess_template_selection_policy()
 
 
 def test_rank_template_candidates_can_exclude_supporting_only_candidates() -> None:

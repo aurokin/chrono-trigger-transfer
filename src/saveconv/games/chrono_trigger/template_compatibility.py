@@ -36,6 +36,7 @@ CompatibilityClassification = Literal["compatible", "risky", "incompatible", "un
 EvidenceConfidence = Literal["confirmed", "provisional", "unknown"]
 BandSupportLevel = Literal["trusted", "source_only", "supporting_only", "unknown"]
 TemplateSelectionRole = Literal["primary", "alternate", "supporting_only"]
+TemplateSelectionPolicyAction = Literal["allow", "require_override", "block"]
 _BAND_CONFIDENCES = frozenset({"strong", "moderate", "weak", "unknown"})
 _CLASSIFICATIONS = frozenset({"compatible", "risky", "incompatible", "unknown"})
 _EVIDENCE_CONFIDENCES = frozenset({"confirmed", "provisional", "unknown"})
@@ -44,6 +45,7 @@ _TARGET_BAND_IDS = frozenset(
     {"early_present", "late_open_hub", "final_approach", "present_secondary", "unknown"}
 )
 _TEMPLATE_SELECTION_ROLES = frozenset({"primary", "alternate", "supporting_only"})
+_SELECTION_POLICY_ACTIONS = frozenset({"allow", "require_override", "block"})
 
 
 def _load_progression_band_model() -> dict[str, object]:
@@ -56,8 +58,16 @@ def _load_ds_template_catalog() -> dict[str, object]:
     return cast(dict[str, object], json.loads(data_path.read_text(encoding="utf-8")))
 
 
+def _load_template_selection_policy() -> dict[str, object]:
+    data_path = (
+        Path(__file__).resolve().parents[4] / "data" / "template_selection_policy.json"
+    )
+    return cast(dict[str, object], json.loads(data_path.read_text(encoding="utf-8")))
+
+
 _PROGRESSION_BAND_MODEL = _load_progression_band_model()
 _DS_TEMPLATE_CATALOG = _load_ds_template_catalog()
+_TEMPLATE_SELECTION_POLICY = _load_template_selection_policy()
 _BAND_DEFINITIONS = cast(dict[BandId, dict[str, object]], _PROGRESSION_BAND_MODEL["bands"])
 _BAND_LABELS: dict[BandId, str] = {
     band_id: cast(str, definition["label"])
@@ -113,6 +123,27 @@ _MAP_REASON_PREFIXES: dict[tuple[str, BandId], str] = {
     ): "map_id 474 matches the current final-approach / Lavos-area band",
     ("ds", "present_secondary"): "map_id 502 is a sparse supporting-only present-era band",
 }
+_SELECTION_POLICY_OVERRIDE_FLAG = cast(
+    str,
+    _TEMPLATE_SELECTION_POLICY.get("override_flag", "--allow-untrusted-template"),
+)
+_CLASSIFICATION_ACTIONS: dict[CompatibilityClassification, TemplateSelectionPolicyAction] = {
+    cast(CompatibilityClassification, key): cast(TemplateSelectionPolicyAction, value)
+    for key, value in cast(
+        dict[str, str],
+        _TEMPLATE_SELECTION_POLICY.get("classification_actions", {}),
+    ).items()
+    if key in _CLASSIFICATIONS and value in _SELECTION_POLICY_ACTIONS
+}
+_SUPPORT_LEVEL_ACTIONS: dict[str, str] = {
+    key: value
+    for key, value in cast(
+        dict[str, str],
+        _TEMPLATE_SELECTION_POLICY.get("support_level_actions", {}),
+    ).items()
+    if key in {"trusted", "supporting_only"}
+    and value in {"inherit", "allow", "require_override", "block"}
+}
 
 
 class PositionPayload(TypedDict):
@@ -154,6 +185,13 @@ class RankedTemplateCandidatePayload(TypedDict):
     rank: int
     candidate: TemplateCandidatePayload
     compatibility: TemplateCompatibilityPayload
+    selection_policy: TemplateSelectionPolicyPayload
+    reasons: list[str]
+
+
+class TemplateSelectionPolicyPayload(TypedDict):
+    action: TemplateSelectionPolicyAction
+    override_flag: str | None
     reasons: list[str]
 
 
@@ -220,6 +258,7 @@ class RankedTemplateCandidate:
     rank: int
     candidate: TemplateCandidate
     compatibility: TemplateCompatibility
+    selection_policy: TemplateSelectionPolicyDecision
     reasons: tuple[str, ...]
 
     def to_dict(self) -> RankedTemplateCandidatePayload:
@@ -227,6 +266,23 @@ class RankedTemplateCandidate:
             "rank": self.rank,
             "candidate": self.candidate.to_dict(),
             "compatibility": self.compatibility.to_dict(),
+            "selection_policy": self.selection_policy.to_dict(),
+            "reasons": list(self.reasons),
+        }
+
+
+@dataclass(frozen=True, slots=True)
+class TemplateSelectionPolicyDecision:
+    """Policy outcome for one ranked template candidate."""
+
+    action: TemplateSelectionPolicyAction
+    override_flag: str | None
+    reasons: tuple[str, ...]
+
+    def to_dict(self) -> TemplateSelectionPolicyPayload:
+        return {
+            "action": self.action,
+            "override_flag": self.override_flag,
             "reasons": list(self.reasons),
         }
 
@@ -724,6 +780,67 @@ def _selection_role_rank(selection_role: TemplateSelectionRole) -> int:
     }[selection_role]
 
 
+def _selection_policy_rank(action: TemplateSelectionPolicyAction) -> int:
+    return {
+        "allow": 0,
+        "require_override": 1,
+        "block": 2,
+    }[action]
+
+
+def assess_template_selection_policy(
+    ranked_candidate: RankedTemplateCandidate | None = None,
+    *,
+    candidate: TemplateCandidate | None = None,
+    compatibility: TemplateCompatibility | None = None,
+) -> TemplateSelectionPolicyDecision:
+    """Return the default operator-safety policy for one ranked candidate."""
+
+    selected_candidate = ranked_candidate.candidate if ranked_candidate is not None else candidate
+    selected_compatibility = (
+        ranked_candidate.compatibility if ranked_candidate is not None else compatibility
+    )
+    if selected_candidate is None or selected_compatibility is None:
+        raise ValueError("candidate and compatibility are required")
+
+    classification_action = _CLASSIFICATION_ACTIONS.get(
+        selected_compatibility.classification,
+        "require_override",
+    )
+    support_action = _SUPPORT_LEVEL_ACTIONS.get(
+        selected_candidate.support_level,
+        "require_override",
+    )
+    final_action = cast(
+        TemplateSelectionPolicyAction,
+        classification_action if support_action == "inherit" else support_action,
+    )
+    if _selection_policy_rank(classification_action) > _selection_policy_rank(final_action):
+        final_action = classification_action
+
+    reasons: list[str] = []
+    if classification_action == "allow":
+        reasons.append("compatibility score is trusted enough for default auto-selection")
+    elif classification_action == "require_override":
+        reasons.append(
+            "compatibility result is not trusted enough for default real-write auto-selection"
+        )
+    else:
+        reasons.append("compatibility result is blocked for auto-selection")
+
+    if support_action == "require_override":
+        reasons.append("catalog marks this template as supporting-only")
+
+    override_flag = (
+        _SELECTION_POLICY_OVERRIDE_FLAG if final_action == "require_override" else None
+    )
+    return TemplateSelectionPolicyDecision(
+        action=final_action,
+        override_flag=override_flag,
+        reasons=tuple(reasons),
+    )
+
+
 def rank_template_candidates(
     *,
     source: ChronoTriggerIr,
@@ -756,6 +873,10 @@ def rank_template_candidates(
     )
     ranked: list[RankedTemplateCandidate] = []
     for index, (candidate, compatibility) in enumerate(scored, start=1):
+        selection_policy = assess_template_selection_policy(
+            candidate=candidate,
+            compatibility=compatibility,
+        )
         reasons = list(compatibility.reasons)
         if candidate.selection_role == "primary":
             reasons.append("catalog prefers this candidate as the primary anchor for its band")
@@ -768,6 +889,7 @@ def rank_template_candidates(
                 rank=index,
                 candidate=candidate,
                 compatibility=compatibility,
+                selection_policy=selection_policy,
                 reasons=tuple(reasons),
             )
         )

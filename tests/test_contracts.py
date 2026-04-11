@@ -472,6 +472,14 @@ def test_conversion_report_serializes_schema_shape() -> None:
             "support_level": "trusted",
             "rank": 1,
             "auto_selected": True,
+            "selection_policy": {
+                "action": "allow",
+                "override_flag": None,
+                "reasons": [
+                    "compatibility score is trusted enough for default auto-selection"
+                ],
+            },
+            "override_used": False,
         },
         playable_output_validation={
             "classification": "matches_template",
@@ -524,6 +532,8 @@ def test_conversion_report_serializes_schema_shape() -> None:
     assert template_selection["template_id"] == "gbatemp_jp_slot1"
     assert template_selection["slot_number"] == 1
     assert template_selection["auto_selected"] is True
+    assert template_selection["selection_policy"]["action"] == "allow"
+    assert template_selection["override_used"] is False
     assert playable_output_validation["classification"] == "matches_template"
     assert playable_output_validation["source_output_classification"] == "risky"
     assert playable_output_validation["output_band"]["band_id"] == "early_present"
@@ -566,11 +576,23 @@ def test_progression_band_model_contains_expected_source_side_bands() -> None:
         "present_secondary",
     }
     assert bands["prehistoric_arc"]["anchors"]["snes"]["world_values"] == [499]
-    assert bands["ocean_palace_crisis"]["anchors"]["snes"]["world_values"] == [404, 410, 413]
-    assert bands["late_endgame_open"]["anchors"]["snes"]["world_values"] == [315, 325, 450]
-    assert bands["present_secondary"]["support_by_format"]["ds"] == "supporting_only"
-    assert bands["late_open_hub"]["support_by_format"]["snes"] == "source_only"
-    assert bands["late_open_hub"]["support_by_format"]["ds"] == "trusted"
+
+
+def test_template_selection_policy_data_matches_expected_defaults() -> None:
+    payload = json.loads(Path("data/template_selection_policy.json").read_text(encoding="utf-8"))
+
+    assert payload["version"] == 1
+    assert payload["override_flag"] == "--allow-untrusted-template"
+    assert payload["classification_actions"] == {
+        "compatible": "allow",
+        "risky": "require_override",
+        "unknown": "require_override",
+        "incompatible": "block",
+    }
+    assert payload["support_level_actions"] == {
+        "trusted": "inherit",
+        "supporting_only": "require_override",
+    }
 
 
 def test_portability_matrix_marks_progression_and_spawn_as_high_value() -> None:

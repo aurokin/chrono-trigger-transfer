@@ -63,6 +63,7 @@ from saveconv.games.chrono_trigger.template_compatibility import (
     RankedTemplateCandidate,
     TemplateCandidate,
     TemplateCompatibility,
+    assess_template_selection_policy,
 )
 
 
@@ -207,6 +208,25 @@ def _write_ds_v2_inventory_fixture(path: Path) -> None:
     path.write_bytes(out)
 
 
+def _ranked_candidate(
+    *,
+    rank: int,
+    candidate: TemplateCandidate,
+    compatibility: TemplateCompatibility,
+    reasons: tuple[str, ...],
+) -> RankedTemplateCandidate:
+    return RankedTemplateCandidate(
+        rank=rank,
+        candidate=candidate,
+        compatibility=compatibility,
+        selection_policy=assess_template_selection_policy(
+            candidate=candidate,
+            compatibility=compatibility,
+        ),
+        reasons=reasons,
+    )
+
+
 def test_snes_to_ds_help_advertises_resolution_flags(
     capsys: pytest.CaptureFixture[str],
 ) -> None:
@@ -234,6 +254,7 @@ def test_auto_snes_to_ds_help_advertises_selection_flags(
 
     help_text = capsys.readouterr().out
     assert "--exclude-supporting-only" in help_text
+    assert "--allow-untrusted-template" in help_text
     assert "--target-profile" in help_text
     assert "--output-dsv" in help_text
 
@@ -306,6 +327,39 @@ def test_main_auto_snes_to_ds_selects_template_and_writes_report(
         top: int | None = None,
     ) -> SnesTemplateRanking:
         del self, source_bytes, source_slot, include_supporting_only, top
+        candidate = TemplateCandidate(
+            template_id="temp_catalog_slot1",
+            fixture_id="fixture",
+            path=str(ds_template_path),
+            slot_number=1,
+            band_id="early_present",
+            support_level="trusted",
+            selection_role="primary",
+            map_id=496,
+            position={"x": 53, "y": 29},
+            notes=(),
+        )
+        compatibility = TemplateCompatibility(
+            classification="risky",
+            score=80,
+            source_band=ProgressionBand(
+                band_id="early_present",
+                label="Early Present",
+                confidence="weak",
+                map_id=496,
+                position={"x": 53, "y": 29},
+                reasons=("source looks like early-present progression",),
+            ),
+            target_band=ProgressionBand(
+                band_id="early_present",
+                label="Early Present",
+                confidence="strong",
+                map_id=496,
+                position={"x": 53, "y": 29},
+                reasons=("trusted template anchor",),
+            ),
+            reasons=("same band but weaker source evidence",),
+        )
         return SnesTemplateRanking(
             source_band=ProgressionBand(
                 band_id="early_present",
@@ -316,41 +370,10 @@ def test_main_auto_snes_to_ds_selects_template_and_writes_report(
                 reasons=("source looks like early-present progression",),
             ),
             ranked_candidates=(
-                RankedTemplateCandidate(
+                _ranked_candidate(
                     rank=1,
-                    candidate=TemplateCandidate(
-                        template_id="temp_catalog_slot1",
-                        fixture_id="fixture",
-                        path=str(ds_template_path),
-                        slot_number=1,
-                        band_id="early_present",
-                        support_level="trusted",
-                        selection_role="primary",
-                        map_id=496,
-                        position={"x": 53, "y": 29},
-                        notes=(),
-                    ),
-                    compatibility=TemplateCompatibility(
-                        classification="risky",
-                        score=80,
-                        source_band=ProgressionBand(
-                            band_id="early_present",
-                            label="Early Present",
-                            confidence="weak",
-                            map_id=496,
-                            position={"x": 53, "y": 29},
-                            reasons=("source looks like early-present progression",),
-                        ),
-                        target_band=ProgressionBand(
-                            band_id="early_present",
-                            label="Early Present",
-                            confidence="strong",
-                            map_id=496,
-                            position={"x": 53, "y": 29},
-                            reasons=("trusted template anchor",),
-                        ),
-                        reasons=("same band but weaker source evidence",),
-                    ),
+                    candidate=candidate,
+                    compatibility=compatibility,
                     reasons=("catalog prefers this candidate as the primary anchor for its band",),
                 ),
             ),
@@ -366,6 +389,7 @@ def test_main_auto_snes_to_ds_selects_template_and_writes_report(
                 str(snes_path),
                 "--snes-slot",
                 "1",
+                "--allow-untrusted-template",
                 "--out",
                 str(out_path),
                 "--json-report",
@@ -381,6 +405,8 @@ def test_main_auto_snes_to_ds_selects_template_and_writes_report(
     assert report["template_selection"]["template_id"] == "temp_catalog_slot1"
     assert report["template_selection"]["slot_number"] == 1
     assert report["template_selection"]["auto_selected"] is True
+    assert report["template_selection"]["selection_policy"]["action"] == "require_override"
+    assert report["template_selection"]["override_used"] is True
     assert report["template_compatibility"]["classification"] == "risky"
     assert report["playable_output_validation"]["classification"] == "matches_template"
     assert report["playable_output_validation"]["output_band"]["band_id"] == "early_present"
@@ -404,6 +430,39 @@ def test_main_auto_snes_to_ds_rejects_incompatible_best_template(
         top: int | None = None,
     ) -> SnesTemplateRanking:
         del self, source_bytes, source_slot, include_supporting_only, top
+        candidate = TemplateCandidate(
+            template_id="bad_template",
+            fixture_id="fixture",
+            path=str(tmp_path / "missing.sav"),
+            slot_number=1,
+            band_id="final_approach",
+            support_level="trusted",
+            selection_role="primary",
+            map_id=474,
+            position={"x": 11, "y": 60},
+            notes=(),
+        )
+        compatibility = TemplateCompatibility(
+            classification="incompatible",
+            score=20,
+            source_band=ProgressionBand(
+                band_id="unknown",
+                label="Unknown",
+                confidence="unknown",
+                map_id=None,
+                position=None,
+                reasons=("unknown",),
+            ),
+            target_band=ProgressionBand(
+                band_id="final_approach",
+                label="Final Approach / Lavos Area",
+                confidence="strong",
+                map_id=474,
+                position={"x": 11, "y": 60},
+                reasons=("trusted template anchor",),
+            ),
+            reasons=("different progression families",),
+        )
         return SnesTemplateRanking(
             source_band=ProgressionBand(
                 band_id="unknown",
@@ -414,41 +473,10 @@ def test_main_auto_snes_to_ds_rejects_incompatible_best_template(
                 reasons=("unknown",),
             ),
             ranked_candidates=(
-                RankedTemplateCandidate(
+                _ranked_candidate(
                     rank=1,
-                    candidate=TemplateCandidate(
-                        template_id="bad_template",
-                        fixture_id="fixture",
-                        path=str(tmp_path / "missing.sav"),
-                        slot_number=1,
-                        band_id="final_approach",
-                        support_level="trusted",
-                        selection_role="primary",
-                        map_id=474,
-                        position={"x": 11, "y": 60},
-                        notes=(),
-                    ),
-                    compatibility=TemplateCompatibility(
-                        classification="incompatible",
-                        score=20,
-                        source_band=ProgressionBand(
-                            band_id="unknown",
-                            label="Unknown",
-                            confidence="unknown",
-                            map_id=None,
-                            position=None,
-                            reasons=("unknown",),
-                        ),
-                        target_band=ProgressionBand(
-                            band_id="final_approach",
-                            label="Final Approach / Lavos Area",
-                            confidence="strong",
-                            map_id=474,
-                            position={"x": 11, "y": 60},
-                            reasons=("trusted template anchor",),
-                        ),
-                        reasons=("different progression families",),
-                    ),
+                    candidate=candidate,
+                    compatibility=compatibility,
                     reasons=("catalog prefers this candidate as the primary anchor for its band",),
                 ),
             ),
@@ -470,7 +498,97 @@ def test_main_auto_snes_to_ds_rejects_incompatible_best_template(
         )
         == 2
     )
-    assert "best curated DS template is incompatible" in capsys.readouterr().err
+    assert "blocked by the current selection policy" in capsys.readouterr().err
+
+
+def test_main_auto_snes_to_ds_requires_override_for_risky_real_write(
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    snes_path = tmp_path / "source.srm"
+    ds_template_path = tmp_path / "catalog-template.sav"
+    _write_snes_fixture(snes_path)
+    _write_ds_raw_fixture(ds_template_path)
+
+    def _mock_rank_templates(
+        self: SnesToDsDirection,
+        *,
+        source_bytes: bytes,
+        source_slot: int,
+        include_supporting_only: bool = True,
+        top: int | None = None,
+    ) -> SnesTemplateRanking:
+        del self, source_bytes, source_slot, include_supporting_only, top
+        candidate = TemplateCandidate(
+            template_id="temp_catalog_slot1",
+            fixture_id="fixture",
+            path=str(ds_template_path),
+            slot_number=1,
+            band_id="early_present",
+            support_level="trusted",
+            selection_role="primary",
+            map_id=496,
+            position={"x": 53, "y": 29},
+            notes=(),
+        )
+        compatibility = TemplateCompatibility(
+            classification="risky",
+            score=80,
+            source_band=ProgressionBand(
+                band_id="early_present",
+                label="Early Present",
+                confidence="weak",
+                map_id=496,
+                position={"x": 53, "y": 29},
+                reasons=("source looks like early-present progression",),
+            ),
+            target_band=ProgressionBand(
+                band_id="early_present",
+                label="Early Present",
+                confidence="strong",
+                map_id=496,
+                position={"x": 53, "y": 29},
+                reasons=("trusted template anchor",),
+            ),
+            reasons=("same band but weaker source evidence",),
+        )
+        return SnesTemplateRanking(
+            source_band=ProgressionBand(
+                band_id="early_present",
+                label="Early Present",
+                confidence="weak",
+                map_id=496,
+                position={"x": 53, "y": 29},
+                reasons=("source looks like early-present progression",),
+            ),
+            ranked_candidates=(
+                _ranked_candidate(
+                    rank=1,
+                    candidate=candidate,
+                    compatibility=compatibility,
+                    reasons=("catalog prefers this candidate as the primary anchor for its band",),
+                ),
+            ),
+        )
+
+    monkeypatch.setattr(SnesToDsDirection, "rank_templates", _mock_rank_templates)
+
+    assert (
+        main(
+            [
+                "auto-snes-to-ds",
+                "--snes",
+                str(snes_path),
+                "--snes-slot",
+                "1",
+                "--out",
+                str(tmp_path / "result.sav"),
+            ]
+        )
+        == 2
+    )
+    assert "--allow-untrusted-template" in capsys.readouterr().err
 
 
 def test_main_auto_snes_to_ds_dry_run_writes_report_with_decisions_file(
@@ -509,6 +627,39 @@ def test_main_auto_snes_to_ds_dry_run_writes_report_with_decisions_file(
         top: int | None = None,
     ) -> SnesTemplateRanking:
         del self, source_bytes, source_slot, include_supporting_only, top
+        candidate = TemplateCandidate(
+            template_id="temp_catalog_slot1",
+            fixture_id="fixture",
+            path=str(ds_template_path),
+            slot_number=1,
+            band_id="early_present",
+            support_level="trusted",
+            selection_role="primary",
+            map_id=496,
+            position={"x": 53, "y": 29},
+            notes=(),
+        )
+        compatibility = TemplateCompatibility(
+            classification="risky",
+            score=80,
+            source_band=ProgressionBand(
+                band_id="early_present",
+                label="Early Present",
+                confidence="weak",
+                map_id=496,
+                position={"x": 53, "y": 29},
+                reasons=("source looks like early-present progression",),
+            ),
+            target_band=ProgressionBand(
+                band_id="early_present",
+                label="Early Present",
+                confidence="strong",
+                map_id=496,
+                position={"x": 53, "y": 29},
+                reasons=("trusted template anchor",),
+            ),
+            reasons=("same band but weaker source evidence",),
+        )
         return SnesTemplateRanking(
             source_band=ProgressionBand(
                 band_id="early_present",
@@ -519,41 +670,10 @@ def test_main_auto_snes_to_ds_dry_run_writes_report_with_decisions_file(
                 reasons=("source looks like early-present progression",),
             ),
             ranked_candidates=(
-                RankedTemplateCandidate(
+                _ranked_candidate(
                     rank=1,
-                    candidate=TemplateCandidate(
-                        template_id="temp_catalog_slot1",
-                        fixture_id="fixture",
-                        path=str(ds_template_path),
-                        slot_number=1,
-                        band_id="early_present",
-                        support_level="trusted",
-                        selection_role="primary",
-                        map_id=496,
-                        position={"x": 53, "y": 29},
-                        notes=(),
-                    ),
-                    compatibility=TemplateCompatibility(
-                        classification="risky",
-                        score=80,
-                        source_band=ProgressionBand(
-                            band_id="early_present",
-                            label="Early Present",
-                            confidence="weak",
-                            map_id=496,
-                            position={"x": 53, "y": 29},
-                            reasons=("source looks like early-present progression",),
-                        ),
-                        target_band=ProgressionBand(
-                            band_id="early_present",
-                            label="Early Present",
-                            confidence="strong",
-                            map_id=496,
-                            position={"x": 53, "y": 29},
-                            reasons=("trusted template anchor",),
-                        ),
-                        reasons=("same band but weaker source evidence",),
-                    ),
+                    candidate=candidate,
+                    compatibility=compatibility,
                     reasons=("catalog prefers this candidate as the primary anchor for its band",),
                 ),
             ),
@@ -583,6 +703,8 @@ def test_main_auto_snes_to_ds_dry_run_writes_report_with_decisions_file(
     report = json.loads(report_path.read_text(encoding="utf-8"))
     assert plan["meta"]["source_slot"] == 0
     assert report["template_selection"]["template_id"] == "temp_catalog_slot1"
+    assert report["template_selection"]["selection_policy"]["action"] == "require_override"
+    assert report["template_selection"]["override_used"] is False
     assert report["playable_output_validation"] is None
 
 

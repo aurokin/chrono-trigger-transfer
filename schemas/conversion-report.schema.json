@@ -190,7 +190,9 @@
         "selection_role",
         "support_level",
         "rank",
-        "auto_selected"
+        "auto_selected",
+        "selection_policy",
+        "override_used"
       ],
       "properties": {
         "template_id": {
@@ -226,6 +228,40 @@
           "minimum": 1
         },
         "auto_selected": {
+          "type": "boolean"
+        },
+        "selection_policy": {
+          "type": "object",
+          "required": [
+            "action",
+            "override_flag",
+            "reasons"
+          ],
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "allow",
+                "require_override",
+                "block"
+              ]
+            },
+            "override_flag": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "reasons": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "override_used": {
           "type": "boolean"
         }
       },

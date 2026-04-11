@@ -149,6 +149,11 @@ The output is JSON with:
 - `source_band`: the inferred coarse SNES progression band
 - `ranked_templates`: best-to-worst curated DS template candidates
 
+Each ranked candidate now also includes:
+- `compatibility`: the progression-band score and reasons
+- `selection_policy`: whether the candidate is allowed by default, requires an
+  override for real writes, or is blocked
+
 Use this when you want to inspect the ranked options yourself before writing.
 
 ## Auto-Select A Curated Template
@@ -169,18 +174,23 @@ Optional flags:
 ```bash
 uv run ct-convert auto-snes-to-ds ... --target-profile chrono_trigger.ds.safe_v2
 uv run ct-convert auto-snes-to-ds ... --exclude-supporting-only
+uv run ct-convert auto-snes-to-ds ... --allow-untrusted-template
 uv run ct-convert auto-snes-to-ds ... --output-dsv
 uv run ct-convert auto-snes-to-ds ... --dry-run
 ```
 
 `auto-snes-to-ds` currently uses the curated catalog in
 [ds_template_catalog.json](/home/auro/code/chrono_trigger_transfer/data/ds_template_catalog.json).
-It rejects a best-ranked template when the compatibility result is clearly
-`incompatible`.
+It blocks a best-ranked template when the selection policy marks it
+`incompatible`. For real writes, a best-ranked template that is only `risky`,
+`unknown`, or `supporting_only` now requires `--allow-untrusted-template`.
+Dry-run remains allowed without the override so you can inspect the report
+before writing.
 
 For auto-selected runs, `--json-report` now includes:
 - `template_compatibility`: why the chosen template was compatible, risky, or unknown
-- `template_selection`: which curated template was selected, its rank, and whether it was auto-selected
+- `template_selection`: which curated template was selected, its rank, whether
+  it was auto-selected, and what selection policy applied
 - `playable_output_validation`: for real writes only, whether the emitted DS
   slot still reparses into the selected template band after patching
 

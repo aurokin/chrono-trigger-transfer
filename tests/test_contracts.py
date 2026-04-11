@@ -473,6 +473,30 @@ def test_conversion_report_serializes_schema_shape() -> None:
             "rank": 1,
             "auto_selected": True,
         },
+        playable_output_validation={
+            "classification": "matches_template",
+            "source_output_classification": "risky",
+            "selected_template_band": {
+                "band_id": "early_present",
+                "label": "Early Present",
+                "confidence": "strong",
+                "map_id": 496,
+                "position": {"x": 55, "y": 35},
+                "reasons": ["seed set match"],
+            },
+            "output_band": {
+                "band_id": "early_present",
+                "label": "Early Present",
+                "confidence": "strong",
+                "map_id": 496,
+                "position": {"x": 55, "y": 35},
+                "reasons": ["seed set match"],
+            },
+            "reasons": [
+                "output progression band remains aligned with the selected template band",
+                "post-write source/output compatibility remains risky",
+            ],
+        },
     )
 
     payload = report.to_dict()
@@ -484,6 +508,7 @@ def test_conversion_report_serializes_schema_shape() -> None:
     )
     template_compatibility = cast(dict[str, Any], payload["template_compatibility"])
     template_selection = cast(dict[str, Any], payload["template_selection"])
+    playable_output_validation = cast(dict[str, Any], payload["playable_output_validation"])
 
     assert payload["status"] == "warning"
     assert payload["mapped_fields"] == ["names", "party", "resources"]
@@ -499,6 +524,9 @@ def test_conversion_report_serializes_schema_shape() -> None:
     assert template_selection["template_id"] == "gbatemp_jp_slot1"
     assert template_selection["slot_number"] == 1
     assert template_selection["auto_selected"] is True
+    assert playable_output_validation["classification"] == "matches_template"
+    assert playable_output_validation["source_output_classification"] == "risky"
+    assert playable_output_validation["output_band"]["band_id"] == "early_present"
 
 
 def test_verified_party_ids_data_matches_ds_adapter_mapping() -> None:

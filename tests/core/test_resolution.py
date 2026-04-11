@@ -78,6 +78,37 @@ def _template_selection_payload() -> dict[str, object]:
     }
 
 
+def _playable_output_validation_payload(
+    *,
+    classification: str = "matches_template",
+    source_output_classification: str = "risky",
+) -> dict[str, object]:
+    return {
+        "classification": classification,
+        "source_output_classification": source_output_classification,
+        "selected_template_band": {
+            "band_id": "early_present",
+            "label": "Early Present",
+            "confidence": "strong",
+            "map_id": 496,
+            "position": {"x": 55, "y": 35},
+            "reasons": ["trusted anchor match"],
+        },
+        "output_band": {
+            "band_id": "early_present",
+            "label": "Early Present",
+            "confidence": "strong",
+            "map_id": 496,
+            "position": {"x": 55, "y": 35},
+            "reasons": ["trusted anchor match"],
+        },
+        "reasons": [
+            "output progression band remains aligned with the selected template band",
+            "post-write source/output compatibility remains risky",
+        ],
+    }
+
+
 def _make_plan(
     *,
     decision_requests: tuple[DecisionRequest, ...] = (),
@@ -625,6 +656,7 @@ def test_build_conversion_report_uses_resolved_plan_shape() -> None:
         sidecar_written=False,
         template_compatibility=_template_compatibility_payload(),
         template_selection=_template_selection_payload(),
+        playable_output_validation=_playable_output_validation_payload(),
     )
 
     assert report.status == "warning"
@@ -634,6 +666,7 @@ def test_build_conversion_report_uses_resolved_plan_shape() -> None:
     assert report.byte_diff_summary == {"changed_ranges": []}
     assert report.template_compatibility == _template_compatibility_payload()
     assert report.template_selection == _template_selection_payload()
+    assert report.playable_output_validation == _playable_output_validation_payload()
 
 
 def test_build_conversion_report_derives_ok_error_and_manual_statuses() -> None:
@@ -700,6 +733,18 @@ def test_build_conversion_report_raises_warning_for_risky_template_compatibility
     assert report.status == "warning"
 
 
+def test_build_conversion_report_raises_warning_for_shifted_playable_output_validation(
+) -> None:
+    report = build_conversion_report(
+        _make_plan(),
+        playable_output_validation=_playable_output_validation_payload(
+            classification="shifted",
+        ),
+    )
+
+    assert report.status == "warning"
+
+
 def test_build_conversion_report_drops_invalid_template_compatibility_shape() -> None:
     report = build_conversion_report(
         _make_plan(),
@@ -732,6 +777,31 @@ def test_build_conversion_report_accepts_valid_template_selection() -> None:
     assert report.template_selection == payload
 
 
+def test_build_conversion_report_accepts_valid_playable_output_validation() -> None:
+    payload = _playable_output_validation_payload()
+
+    report = build_conversion_report(_make_plan(), playable_output_validation=payload)
+
+    assert report.status == "ok"
+    assert report.playable_output_validation == payload
+
+
+def test_build_conversion_report_accepts_playable_output_validation_object_with_to_dict(
+) -> None:
+    payload = _playable_output_validation_payload()
+
+    class _PlayableOutputObject:
+        def to_dict(self) -> dict[str, object]:
+            return payload
+
+    report = build_conversion_report(
+        _make_plan(),
+        playable_output_validation=_PlayableOutputObject(),
+    )
+
+    assert report.playable_output_validation == payload
+
+
 def test_build_conversion_report_drops_invalid_template_selection_shape() -> None:
     report = build_conversion_report(
         _make_plan(),
@@ -740,6 +810,73 @@ def test_build_conversion_report_drops_invalid_template_selection_shape() -> Non
 
     assert report.status == "ok"
     assert report.template_selection is None
+
+
+def test_build_conversion_report_drops_invalid_playable_output_validation_shape() -> None:
+    report = build_conversion_report(
+        _make_plan(),
+        playable_output_validation={"classification": "matches_template"},
+    )
+
+    assert report.status == "ok"
+    assert report.playable_output_validation is None
+
+
+def test_build_conversion_report_drops_playable_output_validation_with_invalid_classification(
+) -> None:
+    payload = _playable_output_validation_payload(classification="bad")
+
+    report = build_conversion_report(_make_plan(), playable_output_validation=payload)
+
+    assert report.playable_output_validation is None
+
+
+def test_build_conversion_report_drops_playable_output_validation_with_invalid_reasons(
+) -> None:
+    payload = _playable_output_validation_payload()
+    payload["reasons"] = [1]
+
+    report = build_conversion_report(_make_plan(), playable_output_validation=payload)
+
+    assert report.playable_output_validation is None
+
+
+def test_build_conversion_report_drops_playable_output_validation_with_bad_to_dict_shape(
+) -> None:
+    class _BadPlayableOutputObject:
+        def to_dict(self) -> list[object]:
+            return []
+
+    report = build_conversion_report(
+        _make_plan(),
+        playable_output_validation=_BadPlayableOutputObject(),
+    )
+
+    assert report.playable_output_validation is None
+
+
+def test_build_conversion_report_drops_playable_output_validation_with_noncallable_to_dict(
+) -> None:
+    class _NonCallablePlayableOutputObject:
+        to_dict: ClassVar[dict[str, str]] = {"classification": "bad"}
+
+    report = build_conversion_report(
+        _make_plan(),
+        playable_output_validation=_NonCallablePlayableOutputObject(),
+    )
+
+    assert report.playable_output_validation is None
+
+
+def test_build_conversion_report_drops_playable_output_validation_with_invalid_target_band(
+) -> None:
+    payload = _playable_output_validation_payload()
+    output_band = cast(dict[str, object], payload["output_band"])
+    output_band["band_id"] = "prehistoric_arc"
+
+    report = build_conversion_report(_make_plan(), playable_output_validation=payload)
+
+    assert report.playable_output_validation is None
 
 
 def test_build_conversion_report_accepts_template_selection_object_with_to_dict() -> None:

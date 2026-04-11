@@ -279,6 +279,7 @@ def test_main_snes_to_ds_converts_raw_template_and_writes_report(
     assert report["status"] == "warning"
     assert report["byte_diff_summary"]["comparison_space"] == "raw"
     assert report["template_compatibility"]["classification"] == "risky"
+    assert report["playable_output_validation"]["classification"] == "matches_template"
     assert converted.canonical["names"]["epoch"] == "WINGS"
     assert converted.canonical["resources"]["gold"] == 654321
     assert converted.canonical["resources"]["save_count"] == 9
@@ -381,6 +382,8 @@ def test_main_auto_snes_to_ds_selects_template_and_writes_report(
     assert report["template_selection"]["slot_number"] == 1
     assert report["template_selection"]["auto_selected"] is True
     assert report["template_compatibility"]["classification"] == "risky"
+    assert report["playable_output_validation"]["classification"] == "matches_template"
+    assert report["playable_output_validation"]["output_band"]["band_id"] == "early_present"
     assert converted.canonical["resources"]["gold"] == 654321
 
 
@@ -580,6 +583,7 @@ def test_main_auto_snes_to_ds_dry_run_writes_report_with_decisions_file(
     report = json.loads(report_path.read_text(encoding="utf-8"))
     assert plan["meta"]["source_slot"] == 0
     assert report["template_selection"]["template_id"] == "temp_catalog_slot1"
+    assert report["playable_output_validation"] is None
 
 
 def test_main_auto_snes_to_ds_rejects_empty_catalog(
@@ -737,6 +741,7 @@ def test_main_snes_to_ds_dry_run_supports_safe_v2_target_profile(
     assert payload["meta"]["target_profile"] == "chrono_trigger.ds.safe_v2"
     assert "inventory" in payload["owned_field_groups"]
     assert report["template_compatibility"]["classification"] == "risky"
+    assert report["playable_output_validation"] is None
     assert any(
         write["field"] == "canonical.inventory.consumable[0].count"
         for write in payload["writes"]

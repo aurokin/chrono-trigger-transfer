@@ -38,6 +38,7 @@ TargetTemplateBandId = Literal[
 ]
 TemplateBandConfidence = Literal["strong", "moderate", "weak", "unknown"]
 TemplateClassification = Literal["compatible", "risky", "incompatible", "unknown"]
+PlayableOutputClassification = Literal["matches_template", "shifted", "unknown"]
 TemplateSelectionRole = Literal["primary", "alternate", "supporting_only"]
 TemplateSupportLevel = Literal["trusted", "supporting_only"]
 
@@ -84,6 +85,14 @@ class TemplateSelectionPayload(TypedDict):
     auto_selected: bool
 
 
+class PlayableOutputValidationPayload(TypedDict):
+    classification: PlayableOutputClassification
+    source_output_classification: TemplateClassification
+    selected_template_band: TargetTemplateCompatibilityBand
+    output_band: TargetTemplateCompatibilityBand
+    reasons: list[str]
+
+
 @dataclass(frozen=True, slots=True)
 class ConversionReport:
     """Structured report describing a conversion attempt."""
@@ -104,6 +113,7 @@ class ConversionReport:
     byte_diff_summary: dict[str, object] | None = None
     template_compatibility: TemplateCompatibilityPayload | None = None
     template_selection: TemplateSelectionPayload | None = None
+    playable_output_validation: PlayableOutputValidationPayload | None = None
 
     def to_dict(self) -> dict[str, object]:
         """Serialize to a schema-shaped dictionary."""
@@ -129,6 +139,7 @@ class ConversionReport:
             "byte_diff_summary": self.byte_diff_summary,
             "template_compatibility": self.template_compatibility,
             "template_selection": self.template_selection,
+            "playable_output_validation": self.playable_output_validation,
         }
 
 
@@ -166,6 +177,15 @@ def _compatibility_status(
         return "ok"
     classification = template_compatibility.get("classification")
     return "ok" if classification == "compatible" else "warning"
+
+
+def _playable_output_status(
+    playable_output_validation: PlayableOutputValidationPayload | None,
+) -> ReportStatus:
+    if playable_output_validation is None:
+        return "ok"
+    classification = playable_output_validation.get("classification")
+    return "ok" if classification == "matches_template" else "warning"
 
 
 def _is_progression_band_payload(
@@ -298,6 +318,53 @@ def _normalize_template_selection(
     return cast(TemplateSelectionPayload, payload)
 
 
+def _normalize_playable_output_validation(
+    playable_output_validation: object | None,
+) -> PlayableOutputValidationPayload | None:
+    if playable_output_validation is None:
+        return None
+    payload = playable_output_validation
+    if not isinstance(payload, dict):
+        to_dict = getattr(payload, "to_dict", None)
+        if not callable(to_dict):
+            return None
+        payload = to_dict()
+    if not isinstance(payload, dict):
+        return None
+    mapping = cast(dict[str, object], payload)
+    classification = mapping.get("classification")
+    source_output_classification = mapping.get("source_output_classification")
+    selected_template_band = mapping.get("selected_template_band")
+    output_band = mapping.get("output_band")
+    reasons = mapping.get("reasons")
+    target_band_ids = {
+        "early_present",
+        "late_open_hub",
+        "final_approach",
+        "present_secondary",
+        "unknown",
+    }
+    if classification not in {"matches_template", "shifted", "unknown"}:
+        return None
+    if source_output_classification not in {"compatible", "risky", "incompatible", "unknown"}:
+        return None
+    valid_selected_band = _is_progression_band_payload(
+        selected_template_band,
+        allowed_band_ids=target_band_ids,
+    )
+    valid_output_band = _is_progression_band_payload(
+        output_band,
+        allowed_band_ids=target_band_ids,
+    )
+    if not valid_selected_band or not valid_output_band:
+        return None
+    if not isinstance(reasons, list) or any(
+        not isinstance(item, str) for item in cast(list[object], reasons)
+    ):
+        return None
+    return cast(PlayableOutputValidationPayload, payload)
+
+
 def build_conversion_report(
     plan: ConversionPlan,
     *,
@@ -307,6 +374,7 @@ def build_conversion_report(
     byte_diff_summary: dict[str, object] | None = None,
     template_compatibility: object | None = None,
     template_selection: object | None = None,
+    playable_output_validation: object | None = None,
 ) -> ConversionReport:
     """Build a conversion report directly from one resolved conversion plan."""
 
@@ -315,12 +383,15 @@ def build_conversion_report(
         template_compatibility
     )
     normalized_template_selection = _normalize_template_selection(template_selection)
-    compatibility_status = _compatibility_status(normalized_template_compatibility)
-    final_status = (
-        compatibility_status
-        if _status_rank(compatibility_status) > _status_rank(derived_status)
-        else derived_status
+    normalized_playable_output_validation = _normalize_playable_output_validation(
+        playable_output_validation
     )
+    compatibility_status = _compatibility_status(normalized_template_compatibility)
+    playable_output_status = _playable_output_status(normalized_playable_output_validation)
+    final_status = derived_status
+    for candidate in (compatibility_status, playable_output_status):
+        if _status_rank(candidate) > _status_rank(final_status):
+            final_status = candidate
     return ConversionReport(
         status=final_status,
         meta=plan.meta if meta is None else meta,
@@ -340,4 +411,5 @@ def build_conversion_report(
         byte_diff_summary=byte_diff_summary,
         template_compatibility=normalized_template_compatibility,
         template_selection=normalized_template_selection,
+        playable_output_validation=normalized_playable_output_validation,
     )

@@ -76,7 +76,9 @@
   `uv run ct-convert rank-ds-templates --snes source.srm --snes-slot 1`, and
   can auto-pick the best curated template with `uv run ct-convert auto-snes-to-ds ...`.
   Auto-selected runs now record both `template_compatibility` and
-  `template_selection` in the JSON report path.
+  `template_selection` in the JSON report path. Real write reports now also
+  include `playable_output_validation`, which reparses the emitted DS slot and
+  checks whether it still lands in the selected template band.
 
 ## Progressive Read Order
 

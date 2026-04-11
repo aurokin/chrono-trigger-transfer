@@ -230,6 +230,51 @@
         }
       },
       "additionalProperties": false
+    },
+    "playable_output_validation": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "required": [
+        "classification",
+        "source_output_classification",
+        "selected_template_band",
+        "output_band",
+        "reasons"
+      ],
+      "properties": {
+        "classification": {
+          "type": "string",
+          "enum": [
+            "matches_template",
+            "shifted",
+            "unknown"
+          ]
+        },
+        "source_output_classification": {
+          "type": "string",
+          "enum": [
+            "compatible",
+            "risky",
+            "incompatible",
+            "unknown"
+          ]
+        },
+        "selected_template_band": {
+          "$ref": "#/$defs/targetProgressionBand"
+        },
+        "output_band": {
+          "$ref": "#/$defs/targetProgressionBand"
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
     }
   },
   "additionalProperties": false,

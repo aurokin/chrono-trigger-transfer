@@ -181,6 +181,11 @@ It rejects a best-ranked template when the compatibility result is clearly
 For auto-selected runs, `--json-report` now includes:
 - `template_compatibility`: why the chosen template was compatible, risky, or unknown
 - `template_selection`: which curated template was selected, its rank, and whether it was auto-selected
+- `playable_output_validation`: for real writes only, whether the emitted DS
+  slot still reparses into the selected template band after patching
+
+`playable_output_validation` is omitted on dry-run because no output artifact
+exists yet to reparse.
 
 ## Byte-Diff Interpretation
 

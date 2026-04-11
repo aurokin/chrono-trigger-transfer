@@ -4,6 +4,7 @@ from dataclasses import replace
 
 import pytest
 
+import saveconv.games.chrono_trigger.directions.snes_to_ds as snes_to_ds_module
 from saveconv.core.errors import SaveconvError
 from saveconv.core.plans.conversion_plan import (
     ConversionPlan,
@@ -64,6 +65,12 @@ from saveconv.games.chrono_trigger.directions.snes_to_ds import (
     get_default_target_profile,
     get_target_profile,
 )
+from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
+from saveconv.games.chrono_trigger.template_compatibility import (
+    ProgressionBand,
+    TemplateCompatibility,
+)
+from saveconv.games.chrono_trigger.writers.ds_slot_writer import DsSlotWriter
 
 
 def _encode_ds_text(text: str) -> bytes:
@@ -186,6 +193,32 @@ def _make_final_approach_ds_raw_file() -> bytes:
             names=("A", "B", "C", "D", "E", "F", "G"),
             map_id=474,
             position=(11, 60),
+        ),
+        _make_ds_slot(money=333, save_count=3),
+    )
+    for index, slot in enumerate(slots):
+        start = ds_abs(index, 0)
+        raw[start : start + SLOT_SIZE] = slot
+    out = bytes(raw)
+    for slot_index in range(3):
+        out = write_ds_slot_checksum(out, slot_index)
+    return out
+
+
+def _make_unknown_band_ds_raw_file() -> bytes:
+    raw = bytearray(MIN_FILE_SIZE)
+    raw[FILE_HEADER_MARKER_OFFSET : FILE_HEADER_MARKER_OFFSET + len(FILE_HEADER_MARKER_BYTES)] = (
+        FILE_HEADER_MARKER_BYTES
+    )
+    slots = (
+        _make_ds_slot(money=111, save_count=1),
+        _make_ds_slot(
+            epoch_name="Ship",
+            money=222,
+            save_count=2,
+            names=("A", "B", "C", "D", "E", "F", "G"),
+            map_id=123,
+            position=(9, 9),
         ),
         _make_ds_slot(money=333, save_count=3),
     )
@@ -950,6 +983,9 @@ def test_protocol_execute_returns_raw_output_and_report() -> None:
     assert report.byte_diff_summary is not None
     assert report.template_compatibility is not None
     assert report.template_compatibility["classification"] == "risky"
+    assert report.playable_output_validation is not None
+    assert report.playable_output_validation["classification"] == "matches_template"
+    assert report.playable_output_validation["output_band"]["band_id"] == "early_present"
 
 
 def test_execute_conversion_reports_risky_template_band_match() -> None:
@@ -984,6 +1020,179 @@ def test_execute_conversion_reports_risky_related_template_band_match() -> None:
 
     assert execution.report.template_compatibility is not None
     assert execution.report.template_compatibility["classification"] == "risky"
+
+
+def test_execute_conversion_reports_playable_output_validation_for_matching_band() -> None:
+    direction = SnesToDsDirection()
+
+    execution = direction.execute_conversion(
+        source_bytes=_make_late_open_snes_raw_file(),
+        source_slot=0,
+        target_bytes=_make_late_open_ds_raw_file(),
+        target_slot=1,
+        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        policy=compatible_policy(),
+    )
+
+    assert execution.report.playable_output_validation is not None
+    assert execution.report.playable_output_validation["classification"] == "matches_template"
+    assert (
+        execution.report.playable_output_validation["selected_template_band"]["band_id"]
+        == "late_open_hub"
+    )
+    assert execution.report.playable_output_validation["output_band"]["band_id"] == "late_open_hub"
+
+
+def test_execute_conversion_reports_unknown_playable_output_when_selected_template_band_unknown(
+) -> None:
+    direction = SnesToDsDirection()
+
+    execution = direction.execute_conversion(
+        source_bytes=_make_late_open_snes_raw_file(),
+        source_slot=0,
+        target_bytes=_make_unknown_band_ds_raw_file(),
+        target_slot=1,
+        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        policy=compatible_policy(),
+    )
+
+    assert execution.report.playable_output_validation is not None
+    assert execution.report.playable_output_validation["classification"] == "unknown"
+    assert (
+        execution.report.playable_output_validation["selected_template_band"]["band_id"]
+        == "unknown"
+    )
+
+
+def test_execute_conversion_reports_shifted_playable_output_validation(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    direction = SnesToDsDirection()
+
+    def _emit_shifted_output(_self: DsSlotWriter, _template: bytes, _plan: object) -> bytes:
+        return _make_final_approach_ds_raw_file()
+
+    monkeypatch.setattr(DsSlotWriter, "apply_plan", _emit_shifted_output)
+
+    execution = direction.execute_conversion(
+        source_bytes=_make_late_open_snes_raw_file(),
+        source_slot=0,
+        target_bytes=_make_late_open_ds_raw_file(),
+        target_slot=1,
+        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        policy=compatible_policy(),
+    )
+
+    assert execution.report.playable_output_validation is not None
+    assert execution.report.playable_output_validation["classification"] == "shifted"
+    assert execution.report.playable_output_validation["source_output_classification"] == "risky"
+    assert execution.report.playable_output_validation["output_band"]["band_id"] == "final_approach"
+
+
+def test_execute_conversion_reports_unknown_playable_output_validation(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    direction = SnesToDsDirection()
+
+    def _emit_unknown_output(_self: DsSlotWriter, _template: bytes, _plan: object) -> bytes:
+        return _make_unknown_band_ds_raw_file()
+
+    monkeypatch.setattr(DsSlotWriter, "apply_plan", _emit_unknown_output)
+
+    execution = direction.execute_conversion(
+        source_bytes=_make_late_open_snes_raw_file(),
+        source_slot=0,
+        target_bytes=_make_late_open_ds_raw_file(),
+        target_slot=1,
+        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        policy=compatible_policy(),
+    )
+
+    assert execution.report.playable_output_validation is not None
+    assert execution.report.playable_output_validation["classification"] == "unknown"
+    assert execution.report.playable_output_validation["output_band"]["band_id"] == "unknown"
+
+
+def test_execute_conversion_normalizes_non_target_output_band_to_unknown(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    direction = SnesToDsDirection()
+    original_infer = snes_to_ds_module.infer_progression_band
+
+    def _infer_with_source_only_output(ir: ChronoTriggerIr) -> ProgressionBand:
+        band = original_infer(ir)
+        if getattr(ir, "meta", {}).get("source", {}).get("format") == "ds-raw":
+            return ProgressionBand(
+                band_id="prehistoric_arc",
+                label="Prehistoric Arc",
+                confidence="weak",
+                map_id=499,
+                position={"x": 10, "y": 10},
+                reasons=("forced source-only band for output normalization test",),
+            )
+        return band
+
+    monkeypatch.setattr(snes_to_ds_module, "infer_progression_band", _infer_with_source_only_output)
+
+    execution = direction.execute_conversion(
+        source_bytes=_make_late_open_snes_raw_file(),
+        source_slot=0,
+        target_bytes=_make_late_open_ds_raw_file(),
+        target_slot=1,
+        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        policy=compatible_policy(),
+    )
+
+    assert execution.report.playable_output_validation is not None
+    assert execution.report.playable_output_validation["classification"] == "shifted"
+    assert execution.report.playable_output_validation["output_band"]["band_id"] == "unknown"
+
+
+def test_execute_conversion_reports_playable_output_without_extra_reason_when_compatible(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    direction = SnesToDsDirection()
+
+    def _compatible_source_output(*_args: object, **_kwargs: object) -> TemplateCompatibility:
+        early_band = ProgressionBand(
+            band_id="early_present",
+            label="Early Present",
+            confidence="strong",
+            map_id=496,
+            position={"x": 53, "y": 29},
+            reasons=("trusted anchor match",),
+        )
+        return TemplateCompatibility(
+            classification="compatible",
+            score=100,
+            source_band=early_band,
+            target_band=early_band,
+            reasons=("same trusted progression band",),
+        )
+
+    monkeypatch.setattr(
+        "saveconv.games.chrono_trigger.directions.snes_to_ds.score_template_compatibility",
+        _compatible_source_output,
+    )
+
+    execution = direction.execute_conversion(
+        source_bytes=_make_snes_raw_file(),
+        source_slot=0,
+        target_bytes=_make_ds_raw_file(),
+        target_slot=1,
+        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        policy=compatible_policy(),
+    )
+
+    assert execution.report.playable_output_validation is not None
+    assert execution.report.playable_output_validation["classification"] == "matches_template"
+    assert (
+        execution.report.playable_output_validation["source_output_classification"]
+        == "compatible"
+    )
+    assert execution.report.playable_output_validation["reasons"] == [
+        "output progression band remains aligned with the selected template band"
+    ]
 
 
 def test_rank_templates_returns_late_open_source_band_and_honors_top() -> None:

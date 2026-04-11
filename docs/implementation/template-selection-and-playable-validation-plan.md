@@ -142,7 +142,10 @@ Current status:
 - `rank-ds-templates` now exposes the ranking path directly
 - `auto-snes-to-ds` now picks the best curated template, runs the conversion,
   and records `template_selection` in the report
-- the next step is to validate those outputs as believable playable migrations
+- real write reports now also include `playable_output_validation`, which
+  reparses the emitted DS slot and checks whether it still lands in the
+  selected template band
+- the next step is to broaden the scenario matrix around that validation
 
 Acceptance:
 - operator docs show the shortest path to ranking and selecting a template

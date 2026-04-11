@@ -4,12 +4,14 @@ from __future__ import annotations
 
 from dataclasses import dataclass, replace
 from itertools import pairwise
-from typing import Literal
+from typing import Literal, cast
 
 from saveconv.core.errors import PlanResolutionError, SaveconvError
 from saveconv.core.plans.conversion_plan import AppliedDecision, ConversionPlan
 from saveconv.core.plans.report import (
     ConversionReport,
+    PlayableOutputValidationPayload,
+    TargetTemplateCompatibilityBand,
     TemplateSelectionPayload,
     build_conversion_report,
 )
@@ -23,10 +25,7 @@ from saveconv.games.chrono_trigger.adapters.ds_dsv import (
     DsDsvFile,
     classify_dsv_candidate,
 )
-from saveconv.games.chrono_trigger.adapters.snes import (
-    SnesSaveAdapter,
-    SnesSaveFile,
-)
+from saveconv.games.chrono_trigger.adapters.snes import SnesSaveAdapter, SnesSaveFile
 from saveconv.games.chrono_trigger.adapters.snes import (
     validate_slot_index as validate_snes_slot_index,
 )
@@ -43,6 +42,9 @@ from saveconv.games.chrono_trigger.writers.ds_slot_writer import DsSlotWriter
 
 OutputWrapperMode = Literal["match_input", "raw", "dsv"]
 InputWrapperHint = Literal["ds-raw", "ds-dsv"] | None
+_TARGET_OUTPUT_BAND_IDS = frozenset(
+    {"early_present", "late_open_hub", "final_approach", "present_secondary", "unknown"}
+)
 
 
 class SnesToDsDirectionError(SaveconvError):
@@ -228,6 +230,76 @@ def _build_byte_diff_summary(
     }
 
 
+def _target_progression_band_payload(band: ProgressionBand) -> TargetTemplateCompatibilityBand:
+    if band.band_id in _TARGET_OUTPUT_BAND_IDS:
+        return cast(TargetTemplateCompatibilityBand, band.to_dict())
+    position = (
+        None
+        if band.position is None
+        else {
+            "x": band.position["x"],
+            "y": band.position["y"],
+        }
+    )
+    payload: dict[str, object] = {
+        "band_id": "unknown",
+        "label": "Unknown",
+        "confidence": "unknown",
+        "map_id": band.map_id,
+        "position": position,
+        "reasons": [
+            *band.reasons,
+            "band is not supported as a DS target/output progression band",
+        ],
+    }
+    return cast(TargetTemplateCompatibilityBand, payload)
+
+
+def _build_playable_output_validation(
+    *,
+    source: ChronoTriggerIr,
+    selected_template_band: ProgressionBand,
+    output: ChronoTriggerIr,
+) -> PlayableOutputValidationPayload:
+    output_band = infer_progression_band(output)
+    source_output_compatibility = score_template_compatibility(
+        source=source,
+        target=output,
+    )
+    reasons: list[str] = []
+    if selected_template_band.band_id == "unknown":
+        classification: Literal["matches_template", "shifted", "unknown"] = "unknown"
+        reasons.append(
+            "selected template progression band is unknown, so output preservation "
+            "cannot be confirmed"
+        )
+    elif output_band.band_id == "unknown":
+        classification = "unknown"
+        reasons.append("output progression band is unknown after write")
+    elif output_band.band_id == selected_template_band.band_id:
+        classification = "matches_template"
+        reasons.append(
+            "output progression band remains aligned with the selected template band"
+        )
+    else:
+        classification = "shifted"
+        reasons.append(
+            "output progression band no longer matches the selected template band"
+        )
+    if source_output_compatibility.classification != "compatible":
+        reasons.append(
+            "post-write source/output compatibility remains "
+            f"{source_output_compatibility.classification}"
+        )
+    return {
+        "classification": classification,
+        "source_output_classification": source_output_compatibility.classification,
+        "selected_template_band": _target_progression_band_payload(selected_template_band),
+        "output_band": _target_progression_band_payload(output_band),
+        "reasons": reasons,
+    }
+
+
 class SnesToDsDirection:
     """Build and execute the shipping SNES-to-DS conversion path."""
 
@@ -407,6 +479,13 @@ class SnesToDsDirection:
                 comparison_before = template.raw_bytes
                 comparison_after = output_raw
                 comparison_space = "raw"
+        output_save = self._ds_adapter.parse(output_raw)
+        output_ir = self._ds_adapter.extract_ir(output_save, target_slot)
+        playable_output_validation = _build_playable_output_validation(
+            source=source_ir,
+            selected_template_band=template_compatibility.target_band,
+            output=output_ir,
+        )
         report = build_conversion_report(
             resolved,
             meta=report_meta,
@@ -419,6 +498,7 @@ class SnesToDsDirection:
             ),
             template_compatibility=template_compatibility,
             template_selection=template_selection,
+            playable_output_validation=playable_output_validation,
         )
         return SnesToDsExecution(
             plan=resolved,

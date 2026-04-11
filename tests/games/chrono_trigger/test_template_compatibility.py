@@ -237,7 +237,16 @@ def test_catalog_template_candidates_expose_spawn_profiles() -> None:
 
     assert by_template["gbatemp_jp_slot1"]["spawn_profile_id"] == "early_present_anchor"
     assert by_template["gbatemp_jp_slot1"]["spawn_safety"]["level"] == "trusted_anchor"
+    assert (
+        by_template["gamefaqs_18485_slot1"]["spawn_profile_id"]
+        == "final_approach_stable_anchor"
+    )
     assert by_template["gamefaqs_18485_slot1"]["spawn_safety"]["level"] == "conditional_anchor"
+    assert (
+        by_template["gamefaqs_18484_slot3"]["spawn_profile_id"]
+        == "final_approach_mixed_supporting"
+    )
+    assert by_template["gamefaqs_18484_slot3"]["spawn_safety"]["level"] == "supporting_only"
     assert by_template["reddit_drastic_slot1"]["spawn_safety"]["level"] == "supporting_only"
 
 
@@ -246,6 +255,180 @@ def test_catalog_template_candidates_can_exclude_supporting_only_entries() -> No
 
     assert all(candidate.support_level == "trusted" for candidate in candidates)
     assert all(candidate.band_id != "present_secondary" for candidate in candidates)
+
+
+def test_catalog_template_candidates_expose_active_party_shapes() -> None:
+    candidates = catalog_template_candidates()
+    by_template = {candidate.template_id: candidate.active_party for candidate in candidates}
+
+    assert by_template["gbatemp_jp_slot1"] == ("Crono",)
+    assert by_template["gamefaqs_18484_slot1"] == ("Crono", "Marle")
+    assert by_template["dethguild_slot3"] == ("Crono", "Frog", "Ayla")
+
+
+def test_late_open_family_cue_exposes_clean_three_slot_reason() -> None:
+    late_open_family_cue = cast(
+        Any,
+        tc._late_open_family_cue,  # pyright: ignore[reportPrivateUsage]
+    )
+    candidate = next(
+        item
+        for item in catalog_template_candidates()
+        if item.template_id == "gamefaqs_18394_slot1"
+    )
+
+    cue = late_open_family_cue(candidate)
+
+    assert cue == (2, "family is a clean three-slot late-open corroboration file")
+
+
+def test_late_open_family_cue_returns_none_for_non_late_open_band() -> None:
+    late_open_family_cue = cast(
+        Any,
+        tc._late_open_family_cue,  # pyright: ignore[reportPrivateUsage]
+    )
+    candidate = next(
+        item
+        for item in catalog_template_candidates()
+        if item.template_id == "gbatemp_jp_slot1"
+    )
+
+    assert late_open_family_cue(candidate) is None
+
+
+def test_load_catalog_family_metadata_returns_empty_for_non_list_payload(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    load_catalog_family_metadata = cast(
+        Any,
+        tc._load_catalog_family_metadata,  # pyright: ignore[reportPrivateUsage]
+    )
+    monkeypatch.setattr(tc, "_DS_TEMPLATE_CATALOG", {"families": {}})
+
+    assert load_catalog_family_metadata() == {}
+
+
+def test_load_catalog_family_metadata_ignores_malformed_entries(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    load_catalog_family_metadata = cast(
+        Any,
+        tc._load_catalog_family_metadata,  # pyright: ignore[reportPrivateUsage]
+    )
+    monkeypatch.setattr(
+        tc,
+        "_DS_TEMPLATE_CATALOG",
+        cast(
+            Any,
+            {
+                "families": [
+                    "bad",
+                    {"family_id": None},
+                    {"family_id": "dethguild", "notes": []},
+                ]
+            },
+        ),
+    )
+
+    assert load_catalog_family_metadata() == {"dethguild": {"family_id": "dethguild", "notes": []}}
+
+
+def test_late_open_family_cue_returns_none_for_missing_family_metadata() -> None:
+    late_open_family_cue = cast(
+        Any,
+        tc._late_open_family_cue,  # pyright: ignore[reportPrivateUsage]
+    )
+    candidate = TemplateCandidate(
+        template_id="unknown-family",
+        fixture_id="fixture",
+        family_id="missing_family",
+        spawn_profile_id="late_open_hub_anchor",
+        path="template.sav",
+        slot_number=1,
+        band_id="late_open_hub",
+        active_party=("Crono", "Marle", "Lucca"),
+        support_level="trusted",
+        selection_role="alternate",
+        map_id=464,
+        position={"x": 24, "y": 22},
+        notes=(),
+    )
+
+    assert late_open_family_cue(candidate) is None
+
+
+def test_late_open_family_cue_returns_none_when_family_has_no_late_open_cue() -> None:
+    late_open_family_cue = cast(
+        Any,
+        tc._late_open_family_cue,  # pyright: ignore[reportPrivateUsage]
+    )
+    candidate = TemplateCandidate(
+        template_id="no-late-cue",
+        fixture_id="fixture",
+        family_id="gamefaqs_18485",
+        spawn_profile_id="late_open_hub_anchor",
+        path="template.sav",
+        slot_number=1,
+        band_id="late_open_hub",
+        active_party=("Crono", "Marle", "Lucca"),
+        support_level="trusted",
+        selection_role="alternate",
+        map_id=464,
+        position={"x": 24, "y": 22},
+        notes=(),
+    )
+
+    assert late_open_family_cue(candidate) is None
+
+
+def test_late_open_family_cue_returns_none_for_invalid_family_metadata(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    late_open_family_cue = cast(
+        Any,
+        tc._late_open_family_cue,  # pyright: ignore[reportPrivateUsage]
+    )
+    candidate = next(
+        item
+        for item in catalog_template_candidates()
+        if item.template_id == "gamefaqs_18394_slot1"
+    )
+    monkeypatch.setattr(
+        tc,
+        "_CATALOG_FAMILY_METADATA",
+        {
+            **tc._CATALOG_FAMILY_METADATA,  # pyright: ignore[reportPrivateUsage]
+            "gamefaqs_18394": {"late_open_hub_cue": {"priority": "bad", "reason": None}},
+        },
+    )
+
+    assert late_open_family_cue(candidate) is None
+
+
+def test_catalog_target_band_omits_active_party_reason_when_candidate_party_is_empty() -> None:
+    catalog_target_band = cast(
+        Any,
+        tc._catalog_target_band,  # pyright: ignore[reportPrivateUsage]
+    )
+    candidate = TemplateCandidate(
+        template_id="empty-party",
+        fixture_id="fixture",
+        family_id="fixture",
+        spawn_profile_id="early_present_anchor",
+        path="template.sav",
+        slot_number=1,
+        band_id="early_present",
+        active_party=(),
+        support_level="trusted",
+        selection_role="alternate",
+        map_id=496,
+        position={"x": 55, "y": 35},
+        notes=(),
+    )
+
+    band = catalog_target_band(candidate)
+
+    assert all("active party" not in reason for reason in band.reasons)
 
 
 def test_parse_template_candidate_round_trips_valid_payload() -> None:
@@ -300,6 +483,7 @@ def test_parse_template_candidate_rejects_invalid_payload() -> None:
                 "path": "path.sav",
                 "slot_number": 0,
                 "band_id": "prehistoric_arc",
+                "active_party": ["Crono"],
                 "support_level": "source_only",
                 "selection_role": "primary",
                 "map_id": 496,
@@ -327,9 +511,9 @@ def test_parse_template_candidate_rejects_unknown_spawn_profile() -> None:
 
 def test_parse_template_candidate_rejects_spawn_profile_band_mismatch() -> None:
     payload = catalog_template_candidates()[0].to_dict()
-    payload["spawn_profile_id"] = "final_approach_anchor"
+    payload["spawn_profile_id"] = "final_approach_stable_anchor"
     payload["spawn_safety"] = {
-        "profile_id": "final_approach_anchor",
+        "profile_id": "final_approach_stable_anchor",
         "level": "conditional_anchor",
         "label": "Conditional Final-Approach Anchor",
         "band_id": "final_approach",
@@ -516,6 +700,34 @@ def test_infer_progression_band_fails_soft_on_malformed_progress_container() -> 
     assert band.confidence == "unknown"
 
 
+def test_extract_active_party_returns_empty_for_missing_party_mapping() -> None:
+    extract_active_party = cast(
+        Any,
+        tc._extract_active_party,  # pyright: ignore[reportPrivateUsage]
+    )
+    ir = _make_ir(map_id=496, position=(53, 29))
+    ir = ChronoTriggerIr(
+        meta=ir.meta,
+        canonical=cast(CanonicalDict, {**ir.canonical, "party": cast(Any, None)}),
+        native=ir.native,
+        confidence=ir.confidence,
+        opaque=ir.opaque,
+    )
+
+    assert extract_active_party(ir) == ()
+
+
+def test_extract_active_party_returns_empty_for_non_list_active_party() -> None:
+    extract_active_party = cast(
+        Any,
+        tc._extract_active_party,  # pyright: ignore[reportPrivateUsage]
+    )
+    ir = _make_ir(map_id=496, position=(53, 29))
+    ir.canonical["party"] = cast(Any, {"active": None})
+
+    assert extract_active_party(ir) == ()
+
+
 def test_infer_progression_band_reports_unknown_numeric_map() -> None:
     band = infer_progression_band(_make_ir(map_id=999, position=(1, 2)))
 
@@ -668,6 +880,108 @@ def test_rank_template_candidates_prefers_distinct_families_within_same_tier() -
     assert ranked[0].candidate.family_id != ranked[1].candidate.family_id
 
 
+def test_rank_template_candidates_prefers_party_shape_match_over_primary_anchor() -> None:
+    source = _make_ir(map_id=496, position=(55, 35), format_id="ds-raw")
+    source.canonical["party"]["active"] = ["Crono", "Marle"]
+    candidates = tuple(
+        item
+        for item in catalog_template_candidates()
+        if item.template_id in {"gbatemp_jp_slot1", "gamefaqs_18484_slot1"}
+    )
+
+    ranked = rank_template_candidates(source=source, candidates=candidates)
+
+    assert ranked[0].candidate.template_id == "gamefaqs_18484_slot1"
+    assert ranked[0].party_match.classification == "exact"
+    assert "exactly matches the source active party" in ranked[0].reasons[-1]
+    assert ranked[1].candidate.template_id == "gbatemp_jp_slot1"
+
+
+def test_party_match_level_treats_reordered_party_as_partial() -> None:
+    party_match_level = cast(Any, tc._party_match_level)  # pyright: ignore[reportPrivateUsage]
+    party_match_reason = cast(Any, tc._party_match_reason)  # pyright: ignore[reportPrivateUsage]
+
+    assert party_match_level(
+        ("Crono", "Ayla", "Robo"),
+        ("Ayla", "Crono", "Robo"),
+    ) == "partial"
+    assert "same members as the source active party, but in a different order" in (
+        party_match_reason(
+            ("Crono", "Ayla", "Robo"),
+            ("Ayla", "Crono", "Robo"),
+        )
+        or ""
+    )
+
+
+def test_rank_template_candidates_prefers_ordered_party_match_over_reordered_match() -> None:
+    source = _make_ir(map_id=464, position=(24, 22), format_id="ds-raw")
+    source.canonical["party"]["active"] = ["Crono", "Frog", "Ayla"]
+    candidates = tuple(
+        item
+        for item in catalog_template_candidates()
+        if item.template_id in {"dethguild_slot3", "gamefaqs_22851_slot1"}
+    )
+
+    ranked = rank_template_candidates(source=source, candidates=candidates)
+
+    assert ranked[0].candidate.template_id == "dethguild_slot3"
+    assert ranked[0].party_match.classification == "exact"
+    assert ranked[1].candidate.template_id == "gamefaqs_22851_slot1"
+    assert ranked[1].party_match.classification == "partial"
+    assert ranked[1].party_match.reason is not None
+    assert "same members as the source active party, but in a different order" in (
+        ranked[1].party_match.reason
+    )
+
+
+def test_rank_template_candidates_reports_unknown_party_match_when_source_party_missing() -> None:
+    source = _make_ir(map_id=496, position=(55, 35), format_id="ds-raw")
+    candidates = tuple(
+        item
+        for item in catalog_template_candidates()
+        if item.template_id in {"gbatemp_jp_slot1", "gamefaqs_18484_slot1"}
+    )
+
+    ranked = rank_template_candidates(source=source, candidates=candidates)
+
+    assert ranked[0].party_match.classification == "unknown"
+    assert ranked[0].party_match.reason is None
+    assert ranked[0].to_dict()["party_match"]["classification"] == "unknown"
+
+
+def test_rank_template_candidates_prefers_stable_final_anchor_over_mixed_outlier() -> None:
+    source = _make_ir(map_id=474, position=(11, 60), format_id="ds-raw")
+    candidates = tuple(
+        item
+        for item in catalog_template_candidates()
+        if item.template_id in {"gamefaqs_18485_slot2", "gamefaqs_18484_slot3"}
+    )
+
+    ranked = rank_template_candidates(source=source, candidates=candidates)
+
+    assert ranked[0].candidate.template_id == "gamefaqs_18485_slot2"
+    assert ranked[0].candidate.spawn_profile_id == "final_approach_stable_anchor"
+    assert ranked[1].candidate.template_id == "gamefaqs_18484_slot3"
+    assert ranked[1].candidate.support_level == "supporting_only"
+
+
+def test_rank_template_candidates_prefers_clean_late_open_family_over_mixed_band_family() -> None:
+    source = _make_ir(map_id=464, position=(24, 22), format_id="ds-raw")
+    source.canonical["party"]["active"] = ["Crono", "Marle", "Lucca"]
+    candidates = tuple(
+        item
+        for item in catalog_template_candidates()
+        if item.template_id in {"gamefaqs_18394_slot1", "gamefaqs_18490_slot3"}
+    )
+
+    ranked = rank_template_candidates(source=source, candidates=candidates)
+
+    assert ranked[0].candidate.template_id == "gamefaqs_18394_slot1"
+    assert "clean three-slot late-open corroboration file" in ranked[0].reasons[-1]
+    assert ranked[1].candidate.template_id == "gamefaqs_18490_slot3"
+
+
 def test_assess_template_selection_policy_requires_override_for_risky_trusted_template(
 ) -> None:
     source = _make_ir(map_id=496, position=(55, 35), format_id="snes-raw")
@@ -751,6 +1065,7 @@ def test_assess_template_selection_policy_supporting_only_requires_override_even
         path="template.sav",
         slot_number=1,
         band_id="present_secondary",
+        active_party=("Frog", "Marle", "Lucca"),
         support_level="supporting_only",
         selection_role="supporting_only",
         map_id=502,
@@ -798,6 +1113,7 @@ def test_assess_template_selection_policy_supporting_only_incompatible_stays_blo
         path="template.sav",
         slot_number=1,
         band_id="present_secondary",
+        active_party=("Frog", "Marle", "Lucca"),
         support_level="supporting_only",
         selection_role="supporting_only",
         map_id=502,
@@ -991,6 +1307,7 @@ def test_score_template_candidate_marks_unknown_when_target_band_missing() -> No
         path="template.sav",
         slot_number=1,
         band_id="unknown",
+        active_party=("Frog", "Marle", "Lucca"),
         support_level="supporting_only",
         selection_role="supporting_only",
         map_id=999,

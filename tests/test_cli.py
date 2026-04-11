@@ -4,11 +4,18 @@ from __future__ import annotations
 import hashlib
 import json
 from pathlib import Path
+from typing import Any, cast
 
 import pytest
 
+import saveconv.games.chrono_trigger.template_compatibility as tc
 from saveconv import __version__
-from saveconv.cli import _finalize_execution_output, _raise_for_existing_alias, build_parser, main
+from saveconv.cli import (
+    _finalize_execution_output,
+    _raise_for_existing_alias,
+    build_parser,
+    main,
+)
 from saveconv.core.errors import SaveconvError
 from saveconv.core.plans.conversion_plan import ConversionPlan, PlanMeta
 from saveconv.core.plans.report import ConversionReport
@@ -481,6 +488,7 @@ def test_main_rank_ds_templates_prints_ranked_json(
             path="template.sav",
             slot_number=1,
             band_id="early_present",
+            active_party=("Crono",),
             support_level="trusted",
             selection_role="primary",
             map_id=496,
@@ -526,9 +534,14 @@ def test_main_rank_ds_templates_prints_ranked_json(
                         candidate=candidate,
                         compatibility=compatibility,
                     ),
+                    party_match=cast(
+                        Any,
+                        tc._party_match_payload,  # pyright: ignore[reportPrivateUsage]
+                    )(("Crono",), candidate.active_party),
                     reasons=("catalog prefers this candidate as the primary anchor for its band",),
                 ),
             ),
+            source_party=("Crono",),
         )
 
     monkeypatch.setattr(SnesToDsDirection, "rank_templates", _mock_rank_templates)
@@ -538,10 +551,13 @@ def test_main_rank_ds_templates_prints_ranked_json(
     report = json.loads(capsys.readouterr().out)
     assert report["source"]["path"] == str(snes_path)
     assert report["source"]["slot_number"] == 1
+    assert report["source_party"] == ["Crono"]
     assert report["source_band"]["band_id"] == "early_present"
     assert report["ranked_templates"][0]["rank"] == 1
     assert report["ranked_templates"][0]["candidate"]["template_id"] == "gbatemp_jp_slot1"
     assert report["ranked_templates"][0]["candidate"]["family_id"] == "gbatemp_jp"
+    assert report["ranked_templates"][0]["candidate"]["active_party"] == ["Crono"]
+    assert report["ranked_templates"][0]["party_match"]["classification"] == "exact"
     assert report["ranked_templates"][0]["candidate"]["spawn_safety"]["level"] == "trusted_anchor"
     assert report["ranked_templates"][0]["compatibility"]["classification"] == "risky"
     assert report["ranked_templates"][0]["selection_policy"]["action"] == "require_override"
@@ -605,6 +621,41 @@ def test_main_auto_snes_to_ds_requires_out_without_dry_run(
 
     assert main(["auto-snes-to-ds", "--snes", str(snes_path), "--snes-slot", "1"]) == 2
     assert "--out is required unless --dry-run is used" in capsys.readouterr().err
+
+
+def test_main_auto_snes_to_ds_skips_summary_when_report_lacks_template_metadata(
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    snes_path = tmp_path / "source.srm"
+    out_path = tmp_path / "result.sav"
+    _write_snes_fixture(snes_path)
+
+    def _mock_prepare(args: object) -> tuple[SnesToDsExecution, Path | None, Path | None]:
+        del args
+        return _mock_execution(output_bytes=b"abc"), out_path, None
+
+    monkeypatch.setattr("saveconv.cli._prepare_auto_snes_to_ds_execution", _mock_prepare)
+
+    assert (
+        main(
+            [
+                "auto-snes-to-ds",
+                "--snes",
+                str(snes_path),
+                "--snes-slot",
+                "1",
+                "--out",
+                str(out_path),
+            ]
+        )
+        == 0
+    )
+
+    captured = capsys.readouterr()
+    assert captured.out.strip() == str(out_path)
+    assert captured.err == ""
 
 
 def test_finalize_execution_output_requires_outside_dry_run() -> None:

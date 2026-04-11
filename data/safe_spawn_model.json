@@ -24,13 +24,22 @@
         "late-open hub templates are the best current preserved-story anchors for broad late-game migration"
       ]
     },
-    "final_approach_anchor": {
+    "final_approach_stable_anchor": {
       "label": "Conditional Final-Approach Anchor",
       "level": "conditional_anchor",
       "band_id": "final_approach",
       "reasons": [
-        "map 474 at position (11, 60) is a corroborated endgame anchor",
-        "era semantics inside this family are still mixed, so treat it as a conditional spawn-safe anchor rather than a fully trusted progression write target"
+        "map 474 at position (11, 60) recurs across the current era-3 endgame cluster",
+        "final-approach templates are still conditional because direct era/world writes remain unresolved, but this recurring family is the safest current endgame anchor"
+      ]
+    },
+    "final_approach_mixed_supporting": {
+      "label": "Supporting-Only Mixed Final-Approach Anchor",
+      "level": "supporting_only",
+      "band_id": "final_approach",
+      "reasons": [
+        "one current 474-family before-state fixture carries the mixed era-2 anomaly at the same Lavos-area map and position",
+        "keep this family as supporting context for ranking and comparison, not as a preferred migration anchor"
       ]
     },
     "present_secondary_supporting": {

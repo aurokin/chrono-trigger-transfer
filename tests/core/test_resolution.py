@@ -74,6 +74,7 @@ def _template_selection_payload() -> dict[str, object]:
         "spawn_profile_id": "early_present_anchor",
         "path": "local-data/agent-ingest/claude-findings/saves/gbatemp-jp-ct.trimmed.sav",
         "slot_number": 1,
+        "active_party": ["Crono"],
         "selection_role": "primary",
         "support_level": "trusted",
         "rank": 1,
@@ -84,6 +85,12 @@ def _template_selection_payload() -> dict[str, object]:
             "reasons": [
                 "compatibility score is trusted enough for default auto-selection",
             ],
+        },
+        "party_match": {
+            "classification": "exact",
+            "source_party": ["Crono"],
+            "candidate_party": ["Crono"],
+            "reason": "template active party exactly matches the source active party: Crono",
         },
         "spawn_safety": {
             "profile_id": "early_present_anchor",

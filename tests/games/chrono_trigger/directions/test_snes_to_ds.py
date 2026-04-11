@@ -1206,6 +1206,7 @@ def test_rank_templates_returns_late_open_source_band_and_honors_top() -> None:
     )
 
     assert ranking.source_band.band_id == "late_open_hub"
+    assert ranking.source_party == ("Crono", "Marle", "Lucca")
     assert len(ranking.ranked_candidates) == 2
     assert ranking.ranked_candidates[0].rank == 1
     assert ranking.ranked_candidates[1].rank == 2

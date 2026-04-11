@@ -42,7 +42,7 @@
       "user_value": "very_high",
       "bidirectional_value": "high",
       "evidence": "medium",
-      "next_action": "validate_catalog_profiles_on_real_outputs_and_refine_ranking_use"
+      "next_action": "validate_family_level_anchor_profiles_and_late_open_family_cues_on_real_outputs"
     },
     "era_world": {
       "current_state": "partial_read_only",

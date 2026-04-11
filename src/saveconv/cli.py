@@ -717,6 +717,7 @@ def run_rank_ds_templates(args: argparse.Namespace) -> int:
             "path": str(snes_path),
             "slot_number": args.snes_slot,
         },
+        "source_party": list(ranking.source_party),
         "source_band": ranking.source_band.to_dict(),
         "ranked_templates": [item.to_dict() for item in ranking.ranked_candidates],
     }
@@ -737,14 +738,37 @@ def _selected_template_selection_payload(
         "spawn_profile_id": ranked_candidate.candidate.spawn_profile_id,
         "path": ranked_candidate.candidate.path,
         "slot_number": ranked_candidate.candidate.slot_number,
+        "active_party": list(ranked_candidate.candidate.active_party),
         "selection_role": ranked_candidate.candidate.selection_role,
         "support_level": ranked_candidate.candidate.support_level,
         "rank": ranked_candidate.rank,
         "auto_selected": True,
         "selection_policy": ranked_candidate.selection_policy.to_dict(),
+        "party_match": ranked_candidate.party_match.to_dict(),
         "spawn_safety": candidate_payload["spawn_safety"],
         "override_used": override_used,
     }
+
+
+def _auto_template_summary(execution: SnesToDsExecution) -> str | None:
+    template_selection = execution.report.template_selection
+    template_compatibility = execution.report.template_compatibility
+    if template_selection is None or template_compatibility is None:
+        return None
+    party_match = template_selection["party_match"]["classification"]
+    spawn_level = template_selection["spawn_safety"]["level"]
+    policy = template_selection["selection_policy"]["action"]
+    summary = (
+        "selected template: "
+        f"{template_selection['template_id']} "
+        f"[family {template_selection['family_id']}; "
+        f"compatibility {template_compatibility['classification']}; "
+        f"party {party_match}; spawn {spawn_level}; policy {policy}"
+    )
+    if template_selection["override_used"]:
+        summary += "; override used"
+    summary += "]"
+    return summary
 
 
 def _prepare_auto_snes_to_ds_execution(
@@ -828,12 +852,16 @@ def run_auto_snes_to_ds(args: argparse.Namespace) -> int:
         print(f"error: {exc}", file=sys.stderr)
         return 2
     try:
-        return _finalize_execution_output(
+        result = _finalize_execution_output(
             execution,
             output_path=output_path,
             report_path=report_path,
             dry_run=args.dry_run,
         )
+        summary = _auto_template_summary(execution)
+        if result == 0 and summary is not None:
+            print(summary, file=sys.stderr)
+        return result
     except (OSError, SaveconvError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2

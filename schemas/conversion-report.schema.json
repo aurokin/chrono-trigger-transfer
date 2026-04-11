@@ -189,11 +189,13 @@
         "spawn_profile_id",
         "path",
         "slot_number",
+        "active_party",
         "selection_role",
         "support_level",
         "rank",
         "auto_selected",
         "selection_policy",
+        "party_match",
         "spawn_safety",
         "override_used"
       ],
@@ -216,6 +218,12 @@
         "slot_number": {
           "type": "integer",
           "minimum": 1
+        },
+        "active_party": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         },
         "selection_role": {
           "type": "string",
@@ -266,6 +274,46 @@
               "items": {
                 "type": "string"
               }
+            }
+          },
+          "additionalProperties": false
+        },
+        "party_match": {
+          "type": "object",
+          "required": [
+            "classification",
+            "source_party",
+            "candidate_party",
+            "reason"
+          ],
+          "properties": {
+            "classification": {
+              "type": "string",
+              "enum": [
+                "exact",
+                "near",
+                "partial",
+                "none",
+                "unknown"
+              ]
+            },
+            "source_party": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "candidate_party": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "reason": {
+              "type": [
+                "string",
+                "null"
+              ]
             }
           },
           "additionalProperties": false

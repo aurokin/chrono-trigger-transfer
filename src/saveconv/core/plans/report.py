@@ -45,6 +45,7 @@ TemplateSelectionRole = Literal["primary", "alternate", "supporting_only"]
 TemplateSupportLevel = Literal["trusted", "supporting_only"]
 TemplateSelectionPolicyAction = Literal["allow", "require_override", "block"]
 TemplateSpawnSafetyLevel = Literal["trusted_anchor", "conditional_anchor", "supporting_only"]
+TemplatePartyMatchLevel = Literal["exact", "near", "partial", "none", "unknown"]
 
 
 def _load_safe_spawn_profiles() -> dict[str, dict[str, object]]:
@@ -97,11 +98,13 @@ class TemplateSelectionPayload(TypedDict):
     spawn_profile_id: str
     path: str
     slot_number: int
+    active_party: list[str]
     selection_role: TemplateSelectionRole
     support_level: TemplateSupportLevel
     rank: int
     auto_selected: bool
     selection_policy: TemplateSelectionPolicyPayload
+    party_match: TemplatePartyMatchPayload
     spawn_safety: TemplateSpawnSafetyPayload
     override_used: bool
 
@@ -118,6 +121,13 @@ class TemplateSpawnSafetyPayload(TypedDict):
     label: str
     band_id: TargetTemplateBandId
     reasons: list[str]
+
+
+class TemplatePartyMatchPayload(TypedDict):
+    classification: TemplatePartyMatchLevel
+    source_party: list[str]
+    candidate_party: list[str]
+    reason: str | None
 
 
 class PlayableOutputValidationPayload(TypedDict):
@@ -335,11 +345,13 @@ def _normalize_template_selection(
     spawn_profile_id = mapping.get("spawn_profile_id")
     path = mapping.get("path")
     slot_number = mapping.get("slot_number")
+    active_party = mapping.get("active_party")
     selection_role = mapping.get("selection_role")
     support_level = mapping.get("support_level")
     rank = mapping.get("rank")
     auto_selected = mapping.get("auto_selected")
     selection_policy = mapping.get("selection_policy")
+    party_match = mapping.get("party_match")
     spawn_safety = mapping.get("spawn_safety")
     override_used = mapping.get("override_used")
     valid_selection_policy = False
@@ -355,7 +367,25 @@ def _normalize_template_selection(
             and not any(
                 not isinstance(item, str) for item in cast(list[object], reasons)
             )
+        )
+    valid_party_match = False
+    if isinstance(party_match, dict):
+        party_match_mapping = cast(dict[str, object], party_match)
+        classification = party_match_mapping.get("classification")
+        source_party = party_match_mapping.get("source_party")
+        candidate_party = party_match_mapping.get("candidate_party")
+        reason = party_match_mapping.get("reason")
+        valid_party_match = (
+            classification in {"exact", "near", "partial", "none", "unknown"}
+            and isinstance(source_party, list)
+            and not any(not isinstance(item, str) for item in cast(list[object], source_party))
+            and isinstance(candidate_party, list)
+            and not any(
+                not isinstance(item, str) for item in cast(list[object], candidate_party)
             )
+            and (reason is None or isinstance(reason, str))
+            and candidate_party == active_party
+        )
     valid_spawn_safety = False
     spawn_profile_band_id: object = None
     spawn_profile_level: object = None
@@ -413,12 +443,15 @@ def _normalize_template_selection(
         or not isinstance(path, str)
         or type(slot_number) is not int
         or slot_number < 1
+        or not isinstance(active_party, list)
+        or any(not isinstance(item, str) for item in cast(list[object], active_party))
         or selection_role not in {"primary", "alternate", "supporting_only"}
         or support_level not in {"trusted", "supporting_only"}
         or type(rank) is not int
         or rank < 1
         or type(auto_selected) is not bool
         or not valid_selection_policy
+        or not valid_party_match
         or not valid_spawn_safety
         or type(override_used) is not bool
     ):

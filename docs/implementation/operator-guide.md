@@ -146,6 +146,7 @@ uv run ct-convert rank-ds-templates ... --exclude-supporting-only
 
 The output is JSON with:
 - `source`: the SNES input path and slot
+- `source_party`: the normalized SNES active-party shape used for ranking
 - `source_band`: the inferred coarse SNES progression band
 - `ranked_templates`: best-to-worst curated DS template candidates
 
@@ -153,16 +154,27 @@ Each ranked candidate now also includes:
 - `compatibility`: the progression-band score and reasons
 - `selection_policy`: whether the candidate is allowed by default, requires an
   override for real writes, or is blocked
+- `party_match`: whether the candidate active party exactly matches, nearly
+  matches, or only partially overlaps the source party
 - `candidate.family_id`: the underlying fixture family
 - `candidate.spawn_safety`: the current safe-spawn profile for that anchor.
   This currently feeds operator policy and reporting, not direct progression
   writes.
 
+For the crowded `late_open_hub` (`464`) band, ranking now also uses tracked
+family-level cues. That means broad corroborated families like `dethguild` and
+clean three-slot corroboration like `18394` sort ahead of mixed-band or
+single-slot families when compatibility, party shape, and anchor safety are
+otherwise tied.
+
 Use this when you want to inspect the ranked options yourself before writing.
 
 Within the same score tier, ranking now surfaces distinct fixture families
 before extra slots from the same file. That makes the top few results more
-useful when you are comparing candidate templates by hand.
+useful when you are comparing candidate templates by hand. It also prefers
+safer spawn anchors over mixed or supporting-only families inside the same
+band, so the top-ranked endgame results stay closer to the recurring
+`474 / (11, 60)` family than to the staged `18484` before-state outlier.
 
 ## Auto-Select A Curated Template
 
@@ -195,11 +207,21 @@ It blocks a best-ranked template when the selection policy marks it
 `--allow-untrusted-template`. Dry-run remains allowed without the override so
 you can inspect the report before writing.
 
+On successful runs, `auto-snes-to-ds` now also prints one concise stderr
+summary showing:
+- selected template id
+- fixture family
+- compatibility class
+- party-match class
+- spawn-safety level
+- selection policy and whether an override was used
+
 For auto-selected runs, `--json-report` now includes:
 - `template_compatibility`: why the chosen template was compatible, risky, or unknown
 - `template_selection`: which curated template was selected, its rank, whether
   it was auto-selected, what fixture family it came from, what selection policy
-  applied, and which safe-spawn profile it carries
+  applied, how its party shape matched the source slot, and which safe-spawn
+  profile it carries
 - `playable_output_validation`: for real writes only, whether the emitted DS
   slot still reparses into the selected template band after patching
 

@@ -4,10 +4,12 @@ import json
 from collections.abc import Callable
 from contextlib import suppress
 from pathlib import Path
+from typing import Any, cast
 
 import pytest
 
 import saveconv.cli as cli_module
+import saveconv.games.chrono_trigger.template_compatibility as tc
 from saveconv.cli import build_parser, main
 from saveconv.games.chrono_trigger.adapters.ds import (
     CONSUMABLES_OFFSET,
@@ -215,6 +217,10 @@ def _ranked_candidate(
     compatibility: TemplateCompatibility,
     reasons: tuple[str, ...],
 ) -> RankedTemplateCandidate:
+    party_match = cast(
+        Any,
+        tc._party_match_payload,  # pyright: ignore[reportPrivateUsage]
+    )(("Crono", "Marle"), candidate.active_party)
     return RankedTemplateCandidate(
         rank=rank,
         candidate=candidate,
@@ -223,6 +229,7 @@ def _ranked_candidate(
             candidate=candidate,
             compatibility=compatibility,
         ),
+        party_match=party_match,
         reasons=reasons,
     )
 
@@ -291,7 +298,8 @@ def test_main_snes_to_ds_converts_raw_template_and_writes_report(
         == 0
     )
 
-    assert capsys.readouterr().out.strip() == str(out_path)
+    captured = capsys.readouterr()
+    assert captured.out.strip() == str(out_path)
     report = json.loads(report_path.read_text(encoding="utf-8"))
     converted = DsSaveAdapter().extract_ir(DsSaveAdapter().parse(out_path.read_bytes()), 1)
     assert report["meta"]["source_slot"] == 0
@@ -335,6 +343,7 @@ def test_main_auto_snes_to_ds_selects_template_and_writes_report(
             path=str(ds_template_path),
             slot_number=1,
             band_id="early_present",
+            active_party=("Crono", "Marle"),
             support_level="trusted",
             selection_role="primary",
             map_id=496,
@@ -407,6 +416,8 @@ def test_main_auto_snes_to_ds_selects_template_and_writes_report(
     assert report["template_selection"]["template_id"] == "temp_catalog_slot1"
     assert report["template_selection"]["family_id"] == "temp_catalog"
     assert report["template_selection"]["slot_number"] == 1
+    assert report["template_selection"]["active_party"] == ["Crono", "Marle"]
+    assert report["template_selection"]["party_match"]["classification"] == "exact"
     assert report["template_selection"]["auto_selected"] is True
     assert report["template_selection"]["selection_policy"]["action"] == "require_override"
     assert report["template_selection"]["spawn_safety"]["level"] == "trusted_anchor"
@@ -438,10 +449,11 @@ def test_main_auto_snes_to_ds_rejects_incompatible_best_template(
             template_id="bad_template",
             fixture_id="fixture",
             family_id="bad_template",
-            spawn_profile_id="final_approach_anchor",
+            spawn_profile_id="final_approach_stable_anchor",
             path=str(tmp_path / "missing.sav"),
             slot_number=1,
             band_id="final_approach",
+            active_party=("Crono", "Marle", "Lucca"),
             support_level="trusted",
             selection_role="primary",
             map_id=474,
@@ -534,6 +546,7 @@ def test_main_auto_snes_to_ds_requires_override_for_risky_real_write(
             path=str(ds_template_path),
             slot_number=1,
             band_id="early_present",
+            active_party=("Crono", "Marle"),
             support_level="trusted",
             selection_role="primary",
             map_id=496,
@@ -622,10 +635,11 @@ def test_main_auto_snes_to_ds_requires_override_for_conditional_anchor_real_writ
             template_id="temp_final_slot1",
             fixture_id="fixture",
             family_id="temp_final",
-            spawn_profile_id="final_approach_anchor",
+            spawn_profile_id="final_approach_stable_anchor",
             path=str(ds_template_path),
             slot_number=1,
             band_id="final_approach",
+            active_party=("Crono", "Marle", "Lucca"),
             support_level="trusted",
             selection_role="primary",
             map_id=474,
@@ -735,6 +749,7 @@ def test_main_auto_snes_to_ds_dry_run_writes_report_with_decisions_file(
             path=str(ds_template_path),
             slot_number=1,
             band_id="early_present",
+            active_party=("Crono", "Marle"),
             support_level="trusted",
             selection_role="primary",
             map_id=496,
@@ -801,11 +816,16 @@ def test_main_auto_snes_to_ds_dry_run_writes_report_with_decisions_file(
         == 0
     )
 
-    plan = json.loads(capsys.readouterr().out)
+    captured = capsys.readouterr()
+    plan = json.loads(captured.out)
+    assert "selected template: temp_catalog_slot1" in captured.err
+    assert "policy require_override" in captured.err
     report = json.loads(report_path.read_text(encoding="utf-8"))
     assert plan["meta"]["source_slot"] == 0
     assert report["template_selection"]["template_id"] == "temp_catalog_slot1"
     assert report["template_selection"]["family_id"] == "temp_catalog"
+    assert report["template_selection"]["active_party"] == ["Crono", "Marle"]
+    assert report["template_selection"]["party_match"]["classification"] == "exact"
     assert report["template_selection"]["selection_policy"]["action"] == "require_override"
     assert report["template_selection"]["spawn_safety"]["level"] == "trusted_anchor"
     assert report["template_selection"]["override_used"] is False

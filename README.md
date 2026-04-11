@@ -82,18 +82,34 @@
 - Ranked template output now also carries fixture-family metadata and prefers
   distinct families within the same score tier, so the top few candidates are
   less likely to be near-duplicate slots from the same file.
+- Ranked template output now also includes `source_party` plus per-candidate
+  `party_match` metadata, so operators can see when a higher-ranked template is
+  winning because its active party exactly matches or closely overlaps the SNES
+  source slot.
+- The curated catalog now also carries family-level metadata. In the crowded
+  `464` late-open band, ranking uses those cues to prefer broader corroborated
+  families like `dethguild` and cleaner three-slot corroboration like
+  `18394` over mixed-band or single-slot families when the rest of the score is
+  otherwise tied.
+- Within the same compatibility tier, ranking now also prefers safer spawn
+  anchors over mixed or supporting-only families, so the `474` endgame
+  outlier does not sit beside the recurring final-approach anchors as if it
+  were equally safe.
 - Curated template data now also carries a machine-readable safe-spawn profile
   from [data/safe_spawn_model.json](/home/auro/code/chrono_trigger_transfer/data/safe_spawn_model.json),
-  and selected-template reports now preserve both `family_id` and
+  and selected-template reports now preserve `family_id`, `party_match`, and
   `spawn_safety` so operators can see whether a chosen anchor is trusted,
-  conditional, or supporting-only. This is still anchor-policy metadata, not
-  new write ownership for map, position, era, or story bytes.
+  conditionally safe, and party-compatible. This is still anchor-policy
+  metadata, not new write ownership for map, position, era, or story bytes.
 - The first protective policy layer is now in place for curated template
   selection. `auto-snes-to-ds` still blocks `incompatible` templates outright,
   and now requires `--allow-untrusted-template` for real writes when the best
   available curated match is only `risky`, `unknown`, `supporting_only`, or
   otherwise only conditionally spawn-safe. Dry-run and report inspection remain
   available without the override.
+- `auto-snes-to-ds` now also prints one concise stderr summary for successful
+  runs, including the selected template id, family, compatibility class,
+  party-match class, spawn-safety level, and whether an override was used.
 
 ## Progressive Read Order
 

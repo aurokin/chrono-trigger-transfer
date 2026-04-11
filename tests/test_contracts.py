@@ -470,6 +470,7 @@ def test_conversion_report_serializes_schema_shape() -> None:
             "spawn_profile_id": "early_present_anchor",
             "path": "local-data/agent-ingest/claude-findings/saves/gbatemp-jp-ct.trimmed.sav",
             "slot_number": 1,
+            "active_party": ["Crono"],
             "selection_role": "primary",
             "support_level": "trusted",
             "rank": 1,
@@ -480,6 +481,12 @@ def test_conversion_report_serializes_schema_shape() -> None:
                 "reasons": [
                     "compatibility score is trusted enough for default auto-selection"
                 ],
+            },
+            "party_match": {
+                "classification": "exact",
+                "source_party": ["Crono"],
+                "candidate_party": ["Crono"],
+                "reason": "template active party exactly matches the source active party: Crono",
             },
             "spawn_safety": {
                 "profile_id": "early_present_anchor",
@@ -541,8 +548,10 @@ def test_conversion_report_serializes_schema_shape() -> None:
     assert template_selection["template_id"] == "gbatemp_jp_slot1"
     assert template_selection["family_id"] == "gbatemp_jp"
     assert template_selection["slot_number"] == 1
+    assert template_selection["active_party"] == ["Crono"]
     assert template_selection["auto_selected"] is True
     assert template_selection["selection_policy"]["action"] == "allow"
+    assert template_selection["party_match"]["classification"] == "exact"
     assert template_selection["spawn_safety"]["level"] == "trusted_anchor"
     assert template_selection["override_used"] is False
     assert playable_output_validation["classification"] == "matches_template"
@@ -618,10 +627,12 @@ def test_safe_spawn_model_contains_expected_profiles() -> None:
     assert set(profiles) == {
         "early_present_anchor",
         "late_open_hub_anchor",
-        "final_approach_anchor",
+        "final_approach_stable_anchor",
+        "final_approach_mixed_supporting",
         "present_secondary_supporting",
     }
-    assert profiles["final_approach_anchor"]["level"] == "conditional_anchor"
+    assert profiles["final_approach_stable_anchor"]["level"] == "conditional_anchor"
+    assert profiles["final_approach_mixed_supporting"]["level"] == "supporting_only"
 
 
 def test_portability_matrix_marks_progression_and_spawn_as_high_value() -> None:
@@ -642,6 +653,16 @@ def test_ds_template_catalog_parses_end_to_end() -> None:
 
     assert candidates
     assert all(candidate.spawn_profile_id for candidate in candidates)
+
+
+def test_ds_template_catalog_contains_family_metadata_for_late_open_cues() -> None:
+    payload = json.loads(Path("data/ds_template_catalog.json").read_text(encoding="utf-8"))
+
+    families = {item["family_id"]: item for item in payload["families"]}
+
+    assert families["dethguild"]["late_open_hub_cue"]["label"] == "broad_slotset"
+    assert families["gamefaqs_18394"]["late_open_hub_cue"]["priority"] == 2
+    assert "late_open_hub_cue" not in families["gamefaqs_18485"]
 
 
 def test_direction_registry_contains_both_scaffolded_directions() -> None:

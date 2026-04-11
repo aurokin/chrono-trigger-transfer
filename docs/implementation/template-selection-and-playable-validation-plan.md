@@ -109,6 +109,12 @@ Current status:
 - the CLI now exposes `rank-ds-templates` for one SNES source slot
 - ranked output now also prefers distinct fixture families within the same
   score tier before surfacing additional same-file duplicates
+- the current catalog now distinguishes the recurring era-3 final-approach
+  family from the staged `18484` mixed-era outlier, and ranking treats that
+  outlier as supporting-only context instead of a trusted alternate
+- the current catalog now also carries late-open family metadata, and ranking
+  uses those cues to separate broad corroborated `464` families from weaker
+  mixed-band or single-slot corroboration
 - the next follow-on is playable-output validation and policy hardening around
   the ranked result
 
@@ -144,12 +150,18 @@ Current status:
 - `rank-ds-templates` now exposes the ranking path directly
 - `auto-snes-to-ds` now picks the best curated template, runs the conversion,
   and records `template_selection` in the report
+- successful `auto-snes-to-ds` runs now also print a concise stderr summary so
+  operators can see the selected template, family, compatibility, party match,
+  and spawn-safety posture without opening the JSON report
 - real write reports now also include `playable_output_validation`, which
   reparses the emitted DS slot and checks whether it still lands in the
   selected template band
 - the curated catalog now also carries family and safe-spawn metadata so ranked
   results can show distinct file families and whether a template anchor is
   trusted, conditional, or supporting-only
+- ranking output now also surfaces `source_party` and per-candidate
+  `party_match`, so operators can see when a template is winning on party-shape
+  fit instead of only band/anchor strength
 - the next step is to broaden the scenario matrix around that validation
 
 Acceptance:

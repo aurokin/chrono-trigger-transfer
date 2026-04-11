@@ -38,6 +38,8 @@ BandSupportLevel = Literal["trusted", "source_only", "supporting_only", "unknown
 TemplateSelectionRole = Literal["primary", "alternate", "supporting_only"]
 TemplateSelectionPolicyAction = Literal["allow", "require_override", "block"]
 SpawnSafetyLevel = Literal["trusted_anchor", "conditional_anchor", "supporting_only"]
+PartyMatchLevel = Literal["exact", "near", "partial", "none", "unknown"]
+_CHARACTER_NAMES = frozenset({"Crono", "Marle", "Lucca", "Robo", "Frog", "Ayla", "Magus"})
 _BAND_CONFIDENCES = frozenset({"strong", "moderate", "weak", "unknown"})
 _CLASSIFICATIONS = frozenset({"compatible", "risky", "incompatible", "unknown"})
 _EVIDENCE_CONFIDENCES = frozenset({"confirmed", "provisional", "unknown"})
@@ -48,6 +50,7 @@ _TARGET_BAND_IDS = frozenset(
 _TEMPLATE_SELECTION_ROLES = frozenset({"primary", "alternate", "supporting_only"})
 _SELECTION_POLICY_ACTIONS = frozenset({"allow", "require_override", "block"})
 _SPAWN_SAFETY_LEVELS = frozenset({"trusted_anchor", "conditional_anchor", "supporting_only"})
+_PARTY_MATCH_LEVELS = frozenset({"exact", "near", "partial", "none", "unknown"})
 
 
 def _load_progression_band_model() -> dict[str, object]:
@@ -81,6 +84,24 @@ _SAFE_SPAWN_PROFILES = cast(
     dict[str, dict[str, object]],
     _SAFE_SPAWN_MODEL.get("profiles", {}),
 )
+
+def _load_catalog_family_metadata() -> dict[str, dict[str, object]]:
+    families_payload: object = _DS_TEMPLATE_CATALOG.get("families", [])
+    if not isinstance(families_payload, list):
+        return {}
+    parsed: dict[str, dict[str, object]] = {}
+    for item_payload in cast(list[object], families_payload):
+        if not isinstance(item_payload, dict):
+            continue
+        item = cast(dict[str, object], item_payload)
+        family_id = item.get("family_id")
+        if not isinstance(family_id, str):
+            continue
+        parsed[family_id] = item
+    return parsed
+
+
+_CATALOG_FAMILY_METADATA = _load_catalog_family_metadata()
 _BAND_LABELS: dict[BandId, str] = {
     band_id: cast(str, definition["label"])
     for band_id, definition in _BAND_DEFINITIONS.items()
@@ -197,6 +218,7 @@ class TemplateCandidatePayload(TypedDict):
     path: str
     slot_number: int
     band_id: TargetBandId
+    active_party: list[str]
     support_level: Literal["trusted", "supporting_only"]
     selection_role: TemplateSelectionRole
     map_id: int
@@ -210,6 +232,7 @@ class RankedTemplateCandidatePayload(TypedDict):
     candidate: TemplateCandidatePayload
     compatibility: TemplateCompatibilityPayload
     selection_policy: TemplateSelectionPolicyPayload
+    party_match: TemplatePartyMatchPayload
     reasons: list[str]
 
 
@@ -225,6 +248,13 @@ class TemplateSpawnSafetyPayload(TypedDict):
     label: str
     band_id: TargetBandId
     reasons: list[str]
+
+
+class TemplatePartyMatchPayload(TypedDict):
+    classification: PartyMatchLevel
+    source_party: list[str]
+    candidate_party: list[str]
+    reason: str | None
 
 
 @dataclass(frozen=True, slots=True)
@@ -273,6 +303,7 @@ class TemplateCandidate:
     path: str
     slot_number: int
     band_id: TargetBandId
+    active_party: tuple[str, ...]
     support_level: Literal["trusted", "supporting_only"]
     selection_role: TemplateSelectionRole
     map_id: int
@@ -281,6 +312,7 @@ class TemplateCandidate:
 
     def to_dict(self) -> TemplateCandidatePayload:
         payload = cast(TemplateCandidatePayload, asdict(self))
+        payload["active_party"] = list(self.active_party)
         payload["spawn_safety"] = _candidate_spawn_safety_payload(self)
         payload["notes"] = list(self.notes)
         return payload
@@ -294,6 +326,7 @@ class RankedTemplateCandidate:
     candidate: TemplateCandidate
     compatibility: TemplateCompatibility
     selection_policy: TemplateSelectionPolicyDecision
+    party_match: TemplatePartyMatch
     reasons: tuple[str, ...]
 
     def to_dict(self) -> RankedTemplateCandidatePayload:
@@ -302,6 +335,7 @@ class RankedTemplateCandidate:
             "candidate": self.candidate.to_dict(),
             "compatibility": self.compatibility.to_dict(),
             "selection_policy": self.selection_policy.to_dict(),
+            "party_match": self.party_match.to_dict(),
             "reasons": list(self.reasons),
         }
 
@@ -319,6 +353,24 @@ class TemplateSelectionPolicyDecision:
             "action": self.action,
             "override_flag": self.override_flag,
             "reasons": list(self.reasons),
+        }
+
+
+@dataclass(frozen=True, slots=True)
+class TemplatePartyMatch:
+    """Structured summary of how the candidate party shape matches the source."""
+
+    classification: PartyMatchLevel
+    source_party: tuple[str, ...]
+    candidate_party: tuple[str, ...]
+    reason: str | None
+
+    def to_dict(self) -> TemplatePartyMatchPayload:
+        return {
+            "classification": self.classification,
+            "source_party": list(self.source_party),
+            "candidate_party": list(self.candidate_party),
+            "reason": self.reason,
         }
 
 
@@ -714,6 +766,11 @@ def _catalog_target_band(candidate: TemplateCandidate) -> ProgressionBand:
         reasons.append("catalog marks this template as a trusted anchor")
     else:
         reasons.append("catalog marks this template as supporting-only")
+    if candidate.active_party:
+        reasons.append(
+            "catalog records active party "
+            + " / ".join(candidate.active_party)
+        )
     if candidate.selection_role == "primary":
         reasons.append("catalog marks this template as the primary candidate for its band")
     return ProgressionBand(
@@ -823,6 +880,136 @@ def _selection_policy_rank(action: TemplateSelectionPolicyAction) -> int:
     }[action]
 
 
+def _spawn_safety_rank(level: SpawnSafetyLevel) -> int:
+    return {
+        "trusted_anchor": 2,
+        "conditional_anchor": 1,
+        "supporting_only": 0,
+    }[level]
+
+
+def _late_open_family_cue(candidate: TemplateCandidate) -> tuple[int, str] | None:
+    if candidate.band_id != "late_open_hub":
+        return None
+    family = _CATALOG_FAMILY_METADATA.get(candidate.family_id)
+    if family is None:
+        return None
+    cue = family.get("late_open_hub_cue")
+    if not isinstance(cue, dict):
+        return None
+    cue_mapping = cast(dict[str, object], cue)
+    priority = cue_mapping.get("priority")
+    reason = cue_mapping.get("reason")
+    if type(priority) is not int or not isinstance(reason, str):
+        return None
+    return priority, reason
+
+
+def _late_open_family_rank(candidate: TemplateCandidate) -> int:
+    cue = _late_open_family_cue(candidate)
+    return cue[0] if cue is not None else 0
+
+
+def _extract_active_party(ir: ChronoTriggerIr) -> tuple[str, ...]:
+    canonical = cast(dict[str, object], ir.canonical)
+    party_candidate = canonical.get("party")
+    if not isinstance(party_candidate, dict):
+        return ()
+    party_mapping = cast(dict[str, object], party_candidate)
+    active_candidate = party_mapping.get("active")
+    if not isinstance(active_candidate, list):
+        return ()
+    active_party = tuple(
+        item
+        for item in cast(list[object], active_candidate)
+        if isinstance(item, str) and item in _CHARACTER_NAMES
+    )
+    return active_party
+
+
+def extract_active_party_shape(ir: ChronoTriggerIr) -> tuple[str, ...]:
+    """Return the normalized active-party shape used for template ranking."""
+
+    return _extract_active_party(ir)
+
+
+def _party_match_rank(source_party: tuple[str, ...], candidate_party: tuple[str, ...]) -> int:
+    if not source_party or not candidate_party:
+        return 0
+    if source_party == candidate_party:
+        return 4
+    source_set = set(source_party)
+    candidate_set = set(candidate_party)
+    overlap = len(source_set & candidate_set)
+    if overlap == 0:
+        return 0
+    if overlap == min(len(source_set), len(candidate_set)) and abs(
+        len(source_set) - len(candidate_set)
+    ) == 1:
+        return 3
+    if overlap >= 2:
+        return 2
+    return 1
+
+
+def _party_match_reason(
+    source_party: tuple[str, ...],
+    candidate_party: tuple[str, ...],
+) -> str | None:
+    classification = _party_match_level(source_party, candidate_party)
+    if classification in {"none", "unknown"}:
+        return None
+    source_text = " / ".join(source_party)
+    candidate_text = " / ".join(candidate_party)
+    if classification == "exact":
+        return (
+            "template active party exactly matches the source active party: "
+            f"{candidate_text}"
+        )
+    if classification == "near":
+        return (
+            "template active party is one step away from the source party shape: "
+            f"source {source_text}; template {candidate_text}"
+        )
+    if set(source_party) == set(candidate_party):
+        return (
+            "template active party has the same members as the source active party, "
+            f"but in a different order: source {source_text}; template {candidate_text}"
+        )
+    return (
+        "template active party partially overlaps the source active party: "
+        f"source {source_text}; template {candidate_text}"
+    )
+
+
+def _party_match_level(
+    source_party: tuple[str, ...],
+    candidate_party: tuple[str, ...],
+) -> PartyMatchLevel:
+    if not source_party or not candidate_party:
+        return "unknown"
+    match_rank = _party_match_rank(source_party, candidate_party)
+    if match_rank == 4:
+        return "exact"
+    if match_rank == 3:
+        return "near"
+    if match_rank in {1, 2}:
+        return "partial"
+    return "none"
+
+
+def _party_match_payload(
+    source_party: tuple[str, ...],
+    candidate_party: tuple[str, ...],
+) -> TemplatePartyMatch:
+    return TemplatePartyMatch(
+        classification=_party_match_level(source_party, candidate_party),
+        source_party=source_party,
+        candidate_party=candidate_party,
+        reason=_party_match_reason(source_party, candidate_party),
+    )
+
+
 def _spawn_safety_payload(profile_id: str) -> TemplateSpawnSafetyPayload:
     profile = _SAFE_SPAWN_PROFILES.get(profile_id)
     if profile is None:
@@ -920,26 +1107,41 @@ def _selection_policy_reasons(
 def _candidate_tier_key(
     candidate: TemplateCandidate,
     compatibility: TemplateCompatibility,
-) -> tuple[int, int, int, int]:
+    *,
+    source_party: tuple[str, ...],
+) -> tuple[int, int, int, int, int, int]:
+    spawn_safety = _candidate_spawn_safety_payload(candidate)
     return (
         -_classification_rank(compatibility.classification),
         -compatibility.score,
+        -_party_match_rank(source_party, candidate.active_party),
         -_selection_role_rank(candidate.selection_role),
+        -_spawn_safety_rank(spawn_safety["level"]),
         0 if candidate.support_level == "trusted" else 1,
     )
 
 
 def _diversify_scored_candidates(
     scored: list[tuple[TemplateCandidate, TemplateCompatibility]],
+    *,
+    source_party: tuple[str, ...],
 ) -> list[tuple[TemplateCandidate, TemplateCompatibility]]:
     diversified: list[tuple[TemplateCandidate, TemplateCompatibility]] = []
     index = 0
     while index < len(scored):
-        tier_key = _candidate_tier_key(*scored[index])
+        tier_key = _candidate_tier_key(*scored[index], source_party=source_party)
         tie_group: list[tuple[TemplateCandidate, TemplateCompatibility]] = []
-        while index < len(scored) and _candidate_tier_key(*scored[index]) == tier_key:
+        while index < len(scored) and _candidate_tier_key(
+            *scored[index], source_party=source_party
+        ) == tier_key:
             tie_group.append(scored[index])
             index += 1
+        tie_group.sort(
+            key=lambda item: (
+                -_late_open_family_rank(item[0]),
+                item[0].template_id,
+            )
+        )
         seen_families: set[str] = set()
         deferred: list[tuple[TemplateCandidate, TemplateCompatibility]] = []
         for candidate, compatibility in tie_group:
@@ -1015,6 +1217,7 @@ def rank_template_candidates(
         if candidates is None
         else candidates
     )
+    source_party = _extract_active_party(source)
     scored: list[tuple[TemplateCandidate, TemplateCompatibility]] = []
     for candidate in selected_candidates:
         scored.append(
@@ -1025,17 +1228,18 @@ def rank_template_candidates(
         )
     scored.sort(
         key=lambda item: (
-            *_candidate_tier_key(item[0], item[1]),
+            *_candidate_tier_key(item[0], item[1], source_party=source_party),
             item[0].template_id,
         )
     )
-    scored = _diversify_scored_candidates(scored)
+    scored = _diversify_scored_candidates(scored, source_party=source_party)
     ranked: list[RankedTemplateCandidate] = []
     for index, (candidate, compatibility) in enumerate(scored, start=1):
         selection_policy = assess_template_selection_policy(
             candidate=candidate,
             compatibility=compatibility,
         )
+        party_match = _party_match_payload(source_party, candidate.active_party)
         reasons = list(compatibility.reasons)
         if candidate.selection_role == "primary":
             reasons.append("catalog prefers this candidate as the primary anchor for its band")
@@ -1043,12 +1247,18 @@ def rank_template_candidates(
             reasons.append("catalog marks this candidate as a trusted alternate")
         else:
             reasons.append("catalog marks this candidate as supporting-only")
+        if party_match.reason is not None:
+            reasons.append(party_match.reason)
+        late_open_cue = _late_open_family_cue(candidate)
+        if late_open_cue is not None:
+            reasons.append(late_open_cue[1])
         ranked.append(
             RankedTemplateCandidate(
                 rank=index,
                 candidate=candidate,
                 compatibility=compatibility,
                 selection_policy=selection_policy,
+                party_match=party_match,
                 reasons=tuple(reasons),
             )
         )
@@ -1141,6 +1351,7 @@ def parse_template_candidate(payload: object) -> TemplateCandidate | None:
     path = mapping.get("path")
     slot_number = mapping.get("slot_number")
     band_id = mapping.get("band_id")
+    active_party = mapping.get("active_party")
     support_level = mapping.get("support_level")
     selection_role = mapping.get("selection_role")
     map_id = mapping.get("map_id")
@@ -1155,6 +1366,11 @@ def parse_template_candidate(payload: object) -> TemplateCandidate | None:
         or type(slot_number) is not int
         or slot_number < 1
         or band_id not in _TARGET_BAND_IDS
+        or not isinstance(active_party, list)
+        or any(
+            not isinstance(item, str) or item not in _CHARACTER_NAMES
+            for item in cast(list[object], active_party)
+        )
         or support_level not in {"trusted", "supporting_only"}
         or selection_role not in _TEMPLATE_SELECTION_ROLES
         or type(map_id) is not int
@@ -1177,6 +1393,7 @@ def parse_template_candidate(payload: object) -> TemplateCandidate | None:
         path=path,
         slot_number=slot_number,
         band_id=cast(TargetBandId, band_id),
+        active_party=tuple(cast(list[str], active_party)),
         support_level=cast(Literal["trusted", "supporting_only"], support_level),
         selection_role=cast(TemplateSelectionRole, selection_role),
         map_id=map_id,

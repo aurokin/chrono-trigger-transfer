@@ -34,6 +34,7 @@ from saveconv.games.chrono_trigger.planners.profiled import build_profiled_plan
 from saveconv.games.chrono_trigger.template_compatibility import (
     ProgressionBand,
     RankedTemplateCandidate,
+    extract_active_party_shape,
     infer_progression_band,
     rank_template_candidates,
     score_template_compatibility,
@@ -88,6 +89,7 @@ class SnesTemplateRanking:
 
     source_band: ProgressionBand
     ranked_candidates: tuple[RankedTemplateCandidate, ...]
+    source_party: tuple[str, ...] = ()
 
 
 def get_default_target_profile() -> CapabilityProfile:
@@ -389,6 +391,7 @@ class SnesToDsDirection:
         return SnesTemplateRanking(
             source_band=infer_progression_band(source_ir),
             ranked_candidates=ranked_candidates,
+            source_party=extract_active_party_shape(source_ir),
         )
 
     def execute_conversion(

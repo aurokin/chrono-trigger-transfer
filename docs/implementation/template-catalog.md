@@ -25,6 +25,15 @@ Supporting evidence:
 - `supporting_only`: supporting evidence only; may be shown, but should not be
   treated like a trusted anchor
 
+## Fixture Families
+
+- `family_id` groups candidates that come from the same underlying save file or
+  fixture family
+- ranking now prefers distinct `family_id` values within the same score tier
+  before it surfaces multiple near-duplicate slots from the same file
+- this does not change the best candidate for auto-pick; it makes the ranked
+  list more useful when comparing the top few options
+
 ## Current Catalog
 
 ### Early Present
@@ -103,6 +112,8 @@ Why:
   candidates in the same band
 - ranking should prefer any trusted same-band template over a
   `supporting_only` template
+- ranking should prefer distinct fixture families before same-tier duplicate
+  slots from the same file
 - `present_secondary` should not outrank `early_present` unless the trusted
   early-present family is unavailable
 - source-side SNES progression bands remain planning signals; this catalog does

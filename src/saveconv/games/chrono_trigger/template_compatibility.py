@@ -171,6 +171,7 @@ class TemplateCompatibilityPayload(TypedDict):
 class TemplateCandidatePayload(TypedDict):
     template_id: str
     fixture_id: str
+    family_id: str
     path: str
     slot_number: int
     band_id: TargetBandId
@@ -236,6 +237,7 @@ class TemplateCandidate:
 
     template_id: str
     fixture_id: str
+    family_id: str
     path: str
     slot_number: int
     band_id: TargetBandId
@@ -788,6 +790,41 @@ def _selection_policy_rank(action: TemplateSelectionPolicyAction) -> int:
     }[action]
 
 
+def _candidate_tier_key(
+    candidate: TemplateCandidate,
+    compatibility: TemplateCompatibility,
+) -> tuple[int, int, int, int]:
+    return (
+        -_classification_rank(compatibility.classification),
+        -compatibility.score,
+        -_selection_role_rank(candidate.selection_role),
+        0 if candidate.support_level == "trusted" else 1,
+    )
+
+
+def _diversify_scored_candidates(
+    scored: list[tuple[TemplateCandidate, TemplateCompatibility]],
+) -> list[tuple[TemplateCandidate, TemplateCompatibility]]:
+    diversified: list[tuple[TemplateCandidate, TemplateCompatibility]] = []
+    index = 0
+    while index < len(scored):
+        tier_key = _candidate_tier_key(*scored[index])
+        tie_group: list[tuple[TemplateCandidate, TemplateCompatibility]] = []
+        while index < len(scored) and _candidate_tier_key(*scored[index]) == tier_key:
+            tie_group.append(scored[index])
+            index += 1
+        seen_families: set[str] = set()
+        deferred: list[tuple[TemplateCandidate, TemplateCompatibility]] = []
+        for candidate, compatibility in tie_group:
+            if candidate.family_id in seen_families:
+                deferred.append((candidate, compatibility))
+                continue
+            diversified.append((candidate, compatibility))
+            seen_families.add(candidate.family_id)
+        diversified.extend(deferred)
+    return diversified
+
+
 def assess_template_selection_policy(
     ranked_candidate: RankedTemplateCandidate | None = None,
     *,
@@ -864,13 +901,11 @@ def rank_template_candidates(
         )
     scored.sort(
         key=lambda item: (
-            -_classification_rank(item[1].classification),
-            -item[1].score,
-            -_selection_role_rank(item[0].selection_role),
-            0 if item[0].support_level == "trusted" else 1,
+            *_candidate_tier_key(item[0], item[1]),
             item[0].template_id,
         )
     )
+    scored = _diversify_scored_candidates(scored)
     ranked: list[RankedTemplateCandidate] = []
     for index, (candidate, compatibility) in enumerate(scored, start=1):
         selection_policy = assess_template_selection_policy(
@@ -977,6 +1012,7 @@ def parse_template_candidate(payload: object) -> TemplateCandidate | None:
     mapping = cast(dict[str, object], payload)
     template_id = mapping.get("template_id")
     fixture_id = mapping.get("fixture_id")
+    family_id = mapping.get("family_id")
     path = mapping.get("path")
     slot_number = mapping.get("slot_number")
     band_id = mapping.get("band_id")
@@ -988,6 +1024,7 @@ def parse_template_candidate(payload: object) -> TemplateCandidate | None:
     if (
         not isinstance(template_id, str)
         or not isinstance(fixture_id, str)
+        or not isinstance(family_id, str)
         or not isinstance(path, str)
         or type(slot_number) is not int
         or slot_number < 1
@@ -1003,6 +1040,7 @@ def parse_template_candidate(payload: object) -> TemplateCandidate | None:
     return TemplateCandidate(
         template_id=template_id,
         fixture_id=fixture_id,
+        family_id=family_id,
         path=path,
         slot_number=slot_number,
         band_id=cast(TargetBandId, band_id),

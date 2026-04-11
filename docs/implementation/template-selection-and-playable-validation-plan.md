@@ -107,6 +107,8 @@ Required behavior:
 Current status:
 - ranking helpers now exist in the runtime layer
 - the CLI now exposes `rank-ds-templates` for one SNES source slot
+- ranked output now also prefers distinct fixture families within the same
+  score tier before surfacing additional same-file duplicates
 - the next follow-on is playable-output validation and policy hardening around
   the ranked result
 

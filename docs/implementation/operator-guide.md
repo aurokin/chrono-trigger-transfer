@@ -153,8 +153,13 @@ Each ranked candidate now also includes:
 - `compatibility`: the progression-band score and reasons
 - `selection_policy`: whether the candidate is allowed by default, requires an
   override for real writes, or is blocked
+- `candidate.family_id`: the underlying fixture family
 
 Use this when you want to inspect the ranked options yourself before writing.
+
+Within the same score tier, ranking now surfaces distinct fixture families
+before extra slots from the same file. That makes the top few results more
+useful when you are comparing candidate templates by hand.
 
 ## Auto-Select A Curated Template
 

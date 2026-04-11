@@ -223,6 +223,14 @@ def test_catalog_template_candidates_includes_primary_templates_for_trusted_band
     assert "present_secondary" not in primary_by_band
 
 
+def test_catalog_template_candidates_expose_family_ids() -> None:
+    candidates = catalog_template_candidates()
+    family_by_template = {candidate.template_id: candidate.family_id for candidate in candidates}
+
+    assert family_by_template["dethguild_slot1"] == "dethguild"
+    assert family_by_template["gamefaqs_18485_slot2"] == "gamefaqs_18485"
+
+
 def test_catalog_template_candidates_can_exclude_supporting_only_entries() -> None:
     candidates = catalog_template_candidates(include_supporting_only=False)
 
@@ -277,6 +285,7 @@ def test_parse_template_candidate_rejects_invalid_payload() -> None:
             {
                 "template_id": "bad",
                 "fixture_id": "fixture",
+                "family_id": "fixture",
                 "path": "path.sav",
                 "slot_number": 0,
                 "band_id": "prehistoric_arc",
@@ -558,6 +567,23 @@ def test_rank_template_candidates_prefers_trusted_alternate_over_supporting_only
     assert ranked[1].selection_policy.action == "require_override"
 
 
+def test_rank_template_candidates_prefers_distinct_families_within_same_tier() -> None:
+    source = _make_ir(map_id=464, position=(24, 22), format_id="ds-raw")
+    candidates = tuple(
+        item
+        for item in catalog_template_candidates()
+        if item.template_id
+        in {"dethguild_slot2", "dethguild_slot3", "gamefaqs_18311_slot1"}
+    )
+
+    ranked = rank_template_candidates(source=source, candidates=candidates)
+
+    assert ranked[0].candidate.template_id == "dethguild_slot2"
+    assert ranked[1].candidate.template_id == "gamefaqs_18311_slot1"
+    assert ranked[2].candidate.template_id == "dethguild_slot3"
+    assert ranked[0].candidate.family_id != ranked[1].candidate.family_id
+
+
 def test_assess_template_selection_policy_requires_override_for_risky_trusted_template(
 ) -> None:
     source = _make_ir(map_id=496, position=(55, 35), format_id="snes-raw")
@@ -616,6 +642,7 @@ def test_assess_template_selection_policy_supporting_only_requires_override_even
     candidate = TemplateCandidate(
         template_id="supporting-template",
         fixture_id="fixture",
+        family_id="supporting-template",
         path="template.sav",
         slot_number=1,
         band_id="present_secondary",
@@ -661,6 +688,7 @@ def test_assess_template_selection_policy_supporting_only_incompatible_stays_blo
     candidate = TemplateCandidate(
         template_id="supporting-template",
         fixture_id="fixture",
+        family_id="supporting-template",
         path="template.sav",
         slot_number=1,
         band_id="present_secondary",
@@ -760,6 +788,7 @@ def test_score_template_candidate_marks_unknown_when_target_band_missing() -> No
     candidate = TemplateCandidate(
         template_id="unknown_target",
         fixture_id="fixture",
+        family_id="unknown-target",
         path="template.sav",
         slot_number=1,
         band_id="unknown",

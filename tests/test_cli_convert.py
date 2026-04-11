@@ -330,6 +330,7 @@ def test_main_auto_snes_to_ds_selects_template_and_writes_report(
         candidate = TemplateCandidate(
             template_id="temp_catalog_slot1",
             fixture_id="fixture",
+            family_id="temp_catalog",
             path=str(ds_template_path),
             slot_number=1,
             band_id="early_present",
@@ -433,6 +434,7 @@ def test_main_auto_snes_to_ds_rejects_incompatible_best_template(
         candidate = TemplateCandidate(
             template_id="bad_template",
             fixture_id="fixture",
+            family_id="bad_template",
             path=str(tmp_path / "missing.sav"),
             slot_number=1,
             band_id="final_approach",
@@ -523,6 +525,7 @@ def test_main_auto_snes_to_ds_requires_override_for_risky_real_write(
         candidate = TemplateCandidate(
             template_id="temp_catalog_slot1",
             fixture_id="fixture",
+            family_id="temp_catalog",
             path=str(ds_template_path),
             slot_number=1,
             band_id="early_present",
@@ -630,6 +633,7 @@ def test_main_auto_snes_to_ds_dry_run_writes_report_with_decisions_file(
         candidate = TemplateCandidate(
             template_id="temp_catalog_slot1",
             fixture_id="fixture",
+            family_id="temp_catalog",
             path=str(ds_template_path),
             slot_number=1,
             band_id="early_present",

@@ -476,6 +476,7 @@ def test_main_rank_ds_templates_prints_ranked_json(
         candidate = TemplateCandidate(
             template_id="gbatemp_jp_slot1",
             fixture_id="fixture",
+            family_id="gbatemp_jp",
             path="template.sav",
             slot_number=1,
             band_id="early_present",
@@ -539,6 +540,7 @@ def test_main_rank_ds_templates_prints_ranked_json(
     assert report["source_band"]["band_id"] == "early_present"
     assert report["ranked_templates"][0]["rank"] == 1
     assert report["ranked_templates"][0]["candidate"]["template_id"] == "gbatemp_jp_slot1"
+    assert report["ranked_templates"][0]["candidate"]["family_id"] == "gbatemp_jp"
     assert report["ranked_templates"][0]["compatibility"]["classification"] == "risky"
     assert report["ranked_templates"][0]["selection_policy"]["action"] == "require_override"
 

@@ -79,6 +79,9 @@
   `template_selection` in the JSON report path. Real write reports now also
   include `playable_output_validation`, which reparses the emitted DS slot and
   checks whether it still lands in the selected template band.
+- Ranked template output now also carries fixture-family metadata and prefers
+  distinct families within the same score tier, so the top few candidates are
+  less likely to be near-duplicate slots from the same file.
 - The first protective policy layer is now in place for curated template
   selection. `auto-snes-to-ds` still blocks `incompatible` templates outright,
   and now requires `--allow-untrusted-template` for real writes when the best

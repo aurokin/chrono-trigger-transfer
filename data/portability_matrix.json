@@ -38,11 +38,11 @@
       "next_action": "build_snes_to_ds_band_crosswalk"
     },
     "safe_spawn_model": {
-      "current_state": "research",
+      "current_state": "selection_policy_integrated",
       "user_value": "very_high",
       "bidirectional_value": "high",
       "evidence": "medium",
-      "next_action": "derive_trusted_spawn_anchors_and_dangerous_cases"
+      "next_action": "validate_catalog_profiles_on_real_outputs_and_refine_ranking_use"
     },
     "era_world": {
       "current_state": "partial_read_only",

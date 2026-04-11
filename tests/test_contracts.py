@@ -466,6 +466,8 @@ def test_conversion_report_serializes_schema_shape() -> None:
         template_selection={
             "template_id": "gbatemp_jp_slot1",
             "fixture_id": "ct-ds-claude-gbatemp-jp-trimmed",
+            "family_id": "gbatemp_jp",
+            "spawn_profile_id": "early_present_anchor",
             "path": "local-data/agent-ingest/claude-findings/saves/gbatemp-jp-ct.trimmed.sav",
             "slot_number": 1,
             "selection_role": "primary",
@@ -478,6 +480,13 @@ def test_conversion_report_serializes_schema_shape() -> None:
                 "reasons": [
                     "compatibility score is trusted enough for default auto-selection"
                 ],
+            },
+            "spawn_safety": {
+                "profile_id": "early_present_anchor",
+                "level": "trusted_anchor",
+                "label": "Trusted Early Present Anchor",
+                "band_id": "early_present",
+                "reasons": ["trusted early spawn anchor"],
             },
             "override_used": False,
         },
@@ -530,9 +539,11 @@ def test_conversion_report_serializes_schema_shape() -> None:
     assert template_compatibility["source_band"]["band_id"] == "early_present"
     assert template_compatibility["target_band"]["band_id"] == "early_present"
     assert template_selection["template_id"] == "gbatemp_jp_slot1"
+    assert template_selection["family_id"] == "gbatemp_jp"
     assert template_selection["slot_number"] == 1
     assert template_selection["auto_selected"] is True
     assert template_selection["selection_policy"]["action"] == "allow"
+    assert template_selection["spawn_safety"]["level"] == "trusted_anchor"
     assert template_selection["override_used"] is False
     assert playable_output_validation["classification"] == "matches_template"
     assert playable_output_validation["source_output_classification"] == "risky"
@@ -593,6 +604,24 @@ def test_template_selection_policy_data_matches_expected_defaults() -> None:
         "trusted": "inherit",
         "supporting_only": "require_override",
     }
+    assert payload["spawn_safety_actions"] == {
+        "trusted_anchor": "inherit",
+        "conditional_anchor": "require_override",
+        "supporting_only": "require_override",
+    }
+
+
+def test_safe_spawn_model_contains_expected_profiles() -> None:
+    payload = json.loads(Path("data/safe_spawn_model.json").read_text(encoding="utf-8"))
+
+    profiles = cast(dict[str, Any], payload["profiles"])
+    assert set(profiles) == {
+        "early_present_anchor",
+        "late_open_hub_anchor",
+        "final_approach_anchor",
+        "present_secondary_supporting",
+    }
+    assert profiles["final_approach_anchor"]["level"] == "conditional_anchor"
 
 
 def test_portability_matrix_marks_progression_and_spawn_as_high_value() -> None:
@@ -601,8 +630,18 @@ def test_portability_matrix_marks_progression_and_spawn_as_high_value() -> None:
     field_groups = cast(dict[str, dict[str, Any]], payload["field_groups"])
     assert field_groups["coarse_progression_band"]["user_value"] == "very_high"
     assert field_groups["safe_spawn_model"]["user_value"] == "very_high"
+    assert field_groups["safe_spawn_model"]["current_state"] == "selection_policy_integrated"
     assert field_groups["story_event_flags"]["current_state"] == "blocked"
     assert field_groups["inventory"]["current_state"] == "owned_safe_v2_template_aware"
+
+
+def test_ds_template_catalog_parses_end_to_end() -> None:
+    from saveconv.games.chrono_trigger.template_compatibility import catalog_template_candidates
+
+    candidates = catalog_template_candidates()
+
+    assert candidates
+    assert all(candidate.spawn_profile_id for candidate in candidates)
 
 
 def test_direction_registry_contains_both_scaffolded_directions() -> None:

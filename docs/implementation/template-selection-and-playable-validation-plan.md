@@ -147,6 +147,9 @@ Current status:
 - real write reports now also include `playable_output_validation`, which
   reparses the emitted DS slot and checks whether it still lands in the
   selected template band
+- the curated catalog now also carries family and safe-spawn metadata so ranked
+  results can show distinct file families and whether a template anchor is
+  trusted, conditional, or supporting-only
 - the next step is to broaden the scenario matrix around that validation
 
 Acceptance:
@@ -190,7 +193,8 @@ This should happen only after ranking and playable-output validation exist.
 Current status:
 - `auto-snes-to-ds` now blocks curated templates whose policy action is `block`
 - real writes now require `--allow-untrusted-template` when the best available
-  curated result is only `risky`, `unknown`, or `supporting_only`
+  curated result is only `risky`, `unknown`, `supporting_only`, or only
+  conditionally spawn-safe
 - dry-run remains available without the override so operators can inspect the
   selected template and report payload first
 

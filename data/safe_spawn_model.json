@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "source_ids": [
+    "local:ct-012-progression-bands",
+    "docs/implementation/progress-validation.md",
+    "tracked:progression_band_model"
+  ],
+  "profiles": {
+    "early_present_anchor": {
+      "label": "Trusted Early Present Anchor",
+      "level": "trusted_anchor",
+      "band_id": "early_present",
+      "reasons": [
+        "map 496 recurs across the current early-present corpus family with corroborated anchor positions",
+        "present-era early templates are the strongest current low-progress migration anchors"
+      ]
+    },
+    "late_open_hub_anchor": {
+      "label": "Trusted Late-Open Hub Anchor",
+      "level": "trusted_anchor",
+      "band_id": "late_open_hub",
+      "reasons": [
+        "map 464 at position (24, 22) is the broadest and most stable current DS template family",
+        "late-open hub templates are the best current preserved-story anchors for broad late-game migration"
+      ]
+    },
+    "final_approach_anchor": {
+      "label": "Conditional Final-Approach Anchor",
+      "level": "conditional_anchor",
+      "band_id": "final_approach",
+      "reasons": [
+        "map 474 at position (11, 60) is a corroborated endgame anchor",
+        "era semantics inside this family are still mixed, so treat it as a conditional spawn-safe anchor rather than a fully trusted progression write target"
+      ]
+    },
+    "present_secondary_supporting": {
+      "label": "Supporting-Only Present Secondary Anchor",
+      "level": "supporting_only",
+      "band_id": "present_secondary",
+      "reasons": [
+        "map 502 appears in too few current public fixtures to elevate into a trusted spawn anchor",
+        "use only as supporting context or explicit fallback, not as a default migration anchor"
+      ]
+    }
+  }
+}

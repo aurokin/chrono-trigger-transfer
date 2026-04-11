@@ -477,6 +477,7 @@ def test_main_rank_ds_templates_prints_ranked_json(
             template_id="gbatemp_jp_slot1",
             fixture_id="fixture",
             family_id="gbatemp_jp",
+            spawn_profile_id="early_present_anchor",
             path="template.sav",
             slot_number=1,
             band_id="early_present",
@@ -541,6 +542,7 @@ def test_main_rank_ds_templates_prints_ranked_json(
     assert report["ranked_templates"][0]["rank"] == 1
     assert report["ranked_templates"][0]["candidate"]["template_id"] == "gbatemp_jp_slot1"
     assert report["ranked_templates"][0]["candidate"]["family_id"] == "gbatemp_jp"
+    assert report["ranked_templates"][0]["candidate"]["spawn_safety"]["level"] == "trusted_anchor"
     assert report["ranked_templates"][0]["compatibility"]["classification"] == "risky"
     assert report["ranked_templates"][0]["selection_policy"]["action"] == "require_override"
 

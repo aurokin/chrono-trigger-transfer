@@ -154,6 +154,9 @@ Each ranked candidate now also includes:
 - `selection_policy`: whether the candidate is allowed by default, requires an
   override for real writes, or is blocked
 - `candidate.family_id`: the underlying fixture family
+- `candidate.spawn_safety`: the current safe-spawn profile for that anchor.
+  This currently feeds operator policy and reporting, not direct progression
+  writes.
 
 Use this when you want to inspect the ranked options yourself before writing.
 
@@ -188,14 +191,15 @@ uv run ct-convert auto-snes-to-ds ... --dry-run
 [ds_template_catalog.json](/home/auro/code/chrono_trigger_transfer/data/ds_template_catalog.json).
 It blocks a best-ranked template when the selection policy marks it
 `incompatible`. For real writes, a best-ranked template that is only `risky`,
-`unknown`, or `supporting_only` now requires `--allow-untrusted-template`.
-Dry-run remains allowed without the override so you can inspect the report
-before writing.
+`unknown`, `supporting_only`, or only conditionally spawn-safe now requires
+`--allow-untrusted-template`. Dry-run remains allowed without the override so
+you can inspect the report before writing.
 
 For auto-selected runs, `--json-report` now includes:
 - `template_compatibility`: why the chosen template was compatible, risky, or unknown
 - `template_selection`: which curated template was selected, its rank, whether
-  it was auto-selected, and what selection policy applied
+  it was auto-selected, what fixture family it came from, what selection policy
+  applied, and which safe-spawn profile it carries
 - `playable_output_validation`: for real writes only, whether the emitted DS
   slot still reparses into the selected template band after patching
 

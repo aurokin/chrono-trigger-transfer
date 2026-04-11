@@ -231,6 +231,16 @@ def test_catalog_template_candidates_expose_family_ids() -> None:
     assert family_by_template["gamefaqs_18485_slot2"] == "gamefaqs_18485"
 
 
+def test_catalog_template_candidates_expose_spawn_profiles() -> None:
+    candidates = catalog_template_candidates()
+    by_template = {candidate.template_id: candidate.to_dict() for candidate in candidates}
+
+    assert by_template["gbatemp_jp_slot1"]["spawn_profile_id"] == "early_present_anchor"
+    assert by_template["gbatemp_jp_slot1"]["spawn_safety"]["level"] == "trusted_anchor"
+    assert by_template["gamefaqs_18485_slot1"]["spawn_safety"]["level"] == "conditional_anchor"
+    assert by_template["reddit_drastic_slot1"]["spawn_safety"]["level"] == "supporting_only"
+
+
 def test_catalog_template_candidates_can_exclude_supporting_only_entries() -> None:
     candidates = catalog_template_candidates(include_supporting_only=False)
 
@@ -286,6 +296,7 @@ def test_parse_template_candidate_rejects_invalid_payload() -> None:
                 "template_id": "bad",
                 "fixture_id": "fixture",
                 "family_id": "fixture",
+                "spawn_profile_id": "missing",
                 "path": "path.sav",
                 "slot_number": 0,
                 "band_id": "prehistoric_arc",
@@ -300,7 +311,53 @@ def test_parse_template_candidate_rejects_invalid_payload() -> None:
     )
 
 
-def test_catalog_template_candidates_skips_invalid_entries(
+def test_parse_template_candidate_rejects_unknown_spawn_profile() -> None:
+    payload = catalog_template_candidates()[0].to_dict()
+    payload["spawn_profile_id"] = "missing"
+    payload["spawn_safety"] = {
+        "profile_id": "missing",
+        "level": "trusted_anchor",
+        "label": "Missing",
+        "band_id": "early_present",
+        "reasons": [],
+    }
+
+    assert parse_template_candidate(payload) is None
+
+
+def test_parse_template_candidate_rejects_spawn_profile_band_mismatch() -> None:
+    payload = catalog_template_candidates()[0].to_dict()
+    payload["spawn_profile_id"] = "final_approach_anchor"
+    payload["spawn_safety"] = {
+        "profile_id": "final_approach_anchor",
+        "level": "conditional_anchor",
+        "label": "Conditional Final-Approach Anchor",
+        "band_id": "final_approach",
+        "reasons": [],
+    }
+
+    assert parse_template_candidate(payload) is None
+
+
+def test_catalog_template_candidates_reject_invalid_spawn_profile_entries(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    bad_payload = catalog_template_candidates()[0].to_dict()
+    bad_payload["spawn_profile_id"] = "missing"
+    bad_payload["spawn_safety"] = {
+        "profile_id": "missing",
+        "level": "trusted_anchor",
+        "label": "Missing",
+        "band_id": "early_present",
+        "reasons": [],
+    }
+    monkeypatch.setattr(tc, "_DS_TEMPLATE_CATALOG", {"templates": [bad_payload]})
+
+    with pytest.raises(ValueError, match="invalid DS template catalog entry at index 0"):
+        catalog_template_candidates()
+
+
+def test_catalog_template_candidates_rejects_invalid_entries(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     monkeypatch.setattr(
@@ -314,9 +371,36 @@ def test_catalog_template_candidates_skips_invalid_entries(
         },
     )
 
-    candidates = catalog_template_candidates()
+    with pytest.raises(ValueError, match="invalid DS template catalog entry at index 0"):
+        catalog_template_candidates()
 
-    assert len(candidates) == 1
+
+def test_spawn_safety_payload_rejects_invalid_profile(monkeypatch: pytest.MonkeyPatch) -> None:
+    spawn_payload = cast(Any, tc._spawn_safety_payload)  # pyright: ignore[reportPrivateUsage]
+    monkeypatch.setattr(
+        tc,
+        "_SAFE_SPAWN_PROFILES",
+        {
+            "broken": {
+                "label": "Broken",
+                "level": "trusted_anchor",
+                "band_id": "bad",
+                "reasons": [],
+            }
+        },
+    )
+
+    with pytest.raises(ValueError, match="invalid spawn profile: broken"):
+        spawn_payload("broken")
+
+
+def test_catalog_template_candidates_rejects_non_list_templates(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(tc, "_DS_TEMPLATE_CATALOG", {"templates": {}})
+
+    with pytest.raises(ValueError, match="templates must be a list"):
+        catalog_template_candidates()
 
 
 def test_anchor_band_confidence_marks_supporting_only_confirmed_world_as_weak() -> None:
@@ -620,6 +704,26 @@ def test_assess_template_selection_policy_requires_override_for_supporting_only_
     assert "supporting-only" in decision.reasons[-1]
 
 
+def test_assess_template_selection_policy_requires_override_for_conditional_anchor(
+) -> None:
+    source = _make_ir(map_id=474, position=(11, 60), format_id="ds-raw")
+    candidate = next(
+        item
+        for item in catalog_template_candidates()
+        if item.template_id == "gamefaqs_18485_slot1"
+    )
+    compatibility = score_template_candidate(source=source, candidate=candidate)
+
+    decision = assess_template_selection_policy(
+        candidate=candidate,
+        compatibility=compatibility,
+    )
+
+    assert compatibility.classification == "compatible"
+    assert decision.action == "require_override"
+    assert "conditionally spawn-safe" in decision.reasons[-1]
+
+
 def test_assess_template_selection_policy_blocks_incompatible_template() -> None:
     source = _make_ir(map_id=499, position=(68, 90), format_id="snes-raw")
     candidate = next(
@@ -643,6 +747,7 @@ def test_assess_template_selection_policy_supporting_only_requires_override_even
         template_id="supporting-template",
         fixture_id="fixture",
         family_id="supporting-template",
+        spawn_profile_id="present_secondary_supporting",
         path="template.sav",
         slot_number=1,
         band_id="present_secondary",
@@ -689,6 +794,7 @@ def test_assess_template_selection_policy_supporting_only_incompatible_stays_blo
         template_id="supporting-template",
         fixture_id="fixture",
         family_id="supporting-template",
+        spawn_profile_id="present_secondary_supporting",
         path="template.sav",
         slot_number=1,
         band_id="present_secondary",
@@ -727,6 +833,98 @@ def test_assess_template_selection_policy_supporting_only_incompatible_stays_blo
 
     assert decision.action == "block"
     assert decision.override_flag is None
+
+
+def test_assess_template_selection_policy_honors_spawn_safety_block(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    candidate = next(
+        item for item in catalog_template_candidates() if item.template_id == "gbatemp_jp_slot1"
+    )
+    compatibility = TemplateCompatibility(
+        classification="compatible",
+        score=100,
+        source_band=ProgressionBand(
+            band_id="early_present",
+            label="Early Present",
+            confidence="strong",
+            map_id=496,
+            position={"x": 53, "y": 29},
+            reasons=(),
+        ),
+        target_band=ProgressionBand(
+            band_id="early_present",
+            label="Early Present",
+            confidence="strong",
+            map_id=496,
+            position={"x": 55, "y": 35},
+            reasons=(),
+        ),
+        reasons=(),
+    )
+    monkeypatch.setattr(
+        tc,
+        "_SPAWN_SAFETY_ACTIONS",
+        {
+            "trusted_anchor": "block",
+            "conditional_anchor": "require_override",
+            "supporting_only": "require_override",
+        },
+    )
+
+    decision = assess_template_selection_policy(
+        candidate=candidate,
+        compatibility=compatibility,
+    )
+
+    assert decision.action == "block"
+    assert "spawn-safety policy" in decision.reasons[-1]
+
+
+def test_assess_template_selection_policy_requires_override_for_spawn_anchor_risk(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    candidate = next(
+        item for item in catalog_template_candidates() if item.template_id == "gbatemp_jp_slot1"
+    )
+    compatibility = TemplateCompatibility(
+        classification="compatible",
+        score=100,
+        source_band=ProgressionBand(
+            band_id="early_present",
+            label="Early Present",
+            confidence="strong",
+            map_id=496,
+            position={"x": 53, "y": 29},
+            reasons=(),
+        ),
+        target_band=ProgressionBand(
+            band_id="early_present",
+            label="Early Present",
+            confidence="strong",
+            map_id=496,
+            position={"x": 55, "y": 35},
+            reasons=(),
+        ),
+        reasons=(),
+    )
+    monkeypatch.setattr(
+        tc,
+        "_SPAWN_SAFETY_ACTIONS",
+        {
+            "trusted_anchor": "require_override",
+            "conditional_anchor": "require_override",
+            "supporting_only": "require_override",
+        },
+    )
+
+    decision = assess_template_selection_policy(
+        candidate=candidate,
+        compatibility=compatibility,
+    )
+
+    assert decision.action == "require_override"
+    assert "spawn anchor" in decision.reasons[-1]
 
 
 def test_assess_template_selection_policy_requires_candidate_and_compatibility() -> None:
@@ -789,6 +987,7 @@ def test_score_template_candidate_marks_unknown_when_target_band_missing() -> No
         template_id="unknown_target",
         fixture_id="fixture",
         family_id="unknown-target",
+        spawn_profile_id="present_secondary_supporting",
         path="template.sav",
         slot_number=1,
         band_id="unknown",

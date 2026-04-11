@@ -7,6 +7,7 @@ from typing import ClassVar, cast
 
 import pytest
 
+import saveconv.core.plans.report as report_module
 from saveconv.core.errors import DecisionInputError, PlanResolutionError
 from saveconv.core.plans.conversion_plan import (
     AppliedDecision,
@@ -69,6 +70,8 @@ def _template_selection_payload() -> dict[str, object]:
     return {
         "template_id": "gbatemp_jp_slot1",
         "fixture_id": "ct-ds-claude-gbatemp-jp-trimmed",
+        "family_id": "gbatemp_jp",
+        "spawn_profile_id": "early_present_anchor",
         "path": "local-data/agent-ingest/claude-findings/saves/gbatemp-jp-ct.trimmed.sav",
         "slot_number": 1,
         "selection_role": "primary",
@@ -81,6 +84,13 @@ def _template_selection_payload() -> dict[str, object]:
             "reasons": [
                 "compatibility score is trusted enough for default auto-selection",
             ],
+        },
+        "spawn_safety": {
+            "profile_id": "early_present_anchor",
+            "level": "trusted_anchor",
+            "label": "Trusted Early Present Anchor",
+            "band_id": "early_present",
+            "reasons": ["trusted early spawn anchor"],
         },
         "override_used": False,
     }
@@ -783,6 +793,54 @@ def test_build_conversion_report_accepts_valid_template_selection() -> None:
 
     assert report.status == "ok"
     assert report.template_selection == payload
+
+
+def test_build_conversion_report_drops_template_selection_with_mismatched_spawn_profile(
+) -> None:
+    payload = _template_selection_payload()
+    spawn_safety = cast(dict[str, object], payload["spawn_safety"])
+    spawn_safety["profile_id"] = "late_open_hub_anchor"
+
+    report = build_conversion_report(_make_plan(), template_selection=payload)
+
+    assert report.template_selection is None
+
+
+def test_build_conversion_report_drops_template_selection_with_unknown_spawn_profile(
+) -> None:
+    payload = _template_selection_payload()
+    payload["spawn_profile_id"] = "missing_profile"
+    spawn_safety = cast(dict[str, object], payload["spawn_safety"])
+    spawn_safety["profile_id"] = "missing_profile"
+
+    report = build_conversion_report(_make_plan(), template_selection=payload)
+
+    assert report.template_selection is None
+
+
+def test_build_conversion_report_drops_template_selection_with_incompatible_spawn_level(
+) -> None:
+    payload = _template_selection_payload()
+    payload["support_level"] = "supporting_only"
+
+    report = build_conversion_report(_make_plan(), template_selection=payload)
+
+    assert report.template_selection is None
+
+
+def test_load_safe_spawn_profiles_returns_empty_for_invalid_profiles_payload(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    def _bad_loads(_text: str) -> dict[str, object]:
+        return {"profiles": []}
+
+    monkeypatch.setattr(
+        report_module.json,
+        "loads",
+        _bad_loads,
+    )
+
+    assert report_module._load_safe_spawn_profiles() == {}  # pyright: ignore[reportPrivateUsage]
 
 
 def test_build_conversion_report_accepts_valid_playable_output_validation() -> None:

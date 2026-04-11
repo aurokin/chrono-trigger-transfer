@@ -729,9 +729,12 @@ def _selected_template_selection_payload(
     *,
     override_used: bool,
 ) -> TemplateSelectionPayload:
+    candidate_payload = ranked_candidate.candidate.to_dict()
     return {
         "template_id": ranked_candidate.candidate.template_id,
         "fixture_id": ranked_candidate.candidate.fixture_id,
+        "family_id": ranked_candidate.candidate.family_id,
+        "spawn_profile_id": ranked_candidate.candidate.spawn_profile_id,
         "path": ranked_candidate.candidate.path,
         "slot_number": ranked_candidate.candidate.slot_number,
         "selection_role": ranked_candidate.candidate.selection_role,
@@ -739,6 +742,7 @@ def _selected_template_selection_payload(
         "rank": ranked_candidate.rank,
         "auto_selected": True,
         "selection_policy": ranked_candidate.selection_policy.to_dict(),
+        "spawn_safety": candidate_payload["spawn_safety"],
         "override_used": override_used,
     }
 

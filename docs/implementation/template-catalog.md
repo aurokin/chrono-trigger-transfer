@@ -34,6 +34,24 @@ Supporting evidence:
 - this does not change the best candidate for auto-pick; it makes the ranked
   list more useful when comparing the top few options
 
+## Spawn Profiles
+
+Machine-readable source of truth:
+
+- [safe_spawn_model.json](/home/auro/code/chrono_trigger_transfer/data/safe_spawn_model.json)
+
+Current profiles:
+
+- `early_present_anchor`: trusted low-progress anchor
+- `late_open_hub_anchor`: trusted broad late-game anchor
+- `final_approach_anchor`: conditional endgame anchor because era semantics are
+  still mixed inside the `474` family
+- `present_secondary_supporting`: supporting-only sparse anchor
+
+These profiles now inform default template-selection policy and report output.
+They are still not new direct write ownership for map, position, era, or story
+bytes, and they do not yet change compatibility scoring.
+
 ## Current Catalog
 
 ### Early Present

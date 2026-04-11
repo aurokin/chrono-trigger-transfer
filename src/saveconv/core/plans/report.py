@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import json
 from dataclasses import asdict, dataclass
+from pathlib import Path
 from typing import Literal, TypedDict, cast
 
 from saveconv.core.plans.conversion_plan import (
@@ -42,6 +44,19 @@ PlayableOutputClassification = Literal["matches_template", "shifted", "unknown"]
 TemplateSelectionRole = Literal["primary", "alternate", "supporting_only"]
 TemplateSupportLevel = Literal["trusted", "supporting_only"]
 TemplateSelectionPolicyAction = Literal["allow", "require_override", "block"]
+TemplateSpawnSafetyLevel = Literal["trusted_anchor", "conditional_anchor", "supporting_only"]
+
+
+def _load_safe_spawn_profiles() -> dict[str, dict[str, object]]:
+    data_path = Path(__file__).resolve().parents[4] / "data" / "safe_spawn_model.json"
+    payload = cast(dict[str, object], json.loads(data_path.read_text(encoding="utf-8")))
+    profiles = payload.get("profiles", {})
+    if not isinstance(profiles, dict):
+        return {}
+    return cast(dict[str, dict[str, object]], profiles)
+
+
+_SAFE_SPAWN_PROFILES = _load_safe_spawn_profiles()
 
 
 class TemplateCompatibilityPosition(TypedDict):
@@ -78,6 +93,8 @@ class TemplateCompatibilityPayload(TypedDict):
 class TemplateSelectionPayload(TypedDict):
     template_id: str
     fixture_id: str
+    family_id: str
+    spawn_profile_id: str
     path: str
     slot_number: int
     selection_role: TemplateSelectionRole
@@ -85,12 +102,21 @@ class TemplateSelectionPayload(TypedDict):
     rank: int
     auto_selected: bool
     selection_policy: TemplateSelectionPolicyPayload
+    spawn_safety: TemplateSpawnSafetyPayload
     override_used: bool
 
 
 class TemplateSelectionPolicyPayload(TypedDict):
     action: TemplateSelectionPolicyAction
     override_flag: str | None
+    reasons: list[str]
+
+
+class TemplateSpawnSafetyPayload(TypedDict):
+    profile_id: str
+    level: TemplateSpawnSafetyLevel
+    label: str
+    band_id: TargetTemplateBandId
     reasons: list[str]
 
 
@@ -305,6 +331,8 @@ def _normalize_template_selection(
     mapping = cast(dict[str, object], payload)
     template_id = mapping.get("template_id")
     fixture_id = mapping.get("fixture_id")
+    family_id = mapping.get("family_id")
+    spawn_profile_id = mapping.get("spawn_profile_id")
     path = mapping.get("path")
     slot_number = mapping.get("slot_number")
     selection_role = mapping.get("selection_role")
@@ -312,6 +340,7 @@ def _normalize_template_selection(
     rank = mapping.get("rank")
     auto_selected = mapping.get("auto_selected")
     selection_policy = mapping.get("selection_policy")
+    spawn_safety = mapping.get("spawn_safety")
     override_used = mapping.get("override_used")
     valid_selection_policy = False
     if isinstance(selection_policy, dict):
@@ -326,10 +355,61 @@ def _normalize_template_selection(
             and not any(
                 not isinstance(item, str) for item in cast(list[object], reasons)
             )
+            )
+    valid_spawn_safety = False
+    spawn_profile_band_id: object = None
+    spawn_profile_level: object = None
+    if isinstance(spawn_safety, dict):
+        spawn_mapping = cast(dict[str, object], spawn_safety)
+        profile_id = spawn_mapping.get("profile_id")
+        level = spawn_mapping.get("level")
+        label = spawn_mapping.get("label")
+        band_id = spawn_mapping.get("band_id")
+        reasons = spawn_mapping.get("reasons")
+        profile = (
+            _SAFE_SPAWN_PROFILES.get(profile_id)
+            if isinstance(profile_id, str)
+            else None
+        )
+        if profile is not None:
+            spawn_profile_band_id = profile.get("band_id")
+            spawn_profile_level = profile.get("level")
+        valid_spawn_safety = (
+            isinstance(profile_id, str)
+            and level in {"trusted_anchor", "conditional_anchor", "supporting_only"}
+            and isinstance(label, str)
+            and band_id
+            in {
+                "early_present",
+                "late_open_hub",
+                "final_approach",
+                "present_secondary",
+                "unknown",
+            }
+            and isinstance(reasons, list)
+            and not any(not isinstance(item, str) for item in cast(list[object], reasons))
+            and profile is not None
+            and profile_id == spawn_profile_id
+            and band_id == spawn_profile_band_id
+            and (
+                support_level != "supporting_only"
+                or level == "supporting_only"
+            )
+            and (
+                level == spawn_profile_level
+                or (
+                    support_level == "supporting_only"
+                    and level == "supporting_only"
+                    and spawn_profile_level
+                    in {"trusted_anchor", "conditional_anchor", "supporting_only"}
+                )
+            )
         )
     if (
         not isinstance(template_id, str)
         or not isinstance(fixture_id, str)
+        or not isinstance(family_id, str)
+        or not isinstance(spawn_profile_id, str)
         or not isinstance(path, str)
         or type(slot_number) is not int
         or slot_number < 1
@@ -339,6 +419,7 @@ def _normalize_template_selection(
         or rank < 1
         or type(auto_selected) is not bool
         or not valid_selection_policy
+        or not valid_spawn_safety
         or type(override_used) is not bool
     ):
         return None

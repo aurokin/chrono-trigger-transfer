@@ -331,6 +331,7 @@ def test_main_auto_snes_to_ds_selects_template_and_writes_report(
             template_id="temp_catalog_slot1",
             fixture_id="fixture",
             family_id="temp_catalog",
+            spawn_profile_id="early_present_anchor",
             path=str(ds_template_path),
             slot_number=1,
             band_id="early_present",
@@ -404,9 +405,11 @@ def test_main_auto_snes_to_ds_selects_template_and_writes_report(
     report = json.loads(report_path.read_text(encoding="utf-8"))
     converted = DsSaveAdapter().extract_ir(DsSaveAdapter().parse(out_path.read_bytes()), 0)
     assert report["template_selection"]["template_id"] == "temp_catalog_slot1"
+    assert report["template_selection"]["family_id"] == "temp_catalog"
     assert report["template_selection"]["slot_number"] == 1
     assert report["template_selection"]["auto_selected"] is True
     assert report["template_selection"]["selection_policy"]["action"] == "require_override"
+    assert report["template_selection"]["spawn_safety"]["level"] == "trusted_anchor"
     assert report["template_selection"]["override_used"] is True
     assert report["template_compatibility"]["classification"] == "risky"
     assert report["playable_output_validation"]["classification"] == "matches_template"
@@ -435,6 +438,7 @@ def test_main_auto_snes_to_ds_rejects_incompatible_best_template(
             template_id="bad_template",
             fixture_id="fixture",
             family_id="bad_template",
+            spawn_profile_id="final_approach_anchor",
             path=str(tmp_path / "missing.sav"),
             slot_number=1,
             band_id="final_approach",
@@ -526,6 +530,7 @@ def test_main_auto_snes_to_ds_requires_override_for_risky_real_write(
             template_id="temp_catalog_slot1",
             fixture_id="fixture",
             family_id="temp_catalog",
+            spawn_profile_id="early_present_anchor",
             path=str(ds_template_path),
             slot_number=1,
             band_id="early_present",
@@ -564,6 +569,98 @@ def test_main_auto_snes_to_ds_requires_override_for_risky_real_write(
                 map_id=496,
                 position={"x": 53, "y": 29},
                 reasons=("source looks like early-present progression",),
+            ),
+            ranked_candidates=(
+                _ranked_candidate(
+                    rank=1,
+                    candidate=candidate,
+                    compatibility=compatibility,
+                    reasons=("catalog prefers this candidate as the primary anchor for its band",),
+                ),
+            ),
+        )
+
+    monkeypatch.setattr(SnesToDsDirection, "rank_templates", _mock_rank_templates)
+
+    assert (
+        main(
+            [
+                "auto-snes-to-ds",
+                "--snes",
+                str(snes_path),
+                "--snes-slot",
+                "1",
+                "--out",
+                str(tmp_path / "result.sav"),
+            ]
+        )
+        == 2
+    )
+    assert "--allow-untrusted-template" in capsys.readouterr().err
+
+
+def test_main_auto_snes_to_ds_requires_override_for_conditional_anchor_real_write(
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    snes_path = tmp_path / "source.srm"
+    ds_template_path = tmp_path / "catalog-template.sav"
+    _write_snes_fixture(snes_path)
+    _write_ds_raw_fixture(ds_template_path)
+
+    def _mock_rank_templates(
+        self: SnesToDsDirection,
+        *,
+        source_bytes: bytes,
+        source_slot: int,
+        include_supporting_only: bool = True,
+        top: int | None = None,
+    ) -> SnesTemplateRanking:
+        del self, source_bytes, source_slot, include_supporting_only, top
+        candidate = TemplateCandidate(
+            template_id="temp_final_slot1",
+            fixture_id="fixture",
+            family_id="temp_final",
+            spawn_profile_id="final_approach_anchor",
+            path=str(ds_template_path),
+            slot_number=1,
+            band_id="final_approach",
+            support_level="trusted",
+            selection_role="primary",
+            map_id=474,
+            position={"x": 11, "y": 60},
+            notes=(),
+        )
+        compatibility = TemplateCompatibility(
+            classification="compatible",
+            score=100,
+            source_band=ProgressionBand(
+                band_id="final_approach",
+                label="Final Approach / Lavos Area",
+                confidence="strong",
+                map_id=474,
+                position={"x": 11, "y": 60},
+                reasons=("source looks like final approach",),
+            ),
+            target_band=ProgressionBand(
+                band_id="final_approach",
+                label="Final Approach / Lavos Area",
+                confidence="strong",
+                map_id=474,
+                position={"x": 11, "y": 60},
+                reasons=("trusted template anchor",),
+            ),
+            reasons=("same trusted progression band",),
+        )
+        return SnesTemplateRanking(
+            source_band=ProgressionBand(
+                band_id="final_approach",
+                label="Final Approach / Lavos Area",
+                confidence="strong",
+                map_id=474,
+                position={"x": 11, "y": 60},
+                reasons=("source looks like final approach",),
             ),
             ranked_candidates=(
                 _ranked_candidate(
@@ -634,6 +731,7 @@ def test_main_auto_snes_to_ds_dry_run_writes_report_with_decisions_file(
             template_id="temp_catalog_slot1",
             fixture_id="fixture",
             family_id="temp_catalog",
+            spawn_profile_id="early_present_anchor",
             path=str(ds_template_path),
             slot_number=1,
             band_id="early_present",
@@ -707,7 +805,9 @@ def test_main_auto_snes_to_ds_dry_run_writes_report_with_decisions_file(
     report = json.loads(report_path.read_text(encoding="utf-8"))
     assert plan["meta"]["source_slot"] == 0
     assert report["template_selection"]["template_id"] == "temp_catalog_slot1"
+    assert report["template_selection"]["family_id"] == "temp_catalog"
     assert report["template_selection"]["selection_policy"]["action"] == "require_override"
+    assert report["template_selection"]["spawn_safety"]["level"] == "trusted_anchor"
     assert report["template_selection"]["override_used"] is False
     assert report["playable_output_validation"] is None
 

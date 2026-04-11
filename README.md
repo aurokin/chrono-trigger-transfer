@@ -82,11 +82,18 @@
 - Ranked template output now also carries fixture-family metadata and prefers
   distinct families within the same score tier, so the top few candidates are
   less likely to be near-duplicate slots from the same file.
+- Curated template data now also carries a machine-readable safe-spawn profile
+  from [data/safe_spawn_model.json](/home/auro/code/chrono_trigger_transfer/data/safe_spawn_model.json),
+  and selected-template reports now preserve both `family_id` and
+  `spawn_safety` so operators can see whether a chosen anchor is trusted,
+  conditional, or supporting-only. This is still anchor-policy metadata, not
+  new write ownership for map, position, era, or story bytes.
 - The first protective policy layer is now in place for curated template
   selection. `auto-snes-to-ds` still blocks `incompatible` templates outright,
   and now requires `--allow-untrusted-template` for real writes when the best
-  available curated match is only `risky`, `unknown`, or `supporting_only`.
-  Dry-run and report inspection remain available without the override.
+  available curated match is only `risky`, `unknown`, `supporting_only`, or
+  otherwise only conditionally spawn-safe. Dry-run and report inspection remain
+  available without the override.
 
 ## Progressive Read Order
 

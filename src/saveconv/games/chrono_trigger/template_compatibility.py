@@ -37,6 +37,7 @@ EvidenceConfidence = Literal["confirmed", "provisional", "unknown"]
 BandSupportLevel = Literal["trusted", "source_only", "supporting_only", "unknown"]
 TemplateSelectionRole = Literal["primary", "alternate", "supporting_only"]
 TemplateSelectionPolicyAction = Literal["allow", "require_override", "block"]
+SpawnSafetyLevel = Literal["trusted_anchor", "conditional_anchor", "supporting_only"]
 _BAND_CONFIDENCES = frozenset({"strong", "moderate", "weak", "unknown"})
 _CLASSIFICATIONS = frozenset({"compatible", "risky", "incompatible", "unknown"})
 _EVIDENCE_CONFIDENCES = frozenset({"confirmed", "provisional", "unknown"})
@@ -46,6 +47,7 @@ _TARGET_BAND_IDS = frozenset(
 )
 _TEMPLATE_SELECTION_ROLES = frozenset({"primary", "alternate", "supporting_only"})
 _SELECTION_POLICY_ACTIONS = frozenset({"allow", "require_override", "block"})
+_SPAWN_SAFETY_LEVELS = frozenset({"trusted_anchor", "conditional_anchor", "supporting_only"})
 
 
 def _load_progression_band_model() -> dict[str, object]:
@@ -65,10 +67,20 @@ def _load_template_selection_policy() -> dict[str, object]:
     return cast(dict[str, object], json.loads(data_path.read_text(encoding="utf-8")))
 
 
+def _load_safe_spawn_model() -> dict[str, object]:
+    data_path = Path(__file__).resolve().parents[4] / "data" / "safe_spawn_model.json"
+    return cast(dict[str, object], json.loads(data_path.read_text(encoding="utf-8")))
+
+
 _PROGRESSION_BAND_MODEL = _load_progression_band_model()
 _DS_TEMPLATE_CATALOG = _load_ds_template_catalog()
 _TEMPLATE_SELECTION_POLICY = _load_template_selection_policy()
+_SAFE_SPAWN_MODEL = _load_safe_spawn_model()
 _BAND_DEFINITIONS = cast(dict[BandId, dict[str, object]], _PROGRESSION_BAND_MODEL["bands"])
+_SAFE_SPAWN_PROFILES = cast(
+    dict[str, dict[str, object]],
+    _SAFE_SPAWN_MODEL.get("profiles", {}),
+)
 _BAND_LABELS: dict[BandId, str] = {
     band_id: cast(str, definition["label"])
     for band_id, definition in _BAND_DEFINITIONS.items()
@@ -144,6 +156,15 @@ _SUPPORT_LEVEL_ACTIONS: dict[str, str] = {
     if key in {"trusted", "supporting_only"}
     and value in {"inherit", "allow", "require_override", "block"}
 }
+_SPAWN_SAFETY_ACTIONS: dict[str, str] = {
+    key: value
+    for key, value in cast(
+        dict[str, str],
+        _TEMPLATE_SELECTION_POLICY.get("spawn_safety_actions", {}),
+    ).items()
+    if key in _SPAWN_SAFETY_LEVELS
+    and value in {"inherit", "allow", "require_override", "block"}
+}
 
 
 class PositionPayload(TypedDict):
@@ -172,6 +193,7 @@ class TemplateCandidatePayload(TypedDict):
     template_id: str
     fixture_id: str
     family_id: str
+    spawn_profile_id: str
     path: str
     slot_number: int
     band_id: TargetBandId
@@ -179,6 +201,7 @@ class TemplateCandidatePayload(TypedDict):
     selection_role: TemplateSelectionRole
     map_id: int
     position: PositionPayload
+    spawn_safety: TemplateSpawnSafetyPayload
     notes: list[str]
 
 
@@ -193,6 +216,14 @@ class RankedTemplateCandidatePayload(TypedDict):
 class TemplateSelectionPolicyPayload(TypedDict):
     action: TemplateSelectionPolicyAction
     override_flag: str | None
+    reasons: list[str]
+
+
+class TemplateSpawnSafetyPayload(TypedDict):
+    profile_id: str
+    level: SpawnSafetyLevel
+    label: str
+    band_id: TargetBandId
     reasons: list[str]
 
 
@@ -238,6 +269,7 @@ class TemplateCandidate:
     template_id: str
     fixture_id: str
     family_id: str
+    spawn_profile_id: str
     path: str
     slot_number: int
     band_id: TargetBandId
@@ -249,6 +281,7 @@ class TemplateCandidate:
 
     def to_dict(self) -> TemplateCandidatePayload:
         payload = cast(TemplateCandidatePayload, asdict(self))
+        payload["spawn_safety"] = _candidate_spawn_safety_payload(self)
         payload["notes"] = list(self.notes)
         return payload
 
@@ -790,6 +823,100 @@ def _selection_policy_rank(action: TemplateSelectionPolicyAction) -> int:
     }[action]
 
 
+def _spawn_safety_payload(profile_id: str) -> TemplateSpawnSafetyPayload:
+    profile = _SAFE_SPAWN_PROFILES.get(profile_id)
+    if profile is None:
+        raise ValueError(f"unknown spawn profile: {profile_id}")
+    label = profile.get("label")
+    level = profile.get("level")
+    band_id = profile.get("band_id")
+    reasons = profile.get("reasons")
+    if (
+        not isinstance(label, str)
+        or level not in _SPAWN_SAFETY_LEVELS
+        or band_id not in _TARGET_BAND_IDS
+        or not isinstance(reasons, list)
+        or any(not isinstance(item, str) for item in cast(list[object], reasons))
+    ):
+        raise ValueError(f"invalid spawn profile: {profile_id}")
+    return {
+        "profile_id": profile_id,
+        "level": cast(SpawnSafetyLevel, level),
+        "label": label,
+        "band_id": cast(TargetBandId, band_id),
+        "reasons": list(cast(list[str], reasons)),
+    }
+
+
+def _candidate_spawn_safety_payload(candidate: TemplateCandidate) -> TemplateSpawnSafetyPayload:
+    payload = _spawn_safety_payload(candidate.spawn_profile_id)
+    if candidate.support_level != "supporting_only":
+        return payload
+    if payload["level"] == "supporting_only":
+        return payload
+    return {
+        "profile_id": payload["profile_id"],
+        "level": "supporting_only",
+        "label": f"Supporting-Only {payload['label']}",
+        "band_id": payload["band_id"],
+        "reasons": [
+            *payload["reasons"],
+            (
+                "catalog marks this specific template as supporting-only, "
+                "so spawn safety is downgraded"
+            ),
+        ],
+    }
+
+
+def _combined_selection_action(
+    *,
+    classification_action: TemplateSelectionPolicyAction,
+    support_action: str,
+    spawn_action: str,
+) -> TemplateSelectionPolicyAction:
+    final_action = cast(
+        TemplateSelectionPolicyAction,
+        classification_action if support_action == "inherit" else support_action,
+    )
+    if _selection_policy_rank(classification_action) > _selection_policy_rank(final_action):
+        final_action = classification_action
+    if spawn_action != "inherit":
+        spawn_template_action = cast(TemplateSelectionPolicyAction, spawn_action)
+        if _selection_policy_rank(spawn_template_action) > _selection_policy_rank(final_action):
+            final_action = spawn_template_action
+    return final_action
+
+
+def _selection_policy_reasons(
+    *,
+    classification_action: TemplateSelectionPolicyAction,
+    support_action: str,
+    spawn_action: str,
+    spawn_safety: TemplateSpawnSafetyPayload,
+) -> tuple[str, ...]:
+    reasons: list[str] = []
+    if classification_action == "allow":
+        reasons.append("compatibility score is trusted enough for default auto-selection")
+    elif classification_action == "require_override":
+        reasons.append(
+            "compatibility result is not trusted enough for default real-write auto-selection"
+        )
+    else:
+        reasons.append("compatibility result is blocked for auto-selection")
+
+    if support_action == "require_override":
+        reasons.append("catalog marks this template as supporting-only")
+    if spawn_action == "require_override":
+        if spawn_safety["level"] == "conditional_anchor":
+            reasons.append("selected template is only conditionally spawn-safe")
+        elif support_action != "require_override":
+            reasons.append("selected template is not trusted enough as a spawn anchor")
+    elif spawn_action == "block":
+        reasons.append("selected template is blocked by spawn-safety policy")
+    return tuple(reasons)
+
+
 def _candidate_tier_key(
     candidate: TemplateCandidate,
     compatibility: TemplateCompatibility,
@@ -848,25 +975,22 @@ def assess_template_selection_policy(
         selected_candidate.support_level,
         "require_override",
     )
-    final_action = cast(
-        TemplateSelectionPolicyAction,
-        classification_action if support_action == "inherit" else support_action,
+    spawn_safety = _candidate_spawn_safety_payload(selected_candidate)
+    spawn_action = _SPAWN_SAFETY_ACTIONS.get(
+        spawn_safety["level"],
+        "require_override",
     )
-    if _selection_policy_rank(classification_action) > _selection_policy_rank(final_action):
-        final_action = classification_action
-
-    reasons: list[str] = []
-    if classification_action == "allow":
-        reasons.append("compatibility score is trusted enough for default auto-selection")
-    elif classification_action == "require_override":
-        reasons.append(
-            "compatibility result is not trusted enough for default real-write auto-selection"
-        )
-    else:
-        reasons.append("compatibility result is blocked for auto-selection")
-
-    if support_action == "require_override":
-        reasons.append("catalog marks this template as supporting-only")
+    final_action = _combined_selection_action(
+        classification_action=classification_action,
+        support_action=support_action,
+        spawn_action=spawn_action,
+    )
+    reasons = _selection_policy_reasons(
+        classification_action=classification_action,
+        support_action=support_action,
+        spawn_action=spawn_action,
+        spawn_safety=spawn_safety,
+    )
 
     override_flag = (
         _SELECTION_POLICY_OVERRIDE_FLAG if final_action == "require_override" else None
@@ -874,7 +998,7 @@ def assess_template_selection_policy(
     return TemplateSelectionPolicyDecision(
         action=final_action,
         override_flag=override_flag,
-        reasons=tuple(reasons),
+        reasons=reasons,
     )
 
 
@@ -1013,6 +1137,7 @@ def parse_template_candidate(payload: object) -> TemplateCandidate | None:
     template_id = mapping.get("template_id")
     fixture_id = mapping.get("fixture_id")
     family_id = mapping.get("family_id")
+    spawn_profile_id = mapping.get("spawn_profile_id")
     path = mapping.get("path")
     slot_number = mapping.get("slot_number")
     band_id = mapping.get("band_id")
@@ -1025,6 +1150,7 @@ def parse_template_candidate(payload: object) -> TemplateCandidate | None:
         not isinstance(template_id, str)
         or not isinstance(fixture_id, str)
         or not isinstance(family_id, str)
+        or not isinstance(spawn_profile_id, str)
         or not isinstance(path, str)
         or type(slot_number) is not int
         or slot_number < 1
@@ -1037,10 +1163,17 @@ def parse_template_candidate(payload: object) -> TemplateCandidate | None:
         or any(not isinstance(item, str) for item in cast(list[object], notes))
     ):
         return None
+    try:
+        spawn_safety = _spawn_safety_payload(spawn_profile_id)
+    except ValueError:
+        return None
+    if spawn_safety["band_id"] != band_id:
+        return None
     return TemplateCandidate(
         template_id=template_id,
         fixture_id=fixture_id,
         family_id=family_id,
+        spawn_profile_id=spawn_profile_id,
         path=path,
         slot_number=slot_number,
         band_id=cast(TargetBandId, band_id),
@@ -1058,11 +1191,14 @@ def catalog_template_candidates(
 ) -> tuple[TemplateCandidate, ...]:
     """Return curated DS template candidates from the tracked catalog."""
 
+    catalog_payload = _DS_TEMPLATE_CATALOG.get("templates", [])
+    if not isinstance(catalog_payload, list):
+        raise ValueError("invalid DS template catalog: templates must be a list")
     parsed: list[TemplateCandidate] = []
-    for payload in cast(list[object], _DS_TEMPLATE_CATALOG.get("templates", [])):
+    for index, payload in enumerate(cast(list[object], catalog_payload)):
         candidate = parse_template_candidate(payload)
         if candidate is None:
-            continue
+            raise ValueError(f"invalid DS template catalog entry at index {index}")
         if not include_supporting_only and candidate.support_level == "supporting_only":
             continue
         parsed.append(candidate)

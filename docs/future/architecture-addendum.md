@@ -19,7 +19,7 @@ The current folder already has good primitives for reverse conversion:
 
 However, the current spec is still biased toward **SNES → DS** in these ways:
 - the shipping task board and examples still prioritize SNES → DS first,
-- the only release gate defined today is the safe SNES → DS MVP,
+- the only release gate defined today is the default SNES → DS migration path,
 - the scope document explicitly marks reverse conversion as out of scope,
 - reverse-direction planners and reports are still future work even though the shared mismatch policy now exists.
 
@@ -299,6 +299,7 @@ Every conversion run should emit a structured report with:
 - target format
 - source slot
 - target slot
+- operator-facing outcome summary
 - fields written
 - blocked field groups
 - lossy fields

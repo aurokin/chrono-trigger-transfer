@@ -425,6 +425,7 @@ def test_main_auto_snes_to_ds_selects_template_and_writes_report(
     assert report["template_compatibility"]["classification"] == "risky"
     assert report["playable_output_validation"]["classification"] == "matches_template"
     assert report["playable_output_validation"]["output_band"]["band_id"] == "early_present"
+    assert report["outcome_summary"]["continuation_status"] == "risky"
     assert converted.canonical["resources"]["gold"] == 654321
 
 
@@ -820,6 +821,7 @@ def test_main_auto_snes_to_ds_dry_run_writes_report_with_decisions_file(
     plan = json.loads(captured.out)
     assert "selected template: temp_catalog_slot1" in captured.err
     assert "policy require_override" in captured.err
+    assert "outcome: transferred names" in captured.err
     report = json.loads(report_path.read_text(encoding="utf-8"))
     assert plan["meta"]["source_slot"] == 0
     assert report["template_selection"]["template_id"] == "temp_catalog_slot1"
@@ -830,6 +832,7 @@ def test_main_auto_snes_to_ds_dry_run_writes_report_with_decisions_file(
     assert report["template_selection"]["spawn_safety"]["level"] == "trusted_anchor"
     assert report["template_selection"]["override_used"] is False
     assert report["playable_output_validation"] is None
+    assert report["outcome_summary"]["continuation_status"] == "risky"
 
 
 def test_main_auto_snes_to_ds_rejects_empty_catalog(
@@ -944,10 +947,21 @@ def test_main_snes_to_ds_dry_run_prints_plan_json(
         == 0
     )
 
-    payload = json.loads(capsys.readouterr().out)
+    captured = capsys.readouterr()
+    payload = json.loads(captured.out)
     assert payload["meta"]["source_slot"] == 0
     assert payload["meta"]["target_slot"] == 1
-    assert len(payload["writes"]) == 13
+    assert payload["meta"]["target_profile"] == "chrono_trigger.ds.safe_v1"
+    assert set(payload["owned_field_groups"]) == {"names", "party", "resources"}
+    assert not any(
+        write["field"] == "canonical.characters.Crono.level" for write in payload["writes"]
+    )
+    assert not any(write["field"] == "canonical.progress.timer" for write in payload["writes"])
+    assert any(write["field"] == "canonical.party.active[2]" for write in payload["writes"])
+    assert (
+        "outcome: transferred names, resources, party; preserved none; blocked characters, inventory, progress; resolution resolved; continuation"
+        in captured.err
+    )
 
 
 def test_main_snes_to_ds_dry_run_supports_safe_v2_target_profile(
@@ -982,12 +996,14 @@ def test_main_snes_to_ds_dry_run_supports_safe_v2_target_profile(
         == 0
     )
 
-    payload = json.loads(capsys.readouterr().out)
+    captured = capsys.readouterr()
+    payload = json.loads(captured.out)
     report = json.loads(report_path.read_text(encoding="utf-8"))
     assert payload["meta"]["target_profile"] == "chrono_trigger.ds.safe_v2"
     assert "inventory" in payload["owned_field_groups"]
     assert report["template_compatibility"]["classification"] == "risky"
     assert report["playable_output_validation"] is None
+    assert report["outcome_summary"]["continuation_status"] == "risky"
     assert any(
         write["field"] == "canonical.inventory.consumable[0].count"
         for write in payload["writes"]
@@ -1000,6 +1016,10 @@ def test_main_snes_to_ds_dry_run_supports_safe_v2_target_profile(
     assert any(
         feature["field"] == "canonical.inventory.key_item[0x5001]"
         for feature in report["preserved_target_features"]
+    )
+    assert (
+        "outcome: transferred names, resources, party, characters, inventory, progress"
+        in captured.err
     )
 
 
@@ -1038,6 +1058,11 @@ def test_main_snes_to_ds_dry_run_can_write_report_file(
     assert payload["meta"]["target_slot"] == 1
     assert report["meta"]["target_slot"] == 1
     assert report["meta"]["target_format"] == "ds-raw"
+    assert report["outcome_summary"]["transferred"] == [
+        "names",
+        "resources",
+        "party",
+    ]
 
 
 def test_main_snes_to_ds_dry_run_report_tracks_forced_dsv_output_format(
@@ -1141,7 +1166,7 @@ def test_main_snes_to_ds_can_force_raw_output_from_dsv_template(
     assert not out_path.read_bytes().endswith(b"|-DESMUME SAVE-|")
 
 
-def test_main_snes_to_ds_safe_v2_writes_inventory_when_target_profile_selected(
+def test_main_snes_to_ds_default_profile_writes_inventory(
     tmp_path: Path,
     capsys: pytest.CaptureFixture[str],
 ) -> None:
@@ -1165,7 +1190,7 @@ def test_main_snes_to_ds_safe_v2_writes_inventory_when_target_profile_selected(
                 "--ds-slot",
                 "2",
                 "--target-profile",
-                "chrono_trigger.ds.safe_v2",
+                "chrono_trigger.ds.default",
                 "--out",
                 str(out_path),
                 "--json-report",
@@ -1175,10 +1200,13 @@ def test_main_snes_to_ds_safe_v2_writes_inventory_when_target_profile_selected(
         == 0
     )
 
-    assert capsys.readouterr().out.strip() == str(out_path)
+    captured = capsys.readouterr()
+    assert captured.out.strip() == str(out_path)
     converted = DsSaveAdapter().extract_ir(DsSaveAdapter().parse(out_path.read_bytes()), 1)
     report = json.loads(report_path.read_text(encoding="utf-8"))
-    assert report["meta"]["target_profile"] == "chrono_trigger.ds.safe_v2"
+    assert report["meta"]["target_profile"] == "chrono_trigger.ds.default"
+    assert report["outcome_summary"]["resolution_status"] == "resolved"
+    assert report["outcome_summary"]["continuation_status"] == "risky"
     assert converted.canonical["inventory"]["native_items"][:4] == [
         {"category": "weapon", "ds_id": 0x0005, "count": 2},
         {"category": "weapon", "ds_id": 0x0001, "count": 1},
@@ -1188,6 +1216,10 @@ def test_main_snes_to_ds_safe_v2_writes_inventory_when_target_profile_selected(
     assert any(
         feature["field"] == "canonical.inventory.key_item[0x5001]"
         for feature in report["preserved_target_features"]
+    )
+    assert (
+        "outcome: transferred names, resources, party, characters, inventory, progress; preserved"
+        in captured.err
     )
 
 

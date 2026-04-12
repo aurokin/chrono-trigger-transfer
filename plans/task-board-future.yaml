@@ -71,7 +71,7 @@ tasks:
       - End-to-end runs produce structured reports
 
 release_gates:
-  future_safe_v1:
+  future_default:
     requires:
       - CTA-001
       - CTA-002

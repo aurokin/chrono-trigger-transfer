@@ -1,6 +1,7 @@
 # Operator Guide
 
 This is the shortest reliable path for using the shipped SNES -> DS converter.
+The standard operator path is `auto-snes-to-ds`.
 
 ## Quality Gate
 
@@ -12,9 +13,50 @@ uv run basedpyright
 uv run pytest -q
 ```
 
+For focused local debugging, use:
+
+```bash
+make test-fast PYTEST_ARGS='tests/core/test_resolution.py -k continuation'
+```
+
+`make test-fast` runs `pytest` with `--no-cov`, which avoids the repo-wide
+`100%` coverage gate during targeted iterations. Use `make test` or
+`uv run pytest -q` before closing work.
+
+## Standard Workflow
+
+For most users and most validation runs, start here:
+
+```bash
+uv run ct-convert auto-snes-to-ds \
+  --snes source.srm \
+  --snes-slot 1 \
+  --out result.sav \
+  --json-report result.report.json
+```
+
+This path:
+
+- ranks the curated DS template catalog
+- auto-selects the best current template anchor
+- runs the conversion
+- records template and playable-output validation in the report
+- prints a concise stderr summary with the selected template and overall outcome
+
 ## Dry Run First
 
-Use dry-run to see the resolved plan without writing a save:
+Use dry-run to inspect the resolved plan and template choice before writing:
+
+```bash
+uv run ct-convert auto-snes-to-ds \
+  --snes source.srm \
+  --snes-slot 1 \
+  --dry-run \
+  --json-report result.report.json
+```
+
+Use the manual workflow only when you need to supply a specific template
+yourself:
 
 ```bash
 uv run ct-convert snes-to-ds \
@@ -27,10 +69,13 @@ uv run ct-convert snes-to-ds \
 
 This prints the resolved conversion plan JSON.
 
-## Advanced `safe_v2` Dry Run
+## Profile Overrides
 
-Use the explicit target-profile flag to inspect the broader non-default write
-surface:
+The standard operator workflow is `auto-snes-to-ds`, and that path already uses
+the broad default migration surface behind template-selection policy gates. The
+manual `snes-to-ds` command stays conservative by default so a hand-picked
+template does not silently widen write ownership. Use `--target-profile` when
+you intentionally want to override that manual default:
 
 ```bash
 uv run ct-convert snes-to-ds \
@@ -38,47 +83,15 @@ uv run ct-convert snes-to-ds \
   --snes-slot 1 \
   --ds-template template.sav \
   --ds-slot 1 \
-  --target-profile chrono_trigger.ds.safe_v2 \
+  --target-profile chrono_trigger.ds.safe_v1 \
   --dry-run \
   --json-report result.report.json
 ```
 
-Use this when you want template-aware inventory writes plus the existing
-confirmed status/timer writes. `safe_v2` is intentionally not the CLI default.
-Add `--json-report` if you want the new `template_compatibility` summary; plain
-dry-run still prints only the resolved plan JSON.
-
-## Write a Raw DS Save
-
-```bash
-uv run ct-convert snes-to-ds \
-  --snes source.srm \
-  --snes-slot 1 \
-  --ds-template template.sav \
-  --ds-slot 1 \
-  --out result.sav \
-  --json-report result.report.json
-```
-
-## Write a Wrapped `.dsv`
-
-When the template is already wrapped, output matches the input by default:
-
-```bash
-uv run ct-convert snes-to-ds \
-  --snes source.srm \
-  --snes-slot 1 \
-  --ds-template template.dsv \
-  --ds-slot 1 \
-  --out result.dsv
-```
-
-Overrides:
-
-```bash
-uv run ct-convert snes-to-ds ... --output-raw
-uv run ct-convert snes-to-ds ... --output-dsv
-```
+Use `chrono_trigger.ds.safe_v1` when you want the conservative manual surface.
+Use `chrono_trigger.ds.default` or the compatibility alias
+`chrono_trigger.ds.safe_v2` only when you intentionally want the broader write
+surface on a manually chosen template.
 
 ## Ambiguous Template Inputs
 
@@ -99,19 +112,24 @@ If the input looks like a malformed real `.dsv`, the command fails loudly instea
 High-value fields:
 - `status`: `ok`, `warning`, or `error`
 - `meta`: source/target format, target profile, source slot, target slot
-- `mapped_fields`: what the plan actually owned
+- `outcome_summary`: concise grouped summary of what transferred, what stayed preserved, what remains blocked, and the current continuation posture
+- diagnostics: detailed field-path and planner output for exact ownership, preserved template details, and blocked reasons
 - `issues`, `assumptions`, `losses`, `warnings`: why the run was not exact
 - `byte_diff_summary`: changed ranges for the emitted artifact
 - `template_compatibility`: progression-band-aware scoring of the selected DS
   template against the SNES source
 
-For `safe_v2` inventory runs, pay special attention to:
-- `meta.target_profile`: should read `chrono_trigger.ds.safe_v2`
+For default migration runs, pay special attention to:
+- `meta.target_profile`: usually `chrono_trigger.ds.default`
+- `outcome_summary`: the first thing an operator or UI should read
+- `outcome_summary.resolution_status`: `resolved` or `needs_decision`
 - `issues`: preserve-target cases such as DS-exclusive template items
 - `losses`: clamped counts, unmapped SNES IDs, and capacity overflow
-- `preserved_target_features`: target items kept intentionally instead of deleted
+- diagnostics only when needed: `mapped_fields`, `preserved_target_features`, and `blocked_field_groups`
 
 For progression-aware runs, also pay attention to:
+- `outcome_summary.continuation_status`: `trusted`, `risky`, `blocked`, or `unknown`
+- `outcome_summary.resolution_status`: whether the plan is executable yet or still waiting on unresolved decision requests
 - `template_compatibility.classification`: `compatible`, `risky`,
   `incompatible`, or `unknown`
 - `template_compatibility.source_band` and `target_band`: the current coarse
@@ -126,10 +144,15 @@ more or less believable as a preserved progression anchor.
 Any non-`compatible` template verdict now raises report severity to at least
 `warning`, even when the owned write plan itself is otherwise clean.
 
+Treat `outcome_summary` as the operator-facing surface. The lower-level arrays
+like `mapped_fields`, `preserved_target_features`, and
+`blocked_field_groups` remain in the report so automation and debugging can
+inspect exact planner output without forcing users to read raw internals first.
+
 ## Rank Curated DS Templates
 
-Use the curated catalog when you want the tool to compare known-good DS
-templates for one SNES source slot before you pick a target:
+Use the curated catalog when you want to inspect candidate templates manually
+before writing:
 
 ```bash
 uv run ct-convert rank-ds-templates \
@@ -176,23 +199,11 @@ safer spawn anchors over mixed or supporting-only families inside the same
 band, so the top-ranked endgame results stay closer to the recurring
 `474 / (11, 60)` family than to the staged `18484` before-state outlier.
 
-## Auto-Select A Curated Template
-
-When the curated pool is good enough, let the tool pick the best catalog
-template and run the conversion for you:
-
-```bash
-uv run ct-convert auto-snes-to-ds \
-  --snes source.srm \
-  --snes-slot 1 \
-  --out result.sav \
-  --json-report result.report.json
-```
-
-Optional flags:
+Optional flags for the standard auto workflow:
 
 ```bash
 uv run ct-convert auto-snes-to-ds ... --target-profile chrono_trigger.ds.safe_v2
+uv run ct-convert auto-snes-to-ds ... --target-profile chrono_trigger.ds.safe_v1
 uv run ct-convert auto-snes-to-ds ... --exclude-supporting-only
 uv run ct-convert auto-snes-to-ds ... --allow-untrusted-template
 uv run ct-convert auto-snes-to-ds ... --output-dsv
@@ -207,14 +218,51 @@ It blocks a best-ranked template when the selection policy marks it
 `--allow-untrusted-template`. Dry-run remains allowed without the override so
 you can inspect the report before writing.
 
-On successful runs, `auto-snes-to-ds` now also prints one concise stderr
-summary showing:
+On successful runs, `auto-snes-to-ds` now also prints concise stderr summaries
+showing:
 - selected template id
 - fixture family
 - compatibility class
 - party-match class
 - spawn-safety level
 - selection policy and whether an override was used
+- grouped migration outcome:
+  transferred
+  preserved
+  blocked
+  continuation status
+
+## Manual Template Workflow
+
+Use `snes-to-ds` when you already know which template you want:
+
+```bash
+uv run ct-convert snes-to-ds \
+  --snes source.srm \
+  --snes-slot 1 \
+  --ds-template template.sav \
+  --ds-slot 1 \
+  --out result.sav \
+  --json-report result.report.json
+```
+
+When the template is already wrapped, output matches the input by default:
+
+```bash
+uv run ct-convert snes-to-ds \
+  --snes source.srm \
+  --snes-slot 1 \
+  --ds-template template.dsv \
+  --ds-slot 1 \
+  --out result.dsv
+```
+
+Overrides:
+
+```bash
+uv run ct-convert snes-to-ds ... --output-raw
+uv run ct-convert snes-to-ds ... --output-dsv
+```
 
 For auto-selected runs, `--json-report` now includes:
 - `template_compatibility`: why the chosen template was compatible, risky, or unknown

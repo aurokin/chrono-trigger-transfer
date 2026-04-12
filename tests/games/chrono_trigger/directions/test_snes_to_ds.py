@@ -12,7 +12,10 @@ from saveconv.core.plans.conversion_plan import (
     PatchWrite,
     PlanMeta,
 )
-from saveconv.core.policies.capability_profiles import CHRONO_TRIGGER_DS_SAFE_V1
+from saveconv.core.policies.capability_profiles import (
+    CHRONO_TRIGGER_DS_DEFAULT,
+    CHRONO_TRIGGER_DS_SAFE_V1,
+)
 from saveconv.core.policies.mismatch_policy import compatible_policy
 from saveconv.games.chrono_trigger.adapters.ds import (
     CHECKSUM_OFFSET,
@@ -335,12 +338,13 @@ def _allowed_offsets_from_writes(
     return allowed_offsets
 
 
-def test_get_default_target_profile_returns_ds_safe_v1() -> None:
+def test_get_default_target_profile_returns_safe_v1() -> None:
     assert get_default_target_profile().profile_id == CHRONO_TRIGGER_DS_SAFE_V1.profile_id
 
 
 def test_available_target_profiles_excludes_non_ds_targets() -> None:
     assert [profile.profile_id for profile in available_target_profiles()] == [
+        "chrono_trigger.ds.default",
         "chrono_trigger.ds.safe_v1",
         "chrono_trigger.ds.safe_v2",
     ]
@@ -1041,6 +1045,48 @@ def test_execute_conversion_reports_playable_output_validation_for_matching_band
         == "late_open_hub"
     )
     assert execution.report.playable_output_validation["output_band"]["band_id"] == "late_open_hub"
+
+
+def test_execute_conversion_keeps_incompatible_template_blocked_after_matching_output_validation(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    direction = SnesToDsDirection()
+
+    def _incompatible_source_output(*_args: object, **_kwargs: object) -> TemplateCompatibility:
+        late_open_band = ProgressionBand(
+            band_id="late_open_hub",
+            label="End of Time / Late-Open Hub",
+            confidence="strong",
+            map_id=464,
+            position={"x": 24, "y": 22},
+            reasons=("forced incompatible compatibility for regression coverage",),
+        )
+        return TemplateCompatibility(
+            classification="incompatible",
+            score=20,
+            source_band=late_open_band,
+            target_band=late_open_band,
+            reasons=("forced incompatible compatibility for regression coverage",),
+        )
+
+    monkeypatch.setattr(
+        "saveconv.games.chrono_trigger.directions.snes_to_ds.score_template_compatibility",
+        _incompatible_source_output,
+    )
+
+    execution = direction.execute_conversion(
+        source_bytes=_make_late_open_snes_raw_file(),
+        source_slot=0,
+        target_bytes=_make_late_open_ds_raw_file(),
+        target_slot=1,
+        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        policy=compatible_policy(),
+    )
+
+    assert execution.report.playable_output_validation is not None
+    assert execution.report.playable_output_validation["classification"] == "matches_template"
+    assert execution.report.playable_output_validation["source_output_classification"] == "incompatible"
+    assert execution.report.outcome_summary["continuation_status"] == "blocked"
 
 
 def test_execute_conversion_reports_unknown_playable_output_when_selected_template_band_unknown(

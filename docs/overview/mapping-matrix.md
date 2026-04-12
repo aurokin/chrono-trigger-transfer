@@ -26,23 +26,23 @@ This matrix separates what is ready now from what is blocked.
 | Character base stats | 6 u8 at `+0x0B..+0x10` | 6 u8 at `+0x12..+0x15,+0x18..+0x19` | Confirmed | Direct byte copy |
 | Character current stats | 6 u8 at `+0x36..+0x3B` | 6 u8 at `+0x44..+0x47,+0x4A..+0x4B` | Confirmed | Direct byte copy |
 | Character equipment | 4 u8 at `+0x27..+0x2A` | 4 u16le at `+0x32..+0x38` | Confirmed | SNES u8→DS u16 via category-prefix crosswalk |
-| Character experience | `+0x15` (u24le) | `+0x1C` (u32le) | Provisional | Direct widening candidate; preserved in the current v2 profile |
+| Character experience | `+0x15` (u24le) | `+0x1C` (u32le) | Provisional | Direct widening candidate; preserved in the current default profile |
 | Character MP | `+0x0E` (u16le) | unknown | Blocked | DS MP offset not located |
-| Weapons inventory | `0x000 + 0x100` flat arrays | `0x06FC`, 111 × 4B | Confirmed | Identity crosswalk; template-aware merge implemented in non-default v2 |
-| Armor inventory | same flat arrays | `0x08B8`, 50 × 4B | Confirmed | Crosswalk confirmed; template-aware merge implemented in non-default v2 |
-| Helmet inventory | same flat arrays | `0x0980`, 39 × 4B | Confirmed | Crosswalk confirmed; template-aware merge implemented in non-default v2 |
-| Accessories inventory | same flat arrays | `0x0A1C`, 59 × 4B | Confirmed | Crosswalk confirmed; template-aware merge implemented in non-default v2 |
-| Consumable items | same flat arrays | `0x0B08`, 43 × 4B | Confirmed | Crosswalk confirmed; template-aware merge implemented in non-default v2 |
-| Key items | same flat arrays | `0x0BB4`, 45 × 4B | Confirmed | Crosswalk confirmed; template-aware merge implemented in non-default v2 |
+| Weapons inventory | `0x000 + 0x100` flat arrays | `0x06FC`, 111 × 4B | Confirmed | Identity crosswalk; template-aware merge implemented in the default migration profile |
+| Armor inventory | same flat arrays | `0x08B8`, 50 × 4B | Confirmed | Crosswalk confirmed; template-aware merge implemented in the default migration profile |
+| Helmet inventory | same flat arrays | `0x0980`, 39 × 4B | Confirmed | Crosswalk confirmed; template-aware merge implemented in the default migration profile |
+| Accessories inventory | same flat arrays | `0x0A1C`, 59 × 4B | Confirmed | Crosswalk confirmed; template-aware merge implemented in the default migration profile |
+| Consumable items | same flat arrays | `0x0B08`, 43 × 4B | Confirmed | Crosswalk confirmed; template-aware merge implemented in the default migration profile |
+| Key items | same flat arrays | `0x0BB4`, 45 × 4B | Confirmed | Crosswalk confirmed; template-aware merge implemented in the default migration profile |
 | Play time | `0x5E3` (6-byte h/m/s) | `0x0D4C` (u32le seconds) | Confirmed | Mirror at `0x21E8`; sub-second precision lost |
 | Map ID | `0x5F3` (u16le) | `0x0428` (u16le) | Provisional | DS read-side field is corroborated on checksum-valid slots, but SNES->DS write remains preserve-target until world/era splitting is resolved |
 | World / era | `0x5F3` | partially mapped | Provisional | Only 3 of ~7 era values confirmed |
 | X/Y position | `0x5F5` | `0x042A` packed `X | (Y << 8)` | Provisional | DS read-side field is corroborated on checksum-valid slots; SNES->DS write remains preserve-target until CT-012 closes |
 | Story / event flags | not confirmed here | not confirmed here | Blocked | Needs dedicated reverse engineering |
 
-## Current v1-safe default write set
+## Current default migration write set
 
-The converter owns exactly these DS writes in v1:
+The default migration profile (`chrono_trigger.ds.default`) now owns:
 
 - target slot checksum
 - target slot save count
@@ -50,20 +50,25 @@ The converter owns exactly these DS writes in v1:
 - target slot character-name buffers
 - target slot Epoch-name buffer
 - target slot active-party bytes
-
-## Current integrated v2-safe write set
-The v2 profile (`chrono_trigger.ds.safe_v2`) is integrated in code but is not the shipping CLI default. It currently adds these owned writes on top of v1:
-
-- everything in v1, plus:
 - target slot character status fields for level, HP, base stats, current stats, and equipment
 - target slot inventory arrays through template-aware merge when a decoded target template inventory is available
 - target slot timer + mirror
+
+Operator-facing reports should summarize that owned surface through
+`outcome_summary.transferred`. The lower-level `mapped_fields` array is still
+useful for debugging exact planner output, but it is no longer the first
+surface users should read.
+
+Legacy internal profile ids:
+
+- `chrono_trigger.ds.safe_v1`: conservative compatibility/debug profile that owns only names, resources, and party
+- `chrono_trigger.ds.safe_v2`: compatibility alias for the current default migration write surface
 
 Integrated but still blocked behind preservation boundaries:
 - target slot map/world word (DS field is confirmed on read, but source world word still carries unresolved era semantics)
 - target slot packed X/Y position (DS field is confirmed on read, but write ownership remains blocked)
 
-## Preserve-only set (both v1 and v2)
+## Preserve-only set (all current DS migration profiles)
 
 The converter preserves these without attempting semantic edits:
 
@@ -78,6 +83,11 @@ The converter preserves these without attempting semantic edits:
 - X/Y position (DS field confirmed on read, but not written)
 - unknown tail bytes
 - `.dsv` footer metadata except what must change to reflect new raw payload size/wrapping
+
+Operator-facing reports should surface this through
+`outcome_summary.preserved` and `outcome_summary.blocked`, then let diagnostics
+drill into `preserved_target_features` and `blocked_field_groups` only when
+needed.
 
 ## Suggested controlled-fixture tasks
 
@@ -111,5 +121,5 @@ Every row in this matrix should eventually carry one of these handling classes i
 - Arena/Lost Sanctum/Dimensional Vortex during future DS → SNES: `lossy`
 - gold overflow when moving into a smaller target range: `lossy`
 - long names that exceed target encoding/length: `lossy` or `ambiguous` depending on policy
-- party mapping in `chrono_trigger.ds.safe_v1`: `exact`
+- party mapping in the default DS migration surface: `exact`
 - inventory crosswalk entries with multiple plausible targets: `ambiguous`

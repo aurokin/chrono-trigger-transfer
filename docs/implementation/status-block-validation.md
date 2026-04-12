@@ -4,7 +4,7 @@ This note records the current evidence boundary for `CT-011`.
 
 It does not widen the shipping write surface by itself. Its job is to explain
 which DS character-status fields are corroborated strongly enough to support the
-current non-default `chrono_trigger.ds.safe_v2` profile, and which fields must
+current default `chrono_trigger.ds.default` migration profile, and which fields must
 still be preserved.
 
 ## Scope
@@ -76,7 +76,7 @@ That machine-readable offset file now also records `current_mp` explicitly as
 ## Confirmed Behavioral Invariants
 
 Across the current corpus, the following invariants are strong enough to support
-the current non-default v2 write boundary:
+the current default migration write boundary:
 
 - `char_id` at `+0x00` is a stable roster index (`0..6`) on populated slots
 - `level_copy` tracks `level`
@@ -144,8 +144,8 @@ The corpus is now strong enough to narrow the remaining CT-011 unknowns:
 
 ## Current Shipping Consequence
 
-- `safe_v1`: does not write DS status blocks
-- `safe_v2`: can write the confirmed subset above, but remains non-default
+- `chrono_trigger.ds.default`: writes the confirmed subset above
+- `chrono_trigger.ds.safe_v1`: legacy conservative profile that does not write DS status blocks
 
 This is intentionally a validation-first state, not a promise that the broader
 status-block surface is solved.
@@ -165,7 +165,7 @@ To close `CT-011` fully, we still need:
 Until better controlled fixtures exist, the practical CT-011 posture is:
 
 - MP remains `unknown`
-- EXP remains preserve-target for the current v2 scope
+- EXP remains preserve-target for the current default migration scope
 - bytes `+0x16/+0x17` and `+0x48/+0x49` are treated as strongly related but not
   mirrorable enough to write
 

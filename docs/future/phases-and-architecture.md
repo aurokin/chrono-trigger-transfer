@@ -143,8 +143,8 @@ Every run should be able to emit:
 Capability profiles are what let the same codebase grow safely.
 
 Examples:
-- `chrono_trigger.ds.safe_v1`
-- `chrono_trigger.ds.inventory_v2`
+- `chrono_trigger.ds.default`
+- legacy `chrono_trigger.ds.safe_v1`
 - `chrono_trigger.snes.safe_v1`
 - `chrono_trigger.snes.progress_v2`
 

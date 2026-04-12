@@ -14,8 +14,8 @@ The product goal is not only "warn about template quality." It is:
 
 This plan assumes the current committed baseline:
 
-- `safe_v1` remains the shipped default
-- `safe_v2` remains the explicit advanced path
+- `chrono_trigger.ds.default` is the shipped default migration profile
+- legacy `safe_v1` / `safe_v2` ids remain available only for compatibility and debugging
 - `template_compatibility` scoring exists in reports
 - `data/progression_band_model.json` and
   `data/portability_matrix.json` are the machine-readable planning inputs
@@ -182,7 +182,7 @@ Required scenarios:
 - compatible same-band template
 - risky but same-family template
 - incompatible template rejected or strongly warned
-- `safe_v2` inventory merge plus preserved target-only progression state
+- default-profile inventory merge plus preserved target-only progression state
 
 Acceptance:
 - the emitted slot reparses cleanly

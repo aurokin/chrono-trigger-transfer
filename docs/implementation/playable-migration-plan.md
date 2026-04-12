@@ -25,9 +25,11 @@ For the current project, that means:
 
 The repo already solves most of the player-state side:
 
-- `safe_v1` owns names, Epoch name, gold, save count, and verified active party
-- `safe_v2` additionally owns confirmed status writes, timer writes, and
+- the default migration profile owns names, Epoch name, gold, save count,
+  verified active party, confirmed status writes, timer writes, and
   template-aware inventory writes when a decoded target template is available
+- the legacy conservative profile exists only for compatibility/debug work and
+  no longer describes the shipping product surface
 
 The remaining product gap is the progression layer:
 

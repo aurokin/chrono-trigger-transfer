@@ -109,11 +109,21 @@ def available_target_profiles() -> tuple[CapabilityProfile, ...]:
     )
 
 
-def get_target_profile(profile_id: str | None = None) -> CapabilityProfile:
-    """Return one compatible target profile by id, or the shipping default."""
+def get_target_profile(
+    profile_id: str | None = None,
+    *,
+    default_profile_id: str | None = None,
+) -> CapabilityProfile:
+    """Return one compatible target profile by id, or one caller-selected default."""
 
     selected_profile_id = (
-        SnesToDsDirectionSpec().default_target_profile if profile_id is None else profile_id
+        (
+            SnesToDsDirectionSpec().default_target_profile
+            if default_profile_id is None
+            else default_profile_id
+        )
+        if profile_id is None
+        else profile_id
     )
     for profile in available_target_profiles():
         if profile.profile_id == selected_profile_id:

@@ -10,21 +10,21 @@
   ],
   "field_groups": {
     "party_names_resources": {
-      "current_state": "owned_safe_v1",
+      "current_state": "owned_default_core",
       "user_value": "high",
       "bidirectional_value": "high",
       "evidence": "confirmed",
       "next_action": "regression_only"
     },
     "character_status_subset": {
-      "current_state": "owned_safe_v2_partial",
+      "current_state": "owned_default_partial",
       "user_value": "high",
       "bidirectional_value": "high",
       "evidence": "confirmed",
       "next_action": "fixture_validation"
     },
     "inventory": {
-      "current_state": "owned_safe_v2_template_aware",
+      "current_state": "owned_default_template_aware",
       "user_value": "high",
       "bidirectional_value": "high",
       "evidence": "confirmed",

@@ -11,7 +11,7 @@ from collections.abc import Sequence
 from contextlib import suppress
 from dataclasses import dataclass, replace
 from pathlib import Path
-from typing import Literal
+from typing import Literal, cast
 
 from saveconv import __version__
 from saveconv.core.errors import SaveconvError
@@ -159,7 +159,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     parser = argparse.ArgumentParser(
         prog="ct-convert",
-        description="Chrono Trigger save conversion tooling.",
+        description=(
+            "Chrono Trigger save conversion tooling. Use auto-snes-to-ds for the "
+            "standard migration workflow; use snes-to-ds when you need to supply "
+            "a template manually."
+        ),
     )
     parser.add_argument(
         "--version",
@@ -170,7 +174,7 @@ def build_parser() -> argparse.ArgumentParser:
     snes_to_ds = add_resolution_args(
         subparsers.add_parser(
             "snes-to-ds",
-            help="Convert one SNES slot into one DS template slot.",
+            help="Manual workflow: convert one SNES slot into one chosen DS template slot.",
         )
     )
     snes_to_ds.add_argument("--snes", required=True, help="Path to a raw Chrono Trigger SNES save.")
@@ -197,8 +201,10 @@ def build_parser() -> argparse.ArgumentParser:
         "--target-profile",
         choices=[profile.profile_id for profile in available_target_profiles()],
         help=(
-            "Target capability profile. Defaults to the shipping safe_v1 profile; "
-            "use chrono_trigger.ds.safe_v2 for the advanced non-default write surface."
+            "Maintenance/debug capability-profile override. Defaults to "
+            "chrono_trigger.ds.safe_v1 on the manual path so hand-picked templates "
+            "stay conservative by default. Use chrono_trigger.ds.default or "
+            "safe_v2 explicitly when you need the broader migration write surface."
         ),
     )
     snes_to_ds.add_argument(
@@ -267,7 +273,10 @@ def build_parser() -> argparse.ArgumentParser:
     auto_snes_to_ds = add_resolution_args(
         subparsers.add_parser(
             "auto-snes-to-ds",
-            help="Auto-pick the best curated DS template and convert one SNES slot.",
+            help=(
+                "Primary workflow: auto-pick the best curated DS template and "
+                "convert one SNES slot."
+            ),
         )
     )
     auto_snes_to_ds.add_argument(
@@ -286,8 +295,10 @@ def build_parser() -> argparse.ArgumentParser:
         "--target-profile",
         choices=[profile.profile_id for profile in available_target_profiles()],
         help=(
-            "Target capability profile. Defaults to the shipping safe_v1 profile; "
-            "use chrono_trigger.ds.safe_v2 for the advanced non-default write surface."
+            "Maintenance/debug capability-profile override. Defaults to "
+            "chrono_trigger.ds.default, which uses the standard migration write "
+            "surface behind auto template-selection policy gates. Legacy "
+            "safe_v1/safe_v2 ids remain available for compatibility and debugging."
         ),
     )
     auto_snes_to_ds.add_argument(
@@ -683,12 +694,16 @@ def run_snes_to_ds(args: argparse.Namespace) -> int:
         print(f"error: {exc}", file=sys.stderr)
         return 2
     try:
-        return _finalize_execution_output(
+        result = _finalize_execution_output(
             execution,
             output_path=output_path,
             report_path=report_path,
             dry_run=args.dry_run,
         )
+        summary = _report_outcome_summary(execution)
+        if result == 0 and summary is not None:
+            print(summary, file=sys.stderr)
+        return result
     except (OSError, SaveconvError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
@@ -771,6 +786,35 @@ def _auto_template_summary(execution: SnesToDsExecution) -> str | None:
     return summary
 
 
+def _format_group_list(groups: object) -> str:
+    if not isinstance(groups, list) or not groups:
+        return "none"
+    items = [item for item in cast(list[object], groups) if isinstance(item, str)]
+    return ", ".join(items) if items else "none"
+
+
+def _report_outcome_summary(execution: SnesToDsExecution) -> str | None:
+    outcome_summary_payload = execution.report.to_dict().get("outcome_summary")
+    if not isinstance(outcome_summary_payload, dict):
+        return None
+    outcome_summary = cast(dict[str, object], outcome_summary_payload)
+    transferred = _format_group_list(outcome_summary.get("transferred"))
+    preserved = _format_group_list(outcome_summary.get("preserved"))
+    blocked = _format_group_list(outcome_summary.get("blocked"))
+    resolution_status = outcome_summary.get("resolution_status")
+    continuation_status = outcome_summary.get("continuation_status")
+    if not isinstance(resolution_status, str) or not isinstance(continuation_status, str):
+        return None
+    return (
+        "outcome: "
+        f"transferred {transferred}; "
+        f"preserved {preserved}; "
+        f"blocked {blocked}; "
+        f"resolution {resolution_status}; "
+        f"continuation {continuation_status}"
+    )
+
+
 def _prepare_auto_snes_to_ds_execution(
     args: argparse.Namespace,
 ) -> tuple[SnesToDsExecution, Path | None, Path | None]:
@@ -825,7 +869,10 @@ def _prepare_auto_snes_to_ds_execution(
         source_slot=args.snes_slot - 1,
         target_bytes=template_path.read_bytes(),
         target_slot=selected.candidate.slot_number - 1,
-        profile=get_target_profile(getattr(args, "target_profile", None)),
+        profile=get_target_profile(
+            getattr(args, "target_profile", None),
+            default_profile_id="chrono_trigger.ds.default",
+        ),
         policy=policy,
         supplied_decisions=file_decisions,
         cli_overrides=cli_decisions,
@@ -858,9 +905,12 @@ def run_auto_snes_to_ds(args: argparse.Namespace) -> int:
             report_path=report_path,
             dry_run=args.dry_run,
         )
-        summary = _auto_template_summary(execution)
-        if result == 0 and summary is not None:
-            print(summary, file=sys.stderr)
+        template_summary = _auto_template_summary(execution)
+        outcome_summary = _report_outcome_summary(execution)
+        if result == 0 and template_summary is not None:
+            print(template_summary, file=sys.stderr)
+        if result == 0 and outcome_summary is not None:
+            print(outcome_summary, file=sys.stderr)
         return result
     except (OSError, SaveconvError) as exc:
         print(f"error: {exc}", file=sys.stderr)

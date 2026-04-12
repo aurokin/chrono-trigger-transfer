@@ -46,6 +46,8 @@ TemplateSupportLevel = Literal["trusted", "supporting_only"]
 TemplateSelectionPolicyAction = Literal["allow", "require_override", "block"]
 TemplateSpawnSafetyLevel = Literal["trusted_anchor", "conditional_anchor", "supporting_only"]
 TemplatePartyMatchLevel = Literal["exact", "near", "partial", "none", "unknown"]
+ContinuationStatus = Literal["trusted", "risky", "blocked", "unknown"]
+ResolutionStatus = Literal["resolved", "needs_decision"]
 
 
 def _load_safe_spawn_profiles() -> dict[str, dict[str, object]]:
@@ -138,9 +140,21 @@ class PlayableOutputValidationPayload(TypedDict):
     reasons: list[str]
 
 
+class OutcomeSummaryPayload(TypedDict):
+    transferred: list[str]
+    preserved: list[str]
+    blocked: list[str]
+    resolution_status: ResolutionStatus
+    continuation_status: ContinuationStatus
+
+
 @dataclass(frozen=True, slots=True)
 class ConversionReport:
-    """Structured report describing a conversion attempt."""
+    """Structured report describing a conversion attempt.
+
+    `outcome_summary` is the primary operator-facing summary. The other
+    field-level arrays remain available as machine-readable diagnostics.
+    """
 
     status: ReportStatus
     meta: PlanMeta
@@ -159,13 +173,26 @@ class ConversionReport:
     template_compatibility: TemplateCompatibilityPayload | None = None
     template_selection: TemplateSelectionPayload | None = None
     playable_output_validation: PlayableOutputValidationPayload | None = None
+    outcome_summary: OutcomeSummaryPayload | None = None
 
     def to_dict(self) -> dict[str, object]:
         """Serialize to a schema-shaped dictionary."""
 
+        outcome_summary = self.outcome_summary
+        if outcome_summary is None:
+            outcome_summary = _build_outcome_summary(
+                mapped_fields=self.mapped_fields,
+                unresolved_decision_requests=self.unresolved_decision_requests,
+                preserved_target_features=self.preserved_target_features,
+                blocked_field_groups=self.blocked_field_groups,
+                template_compatibility=self.template_compatibility,
+                template_selection=self.template_selection,
+                playable_output_validation=self.playable_output_validation,
+            )
         return {
             "status": self.status,
             "meta": asdict(self.meta),
+            "outcome_summary": outcome_summary,
             "mapped_fields": list(self.mapped_fields),
             "issues": [asdict(item) for item in self.issues],
             "assumptions": [item.to_dict() for item in self.assumptions],
@@ -231,6 +258,112 @@ def _playable_output_status(
         return "ok"
     classification = playable_output_validation.get("classification")
     return "ok" if classification == "matches_template" else "warning"
+
+
+def _field_group_from_field_path(field: str) -> str | None:
+    remainder = (
+        field.removeprefix("canonical.")
+        if field.startswith("canonical.")
+        else field
+    )
+    remainder = remainder.split(".", 1)[0]
+    remainder = remainder.split("[", 1)[0]
+    return remainder or None
+
+
+def _sorted_group_list(groups: set[str]) -> list[str]:
+    preferred_order = (
+        "names",
+        "resources",
+        "party",
+        "characters",
+        "inventory",
+        "progress",
+    )
+    ordered: list[str] = [group for group in preferred_order if group in groups]
+    ordered.extend(sorted(group for group in groups if group not in preferred_order))
+    return ordered
+
+
+def _derive_continuation_status(
+    *,
+    template_compatibility: TemplateCompatibilityPayload | None,
+    template_selection: TemplateSelectionPayload | None,
+    playable_output_validation: PlayableOutputValidationPayload | None,
+) -> ContinuationStatus:
+    override_required = False
+    template_classification = None
+    if template_compatibility is not None:
+        template_classification = template_compatibility["classification"]
+    if template_selection is not None:
+        action = template_selection["selection_policy"]["action"]
+        if action == "block":
+            return "blocked"
+        if action == "require_override":
+            override_required = True
+    if template_classification == "incompatible":
+        return "blocked"
+    if override_required:
+        return "risky"
+    if playable_output_validation is not None:
+        classification = playable_output_validation["classification"]
+        source_output = playable_output_validation["source_output_classification"]
+        if classification == "matches_template":
+            if (
+                source_output == "compatible"
+                and template_selection is not None
+                and template_selection["selection_policy"]["action"] == "allow"
+            ):
+                return "trusted"
+            return "risky"
+        if classification == "shifted":
+            return "risky"
+        return "unknown"
+    if template_classification is not None:
+        if template_classification == "compatible":
+            return "risky"
+        if template_classification == "risky":
+            return "risky"
+        return "unknown"
+    return "unknown"
+
+
+def _build_outcome_summary(
+    *,
+    mapped_fields: tuple[str, ...],
+    unresolved_decision_requests: tuple[DecisionRequest, ...],
+    preserved_target_features: tuple[PreservedTargetFeature, ...],
+    blocked_field_groups: tuple[BlockedFieldGroup, ...],
+    template_compatibility: TemplateCompatibilityPayload | None,
+    template_selection: TemplateSelectionPayload | None,
+    playable_output_validation: PlayableOutputValidationPayload | None,
+) -> OutcomeSummaryPayload:
+    transferred_groups = {
+        group
+        for field in mapped_fields
+        for group in (_field_group_from_field_path(field),)
+        if group is not None
+    }
+    preserved_groups = {
+        group
+        for feature in preserved_target_features
+        for group in (_field_group_from_field_path(feature.field),)
+        if group is not None
+    }
+    blocked_groups = {item.group for item in blocked_field_groups}
+    return {
+        "transferred": _sorted_group_list(transferred_groups),
+        "preserved": _sorted_group_list(preserved_groups),
+        "blocked": _sorted_group_list(blocked_groups),
+        "resolution_status": (
+            "needs_decision" if unresolved_decision_requests else "resolved"
+        ),
+        "continuation_status": _derive_continuation_status(
+            template_compatibility=template_compatibility,
+            template_selection=template_selection,
+            playable_output_validation=playable_output_validation,
+        ),
+    }
 
 
 def _is_progression_band_payload(
@@ -553,4 +686,13 @@ def build_conversion_report(
         template_compatibility=normalized_template_compatibility,
         template_selection=normalized_template_selection,
         playable_output_validation=normalized_playable_output_validation,
+        outcome_summary=_build_outcome_summary(
+            mapped_fields=plan.mapped_fields(),
+            unresolved_decision_requests=plan.decision_requests,
+            preserved_target_features=plan.preserved_target_features,
+            blocked_field_groups=plan.blocked_field_groups,
+            template_compatibility=normalized_template_compatibility,
+            template_selection=normalized_template_selection,
+            playable_output_validation=normalized_playable_output_validation,
+        ),
     )

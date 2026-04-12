@@ -126,12 +126,17 @@ Every conversion report must include:
 
 - source format and slot
 - target format and slot
-- mapped fields
-- preserved target-only features
+- outcome summary suitable for operator-facing presentation
+- low-level diagnostics for exact mapped fields
+- low-level diagnostics for preserved target-only features
 - assumptions applied automatically
 - dropped, clamped, truncated, downgraded, or skipped source semantics
 - unresolved decision requests
 - applied user or policy decisions
+
+`outcome_summary` is the primary user-facing contract. Arrays such as
+`mapped_fields`, `preserved_target_features`, and `blocked_field_groups`
+remain normative machine-readable diagnostics that explain the summary.
 
 ## Sidecar Policy
 

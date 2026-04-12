@@ -109,13 +109,13 @@ The committed progress planner therefore:
 - preserves position
 - preserves story state
 
-This matches the current non-default `safe_v2` boundary and keeps the shipped
-default `safe_v1` narrower still.
+This matches the current default migration boundary while preserving the legacy
+conservative profile as a narrower compatibility/debug option.
 
 ## Current Shipping Consequence
 
-- `safe_v1`: does not write progress/location fields
-- `safe_v2`: for progress/location fields, writes only timer + mirror
+- `chrono_trigger.ds.default`: for progress/location fields, writes only timer + mirror
+- `chrono_trigger.ds.safe_v1`: legacy conservative profile that does not write progress/location fields
 
 ## Remaining CT-012 Work
 

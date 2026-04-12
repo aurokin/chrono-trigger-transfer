@@ -301,8 +301,8 @@ successfully elsewhere.
 
 ## Current Working Conclusion
 
-This design is now implemented behind the non-default
-`chrono_trigger.ds.safe_v2` profile.
+This design is now implemented in the default
+`chrono_trigger.ds.default` migration profile.
 
 Current boundary:
 
@@ -310,8 +310,8 @@ Current boundary:
   mapped and the target template inventory decodes cleanly
 - duplicate shared target IDs, DS-exclusive items, and other preserve-target
   cases remain explicit plan issues instead of silent rewrites
-- the shipping/default `safe_v1` profile still leaves inventory untouched
+- the legacy conservative `safe_v1` profile still leaves inventory untouched
 
 The next inventory milestone is no longer designing the merge contract. It is
-deciding whether the current `safe_v2` inventory write surface is ready for any
+deciding whether the current default inventory write surface is ready for any
 wider exposure after more end-to-end validation and operator polish.

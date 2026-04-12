@@ -40,8 +40,22 @@ CHRONO_TRIGGER_DS_SAFE_V1 = CapabilityProfile(
     target_format="ds-raw",
     write_enabled_field_groups=frozenset({"names", "resources", "party"}),
     description=(
-        "Safe SNES->DS write ownership for character names, Epoch name, money, "
-        "save count, and verified active-party bytes."
+        "Legacy conservative SNES->DS compatibility profile for character names, "
+        "Epoch name, money, save count, and verified active-party bytes."
+    ),
+)
+
+CHRONO_TRIGGER_DS_DEFAULT = CapabilityProfile(
+    profile_id="chrono_trigger.ds.default",
+    game="chrono-trigger",
+    target_format="ds-raw",
+    write_enabled_field_groups=frozenset({
+        "names", "resources", "party", "characters", "inventory", "progress",
+    }),
+    description=(
+        "Default SNES->DS migration profile for names, resources, party, confirmed "
+        "character stats and equipment, timer mirroring, and template-aware inventory "
+        "merge writes. World/map work remains behind preservation boundaries."
     ),
 )
 
@@ -49,14 +63,9 @@ CHRONO_TRIGGER_DS_SAFE_V2 = CapabilityProfile(
     profile_id="chrono_trigger.ds.safe_v2",
     game="chrono-trigger",
     target_format="ds-raw",
-    write_enabled_field_groups=frozenset({
-        "names", "resources", "party", "characters", "inventory", "progress",
-    }),
+    write_enabled_field_groups=CHRONO_TRIGGER_DS_DEFAULT.write_enabled_field_groups,
     description=(
-        "Integrated advanced SNES->DS write ownership for names, resources, party, "
-        "confirmed character stats and equipment, timer mirroring, and template-aware "
-        "inventory merge writes. World/map work remains behind preservation boundaries. "
-        "Not the shipping CLI default."
+        "Legacy compatibility alias matching the default SNES->DS migration profile."
     ),
 )
 
@@ -73,6 +82,7 @@ def default_profiles() -> tuple[CapabilityProfile, ...]:
     """Return the built-in capability profiles shipped by the package."""
 
     return (
+        CHRONO_TRIGGER_DS_DEFAULT,
         CHRONO_TRIGGER_DS_SAFE_V1,
         CHRONO_TRIGGER_DS_SAFE_V2,
         CHRONO_TRIGGER_SNES_SAFE_V1,

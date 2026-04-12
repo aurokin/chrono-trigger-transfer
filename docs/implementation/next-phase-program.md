@@ -9,8 +9,8 @@ as a blocker.
 ## Scope
 
 This program is the bridge between:
-- the current shipped/default `safe_v1` SNES -> DS converter,
-- the partially integrated `safe_v2` research boundary,
+- the current shipped/default `chrono_trigger.ds.default` SNES -> DS migration surface,
+- the remaining legacy compatibility/debug profile boundaries,
 - the normalized local archive in
   `local-data/agent-ingest/claude-findings/`,
 - and the remaining roadmap items from `CT-011` onward.
@@ -124,7 +124,7 @@ Expected outputs:
 
 Unlocks:
 - honest closure of CT-011 as far as current evidence allows
-- cleaner boundary for any future `safe_v2` widening
+- cleaner boundary for any future migration-surface widening
 
 ### Stream C — CT-012 Validation Closure
 
@@ -219,8 +219,8 @@ Expected outputs:
 Current status:
 - the design target now exists in
   [inventory-merge-design.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/inventory-merge-design.md)
-- the deterministic merge helper now exists in code, and the non-default
-  `safe_v2` profile owns the six DS inventory category arrays when a decoded
+- the deterministic merge helper now exists in code, and the default migration
+  profile owns the six DS inventory category arrays when a decoded
   target template inventory is available
 - the next implementation step should validate and productize that boundary,
   not revisit the item-ID crosswalk itself
@@ -264,7 +264,7 @@ Choose this if:
 - and the team wants the next meaningful feature expansion.
 
 Roadmap impact:
-- likely highest user-visible value after the current `safe_v1` surface
+- likely highest user-visible value after the current default migration surface
 
 ### Branch 2 — Reverse-Direction Scaffolding
 
@@ -285,7 +285,7 @@ Choose this if:
 Typical targets:
 - operator examples
 - fixture-driven example reports
-- clearer `safe_v1` vs `safe_v2` posture in CLI/docs
+- clearer default-migration vs legacy-profile posture in CLI/docs
 - roundtrip invariant framing
 
 ## Work Buckets

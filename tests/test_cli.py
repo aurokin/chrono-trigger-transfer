@@ -13,6 +13,7 @@ from saveconv import __version__
 from saveconv.cli import (
     _finalize_execution_output,
     _raise_for_existing_alias,
+    _report_outcome_summary,
     build_parser,
     main,
 )
@@ -295,7 +296,7 @@ def _mock_execution(*, output_bytes: bytes | None) -> SnesToDsExecution:
                 game="chrono-trigger",
                 source_format="snes-raw",
                 target_format="ds-raw",
-                target_profile="chrono_trigger.ds.safe_v1",
+                target_profile="chrono_trigger.ds.default",
                 source_slot=0,
                 target_slot=1,
             ),
@@ -308,7 +309,7 @@ def _mock_execution(*, output_bytes: bytes | None) -> SnesToDsExecution:
                 game="chrono-trigger",
                 source_format="snes-raw",
                 target_format="ds-raw",
-                target_profile="chrono_trigger.ds.safe_v1",
+                target_profile="chrono_trigger.ds.default",
                 source_slot=0,
                 target_slot=1,
             ),
@@ -623,7 +624,7 @@ def test_main_auto_snes_to_ds_requires_out_without_dry_run(
     assert "--out is required unless --dry-run is used" in capsys.readouterr().err
 
 
-def test_main_auto_snes_to_ds_skips_summary_when_report_lacks_template_metadata(
+def test_main_auto_snes_to_ds_skips_template_summary_when_report_lacks_template_metadata(
     tmp_path: Path,
     capsys: pytest.CaptureFixture[str],
     monkeypatch: pytest.MonkeyPatch,
@@ -637,6 +638,139 @@ def test_main_auto_snes_to_ds_skips_summary_when_report_lacks_template_metadata(
         return _mock_execution(output_bytes=b"abc"), out_path, None
 
     monkeypatch.setattr("saveconv.cli._prepare_auto_snes_to_ds_execution", _mock_prepare)
+
+    assert (
+        main(
+            [
+                "auto-snes-to-ds",
+                "--snes",
+                str(snes_path),
+                "--snes-slot",
+                "1",
+                "--out",
+                str(out_path),
+            ]
+        )
+        == 0
+    )
+
+    captured = capsys.readouterr()
+    assert captured.out.strip() == str(out_path)
+    assert "selected template:" not in captured.err
+    assert (
+        "outcome: transferred none; preserved none; blocked none; resolution resolved; continuation unknown"
+        in captured.err
+    )
+
+
+def test_report_outcome_summary_returns_none_for_non_dict_payload() -> None:
+    execution = _mock_execution(output_bytes=None)
+    execution = SnesToDsExecution(
+        plan=execution.plan,
+        report=ConversionReport(
+            status=execution.report.status,
+            meta=execution.report.meta,
+            mapped_fields=execution.report.mapped_fields,
+            outcome_summary=cast(Any, "bad"),
+        ),
+        output_bytes=execution.output_bytes,
+        output_format=execution.output_format,
+    )
+
+    assert _report_outcome_summary(execution) is None
+
+
+def test_report_outcome_summary_returns_none_for_non_string_status_fields() -> None:
+    execution = _mock_execution(output_bytes=None)
+    execution = SnesToDsExecution(
+        plan=execution.plan,
+        report=ConversionReport(
+            status=execution.report.status,
+            meta=execution.report.meta,
+            mapped_fields=execution.report.mapped_fields,
+            outcome_summary=cast(
+                Any,
+                {
+                    "transferred": [],
+                    "preserved": [],
+                    "blocked": [],
+                    "resolution_status": [],
+                    "continuation_status": 7,
+                },
+            ),
+        ),
+        output_bytes=execution.output_bytes,
+        output_format=execution.output_format,
+    )
+
+    assert _report_outcome_summary(execution) is None
+
+
+def test_main_snes_to_ds_skips_outcome_summary_when_helper_returns_none(
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    snes_path = tmp_path / "source.srm"
+    ds_template_path = tmp_path / "template.sav"
+    out_path = tmp_path / "result.sav"
+    _write_snes_fixture(snes_path)
+    _write_ds_raw_fixture(ds_template_path)
+
+    def _mock_execute_conversion(self: SnesToDsDirection, **_: object) -> SnesToDsExecution:
+        del self
+        return _mock_execution(output_bytes=b"abc")
+
+    def _no_outcome_summary(execution: object) -> None:
+        del execution
+        return None
+
+    monkeypatch.setattr(SnesToDsDirection, "execute_conversion", _mock_execute_conversion)
+    monkeypatch.setattr("saveconv.cli._report_outcome_summary", _no_outcome_summary)
+
+    assert (
+        main(
+            [
+                "snes-to-ds",
+                "--snes",
+                str(snes_path),
+                "--snes-slot",
+                "1",
+                "--ds-template",
+                str(ds_template_path),
+                "--ds-slot",
+                "2",
+                "--out",
+                str(out_path),
+            ]
+        )
+        == 0
+    )
+
+    captured = capsys.readouterr()
+    assert captured.out.strip() == str(out_path)
+    assert captured.err == ""
+
+
+def test_main_auto_snes_to_ds_skips_outcome_summary_when_helper_returns_none(
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    snes_path = tmp_path / "source.srm"
+    out_path = tmp_path / "result.sav"
+    _write_snes_fixture(snes_path)
+
+    def _mock_prepare(args: object) -> tuple[SnesToDsExecution, Path | None, Path | None]:
+        del args
+        return _mock_execution(output_bytes=b"abc"), out_path, None
+
+    def _no_outcome_summary(execution: object) -> None:
+        del execution
+        return None
+
+    monkeypatch.setattr("saveconv.cli._prepare_auto_snes_to_ds_execution", _mock_prepare)
+    monkeypatch.setattr("saveconv.cli._report_outcome_summary", _no_outcome_summary)
 
     assert (
         main(

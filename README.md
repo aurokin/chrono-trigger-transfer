@@ -11,11 +11,11 @@
 - Implemented: core contracts/registry scaffold, SNES raw save adapter, DS raw save adapter, DeSmuME `.dsv` wrapper adapter, the direction-neutral Chrono Trigger IR, the first safe field-planner bundle with target capability profiles, the safe DS target-slot patch writer, the mismatch/loss decision plumbing that planners and reports depend on, and the first real SNES -> DS conversion CLI path.
 - Validated locally with `uv run pytest -q`, `uv run basedpyright`, and `uv run ruff check src tests`.
 - DS adapter work now covers raw `.sav` parsing, IR extraction, real-save validation notes, and `.dsv` unwrap/rewrap support.
-- CT-005 is now in place: names, resources, and verified active-party bytes ship under `chrono_trigger.ds.safe_v1`. An integrated `chrono_trigger.ds.safe_v2` profile now exists in code for broader character/progress work, and now also owns template-aware inventory writes when a decoded target template is available. World/map research remains behind preservation boundaries.
+- CT-005 is now in place: the shipping default migration profile now owns names, resources, verified active-party bytes, confirmed character/progress work, and template-aware inventory writes when a decoded target template is available. Legacy `chrono_trigger.ds.safe_v1` and `chrono_trigger.ds.safe_v2` ids remain in code as compatibility/debug profile selectors. World/map research remains behind preservation boundaries.
 - CT-006 is now in place: the DS slot writer patches exactly one target slot, applies only explicit plan writes, recomputes only that slot checksum, and preserves all other bytes including non-target slots, DS header bytes, and unknown tail bytes.
 - CT-005A is now in place: policy-aware plan resolution, decisions-file loading, reusable CLI decision parsing helpers for future conversion commands, prompt-bundle derivation, sidecar manifest scaffolding, and report construction from resolved plans.
 - CT-007 is now in place: `ct-convert snes-to-ds` can parse one SNES slot, normalize a raw or `.dsv` DS template, build and resolve the conversion plan, dry-run the plan as JSON, apply the DS writer, rewrap `.dsv` output when needed, and emit a machine-readable report file.
-- The CLI now also exposes explicit target-profile selection for advanced runs; use `--target-profile chrono_trigger.ds.safe_v2` to opt into the broader non-default write surface.
+- The CLI still exposes explicit target-profile selection for advanced runs. The operator-facing `auto-snes-to-ds` path defaults to the broad `chrono_trigger.ds.default` migration surface, while manual `snes-to-ds` stays conservative by default with `chrono_trigger.ds.safe_v1`. Legacy `safe_v1` / `safe_v2` ids remain available for compatibility and debugging.
 - CT-008 is now in place: byte-diff and regression coverage proves non-target bytes remain unchanged across raw and wrapped conversion outputs, known owned fields re-parse correctly after writes, and wrapper/ambiguity edge cases are covered end to end.
 - Stable DS comparison workflow:
   `uv run ct-convert inspect-ds-raw <path>`,
@@ -37,7 +37,7 @@
 - CT-009 is now closed: the expanded public/local DS raw corpus corroborates the full active-party roster order `0 = Crono`, `1 = Marle`, `2 = Lucca`, `3 = Robo`, `4 = Frog`, `5 = Ayla`, `6 = Magus`, with `0x80` as the empty padding marker. The machine-readable source of truth lives in [verified_party_ids.json](/home/auro/code/chrono_trigger_transfer/data/verified_party_ids.json).
 - DS real-save validation is now documented in [docs/implementation/real-save-validation.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/real-save-validation.md). Remaining unresolved DS semantics are adjacent metadata near the party region plus later item, status, and progress tickets.
 - CT-011 and CT-012 validation now have dedicated tracking notes in [docs/implementation/status-block-validation.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/status-block-validation.md) and [docs/implementation/progress-validation.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/progress-validation.md) so future profile widening can be evidence-driven instead of speculative.
-- The inventory merge contract is captured in [docs/implementation/inventory-merge-design.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/inventory-merge-design.md), and the current non-default `safe_v2` profile now implements that merge for the six DS category arrays.
+- The inventory merge contract is captured in [docs/implementation/inventory-merge-design.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/inventory-merge-design.md), and the current default migration profile now implements that merge for the six DS category arrays.
 - The current product gap is no longer basic player-state transfer. It is
   progression compatibility. The next user-value push is documented in
   [docs/implementation/playable-migration-plan.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/playable-migration-plan.md):
@@ -79,6 +79,13 @@
   `template_selection` in the JSON report path. Real write reports now also
   include `playable_output_validation`, which reparses the emitted DS slot and
   checks whether it still lands in the selected template band.
+- The operator-facing default path is now `auto-snes-to-ds`. Successful manual
+  and auto conversions now also emit a concise grouped outcome summary covering
+  transferred state, preserved state, blocked groups, and current continuation
+  posture.
+- JSON reports now put `outcome_summary` ahead of the lower-level planner
+  arrays. Treat that summary as the first user-facing result; the lower-level
+  planner arrays remain available for diagnostics and tooling.
 - Ranked template output now also carries fixture-family metadata and prefers
   distinct families within the same score tier, so the top few candidates are
   less likely to be near-duplicate slots from the same file.

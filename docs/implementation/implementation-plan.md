@@ -93,15 +93,15 @@ Writers should not infer new mapping decisions.
 A target profile should declare which field groups are allowed for that target/version.
 
 Examples:
+- `chrono_trigger.ds.default`
 - `chrono_trigger.ds.safe_v1`
 - `chrono_trigger.snes.safe_v1`
-- `chrono_trigger.ds.expanded_inventory_v2`
 
 For the current DS inventory expansion path, the merge contract itself is now
 documented separately in
 [inventory-merge-design.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/inventory-merge-design.md).
-That note now describes the planner boundary that the non-default
-`chrono_trigger.ds.safe_v2` profile implements for template-aware inventory
+That note now describes the planner boundary that the default
+`chrono_trigger.ds.default` profile implements for template-aware inventory
 writes.
 
 ## Work order
@@ -193,12 +193,13 @@ This task is required so planners can be deterministic and auditable when featur
 
 ### Task P1.4 — Target capability profiles
 Create explicit profiles for:
+- `chrono_trigger.ds.default`
 - `chrono_trigger.ds.safe_v1`
 - `chrono_trigger.snes.safe_v1` (mostly parse-only / no shipping direction yet)
 
 These profiles are what future reverse work should expand rather than adding ad hoc conditionals.
 
-## P2 — ship the safe SNES → DS MVP
+## P2 — ship the SNES → DS MVP
 
 ### Task P2.1 — Enable v1 write set
 Turn on:
@@ -351,6 +352,9 @@ A planner should now return a structured result containing:
 - `sidecar_payload` (optional)
 
 That contract is what makes ambiguity handling and lossy reporting testable at small-unit scope.
+Conversion reports built from those plans should surface `outcome_summary`
+first for operator-facing consumers, while retaining the lower-level planner
+arrays as machine-readable diagnostics that users only inspect on demand.
 
 ## CLI/library requirements
 

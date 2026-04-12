@@ -2,10 +2,12 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://local.invalid/conversion-report.schema.json",
   "title": "Chrono Trigger Conversion Report",
+  "description": "Structured conversion report. Read outcome_summary first for the operator-facing result, then use the remaining fields for diagnostics and automation.",
   "type": "object",
   "required": [
     "status",
     "meta",
+    "outcome_summary",
     "mapped_fields",
     "issues",
     "assumptions",
@@ -63,7 +65,61 @@
       },
       "additionalProperties": true
     },
+    "outcome_summary": {
+      "description": "Primary operator-facing summary. Use this first when presenting run results to users.",
+      "type": "object",
+      "required": [
+        "transferred",
+        "preserved",
+        "blocked",
+        "resolution_status",
+        "continuation_status"
+      ],
+      "properties": {
+        "transferred": {
+          "description": "Grouped save areas written from the source save.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "preserved": {
+          "description": "Grouped target/template areas intentionally kept instead of overwritten.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "blocked": {
+          "description": "Grouped areas the active workflow does not own yet.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "resolution_status": {
+          "description": "Whether the plan is fully resolved for execution or still needs operator decisions.",
+          "type": "string",
+          "enum": [
+            "resolved",
+            "needs_decision"
+          ]
+        },
+        "continuation_status": {
+          "description": "High-level continuation posture after template selection and output validation.",
+          "type": "string",
+          "enum": [
+            "trusted",
+            "risky",
+            "blocked",
+            "unknown"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
     "mapped_fields": {
+      "description": "Detailed machine-readable field paths owned by the plan. Prefer outcome_summary.transferred for user-facing summaries.",
       "type": "array",
       "items": {
         "type": "string"
@@ -100,12 +156,14 @@
       }
     },
     "preserved_target_features": {
+      "description": "Detailed preserved target/template items. Prefer outcome_summary.preserved for user-facing summaries.",
       "type": "array",
       "items": {
         "type": "object"
       }
     },
     "blocked_field_groups": {
+      "description": "Detailed blocked groups with reasons. Prefer outcome_summary.blocked for user-facing summaries.",
       "type": "array",
       "items": {
         "type": "object"

@@ -87,7 +87,7 @@
           "size": 4,
           "encoding": "u32le",
           "status": "provisional",
-          "notes": "Scales with level across the populated-slot corpus, but public edited saves show widely divergent same-level values, including multiple level-99 saves at 9,999,999 EXP. Preserved in safe_v2 until controlled fixtures support anything stronger."
+          "notes": "Scales with level across the populated-slot corpus, but public edited saves show widely divergent same-level values, including multiple level-99 saves at 9,999,999 EXP. Preserved in the default migration profile until controlled fixtures support anything stronger."
         },
         "unknown_stat_0x16": {
           "offset": 22,
@@ -292,8 +292,8 @@
     ],
     "preserve_everything_else": true,
     "unowned_notes": [
-      "exp: probable DS field; current corpus divergence is too large for safe_v2 ownership",
-      "inventory arrays: target-aware merge not implemented",
+      "exp: probable DS field; current corpus divergence is too large for default-profile ownership",
+      "inventory arrays: default-profile writes require a decoded target template inventory and still preserve DS-exclusive template state",
       "current_mp: DS offset unknown; no corroborated candidate in the current corpus",
       "story_state: not mapped",
       "map_id: DS read-side field is confirmed, but SNES source world word still carries unresolved era semantics",

@@ -32,6 +32,7 @@ from saveconv.core.plans.conversion_plan import (
 )
 from saveconv.core.plans.report import ConversionReport
 from saveconv.core.policies.capability_profiles import (
+    CHRONO_TRIGGER_DS_DEFAULT,
     CHRONO_TRIGGER_DS_SAFE_V1,
     CHRONO_TRIGGER_SNES_SAFE_V1,
     CapabilityProfile,
@@ -84,7 +85,7 @@ class DummyPlanner:
                 game="chrono-trigger",
                 source_format="snes-raw",
                 target_format="ds-raw",
-                target_profile="chrono_trigger.ds.safe_v1",
+                target_profile="chrono_trigger.ds.default",
             )
         )
 
@@ -164,8 +165,12 @@ def test_capability_profiles_expose_safe_v1_defaults() -> None:
     assert CHRONO_TRIGGER_DS_SAFE_V1.can_write("names")
     assert CHRONO_TRIGGER_DS_SAFE_V1.can_write("resources")
     assert CHRONO_TRIGGER_DS_SAFE_V1.can_write("party")
+    assert CHRONO_TRIGGER_DS_DEFAULT.can_write("characters")
+    assert CHRONO_TRIGGER_DS_DEFAULT.can_write("inventory")
+    assert CHRONO_TRIGGER_DS_DEFAULT.can_write("progress")
     assert not CHRONO_TRIGGER_SNES_SAFE_V1.can_write("names")
     assert [profile.profile_id for profile in default_profiles()] == [
+        "chrono_trigger.ds.default",
         "chrono_trigger.ds.safe_v1",
         "chrono_trigger.ds.safe_v2",
         "chrono_trigger.snes.safe_v1",
@@ -231,7 +236,7 @@ def test_conversion_plan_serializes_schema_shape() -> None:
         game="chrono-trigger",
         source_format="snes-raw",
         target_format="ds-raw",
-        target_profile="chrono_trigger.ds.safe_v1",
+        target_profile="chrono_trigger.ds.default",
         source_slot=0,
         target_slot=1,
     )
@@ -382,7 +387,7 @@ def test_empty_plan_has_no_writes() -> None:
             game="chrono-trigger",
             source_format="snes-raw",
             target_format="ds-raw",
-            target_profile="chrono_trigger.ds.safe_v1",
+            target_profile="chrono_trigger.ds.default",
         )
     )
 
@@ -397,7 +402,7 @@ def test_conversion_report_serializes_schema_shape() -> None:
             game="chrono-trigger",
             source_format="snes-raw",
             target_format="ds-raw",
-            target_profile="chrono_trigger.ds.safe_v1",
+            target_profile="chrono_trigger.ds.default",
         ),
         mapped_fields=("names", "party", "resources"),
         issues=(
@@ -535,6 +540,7 @@ def test_conversion_report_serializes_schema_shape() -> None:
     playable_output_validation = cast(dict[str, Any], payload["playable_output_validation"])
 
     assert payload["status"] == "warning"
+    assert list(payload.keys())[:3] == ["status", "meta", "outcome_summary"]
     assert payload["mapped_fields"] == ["names", "party", "resources"]
     assert assumptions[0]["class"] == "defaulted"
     assert losses[0]["class"] == "lossy"
@@ -548,6 +554,13 @@ def test_conversion_report_serializes_schema_shape() -> None:
     assert template_selection["template_id"] == "gbatemp_jp_slot1"
     assert template_selection["family_id"] == "gbatemp_jp"
     assert template_selection["slot_number"] == 1
+    assert payload["outcome_summary"] == {
+        "transferred": ["names", "resources", "party"],
+        "preserved": ["extras"],
+        "blocked": ["inventory"],
+        "resolution_status": "needs_decision",
+        "continuation_status": "risky",
+    }
     assert template_selection["active_party"] == ["Crono"]
     assert template_selection["auto_selected"] is True
     assert template_selection["selection_policy"]["action"] == "allow"
@@ -643,7 +656,7 @@ def test_portability_matrix_marks_progression_and_spawn_as_high_value() -> None:
     assert field_groups["safe_spawn_model"]["user_value"] == "very_high"
     assert field_groups["safe_spawn_model"]["current_state"] == "selection_policy_integrated"
     assert field_groups["story_event_flags"]["current_state"] == "blocked"
-    assert field_groups["inventory"]["current_state"] == "owned_safe_v2_template_aware"
+    assert field_groups["inventory"]["current_state"] == "owned_default_template_aware"
 
 
 def test_ds_template_catalog_parses_end_to_end() -> None:
@@ -702,7 +715,7 @@ def test_direction_registry_rejects_duplicates_and_unknown_lookups() -> None:
         direction_id="chrono_trigger.snes_to_ds",
         source_format="snes-raw",
         target_format="ds-raw",
-        default_target_profile="chrono_trigger.ds.safe_v1",
+        default_target_profile="chrono_trigger.ds.default",
     )
     registry.register(entry)
 

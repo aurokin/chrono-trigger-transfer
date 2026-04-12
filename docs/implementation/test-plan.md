@@ -83,7 +83,7 @@ For each fixture, check:
 These are essential.
 
 ### Required invariant
-After a safe v1 conversion:
+After a default migration conversion:
 - only owned bytes may differ,
 - plus the target slot checksum bytes,
 - plus `.dsv` wrapper bytes if the output is wrapped.
@@ -169,7 +169,14 @@ Recommended structured report per run:
     "source_slot": 1,
     "target_format": "ds-sav",
     "target_slot": 2,
-    "target_profile": "chrono_trigger.ds.safe_v1"
+    "target_profile": "chrono_trigger.ds.default"
+  },
+  "outcome_summary": {
+    "transferred": ["names", "resources", "party"],
+    "preserved": [],
+    "blocked": ["inventory", "progress"],
+    "resolution_status": "resolved",
+    "continuation_status": "unknown"
   },
   "mapped_fields": ["names", "epoch_name", "gold", "save_count"],
   "issues": [],
@@ -237,5 +244,6 @@ When reverse work starts, add fixtures specifically for:
 ### Loss-reporting tests
 - clamped numeric values appear in `losses`
 - truncated names appear in `losses`
-- DS-only features preserved during SNES → DS appear in `preserved_target_features`
+- DS-only features preserved during SNES → DS appear in `outcome_summary.preserved`
+- detailed preserved-item diagnostics still appear in `preserved_target_features`
 - DS-only features dropped during DS → SNES appear in `losses`

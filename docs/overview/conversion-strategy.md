@@ -2,7 +2,7 @@
 
 This file is the core implementation recommendation.
 
-## Recommended v1 strategy
+## Recommended current strategy
 
 Use **SNES IR + DS template slot patching**.
 
@@ -30,15 +30,25 @@ Use **SNES IR + DS template slot patching**.
 
 ### Step 3 — build an explicit patch plan
 The patch plan should list exactly which DS fields will be written and which fields are preserved, dropped, assumed, or require user choice.
+That planner detail should stay machine-readable, but the primary user-facing
+result should collapse back down into one `outcome_summary` that says what
+transferred, what stayed preserved, what remains blocked, and whether the
+continuation still looks believable. That summary should also say whether the
+plan is resolved for execution or still waiting on operator decisions.
 
-For v1-safe, the patch plan should only include:
+For the shipped default migration path, the patch plan should include the
+currently owned DS write surface:
 - character names
 - Epoch name
 - money
 - save count
 - active party
+- confirmed character status fields
+- template-aware inventory merge
+- confirmed timer fields
 
-Everything else is `preserve_target` or `blocked`, depending on the mismatch policy outcome.
+Everything else should remain `preserve_target` or `blocked`, depending on the
+mismatch policy outcome and current validation boundaries.
 
 ### Step 4 — apply patch plan to exactly one target slot
 Patch only the chosen target slot inside the DS template.
@@ -104,7 +114,8 @@ The DS editor proves these are the party bytes, and the current public/local raw
 ```
 
 ### Shipping rule
-Ship party mapping under `chrono_trigger.ds.safe_v1` and preserve only adjacent unknown metadata outside the 3 owned party bytes.
+Ship party mapping in the default DS migration profile and preserve only
+adjacent unknown metadata outside the 3 owned party bytes.
 
 ## 4. Character names
 Map the 7 playable character names from SNES name storage into the 7 DS character-name buffers.
@@ -149,37 +160,36 @@ If a field is materially ambiguous and there is no documented low-risk default, 
 - emit `ambiguous`, or
 - skip the field with a clear warning, depending on the selected policy.
 
-## Recommended v1 exclusions
+## Remaining default-path exclusions
 
-These exclusions still describe the shipped default conversion path. The repo now also carries broader non-default v2 ownership for confirmed character-status fields, timer mirroring, and template-aware inventory writes, but that path is intentionally not the CLI default until its remaining validation gates are closed. Map/location research remains integrated separately, and safe writes remain blocked there until world/era splitting is resolved.
+These exclusions now describe the remaining blocked surface for the shipped
+default migration path. Confirmed character-status fields, timer mirroring, and
+template-aware inventory writes are already part of the default DS migration
+profile. Map/location research remains integrated separately, and safe writes
+remain blocked there until world/era splitting is resolved.
 
 ### Do not map location / world / coordinates yet
 The SNES side is known, but the DS side is not confirmed enough.
 
-### Do not ship timer/play time in the default profile yet
-The current non-default v2 profile can write the confirmed DS timer + mirror fields, but the shipped default path still leaves timer untouched.
-
-### Do not ship DS stat-block writes in the default profile yet
-The current non-default v2 profile can write the confirmed subset of DS character fields, but MP and EXP remain preserved and the shipped default still avoids these writes.
-
-### Do not ship inventory writes in the default profile yet
-The non-default v2 profile can now write the six DS inventory arrays through a template-aware merge, but the shipped default path still leaves inventory untouched.
+### Do not map unresolved character fields yet
+The current default migration profile writes the confirmed subset of DS
+character fields, while MP and EXP remain preserved.
 
 ## Patch ownership table
 
-| Field | SNES source confidence | DS target confidence | Write in v1? |
+| Field | SNES source confidence | DS target confidence | Written by current default? |
 |---|---|---|---|
 | Gold | high | high | yes |
 | Save count | high | high | yes |
 | Character names | high | high | yes |
 | Epoch name | high | high | yes |
 | Active party | high | high | yes |
-| Inventory | high | medium-low | no |
-| Equipment | high | medium-low | no |
-| Character stats | high | low | no |
+| Inventory | high | medium-low | yes |
+| Equipment | high | medium-low | yes |
+| Character stats | high | low | yes |
 | Story flags | low in this folder | low | no |
 | Map position | medium | low | no |
-| Timer | medium | low | no |
+| Timer | medium | low | yes |
 
 ## Required verification before enabling more fields
 
@@ -242,10 +252,10 @@ That design preserves portability while keeping future reverse expansion possibl
 ## Recommended preflight UX
 
 Before applying writes, build and show a structured preflight summary:
-- writes that will occur
-- defaults that will remain in the target template
-- lossy fields that will be removed or transformed
-- decision requests that need user answers
-- blocked groups that are intentionally untouched
+- transferred groups
+- preserved groups
+- blocked groups
+- continuation posture
+- diagnostics on demand for exact writes, losses, assumptions, and decisions
 
 The writer should only run after the ambiguity set is empty or resolved by policy.

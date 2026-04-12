@@ -33,6 +33,8 @@ Stop after Layer 1 if the task is high-level planning, repo setup, or architectu
 - [schemas/conversion-plan.schema.json](/home/auro/code/chrono_trigger_transfer/schemas/conversion-plan.schema.json)
 
 Read Layer 2 before implementing adapters, planners, writers, reports, or CLI behavior.
+When reading report-related docs, treat `outcome_summary` as the operator-facing
+result and use the lower-level planner arrays only when you need diagnostics.
 
 ## Layer 3: Deep Reference
 

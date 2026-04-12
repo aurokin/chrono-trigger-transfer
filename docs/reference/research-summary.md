@@ -88,7 +88,7 @@ But the same public sources do **not** provide a complete, authoritative map for
 **Engineering consequence:** a full destructive rewrite of a DS slot is too risky for v1.
 
 For inventory specifically, the earlier crosswalk-only boundary has now moved:
-the non-default `chrono_trigger.ds.safe_v2` profile implements deterministic,
+the default `chrono_trigger.ds.default` migration profile implements deterministic,
 template-aware writes for the six DS category arrays when a target template
 inventory decodes cleanly. DS-exclusive items and ambiguous template state still
 stay preserve-target.
@@ -188,7 +188,12 @@ while leaving:
 
 untouched until each mapping is verified.
 
-The repo can still carry broader opt-in groundwork behind a non-default profile, but the default user path should stay at this safer boundary until each added field group is fully validated. In practice, that means the current integrated v2 branch can now claim template-aware inventory writes when a decoded target template inventory is available, but should still avoid world/map writes until world/era splitting is implemented.
+The repo can still carry legacy compatibility/debug profiles, but the default
+user path should stay at the validated migration boundary until each added
+field group is fully justified. In practice, that means the current default
+migration profile can claim template-aware inventory writes when a decoded
+target template inventory is available, but should still avoid world/map writes
+until world/era splitting is implemented.
 
 That validation work is now being tracked explicitly in:
 - [status-block-validation.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/status-block-validation.md)

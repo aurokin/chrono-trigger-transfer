@@ -18,6 +18,7 @@ from saveconv.core.plans.conversion_plan import (
     PlanIssue,
     PlanLoss,
     PlanMeta,
+    PreservedTargetFeature,
     PreserveRegion,
     SidecarPlan,
 )
@@ -134,6 +135,23 @@ def _playable_output_validation_payload(
     }
 
 
+def _outcome_summary_payload(
+    *,
+    transferred: list[str] | None = None,
+    preserved: list[str] | None = None,
+    blocked: list[str] | None = None,
+    resolution_status: str = "resolved",
+    continuation_status: str = "risky",
+) -> dict[str, object]:
+    return {
+        "transferred": ["names"] if transferred is None else transferred,
+        "preserved": ["party"] if preserved is None else preserved,
+        "blocked": ["party"] if blocked is None else blocked,
+        "resolution_status": resolution_status,
+        "continuation_status": continuation_status,
+    }
+
+
 def _make_plan(
     *,
     decision_requests: tuple[DecisionRequest, ...] = (),
@@ -142,6 +160,7 @@ def _make_plan(
     warnings: tuple[str, ...] = (),
     preserve_regions: tuple[PreserveRegion, ...] = (),
     issues: tuple[PlanIssue, ...] = (),
+    preserved_target_features: tuple[PreservedTargetFeature, ...] = (),
     blocked_field_groups: tuple[BlockedFieldGroup, ...] = (),
     sidecar: SidecarPlan | None = None,
 ) -> ConversionPlan:
@@ -150,7 +169,7 @@ def _make_plan(
             game="chrono-trigger",
             source_format="snes-raw",
             target_format="ds-raw",
-            target_profile="chrono_trigger.ds.safe_v1",
+            target_profile="chrono_trigger.ds.default",
             source_slot=0,
             target_slot=1,
         ),
@@ -172,6 +191,7 @@ def _make_plan(
         warnings=warnings,
         preserve_regions=preserve_regions,
         issues=issues,
+        preserved_target_features=preserved_target_features,
         blocked_field_groups=blocked_field_groups,
         sidecar=sidecar,
     )
@@ -670,6 +690,13 @@ def test_build_conversion_report_uses_resolved_plan_shape() -> None:
             ),
             warnings=("planner kept party blocked",),
             preserve_regions=(PreserveRegion(space="slot", start=0, end=0x27FF),),
+            preserved_target_features=(
+                PreservedTargetFeature(
+                    field="canonical.party.active",
+                    class_="preserve_target",
+                    reason="fixture pending",
+                ),
+            ),
             blocked_field_groups=(BlockedFieldGroup(group="party", reason="fixture pending"),),
         ),
         policy=replace(compatible_policy(), interactive=True),
@@ -692,6 +719,9 @@ def test_build_conversion_report_uses_resolved_plan_shape() -> None:
     assert report.template_compatibility == _template_compatibility_payload()
     assert report.template_selection == _template_selection_payload()
     assert report.playable_output_validation == _playable_output_validation_payload()
+    assert report.outcome_summary == _outcome_summary_payload(
+        resolution_status="needs_decision"
+    )
 
 
 def test_build_conversion_report_derives_ok_error_and_manual_statuses() -> None:
@@ -756,6 +786,142 @@ def test_build_conversion_report_raises_warning_for_risky_template_compatibility
     )
 
     assert report.status == "warning"
+    assert report.outcome_summary == _outcome_summary_payload(preserved=[], blocked=[])
+
+
+def test_build_conversion_report_marks_trusted_continuation_when_output_matches_trusted_template(
+) -> None:
+    report = build_conversion_report(
+        _make_plan(),
+        template_compatibility=_template_compatibility_payload(),
+        template_selection=_template_selection_payload(),
+        playable_output_validation=_playable_output_validation_payload(
+            source_output_classification="compatible"
+        ),
+    )
+
+    assert report.outcome_summary == _outcome_summary_payload(
+        preserved=[],
+        blocked=[],
+        continuation_status="trusted",
+    )
+
+
+def test_build_conversion_report_keeps_manual_validated_continuation_as_risky() -> None:
+    report = build_conversion_report(
+        _make_plan(),
+        template_compatibility=_template_compatibility_payload(),
+        playable_output_validation=_playable_output_validation_payload(
+            source_output_classification="compatible"
+        ),
+    )
+
+    assert report.outcome_summary == _outcome_summary_payload(
+        preserved=[],
+        blocked=[],
+        continuation_status="risky",
+    )
+
+
+def test_build_conversion_report_keeps_compatible_template_preflight_as_risky() -> None:
+    report = build_conversion_report(
+        _make_plan(),
+        template_compatibility=_template_compatibility_payload(),
+    )
+
+    assert report.outcome_summary == _outcome_summary_payload(
+        preserved=[],
+        blocked=[],
+        continuation_status="risky",
+    )
+
+
+def test_build_conversion_report_marks_override_only_template_selection_as_risky(
+) -> None:
+    payload = _template_selection_payload()
+    payload["selection_policy"] = {
+        "action": "require_override",
+        "override_flag": "--allow-untrusted-template",
+        "reasons": ["template remains untrusted without operator override"],
+    }
+    report = build_conversion_report(
+        _make_plan(),
+        template_compatibility=_template_compatibility_payload(),
+        template_selection=payload,
+        playable_output_validation=_playable_output_validation_payload(
+            source_output_classification="compatible"
+        ),
+    )
+
+    assert report.outcome_summary == _outcome_summary_payload(
+        preserved=[],
+        blocked=[],
+        continuation_status="risky",
+    )
+
+
+def test_build_conversion_report_marks_blocked_continuation_for_incompatible_template() -> None:
+    report = build_conversion_report(
+        _make_plan(),
+        template_compatibility=_template_compatibility_payload(classification="incompatible"),
+    )
+
+    assert report.outcome_summary == _outcome_summary_payload(
+        preserved=[],
+        blocked=[],
+        continuation_status="blocked",
+    )
+
+
+def test_build_conversion_report_keeps_incompatible_template_blocked_after_playable_validation(
+) -> None:
+    report = build_conversion_report(
+        _make_plan(),
+        template_compatibility=_template_compatibility_payload(classification="incompatible"),
+        playable_output_validation=_playable_output_validation_payload(
+            classification="matches_template",
+            source_output_classification="risky",
+        ),
+    )
+
+    assert report.outcome_summary == _outcome_summary_payload(
+        preserved=[],
+        blocked=[],
+        continuation_status="blocked",
+    )
+
+
+def test_build_conversion_report_marks_blocked_continuation_for_blocked_selection_policy() -> None:
+    payload = _template_selection_payload()
+    payload["selection_policy"] = {
+        "action": "block",
+        "override_flag": None,
+        "reasons": ["blocked by policy"],
+    }
+    report = build_conversion_report(
+        _make_plan(),
+        template_selection=payload,
+    )
+
+    assert report.outcome_summary == _outcome_summary_payload(
+        preserved=[],
+        blocked=[],
+        continuation_status="blocked",
+    )
+
+
+def test_build_conversion_report_marks_unknown_continuation_for_unknown_template_compatibility(
+) -> None:
+    report = build_conversion_report(
+        _make_plan(),
+        template_compatibility=_template_compatibility_payload(classification="unknown"),
+    )
+
+    assert report.outcome_summary == _outcome_summary_payload(
+        preserved=[],
+        blocked=[],
+        continuation_status="unknown",
+    )
 
 
 def test_build_conversion_report_raises_warning_for_shifted_playable_output_validation(

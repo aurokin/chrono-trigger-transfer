@@ -49,7 +49,7 @@ progress:
     - CI can now lock the current quality bar to the same Ruff, BasedPyright, and pytest commands used locally.
     - Public SNES raw fixture archives are now available for regression hardening, and a small public DS raw fixture corpus is now validated locally as exploration input.
     - Public DS evidence now includes the Deth Guild direct `.sav`, the Reddit / Google Drive raw save, and multiple raw saves extracted from GameFAQs Action Replay `.duc` / `.dst` containers even though the inspected GitHub save-editor / converter codebases did not yield embedded samples.
-    - CT-010 is complete as a verified crosswalk/research task, and CT-011 / CT-012 are partially integrated behind the non-default `chrono_trigger.ds.safe_v2` profile.
+    - CT-010 is complete as a verified crosswalk/research task, and CT-011 / CT-012 are partially integrated into the default `chrono_trigger.ds.default` migration profile. Legacy `safe_v1` / `safe_v2` ids remain for compatibility/debug use.
     - Remaining knowledge gaps (MP location, story flags, and fuller era values) are documented in v2 write_policy unowned_notes and preserved as target template values.
     - Current CT-011 corpus totals now cover 25 checksum-valid DS slots / 175 populated character blocks; `char_id` is fully stable in that set, EXP still diverges too widely for ownership, and the extra status bytes now show multiple real populated-slot mismatches rather than a one-off anomaly.
     - Current CT-012 corpus totals now cover 25 checksum-valid DS slots; maps `464`, `496`, and `502` each still pair cleanly with one era value, while map `474` still appears with both era `2` and `3`.
@@ -57,7 +57,7 @@ progress:
     - The normalized SNES archive now has a shortlist-backed regression subset spanning early, midgame, late, endgame, and one mixed valid/invalid-slot public edge case under `local-data/agent-ingest/claude-findings/saves/fixtures.snes.manifest.json`.
     - CT-011 and CT-012 now have dedicated validation notes so future write-surface expansion can be justified field by field instead of by broad profile claims.
     - The normalized local evidence archive under `local-data/agent-ingest/claude-findings/` is now the preserved source for DS corpus analysis, phase2 inventory notes, DeSmuME artifacts, and the larger SNES/Steam fixture sets.
-    - The inventory merge contract in `docs/implementation/inventory-merge-design.md` is now implemented under the non-default `chrono_trigger.ds.safe_v2` profile when a decoded target template inventory is available.
+    - The inventory merge contract in `docs/implementation/inventory-merge-design.md` is now implemented under the default `chrono_trigger.ds.default` migration profile when a decoded target template inventory is available.
 tasks:
   - id: CT-000
     title: Establish core repository boundaries and contracts
@@ -139,6 +139,7 @@ tasks:
       - Resources planner exists
       - Party planner exists
       - Inventory, characters, and progress planners can block cleanly
+      - chrono_trigger.ds.default profile exists
       - chrono_trigger.ds.safe_v1 profile exists
       - chrono_trigger.snes.safe_v1 profile exists
     notes:
@@ -162,7 +163,7 @@ tasks:
     sources: []
 
   - id: CT-006
-    title: Build safe SNES-to-DS template patcher
+    title: Build SNES-to-DS template patcher
     priority: P1
     depends_on: [CT-002, CT-004, CT-005]
     done_when:
@@ -227,7 +228,7 @@ tasks:
       - Completed. The SNES→DS item crosswalk covers all 6 categories (weapons, armors, helmets, accessories, consumables, key items).
       - Weapons use identity mapping; non-weapons use sequential 1-based indexing with DS category prefixes (0x1000-0x5000).
       - Crosswalk module at `src/saveconv/games/chrono_trigger/crosswalk.py` with full test coverage.
-      - The crosswalk is integrated in code, and the non-default `safe_v2` profile now owns template-aware inventory writes when a decoded target template inventory is available.
+      - The crosswalk is integrated in code, and the default migration profile now owns template-aware inventory writes when a decoded target template inventory is available.
       - DS-exclusive items (11 weapons, 7 armors, 4 helmets, 9 accessories) are documented but not in the crosswalk (no SNES source).
     sources: [SRC-09, SRC-12]
 
@@ -243,7 +244,7 @@ tasks:
       - Partially completed. DS character block is 96 bytes at slot-local 0x045C + i*96.
       - Character ID byte at +0x00 is now corroborated as the stable roster index on populated slots; erased slots use 0xFF and corrupted slots can carry garbage.
       - Mapped write-owned fields: level (u16le), level_copy, current_hp, max_hp, max_hp_mirror, 6 base stats (u8), 6 current stats (u8), 4 equipment slots (u16le category-prefixed).
-      - EXP candidate at +0x1C remains provisional and is preserved as the target template value in the current v2 profile; the current expanded corpus is now strong enough to treat that preserve-target posture as the working decision until controlled fixtures appear.
+      - EXP candidate at +0x1C remains provisional and is preserved as the target template value in the current default profile; the current expanded corpus is now strong enough to treat that preserve-target posture as the working decision until controlled fixtures appear.
       - MP field location in DS is unknown — preserved as target template value.
       - Unknown bytes at DS char offsets 0x16-0x17 and 0x48-0x49 remain exploratory; they often correlate but do not behave like a simple confirmed mirror pair.
       - Characters planner writes the confirmed non-EXP fields and logs level_copy as a derived value.
@@ -300,7 +301,7 @@ tasks:
     sources: []
 
 release_gates:
-  v1-safe:
+  default_migration:
     requires:
       - CT-000
       - CT-001

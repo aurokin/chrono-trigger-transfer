@@ -83,7 +83,7 @@ def convert_snes_slot_to_ds_template(snes_raw, snes_slot, ds_template_raw, ds_sl
     ds = parse_ds_raw(ds_template_raw)
 
     ir = extract_snes_slot_ir(snes, snes_slot)
-    plan = build_patch_plan(ir, policy="v1-safe")
+    plan = build_patch_plan(ir, policy="compatible")
 
     out = bytearray(ds.raw_bytes)
 
@@ -98,4 +98,3 @@ def convert_snes_slot_to_ds_template(snes_raw, snes_slot, ds_template_raw, ds_sl
     recompute_ds_slot_checksum(out, ds_slot)
     return bytes(out)
 ```
-

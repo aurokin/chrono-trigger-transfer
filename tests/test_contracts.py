@@ -169,11 +169,13 @@ def test_capability_profiles_expose_safe_v1_defaults() -> None:
     assert CHRONO_TRIGGER_DS_DEFAULT.can_write("inventory")
     assert CHRONO_TRIGGER_DS_DEFAULT.can_write("progress")
     assert not CHRONO_TRIGGER_SNES_SAFE_V1.can_write("names")
+    assert default_profiles()[-1].can_write("names")
     assert [profile.profile_id for profile in default_profiles()] == [
         "chrono_trigger.ds.default",
         "chrono_trigger.ds.safe_v1",
         "chrono_trigger.ds.safe_v2",
         "chrono_trigger.snes.safe_v1",
+        "chrono_trigger.snes.report_v1",
     ]
 
 

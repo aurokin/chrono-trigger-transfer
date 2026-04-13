@@ -15,7 +15,11 @@ from typing import Literal, cast
 
 from saveconv import __version__
 from saveconv.core.errors import SaveconvError
-from saveconv.core.fixtures import probe_fixture_file, validate_fixture_manifest
+from saveconv.core.fixtures import (
+    index_fixture_corpus,
+    probe_fixture_file,
+    validate_fixture_manifest,
+)
 from saveconv.core.plans.conversion_plan import AppliedDecision
 from saveconv.core.plans.report import TemplateSelectionPayload
 from saveconv.core.policies.decisions import (
@@ -37,6 +41,7 @@ from saveconv.games.chrono_trigger.adapters.ds_analysis import (
     build_ds_raw_diff_report,
     build_ds_raw_inspection_report,
     default_snapshot_path,
+    summarize_ds_compare_reports,
     write_ds_raw_inspection_snapshot,
 )
 from saveconv.games.chrono_trigger.adapters.snes_analysis import (
@@ -45,6 +50,11 @@ from saveconv.games.chrono_trigger.adapters.snes_analysis import (
 )
 from saveconv.games.chrono_trigger.adapters.snes_analysis import (
     default_snapshot_path as default_snes_snapshot_path,
+)
+from saveconv.games.chrono_trigger.directions.ds_to_snes import (
+    DsToSnesDirection,
+    available_target_profiles as available_reverse_target_profiles,
+    get_target_profile as get_reverse_target_profile,
 )
 from saveconv.games.chrono_trigger.directions.snes_to_ds import (
     SnesToDsDirection,
@@ -243,6 +253,37 @@ def build_parser() -> argparse.ArgumentParser:
         help="Treat --ds-template as a DeSmuME .dsv wrapper if detection is ambiguous.",
     )
     snes_to_ds.set_defaults(handler=run_snes_to_ds)
+    ds_to_snes_report = add_resolution_args(
+        subparsers.add_parser(
+            "ds-to-snes-report",
+            help="Reverse dry-run: plan one DS slot into one SNES slot without writing output bytes.",
+        )
+    )
+    ds_to_snes_report.add_argument(
+        "--ds",
+        required=True,
+        help="Path to a raw Chrono Trigger DS save.",
+    )
+    ds_to_snes_report.add_argument(
+        "--ds-slot",
+        required=True,
+        type=int,
+        choices=(1, 2, 3),
+        help="1-based DS source slot number.",
+    )
+    ds_to_snes_report.add_argument(
+        "--target-profile",
+        choices=[profile.profile_id for profile in available_reverse_target_profiles()],
+        help=(
+            "Reverse dry-run capability-profile override. Defaults to "
+            "chrono_trigger.snes.report_v1."
+        ),
+    )
+    ds_to_snes_report.add_argument(
+        "--json-report",
+        help="Optional path to write a machine-readable reverse dry-run report JSON.",
+    )
+    ds_to_snes_report.set_defaults(handler=run_ds_to_snes_report)
     rank_ds_templates = subparsers.add_parser(
         "rank-ds-templates",
         help="Rank curated DS templates for one SNES source slot.",
@@ -362,6 +403,18 @@ def build_parser() -> argparse.ArgumentParser:
     compare_ds_raw.add_argument("before", help="Path to the baseline raw Chrono Trigger DS .sav.")
     compare_ds_raw.add_argument("after", help="Path to the changed raw Chrono Trigger DS .sav.")
     compare_ds_raw.set_defaults(handler=run_compare_ds_raw)
+    summarize_ds_compare_reports_parser = subparsers.add_parser(
+        "summarize-ds-compare-reports",
+        help="Aggregate saved compare-ds-raw JSON reports into one corpus summary.",
+    )
+    summarize_ds_compare_reports_parser.add_argument(
+        "paths",
+        nargs="+",
+        help="Path(s) to saved compare-ds-raw JSON reports.",
+    )
+    summarize_ds_compare_reports_parser.set_defaults(
+        handler=run_summarize_ds_compare_reports
+    )
     inspect_snes_raw = subparsers.add_parser(
         "inspect-snes-raw",
         help="Inspect one raw Chrono Trigger SNES save and print a JSON summary.",
@@ -384,6 +437,12 @@ def build_parser() -> argparse.ArgumentParser:
     )
     probe_fixture.add_argument("path", help="Path to one local save fixture file.")
     probe_fixture.set_defaults(handler=run_probe_fixture)
+    index_fixture = subparsers.add_parser(
+        "index-fixture-corpus",
+        help="Recursively index likely save fixtures under one local root path.",
+    )
+    index_fixture.add_argument("root", help="Root directory or file to index.")
+    index_fixture.set_defaults(handler=run_index_fixture_corpus)
     validate_fixture = subparsers.add_parser(
         "validate-fixture-manifest",
         help="Validate one fixture provenance manifest against local files.",
@@ -929,6 +988,37 @@ def run_inspect_ds_raw(args: argparse.Namespace) -> int:
     return 0
 
 
+def run_ds_to_snes_report(args: argparse.Namespace) -> int:
+    """Build one DS->SNES reverse dry-run plan/report without writing SNES bytes."""
+
+    input_path = Path(args.ds)
+    report_path = Path(args.json_report) if args.json_report is not None else None
+    try:
+        if report_path is not None:
+            _validate_distinct_paths((("input", input_path), ("--json-report", report_path)))
+        profile = get_reverse_target_profile(getattr(args, "target_profile", None))
+        policy = build_policy_from_args(args)
+        file_decisions, cli_decisions = load_decision_inputs_from_args(args)
+        execution = DsToSnesDirection().build_report_from_bytes(
+            source_bytes=input_path.read_bytes(),
+            source_slot=args.ds_slot - 1,
+            profile=profile,
+            policy=policy,
+            supplied_decisions=file_decisions,
+            cli_overrides=cli_decisions,
+        )
+        if report_path is not None:
+            pending_writes = _stage_pending_writes(
+                ((report_path, _json_bytes(execution.report.to_dict())),)
+            )
+            _commit_staged_writes(pending_writes)
+    except (OSError, SaveconvError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    print(json.dumps(execution.plan.to_dict(), ensure_ascii=False, indent=2))
+    return 0
+
+
 def run_snapshot_ds_raw(args: argparse.Namespace) -> int:
     """Write one DS inspection report to disk and print the output path."""
 
@@ -949,6 +1039,18 @@ def run_compare_ds_raw(args: argparse.Namespace) -> int:
 
     try:
         report = build_ds_raw_diff_report(Path(args.before), Path(args.after))
+    except (OSError, SaveconvError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+    return 0
+
+
+def run_summarize_ds_compare_reports(args: argparse.Namespace) -> int:
+    """Summarize saved DS compare reports and print one JSON aggregation."""
+
+    try:
+        report = summarize_ds_compare_reports([Path(path) for path in args.paths])
     except (OSError, SaveconvError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
@@ -990,6 +1092,18 @@ def run_probe_fixture(args: argparse.Namespace) -> int:
 
     try:
         report = probe_fixture_file(Path(args.path)).to_dict()
+    except (OSError, SaveconvError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+    return 0
+
+
+def run_index_fixture_corpus(args: argparse.Namespace) -> int:
+    """Index likely save fixtures under one local root path and print JSON."""
+
+    try:
+        report = index_fixture_corpus(Path(args.root))
     except (OSError, SaveconvError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2

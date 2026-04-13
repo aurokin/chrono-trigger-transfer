@@ -20,16 +20,23 @@
 - Stable DS comparison workflow:
   `uv run ct-convert inspect-ds-raw <path>`,
   `uv run ct-convert snapshot-ds-raw <path>`,
-  `uv run ct-convert compare-ds-raw before.sav after.sav`
+  `uv run ct-convert compare-ds-raw before.sav after.sav`,
+  `uv run ct-convert summarize-ds-compare-reports path/to/*.compare.json`
 - Stable SNES inspection workflow:
   `uv run ct-convert inspect-snes-raw <path>`,
   `uv run ct-convert snapshot-snes-raw <path>`
 - Fixture intake workflow is now anchored by:
   `uv run ct-convert probe-fixture <path>` and
-  `uv run ct-convert validate-fixture-manifest <manifest.json>`
+  `uv run ct-convert validate-fixture-manifest <manifest.json>`.
+  Recursive local inventory is now also available through
+  `uv run ct-convert index-fixture-corpus <root>`.
   The manifest validator now treats `slot_summary` as file-backed evidence and rejects extra keys that fall outside the schema contract.
   `probe-fixture` also fails fast on ambiguous cookie-terminated DS inputs instead of guessing raw vs wrapped.
 - The read-only DS research CLI still exists alongside the shipping conversion path. Conversion-policy flags now belong to the `snes-to-ds` subcommand rather than the top-level parser.
+- A raw-DS-only reverse dry-run CLI now exists at
+  `uv run ct-convert ds-to-snes-report --ds source.sav --ds-slot 1`.
+  It emits a plan/report for the current owned reverse MVP surface
+  (names, Epoch name, gold, save count, party) without writing SNES bytes.
 - Heuristic reverse-engineering hints are kept under the `exploration` section in DS JSON output. They are useful for fixture triage, not confirmed save semantics.
 - Provisional decoded fields can still appear outside `exploration`; use the paired `confidence` values when interpreting names or party output from DS inspection reports.
 - `inspect-ds-raw` now also exposes the confirmed DS status-block subset in `canonical.characters`, while leaving EXP and bytes `0x16/0x17` under `exploration.character_status_blocks` until CT-011 closes.

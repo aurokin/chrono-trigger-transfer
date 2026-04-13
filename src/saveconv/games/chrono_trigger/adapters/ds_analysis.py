@@ -4,9 +4,12 @@ from __future__ import annotations
 
 import hashlib
 import json
+from collections import Counter
+from collections.abc import Sequence
 from pathlib import Path
 from typing import Any, Final, cast
 
+from saveconv.core.errors import SaveconvError
 from saveconv.games.chrono_trigger.adapters.ds import (
     CAT_FOOD_OFFSET,
     CHECKSUM_OFFSET,
@@ -400,6 +403,113 @@ def build_ds_raw_diff_report(before_path: Path, after_path: Path) -> dict[str, o
         "exploration": {
             "experiment_assessment": experiment_assessment,
         },
+    }
+
+
+def _load_ds_compare_report(path: Path) -> dict[str, object]:
+    """Load one saved ``compare-ds-raw`` JSON report from disk."""
+
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except OSError as exc:
+        raise SaveconvError(f"{path} could not be read: {exc.strerror or exc}") from exc
+    except json.JSONDecodeError as exc:
+        raise SaveconvError(f"{path} is not valid JSON: {exc.msg}") from exc
+    if not isinstance(payload, dict):
+        raise SaveconvError(f"{path} must contain a top-level JSON object")
+    if "slot_changes" not in payload or "exploration" not in payload:
+        raise SaveconvError(f"{path} does not look like a compare-ds-raw report")
+    slot_changes = payload["slot_changes"]
+    exploration = payload["exploration"]
+    if not isinstance(slot_changes, list) or not isinstance(exploration, dict):
+        raise SaveconvError(f"{path} does not look like a compare-ds-raw report")
+    experiment_assessment = exploration.get("experiment_assessment")
+    if not isinstance(experiment_assessment, dict):
+        raise SaveconvError(f"{path} does not contain exploration.experiment_assessment")
+    return cast(dict[str, object], payload)
+
+
+def summarize_ds_compare_reports(paths: Sequence[Path]) -> dict[str, object]:
+    """Aggregate saved ``compare-ds-raw`` reports into one corpus summary."""
+
+    if not paths:
+        raise SaveconvError("at least one compare report path is required")
+    status_counts: Counter[str] = Counter()
+    semantic_value_unit_counts: Counter[str] = Counter()
+    semantic_domain_counts: Counter[str] = Counter()
+    unknown_local_range_counts: Counter[tuple[int, int, int]] = Counter()
+    report_summaries: list[dict[str, object]] = []
+
+    for path in paths:
+        report = _load_ds_compare_report(path)
+        exploration = cast(dict[str, object], report["exploration"])
+        experiment_assessment = cast(dict[str, object], exploration["experiment_assessment"])
+        status = cast(str, experiment_assessment["status"])
+        semantic_value_units = cast(
+            list[str], experiment_assessment["semantic_value_units_changed"]
+        )
+        semantic_domains = cast(list[str], experiment_assessment["semantic_domains_changed"])
+        status_counts[status] += 1
+        semantic_value_unit_counts.update(semantic_value_units)
+        semantic_domain_counts.update(semantic_domains)
+
+        slot_range_summaries: list[dict[str, int]] = []
+        for slot_change in cast(list[dict[str, object]], report["slot_changes"]):
+            slot_number = cast(int, slot_change["slot_number"])
+            for local_range in cast(list[dict[str, int]], slot_change["unknown_local_ranges"]):
+                key = (
+                    slot_number,
+                    cast(int, local_range["start"]),
+                    cast(int, local_range["end"]),
+                )
+                unknown_local_range_counts[key] += 1
+                slot_range_summaries.append(
+                    {
+                        "slot_number": slot_number,
+                        "start": key[1],
+                        "end": key[2],
+                    }
+                )
+        report_summaries.append(
+            {
+                "path": str(path),
+                "status": status,
+                "semantic_value_units_changed": semantic_value_units,
+                "semantic_domains_changed": semantic_domains,
+                "unknown_local_ranges": slot_range_summaries,
+            }
+        )
+
+    return {
+        "report_count": len(paths),
+        "status_counts": dict(sorted(status_counts.items())),
+        "semantic_value_unit_counts": [
+            {"semantic_value_unit": unit, "count": count}
+            for unit, count in sorted(
+                semantic_value_unit_counts.items(),
+                key=lambda item: (-item[1], item[0]),
+            )
+        ],
+        "semantic_domain_counts": [
+            {"semantic_domain": domain, "count": count}
+            for domain, count in sorted(
+                semantic_domain_counts.items(),
+                key=lambda item: (-item[1], item[0]),
+            )
+        ],
+        "unknown_local_range_counts": [
+            {
+                "slot_number": slot_number,
+                "start": start,
+                "end": end,
+                "count": count,
+            }
+            for (slot_number, start, end), count in sorted(
+                unknown_local_range_counts.items(),
+                key=lambda item: (-item[1], item[0][0], item[0][1], item[0][2]),
+            )
+        ],
+        "reports": report_summaries,
     }
 
 

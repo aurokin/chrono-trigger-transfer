@@ -12,6 +12,12 @@ It folds together:
 
 ## What This Pass Closed
 
+This pass is now implemented in the repo:
+
+- `summarize-ds-compare-reports` aggregates saved compare reports,
+- `index-fixture-corpus` inventories local save roots,
+- `ds-to-snes-report` provides the first reverse dry-run/report-only CLI.
+
 ### CT-011 archive-only decisions
 
 - MP is still `unknown`; the archive is exhausted for candidate hunting.

@@ -41,7 +41,7 @@ Separate rule:
 | DS name-buffer payload width | `confirmed` | Current code safely writes visible 10-byte Shift_JIS payload only | `mapping-matrix.md`, `open-questions-and-experiments.md` | Keep current boundary until full stride semantics are closed |
 | DS name-buffer termination/padding/tail bytes | `candidate` | Tail bytes preserved; semantics not fully proven | `open-questions-and-experiments.md` | Controlled `names-padding` fixture family |
 | DS bytes outside visible slot region | `candidate` | Preserve exactly; little semantic closure beyond known timer mirror | `open-questions-and-experiments.md` | Only investigate when a concrete hypothesis exists |
-| DS-only systems for reverse mode | `candidate` | Representability classes are now documented, but reverse dry-run/reporting is still unimplemented | `future/ds-to-snes-plan.md`, `mapping-matrix.md`, `reverse-representability.md` | Implement reverse dry-run/report-only planning before any reverse writer |
+| DS-only systems for reverse mode | `candidate` | Representability classes are documented and reverse dry-run/reporting now exists for the MVP surface, but no reverse writer exists yet | `future/ds-to-snes-plan.md`, `mapping-matrix.md`, `reverse-representability.md` | Keep reverse work on report-first MVP scope until an SNES writer is justified |
 
 ## Archive-Only Conclusions
 
@@ -167,4 +167,4 @@ The next best non-manual work is:
 
 - corpus summarization tooling for existing inspect/compare outputs
 - fixture-corpus indexing
-- DS -> SNES dry-run/report-only planning
+- widen reverse dry-run coverage only after report-first MVP usage is stable

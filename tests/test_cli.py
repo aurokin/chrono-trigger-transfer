@@ -872,6 +872,70 @@ def test_main_inspect_ds_raw_returns_error_for_invalid_input(
     assert "error:" in capsys.readouterr().err
 
 
+def test_main_ds_to_snes_report_prints_plan_and_writes_report(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    raw_path = tmp_path / "fixture.sav"
+    report_path = tmp_path / "report.json"
+    _write_ds_raw_fixture(raw_path)
+
+    assert main(
+        [
+            "ds-to-snes-report",
+            "--ds",
+            str(raw_path),
+            "--ds-slot",
+            "1",
+            "--json-report",
+            str(report_path),
+        ]
+    ) == 0
+
+    plan = json.loads(capsys.readouterr().out)
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    assert plan["meta"]["target_profile"] == "chrono_trigger.snes.report_v1"
+    assert plan["owned_field_groups"] == ["names", "resources", "party"]
+    assert [item["group"] for item in plan["blocked_field_groups"]] == [
+        "characters",
+        "inventory",
+        "progress",
+    ]
+    assert report["outcome_summary"]["transferred"] == ["names", "resources", "party"]
+    assert report["outcome_summary"]["blocked"] == ["characters", "inventory", "progress"]
+
+
+def test_main_ds_to_snes_report_without_report_path_and_error_cases(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    raw_path = tmp_path / "fixture.sav"
+    bad_report = tmp_path / "bad.json"
+    _write_ds_raw_fixture(raw_path)
+
+    assert main(["ds-to-snes-report", "--ds", str(raw_path), "--ds-slot", "1"]) == 0
+    plan = json.loads(capsys.readouterr().out)
+    assert plan["meta"]["target_profile"] == "chrono_trigger.snes.report_v1"
+
+    assert (
+        main(
+            [
+                "ds-to-snes-report",
+                "--ds",
+                str(raw_path),
+                "--ds-slot",
+                "1",
+                "--json-report",
+                str(raw_path),
+            ]
+        )
+        == 2
+    )
+    assert "error:" in capsys.readouterr().err
+
+    bad_report.write_text("{\"oops\": true}\n", encoding="utf-8")
+    assert main(["summarize-ds-compare-reports", str(bad_report)]) == 2
+    assert "error:" in capsys.readouterr().err
+
+
 def test_main_compare_ds_raw_prints_diff_json(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
@@ -956,6 +1020,64 @@ def test_main_compare_ds_raw_returns_error_for_invalid_input(
 
     assert main(["compare-ds-raw", str(before_path), str(after_path)]) == 2
     assert "error:" in capsys.readouterr().err
+
+
+def test_main_summarize_ds_compare_reports_prints_corpus_summary(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    first_path = tmp_path / "first.compare.json"
+    second_path = tmp_path / "second.compare.json"
+    first_path.write_text(
+        json.dumps(
+            {
+                "slot_changes": [
+                    {"slot_number": 1, "unknown_local_ranges": [{"start": 4271, "end": 4451}]}
+                ],
+                "exploration": {
+                    "experiment_assessment": {
+                        "status": "clean_candidate",
+                        "semantic_value_units_changed": ["progress.world"],
+                        "semantic_domains_changed": ["progress"],
+                    }
+                },
+            }
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    second_path.write_text(
+        json.dumps(
+            {
+                "slot_changes": [
+                    {"slot_number": 1, "unknown_local_ranges": [{"start": 4271, "end": 4451}]}
+                ],
+                "exploration": {
+                    "experiment_assessment": {
+                        "status": "contaminated",
+                        "semantic_value_units_changed": ["party"],
+                        "semantic_domains_changed": ["party"],
+                    }
+                },
+            }
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+
+    assert main(
+        [
+            "summarize-ds-compare-reports",
+            str(first_path),
+            str(second_path),
+        ]
+    ) == 0
+
+    report = json.loads(capsys.readouterr().out)
+    assert report["report_count"] == 2
+    assert report["status_counts"] == {"clean_candidate": 1, "contaminated": 1}
+    assert report["unknown_local_range_counts"] == [
+        {"slot_number": 1, "start": 4271, "end": 4451, "count": 2}
+    ]
 
 
 def test_main_snapshot_ds_raw_writes_default_snapshot(
@@ -1395,6 +1517,31 @@ def test_main_probe_fixture_reports_hash_and_detected_formats(
     assert report["size_bytes"] == SNES_FILE_SIZE
     assert report["detected_formats"] == ["snes-raw"]
     assert len(report["sha256"]) == 64
+
+
+def test_main_index_fixture_corpus_reports_indexed_files(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    ds_path = tmp_path / "fixture.sav"
+    snes_path = tmp_path / "fixture.srm"
+    _write_ds_raw_fixture(ds_path)
+    _write_snes_fixture(snes_path)
+
+    assert main(["index-fixture-corpus", str(tmp_path)]) == 0
+
+    report = json.loads(capsys.readouterr().out)
+    assert report["candidate_file_count"] == 2
+    assert report["indexed_file_count"] == 2
+    assert report["format_counts"] == {"snes-raw": 1, "ds-raw": 1, "ds-dsv": 0}
+
+
+def test_main_index_fixture_corpus_returns_error_for_missing_root(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    missing_path = tmp_path / "missing"
+
+    assert main(["index-fixture-corpus", str(missing_path)]) == 2
+    assert "error:" in capsys.readouterr().err
 
 
 def test_main_validate_fixture_manifest_reports_matching_local_fixture(

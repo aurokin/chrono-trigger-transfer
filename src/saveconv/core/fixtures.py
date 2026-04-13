@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Final, Literal, Never, Protocol, cast
@@ -257,6 +258,56 @@ def probe_fixture_file(path: Path) -> FixtureProbe:
     )
 
 
+def index_fixture_corpus(root: Path) -> dict[str, object]:
+    """Recursively index likely local save fixtures under one root path."""
+
+    if not root.exists():
+        raise FixtureManifestError(f"{root} does not exist")
+    candidate_paths = list(_iter_fixture_candidate_paths(root))
+    format_counts: Counter[str] = Counter()
+    indexed_files: list[dict[str, object]] = []
+    errors: list[dict[str, object]] = []
+
+    for path in candidate_paths:
+        try:
+            probe = probe_fixture_file(path)
+        except FixtureManifestError as exc:
+            errors.append({"path": str(path), "error": str(exc)})
+            continue
+        detected_formats = list(probe.detected_formats)
+        if not detected_formats:
+            errors.append({"path": str(path), "error": f"{path} did not match any known fixture format"})
+            continue
+        slot_summary = None
+        if len(detected_formats) == 1:
+            slot_summary = _derive_slot_summary(
+                fixture_path=path,
+                format_id=cast(FixtureFormat, detected_formats[0]),
+            )
+            format_counts[detected_formats[0]] += 1
+        indexed_files.append(
+            {
+                "path": probe.path,
+                "size_bytes": probe.size_bytes,
+                "sha256": probe.sha256,
+                "detected_formats": detected_formats,
+                "slot_summary": slot_summary,
+            }
+        )
+
+    return {
+        "root": str(root),
+        "candidate_file_count": len(candidate_paths),
+        "indexed_file_count": len(indexed_files),
+        "error_count": len(errors),
+        "format_counts": {
+            format_id: format_counts.get(format_id, 0) for format_id in _FORMAT_ORDER
+        },
+        "indexed_files": indexed_files,
+        "errors": errors,
+    }
+
+
 def validate_fixture_manifest(manifest_path: Path) -> dict[str, object]:
     """Validate one fixture manifest against local files and claimed formats."""
 
@@ -299,6 +350,19 @@ def validate_fixture_manifest(manifest_path: Path) -> dict[str, object]:
         "usage_counts": usage_counts,
         "fixtures": validated_fixtures,
     }
+
+
+def _iter_fixture_candidate_paths(root: Path):
+    """Yield likely save-fixture paths under ``root`` in stable order."""
+
+    candidate_suffixes = {".sav", ".srm", ".dsv"}
+    if root.is_file():
+        if root.suffix.lower() in candidate_suffixes:
+            yield root
+        return
+    for path in sorted(root.rglob("*")):
+        if path.is_file() and path.suffix.lower() in candidate_suffixes:
+            yield path
 
 
 def _require_int_list(

@@ -31,6 +31,7 @@ from saveconv.core.fixtures import (
     _validate_fixture_usage,
     _validate_fixture_wrapper,
     _validate_slot_summary,
+    index_fixture_corpus,
     probe_fixture_file,
     validate_fixture_manifest,
 )
@@ -122,6 +123,83 @@ def test_probe_fixture_rejects_ambiguous_dsv_candidate(tmp_path: Path) -> None:
 
     with pytest.raises(FixtureManifestError, match="ambiguous DeSmuME footer candidate"):
         probe_fixture_file(ambiguous_path)
+
+
+def test_index_fixture_corpus_reports_indexed_files_and_errors(tmp_path: Path) -> None:
+    ds_path = tmp_path / "fixture.sav"
+    snes_path = tmp_path / "fixture.srm"
+    bad_path = tmp_path / "bad.sav"
+    _write_ds_raw_fixture(ds_path)
+    _write_snes_raw_fixture(snes_path)
+    bad_path.write_bytes(b"\x00" * 8)
+
+    report = index_fixture_corpus(tmp_path)
+
+    assert report["candidate_file_count"] == 3
+    assert report["indexed_file_count"] == 2
+    assert report["error_count"] == 1
+    assert report["format_counts"] == {"snes-raw": 1, "ds-raw": 1, "ds-dsv": 0}
+    indexed_by_path = {
+        entry["path"]: entry for entry in cast(list[dict[str, object]], report["indexed_files"])
+    }
+    assert indexed_by_path[str(ds_path)]["slot_summary"] == {
+        "slot_count": 3,
+        "occupied_slots": [],
+    }
+    assert indexed_by_path[str(snes_path)]["slot_summary"] == {
+        "slot_count": 3,
+        "occupied_slots": [1, 2],
+    }
+    assert cast(list[dict[str, object]], report["errors"])[0]["path"] == str(bad_path)
+
+
+def test_index_fixture_corpus_records_probe_failures_and_file_roots(tmp_path: Path) -> None:
+    raw_path = tmp_path / "fixture.sav"
+    _write_ds_raw_fixture(raw_path)
+    ambiguous_path = tmp_path / "ambiguous.sav"
+    raw_bytes = raw_path.read_bytes()
+    ambiguous_path.write_bytes(raw_bytes + pack("<6I16s", len(raw_bytes), 0, 0, 0, 0, 0, DSV_COOKIE))
+
+    report = index_fixture_corpus(ambiguous_path)
+
+    assert report["candidate_file_count"] == 1
+    assert report["indexed_file_count"] == 0
+    assert report["error_count"] == 1
+    assert "ambiguous DeSmuME footer candidate" in cast(
+        list[dict[str, str]], report["errors"]
+    )[0]["error"]
+
+
+def test_index_fixture_corpus_keeps_multi_format_entries_without_slot_summary(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    raw_path = tmp_path / "fixture.sav"
+    _write_ds_raw_fixture(raw_path)
+
+    class _Probe:
+        path = str(raw_path)
+        size_bytes = len(raw_path.read_bytes())
+        sha256 = hashlib.sha256(raw_path.read_bytes()).hexdigest()
+        detected_formats = ("snes-raw", "ds-raw")
+
+    monkeypatch.setattr("saveconv.core.fixtures.probe_fixture_file", lambda path: _Probe())
+
+    report = index_fixture_corpus(tmp_path)
+
+    assert report["candidate_file_count"] == 1
+    assert report["indexed_file_count"] == 1
+    assert report["indexed_files"][0]["detected_formats"] == ["snes-raw", "ds-raw"]
+    assert report["indexed_files"][0]["slot_summary"] is None
+
+
+def test_iter_fixture_candidate_paths_skips_non_save_file_root_and_non_files(tmp_path: Path) -> None:
+    note_path = tmp_path / "notes.txt"
+    note_path.write_text("notes", encoding="utf-8")
+    subdir = tmp_path / "subdir"
+    subdir.mkdir()
+
+    assert index_fixture_corpus(note_path)["candidate_file_count"] == 0
+    assert index_fixture_corpus(tmp_path)["candidate_file_count"] == 0
 
 
 def test_probe_fixture_rejects_missing_non_file_and_unreadable_paths(

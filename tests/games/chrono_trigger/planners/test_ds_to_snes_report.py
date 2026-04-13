@@ -1,0 +1,254 @@
+from __future__ import annotations
+
+import pytest
+
+from saveconv.core.policies.capability_profiles import (
+    CHRONO_TRIGGER_SNES_REPORT_V1,
+    CHRONO_TRIGGER_SNES_SAFE_V1,
+)
+from saveconv.core.policies.mismatch_policy import compatible_policy
+from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
+from saveconv.games.chrono_trigger.planners.ds_to_snes_report import (
+    ReverseNamesPlanner,
+    ReversePartyPlanner,
+    ReverseResourcesPlanner,
+    build_ds_to_snes_report_plan,
+)
+
+
+def _make_source_ir() -> ChronoTriggerIr:
+    return ChronoTriggerIr(
+        meta={
+            "game": "chrono-trigger",
+            "source": {"format": "ds-raw", "slot": 0, "region": None},
+            "parser_version": "v1",
+            "checksum_valid": True,
+            "warnings": [],
+        },
+        canonical={
+            "names": {
+                "characters": {
+                    "Crono": "Crono",
+                    "Marle": "Marle",
+                    "Lucca": "Lucca",
+                    "Robo": "Robo",
+                    "Frog": "Frog",
+                    "Ayla": "Ayla",
+                    "Magus": "Magus",
+                },
+                "epoch": "Epoch",
+            },
+            "resources": {
+                "gold": 12345,
+                "save_count": 7,
+                "silver_points": 9,
+                "cat_food": 1,
+            },
+            "party": {"active": ["Crono", "Marle", "Lucca"]},
+            "characters": {
+                "Crono": {},
+                "Marle": {},
+                "Lucca": {},
+                "Robo": {},
+                "Frog": {},
+                "Ayla": {},
+                "Magus": {},
+            },
+            "inventory": {
+                "native_items": [],
+                "canonical_items": [],
+                "mapping_ready": True,
+            },
+            "progress": {
+                "timer": {"seconds": 123},
+                "world": {"map_id": 464},
+                "position": {"x": 24, "y": 22},
+                "story_state": None,
+            },
+        },
+        native={"source": {"format_specific": {}, "offsets": {}, "raw_checksum": {}}, "target_templates": {}},
+        confidence={
+            "canonical.names": "confirmed",
+            "canonical.party.active": "confirmed",
+        },
+        opaque={"notes": [], "unknown_regions": []},
+    )
+
+
+def test_reverse_names_planner_rejects_non_ir_and_blocked_states() -> None:
+    planner = ReverseNamesPlanner()
+    with pytest.raises(TypeError, match="ChronoTriggerIr source"):
+        planner.build_plan(
+            source=object(),
+            source_slot=0,
+            target=None,
+            target_slot=1,
+            profile=CHRONO_TRIGGER_SNES_REPORT_V1,
+            policy=compatible_policy(),
+        )
+
+    blocked_by_profile = planner.build_plan(
+        source=_make_source_ir(),
+        source_slot=0,
+        target=None,
+        target_slot=1,
+        profile=CHRONO_TRIGGER_SNES_SAFE_V1,
+        policy=compatible_policy(),
+    )
+    assert blocked_by_profile.blocked_field_groups[0].group == "names"
+
+    unconfirmed = _make_source_ir()
+    unconfirmed.confidence["canonical.names"] = "provisional"
+    blocked_by_confidence = planner.build_plan(
+        source=unconfirmed,
+        source_slot=0,
+        target=None,
+        target_slot=1,
+        profile=CHRONO_TRIGGER_SNES_REPORT_V1,
+        policy=compatible_policy(),
+    )
+    assert blocked_by_confidence.blocked_field_groups[0].group == "names"
+
+    incomplete = _make_source_ir()
+    incomplete.canonical["names"]["epoch"] = None
+    blocked_incomplete = planner.build_plan(
+        source=incomplete,
+        source_slot=0,
+        target=None,
+        target_slot=1,
+        profile=CHRONO_TRIGGER_SNES_REPORT_V1,
+        policy=compatible_policy(),
+    )
+    assert blocked_incomplete.blocked_field_groups[0].group == "names"
+
+
+def test_reverse_resources_planner_handles_blocked_empty_and_lossy_values() -> None:
+    planner = ReverseResourcesPlanner()
+    with pytest.raises(TypeError, match="ChronoTriggerIr source"):
+        planner.build_plan(
+            source=object(),
+            source_slot=0,
+            target=None,
+            target_slot=1,
+            profile=CHRONO_TRIGGER_SNES_REPORT_V1,
+            policy=compatible_policy(),
+        )
+
+    blocked_by_profile = planner.build_plan(
+        source=_make_source_ir(),
+        source_slot=0,
+        target=None,
+        target_slot=1,
+        profile=CHRONO_TRIGGER_SNES_SAFE_V1,
+        policy=compatible_policy(),
+    )
+    assert blocked_by_profile.blocked_field_groups[0].group == "resources"
+
+    empty = _make_source_ir()
+    empty.canonical["resources"] = {
+        "gold": None,
+        "save_count": None,
+        "silver_points": None,
+        "cat_food": None,
+    }
+    blocked_empty = planner.build_plan(
+        source=empty,
+        source_slot=0,
+        target=None,
+        target_slot=1,
+        profile=CHRONO_TRIGGER_SNES_REPORT_V1,
+        policy=compatible_policy(),
+    )
+    assert blocked_empty.blocked_field_groups[0].group == "resources"
+
+    lossy = _make_source_ir()
+    lossy.canonical["resources"]["gold"] = 0xFFFFFF + 5
+    lossy.canonical["resources"]["save_count"] = 0xFF + 3
+    plan = planner.build_plan(
+        source=lossy,
+        source_slot=0,
+        target=None,
+        target_slot=1,
+        profile=CHRONO_TRIGGER_SNES_REPORT_V1,
+        policy=compatible_policy(),
+    )
+    assert [loss.field for loss in plan.losses] == [
+        "canonical.resources.gold",
+        "canonical.resources.save_count",
+        "canonical.resources.cat_food",
+    ]
+
+
+def test_reverse_party_planner_handles_blocked_cases_and_unknown_names() -> None:
+    planner = ReversePartyPlanner()
+    with pytest.raises(TypeError, match="ChronoTriggerIr source"):
+        planner.build_plan(
+            source=object(),
+            source_slot=0,
+            target=None,
+            target_slot=1,
+            profile=CHRONO_TRIGGER_SNES_REPORT_V1,
+            policy=compatible_policy(),
+        )
+
+    blocked_by_profile = planner.build_plan(
+        source=_make_source_ir(),
+        source_slot=0,
+        target=None,
+        target_slot=1,
+        profile=CHRONO_TRIGGER_SNES_SAFE_V1,
+        policy=compatible_policy(),
+    )
+    assert blocked_by_profile.blocked_field_groups[0].group == "party"
+
+    unconfirmed = _make_source_ir()
+    unconfirmed.confidence["canonical.party.active"] = "provisional"
+    blocked_by_confidence = planner.build_plan(
+        source=unconfirmed,
+        source_slot=0,
+        target=None,
+        target_slot=1,
+        profile=CHRONO_TRIGGER_SNES_REPORT_V1,
+        policy=compatible_policy(),
+    )
+    assert blocked_by_confidence.blocked_field_groups[0].group == "party"
+
+    too_many = _make_source_ir()
+    too_many.canonical["party"]["active"] = ["Crono", "Marle", "Lucca", "Frog"]
+    blocked_too_many = planner.build_plan(
+        source=too_many,
+        source_slot=0,
+        target=None,
+        target_slot=1,
+        profile=CHRONO_TRIGGER_SNES_REPORT_V1,
+        policy=compatible_policy(),
+    )
+    assert blocked_too_many.blocked_field_groups[0].group == "party"
+
+    unknown_name = _make_source_ir()
+    unknown_name.canonical["party"]["active"] = ["Crono", "Unknown"]
+    blocked_unknown = planner.build_plan(
+        source=unknown_name,
+        source_slot=0,
+        target=None,
+        target_slot=1,
+        profile=CHRONO_TRIGGER_SNES_REPORT_V1,
+        policy=compatible_policy(),
+    )
+    assert blocked_unknown.blocked_field_groups[0].group == "party"
+
+
+def test_build_ds_to_snes_report_plan_marks_warning_and_blocked_groups() -> None:
+    plan = build_ds_to_snes_report_plan(
+        source=_make_source_ir(),
+        source_slot=0,
+        profile=CHRONO_TRIGGER_SNES_REPORT_V1,
+        policy=compatible_policy(),
+    )
+
+    assert "DS->SNES reporting is plan-only; no SNES bytes or checksums are emitted" in plan.warnings
+    assert [item.group for item in plan.blocked_field_groups] == [
+        "characters",
+        "inventory",
+        "progress",
+    ]

@@ -294,6 +294,8 @@ These are still useful while DS semantic work is incomplete:
 uv run ct-convert inspect-ds-raw local-data/saves/chrono-trigger-ds/example.sav
 uv run ct-convert snapshot-ds-raw local-data/saves/chrono-trigger-ds/example.sav
 uv run ct-convert compare-ds-raw before.sav after.sav
+uv run ct-convert summarize-ds-compare-reports local-data/**/*.compare.json
+uv run ct-convert index-fixture-corpus local-data/saves
 ```
 
 Treat `exploration` output as heuristic research support, not a stable semantic contract.
@@ -305,3 +307,24 @@ corroborated DS map/packed-position fields now appear in
 `slots[].progress.world` and `slots[].progress.position` for checksum-valid
 slots. `slots[].exploration.progress_candidates` still carries the raw timer
 mirror, map, position, and era candidate report for research workflows.
+
+## Reverse Dry-Run Command
+
+The repo now also has a reverse dry-run/report-only path for the current
+minimal DS -> SNES surface:
+
+```bash
+uv run ct-convert ds-to-snes-report \
+  --ds local-data/saves/chrono-trigger-ds/example.sav \
+  --ds-slot 1 \
+  --json-report reverse-report.json
+```
+
+This command:
+
+- reads one raw DS slot,
+- builds a reverse plan for names, Epoch name, gold, save count, and party,
+- classifies everything else as blocked or lossy where appropriate,
+- does not emit SNES bytes or repair SNES checksums.
+
+Treat it as a planning/reporting tool, not a playable reverse converter yet.

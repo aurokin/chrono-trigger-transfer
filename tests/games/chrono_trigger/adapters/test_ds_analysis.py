@@ -3,6 +3,9 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any, cast
 
+import pytest
+
+from saveconv.core.errors import SaveconvError
 from saveconv.games.chrono_trigger.adapters.ds import (
     MAP_ID_OFFSET,
     MONEY_OFFSET,
@@ -13,6 +16,7 @@ from saveconv.games.chrono_trigger.adapters.ds import (
     TIMER_OFFSET,
 )
 from saveconv.games.chrono_trigger.adapters.ds_analysis import (
+    _load_ds_compare_report,
     build_diagnostic_changes,
     build_experiment_assessment,
     build_known_field_changes,
@@ -22,6 +26,7 @@ from saveconv.games.chrono_trigger.adapters.ds_analysis import (
     classify_ds_slot_state,
     default_snapshot_path,
     reclassify_conditional_progress_offsets,
+    summarize_ds_compare_reports,
 )
 
 
@@ -321,6 +326,125 @@ def test_build_semantic_value_units_changed_expands_composite_fields() -> None:
         "resources.gold",
         "resources.save_count",
     ]
+
+
+def test_summarize_ds_compare_reports_aggregates_unknown_ranges_and_statuses(
+    tmp_path: Path,
+) -> None:
+    report_a = tmp_path / "a.compare.json"
+    report_b = tmp_path / "b.compare.json"
+    report_a.write_text(
+        """
+{
+  "slot_changes": [
+    {"slot_number": 1, "unknown_local_ranges": [{"start": 4271, "end": 4451}]},
+    {"slot_number": 2, "unknown_local_ranges": []}
+  ],
+  "exploration": {
+    "experiment_assessment": {
+      "status": "clean_candidate",
+      "semantic_value_units_changed": ["progress.world", "progress.position"],
+      "semantic_domains_changed": ["progress"]
+    }
+  }
+}
+""".strip()
+        + "\n",
+        encoding="utf-8",
+    )
+    report_b.write_text(
+        """
+{
+  "slot_changes": [
+    {"slot_number": 1, "unknown_local_ranges": [{"start": 4271, "end": 4451}]},
+    {"slot_number": 3, "unknown_local_ranges": [{"start": 8184, "end": 8363}]}
+  ],
+  "exploration": {
+    "experiment_assessment": {
+      "status": "contaminated",
+      "semantic_value_units_changed": ["party"],
+      "semantic_domains_changed": ["party"]
+    }
+  }
+}
+""".strip()
+        + "\n",
+        encoding="utf-8",
+    )
+
+    summary = summarize_ds_compare_reports((report_a, report_b))
+
+    assert summary["report_count"] == 2
+    assert summary["status_counts"] == {
+        "clean_candidate": 1,
+        "contaminated": 1,
+    }
+    assert summary["semantic_value_unit_counts"] == [
+        {"semantic_value_unit": "party", "count": 1},
+        {"semantic_value_unit": "progress.position", "count": 1},
+        {"semantic_value_unit": "progress.world", "count": 1},
+    ]
+    assert summary["semantic_domain_counts"] == [
+        {"semantic_domain": "party", "count": 1},
+        {"semantic_domain": "progress", "count": 1},
+    ]
+    assert summary["unknown_local_range_counts"] == [
+        {"slot_number": 1, "start": 4271, "end": 4451, "count": 2},
+        {"slot_number": 3, "start": 8184, "end": 8363, "count": 1},
+    ]
+
+
+def test_load_ds_compare_report_rejects_invalid_payload(tmp_path: Path) -> None:
+    path = tmp_path / "bad.compare.json"
+    path.write_text("{\"slot_changes\": []}\n", encoding="utf-8")
+
+    with pytest.raises(SaveconvError, match="does not look like a compare-ds-raw report"):
+        _load_ds_compare_report(path)
+
+
+def test_load_ds_compare_report_rejects_non_object_and_bad_exploration(tmp_path: Path) -> None:
+    list_path = tmp_path / "list.compare.json"
+    list_path.write_text("[]\n", encoding="utf-8")
+    with pytest.raises(SaveconvError, match="top-level JSON object"):
+        _load_ds_compare_report(list_path)
+
+    bad_path = tmp_path / "bad.compare.json"
+    bad_path.write_text(
+        "{\"slot_changes\": [], \"exploration\": []}\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(SaveconvError, match="does not look like a compare-ds-raw report"):
+        _load_ds_compare_report(bad_path)
+
+
+def test_load_ds_compare_report_rejects_missing_assessment_and_bad_json(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    missing_assessment = tmp_path / "missing-assessment.compare.json"
+    missing_assessment.write_text(
+        "{\"slot_changes\": [], \"exploration\": {}}\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(SaveconvError, match="does not contain exploration.experiment_assessment"):
+        _load_ds_compare_report(missing_assessment)
+
+    invalid_json = tmp_path / "invalid.compare.json"
+    invalid_json.write_text("{\n", encoding="utf-8")
+    with pytest.raises(SaveconvError, match="is not valid JSON"):
+        _load_ds_compare_report(invalid_json)
+
+    def broken_read_text(self: Path, *, encoding: str) -> str:
+        del self, encoding
+        raise OSError("blocked")
+
+    monkeypatch.setattr(Path, "read_text", broken_read_text)
+    with pytest.raises(SaveconvError, match="could not be read"):
+        _load_ds_compare_report(tmp_path / "missing.compare.json")
+
+
+def test_summarize_ds_compare_reports_rejects_empty_input() -> None:
+    with pytest.raises(SaveconvError, match="at least one compare report path is required"):
+        summarize_ds_compare_reports(())
 
 
 def test_build_semantic_value_units_changed_falls_back_without_value_payloads() -> None:

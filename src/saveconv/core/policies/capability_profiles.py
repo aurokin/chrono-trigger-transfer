@@ -81,10 +81,10 @@ CHRONO_TRIGGER_SNES_REPORT_V1 = CapabilityProfile(
     profile_id="chrono_trigger.snes.report_v1",
     game="chrono-trigger",
     target_format="snes-raw",
-    write_enabled_field_groups=frozenset({"names", "resources", "party"}),
+    write_enabled_field_groups=frozenset({"names", "resources", "party", "progress"}),
     description=(
         "Write-free DS->SNES reverse-report profile for names, gold, save count, "
-        "and active party planning without SNES output bytes."
+        "active party, and SNES play-time planning without SNES output bytes."
     ),
 )
 

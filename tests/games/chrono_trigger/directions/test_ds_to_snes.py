@@ -72,15 +72,15 @@ def test_build_plan_from_bytes_owns_reverse_mvp_and_blocks_other_groups(tmp_path
 
     assert plan.meta.target_format == "snes-raw"
     assert plan.meta.target_profile == "chrono_trigger.snes.report_v1"
-    assert plan.owned_field_groups == ("names", "resources", "party")
+    assert plan.owned_field_groups == ("names", "resources", "party", "progress")
     assert [item.group for item in plan.blocked_field_groups] == [
         "characters",
         "inventory",
-        "progress",
     ]
     assert any(write.field == "canonical.names.epoch" for write in plan.writes)
     assert any(write.field == "canonical.resources.gold" for write in plan.writes)
     assert any(write.field == "canonical.party.active[0]" for write in plan.writes)
+    assert any(write.field == "canonical.progress.timer" for write in plan.writes)
 
 
 def test_build_report_from_bytes_marks_losses_and_blocked_groups(tmp_path) -> None:
@@ -97,12 +97,14 @@ def test_build_report_from_bytes_marks_losses_and_blocked_groups(tmp_path) -> No
     assert execution.report.status == "warning"
     assert [loss.field for loss in execution.report.losses] == ["canonical.resources.cat_food"]
     assert [issue.field for issue in execution.report.issues if issue.field is not None] == [
-        "canonical.resources.silver_points"
+        "canonical.resources.silver_points",
+        "canonical.progress.world",
+        "canonical.progress.position",
     ]
     assert execution.report.outcome_summary == {
-        "transferred": ["names", "resources", "party"],
+        "transferred": ["names", "resources", "party", "progress"],
         "preserved": [],
-        "blocked": ["characters", "inventory", "progress"],
+        "blocked": ["characters", "inventory"],
         "resolution_status": "resolved",
         "continuation_status": "unknown",
     }

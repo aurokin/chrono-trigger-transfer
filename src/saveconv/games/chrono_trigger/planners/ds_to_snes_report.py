@@ -5,6 +5,7 @@ from __future__ import annotations
 from saveconv.core.plans.conversion_plan import (
     ConversionPlan,
     PatchWrite,
+    PlanAssumption,
     PlanIssue,
     PlanLoss,
 )
@@ -18,6 +19,8 @@ from saveconv.games.chrono_trigger.adapters.snes import (
     NAME_ENTRY_SIZE,
     PARTY_OFFSET,
     SAVE_COUNT_OFFSET,
+    TIME_OFFSET,
+    TIME_SIZE,
 )
 from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
 from saveconv.games.chrono_trigger.planners.common import (
@@ -32,6 +35,7 @@ from saveconv.games.chrono_trigger.verified_party import (
 
 _SNES_GOLD_MAX = 0xFFFFFF
 _SNES_SAVE_COUNT_MAX = 0xFF
+_SNES_TIMER_MAX_SECONDS = 0xFFFF * 3600 + 59 * 60 + 59
 
 
 class ReverseNamesPlanner:
@@ -299,6 +303,131 @@ class ReversePartyPlanner:
         return exact_write_plan(meta, field_group=self.field_group, writes=writes)
 
 
+class ReverseProgressPlanner:
+    """Plan reverse dry-run writes for the SNES play-time field only."""
+
+    field_group = "progress"
+
+    def build_plan(
+        self,
+        *,
+        source: object,
+        source_slot: int | None,
+        target: object,
+        target_slot: int | None,
+        profile: CapabilityProfile,
+        policy: ConversionPolicy,
+    ) -> ConversionPlan:
+        del target, policy
+        if not isinstance(source, ChronoTriggerIr):
+            raise TypeError("reverse progress planner expects ChronoTriggerIr source")
+        meta = planner_meta(
+            source_format=source.meta["source"]["format"],
+            target_format=profile.target_format,
+            target_profile=profile.profile_id,
+            source_slot=source_slot,
+            target_slot=target_slot,
+        )
+        if not profile.can_write(self.field_group):
+            return blocked_plan(
+                meta,
+                field_group=self.field_group,
+                reason="target profile does not allow progress writes",
+            )
+        if source.confidence.get("canonical.progress.timer") != "confirmed":
+            return blocked_plan(
+                meta,
+                field_group=self.field_group,
+                reason="source timer is not confirmed for reverse SNES planning",
+            )
+
+        progress = source.canonical["progress"]
+        timer = progress.get("timer")
+        timer_seconds = timer.get("seconds") if timer is not None else None
+        if not isinstance(timer_seconds, int):
+            return blocked_plan(
+                meta,
+                field_group=self.field_group,
+                reason="source timer is absent for reverse SNES planning",
+            )
+
+        written_seconds = min(timer_seconds, _SNES_TIMER_MAX_SECONDS)
+        writes = (
+            PatchWrite(
+                space="slot",
+                field="canonical.progress.timer",
+                offset=TIME_OFFSET,
+                length=TIME_SIZE,
+                encoding="snes_timer",
+                planner=self.field_group,
+                value_preview=written_seconds,
+            ),
+        )
+        assumptions = (
+            PlanAssumption(
+                field="canonical.progress.timer",
+                class_="derived",
+                reason=(
+                    "DS timer stores whole seconds; SNES timer sub-second bytes "
+                    "are written as zero in reverse mode"
+                ),
+                source_value=timer,
+                chosen_value=written_seconds,
+            ),
+        )
+        losses: tuple[PlanLoss, ...] = ()
+        if timer_seconds != written_seconds:
+            losses = (
+                PlanLoss(
+                    field="canonical.progress.timer",
+                    class_="lossy",
+                    reason="SNES timer stores at most 65535:59:59",
+                    source_value=timer_seconds,
+                    written_value=written_seconds,
+                    severity="warning",
+                ),
+            )
+        issues: list[PlanIssue] = []
+        if progress.get("world") is not None:
+            issues.append(
+                PlanIssue(
+                    field_group=self.field_group,
+                    field="canonical.progress.world",
+                    classification="blocked",
+                    severity="warning",
+                    message="reverse SNES planning does not own map/world beyond play time",
+                )
+            )
+        if progress.get("position") is not None:
+            issues.append(
+                PlanIssue(
+                    field_group=self.field_group,
+                    field="canonical.progress.position",
+                    classification="blocked",
+                    severity="warning",
+                    message="reverse SNES planning does not own position writes",
+                )
+            )
+        if progress.get("story_state") is not None:
+            issues.append(
+                PlanIssue(
+                    field_group=self.field_group,
+                    field="canonical.progress.story_state",
+                    classification="blocked",
+                    severity="warning",
+                    message="reverse SNES planning does not own story-state writes",
+                )
+            )
+        return ConversionPlan(
+            meta=meta,
+            owned_field_groups=(self.field_group,),
+            writes=writes,
+            assumptions=assumptions,
+            losses=losses,
+            issues=tuple(issues),
+        )
+
+
 def build_ds_to_snes_report_plan(
     *,
     source: ChronoTriggerIr,
@@ -312,6 +441,7 @@ def build_ds_to_snes_report_plan(
         ReverseNamesPlanner(),
         ReverseResourcesPlanner(),
         ReversePartyPlanner(),
+        ReverseProgressPlanner(),
     )
     plans = tuple(
         planner.build_plan(
@@ -335,11 +465,6 @@ def build_ds_to_snes_report_plan(
             meta,
             field_group="inventory",
             reason="reverse dry-run does not yet own SNES inventory writes",
-        ),
-        blocked_plan(
-            meta,
-            field_group="progress",
-            reason="reverse dry-run does not yet own SNES progression writes",
         ),
         ConversionPlan(
             meta=meta,

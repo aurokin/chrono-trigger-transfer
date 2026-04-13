@@ -141,6 +141,7 @@ still be:
 - gold
 - save count
 - active party
+- play time
 
 The following should remain explicitly non-owned until the scoreboard changes:
 

@@ -11,6 +11,7 @@ from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
 from saveconv.games.chrono_trigger.planners.ds_to_snes_report import (
     ReverseNamesPlanner,
     ReversePartyPlanner,
+    ReverseProgressPlanner,
     ReverseResourcesPlanner,
     build_ds_to_snes_report_plan,
 )
@@ -66,10 +67,14 @@ def _make_source_ir() -> ChronoTriggerIr:
                 "story_state": None,
             },
         },
-        native={"source": {"format_specific": {}, "offsets": {}, "raw_checksum": {}}, "target_templates": {}},
+        native={
+            "source": {"format_specific": {}, "offsets": {}, "raw_checksum": {}},
+            "target_templates": {},
+        },
         confidence={
             "canonical.names": "confirmed",
             "canonical.party.active": "confirmed",
+            "canonical.progress.timer": "confirmed",
         },
         opaque={"notes": [], "unknown_regions": []},
     )
@@ -238,6 +243,88 @@ def test_reverse_party_planner_handles_blocked_cases_and_unknown_names() -> None
     assert blocked_unknown.blocked_field_groups[0].group == "party"
 
 
+def test_reverse_progress_planner_handles_blocked_missing_and_lossy_timer() -> None:
+    planner = ReverseProgressPlanner()
+    with pytest.raises(TypeError, match="ChronoTriggerIr source"):
+        planner.build_plan(
+            source=object(),
+            source_slot=0,
+            target=None,
+            target_slot=1,
+            profile=CHRONO_TRIGGER_SNES_REPORT_V1,
+            policy=compatible_policy(),
+        )
+
+    blocked_by_profile = planner.build_plan(
+        source=_make_source_ir(),
+        source_slot=0,
+        target=None,
+        target_slot=1,
+        profile=CHRONO_TRIGGER_SNES_SAFE_V1,
+        policy=compatible_policy(),
+    )
+    assert blocked_by_profile.blocked_field_groups[0].group == "progress"
+
+    unconfirmed = _make_source_ir()
+    unconfirmed.confidence["canonical.progress.timer"] = "unknown"
+    blocked_by_confidence = planner.build_plan(
+        source=unconfirmed,
+        source_slot=0,
+        target=None,
+        target_slot=1,
+        profile=CHRONO_TRIGGER_SNES_REPORT_V1,
+        policy=compatible_policy(),
+    )
+    assert blocked_by_confidence.blocked_field_groups[0].group == "progress"
+
+    missing_timer = _make_source_ir()
+    missing_timer.canonical["progress"]["timer"] = None
+    blocked_missing = planner.build_plan(
+        source=missing_timer,
+        source_slot=0,
+        target=None,
+        target_slot=1,
+        profile=CHRONO_TRIGGER_SNES_REPORT_V1,
+        policy=compatible_policy(),
+    )
+    assert blocked_missing.blocked_field_groups[0].group == "progress"
+
+    lossy = _make_source_ir()
+    lossy.canonical["progress"]["timer"] = {"seconds": 0xFFFF * 3600 + 59 * 60 + 65}
+    plan = planner.build_plan(
+        source=lossy,
+        source_slot=0,
+        target=None,
+        target_slot=1,
+        profile=CHRONO_TRIGGER_SNES_REPORT_V1,
+        policy=compatible_policy(),
+    )
+    assert plan.writes[0].field == "canonical.progress.timer"
+    assert plan.writes[0].encoding == "snes_timer"
+    assert [loss.field for loss in plan.losses] == ["canonical.progress.timer"]
+    assert [issue.field for issue in plan.issues] == [
+        "canonical.progress.world",
+        "canonical.progress.position",
+    ]
+    assert plan.assumptions[0].field == "canonical.progress.timer"
+
+    story_only = _make_source_ir()
+    story_only.canonical["progress"]["world"] = None
+    story_only.canonical["progress"]["position"] = None
+    story_only.canonical["progress"]["story_state"] = {"chapter": "late_open_hub"}
+    story_plan = planner.build_plan(
+        source=story_only,
+        source_slot=0,
+        target=None,
+        target_slot=1,
+        profile=CHRONO_TRIGGER_SNES_REPORT_V1,
+        policy=compatible_policy(),
+    )
+    assert [issue.field for issue in story_plan.issues] == [
+        "canonical.progress.story_state"
+    ]
+
+
 def test_build_ds_to_snes_report_plan_marks_warning_and_blocked_groups() -> None:
     plan = build_ds_to_snes_report_plan(
         source=_make_source_ir(),
@@ -246,9 +333,11 @@ def test_build_ds_to_snes_report_plan_marks_warning_and_blocked_groups() -> None
         policy=compatible_policy(),
     )
 
-    assert "DS->SNES reporting is plan-only; no SNES bytes or checksums are emitted" in plan.warnings
+    assert (
+        "DS->SNES reporting is plan-only; no SNES bytes or checksums are emitted"
+        in plan.warnings
+    )
     assert [item.group for item in plan.blocked_field_groups] == [
         "characters",
         "inventory",
-        "progress",
     ]

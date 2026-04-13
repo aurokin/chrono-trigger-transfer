@@ -895,14 +895,18 @@ def test_main_ds_to_snes_report_prints_plan_and_writes_report(
     plan = json.loads(capsys.readouterr().out)
     report = json.loads(report_path.read_text(encoding="utf-8"))
     assert plan["meta"]["target_profile"] == "chrono_trigger.snes.report_v1"
-    assert plan["owned_field_groups"] == ["names", "resources", "party"]
+    assert plan["owned_field_groups"] == ["names", "resources", "party", "progress"]
     assert [item["group"] for item in plan["blocked_field_groups"]] == [
         "characters",
         "inventory",
+    ]
+    assert report["outcome_summary"]["transferred"] == [
+        "names",
+        "resources",
+        "party",
         "progress",
     ]
-    assert report["outcome_summary"]["transferred"] == ["names", "resources", "party"]
-    assert report["outcome_summary"]["blocked"] == ["characters", "inventory", "progress"]
+    assert report["outcome_summary"]["blocked"] == ["characters", "inventory"]
 
 
 def test_main_ds_to_snes_report_without_report_path_and_error_cases(

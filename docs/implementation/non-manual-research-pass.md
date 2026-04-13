@@ -91,7 +91,7 @@ Why:
 The current codebase can support a write-free reverse slice now:
 
 - build a reverse plan/report only,
-- own only names, Epoch name, gold, save count, and active party,
+- own only names, Epoch name, gold, save count, active party, and play time,
 - classify everything else as `blocked`, `lossy`, or `preserve_target`,
 - do not emit SNES bytes yet.
 

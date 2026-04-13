@@ -323,7 +323,7 @@ uv run ct-convert ds-to-snes-report \
 This command:
 
 - reads one raw DS slot,
-- builds a reverse plan for names, Epoch name, gold, save count, and party,
+- builds a reverse plan for names, Epoch name, gold, save count, party, and play time,
 - classifies everything else as blocked or lossy where appropriate,
 - does not emit SNES bytes or repair SNES checksums.
 

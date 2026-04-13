@@ -35,7 +35,7 @@ That means this table is about representability first, not writer readiness.
 | Confirmed level / HP / base stats / current stats | yes | confirmed on DS read-side, no reverse writer yet | `blocked` | keep out of first reverse slice |
 | Confirmed equipment slots | partial | confirmed on DS read-side, reverse target rules not finished | `blocked` | keep out of first reverse slice |
 | Shared inventory categories | partial | forward crosswalk confirmed, reverse write path not defined | `blocked` | keep out until reverse planner + policy are explicit |
-| Play time | yes | confirmed on DS read-side | `derived` or `lossy` if clamped | optional after reverse MVP core |
+| Play time | yes | confirmed on DS read-side | `derived` or `lossy` if clamped | include in reverse-report MVP; still the only owned progress field |
 | EXP at `+0x1C` | partial | candidate only, preserve-target on forward writes | `blocked` | keep out of reverse MVP |
 | Current MP | unknown | unresolved | `blocked` | keep out of reverse MVP |
 | Unknown status-adjacent bytes | unknown | candidate only | `blocked` | keep out of reverse MVP |
@@ -58,6 +58,7 @@ The first honest DS -> SNES owned surface is still:
 - gold
 - save count
 - active party
+- play time
 
 Everything else should remain blocked, lossy, or preserve-target in the first
 reverse planning/reporting slice.
@@ -74,7 +75,7 @@ Some reverse work is not worth doing now:
 
 - chasing exact SNES equivalents for DS-only side-content
 - pretending map or story state is nearly ready when it is still blocked
-- widening the reverse MVP beyond the five confirmed low-risk field groups
+- widening the reverse MVP beyond the six confirmed low-risk field groups
 
 ## Readiness Rule
 

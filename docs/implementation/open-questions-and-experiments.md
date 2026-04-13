@@ -2,6 +2,11 @@
 
 This document is intentionally blunt. These are the parts that are **not solved yet**.
 
+Use [reverse-engineering-plan.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/reverse-engineering-plan.md)
+as the execution program for closing these questions. This file remains the
+question catalog and experiment registry; the reverse-engineering plan defines
+phase order, deliverables, and promotion gates.
+
 ## Open technical questions
 
 ## Q1 — What is the full DS item/equipment ID dictionary? **[RESOLVED]**

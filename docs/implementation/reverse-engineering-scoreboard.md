@@ -1,0 +1,155 @@
+# Reverse-Engineering Scoreboard
+
+This note is the Phase 0 output for the reverse-engineering program.
+
+It turns the current archive and validation notes into one working scoreboard:
+
+- what is already confirmed
+- what remains only a candidate
+- what is still unknown
+- which artifacts are active evidence versus supporting context
+
+This file is intentionally execution-oriented. It should be easier to use as a
+day-to-day tracker than the broader archive notes under `local-data/`.
+
+## Status Legend
+
+- `confirmed`: strong enough for repo-owned documentation and current behavior
+- `candidate`: plausible mapping or boundary exists, but evidence is still too weak for promotion
+- `unknown`: no candidate is strong enough to guide writes or implementation
+
+Separate rule:
+
+- `confirmed` here does not automatically mean write-safe
+- some fields are confirmed on read but still preserve-target on write
+
+## Field-Family Scoreboard
+
+| Family | State | Current boundary | Primary evidence | Next action |
+|---|---|---|---|---|
+| DS `char_id` in status block | `confirmed` | Stable read-side sanity marker only; not write-owned | `status-block-validation.md`, `ct-011-ct-012-corpus-matrix.md` | Keep as parse validation only |
+| DS HP / level / base-current stats / equipment | `confirmed` | Owned by current default SNES -> DS profile | `status-block-validation.md`, `ds-stat-block-analysis.md` | No reverse-engineering needed beyond regression coverage |
+| DS current MP field | `unknown` | No viable field candidate in current corpus | `ct-011-mp-candidate-hunt.md` | Controlled `status-mp` fixture or runtime probing |
+| DS EXP field at `+0x1C` | `candidate` | Plausible field, but preserve-target on writes | `status-block-validation.md`, `ct-011-ct-012-corpus-matrix.md`, `ds-stat-block-analysis.md` | Controlled `status-exp` fixture or explicit freeze as preserve-target |
+| DS stat-adjacent bytes `+0x16/+0x17` and `+0x48/+0x49` | `candidate` | Strongly related, not semantically closed, not write-owned | `status-block-validation.md`, `ct-011-ct-012-corpus-matrix.md`, `ds-stat-block-analysis.md` | Controlled status fixture focused on one stat-changing action |
+| DS timer at `0x0D4C` and mirror at `0x21E8` | `confirmed` | Read-safe and write-owned today | `progress-validation.md`, `ds-location-analysis.md` | No new reverse-engineering needed unless reverse mode needs mirror policy |
+| DS map/location at `0x0428` | `confirmed` | Read-safe, preserve-target on writes | `progress-validation.md`, `ds-location-analysis.md` | Keep preserved until era/story semantics are split cleanly |
+| DS packed position at `0x042A` | `confirmed` | Read-safe, preserve-target on writes | `progress-validation.md`, `ds-location-analysis.md` | Keep preserved until safe-spawn/write rules are justified |
+| DS era/world candidate at `0x204A` | `candidate` | Informative but unstable; map `474` still spans era `2` and `3` | `progress-validation.md`, `ct-011-ct-012-corpus-matrix.md`, `ds-location-analysis.md` | Cleaner progression fixtures with map and story held steadier |
+| DS story/event-heavy regions | `candidate` | Hotspot regions narrowed, semantics still unmapped | `ct-012-story-hotspots.md`, `ds-binary-diff-summary.md` | Controlled `progress-map-vs-story` fixture family |
+| DS adjacent metadata near party/resource region | `candidate` | Timer solved; `0x0D5C` / `0x0D70` and tail changes still unresolved | `open-questions-and-experiments.md`, existing contaminated pairs | Controlled `party-region-metadata` fixture family |
+| DS name-buffer payload width | `confirmed` | Current code safely writes visible 10-byte Shift_JIS payload only | `mapping-matrix.md`, `open-questions-and-experiments.md` | Keep current boundary until full stride semantics are closed |
+| DS name-buffer termination/padding/tail bytes | `candidate` | Tail bytes preserved; semantics not fully proven | `open-questions-and-experiments.md` | Controlled `names-padding` fixture family |
+| DS bytes outside visible slot region | `candidate` | Preserve exactly; little semantic closure beyond known timer mirror | `open-questions-and-experiments.md` | Only investigate when a concrete hypothesis exists |
+| DS-only systems for reverse mode | `candidate` | Known representability risk, no final reverse classification table yet | `future/ds-to-snes-plan.md`, `mapping-matrix.md` | Build reverse representability table before DS -> SNES implementation |
+
+## Archive-Only Conclusions
+
+These are the main conclusions the current archive already supports without new
+fixtures:
+
+- DS `current_mp` is still `unknown`; the current corpus does not yield a credible field candidate.
+- DS EXP behaves like a real field, but the current corpus is too noisy for safe ownership.
+- DS map and packed position are strong enough for read-side promotion.
+- DS era/world remains only a candidate because map `474` still appears with conflicting era values.
+- Current public progression pairs are useful for hotspot narrowing, but not clean enough to isolate story/event semantics.
+- Name-buffer tail semantics and party-region-adjacent metadata still require controlled fixtures rather than more archive speculation.
+
+## Immediate Controlled-Fixture Queue
+
+These are the first fixture families that are still on the critical path after
+archive-only triage:
+
+1. `progress-map-vs-story`
+   Reason: progression compatibility remains the biggest product blocker.
+2. `status-mp`
+   Reason: MP is still the largest hard gap inside the DS status block.
+3. `status-exp`
+   Reason: either ownership must be justified or preserve-target must be frozen as a long-term decision.
+4. `names-padding`
+   Reason: closes one lingering low-risk write-boundary question cleanly.
+5. `party-region-metadata`
+   Reason: resolves adjacent unknowns only after higher-value semantic work.
+
+## Active Archive Working Set
+
+These are the artifacts that should stay in the active loop for the next pass.
+
+### Active DS fixtures
+
+- `saves/dethguild-ct.sav`
+- `saves/reddit-drastic-ct.sav`
+- `saves/gbatemp-jp-ct.trimmed.sav`
+- `saves/gamefaqs/chrono-trigger.18484.raw.sav`
+- `saves/gamefaqs/chrono-trigger.18485.raw.sav`
+- `saves/gamefaqs/chrono-trigger.18486.raw.sav`
+- `saves/gamefaqs/chrono-trigger.18490.raw.sav`
+- `saves/gamefaqs/chrono-trigger.18311.trimmed.sav`
+- `saves/gamefaqs/chrono-trigger.18394.trimmed.sav`
+- `saves/gamefaqs/chrono-trigger.22851.trimmed.sav`
+
+### Active archive notes
+
+- `archive-usage-plan.md`
+- `ct-011-ct-012-corpus-matrix.md`
+- `ct-011-mp-candidate-hunt.md`
+- `ct-012-story-hotspots.md`
+- `ds-stat-block-analysis.md`
+- `ds-location-analysis.md`
+
+### Promote-next notes
+
+- `ds-binary-diff-summary.md`
+
+Reason:
+- still worth mining for narrower CT-012 hotspot guidance
+
+## Supporting Or Archival Context
+
+These artifacts stay preserved, but should not drive the next experiment pass.
+
+### Supporting only
+
+- raw GameFAQs containers when a trimmed/raw working copy already exists
+- `chrono_trigger_desmume.ds1`
+- `chrono_trigger_desmume_flash_extracted.bin`
+- Steam save corpus
+- `save-inventory.md`
+- `tools-and-references.md`
+- `phase2-conversion/item-crosswalk.json`
+
+### Archival only
+
+- `phase2-conversion/v2-converter-summary.md`
+
+## Reverse MVP Readiness Snapshot
+
+If the team started DS -> SNES work today, the honest first write surface would
+still be:
+
+- character names
+- Epoch name
+- gold
+- save count
+- active party
+
+The following should remain explicitly non-owned until the scoreboard changes:
+
+- DS-only extras and side-content state
+- story/event flags
+- precise map/position transfer
+- unresolved status fields such as MP
+- EXP unless a stronger ownership case is made
+
+## Phase 0 Exit Status
+
+Phase 0 is now complete enough to guide work:
+
+- the archive has a smaller active working set
+- the live field families are classified as `confirmed`, `candidate`, or `unknown`
+- the first controlled-fixture queue is explicit
+- the current archive-only conclusions are recorded in one repo-owned place
+
+The next step is Phase 1 archive-only hypothesis testing against the active
+working set, followed by controlled fixtures only where the scoreboard still
+shows `candidate` or `unknown`.

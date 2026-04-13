@@ -513,6 +513,170 @@ def summarize_ds_compare_reports(paths: Sequence[Path]) -> dict[str, object]:
     }
 
 
+def _load_ds_inspection_report(path: Path) -> dict[str, object]:
+    """Load one saved ``inspect-ds-raw`` or ``snapshot-ds-raw`` JSON report."""
+
+    try:
+        payload_obj = json.loads(path.read_text(encoding="utf-8"))
+    except OSError as exc:
+        raise SaveconvError(f"{path} could not be read: {exc.strerror or exc}") from exc
+    except json.JSONDecodeError as exc:
+        raise SaveconvError(f"{path} is not valid JSON: {exc.msg}") from exc
+    if not isinstance(payload_obj, dict):
+        raise SaveconvError(f"{path} must contain a top-level JSON object")
+    payload: dict[str, object] = payload_obj
+    slots_obj = payload.get("slots")
+    if not isinstance(slots_obj, list):
+        raise SaveconvError(f"{path} does not look like a DS inspection report")
+    slots: list[dict[str, object]] = []
+    for slot_obj in slots_obj:
+        if not isinstance(slot_obj, dict):
+            raise SaveconvError(f"{path} does not look like a DS inspection report")
+        if "exploration" not in slot_obj or "confidence" not in slot_obj:
+            raise SaveconvError(f"{path} does not look like a DS inspection report")
+        slots.append(slot_obj)
+    payload["slots"] = slots
+    return payload
+
+
+def _update_canonical_presence_counts(
+    slot: dict[str, object], canonical_presence_counts: Counter[str]
+) -> None:
+    """Record which canonical DS sections are present in one slot report."""
+
+    progress_obj = slot.get("progress")
+    progress = progress_obj if isinstance(progress_obj, dict) else {}
+    if progress.get("timer") is not None:
+        canonical_presence_counts["canonical.progress.timer"] += 1
+    if progress.get("world") is not None:
+        canonical_presence_counts["canonical.progress.world"] += 1
+    if progress.get("position") is not None:
+        canonical_presence_counts["canonical.progress.position"] += 1
+    if slot.get("characters") is not None:
+        canonical_presence_counts["canonical.characters"] += 1
+
+
+def _update_progress_candidate_counts(
+    exploration: dict[str, object],
+    *,
+    map_id_candidate_counts: Counter[int],
+    position_candidate_counts: Counter[tuple[int, int]],
+    era_indicator_candidate_counts: Counter[int],
+) -> None:
+    """Record recurring exploration candidate values from one slot report."""
+
+    progress_candidates_obj = exploration.get("progress_candidates")
+    progress_candidates = (
+        progress_candidates_obj if isinstance(progress_candidates_obj, dict) else {}
+    )
+    map_id_candidate = progress_candidates.get("map_id_candidate")
+    if isinstance(map_id_candidate, int):
+        map_id_candidate_counts[map_id_candidate] += 1
+    position_candidate_obj = progress_candidates.get("position_candidate")
+    if isinstance(position_candidate_obj, dict):
+        x = position_candidate_obj.get("x")
+        y = position_candidate_obj.get("y")
+        if isinstance(x, int) and isinstance(y, int):
+            position_candidate_counts[(x, y)] += 1
+    era_indicator_candidate = progress_candidates.get("era_indicator_candidate")
+    if isinstance(era_indicator_candidate, int):
+        era_indicator_candidate_counts[era_indicator_candidate] += 1
+
+
+def summarize_ds_inspection_reports(paths: Sequence[Path]) -> dict[str, object]:
+    """Aggregate saved DS inspection/snapshot reports into one corpus summary."""
+
+    if not paths:
+        raise SaveconvError("at least one inspection report path is required")
+    slot_state_counts: Counter[str] = Counter()
+    checksum_valid_counts: Counter[str] = Counter()
+    warning_counts: Counter[str] = Counter()
+    confidence_counts: dict[str, Counter[str]] = {}
+    map_id_candidate_counts: Counter[int] = Counter()
+    position_candidate_counts: Counter[tuple[int, int]] = Counter()
+    era_indicator_candidate_counts: Counter[int] = Counter()
+    canonical_presence_counts: Counter[str] = Counter()
+    report_summaries: list[dict[str, object]] = []
+    total_slot_count = 0
+
+    for path in paths:
+        report = _load_ds_inspection_report(path)
+        slots_obj = report["slots"]
+        slots = cast(list[dict[str, object]], slots_obj)
+        report_slot_states: Counter[str] = Counter()
+        total_slot_count += len(slots)
+        for slot in slots:
+            exploration = cast(dict[str, object], slot["exploration"])
+            slot_state = cast(str, exploration["slot_state"])
+            slot_state_counts[slot_state] += 1
+            report_slot_states[slot_state] += 1
+            checksum_valid_counts[str(slot.get("checksum_valid"))] += 1
+            warnings = cast(list[str], slot.get("warnings", []))
+            warning_counts.update(warnings)
+
+            confidence = cast(dict[str, str], slot["confidence"])
+            for field, value in confidence.items():
+                counter = confidence_counts.setdefault(field, Counter())
+                counter[value] += 1
+
+            _update_canonical_presence_counts(slot, canonical_presence_counts)
+            _update_progress_candidate_counts(
+                exploration,
+                map_id_candidate_counts=map_id_candidate_counts,
+                position_candidate_counts=position_candidate_counts,
+                era_indicator_candidate_counts=era_indicator_candidate_counts,
+            )
+
+        report_summaries.append(
+            {
+                "path": str(path),
+                "slot_count": len(slots),
+                "slot_state_counts": dict(sorted(report_slot_states.items())),
+            }
+        )
+
+    return {
+        "report_count": len(paths),
+        "total_slot_count": total_slot_count,
+        "slot_state_counts": dict(sorted(slot_state_counts.items())),
+        "checksum_valid_counts": dict(sorted(checksum_valid_counts.items())),
+        "warning_counts": [
+            {"warning": warning, "count": count}
+            for warning, count in sorted(
+                warning_counts.items(),
+                key=lambda item: (-item[1], item[0]),
+            )
+        ],
+        "confidence_counts": {
+            field: dict(sorted(counter.items()))
+            for field, counter in sorted(confidence_counts.items())
+        },
+        "canonical_presence_counts": dict(sorted(canonical_presence_counts.items())),
+        "map_id_candidate_counts": [
+            {"map_id_candidate": map_id, "count": count}
+            for map_id, count in sorted(
+                map_id_candidate_counts.items(),
+                key=lambda item: (-item[1], item[0]),
+            )
+        ],
+        "position_candidate_counts": [
+            {"x": x, "y": y, "count": count}
+            for (x, y), count in sorted(
+                position_candidate_counts.items(),
+                key=lambda item: (-item[1], item[0][0], item[0][1]),
+            )
+        ],
+        "era_indicator_candidate_counts": [
+            {"era_indicator_candidate": era, "count": count}
+            for era, count in sorted(
+                era_indicator_candidate_counts.items(),
+                key=lambda item: (-item[1], item[0]),
+            )
+        ],
+        "reports": report_summaries,
+    }
+
+
 def build_slot_change_report(changed_absolute_offsets: list[int]) -> list[dict[str, object]]:
     """Group changed absolute offsets into per-slot local change reports."""
 

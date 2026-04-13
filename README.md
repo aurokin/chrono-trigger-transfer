@@ -21,7 +21,10 @@
   `uv run ct-convert inspect-ds-raw <path>`,
   `uv run ct-convert snapshot-ds-raw <path>`,
   `uv run ct-convert compare-ds-raw before.sav after.sav`,
-  `uv run ct-convert summarize-ds-compare-reports path/to/*.compare.json`
+  `uv run ct-convert summarize-ds-compare-reports path/to/*.compare.json`,
+  `uv run ct-convert summarize-ds-inspection-reports path/to/*.inspect.json`.
+  The current repo-owned aggregate output from those archive commands now lives
+  in [docs/implementation/archive-corpus-summary.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/archive-corpus-summary.md).
 - Stable SNES inspection workflow:
   `uv run ct-convert inspect-snes-raw <path>`,
   `uv run ct-convert snapshot-snes-raw <path>`

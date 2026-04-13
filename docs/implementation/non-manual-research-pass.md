@@ -10,13 +10,21 @@ It folds together:
 - codebase/tooling review,
 - DS -> SNES dry-run readiness.
 
+The current corpus-level output from that work now lives in
+[archive-corpus-summary.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/archive-corpus-summary.md).
+
 ## What This Pass Closed
 
 This pass is now implemented in the repo:
 
 - `summarize-ds-compare-reports` aggregates saved compare reports,
+- `summarize-ds-inspection-reports` aggregates saved DS inspect/snapshot reports,
 - `index-fixture-corpus` inventories local save roots,
 - `ds-to-snes-report` provides the first reverse dry-run/report-only CLI.
+
+The current aggregate archive readout is now captured in
+[archive-corpus-summary.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/archive-corpus-summary.md)
+rather than being left as an implicit `local-data` exercise.
 
 ### CT-011 archive-only decisions
 
@@ -66,35 +74,19 @@ analysis surfaces.
 
 ## Best Remaining Non-Manual Work
 
-### 1. Add corpus summarizers
+### 1. Refresh the corpus summary as the archive changes
 
-Highest payoff:
+Highest payoff now:
 
-- summarize recurring unknown local ranges across existing `compare-ds-raw`
-  JSON outputs
-- summarize recurring status/progress candidate regions across existing
-  `inspect-ds-raw` and `snapshot-ds-raw` outputs
+- rerun the fixture indexer and both DS summarizers when new archive artifacts land
+- keep the repo-owned corpus summary current enough to guide fixture work
 
 Why:
 
-- this converts per-fixture reports into a corpus-level dashboard
-- it reduces repeat manual inspection before every reverse-engineering pass
+- the summarizers and indexer now exist
+- the summary note is now the fastest way to re-check the current archive posture
 
-### 2. Add a fixture-corpus indexer
-
-Use the existing fixture helpers to scan `local-data/` and report:
-
-- what DS/SNES fixtures already exist
-- which are checksum-valid
-- which have inspect snapshots
-- which belong to a controlled family
-
-Why:
-
-- it prevents duplicate save collection work
-- it makes Phase 1 archive passes cheaper
-
-### 3. Start DS -> SNES dry-run/report-only planning
+### 2. Widen DS -> SNES dry-run/report-only planning
 
 The current codebase can support a write-free reverse slice now:
 
@@ -120,7 +112,6 @@ It is no longer a current critical-path research target.
 
 ## Recommended Order
 
-1. corpus summarizer for existing compare outputs
-2. fixture-corpus indexer / inventory command
-3. reverse dry-run/report-only planner for the five-field DS -> SNES MVP
-4. return to controlled fixtures for progression and MP
+1. refresh the corpus summary when new archive artifacts land
+2. reverse dry-run/report-only planner widening for the five-field DS -> SNES MVP
+3. return to controlled fixtures for progression and MP

@@ -7,6 +7,9 @@ Use [reverse-engineering-scoreboard.md](/home/auro/code/chrono_trigger_transfer/
 as the live Phase 0 tracker for field-family state, archive usefulness, and the
 current controlled-fixture queue.
 
+Use [archive-corpus-summary.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/archive-corpus-summary.md)
+as the repo-owned aggregate output for Phase 1 archive tooling passes.
+
 The repo already has scattered evidence, partial field promotion, and stable
 inspection tooling. What it does not yet have is a disciplined attempt to close
 the remaining semantic gaps with explicit hypotheses, experiment families, and
@@ -191,6 +194,8 @@ Deliverables:
 - one maintained question tracker with `confirmed/candidate/unknown`
 - one disposition per archive note: active, supporting, or archival-only
 - one shortlist of fixtures and compare pairs that still matter
+- one repo-owned corpus summary note refreshed from the fixture indexer and DS
+  summarizers
 
 Exit criteria:
 
@@ -205,7 +210,8 @@ Method:
 
 1. extract the live hypotheses from the current notes
 2. test those hypotheses against the normalized corpus
-3. record dead ends as explicit negative findings
+3. refresh the repo-owned corpus summary from the current archive tooling output
+4. record dead ends as explicit negative findings
 
 Exit criteria:
 

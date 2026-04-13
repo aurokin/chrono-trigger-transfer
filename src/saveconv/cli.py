@@ -42,6 +42,7 @@ from saveconv.games.chrono_trigger.adapters.ds_analysis import (
     build_ds_raw_inspection_report,
     default_snapshot_path,
     summarize_ds_compare_reports,
+    summarize_ds_inspection_reports,
     write_ds_raw_inspection_snapshot,
 )
 from saveconv.games.chrono_trigger.adapters.snes_analysis import (
@@ -53,7 +54,11 @@ from saveconv.games.chrono_trigger.adapters.snes_analysis import (
 )
 from saveconv.games.chrono_trigger.directions.ds_to_snes import (
     DsToSnesDirection,
+)
+from saveconv.games.chrono_trigger.directions.ds_to_snes import (
     available_target_profiles as available_reverse_target_profiles,
+)
+from saveconv.games.chrono_trigger.directions.ds_to_snes import (
     get_target_profile as get_reverse_target_profile,
 )
 from saveconv.games.chrono_trigger.directions.snes_to_ds import (
@@ -256,7 +261,10 @@ def build_parser() -> argparse.ArgumentParser:
     ds_to_snes_report = add_resolution_args(
         subparsers.add_parser(
             "ds-to-snes-report",
-            help="Reverse dry-run: plan one DS slot into one SNES slot without writing output bytes.",
+            help=(
+                "Reverse dry-run: plan one DS slot into one SNES slot "
+                "without writing output bytes."
+            ),
         )
     )
     ds_to_snes_report.add_argument(
@@ -414,6 +422,21 @@ def build_parser() -> argparse.ArgumentParser:
     )
     summarize_ds_compare_reports_parser.set_defaults(
         handler=run_summarize_ds_compare_reports
+    )
+    summarize_ds_inspection_reports_parser = subparsers.add_parser(
+        "summarize-ds-inspection-reports",
+        help=(
+            "Aggregate saved inspect-ds-raw or snapshot-ds-raw JSON reports "
+            "into one corpus summary."
+        ),
+    )
+    summarize_ds_inspection_reports_parser.add_argument(
+        "paths",
+        nargs="+",
+        help="Path(s) to saved DS inspection JSON reports.",
+    )
+    summarize_ds_inspection_reports_parser.set_defaults(
+        handler=run_summarize_ds_inspection_reports
     )
     inspect_snes_raw = subparsers.add_parser(
         "inspect-snes-raw",
@@ -1051,6 +1074,18 @@ def run_summarize_ds_compare_reports(args: argparse.Namespace) -> int:
 
     try:
         report = summarize_ds_compare_reports([Path(path) for path in args.paths])
+    except (OSError, SaveconvError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+    return 0
+
+
+def run_summarize_ds_inspection_reports(args: argparse.Namespace) -> int:
+    """Summarize saved DS inspection reports and print one JSON aggregation."""
+
+    try:
+        report = summarize_ds_inspection_reports([Path(path) for path in args.paths])
     except (OSError, SaveconvError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2

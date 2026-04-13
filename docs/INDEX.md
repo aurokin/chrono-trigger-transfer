@@ -24,6 +24,7 @@ Stop after Layer 1 if the task is high-level planning, repo setup, or architectu
 - [implementation/next-phase-program.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/next-phase-program.md)
 - [implementation/reverse-engineering-plan.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/reverse-engineering-plan.md)
 - [implementation/reverse-engineering-scoreboard.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/reverse-engineering-scoreboard.md)
+- [implementation/archive-corpus-summary.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/archive-corpus-summary.md)
 - [implementation/non-manual-research-pass.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/non-manual-research-pass.md)
 - [implementation/reverse-representability.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/reverse-representability.md)
 - [implementation/playable-migration-plan.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/playable-migration-plan.md)

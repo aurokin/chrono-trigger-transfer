@@ -12,6 +12,9 @@ It turns the current archive and validation notes into one working scoreboard:
 This file is intentionally execution-oriented. It should be easier to use as a
 day-to-day tracker than the broader archive notes under `local-data/`.
 
+Use [archive-corpus-summary.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/archive-corpus-summary.md)
+as the aggregate readout for corpus-level local-data tooling output.
+
 ## Status Legend
 
 - `confirmed`: strong enough for repo-owned documentation and current behavior
@@ -54,6 +57,9 @@ fixtures:
 - DS era/world remains only a candidate because map `474` still appears with conflicting era values.
 - Current public progression pairs are useful for hotspot narrowing, but not clean enough to isolate story/event semantics.
 - Name-buffer tail semantics and party-region-adjacent metadata still require controlled fixtures rather than more archive speculation.
+
+For the corpus-level command output behind those conclusions, see
+[archive-corpus-summary.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/archive-corpus-summary.md).
 
 ## Immediate Controlled-Fixture Queue
 
@@ -165,6 +171,5 @@ Phase 1 archive-only status now includes:
 
 The next best non-manual work is:
 
-- corpus summarization tooling for existing inspect/compare outputs
-- fixture-corpus indexing
 - widen reverse dry-run coverage only after report-first MVP usage is stable
+- keep refreshing the corpus summary as new inspect and compare reports land

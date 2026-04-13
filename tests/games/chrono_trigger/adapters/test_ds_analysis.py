@@ -27,6 +27,7 @@ from saveconv.games.chrono_trigger.adapters.ds_analysis import (
     default_snapshot_path,
     reclassify_conditional_progress_offsets,
     summarize_ds_compare_reports,
+    summarize_ds_inspection_reports,
 )
 
 
@@ -425,7 +426,10 @@ def test_load_ds_compare_report_rejects_missing_assessment_and_bad_json(
         "{\"slot_changes\": [], \"exploration\": {}}\n",
         encoding="utf-8",
     )
-    with pytest.raises(SaveconvError, match="does not contain exploration.experiment_assessment"):
+    with pytest.raises(
+        SaveconvError,
+        match=r"does not contain exploration\.experiment_assessment",
+    ):
         _load_ds_compare_report(missing_assessment)
 
     invalid_json = tmp_path / "invalid.compare.json"
@@ -445,6 +449,178 @@ def test_load_ds_compare_report_rejects_missing_assessment_and_bad_json(
 def test_summarize_ds_compare_reports_rejects_empty_input() -> None:
     with pytest.raises(SaveconvError, match="at least one compare report path is required"):
         summarize_ds_compare_reports(())
+
+
+def test_summarize_ds_inspection_reports_handles_mixed_snapshot_generations(
+    tmp_path: Path,
+) -> None:
+    newer = tmp_path / "new.inspect.json"
+    older = tmp_path / "old.inspect.json"
+    newer.write_text(
+        """
+{
+  "slots": [
+    {
+      "checksum_valid": true,
+      "warnings": [],
+      "characters": {"Crono": {"level": 10}},
+      "progress": {
+        "timer": {"seconds": 100},
+        "world": {"map_id": 464},
+        "position": {"x": 24, "y": 22}
+      },
+      "confidence": {
+        "canonical.progress.timer": "confirmed",
+        "canonical.characters.exp": "provisional"
+      },
+      "exploration": {
+        "slot_state": "valid",
+        "progress_candidates": {
+          "map_id_candidate": 464,
+          "position_candidate": {"x": 24, "y": 22},
+          "era_indicator_candidate": 2
+        }
+      }
+    },
+    {
+      "checksum_valid": true,
+      "warnings": ["odd candidate shape"],
+      "confidence": {
+        "canonical.progress.timer": "unknown"
+      },
+      "exploration": {
+        "slot_state": "placeholder_like",
+        "progress_candidates": {
+          "map_id_candidate": "bad",
+          "position_candidate": {"x": "bad", "y": 29},
+          "era_indicator_candidate": null
+        }
+      }
+    },
+    {
+      "checksum_valid": false,
+      "warnings": [],
+      "confidence": {
+        "canonical.progress.timer": "unknown"
+      },
+      "exploration": {
+        "slot_state": "unknown",
+        "progress_candidates": {
+          "position_candidate": null
+        }
+      }
+    }
+  ]
+}
+""".strip()
+        + "\n",
+        encoding="utf-8",
+    )
+    older.write_text(
+        """
+{
+  "slots": [
+    {
+      "checksum_valid": false,
+      "warnings": ["checksum mismatch"],
+      "confidence": {
+        "canonical.progress.timer": "unknown",
+        "canonical.characters.exp": "provisional"
+      },
+      "exploration": {
+        "slot_state": "invalid_checksum",
+        "progress_candidates": {
+          "map_id_candidate": 496,
+          "position_candidate": {"x": 53, "y": 29},
+          "era_indicator_candidate": 5
+        }
+      }
+    }
+  ]
+}
+""".strip()
+        + "\n",
+        encoding="utf-8",
+    )
+
+    summary = summarize_ds_inspection_reports((newer, older))
+
+    assert summary["report_count"] == 2
+    assert summary["total_slot_count"] == 4
+    assert summary["slot_state_counts"] == {
+        "invalid_checksum": 1,
+        "placeholder_like": 1,
+        "unknown": 1,
+        "valid": 1,
+    }
+    assert summary["checksum_valid_counts"] == {"False": 2, "True": 2}
+    assert summary["canonical_presence_counts"] == {
+        "canonical.characters": 1,
+        "canonical.progress.position": 1,
+        "canonical.progress.timer": 1,
+        "canonical.progress.world": 1,
+    }
+    assert summary["map_id_candidate_counts"] == [
+        {"map_id_candidate": 464, "count": 1},
+        {"map_id_candidate": 496, "count": 1},
+    ]
+    assert summary["position_candidate_counts"] == [
+        {"x": 24, "y": 22, "count": 1},
+        {"x": 53, "y": 29, "count": 1},
+    ]
+    assert summary["era_indicator_candidate_counts"] == [
+        {"era_indicator_candidate": 2, "count": 1},
+        {"era_indicator_candidate": 5, "count": 1},
+    ]
+    assert summary["confidence_counts"]["canonical.characters.exp"] == {
+        "provisional": 2
+    }
+    assert summary["warning_counts"] == [
+        {"warning": "checksum mismatch", "count": 1},
+        {"warning": "odd candidate shape", "count": 1},
+    ]
+
+
+def test_summarize_ds_inspection_reports_rejects_invalid_payloads(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    bad = tmp_path / "bad.inspect.json"
+    bad.write_text("{\"oops\": true}\n", encoding="utf-8")
+    with pytest.raises(SaveconvError, match="does not look like a DS inspection report"):
+        summarize_ds_inspection_reports((bad,))
+
+    wrong_slots = tmp_path / "wrong-slots.inspect.json"
+    wrong_slots.write_text("{\"slots\": [1]}\n", encoding="utf-8")
+    with pytest.raises(SaveconvError, match="does not look like a DS inspection report"):
+        summarize_ds_inspection_reports((wrong_slots,))
+
+    missing_keys = tmp_path / "missing-keys.inspect.json"
+    missing_keys.write_text("{\"slots\": [{}]}\n", encoding="utf-8")
+    with pytest.raises(SaveconvError, match="does not look like a DS inspection report"):
+        summarize_ds_inspection_reports((missing_keys,))
+
+    invalid_json = tmp_path / "invalid.inspect.json"
+    invalid_json.write_text("{\n", encoding="utf-8")
+    with pytest.raises(SaveconvError, match="is not valid JSON"):
+        summarize_ds_inspection_reports((invalid_json,))
+
+    top_level_list = tmp_path / "list.inspect.json"
+    top_level_list.write_text("[]\n", encoding="utf-8")
+    with pytest.raises(SaveconvError, match="must contain a top-level JSON object"):
+        summarize_ds_inspection_reports((top_level_list,))
+
+    def broken_read_text(self: Path, *, encoding: str) -> str:
+        del self, encoding
+        raise OSError("blocked")
+
+    monkeypatch.setattr(Path, "read_text", broken_read_text)
+    with pytest.raises(SaveconvError, match="could not be read"):
+        summarize_ds_inspection_reports((tmp_path / "missing.inspect.json",))
+
+
+def test_summarize_ds_inspection_reports_rejects_empty_input() -> None:
+    with pytest.raises(SaveconvError, match="at least one inspection report path is required"):
+        summarize_ds_inspection_reports(())
 
 
 def test_build_semantic_value_units_changed_falls_back_without_value_payloads() -> None:

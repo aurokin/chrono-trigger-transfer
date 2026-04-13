@@ -658,7 +658,8 @@ def test_main_auto_snes_to_ds_skips_template_summary_when_report_lacks_template_
     assert captured.out.strip() == str(out_path)
     assert "selected template:" not in captured.err
     assert (
-        "outcome: transferred none; preserved none; blocked none; resolution resolved; continuation unknown"
+        "outcome: transferred none; preserved none; blocked none; "
+        "resolution resolved; continuation unknown"
         in captured.err
     )
 
@@ -1078,6 +1079,64 @@ def test_main_summarize_ds_compare_reports_prints_corpus_summary(
     assert report["unknown_local_range_counts"] == [
         {"slot_number": 1, "start": 4271, "end": 4451, "count": 2}
     ]
+
+
+def test_main_summarize_ds_inspection_reports_prints_corpus_summary(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    path = tmp_path / "report.inspect.json"
+    path.write_text(
+        json.dumps(
+            {
+                "slots": [
+                    {
+                        "checksum_valid": True,
+                        "warnings": [],
+                        "progress": {
+                            "timer": {"seconds": 1},
+                            "world": {"map_id": 464},
+                            "position": {"x": 24, "y": 22},
+                        },
+                        "characters": {"Crono": {"level": 10}},
+                        "confidence": {
+                            "canonical.progress.timer": "confirmed",
+                            "canonical.characters.exp": "provisional",
+                        },
+                        "exploration": {
+                            "slot_state": "valid",
+                            "progress_candidates": {
+                                "map_id_candidate": 464,
+                                "position_candidate": {"x": 24, "y": 22},
+                                "era_indicator_candidate": 2,
+                            },
+                        },
+                    }
+                ]
+            }
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+
+    assert main(["summarize-ds-inspection-reports", str(path)]) == 0
+
+    report = json.loads(capsys.readouterr().out)
+    assert report["report_count"] == 1
+    assert report["slot_state_counts"] == {"valid": 1}
+    assert report["canonical_presence_counts"]["canonical.progress.world"] == 1
+
+
+def test_main_summarize_ds_inspection_reports_returns_error_for_bad_input(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    bad_path = tmp_path / "bad.inspect.json"
+    bad_path.write_text("{\"slots\": [1]}\n", encoding="utf-8")
+
+    assert main(["summarize-ds-inspection-reports", str(bad_path)]) == 2
+
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    assert "does not look like a DS inspection report" in captured.err
 
 
 def test_main_snapshot_ds_raw_writes_default_snapshot(

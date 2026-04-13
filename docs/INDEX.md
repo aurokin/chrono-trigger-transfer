@@ -28,6 +28,7 @@ Stop after Layer 1 if the task is high-level planning, repo setup, or architectu
 - [implementation/template-catalog.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/template-catalog.md)
 - [implementation/template-selection-and-playable-validation-plan.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/template-selection-and-playable-validation-plan.md)
 - [implementation/open-questions-and-experiments.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/open-questions-and-experiments.md)
+- [implementation/progress-map-vs-story-controlled-fixture.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/progress-map-vs-story-controlled-fixture.md)
 - [implementation/progress-map-vs-story-archive-pass.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/progress-map-vs-story-archive-pass.md)
 - [implementation/real-save-validation.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/real-save-validation.md)
 - [implementation/status-block-validation.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/status-block-validation.md)

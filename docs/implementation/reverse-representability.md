@@ -1,0 +1,86 @@
+# Reverse Representability
+
+This note turns the future DS -> SNES discussion into a concrete field-group
+table for current planning.
+
+It is not a promise that DS -> SNES is implemented now. It defines which DS
+semantic groups are:
+
+- shared with SNES,
+- blocked by unresolved mapping,
+- inherently lossy because the DS has concepts the SNES does not.
+
+Use this note to keep reverse work honest and to stop spending reverse-
+engineering time on fields that can never become exact.
+
+## Current Reverse Posture
+
+The current safe starting point for DS -> SNES is:
+
+- source decode and reporting now
+- reverse dry-run planning next
+- reverse writing only after a minimal owned field set is implemented
+
+That means this table is about representability first, not writer readiness.
+
+## Field-Group Table
+
+| Field group | SNES equivalent | Current evidence | Reverse class now | First reverse-phase disposition |
+|---|---|---|---|---|
+| Character names | yes | confirmed | `derived` | include in reverse MVP |
+| Epoch name | yes | confirmed | `derived` | include in reverse MVP |
+| Gold | yes | confirmed | `exact` or `lossy` if clamped | include in reverse MVP |
+| Save count | yes | confirmed | `exact` or `lossy` if clamped | include in reverse MVP |
+| Active party | yes | confirmed | `exact` | include in reverse MVP |
+| Confirmed level / HP / base stats / current stats | yes | confirmed on DS read-side, no reverse writer yet | `blocked` | keep out of first reverse slice |
+| Confirmed equipment slots | partial | confirmed on DS read-side, reverse target rules not finished | `blocked` | keep out of first reverse slice |
+| Shared inventory categories | partial | forward crosswalk confirmed, reverse write path not defined | `blocked` | keep out until reverse planner + policy are explicit |
+| Play time | yes | confirmed on DS read-side | `derived` or `lossy` if clamped | optional after reverse MVP core |
+| EXP at `+0x1C` | partial | candidate only, preserve-target on forward writes | `blocked` | keep out of reverse MVP |
+| Current MP | unknown | unresolved | `blocked` | keep out of reverse MVP |
+| Unknown status-adjacent bytes | unknown | candidate only | `blocked` | keep out of reverse MVP |
+| Map/location | partial | read-safe only | `blocked` | keep out until story/era semantics are closed |
+| Packed position | partial | read-safe only | `blocked` | keep out until safe-spawn rules are justified |
+| Era/world | partial | candidate only | `blocked` | keep out of reverse MVP |
+| Story/event flags | partial but unmapped | blocked | `blocked` | keep out of reverse MVP |
+| Arena state | no | DS-only | `lossy` | report and preserve in sidecar when practical |
+| Lost Sanctum progress | no | DS-only | `lossy` | report and preserve in sidecar when practical |
+| Dimensional Vortex progress | no | DS-only | `lossy` | report and preserve in sidecar when practical |
+| Cat Food and other DS-only resources | no clear SNES equivalent | mixed | `lossy` or `blocked` depending on certainty | classify explicitly before reverse writing |
+| SNES template bytes with no DS source | target-only | structural | `preserve_target` | keep unchanged in compatible reverse mode |
+
+## Minimal Reverse MVP
+
+The first honest DS -> SNES owned surface is still:
+
+- character names
+- Epoch name
+- gold
+- save count
+- active party
+
+Everything else should remain blocked, lossy, or preserve-target in the first
+reverse planning/reporting slice.
+
+## What This Means For Reverse Engineering
+
+Some reverse work is worth doing now:
+
+- close shared-field decode/report boundaries
+- build dry-run report plumbing
+- classify DS-only systems as `lossy`, `blocked`, or sidecar-backed
+
+Some reverse work is not worth doing now:
+
+- chasing exact SNES equivalents for DS-only side-content
+- pretending map or story state is nearly ready when it is still blocked
+- widening the reverse MVP beyond the five confirmed low-risk field groups
+
+## Readiness Rule
+
+DS -> SNES should move in this order:
+
+1. representability table
+2. reverse dry-run/report-only planner
+3. minimal reverse writer for the owned MVP fields
+4. only then consider wider reverse ownership

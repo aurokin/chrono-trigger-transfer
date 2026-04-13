@@ -29,8 +29,8 @@ Separate rule:
 |---|---|---|---|---|
 | DS `char_id` in status block | `confirmed` | Stable read-side sanity marker only; not write-owned | `status-block-validation.md`, `ct-011-ct-012-corpus-matrix.md` | Keep as parse validation only |
 | DS HP / level / base-current stats / equipment | `confirmed` | Owned by current default SNES -> DS profile | `status-block-validation.md`, `ds-stat-block-analysis.md` | No reverse-engineering needed beyond regression coverage |
-| DS current MP field | `unknown` | No viable field candidate in current corpus | `ct-011-mp-candidate-hunt.md` | Controlled `status-mp` fixture or runtime probing |
-| DS EXP field at `+0x1C` | `candidate` | Plausible field, but preserve-target on writes | `status-block-validation.md`, `ct-011-ct-012-corpus-matrix.md`, `ds-stat-block-analysis.md` | Controlled `status-exp` fixture or explicit freeze as preserve-target |
+| DS current MP field | `unknown` | No viable field candidate in current corpus | `status-block-validation.md`, `status-mp-archive-pass.md`, `ct-011-mp-candidate-hunt.md` | Controlled `status-mp` fixture or runtime probing |
+| DS EXP field at `+0x1C` | `candidate` | Plausible field, but frozen as preserve-target for the current shipping scope | `status-block-validation.md`, `status-exp-archive-pass.md`, `ct-011-ct-012-corpus-matrix.md`, `ds-stat-block-analysis.md` | Revisit only with a controlled fixture or a stronger DS level-curve model |
 | DS stat-adjacent bytes `+0x16/+0x17` and `+0x48/+0x49` | `candidate` | Strongly related, not semantically closed, not write-owned | `status-block-validation.md`, `ct-011-ct-012-corpus-matrix.md`, `ds-stat-block-analysis.md` | Controlled status fixture focused on one stat-changing action |
 | DS timer at `0x0D4C` and mirror at `0x21E8` | `confirmed` | Read-safe and write-owned today | `progress-validation.md`, `ds-location-analysis.md` | No new reverse-engineering needed unless reverse mode needs mirror policy |
 | DS map/location at `0x0428` | `confirmed` | Read-safe, preserve-target on writes | `progress-validation.md`, `ds-location-analysis.md` | Keep preserved until era/story semantics are split cleanly |
@@ -41,15 +41,15 @@ Separate rule:
 | DS name-buffer payload width | `confirmed` | Current code safely writes visible 10-byte Shift_JIS payload only | `mapping-matrix.md`, `open-questions-and-experiments.md` | Keep current boundary until full stride semantics are closed |
 | DS name-buffer termination/padding/tail bytes | `candidate` | Tail bytes preserved; semantics not fully proven | `open-questions-and-experiments.md` | Controlled `names-padding` fixture family |
 | DS bytes outside visible slot region | `candidate` | Preserve exactly; little semantic closure beyond known timer mirror | `open-questions-and-experiments.md` | Only investigate when a concrete hypothesis exists |
-| DS-only systems for reverse mode | `candidate` | Known representability risk, no final reverse classification table yet | `future/ds-to-snes-plan.md`, `mapping-matrix.md` | Build reverse representability table before DS -> SNES implementation |
+| DS-only systems for reverse mode | `candidate` | Representability classes are now documented, but reverse dry-run/reporting is still unimplemented | `future/ds-to-snes-plan.md`, `mapping-matrix.md`, `reverse-representability.md` | Implement reverse dry-run/report-only planning before any reverse writer |
 
 ## Archive-Only Conclusions
 
 These are the main conclusions the current archive already supports without new
 fixtures:
 
-- DS `current_mp` is still `unknown`; the current corpus does not yield a credible field candidate.
-- DS EXP behaves like a real field, but the current corpus is too noisy for safe ownership.
+- DS `current_mp` is still `unknown`; the current corpus does not yield a credible field candidate and archive-only hunting is now exhausted.
+- DS EXP behaves like a real field, but the current corpus is too noisy for safe ownership; it is now frozen as preserve-target for the current shipping scope.
 - DS map and packed position are strong enough for read-side promotion.
 - DS era/world remains only a candidate because map `474` still appears with conflicting era values.
 - Current public progression pairs are useful for hotspot narrowing, but not clean enough to isolate story/event semantics.
@@ -64,12 +64,15 @@ archive-only triage:
    Reason: progression compatibility remains the biggest product blocker.
 2. `status-mp`
    Reason: MP is still the largest hard gap inside the DS status block.
-3. `status-exp`
-   Reason: either ownership must be justified or preserve-target must be frozen as a long-term decision.
-4. `names-padding`
+3. `names-padding`
    Reason: closes one lingering low-risk write-boundary question cleanly.
-5. `party-region-metadata`
+4. `party-region-metadata`
    Reason: resolves adjacent unknowns only after higher-value semantic work.
+
+Deferred unless product goals change:
+
+- `status-exp`
+  Reason: ownership is no longer on the current critical path after the explicit preserve-target freeze.
 
 ## Active Archive Working Set
 
@@ -153,3 +156,15 @@ Phase 0 is now complete enough to guide work:
 The next step is Phase 1 archive-only hypothesis testing against the active
 working set, followed by controlled fixtures only where the scoreboard still
 shows `candidate` or `unknown`.
+
+Phase 1 archive-only status now includes:
+
+- `progress-map-vs-story`: archive pass complete
+- `status-mp`: archive pass complete
+- `status-exp`: archive pass complete
+
+The next best non-manual work is:
+
+- corpus summarization tooling for existing inspect/compare outputs
+- fixture-corpus indexing
+- DS -> SNES dry-run/report-only planning

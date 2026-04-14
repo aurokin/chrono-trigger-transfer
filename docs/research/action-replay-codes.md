@@ -1,113 +1,156 @@
 # Stream 4: Action Replay DS Code Mining
 
-Action Replay codes are ordered (address, value) pokes with documented
-in-game effects. For many games, the RAM addresses they target map cleanly
-onto the save-file layout because the serialize routine writes the same
-struct. If that mapping holds for CT DS, AR code databases give us labelled
-addresses we can triangulate back to save offsets.
+This stream is now past the planning stage. The initial public-code pass is
+complete enough to be useful, and its current value is narrower than the
+original hope.
 
-This stream is the lowest-cost and lowest-yield of the four primary
-streams. It is a fallback for story/flag addresses and for cross-checking
-Stream 1 findings.
+It did **not** surface named story/event setters or era/world toggles for
+Chrono Trigger DS. It **did** surface a compact, named save-backed RAM band
+that gives Stream 1 concrete anchor addresses for the ARM9 disassembly pass.
 
-## Scope
+## Current Status
 
-Mine public Action Replay DS code databases for Chrono Trigger to map
-named in-game effects (story flags, character unlocks, menu state) onto DS
-RAM addresses, then triangulate those RAM addresses to DS save offsets via
-Stream 1 disassembly.
+- Phase 1 named-code collection: complete
+- Phase 2 address bucketing: complete
+- Phase 3 Stream 1 handoff: complete
+- Story/event semantics from AR codes alone: evidence-poor
 
-## Questions This Stream Can Hint At
+This stream remains supporting evidence only. It cannot promote fields into
+repo-owned truth without the existing ROM-analysis or controlled-fixture gate.
 
-- Which DS RAM addresses correspond to story/event flags and menu state?
-- How do DS RAM addresses map onto SRAM save offsets? (Usually a direct
-  memcpy of a struct; that memcpy is what Stream 1 is looking for.)
-- Are there labelled "current era" codes that bind `0x204A` semantics?
+## Corpus Used
 
-This stream alone cannot promote a field. It can only hand Stream 1 a
-named address to verify in the ARM9 disassembly.
+The current local working set lives under `local-data/rom-analysis/ar-codes/`:
 
-## Inputs
+- `raw/gamefaqs-mega-list.md`
+- `raw/actionreplay-codes-blogspot.md`
+- `notes/named-codes.md`
+- `notes/address-buckets.md`
+- `notes/stream1-handoff.md`
 
-- Kodewerx CT DS code archive (already referenced in
-  [tools-and-references.md](/home/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/tools-and-references.md)).
-- 53lu.com AR code database (same note).
-- Any mirror archives of the above that stay reachable offline.
+The mined corpus is US-region only:
 
-## Required Tooling
+- Game ID: `YQUE 0B43DC74`
+- main sources: GameFAQs mega-list thread, actionreplay-codes.blogspot.com,
+  almarsguides.com mirrors, and chaptercheats mirrors
 
-- A web browser or `archive.org` for fetching code listings.
-- Text-only mining; no emulator or ROM work needed for this stream
-  itself — the verification step happens in Stream 1.
+## What This Stream Actually Closed
 
-## Working Directory
+### 1. The likely save-backed RAM band is narrow
 
-Raw pulls and working notes live under `local-data/rom-analysis/ar-codes/`
-(gitignored). Nothing here is committed.
+The named save-backed AR codes cluster tightly in:
 
-## Phase Plan
+- `0x0207291C..0x0207455F`
 
-### Phase 1: Assemble A Named-Effect Code Set
+That is about `0x1C44` bytes of live RAM, which is the right order of
+magnitude for the meaningful per-slot DS payload we already inspect in raw
+saves.
 
-Goal: collect AR codes with clear, semantic effects and skip pure stat
-overrides that add no address-to-meaning information.
+### 2. The named anchor set is useful for Stream 1
 
-Include:
-- Story event flag setters (e.g. "set plot point X").
-- Era/world changers.
-- Key item grants.
-- Menu lock/unlock toggles.
-- "Character join" and party-composition codes.
+These addresses now give the ROM-analysis pass high-value source anchors:
 
-Exclude:
-- Stat fillers and one-hit-kill codes — those target ephemeral combat
-  memory, not save state.
-- Codes that require pressing a button combination — they often target UI
-  state machines, not persistent state.
+| Named effect | RAM address | Width / shape | Why it matters |
+|---|---|---|---|
+| Character block base | `0x0207291C` | `0x60` stride × 6 PCs | Can bind the save-side status block copy |
+| Inventory super-block | `0x02072BC4` onward | contiguous categories | Can bind inventory-region copies |
+| Techs-learned flags | `0x02073127` | `0x1F` bytes | Distinctive memcpy signature |
+| Money | `0x020731FC` | `u32` | Distinctive direct store candidate |
+| NG+ flag | `0x02073219` | `u8` | Distinctive single-byte store candidate |
+| Extra Modes bitmap | `0x0207450E` | `0x72` bytes | Distinctive memcpy signature |
+| Monster Album / bestiary | `0x0207455B` | `0x25` bytes | Distinctive memcpy signature |
 
-Exit criteria:
-- A deduplicated list of ~20 codes with named effects saved in
-  `local-data/rom-analysis/ar-codes/notes/named-codes.md`.
+The character, inventory, and extras anchors are more useful than generic byte
+hunting because they come with named effects and bounded widths.
 
-### Phase 2: Bucket Addresses By RAM Region
+### 3. Story/event AR coverage is weak for this title
 
-Goal: separate codes targeting save-backed state (usually the
-`0x02XXXXXX` main-RAM region where the game holds the persistent struct)
-from codes targeting UI/engine ephemerals.
+The mined public DS AR corpus did **not** turn up named codes for:
 
-Method:
-1. Group named codes by address high bits.
-2. Identify the region most saturated with story/flag effects.
-3. Cross-check that region against the DS slot-local unknown hotspots:
-   `0x10AF..0x1163`, `0x13FB..0x15E2`, `0x1818..0x18AB`, `0x204A..0x2138`.
+- story/event flag setters
+- era/world changers
+- character-join unlock bits
+- key-item grants beyond broad inventory fills
 
-Exit criteria:
-- A short note names the RAM region most likely to back persistent save
-  state and lists the candidate slot-local offsets.
+That means this stream should no longer be treated as a likely path to closing
+CT-012 story semantics by itself.
 
-### Phase 3: Feed Stream 1
+## Save-Backed Versus Ephemeral Regions
 
-Findings from Phase 2 become targeted questions for
-[nds-rom-analysis.md](/home/auro/code/chrono_trigger_transfer/docs/research/nds-rom-analysis.md).
-"Does the serialize routine copy `0x02XXXXXX` to slot-local `0xYYYY`?" is
-a much cheaper Ghidra question than "where does MP live?".
+The useful named codes split into two broad groups:
 
-## Risks
+### Save-backed
 
-- AR codes for DS are not as well catalogued as for GBA. The corpus may
-  be small.
-- Games routinely hold story state in multiple locations (RAM mirror plus
-  SRAM), and only one of them is directly saved. A named AR address may
-  point at the mirror, not the persistent copy.
-- Address drift across regions (US/EU/JP) is common. Stick to US codes
-  since our reference DS corpus is also US.
+- `0x020729xx..0x020745xx`
+- character stats
+- equipment
+- inventory
+- money
+- NG+
+- tech flags
+- extra modes
+- bestiary
 
-## Definition Of Done
+### Clearly ephemeral or engine-patch regions
 
-This stream is complete when:
+- `0x021Cxxxx`
+  UI scratch, cat food, silver points, save-anywhere toggles
+- `0x0211xxxx..0x0213xxxx`
+  combat registers and code patches
+- `0x0202Cxxx`
+  shop-cost patching
+- `0x120Fxxxx`
+  arena post-battle counters
 
-- named AR codes have been bucketed into save-backed vs ephemeral
-  regions,
-- the resulting address hints have been forwarded to Stream 1, and
-- or the stream has been explicitly marked as evidence-poor for this
-  title.
+This is the main negative result worth preserving: not every popular AR code is
+pointing at save-backed state, and the `0x021Cxxxx` family in particular should
+not be re-chased as if it were a save block.
+
+## Cross-Check Against Current Save Hotspots
+
+The mined RAM addresses do **not** support a single clean flat
+`slot_local = ram_address - R` binding across every named effect.
+
+The current interpretation is:
+
+- the save path is probably not a single flat memcpy
+- or it copies several subregions with different bases
+- or some saved bytes are synthesized rather than copied directly
+
+That still helps Stream 1: it argues for looking for several bounded memcpys or
+small direct stores rather than for one giant struct copy that explains the
+entire slot body.
+
+## Stream 1 Handoff
+
+The current highest-value ROM-analysis searches are:
+
+1. Search for a `0x1F`-byte copy sourced from `0x02073127`.
+2. Search for a direct store sourced from `0x020731FC`.
+3. Search for a byte store sourced from `0x02073219`.
+4. Search for a `0x25`-byte copy sourced from `0x0207455B`.
+5. Search for a `0x72`-byte copy sourced from `0x0207450E`.
+6. Search for a `0x240`-byte or six-iteration `0x60`-stride character-block
+   copy sourced from `0x0207291C`.
+7. Search for one large or several per-category inventory copies sourced from
+   `0x02072BC4`, `0x02072D80`, `0x02072E38`, `0x02072EE4`, `0x02072FC0`, and
+   `0x0207307C`.
+
+The local handoff note already records the reasoning behind those searches:
+
+- `local-data/rom-analysis/ar-codes/notes/stream1-handoff.md`
+
+## Current Conclusion
+
+Stream 4 is no longer an open-ended web-mining task.
+
+Its useful outputs are now:
+
+- one narrowed save-backed RAM band
+- one named anchor set for Stream 1
+- one negative result: public CT DS AR listings are evidence-poor for
+  story/event and era semantics
+
+That is enough to keep the stream in the research program, but only as a
+supporting input to NDS ROM analysis rather than as an independent path to
+field promotion.

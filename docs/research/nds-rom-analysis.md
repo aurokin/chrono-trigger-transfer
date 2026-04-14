@@ -33,6 +33,8 @@ as `unknown` or `candidate`.
   as ground truth for anchoring the disassembly.
 - [docs/reference/file-format-ds.md](/home/auro/code/chrono_trigger_transfer/docs/reference/file-format-ds.md)
   for the current DS format model.
+- [docs/research/action-replay-codes.md](/home/auro/code/chrono_trigger_transfer/docs/research/action-replay-codes.md)
+  for named RAM anchors recovered from public US-region AR listings.
 - [docs/implementation/reverse-engineering-scoreboard.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/reverse-engineering-scoreboard.md)
   for the open-question list this stream is trying to shrink.
 
@@ -61,6 +63,148 @@ All extracted artifacts live under `local-data/rom-analysis/nds/`
 
 Nothing under this path is committed. Promoted findings flow back to this
 file and eventually to `data/confirmed_ds_offsets.json`.
+
+## Recommended Execution Order
+
+Treat Stream 1 as three short deliverable-oriented passes rather than one long
+open-ended reverse-engineering session.
+
+### Pass A: Reproducible setup and serializer discovery
+
+Objective:
+- get a reproducible unpacked ROM workspace
+- identify the outer save routine and at least one internal serializer helper
+
+Required outputs:
+- `local-data/rom-analysis/nds/notes/setup.md`
+- `local-data/rom-analysis/nds/notes/save-routine-candidates.md`
+- bookmarked Ghidra locations for slot-base math, slot stride, and SRAM writes
+
+Success condition:
+- one candidate save-entry function is identified with strong evidence
+
+### Pass B: Bind known anchors first
+
+Objective:
+- use already-known save semantics and AR anchor addresses to bind concrete
+  slot-local offsets before chasing unknown fields
+
+Required outputs:
+- `local-data/rom-analysis/nds/notes/anchor-bindings.md`
+- one table of `(named effect, RAM source, destination slot-local offset,
+  copy width, Ghidra address)`
+
+Success condition:
+- at least three of these families are concretely bound:
+  - money
+  - character block
+  - one inventory category or inventory super-block
+  - tech flags
+  - bestiary
+  - extra modes
+
+### Pass C: Expand from anchors into unknown families
+
+Objective:
+- walk outward from the bound serializer stores to close the remaining
+  scoreboard questions
+
+Required outputs:
+- `local-data/rom-analysis/nds/notes/derived-ds-layout.md`
+- `local-data/rom-analysis/nds/notes/open-questions-disposition.md`
+
+Success condition:
+- every current `candidate` or `unknown` family is classified as:
+  - derived strongly enough for promotion work
+  - derived but still requiring controlled-fixture corroboration
+  - not resolvable from static ROM analysis alone
+
+## First Session Checklist
+
+If time is tight, this is the minimum viable first pass:
+
+1. Unpack the US ROM and verify ARM9 decompression state.
+2. Load ARM9 at `0x02000000` in Ghidra.
+3. Search for:
+   - `0x2800`
+   - `0x28`
+   - `0x020731FC`
+   - `0x02073127`
+   - `0x0207291C`
+4. Bookmark any function that references both save-slot math and SRAM-write
+   machinery.
+5. Confirm at least one direct path from a known RAM source into a destination
+   buffer derived from slot index and slot stride.
+6. Write down candidate destination offsets even if the surrounding function is
+   not fully understood yet.
+
+If the first session ends without a credible serializer candidate, stop and
+record the dead-end search paths before continuing. The goal is to avoid
+repeating the same blind triage next time.
+
+## Search Priority
+
+Use this order. It favors easiest-to-recognize signatures first.
+
+1. Money at `0x020731FC`
+   Reason: small, named, and likely written as a direct word store.
+2. Tech flags at `0x02073127` for `0x1F` bytes
+   Reason: distinctive bounded memcpy.
+3. Character block at `0x0207291C` with `0x60` stride
+   Reason: can bind the whole status family quickly.
+4. Bestiary at `0x0207455B` for `0x25` bytes
+   Reason: distinctive bounded memcpy in a different region.
+5. Extra modes at `0x0207450E` for `0x72` bytes
+   Reason: another distinctive bounded block near the end of the save-backed band.
+6. Inventory bases starting at `0x02072BC4`
+   Reason: more verbose to untangle, but high value once the save routine is found.
+7. NG+ at `0x02073219`
+   Reason: useful semantic check once the serializer path is already located.
+
+## Evidence Capture Format
+
+For every derived field or block, record the same five things:
+
+- Ghidra function name or temporary label
+- instruction address
+- RAM source address or source-struct provenance
+- destination slot-local offset and width
+- confidence note
+
+Example row shape:
+
+| Family | Ghidra addr | Source | Destination | Width | Confidence | Notes |
+|---|---|---|---|---|---|---|
+| Money | `FUN_xxxxxxxx+0xYY` | `0x020731FC` | `slot+0x0D44` | `u32` | high | direct store, matches current parser |
+
+Using one uniform table format matters because Phase 4 promotion will be much
+faster if the evidence is already normalized.
+
+## Promotion Batches
+
+Do not wait for the full layout to be solved before promoting anything.
+
+Recommended promotion order:
+
+1. Corroboration batch
+   - money
+   - save count if derived
+   - currently confirmed status block fields
+   - currently confirmed timer/map/position fields
+   Goal: prove the serializer path and strengthen existing truth.
+2. High-value unknown batch
+   - MP
+   - EXP disposition
+   - stat-adjacent unknown pairs
+   Goal: close CT-011.
+3. Progression batch
+   - era/world field
+   - story/event-heavy regions
+   - adjacent metadata like `0x0D5C` / `0x0D70`
+   Goal: improve CT-012 and template-compatibility reasoning.
+
+This sequencing keeps the first ROM-analysis pass useful even if the
+story/event surface remains messy.
 
 ## Phase Plan
 
@@ -102,6 +246,14 @@ Method:
    - BIOS SWI 0x3E/0x3F, or
    - direct writes to card SPI registers at `0x040001A0..0x040001A8`.
 4. Walk back from those call sites to find the outer save-commit routine.
+5. Use the AR anchor set as source-address searches, especially:
+   - `0x02073127` (`0x1F`-byte techs-learned block)
+   - `0x020731FC` (money)
+   - `0x02073219` (NG+ flag)
+   - `0x0207450E` (`0x72`-byte extra-modes block)
+   - `0x0207455B` (`0x25`-byte bestiary block)
+   - `0x0207291C` (`0x60`-stride character block)
+   - `0x02072BC4` and following category bases (inventory)
 
 Exit criteria:
 - One function in the ARM9 binary is identified as the slot-serialize entry

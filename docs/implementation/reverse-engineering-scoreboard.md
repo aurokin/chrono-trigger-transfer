@@ -39,7 +39,7 @@ Separate rule:
 | DS map/location at `0x0428` | `confirmed` | Read-safe, preserve-target on writes | `progress-validation.md`, `ds-location-analysis.md` | Keep preserved until era/story semantics are split cleanly |
 | DS packed position at `0x042A` | `confirmed` | Read-safe, preserve-target on writes | `progress-validation.md`, `ds-location-analysis.md` | Keep preserved until safe-spawn/write rules are justified |
 | DS era/world candidate at `0x204A` | `candidate` | Informative but unstable; map `474` still spans era `2` and `3` | `progress-validation.md`, `ct-011-ct-012-corpus-matrix.md`, `ds-location-analysis.md` | Cleaner progression fixtures with map and story held steadier |
-| DS story/event-heavy regions | `candidate` | Hotspot regions narrowed, semantics still unmapped | `ct-012-story-hotspots.md`, `ds-binary-diff-summary.md`, `progress-map-vs-story-archive-pass.md`, `progress-map-vs-story-controlled-fixture.md` | Capture the first controlled `progress-map-vs-story` pairs |
+| DS story/event-heavy regions | `candidate` | Hotspot regions narrowed, semantics still unmapped; AR mining now gives Stream 1 a named save-backed RAM band but no direct story setters | `ct-012-story-hotspots.md`, `ds-binary-diff-summary.md`, `progress-map-vs-story-archive-pass.md`, `progress-map-vs-story-controlled-fixture.md`, `docs/research/action-replay-codes.md` | Capture the first controlled `progress-map-vs-story` pairs |
 | DS adjacent metadata near party/resource region | `candidate` | Timer solved; `0x0D5C` / `0x0D70` and tail changes still unresolved | `open-questions-and-experiments.md`, existing contaminated pairs | Controlled `party-region-metadata` fixture family |
 | DS name-buffer payload width | `confirmed` | Current code safely writes visible 10-byte Shift_JIS payload only | `mapping-matrix.md`, `open-questions-and-experiments.md` | Keep current boundary until full stride semantics are closed |
 | DS name-buffer termination/padding/tail bytes | `candidate` | Tail bytes preserved; semantics not fully proven | `open-questions-and-experiments.md` | Controlled `names-padding` fixture family |
@@ -56,6 +56,7 @@ fixtures:
 - DS map and packed position are strong enough for read-side promotion.
 - DS era/world remains only a candidate because map `474` still appears with conflicting era values.
 - Current public progression pairs are useful for hotspot narrowing, but not clean enough to isolate story/event semantics.
+- AR mining narrows the likely save-backed RAM band to `0x0207291C..0x0207455F` and gives Stream 1 named anchors for money, NG+, extras, bestiary, inventory, and the character block, but it did not surface direct story/event or era setters.
 - Name-buffer tail semantics and party-region-adjacent metadata still require controlled fixtures rather than more archive speculation.
 
 For the corpus-level command output behind those conclusions, see
@@ -120,6 +121,9 @@ These artifacts stay preserved, but should not drive the next experiment pass.
 ### Supporting only
 
 - raw GameFAQs containers when a trimmed/raw working copy already exists
+- `rom-analysis/ar-codes/notes/named-codes.md`
+- `rom-analysis/ar-codes/notes/address-buckets.md`
+- `rom-analysis/ar-codes/notes/stream1-handoff.md`
 - `chrono_trigger_desmume.ds1`
 - `chrono_trigger_desmume_flash_extracted.bin`
 - Steam save corpus

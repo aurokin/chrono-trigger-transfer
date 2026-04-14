@@ -89,8 +89,9 @@ direction.
    narrows candidate regions even if nothing is fully resolved.
 3. **SNES ROM cross-reference.** Only needed if Stream 1 leaves
    era/world-mapped gaps.
-4. **Action Replay DS code mining.** Web-only; fallback for flag-address
-   hints that can be handed to Stream 1.
+4. **Action Replay DS code mining.** The first pass is now complete. It
+   narrowed the likely save-backed RAM band and produced named Stream 1
+   anchors, but it remained evidence-poor for story/event and era semantics.
 5. **Steam save decryption.** Deferred. Requires a purchased Steam copy of
    CT. Revisit only if Stream 1 stalls.
 

@@ -124,8 +124,12 @@ def test_build_report_from_bytes_marks_losses_and_blocked_groups(tmp_path: Path)
     assert [loss.field for loss in execution.report.losses] == ["canonical.resources.cat_food"]
     assert [issue.field for issue in execution.report.issues if issue.field is not None] == [
         "canonical.resources.silver_points",
+        "canonical.resources.cat_food",
         "canonical.progress.world",
         "canonical.progress.position",
+        "canonical.characters",
+        "canonical.inventory.canonical_items",
+        "canonical.inventory.native_items",
     ]
     assert execution.report.outcome_summary == {
         "transferred": ["names", "resources", "party", "progress"],

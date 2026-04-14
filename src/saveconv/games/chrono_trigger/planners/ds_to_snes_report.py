@@ -10,6 +10,7 @@ from saveconv.core.plans.conversion_plan import (
     PlanAssumption,
     PlanIssue,
     PlanLoss,
+    PlanMeta,
 )
 from saveconv.core.plans.merge import merge_plans
 from saveconv.core.policies.capability_profiles import CapabilityProfile
@@ -207,9 +208,21 @@ class ReverseResourcesPlanner:
                     classification="blocked",
                     severity="warning",
                     message="silver points SNES mapping is not confirmed for reverse planning",
+                    default_action="blocked",
                 )
             )
         if resources["cat_food"] is not None:
+            issues.append(
+                PlanIssue(
+                    field_group=self.field_group,
+                    field="canonical.resources.cat_food",
+                    classification="lossy",
+                    severity="warning",
+                    message="cat food is DS-only and will be dropped by reverse SNES output",
+                    default_action="sidecar_when_available",
+                    sidecar_key="resources.cat_food",
+                )
+            )
             losses.append(
                 PlanLoss(
                     field="canonical.resources.cat_food",
@@ -398,6 +411,7 @@ class ReverseProgressPlanner:
                     classification="blocked",
                     severity="warning",
                     message="reverse SNES planning does not own map/world beyond play time",
+                    default_action="blocked",
                 )
             )
         if progress.get("position") is not None:
@@ -408,6 +422,7 @@ class ReverseProgressPlanner:
                     classification="blocked",
                     severity="warning",
                     message="reverse SNES planning does not own position writes",
+                    default_action="blocked",
                 )
             )
         if progress.get("story_state") is not None:
@@ -418,6 +433,8 @@ class ReverseProgressPlanner:
                     classification="blocked",
                     severity="warning",
                     message="reverse SNES planning does not own story-state writes",
+                    default_action="blocked",
+                    sidecar_key="progress.story_state",
                 )
             )
         return ConversionPlan(
@@ -428,6 +445,49 @@ class ReverseProgressPlanner:
             losses=losses,
             issues=tuple(issues),
         )
+
+
+def _reverse_boundary_plan(meta: PlanMeta) -> ConversionPlan:
+    return ConversionPlan(
+        meta=meta,
+        issues=(
+            PlanIssue(
+                field_group="characters",
+                field="canonical.characters",
+                classification="blocked",
+                severity="warning",
+                message=(
+                    "reverse SNES planning does not yet own character state writes "
+                    "(level, HP, MP, EXP, stats, or equipment)"
+                ),
+                default_action="blocked",
+            ),
+            PlanIssue(
+                field_group="inventory",
+                field="canonical.inventory.canonical_items",
+                classification="blocked",
+                severity="warning",
+                message="reverse SNES planning does not yet own shared inventory writes",
+                default_action="blocked",
+            ),
+            PlanIssue(
+                field_group="inventory",
+                field="canonical.inventory.native_items",
+                classification="lossy",
+                severity="warning",
+                message=(
+                    "DS-only inventory/content stays out of SNES output until reverse "
+                    "sidecar support exists"
+                ),
+                default_action="sidecar_when_available",
+                sidecar_key="inventory.native_items",
+            ),
+        ),
+        warnings=(
+            "reverse SNES output preserves non-owned character and inventory bytes from "
+            "the chosen SNES template",
+        ),
+    )
 
 
 def build_ds_to_snes_report_plan(
@@ -475,5 +535,6 @@ def build_ds_to_snes_report_plan(
                 "party, and play time",
             ),
         ),
+        _reverse_boundary_plan(meta),
     )
     return merge_plans(meta, *plans, *unsupported)

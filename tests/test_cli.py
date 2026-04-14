@@ -912,6 +912,16 @@ def test_main_ds_to_snes_report_prints_plan_and_writes_report(
         "progress",
     ]
     assert report["outcome_summary"]["blocked"] == ["characters", "inventory"]
+    assert any(
+        issue["field"] == "canonical.characters"
+        and issue["classification"] == "blocked"
+        for issue in report["issues"]
+    )
+    assert any(
+        issue["field"] == "canonical.inventory.native_items"
+        and issue["classification"] == "lossy"
+        for issue in report["issues"]
+    )
 
 
 def test_main_ds_to_snes_report_without_report_path_and_error_cases(

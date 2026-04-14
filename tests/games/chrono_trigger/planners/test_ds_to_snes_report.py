@@ -177,6 +177,15 @@ def test_reverse_resources_planner_handles_blocked_empty_and_lossy_values() -> N
         profile=CHRONO_TRIGGER_SNES_REPORT_V1,
         policy=compatible_policy(),
     )
+    assert [issue.field for issue in plan.issues] == [
+        "canonical.resources.silver_points",
+        "canonical.resources.cat_food",
+    ]
+    assert [issue.default_action for issue in plan.issues] == [
+        "blocked",
+        "sidecar_when_available",
+    ]
+    assert plan.issues[1].sidecar_key == "resources.cat_food"
     assert [loss.field for loss in plan.losses] == [
         "canonical.resources.gold",
         "canonical.resources.save_count",
@@ -306,6 +315,7 @@ def test_reverse_progress_planner_handles_blocked_missing_and_lossy_timer() -> N
         "canonical.progress.world",
         "canonical.progress.position",
     ]
+    assert [issue.default_action for issue in plan.issues] == ["blocked", "blocked"]
     assert plan.assumptions[0].field == "canonical.progress.timer"
 
     story_only = _make_source_ir()
@@ -323,6 +333,8 @@ def test_reverse_progress_planner_handles_blocked_missing_and_lossy_timer() -> N
     assert [issue.field for issue in story_plan.issues] == [
         "canonical.progress.story_state"
     ]
+    assert story_plan.issues[0].default_action == "blocked"
+    assert story_plan.issues[0].sidecar_key == "progress.story_state"
 
 
 def test_build_ds_to_snes_report_plan_marks_warning_and_blocked_groups() -> None:
@@ -341,3 +353,16 @@ def test_build_ds_to_snes_report_plan_marks_warning_and_blocked_groups() -> None
         "characters",
         "inventory",
     ]
+    assert [issue.field for issue in plan.issues if issue.field_group == "characters"] == [
+        None,
+        "canonical.characters",
+    ]
+    assert [issue.field for issue in plan.issues if issue.field_group == "inventory"] == [
+        None,
+        "canonical.inventory.canonical_items",
+        "canonical.inventory.native_items",
+    ]
+    assert any(
+        "preserves non-owned character and inventory bytes" in warning
+        for warning in plan.warnings
+    )

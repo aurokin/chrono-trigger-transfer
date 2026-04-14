@@ -94,6 +94,11 @@ The current codebase now supports a minimal real reverse slice:
 - classify everything else as `blocked`, `lossy`, or `preserve_target`,
 - keep everything else out of the reverse writer.
 
+The reverse report boundary is now more explicit too: blocked character and
+inventory ownership, plus lossy DS-only inventory/resources, are surfaced as
+first-class diagnostics instead of only appearing in the high-level blocked
+group list.
+
 This is the right next reverse deliverable because it improves honesty and
 operator reporting without pretending the reverse writer exists yet.
 

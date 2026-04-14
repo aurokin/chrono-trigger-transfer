@@ -20,6 +20,8 @@ The current safe starting point for DS -> SNES is:
 - source decode and reporting now
 - minimal reverse writing for the owned field set now exists
 - wider reverse writing only after the next semantic gaps are closed
+- reverse reports now emit explicit blocked/lossy diagnostics for the non-owned
+  character and inventory surface instead of only naming the blocked groups
 
 That means this table is about representability first, not writer readiness.
 

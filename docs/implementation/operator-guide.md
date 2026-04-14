@@ -344,3 +344,12 @@ Current reverse write ownership:
 - play time
 
 Everything else remains blocked, lossy, or preserve-target in reverse mode.
+Reverse JSON reports now call that boundary out more explicitly:
+
+- `canonical.characters` is blocked as a whole until reverse ownership exists for
+  level, HP, MP, EXP, stats, and equipment.
+- `canonical.inventory.canonical_items` is blocked because the reverse inventory
+  planner does not exist yet.
+- `canonical.inventory.native_items` and DS-only resources like cat food are
+  flagged as lossy/report-only today, with sidecar-oriented diagnostics kept in
+  the issue metadata for future work.

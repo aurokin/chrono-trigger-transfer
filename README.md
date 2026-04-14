@@ -41,7 +41,9 @@
   and
   `uv run ct-convert ds-to-snes-report --ds source.sav --ds-slot 1`.
   The current owned reverse surface is still limited to names, Epoch name,
-  gold, save count, party, and play time.
+  gold, save count, party, and play time. Reverse reports now also emit
+  explicit diagnostics for blocked character/inventory ownership and lossy
+  DS-only fields that stay out of SNES output.
 - Heuristic reverse-engineering hints are kept under the `exploration` section in DS JSON output. They are useful for fixture triage, not confirmed save semantics.
 - Provisional decoded fields can still appear outside `exploration`; use the paired `confidence` values when interpreting names or party output from DS inspection reports.
 - `inspect-ds-raw` now also exposes the confirmed DS status-block subset in `canonical.characters`, while leaving EXP and bytes `0x16/0x17` under `exploration.character_status_blocks` until CT-011 closes.

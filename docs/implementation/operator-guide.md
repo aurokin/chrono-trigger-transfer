@@ -308,10 +308,24 @@ corroborated DS map/packed-position fields now appear in
 slots. `slots[].exploration.progress_candidates` still carries the raw timer
 mirror, map, position, and era candidate report for research workflows.
 
-## Reverse Dry-Run Command
+## Reverse DS -> SNES Commands
 
-The repo now also has a reverse dry-run/report-only path for the current
-minimal DS -> SNES surface:
+The repo now has both a minimal reverse write path and a reverse dry-run path
+for the current DS -> SNES surface.
+
+Real write path:
+
+```bash
+uv run ct-convert ds-to-snes \
+  --ds local-data/saves/chrono-trigger-ds/example.sav \
+  --ds-slot 1 \
+  --snes-template local-data/saves/chrono-trigger-snes/example.srm \
+  --snes-slot 1 \
+  --out out.srm \
+  --json-report reverse-report.json
+```
+
+Dry-run/report path:
 
 ```bash
 uv run ct-convert ds-to-snes-report \
@@ -320,11 +334,13 @@ uv run ct-convert ds-to-snes-report \
   --json-report reverse-report.json
 ```
 
-This command:
+Current reverse write ownership:
 
-- reads one raw DS slot,
-- builds a reverse plan for names, Epoch name, gold, save count, party, and play time,
-- classifies everything else as blocked or lossy where appropriate,
-- does not emit SNES bytes or repair SNES checksums.
+- names
+- Epoch name
+- gold
+- save count
+- active party
+- play time
 
-Treat it as a planning/reporting tool, not a playable reverse converter yet.
+Everything else remains blocked, lossy, or preserve-target in reverse mode.

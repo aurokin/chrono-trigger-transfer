@@ -1,26 +1,40 @@
-"""DS-to-SNES reverse dry-run/report orchestration."""
+"""DS-to-SNES reverse planning, reporting, and minimal write orchestration."""
 
 from __future__ import annotations
 
 from dataclasses import dataclass
+from itertools import pairwise
 
-from saveconv.core.errors import SaveconvError
+from saveconv.core.errors import PlanResolutionError, SaveconvError
 from saveconv.core.plans.conversion_plan import AppliedDecision, ConversionPlan
 from saveconv.core.plans.report import ConversionReport, build_conversion_report
 from saveconv.core.plans.resolve import resolve_conversion_plan
 from saveconv.core.policies.capability_profiles import CapabilityProfile, default_profiles
 from saveconv.core.policies.decisions import DecisionOverride
 from saveconv.core.policies.mismatch_policy import ConversionPolicy
-from saveconv.games.chrono_trigger.adapters.ds import DsSaveAdapter, DsSaveFile, validate_slot_index
+from saveconv.games.chrono_trigger.adapters.ds import (
+    DsSaveAdapter,
+    DsSaveFile,
+)
+from saveconv.games.chrono_trigger.adapters.ds import (
+    validate_slot_index as validate_ds_slot_index,
+)
+from saveconv.games.chrono_trigger.adapters.snes import (
+    SnesSaveAdapter,
+)
+from saveconv.games.chrono_trigger.adapters.snes import (
+    validate_slot_index as validate_snes_slot_index,
+)
 from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
 from saveconv.games.chrono_trigger.planners.ds_to_snes_report import (
     build_ds_to_snes_report_plan,
 )
+from saveconv.games.chrono_trigger.writers.snes_slot_writer import SnesSlotWriter
 
 
 @dataclass(frozen=True, slots=True)
 class DsToSnesDirectionSpec:
-    """Metadata for the future DS-to-SNES direction."""
+    """Metadata for the reverse DS-to-SNES direction."""
 
     direction_id: str = "chrono_trigger.ds_to_snes"
     source_format: str = "ds-raw"
@@ -29,15 +43,16 @@ class DsToSnesDirectionSpec:
 
 
 class DsToSnesDirectionError(SaveconvError):
-    """Raised when DS-to-SNES reverse dry-run planning fails."""
+    """Raised when DS-to-SNES planning or writing fails."""
 
 
 @dataclass(frozen=True, slots=True)
-class DsToSnesReportExecution:
-    """Result of one DS-to-SNES reverse dry-run/report execution."""
+class DsToSnesExecution:
+    """Result of one DS-to-SNES reverse execution or dry-run."""
 
     plan: ConversionPlan
     report: ConversionReport
+    output_bytes: bytes | None = None
 
 
 def get_default_target_profile() -> CapabilityProfile:
@@ -47,7 +62,7 @@ def get_default_target_profile() -> CapabilityProfile:
 
 
 def available_target_profiles() -> tuple[CapabilityProfile, ...]:
-    """Return built-in SNES target profiles for DS-to-SNES reporting."""
+    """Return built-in SNES target profiles for DS-to-SNES work."""
 
     spec = DsToSnesDirectionSpec()
     return tuple(
@@ -71,12 +86,24 @@ def get_target_profile(profile_id: str | None = None) -> CapabilityProfile:
     raise DsToSnesDirectionError(f"unknown target profile: {selected_profile_id}")
 
 
+def get_write_target_profile(profile_id: str | None = None) -> CapabilityProfile:
+    """Return one reverse-write SNES target profile by id."""
+
+    selected_profile_id = "chrono_trigger.snes.default" if profile_id is None else profile_id
+    for profile in available_target_profiles():
+        if profile.profile_id == selected_profile_id:
+            return profile
+    if profile_id is None:
+        raise DsToSnesDirectionError(f"unknown default target profile: {selected_profile_id}")
+    raise DsToSnesDirectionError(f"unknown target profile: {selected_profile_id}")
+
+
 def _load_source_ir(
     adapter: DsSaveAdapter,
     source_bytes: bytes,
     source_slot: int,
 ) -> ChronoTriggerIr:
-    validate_slot_index(source_slot)
+    validate_ds_slot_index(source_slot)
     save_file: DsSaveFile = adapter.parse(source_bytes)
     if (
         save_file.checksum_status.expected[source_slot]
@@ -86,8 +113,46 @@ def _load_source_ir(
     return adapter.extract_ir(save_file, source_slot)
 
 
+def build_changed_ranges(before: bytes, after: bytes) -> tuple[dict[str, int], ...]:
+    """Return contiguous changed byte ranges between two byte strings."""
+
+    changed_offsets = [
+        index
+        for index in range(max(len(before), len(after)))
+        if (before[index] if index < len(before) else None)
+        != (after[index] if index < len(after) else None)
+    ]
+    if not changed_offsets:
+        return ()
+    ranges: list[dict[str, int]] = []
+    start = changed_offsets[0]
+    end = start + 1
+    for previous, current in pairwise(changed_offsets):
+        if current == previous + 1:
+            end = current + 1
+            continue
+        ranges.append({"start": start, "end": end})
+        start = current
+        end = current + 1
+    ranges.append({"start": start, "end": end})
+    return tuple(ranges)
+
+
+def _build_byte_diff_summary(before_bytes: bytes, after_bytes: bytes) -> dict[str, object]:
+    ranges = build_changed_ranges(before_bytes, after_bytes)
+    return {
+        "comparison_space": "raw",
+        "input_format": "snes-raw",
+        "output_format": "snes-raw",
+        "before_size": len(before_bytes),
+        "after_size": len(after_bytes),
+        "changed_byte_count": sum(item["end"] - item["start"] for item in ranges),
+        "changed_ranges": list(ranges),
+    }
+
+
 class DsToSnesDirection:
-    """Build reverse dry-run plans and reports without emitting SNES bytes."""
+    """Build reverse plans, reports, and the minimal SNES write surface."""
 
     direction_id = DsToSnesDirectionSpec.direction_id
     source_format = DsToSnesDirectionSpec.source_format
@@ -96,6 +161,8 @@ class DsToSnesDirection:
 
     def __init__(self) -> None:
         self._ds_adapter = DsSaveAdapter()
+        self._snes_adapter = SnesSaveAdapter()
+        self._writer = SnesSlotWriter()
 
     def build_plan(
         self,
@@ -107,7 +174,7 @@ class DsToSnesDirection:
         profile: CapabilityProfile,
         policy: ConversionPolicy,
     ) -> ConversionPlan:
-        """Build a reverse dry-run plan from parsed DS source IR."""
+        """Build the reverse plan from parsed DS source IR."""
 
         del target, target_slot
         if not isinstance(source, ChronoTriggerIr):
@@ -127,7 +194,7 @@ class DsToSnesDirection:
         profile: CapabilityProfile,
         policy: ConversionPolicy,
     ) -> ConversionPlan:
-        """Parse DS bytes and return the unresolved reverse dry-run plan."""
+        """Parse DS bytes and return the unresolved reverse plan."""
 
         source_ir = _load_source_ir(self._ds_adapter, source_bytes, source_slot)
         return self.build_plan(
@@ -148,7 +215,7 @@ class DsToSnesDirection:
         policy: ConversionPolicy,
         supplied_decisions: tuple[AppliedDecision, ...] = (),
         cli_overrides: tuple[DecisionOverride, ...] = (),
-    ) -> DsToSnesReportExecution:
+    ) -> DsToSnesExecution:
         """Resolve one reverse dry-run plan and build its report."""
 
         plan = self.build_plan_from_bytes(
@@ -163,7 +230,87 @@ class DsToSnesDirection:
             supplied_decisions=supplied_decisions,
             cli_overrides=cli_overrides,
         )
-        return DsToSnesReportExecution(
+        return DsToSnesExecution(
             plan=resolved,
             report=build_conversion_report(resolved),
         )
+
+    def execute_conversion(
+        self,
+        *,
+        source_bytes: bytes,
+        source_slot: int,
+        target_bytes: bytes,
+        target_slot: int,
+        profile: CapabilityProfile,
+        policy: ConversionPolicy,
+        supplied_decisions: tuple[AppliedDecision, ...] = (),
+        cli_overrides: tuple[DecisionOverride, ...] = (),
+        dry_run: bool = False,
+    ) -> DsToSnesExecution:
+        """Run DS->SNES planning, resolution, and optional patch execution."""
+
+        validate_snes_slot_index(target_slot)
+        source_ir = _load_source_ir(self._ds_adapter, source_bytes, source_slot)
+        plan = self.build_plan(
+            source=source_ir,
+            source_slot=source_slot,
+            target=None,
+            target_slot=target_slot,
+            profile=profile,
+            policy=policy,
+        )
+        resolved = resolve_conversion_plan(
+            plan,
+            policy=policy,
+            supplied_decisions=supplied_decisions,
+            cli_overrides=cli_overrides,
+        )
+        self._writer.validate_template(target_bytes, target_slot=target_slot)
+        if dry_run:
+            return DsToSnesExecution(
+                plan=resolved,
+                report=build_conversion_report(resolved),
+            )
+        if resolved.decision_requests:
+            unresolved_ids = ", ".join(item.decision_id for item in resolved.decision_requests)
+            raise PlanResolutionError(
+                f"cannot execute unresolved conversion plan: {unresolved_ids}"
+            )
+        output_bytes = self._writer.apply_plan(target_bytes, resolved)
+        report = build_conversion_report(
+            resolved,
+            byte_diff_summary=_build_byte_diff_summary(target_bytes, output_bytes),
+        )
+        return DsToSnesExecution(
+            plan=resolved,
+            report=report,
+            output_bytes=output_bytes,
+        )
+
+    def execute(
+        self,
+        *,
+        source_bytes: bytes,
+        source_slot: int | None,
+        target_bytes: bytes,
+        target_slot: int | None,
+        profile: CapabilityProfile,
+        policy: ConversionPolicy,
+    ) -> tuple[bytes, ConversionReport]:
+        """Run the protocol-level DS-to-SNES execution path on raw target bytes."""
+
+        if source_slot is None or target_slot is None:
+            raise DsToSnesDirectionError(
+                "DS-to-SNES execution requires explicit source and target slots"
+            )
+        execution = self.execute_conversion(
+            source_bytes=source_bytes,
+            source_slot=source_slot,
+            target_bytes=target_bytes,
+            target_slot=target_slot,
+            profile=profile,
+            policy=policy,
+        )
+        assert execution.output_bytes is not None
+        return execution.output_bytes, execution.report

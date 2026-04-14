@@ -2,6 +2,8 @@ from __future__ import annotations
 
 from typing import Any, cast
 
+import pytest
+
 from saveconv.games.chrono_trigger.adapters.snes import (
     CHARACTER_BLOCK_OFFSET,
     CHARACTER_BLOCK_SIZE,
@@ -23,12 +25,15 @@ from saveconv.games.chrono_trigger.adapters.snes import (
     decode_slot_names,
     decode_snes_name,
     decode_timer_seconds,
+    encode_snes_name,
+    encode_timer_seconds,
     extract_slots,
     names_have_unknown_bytes,
     read_u16le,
     read_u24le,
     validate_snes_checksums,
     write_snes_checksums,
+    write_snes_slot_checksum,
 )
 from saveconv.games.chrono_trigger.ir import ChronoTriggerIrDict
 
@@ -420,6 +425,40 @@ def test_decode_timer_seconds_returns_none_for_short_input() -> None:
     # decode_timer_seconds expects a full slot buffer; pass a buffer too short for TIME_OFFSET+6
     short = bytearray(TIME_OFFSET + 2)
     assert decode_timer_seconds(bytes(short)) is None
+
+
+def test_encode_snes_name_supports_basic_glyphs_and_ellipsis() -> None:
+    assert encode_snes_name("Crono") == b"\xa2\xcb\xc8\xc7\xc8\x00"
+    assert encode_snes_name("...") == b"\xf1\x00\x00\x00\x00\x00"
+
+
+def test_encode_snes_name_rejects_unsupported_or_long_values() -> None:
+    with pytest.raises(SnesAdapterError, match="unsupported SNES name character"):
+        encode_snes_name("-")
+    with pytest.raises(SnesAdapterError, match="SNES name exceeds field length"):
+        encode_snes_name("TooLong7")
+    with pytest.raises(SnesAdapterError, match="invalid SNES name field length"):
+        encode_snes_name("Crono", length=0)
+
+
+def test_encode_timer_seconds_and_write_single_slot_checksum() -> None:
+    timer = encode_timer_seconds(3661)
+    assert timer == b"\x00\x00\x01\x01\x01\x00"
+
+    raw = bytearray(_make_raw_file())
+    raw[CHECKSUM_BASE + 2 : CHECKSUM_BASE + 4] = b"\x00\x00"
+    rewritten = write_snes_slot_checksum(bytes(raw), 1)
+    status = validate_snes_checksums(rewritten)
+    assert status.expected[1] == status.actual[1]
+    assert rewritten[CHECKSUM_BASE : CHECKSUM_BASE + 2] == raw[CHECKSUM_BASE : CHECKSUM_BASE + 2]
+    assert rewritten[CHECKSUM_BASE + 4 : CHECKSUM_BASE + 6] == raw[
+        CHECKSUM_BASE + 4 : CHECKSUM_BASE + 6
+    ]
+
+
+def test_encode_timer_seconds_rejects_out_of_range() -> None:
+    with pytest.raises(SnesAdapterError, match="SNES timer seconds are out of range"):
+        encode_timer_seconds((0xFFFF * 3600 + 59 * 60 + 59) + 1)
 
 
 def test_adapter_exposes_native_timer_world_offsets_and_checksums() -> None:

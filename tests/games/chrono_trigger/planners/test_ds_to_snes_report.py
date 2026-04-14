@@ -334,7 +334,7 @@ def test_build_ds_to_snes_report_plan_marks_warning_and_blocked_groups() -> None
     )
 
     assert (
-        "DS->SNES reporting is plan-only; no SNES bytes or checksums are emitted"
+        "current DS->SNES owned surface is limited to names, resources, party, and play time"
         in plan.warnings
     )
     assert [item.group for item in plan.blocked_field_groups] == [

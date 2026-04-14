@@ -77,6 +77,17 @@ CHRONO_TRIGGER_SNES_SAFE_V1 = CapabilityProfile(
     description="Parse-first SNES target profile reserved for future reverse scaffolding.",
 )
 
+CHRONO_TRIGGER_SNES_DEFAULT = CapabilityProfile(
+    profile_id="chrono_trigger.snes.default",
+    game="chrono-trigger",
+    target_format="snes-raw",
+    write_enabled_field_groups=frozenset({"names", "resources", "party", "progress"}),
+    description=(
+        "Minimal DS->SNES write profile for names, gold, save count, active party, "
+        "and play-time writes."
+    ),
+)
+
 CHRONO_TRIGGER_SNES_REPORT_V1 = CapabilityProfile(
     profile_id="chrono_trigger.snes.report_v1",
     game="chrono-trigger",
@@ -96,6 +107,7 @@ def default_profiles() -> tuple[CapabilityProfile, ...]:
         CHRONO_TRIGGER_DS_DEFAULT,
         CHRONO_TRIGGER_DS_SAFE_V1,
         CHRONO_TRIGGER_DS_SAFE_V2,
+        CHRONO_TRIGGER_SNES_DEFAULT,
         CHRONO_TRIGGER_SNES_SAFE_V1,
         CHRONO_TRIGGER_SNES_REPORT_V1,
     )

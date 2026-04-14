@@ -74,6 +74,7 @@ from saveconv.games.chrono_trigger.adapters.snes import (
     GOLD_OFFSET,
     NAME_AREA_OFFSET,
     NAME_ENTRY_SIZE,
+    SnesSaveAdapter,
     write_snes_checksums,
 )
 from saveconv.games.chrono_trigger.adapters.snes import (
@@ -681,6 +682,10 @@ def test_report_outcome_summary_returns_none_for_non_dict_payload() -> None:
     assert _report_outcome_summary(execution) is None
 
 
+def test_report_outcome_summary_returns_none_when_report_is_missing() -> None:
+    assert _report_outcome_summary(object()) is None
+
+
 def test_report_outcome_summary_returns_none_for_non_string_status_fields() -> None:
     execution = _mock_execution(output_bytes=None)
     execution = SnesToDsExecution(
@@ -939,6 +944,209 @@ def test_main_ds_to_snes_report_without_report_path_and_error_cases(
     bad_report.write_text("{\"oops\": true}\n", encoding="utf-8")
     assert main(["summarize-ds-compare-reports", str(bad_report)]) == 2
     assert "error:" in capsys.readouterr().err
+
+
+def test_main_ds_to_snes_writes_output_and_report(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    raw_path = tmp_path / "fixture.sav"
+    template_path = tmp_path / "template.srm"
+    out_path = tmp_path / "out.srm"
+    report_path = tmp_path / "report.json"
+    _write_ds_raw_fixture(raw_path)
+    _write_snes_fixture(template_path)
+
+    assert (
+        main(
+            [
+                "ds-to-snes",
+                "--ds",
+                str(raw_path),
+                "--ds-slot",
+                "1",
+                "--snes-template",
+                str(template_path),
+                "--snes-slot",
+                "2",
+                "--out",
+                str(out_path),
+                "--json-report",
+                str(report_path),
+            ]
+        )
+        == 0
+    )
+
+    captured = capsys.readouterr()
+    assert captured.out.strip() == str(out_path)
+    assert "outcome: transferred names, resources, party, progress" in captured.err
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    assert report["outcome_summary"]["transferred"] == [
+        "names",
+        "resources",
+        "party",
+        "progress",
+    ]
+    reparsed = SnesSaveAdapter().extract_ir(SnesSaveAdapter().parse(out_path.read_bytes()), 1)
+    assert reparsed.canonical["resources"]["gold"] == 12345
+    assert reparsed.canonical["resources"]["save_count"] == 7
+    assert reparsed.canonical["party"]["active"] == ["Crono", "Marle", "Lucca"]
+    assert reparsed.canonical["progress"]["timer"] == {"seconds": 21600}
+
+
+def test_main_ds_to_snes_dry_run_and_error_cases(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    raw_path = tmp_path / "fixture.sav"
+    template_path = tmp_path / "template.srm"
+    report_path = tmp_path / "report.json"
+    decisions_path = tmp_path / "decisions.json"
+    _write_ds_raw_fixture(raw_path)
+    _write_snes_fixture(template_path)
+    decisions_path.write_text(
+        "{\"game\": \"chrono-trigger\", \"decisions\": []}\n",
+        encoding="utf-8",
+    )
+
+    assert (
+        main(
+            [
+                "ds-to-snes",
+                "--ds",
+                str(raw_path),
+                "--ds-slot",
+                "1",
+                "--snes-template",
+                str(template_path),
+                "--snes-slot",
+                "1",
+                "--dry-run",
+                "--decisions-file",
+                str(decisions_path),
+                "--json-report",
+                str(report_path),
+            ]
+        )
+        == 0
+    )
+    plan = json.loads(capsys.readouterr().out)
+    assert plan["meta"]["target_profile"] == "chrono_trigger.snes.default"
+
+    assert (
+        main(
+            [
+                "ds-to-snes",
+                "--ds",
+                str(raw_path),
+                "--ds-slot",
+                "1",
+                "--snes-template",
+                str(template_path),
+                "--snes-slot",
+                "1",
+            ]
+        )
+        == 2
+    )
+    assert "--out is required unless --dry-run is used" in capsys.readouterr().err
+
+    assert (
+        main(
+            [
+                "ds-to-snes",
+                "--ds",
+                str(raw_path),
+                "--ds-slot",
+                "1",
+                "--snes-template",
+                str(raw_path),
+                "--snes-slot",
+                "1",
+                "--dry-run",
+            ]
+        )
+        == 2
+    )
+    assert "error:" in capsys.readouterr().err
+
+
+def test_main_ds_to_snes_skips_outcome_summary_when_helper_returns_none(
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    raw_path = tmp_path / "fixture.sav"
+    template_path = tmp_path / "template.srm"
+    out_path = tmp_path / "out.srm"
+    _write_ds_raw_fixture(raw_path)
+    _write_snes_fixture(template_path)
+
+    def _no_outcome_summary(execution: object) -> None:
+        del execution
+        return None
+
+    monkeypatch.setattr("saveconv.cli._report_outcome_summary", _no_outcome_summary)
+
+    assert (
+        main(
+            [
+                "ds-to-snes",
+                "--ds",
+                str(raw_path),
+                "--ds-slot",
+                "1",
+                "--snes-template",
+                str(template_path),
+                "--snes-slot",
+                "1",
+                "--out",
+                str(out_path),
+            ]
+        )
+        == 0
+    )
+
+    captured = capsys.readouterr()
+    assert captured.out.strip() == str(out_path)
+    assert captured.err == ""
+
+
+def test_main_ds_to_snes_returns_error_when_finalize_fails(
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    raw_path = tmp_path / "fixture.sav"
+    template_path = tmp_path / "template.srm"
+    out_path = tmp_path / "out.srm"
+    _write_ds_raw_fixture(raw_path)
+    _write_snes_fixture(template_path)
+
+    def _raise_finalize(*_args: object, **_kwargs: object) -> int:
+        raise SaveconvError("finalize failed")
+
+    monkeypatch.setattr("saveconv.cli._finalize_execution_output", _raise_finalize)
+
+    assert (
+        main(
+            [
+                "ds-to-snes",
+                "--ds",
+                str(raw_path),
+                "--ds-slot",
+                "1",
+                "--snes-template",
+                str(template_path),
+                "--snes-slot",
+                "1",
+                "--out",
+                str(out_path),
+            ]
+        )
+        == 2
+    )
+
+    assert "error: finalize failed" in capsys.readouterr().err
 
 
 def test_main_compare_ds_raw_prints_diff_json(

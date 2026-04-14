@@ -20,7 +20,7 @@ This pass is now implemented in the repo:
 - `summarize-ds-compare-reports` aggregates saved compare reports,
 - `summarize-ds-inspection-reports` aggregates saved DS inspect/snapshot reports,
 - `index-fixture-corpus` inventories local save roots,
-- `ds-to-snes-report` provides the first reverse dry-run/report-only CLI.
+- `ds-to-snes-report` provides the reverse dry-run/report-only CLI.
 
 The current aggregate archive readout is now captured in
 [archive-corpus-summary.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/archive-corpus-summary.md)
@@ -86,14 +86,13 @@ Why:
 - the summarizers and indexer now exist
 - the summary note is now the fastest way to re-check the current archive posture
 
-### 2. Widen DS -> SNES dry-run/report-only planning
+### 2. Widen DS -> SNES beyond the current owned write surface
 
-The current codebase can support a write-free reverse slice now:
+The current codebase now supports a minimal real reverse slice:
 
-- build a reverse plan/report only,
 - own only names, Epoch name, gold, save count, active party, and play time,
 - classify everything else as `blocked`, `lossy`, or `preserve_target`,
-- do not emit SNES bytes yet.
+- keep everything else out of the reverse writer.
 
 This is the right next reverse deliverable because it improves honesty and
 operator reporting without pretending the reverse writer exists yet.
@@ -113,5 +112,5 @@ It is no longer a current critical-path research target.
 ## Recommended Order
 
 1. refresh the corpus summary when new archive artifacts land
-2. reverse dry-run/report-only planner widening for the five-field DS -> SNES MVP
+2. widen reverse ownership only after the next semantic gaps are closed
 3. return to controlled fixtures for progression and MP

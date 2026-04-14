@@ -11,7 +11,7 @@ from collections.abc import Sequence
 from contextlib import suppress
 from dataclasses import dataclass, replace
 from pathlib import Path
-from typing import Literal, cast
+from typing import Any, Literal, cast
 
 from saveconv import __version__
 from saveconv.core.errors import SaveconvError
@@ -20,8 +20,8 @@ from saveconv.core.fixtures import (
     probe_fixture_file,
     validate_fixture_manifest,
 )
-from saveconv.core.plans.conversion_plan import AppliedDecision
-from saveconv.core.plans.report import TemplateSelectionPayload
+from saveconv.core.plans.conversion_plan import AppliedDecision, ConversionPlan
+from saveconv.core.plans.report import ConversionReport, TemplateSelectionPayload
 from saveconv.core.policies.decisions import (
     DecisionOverride,
     load_decision_bundle,
@@ -54,6 +54,7 @@ from saveconv.games.chrono_trigger.adapters.snes_analysis import (
 )
 from saveconv.games.chrono_trigger.directions.ds_to_snes import (
     DsToSnesDirection,
+    get_write_target_profile,
 )
 from saveconv.games.chrono_trigger.directions.ds_to_snes import (
     available_target_profiles as available_reverse_target_profiles,
@@ -258,6 +259,62 @@ def build_parser() -> argparse.ArgumentParser:
         help="Treat --ds-template as a DeSmuME .dsv wrapper if detection is ambiguous.",
     )
     snes_to_ds.set_defaults(handler=run_snes_to_ds)
+    ds_to_snes = add_resolution_args(
+        subparsers.add_parser(
+            "ds-to-snes",
+            help="Convert one DS slot into one chosen SNES template slot.",
+        )
+    )
+    ds_to_snes.add_argument(
+        "--ds",
+        required=True,
+        help="Path to a raw Chrono Trigger DS save.",
+    )
+    ds_to_snes.add_argument(
+        "--ds-slot",
+        required=True,
+        type=int,
+        choices=(1, 2, 3),
+        help="1-based DS source slot number.",
+    )
+    ds_to_snes.add_argument(
+        "--snes-template",
+        required=True,
+        help="Path to a raw Chrono Trigger SNES template save.",
+    )
+    ds_to_snes.add_argument(
+        "--snes-slot",
+        required=True,
+        type=int,
+        choices=(1, 2, 3),
+        help="1-based SNES target slot number.",
+    )
+    ds_to_snes.add_argument(
+        "--target-profile",
+        choices=[
+            profile.profile_id
+            for profile in available_reverse_target_profiles()
+            if profile.profile_id != "chrono_trigger.snes.report_v1"
+        ],
+        help=(
+            "Reverse write capability-profile override. Defaults to "
+            "chrono_trigger.snes.default."
+        ),
+    )
+    ds_to_snes.add_argument(
+        "--out",
+        help="Output path for the converted SNES save. Required unless --dry-run is used.",
+    )
+    ds_to_snes.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Print the resolved reverse conversion plan JSON instead of writing output bytes.",
+    )
+    ds_to_snes.add_argument(
+        "--json-report",
+        help="Optional path to write a machine-readable reverse conversion report JSON.",
+    )
+    ds_to_snes.set_defaults(handler=run_ds_to_snes)
     ds_to_snes_report = add_resolution_args(
         subparsers.add_parser(
             "ds-to-snes-report",
@@ -593,27 +650,31 @@ def _stage_pending_writes(items: Sequence[tuple[Path, bytes]]) -> tuple[_Pending
 
 
 def _finalize_execution_output(
-    execution: SnesToDsExecution,
+    execution: object,
     *,
     output_path: Path | None,
     report_path: Path | None,
     dry_run: bool,
 ) -> int:
+    dynamic_execution = cast(Any, execution)
+    plan = cast(ConversionPlan, dynamic_execution.plan)
+    report = cast(ConversionReport, dynamic_execution.report)
+    output_bytes = cast(bytes | None, dynamic_execution.output_bytes)
     if dry_run:
         if report_path is not None:
             pending_writes = _stage_pending_writes(
-                ((report_path, _json_bytes(execution.report.to_dict())),)
+                ((report_path, _json_bytes(report.to_dict())),)
             )
             _commit_staged_writes(pending_writes)
-        print(json.dumps(execution.plan.to_dict(), ensure_ascii=False, indent=2))
+        print(json.dumps(plan.to_dict(), ensure_ascii=False, indent=2))
         return 0
     if output_path is None:
         raise SaveconvError("--out is required unless --dry-run is used")
-    if execution.output_bytes is None:
+    if output_bytes is None:
         raise SaveconvError("conversion did not produce output bytes")
-    staged_items: list[tuple[Path, bytes]] = [(output_path, execution.output_bytes)]
+    staged_items: list[tuple[Path, bytes]] = [(output_path, output_bytes)]
     if report_path is not None:
-        staged_items.append((report_path, _json_bytes(execution.report.to_dict())))
+        staged_items.append((report_path, _json_bytes(report.to_dict())))
     pending_writes = _stage_pending_writes(staged_items)
     _commit_staged_writes(pending_writes)
     print(str(output_path))
@@ -791,6 +852,64 @@ def run_snes_to_ds(args: argparse.Namespace) -> int:
         return 2
 
 
+def run_ds_to_snes(args: argparse.Namespace) -> int:
+    """Convert one DS source slot into one SNES template slot."""
+
+    if not args.dry_run and args.out is None:
+        print("error: --out is required unless --dry-run is used", file=sys.stderr)
+        return 2
+    ds_path = Path(args.ds)
+    template_path = Path(args.snes_template)
+    output_path = Path(args.out) if args.out is not None else None
+    report_path = Path(args.json_report) if args.json_report is not None else None
+    decisions_path = (
+        Path(args.decisions_file) if getattr(args, "decisions_file", None) is not None else None
+    )
+    direction = DsToSnesDirection()
+    policy = build_policy_from_args(args)
+    try:
+        collision_paths: list[tuple[str, Path]] = [
+            ("--ds", ds_path),
+            ("--snes-template", template_path),
+        ]
+        if decisions_path is not None:
+            collision_paths.append(("--decisions-file", decisions_path))
+        if output_path is not None:
+            collision_paths.append(("--out", output_path))
+        if report_path is not None:
+            collision_paths.append(("--json-report", report_path))
+        _validate_distinct_paths(collision_paths)
+        file_decisions, cli_decisions = load_decision_inputs_from_args(args)
+        execution = direction.execute_conversion(
+            source_bytes=ds_path.read_bytes(),
+            source_slot=args.ds_slot - 1,
+            target_bytes=template_path.read_bytes(),
+            target_slot=args.snes_slot - 1,
+            profile=get_write_target_profile(getattr(args, "target_profile", None)),
+            policy=policy,
+            supplied_decisions=file_decisions,
+            cli_overrides=cli_decisions,
+            dry_run=args.dry_run,
+        )
+    except (OSError, SaveconvError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    try:
+        result = _finalize_execution_output(
+            execution,
+            output_path=output_path,
+            report_path=report_path,
+            dry_run=args.dry_run,
+        )
+        summary = _report_outcome_summary(execution)
+        if result == 0 and summary is not None:
+            print(summary, file=sys.stderr)
+        return result
+    except (OSError, SaveconvError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+
+
 def run_rank_ds_templates(args: argparse.Namespace) -> int:
     """Rank curated DS templates for one SNES source slot and print JSON."""
 
@@ -875,8 +994,11 @@ def _format_group_list(groups: object) -> str:
     return ", ".join(items) if items else "none"
 
 
-def _report_outcome_summary(execution: SnesToDsExecution) -> str | None:
-    outcome_summary_payload = execution.report.to_dict().get("outcome_summary")
+def _report_outcome_summary(execution: object) -> str | None:
+    report = cast(ConversionReport | None, getattr(execution, "report", None))
+    if report is None:
+        return None
+    outcome_summary_payload = report.to_dict().get("outcome_summary")
     if not isinstance(outcome_summary_payload, dict):
         return None
     outcome_summary = cast(dict[str, object], outcome_summary_payload)

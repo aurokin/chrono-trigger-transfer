@@ -59,6 +59,21 @@ PARTY_ID_TO_NAME: Final[dict[int, str]] = {
     6: "Magus",
 }
 
+NAME_ENCODE_TABLE: Final[dict[str, int]] = {
+    **{chr(ord("A") + index): 0xA0 + index for index in range(26)},
+    **{chr(ord("a") + index): 0xBA + index for index in range(26)},
+    **{chr(ord("0") + index): 0xD4 + index for index in range(10)},
+    "!": 0xDE,
+    "?": 0xDF,
+    "`": 0xE1,
+    "'": 0xE2,
+    ":": 0xE3,
+    "&": 0xE4,
+    ".": 0xE8,
+    ",": 0xE9,
+    " ": 0xEF,
+}
+
 NAME_DECODE_TABLE: Final[dict[int, str]] = {
     **{0xA0 + index: chr(ord("A") + index) for index in range(26)},
     **{0xBA + index: chr(ord("a") + index) for index in range(26)},
@@ -418,6 +433,19 @@ def write_snes_checksums(raw_bytes: bytes) -> bytes:
     return bytes(out)
 
 
+def write_snes_slot_checksum(raw_bytes: bytes, slot_index: int) -> bytes:
+    """Return a copy of ``raw_bytes`` with one slot checksum rewritten."""
+
+    validate_file_size(raw_bytes)
+    validate_slot_index(slot_index)
+    out = bytearray(raw_bytes)
+    slot = extract_slots(raw_bytes)[slot_index]
+    checksum = compute_slot_checksum(slot.data)
+    offset = CHECKSUM_BASE + slot_index * 2
+    out[offset : offset + 2] = checksum.to_bytes(2, "little")
+    return bytes(out)
+
+
 def decode_snes_name(name_bytes: bytes) -> str:
     """Decode one 6-byte SNES name field into a Unicode string."""
 
@@ -427,6 +455,30 @@ def decode_snes_name(name_bytes: bytes) -> str:
             break
         decoded.append(NAME_DECODE_TABLE.get(value, f"<0x{value:02X}>"))
     return "".join(decoded).rstrip(" ")
+
+
+def encode_snes_name(text: str, *, length: int = NAME_ENTRY_SIZE) -> bytes:
+    """Encode one Unicode name into the supported SNES save-name byte set."""
+
+    if length <= 0:
+        raise SnesAdapterError(f"invalid SNES name field length: {length}")
+    encoded: list[int] = []
+    index = 0
+    while index < len(text):
+        if text.startswith("...", index):
+            encoded.append(0xF1)
+            index += 3
+            continue
+        value = NAME_ENCODE_TABLE.get(text[index])
+        if value is None:
+            raise SnesAdapterError(f"unsupported SNES name character: {text[index]!r}")
+        encoded.append(value)
+        index += 1
+    if len(encoded) > length:
+        raise SnesAdapterError(
+            f"SNES name exceeds field length: {len(encoded)} > {length}"
+        )
+    return bytes(encoded) + b"\x00" * (length - len(encoded))
 
 
 def decode_slot_names(slot_bytes: bytes) -> tuple[str, ...]:
@@ -563,3 +615,13 @@ def decode_timer_seconds(slot_bytes: bytes) -> int | None:
     minutes = timer[3]
     hours = read_u16le(timer, 4)
     return hours * 3600 + minutes * 60 + seconds
+
+
+def encode_timer_seconds(total_seconds: int) -> bytes:
+    """Encode total seconds into the SNES 6-byte play-time field."""
+
+    if not 0 <= total_seconds <= (0xFFFF * 3600 + 59 * 60 + 59):
+        raise SnesAdapterError(f"SNES timer seconds are out of range: {total_seconds}")
+    hours, remainder = divmod(total_seconds, 3600)
+    minutes, seconds = divmod(remainder, 60)
+    return b"\x00\x00" + bytes((seconds, minutes)) + hours.to_bytes(2, "little")

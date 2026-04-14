@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import cast
+
 from saveconv.core.plans.conversion_plan import (
     ConversionPlan,
     PatchWrite,
@@ -91,7 +93,7 @@ class ReverseNamesPlanner:
                 length=NAME_ENTRY_SIZE,
                 encoding="snes_text",
                 planner=self.field_group,
-                value_preview=character_names[name],
+                value_preview=cast(str, character_names[name]),
             )
             for index, name in enumerate(CHARACTER_NAMES)
         ]
@@ -469,7 +471,8 @@ def build_ds_to_snes_report_plan(
         ConversionPlan(
             meta=meta,
             warnings=(
-                "DS->SNES reporting is plan-only; no SNES bytes or checksums are emitted",
+                "current DS->SNES owned surface is limited to names, resources, "
+                "party, and play time",
             ),
         ),
     )

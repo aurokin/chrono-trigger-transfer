@@ -44,7 +44,7 @@ Separate rule:
 | DS name-buffer payload width | `confirmed` | Current code safely writes visible 10-byte Shift_JIS payload only | `mapping-matrix.md`, `open-questions-and-experiments.md` | Keep current boundary until full stride semantics are closed |
 | DS name-buffer termination/padding/tail bytes | `candidate` | Tail bytes preserved; semantics not fully proven | `open-questions-and-experiments.md` | Controlled `names-padding` fixture family |
 | DS bytes outside visible slot region | `candidate` | Preserve exactly; little semantic closure beyond known timer mirror | `open-questions-and-experiments.md` | Only investigate when a concrete hypothesis exists |
-| DS-only systems for reverse mode | `candidate` | Representability classes are documented and reverse dry-run/reporting now exists for the MVP surface, but no reverse writer exists yet | `future/ds-to-snes-plan.md`, `mapping-matrix.md`, `reverse-representability.md` | Keep reverse work on report-first MVP scope until an SNES writer is justified |
+| DS-only systems for reverse mode | `candidate` | Representability classes are documented and the minimal reverse writer now exists for the MVP surface only | `future/ds-to-snes-plan.md`, `mapping-matrix.md`, `reverse-representability.md` | Keep reverse work on the current MVP scope until wider semantics are justified |
 
 ## Archive-Only Conclusions
 

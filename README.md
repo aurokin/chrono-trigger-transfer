@@ -36,11 +36,12 @@
   The manifest validator now treats `slot_summary` as file-backed evidence and rejects extra keys that fall outside the schema contract.
   `probe-fixture` also fails fast on ambiguous cookie-terminated DS inputs instead of guessing raw vs wrapped.
 - The read-only DS research CLI still exists alongside the shipping conversion path. Conversion-policy flags now belong to the `snes-to-ds` subcommand rather than the top-level parser.
-- A raw-DS-only reverse dry-run CLI now exists at
+- Reverse DS -> SNES now has both a real minimal write path and a dry-run path:
+  `uv run ct-convert ds-to-snes --ds source.sav --ds-slot 1 --snes-template template.srm --snes-slot 1 --out out.srm`
+  and
   `uv run ct-convert ds-to-snes-report --ds source.sav --ds-slot 1`.
-  It emits a plan/report for the current owned reverse-report surface
-  (names, Epoch name, gold, save count, party, and play time) without writing
-  SNES bytes.
+  The current owned reverse surface is still limited to names, Epoch name,
+  gold, save count, party, and play time.
 - Heuristic reverse-engineering hints are kept under the `exploration` section in DS JSON output. They are useful for fixture triage, not confirmed save semantics.
 - Provisional decoded fields can still appear outside `exploration`; use the paired `confidence` values when interpreting names or party output from DS inspection reports.
 - `inspect-ds-raw` now also exposes the confirmed DS status-block subset in `canonical.characters`, while leaving EXP and bytes `0x16/0x17` under `exploration.character_status_blocks` until CT-011 closes.

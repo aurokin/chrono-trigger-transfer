@@ -18,8 +18,8 @@ engineering time on fields that can never become exact.
 The current safe starting point for DS -> SNES is:
 
 - source decode and reporting now
-- reverse dry-run planning next
-- reverse writing only after a minimal owned field set is implemented
+- minimal reverse writing for the owned field set now exists
+- wider reverse writing only after the next semantic gaps are closed
 
 That means this table is about representability first, not writer readiness.
 
@@ -32,7 +32,7 @@ That means this table is about representability first, not writer readiness.
 | Gold | yes | confirmed | `exact` or `lossy` if clamped | include in reverse MVP |
 | Save count | yes | confirmed | `exact` or `lossy` if clamped | include in reverse MVP |
 | Active party | yes | confirmed | `exact` | include in reverse MVP |
-| Confirmed level / HP / base stats / current stats | yes | confirmed on DS read-side, no reverse writer yet | `blocked` | keep out of first reverse slice |
+| Confirmed level / HP / base stats / current stats | yes | confirmed on DS read-side, but outside the current reverse write surface | `blocked` | keep out of first reverse slice |
 | Confirmed equipment slots | partial | confirmed on DS read-side, reverse target rules not finished | `blocked` | keep out of first reverse slice |
 | Shared inventory categories | partial | forward crosswalk confirmed, reverse write path not defined | `blocked` | keep out until reverse planner + policy are explicit |
 | Play time | yes | confirmed on DS read-side | `derived` or `lossy` if clamped | include in reverse-report MVP; still the only owned progress field |
@@ -51,7 +51,7 @@ That means this table is about representability first, not writer readiness.
 
 ## Minimal Reverse MVP
 
-The first honest DS -> SNES owned surface is still:
+The first honest DS -> SNES owned write surface is now:
 
 - character names
 - Epoch name

@@ -45,6 +45,18 @@ Read Layer 2 before implementing adapters, planners, writers, reports, or CLI be
 When reading report-related docs, treat `outcome_summary` as the operator-facing
 result and use the lower-level planner arrays only when you need diagnostics.
 
+## Research Streams
+
+- [research/README.md](/home/auro/code/chrono_trigger_transfer/docs/research/README.md)
+- [research/nds-rom-analysis.md](/home/auro/code/chrono_trigger_transfer/docs/research/nds-rom-analysis.md)
+- [research/snes-rom-cross-ref.md](/home/auro/code/chrono_trigger_transfer/docs/research/snes-rom-cross-ref.md)
+- [research/statistical-corpus.md](/home/auro/code/chrono_trigger_transfer/docs/research/statistical-corpus.md)
+- [research/action-replay-codes.md](/home/auro/code/chrono_trigger_transfer/docs/research/action-replay-codes.md)
+- [research/steam-decryption.md](/home/auro/code/chrono_trigger_transfer/docs/research/steam-decryption.md)
+
+Research docs are evidence, not contract. Findings only enter Layer 2 or the
+`data/` truth set through the existing promotion gate.
+
 ## Layer 3: Deep Reference
 
 - [reference/research-summary.md](/home/auro/code/chrono_trigger_transfer/docs/reference/research-summary.md)

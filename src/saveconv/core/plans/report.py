@@ -19,6 +19,7 @@ from saveconv.core.plans.conversion_plan import (
     PreservedTargetFeature,
     PreserveRegion,
 )
+from saveconv.core.sidecars.manifest import derive_sidecar_recommendation
 from saveconv.core.types import ReportStatus
 
 TemplateBandId = Literal[
@@ -148,6 +149,12 @@ class OutcomeSummaryPayload(TypedDict):
     continuation_status: ContinuationStatus
 
 
+class SidecarRecommendationPayload(TypedDict):
+    recommended: bool
+    filename_suffix: str | None
+    payload_keys: list[str]
+
+
 @dataclass(frozen=True, slots=True)
 class ConversionReport:
     """Structured report describing a conversion attempt.
@@ -168,6 +175,7 @@ class ConversionReport:
     blocked_field_groups: tuple[BlockedFieldGroup, ...] = ()
     warnings: tuple[str, ...] = ()
     preserved_regions: tuple[str, ...] = ()
+    sidecar_recommendation: SidecarRecommendationPayload | None = None
     sidecar_written: bool | None = None
     byte_diff_summary: dict[str, object] | None = None
     template_compatibility: TemplateCompatibilityPayload | None = None
@@ -207,6 +215,7 @@ class ConversionReport:
             "blocked_field_groups": [asdict(item) for item in self.blocked_field_groups],
             "warnings": list(self.warnings),
             "preserved_regions": list(self.preserved_regions),
+            "sidecar_recommendation": self.sidecar_recommendation,
             "sidecar_written": self.sidecar_written,
             "byte_diff_summary": self.byte_diff_summary,
             "template_compatibility": self.template_compatibility,
@@ -285,47 +294,75 @@ def _sorted_group_list(groups: set[str]) -> list[str]:
     return ordered
 
 
+def _template_selection_override_required(
+    template_selection: TemplateSelectionPayload | None,
+) -> bool:
+    return (
+        template_selection is not None
+        and template_selection["selection_policy"]["action"] == "require_override"
+    )
+
+
+def _template_selection_immediately_blocks(
+    template_selection: TemplateSelectionPayload | None,
+) -> bool:
+    return (
+        template_selection is not None
+        and template_selection["selection_policy"]["action"] == "block"
+    )
+
+
+def _continuation_from_playable_output(
+    *,
+    playable_output_validation: PlayableOutputValidationPayload,
+    template_selection: TemplateSelectionPayload | None,
+) -> ContinuationStatus:
+    classification = playable_output_validation["classification"]
+    source_output = playable_output_validation["source_output_classification"]
+    if classification == "matches_template":
+        if (
+            source_output == "compatible"
+            and template_selection is not None
+            and template_selection["selection_policy"]["action"] == "allow"
+        ):
+            return "trusted"
+        return "risky"
+    if classification == "shifted":
+        return "risky"
+    return "unknown"
+
+
+def _continuation_from_template_classification(
+    template_classification: TemplateClassification | None,
+) -> ContinuationStatus:
+    if template_classification is None:
+        return "unknown"
+    if template_classification in {"compatible", "risky"}:
+        return "risky"
+    return "unknown"
+
+
 def _derive_continuation_status(
     *,
     template_compatibility: TemplateCompatibilityPayload | None,
     template_selection: TemplateSelectionPayload | None,
     playable_output_validation: PlayableOutputValidationPayload | None,
 ) -> ContinuationStatus:
-    override_required = False
-    template_classification = None
-    if template_compatibility is not None:
-        template_classification = template_compatibility["classification"]
-    if template_selection is not None:
-        action = template_selection["selection_policy"]["action"]
-        if action == "block":
-            return "blocked"
-        if action == "require_override":
-            override_required = True
+    template_classification = (
+        None if template_compatibility is None else template_compatibility["classification"]
+    )
+    if _template_selection_immediately_blocks(template_selection):
+        return "blocked"
     if template_classification == "incompatible":
         return "blocked"
-    if override_required:
+    if _template_selection_override_required(template_selection):
         return "risky"
     if playable_output_validation is not None:
-        classification = playable_output_validation["classification"]
-        source_output = playable_output_validation["source_output_classification"]
-        if classification == "matches_template":
-            if (
-                source_output == "compatible"
-                and template_selection is not None
-                and template_selection["selection_policy"]["action"] == "allow"
-            ):
-                return "trusted"
-            return "risky"
-        if classification == "shifted":
-            return "risky"
-        return "unknown"
-    if template_classification is not None:
-        if template_classification == "compatible":
-            return "risky"
-        if template_classification == "risky":
-            return "risky"
-        return "unknown"
-    return "unknown"
+        return _continuation_from_playable_output(
+            playable_output_validation=playable_output_validation,
+            template_selection=template_selection,
+        )
+    return _continuation_from_template_classification(template_classification)
 
 
 def _build_outcome_summary(
@@ -680,6 +717,10 @@ def build_conversion_report(
         warnings=plan.warnings,
         preserved_regions=tuple(
             _format_preserve_region(region) for region in plan.preserve_regions
+        ),
+        sidecar_recommendation=cast(
+            SidecarRecommendationPayload | None,
+            derive_sidecar_recommendation(plan),
         ),
         sidecar_written=sidecar_written,
         byte_diff_summary=byte_diff_summary,

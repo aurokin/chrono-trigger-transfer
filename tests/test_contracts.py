@@ -451,6 +451,11 @@ def test_conversion_report_serializes_schema_shape() -> None:
         blocked_field_groups=(BlockedFieldGroup(group="inventory", reason="crosswalk pending"),),
         warnings=("inventory crosswalk pending",),
         preserved_regions=("header", "slot0"),
+        sidecar_recommendation={
+            "recommended": True,
+            "filename_suffix": ".saveconv.sidecar.json",
+            "payload_keys": ["losses", "issues"],
+        },
         sidecar_written=False,
         byte_diff_summary={"changed_ranges": []},
         template_compatibility={
@@ -544,6 +549,7 @@ def test_conversion_report_serializes_schema_shape() -> None:
     template_compatibility = cast(dict[str, Any], payload["template_compatibility"])
     template_selection = cast(dict[str, Any], payload["template_selection"])
     playable_output_validation = cast(dict[str, Any], payload["playable_output_validation"])
+    sidecar_recommendation = cast(dict[str, Any], payload["sidecar_recommendation"])
 
     assert payload["status"] == "warning"
     assert list(payload.keys())[:3] == ["status", "meta", "outcome_summary"]
@@ -573,6 +579,9 @@ def test_conversion_report_serializes_schema_shape() -> None:
     assert template_selection["party_match"]["classification"] == "exact"
     assert template_selection["spawn_safety"]["level"] == "trusted_anchor"
     assert template_selection["override_used"] is False
+    assert sidecar_recommendation["recommended"] is True
+    assert sidecar_recommendation["filename_suffix"] == ".saveconv.sidecar.json"
+    assert sidecar_recommendation["payload_keys"] == ["losses", "issues"]
     assert playable_output_validation["classification"] == "matches_template"
     assert playable_output_validation["source_output_classification"] == "risky"
     assert playable_output_validation["output_band"]["band_id"] == "early_present"

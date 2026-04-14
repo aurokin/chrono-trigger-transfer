@@ -137,6 +137,9 @@ Every conversion report must include:
 `outcome_summary` is the primary user-facing contract. Arrays such as
 `mapped_fields`, `preserved_target_features`, and `blocked_field_groups`
 remain normative machine-readable diagnostics that explain the summary.
+`sidecar_recommendation` is the forward-looking machine-readable hint for when a
+lossy run should eventually produce a sidecar payload even if the active command
+does not write one yet.
 
 ## Sidecar Policy
 

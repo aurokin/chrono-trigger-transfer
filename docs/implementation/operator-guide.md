@@ -113,6 +113,7 @@ High-value fields:
 - `status`: `ok`, `warning`, or `error`
 - `meta`: source/target format, target profile, source slot, target slot
 - `outcome_summary`: concise grouped summary of what transferred, what stayed preserved, what remains blocked, and the current continuation posture
+- `sidecar_recommendation`: whether the plan recommends a lossy sidecar, which filename suffix it expects, and which payload sections should be present once sidecar emission exists
 - diagnostics: detailed field-path and planner output for exact ownership, preserved template details, and blocked reasons
 - `issues`, `assumptions`, `losses`, `warnings`: why the run was not exact
 - `byte_diff_summary`: changed ranges for the emitted artifact
@@ -353,3 +354,7 @@ Reverse JSON reports now call that boundary out more explicitly:
 - `canonical.inventory.native_items` and DS-only resources like cat food are
   flagged as lossy/report-only today, with sidecar-oriented diagnostics kept in
   the issue metadata for future work.
+
+Current reverse reports also expose `sidecar_recommendation` so tooling can see
+that lossy DS-only details should eventually land in a
+`*.saveconv.sidecar.json` payload even before actual sidecar writing exists.

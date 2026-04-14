@@ -36,7 +36,7 @@ from saveconv.core.policies.mismatch_policy import (
     strict_policy,
 )
 from saveconv.core.policies.questions import build_question_bundle
-from saveconv.core.sidecars.manifest import build_sidecar_manifest
+from saveconv.core.sidecars.manifest import build_sidecar_manifest, derive_sidecar_recommendation
 
 
 def _template_compatibility_payload(
@@ -719,6 +719,7 @@ def test_build_conversion_report_uses_resolved_plan_shape() -> None:
     assert report.template_compatibility == _template_compatibility_payload()
     assert report.template_selection == _template_selection_payload()
     assert report.playable_output_validation == _playable_output_validation_payload()
+    assert report.sidecar_recommendation is None
     assert report.outcome_summary == _outcome_summary_payload(
         resolution_status="needs_decision"
     )
@@ -1350,6 +1351,11 @@ def test_build_sidecar_manifest_serializes_plan_details() -> None:
     manifest = build_sidecar_manifest(plan)
 
     assert manifest["game"] == "chrono-trigger"
+    assert manifest["sidecar_recommendation"] == {
+        "recommended": True,
+        "filename_suffix": ".sidecar.json",
+        "payload_keys": [],
+    }
     assert manifest["losses"] == [
         {
             "field": "canonical.names.epoch",
@@ -1366,5 +1372,56 @@ def test_build_sidecar_manifest_serializes_plan_details() -> None:
             "field": "canonical.party.active",
             "resolution": "skip",
             "source": "interactive",
+        }
+    ]
+    assert manifest["issues"] == []
+
+
+def test_derive_sidecar_recommendation_infers_reverse_sidecar_shape() -> None:
+    plan = _make_plan(
+        losses=(
+            PlanLoss(
+                field="canonical.resources.cat_food",
+                class_="lossy",
+                reason="DS-only",
+            ),
+        ),
+        issues=(
+            PlanIssue(
+                field_group="resources",
+                field="canonical.resources.cat_food",
+                classification="lossy",
+                severity="warning",
+                message="dropped",
+                default_action="sidecar_when_available",
+                sidecar_key="resources.cat_food",
+            ),
+        ),
+        applied_decisions=(
+            AppliedDecision(
+                decision_id="reverse.losses",
+                field="canonical.resources.cat_food",
+                resolution="report_only",
+                source="policy_default",
+            ),
+        ),
+    )
+
+    assert derive_sidecar_recommendation(plan) == {
+        "recommended": True,
+        "filename_suffix": ".saveconv.sidecar.json",
+        "payload_keys": ["losses", "issues", "applied_decisions"],
+    }
+    manifest = build_sidecar_manifest(plan)
+    assert manifest["sidecar_recommendation"] == derive_sidecar_recommendation(plan)
+    assert manifest["issues"] == [
+        {
+            "field_group": "resources",
+            "classification": "lossy",
+            "severity": "warning",
+            "message": "dropped",
+            "field": "canonical.resources.cat_food",
+            "default_action": "sidecar_when_available",
+            "sidecar_key": "resources.cat_food",
         }
     ]

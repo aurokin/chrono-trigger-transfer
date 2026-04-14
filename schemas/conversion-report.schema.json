@@ -16,7 +16,8 @@
     "applied_decisions",
     "preserved_target_features",
     "blocked_field_groups",
-    "warnings"
+    "warnings",
+    "sidecar_recommendation"
   ],
   "properties": {
     "status": {
@@ -180,6 +181,36 @@
       "items": {
         "type": "string"
       }
+    },
+    "sidecar_recommendation": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "required": [
+        "recommended",
+        "filename_suffix",
+        "payload_keys"
+      ],
+      "properties": {
+        "recommended": {
+          "type": "boolean"
+        },
+        "filename_suffix": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "payload_keys": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": false
     },
     "sidecar_written": {
       "type": [

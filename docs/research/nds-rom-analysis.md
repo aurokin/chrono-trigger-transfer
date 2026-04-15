@@ -220,6 +220,10 @@ Current foothold:
   - `slot+0x206C..0x2070`
   - `slot+0x207A..0x2082`
   - `slot+0x209D..0x20A7`
+- the late hotspot near `slot+0x20A4..0x20A7` is structurally interesting
+  because the AR-labeled bestiary slice would begin at about `slot+0x20A3`
+  under the same provisional bridge, so part of the sparse late differentiation
+  now lines up with the start of the inferred bestiary / monster-album region
 - in that same staged sequence, `slot+0x2110` saturates too early to explain
   the late differences, while `slot+0x0D41` behaves like a coarser gate than
   the finer-grained `slot+0x2056` substructure

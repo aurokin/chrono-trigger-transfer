@@ -121,6 +121,37 @@ That still helps Stream 1: it argues for looking for several bounded memcpys or
 small direct stores rather than for one giant struct copy that explains the
 entire slot body.
 
+## Provisional Slot-Local Bridge
+
+One narrower bridge is now useful even though a repo-wide flat binding is still
+not justified.
+
+Starting from the already-confirmed money anchor:
+
+- recovered RAM source `0x020731FC`
+- confirmed DS slot-local destination `slot+0x0D44`
+- AR band base `0x0207291C`
+
+This yields:
+
+- `0x020731FC - 0x0207291C = 0x08E0`
+- provisional bridge `slot_local ~= 0x0464 + ram_band_local`
+
+Current high-value consequences:
+
+| RAM anchor | `ram_band_local` | Provisional slot-local candidate | Current corpus behavior |
+|---|---:|---:|---|
+| `0x020731F9` | `+0x08DD` | `+0x0D41` | early fixtures differ from advanced saves |
+| `0x0207450E` | `+0x1BF2` | `+0x2056` | early fixtures are zero-heavy, advanced fixtures are populated |
+| `0x020745C8` | `+0x1CAC` | `+0x2110` | early fixtures cluster at `0x00`, advanced / NG+ fixtures at `0xFF` |
+
+Important boundary:
+
+- this is currently an inference from one confirmed money binding plus the
+  recovered Stream 1 `ram_band_local` table
+- it is strong enough to guide archive and runtime follow-up
+- it is not yet strong enough to promote these fields into owned repo truth
+
 ## Stream 1 Handoff
 
 The current highest-value ROM-analysis searches are:

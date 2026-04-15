@@ -51,6 +51,50 @@ This changes the next-pass priority:
 - `overlay_12.bin.decomp` remains the best companion target for slot-state and
   save-menu consumers
 - raw compressed overlays should no longer be treated as evidence
+- a first runtime cross-check path now exists through the melonDS 1.1 AppImage
+  GDB stub, but title-screen samples must be treated carefully because they
+  can still be pre-slot-load UI state rather than live save-backed data
+
+## New Cross-Check
+
+The first runtime-plus-corpus bridge is now usable.
+
+Starting point:
+
+- `0x020731FC` is already bound to DS `money` at `slot+0x0D44`
+- `0x020731FC - 0x0207291C = 0x08E0`
+- that implies a provisional bridge from recovered `ram_band_local` offsets to
+  slot-local offsets through:
+  - `slot_local ~= 0x0464 + ram_band_local`
+
+Useful provisional consequences from current recovered anchors:
+
+| RAM anchor | `ram_band_local` | Provisional slot-local candidate | Current signal |
+|---|---:|---:|---|
+| `0x020731F9` | `+0x08DD` | `+0x0D41` | early fixtures differ from advanced saves |
+| `0x0207450E` | `+0x1BF2` | `+0x2056` | early fixtures are zero-heavy, advanced saves are populated |
+| `0x020745C8` | `+0x1CAC` | `+0x2110` | early fixtures are `0x00`, advanced / NG+ fixtures saturate to `0xFF` |
+
+Current evidence behind those candidates:
+
+- controlled early fixtures and the Reddit raw save have `slot+0x2110 = 0x00`
+- high-completion, NG+, and extras-heavy public saves currently cluster at
+  `slot+0x2110 = 0xFF`
+- empty placeholder slots in the Reddit save show `slot+0x2110 = 0x2E`, which
+  means blank-slot garbage must not be confused with real progression state
+- controlled early fixtures have a zero-heavy prefix at `slot+0x2056`, while
+  advanced public saves show stable nonzero patterns there
+
+Important boundary:
+
+- this is still an inference from one confirmed money anchor plus recovered
+  `ram_band_local` offsets
+- the melonDS title-screen runtime samples did not yet show `money` or the
+  `0x020745C8` byte populated in RAM, which strongly suggests that screen is a
+  pre-load consumer state and not yet the right point for final RAM-to-slot
+  confirmation
+- these candidates are now strong enough to guide further corpus diffs and
+  runtime checks, but not yet strong enough for repo-owned field promotion
 
 ## Questions Closed By This Stream If Successful
 
@@ -160,6 +204,15 @@ Current foothold:
   candidate than as a general multi-valued byte
 - newly imported overlays `1`, `4`, `5`, `7`, `8`, `10`, `11`, `15`, `17`,
   and `18` produced no additional exact refs to `0x020745C8` or `0x02073219`
+- the first provisional slot-local bridge now points at:
+  - `0x020731F9 -> slot+0x0D41`
+  - `0x0207450E -> slot+0x2056`
+  - `0x020745C8 -> slot+0x2110`
+- current corpus behavior at those inferred slot offsets is consistent with:
+  - `slot+0x0D41` as a progression / state gate byte
+  - `slot+0x2056..` as an extras / ending-adjacent block
+  - `slot+0x2110` as a saturating unlock-bit byte with early `0x00` vs mature
+    `0xFF` states
 
 ### Pass C: Expand from anchors into unknown families
 

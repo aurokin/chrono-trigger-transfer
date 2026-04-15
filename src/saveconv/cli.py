@@ -935,7 +935,26 @@ def run_rank_ds_templates(args: argparse.Namespace) -> int:
         },
         "source_party": list(ranking.source_party),
         "source_band": ranking.source_band.to_dict(),
-        "ranked_templates": [item.to_dict() for item in ranking.ranked_candidates],
+        "ranked_templates": [
+            item.to_dict()
+            | {
+                "selection_summary": (
+                    "trusted"
+                    if item.selection_policy.action == "allow"
+                    else "override-only"
+                    if item.selection_policy.action == "require_override"
+                    else "blocked"
+                ),
+                "recommended_command": (
+                    "auto-snes-to-ds"
+                    if item.selection_policy.action == "allow"
+                    else f"auto-snes-to-ds {item.selection_policy.override_flag}"
+                    if item.selection_policy.override_flag is not None
+                    else "rank-ds-templates"
+                ),
+            }
+            for item in ranking.ranked_candidates
+        ],
     }
     print(json.dumps(payload, ensure_ascii=False, indent=2))
     return 0
@@ -994,6 +1013,27 @@ def _format_group_list(groups: object) -> str:
     return ", ".join(items) if items else "none"
 
 
+def _format_preservation_posture_counts(posture: object) -> str | None:
+    if not isinstance(posture, dict):
+        return None
+    posture_dict = cast(dict[str, object], posture)
+    ordered_keys = (
+        ("source_absent", "source-absent"),
+        ("unresolved_mapping", "unresolved"),
+        ("archive_exhausted", "archive-exhausted"),
+        ("blocked_on_new_evidence", "needs-evidence"),
+    )
+    parts: list[str] = []
+    for raw_key, label in ordered_keys:
+        value = posture_dict.get(raw_key)
+        if not isinstance(value, list):
+            return None
+        count = sum(1 for item in cast(list[object], value) if isinstance(item, str))
+        if count:
+            parts.append(f"{label} {count}")
+    return None if not parts else ", ".join(parts)
+
+
 def _report_outcome_summary(execution: object) -> str | None:
     report = cast(ConversionReport | None, getattr(execution, "report", None))
     if report is None:
@@ -1005,11 +1045,14 @@ def _report_outcome_summary(execution: object) -> str | None:
     transferred = _format_group_list(outcome_summary.get("transferred"))
     preserved = _format_group_list(outcome_summary.get("preserved"))
     blocked = _format_group_list(outcome_summary.get("blocked"))
+    preservation_posture = _format_preservation_posture_counts(
+        outcome_summary.get("preservation_posture")
+    )
     resolution_status = outcome_summary.get("resolution_status")
     continuation_status = outcome_summary.get("continuation_status")
     if not isinstance(resolution_status, str) or not isinstance(continuation_status, str):
         return None
-    return (
+    summary = (
         "outcome: "
         f"transferred {transferred}; "
         f"preserved {preserved}; "
@@ -1017,6 +1060,9 @@ def _report_outcome_summary(execution: object) -> str | None:
         f"resolution {resolution_status}; "
         f"continuation {continuation_status}"
     )
+    if preservation_posture is not None:
+        summary += f"; preservation {preservation_posture}"
+    return summary
 
 
 def _prepare_auto_snes_to_ds_execution(
@@ -1051,18 +1097,29 @@ def _prepare_auto_snes_to_ds_execution(
     selection_policy = assess_template_selection_policy(selected)
     if selection_policy.action == "block":
         raise SaveconvError(
-            "best curated DS template is blocked by the current selection policy; "
+            "best curated DS template is blocked by the current selection policy: "
+            f"{selected.candidate.template_id} "
+            f"(family {selected.candidate.family_id}, "
+            f"compatibility {selected.compatibility.classification}); "
             "run rank-ds-templates to inspect candidates"
         )
-    override_used = bool(args.allow_untrusted_template)
+    override_requested = bool(args.allow_untrusted_template)
+    override_used = (
+        selection_policy.action == "require_override"
+        and not args.dry_run
+        and override_requested
+    )
     if (
         selection_policy.action == "require_override"
         and not args.dry_run
-        and not override_used
+        and not override_requested
     ):
         override_flag = selection_policy.override_flag or "--allow-untrusted-template"
         raise SaveconvError(
-            "best curated DS template requires an explicit override for real writes; "
+            "best curated DS template requires an explicit override for real writes: "
+            f"{selected.candidate.template_id} "
+            f"(family {selected.candidate.family_id}, "
+            f"compatibility {selected.compatibility.classification}); "
             f"rerun with {override_flag} or run rank-ds-templates to inspect candidates"
         )
     template_path = Path(selected.candidate.path)

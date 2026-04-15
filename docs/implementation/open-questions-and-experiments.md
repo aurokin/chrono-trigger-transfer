@@ -192,8 +192,11 @@ Recommended command flow:
 1. Baseline one save with `uv run ct-convert inspect-ds-raw path/to/save.sav`.
 2. Write a reusable baseline snapshot with `uv run ct-convert snapshot-ds-raw path/to/save.sav`.
 3. After one controlled in-game change, compare the pair with `uv run ct-convert compare-ds-raw before.sav after.sav`.
-4. If the compare output is worth preserving, redirect it to a sibling `.compare.json` file.
-5. Promote only stable findings into committed tests or docs.
+4. If the pair belongs to a tracked family, record matching manifest
+   `experiment` metadata on both saves:
+   same `family`, paired `before`/`after` roles, and narrow `focus_domains`.
+5. If the compare output is worth preserving, redirect it to a sibling `.compare.json` file.
+6. Promote only stable findings into committed tests or docs.
 
 Interpretation rule:
 - Treat `inspect-ds-raw`, `snapshot-ds-raw`, and `compare-ds-raw` as the stable comparison workflow.
@@ -201,6 +204,8 @@ Interpretation rule:
 - `exploration.slot_state` is a heuristic triage label based on checksum state,
   placeholder-like byte patterns, and warnings. It is not a verified DS semantic field.
 - `exploration.experiment_assessment` is a fixture-cleanliness hint, not a confirmed save semantic.
+- `exploration.experiment_assessment.change_profile` is a quick controlled-pair
+  label, not a proof of what changed semantically.
 - Some decoded values outside `exploration` are still provisional, but DS `party_active`
   is now treated as verified when `confidence["canonical.party.active"] == "confirmed"`.
 - The confirmed DS status subset may appear in `slots[].characters`, but EXP and
@@ -209,6 +214,9 @@ Interpretation rule:
 - Confirmed DS map ID and packed position may appear in
   `slots[].progress.world` and `slots[].progress.position`.
 - The era candidate remains exploratory under `exploration.progress_candidates`.
+- `slot_changes[*].watch_window_hits` and
+  `slot_changes[*].status_candidate_family_hits` are prioritization aids for
+  CT-012 and CT-011 follow-up, not promotion evidence by themselves.
 
 Valid single-variable experiment rules:
 1. Change exactly one thing between the two saves.

@@ -130,19 +130,40 @@ Examples:
 ## Capture Workflow
 
 1. Save the `before` DS raw save into the family directory.
-2. Run:
-   `uv run ct-convert inspect-ds-raw before.sav`
+2. Add or update the family `fixtures.manifest.json` entry with:
+   `experiment.family = "progress-map-vs-story"`,
+   `experiment.role = "before"`, and
+   `experiment.focus_domains = ["progress"]`.
 3. Run:
+   `uv run ct-convert inspect-ds-raw before.sav`
+4. Run:
    `uv run ct-convert snapshot-ds-raw before.sav`
-4. Make exactly one intended in-game change.
-5. Save the `after` DS raw save into the same family directory.
-6. Run:
-   `uv run ct-convert inspect-ds-raw after.sav`
-7. Run:
-   `uv run ct-convert snapshot-ds-raw after.sav`
+5. Make exactly one intended in-game change.
+6. Save the `after` DS raw save into the same family directory.
+7. Add or update the paired manifest entry with the same
+   `experiment.family`, `experiment.role = "after"`, and the same
+   `focus_domains`.
 8. Run:
+   `uv run ct-convert inspect-ds-raw after.sav`
+9. Run:
+   `uv run ct-convert snapshot-ds-raw after.sav`
+10. Run:
    `uv run ct-convert compare-ds-raw before.sav after.sav > pair.compare.json`
-9. Add a short analysis note beside the pair.
+11. Run:
+   `uv run ct-convert validate-fixture-manifest fixtures.manifest.json`
+12. Add a short analysis note beside the pair.
+
+When reviewing `pair.compare.json`, check these fields first:
+- `exploration.experiment_assessment.change_profile`
+- `slot_changes[*].watch_window_hits`
+- `slot_changes[*].status_candidate_family_hits`
+
+For this family, the preferred early outcome is `progression_hotspot_probe` or
+an unusually clean `movement_bundle`, not a broad contaminated diff.
+Treat `progression_hotspot_probe` narrowly: it should mean one confirmed
+progress value moved alongside unknown slot bytes, not a multi-value progress
+pair that is already noisy. Unchanged control pairs should now read as
+`no_op_baseline`.
 
 ## Required Local Notes Per Pair
 

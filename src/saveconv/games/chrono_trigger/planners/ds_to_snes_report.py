@@ -410,7 +410,11 @@ class ReverseProgressPlanner:
                     field="canonical.progress.world",
                     classification="blocked",
                     severity="warning",
-                    message="reverse SNES planning does not own map/world beyond play time",
+                    message=(
+                        "reverse SNES planning does not own map/world writes; keep "
+                        "world/map bytes from the chosen SNES template until CT-012 "
+                        "evidence is strong enough"
+                    ),
                     default_action="blocked",
                 )
             )
@@ -421,7 +425,10 @@ class ReverseProgressPlanner:
                     field="canonical.progress.position",
                     classification="blocked",
                     severity="warning",
-                    message="reverse SNES planning does not own position writes",
+                    message=(
+                        "reverse SNES planning does not own position writes; keep "
+                        "spawn/location bytes from the chosen SNES template"
+                    ),
                     default_action="blocked",
                 )
             )
@@ -432,7 +439,10 @@ class ReverseProgressPlanner:
                     field="canonical.progress.story_state",
                     classification="blocked",
                     severity="warning",
-                    message="reverse SNES planning does not own story-state writes",
+                    message=(
+                        "reverse SNES planning does not own story-state writes; keep "
+                        "story/event bytes from the chosen SNES template"
+                    ),
                     default_action="blocked",
                     sidecar_key="progress.story_state",
                 )
@@ -457,8 +467,9 @@ def _reverse_boundary_plan(meta: PlanMeta) -> ConversionPlan:
                 classification="blocked",
                 severity="warning",
                 message=(
-                    "reverse SNES planning does not yet own character state writes "
-                    "(level, HP, MP, EXP, stats, or equipment)"
+                    "reverse SNES planning does not yet own character state writes; "
+                    "the current reverse surface stops at names, resources, party, "
+                    "and play time"
                 ),
                 default_action="blocked",
             ),

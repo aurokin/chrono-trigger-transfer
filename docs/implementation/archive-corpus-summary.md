@@ -13,6 +13,11 @@ Primary inputs:
 - `uv run ct-convert summarize-ds-inspection-reports ...`
 - `uv run ct-convert summarize-ds-compare-reports ...`
 
+This run predates the newer compare-report aggregate fields for
+`watch_window_hit_counts` and `status_candidate_family_hit_counts`. Refresh the
+summary after the next controlled-pair intake if you need corpus-level counts
+for those newer diagnostics.
+
 This is the repo-owned aggregate view for archive-only evidence. Per-family
 notes like `status-mp-archive-pass.md` and
 `progress-map-vs-story-archive-pass.md` still matter, but they should feed into

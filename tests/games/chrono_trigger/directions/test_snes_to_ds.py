@@ -12,10 +12,7 @@ from saveconv.core.plans.conversion_plan import (
     PatchWrite,
     PlanMeta,
 )
-from saveconv.core.policies.capability_profiles import (
-    CHRONO_TRIGGER_DS_DEFAULT,
-    CHRONO_TRIGGER_DS_SAFE_V1,
-)
+from saveconv.core.policies.capability_profiles import CHRONO_TRIGGER_DS_SAFE_V1
 from saveconv.core.policies.mismatch_policy import compatible_policy
 from saveconv.games.chrono_trigger.adapters.ds import (
     CHECKSUM_OFFSET,
@@ -1083,10 +1080,15 @@ def test_execute_conversion_keeps_incompatible_template_blocked_after_matching_o
         policy=compatible_policy(),
     )
 
-    assert execution.report.playable_output_validation is not None
-    assert execution.report.playable_output_validation["classification"] == "matches_template"
-    assert execution.report.playable_output_validation["source_output_classification"] == "incompatible"
-    assert execution.report.outcome_summary["continuation_status"] == "blocked"
+    playable_output_validation = execution.report.playable_output_validation
+    assert playable_output_validation is not None
+    assert playable_output_validation["classification"] == "matches_template"
+    assert (
+        playable_output_validation["source_output_classification"] == "incompatible"
+    )
+    outcome_summary = execution.report.outcome_summary
+    assert outcome_summary is not None
+    assert outcome_summary["continuation_status"] == "blocked"
 
 
 def test_execute_conversion_reports_unknown_playable_output_when_selected_template_band_unknown(

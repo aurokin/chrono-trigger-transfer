@@ -124,6 +124,10 @@ For default migration runs, pay special attention to:
 - `meta.target_profile`: usually `chrono_trigger.ds.default`
 - `outcome_summary`: the first thing an operator or UI should read
 - `outcome_summary.resolution_status`: `resolved` or `needs_decision`
+- `outcome_summary.preservation_posture`: why preserved fields stayed on the
+  target template:
+  `source_absent`, `unresolved_mapping`, `archive_exhausted`, or
+  `blocked_on_new_evidence`
 - `issues`: preserve-target cases such as DS-exclusive template items
 - `losses`: clamped counts, unmapped SNES IDs, and capacity overflow
 - diagnostics only when needed: `mapped_fields`, `preserved_target_features`, and `blocked_field_groups`
@@ -178,6 +182,11 @@ Each ranked candidate now also includes:
 - `compatibility`: the progression-band score and reasons
 - `selection_policy`: whether the candidate is allowed by default, requires an
   override for real writes, or is blocked
+- `selection_summary`: compact operator label:
+  `trusted`, `override-only`, or `blocked`
+- `recommended_command`: the shortest next command for that candidate,
+  typically `auto-snes-to-ds` or
+  `auto-snes-to-ds --allow-untrusted-template`
 - `party_match`: whether the candidate active party exactly matches, nearly
   matches, or only partially overlaps the source party
 - `candidate.family_id`: the underlying fixture family
@@ -232,6 +241,50 @@ showing:
   preserved
   blocked
   continuation status
+  preservation posture counts when preserved fields are grouped strongly enough
+  to summarize
+
+Current continuation-status meanings:
+- `trusted`: the selected curated template was allowed without override, the
+  post-write output still matches that template band, and source/output
+  compatibility remained `compatible`
+- `risky`: the run still produced a usable artifact, but it depended on an
+  override-only template, a merely risky compatibility match, or a post-write
+  band shift
+- `unknown`: the output reparsed, but post-write validation could no longer
+  classify the resulting DS slot into a supported target/output progression
+  band
+- `blocked`: the selected template or compatibility posture failed current
+  policy hard enough that the run should not be treated as a believable
+  continuation
+
+Typical report combinations:
+
+```json
+{
+  "template_compatibility": { "classification": "compatible" },
+  "playable_output_validation": { "classification": "matches_template" },
+  "outcome_summary": { "continuation_status": "trusted" }
+}
+```
+
+```json
+{
+  "template_selection": {
+    "selection_policy": { "action": "require_override" }
+  },
+  "playable_output_validation": { "classification": "matches_template" },
+  "outcome_summary": { "continuation_status": "risky" }
+}
+```
+
+```json
+{
+  "template_compatibility": { "classification": "compatible" },
+  "playable_output_validation": { "classification": "unknown" },
+  "outcome_summary": { "continuation_status": "unknown" }
+}
+```
 
 ## Manual Template Workflow
 
@@ -277,6 +330,31 @@ For auto-selected runs, `--json-report` now includes:
 `playable_output_validation` is omitted on dry-run because no output artifact
 exists yet to reparse.
 
+Current `playable_output_validation.classification` values:
+- `matches_template`: the emitted DS slot stayed in the selected template band
+- `shifted`: the emitted DS slot reparsed into a different supported target
+  band
+- `unknown`: the emitted DS slot still reparsed, but the resulting map/position
+  did not land in a supported target/output progression band
+
+This means an output can still have decoded `progress.world` and
+`progress.position` values while `playable_output_validation` remains
+`unknown`; the unknown state is about progression-band classification, not
+about DS read-side parse failure.
+
+Example report excerpt for a band shift:
+
+```json
+{
+  "playable_output_validation": {
+    "classification": "shifted",
+    "selected_template_band": { "band_id": "early_present" },
+    "output_band": { "band_id": "final_approach" }
+  },
+  "outcome_summary": { "continuation_status": "risky" }
+}
+```
+
 ## Byte-Diff Interpretation
 
 For the current safe write set, the expected pattern is:
@@ -308,6 +386,24 @@ corroborated DS map/packed-position fields now appear in
 `slots[].progress.world` and `slots[].progress.position` for checksum-valid
 slots. `slots[].exploration.progress_candidates` still carries the raw timer
 mirror, map, position, and era candidate report for research workflows.
+
+For saved `compare-ds-raw` output, the most useful current exploration fields
+are:
+- `exploration.experiment_assessment.change_profile`: quick fixture-shape hint:
+  `diagnostic_only`, `no_op_baseline`, `movement_bundle`,
+  `progression_hotspot_probe`, `single_value_probe`, or `contaminated`
+  `progression_hotspot_probe` is the narrow case: one confirmed progress value
+  plus unknown slot-byte movement. Broader progress diffs still stay
+  `contaminated`.
+- `slot_changes[*].watch_window_hits`: which CT-012 hotspot windows the changed
+  unknown ranges touched
+- `slot_changes[*].status_candidate_family_hits`: whether the changed unknown
+  ranges overlap the current CT-011 candidate families
+- `summarize-ds-compare-reports ...`: now rolls those two hit types up across a
+  saved compare corpus
+
+Treat those fields as triage aids for controlled fixtures and ROM-guided
+follow-up, not as proof that a candidate byte family is write-owned.
 
 ## Reverse DS -> SNES Commands
 

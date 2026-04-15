@@ -140,6 +140,7 @@ def _outcome_summary_payload(
     transferred: list[str] | None = None,
     preserved: list[str] | None = None,
     blocked: list[str] | None = None,
+    preservation_posture: dict[str, list[str]] | None = None,
     resolution_status: str = "resolved",
     continuation_status: str = "risky",
 ) -> dict[str, object]:
@@ -147,6 +148,16 @@ def _outcome_summary_payload(
         "transferred": ["names"] if transferred is None else transferred,
         "preserved": ["party"] if preserved is None else preserved,
         "blocked": ["party"] if blocked is None else blocked,
+        "preservation_posture": (
+            {
+                "source_absent": [],
+                "unresolved_mapping": [],
+                "archive_exhausted": [],
+                "blocked_on_new_evidence": [],
+            }
+            if preservation_posture is None
+            else preservation_posture
+        ),
         "resolution_status": resolution_status,
         "continuation_status": continuation_status,
     }
@@ -721,6 +732,12 @@ def test_build_conversion_report_uses_resolved_plan_shape() -> None:
     assert report.playable_output_validation == _playable_output_validation_payload()
     assert report.sidecar_recommendation is None
     assert report.outcome_summary == _outcome_summary_payload(
+        preservation_posture={
+            "source_absent": [],
+            "unresolved_mapping": ["canonical.party.active"],
+            "archive_exhausted": [],
+            "blocked_on_new_evidence": [],
+        },
         resolution_status="needs_decision"
     )
 
@@ -758,6 +775,64 @@ def test_build_conversion_report_derives_ok_error_and_manual_statuses() -> None:
     assert error_report.status == "error"
     assert preserve_report.status == "warning"
     assert manual_report.status == "warning"
+
+
+def test_build_conversion_report_classifies_preservation_posture_for_ct_boundaries() -> None:
+    report = build_conversion_report(
+        _make_plan(
+            preserved_target_features=(
+                PreservedTargetFeature(
+                    field="canonical.inventory.key_item[0x5001]",
+                    class_="preserve_target",
+                    reason="preserved target-only key_item item 0x5001",
+                ),
+                PreservedTargetFeature(
+                    field="canonical.characters.current_mp",
+                    class_="preserve_target",
+                    reason="DS MP field location is unknown in the current corpus",
+                ),
+                PreservedTargetFeature(
+                    field="canonical.characters.Crono.exp",
+                    class_="preserve_target",
+                    reason="DS EXP field remains provisional in the current corpus",
+                ),
+                PreservedTargetFeature(
+                    field="canonical.progress.world",
+                    class_="preserve_target",
+                    reason="world/map word still carries unresolved era semantics",
+                ),
+                PreservedTargetFeature(
+                    field="canonical.progress.position",
+                    class_="preserve_target",
+                    reason="position mapping not implemented",
+                ),
+                PreservedTargetFeature(
+                    field="canonical.names",
+                    class_="preserve_target",
+                    reason="source names are absent; preserving target template value",
+                ),
+            ),
+            blocked_field_groups=(),
+        )
+    )
+
+    assert report.outcome_summary == _outcome_summary_payload(
+        preserved=["names", "characters", "inventory", "progress"],
+        blocked=[],
+        preservation_posture={
+            "source_absent": [
+                "canonical.inventory.key_item[0x5001]",
+                "canonical.names",
+            ],
+            "unresolved_mapping": ["canonical.progress.position"],
+            "archive_exhausted": [
+                "canonical.characters.Crono.exp",
+                "canonical.characters.current_mp",
+            ],
+            "blocked_on_new_evidence": ["canonical.progress.world"],
+        },
+        continuation_status="unknown",
+    )
 
 
 def test_build_conversion_report_raises_warning_for_risky_template_compatibility() -> None:
@@ -858,6 +933,70 @@ def test_build_conversion_report_marks_override_only_template_selection_as_risky
         preserved=[],
         blocked=[],
         continuation_status="risky",
+    )
+
+
+def test_build_conversion_report_marks_shifted_output_as_risky_when_template_was_trusted(
+) -> None:
+    payload = _playable_output_validation_payload(
+        classification="shifted",
+        source_output_classification="compatible",
+    )
+    payload["output_band"] = {
+        "band_id": "final_approach",
+        "label": "Final Approach / Lavos Area",
+        "confidence": "strong",
+        "map_id": 474,
+        "position": {"x": 11, "y": 60},
+        "reasons": ["output no longer matches the selected template band"],
+    }
+    payload["reasons"] = [
+        "output progression band no longer matches the selected template band",
+    ]
+
+    report = build_conversion_report(
+        _make_plan(),
+        template_compatibility=_template_compatibility_payload(),
+        template_selection=_template_selection_payload(),
+        playable_output_validation=payload,
+    )
+
+    assert report.status == "warning"
+    assert report.outcome_summary == _outcome_summary_payload(
+        preserved=[],
+        blocked=[],
+        continuation_status="risky",
+    )
+
+
+def test_build_conversion_report_marks_unknown_output_as_unknown_when_template_was_trusted(
+) -> None:
+    payload = _playable_output_validation_payload(
+        classification="unknown",
+        source_output_classification="compatible",
+    )
+    payload["output_band"] = {
+        "band_id": "unknown",
+        "label": "Unknown",
+        "confidence": "unknown",
+        "map_id": 123,
+        "position": {"x": 9, "y": 9},
+        "reasons": ["output band is not a recognized DS target/output progression band"],
+    }
+    payload["reasons"] = ["output progression band is unknown after write"]
+
+    report = build_conversion_report(
+        _make_plan(),
+        template_compatibility=_template_compatibility_payload(),
+        template_selection=_template_selection_payload(),
+        playable_output_validation=payload,
+    )
+
+    assert report.status == "warning"
+    assert report.outcome_summary == _outcome_summary_payload(
+        preserved=[],
+        blocked=[],
+        continuation_status="unknown",
     )
 
 

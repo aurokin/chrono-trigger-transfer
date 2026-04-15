@@ -28,7 +28,14 @@
       ],
       "notes": [
         "This file is illustrative only and will not validate until a real fixture is downloaded."
-      ]
+      ],
+      "experiment": {
+        "family": "progress-map-vs-story",
+        "role": "reference",
+        "focus_domains": [
+          "progress"
+        ]
+      }
     }
   ]
 }

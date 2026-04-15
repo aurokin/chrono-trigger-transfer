@@ -28,6 +28,8 @@ from saveconv.games.chrono_trigger.adapters.ds import (
     SLOT_BASE,
     SLOT_COUNT,
     SLOT_SIZE,
+    STATUS_BLOCK_OFFSET,
+    STATUS_BLOCK_SIZE,
     TIMER_MIRROR_OFFSET,
     TIMER_OFFSET,
     DsSaveAdapter,
@@ -85,6 +87,50 @@ SEMANTIC_FIELD_TO_DOMAIN: Final[dict[str, str]] = {
     "progress.position": "progress",
     "progress.story_state": "progress",
 }
+CT012_WATCH_WINDOWS: Final[tuple[tuple[str, int, int], ...]] = (
+    ("legacy_progress_lead", 0x0D00, 0x0FFF),
+    ("story_hotspot_a", 0x10AF, 0x1163),
+    ("story_hotspot_b", 0x13FB, 0x15E2),
+    ("story_hotspot_c", 0x1818, 0x18AB),
+    ("era_tail_cluster", 0x204A, 0x2138),
+)
+CT011_CANDIDATE_FAMILY_OFFSETS: Final[dict[str, frozenset[int]]] = {
+    "status_exp_candidate": frozenset(
+        block_base + offset
+        for block_base in range(
+            STATUS_BLOCK_OFFSET,
+            STATUS_BLOCK_OFFSET + STATUS_BLOCK_SIZE * 7,
+            STATUS_BLOCK_SIZE,
+        )
+        for offset in range(0x1C, 0x20)
+    ),
+    "status_unknown_pair_primary": frozenset(
+        block_base + offset
+        for block_base in range(
+            STATUS_BLOCK_OFFSET,
+            STATUS_BLOCK_OFFSET + STATUS_BLOCK_SIZE * 7,
+            STATUS_BLOCK_SIZE,
+        )
+        for offset in (0x16, 0x17)
+    ),
+    "status_unknown_pair_secondary": frozenset(
+        block_base + offset
+        for block_base in range(
+            STATUS_BLOCK_OFFSET,
+            STATUS_BLOCK_OFFSET + STATUS_BLOCK_SIZE * 7,
+            STATUS_BLOCK_SIZE,
+        )
+        for offset in (0x48, 0x49)
+    ),
+}
+
+
+def _as_object_mapping(value: object) -> dict[str, object] | None:
+    """Return a JSON-like object mapping when the runtime shape matches."""
+
+    if not isinstance(value, dict):
+        return None
+    return cast(dict[str, object], value)
 
 
 def fallback_semantic_value_unit(field: str) -> str:
@@ -98,7 +144,9 @@ def fallback_semantic_value_unit(field: str) -> str:
 def is_progress_movement_bundle(semantic_value_units: list[str]) -> bool:
     """Return whether changed progress units match one movement-like bundle."""
 
-    return set(semantic_value_units).issubset({"progress.world", "progress.position"})
+    return bool(semantic_value_units) and set(semantic_value_units).issubset(
+        {"progress.world", "progress.position"}
+    )
 
 
 def expand_composite_semantic_value_units(
@@ -172,6 +220,60 @@ def build_offset_ranges(offsets: list[int]) -> list[dict[str, int]]:
         end = offset
     ranges.append({"start": start, "end": end})
     return ranges
+
+
+def build_watch_window_hits(local_offsets: list[int]) -> list[dict[str, object]]:
+    """Return CT-012 watch-window hits for one slot-local offset list."""
+
+    hits: list[dict[str, object]] = []
+    for window_id, start, end in CT012_WATCH_WINDOWS:
+        changed_offsets = [offset for offset in local_offsets if start <= offset <= end]
+        if not changed_offsets:
+            continue
+        hits.append(
+            {
+                "window_id": window_id,
+                "start": start,
+                "end": end,
+                "changed_offsets": changed_offsets,
+                "changed_ranges": build_offset_ranges(changed_offsets),
+                "count": len(changed_offsets),
+            }
+        )
+    return hits
+
+
+def build_status_candidate_family_hits(local_offsets: list[int]) -> list[dict[str, object]]:
+    """Return CT-011 candidate-family hits for one slot-local offset list."""
+
+    hits: list[dict[str, object]] = []
+    local_offset_set = set(local_offsets)
+    for family_id, family_offsets in CT011_CANDIDATE_FAMILY_OFFSETS.items():
+        changed_offsets = sorted(local_offset_set & family_offsets)
+        if not changed_offsets:
+            continue
+        hits.append(
+            {
+                "family_id": family_id,
+                "changed_offsets": changed_offsets,
+                "changed_ranges": build_offset_ranges(changed_offsets),
+                "count": len(changed_offsets),
+            }
+        )
+    return hits
+
+
+def _enrich_unknown_offset_view(slot_change: dict[str, object]) -> dict[str, object]:
+    """Attach CT-011/CT-012 focus summaries to one slot-change payload."""
+
+    unknown_local_offsets = cast(list[int], slot_change["unknown_local_offsets"])
+    return {
+        **slot_change,
+        "watch_window_hits": build_watch_window_hits(unknown_local_offsets),
+        "status_candidate_family_hits": build_status_candidate_family_hits(
+            unknown_local_offsets
+        ),
+    }
 
 
 def classify_ds_slot_state(slot_summary: dict[str, object]) -> str:
@@ -410,23 +512,218 @@ def _load_ds_compare_report(path: Path) -> dict[str, object]:
     """Load one saved ``compare-ds-raw`` JSON report from disk."""
 
     try:
-        payload = json.loads(path.read_text(encoding="utf-8"))
+        payload_obj = json.loads(path.read_text(encoding="utf-8"))
     except OSError as exc:
         raise SaveconvError(f"{path} could not be read: {exc.strerror or exc}") from exc
     except json.JSONDecodeError as exc:
         raise SaveconvError(f"{path} is not valid JSON: {exc.msg}") from exc
-    if not isinstance(payload, dict):
+    payload = _as_object_mapping(payload_obj)
+    if payload is None:
         raise SaveconvError(f"{path} must contain a top-level JSON object")
     if "slot_changes" not in payload or "exploration" not in payload:
         raise SaveconvError(f"{path} does not look like a compare-ds-raw report")
     slot_changes = payload["slot_changes"]
-    exploration = payload["exploration"]
-    if not isinstance(slot_changes, list) or not isinstance(exploration, dict):
+    exploration = _as_object_mapping(payload["exploration"])
+    if not isinstance(slot_changes, list) or exploration is None:
         raise SaveconvError(f"{path} does not look like a compare-ds-raw report")
-    experiment_assessment = exploration.get("experiment_assessment")
-    if not isinstance(experiment_assessment, dict):
+    experiment_assessment = _as_object_mapping(exploration.get("experiment_assessment"))
+    if experiment_assessment is None:
         raise SaveconvError(f"{path} does not contain exploration.experiment_assessment")
-    return cast(dict[str, object], payload)
+    return payload
+
+
+def load_ds_compare_report(path: Path) -> dict[str, object]:
+    """Public wrapper for loading saved ``compare-ds-raw`` reports in tests/tools."""
+
+    return _load_ds_compare_report(path)
+
+
+def _require_string_list(value: object, *, path: Path, context: str) -> list[str]:
+    """Validate a JSON array of strings from a saved report."""
+
+    if not isinstance(value, list):
+        raise SaveconvError(f"{path} does not contain a valid {context}")
+    items = cast(list[object], value)
+    if not all(isinstance(item, str) for item in items):
+        raise SaveconvError(f"{path} does not contain a valid {context}")
+    return cast(list[str], items)
+
+
+def _extract_compare_report_assessment(
+    report: dict[str, object], *, path: Path
+) -> tuple[str, list[str], list[str]]:
+    """Return the validated experiment assessment fields from one compare report."""
+
+    exploration = _as_object_mapping(report.get("exploration"))
+    experiment_assessment = (
+        _as_object_mapping(exploration.get("experiment_assessment"))
+        if exploration is not None
+        else None
+    )
+    if exploration is None or experiment_assessment is None:
+        raise SaveconvError(f"{path} does not look like a compare-ds-raw report")
+    status = experiment_assessment.get("status")
+    if not isinstance(status, str):
+        raise SaveconvError(f"{path} does not contain a valid experiment assessment")
+    semantic_value_units = _require_string_list(
+        experiment_assessment.get("semantic_value_units_changed"),
+        path=path,
+        context="experiment assessment",
+    )
+    semantic_domains = _require_string_list(
+        experiment_assessment.get("semantic_domains_changed"),
+        path=path,
+        context="experiment assessment",
+    )
+    return status, semantic_value_units, semantic_domains
+
+
+def _collect_compare_slot_change_summaries(
+    report: dict[str, object],
+    *,
+    path: Path,
+    unknown_local_range_counts: Counter[tuple[int, int, int]],
+    watch_window_counts: Counter[tuple[int, str]],
+    status_candidate_family_counts: Counter[tuple[int, str]],
+) -> tuple[list[dict[str, int]], list[dict[str, object]], list[dict[str, object]]]:
+    """Validate and summarize slot-local compare-report details."""
+
+    slot_range_summaries: list[dict[str, int]] = []
+    watch_window_summaries: list[dict[str, object]] = []
+    status_candidate_summaries: list[dict[str, object]] = []
+    slot_changes_obj = report.get("slot_changes")
+    if not isinstance(slot_changes_obj, list):
+        raise SaveconvError(f"{path} does not look like a compare-ds-raw report")
+    for slot_change_obj in cast(list[object], slot_changes_obj):
+        slot_change = _as_object_mapping(slot_change_obj)
+        if slot_change is None:
+            raise SaveconvError(f"{path} does not look like a compare-ds-raw report")
+        slot_number = _require_slot_number(slot_change, path=path)
+        _append_unknown_range_summaries(
+            slot_change,
+            slot_number=slot_number,
+            path=path,
+            unknown_local_range_counts=unknown_local_range_counts,
+            slot_range_summaries=slot_range_summaries,
+        )
+        _append_watch_window_summaries(
+            slot_change,
+            slot_number=slot_number,
+            path=path,
+            watch_window_counts=watch_window_counts,
+            watch_window_summaries=watch_window_summaries,
+        )
+        _append_status_candidate_summaries(
+            slot_change,
+            slot_number=slot_number,
+            path=path,
+            status_candidate_family_counts=status_candidate_family_counts,
+            status_candidate_summaries=status_candidate_summaries,
+        )
+    return slot_range_summaries, watch_window_summaries, status_candidate_summaries
+
+
+def _require_slot_number(slot_change: dict[str, object], *, path: Path) -> int:
+    """Return the slot number from one saved compare-report entry."""
+
+    slot_number = slot_change.get("slot_number")
+    if not isinstance(slot_number, int):
+        raise SaveconvError(f"{path} does not look like a compare-ds-raw report")
+    return slot_number
+
+
+def _append_unknown_range_summaries(
+    slot_change: dict[str, object],
+    *,
+    slot_number: int,
+    path: Path,
+    unknown_local_range_counts: Counter[tuple[int, int, int]],
+    slot_range_summaries: list[dict[str, int]],
+) -> None:
+    """Record unknown local-range hits from one slot-change payload."""
+
+    unknown_local_ranges_obj = slot_change.get("unknown_local_ranges")
+    if not isinstance(unknown_local_ranges_obj, list):
+        raise SaveconvError(f"{path} does not look like a compare-ds-raw report")
+    for local_range_obj in cast(list[object], unknown_local_ranges_obj):
+        local_range = _as_object_mapping(local_range_obj)
+        if local_range is None:
+            raise SaveconvError(f"{path} does not look like a compare-ds-raw report")
+        start = local_range.get("start")
+        end = local_range.get("end")
+        if not isinstance(start, int) or not isinstance(end, int):
+            raise SaveconvError(f"{path} does not look like a compare-ds-raw report")
+        key = (slot_number, start, end)
+        unknown_local_range_counts[key] += 1
+        slot_range_summaries.append(
+            {
+                "slot_number": slot_number,
+                "start": key[1],
+                "end": key[2],
+            }
+        )
+
+
+def _append_watch_window_summaries(
+    slot_change: dict[str, object],
+    *,
+    slot_number: int,
+    path: Path,
+    watch_window_counts: Counter[tuple[int, str]],
+    watch_window_summaries: list[dict[str, object]],
+) -> None:
+    """Record watch-window overlaps from one slot-change payload."""
+
+    watch_window_hits_obj = slot_change.get("watch_window_hits", [])
+    if not isinstance(watch_window_hits_obj, list):
+        raise SaveconvError(f"{path} does not look like a compare-ds-raw report")
+    for watch_window_obj in cast(list[object], watch_window_hits_obj):
+        watch_window = _as_object_mapping(watch_window_obj)
+        if watch_window is None:
+            raise SaveconvError(f"{path} does not look like a compare-ds-raw report")
+        window_id = watch_window.get("window_id")
+        count = watch_window.get("count")
+        if not isinstance(window_id, str) or not isinstance(count, int):
+            raise SaveconvError(f"{path} does not look like a compare-ds-raw report")
+        watch_window_counts[(slot_number, window_id)] += count
+        watch_window_summaries.append(
+            {
+                "slot_number": slot_number,
+                "window_id": window_id,
+                "count": count,
+            }
+        )
+
+
+def _append_status_candidate_summaries(
+    slot_change: dict[str, object],
+    *,
+    slot_number: int,
+    path: Path,
+    status_candidate_family_counts: Counter[tuple[int, str]],
+    status_candidate_summaries: list[dict[str, object]],
+) -> None:
+    """Record CT-011 candidate-family overlaps from one slot-change payload."""
+
+    family_hits_obj = slot_change.get("status_candidate_family_hits", [])
+    if not isinstance(family_hits_obj, list):
+        raise SaveconvError(f"{path} does not look like a compare-ds-raw report")
+    for family_hit_obj in cast(list[object], family_hits_obj):
+        family_hit = _as_object_mapping(family_hit_obj)
+        if family_hit is None:
+            raise SaveconvError(f"{path} does not look like a compare-ds-raw report")
+        family_id = family_hit.get("family_id")
+        count = family_hit.get("count")
+        if not isinstance(family_id, str) or not isinstance(count, int):
+            raise SaveconvError(f"{path} does not look like a compare-ds-raw report")
+        status_candidate_family_counts[(slot_number, family_id)] += count
+        status_candidate_summaries.append(
+            {
+                "slot_number": slot_number,
+                "family_id": family_id,
+                "count": count,
+            }
+        )
 
 
 def summarize_ds_compare_reports(paths: Sequence[Path]) -> dict[str, object]:
@@ -438,38 +735,29 @@ def summarize_ds_compare_reports(paths: Sequence[Path]) -> dict[str, object]:
     semantic_value_unit_counts: Counter[str] = Counter()
     semantic_domain_counts: Counter[str] = Counter()
     unknown_local_range_counts: Counter[tuple[int, int, int]] = Counter()
+    watch_window_counts: Counter[tuple[int, str]] = Counter()
+    status_candidate_family_counts: Counter[tuple[int, str]] = Counter()
     report_summaries: list[dict[str, object]] = []
 
     for path in paths:
         report = _load_ds_compare_report(path)
-        exploration = cast(dict[str, object], report["exploration"])
-        experiment_assessment = cast(dict[str, object], exploration["experiment_assessment"])
-        status = cast(str, experiment_assessment["status"])
-        semantic_value_units = cast(
-            list[str], experiment_assessment["semantic_value_units_changed"]
+        status, semantic_value_units, semantic_domains = _extract_compare_report_assessment(
+            report, path=path
         )
-        semantic_domains = cast(list[str], experiment_assessment["semantic_domains_changed"])
         status_counts[status] += 1
         semantic_value_unit_counts.update(semantic_value_units)
         semantic_domain_counts.update(semantic_domains)
-
-        slot_range_summaries: list[dict[str, int]] = []
-        for slot_change in cast(list[dict[str, object]], report["slot_changes"]):
-            slot_number = cast(int, slot_change["slot_number"])
-            for local_range in cast(list[dict[str, int]], slot_change["unknown_local_ranges"]):
-                key = (
-                    slot_number,
-                    cast(int, local_range["start"]),
-                    cast(int, local_range["end"]),
-                )
-                unknown_local_range_counts[key] += 1
-                slot_range_summaries.append(
-                    {
-                        "slot_number": slot_number,
-                        "start": key[1],
-                        "end": key[2],
-                    }
-                )
+        (
+            slot_range_summaries,
+            watch_window_summaries,
+            status_candidate_summaries,
+        ) = _collect_compare_slot_change_summaries(
+            report,
+            path=path,
+            unknown_local_range_counts=unknown_local_range_counts,
+            watch_window_counts=watch_window_counts,
+            status_candidate_family_counts=status_candidate_family_counts,
+        )
         report_summaries.append(
             {
                 "path": str(path),
@@ -477,6 +765,8 @@ def summarize_ds_compare_reports(paths: Sequence[Path]) -> dict[str, object]:
                 "semantic_value_units_changed": semantic_value_units,
                 "semantic_domains_changed": semantic_domains,
                 "unknown_local_ranges": slot_range_summaries,
+                "watch_window_hits": watch_window_summaries,
+                "status_candidate_family_hits": status_candidate_summaries,
             }
         )
 
@@ -509,6 +799,28 @@ def summarize_ds_compare_reports(paths: Sequence[Path]) -> dict[str, object]:
                 key=lambda item: (-item[1], item[0][0], item[0][1], item[0][2]),
             )
         ],
+        "watch_window_hit_counts": [
+            {
+                "slot_number": slot_number,
+                "window_id": window_id,
+                "count": count,
+            }
+            for (slot_number, window_id), count in sorted(
+                watch_window_counts.items(),
+                key=lambda item: (-item[1], item[0][0], item[0][1]),
+            )
+        ],
+        "status_candidate_family_hit_counts": [
+            {
+                "slot_number": slot_number,
+                "family_id": family_id,
+                "count": count,
+            }
+            for (slot_number, family_id), count in sorted(
+                status_candidate_family_counts.items(),
+                key=lambda item: (-item[1], item[0][0], item[0][1]),
+            )
+        ],
         "reports": report_summaries,
     }
 
@@ -522,19 +834,20 @@ def _load_ds_inspection_report(path: Path) -> dict[str, object]:
         raise SaveconvError(f"{path} could not be read: {exc.strerror or exc}") from exc
     except json.JSONDecodeError as exc:
         raise SaveconvError(f"{path} is not valid JSON: {exc.msg}") from exc
-    if not isinstance(payload_obj, dict):
+    payload = _as_object_mapping(payload_obj)
+    if payload is None:
         raise SaveconvError(f"{path} must contain a top-level JSON object")
-    payload: dict[str, object] = payload_obj
     slots_obj = payload.get("slots")
     if not isinstance(slots_obj, list):
         raise SaveconvError(f"{path} does not look like a DS inspection report")
     slots: list[dict[str, object]] = []
-    for slot_obj in slots_obj:
-        if not isinstance(slot_obj, dict):
+    for slot_obj in cast(list[object], slots_obj):
+        slot = _as_object_mapping(slot_obj)
+        if slot is None:
             raise SaveconvError(f"{path} does not look like a DS inspection report")
-        if "exploration" not in slot_obj or "confidence" not in slot_obj:
+        if "exploration" not in slot or "confidence" not in slot:
             raise SaveconvError(f"{path} does not look like a DS inspection report")
-        slots.append(slot_obj)
+        slots.append(slot)
     payload["slots"] = slots
     return payload
 
@@ -545,7 +858,7 @@ def _update_canonical_presence_counts(
     """Record which canonical DS sections are present in one slot report."""
 
     progress_obj = slot.get("progress")
-    progress = progress_obj if isinstance(progress_obj, dict) else {}
+    progress = _as_object_mapping(progress_obj) or {}
     if progress.get("timer") is not None:
         canonical_presence_counts["canonical.progress.timer"] += 1
     if progress.get("world") is not None:
@@ -566,16 +879,15 @@ def _update_progress_candidate_counts(
     """Record recurring exploration candidate values from one slot report."""
 
     progress_candidates_obj = exploration.get("progress_candidates")
-    progress_candidates = (
-        progress_candidates_obj if isinstance(progress_candidates_obj, dict) else {}
-    )
+    progress_candidates = _as_object_mapping(progress_candidates_obj) or {}
     map_id_candidate = progress_candidates.get("map_id_candidate")
     if isinstance(map_id_candidate, int):
         map_id_candidate_counts[map_id_candidate] += 1
     position_candidate_obj = progress_candidates.get("position_candidate")
-    if isinstance(position_candidate_obj, dict):
-        x = position_candidate_obj.get("x")
-        y = position_candidate_obj.get("y")
+    position_candidate = _as_object_mapping(position_candidate_obj)
+    if position_candidate is not None:
+        x = position_candidate.get("x")
+        y = position_candidate.get("y")
         if isinstance(x, int) and isinstance(y, int):
             position_candidate_counts[(x, y)] += 1
     era_indicator_candidate = progress_candidates.get("era_indicator_candidate")
@@ -702,7 +1014,8 @@ def build_slot_change_report(changed_absolute_offsets: list[int]) -> list[dict[s
             if offset not in CHECKSUM_LOCAL_OFFSETS and offset not in KNOWN_FIELD_LOCAL_OFFSETS
         ]
         slot_changes.append(
-            {
+            _enrich_unknown_offset_view(
+                {
                 "slot_index": slot_index,
                 "slot_number": slot_index + 1,
                 "changed_local_offsets": local_offsets,
@@ -725,7 +1038,8 @@ def build_slot_change_report(changed_absolute_offsets: list[int]) -> list[dict[s
                 ],
                 "checksum_only": bool(local_offsets)
                 and len(local_offsets) == len(checksum_local_offsets),
-            }
+                }
+            )
         )
     return slot_changes
 
@@ -769,8 +1083,9 @@ def reclassify_conditional_progress_offsets(
         )
         slot_start = SLOT_BASE + cast(int, slot_change["slot_index"]) * SLOT_SIZE
         reclassified.append(
-            {
-                **slot_change,
+            _enrich_unknown_offset_view(
+                {
+                    **slot_change,
                 "known_field_local_offsets": remaining_known_offsets,
                 "known_field_local_ranges": build_offset_ranges(remaining_known_offsets),
                 "known_field_absolute_offsets": [
@@ -781,7 +1096,8 @@ def reclassify_conditional_progress_offsets(
                 "unknown_absolute_offsets": [
                     slot_start + offset for offset in unknown_local_offsets
                 ],
-            }
+                }
+            )
         )
     return reclassified
 
@@ -911,8 +1227,34 @@ def build_experiment_assessment(
         reasons.append("multiple semantic values changed")
     if diagnostic_changes:
         reasons.append("diagnostic metadata changed")
+    if (
+        diagnostic_changes
+        and not header_changed_offsets
+        and not tail_changed_offsets
+        and not semantic_value_units_changed
+        and not unknown_slot_changed_offsets
+    ):
+        change_profile = "diagnostic_only"
+    elif not reasons and not semantic_value_units_changed:
+        change_profile = "no_op_baseline"
+    elif not reasons and is_progress_movement_bundle(semantic_value_units_changed):
+        change_profile = "movement_bundle"
+    elif (
+        not header_changed_offsets
+        and not tail_changed_offsets
+        and not diagnostic_changes
+        and unknown_slot_changed_offsets
+        and semantic_domains_changed == ["progress"]
+        and len(semantic_value_units_changed) == 1
+    ):
+        change_profile = "progression_hotspot_probe"
+    elif not reasons and len(semantic_value_units_changed) == 1:
+        change_profile = "single_value_probe"
+    else:
+        change_profile = "contaminated"
     return {
         "status": "contaminated" if reasons else "clean_candidate",
+        "change_profile": change_profile,
         "semantic_fields_changed": semantic_fields_changed,
         "semantic_value_units_changed": semantic_value_units_changed,
         "semantic_domains_changed": semantic_domains_changed,

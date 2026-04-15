@@ -54,6 +54,15 @@ Each fixture entry records:
 - `confidence`
 - `usage`
 - `notes`
+- optional `experiment` metadata for controlled-pair work:
+  `family`, `role`, and `focus_domains`
+
+Use `experiment` only when the fixture belongs to a deliberate controlled
+family. Current valid values are:
+- `role`: `before`, `after`, or `reference`
+- `focus_domains`: one or more of
+  `names`, `resources`, `party`, `characters`, `inventory`, `progress`, or
+  `diagnostic`
 
 ## Intake Steps
 
@@ -65,6 +74,11 @@ Each fixture entry records:
    - update [research-summary.md](/home/auro/code/chrono_trigger_transfer/docs/reference/research-summary.md) if the source changes confidence
    - update [real-save-validation.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/real-save-validation.md) or [open-questions-and-experiments.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/open-questions-and-experiments.md) when the fixture proves something specific
    - add regression coverage only for facts the fixture actually confirms
+
+For controlled pairs, also:
+- assign both files the same `experiment.family`
+- mark one file `before` and the other `after`
+- keep `focus_domains` narrow enough that later compare summaries stay useful
 
 ## Confidence and Usage
 
@@ -90,3 +104,7 @@ before the originals are deleted. The Claude-derived corpus is the current examp
 - `local-data/agent-ingest/claude-findings/ingest-audit.md`
 - `local-data/agent-ingest/claude-findings/saves/fixtures.ds.manifest.json`
 - `local-data/agent-ingest/claude-findings/saves/fixtures.snes.manifest.json`
+
+For DS controlled-fixture families, the current preferred experiment ids are:
+- `progress-map-vs-story`
+- `status-mp`

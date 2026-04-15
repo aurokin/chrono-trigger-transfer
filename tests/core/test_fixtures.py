@@ -158,7 +158,9 @@ def test_index_fixture_corpus_records_probe_failures_and_file_roots(tmp_path: Pa
     _write_ds_raw_fixture(raw_path)
     ambiguous_path = tmp_path / "ambiguous.sav"
     raw_bytes = raw_path.read_bytes()
-    ambiguous_path.write_bytes(raw_bytes + pack("<6I16s", len(raw_bytes), 0, 0, 0, 0, 0, DSV_COOKIE))
+    ambiguous_path.write_bytes(
+        raw_bytes + pack("<6I16s", len(raw_bytes), 0, 0, 0, 0, 0, DSV_COOKIE)
+    )
 
     report = index_fixture_corpus(ambiguous_path)
 
@@ -182,17 +184,25 @@ def test_index_fixture_corpus_keeps_multi_format_entries_without_slot_summary(
         sha256 = hashlib.sha256(raw_path.read_bytes()).hexdigest()
         detected_formats = ("snes-raw", "ds-raw")
 
-    monkeypatch.setattr("saveconv.core.fixtures.probe_fixture_file", lambda path: _Probe())
+    def _mock_probe_fixture_file(_path: Path) -> _Probe:
+        return _Probe()
+
+    monkeypatch.setattr(
+        "saveconv.core.fixtures.probe_fixture_file", _mock_probe_fixture_file
+    )
 
     report = index_fixture_corpus(tmp_path)
+    indexed_files = cast(list[dict[str, object]], report["indexed_files"])
 
     assert report["candidate_file_count"] == 1
     assert report["indexed_file_count"] == 1
-    assert report["indexed_files"][0]["detected_formats"] == ["snes-raw", "ds-raw"]
-    assert report["indexed_files"][0]["slot_summary"] is None
+    assert indexed_files[0]["detected_formats"] == ["snes-raw", "ds-raw"]
+    assert indexed_files[0]["slot_summary"] is None
 
 
-def test_iter_fixture_candidate_paths_skips_non_save_file_root_and_non_files(tmp_path: Path) -> None:
+def test_iter_fixture_candidate_paths_skips_non_save_file_root_and_non_files(
+    tmp_path: Path,
+) -> None:
     note_path = tmp_path / "notes.txt"
     note_path.write_text("notes", encoding="utf-8")
     subdir = tmp_path / "subdir"
@@ -771,6 +781,120 @@ def test_validate_fixture_manifest_accepts_matching_ds_raw_and_dsv_entries(tmp_p
     assert report["fixture_count"] == 2
     assert report["format_counts"] == {"snes-raw": 0, "ds-raw": 1, "ds-dsv": 1}
     assert cast(list[dict[str, object]], report["fixtures"])[1]["detected_formats"] == ["ds-dsv"]
+
+
+def test_validate_fixture_manifest_accepts_experiment_metadata(tmp_path: Path) -> None:
+    raw_path = tmp_path / "fixture.sav"
+    raw_bytes = _write_ds_raw_fixture(raw_path)
+    manifest_path = tmp_path / "fixtures.manifest.json"
+    entry = _fixture_entry(raw_path, raw_bytes)
+    entry["experiment"] = {
+        "family": "ct012-progress-map-vs-story",
+        "role": "before",
+        "focus_domains": ["progress"],
+    }
+    manifest_path.write_text(
+        json.dumps({"version": 1, "fixtures": [entry]}),
+        encoding="utf-8",
+    )
+
+    report = validate_fixture_manifest(manifest_path)
+
+    assert cast(list[dict[str, object]], report["fixtures"])[0]["experiment"] == {
+        "family": "ct012-progress-map-vs-story",
+        "role": "before",
+        "focus_domains": ["progress"],
+    }
+
+
+def test_validate_fixture_manifest_omits_absent_experiment_metadata_from_report(
+    tmp_path: Path,
+) -> None:
+    raw_path = tmp_path / "fixture.sav"
+    raw_bytes = _write_ds_raw_fixture(raw_path)
+    manifest_path = tmp_path / "fixtures.manifest.json"
+    entry = _fixture_entry(raw_path, raw_bytes)
+    manifest_path.write_text(
+        json.dumps({"version": 1, "fixtures": [entry]}),
+        encoding="utf-8",
+    )
+
+    report = validate_fixture_manifest(manifest_path)
+
+    assert "experiment" not in cast(list[dict[str, object]], report["fixtures"])[0]
+
+
+def test_validate_fixture_manifest_rejects_bad_experiment_metadata(tmp_path: Path) -> None:
+    raw_path = tmp_path / "fixture.sav"
+    raw_bytes = _write_ds_raw_fixture(raw_path)
+    manifest_path = tmp_path / "fixtures.manifest.json"
+    entry = _fixture_entry(raw_path, raw_bytes)
+    entry["experiment"] = {
+        "family": "ct011-status-mp",
+        "role": "bad",
+        "focus_domains": ["progress"],
+    }
+    manifest_path.write_text(
+        json.dumps({"version": 1, "fixtures": [entry]}),
+        encoding="utf-8",
+    )
+
+    with pytest.raises(FixtureManifestError, match=r"experiment\.role must be one of"):
+        validate_fixture_manifest(manifest_path)
+
+
+def test_validate_fixture_manifest_rejects_duplicate_experiment_focus_domains(
+    tmp_path: Path,
+) -> None:
+    raw_path = tmp_path / "fixture.sav"
+    raw_bytes = _write_ds_raw_fixture(raw_path)
+    manifest_path = tmp_path / "fixtures.manifest.json"
+    entry = _fixture_entry(raw_path, raw_bytes)
+    entry["experiment"] = {
+        "family": "ct012-progress-map-vs-story",
+        "role": "before",
+        "focus_domains": ["progress", "progress"],
+    }
+    manifest_path.write_text(
+        json.dumps({"version": 1, "fixtures": [entry]}),
+        encoding="utf-8",
+    )
+
+    with pytest.raises(
+        FixtureManifestError,
+        match=r"experiment\.focus_domains entries must be unique",
+    ):
+        validate_fixture_manifest(manifest_path)
+
+
+def test_validate_fixture_manifest_rejects_non_object_experiment_metadata(tmp_path: Path) -> None:
+    raw_path = tmp_path / "fixture.sav"
+    raw_bytes = _write_ds_raw_fixture(raw_path)
+    manifest_path = tmp_path / "fixtures.manifest.json"
+    entry = _fixture_entry(raw_path, raw_bytes)
+    entry["experiment"] = "bad"
+    manifest_path.write_text(
+        json.dumps({"version": 1, "fixtures": [entry]}),
+        encoding="utf-8",
+    )
+
+    with pytest.raises(FixtureManifestError, match=r"fixtures\[0\]\.experiment must be an object"):
+        validate_fixture_manifest(manifest_path)
+
+
+def test_validate_fixture_manifest_rejects_null_experiment_metadata(tmp_path: Path) -> None:
+    raw_path = tmp_path / "fixture.sav"
+    raw_bytes = _write_ds_raw_fixture(raw_path)
+    manifest_path = tmp_path / "fixtures.manifest.json"
+    entry = _fixture_entry(raw_path, raw_bytes)
+    entry["experiment"] = None
+    manifest_path.write_text(
+        json.dumps({"version": 1, "fixtures": [entry]}),
+        encoding="utf-8",
+    )
+
+    with pytest.raises(FixtureManifestError, match=r"fixtures\[0\]\.experiment must be an object"):
+        validate_fixture_manifest(manifest_path)
 
 
 def test_derive_slot_summary_supports_snes_and_dsv(tmp_path: Path) -> None:

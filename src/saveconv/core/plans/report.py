@@ -49,6 +49,12 @@ TemplateSpawnSafetyLevel = Literal["trusted_anchor", "conditional_anchor", "supp
 TemplatePartyMatchLevel = Literal["exact", "near", "partial", "none", "unknown"]
 ContinuationStatus = Literal["trusted", "risky", "blocked", "unknown"]
 ResolutionStatus = Literal["resolved", "needs_decision"]
+PreservationPostureKey = Literal[
+    "source_absent",
+    "unresolved_mapping",
+    "archive_exhausted",
+    "blocked_on_new_evidence",
+]
 
 
 def _load_safe_spawn_profiles() -> dict[str, dict[str, object]]:
@@ -145,8 +151,16 @@ class OutcomeSummaryPayload(TypedDict):
     transferred: list[str]
     preserved: list[str]
     blocked: list[str]
+    preservation_posture: PreservationPosturePayload
     resolution_status: ResolutionStatus
     continuation_status: ContinuationStatus
+
+
+class PreservationPosturePayload(TypedDict):
+    source_absent: list[str]
+    unresolved_mapping: list[str]
+    archive_exhausted: list[str]
+    blocked_on_new_evidence: list[str]
 
 
 class SidecarRecommendationPayload(TypedDict):
@@ -365,6 +379,41 @@ def _derive_continuation_status(
     return _continuation_from_template_classification(template_classification)
 
 
+def _preservation_posture_key(
+    feature: PreservedTargetFeature,
+) -> PreservationPostureKey:
+    field = feature.field
+    reason = feature.reason.lower()
+    if field.startswith("canonical.inventory.") and reason.startswith("preserved target-only "):
+        return "source_absent"
+    if "source " in reason and "absent" in reason:
+        return "source_absent"
+    if field == "canonical.characters.current_mp" or field.endswith(".exp"):
+        return "archive_exhausted"
+    if field in {"canonical.progress.world", "canonical.progress.story_state"}:
+        return "blocked_on_new_evidence"
+    return "unresolved_mapping"
+
+
+def _build_preservation_posture(
+    preserved_target_features: tuple[PreservedTargetFeature, ...],
+) -> PreservationPosturePayload:
+    posture: dict[PreservationPostureKey, set[str]] = {
+        "source_absent": set(),
+        "unresolved_mapping": set(),
+        "archive_exhausted": set(),
+        "blocked_on_new_evidence": set(),
+    }
+    for feature in preserved_target_features:
+        posture[_preservation_posture_key(feature)].add(feature.field)
+    return {
+        "source_absent": sorted(posture["source_absent"]),
+        "unresolved_mapping": sorted(posture["unresolved_mapping"]),
+        "archive_exhausted": sorted(posture["archive_exhausted"]),
+        "blocked_on_new_evidence": sorted(posture["blocked_on_new_evidence"]),
+    }
+
+
 def _build_outcome_summary(
     *,
     mapped_fields: tuple[str, ...],
@@ -392,6 +441,9 @@ def _build_outcome_summary(
         "transferred": _sorted_group_list(transferred_groups),
         "preserved": _sorted_group_list(preserved_groups),
         "blocked": _sorted_group_list(blocked_groups),
+        "preservation_posture": _build_preservation_posture(
+            preserved_target_features
+        ),
         "resolution_status": (
             "needs_decision" if unresolved_decision_requests else "resolved"
         ),

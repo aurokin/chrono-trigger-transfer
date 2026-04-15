@@ -150,23 +150,37 @@ Current status:
 - `rank-ds-templates` now exposes the ranking path directly
 - `auto-snes-to-ds` now picks the best curated template, runs the conversion,
   and records `template_selection` in the report
+- ranked candidates now also carry `selection_summary` and
+  `recommended_command`, so the JSON output itself tells the operator whether a
+  candidate is trusted, override-only, or blocked and which command shape to run
 - successful `auto-snes-to-ds` runs now also print a concise stderr summary so
   operators can see the selected template, family, compatibility, party match,
   and spawn-safety posture without opening the JSON report
 - real write reports now also include `playable_output_validation`, which
   reparses the emitted DS slot and checks whether it still lands in the
   selected template band
+- `outcome_summary` now also records `preservation_posture`, so preserved
+  fields are grouped by why they remained on the target template instead of
+  being reported only as one flat preserved list
 - the curated catalog now also carries family and safe-spawn metadata so ranked
   results can show distinct file families and whether a template anchor is
   trusted, conditional, or supporting-only
 - ranking output now also surfaces `source_party` and per-candidate
   `party_match`, so operators can see when a template is winning on party-shape
   fit instead of only band/anchor strength
-- the next step is to broaden the scenario matrix around that validation
+- the basic scenario matrix around that validation now exists in both
+  direction-level and CLI integration coverage, including:
+  trusted same-band continuations, risky override-only continuations,
+  post-write `shifted` outcomes, post-write `unknown` outcomes, and the
+  default-profile inventory-plus-template-preserved-progression path
+- the next step is to broaden those scenarios across more curated-band
+  combinations rather than only add more one-off happy-path checks
 
 Acceptance:
 - operator docs show the shortest path to ranking and selecting a template
 - reports distinguish "selected because best available" from "selected and trusted"
+- preserved-target outcomes distinguish "source absent" from "still unresolved"
+  and "needs stronger evidence"
 
 ## Phase 5: Playable-Output Validation
 
@@ -183,12 +197,28 @@ Required scenarios:
 - risky but same-family template
 - incompatible template rejected or strongly warned
 - default-profile inventory merge plus preserved target-only progression state
+- post-write shifted output classification
+- post-write unknown output classification
 
 Acceptance:
 - the emitted slot reparses cleanly
 - owned player-state fields match expectations
 - unresolved progression/story state remains preserved
 - the report captures whether the result is trusted, risky, or unknown
+
+Current status:
+- direction-level coverage now exercises `matches_template`, `shifted`, and
+  `unknown` playable-output validation outcomes
+- CLI integration coverage now exercises:
+  `trusted` continuation, `risky` continuation from override-only selection,
+  `risky` continuation from post-write band shift, `unknown` continuation from
+  post-write unknown-band output, and the default-profile inventory migration
+  path with template-preserved progression anchors
+- those CLI scenarios now span more than one curated band, including trusted
+  `early_present`, trusted `late_open_hub`, and override-only but successful
+  `final_approach` anchors
+- report-layer coverage now also pins the continuation-status downgrade rules
+  so those semantics do not live only in the CLI tests
 
 ## Phase 6: Protective Policy Decision
 

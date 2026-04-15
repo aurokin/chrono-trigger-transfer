@@ -117,6 +117,22 @@ conservative profile as a narrower compatibility/debug option.
 - `chrono_trigger.ds.default`: for progress/location fields, writes only timer + mirror
 - `chrono_trigger.ds.safe_v1`: legacy conservative profile that does not write progress/location fields
 
+## Archive-Only Closure Posture
+
+The current archive is now strong enough to close the "keep comparing the same
+public progression pairs" loop for CT-012.
+
+That closure is also narrow:
+
+- timer, map ID, and packed position are now read-safe on checksum-valid slots
+- `0x204A` remains a useful era/world candidate, but not a promoted field
+- the current archive is near-exhausted for story/event narrowing without
+  cleaner controlled pairs
+
+So CT-012 can still progress by tightening the boundary between read-safe,
+candidate, and preserve-target fields, but broader write ownership is still
+blocked on better fixtures or ROM-derived confirmation.
+
 ## Remaining CT-012 Work
 
 To close `CT-012` fully, we still need:

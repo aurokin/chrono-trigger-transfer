@@ -79,10 +79,22 @@ _FIXTURE_KEYS: Final[frozenset[str]] = frozenset(
         "confidence",
         "usage",
         "notes",
+        "experiment",
     }
 )
 _ORIGIN_KEYS: Final[frozenset[str]] = frozenset({"kind", "source_url", "detail"})
 _SLOT_SUMMARY_KEYS: Final[frozenset[str]] = frozenset({"slot_count", "occupied_slots"})
+_EXPERIMENT_KEYS: Final[frozenset[str]] = frozenset({"family", "role", "focus_domains"})
+_EXPERIMENT_ROLE_VALUES: Final[set[str]] = {"before", "after", "reference"}
+_EXPERIMENT_FOCUS_DOMAIN_VALUES: Final[set[str]] = {
+    "names",
+    "resources",
+    "party",
+    "characters",
+    "inventory",
+    "progress",
+    "diagnostic",
+}
 
 
 class _BytesParser(Protocol):
@@ -276,13 +288,18 @@ def index_fixture_corpus(root: Path) -> dict[str, object]:
             continue
         detected_formats = list(probe.detected_formats)
         if not detected_formats:
-            errors.append({"path": str(path), "error": f"{path} did not match any known fixture format"})
+            errors.append(
+                {
+                    "path": str(path),
+                    "error": f"{path} did not match any known fixture format",
+                }
+            )
             continue
         slot_summary = None
         if len(detected_formats) == 1:
             slot_summary = _derive_slot_summary(
                 fixture_path=path,
-                format_id=cast(FixtureFormat, detected_formats[0]),
+                format_id=detected_formats[0],
             )
             format_counts[detected_formats[0]] += 1
         indexed_files.append(
@@ -443,6 +460,8 @@ def _validate_fixture_entry(
         format_id=format_id,
     )
     _validate_fixture_origin(fixture, context=context)
+    has_experiment = "experiment" in fixture
+    experiment = _validate_fixture_experiment(fixture, context=context)
     slot_summary = _validate_slot_summary(
         fixture,
         context=context,
@@ -457,7 +476,7 @@ def _validate_fixture_entry(
     )
     usage = _validate_fixture_usage(fixture, context=context)
     notes = _require_string_list(fixture, "notes", context=context, minimum_length=0)
-    return {
+    validated_fixture: dict[str, object] = {
         "fixture_id": fixture_id,
         "path": str(fixture_path),
         "format": format_id,
@@ -471,6 +490,9 @@ def _validate_fixture_entry(
         "usage": list(usage),
         "notes": list(notes),
     }
+    if has_experiment:
+        validated_fixture["experiment"] = experiment
+    return validated_fixture
 
 
 def _resolve_fixture_path(*, manifest_path: Path, relative_path: str) -> Path:
@@ -552,6 +574,49 @@ def _validate_fixture_origin(fixture: dict[str, object], *, context: str) -> Non
             f"{context}.origin.source_url must be null or a non-empty string"
         )
     _require_str(origin, "detail", context=f"{context}.origin")
+
+
+def _validate_fixture_experiment(
+    fixture: dict[str, object], *, context: str
+) -> dict[str, object] | None:
+    if "experiment" not in fixture:
+        return None
+    experiment_value = fixture["experiment"]
+    if experiment_value is None:
+        raise FixtureManifestError(f"{context}.experiment must be an object")
+    if not isinstance(experiment_value, dict):
+        raise FixtureManifestError(f"{context}.experiment must be an object")
+    experiment = cast(dict[str, object], experiment_value)
+    _require_only_keys(
+        experiment,
+        context=f"{context}.experiment",
+        allowed_keys=_EXPERIMENT_KEYS,
+    )
+    family = _require_str(experiment, "family", context=f"{context}.experiment")
+    role = _require_choice(
+        value=_require_str(experiment, "role", context=f"{context}.experiment"),
+        context=f"{context}.experiment.role",
+        choices=_EXPERIMENT_ROLE_VALUES,
+    )
+    focus_domains = _require_string_list(
+        experiment,
+        "focus_domains",
+        context=f"{context}.experiment",
+        minimum_length=1,
+    )
+    for index, domain in enumerate(focus_domains):
+        _require_choice(
+            value=domain,
+            context=f"{context}.experiment.focus_domains[{index}]",
+            choices=_EXPERIMENT_FOCUS_DOMAIN_VALUES,
+        )
+    if len(set(focus_domains)) != len(focus_domains):
+        raise FixtureManifestError(f"{context}.experiment.focus_domains entries must be unique")
+    return {
+        "family": family,
+        "role": role,
+        "focus_domains": list(focus_domains),
+    }
 
 
 def _validate_slot_summary(

@@ -135,6 +135,12 @@ def test_build_report_from_bytes_marks_losses_and_blocked_groups(tmp_path: Path)
         "transferred": ["names", "resources", "party", "progress"],
         "preserved": [],
         "blocked": ["characters", "inventory"],
+        "preservation_posture": {
+            "source_absent": [],
+            "unresolved_mapping": [],
+            "archive_exhausted": [],
+            "blocked_on_new_evidence": [],
+        },
         "resolution_status": "resolved",
         "continuation_status": "unknown",
     }
@@ -169,6 +175,12 @@ def test_execute_conversion_writes_one_snes_slot_and_diff_summary(tmp_path: Path
         "transferred": ["names", "resources", "party", "progress"],
         "preserved": [],
         "blocked": ["characters", "inventory"],
+        "preservation_posture": {
+            "source_absent": [],
+            "unresolved_mapping": [],
+            "archive_exhausted": [],
+            "blocked_on_new_evidence": [],
+        },
         "resolution_status": "resolved",
         "continuation_status": "unknown",
     }

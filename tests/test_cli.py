@@ -282,6 +282,20 @@ def _mutate_ds_map_and_position_fixture(path: Path) -> None:
     path.write_bytes(out)
 
 
+def _mutate_ds_timer_map_and_unknown_fixture(path: Path) -> None:
+    raw = bytearray(path.read_bytes())
+    timer_start = SLOT_BASE + TIMER_OFFSET
+    timer_mirror_start = SLOT_BASE + TIMER_MIRROR_OFFSET
+    map_start = SLOT_BASE + MAP_ID_OFFSET
+    unknown_probe_start = SLOT_BASE + 0x10AF
+    raw[timer_start : timer_start + 4] = (21642).to_bytes(4, "little")
+    raw[timer_mirror_start : timer_mirror_start + 4] = (21642).to_bytes(4, "little")
+    raw[map_start : map_start + 2] = (496).to_bytes(2, "little")
+    raw[unknown_probe_start] ^= 0x01
+    out = write_ds_slot_checksum(bytes(raw), 0)
+    path.write_bytes(out)
+
+
 def _mutate_ds_party_only_fixture(path: Path) -> None:
     raw = bytearray(path.read_bytes())
     party_start = SLOT_BASE + PARTY_OFFSET
@@ -563,6 +577,11 @@ def test_main_rank_ds_templates_prints_ranked_json(
     assert report["ranked_templates"][0]["candidate"]["spawn_safety"]["level"] == "trusted_anchor"
     assert report["ranked_templates"][0]["compatibility"]["classification"] == "risky"
     assert report["ranked_templates"][0]["selection_policy"]["action"] == "require_override"
+    assert report["ranked_templates"][0]["selection_summary"] == "override-only"
+    assert (
+        report["ranked_templates"][0]["recommended_command"]
+        == "auto-snes-to-ds --allow-untrusted-template"
+    )
 
 
 def test_main_rank_ds_templates_can_exclude_supporting_only(
@@ -710,6 +729,41 @@ def test_report_outcome_summary_returns_none_for_non_string_status_fields() -> N
     )
 
     assert _report_outcome_summary(execution) is None
+
+
+def test_report_outcome_summary_returns_none_for_bad_preservation_posture_shape() -> None:
+    execution = _mock_execution(output_bytes=None)
+    execution = SnesToDsExecution(
+        plan=execution.plan,
+        report=ConversionReport(
+            status=execution.report.status,
+            meta=execution.report.meta,
+            mapped_fields=execution.report.mapped_fields,
+            outcome_summary=cast(
+                Any,
+                {
+                    "transferred": [],
+                    "preserved": [],
+                    "blocked": [],
+                    "preservation_posture": {
+                        "source_absent": [],
+                        "unresolved_mapping": "bad",
+                        "archive_exhausted": [],
+                        "blocked_on_new_evidence": [],
+                    },
+                    "resolution_status": "resolved",
+                    "continuation_status": "unknown",
+                },
+            ),
+        ),
+        output_bytes=execution.output_bytes,
+        output_format=execution.output_format,
+    )
+
+    assert _report_outcome_summary(execution) == (
+        "outcome: transferred none; preserved none; blocked none; "
+        "resolution resolved; continuation unknown"
+    )
 
 
 def test_main_snes_to_ds_skips_outcome_summary_when_helper_returns_none(
@@ -1230,6 +1284,7 @@ def test_main_compare_ds_raw_prints_diff_json(
     assert report["diagnostic_changes"] == []
     assert report["exploration"]["experiment_assessment"] == {
         "status": "contaminated",
+        "change_profile": "contaminated",
         "semantic_fields_changed": ["resources"],
         "semantic_value_units_changed": ["resources.gold"],
         "semantic_domains_changed": ["resources"],
@@ -1259,7 +1314,14 @@ def test_main_summarize_ds_compare_reports_prints_corpus_summary(
         json.dumps(
             {
                 "slot_changes": [
-                    {"slot_number": 1, "unknown_local_ranges": [{"start": 4271, "end": 4451}]}
+                    {
+                        "slot_number": 1,
+                        "unknown_local_ranges": [{"start": 4271, "end": 4451}],
+                        "watch_window_hits": [{"window_id": "story_hotspot_a", "count": 8}],
+                        "status_candidate_family_hits": [
+                            {"family_id": "status_exp_candidate", "count": 5}
+                        ],
+                    }
                 ],
                 "exploration": {
                     "experiment_assessment": {
@@ -1277,7 +1339,14 @@ def test_main_summarize_ds_compare_reports_prints_corpus_summary(
         json.dumps(
             {
                 "slot_changes": [
-                    {"slot_number": 1, "unknown_local_ranges": [{"start": 4271, "end": 4451}]}
+                    {
+                        "slot_number": 1,
+                        "unknown_local_ranges": [{"start": 4271, "end": 4451}],
+                        "watch_window_hits": [{"window_id": "story_hotspot_a", "count": 1}],
+                        "status_candidate_family_hits": [
+                            {"family_id": "status_exp_candidate", "count": 2}
+                        ],
+                    }
                 ],
                 "exploration": {
                     "experiment_assessment": {
@@ -1305,6 +1374,12 @@ def test_main_summarize_ds_compare_reports_prints_corpus_summary(
     assert report["status_counts"] == {"clean_candidate": 1, "contaminated": 1}
     assert report["unknown_local_range_counts"] == [
         {"slot_number": 1, "start": 4271, "end": 4451, "count": 2}
+    ]
+    assert report["watch_window_hit_counts"] == [
+        {"slot_number": 1, "window_id": "story_hotspot_a", "count": 9}
+    ]
+    assert report["status_candidate_family_hit_counts"] == [
+        {"slot_number": 1, "family_id": "status_exp_candidate", "count": 7}
     ]
 
 
@@ -1414,10 +1489,68 @@ def test_main_compare_ds_raw_separates_diagnostic_changes_from_known_fields(
     ]
     assert report["exploration"]["experiment_assessment"] == {
         "status": "contaminated",
+        "change_profile": "diagnostic_only",
         "semantic_fields_changed": [],
         "semantic_value_units_changed": [],
         "semantic_domains_changed": [],
         "reasons": ["diagnostic metadata changed"],
+        "note": "heuristic experiment assessment for fixture triage, not a confirmed save semantic",
+    }
+
+
+def test_main_compare_ds_raw_keeps_diagnostic_plus_header_changes_contaminated(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    before_path = tmp_path / "before.sav"
+    after_path = tmp_path / "after.sav"
+    _write_ds_raw_fixture(before_path)
+    after_path.write_bytes(before_path.read_bytes())
+    _corrupt_ds_slot_checksum(after_path)
+    raw = bytearray(after_path.read_bytes())
+    raw[0] = 0xAA
+    after_path.write_bytes(raw)
+
+    assert main(["compare-ds-raw", str(before_path), str(after_path)]) == 0
+
+    report = json.loads(capsys.readouterr().out)
+    assert report["known_field_changes"] == []
+    assert report["header_changed_offsets"] == [0]
+    assert [change["field"] for change in report["diagnostic_changes"]] == [
+        "checksum_valid",
+        "confidence",
+        "exploration.slot_state",
+    ]
+    assert report["exploration"]["experiment_assessment"] == {
+        "status": "contaminated",
+        "change_profile": "contaminated",
+        "semantic_fields_changed": [],
+        "semantic_value_units_changed": [],
+        "semantic_domains_changed": [],
+        "reasons": ["header bytes changed", "diagnostic metadata changed"],
+        "note": "heuristic experiment assessment for fixture triage, not a confirmed save semantic",
+    }
+
+
+def test_main_compare_ds_raw_does_not_classify_identical_files_as_movement_bundle(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    before_path = tmp_path / "before.sav"
+    after_path = tmp_path / "after.sav"
+    _write_ds_raw_fixture(before_path)
+    after_path.write_bytes(before_path.read_bytes())
+
+    assert main(["compare-ds-raw", str(before_path), str(after_path)]) == 0
+
+    report = json.loads(capsys.readouterr().out)
+    assert report["known_field_changes"] == []
+    assert report["diagnostic_changes"] == []
+    assert report["exploration"]["experiment_assessment"] == {
+        "status": "clean_candidate",
+        "change_profile": "no_op_baseline",
+        "semantic_fields_changed": [],
+        "semantic_value_units_changed": [],
+        "semantic_domains_changed": [],
+        "reasons": [],
         "note": "heuristic experiment assessment for fixture triage, not a confirmed save semantic",
     }
 
@@ -1448,6 +1581,7 @@ def test_main_compare_ds_raw_reports_tail_and_epoch_changes(
     assert report["diagnostic_changes"] == []
     assert report["exploration"]["experiment_assessment"] == {
         "status": "contaminated",
+        "change_profile": "contaminated",
         "semantic_fields_changed": ["epoch_name"],
         "semantic_value_units_changed": ["epoch_name"],
         "semantic_domains_changed": ["names"],
@@ -1480,6 +1614,7 @@ def test_main_compare_ds_raw_marks_clean_candidate_for_isolated_epoch_change(
     assert report["diagnostic_changes"] == []
     assert report["exploration"]["experiment_assessment"] == {
         "status": "clean_candidate",
+        "change_profile": "single_value_probe",
         "semantic_fields_changed": ["epoch_name"],
         "semantic_value_units_changed": ["epoch_name"],
         "semantic_domains_changed": ["names"],
@@ -1507,6 +1642,7 @@ def test_main_compare_ds_raw_marks_clean_candidate_for_party_only_change(
     assert report["diagnostic_changes"] == []
     assert report["exploration"]["experiment_assessment"] == {
         "status": "clean_candidate",
+        "change_profile": "single_value_probe",
         "semantic_fields_changed": ["party_active", "party_ids"],
         "semantic_value_units_changed": ["party"],
         "semantic_domains_changed": ["party"],
@@ -1549,6 +1685,7 @@ def test_main_compare_ds_raw_marks_multiple_resource_changes_as_contaminated(
     assert report["diagnostic_changes"] == []
     assert report["exploration"]["experiment_assessment"] == {
         "status": "contaminated",
+        "change_profile": "contaminated",
         "semantic_fields_changed": ["resources"],
         "semantic_value_units_changed": ["resources.gold", "resources.save_count"],
         "semantic_domains_changed": ["resources"],
@@ -1580,6 +1717,7 @@ def test_main_compare_ds_raw_recognizes_confirmed_timer_changes(
     ]
     assert report["exploration"]["experiment_assessment"] == {
         "status": "clean_candidate",
+        "change_profile": "single_value_probe",
         "semantic_fields_changed": ["progress.timer"],
         "semantic_value_units_changed": ["progress.timer"],
         "semantic_domains_changed": ["progress"],
@@ -1618,10 +1756,53 @@ def test_main_compare_ds_raw_recognizes_confirmed_map_and_position_changes(
     ]
     assert report["exploration"]["experiment_assessment"] == {
         "status": "clean_candidate",
+        "change_profile": "movement_bundle",
         "semantic_fields_changed": ["progress.position", "progress.world"],
         "semantic_value_units_changed": ["progress.position", "progress.world"],
         "semantic_domains_changed": ["progress"],
         "reasons": [],
+        "note": "heuristic experiment assessment for fixture triage, not a confirmed save semantic",
+    }
+
+
+def test_main_compare_ds_raw_keeps_multi_progress_plus_unknown_bytes_contaminated(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    before_path = tmp_path / "before.sav"
+    after_path = tmp_path / "after.sav"
+    _write_ds_raw_fixture(before_path)
+    after_path.write_bytes(before_path.read_bytes())
+    _mutate_ds_timer_map_and_unknown_fixture(after_path)
+
+    assert main(["compare-ds-raw", str(before_path), str(after_path)]) == 0
+
+    report = json.loads(capsys.readouterr().out)
+    assert report["known_field_changes"] == [
+        {
+            "slot_index": 0,
+            "slot_number": 1,
+            "field": "progress.timer",
+            "before": {"seconds": 21600},
+            "after": {"seconds": 21642},
+        },
+        {
+            "slot_index": 0,
+            "slot_number": 1,
+            "field": "progress.world",
+            "before": {"map_id": 464},
+            "after": {"map_id": 496},
+        },
+    ]
+    assert report["exploration"]["experiment_assessment"] == {
+        "status": "contaminated",
+        "change_profile": "contaminated",
+        "semantic_fields_changed": ["progress.timer", "progress.world"],
+        "semantic_value_units_changed": ["progress.timer", "progress.world"],
+        "semantic_domains_changed": ["progress"],
+        "reasons": [
+            "unknown slot-region bytes changed",
+            "multiple semantic values changed",
+        ],
         "note": "heuristic experiment assessment for fixture triage, not a confirmed save semantic",
     }
 

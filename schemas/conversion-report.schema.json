@@ -73,6 +73,7 @@
         "transferred",
         "preserved",
         "blocked",
+        "preservation_posture",
         "resolution_status",
         "continuation_status"
       ],
@@ -97,6 +98,43 @@
           "items": {
             "type": "string"
           }
+        },
+        "preservation_posture": {
+          "description": "Why preserved target/template fields stayed preserved instead of being rewritten.",
+          "type": "object",
+          "required": [
+            "source_absent",
+            "unresolved_mapping",
+            "archive_exhausted",
+            "blocked_on_new_evidence"
+          ],
+          "properties": {
+            "source_absent": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "unresolved_mapping": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "archive_exhausted": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "blocked_on_new_evidence": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "additionalProperties": false
         },
         "resolution_status": {
           "description": "Whether the plan is fully resolved for execution or still needs operator decisions.",

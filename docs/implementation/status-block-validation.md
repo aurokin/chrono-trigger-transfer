@@ -150,6 +150,22 @@ The corpus is now strong enough to narrow the remaining CT-011 unknowns:
 This is intentionally a validation-first state, not a promise that the broader
 status-block surface is solved.
 
+## Archive-Only Closure Posture
+
+The current archive is now strong enough to close the "keep mining the same
+public/local corpus" loop for CT-011.
+
+That closure is narrow and explicit:
+
+- MP has no viable candidate in the current corpus and remains `unknown`
+- EXP stays frozen as `preserve_target` for the current shipping scope
+- bytes `+0x16/+0x17` and `+0x48/+0x49` remain exploratory rather than
+  mirrorable/write-owned
+
+So CT-011 can still progress as a validation/decision task, but it should not
+be treated as a near-term write-surface expansion path without a different
+evidence class.
+
 ## Remaining CT-011 Work
 
 To close `CT-011` fully, we still need:

@@ -1,10 +1,13 @@
 from __future__ import annotations
 
+from collections import Counter
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any, cast
 
 import pytest
 
+import saveconv.games.chrono_trigger.adapters.ds_analysis as ds_analysis_module
 from saveconv.core.errors import SaveconvError
 from saveconv.games.chrono_trigger.adapters.ds import (
     MAP_ID_OFFSET,
@@ -16,18 +19,49 @@ from saveconv.games.chrono_trigger.adapters.ds import (
     TIMER_OFFSET,
 )
 from saveconv.games.chrono_trigger.adapters.ds_analysis import (
-    _load_ds_compare_report,
     build_diagnostic_changes,
     build_experiment_assessment,
     build_known_field_changes,
     build_offset_ranges,
     build_semantic_value_units_changed,
     build_slot_change_report,
+    build_status_candidate_family_hits,
+    build_watch_window_hits,
     classify_ds_slot_state,
     default_snapshot_path,
+    load_ds_compare_report,
     reclassify_conditional_progress_offsets,
     summarize_ds_compare_reports,
     summarize_ds_inspection_reports,
+)
+
+_require_string_list = cast(
+    Callable[..., list[str]],
+    ds_analysis_module.__dict__["_require_string_list"],
+)
+_extract_compare_report_assessment = cast(
+    Callable[..., tuple[str, list[str], list[str]]],
+    ds_analysis_module.__dict__["_extract_compare_report_assessment"],
+)
+_collect_compare_slot_change_summaries = cast(
+    Callable[..., tuple[list[dict[str, int]], list[dict[str, object]], list[dict[str, object]]]],
+    ds_analysis_module.__dict__["_collect_compare_slot_change_summaries"],
+)
+_require_slot_number = cast(
+    Callable[..., int],
+    ds_analysis_module.__dict__["_require_slot_number"],
+)
+_append_unknown_range_summaries = cast(
+    Callable[..., None],
+    ds_analysis_module.__dict__["_append_unknown_range_summaries"],
+)
+_append_watch_window_summaries = cast(
+    Callable[..., None],
+    ds_analysis_module.__dict__["_append_watch_window_summaries"],
+)
+_append_status_candidate_summaries = cast(
+    Callable[..., None],
+    ds_analysis_module.__dict__["_append_status_candidate_summaries"],
 )
 
 
@@ -213,6 +247,7 @@ def test_build_experiment_assessment_marks_clean_and_contaminated_pairs() -> Non
 
     assert clean == {
         "status": "clean_candidate",
+        "change_profile": "single_value_probe",
         "semantic_fields_changed": ["epoch_name"],
         "semantic_value_units_changed": ["epoch_name"],
         "semantic_domains_changed": ["names"],
@@ -223,6 +258,7 @@ def test_build_experiment_assessment_marks_clean_and_contaminated_pairs() -> Non
     assert contaminated["semantic_fields_changed"] == ["party_ids", "resources"]
     assert contaminated["semantic_value_units_changed"] == ["party", "resources"]
     assert contaminated["semantic_domains_changed"] == ["party", "resources"]
+    assert contaminated["change_profile"] == "contaminated"
     assert contaminated["reasons"] == [
         "tail bytes changed",
         "unknown slot-region bytes changed",
@@ -245,6 +281,7 @@ def test_build_experiment_assessment_collapses_party_fields_into_one_domain() ->
 
     assert assessment == {
         "status": "clean_candidate",
+        "change_profile": "single_value_probe",
         "semantic_fields_changed": ["party_active", "party_ids", "unknown_party_ids"],
         "semantic_value_units_changed": ["party"],
         "semantic_domains_changed": ["party"],
@@ -275,10 +312,111 @@ def test_build_experiment_assessment_treats_map_and_position_as_one_movement_bun
 
     assert assessment == {
         "status": "clean_candidate",
+        "change_profile": "movement_bundle",
         "semantic_fields_changed": ["progress.position", "progress.world"],
         "semantic_value_units_changed": ["progress.position", "progress.world"],
         "semantic_domains_changed": ["progress"],
         "reasons": [],
+        "note": "heuristic experiment assessment for fixture triage, not a confirmed save semantic",
+    }
+
+
+def test_build_experiment_assessment_marks_empty_semantic_diff_as_no_op_baseline() -> None:
+    assessment = build_experiment_assessment(
+        header_changed_offsets=[],
+        tail_changed_offsets=[],
+        unknown_slot_changed_offsets=[],
+        known_field_changes=[],
+        diagnostic_changes=[],
+    )
+
+    assert assessment == {
+        "status": "clean_candidate",
+        "change_profile": "no_op_baseline",
+        "semantic_fields_changed": [],
+        "semantic_value_units_changed": [],
+        "semantic_domains_changed": [],
+        "reasons": [],
+        "note": "heuristic experiment assessment for fixture triage, not a confirmed save semantic",
+    }
+
+
+def test_build_experiment_assessment_keeps_diagnostic_plus_header_changes_contaminated() -> None:
+    assessment = build_experiment_assessment(
+        header_changed_offsets=[0],
+        tail_changed_offsets=[],
+        unknown_slot_changed_offsets=[],
+        known_field_changes=[],
+        diagnostic_changes=[{"field": "checksum_valid"}],
+    )
+
+    assert assessment == {
+        "status": "contaminated",
+        "change_profile": "contaminated",
+        "semantic_fields_changed": [],
+        "semantic_value_units_changed": [],
+        "semantic_domains_changed": [],
+        "reasons": ["header bytes changed", "diagnostic metadata changed"],
+        "note": "heuristic experiment assessment for fixture triage, not a confirmed save semantic",
+    }
+
+
+def test_build_experiment_assessment_marks_single_progress_hotspot_probe() -> None:
+    assessment = build_experiment_assessment(
+        header_changed_offsets=[],
+        tail_changed_offsets=[],
+        unknown_slot_changed_offsets=[0x10AF, 0x10B0],
+        known_field_changes=[
+            {
+                "field": "progress.timer",
+                "before": {"seconds": 10},
+                "after": {"seconds": 11},
+            }
+        ],
+        diagnostic_changes=[],
+    )
+
+    assert assessment == {
+        "status": "contaminated",
+        "change_profile": "progression_hotspot_probe",
+        "semantic_fields_changed": ["progress.timer"],
+        "semantic_value_units_changed": ["progress.timer"],
+        "semantic_domains_changed": ["progress"],
+        "reasons": ["unknown slot-region bytes changed"],
+        "note": "heuristic experiment assessment for fixture triage, not a confirmed save semantic",
+    }
+
+
+def test_build_experiment_assessment_keeps_multi_progress_plus_unknown_bytes_contaminated() -> None:
+    assessment = build_experiment_assessment(
+        header_changed_offsets=[],
+        tail_changed_offsets=[],
+        unknown_slot_changed_offsets=[0x10AF],
+        known_field_changes=[
+            {
+                "field": "progress.timer",
+                "before": {"seconds": 10},
+                "after": {"seconds": 11},
+            },
+            {
+                "field": "progress.world",
+                "before": {"map_id": 464},
+                "after": {"map_id": 496},
+            },
+        ],
+        diagnostic_changes=[],
+    )
+
+    assert assessment == {
+        "status": "contaminated",
+        "change_profile": "contaminated",
+        "semantic_fields_changed": ["progress.timer", "progress.world"],
+        "semantic_value_units_changed": ["progress.timer", "progress.world"],
+        "semantic_domains_changed": ["progress"],
+        "reasons": [
+            "unknown slot-region bytes changed",
+            "multiple semantic values changed",
+        ],
         "note": "heuristic experiment assessment for fixture triage, not a confirmed save semantic",
     }
 
@@ -393,6 +531,155 @@ def test_summarize_ds_compare_reports_aggregates_unknown_ranges_and_statuses(
         {"slot_number": 1, "start": 4271, "end": 4451, "count": 2},
         {"slot_number": 3, "start": 8184, "end": 8363, "count": 1},
     ]
+    assert summary["watch_window_hit_counts"] == []
+    assert summary["status_candidate_family_hit_counts"] == []
+
+
+def test_summarize_ds_compare_reports_aggregates_watch_windows_and_status_candidate_hits(
+    tmp_path: Path,
+) -> None:
+    report_path = tmp_path / "watch.compare.json"
+    report_path.write_text(
+        """
+{
+  "slot_changes": [
+    {
+      "slot_number": 1,
+      "unknown_local_ranges": [{"start": 4271, "end": 4451}],
+      "watch_window_hits": [{"window_id": "story_hotspot_a", "count": 3}],
+      "status_candidate_family_hits": [{"family_id": "status_exp_candidate", "count": 2}]
+    }
+  ],
+  "exploration": {
+    "experiment_assessment": {
+      "status": "contaminated",
+      "semantic_value_units_changed": ["progress.timer"],
+      "semantic_domains_changed": ["progress"]
+    }
+  }
+}
+""".strip()
+        + "\n",
+        encoding="utf-8",
+    )
+
+    summary = summarize_ds_compare_reports((report_path,))
+
+    assert summary["watch_window_hit_counts"] == [
+        {"slot_number": 1, "window_id": "story_hotspot_a", "count": 3}
+    ]
+    assert summary["status_candidate_family_hit_counts"] == [
+        {"slot_number": 1, "family_id": "status_exp_candidate", "count": 2}
+    ]
+    assert summary["reports"] == [
+        {
+            "path": str(report_path),
+            "status": "contaminated",
+            "semantic_value_units_changed": ["progress.timer"],
+            "semantic_domains_changed": ["progress"],
+            "unknown_local_ranges": [{"slot_number": 1, "start": 4271, "end": 4451}],
+            "watch_window_hits": [
+                {"slot_number": 1, "window_id": "story_hotspot_a", "count": 3}
+            ],
+            "status_candidate_family_hits": [
+                {"slot_number": 1, "family_id": "status_exp_candidate", "count": 2}
+            ],
+        }
+    ]
+
+
+def test_summarize_ds_compare_reports_sums_multi_report_watch_windows_and_status_candidate_hits(
+    tmp_path: Path,
+) -> None:
+    first_path = tmp_path / "first.compare.json"
+    second_path = tmp_path / "second.compare.json"
+    first_path.write_text(
+        """
+{
+  "slot_changes": [
+    {
+      "slot_number": 1,
+      "unknown_local_ranges": [{"start": 4271, "end": 4451}],
+      "watch_window_hits": [{"window_id": "story_hotspot_a", "count": 8}],
+      "status_candidate_family_hits": [{"family_id": "status_exp_candidate", "count": 5}]
+    }
+  ],
+  "exploration": {
+    "experiment_assessment": {
+      "status": "clean_candidate",
+      "semantic_value_units_changed": ["progress.world"],
+      "semantic_domains_changed": ["progress"]
+    }
+  }
+}
+""".strip()
+        + "\n",
+        encoding="utf-8",
+    )
+    second_path.write_text(
+        """
+{
+  "slot_changes": [
+    {
+      "slot_number": 1,
+      "unknown_local_ranges": [{"start": 4271, "end": 4451}],
+      "watch_window_hits": [{"window_id": "story_hotspot_a", "count": 1}],
+      "status_candidate_family_hits": [{"family_id": "status_exp_candidate", "count": 2}]
+    }
+  ],
+  "exploration": {
+    "experiment_assessment": {
+      "status": "contaminated",
+      "semantic_value_units_changed": ["progress.timer"],
+      "semantic_domains_changed": ["progress"]
+    }
+  }
+}
+""".strip()
+        + "\n",
+        encoding="utf-8",
+    )
+
+    summary = summarize_ds_compare_reports((first_path, second_path))
+
+    assert summary["watch_window_hit_counts"] == [
+        {"slot_number": 1, "window_id": "story_hotspot_a", "count": 9}
+    ]
+    assert summary["status_candidate_family_hit_counts"] == [
+        {"slot_number": 1, "family_id": "status_exp_candidate", "count": 7}
+    ]
+
+
+def test_build_watch_window_hits_and_status_candidate_family_hits() -> None:
+    local_offsets = [0x10AF, 0x10B0, 0x045C + 0x16, 0x045C + 0x17, 0x045C + 0x1C]
+
+    watch_hits = build_watch_window_hits(local_offsets)
+    family_hits = build_status_candidate_family_hits(local_offsets)
+
+    assert watch_hits == [
+        {
+            "window_id": "story_hotspot_a",
+            "start": 0x10AF,
+            "end": 0x1163,
+            "changed_offsets": [0x10AF, 0x10B0],
+            "changed_ranges": [{"start": 0x10AF, "end": 0x10B0}],
+            "count": 2,
+        }
+    ]
+    assert family_hits == [
+        {
+            "family_id": "status_exp_candidate",
+            "changed_offsets": [0x045C + 0x1C],
+            "changed_ranges": [{"start": 0x045C + 0x1C, "end": 0x045C + 0x1C}],
+            "count": 1,
+        },
+        {
+            "family_id": "status_unknown_pair_primary",
+            "changed_offsets": [0x045C + 0x16, 0x045C + 0x17],
+            "changed_ranges": [{"start": 0x045C + 0x16, "end": 0x045C + 0x17}],
+            "count": 2,
+        },
+    ]
 
 
 def test_load_ds_compare_report_rejects_invalid_payload(tmp_path: Path) -> None:
@@ -400,14 +687,14 @@ def test_load_ds_compare_report_rejects_invalid_payload(tmp_path: Path) -> None:
     path.write_text("{\"slot_changes\": []}\n", encoding="utf-8")
 
     with pytest.raises(SaveconvError, match="does not look like a compare-ds-raw report"):
-        _load_ds_compare_report(path)
+        load_ds_compare_report(path)
 
 
 def test_load_ds_compare_report_rejects_non_object_and_bad_exploration(tmp_path: Path) -> None:
     list_path = tmp_path / "list.compare.json"
     list_path.write_text("[]\n", encoding="utf-8")
     with pytest.raises(SaveconvError, match="top-level JSON object"):
-        _load_ds_compare_report(list_path)
+        load_ds_compare_report(list_path)
 
     bad_path = tmp_path / "bad.compare.json"
     bad_path.write_text(
@@ -415,7 +702,7 @@ def test_load_ds_compare_report_rejects_non_object_and_bad_exploration(tmp_path:
         encoding="utf-8",
     )
     with pytest.raises(SaveconvError, match="does not look like a compare-ds-raw report"):
-        _load_ds_compare_report(bad_path)
+        load_ds_compare_report(bad_path)
 
 
 def test_load_ds_compare_report_rejects_missing_assessment_and_bad_json(
@@ -430,12 +717,12 @@ def test_load_ds_compare_report_rejects_missing_assessment_and_bad_json(
         SaveconvError,
         match=r"does not contain exploration\.experiment_assessment",
     ):
-        _load_ds_compare_report(missing_assessment)
+        load_ds_compare_report(missing_assessment)
 
     invalid_json = tmp_path / "invalid.compare.json"
     invalid_json.write_text("{\n", encoding="utf-8")
     with pytest.raises(SaveconvError, match="is not valid JSON"):
-        _load_ds_compare_report(invalid_json)
+        load_ds_compare_report(invalid_json)
 
     def broken_read_text(self: Path, *, encoding: str) -> str:
         del self, encoding
@@ -443,12 +730,139 @@ def test_load_ds_compare_report_rejects_missing_assessment_and_bad_json(
 
     monkeypatch.setattr(Path, "read_text", broken_read_text)
     with pytest.raises(SaveconvError, match="could not be read"):
-        _load_ds_compare_report(tmp_path / "missing.compare.json")
+        load_ds_compare_report(tmp_path / "missing.compare.json")
 
 
 def test_summarize_ds_compare_reports_rejects_empty_input() -> None:
     with pytest.raises(SaveconvError, match="at least one compare report path is required"):
         summarize_ds_compare_reports(())
+
+
+def test_compare_report_validation_helpers_reject_bad_assessment_shapes(tmp_path: Path) -> None:
+    path = tmp_path / "bad.compare.json"
+
+    with pytest.raises(SaveconvError, match="valid experiment assessment"):
+        _require_string_list("bad", path=path, context="experiment assessment")
+    with pytest.raises(SaveconvError, match="valid experiment assessment"):
+        _require_string_list(["ok", 7], path=path, context="experiment assessment")
+    with pytest.raises(SaveconvError, match="does not look like a compare-ds-raw report"):
+        _extract_compare_report_assessment({}, path=path)
+    with pytest.raises(SaveconvError, match="valid experiment assessment"):
+        _extract_compare_report_assessment(
+            {
+                "exploration": {
+                    "experiment_assessment": {
+                        "status": 7,
+                        "semantic_value_units_changed": [],
+                        "semantic_domains_changed": [],
+                    }
+                }
+            },
+            path=path,
+        )
+
+
+def test_compare_report_slot_change_helpers_reject_bad_top_level_shapes(tmp_path: Path) -> None:
+    path = tmp_path / "bad.compare.json"
+
+    with pytest.raises(SaveconvError, match="does not look like a compare-ds-raw report"):
+        _collect_compare_slot_change_summaries(
+            {"slot_changes": "bad"},
+            path=path,
+            unknown_local_range_counts=Counter(),
+            watch_window_counts=Counter(),
+            status_candidate_family_counts=Counter(),
+        )
+    with pytest.raises(SaveconvError, match="does not look like a compare-ds-raw report"):
+        _collect_compare_slot_change_summaries(
+            {"slot_changes": ["bad"]},
+            path=path,
+            unknown_local_range_counts=Counter(),
+            watch_window_counts=Counter(),
+            status_candidate_family_counts=Counter(),
+        )
+    with pytest.raises(SaveconvError, match="does not look like a compare-ds-raw report"):
+        _require_slot_number({"slot_number": "bad"}, path=path)
+
+
+def test_compare_report_slot_change_helpers_reject_bad_nested_shapes(tmp_path: Path) -> None:
+    path = tmp_path / "bad.compare.json"
+    unknown_local_range_counts: Counter[tuple[int, int, int]] = Counter()
+    watch_window_counts: Counter[tuple[int, str]] = Counter()
+    status_candidate_family_counts: Counter[tuple[int, str]] = Counter()
+
+    with pytest.raises(SaveconvError, match="does not look like a compare-ds-raw report"):
+        _append_unknown_range_summaries(
+            {"unknown_local_ranges": "bad"},
+            slot_number=1,
+            path=path,
+            unknown_local_range_counts=unknown_local_range_counts,
+            slot_range_summaries=[],
+        )
+    with pytest.raises(SaveconvError, match="does not look like a compare-ds-raw report"):
+        _append_unknown_range_summaries(
+            {"unknown_local_ranges": ["bad"]},
+            slot_number=1,
+            path=path,
+            unknown_local_range_counts=unknown_local_range_counts,
+            slot_range_summaries=[],
+        )
+    with pytest.raises(SaveconvError, match="does not look like a compare-ds-raw report"):
+        _append_unknown_range_summaries(
+            {"unknown_local_ranges": [{"start": "bad", "end": 1}]},
+            slot_number=1,
+            path=path,
+            unknown_local_range_counts=unknown_local_range_counts,
+            slot_range_summaries=[],
+        )
+    with pytest.raises(SaveconvError, match="does not look like a compare-ds-raw report"):
+        _append_watch_window_summaries(
+            {"watch_window_hits": "bad"},
+            slot_number=1,
+            path=path,
+            watch_window_counts=watch_window_counts,
+            watch_window_summaries=[],
+        )
+    with pytest.raises(SaveconvError, match="does not look like a compare-ds-raw report"):
+        _append_watch_window_summaries(
+            {"watch_window_hits": ["bad"]},
+            slot_number=1,
+            path=path,
+            watch_window_counts=watch_window_counts,
+            watch_window_summaries=[],
+        )
+    with pytest.raises(SaveconvError, match="does not look like a compare-ds-raw report"):
+        _append_watch_window_summaries(
+            {"watch_window_hits": [{"window_id": 7, "count": "bad"}]},
+            slot_number=1,
+            path=path,
+            watch_window_counts=watch_window_counts,
+            watch_window_summaries=[],
+        )
+    with pytest.raises(SaveconvError, match="does not look like a compare-ds-raw report"):
+        _append_status_candidate_summaries(
+            {"status_candidate_family_hits": "bad"},
+            slot_number=1,
+            path=path,
+            status_candidate_family_counts=status_candidate_family_counts,
+            status_candidate_summaries=[],
+        )
+    with pytest.raises(SaveconvError, match="does not look like a compare-ds-raw report"):
+        _append_status_candidate_summaries(
+            {"status_candidate_family_hits": ["bad"]},
+            slot_number=1,
+            path=path,
+            status_candidate_family_counts=status_candidate_family_counts,
+            status_candidate_summaries=[],
+        )
+    with pytest.raises(SaveconvError, match="does not look like a compare-ds-raw report"):
+        _append_status_candidate_summaries(
+            {"status_candidate_family_hits": [{"family_id": 7, "count": "bad"}]},
+            slot_number=1,
+            path=path,
+            status_candidate_family_counts=status_candidate_family_counts,
+            status_candidate_summaries=[],
+        )
 
 
 def test_summarize_ds_inspection_reports_handles_mixed_snapshot_generations(
@@ -572,7 +986,8 @@ def test_summarize_ds_inspection_reports_handles_mixed_snapshot_generations(
         {"era_indicator_candidate": 2, "count": 1},
         {"era_indicator_candidate": 5, "count": 1},
     ]
-    assert summary["confidence_counts"]["canonical.characters.exp"] == {
+    confidence_counts = cast(dict[str, dict[str, int]], summary["confidence_counts"])
+    assert confidence_counts["canonical.characters.exp"] == {
         "provisional": 2
     }
     assert summary["warning_counts"] == [

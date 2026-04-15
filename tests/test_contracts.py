@@ -366,17 +366,21 @@ def test_fixture_manifest_schema_requires_hash_origin_and_usage() -> None:
         Path("schemas/fixture-manifest.schema.json").read_text(encoding="utf-8")
     )
     fixture = schema["properties"]["fixtures"]["items"]
+    required = fixture["required"]
     origin = fixture["properties"]["origin"]
     usage = fixture["properties"]["usage"]
     slot_summary = fixture["properties"]["slot_summary"]
+    experiment = fixture["properties"]["experiment"]
 
     assert schema["properties"]["fixtures"]["minItems"] == 1
-    assert "sha256" in fixture["required"]
-    assert "origin" in fixture["required"]
-    assert "slot_summary" in fixture["required"]
-    assert "usage" in fixture["required"]
+    assert "sha256" in required
+    assert "origin" in required
+    assert "slot_summary" in required
+    assert "usage" in required
+    assert "experiment" not in required
     assert slot_summary["properties"]["occupied_slots"]["uniqueItems"] is True
     assert usage["uniqueItems"] is True
+    assert experiment["type"] == "object"
     assert origin["properties"]["kind"]["enum"] == [
         "public_archive",
         "public_page",
@@ -570,6 +574,12 @@ def test_conversion_report_serializes_schema_shape() -> None:
         "transferred": ["names", "resources", "party"],
         "preserved": ["extras"],
         "blocked": ["inventory"],
+        "preservation_posture": {
+            "source_absent": [],
+            "unresolved_mapping": ["extras.arena"],
+            "archive_exhausted": [],
+            "blocked_on_new_evidence": [],
+        },
         "resolution_status": "needs_decision",
         "continuation_status": "risky",
     }

@@ -98,3 +98,6 @@ gate.
 
 The active work plan for this stream lives in
 [plan.md](/home/auro/code/chrono_trigger_transfer/docs/research/steam-save-decryption/plan.md).
+
+The first repo-owned post-decrypt findings note now lives in
+[initial-field-map.md](/home/auro/code/chrono_trigger_transfer/docs/research/steam-save-decryption/initial-field-map.md).

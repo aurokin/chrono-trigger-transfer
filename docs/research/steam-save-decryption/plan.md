@@ -30,6 +30,91 @@ These points are now closed enough to plan around:
 Open blockers have moved inward from "how do we decrypt this?" to "what is the
 inner save layout and how does the live save folder behave?"
 
+## Autonomous Execution Mode
+
+When running this stream autonomously for a long pass, prefer sustained forward
+progress over stopping at the first hard unknown.
+
+Working posture:
+
+- keep a running queue of confirmed findings, candidate findings, and blockers
+- finish the current low-risk branch before switching to a harder one
+- prefer harvesting three more narrow structural clues over pausing on one deep
+  unresolved semantic question
+- write down blocker evidence as soon as it is clear, then move to the next
+  productive branch
+- only consolidate blockers at the end of the pass unless a blocker would make
+  the rest of the pass misleading
+
+The objective is to maximize completed evidence collection per session, not to
+force premature closure on the hardest open question.
+
+## Blocker Deferral Policy
+
+Default rule:
+
+- defer blockers until the end of the autonomous pass
+
+Do **not** stop the pass just because one of these remains unresolved:
+
+- exact semantics of one candidate byte or small record field
+- `common.bin` still lacking a clean text anchor
+- `key.save_%02d` still absent from the archived corpus
+- one suspected character/progression band failing to map cleanly on the first
+  try
+- live-save generation being temporarily unavailable while archive-only work
+  remains
+
+Instead:
+
+1. record the blocker precisely
+2. classify it as `archive-only blocker`, `live-save blocker`, or
+   `semantic blocker`
+3. continue with the next highest-yield independent task
+
+Only stop early when:
+
+- a missing prerequisite would invalidate the rest of the planned work
+- a result appears inconsistent enough that continued analysis would likely
+  amplify a bad assumption
+- legal, environment, or data-integrity constraints make the next steps unsafe
+
+## Long-Run Autonomous Work Queue
+
+The preferred long autonomous pass order is:
+
+1. Stabilize and extend local tooling.
+   Add or improve scripts that make decryption, diffing, and corpus-wide scans
+   repeatable.
+2. Exhaust archive-only structure extraction.
+   Keep mining the decrypted archive for stable offsets, repeated windows,
+   metadata sidecars, text regions, and compact id tables.
+3. Compare recovered Steam structures against DS and SNES anchors.
+   Use existing DS/SNES knowledge to test whether candidate Steam windows look
+   character-like, inventory-like, timer-like, or progression-like.
+4. Expand documentation while the evidence is fresh.
+   Write short field-map and candidate-structure notes as soon as a repeated
+   pattern becomes stable enough to survive a second pass.
+5. Revisit live-save and executable-specific blockers near the end.
+   Only after archive-only work is saturated should the pass swing back to live
+   save discovery, `key.save_%02d`, or deeper save-write tracing.
+6. Close with one blocker ledger.
+   End the pass with a compact list of what remains blocked, what was learned
+   anyway, and the next highest-yield restart point.
+
+## Preferred Parallelism Inside The Pass
+
+These branches can proceed independently and should not block one another:
+
+- archive-wide decrypted slot comparisons
+- `meta.bin` cleanup and tail classification
+- `common.bin` triage
+- candidate-band mapping against DS/SNES structures
+- executable save-path tracing
+- live-save folder discovery
+
+If one branch stalls, switch to another branch instead of ending the session.
+
 ## Phase 0: Archive Inventory And Decrypt Baseline
 
 - Record the archived Steam corpus as a first-class evidence set:
@@ -135,6 +220,16 @@ Exit criteria:
 - Confirm whether live saves emit `key.save_%02d`.
 - Diff the first and second live saves after one minimal gameplay change.
 - Start field-mapping the decrypted slot payload against known DS/SNES anchors.
+
+## End-Of-Pass Deliverable Shape
+
+An autonomous pass should try to finish with:
+
+- at least one new reusable local script or workflow
+- at least one new repo-owned findings note
+- one narrowed candidate structure or field family
+- one explicit blocker ledger collected at the end rather than interrupting the
+  middle of the pass
 
 ## Local Reference Set
 

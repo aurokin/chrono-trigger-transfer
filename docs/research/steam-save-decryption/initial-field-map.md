@@ -63,7 +63,12 @@ Current local parse result:
 
 This is enough to treat `meta.bin` as a real metadata artifact rather than
 opaque encrypted noise, but not enough yet to claim the entire file is JSON.
-There is still non-JSON trailing content after the readable prefix.
+There is still non-JSON trailing content after the readable prefix. Current
+local parse shows:
+
+- JSON-like prefix length: 447 bytes
+- trailing binary tail length: 9 bytes
+- current trailing-tail hex: `fb0db91d05bf010000`
 
 ## Confirmed Slot-Payload Anchors
 
@@ -86,7 +91,7 @@ Observed offsets in multiple saves:
 | `Epoch` | 2814 | `0x0AFE` |
 
 This region is not plain null-terminated text only. In the baseline sample, it
-looks like length-prefixed ASCII:
+looks like length-prefixed text:
 
 ```text
 05 Crono
@@ -99,16 +104,41 @@ looks like length-prefixed ASCII:
 05 Epoch
 ```
 
+The first seven character names in the sampled corpus currently appear as
+single-byte Latin text, but the Epoch slot is not ASCII-only. In one sampled
+ending save, the same slot contains a length-prefixed multibyte localized
+string rather than the literal ASCII `Epoch`.
+
 So the current safe statement is:
 
 - the decrypted Steam slot payload contains a stable, human-readable,
-  length-prefixed ASCII name table
+  length-prefixed text table
 - the table includes the seven playable-character names and usually the Epoch
   name
 
-One sampled ending save does not contain the literal `Epoch` string at the same
-offset, so the slot still needs broader validation before this becomes a full
-field contract.
+One sampled ending save stores a multibyte localized vehicle name in the same
+slot, so the broader contract is "length-prefixed localized text", not
+"ASCII-only strings".
+
+### 1A. Adjacent small-ID region after the second name pair
+
+Immediately after the repeated `Crono` / `Marle` pair in the same neighborhood,
+the sampled corpus carries a compact region of small numeric values and `0x80`-
+heavy padding.
+
+Examples from chapter-labelled saves:
+
+- `01_millenialfair.bin`: `00 01 80 80 80 80 80 80 80 C0`
+- `09_theendoftime.bin`: `00 01 02 82 82 81 03 80 80 F8`
+- `25_lavosbeckons.bin`: `00 03 05 84 85 84 04 02 01 80`
+
+Current posture:
+
+- this region is clearly structured and progression-sensitive
+- the repeated low-value ids make it a plausible roster / availability /
+  formation-adjacent candidate
+- it is **not** safe yet to claim concrete semantics without controlled Steam
+  saves or stronger cross-reference against DS/SNES state
 
 ### 2. Repeated early header bytes
 
@@ -125,6 +155,33 @@ Observed first-4-byte variants across the current archived corpus include:
 - `0x0000D903`
 
 This is a useful clustering anchor, but not yet a semantic field claim.
+
+### 3. Mid-file repeating hotspot band
+
+Corpus-wide byte-variation scanning over the 44 decrypted slot payloads shows a
+repeatable hotspot band from roughly `0x0441` through `0x0629`.
+
+The highest-signal subranges currently cluster as:
+
+- `0x0441..0x0448` and `0x0471..0x0476`
+- `0x0496..0x049E` and `0x04C6..0x04CE`
+- `0x04F1..0x04F8` and `0x0521..0x0526`
+- `0x0549..0x054F` and `0x0579..0x057E`
+- `0x05A1..0x05A8` and `0x05D1..0x05D6`
+- `0x05F9..0x0600` and `0x0629..0x062E`
+
+Why this matters:
+
+- the pattern is too regular to be random noise
+- several of these subranges appear in offset pairs separated by `0x30`
+- the broader band spacing is consistent with repeated per-entity records or a
+  compact table of progression-sensitive structs
+
+Current posture:
+
+- this is a strong structural clue for future mapping
+- it is **not** yet safe to assign character, inventory, or stat semantics to
+  the band without targeted diffing or cross-reference against DS/SNES anchors
 
 ## What This Means For The Project
 

@@ -38,6 +38,12 @@ The goal is twofold:
     `{"slotInfos": ...}`
   - decrypted slot payloads already expose readable Chrono Trigger strings such
     as `Crono`, `Marle`, `Lucca`, `Robo`, `Frog`, `Ayla`, `Magus`, and `Epoch`
+- Archive-only structure work is now materially stronger than the first
+  hotspot pass:
+  - the mid-file band resolves into a fixed `7 * 0x58` stepped record table
+    beginning at `0x0433`
+  - the post-name region at `0x0B10` now resolves into an 8-byte roster-like
+    vector plus compact packed words
 - `ChronoMod` derives a key from constants embedded in the Chrono Trigger
   executable and applies an 8-byte-header chained block transform over
   encrypted asset payloads. Local validation now shows that the same key
@@ -101,3 +107,12 @@ The active work plan for this stream lives in
 
 The first repo-owned post-decrypt findings note now lives in
 [initial-field-map.md](/home/auro/code/chrono_trigger_transfer/docs/research/steam-save-decryption/initial-field-map.md).
+
+The next structural-diff note now lives in
+[candidate-structure-notes.md](/home/auro/code/chrono_trigger_transfer/docs/research/steam-save-decryption/candidate-structure-notes.md).
+
+The current stepped-record follow-on note now lives in
+[record-table-notes.md](/home/auro/code/chrono_trigger_transfer/docs/research/steam-save-decryption/record-table-notes.md).
+
+The current end-of-pass blocker summary now lives in
+[blocker-ledger.md](/home/auro/code/chrono_trigger_transfer/docs/research/steam-save-decryption/blocker-ledger.md).

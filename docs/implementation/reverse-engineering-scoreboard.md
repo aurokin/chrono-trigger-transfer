@@ -60,6 +60,11 @@ fixtures:
 - The expanded decompressed-overlay sweep now directly attributes several of those anchors in recovered code, especially a larger combined region rooted at `0x0207450E`, literal-`1` ending-driven writes at `0x02073219`, mutable slot-state writes at `0x0207321C`, and a writable feature-bit byte at `0x020745C8` with one recovered field/world-menu writer, but still does not yield direct story/event or era setters.
 - A new provisional slot-local bridge derived from the confirmed `money` anchor now makes three late-band candidates materially stronger: `0x020731F9 -> slot+0x0D41`, `0x0207450E -> slot+0x2056`, and `0x020745C8 -> slot+0x2110`. Current corpus behavior at those candidates cleanly separates early fixtures from advanced / NG+ saves, and the recovered `0x0207450E..0x0207458A` branch now resolves into `2 + 4 + 9 + 15 + 44 + 3 + 48` byte subranges with the clearest late-only diffs landing in the final inferred bestiary-side segment, but it still stops short of write-safe semantic promotion.
 - Name-buffer tail semantics and party-region-adjacent metadata still require controlled fixtures rather than more archive speculation.
+- The Steam `.bin` archive is no longer blocked on speculative crypto: the
+  executable-derived `ChronoMod` key schedule decrypts the archived slot corpus
+  and `meta.bin`, so Steam is now a real supporting cross-reference corpus for
+  later progression and field-layout comparison. The remaining Steam blocker is
+  inner layout mapping, not first-pass decryption.
 
 For the corpus-level command output behind those conclusions, see
 [archive-corpus-summary.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/archive-corpus-summary.md).
@@ -128,7 +133,7 @@ These artifacts stay preserved, but should not drive the next experiment pass.
 - `rom-analysis/ar-codes/notes/stream1-handoff.md`
 - `chrono_trigger_desmume.ds1`
 - `chrono_trigger_desmume_flash_extracted.bin`
-- Steam save corpus
+- Steam save corpus after outer decryption
 - `save-inventory.md`
 - `tools-and-references.md`
 - `phase2-conversion/item-crosswalk.json`

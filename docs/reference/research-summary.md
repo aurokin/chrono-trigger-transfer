@@ -140,8 +140,9 @@ The normalized local archive has now been dispositioned more explicitly:
 - the extracted DeSmuME flash image is preserved as a clean empty template/support
   artifact, and a final savestate carve pass did not surface any additional usable
   gameplay save beyond that erased flash blob
-- the Steam `.bin` corpus is preserved as future evidence inventory, not active
-  roadmap input
+- the Steam `.bin` corpus is now an active research input rather than future
+  inventory only, because executable-derived outer decryption works on the
+  archived slot saves and on `meta.bin`
 - the broader SNES chapter corpus is now explicitly a live regression-hardening
   input rather than just archival preservation
 - a broader CT-012 compare sweep over the expanded DS corpus did not yield a

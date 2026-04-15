@@ -5,46 +5,74 @@ This is the active working plan for Chrono Trigger Steam save analysis.
 ## Questions To Answer
 
 1. Where exactly does the Steam build store its save set on disk?
-2. Which files are required for one valid save slot and which are global?
-3. Are `save_%02d.bin` files encrypted, checksummed, serialized, or layered?
-4. What role does `key.save_%02d` play?
-5. Does the save payload contain a DS-like logical layout, a transformed DS
-   layout, or a separate Steam-native structure?
+2. Which files are required for one valid save slot and which are global, both
+   in the archived corpus and in a fresh live save folder?
+3. What remains inside the decrypted slot payload: plain structs, compressed
+   blocks, serialization framing, checksums, or sub-record tables?
+4. What role does `key.save_%02d` play, and under what circumstances does the
+   live game emit it?
+5. Does the decrypted payload contain a DS-like logical layout, a transformed
+   DS layout, or a separate Steam-native structure?
 6. Can the format be round-tripped safely enough to support future inspection
    or conversion work?
 
-## Phase 0: Baseline Inventory
+## Current Closure Before Phase Work
 
+These points are now closed enough to plan around:
+
+- the archived Steam slot corpus is real and usable
+- the outer save-file crypto is not a blocker anymore
+- `ChronoMod`'s executable-derived key schedule decrypts archived slot files
+  and `meta.bin`
+- the decrypted slot payload is structured and not random
+- `meta.bin` decrypts to metadata with a `slotInfos` JSON-like prefix
+
+Open blockers have moved inward from "how do we decrypt this?" to "what is the
+inner save layout and how does the live save folder behave?"
+
+## Phase 0: Archive Inventory And Decrypt Baseline
+
+- Record the archived Steam corpus as a first-class evidence set:
+  - 44 slot `.bin` files
+  - shared `common.bin`
+  - shared `meta.bin`
+- Preserve per-file sizes, hashes, and decryptability notes for the archive.
+- Produce one repo-local note or script path that reproduces decryption against
+  the archived corpus.
 - Confirm the Windows save-path conventions used by this build under Proton /
   Steam Cloud.
-- Produce the first local save set by creating a new game and saving once.
-- Archive the untouched first-save folder under `local-data/` with provenance
+- Produce the first local live save set by creating a new game and saving once.
+- Archive the untouched live-save folder under `local-data/` with provenance
   notes.
-- Record file sizes, timestamps, and per-file hashes for:
-  `save_%02d.bin`, `key.save_%02d`, `common.bin`, `meta.bin`, and any cloud
-  metadata neighbors.
+- Record file sizes, timestamps, and per-file hashes for the live folder,
+  including `key.save_%02d` if present.
 
 Exit criteria:
 
-- one complete local save-set snapshot exists
-- every file in the save folder is classified as slot-specific or shared
+- the archived corpus has a documented decrypt path
+- one complete live save-set snapshot exists
+- every file in the archived and live save folders is classified as
+  slot-specific or shared
 
 ## Phase 1: Controlled Save Diffs
 
 - Capture minimal-delta save sets:
-  - save immediately after first save
+  - save immediately after first live save
   - change only party leader name if possible
   - save after a tiny resource delta if possible
   - save into a second slot without other changes
-- Diff each file pair independently and record:
+- Diff each file pair independently both before and after decryption, and
+  record:
   - bytes changed
   - whether changes cluster by block size
   - whether `key.save_%02d` changes track `save_%02d.bin`
   - whether `common.bin` / `meta.bin` behave like global indexes
+  - whether decrypted `meta.bin` mirrors live slot timestamps or occupancy
+  - whether decrypted slot payloads expose stable text or obvious record tables
 
 Exit criteria:
 
-- a first block-structure hypothesis exists
+- a first inner block-structure hypothesis exists
 - we know whether slot edits affect one file or several coordinated files
 
 ## Phase 2: Static Analysis
@@ -55,35 +83,43 @@ Exit criteria:
   - classes or functions adjacent to `CloudSave`, `SaveMetaDataManager`,
     `BinaryDeserializer`, and `saveLoadEvent`
   - constants and transforms adjacent to save-read / save-write code
+- Confirm whether save reads directly reuse the `ChronoMod`-visible crypto path
+  or a sibling routine with the same key schedule.
 - Compare the save-path logic against
   [ChronoCrypto.cpp](/home/auro/code/chrono_trigger_transfer/local-data/references/ChronoMod/ChronoCrypto.cpp)
-  to test whether resource crypto and save crypto share a family resemblance.
+  to identify exactly which parts of resource crypto and save crypto are shared
+  and which are save-specific.
 
 Exit criteria:
 
 - at least one concrete save-read/write code path is identified
-- the strongest crypto/integrity hypothesis is backed by code evidence
+- the post-decrypt integrity/serialization hypothesis is backed by code
+  evidence
 
-## Phase 3: Format Recovery
+## Phase 3: Inner Format Recovery
 
 - Attempt minimal tooling to:
-  - strip or validate any outer header
-  - test known transforms against `save_%02d.bin`
-  - detect compression, serialization framing, or block chaining
-  - identify whether decrypted output contains DS-like anchors, text, or
-    obvious structured fields
+  - normalize decrypted slot payloads into stable binary dumps
+  - detect compression, serialization framing, checksums, or sub-record tables
+  - identify DS-like anchors, text regions, metadata tables, and candidate
+    per-character or per-inventory regions
+  - parse decrypted `meta.bin` cleanly and classify any trailing binary region
+  - determine whether `common.bin` uses the same outer decrypt path and whether
+    it contains structured shared state
 - Keep experimental scripts under `local-data/` until the format is stable.
 
 Exit criteria:
 
-- either one slot decrypts/parses into meaningful structure
-- or the blocker is narrowed to one specific missing key/transform step
+- either one slot parses into meaningful field groups
+- or the blocker is narrowed to one specific post-decrypt structure step
 
 ## Phase 4: Cross-Reference Against DS And SNES
 
-- Once any structured Steam layer is recovered, compare it against:
+- Once inner Steam field groups are recovered, compare them against:
   - DS slot layout and confirmed offsets
   - SNES-owned canonical fields already in the repo
+- Use the archived chapter-labeled Steam saves as a progression-side alignment
+  aid when comparing field movement across the corpus.
 - Promote only field families that cross-verify cleanly.
 
 Exit criteria:
@@ -93,11 +129,12 @@ Exit criteria:
 
 ## Immediate Next Actions
 
-- Create the first local Steam save set.
-- Locate the actual save folder under the current Steam/Proton setup.
-- Snapshot the folder and hash every file.
-- Diff the first and second save after one minimal gameplay change.
-- Inspect `ChronoMod` crypto routines for reusable helper logic and constants.
+- Write down the repo-local decryption result for the archived Steam corpus.
+- Locate the actual live save folder under the current Steam/Proton setup.
+- Create the first local Steam save set and snapshot/hash every file.
+- Confirm whether live saves emit `key.save_%02d`.
+- Diff the first and second live saves after one minimal gameplay change.
+- Start field-mapping the decrypted slot payload against known DS/SNES anchors.
 
 ## Local Reference Set
 

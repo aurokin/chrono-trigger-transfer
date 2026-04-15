@@ -93,9 +93,10 @@ direction.
 4. **Action Replay DS code mining.** The first pass is now complete. It
    narrowed the likely save-backed RAM band and produced named Stream 1
    anchors, but it remained evidence-poor for story/event and era semantics.
-5. **Steam save decryption.** Active now that a legal local Steam install
-   exists. Use it as a parallel evidence stream and future-target incubator,
-   not as a replacement for the DS-first path.
+5. **Steam save decryption.** Active, and the outer decryption barrier is now
+   broken for the archived Steam corpus using an executable-derived key
+   schedule corroborated by `ChronoMod`. The remaining work is inner-layout
+   mapping and live-save validation, not first-pass crypto guessing.
 
 ## Working Rules
 

@@ -30,10 +30,19 @@ The goal is twofold:
 - Import inspection did not reveal obvious Windows crypto APIs such as
   `Crypt32` or `BCrypt`, which suggests the save layer may use custom or
   statically linked crypto.
+- The archived Steam corpus under
+  `local-data/agent-ingest/claude-findings/saves/steam/` is now confirmed as a
+  real decryptable corpus, not just future inventory:
+  - 44 slot saves decrypt cleanly from `7896` bytes to `7888` bytes
+  - `meta.bin` decrypts to a JSON-like metadata payload beginning with
+    `{"slotInfos": ...}`
+  - decrypted slot payloads already expose readable Chrono Trigger strings such
+    as `Crono`, `Marle`, `Lucca`, `Robo`, `Frog`, `Ayla`, `Magus`, and `Epoch`
 - `ChronoMod` derives a key from constants embedded in the Chrono Trigger
   executable and applies an 8-byte-header chained block transform over
-  encrypted asset payloads. That does not prove the save layer uses the same
-  routine, but it is the strongest concrete local precedent so far.
+  encrypted asset payloads. Local validation now shows that the same key
+  schedule and outer decrypt path also works on archived Steam save slots and
+  on `meta.bin`.
 - The modding community clearly reversed resource/archive protection early,
   while save-format knowledge appears shallow and fragmented.
 
@@ -57,23 +66,27 @@ This stream covers:
 
 ## Working Assumptions
 
-- Steam save artifacts probably live together as one folder-level save set,
-  not as isolated slot files only.
-- `key.save_%02d` may be per-slot integrity metadata, per-slot crypto
-  material, or both.
-- The Steam layer may reuse DS-derived logical data even if the outer container
-  is custom.
+- Steam save artifacts live as one coordinated save set, not as isolated slot
+  payloads only. The archived corpus already shows slot-local `.bin` files plus
+  shared `common.bin` and `meta.bin`.
+- `key.save_%02d` remains unresolved. The executable references it, but the
+  archived Steam corpus currently does not include matching files.
+- The Steam layer likely has a custom outer container plus an inner structured
+  gameplay payload. The outer crypto is no longer the main blocker.
+- The Steam layer may still reuse DS-derived logical data even if the outer
+  container is custom.
 - Similar Square Enix PC ports from the same era may offer reusable patterns,
   but not necessarily identical keys or file layouts.
 
 ## Deliverables
 
 - a documented Steam save-file inventory and path map
+- a reproducible repo-local decrypt path for archived Steam save artifacts
 - a controlled-diff corpus for one or more Steam slots
 - an explicit statement on whether the save layer is encrypted, checksummed,
   both, or neither
-- either a recovered plaintext/structured layout or a narrow blocker note with
-  the next best attack path
+- either a recovered inner field layout or a narrow blocker note for the
+  remaining post-decrypt structure work
 - promotion candidates for DS/SNES corroboration only after cross-verification
 
 ## Relationship To The Rest Of The Repo

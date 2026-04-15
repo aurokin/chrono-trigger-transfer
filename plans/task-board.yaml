@@ -65,6 +65,7 @@ progress:
     - The normalized SNES archive now has a shortlist-backed regression subset spanning early, midgame, late, endgame, and one mixed valid/invalid-slot public edge case under `local-data/agent-ingest/claude-findings/saves/fixtures.snes.manifest.json`.
     - CT-011 and CT-012 now have dedicated validation notes so future write-surface expansion can be justified field by field instead of by broad profile claims.
     - The normalized local evidence archive under `local-data/agent-ingest/claude-findings/` is now the preserved source for DS corpus analysis, phase2 inventory notes, DeSmuME artifacts, and the larger SNES/Steam fixture sets.
+    - The archived Steam `.bin` corpus is no longer blocked behind a hypothetical encryption barrier: the executable-derived `ChronoMod` key schedule now decrypts the archived slot saves and `meta.bin`, which turns Steam into a real supporting cross-reference corpus for future layout/progression analysis rather than inventory-only preservation.
     - The inventory merge contract in `docs/implementation/inventory-merge-design.md` is now implemented under the default `chrono_trigger.ds.default` migration profile when a decoded target template inventory is available.
 tasks:
   - id: CT-000

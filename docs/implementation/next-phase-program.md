@@ -85,13 +85,15 @@ Repo-facing file targets:
 Expected outputs:
 - one archive-usage note describing what still needs mining
 - one explicit disposition for DeSmuME artifacts
-- one explicit disposition for the Steam corpus
+- one explicit disposition for the Steam corpus now that archived `.bin`
+  decryption is possible
 - one shortlist of additional DS and SNES artifacts worth promoting into active validation
 
 Unlocks:
 - clearer fixture priorities for CT-011 and CT-012
 - better SNES regression inputs
-- decision on whether Steam/DeSmuME deserve active work or only preservation
+- decision on whether Steam deserves active cross-reference work versus future
+  target incubation only, now that the archive is decryptable
 
 ### Stream B — CT-011 Validation Closure
 
@@ -309,7 +311,8 @@ Typical targets:
 - DS EXP ownership if the current corpus remains too divergent
 - era/world write ownership if the `474 -> {2,3}` conflict remains
 - story/event write ownership
-- Steam save integration unless the container/encryption barrier is broken
+- Steam save integration unless the decrypted inner layout, `common.bin`, and
+  any live `key.save_%02d` behavior are closed well enough for safe tooling
 
 ## Recommended Execution Order
 

@@ -47,7 +47,7 @@ This changes the next-pass priority:
 - `overlay_6.bin.decomp` is now the best new write-side target because it
   pairs `0x0207450E` block handling with literal-`1` `0x02073219` updates
 - `overlay_16.bin.decomp` is now the best `0x020745C8` ownership target and
-  currently supplies the only recovered writer in the imported overlays
+  currently supplies the only recovered writer in the full imported overlay set
 - `overlay_12.bin.decomp` remains the best companion target for slot-state and
   save-menu consumers
 - raw compressed overlays should no longer be treated as evidence
@@ -158,6 +158,8 @@ Current foothold:
 - `0x0207321C` and `0x020745C8` now also have direct recovered write sites
 - `0x02073219` is now better modeled as a boolean ending/unlock latch
   candidate than as a general multi-valued byte
+- newly imported overlays `1`, `4`, `5`, `7`, `8`, `10`, `11`, `15`, `17`,
+  and `18` produced no additional exact refs to `0x020745C8` or `0x02073219`
 
 ### Pass C: Expand from anchors into unknown families
 
@@ -227,7 +229,7 @@ Priority adjustment after the decompressed-overlay pass:
    `0x02073219` as a literal `1`.
 3. `FUN_0219CFEC` in `overlay_16.bin.decomp`
    Reason: first recovered function that both reads and writes `0x020745C8`,
-   and the only recovered writer in the imported overlays so far.
+   and the only recovered writer in the full imported overlay set so far.
 4. `FUN_02122C80` and `FUN_02132FEC` in `overlay_9.bin.decomp`
    Reason: direct reads from `0x02073214` and `0x020731F9`.
 5. `FUN_0214FD18` in `overlay_12.bin.decomp`

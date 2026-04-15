@@ -181,6 +181,9 @@ Important nuance:
   option ids `0x1D`, `0x32`, `0x5C`, `0x4C`, `0x54`, and `0x2C` require bits
   `0x01`, `0x02`, `0x04`, `0x08`, `0x10`, and `0x20` respectively, otherwise
   they fall back to id `0x5D`
+- after importing and exact-scanning all 19 decompressed overlays, no
+  additional exact refs to `0x020745C8` or `0x02073219` have surfaced beyond
+  the currently documented sites
 
 ## Current Conclusion
 

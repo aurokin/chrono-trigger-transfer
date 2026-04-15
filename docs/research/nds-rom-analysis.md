@@ -213,6 +213,16 @@ Current foothold:
   - `slot+0x2056..` as an extras / ending-adjacent block
   - `slot+0x2110` as a saturating unlock-bit byte with early `0x00` vs mature
     `0xFF` states
+- inside the inferred `slot+0x2056..0x20D2` block, the staged public ending
+  saves now suggest sparse internal hotspots rather than broad whole-block
+  churn, especially around:
+  - `slot+0x2056..0x205D`
+  - `slot+0x206C..0x2070`
+  - `slot+0x207A..0x2082`
+  - `slot+0x209D..0x20A7`
+- in that same staged sequence, `slot+0x2110` saturates too early to explain
+  the late differences, while `slot+0x0D41` behaves like a coarser gate than
+  the finer-grained `slot+0x2056` substructure
 
 ### Pass C: Expand from anchors into unknown families
 

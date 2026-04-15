@@ -220,10 +220,25 @@ Current foothold:
   - `slot+0x206C..0x2070`
   - `slot+0x207A..0x2082`
   - `slot+0x209D..0x20A7`
+- Capstone-backed overlay-9 writeback recovery now sharpens that larger block
+  into seven concrete internal segments under the same provisional bridge:
+  - `slot+0x2056..0x2057` : 2 bytes
+  - `slot+0x2058..0x205B` : 4 bytes
+  - `slot+0x205C..0x2064` : 9 bytes
+  - `slot+0x2065..0x2073` : 15 bytes
+  - `slot+0x2074..0x209F` : 44 bytes
+  - `slot+0x20A0..0x20A2` : 3 bytes
+  - `slot+0x20A3..0x20D2` : 48 bytes
 - the late hotspot near `slot+0x20A4..0x20A7` is structurally interesting
   because the AR-labeled bestiary slice would begin at about `slot+0x20A3`
   under the same provisional bridge, so part of the sparse late differentiation
   now lines up with the start of the inferred bestiary / monster-album region
+- the staged ending-save sequence now aligns to those segment boundaries:
+  the early `18485.s1 -> 18485.s2 -> 18485.s3` jumps mainly hit the leading
+  `2 + 4 + 9` bytes, the middle `15`- and `44`-byte segments carry most of the
+  intermediate churn, the `3`-byte bridge first moves at `18486.s2`, and the
+  clearest late-only bytes land inside the inferred bestiary-side segment at
+  `slot+0x20A4..0x20A7`
 - in that same staged sequence, `slot+0x2110` saturates too early to explain
   the late differences, while `slot+0x0D41` behaves like a coarser gate than
   the finer-grained `slot+0x2056` substructure

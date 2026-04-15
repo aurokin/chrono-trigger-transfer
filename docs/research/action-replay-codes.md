@@ -199,6 +199,10 @@ Important nuance:
   names
 - but recovered overlay code now treats them as overlapping slices inside one
   larger contiguous `0x7D`-byte region rooted at `0x0207450E`
+- the current Capstone-backed recovery of `FUN_021232E4` now gives the internal
+  split of that `0x7D` region as `2 + 4 + 9 + 15 + 44 + 3 + 48` bytes, with
+  the final 48-byte segment beginning exactly at the AR-labeled bestiary anchor
+  `0x0207455B`
 - overlay `6` now shows that this larger region is not merely displayed by
   menu code; it is actively revisited by ending-related logic that also writes
   the nearby byte at `0x02073219`

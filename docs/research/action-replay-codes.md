@@ -155,7 +155,7 @@ Recovered overlay-backed references currently include:
 | `0x02073219` | write literal `1` in ending-only paths | `overlay_6.bin.decomp` `FUN_02122EAC`, `FUN_021233F4` |
 | `0x0207321C` | read and write | `overlay_12.bin.decomp` `FUN_021216E0` reads; `overlay_0.bin.decomp` `FUN_020FD8AC`, `overlay_6.bin.decomp` `FUN_021247FC` / `FUN_02124B38`, and `overlay_16.bin.decomp` `FUN_02198698` / `FUN_0219C588` write |
 | `0x0207450E..0x0207458A` | direct read/write block plus update-path reads | `overlay_9.bin.decomp` `FUN_021232E4`; `overlay_6.bin.decomp` `FUN_02122EAC`, `FUN_021233F4` |
-| `0x020745C8` | read and written as a bitfield-like byte; current recovered writer sets bits `0x01`, `0x02`, and `0x08` | `overlay_12.bin.decomp` `FUN_0214FD18` reads; `overlay_16.bin.decomp` `FUN_0219CFEC` reads and sets bits in place |
+| `0x020745C8` | read and written as a bitfield-like byte; current recovered writer sets bits `0x01`, `0x02`, and `0x08`, while the save-menu consumer gates six option ids through bits `0x01..0x20` and remaps missing ones to fallback id `0x5D` | `overlay_12.bin.decomp` `FUN_0214FD18` reads; `overlay_16.bin.decomp` `FUN_0219CFEC` reads and sets bits in place |
 
 The overlay pass also recovered repeated `+0x2800` slot-local offset math,
 which is the first trustworthy code-side corroboration of the DS slot stride
@@ -177,6 +177,10 @@ Important nuance:
 - within the imported overlays, `FUN_0219CFEC` is the only recovered writer to
   `0x020745C8`, and it sets bits `0x01`, `0x02`, and `0x08` while consulting
   exact progression thresholds / flags
+- `FUN_0214FD18` now gives the consumer-side mapping for that same byte:
+  option ids `0x1D`, `0x32`, `0x5C`, `0x4C`, `0x54`, and `0x2C` require bits
+  `0x01`, `0x02`, `0x04`, `0x08`, `0x10`, and `0x20` respectively, otherwise
+  they fall back to id `0x5D`
 
 ## Current Conclusion
 

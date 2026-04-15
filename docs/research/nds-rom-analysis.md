@@ -26,7 +26,9 @@ already produced direct references into the AR-derived save-backed RAM band:
 - `overlay_12.bin.decomp`
   - `FUN_021216E0` reads `0x0207321C`
   - `FUN_02122898` reads `0x02073214`
-  - `FUN_0214FD18` reads `0x020731FC` and `0x020745C8`
+  - `FUN_0214FD18` reads `0x020731FC` and `0x020745C8`, gating six menu
+    option ids through bits `0x01..0x20` and remapping missing ones to
+    fallback id `0x5D`
 - full overlay sweep additions
   - `overlay_6.bin.decomp` (`cEnding`)
     - `FUN_02122EAC` and `FUN_021233F4` both re-copy the same `0x7D` block
@@ -229,7 +231,8 @@ Priority adjustment after the decompressed-overlay pass:
 4. `FUN_02122C80` and `FUN_02132FEC` in `overlay_9.bin.decomp`
    Reason: direct reads from `0x02073214` and `0x020731F9`.
 5. `FUN_0214FD18` in `overlay_12.bin.decomp`
-   Reason: direct reads from `0x020731FC` and `0x020745C8`.
+   Reason: direct reads from `0x020731FC` and `0x020745C8`, plus the first
+   recovered consumer-side mapping from `0x020745C8` bits to menu option ids.
 6. ARM9 startup/backup branch (`FUN_02000800`, `FUN_02000BCC`)
    Reason: still relevant for serializer entry and backup plumbing, but no
    longer the only productive branch.

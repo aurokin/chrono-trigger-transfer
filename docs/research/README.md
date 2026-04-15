@@ -19,7 +19,8 @@ Active streams:
 - [snes-rom-cross-ref.md](/home/auro/code/chrono_trigger_transfer/docs/research/snes-rom-cross-ref.md)
 - [statistical-corpus.md](/home/auro/code/chrono_trigger_transfer/docs/research/statistical-corpus.md)
 - [action-replay-codes.md](/home/auro/code/chrono_trigger_transfer/docs/research/action-replay-codes.md)
-- [steam-decryption.md](/home/auro/code/chrono_trigger_transfer/docs/research/steam-decryption.md)
+- [steam-save-decryption/README.md](/home/auro/code/chrono_trigger_transfer/docs/research/steam-save-decryption/README.md)
+- [steam-save-decryption/plan.md](/home/auro/code/chrono_trigger_transfer/docs/research/steam-save-decryption/plan.md)
 
 ## Relationship To Existing Plans
 
@@ -92,8 +93,9 @@ direction.
 4. **Action Replay DS code mining.** The first pass is now complete. It
    narrowed the likely save-backed RAM band and produced named Stream 1
    anchors, but it remained evidence-poor for story/event and era semantics.
-5. **Steam save decryption.** Deferred. Requires a purchased Steam copy of
-   CT. Revisit only if Stream 1 stalls.
+5. **Steam save decryption.** Active now that a legal local Steam install
+   exists. Use it as a parallel evidence stream and future-target incubator,
+   not as a replacement for the DS-first path.
 
 ## Working Rules
 

@@ -52,7 +52,8 @@ result and use the lower-level planner arrays only when you need diagnostics.
 - [research/snes-rom-cross-ref.md](/home/auro/code/chrono_trigger_transfer/docs/research/snes-rom-cross-ref.md)
 - [research/statistical-corpus.md](/home/auro/code/chrono_trigger_transfer/docs/research/statistical-corpus.md)
 - [research/action-replay-codes.md](/home/auro/code/chrono_trigger_transfer/docs/research/action-replay-codes.md)
-- [research/steam-decryption.md](/home/auro/code/chrono_trigger_transfer/docs/research/steam-decryption.md)
+- [research/steam-save-decryption/README.md](/home/auro/code/chrono_trigger_transfer/docs/research/steam-save-decryption/README.md)
+- [research/steam-save-decryption/plan.md](/home/auro/code/chrono_trigger_transfer/docs/research/steam-save-decryption/plan.md)
 
 Research docs are evidence, not contract. Findings only enter Layer 2 or the
 `data/` truth set through the existing promotion gate.

@@ -34,6 +34,7 @@ already produced direct references into the AR-derived save-backed RAM band:
     - `FUN_02122EAC` and `FUN_021233F4` both re-copy the same `0x7D` block
       rooted at `0x0207450E` and write `0x02073219` as a literal `1`
     - `FUN_021247FC` and `FUN_02124B38` write `0x0207321C`
+    - `FUN_02124B38` also clears `0x02073219` back to `0`
   - `overlay_16.bin.decomp` (`cFieldMenu`, `cWorldMenu`)
     - `FUN_02198698` and `FUN_0219C588` write `0x0207321C`
     - `FUN_0219CFEC` both reads and writes `0x020745C8`, setting bits `0x01`,
@@ -51,6 +52,8 @@ This changes the next-pass priority:
 - `overlay_12.bin.decomp` remains the best companion target for slot-state and
   save-menu consumers
 - raw compressed overlays should no longer be treated as evidence
+- the ARM9 revisit still does not expose a credible save-commit routine for
+  these anchors; the currently productive branch is still overlay-first
 - a first runtime cross-check path now exists through the melonDS 1.1 AppImage
   GDB stub, but title-screen samples must be treated carefully because they
   can still be pre-slot-load UI state rather than live save-backed data
@@ -200,8 +203,9 @@ Current foothold:
 - slot-state bytes near `0x020731F9`, `0x020731FC`, `0x02073214`, and
   `0x0207321C` now have direct recovered read sites
 - `0x0207321C` and `0x020745C8` now also have direct recovered write sites
-- `0x02073219` is now better modeled as a boolean ending/unlock latch
-  candidate than as a general multi-valued byte
+- `0x02073219` is no longer well-modeled as a one-way latch:
+  ending-overlay work now shows both set-to-`1` and clear-to-`0` paths, which
+  makes it a better fit for mutable ending/menu control state
 - newly imported overlays `1`, `4`, `5`, `7`, `8`, `10`, `11`, `15`, `17`,
   and `18` produced no additional exact refs to `0x020745C8` or `0x02073219`
 - the first provisional slot-local bridge now points at:
@@ -242,6 +246,10 @@ Current foothold:
 - in that same staged sequence, `slot+0x2110` saturates too early to explain
   the late differences, while `slot+0x0D41` behaves like a coarser gate than
   the finer-grained `slot+0x2056` substructure
+- the bridge should currently stay narrow:
+  do not extend it yet to `0x02073219` or `0x0207321C`, because deeper overlay
+  work now shows both bytes behaving like mutable selector/control state rather
+  than stable payload mirrored into the late save band
 
 ### Pass C: Expand from anchors into unknown families
 

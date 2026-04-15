@@ -11,6 +11,45 @@ ARM9 binary of the NDS ROM this repo already owns, then use that code to
 derive the full DS save layout for every field family currently classified
 as `unknown` or `candidate`.
 
+## Current Status
+
+Stream 1 is now past pure ARM9 anchor hunting.
+
+A first decompressed-overlay pass under `local-data/rom-analysis/nds/` has
+already produced direct references into the AR-derived save-backed RAM band:
+
+- `overlay_9.bin.decomp`
+  - `FUN_02122C80` reads `0x02073214`
+  - `FUN_021232E4` reads `0x020731F9`, reads `0x0207450E..0x02074510`, and
+    writes one logical `0x7D`-byte region spanning `0x0207450E..0x0207458A`
+  - `FUN_02132FEC` also reads `0x020731F9`
+- `overlay_12.bin.decomp`
+  - `FUN_021216E0` reads `0x0207321C`
+  - `FUN_02122898` reads `0x02073214`
+  - `FUN_0214FD18` reads `0x020731FC` and `0x020745C8`
+- full overlay sweep additions
+  - `overlay_6.bin.decomp` (`cEnding`)
+    - `FUN_02122EAC` and `FUN_021233F4` both re-copy the same `0x7D` block
+      rooted at `0x0207450E` and write `0x02073219` as a literal `1`
+    - `FUN_021247FC` and `FUN_02124B38` write `0x0207321C`
+  - `overlay_16.bin.decomp` (`cFieldMenu`, `cWorldMenu`)
+    - `FUN_02198698` and `FUN_0219C588` write `0x0207321C`
+    - `FUN_0219CFEC` both reads and writes `0x020745C8`, setting bits `0x01`,
+      `0x02`, and `0x08`
+  - `overlay_0.bin.decomp` (`cFieldMenuAccess`)
+    - `FUN_020FD8AC` writes `0x0207321C`
+
+This changes the next-pass priority:
+
+- `overlay_9.bin.decomp` is now the best current Stream 1 binding target
+- `overlay_6.bin.decomp` is now the best new write-side target because it
+  pairs `0x0207450E` block handling with literal-`1` `0x02073219` updates
+- `overlay_16.bin.decomp` is now the best `0x020745C8` ownership target and
+  currently supplies the only recovered writer in the imported overlays
+- `overlay_12.bin.decomp` remains the best companion target for slot-state and
+  save-menu consumers
+- raw compressed overlays should no longer be treated as evidence
+
 ## Questions Closed By This Stream If Successful
 
 - Where is DS `current_mp` inside the 96-byte character block?
@@ -103,6 +142,21 @@ Success condition:
   - bestiary
   - extra modes
 
+Current foothold:
+
+- bestiary / extras-adjacent save-band ranges now have direct recovered
+  overlay-9 read/write provenance
+- the public AR widths for extras and bestiary now look like named slices
+  inside one larger recovered block rooted at `0x0207450E`
+- ending overlay code now reuses that same larger block and pairs it with
+  `0x02073219` literal-`1` writes
+- slot-local `+0x2800` math is now visible in decompressed overlay code
+- slot-state bytes near `0x020731F9`, `0x020731FC`, `0x02073214`, and
+  `0x0207321C` now have direct recovered read sites
+- `0x0207321C` and `0x020745C8` now also have direct recovered write sites
+- `0x02073219` is now better modeled as a boolean ending/unlock latch
+  candidate than as a general multi-valued byte
+
 ### Pass C: Expand from anchors into unknown families
 
 Objective:
@@ -160,6 +214,25 @@ Use this order. It favors easiest-to-recognize signatures first.
    Reason: more verbose to untangle, but high value once the save routine is found.
 7. NG+ at `0x02073219`
    Reason: useful semantic check once the serializer path is already located.
+
+Priority adjustment after the decompressed-overlay pass:
+
+1. `FUN_021232E4` in `overlay_9.bin.decomp`
+   Reason: first recovered function with direct reads and writes inside
+   `0x0207450E..0x0207455C`.
+2. `FUN_02122EAC` and `FUN_021233F4` in `overlay_6.bin.decomp`
+   Reason: both reuse the same `0x7D` block rooted at `0x0207450E` and write
+   `0x02073219` as a literal `1`.
+3. `FUN_0219CFEC` in `overlay_16.bin.decomp`
+   Reason: first recovered function that both reads and writes `0x020745C8`,
+   and the only recovered writer in the imported overlays so far.
+4. `FUN_02122C80` and `FUN_02132FEC` in `overlay_9.bin.decomp`
+   Reason: direct reads from `0x02073214` and `0x020731F9`.
+5. `FUN_0214FD18` in `overlay_12.bin.decomp`
+   Reason: direct reads from `0x020731FC` and `0x020745C8`.
+6. ARM9 startup/backup branch (`FUN_02000800`, `FUN_02000BCC`)
+   Reason: still relevant for serializer entry and backup plumbing, but no
+   longer the only productive branch.
 
 ## Evidence Capture Format
 

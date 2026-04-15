@@ -140,6 +140,44 @@ The local handoff note already records the reasoning behind those searches:
 
 - `local-data/rom-analysis/ar-codes/notes/stream1-handoff.md`
 
+## Stream 1 Corroboration
+
+The first decompressed-overlay pass has now confirmed that these AR anchors are
+not just speculative search seeds.
+
+Recovered overlay-backed references currently include:
+
+| Anchor | Current recovered use | Source |
+|---|---|---|
+| `0x020731F9` | read, bit-tested | `overlay_9.bin.decomp` `FUN_021232E4`, `FUN_02132FEC` |
+| `0x020731FC` | read | `overlay_12.bin.decomp` `FUN_0214FD18`; `overlay_13.bin.decomp` additional rear/wireless-menu consumers |
+| `0x02073214` | read | `overlay_9.bin.decomp` `FUN_02122C80`; `overlay_12.bin.decomp` `FUN_02122898` and others; full-sweep consumers also exist in overlays `0`, `2`, `3`, `13`, `14`, and `16` |
+| `0x02073219` | write literal `1` in ending-only paths | `overlay_6.bin.decomp` `FUN_02122EAC`, `FUN_021233F4` |
+| `0x0207321C` | read and write | `overlay_12.bin.decomp` `FUN_021216E0` reads; `overlay_0.bin.decomp` `FUN_020FD8AC`, `overlay_6.bin.decomp` `FUN_021247FC` / `FUN_02124B38`, and `overlay_16.bin.decomp` `FUN_02198698` / `FUN_0219C588` write |
+| `0x0207450E..0x0207458A` | direct read/write block plus update-path reads | `overlay_9.bin.decomp` `FUN_021232E4`; `overlay_6.bin.decomp` `FUN_02122EAC`, `FUN_021233F4` |
+| `0x020745C8` | read and written as a bitfield-like byte; current recovered writer sets bits `0x01`, `0x02`, and `0x08` | `overlay_12.bin.decomp` `FUN_0214FD18` reads; `overlay_16.bin.decomp` `FUN_0219CFEC` reads and sets bits in place |
+
+The overlay pass also recovered repeated `+0x2800` slot-local offset math,
+which is the first trustworthy code-side corroboration of the DS slot stride
+used by the existing adapter.
+
+Important nuance:
+
+- the public AR labels `Extra Modes bitmap` (`0x72` bytes at `0x0207450E`) and
+  `Monster Album / bestiary` (`0x25` bytes at `0x0207455B`) are still useful
+  names
+- but recovered overlay code now treats them as overlapping slices inside one
+  larger contiguous `0x7D`-byte region rooted at `0x0207450E`
+- overlay `6` now shows that this larger region is not merely displayed by
+  menu code; it is actively revisited by ending-related logic that also writes
+  the nearby byte at `0x02073219`
+- both recovered `0x02073219` stores are hardcoded `1`, which now makes that
+  byte look more like a boolean ending/unlock latch than a general-purpose
+  counter
+- within the imported overlays, `FUN_0219CFEC` is the only recovered writer to
+  `0x020745C8`, and it sets bits `0x01`, `0x02`, and `0x08` while consulting
+  exact progression thresholds / flags
+
 ## Current Conclusion
 
 Stream 4 is no longer an open-ended web-mining task.
@@ -148,6 +186,7 @@ Its useful outputs are now:
 
 - one narrowed save-backed RAM band
 - one named anchor set for Stream 1
+- one partially corroborated recovered-anchor set from Stream 1 overlay code
 - one negative result: public CT DS AR listings are evidence-poor for
   story/event and era semantics
 

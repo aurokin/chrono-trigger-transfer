@@ -153,6 +153,11 @@
 
 ## Operating Rules
 
+- Never commit raw saves, ROMs, emulator states, extracted ROM binaries, tool
+  binaries, or cloned reference repos. Keep those payloads in ignored
+  `local-data/` folders only.
+- Track only safe metadata and conclusions: scaffold docs, schemas, hashes,
+  provenance, curated research notes, and non-infringing derived findings.
 - Treat unconfirmed or partially mapped fields as unknown, not zero/default.
 - Keep parser, planner, writer, and wrapper logic separate.
 - Writers may apply only explicit plan writes.

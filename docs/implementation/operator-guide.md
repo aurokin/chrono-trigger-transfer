@@ -202,6 +202,60 @@ otherwise tied.
 
 Use this when you want to inspect the ranked options yourself before writing.
 
+## Validate The Curated Template Catalog
+
+Before relying on local curated template files, validate the tracked catalog
+metadata against the raw bytes available on this machine:
+
+```bash
+uv run ct-convert validate-ds-template-catalog
+```
+
+Use `--root <path>` when running outside the repository root, because catalog
+template paths are stored relative to the repo. Use
+`--exclude-supporting-only` when you only want to check templates that can be
+selected without supporting-only entries.
+
+The command prints JSON and returns a non-zero exit code when any catalog entry
+is missing, has an invalid checksum, or decodes to a different active party,
+map, position, or progression band than the catalog claims. This is the
+preflight check for local template provenance before batch migration or
+controlled fixture analysis.
+
+## Batch Auto-Migration Dry Runs
+
+Use the SNES fixture manifest batch runner when you want to see how the current
+auto-selection model behaves across a corpus:
+
+```bash
+uv run ct-convert batch-auto-snes-to-ds \
+  --manifest local-data/path/to/fixtures.snes.manifest.json \
+  --dry-run \
+  --out-report batch.auto-snes-to-ds.report.json
+```
+
+The command validates the fixture manifest, runs the same curated-template
+auto-selection path for each occupied SNES raw slot, and writes one aggregate
+JSON report. Each entry records the inferred source band, selected template,
+template compatibility, outcome summary, and any per-slot failure.
+
+Batch mode is intentionally dry-run-only for now. Real output fan-out still
+needs an explicit output directory and naming policy before it should write
+multiple DS saves.
+
+Summarize one or more batch reports when you want the corpus-level decision
+surface instead of per-slot detail:
+
+```bash
+uv run ct-convert summarize-batch-auto-snes-to-ds \
+  batch.auto-snes-to-ds.report.json
+```
+
+The summary groups source bands, selected templates, template families,
+compatibility classes, continuation statuses, blocked groups, and risk entries.
+Use this output to decide whether the next work is more DS templates, better
+SNES banding, compatibility-score changes, or controlled progression fixtures.
+
 Within the same score tier, ranking now surfaces distinct fixture families
 before extra slots from the same file. That makes the top few results more
 useful when you are comparing candidate templates by hand. It also prefers

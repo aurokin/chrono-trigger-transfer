@@ -1,14 +1,53 @@
 /local-data/*
 !/local-data/README.md
+!/local-data/agent-ingest/
+!/local-data/rom-analysis/
 !/local-data/roms/
+!/local-data/runtime-probe/
 !/local-data/saves/
+!/local-data/tools/
 !/local-data/references/
+/local-data/agent-ingest/*
+!/local-data/agent-ingest/.gitignore
+!/local-data/agent-ingest/README.md
+/local-data/rom-analysis/*
+!/local-data/rom-analysis/.gitignore
+!/local-data/rom-analysis/README.md
 /local-data/roms/*
 !/local-data/roms/.gitignore
+!/local-data/roms/README.md
+/local-data/runtime-probe/*
+!/local-data/runtime-probe/.gitignore
+!/local-data/runtime-probe/README.md
 /local-data/saves/*
 !/local-data/saves/.gitignore
+!/local-data/saves/README.md
+/local-data/tools/*
+!/local-data/tools/.gitignore
+!/local-data/tools/README.md
 /local-data/references/*
 !/local-data/references/.gitignore
+!/local-data/references/README.md
+
+# Save games, ROMs, emulator state/container files, and extracted binary
+# payloads must never be hosted in git. Keep them under local-data/.
+*.srm
+*.sav
+*.dsv
+*.nds
+*.sfc
+*.smc
+*.gb
+*.gbc
+*.gba
+*.nes
+*.bin
+*.duc
+*.dst
+*.ds1
+*.state
+*.state[0-9]
+*.zst
 
 # Python / tooling
 /.venv/

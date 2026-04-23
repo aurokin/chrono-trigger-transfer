@@ -19,6 +19,7 @@ Active streams:
 - [snes-rom-cross-ref.md](/home/auro/code/chrono_trigger_transfer/docs/research/snes-rom-cross-ref.md)
 - [statistical-corpus.md](/home/auro/code/chrono_trigger_transfer/docs/research/statistical-corpus.md)
 - [action-replay-codes.md](/home/auro/code/chrono_trigger_transfer/docs/research/action-replay-codes.md)
+- [ds-steam-gate-alignment.md](/home/auro/code/chrono_trigger_transfer/docs/research/ds-steam-gate-alignment.md)
 - [steam-save-decryption/README.md](/home/auro/code/chrono_trigger_transfer/docs/research/steam-save-decryption/README.md)
 - [steam-save-decryption/plan.md](/home/auro/code/chrono_trigger_transfer/docs/research/steam-save-decryption/plan.md)
 
@@ -97,6 +98,10 @@ direction.
    broken for the archived Steam corpus using an executable-derived key
    schedule corroborated by `ChronoMod`. The remaining work is inner-layout
    mapping and live-save validation, not first-pass crypto guessing.
+6. **DS / Steam gate alignment.** Active as a cross-corpus support stream.
+   The first useful result is a shared mask-like ladder between DS
+   `slot+0x0D41` and Steam `0x0B18`, with the DS byte still treated as a
+   candidate/template-selection signal rather than write-owned truth.
 
 ## Working Rules
 

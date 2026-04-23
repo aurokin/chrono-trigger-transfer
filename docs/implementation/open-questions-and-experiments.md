@@ -58,16 +58,28 @@ What we know:
 - Timer is at slot-local `0x0D4C` (u32le, total seconds) with a mirror at `0x21E8`
 - Map ID is at slot-local `0x0428` (u16le, SNES-compatible direct copy)
 - The DS version added new event/variable space according to Chrono Compendium’s note
+- `slot+0x0D41` is now the strongest coarse gate candidate. It shares a
+  mask-like value ladder with Steam `0x0B18`, and the current ROM/static bridge
+  maps RAM `0x020731F9` to this slot-local byte.
+- The inferred late block `slot+0x2056..0x20D2` now has a working segment
+  model: `2 + 4 + 9 + 15 + 44 + 3 + 48` bytes. The first two segments look
+  like coarse family selectors, while `0x2074..0x209F` carries the densest
+  archive variation.
 
 What we still do not know:
 - a trustworthy map for the story/event flag blocks
 - era/world indicator (only 3 of ~7 values confirmed)
 - postgame / NG+ semantics
+- whether `0x0D41` represents story progress, menu availability, roster
+  availability, or only a template/progression family signal
+- whether the `0x2056..0x20D2` block should ever be synthesized, or only
+  preserved/copied from the selected DS template
 
 ### Current policy
 v2 writes timer only. DS read-side extraction now exposes map ID and packed
 coordinates canonically, but world/map writes, story flags, and era remain
 preserve-target until the source word is split cleanly.
+The `0x0D41`, `0x2056..0x20D2`, and `0x2110` candidates are not write-owned.
 
 ## Q4 — What are the adjacent DS metadata fields near the confirmed party region? **[PARTIALLY RESOLVED]**
 The active-party roster order is now verified:
@@ -163,6 +175,15 @@ Method:
 
 Deliverable:
 - `ds_progress_notes.md`
+
+Current priority:
+- First isolate `slot+0x0D41` with surrounding bytes `0x0D5C`, `0x0D70`, and
+  `0x2110`.
+- Then drill into the `slot+0x2056..0x20D2` segment family, especially the
+  coarse selector bytes at `0x2056..0x205B` and high-variation segment
+  `0x2074..0x209F`.
+- Runtime validation should sample RAM `0x020731F9`, `0x0207450E..0x0207458A`,
+  and `0x020745C8` only after a slot has been fully loaded in-game.
 
 ## Experiment E6 — SNES↔DS item crosswalk **[RESOLVED]**
 Resolved as a read-side crosswalk. The crosswalk uses structural rules (identity for weapons, sequential 1-based for all other categories) rather than name-matching, which sidesteps the renamed-label problem entirely. Implemented in `src/saveconv/games/chrono_trigger/crosswalk.py`. Verification: consumable IDs name-matched 22/24 against 100% save extraction; equipment decoded across 3 real saves.

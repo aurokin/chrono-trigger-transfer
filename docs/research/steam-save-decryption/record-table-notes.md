@@ -155,6 +155,19 @@ What is stable enough to say:
 This strengthens the earlier interpretation that the region is
 roster/availability-adjacent rather than opaque padding.
 
+Follow-on DS alignment:
+
+- the low byte at `0x0B18` now shares the mask-like values `0xC0`, `0xE8`,
+  `0xF8`, `0xFC`, and `0xFE` with DS slot-local `0x0D41`
+- the Steam byte behaves like a coarse story-order ladder, while DS `0x0D41`
+  is mixed with adjacent DS bytes and template family
+- this strengthens `0x0D41` as a DS runtime/template-selection probe target,
+  but does not make either field write-owned
+
+See
+[ds-steam-gate-alignment.md](/home/auro/code/chrono_trigger_transfer/docs/research/ds-steam-gate-alignment.md)
+for the cross-version note.
+
 ## Localized Outlier Handling
 
 `X12_dreamsepilogue.bin` remains a special case:

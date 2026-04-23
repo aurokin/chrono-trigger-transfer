@@ -1227,6 +1227,35 @@ def build_experiment_assessment(
         reasons.append("multiple semantic values changed")
     if diagnostic_changes:
         reasons.append("diagnostic metadata changed")
+    return {
+        "status": "contaminated" if reasons else "clean_candidate",
+        "change_profile": _experiment_change_profile(
+            header_changed_offsets=header_changed_offsets,
+            tail_changed_offsets=tail_changed_offsets,
+            unknown_slot_changed_offsets=unknown_slot_changed_offsets,
+            diagnostic_changes=diagnostic_changes,
+            semantic_value_units_changed=semantic_value_units_changed,
+            semantic_domains_changed=semantic_domains_changed,
+            reasons=reasons,
+        ),
+        "semantic_fields_changed": semantic_fields_changed,
+        "semantic_value_units_changed": semantic_value_units_changed,
+        "semantic_domains_changed": semantic_domains_changed,
+        "reasons": reasons,
+        "note": EXPERIMENT_ASSESSMENT_NOTE,
+    }
+
+
+def _experiment_change_profile(
+    *,
+    header_changed_offsets: list[int],
+    tail_changed_offsets: list[int],
+    unknown_slot_changed_offsets: list[int],
+    diagnostic_changes: list[dict[str, object]],
+    semantic_value_units_changed: list[str],
+    semantic_domains_changed: list[str],
+    reasons: list[str],
+) -> str:
     if (
         diagnostic_changes
         and not header_changed_offsets
@@ -1234,12 +1263,12 @@ def build_experiment_assessment(
         and not semantic_value_units_changed
         and not unknown_slot_changed_offsets
     ):
-        change_profile = "diagnostic_only"
-    elif not reasons and not semantic_value_units_changed:
-        change_profile = "no_op_baseline"
-    elif not reasons and is_progress_movement_bundle(semantic_value_units_changed):
-        change_profile = "movement_bundle"
-    elif (
+        return "diagnostic_only"
+    if not reasons and not semantic_value_units_changed:
+        return "no_op_baseline"
+    if not reasons and is_progress_movement_bundle(semantic_value_units_changed):
+        return "movement_bundle"
+    if (
         not header_changed_offsets
         and not tail_changed_offsets
         and not diagnostic_changes
@@ -1247,17 +1276,7 @@ def build_experiment_assessment(
         and semantic_domains_changed == ["progress"]
         and len(semantic_value_units_changed) == 1
     ):
-        change_profile = "progression_hotspot_probe"
-    elif not reasons and len(semantic_value_units_changed) == 1:
-        change_profile = "single_value_probe"
-    else:
-        change_profile = "contaminated"
-    return {
-        "status": "contaminated" if reasons else "clean_candidate",
-        "change_profile": change_profile,
-        "semantic_fields_changed": semantic_fields_changed,
-        "semantic_value_units_changed": semantic_value_units_changed,
-        "semantic_domains_changed": semantic_domains_changed,
-        "reasons": reasons,
-        "note": EXPERIMENT_ASSESSMENT_NOTE,
-    }
+        return "progression_hotspot_probe"
+    if not reasons and len(semantic_value_units_changed) == 1:
+        return "single_value_probe"
+    return "contaminated"

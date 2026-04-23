@@ -246,6 +246,10 @@ Current foothold:
 - in that same staged sequence, `slot+0x2110` saturates too early to explain
   the late differences, while `slot+0x0D41` behaves like a coarser gate than
   the finer-grained `slot+0x2056` substructure
+- the first DS / Steam cross-corpus pass now strengthens `slot+0x0D41`:
+  DS `0x0D41` shares the mask-like values `0xC0`, `0xE8`, `0xF8`, `0xFC`,
+  and `0xFE` with Steam `0x0B18`. See
+  [ds-steam-gate-alignment.md](/home/auro/code/chrono_trigger_transfer/docs/research/ds-steam-gate-alignment.md).
 - the bridge should currently stay narrow:
   do not extend it yet to `0x02073219` or `0x0207321C`, because deeper overlay
   work now shows both bytes behaving like mutable selector/control state rather

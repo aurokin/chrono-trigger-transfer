@@ -52,6 +52,11 @@ from saveconv.games.chrono_trigger.adapters.snes_analysis import (
 from saveconv.games.chrono_trigger.adapters.snes_analysis import (
     default_snapshot_path as default_snes_snapshot_path,
 )
+from saveconv.games.chrono_trigger.batch_auto import (
+    build_batch_auto_snes_to_ds_report,
+    summarize_batch_auto_snes_to_ds_reports,
+)
+from saveconv.games.chrono_trigger.catalog_validation import validate_ds_template_catalog
 from saveconv.games.chrono_trigger.directions.ds_to_snes import (
     DsToSnesDirection,
     get_write_target_profile,
@@ -376,6 +381,71 @@ def build_parser() -> argparse.ArgumentParser:
         help="Exclude supporting-only catalog templates from the ranking output.",
     )
     rank_ds_templates.set_defaults(handler=run_rank_ds_templates)
+    validate_catalog = subparsers.add_parser(
+        "validate-ds-template-catalog",
+        help="Validate curated DS template catalog entries against local save bytes.",
+    )
+    validate_catalog.add_argument(
+        "--root",
+        default=".",
+        help="Root used to resolve relative catalog paths. Defaults to the current directory.",
+    )
+    validate_catalog.add_argument(
+        "--exclude-supporting-only",
+        action="store_true",
+        help="Skip supporting-only catalog templates during validation.",
+    )
+    validate_catalog.set_defaults(handler=run_validate_ds_template_catalog)
+    batch_auto = add_resolution_args(
+        subparsers.add_parser(
+            "batch-auto-snes-to-ds",
+            help="Dry-run auto SNES-to-DS migration across a SNES fixture manifest.",
+        )
+    )
+    batch_auto.add_argument(
+        "--manifest",
+        required=True,
+        help="Path to a validated fixture manifest containing SNES raw fixtures.",
+    )
+    batch_auto.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Required. Batch mode currently emits dry-run planning reports only.",
+    )
+    batch_auto.add_argument(
+        "--out-report",
+        required=True,
+        help="Path to write the aggregate batch JSON report.",
+    )
+    batch_auto.add_argument(
+        "--template-root",
+        default=".",
+        help="Root used to resolve relative curated DS template paths.",
+    )
+    batch_auto.add_argument(
+        "--target-profile",
+        choices=[profile.profile_id for profile in available_target_profiles()],
+        help=(
+            "Capability-profile override. Defaults to chrono_trigger.ds.default, "
+            "matching the standard auto migration surface."
+        ),
+    )
+    batch_auto.add_argument(
+        "--exclude-supporting-only",
+        action="store_true",
+        help="Do not consider supporting-only catalog templates.",
+    )
+    batch_auto.set_defaults(handler=run_batch_auto_snes_to_ds)
+    summarize_batch_auto = subparsers.add_parser(
+        "summarize-batch-auto-snes-to-ds",
+        help="Aggregate one or more batch auto SNES-to-DS JSON reports.",
+    )
+    summarize_batch_auto.add_argument(
+        "paths",
+        nargs="+",
+        help="Path(s) to batch-auto-snes-to-ds JSON reports.",
+    )
+    summarize_batch_auto.set_defaults(handler=run_summarize_batch_auto_snes_to_ds)
     auto_snes_to_ds = add_resolution_args(
         subparsers.add_parser(
             "auto-snes-to-ds",
@@ -957,6 +1027,70 @@ def run_rank_ds_templates(args: argparse.Namespace) -> int:
         ],
     }
     print(json.dumps(payload, ensure_ascii=False, indent=2))
+    return 0
+
+
+def run_validate_ds_template_catalog(args: argparse.Namespace) -> int:
+    """Validate curated DS template catalog entries against local bytes."""
+
+    try:
+        report = validate_ds_template_catalog(
+            root=Path(args.root),
+            include_supporting_only=not args.exclude_supporting_only,
+        )
+    except (OSError, ValueError, SaveconvError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    print(json.dumps(report.to_dict(), ensure_ascii=False, indent=2))
+    return 0 if report.status == "ok" else 1
+
+
+def run_batch_auto_snes_to_ds(args: argparse.Namespace) -> int:
+    """Dry-run auto SNES-to-DS migration across a fixture manifest."""
+
+    if not args.dry_run:
+        print("error: --dry-run is required for batch-auto-snes-to-ds", file=sys.stderr)
+        return 2
+    report_path = Path(args.out_report)
+    try:
+        _validate_distinct_paths(
+            [
+                ("--manifest", Path(args.manifest)),
+                ("--out-report", report_path),
+            ]
+        )
+        report = build_batch_auto_snes_to_ds_report(
+            manifest_path=Path(args.manifest),
+            profile=get_target_profile(
+                getattr(args, "target_profile", None),
+                default_profile_id="chrono_trigger.ds.default",
+            ),
+            policy=build_policy_from_args(args),
+            include_supporting_only=not args.exclude_supporting_only,
+            template_root=Path(args.template_root),
+        )
+        report_path.write_text(
+            json.dumps(report.to_dict(), ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+    except (OSError, ValueError, SaveconvError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    print(str(report_path))
+    return 0 if report.status == "ok" else 1
+
+
+def run_summarize_batch_auto_snes_to_ds(args: argparse.Namespace) -> int:
+    """Aggregate one or more batch auto SNES-to-DS JSON reports."""
+
+    try:
+        summary = summarize_batch_auto_snes_to_ds_reports(
+            [Path(path) for path in args.paths]
+        )
+    except (OSError, SaveconvError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    print(json.dumps(summary, ensure_ascii=False, indent=2))
     return 0
 
 

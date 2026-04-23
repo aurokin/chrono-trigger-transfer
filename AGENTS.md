@@ -2,25 +2,32 @@
 
 ## Project State
 
-- Spec-only repository; no package manager, build, or test runner exists yet.
+- Python package managed with `uv`; CLI entry point is `ct-convert`.
 - Active shipping direction: Chrono Trigger SNES -> DS.
 - Preferred write mode: template-first patching of one DS slot.
 - Keep DS -> SNES and multi-game support scaffolded, not enabled by default.
 
 ## First Read
 
-- [README.md](/home/auro/code/chrono_trigger_transfer/README.md)
-- [docs/INDEX.md](/home/auro/code/chrono_trigger_transfer/docs/INDEX.md)
-- [docs/overview/conversion-strategy.md](/home/auro/code/chrono_trigger_transfer/docs/overview/conversion-strategy.md)
-- [docs/overview/mapping-matrix.md](/home/auro/code/chrono_trigger_transfer/docs/overview/mapping-matrix.md)
-- [plans/task-board.yaml](/home/auro/code/chrono_trigger_transfer/plans/task-board.yaml)
+- `README.md`
+- `docs/INDEX.md`
+- `docs/overview/conversion-strategy.md`
+- `docs/overview/mapping-matrix.md`
+- `plans/task-board.yaml`
 
 ## Read On Demand
 
-- Format details: [docs/reference/file-format-snes.md](/home/auro/code/chrono_trigger_transfer/docs/reference/file-format-snes.md), [docs/reference/file-format-ds.md](/home/auro/code/chrono_trigger_transfer/docs/reference/file-format-ds.md)
-- Data model: [docs/reference/canonical-ir.md](/home/auro/code/chrono_trigger_transfer/docs/reference/canonical-ir.md), [schemas/](/home/auro/code/chrono_trigger_transfer/schemas)
-- Implementation contracts: [docs/implementation/implementation-plan.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/implementation-plan.md), [docs/implementation/test-plan.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/test-plan.md), [docs/implementation/mismatch-policy.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/mismatch-policy.md)
-- Future-only work: [docs/future/](/home/auro/code/chrono_trigger_transfer/docs/future)
+- Format details: `docs/reference/file-format-snes.md`, `docs/reference/file-format-ds.md`
+- Data model: `docs/reference/canonical-ir.md`, `schemas/`
+- Implementation contracts: `docs/implementation/implementation-plan.md`, `docs/implementation/test-plan.md`, `docs/implementation/mismatch-policy.md`
+- Future-only work: `docs/future/`
+
+## Local Data Boundary
+
+- Never commit or stage raw saves, ROMs, emulator states, extracted ROM binaries, tool binaries, or cloned reference repos.
+- Keep those payloads under ignored `local-data/` subtrees only.
+- Commit only the map: scaffold READMEs, `.gitignore` rules, schemas, hashes, provenance metadata, curated docs, and non-infringing derived findings.
+- Before staging local-data changes, run `git status --short --ignored` and confirm payloads remain `!!`.
 
 ## Working Rules
 
@@ -35,3 +42,6 @@
 - Search paths/text: `rg "pattern" .`
 - Inspect repo shape: `find . -maxdepth 3 | sort`
 - Review current changes: `git status --short`
+- Lint: `uv run ruff check src tests docs`
+- Typecheck: `uv run basedpyright`
+- Test: `uv run pytest -q`

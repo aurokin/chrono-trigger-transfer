@@ -52,6 +52,7 @@ result and use the lower-level planner arrays only when you need diagnostics.
 - [research/snes-rom-cross-ref.md](/home/auro/code/chrono_trigger_transfer/docs/research/snes-rom-cross-ref.md)
 - [research/statistical-corpus.md](/home/auro/code/chrono_trigger_transfer/docs/research/statistical-corpus.md)
 - [research/action-replay-codes.md](/home/auro/code/chrono_trigger_transfer/docs/research/action-replay-codes.md)
+- [research/ds-steam-gate-alignment.md](/home/auro/code/chrono_trigger_transfer/docs/research/ds-steam-gate-alignment.md)
 - [research/steam-save-decryption/README.md](/home/auro/code/chrono_trigger_transfer/docs/research/steam-save-decryption/README.md)
 - [research/steam-save-decryption/plan.md](/home/auro/code/chrono_trigger_transfer/docs/research/steam-save-decryption/plan.md)
 

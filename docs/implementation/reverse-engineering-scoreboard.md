@@ -59,6 +59,13 @@ fixtures:
 - AR mining narrows the likely save-backed RAM band to `0x0207291C..0x0207455F` and gives Stream 1 named anchors for money, NG+, extras, bestiary, inventory, and the character block.
 - The expanded decompressed-overlay sweep now directly attributes several of those anchors in recovered code, especially a larger combined region rooted at `0x0207450E`, literal-`1` ending-driven writes at `0x02073219`, mutable slot-state writes at `0x0207321C`, and a writable feature-bit byte at `0x020745C8` with one recovered field/world-menu writer, but still does not yield direct story/event or era setters.
 - A new provisional slot-local bridge derived from the confirmed `money` anchor now makes three late-band candidates materially stronger: `0x020731F9 -> slot+0x0D41`, `0x0207450E -> slot+0x2056`, and `0x020745C8 -> slot+0x2110`. Current corpus behavior at those candidates cleanly separates early fixtures from advanced / NG+ saves, and the recovered `0x0207450E..0x0207458A` branch now resolves into `2 + 4 + 9 + 15 + 44 + 3 + 48` byte subranges with the clearest late-only diffs landing in the final inferred bestiary-side segment, but it still stops short of write-safe semantic promotion.
+- The first DS / Steam alignment pass strengthens `slot+0x0D41` specifically:
+  DS `0x0D41` and Steam `0x0B18` share the mask-like values `0xC0`,
+  `0xE8`, `0xF8`, `0xFC`, and `0xFE`. The Steam byte behaves like a coarse
+  story ladder, while DS `0x0D41` is mixed with adjacent bytes `0x0D5C` /
+  `0x0D70`, map/era state, and template family. Treat `0x0D41` as a
+  candidate template-selection / runtime-probe signal, not as a write-owned
+  story field.
 - Name-buffer tail semantics and party-region-adjacent metadata still require controlled fixtures rather than more archive speculation.
 - The Steam `.bin` archive is no longer blocked on speculative crypto: the
   executable-derived `ChronoMod` key schedule decrypts the archived slot corpus
@@ -183,5 +190,8 @@ Phase 1 archive-only status now includes:
 
 The next best non-manual work is:
 
+- use `slot+0x0D41` and the early `slot+0x2056` segment fingerprints as
+  template-selection research inputs only, preserving the full late block from
+  the chosen DS template
 - widen reverse dry-run coverage only after report-first MVP usage is stable
 - keep refreshing the corpus summary as new inspect and compare reports land

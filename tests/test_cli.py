@@ -86,6 +86,11 @@ from saveconv.games.chrono_trigger.adapters.snes import (
 from saveconv.games.chrono_trigger.adapters.snes import (
     SLOT_SIZE as SNES_SLOT_SIZE,
 )
+from saveconv.games.chrono_trigger.batch_auto import BatchAutoReport
+from saveconv.games.chrono_trigger.catalog_validation import (
+    CatalogTemplateValidation,
+    CatalogValidationReport,
+)
 from saveconv.games.chrono_trigger.directions.snes_to_ds import (
     SnesTemplateRanking,
     SnesToDsDirection,
@@ -632,6 +637,290 @@ def test_main_rank_ds_templates_rejects_bad_top(
         == 2
     )
     assert "--top must be >= 1" in capsys.readouterr().err
+
+
+def test_main_validate_ds_template_catalog_prints_report(
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    def _mock_validate(
+        *,
+        root: Path,
+        include_supporting_only: bool = True,
+    ) -> CatalogValidationReport:
+        assert root == tmp_path
+        assert include_supporting_only is False
+        return CatalogValidationReport(
+            status="ok",
+            root=str(root),
+            totals={"templates": 1, "ok": 1, "errors": 0, "missing": 0},
+            templates=(
+                CatalogTemplateValidation(
+                    template_id="template",
+                    fixture_id="fixture",
+                    family_id="family",
+                    path="template.sav",
+                    resolved_path=str(root / "template.sav"),
+                    slot_number=1,
+                    status="ok",
+                    checks={"file_exists": True},
+                    actual={},
+                    issues=(),
+                ),
+            ),
+        )
+
+    monkeypatch.setattr("saveconv.cli.validate_ds_template_catalog", _mock_validate)
+
+    assert (
+        main(
+            [
+                "validate-ds-template-catalog",
+                "--root",
+                str(tmp_path),
+                "--exclude-supporting-only",
+            ]
+        )
+        == 0
+    )
+
+    report = json.loads(capsys.readouterr().out)
+    assert report["status"] == "ok"
+    assert report["totals"]["templates"] == 1
+    assert report["templates"][0]["template_id"] == "template"
+
+
+def test_main_validate_ds_template_catalog_returns_one_for_catalog_errors(
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    def _mock_validate(
+        *,
+        root: Path,
+        include_supporting_only: bool = True,
+    ) -> CatalogValidationReport:
+        del include_supporting_only
+        return CatalogValidationReport(
+            status="error",
+            root=str(root),
+            totals={"templates": 1, "ok": 0, "errors": 1, "missing": 1},
+            templates=(),
+        )
+
+    monkeypatch.setattr("saveconv.cli.validate_ds_template_catalog", _mock_validate)
+
+    assert main(["validate-ds-template-catalog", "--root", str(tmp_path)]) == 1
+    assert json.loads(capsys.readouterr().out)["status"] == "error"
+
+
+def test_main_validate_ds_template_catalog_returns_error_for_invalid_catalog(
+    capsys: pytest.CaptureFixture[str],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    def _mock_validate(
+        *,
+        root: Path,
+        include_supporting_only: bool = True,
+    ) -> CatalogValidationReport:
+        del root, include_supporting_only
+        raise ValueError("invalid catalog")
+
+    monkeypatch.setattr("saveconv.cli.validate_ds_template_catalog", _mock_validate)
+
+    assert main(["validate-ds-template-catalog"]) == 2
+    assert "invalid catalog" in capsys.readouterr().err
+
+
+def test_main_batch_auto_snes_to_ds_requires_dry_run(
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    report_path = tmp_path / "batch.json"
+
+    assert (
+        main(
+            [
+                "batch-auto-snes-to-ds",
+                "--manifest",
+                str(tmp_path / "fixtures.json"),
+                "--out-report",
+                str(report_path),
+            ]
+        )
+        == 2
+    )
+    assert "--dry-run is required" in capsys.readouterr().err
+
+
+def test_main_batch_auto_snes_to_ds_writes_report(
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    manifest_path = tmp_path / "fixtures.json"
+    report_path = tmp_path / "batch.json"
+
+    def _mock_batch_report(
+        *,
+        manifest_path: Path,
+        profile: object,
+        policy: object,
+        include_supporting_only: bool = True,
+        template_root: Path = Path("."),
+    ) -> BatchAutoReport:
+        del profile, policy
+        assert manifest_path == tmp_path / "fixtures.json"
+        assert include_supporting_only is False
+        assert template_root == tmp_path
+        return BatchAutoReport(
+            status="ok",
+            manifest_path=str(manifest_path),
+            dry_run=True,
+            totals={"fixtures": 1, "snes_slots": 1, "ok": 1, "errors": 0},
+            entries=(),
+        )
+
+    monkeypatch.setattr("saveconv.cli.build_batch_auto_snes_to_ds_report", _mock_batch_report)
+
+    assert (
+        main(
+            [
+                "batch-auto-snes-to-ds",
+                "--manifest",
+                str(manifest_path),
+                "--dry-run",
+                "--out-report",
+                str(report_path),
+                "--template-root",
+                str(tmp_path),
+                "--exclude-supporting-only",
+            ]
+        )
+        == 0
+    )
+
+    assert capsys.readouterr().out.strip() == str(report_path)
+    assert json.loads(report_path.read_text(encoding="utf-8"))["status"] == "ok"
+
+
+def test_main_batch_auto_snes_to_ds_returns_one_for_entry_errors(
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    report_path = tmp_path / "batch.json"
+
+    def _mock_batch_report(
+        *,
+        manifest_path: Path,
+        profile: object,
+        policy: object,
+        include_supporting_only: bool = True,
+        template_root: Path = Path("."),
+    ) -> BatchAutoReport:
+        del profile, policy, include_supporting_only, template_root
+        return BatchAutoReport(
+            status="error",
+            manifest_path=str(manifest_path),
+            dry_run=True,
+            totals={"fixtures": 1, "snes_slots": 1, "ok": 0, "errors": 1},
+            entries=(),
+        )
+
+    monkeypatch.setattr("saveconv.cli.build_batch_auto_snes_to_ds_report", _mock_batch_report)
+
+    assert (
+        main(
+            [
+                "batch-auto-snes-to-ds",
+                "--manifest",
+                str(tmp_path / "fixtures.json"),
+                "--dry-run",
+                "--out-report",
+                str(report_path),
+            ]
+        )
+        == 1
+    )
+    assert json.loads(report_path.read_text(encoding="utf-8"))["status"] == "error"
+    assert capsys.readouterr().out.strip() == str(report_path)
+
+
+def test_main_batch_auto_snes_to_ds_returns_error_for_invalid_manifest(
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    def _mock_batch_report(
+        *,
+        manifest_path: Path,
+        profile: object,
+        policy: object,
+        include_supporting_only: bool = True,
+        template_root: Path = Path("."),
+    ) -> BatchAutoReport:
+        del manifest_path, profile, policy, include_supporting_only, template_root
+        raise SaveconvError("invalid batch input")
+
+    monkeypatch.setattr("saveconv.cli.build_batch_auto_snes_to_ds_report", _mock_batch_report)
+
+    assert (
+        main(
+            [
+                "batch-auto-snes-to-ds",
+                "--manifest",
+                str(tmp_path / "fixtures.json"),
+                "--dry-run",
+                "--out-report",
+                str(tmp_path / "batch.json"),
+            ]
+        )
+        == 2
+    )
+    assert "invalid batch input" in capsys.readouterr().err
+
+
+def test_main_summarize_batch_auto_snes_to_ds_prints_summary(
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    report_path = tmp_path / "batch.json"
+
+    def _mock_summary(paths: list[Path]) -> dict[str, object]:
+        assert paths == [report_path]
+        return {
+            "status": "warning",
+            "report_count": 1,
+            "entry_count": 2,
+            "counts": {"entry_status": {"ok": 2}},
+            "risk_entries": [],
+        }
+
+    monkeypatch.setattr("saveconv.cli.summarize_batch_auto_snes_to_ds_reports", _mock_summary)
+
+    assert main(["summarize-batch-auto-snes-to-ds", str(report_path)]) == 0
+
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["status"] == "warning"
+    assert payload["entry_count"] == 2
+
+
+def test_main_summarize_batch_auto_snes_to_ds_returns_error(
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    def _mock_summary(paths: list[Path]) -> dict[str, object]:
+        del paths
+        raise SaveconvError("bad batch report")
+
+    monkeypatch.setattr("saveconv.cli.summarize_batch_auto_snes_to_ds_reports", _mock_summary)
+
+    assert main(["summarize-batch-auto-snes-to-ds", str(tmp_path / "missing.json")]) == 2
+    assert "bad batch report" in capsys.readouterr().err
 
 
 def test_main_auto_snes_to_ds_requires_out_without_dry_run(

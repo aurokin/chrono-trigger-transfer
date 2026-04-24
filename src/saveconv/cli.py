@@ -73,6 +73,9 @@ from saveconv.games.chrono_trigger.directions.snes_to_ds import (
     available_target_profiles,
     get_target_profile,
 )
+from saveconv.games.chrono_trigger.ds_runtime_crosswalk import (
+    build_ds_runtime_crosswalk_report,
+)
 from saveconv.games.chrono_trigger.template_compatibility import (
     RankedTemplateCandidate,
     assess_template_selection_policy,
@@ -538,6 +541,34 @@ def build_parser() -> argparse.ArgumentParser:
     compare_ds_raw.add_argument("before", help="Path to the baseline raw Chrono Trigger DS .sav.")
     compare_ds_raw.add_argument("after", help="Path to the changed raw Chrono Trigger DS .sav.")
     compare_ds_raw.set_defaults(handler=run_compare_ds_raw)
+    validate_ds_runtime_crosswalk = subparsers.add_parser(
+        "validate-ds-runtime-crosswalk",
+        help=(
+            "Predict or validate observed DS save-to-runtime RAM mirror regions "
+            "for one slot."
+        ),
+    )
+    validate_ds_runtime_crosswalk.add_argument(
+        "path",
+        help="Path to a raw Chrono Trigger DS .sav file.",
+    )
+    validate_ds_runtime_crosswalk.add_argument(
+        "--ds-slot",
+        type=int,
+        choices=(1, 2, 3),
+        default=3,
+        help="1-based DS save slot to validate. Defaults to 3.",
+    )
+    validate_ds_runtime_crosswalk.add_argument(
+        "--ram-dump",
+        help=(
+            "Optional runtime RAM dump to compare against. Supports binary dumps "
+            "or whitespace-separated byte-hex dumps."
+        ),
+    )
+    validate_ds_runtime_crosswalk.set_defaults(
+        handler=run_validate_ds_runtime_crosswalk
+    )
     summarize_ds_compare_reports_parser = subparsers.add_parser(
         "summarize-ds-compare-reports",
         help="Aggregate saved compare-ds-raw JSON reports into one corpus summary.",
@@ -1380,6 +1411,23 @@ def run_compare_ds_raw(args: argparse.Namespace) -> int:
         return 2
     print(json.dumps(report, ensure_ascii=False, indent=2))
     return 0
+
+
+def run_validate_ds_runtime_crosswalk(args: argparse.Namespace) -> int:
+    """Validate observed DS save-to-runtime RAM mirror regions."""
+
+    ram_dump_path = Path(args.ram_dump) if args.ram_dump is not None else None
+    try:
+        report = build_ds_runtime_crosswalk_report(
+            Path(args.path),
+            slot_index=args.ds_slot - 1,
+            ram_dump_path=ram_dump_path,
+        )
+    except (OSError, SaveconvError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+    return 1 if report["status"] == "failed" else 0
 
 
 def run_summarize_ds_compare_reports(args: argparse.Namespace) -> int:

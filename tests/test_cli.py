@@ -1672,6 +1672,55 @@ def test_main_summarize_ds_compare_reports_prints_corpus_summary(
     ]
 
 
+def test_main_validate_ds_runtime_crosswalk_predicts_slot_mirrors(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    raw_path = tmp_path / "fixture.sav"
+    _write_ds_raw_fixture(raw_path)
+
+    assert main(["validate-ds-runtime-crosswalk", str(raw_path), "--ds-slot", "3"]) == 0
+
+    report = json.loads(capsys.readouterr().out)
+    assert report["mode"] == "predict"
+    assert report["status"] == "predicted"
+    assert report["slot_number"] == 3
+    assert report["summary"]["checked_exact_regions"] == 18
+    assert report["summary"]["research_only_regions"] == 3
+
+
+def test_main_validate_ds_runtime_crosswalk_returns_one_on_mismatch(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    raw_path = tmp_path / "fixture.sav"
+    ram_path = tmp_path / "memory.bin"
+    _write_ds_raw_fixture(raw_path)
+    ram_path.write_bytes(bytes(0x745C9))
+
+    assert (
+        main(
+            [
+                "validate-ds-runtime-crosswalk",
+                str(raw_path),
+                "--ds-slot",
+                "3",
+                "--ram-dump",
+                str(ram_path),
+            ]
+        )
+        == 1
+    )
+
+    report = json.loads(capsys.readouterr().out)
+    assert report["status"] == "failed"
+
+
+def test_main_validate_ds_runtime_crosswalk_reports_errors(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    assert main(["validate-ds-runtime-crosswalk", str(tmp_path / "missing.sav")]) == 2
+    assert "error:" in capsys.readouterr().err
+
+
 def test_main_summarize_ds_inspection_reports_prints_corpus_summary(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:

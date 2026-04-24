@@ -63,6 +63,28 @@ The character-band result is especially useful because it validates the
 AR-derived character block base `0x0207291c` against an actual loaded cartridge
 save.
 
+## Offline Validator
+
+The crosswalk can be exercised without launching RetroArch:
+
+```bash
+uv run ct-convert validate-ds-runtime-crosswalk path/to/chrono-trigger.sav --ds-slot 3
+```
+
+With only a DS save, the command predicts the expected runtime RAM mirrors and
+hashes each observed region. With a RAM dump, it validates the exact/prefix
+regions byte-for-byte and exits non-zero if any checked region diverges:
+
+```bash
+uv run ct-convert validate-ds-runtime-crosswalk path/to/chrono-trigger.sav \
+  --ds-slot 3 \
+  --ram-dump path/to/memory-000000-3fffff.hex
+```
+
+The command accepts binary RAM dumps and whitespace-separated byte-hex dumps.
+The divergent extras / unlock regions remain research-only in the report and
+do not decide pass/fail.
+
 ## Divergent Regions
 
 The extras / unlock family did not match as a flat verbatim copy in this

@@ -987,6 +987,17 @@ def test_protocol_execute_returns_raw_output_and_report() -> None:
     assert report.playable_output_validation is not None
     assert report.playable_output_validation["classification"] == "matches_template"
     assert report.playable_output_validation["output_band"]["band_id"] == "early_present"
+    assert report.runtime_crosswalk_validation is not None
+    assert report.runtime_crosswalk_validation["mode"] == "predict"
+    assert report.runtime_crosswalk_validation["status"] == "predicted"
+    assert report.runtime_crosswalk_validation["slot_number"] == 2
+    assert report.runtime_crosswalk_validation["summary"] == {
+        "checked_exact_regions": 18,
+        "passed": None,
+        "failed": None,
+        "research_only_regions": 3,
+        "slot_count": 3,
+    }
 
 
 def test_execute_conversion_reports_risky_template_band_match() -> None:

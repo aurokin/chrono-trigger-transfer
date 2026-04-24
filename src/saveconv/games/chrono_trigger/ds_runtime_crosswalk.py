@@ -188,9 +188,29 @@ def build_ds_runtime_crosswalk_report(
 
     validate_slot_index(slot_index)
     raw_save = save_path.read_bytes()
+    ram_dump = read_runtime_ram_dump(ram_dump_path) if ram_dump_path is not None else None
+    return build_ds_runtime_crosswalk_report_from_bytes(
+        raw_save,
+        slot_index=slot_index,
+        save_path=str(save_path),
+        ram_dump=ram_dump,
+        ram_dump_path=str(ram_dump_path) if ram_dump_path is not None else None,
+    )
+
+
+def build_ds_runtime_crosswalk_report_from_bytes(
+    raw_save: bytes,
+    *,
+    slot_index: int,
+    save_path: str | None = None,
+    ram_dump: bytes | None = None,
+    ram_dump_path: str | None = None,
+) -> dict[str, Any]:
+    """Build a save-to-runtime crosswalk report from in-memory DS save bytes."""
+
+    validate_slot_index(slot_index)
     validate_file_size(raw_save)
     slot = extract_slots(raw_save)[slot_index]
-    ram_dump = read_runtime_ram_dump(ram_dump_path) if ram_dump_path is not None else None
     regions = load_runtime_crosswalk_regions()
     exact_regions = [
         region
@@ -227,9 +247,9 @@ def build_ds_runtime_crosswalk_report(
         "schema_version": 1,
         "mode": mode,
         "status": summary_status,
-        "save_path": str(save_path),
+        "save_path": save_path,
         "save_sha256": _sha256(raw_save),
-        "ram_dump_path": str(ram_dump_path) if ram_dump_path is not None else None,
+        "ram_dump_path": ram_dump_path,
         "ram_dump_sha256": _sha256(ram_dump) if ram_dump is not None else None,
         "slot_index": slot_index,
         "slot_number": slot_index + 1,

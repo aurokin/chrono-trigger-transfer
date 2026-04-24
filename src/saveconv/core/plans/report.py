@@ -195,6 +195,7 @@ class ConversionReport:
     template_compatibility: TemplateCompatibilityPayload | None = None
     template_selection: TemplateSelectionPayload | None = None
     playable_output_validation: PlayableOutputValidationPayload | None = None
+    runtime_crosswalk_validation: dict[str, object] | None = None
     outcome_summary: OutcomeSummaryPayload | None = None
 
     def to_dict(self) -> dict[str, object]:
@@ -235,6 +236,7 @@ class ConversionReport:
             "template_compatibility": self.template_compatibility,
             "template_selection": self.template_selection,
             "playable_output_validation": self.playable_output_validation,
+            "runtime_crosswalk_validation": self.runtime_crosswalk_validation,
         }
 
 
@@ -738,6 +740,7 @@ def build_conversion_report(
     template_compatibility: object | None = None,
     template_selection: object | None = None,
     playable_output_validation: object | None = None,
+    runtime_crosswalk_validation: dict[str, object] | None = None,
 ) -> ConversionReport:
     """Build a conversion report directly from one resolved conversion plan."""
 
@@ -779,6 +782,7 @@ def build_conversion_report(
         template_compatibility=normalized_template_compatibility,
         template_selection=normalized_template_selection,
         playable_output_validation=normalized_playable_output_validation,
+        runtime_crosswalk_validation=runtime_crosswalk_validation,
         outcome_summary=_build_outcome_summary(
             mapped_fields=plan.mapped_fields(),
             unresolved_decision_requests=plan.decision_requests,

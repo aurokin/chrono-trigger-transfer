@@ -29,6 +29,9 @@ from saveconv.games.chrono_trigger.adapters.snes import SnesSaveAdapter, SnesSav
 from saveconv.games.chrono_trigger.adapters.snes import (
     validate_slot_index as validate_snes_slot_index,
 )
+from saveconv.games.chrono_trigger.ds_runtime_crosswalk import (
+    build_ds_runtime_crosswalk_report_from_bytes,
+)
 from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
 from saveconv.games.chrono_trigger.planners.profiled import build_profiled_plan
 from saveconv.games.chrono_trigger.template_compatibility import (
@@ -499,6 +502,11 @@ class SnesToDsDirection:
             selected_template_band=template_compatibility.target_band,
             output=output_ir,
         )
+        runtime_crosswalk_validation = build_ds_runtime_crosswalk_report_from_bytes(
+            output_raw,
+            slot_index=target_slot,
+            save_path="generated-output",
+        )
         report = build_conversion_report(
             resolved,
             meta=report_meta,
@@ -512,6 +520,7 @@ class SnesToDsDirection:
             template_compatibility=template_compatibility,
             template_selection=template_selection,
             playable_output_validation=playable_output_validation,
+            runtime_crosswalk_validation=runtime_crosswalk_validation,
         )
         return SnesToDsExecution(
             plan=resolved,

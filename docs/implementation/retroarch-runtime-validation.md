@@ -32,14 +32,30 @@ The melonDS DS memory view exposed through `READ_CORE_MEMORY` is a flat 4 MiB
 window from `0x000000` through `0x3fffff`. DS bus addresses such as
 `0x02000000` are rejected by this command path.
 
-The current DS title flow requires touch, not just the DS Start button. melonDS
-DS maps RetroPad `R3` to `Touch Joystick`; with `melonds_touch_mode = "auto"`,
-the repeatable title-menu sequence is:
+Do not use savestates for cartridge-save validation. Savestates can restore
+emulator state without proving that melonDS DS accepted the `.srm` file.
+
+The current validation path should use only simple controller input: D-pad, A,
+B, Start, and Select. Touch/R3 input is not part of the save-porting validation
+workflow.
+
+With a recognized cartridge save, the repeatable title-menu sequence is:
 
 ```sh
 ractl.sh press start
-ractl.sh press r3
+ractl.sh press a
 ```
+
+If only `New Game` appears, first verify that the valid `.srm` is present in the
+melonDS DS core-specific save directory. In this runtime, melonDS DS reads the
+core-specific path:
+
+```text
+local-data/runtime-probe/retroarch/saves/melonDS DS/chrono-trigger.srm
+```
+
+Copying the same valid 64 KiB raw DS save into the generic save root is not
+enough; the core-specific file must also have valid slot checksums.
 
 RetroArch should be frontmost before scripted input. The local wrapper focuses
 the app before `press`, `hold`, and `release`.

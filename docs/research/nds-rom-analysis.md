@@ -60,7 +60,8 @@ This changes the next-pass priority:
 
 ## New Cross-Check
 
-The first runtime-plus-corpus bridge is now usable.
+The first runtime-plus-corpus bridge is now usable and partly confirmed by a
+normal post-load melonDS DS cartridge-save sample.
 
 Starting point:
 
@@ -80,6 +81,12 @@ Useful provisional consequences from current recovered anchors:
 
 Current evidence behind those candidates:
 
+- a post-load runtime sample confirms `slot+0x0D44 -> 0x020731FC` for money
+  with `u32le` value `6274`
+- the same sample confirms exact-copy character/status, inventory, and name
+  regions under the bridge rooted at `slot+0x0464 -> 0x0207291C`
+- the same sample does **not** confirm a verbatim extras / unlock copy:
+  `slot+0x2110 = 0xFF` while runtime `0x020745C8 = 0x07`
 - controlled early fixtures and the Reddit raw save have `slot+0x2110 = 0x00`
 - high-completion, NG+, and extras-heavy public saves currently cluster at
   `slot+0x2110 = 0xFF`

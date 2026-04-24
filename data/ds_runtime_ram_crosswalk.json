@@ -1,0 +1,213 @@
+{
+  "source_ids": [
+    "local:retroarch-slot3-gameplay-postload-20260424-081607",
+    "local:retroarch-slot3-gameplay-ram-dump-20260424-081755",
+    "docs:action-replay-codes",
+    "docs:nds-rom-analysis"
+  ],
+  "status": "derived_runtime_evidence",
+  "scope": {
+    "game": "Chrono Trigger DS",
+    "slot_index": 2,
+    "slot_number": 3,
+    "ds_slot_base_absolute": "0x5028",
+    "memory_model": "RetroArch READ_CORE_MEMORY flat 4 MiB system RAM window; DS bus address = 0x02000000 + flat_ram_offset"
+  },
+  "source_artifacts": {
+    "ds_save_sha256": "c20f80a409258ca169de25932efd14d81e247eee9b6fb91fe411a4e5684d3b50",
+    "ram_dump_sha256": "f3b9a6ada696d9c412b4448e48b9574354821e604342d58fd5433d1b52b85b82",
+    "ignored_paths": [
+      "local-data/runtime-probe/retroarch/saves/melonDS DS/chrono-trigger.srm",
+      "local-data/runtime-probe/retroarch/traces/slot3-gameplay-postload-20260424-081755/memory-000000-3fffff.hex"
+    ]
+  },
+  "linear_bridge": {
+    "slot_local_base": "0x0464",
+    "flat_ram_base": "0x7291c",
+    "ds_bus_base": "0x0207291c",
+    "formula": "flat_ram_offset = 0x7291c + (slot_local_offset - 0x0464)",
+    "confidence": "high_for_observed_exact_copy_regions",
+    "boundary": "Not a whole-slot memcpy. Several advanced/unlock regions diverge from the loaded save bytes."
+  },
+  "confirmed_runtime_mappings": [
+    {
+      "name": "character_0_crono_prefix",
+      "slot_local_offset": "0x0464",
+      "flat_ram_offset": "0x7291c",
+      "ds_bus_address": "0x0207291c",
+      "observed_width": "0x12",
+      "status": "prefix_exact_then_runtime_divergence",
+      "notes": "First mismatch at +0x12; RAM has zeroes where the save has stat-like bytes."
+    },
+    {
+      "name": "character_1_marle_prefix",
+      "slot_local_offset": "0x04c4",
+      "flat_ram_offset": "0x7297c",
+      "ds_bus_address": "0x0207297c",
+      "observed_width": "0x12",
+      "status": "prefix_exact_then_runtime_divergence",
+      "notes": "First mismatch at +0x12; RAM has zeroes where the save has stat-like bytes."
+    },
+    {
+      "name": "character_2_lucca",
+      "slot_local_offset": "0x0524",
+      "flat_ram_offset": "0x729dc",
+      "ds_bus_address": "0x020729dc",
+      "observed_width": "0x60",
+      "status": "exact"
+    },
+    {
+      "name": "character_3_robo",
+      "slot_local_offset": "0x0584",
+      "flat_ram_offset": "0x72a3c",
+      "ds_bus_address": "0x02072a3c",
+      "observed_width": "0x60",
+      "status": "exact"
+    },
+    {
+      "name": "character_4_frog",
+      "slot_local_offset": "0x05e4",
+      "flat_ram_offset": "0x72a9c",
+      "ds_bus_address": "0x02072a9c",
+      "observed_width": "0x60",
+      "status": "exact"
+    },
+    {
+      "name": "character_5_ayla",
+      "slot_local_offset": "0x0644",
+      "flat_ram_offset": "0x72afc",
+      "ds_bus_address": "0x02072afc",
+      "observed_width": "0x60",
+      "status": "exact"
+    },
+    {
+      "name": "character_6_magus",
+      "slot_local_offset": "0x06a4",
+      "flat_ram_offset": "0x72b5c",
+      "ds_bus_address": "0x02072b5c",
+      "observed_width": "0x60",
+      "status": "exact"
+    },
+    {
+      "name": "inventory_weapons",
+      "slot_local_offset": "0x06fc",
+      "flat_ram_offset": "0x72bb4",
+      "ds_bus_address": "0x02072bb4",
+      "observed_width": "0x1bc",
+      "status": "exact"
+    },
+    {
+      "name": "inventory_armors",
+      "slot_local_offset": "0x08b8",
+      "flat_ram_offset": "0x72d70",
+      "ds_bus_address": "0x02072d70",
+      "observed_width": "0xc8",
+      "status": "exact"
+    },
+    {
+      "name": "inventory_helmets",
+      "slot_local_offset": "0x0980",
+      "flat_ram_offset": "0x72e38",
+      "ds_bus_address": "0x02072e38",
+      "observed_width": "0x9c",
+      "status": "exact"
+    },
+    {
+      "name": "inventory_accessories",
+      "slot_local_offset": "0x0a1c",
+      "flat_ram_offset": "0x72ed4",
+      "ds_bus_address": "0x02072ed4",
+      "observed_width": "0xec",
+      "status": "exact"
+    },
+    {
+      "name": "inventory_consumables",
+      "slot_local_offset": "0x0b08",
+      "flat_ram_offset": "0x72fc0",
+      "ds_bus_address": "0x02072fc0",
+      "observed_width": "0xac",
+      "status": "exact"
+    },
+    {
+      "name": "inventory_key_items",
+      "slot_local_offset": "0x0bb4",
+      "flat_ram_offset": "0x7306c",
+      "ds_bus_address": "0x0207306c",
+      "observed_width": "0xb4",
+      "status": "exact"
+    },
+    {
+      "name": "character_names",
+      "slot_local_offset": "0x0c98",
+      "flat_ram_offset": "0x73150",
+      "ds_bus_address": "0x02073150",
+      "observed_width": "0x70",
+      "status": "exact"
+    },
+    {
+      "name": "epoch_name_area",
+      "slot_local_offset": "0x0d08",
+      "flat_ram_offset": "0x731c0",
+      "ds_bus_address": "0x020731c0",
+      "observed_width": "0x30",
+      "status": "exact"
+    },
+    {
+      "name": "money_state_prefix",
+      "slot_local_offset": "0x0d30",
+      "flat_ram_offset": "0x731e8",
+      "ds_bus_address": "0x020731e8",
+      "observed_width": "0x2c",
+      "status": "prefix_exact_then_runtime_divergence"
+    },
+    {
+      "name": "ng_plus_area",
+      "slot_local_offset": "0x0d41",
+      "flat_ram_offset": "0x731f9",
+      "ds_bus_address": "0x020731f9",
+      "observed_width": "0x08",
+      "status": "exact"
+    },
+    {
+      "name": "money",
+      "slot_local_offset": "0x0d44",
+      "flat_ram_offset": "0x731fc",
+      "ds_bus_address": "0x020731fc",
+      "observed_width": "0x04",
+      "encoding": "u32le",
+      "observed_value": 6274,
+      "status": "exact"
+    }
+  ],
+  "non_exact_runtime_regions": [
+    {
+      "name": "extras_block_ar_anchor",
+      "slot_local_offset": "0x2056",
+      "flat_ram_offset": "0x7450e",
+      "ds_bus_address": "0x0207450e",
+      "tested_width": "0x7d",
+      "status": "not_exact_postload",
+      "notes": "Runtime RAM is populated with transformed/high-bit unlock state that does not equal slot bytes in this fixture."
+    },
+    {
+      "name": "bestiary_segment_ar_anchor",
+      "slot_local_offset": "0x20a3",
+      "flat_ram_offset": "0x7455b",
+      "ds_bus_address": "0x0207455b",
+      "tested_width": "0x30",
+      "status": "not_exact_at_expected_bridge",
+      "notes": "A save-derived 64-byte prefix was observed nearby at flat RAM 0x74505, so this region needs a separate shifted/transformed analysis."
+    },
+    {
+      "name": "unlock_byte",
+      "slot_local_offset": "0x2110",
+      "flat_ram_offset": "0x745c8",
+      "ds_bus_address": "0x020745c8",
+      "tested_width": "0x01",
+      "save_value": "0xff",
+      "ram_value": "0x07",
+      "status": "not_exact_postload",
+      "notes": "Supports the overlay-derived interpretation that this RAM byte is a live bitfield/control byte, not a verbatim save byte."
+    }
+  ]
+}

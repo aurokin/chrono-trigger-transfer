@@ -145,12 +145,23 @@ Current high-value consequences:
 | `0x0207450E` | `+0x1BF2` | `+0x2056` | early fixtures are zero-heavy, advanced fixtures are populated |
 | `0x020745C8` | `+0x1CAC` | `+0x2110` | early fixtures cluster at `0x00`, advanced / NG+ fixtures at `0xFF` |
 
+Runtime update:
+
+- a normal melonDS DS cartridge-save load now confirms the money bridge
+  directly: `slot+0x0D44` maps to `0x020731FC` with `u32le` value `6274`
+- the same post-load sample confirms the character-band base at
+  `slot+0x0464 -> 0x0207291C` for exact-copy regions
+- the same post-load sample confirms all currently modeled inventory
+  categories and name buffers as exact-copy regions under the same bridge
+- the extras / unlock region remains non-verbatim in RAM, including
+  `slot+0x2110 = 0xFF` versus `0x020745C8 = 0x07` in the loaded fixture
+
 Important boundary:
 
-- this is currently an inference from one confirmed money binding plus the
-  recovered Stream 1 `ram_band_local` table
-- it is strong enough to guide archive and runtime follow-up
-- it is not yet strong enough to promote these fields into owned repo truth
+- the bridge is now confirmed for observed exact-copy regions such as money,
+  character/status blocks, inventory, and name buffers
+- it is still not strong enough to promote the extras / unlock bytes into owned
+  repo truth because runtime RAM there is transformed rather than a flat copy
 
 ## Stream 1 Handoff
 

@@ -104,7 +104,7 @@ def _template_selection_payload() -> dict[str, object]:
     }
 
 
-def _playable_output_validation_payload(
+def _template_band_validation_payload(
     *,
     classification: str = "matches_template",
     source_output_classification: str = "risky",
@@ -719,7 +719,7 @@ def test_build_conversion_report_uses_resolved_plan_shape() -> None:
         sidecar_written=False,
         template_compatibility=_template_compatibility_payload(),
         template_selection=_template_selection_payload(),
-        playable_output_validation=_playable_output_validation_payload(),
+        template_band_validation=_template_band_validation_payload(),
     )
 
     assert report.status == "warning"
@@ -729,7 +729,7 @@ def test_build_conversion_report_uses_resolved_plan_shape() -> None:
     assert report.byte_diff_summary == {"changed_ranges": []}
     assert report.template_compatibility == _template_compatibility_payload()
     assert report.template_selection == _template_selection_payload()
-    assert report.playable_output_validation == _playable_output_validation_payload()
+    assert report.template_band_validation == _template_band_validation_payload()
     assert report.sidecar_recommendation is None
     assert report.outcome_summary == _outcome_summary_payload(
         preservation_posture={
@@ -738,7 +738,7 @@ def test_build_conversion_report_uses_resolved_plan_shape() -> None:
             "archive_exhausted": [],
             "blocked_on_new_evidence": [],
         },
-        resolution_status="needs_decision"
+        resolution_status="needs_decision",
     )
 
 
@@ -865,13 +865,12 @@ def test_build_conversion_report_raises_warning_for_risky_template_compatibility
     assert report.outcome_summary == _outcome_summary_payload(preserved=[], blocked=[])
 
 
-def test_build_conversion_report_marks_trusted_continuation_when_output_matches_trusted_template(
-) -> None:
+def test_report_trusts_continuation_when_output_matches_trusted_template() -> None:
     report = build_conversion_report(
         _make_plan(),
         template_compatibility=_template_compatibility_payload(),
         template_selection=_template_selection_payload(),
-        playable_output_validation=_playable_output_validation_payload(
+        template_band_validation=_template_band_validation_payload(
             source_output_classification="compatible"
         ),
     )
@@ -887,7 +886,7 @@ def test_build_conversion_report_keeps_manual_validated_continuation_as_risky() 
     report = build_conversion_report(
         _make_plan(),
         template_compatibility=_template_compatibility_payload(),
-        playable_output_validation=_playable_output_validation_payload(
+        template_band_validation=_template_band_validation_payload(
             source_output_classification="compatible"
         ),
     )
@@ -912,8 +911,7 @@ def test_build_conversion_report_keeps_compatible_template_preflight_as_risky() 
     )
 
 
-def test_build_conversion_report_marks_override_only_template_selection_as_risky(
-) -> None:
+def test_build_conversion_report_marks_override_only_template_selection_as_risky() -> None:
     payload = _template_selection_payload()
     payload["selection_policy"] = {
         "action": "require_override",
@@ -924,7 +922,7 @@ def test_build_conversion_report_marks_override_only_template_selection_as_risky
         _make_plan(),
         template_compatibility=_template_compatibility_payload(),
         template_selection=payload,
-        playable_output_validation=_playable_output_validation_payload(
+        template_band_validation=_template_band_validation_payload(
             source_output_classification="compatible"
         ),
     )
@@ -936,9 +934,8 @@ def test_build_conversion_report_marks_override_only_template_selection_as_risky
     )
 
 
-def test_build_conversion_report_marks_shifted_output_as_risky_when_template_was_trusted(
-) -> None:
-    payload = _playable_output_validation_payload(
+def test_build_conversion_report_marks_shifted_output_as_risky_when_template_was_trusted() -> None:
+    payload = _template_band_validation_payload(
         classification="shifted",
         source_output_classification="compatible",
     )
@@ -958,7 +955,7 @@ def test_build_conversion_report_marks_shifted_output_as_risky_when_template_was
         _make_plan(),
         template_compatibility=_template_compatibility_payload(),
         template_selection=_template_selection_payload(),
-        playable_output_validation=payload,
+        template_band_validation=payload,
     )
 
     assert report.status == "warning"
@@ -969,9 +966,10 @@ def test_build_conversion_report_marks_shifted_output_as_risky_when_template_was
     )
 
 
-def test_build_conversion_report_marks_unknown_output_as_unknown_when_template_was_trusted(
-) -> None:
-    payload = _playable_output_validation_payload(
+def test_build_conversion_report_marks_unknown_output_as_unknown_when_template_was_trusted() -> (
+    None
+):
+    payload = _template_band_validation_payload(
         classification="unknown",
         source_output_classification="compatible",
     )
@@ -989,7 +987,7 @@ def test_build_conversion_report_marks_unknown_output_as_unknown_when_template_w
         _make_plan(),
         template_compatibility=_template_compatibility_payload(),
         template_selection=_template_selection_payload(),
-        playable_output_validation=payload,
+        template_band_validation=payload,
     )
 
     assert report.status == "warning"
@@ -1013,12 +1011,11 @@ def test_build_conversion_report_marks_blocked_continuation_for_incompatible_tem
     )
 
 
-def test_build_conversion_report_keeps_incompatible_template_blocked_after_playable_validation(
-) -> None:
+def test_report_keeps_incompatible_template_blocked_after_band_validation() -> None:
     report = build_conversion_report(
         _make_plan(),
         template_compatibility=_template_compatibility_payload(classification="incompatible"),
-        playable_output_validation=_playable_output_validation_payload(
+        template_band_validation=_template_band_validation_payload(
             classification="matches_template",
             source_output_classification="risky",
         ),
@@ -1050,8 +1047,7 @@ def test_build_conversion_report_marks_blocked_continuation_for_blocked_selectio
     )
 
 
-def test_build_conversion_report_marks_unknown_continuation_for_unknown_template_compatibility(
-) -> None:
+def test_report_marks_unknown_continuation_for_unknown_template_compatibility() -> None:
     report = build_conversion_report(
         _make_plan(),
         template_compatibility=_template_compatibility_payload(classification="unknown"),
@@ -1064,11 +1060,10 @@ def test_build_conversion_report_marks_unknown_continuation_for_unknown_template
     )
 
 
-def test_build_conversion_report_raises_warning_for_shifted_playable_output_validation(
-) -> None:
+def test_build_conversion_report_raises_warning_for_shifted_template_band_validation() -> None:
     report = build_conversion_report(
         _make_plan(),
-        playable_output_validation=_playable_output_validation_payload(
+        template_band_validation=_template_band_validation_payload(
             classification="shifted",
         ),
     )
@@ -1108,8 +1103,7 @@ def test_build_conversion_report_accepts_valid_template_selection() -> None:
     assert report.template_selection == payload
 
 
-def test_build_conversion_report_drops_template_selection_with_mismatched_spawn_profile(
-) -> None:
+def test_build_conversion_report_drops_template_selection_with_mismatched_spawn_profile() -> None:
     payload = _template_selection_payload()
     spawn_safety = cast(dict[str, object], payload["spawn_safety"])
     spawn_safety["profile_id"] = "late_open_hub_anchor"
@@ -1119,8 +1113,7 @@ def test_build_conversion_report_drops_template_selection_with_mismatched_spawn_
     assert report.template_selection is None
 
 
-def test_build_conversion_report_drops_template_selection_with_unknown_spawn_profile(
-) -> None:
+def test_build_conversion_report_drops_template_selection_with_unknown_spawn_profile() -> None:
     payload = _template_selection_payload()
     payload["spawn_profile_id"] = "missing_profile"
     spawn_safety = cast(dict[str, object], payload["spawn_safety"])
@@ -1131,8 +1124,7 @@ def test_build_conversion_report_drops_template_selection_with_unknown_spawn_pro
     assert report.template_selection is None
 
 
-def test_build_conversion_report_drops_template_selection_with_incompatible_spawn_level(
-) -> None:
+def test_build_conversion_report_drops_template_selection_with_incompatible_spawn_level() -> None:
     payload = _template_selection_payload()
     payload["support_level"] = "supporting_only"
 
@@ -1156,29 +1148,28 @@ def test_load_safe_spawn_profiles_returns_empty_for_invalid_profiles_payload(
     assert report_module._load_safe_spawn_profiles() == {}  # pyright: ignore[reportPrivateUsage]
 
 
-def test_build_conversion_report_accepts_valid_playable_output_validation() -> None:
-    payload = _playable_output_validation_payload()
+def test_build_conversion_report_accepts_valid_template_band_validation() -> None:
+    payload = _template_band_validation_payload()
 
-    report = build_conversion_report(_make_plan(), playable_output_validation=payload)
+    report = build_conversion_report(_make_plan(), template_band_validation=payload)
 
     assert report.status == "ok"
-    assert report.playable_output_validation == payload
+    assert report.template_band_validation == payload
 
 
-def test_build_conversion_report_accepts_playable_output_validation_object_with_to_dict(
-) -> None:
-    payload = _playable_output_validation_payload()
+def test_build_conversion_report_accepts_template_band_validation_object_with_to_dict() -> None:
+    payload = _template_band_validation_payload()
 
-    class _PlayableOutputObject:
+    class _TemplateBandObject:
         def to_dict(self) -> dict[str, object]:
             return payload
 
     report = build_conversion_report(
         _make_plan(),
-        playable_output_validation=_PlayableOutputObject(),
+        template_band_validation=_TemplateBandObject(),
     )
 
-    assert report.playable_output_validation == payload
+    assert report.template_band_validation == payload
 
 
 def test_build_conversion_report_drops_invalid_template_selection_shape() -> None:
@@ -1191,71 +1182,68 @@ def test_build_conversion_report_drops_invalid_template_selection_shape() -> Non
     assert report.template_selection is None
 
 
-def test_build_conversion_report_drops_invalid_playable_output_validation_shape() -> None:
+def test_build_conversion_report_drops_invalid_template_band_validation_shape() -> None:
     report = build_conversion_report(
         _make_plan(),
-        playable_output_validation={"classification": "matches_template"},
+        template_band_validation={"classification": "matches_template"},
     )
 
     assert report.status == "ok"
-    assert report.playable_output_validation is None
+    assert report.template_band_validation is None
 
 
-def test_build_conversion_report_drops_playable_output_validation_with_invalid_classification(
-) -> None:
-    payload = _playable_output_validation_payload(classification="bad")
+def test_build_conversion_report_drops_template_band_validation_with_invalid_classification() -> (
+    None
+):
+    payload = _template_band_validation_payload(classification="bad")
 
-    report = build_conversion_report(_make_plan(), playable_output_validation=payload)
+    report = build_conversion_report(_make_plan(), template_band_validation=payload)
 
-    assert report.playable_output_validation is None
+    assert report.template_band_validation is None
 
 
-def test_build_conversion_report_drops_playable_output_validation_with_invalid_reasons(
-) -> None:
-    payload = _playable_output_validation_payload()
+def test_build_conversion_report_drops_template_band_validation_with_invalid_reasons() -> None:
+    payload = _template_band_validation_payload()
     payload["reasons"] = [1]
 
-    report = build_conversion_report(_make_plan(), playable_output_validation=payload)
+    report = build_conversion_report(_make_plan(), template_band_validation=payload)
 
-    assert report.playable_output_validation is None
+    assert report.template_band_validation is None
 
 
-def test_build_conversion_report_drops_playable_output_validation_with_bad_to_dict_shape(
-) -> None:
-    class _BadPlayableOutputObject:
+def test_build_conversion_report_drops_template_band_validation_with_bad_to_dict_shape() -> None:
+    class _BadTemplateBandObject:
         def to_dict(self) -> list[object]:
             return []
 
     report = build_conversion_report(
         _make_plan(),
-        playable_output_validation=_BadPlayableOutputObject(),
+        template_band_validation=_BadTemplateBandObject(),
     )
 
-    assert report.playable_output_validation is None
+    assert report.template_band_validation is None
 
 
-def test_build_conversion_report_drops_playable_output_validation_with_noncallable_to_dict(
-) -> None:
-    class _NonCallablePlayableOutputObject:
+def test_build_conversion_report_drops_template_band_validation_with_noncallable_to_dict() -> None:
+    class _NonCallableTemplateBandObject:
         to_dict: ClassVar[dict[str, str]] = {"classification": "bad"}
 
     report = build_conversion_report(
         _make_plan(),
-        playable_output_validation=_NonCallablePlayableOutputObject(),
+        template_band_validation=_NonCallableTemplateBandObject(),
     )
 
-    assert report.playable_output_validation is None
+    assert report.template_band_validation is None
 
 
-def test_build_conversion_report_drops_playable_output_validation_with_invalid_target_band(
-) -> None:
-    payload = _playable_output_validation_payload()
+def test_build_conversion_report_drops_template_band_validation_with_invalid_target_band() -> None:
+    payload = _template_band_validation_payload()
     output_band = cast(dict[str, object], payload["output_band"])
     output_band["band_id"] = "prehistoric_arc"
 
-    report = build_conversion_report(_make_plan(), playable_output_validation=payload)
+    report = build_conversion_report(_make_plan(), template_band_validation=payload)
 
-    assert report.playable_output_validation is None
+    assert report.template_band_validation is None
 
 
 def test_build_conversion_report_accepts_template_selection_object_with_to_dict() -> None:
@@ -1280,8 +1268,7 @@ def test_build_conversion_report_drops_template_selection_with_bad_to_dict_shape
     assert report.template_selection is None
 
 
-def test_build_conversion_report_drops_template_selection_with_noncallable_to_dict(
-) -> None:
+def test_build_conversion_report_drops_template_selection_with_noncallable_to_dict() -> None:
     class _NonCallableSelectionObject:
         to_dict: ClassVar[dict[str, str]] = {"template_id": "bad"}
 
@@ -1293,8 +1280,9 @@ def test_build_conversion_report_drops_template_selection_with_noncallable_to_di
     assert report.template_selection is None
 
 
-def test_build_conversion_report_drops_template_compatibility_with_source_only_target_band(
-) -> None:
+def test_build_conversion_report_drops_template_compatibility_with_source_only_target_band() -> (
+    None
+):
     payload = _template_compatibility_payload()
     target_band = cast(dict[str, object], payload["target_band"])
     target_band["band_id"] = "prehistoric_arc"

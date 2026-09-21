@@ -13,6 +13,7 @@ from saveconv.games.chrono_trigger.planners.common import (
     planner_meta,
     preserve_target_plan,
 )
+from saveconv.games.chrono_trigger.planners.party_state import guard_party_reordering
 from saveconv.games.chrono_trigger.verified_party import (
     PARTY_EMPTY_SENTINEL,
     PARTY_NAME_TO_ID,
@@ -34,7 +35,7 @@ class PartyPlanner:
         profile: CapabilityProfile,
         policy: ConversionPolicy,
     ):
-        del target, policy
+        del policy
         source_ir = source
         if not isinstance(source_ir, ChronoTriggerIr):
             raise TypeError("party planner expects ChronoTriggerIr source")
@@ -77,10 +78,12 @@ class PartyPlanner:
                 field_group=self.field_group,
                 field="canonical.party.active",
                 reason=(
-                    "source party contains an unmapped roster name; "
-                    "preserve target/template values"
+                    "source party contains an unmapped roster name; preserve target/template values"
                 ),
             )
+        preserved = guard_party_reordering(source_ir, target, meta)
+        if preserved is not None:
+            return preserved
         padded_party = encoded_party + (PARTY_EMPTY_SENTINEL,) * (3 - len(encoded_party))
         writes = tuple(
             PatchWrite(

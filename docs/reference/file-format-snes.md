@@ -53,7 +53,7 @@ equipment order; see [runtime mapping corrections](../implementation/runtime-map
 | `0x00` | 1 | Name ID |
 | `0x01` | 1 | Character ID |
 | `0x03` | 2 | Current HP |
-| `0x05` | 2 | Max HP |
+| `0x05` | 2 | Base max HP before equipment effects |
 | `0x07` | 2 | Current MP |
 | `0x09` | 2 | Max MP |
 | `0x0B` | 1 | Base Power |
@@ -65,11 +65,19 @@ equipment order; see [runtime mapping corrections](../implementation/runtime-map
 | `0x11` | 1 | Base Magic Defence |
 | `0x12` | 1 | Level |
 | `0x13` | 3 | Experience |
+| `0x16` | 3 | Total TP |
 | `0x27` | 1 | Helmet |
 | `0x28` | 1 | Armor |
 | `0x29` | 1 | Weapon |
 | `0x2A` | 1 | Accessory |
-| `0x2B` | 2 | Exp to level |
+| `0x2B` | 2 | EXP remaining to next level |
+| `0x2D` | 2 | TP remaining to next tech |
+| `0x2F` | 1 | Power growth baseline |
+| `0x30` | 1 | Stamina growth baseline |
+| `0x32` | 1 | Accuracy growth baseline |
+| `0x33` | 1 | Evasion growth baseline |
+| `0x34` | 1 | Magic growth baseline |
+| `0x35` | 1 | Magic-defense growth baseline |
 | `0x36` | 1 | Current Power |
 | `0x37` | 1 | Current Stamina |
 | `0x38` | 1 | Current Speed |
@@ -79,7 +87,20 @@ equipment order; see [runtime mapping corrections](../implementation/runtime-map
 | `0x3C` | 1 | Current Magic Defence |
 | `0x3D` | 1 | Current Attack |
 | `0x3E` | 1 | Current Defence |
-| `0x3F` | 2 | Current Max HP |
+| `0x3F` | 2 | Effective max HP, including equipment effects |
+
+The separate base/effective HP fields and level-growth baselines are explained
+in [character validation](../implementation/character-fidelity-validation.md).
+
+## Learned techs and magic access
+
+Slot `0x0430` holds seven learned counts, `0x0437` seven single masks,
+`0x043E` fifteen dual-group masks, and `0x044D` fifteen triple-group masks.
+Magic access is slot `0x07E3`, low seven bits. Single masks are MSB-first;
+dual groups own their upper three bits and triple groups their upper bit.
+The converter retains all unrelated bits and transfers the coupled state only
+with confirmed valid counts/TP and representable character loadouts. See
+[character evidence](../implementation/character-fidelity-validation.md).
 
 ## Checksum behavior
 

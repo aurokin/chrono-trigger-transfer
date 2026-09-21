@@ -1,0 +1,138 @@
+{
+  "version": 1,
+  "recorded_at": "2026-09-21",
+  "method": "Read-only inspection of local US ROM instructions, save serializers and roster consumers. No whole story-buffer transport inferred.",
+  "sources": {
+    "snes": {
+      "local_rom_path": "local-data/roms/chrono-trigger/snes/Chrono Trigger (USA) [SNES].sfc",
+      "rom_sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9",
+      "reference_repository": "https://github.com/dscotton/ct_disassembly",
+      "reference_commit": "eeae27acdb6565e96d1d796a3d60792c250c0aa1"
+    },
+    "ds": {
+      "local_rom_path": "local-data/roms/chrono-trigger/ds/Chrono Trigger (USA) (En,Fr) [NDS].nds",
+      "rom_sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5",
+      "arm9_decompressed_sha256": "4c5b89f97ef65ff14f0da9b3b27412857f875e8b2f9bd4b29233ce2379dddfb5",
+      "arm9_load_address": "0x02000000",
+      "capstone_version": "5.0.7"
+    }
+  },
+  "story_counter_reference": "data/character_runtime_static_evidence.json#/story_counter",
+  "confirmed_mappings": [
+    {
+      "field": "party roster",
+      "snes_slot_offset": "0x0580",
+      "ds_slot_offset": "0x0D38",
+      "length": 9,
+      "semantics": "First three entries are active party; the next six are reserve roster entries."
+    },
+    {
+      "field": "characters who have joined",
+      "snes_slot_offset": "0x05AF",
+      "ds_slot_offset": "0x0D41",
+      "length": 1,
+      "character_bit_order": [
+        "Crono",
+        "Marle",
+        "Lucca",
+        "Robo",
+        "Frog",
+        "Ayla",
+        "Magus"
+      ],
+      "character_masks": [
+        "0x80",
+        "0x40",
+        "0x20",
+        "0x10",
+        "0x08",
+        "0x04",
+        "0x02"
+      ],
+      "unowned_mask": "0x01"
+    }
+  ],
+  "snes_evidence": [
+    {
+      "address": "0xFFFA7B",
+      "fact": "Save region table copies live 0x7E2400 for 0x5B0 bytes first; roster 0x7E2980 and joined mask 0x7E29AF therefore land at 0x580 and 0x5AF."
+    },
+    {
+      "address": "0xC2816A",
+      "fact": "PartyRoster_Rebuild scans nine slots; counts first three as active; skips entries with high bit set."
+    },
+    {
+      "address": "0xC28C79",
+      "fact": "Party_AddActiveCharacter first marks old occurrence inactive; fills an active slot, or moves displaced active character into reserve."
+    },
+    {
+      "address": "0xC28C95",
+      "fact": "Loads per-character mask from 0xFFF9BB, TSB at 0xC28C99 sets 0x7E29AF, then stores character ID to roster at 0xC28C9E."
+    },
+    {
+      "address": "0xFFF9BB",
+      "table_hex": "80 40 20 10 08 04 02 01 00",
+      "fact": "Seven playable masks plus eighth and sentinel bytes; only seven playable bits are interpreted here."
+    },
+    {
+      "address": "0xC28CCF",
+      "fact": "Party_CheckRosterCharacter searches all nine entries for exact character ID."
+    },
+    {
+      "address": "0xC28CF7",
+      "fact": "Party_MarkRosterInactive ORs 0x80 into prior roster occurrence, preserving low character bits. Values 0x81..0x86 can be inactive markers."
+    }
+  ],
+  "ds_evidence": [
+    {
+      "address": "0x0202CD54",
+      "fact": "Serializer copies nine live roster bytes from runtime party pointer into save object + 0x1168."
+    },
+    {
+      "address": "0x0202CE10",
+      "fact": "Serializer calls 0x0202D0E0 with destination slot + 0xC98 and source object + 0x10C8."
+    },
+    {
+      "address": "0x0202D100",
+      "fact": "Helper copies nine bytes at +0xA0, yielding slot 0xD38..0xD40 from object + 0x1168..0x1170."
+    },
+    {
+      "address": "0x0202D11C",
+      "fact": "Helper copies byte +0xA9, yielding slot 0xD41 from object + 0x1171."
+    },
+    {
+      "address": "0x0202D89C",
+      "fact": "Loader invokes same 0x0202D0E0 helper with reversed source/destination, restoring roster and joinedmask."
+    },
+    {
+      "address": "0x0202A70C",
+      "fact": "Join helper tests joinedmask atobject + 0x1171 using 0x80>>characterID; ORs same bit at 0x0202A764/0x0202A768 and stores ID into selected roster slot at 0x0202A7EC/0x0202A7F0."
+    },
+    {
+      "address": "0x0202A7FC",
+      "fact": "Active-member lookup searches first three live roster bytes."
+    },
+    {
+      "address": "0x0202A84C",
+      "fact": "Roster-member lookup searches all nine live roster bytes."
+    },
+    {
+      "address": "0x0202C7A4",
+      "fact": "Tech consumer checks joinedmask using 0x80>>characterID before updating learned-tech availability."
+    }
+  ],
+  "limits": [
+    "No specific Cathedral event flag is promoted by this manifest.",
+    "Equal chapter/story counters do not prove equivalence of local event flags or joined/reserve state.",
+    "The 512-byte story buffer is not approved for wholesale cross-version copying.",
+    "Confirmed offsets do not alone authorize full roster or joinedmask writes.",
+    "Immediate safe party ownership is limited to permutations of the confirmed target active membership; preserve target on changed membership or absent/unconfirmed target."
+  ],
+  "checkpoint_requirements": [
+    "Bind source and target ROM revisions and an exact before/after checkpoint signature, including storycounter, map/spawn and roster membership.",
+    "Promote only event-bit masks observed changing in both versions for the same controlled transition and supported by consumer/producer evidence.",
+    "Keep active/reserve roster, joinedmask and character initialization coherent when the checkpoint recruits or removes a member.",
+    "Preserve unowned event bits, chest flags, transient battle/music state and format-exclusive fields.",
+    "Validate converted checkpoint by load, map re-entry, continuing event, save and reload in each direction."
+  ]
+}

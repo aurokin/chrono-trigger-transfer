@@ -276,6 +276,36 @@
                 },
                 "equipment": {
                   "type": "object"
+                },
+                "next_level_exp": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "base_max_hp": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "total_tp": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "maximum": 9999999
+                },
+                "next_tech_tp": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "maximum": 65535
                 }
               },
               "additionalProperties": true
@@ -330,6 +360,36 @@
                 },
                 "equipment": {
                   "type": "object"
+                },
+                "next_level_exp": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "base_max_hp": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "total_tp": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "maximum": 9999999
+                },
+                "next_tech_tp": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "maximum": 65535
                 }
               },
               "additionalProperties": true
@@ -384,6 +444,36 @@
                 },
                 "equipment": {
                   "type": "object"
+                },
+                "next_level_exp": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "base_max_hp": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "total_tp": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "maximum": 9999999
+                },
+                "next_tech_tp": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "maximum": 65535
                 }
               },
               "additionalProperties": true
@@ -438,6 +528,36 @@
                 },
                 "equipment": {
                   "type": "object"
+                },
+                "next_level_exp": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "base_max_hp": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "total_tp": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "maximum": 9999999
+                },
+                "next_tech_tp": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "maximum": 65535
                 }
               },
               "additionalProperties": true
@@ -492,6 +612,36 @@
                 },
                 "equipment": {
                   "type": "object"
+                },
+                "next_level_exp": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "base_max_hp": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "total_tp": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "maximum": 9999999
+                },
+                "next_tech_tp": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "maximum": 65535
                 }
               },
               "additionalProperties": true
@@ -546,6 +696,36 @@
                 },
                 "equipment": {
                   "type": "object"
+                },
+                "next_level_exp": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "base_max_hp": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "total_tp": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "maximum": 9999999
+                },
+                "next_tech_tp": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "maximum": 65535
                 }
               },
               "additionalProperties": true
@@ -600,6 +780,36 @@
                 },
                 "equipment": {
                   "type": "object"
+                },
+                "next_level_exp": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "base_max_hp": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "total_tp": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "maximum": 9999999
+                },
+                "next_tech_tp": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "maximum": 65535
                 }
               },
               "additionalProperties": true
@@ -668,6 +878,64 @@
             }
           },
           "additionalProperties": true
+        },
+        "techs": {
+          "type": "object",
+          "required": [
+            "counts",
+            "single_masks",
+            "dual_masks",
+            "triple_masks",
+            "magic_access_mask"
+          ],
+          "properties": {
+            "counts": {
+              "type": "array",
+              "minItems": 7,
+              "maxItems": 7,
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 8
+              }
+            },
+            "single_masks": {
+              "type": "array",
+              "minItems": 7,
+              "maxItems": 7,
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 255
+              }
+            },
+            "dual_masks": {
+              "type": "array",
+              "minItems": 15,
+              "maxItems": 15,
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 255
+              }
+            },
+            "triple_masks": {
+              "type": "array",
+              "minItems": 15,
+              "maxItems": 15,
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 255
+              }
+            },
+            "magic_access_mask": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 255
+            }
+          },
+          "additionalProperties": false
         }
       },
       "additionalProperties": false

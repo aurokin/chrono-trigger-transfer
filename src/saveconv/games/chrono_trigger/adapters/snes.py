@@ -37,6 +37,16 @@ WORLD_OFFSET: Final[int] = 0x5F3
 PLAYER_XY_OFFSET: Final[int] = 0x5F5
 CHARACTER_BLOCK_OFFSET: Final[int] = 0x200
 CHARACTER_BLOCK_SIZE: Final[int] = 0x50
+
+# Shared tech IDs and masks: data/character_runtime_static_evidence.json.
+TECH_COUNTS_OFFSET: Final[int] = 0x0430
+TECH_SINGLE_MASKS_OFFSET: Final[int] = 0x0437
+TECH_DUAL_MASKS_OFFSET: Final[int] = 0x043E
+TECH_TRIPLE_MASKS_OFFSET: Final[int] = 0x044D
+MAGIC_ACCESS_OFFSET: Final[int] = 0x07E3
+CHAR_TOTAL_TP_OFFSET: Final[int] = 0x16
+CHAR_NEXT_TECH_TP_OFFSET: Final[int] = 0x2D
+
 ITEM_TYPE_OFFSET: Final[int] = 0x000
 ITEM_COUNT_OFFSET: Final[int] = 0x100
 INVENTORY_SIZE: Final[int] = 256
@@ -268,6 +278,17 @@ class SnesSaveAdapter:
                 "active": active_party,
             },
             "characters": canonical_characters,
+            "techs": {
+                "counts": list(slot.data[TECH_COUNTS_OFFSET : TECH_COUNTS_OFFSET + 7]),
+                "single_masks": list(
+                    slot.data[TECH_SINGLE_MASKS_OFFSET : TECH_SINGLE_MASKS_OFFSET + 7]
+                ),
+                "dual_masks": list(slot.data[TECH_DUAL_MASKS_OFFSET : TECH_DUAL_MASKS_OFFSET + 15]),
+                "triple_masks": list(
+                    slot.data[TECH_TRIPLE_MASKS_OFFSET : TECH_TRIPLE_MASKS_OFFSET + 15]
+                ),
+                "magic_access_mask": slot.data[MAGIC_ACCESS_OFFSET],
+            },
             "inventory": {
                 "native_items": inventory_items,
                 "canonical_items": [],
@@ -280,6 +301,8 @@ class SnesSaveAdapter:
                 "story_state": None,
             },
         }
+        if empty_slot:
+            del canonical["techs"]
         native: NativeDict = {
             "source": {
                 "format_specific": format_specific,
@@ -328,8 +351,13 @@ class SnesSaveAdapter:
                 "canonical.characters": character_confidence,
                 "canonical.characters.level": character_field_confidence,
                 "canonical.characters.exp": character_field_confidence,
+                "canonical.characters.next_level_exp": character_field_confidence,
+                "canonical.characters.total_tp": character_field_confidence,
+                "canonical.characters.next_tech_tp": character_field_confidence,
+                "canonical.techs": character_field_confidence,
                 "canonical.characters.current_hp": character_field_confidence,
                 "canonical.characters.max_hp": character_field_confidence,
+                "canonical.characters.base_max_hp": character_field_confidence,
                 "canonical.characters.current_mp": character_field_confidence,
                 "canonical.characters.max_mp": character_field_confidence,
                 "canonical.characters.stats": character_field_confidence,
@@ -479,9 +507,7 @@ def encode_snes_name(text: str, *, length: int = NAME_ENTRY_SIZE) -> bytes:
         encoded.append(value)
         index += 1
     if len(encoded) > length:
-        raise SnesAdapterError(
-            f"SNES name exceeds field length: {len(encoded)} > {length}"
-        )
+        raise SnesAdapterError(f"SNES name exceeds field length: {len(encoded)} > {length}")
     return bytes(encoded) + b"\x00" * (length - len(encoded))
 
 
@@ -564,11 +590,21 @@ def decode_character_stats(slot_bytes: bytes) -> dict[str, CharacterCanonical]:
         characters[name] = CharacterCanonical(
             level=block[0x12],
             exp=read_u24le(block, 0x13),
+            next_level_exp=read_u16le(block, 0x2B),
+            total_tp=read_u24le(block, CHAR_TOTAL_TP_OFFSET),
+            next_tech_tp=read_u16le(block, CHAR_NEXT_TECH_TP_OFFSET),
             current_hp=read_u16le(block, 0x03),
-            max_hp=read_u16le(block, 0x05),
+            base_max_hp=read_u16le(block, 0x05),
+            max_hp=read_u16le(block, 0x3F),
             current_mp=read_u16le(block, 0x07),
             max_mp=read_u16le(block, 0x09),
             stats={
+                "baseline_power": block[0x2F],
+                "baseline_stamina": block[0x30],
+                "baseline_hit": block[0x32],
+                "baseline_evade": block[0x33],
+                "baseline_magic": block[0x34],
+                "baseline_magdef": block[0x35],
                 "base_power": block[0x0B],
                 "base_stamina": block[0x0C],
                 "base_speed": block[0x0D],
@@ -582,6 +618,9 @@ def decode_character_stats(slot_bytes: bytes) -> dict[str, CharacterCanonical]:
                 "current_magic": block[0x39],
                 "current_hit": block[0x3A],
                 "current_evade": block[0x3B],
+                "current_magdef": block[0x3C],
+                "current_attack": block[0x3D],
+                "current_defense": block[0x3E],
             },
             equipment={
                 "weapon": block[0x29],

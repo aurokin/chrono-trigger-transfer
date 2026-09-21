@@ -14,9 +14,12 @@ def test_character_canonical_to_dict_includes_known_fields() -> None:
     character = CharacterCanonical(
         level=12,
         exp=34567,
+        next_level_exp=123,
         current_hp=222,
         max_hp=250,
+        base_max_hp=200,
         current_mp=18,
+        max_mp=24,
         stats={"power": 16},
         equipment={"weapon": 7},
     )
@@ -24,9 +27,12 @@ def test_character_canonical_to_dict_includes_known_fields() -> None:
     assert character.to_dict() == {
         "level": 12,
         "exp": 34567,
+        "next_level_exp": 123,
         "current_hp": 222,
         "max_hp": 250,
+        "base_max_hp": 200,
         "current_mp": 18,
+        "max_mp": 24,
         "stats": {"power": 16},
         "equipment": {"weapon": 7},
     }
@@ -106,8 +112,6 @@ def test_ir_allows_adapter_specific_native_format_details() -> None:
 
 
 def test_ir_schema_requires_confidence_section() -> None:
-    schema = json.loads(
-        Path("schemas/chrono-trigger-ir.schema.json").read_text(encoding="utf-8")
-    )
+    schema = json.loads(Path("schemas/chrono-trigger-ir.schema.json").read_text(encoding="utf-8"))
 
     assert "confidence" in schema["required"]

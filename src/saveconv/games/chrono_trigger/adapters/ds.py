@@ -39,6 +39,16 @@ SILVER_POINTS_OFFSET: Final[int] = 0x027A
 CAT_FOOD_OFFSET: Final[int] = 0x0287
 STATUS_BLOCK_OFFSET: Final[int] = 0x045C
 STATUS_BLOCK_SIZE: Final[int] = 96
+
+# Shared tech IDs and masks: data/character_runtime_static_evidence.json.
+TECH_COUNTS_OFFSET: Final[int] = 0x0C68
+TECH_SINGLE_MASKS_OFFSET: Final[int] = 0x0C6F
+TECH_DUAL_MASKS_OFFSET: Final[int] = 0x0C76
+TECH_TRIPLE_MASKS_OFFSET: Final[int] = 0x0C85
+MAGIC_ACCESS_OFFSET: Final[int] = 0x0408
+CHAR_TOTAL_TP_OFFSET: Final[int] = 0x20
+CHAR_NEXT_TECH_TP_OFFSET: Final[int] = 0x3C
+
 NAME_OFFSET: Final[int] = 0x0C98
 NAME_STRIDE: Final[int] = 16
 NAME_TEXT_LENGTH: Final[int] = 10
@@ -60,14 +70,16 @@ CHAR_MAX_HP_OFFSET: Final[int] = 0x08
 CHAR_MP_OFFSET: Final[int] = 0x0E
 CHAR_MAX_MP_OFFSET: Final[int] = 0x0C
 CHAR_LEVEL_OFFSET: Final[int] = 0x19
-CHAR_MAX_HP_MIRROR_OFFSET: Final[int] = 0x10
+CHAR_BASE_MAX_HP_OFFSET: Final[int] = 0x10
 CHAR_BASE_POWER_OFFSET: Final[int] = 0x12
 CHAR_BASE_STAMINA_OFFSET: Final[int] = 0x13
 CHAR_BASE_SPEED_OFFSET: Final[int] = 0x14
 CHAR_BASE_MAGIC_OFFSET: Final[int] = 0x15
 CHAR_BASE_HIT_OFFSET: Final[int] = 0x16
 CHAR_BASE_EVADE_OFFSET: Final[int] = 0x17
+CHAR_BASE_MAGDEF_OFFSET: Final[int] = 0x18
 CHAR_EXP_OFFSET: Final[int] = 0x1C
+CHAR_NEXT_LEVEL_EXP_OFFSET: Final[int] = 0x3A
 CHAR_WEAPON_OFFSET: Final[int] = 0x32
 CHAR_ARMOR_OFFSET: Final[int] = 0x34
 CHAR_HELMET_OFFSET: Final[int] = 0x36
@@ -78,6 +90,9 @@ CHAR_CURRENT_SPEED_OFFSET: Final[int] = 0x46
 CHAR_CURRENT_MAGIC_OFFSET: Final[int] = 0x47
 CHAR_CURRENT_HIT_OFFSET: Final[int] = 0x48
 CHAR_CURRENT_EVADE_OFFSET: Final[int] = 0x49
+CHAR_CURRENT_MAGDEF_OFFSET: Final[int] = 0x4A
+CHAR_CURRENT_ATTACK_OFFSET: Final[int] = 0x4B
+CHAR_CURRENT_DEFENSE_OFFSET: Final[int] = 0x4C
 
 # DS inventory category offsets and max entries (slot-local)
 WEAPONS_OFFSET: Final[int] = 0x06FC
@@ -101,6 +116,7 @@ INVENTORY_LAYOUT: Final[tuple[tuple[str, int, int], ...]] = (
     ("consumable", CONSUMABLES_OFFSET, CONSUMABLES_MAX),
     ("key_item", KEY_ITEMS_OFFSET, KEY_ITEMS_MAX),
 )
+
 
 class DsAdapterError(SaveconvError):
     """Raised when DS save parsing or validation fails."""
@@ -262,6 +278,17 @@ class DsSaveAdapter:
                 "active": list(party.active),
             },
             "characters": canonical_characters,
+            "techs": {
+                "counts": list(slot.data[TECH_COUNTS_OFFSET : TECH_COUNTS_OFFSET + 7]),
+                "single_masks": list(
+                    slot.data[TECH_SINGLE_MASKS_OFFSET : TECH_SINGLE_MASKS_OFFSET + 7]
+                ),
+                "dual_masks": list(slot.data[TECH_DUAL_MASKS_OFFSET : TECH_DUAL_MASKS_OFFSET + 15]),
+                "triple_masks": list(
+                    slot.data[TECH_TRIPLE_MASKS_OFFSET : TECH_TRIPLE_MASKS_OFFSET + 15]
+                ),
+                "magic_access_mask": slot.data[MAGIC_ACCESS_OFFSET],
+            },
             "inventory": {
                 "native_items": inventory_items,
                 "canonical_items": [],
@@ -335,9 +362,14 @@ class DsSaveAdapter:
                 "canonical.characters.level": "confirmed",
                 "canonical.characters.current_hp": "confirmed",
                 "canonical.characters.max_hp": "confirmed",
+                "canonical.characters.base_max_hp": "confirmed",
                 "canonical.characters.current_mp": "confirmed",
                 "canonical.characters.max_mp": "confirmed",
-                "canonical.characters.exp": "provisional",
+                "canonical.characters.exp": "confirmed",
+                "canonical.characters.next_level_exp": "confirmed",
+                "canonical.characters.total_tp": "confirmed" if checksum_valid else "unknown",
+                "canonical.characters.next_tech_tp": "confirmed" if checksum_valid else "unknown",
+                "canonical.techs": "confirmed" if checksum_valid else "unknown",
                 "canonical.characters.stats": "confirmed",
                 "canonical.characters.equipment": "confirmed",
                 "canonical.inventory": "unknown",
@@ -464,8 +496,7 @@ def decode_slot_names(slot_bytes: bytes) -> tuple[str, ...]:
     return tuple(
         decode_ds_text(
             slot_bytes[
-                NAME_OFFSET
-                + index * NAME_STRIDE : NAME_OFFSET
+                NAME_OFFSET + index * NAME_STRIDE : NAME_OFFSET
                 + index * NAME_STRIDE
                 + NAME_TEXT_LENGTH
             ]
@@ -521,23 +552,38 @@ def decode_character_status_blocks(slot_bytes: bytes) -> dict[str, CharacterCano
         block = slot_bytes[start : start + STATUS_BLOCK_SIZE]
         characters[name] = CharacterCanonical(
             level=block[CHAR_LEVEL_OFFSET],
+            exp=read_u32le(block, CHAR_EXP_OFFSET),
+            next_level_exp=read_u16le(block, CHAR_NEXT_LEVEL_EXP_OFFSET),
+            total_tp=read_u32le(block, CHAR_TOTAL_TP_OFFSET),
+            next_tech_tp=read_u16le(block, CHAR_NEXT_TECH_TP_OFFSET),
             current_mp=read_u16le(block, CHAR_MP_OFFSET),
             max_mp=read_u16le(block, CHAR_MAX_MP_OFFSET),
             current_hp=read_u16le(block, CHAR_HP_OFFSET),
             max_hp=read_u16le(block, CHAR_MAX_HP_OFFSET),
+            base_max_hp=read_u16le(block, CHAR_BASE_MAX_HP_OFFSET),
             stats={
+                "baseline_power": block[0x3E],
+                "baseline_stamina": block[0x3F],
+                "baseline_hit": block[0x40],
+                "baseline_evade": block[0x41],
+                "baseline_magic": block[0x42],
+                "baseline_magdef": block[0x43],
                 "base_power": block[CHAR_BASE_POWER_OFFSET],
                 "base_stamina": block[CHAR_BASE_STAMINA_OFFSET],
                 "base_speed": block[CHAR_BASE_SPEED_OFFSET],
                 "base_magic": block[CHAR_BASE_MAGIC_OFFSET],
                 "base_hit": block[CHAR_BASE_HIT_OFFSET],
                 "base_evade": block[CHAR_BASE_EVADE_OFFSET],
+                "base_magdef": block[CHAR_BASE_MAGDEF_OFFSET],
                 "current_power": block[CHAR_CURRENT_POWER_OFFSET],
                 "current_stamina": block[CHAR_CURRENT_STAMINA_OFFSET],
                 "current_speed": block[CHAR_CURRENT_SPEED_OFFSET],
                 "current_magic": block[CHAR_CURRENT_MAGIC_OFFSET],
                 "current_hit": block[CHAR_CURRENT_HIT_OFFSET],
                 "current_evade": block[CHAR_CURRENT_EVADE_OFFSET],
+                "current_magdef": block[CHAR_CURRENT_MAGDEF_OFFSET],
+                "current_attack": block[CHAR_CURRENT_ATTACK_OFFSET],
+                "current_defense": block[CHAR_CURRENT_DEFENSE_OFFSET],
             },
             equipment={
                 "weapon": read_u16le(block, CHAR_WEAPON_OFFSET),
@@ -552,8 +598,7 @@ def decode_character_status_blocks(slot_bytes: bytes) -> dict[str, CharacterCano
 def build_status_block_report(slot_bytes: bytes) -> list[dict[str, object]]:
     """Return per-character status-block details for inspection workflows.
 
-    This includes the confirmed subset promoted into canonical fields plus
-    provisional/exploratory values that remain out of write ownership.
+    Values use the same confirmed mappings as canonical character fields.
     """
 
     characters = decode_character_status_blocks(slot_bytes)
@@ -573,12 +618,11 @@ def build_status_block_report(slot_bytes: bytes) -> list[dict[str, object]]:
                 "level": character.level,
                 "current_mp": character.current_mp,
                 "max_mp": character.max_mp,
-                "max_hp_mirror": read_u16le(block, CHAR_MAX_HP_MIRROR_OFFSET),
+                "base_max_hp": character.base_max_hp,
+                "exp": character.exp,
+                "next_level_exp": character.next_level_exp,
                 "stats": character.stats,
                 "equipment": character.equipment,
-                "exploration": {
-                    "exp": read_u32le(block, CHAR_EXP_OFFSET),
-                },
             }
         )
     return reports
@@ -603,7 +647,7 @@ def decode_inventory_entries(slot_bytes: bytes) -> list[dict[str, object]]:
         for entry_index in range(capacity):
             entry_offset = base_offset + entry_index * INVENTORY_ENTRY_SIZE
             ds_id = read_u16le(slot_bytes, entry_offset)
-            count = read_u16le(slot_bytes, entry_offset + 2)
+            count = slot_bytes[entry_offset + 2]
             if ds_id == 0 or count == 0:
                 continue
             entries.append(

@@ -11,25 +11,29 @@ including story progression, comes from that template. Keep your original saves.
 
 | State | SNES → DS (`chrono_trigger.ds.default`) | DS → SNES (`chrono_trigger.snes.default`) |
 |---|---|---|
-| Character/Epoch names, money, save count, active party | Transferred | Transferred |
-| Level, HP/MP, selected base/current stats, equipment | Transferred | Preserved from template |
-| Inventory | Merged with template | Preserved from template |
+| Character/Epoch names, money, save count | Transferred | Transferred |
+| Active party order | Reordered only within the same unique active members | Same guard |
+| Level, EXP, HP/MP, growth baselines, stats, shared equipment | Transferred | Transferred when representable |
+| Inventory | Ordinary items merged; template key items retained | Shared ordinary items replaced; template key items retained |
 | Play time | Transferred, with sub-second loss | Transferred |
-| EXP, learned techs | Preserved from template | Preserved from template |
+| Learned techs, TP, magic access | Transferred together when confirmed and loadouts are representable | Same guard |
 | Story/events, map, era, position | Preserved from template | Preserved from template |
 
-Inventory merging retains destination items absent from the source, including
-key items. Transferring level while retaining template EXP can produce
-inconsistent character state. DS-only content has no complete reverse mapping.
+Forward inventory merging retains ordinary destination items absent from the source.
+Both directions preserve template key items with template story state and report
+differing source key quantities as losses. Reverse conversion also reports DS-only
+item losses. Tech transfer preserves unrelated flag bits and is skipped as a whole
+if any character loadout cannot transfer. Story, location, and party availability
+still come from the template; this is not complete playthrough equivalence.
 Runtime checks corrected the earlier HP/MP/level, stat, and equipment mappings;
-see [mapping corrections](docs/implementation/runtime-mapping-corrections.md).
+see [character fidelity evidence](docs/implementation/character-fidelity-validation.md).
 See the [mapping matrix](docs/overview/mapping-matrix.md) for exact ownership.
 
 Checksums, parser roundtrips, and byte-preservation tests verify file operations.
-Template compatibility and the report field `playable_output_validation` classify
+Template compatibility and the report field `template_band_validation` classify
 parsed state; they do **not** establish that a converted save can battle, advance
 the story, and save again. Runtime evidence and its limits belong in the
-[runtime validation notes](docs/implementation/retroarch-runtime-validation.md).
+[converted gameplay validation](docs/implementation/converted-gameplay-validation.md).
 
 ## Run locally
 
@@ -78,8 +82,12 @@ uv run basedpyright
 uv run pytest -q
 ```
 
-The next acceptance target is an observed SNES → DS → SNES round trip:
-load, inspect state, battle, advance an event, save, convert back, and reload.
+A [bounded gameplay round trip](docs/implementation/converted-gameplay-validation.md)
+now includes DS battles, tech use and learning, a played Cathedral event, normal
+save/reload, reverse conversion, and a returned SNES battle, level-up, save, and
+fresh-process reload. Cathedral access used a manual DS position fixture, and
+return used an independently advanced SNES checkpoint. General story transport
+and an uninterrupted converter-only playthrough remain unproven.
 The [implementation plan](docs/implementation/implementation-plan.md) defines the
 work and evidence needed; the [task board](plans/task-board.yaml) tracks it.
 

@@ -1,0 +1,124 @@
+# Character Fidelity Validation — 2026-09-21
+
+Controlled DS battles and ROM code analysis resolve the earlier EXP and HP
+ambiguities and identify state needed for later character growth. This note
+supersedes the preserved-EXP and HP-mirror interpretations in the
+[initial runtime experiment](runtime-mapping-corrections.md). That earlier
+experiment remains useful failure evidence.
+
+Evidence records:
+
+- [Controlled character progression](../../data/character_progression_validation.json):
+  save/screenshot/RAM hashes and battle observations.
+- [DS runtime and static evidence](../../data/character_runtime_static_evidence.json):
+  US ROM and decompressed ARM9 hashes, instruction addresses, widths, and limits.
+
+ROMs, saves, screenshots, and disassembly payloads remain ignored under
+`local-data/`. The runtime sequence used ordinary cartridge loading and controller
+input with read-only RAM capture, without cheats or RAM writes.
+
+## EXP and level-up
+
+Crono's displayed total EXP changed `42 → 57 → 72` across two battles. Remaining
+EXP changed `18 → 3 → 58`; the second battle raised level `2 → 3`, maximum HP
+`83 → 96`, and maximum MP `10 → 12`.
+
+DS character `+0x1C` is total EXP, u32le. ARM9 `0202BE6C..0202BE80` reads and
+writes a word and clamps it to `9,999,999`. Character `+0x3A` is remaining EXP
+to next level, u16le: `0202BEE8..0202BF40` subtracts awarded EXP, increments
+level, and reloads the next threshold when the countdown is exhausted.
+The corresponding SNES fields are `+0x13` u24le and `+0x2B` u16le.
+
+Transfer total EXP, remaining distance, and level together. The earlier
+same-level corpus analysis actually grouped by MP and cannot justify keeping
+EXP unmapped. A successful level-up on the baseline fixture does not by itself
+prove a converted character's complete future growth path.
+
+## Base, effective, and current HP
+
+| Meaning | SNES character offset | DS character offset | Width |
+|---|---|---|---|
+| Current HP | `+0x03` | `+0x0A` | u16le |
+| Base maximum HP | `+0x05` | `+0x10` | u16le |
+| Effective maximum HP | `+0x3F` | `+0x08` | u16le |
+
+DS `+0x10` is **base maximum HP**, not a mirror. Level-up code at
+`0202BF8C..0202BFAC` grows and caps it. Equipment calculation uses that base
+and applies the Silver/Gold Earring bonus (`300C`/`300D`, +25%/+50%, cap 999);
+the result is committed to effective maximum `+0x08`. Current HP's setter clamps
+`+0x0A` against the effective maximum.
+
+SNES independently has the same distinction: `C2:8E82` heals current `+0x03`
+against effective maximum `+0x3F`; `C2:8D1C` computes an earring-adjusted full
+restore from base `+0x05`. Relevant instruction bytes were checked against the
+local US ROM. Copying one value into both base and effective maximum loses
+accessory semantics.
+
+## Stats that survive recomputation
+
+The six level-growth baselines are separate from currently displayed base and
+equipment-adjusted stats:
+
+| Baseline | SNES offset | DS offset |
+|---|---|---|
+| Power | `+0x2F` | `+0x3E` |
+| Stamina | `+0x30` | `+0x3F` |
+| Accuracy | `+0x32` | `+0x40` |
+| Evasion | `+0x33` | `+0x41` |
+| Magic | `+0x34` | `+0x42` |
+| Magic defense | `+0x35` | `+0x43` |
+
+DS recomputation at `0202B9E8..0202BB28` adds those baselines to growth based
+on `level - 1`, then updates the corresponding unequipped stats. Transferring
+only displayed stats risks losing source boosts on later recomputation.
+
+Current magic defense, attack, and defense are DS `+0x4A/+0x4B/+0x4C`, matching
+SNES `+0x3C/+0x3D/+0x3E`. Base magic defense is DS `+0x18`, SNES `+0x11`.
+These fields, the growth baselines, corrected HP/MP, level, EXP/remaining EXP,
+and supported equipment are now part of the implemented character planners in
+both directions. Reverse conversion preserves an entire destination character
+when source equipment or EXP is unrepresentable, rather than mixing incompatible
+parts silently. Final automated/runtime checks remain separate from this
+mapping evidence.
+
+## Inventory correction
+
+SNES bag quantities already exclude equipped items. The equipment routine at
+`C2:9CC1..C2:9CD9` adds removed equipment to the bag and removes newly equipped
+items. The save table at `FF:FA7B` copies RAM inventory arrays `2400/2500` into
+save offsets `000/100`. Subtracting equipment during conversion therefore
+removes legitimate spare copies. The merge now transfers bag counts directly;
+see the [inventory contract](inventory-merge-design.md).
+
+## Learned techs, TP, and magic access
+
+The newer static evidence manifest binds the full 37-byte learned-mask layout,
+seven learned counts, total/remaining TP, and the per-character magic gate in
+both games. It compares all 116 shared tech descriptors: the first eleven bytes
+match, establishing shared IDs and participant/property records. This replaces
+the earlier candidate-only TP and incomplete mask interpretation.
+
+The [mapping matrix](../overview/mapping-matrix.md) records exact offsets. Single
+techs use eight MSB-first bits per character; dual groups own `0xE0`, triple
+groups own `0x80`, and magic access owns `0x7F`. Remaining bits stay from the
+template. Total TP uses SNES u24 / DS u32; remaining TP is u16 in both.
+
+Both default planners transfer counts, masks, magic access, and all seven
+characters' TP together. They require confirmed valid source and target tech
+state, consistent counts/single masks, in-range TP, and representable character
+loadouts. An unsafe loadout preserves the entire tech unit because rock triple
+techniques depend on equipment. Matching descriptor records do not prove every
+DS-specific runtime behavior or a complete converted learning trajectory.
+
+## What remains unproven or preserved
+
+Unknown character bits, joined/reserve party state, key-item/event coupling,
+and coherent cross-platform story/era/location writes remain preserved.
+Active-party changes only reorder the same unique members; a different active
+membership is reported as loss and left from the template. Equal story counters
+do not prove checkpoint compatibility.
+
+Evidence here covers the inspected US versions and bounded fixtures, not all
+regions, all equipment effects, or a complete faithful gameplay round trip.
+The later [converted gameplay experiment](converted-gameplay-validation.md)
+tracks source checkpoints and converted-game observations separately.

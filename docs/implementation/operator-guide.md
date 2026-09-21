@@ -5,16 +5,18 @@ The standard operator path is `auto-snes-to-ds`.
 
 ## Current fidelity boundary
 
-The broader DS profile transfers current/max HP and MP, level, selected stats,
-and equipment using the [corrected status map](runtime-mapping-corrections.md).
+The default profiles transfer current/base/effective HP, MP, level, total and
+remaining EXP, growth baselines, base/current stats, and supported equipment; see
+[character validation](character-fidelity-validation.md).
 Earlier versions misidentified MP as level and used incorrect equipment order.
-EXP, learned techs, and progression still come from the destination template;
+Learned techs, TP, and magic access now transfer together when confirmed and all
+loadouts are representable. Story/location progression still comes from the template;
 inventory merging also retains template-only items. Recreate experimental
 outputs made with the old mapping before interpreting their gameplay results.
 
 The selected DS destination slot must have a valid checksum. Non-target empty
 or invalid slots stay byte-identical; the writer does not repair them.
-`playable_output_validation` is parser/classification evidence, not proof of
+`template_band_validation` is parser/classification evidence, not proof of
 battling, event advancement, or an in-game save/reload round trip.
 
 ## Quality Gate
@@ -54,7 +56,7 @@ This path:
 - ranks the curated DS template catalog
 - auto-selects the best current template anchor
 - runs the conversion
-- records template and playable-output validation in the report
+- records template and template-band validation in the report
 - prints a concise stderr summary with the selected template and overall outcome
 
 ## Dry Run First
@@ -331,7 +333,7 @@ Typical report combinations:
 ```json
 {
   "template_compatibility": { "classification": "compatible" },
-  "playable_output_validation": { "classification": "matches_template" },
+  "template_band_validation": { "classification": "matches_template" },
   "outcome_summary": { "continuation_status": "trusted" }
 }
 ```
@@ -341,7 +343,7 @@ Typical report combinations:
   "template_selection": {
     "selection_policy": { "action": "require_override" }
   },
-  "playable_output_validation": { "classification": "matches_template" },
+  "template_band_validation": { "classification": "matches_template" },
   "outcome_summary": { "continuation_status": "risky" }
 }
 ```
@@ -349,7 +351,7 @@ Typical report combinations:
 ```json
 {
   "template_compatibility": { "classification": "compatible" },
-  "playable_output_validation": { "classification": "unknown" },
+  "template_band_validation": { "classification": "unknown" },
   "outcome_summary": { "continuation_status": "unknown" }
 }
 ```
@@ -392,13 +394,13 @@ For auto-selected runs, `--json-report` now includes:
   it was auto-selected, what fixture family it came from, what selection policy
   applied, how its party shape matched the source slot, and which safe-spawn
   profile it carries
-- `playable_output_validation`: for real writes only, whether the emitted DS
+- `template_band_validation`: for real writes only, whether the emitted DS
   slot still reparses into the selected template band after patching
 
-`playable_output_validation` is omitted on dry-run because no output artifact
+`template_band_validation` is omitted on dry-run because no output artifact
 exists yet to reparse.
 
-Current `playable_output_validation.classification` values:
+Current `template_band_validation.classification` values:
 - `matches_template`: the emitted DS slot stayed in the selected template band
 - `shifted`: the emitted DS slot reparsed into a different supported target
   band
@@ -406,7 +408,7 @@ Current `playable_output_validation.classification` values:
   did not land in a supported target/output progression band
 
 This means an output can still have decoded `progress.world` and
-`progress.position` values while `playable_output_validation` remains
+`progress.position` values while `template_band_validation` remains
 `unknown`; the unknown state is about progression-band classification, not
 about DS read-side parse failure.
 
@@ -414,7 +416,7 @@ Example report excerpt for a band shift:
 
 ```json
 {
-  "playable_output_validation": {
+  "template_band_validation": {
     "classification": "shifted",
     "selected_template_band": { "band_id": "early_present" },
     "output_band": { "band_id": "final_approach" }
@@ -447,9 +449,8 @@ uv run ct-convert index-fixture-corpus local-data/saves
 
 Treat `exploration` output as heuristic research support, not a stable semantic contract.
 The corrected DS status subset, including MP and accuracy/evasion, appears in
-`slots[].characters`; provisional
-EXP stays under
-`slots[].exploration.character_status_blocks[*].exploration`.
+`slots[].characters`, including total EXP, remaining EXP, growth baselines,
+and base/effective max HP. Unmapped character bytes remain exploratory.
 Confirmed DS timer seconds now appear in `slots[].progress.timer`, and the
 corroborated DS map/packed-position fields now appear in
 `slots[].progress.world` and `slots[].progress.position` for checksum-valid
@@ -508,17 +509,18 @@ Current reverse write ownership:
 - save count
 - active party
 - play time
+- confirmed character fields, including growth baselines, EXP, HP/MP, combat stats, and shared equipment
+- shared ordinary bag items; key items and unknown template IDs remain preserved
 
-Everything else remains blocked, lossy, or preserve-target in reverse mode.
-Reverse JSON reports now call that boundary out more explicitly:
-
-- `canonical.characters` is blocked as a whole until reverse ownership exists for
-  level, HP, MP, EXP, stats, and equipment.
-- `canonical.inventory.canonical_items` is blocked because the reverse inventory
-  planner does not exist yet.
-- `canonical.inventory.native_items` and DS-only resources like cat food are
-  flagged as lossy/report-only today, with sidecar-oriented diagnostics kept in
-  the issue metadata for future work.
+Unrepresentable equipment or EXP preserves the entire destination character.
+Tech state transfers as a guarded unit, preserving opaque bits. Active-party
+changes only reorder the same unique members; other changes preserve the target
+and report loss. Story/location and party availability remain template state. Reverse
+JSON reports describe each unsupported field and DS-only loss:
+- DS-only/unmapped items and resources such as cat food are reported as losses.
+- Inventory counts clamp to 99 with loss; over-capacity or malformed inventories
+  block bag writes. Source key-item differences are reported while template key
+  items are retained.
 
 Current reverse reports also expose `sidecar_recommendation` so tooling can see
 that lossy DS-only details should eventually land in a

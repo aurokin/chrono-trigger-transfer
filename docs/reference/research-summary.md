@@ -89,9 +89,10 @@ But the same public sources do **not** provide a complete, authoritative map for
 
 For inventory specifically, the earlier crosswalk-only boundary has now moved:
 the default `chrono_trigger.ds.default` migration profile implements deterministic,
-template-aware writes for the six DS category arrays when a target template
-inventory decodes cleanly. DS-exclusive items and ambiguous template state still
-stay preserve-target.
+template-aware writes for the five ordinary DS category arrays when a target
+template inventory decodes cleanly. The key-item array remains byte-identical
+with template story state; differing source key quantities are reported as losses.
+DS-exclusive items and ambiguous template state still stay preserve-target.
 
 ### 3) `.dsv` is a wrapper, not the canonical DS payload
 DeSmuME documents its `.dsv` as raw save data plus emulator-specific footer data, and explicitly says game data starts at offset `0x0000`. An independent conversion script (`dsv2sav`) and public converter tooling corroborate the same wrapper model in practice. [SRC-13] [SRC-18]
@@ -176,9 +177,12 @@ fields.
 ### B) Current transport boundary
 
 Both conversion directions have template writers. The default SNES → DS profile
-writes names, party, resources, corrected character fields including HP/MP and
-level, template-aware inventory, and timer. Story/location, learned techs, and
-EXP remain destination-template state. Reverse ownership is narrower; consult
+writes names, party, resources, corrected character fields including HP/MP,
+EXP/next-level distance, growth baselines and combat stats, template-aware
+inventory, timer, and guarded coupled tech/TP/magic state. Story/location and
+party availability remain template state. Party writes only reorder the same
+unique active members.
+Reverse conversion now owns shared character and ordinary inventory fields; consult
 the [mapping matrix](../overview/mapping-matrix.md).
 
 Runtime cartridge-load observations disproved the old status map. The former

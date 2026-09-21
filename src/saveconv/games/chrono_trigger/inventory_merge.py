@@ -14,7 +14,6 @@ from saveconv.games.chrono_trigger.crosswalk import (
     Category,
     categorize_snes_id,
     ds_to_snes_shared_item,
-    snes_equipment_to_ds,
     snes_to_ds_item,
 )
 
@@ -25,7 +24,6 @@ InventoryIssueKind = Literal[
     "target_only_preserved",
     "target_overlap_preserved",
     "capacity_overflow",
-    "equipped_count_underflow",
 ]
 
 CATEGORIES: Final[tuple[Category, ...]] = (
@@ -36,13 +34,6 @@ CATEGORIES: Final[tuple[Category, ...]] = (
     "consumable",
     "key_item",
 )
-
-EQUIPMENT_SLOT_TO_CATEGORY: Final[dict[str, Category]] = {
-    "weapon": "weapon",
-    "armor": "armor",
-    "helmet": "helmet",
-    "accessory": "accessory",
-}
 
 
 @dataclass(frozen=True, slots=True)
@@ -82,26 +73,19 @@ class CategoryMergeResult:
 
 def normalize_snes_inventory(
     native_items: list[object],
-    characters: dict[str, object],
 ) -> NormalizedInventory:
     """Normalize SNES inventory into DS category-prefixed count maps.
 
-    Inventory counts are converted to DS IDs and then reduced by equipped copies
-    already carried in the source character equipment blocks.
+    Both formats store unequipped inventory separately from character equipment.
     """
 
     counts: dict[Category, Counter[int]] = {category: Counter() for category in CATEGORIES}
     issues: list[InventoryMergeIssue] = []
 
     _accumulate_source_items(native_items, counts=counts, issues=issues)
-    _subtract_equipped_items(characters, counts=counts, issues=issues)
 
     normalized_counts: dict[Category, dict[int, int]] = {
-        category: {
-            ds_id: count
-            for ds_id, count in sorted(counter.items())
-            if count > 0
-        }
+        category: {ds_id: count for ds_id, count in sorted(counter.items()) if count > 0}
         for category, counter in counts.items()
     }
     return NormalizedInventory(
@@ -144,62 +128,6 @@ def _accumulate_source_items(
             )
             continue
         counts[result.category][result.ds_id] += count
-
-
-def _subtract_equipped_items(
-    characters: dict[str, object],
-    *,
-    counts: dict[Category, Counter[int]],
-    issues: list[InventoryMergeIssue],
-) -> None:
-    """Subtract equipped source items from normalized inventory counts."""
-
-    for character in characters.values():
-        if not isinstance(character, dict):
-            continue
-        character_dict = cast(dict[str, object], character)
-        equipment = character_dict.get("equipment")
-        if not isinstance(equipment, dict):
-            continue
-        _subtract_character_equipment(
-            cast(dict[str, object], equipment),
-            counts=counts,
-            issues=issues,
-        )
-
-
-def _subtract_character_equipment(
-    equipment: dict[str, object],
-    *,
-    counts: dict[Category, Counter[int]],
-    issues: list[InventoryMergeIssue],
-) -> None:
-    """Subtract one character's equipped copies from source inventory counts."""
-
-    for slot_name, category in EQUIPMENT_SLOT_TO_CATEGORY.items():
-        snes_id = equipment.get(slot_name)
-        if not isinstance(snes_id, int) or snes_id == 0:
-            continue
-        ds_id = snes_equipment_to_ds(snes_id)
-        if ds_id is None:
-            continue
-        current = counts[category].get(ds_id, 0)
-        if current <= 0:
-            issues.append(
-                InventoryMergeIssue(
-                    kind="equipped_count_underflow",
-                    category=category,
-                    ds_id=ds_id,
-                    snes_id=snes_id,
-                    message=(
-                        f"equipped source item 0x{snes_id:02X} exceeds normalized "
-                        f"{category} inventory count"
-                    ),
-                )
-            )
-            counts[category][ds_id] = 0
-            continue
-        counts[category][ds_id] = current - 1
 
 
 def merge_inventory_category(

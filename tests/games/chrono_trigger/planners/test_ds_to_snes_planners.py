@@ -2,19 +2,22 @@ from __future__ import annotations
 
 import pytest
 
+from saveconv.core.plans.conversion_plan import ConversionPlan
 from saveconv.core.policies.capability_profiles import (
+    CHRONO_TRIGGER_SNES_DEFAULT,
     CHRONO_TRIGGER_SNES_REPORT_V1,
     CHRONO_TRIGGER_SNES_SAFE_V1,
 )
 from saveconv.core.policies.mismatch_policy import compatible_policy
 from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
-from saveconv.games.chrono_trigger.planners.ds_to_snes_report import (
+from saveconv.games.chrono_trigger.planners.ds_to_snes import (
     ReverseNamesPlanner,
     ReversePartyPlanner,
     ReverseProgressPlanner,
     ReverseResourcesPlanner,
-    build_ds_to_snes_report_plan,
+    build_ds_to_snes_plan,
 )
+from saveconv.games.chrono_trigger.planners.reverse_inventory import ReverseInventoryPlanner
 
 
 def _make_source_ir() -> ChronoTriggerIr:
@@ -332,39 +335,108 @@ def test_reverse_progress_planner_handles_blocked_missing_and_lossy_timer() -> N
         profile=CHRONO_TRIGGER_SNES_REPORT_V1,
         policy=compatible_policy(),
     )
-    assert [issue.field for issue in story_plan.issues] == [
-        "canonical.progress.story_state"
-    ]
+    assert [issue.field for issue in story_plan.issues] == ["canonical.progress.story_state"]
     assert story_plan.issues[0].default_action == "blocked"
     assert story_plan.issues[0].sidecar_key == "progress.story_state"
 
 
-def test_build_ds_to_snes_report_plan_marks_warning_and_blocked_groups() -> None:
-    plan = build_ds_to_snes_report_plan(
+def test_build_ds_to_snes_plan_marks_warning_and_blocked_groups() -> None:
+    plan = build_ds_to_snes_plan(
         source=_make_source_ir(),
         source_slot=0,
         profile=CHRONO_TRIGGER_SNES_REPORT_V1,
         policy=compatible_policy(),
     )
 
-    assert (
-        "current DS->SNES owned surface is limited to names, resources, party, and play time"
-        in plan.warnings
+    assert {item.group for item in plan.blocked_field_groups} == {"characters", "inventory"}
+    assert [issue.field for issue in plan.issues if issue.field_group == "characters"] == [None]
+    assert [issue.field for issue in plan.issues if issue.field_group == "inventory"] == [None]
+
+
+def _inventory_plan(source: object, target: object) -> ConversionPlan:
+    return ReverseInventoryPlanner().build_plan(
+        source=source,
+        source_slot=0,
+        target=target,
+        target_slot=1,
+        profile=CHRONO_TRIGGER_SNES_DEFAULT,
+        policy=compatible_policy(),
     )
-    assert [item.group for item in plan.blocked_field_groups] == [
-        "characters",
-        "inventory",
+
+
+def test_reverse_inventory_replaces_shared_bag_preserves_keys_and_reports_losses() -> None:
+    source = _make_source_ir()
+    target = _make_source_ir()
+    source.canonical["inventory"]["native_items"] = [
+        {"category": "weapon", "ds_id": 0x0002, "count": 3},
+        {"category": "consumable", "ds_id": 0x4001, "count": 70},
+        {"category": "consumable", "ds_id": 0x4001, "count": 40},
+        {"category": "weapon", "ds_id": 0x0060, "count": 2},
+        {"category": "key_item", "ds_id": 0x5001, "count": 1},
+        {"category": "key_item", "ds_id": 0x5002, "count": 1},
     ]
-    assert [issue.field for issue in plan.issues if issue.field_group == "characters"] == [
-        None,
-        "canonical.characters",
+    target.canonical["inventory"]["native_items"] = [
+        {"snes_id": 0x03, "count": 8},
+        {"snes_id": 0xD6, "count": 1},
+        {"snes_id": 0xF0, "count": 5},
     ]
-    assert [issue.field for issue in plan.issues if issue.field_group == "inventory"] == [
-        None,
-        "canonical.inventory.canonical_items",
-        "canonical.inventory.native_items",
+    plan = _inventory_plan(source, target)
+    values = {write.offset: write.value_preview for write in plan.writes}
+    assert plan.owned_field_groups == ("inventory",)
+    assert len(plan.writes) == 512
+    assert [values[i] for i in range(5)] == [0x02, 0xBD, 0xD6, 0xF0, 0]
+    assert [values[0x100 + i] for i in range(5)] == [3, 99, 1, 5, 0]
+    assert values[0xFF] == values[0x1FF] == 0
+    assert len(plan.losses) == 3
+    assert plan.losses[0].source_value == {"ds_id": 0x0060, "count": 2}
+    assert plan.losses[1].written_value == 0
+    assert plan.losses[2].source_value == 110
+    assert plan.losses[2].written_value == 99
+    assert len(plan.issues) == 3
+    assert plan.preserved_target_features
+
+
+@pytest.mark.parametrize(
+    "bad_item",
+    [
+        "bad",
+        {"ds_id": "bad", "count": 1},
+        {"ds_id": 0x0001, "count": "bad"},
+        {"category": "weapon", "ds_id": 0x0001, "count": 0},
+        {"category": "weapon", "ds_id": 0x0101, "count": 1},
+        {"category": "weapon", "ds_id": 0x1001, "count": 1},
+        {"category": "unknown", "ds_id": 0x0001, "count": 1},
+    ],
+)
+def test_reverse_inventory_rejects_malformed_source(bad_item: object) -> None:
+    source = _make_source_ir()
+    source.canonical["inventory"]["native_items"] = [bad_item]
+    plan = _inventory_plan(source, _make_source_ir())
+    assert plan.writes == ()
+    assert "malformed inventory" in plan.blocked_field_groups[0].reason
+
+
+def test_reverse_inventory_requires_decoded_source_and_template() -> None:
+    source = _make_source_ir()
+    with pytest.raises(TypeError, match="ChronoTriggerIr source"):
+        _inventory_plan(object(), source)
+    assert _inventory_plan(source, None).blocked_field_groups
+    target = _make_source_ir()
+    target.canonical["inventory"]["mapping_ready"] = False
+    assert _inventory_plan(source, target).blocked_field_groups
+    source.canonical["inventory"]["mapping_ready"] = False
+    assert "source inventory" in _inventory_plan(source, target).blocked_field_groups[0].reason
+
+
+def test_reverse_inventory_rejects_malformed_target_and_capacity_overflow() -> None:
+    source = _make_source_ir()
+    target = _make_source_ir()
+    target.canonical["inventory"]["native_items"] = [{"snes_id": 0x100, "count": 1}]
+    assert "malformed" in _inventory_plan(source, target).blocked_field_groups[0].reason
+    target.canonical["inventory"]["native_items"] = [{"snes_id": 0xD6, "count": 1}] * 256
+    source.canonical["inventory"]["native_items"] = [
+        {"category": "weapon", "ds_id": 0x0002, "count": 1},
     ]
-    assert any(
-        "preserves non-owned character and inventory bytes" in warning
-        for warning in plan.warnings
-    )
+    plan = _inventory_plan(source, target)
+    assert not plan.writes
+    assert "capacity" in plan.blocked_field_groups[0].reason

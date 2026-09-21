@@ -270,9 +270,7 @@ def _enrich_unknown_offset_view(slot_change: dict[str, object]) -> dict[str, obj
     return {
         **slot_change,
         "watch_window_hits": build_watch_window_hits(unknown_local_offsets),
-        "status_candidate_family_hits": build_status_candidate_family_hits(
-            unknown_local_offsets
-        ),
+        "status_candidate_family_hits": build_status_candidate_family_hits(unknown_local_offsets),
     }
 
 
@@ -369,9 +367,13 @@ def build_ds_raw_inspection_report(path: Path) -> dict[str, object]:
                 "canonical.characters.level": confidence["canonical.characters.level"],
                 "canonical.characters.current_hp": confidence["canonical.characters.current_hp"],
                 "canonical.characters.max_hp": confidence["canonical.characters.max_hp"],
+                "canonical.characters.base_max_hp": confidence["canonical.characters.base_max_hp"],
                 "canonical.characters.current_mp": confidence["canonical.characters.current_mp"],
                 "canonical.characters.max_mp": confidence["canonical.characters.max_mp"],
                 "canonical.characters.exp": confidence["canonical.characters.exp"],
+                "canonical.characters.next_level_exp": confidence[
+                    "canonical.characters.next_level_exp"
+                ],
                 "canonical.characters.stats": confidence["canonical.characters.stats"],
                 "canonical.characters.equipment": confidence["canonical.characters.equipment"],
                 "canonical.progress.timer": confidence["canonical.progress.timer"],
@@ -385,8 +387,8 @@ def build_ds_raw_inspection_report(path: Path) -> dict[str, object]:
             "slot_state_note": SLOT_STATE_NOTE,
             "character_status_blocks": format_specific["character_status_blocks"],
             "character_status_blocks_note": (
-                "confirmed DS status subset is promoted into canonical.characters; "
-                "exploration entries retain provisional EXP and unknown bytes 0x16/0x17"
+                "confirmed DS status fields, including EXP and next-level EXP, "
+                "are promoted into canonical.characters"
             ),
             "progress_candidates": format_specific["progress_candidates"],
             "progress_candidates_note": (
@@ -407,9 +409,7 @@ def build_ds_raw_inspection_report(path: Path) -> dict[str, object]:
     }
 
 
-def write_ds_raw_inspection_snapshot(
-    input_path: Path, *, output_path: Path | None = None
-) -> Path:
+def write_ds_raw_inspection_snapshot(input_path: Path, *, output_path: Path | None = None) -> Path:
     """Write an inspection report next to a raw DS save and return the output path."""
 
     destination = output_path if output_path is not None else default_snapshot_path(input_path)
@@ -1017,28 +1017,28 @@ def build_slot_change_report(changed_absolute_offsets: list[int]) -> list[dict[s
         slot_changes.append(
             _enrich_unknown_offset_view(
                 {
-                "slot_index": slot_index,
-                "slot_number": slot_index + 1,
-                "changed_local_offsets": local_offsets,
-                "changed_local_ranges": build_offset_ranges(local_offsets),
-                "changed_local_offset_count": len(local_offsets),
-                "checksum_local_offsets": checksum_local_offsets,
-                "checksum_local_ranges": build_offset_ranges(checksum_local_offsets),
-                "checksum_absolute_offsets": [
-                    slot_start + offset for offset in checksum_local_offsets
-                ],
-                "known_field_local_offsets": known_field_local_offsets,
-                "known_field_local_ranges": build_offset_ranges(known_field_local_offsets),
-                "known_field_absolute_offsets": [
-                    slot_start + offset for offset in known_field_local_offsets
-                ],
-                "unknown_local_offsets": unknown_local_offsets,
-                "unknown_local_ranges": build_offset_ranges(unknown_local_offsets),
-                "unknown_absolute_offsets": [
-                    slot_start + offset for offset in unknown_local_offsets
-                ],
-                "checksum_only": bool(local_offsets)
-                and len(local_offsets) == len(checksum_local_offsets),
+                    "slot_index": slot_index,
+                    "slot_number": slot_index + 1,
+                    "changed_local_offsets": local_offsets,
+                    "changed_local_ranges": build_offset_ranges(local_offsets),
+                    "changed_local_offset_count": len(local_offsets),
+                    "checksum_local_offsets": checksum_local_offsets,
+                    "checksum_local_ranges": build_offset_ranges(checksum_local_offsets),
+                    "checksum_absolute_offsets": [
+                        slot_start + offset for offset in checksum_local_offsets
+                    ],
+                    "known_field_local_offsets": known_field_local_offsets,
+                    "known_field_local_ranges": build_offset_ranges(known_field_local_offsets),
+                    "known_field_absolute_offsets": [
+                        slot_start + offset for offset in known_field_local_offsets
+                    ],
+                    "unknown_local_offsets": unknown_local_offsets,
+                    "unknown_local_ranges": build_offset_ranges(unknown_local_offsets),
+                    "unknown_absolute_offsets": [
+                        slot_start + offset for offset in unknown_local_offsets
+                    ],
+                    "checksum_only": bool(local_offsets)
+                    and len(local_offsets) == len(checksum_local_offsets),
                 }
             )
         )
@@ -1087,16 +1087,16 @@ def reclassify_conditional_progress_offsets(
             _enrich_unknown_offset_view(
                 {
                     **slot_change,
-                "known_field_local_offsets": remaining_known_offsets,
-                "known_field_local_ranges": build_offset_ranges(remaining_known_offsets),
-                "known_field_absolute_offsets": [
-                    slot_start + offset for offset in remaining_known_offsets
-                ],
-                "unknown_local_offsets": unknown_local_offsets,
-                "unknown_local_ranges": build_offset_ranges(unknown_local_offsets),
-                "unknown_absolute_offsets": [
-                    slot_start + offset for offset in unknown_local_offsets
-                ],
+                    "known_field_local_offsets": remaining_known_offsets,
+                    "known_field_local_ranges": build_offset_ranges(remaining_known_offsets),
+                    "known_field_absolute_offsets": [
+                        slot_start + offset for offset in remaining_known_offsets
+                    ],
+                    "unknown_local_offsets": unknown_local_offsets,
+                    "unknown_local_ranges": build_offset_ranges(unknown_local_offsets),
+                    "unknown_absolute_offsets": [
+                        slot_start + offset for offset in unknown_local_offsets
+                    ],
                 }
             )
         )
@@ -1206,9 +1206,7 @@ def build_experiment_assessment(
     """Return a heuristic cleanliness assessment for one before/after pair."""
 
     reasons: list[str] = []
-    semantic_fields_changed = sorted(
-        {cast(str, change["field"]) for change in known_field_changes}
-    )
+    semantic_fields_changed = sorted({cast(str, change["field"]) for change in known_field_changes})
     semantic_value_units_changed = build_semantic_value_units_changed(known_field_changes)
     semantic_domains_changed = sorted(
         {

@@ -28,6 +28,11 @@ validation results do not establish that gameplay has been tested.
 
 ## Evidence and runtime validation
 
+- [Converted gameplay validation](implementation/converted-gameplay-validation.md):
+  bounded Cathedral checkpoint experiment, observed stages, and remaining checks.
+- [Character fidelity validation](implementation/character-fidelity-validation.md):
+  current EXP, level-growth, base/effective HP, combat stats, and inventory evidence.
+
 - [Runtime mapping corrections](implementation/runtime-mapping-corrections.md):
   current HP/MP/level, accuracy/evasion, and equipment evidence.
 - [Runtime validation](implementation/retroarch-runtime-validation.md)
@@ -62,24 +67,16 @@ validation results do not establish that gameplay has been tested.
 Research hypotheses are not write authorization. Check source provenance and
 controlled-fixture evidence before promoting a field to a capability profile.
 
-## Historical plans
+## Research methods and deferred work
 
-These retain useful rationale and research leads, but may describe work that is
-already implemented. The active work order is the implementation plan above.
+- [Controlled research methods](implementation/reverse-engineering-plan.md)
+- [Field-family evidence scoreboard](implementation/reverse-engineering-scoreboard.md)
+- [Historical non-manual research pass](implementation/non-manual-research-pass.md)
+- [Steam decryption research plan](research/steam-save-decryption/plan.md)
+- [Scope and goals](overview/scope-and-goals.md)
+- [Deferred extensions](future/phases-and-architecture.md)
 
-- [Original scope](overview/scope-and-goals.md)
-- [Next-phase program](implementation/next-phase-program.md)
-- [Reverse-engineering plan](implementation/reverse-engineering-plan.md)
-- [Reverse-engineering scoreboard](implementation/reverse-engineering-scoreboard.md)
-- [Non-manual research pass](implementation/non-manual-research-pass.md)
-- [Playable-migration plan](implementation/playable-migration-plan.md)
-- [Template-selection plan](implementation/template-selection-and-playable-validation-plan.md)
-- [Steam decryption plan](research/steam-save-decryption/plan.md)
-- [Original reverse-direction plan](future/ds-to-snes-plan.md)
-- [Architecture phases](future/phases-and-architecture.md)
-- [Architecture addendum](future/architecture-addendum.md)
-- [Future task board](../plans/task-board-future.yaml)
-
-Reverse conversion already has a limited write path; its placement under
-`future/` in historical documents does not mean it is still a stub. Multi-game
-expansion remains deferred.
+Duplicate phase plans and the second architecture task board were removed.
+Their implemented contracts remain in the operator guide, mapping matrix,
+implementation plan, and active task board; unique evidence and experiment
+methods remain in the research notes. Multi-game expansion stays deferred.

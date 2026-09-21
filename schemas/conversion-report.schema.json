@@ -494,7 +494,8 @@
       },
       "additionalProperties": false
     },
-    "playable_output_validation": {
+    "template_band_validation": {
+      "description": "Static comparison of inferred template/output progression bands; does not verify emulator loading or playability.",
       "type": [
         "object",
         "null"

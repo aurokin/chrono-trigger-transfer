@@ -4,6 +4,7 @@ from typing import Any, cast
 
 import pytest
 
+import saveconv.games.chrono_trigger.progression_bands as pb
 import saveconv.games.chrono_trigger.template_compatibility as tc
 from saveconv.games.chrono_trigger.ir import CanonicalDict, ChronoTriggerIr, PositionDict
 from saveconv.games.chrono_trigger.template_compatibility import (
@@ -157,16 +158,16 @@ def test_infer_progression_band_returns_unknown_without_native_hints() -> None:
 
 
 def test_known_anchor_returns_empty_for_missing_band() -> None:
-    known_anchor = cast(Any, tc._known_anchor)  # pyright: ignore[reportPrivateUsage]
+    known_anchor = cast(Any, pb._known_anchor)  # pyright: ignore[reportPrivateUsage]
 
     assert known_anchor(format_family="ds", band_id="missing_band") == (set(), set())
 
 
 def test_known_anchor_ignores_malformed_position_entries(monkeypatch: pytest.MonkeyPatch) -> None:
-    known_anchor = cast(Any, tc._known_anchor)  # pyright: ignore[reportPrivateUsage]
+    known_anchor = cast(Any, pb._known_anchor)  # pyright: ignore[reportPrivateUsage]
     band_definitions = cast(
         dict[str, Any],
-        tc._BAND_DEFINITIONS,  # pyright: ignore[reportPrivateUsage]
+        pb._BAND_DEFINITIONS,  # pyright: ignore[reportPrivateUsage]
     )
     mutated = {
         "snes": {"world_values": [496], "positions": [[55, 35]]},
@@ -183,7 +184,7 @@ def test_known_anchor_ignores_malformed_position_entries(monkeypatch: pytest.Mon
 def test_support_level_returns_unknown_for_unrecognized_format_family() -> None:
     support_level = cast(
         Any,
-        tc._support_level,  # pyright: ignore[reportPrivateUsage]
+        pb.band_support_level,
     )
 
     assert support_level(format_family="other", band_id="early_present") == "unknown"
@@ -194,11 +195,11 @@ def test_support_level_returns_unknown_for_invalid_data_value(
 ) -> None:
     support_level = cast(
         Any,
-        tc._support_level,  # pyright: ignore[reportPrivateUsage]
+        pb.band_support_level,
     )
     band_definitions = cast(
         dict[str, Any],
-        tc._BAND_DEFINITIONS,  # pyright: ignore[reportPrivateUsage]
+        pb._BAND_DEFINITIONS,  # pyright: ignore[reportPrivateUsage]
     )
     monkeypatch.setitem(
         cast(dict[str, Any], band_definitions["early_present"]),
@@ -237,14 +238,10 @@ def test_catalog_template_candidates_expose_spawn_profiles() -> None:
 
     assert by_template["gbatemp_jp_slot1"]["spawn_profile_id"] == "early_present_anchor"
     assert by_template["gbatemp_jp_slot1"]["spawn_safety"]["level"] == "trusted_anchor"
-    assert (
-        by_template["gamefaqs_18485_slot1"]["spawn_profile_id"]
-        == "final_approach_stable_anchor"
-    )
+    assert by_template["gamefaqs_18485_slot1"]["spawn_profile_id"] == "final_approach_stable_anchor"
     assert by_template["gamefaqs_18485_slot1"]["spawn_safety"]["level"] == "conditional_anchor"
     assert (
-        by_template["gamefaqs_18484_slot3"]["spawn_profile_id"]
-        == "final_approach_mixed_supporting"
+        by_template["gamefaqs_18484_slot3"]["spawn_profile_id"] == "final_approach_mixed_supporting"
     )
     assert by_template["gamefaqs_18484_slot3"]["spawn_safety"]["level"] == "supporting_only"
     assert by_template["reddit_drastic_slot1"]["spawn_safety"]["level"] == "supporting_only"
@@ -272,9 +269,7 @@ def test_late_open_family_cue_exposes_clean_three_slot_reason() -> None:
         tc._late_open_family_cue,  # pyright: ignore[reportPrivateUsage]
     )
     candidate = next(
-        item
-        for item in catalog_template_candidates()
-        if item.template_id == "gamefaqs_18394_slot1"
+        item for item in catalog_template_candidates() if item.template_id == "gamefaqs_18394_slot1"
     )
 
     cue = late_open_family_cue(candidate)
@@ -288,9 +283,7 @@ def test_late_open_family_cue_returns_none_for_non_late_open_band() -> None:
         tc._late_open_family_cue,  # pyright: ignore[reportPrivateUsage]
     )
     candidate = next(
-        item
-        for item in catalog_template_candidates()
-        if item.template_id == "gbatemp_jp_slot1"
+        item for item in catalog_template_candidates() if item.template_id == "gbatemp_jp_slot1"
     )
 
     assert late_open_family_cue(candidate) is None
@@ -389,9 +382,7 @@ def test_late_open_family_cue_returns_none_for_invalid_family_metadata(
         tc._late_open_family_cue,  # pyright: ignore[reportPrivateUsage]
     )
     candidate = next(
-        item
-        for item in catalog_template_candidates()
-        if item.template_id == "gamefaqs_18394_slot1"
+        item for item in catalog_template_candidates() if item.template_id == "gamefaqs_18394_slot1"
     )
     monkeypatch.setattr(
         tc,
@@ -590,7 +581,7 @@ def test_catalog_template_candidates_rejects_non_list_templates(
 def test_anchor_band_confidence_marks_supporting_only_confirmed_world_as_weak() -> None:
     anchor_band_confidence = cast(
         Any,
-        tc._anchor_band_confidence,  # pyright: ignore[reportPrivateUsage]
+        pb._anchor_band_confidence,  # pyright: ignore[reportPrivateUsage]
     )
 
     assert (
@@ -607,7 +598,7 @@ def test_anchor_band_confidence_marks_supporting_only_confirmed_world_as_weak() 
 def test_anchor_band_confidence_marks_supporting_only_unconfirmed_world_as_unknown() -> None:
     anchor_band_confidence = cast(
         Any,
-        tc._anchor_band_confidence,  # pyright: ignore[reportPrivateUsage]
+        pb._anchor_band_confidence,  # pyright: ignore[reportPrivateUsage]
     )
 
     assert (
@@ -624,7 +615,7 @@ def test_anchor_band_confidence_marks_supporting_only_unconfirmed_world_as_unkno
 def test_anchor_band_confidence_marks_source_only_unknown_world_as_unknown() -> None:
     anchor_band_confidence = cast(
         Any,
-        tc._anchor_band_confidence,  # pyright: ignore[reportPrivateUsage]
+        pb._anchor_band_confidence,  # pyright: ignore[reportPrivateUsage]
     )
 
     assert (
@@ -676,9 +667,7 @@ def test_infer_progression_band_fails_soft_on_malformed_position_payload() -> No
 
 
 def test_infer_progression_band_fails_soft_on_missing_position_key() -> None:
-    band = infer_progression_band(
-        _make_ir(map_id=496, position=cast(dict[str, Any], {"x": 53}))
-    )
+    band = infer_progression_band(_make_ir(map_id=496, position=cast(dict[str, Any], {"x": 53})))
 
     assert band.band_id == "early_present"
     assert band.confidence == "moderate"
@@ -736,45 +725,35 @@ def test_infer_progression_band_reports_unknown_numeric_map() -> None:
 
 
 def test_infer_progression_band_recognizes_snes_prehistoric_source_band() -> None:
-    band = infer_progression_band(
-        _make_ir(map_id=499, position=(68, 90), format_id="snes-raw")
-    )
+    band = infer_progression_band(_make_ir(map_id=499, position=(68, 90), format_id="snes-raw"))
 
     assert band.band_id == "prehistoric_arc"
     assert band.confidence == "weak"
 
 
 def test_infer_progression_band_recognizes_snes_ocean_palace_source_band() -> None:
-    band = infer_progression_band(
-        _make_ir(map_id=404, position=(10, 23), format_id="snes-raw")
-    )
+    band = infer_progression_band(_make_ir(map_id=404, position=(10, 23), format_id="snes-raw"))
 
     assert band.band_id == "ocean_palace_crisis"
     assert band.confidence == "weak"
 
 
 def test_infer_progression_band_recognizes_snes_late_open_hub_source_band() -> None:
-    band = infer_progression_band(
-        _make_ir(map_id=464, position=(24, 22), format_id="snes-raw")
-    )
+    band = infer_progression_band(_make_ir(map_id=464, position=(24, 22), format_id="snes-raw"))
 
     assert band.band_id == "late_open_hub"
     assert band.confidence == "weak"
 
 
 def test_infer_progression_band_recognizes_snes_late_endgame_open_source_band() -> None:
-    band = infer_progression_band(
-        _make_ir(map_id=325, position=(2, 23), format_id="snes-raw")
-    )
+    band = infer_progression_band(_make_ir(map_id=325, position=(2, 23), format_id="snes-raw"))
 
     assert band.band_id == "late_endgame_open"
     assert band.confidence == "weak"
 
 
 def test_infer_progression_band_recognizes_snes_final_approach_source_band() -> None:
-    band = infer_progression_band(
-        _make_ir(map_id=474, position=(11, 60), format_id="snes-raw")
-    )
+    band = infer_progression_band(_make_ir(map_id=474, position=(11, 60), format_id="snes-raw"))
 
     assert band.band_id == "final_approach"
     assert band.confidence == "weak"
@@ -868,8 +847,7 @@ def test_rank_template_candidates_prefers_distinct_families_within_same_tier() -
     candidates = tuple(
         item
         for item in catalog_template_candidates()
-        if item.template_id
-        in {"dethguild_slot2", "dethguild_slot3", "gamefaqs_18311_slot1"}
+        if item.template_id in {"dethguild_slot2", "dethguild_slot3", "gamefaqs_18311_slot1"}
     )
 
     ranked = rank_template_candidates(source=source, candidates=candidates)
@@ -901,10 +879,13 @@ def test_party_match_level_treats_reordered_party_as_partial() -> None:
     party_match_level = cast(Any, tc._party_match_level)  # pyright: ignore[reportPrivateUsage]
     party_match_reason = cast(Any, tc._party_match_reason)  # pyright: ignore[reportPrivateUsage]
 
-    assert party_match_level(
-        ("Crono", "Ayla", "Robo"),
-        ("Ayla", "Crono", "Robo"),
-    ) == "partial"
+    assert (
+        party_match_level(
+            ("Crono", "Ayla", "Robo"),
+            ("Ayla", "Crono", "Robo"),
+        )
+        == "partial"
+    )
     assert "same members as the source active party, but in a different order" in (
         party_match_reason(
             ("Crono", "Ayla", "Robo"),
@@ -982,8 +963,7 @@ def test_rank_template_candidates_prefers_clean_late_open_family_over_mixed_band
     assert ranked[1].candidate.template_id == "gamefaqs_18490_slot3"
 
 
-def test_assess_template_selection_policy_requires_override_for_risky_trusted_template(
-) -> None:
+def test_assess_template_selection_policy_requires_override_for_risky_trusted_template() -> None:
     source = _make_ir(map_id=496, position=(55, 35), format_id="snes-raw")
     candidate = next(
         item for item in catalog_template_candidates() if item.template_id == "gbatemp_jp_slot1"
@@ -999,13 +979,10 @@ def test_assess_template_selection_policy_requires_override_for_risky_trusted_te
     assert decision.override_flag == "--allow-untrusted-template"
 
 
-def test_assess_template_selection_policy_requires_override_for_supporting_only_template(
-) -> None:
+def test_assess_template_selection_policy_requires_override_for_supporting_only_template() -> None:
     source = _make_ir(map_id=502, position=(145, 53), format_id="ds-raw")
     candidate = next(
-        item
-        for item in catalog_template_candidates()
-        if item.template_id == "gamefaqs_22851_slot2"
+        item for item in catalog_template_candidates() if item.template_id == "gamefaqs_22851_slot2"
     )
     compatibility = score_template_candidate(source=source, candidate=candidate)
 
@@ -1018,13 +995,10 @@ def test_assess_template_selection_policy_requires_override_for_supporting_only_
     assert "supporting-only" in decision.reasons[-1]
 
 
-def test_assess_template_selection_policy_requires_override_for_conditional_anchor(
-) -> None:
+def test_assess_template_selection_policy_requires_override_for_conditional_anchor() -> None:
     source = _make_ir(map_id=474, position=(11, 60), format_id="ds-raw")
     candidate = next(
-        item
-        for item in catalog_template_candidates()
-        if item.template_id == "gamefaqs_18485_slot1"
+        item for item in catalog_template_candidates() if item.template_id == "gamefaqs_18485_slot1"
     )
     compatibility = score_template_candidate(source=source, candidate=candidate)
 
@@ -1055,8 +1029,7 @@ def test_assess_template_selection_policy_blocks_incompatible_template() -> None
     assert decision.override_flag is None
 
 
-def test_assess_template_selection_policy_supporting_only_requires_override_even_if_compatible(
-) -> None:
+def test_supporting_only_template_requires_override_even_if_compatible() -> None:
     candidate = TemplateCandidate(
         template_id="supporting-template",
         fixture_id="fixture",
@@ -1103,8 +1076,7 @@ def test_assess_template_selection_policy_supporting_only_requires_override_even
     assert decision.override_flag == "--allow-untrusted-template"
 
 
-def test_assess_template_selection_policy_supporting_only_incompatible_stays_blocked(
-) -> None:
+def test_assess_template_selection_policy_supporting_only_incompatible_stays_blocked() -> None:
     candidate = TemplateCandidate(
         template_id="supporting-template",
         fixture_id="fixture",
@@ -1286,9 +1258,7 @@ def test_score_template_candidate_marks_unknown_when_source_band_missing() -> No
 def test_score_template_candidate_marks_same_supporting_band_as_risky() -> None:
     source = _make_ir(map_id=502, position=(145, 53), format_id="ds-raw")
     candidate = next(
-        item
-        for item in catalog_template_candidates()
-        if item.template_id == "gamefaqs_22851_slot2"
+        item for item in catalog_template_candidates() if item.template_id == "gamefaqs_22851_slot2"
     )
 
     result = score_template_candidate(source=source, candidate=candidate)
@@ -1384,8 +1354,9 @@ def test_score_template_compatibility_same_source_only_band_is_risky_not_trusted
     assert "same progression band" in result.reasons[0]
 
 
-def test_score_template_compatibility_marks_prehistoric_source_as_incompatible_with_early_ds(
-) -> None:
+def test_score_template_compatibility_marks_prehistoric_source_as_incompatible_with_early_ds() -> (
+    None
+):
     result = score_template_compatibility(
         source=_make_ir(map_id=499, position=(68, 90), format_id="snes-raw"),
         target=_make_ir(map_id=496, position=(55, 35)),

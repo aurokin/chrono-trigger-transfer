@@ -114,8 +114,9 @@ The DS editor proves these are the party bytes, and the current public/local raw
 ```
 
 ### Shipping rule
-Ship party mapping in the default DS migration profile and preserve only
-adjacent unknown metadata outside the 3 owned party bytes.
+Party writes only reorder the same unique active members in the decoded target.
+Membership changes preserve the target and report loss, avoiding duplicate
+reserve or unavailable characters. Reserve slots and joined flags stay preserved.
 
 ## 4. Character names
 Map the 7 playable character names from SNES name storage into the 7 DS character-name buffers.
@@ -174,9 +175,10 @@ and safe write ownership remain unresolved.
 
 ### Do not map unresolved character fields yet
 The current default migration profile writes the confirmed subset of DS
-character fields including current/max MP, while EXP remains preserved. The
-[runtime mapping corrections](../implementation/runtime-mapping-corrections.md)
-supersede the earlier HP/MP/level and accuracy/evasion interpretations.
+character fields including EXP/next-level distance, HP/MP, growth baselines,
+base/current stats, shared equipment, and guarded coupled tech/TP/magic state.
+Unknown character flags remain preserved. [Character validation](../implementation/character-fidelity-validation.md)
+supersedes the earlier EXP and HP-mirror interpretations.
 
 ## Patch ownership table
 

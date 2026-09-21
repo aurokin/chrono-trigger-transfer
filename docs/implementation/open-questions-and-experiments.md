@@ -10,7 +10,7 @@ order. This file retains the question catalog and controlled-fixture methods.
 ## Q1 — What is the full DS item/equipment ID dictionary? **[RESOLVED]**
 What we know:
 - DS inventory categories and ranges are known.
-- Each entry is `u16 id + u16 count`.
+- Each four-byte entry is `u16 id + u8 count + one opaque byte`; preserve the fourth byte.
 - The SNES→DS crosswalk covers all 6 categories: weapons (identity mapping), armors/helmets/accessories/consumables/key items (sequential 1-based with DS category prefixes 0x1000-0x5000).
 - DS-exclusive items exist (11 weapons, 7 armors, 4 helmets, 9 accessories) but are not in the crosswalk since they have no SNES source.
 - Crosswalk is implemented in `src/saveconv/games/chrono_trigger/crosswalk.py` and verified against real saves.
@@ -21,12 +21,13 @@ What we still do not know:
 
 ### Current policy
 The crosswalk and deterministic template-aware merge are both integrated. The
-default migration profile can now write the six DS inventory category arrays
+default migration profile can now write the five ordinary DS inventory category arrays
 when a decoded target template inventory is available. DS-exclusive items still
 cannot be created from SNES source data and must be preserved from the target
-template.
+template. The key-item array stays byte-identical with template story state;
+differing source key quantities are reported as losses.
 
-The current design target for that missing piece is now documented in:
+The implemented contract is documented in:
 - [inventory-merge-design.md](inventory-merge-design.md)
 
 ## Q2 — What remains unresolved in DS character status?
@@ -38,12 +39,14 @@ subset. SNES equipment order and max MP were also corrected against local editor
 source. Current code transfers those corrected fields.
 
 Remaining questions:
-- independently validate EXP at `+0x1C` against the corrected `u8 +0x19` level;
-- independently test the retained `+0x10` max-HP mirror hypothesis;
-- map learned techs and tech points;
+- validate transferred growth and equipment behavior across more fixtures;
+- exercise transferred learned techs, TP, and magic access through gameplay;
 - determine meanings of remaining padding/flags only when needed for fidelity.
 
-EXP, learned techs, and unmapped bytes remain preserved from the template.
+EXP, next-level distance, base/effective HP, growth baselines, and combat stats
+are now mapped; see [character validation](character-fidelity-validation.md).
+Learned techs, TP, and magic access transfer as one guarded unit; unknown bits
+and story/location state remain preserved.
 
 ## Q3 — Where are DS story flags and location fields? **[PARTIALLY RESOLVED]**
 What we know:
@@ -155,8 +158,8 @@ Deliverable:
 ## Experiment E3 — map one DS stat block **[RESOLVED]**
 The original archive resolution was incorrect for several fields. Runtime
 cartridge-load checks corrected HP/MP/level and accuracy/evasion; see
-[runtime mapping corrections](runtime-mapping-corrections.md). EXP and the
-retained HP-mirror hypothesis still need independent validation.
+[runtime mapping corrections](runtime-mapping-corrections.md). Subsequent [character validation](character-fidelity-validation.md) establishes
+EXP/next-level distance and identifies `+0x10` as base max HP.
 
 ## Experiment E4 — derive DS item IDs **[RESOLVED]**
 Resolved via crosswalk analysis of SNES→DS category ranges, verified against real save data, and implemented in `src/saveconv/games/chrono_trigger/crosswalk.py`.

@@ -9,6 +9,25 @@ The IR is not meant to be “every possible Chrono Trigger field.” It is meant
 - keep partial conversion possible,
 - preserve native opaque bytes when needed.
 
+`max_hp` is the effective maximum including equipment; `base_max_hp` is the
+growth input before equipment effects. `next_level_exp` is a remaining countdown,
+not an absolute EXP threshold. `stats.baseline_*` fields preserve level-growth
+inputs separately from base/current stats. See
+[character validation](../implementation/character-fidelity-validation.md).
+
+Characters also expose `total_tp` and `next_tech_tp` (remaining TP to the next
+tech). `canonical.techs` contains `counts[7]`, `single_masks[7]`, `dual_masks[15]`,
+`triple_masks[15]`, and `magic_access_mask`. Native opaque mask bits may be
+present in parsed values; planners merge only confirmed shared bits into the
+target. Tech state and all seven characters' TP transfer as one guarded unit
+under character ownership, requiring confirmed valid source/target state and
+representable loadouts. This coupling prevents tech/accessory mismatches.
+
+`canonical.party.active` describes the three active slots. It does not authorize
+changing joined/reserve membership: planners only reorder the same unique active
+members. Other membership changes preserve the target and report loss.
+
+
 ## Design rules
 
 ### 1) Unknown is a valid state
@@ -93,6 +112,8 @@ Each group should be independently plannable, testable, and disable-able.
         "exp": 34567,
         "current_hp": 222,
         "max_hp": 222,
+        "base_max_hp": 222,
+        "next_level_exp": 180,
         "current_mp": 18,
         "max_mp": 24
       }

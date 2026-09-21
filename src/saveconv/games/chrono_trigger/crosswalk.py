@@ -130,7 +130,7 @@ def ds_to_snes_shared_item(ds_id: int) -> CrosswalkResult | None:
     range, or is not a recognized category-prefixed DS inventory ID.
     """
 
-    if ds_id <= 0:
+    if not 0 < ds_id <= 0xFFFF or ds_id & 0x0F00:
         return None
 
     if (ds_id & 0xF000) == DS_WEAPON_PREFIX:

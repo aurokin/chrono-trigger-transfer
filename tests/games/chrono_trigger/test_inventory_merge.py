@@ -7,39 +7,32 @@ from saveconv.games.chrono_trigger.inventory_merge import (
 )
 
 
-def test_normalize_snes_inventory_crosswalks_items_and_subtracts_equipped_copies() -> None:
+def test_normalize_snes_inventory_preserves_unequipped_item_counts() -> None:
     normalized = normalize_snes_inventory(
         native_items=[
             {"snes_id": 0x01, "count": 3},
             {"snes_id": 0xBD, "count": 2},
         ],
-        characters={
-            "Crono": {"equipment": {"weapon": 0x01, "armor": None, "helmet": 0, "accessory": 0}},
-            "Marle": {"equipment": {"weapon": 0x01, "armor": None, "helmet": 0, "accessory": 0}},
-        },
     )
 
-    assert normalized.counts_by_category["weapon"] == {0x0001: 1}
+    assert normalized.counts_by_category["weapon"] == {0x0001: 3}
     assert normalized.counts_by_category["consumable"] == {0x4001: 2}
     assert normalized.issues == ()
 
 
-def test_normalize_snes_inventory_reports_dummy_and_underflow_cases() -> None:
+def test_normalize_snes_inventory_reports_dummy_and_unknown_items() -> None:
     normalized = normalize_snes_inventory(
         native_items=[
             {"snes_id": 0x1B, "count": 1},
+            {"snes_id": 0xFF, "count": 1},
             {"snes_id": 0x01, "count": 1},
         ],
-        characters={
-            "Crono": {"equipment": {"weapon": 0x01, "armor": None, "helmet": 0, "accessory": 0}},
-            "Marle": {"equipment": {"weapon": 0x01, "armor": None, "helmet": 0, "accessory": 0}},
-        },
     )
 
-    assert normalized.counts_by_category["weapon"] == {}
+    assert normalized.counts_by_category["weapon"] == {0x0001: 1}
     assert [issue.kind for issue in normalized.issues] == [
         "dummy_source_id",
-        "equipped_count_underflow",
+        "unmapped_source_id",
     ]
 
 
@@ -51,24 +44,9 @@ def test_normalize_snes_inventory_ignores_invalid_and_zeroish_source_entries() -
             {"snes_id": 0x01, "count": "bad"},
             {"snes_id": 0x01, "count": 0},
         ],
-        characters={},
     )
 
     assert normalized.counts_by_category["weapon"] == {}
-    assert normalized.issues == ()
-
-
-def test_normalize_snes_inventory_ignores_invalid_character_and_dummy_equipment() -> None:
-    normalized = normalize_snes_inventory(
-        native_items=[{"snes_id": 0xBD, "count": 1}],
-        characters={
-            "Crono": "not-a-dict",
-            "Marle": {"equipment": "not-a-dict"},
-            "Lucca": {"equipment": {"weapon": 0x1B, "armor": None, "helmet": 0, "accessory": 0}},
-        },
-    )
-
-    assert normalized.counts_by_category["consumable"] == {0x4001: 1}
     assert normalized.issues == ()
 
 

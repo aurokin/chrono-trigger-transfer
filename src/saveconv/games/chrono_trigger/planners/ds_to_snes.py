@@ -1,4 +1,4 @@
-"""Reverse dry-run planner bundle for DS-to-SNES reporting."""
+"""Reverse planner bundle for DS-to-SNES conversion."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ from saveconv.core.plans.conversion_plan import (
     PlanAssumption,
     PlanIssue,
     PlanLoss,
-    PlanMeta,
+    PreservedTargetFeature,
 )
 from saveconv.core.plans.merge import merge_plans
 from saveconv.core.policies.capability_profiles import CapabilityProfile
@@ -25,6 +25,8 @@ from saveconv.games.chrono_trigger.adapters.snes import (
     TIME_OFFSET,
     TIME_SIZE,
     TIMER_MAX_SECONDS,
+    SnesAdapterError,
+    encode_snes_name,
 )
 from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
 from saveconv.games.chrono_trigger.planners.common import (
@@ -32,6 +34,9 @@ from saveconv.games.chrono_trigger.planners.common import (
     exact_write_plan,
     planner_meta,
 )
+from saveconv.games.chrono_trigger.planners.party_state import guard_party_reordering
+from saveconv.games.chrono_trigger.planners.reverse_characters import ReverseCharactersPlanner
+from saveconv.games.chrono_trigger.planners.reverse_inventory import ReverseInventoryPlanner
 from saveconv.games.chrono_trigger.verified_party import (
     PARTY_EMPTY_SENTINEL,
     PARTY_NAME_TO_ID,
@@ -42,7 +47,7 @@ _SNES_SAVE_COUNT_MAX = 0xFF
 
 
 class ReverseNamesPlanner:
-    """Plan reverse dry-run writes for the SNES name block."""
+    """Plan reverse writes for the SNES name block."""
 
     field_group = "names"
 
@@ -56,7 +61,7 @@ class ReverseNamesPlanner:
         profile: CapabilityProfile,
         policy: ConversionPolicy,
     ) -> ConversionPlan:
-        del target, policy
+        del policy
         if not isinstance(source, ChronoTriggerIr):
             raise TypeError("reverse names planner expects ChronoTriggerIr source")
         meta = planner_meta(
@@ -86,34 +91,72 @@ class ReverseNamesPlanner:
                 field_group=self.field_group,
                 reason="source names are incomplete for reverse SNES planning",
             )
-        writes = [
-            PatchWrite(
-                space="slot",
-                field=f"canonical.names.characters.{name}",
-                offset=NAME_AREA_OFFSET + index * NAME_ENTRY_SIZE,
-                length=NAME_ENTRY_SIZE,
-                encoding="snes_text",
-                planner=self.field_group,
-                value_preview=cast(str, character_names[name]),
-            )
+        fields = [
+            (f"canonical.names.characters.{name}", cast(str, character_names[name]), index)
             for index, name in enumerate(CHARACTER_NAMES)
         ]
-        writes.append(
-            PatchWrite(
-                space="slot",
-                field="canonical.names.epoch",
-                offset=NAME_AREA_OFFSET + len(CHARACTER_NAMES) * NAME_ENTRY_SIZE,
-                length=NAME_ENTRY_SIZE,
-                encoding="snes_text",
-                planner=self.field_group,
-                value_preview=names["epoch"],
-            )
+        fields.append(("canonical.names.epoch", names["epoch"], len(CHARACTER_NAMES)))
+        writes: list[PatchWrite] = []
+        losses: list[PlanLoss] = []
+        issues: list[PlanIssue] = []
+        preserved: list[PreservedTargetFeature] = []
+        assumptions: list[PlanAssumption] = []
+        for field, original, index in fields:
+            normalized = _normalize_full_width_name(original)
+            try:
+                encode_snes_name(normalized)
+            except SnesAdapterError as exc:
+                reason = f"name cannot be represented in SNES: {exc}; preserving target name"
+                target_name = None
+                if isinstance(target, ChronoTriggerIr):
+                    target_names = target.canonical["names"]
+                    target_name = (
+                        target_names["epoch"] if index == len(CHARACTER_NAMES)
+                        else cast(str | None, target_names["characters"][CHARACTER_NAMES[index]])
+                    )
+                losses.append(PlanLoss(
+                    field=field, class_="lossy", reason=reason,
+                    source_value=original, written_value=target_name,
+                ))
+                issues.append(PlanIssue(
+                    field_group=self.field_group, field=field, classification="lossy",
+                    severity="warning", message=reason, default_action="preserve_target",
+                ))
+                preserved.append(PreservedTargetFeature(
+                    field=field, class_="preserve_target", reason=reason,
+                ))
+                continue
+            if normalized != original:
+                assumptions.append(PlanAssumption(
+                    field=field, class_="derived",
+                    reason="full-width ASCII and ideographic spaces mapped to SNES-width text",
+                    source_value=original, chosen_value=normalized,
+                ))
+            writes.append(PatchWrite(
+                space="slot", field=field,
+                offset=NAME_AREA_OFFSET + index * NAME_ENTRY_SIZE,
+                length=NAME_ENTRY_SIZE, encoding="snes_text",
+                planner=self.field_group, value_preview=normalized,
+            ))
+        return ConversionPlan(
+            meta=meta, owned_field_groups=((self.field_group,) if writes else ()),
+            writes=tuple(writes), losses=tuple(losses), issues=tuple(issues),
+            preserved_target_features=tuple(preserved), assumptions=tuple(assumptions),
         )
-        return exact_write_plan(meta, field_group=self.field_group, writes=tuple(writes))
+
+
+def _normalize_full_width_name(text: str) -> str:
+    """Narrow only the Unicode full-width ASCII range and ideographic space."""
+
+    return "".join(
+        chr(ord(char) - 0xFEE0) if 0xFF01 <= ord(char) <= 0xFF5E
+        else " " if char == "\u3000" else char
+        for char in text
+    )
 
 
 class ReverseResourcesPlanner:
-    """Plan reverse dry-run writes for SNES gold/save count plus mismatch reporting."""
+    """Plan reverse writes for SNES gold/save count plus mismatch reporting."""
 
     field_group = "resources"
 
@@ -251,7 +294,7 @@ class ReverseResourcesPlanner:
 
 
 class ReversePartyPlanner:
-    """Plan reverse dry-run writes for the SNES active party bytes."""
+    """Plan reverse writes for the SNES active party bytes."""
 
     field_group = "party"
 
@@ -265,7 +308,7 @@ class ReversePartyPlanner:
         profile: CapabilityProfile,
         policy: ConversionPolicy,
     ) -> ConversionPlan:
-        del target, policy
+        del policy
         if not isinstance(source, ChronoTriggerIr):
             raise TypeError("reverse party planner expects ChronoTriggerIr source")
         meta = planner_meta(
@@ -302,6 +345,9 @@ class ReversePartyPlanner:
                 field_group=self.field_group,
                 reason="source party contains an unmapped roster name",
             )
+        preserved = guard_party_reordering(source, target, meta)
+        if preserved is not None:
+            return preserved
         padded_party = encoded_party + (PARTY_EMPTY_SENTINEL,) * (3 - len(encoded_party))
         writes = tuple(
             PatchWrite(
@@ -319,7 +365,7 @@ class ReversePartyPlanner:
 
 
 class ReverseProgressPlanner:
-    """Plan reverse dry-run writes for the SNES play-time field only."""
+    """Plan reverse writes for the SNES play-time field only."""
 
     field_group = "progress"
 
@@ -457,71 +503,30 @@ class ReverseProgressPlanner:
         )
 
 
-def _reverse_boundary_plan(meta: PlanMeta) -> ConversionPlan:
-    return ConversionPlan(
-        meta=meta,
-        issues=(
-            PlanIssue(
-                field_group="characters",
-                field="canonical.characters",
-                classification="blocked",
-                severity="warning",
-                message=(
-                    "reverse SNES planning does not yet own character state writes; "
-                    "the current reverse surface stops at names, resources, party, "
-                    "and play time"
-                ),
-                default_action="blocked",
-            ),
-            PlanIssue(
-                field_group="inventory",
-                field="canonical.inventory.canonical_items",
-                classification="blocked",
-                severity="warning",
-                message="reverse SNES planning does not yet own shared inventory writes",
-                default_action="blocked",
-            ),
-            PlanIssue(
-                field_group="inventory",
-                field="canonical.inventory.native_items",
-                classification="lossy",
-                severity="warning",
-                message=(
-                    "DS-only inventory/content stays out of SNES output until reverse "
-                    "sidecar support exists"
-                ),
-                default_action="sidecar_when_available",
-                sidecar_key="inventory.native_items",
-            ),
-        ),
-        warnings=(
-            "reverse SNES output preserves non-owned character and inventory bytes from "
-            "the chosen SNES template",
-        ),
-    )
-
-
-def build_ds_to_snes_report_plan(
+def build_ds_to_snes_plan(
     *,
     source: ChronoTriggerIr,
     source_slot: int | None,
     profile: CapabilityProfile,
     policy: ConversionPolicy,
     target_slot: int | None = 1,
+    target: object = None,
 ) -> ConversionPlan:
-    """Build the reverse dry-run plan for the current minimal DS->SNES surface."""
+    """Build the reverse conversion plan for the current minimal DS->SNES surface."""
 
     planners = (
         ReverseNamesPlanner(),
         ReverseResourcesPlanner(),
         ReversePartyPlanner(),
         ReverseProgressPlanner(),
+        ReverseCharactersPlanner(),
+        ReverseInventoryPlanner(),
     )
     plans = tuple(
         planner.build_plan(
             source=source,
             source_slot=source_slot,
-            target=None,
+            target=target,
             target_slot=target_slot,
             profile=profile,
             policy=policy,
@@ -529,24 +534,4 @@ def build_ds_to_snes_report_plan(
         for planner in planners
     )
     meta = plans[0].meta
-    unsupported = (
-        blocked_plan(
-            meta,
-            field_group="characters",
-            reason="reverse dry-run does not yet own SNES character writes",
-        ),
-        blocked_plan(
-            meta,
-            field_group="inventory",
-            reason="reverse dry-run does not yet own SNES inventory writes",
-        ),
-        ConversionPlan(
-            meta=meta,
-            warnings=(
-                "current DS->SNES owned surface is limited to names, resources, "
-                "party, and play time",
-            ),
-        ),
-        _reverse_boundary_plan(meta),
-    )
-    return merge_plans(meta, *plans, *unsupported)
+    return merge_plans(meta, *plans)

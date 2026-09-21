@@ -27,6 +27,7 @@ from saveconv.games.chrono_trigger.adapters.ds import (
     CHAR_BASE_EVADE_OFFSET,
     CHAR_BASE_HIT_OFFSET,
     CHAR_BASE_MAGIC_OFFSET,
+    CHAR_BASE_MAX_HP_OFFSET,
     CHAR_BASE_POWER_OFFSET,
     CHAR_BASE_SPEED_OFFSET,
     CHAR_BASE_STAMINA_OFFSET,
@@ -40,7 +41,6 @@ from saveconv.games.chrono_trigger.adapters.ds import (
     CHAR_HELMET_OFFSET,
     CHAR_HP_OFFSET,
     CHAR_LEVEL_OFFSET,
-    CHAR_MAX_HP_MIRROR_OFFSET,
     CHAR_MAX_HP_OFFSET,
     CHAR_MAX_MP_OFFSET,
     CHAR_MP_OFFSET,
@@ -139,15 +139,15 @@ def _make_ds_slot(*, money: int, save_count: int, silver_points: int, cat_food: 
             150 + index
         ).to_bytes(2, "little")
         slot[block_base + CHAR_LEVEL_OFFSET] = 10 + index
-        slot[block_base + CHAR_MP_OFFSET : block_base + CHAR_MP_OFFSET + 2] = (
-            8 + index
-        ).to_bytes(2, "little")
+        slot[block_base + CHAR_MP_OFFSET : block_base + CHAR_MP_OFFSET + 2] = (8 + index).to_bytes(
+            2, "little"
+        )
         slot[block_base + CHAR_MAX_MP_OFFSET : block_base + CHAR_MAX_MP_OFFSET + 2] = (
             12 + index
         ).to_bytes(2, "little")
-        slot[
-            block_base + CHAR_MAX_HP_MIRROR_OFFSET : block_base + CHAR_MAX_HP_MIRROR_OFFSET + 2
-        ] = (150 + index).to_bytes(2, "little")
+        slot[block_base + CHAR_BASE_MAX_HP_OFFSET : block_base + CHAR_BASE_MAX_HP_OFFSET + 2] = (
+            150 + index
+        ).to_bytes(2, "little")
         slot[block_base + CHAR_BASE_POWER_OFFSET] = 20 + index
         slot[block_base + CHAR_BASE_STAMINA_OFFSET] = 21 + index
         slot[block_base + CHAR_BASE_SPEED_OFFSET] = 22 + index
@@ -166,9 +166,9 @@ def _make_ds_slot(*, money: int, save_count: int, silver_points: int, cat_food: 
         slot[block_base + CHAR_HELMET_OFFSET : block_base + CHAR_HELMET_OFFSET + 2] = (
             0x300 + index
         ).to_bytes(2, "little")
-        slot[
-            block_base + CHAR_ACCESSORY_OFFSET : block_base + CHAR_ACCESSORY_OFFSET + 2
-        ] = (0x400 + index).to_bytes(2, "little")
+        slot[block_base + CHAR_ACCESSORY_OFFSET : block_base + CHAR_ACCESSORY_OFFSET + 2] = (
+            0x400 + index
+        ).to_bytes(2, "little")
         slot[block_base + CHAR_CURRENT_POWER_OFFSET] = 30 + index
         slot[block_base + CHAR_CURRENT_STAMINA_OFFSET] = 31 + index
         slot[block_base + CHAR_CURRENT_SPEED_OFFSET] = 32 + index
@@ -392,24 +392,39 @@ def test_main_inspect_ds_raw_prints_json(
         PARTY_ID_TO_NAME[value] for value in report["slots"][0]["party_ids"]
     ]
     assert report["slots"][0]["characters"]["Crono"] == {
+        "total_tp": 0,
+        "next_tech_tp": 0,
         "level": 10,
+        "exp": 1000,
+        "next_level_exp": 0,
         "current_hp": 100,
         "max_hp": 150,
+        "base_max_hp": 150,
         "current_mp": 8,
         "max_mp": 12,
         "stats": {
+            "baseline_power": 0,
+            "baseline_stamina": 0,
+            "baseline_hit": 0,
+            "baseline_evade": 0,
+            "baseline_magic": 0,
+            "baseline_magdef": 0,
             "base_power": 20,
             "base_stamina": 21,
             "base_speed": 22,
             "base_magic": 23,
             "base_hit": 24,
             "base_evade": 25,
+            "base_magdef": 0,
             "current_power": 30,
             "current_stamina": 31,
             "current_speed": 32,
             "current_magic": 33,
             "current_hit": 34,
             "current_evade": 35,
+            "current_magdef": 0,
+            "current_attack": 0,
+            "current_defense": 0,
         },
         "equipment": {
             "weapon": 0x100,
@@ -425,10 +440,7 @@ def test_main_inspect_ds_raw_prints_json(
         "story_state": None,
     }
     assert report["slots"][0]["exploration"]["slot_state"] == "valid"
-    assert (
-        "heuristic classification"
-        in report["slots"][0]["exploration"]["slot_state_note"]
-    )
+    assert "heuristic classification" in report["slots"][0]["exploration"]["slot_state_note"]
     assert report["slots"][0]["exploration"]["character_status_blocks"][0] == {
         "name": "Crono",
         "block_index": 0,
@@ -436,23 +448,33 @@ def test_main_inspect_ds_raw_prints_json(
         "char_id": 0,
         "current_hp": 100,
         "max_hp": 150,
+        "base_max_hp": 150,
         "current_mp": 8,
         "max_mp": 12,
         "level": 10,
-        "max_hp_mirror": 150,
         "stats": {
+            "baseline_power": 0,
+            "baseline_stamina": 0,
+            "baseline_hit": 0,
+            "baseline_evade": 0,
+            "baseline_magic": 0,
+            "baseline_magdef": 0,
             "base_power": 20,
             "base_stamina": 21,
             "base_speed": 22,
             "base_magic": 23,
             "base_hit": 24,
             "base_evade": 25,
+            "base_magdef": 0,
             "current_power": 30,
             "current_stamina": 31,
             "current_speed": 32,
             "current_magic": 33,
             "current_hit": 34,
             "current_evade": 35,
+            "current_magdef": 0,
+            "current_attack": 0,
+            "current_defense": 0,
         },
         "equipment": {
             "weapon": 0x100,
@@ -460,9 +482,8 @@ def test_main_inspect_ds_raw_prints_json(
             "helmet": 0x300,
             "accessory": 0x400,
         },
-        "exploration": {
-            "exp": 1000,
-        },
+        "exp": 1000,
+        "next_level_exp": 0,
     }
     assert report["slots"][0]["exploration"]["progress_candidates"] == {
         "timer_mirror_seconds": 21600,
@@ -476,9 +497,11 @@ def test_main_inspect_ds_raw_prints_json(
         "canonical.characters.level": "confirmed",
         "canonical.characters.current_hp": "confirmed",
         "canonical.characters.max_hp": "confirmed",
+        "canonical.characters.base_max_hp": "confirmed",
         "canonical.characters.current_mp": "confirmed",
         "canonical.characters.max_mp": "confirmed",
-        "canonical.characters.exp": "provisional",
+        "canonical.characters.exp": "confirmed",
+        "canonical.characters.next_level_exp": "confirmed",
         "canonical.characters.stats": "confirmed",
         "canonical.characters.equipment": "confirmed",
         "canonical.progress.timer": "confirmed",
@@ -613,8 +636,7 @@ def test_main_rank_ds_templates_can_exclude_supporting_only(
 
     report = json.loads(capsys.readouterr().out)
     assert all(
-        item["candidate"]["support_level"] == "trusted"
-        for item in report["ranked_templates"]
+        item["candidate"]["support_level"] == "trusted" for item in report["ranked_templates"]
     )
 
 
@@ -970,8 +992,7 @@ def test_main_auto_snes_to_ds_skips_template_summary_when_report_lacks_template_
     assert "selected template:" not in captured.err
     assert (
         "outcome: transferred none; preserved none; blocked none; "
-        "resolution resolved; continuation unknown"
-        in captured.err
+        "resolution resolved; continuation unknown" in captured.err
     )
 
 
@@ -1207,9 +1228,7 @@ def test_main_rank_ds_templates_returns_error_for_missing_input(
 ) -> None:
     missing_path = tmp_path / "missing.srm"
 
-    assert (
-        main(["rank-ds-templates", "--snes", str(missing_path), "--snes-slot", "1"]) == 2
-    )
+    assert main(["rank-ds-templates", "--snes", str(missing_path), "--snes-slot", "1"]) == 2
     assert "error:" in capsys.readouterr().err
 
 
@@ -1230,30 +1249,32 @@ def test_main_ds_to_snes_report_prints_plan_and_writes_report(
     report_path = tmp_path / "report.json"
     _write_ds_raw_fixture(raw_path)
 
-    assert main(
-        [
-            "ds-to-snes-report",
-            "--ds",
-            str(raw_path),
-            "--ds-slot",
-            "1",
-            "--json-report",
-            str(report_path),
-        ]
-    ) == 0
+    assert (
+        main(
+            [
+                "ds-to-snes-report",
+                "--ds",
+                str(raw_path),
+                "--ds-slot",
+                "1",
+                "--json-report",
+                str(report_path),
+            ]
+        )
+        == 0
+    )
 
     plan = json.loads(capsys.readouterr().out)
     report = json.loads(report_path.read_text(encoding="utf-8"))
     assert plan["meta"]["target_profile"] == "chrono_trigger.snes.report_v1"
-    assert plan["owned_field_groups"] == ["names", "resources", "party", "progress"]
-    assert [item["group"] for item in plan["blocked_field_groups"]] == [
+    assert plan["owned_field_groups"] == ["names", "resources", "progress"]
+    assert {item["group"] for item in plan["blocked_field_groups"]} == {
         "characters",
         "inventory",
-    ]
+    }
     assert report["outcome_summary"]["transferred"] == [
         "names",
         "resources",
-        "party",
         "progress",
     ]
     assert report["outcome_summary"]["blocked"] == ["characters", "inventory"]
@@ -1263,13 +1284,7 @@ def test_main_ds_to_snes_report_prints_plan_and_writes_report(
         "payload_keys": ["losses", "issues"],
     }
     assert any(
-        issue["field"] == "canonical.characters"
-        and issue["classification"] == "blocked"
-        for issue in report["issues"]
-    )
-    assert any(
-        issue["field"] == "canonical.inventory.native_items"
-        and issue["classification"] == "lossy"
+        issue["field_group"] == "characters" and issue["classification"] == "blocked"
         for issue in report["issues"]
     )
 
@@ -1301,7 +1316,7 @@ def test_main_ds_to_snes_report_without_report_path_and_error_cases(
     )
     assert "error:" in capsys.readouterr().err
 
-    bad_report.write_text("{\"oops\": true}\n", encoding="utf-8")
+    bad_report.write_text('{"oops": true}\n', encoding="utf-8")
     assert main(["summarize-ds-compare-reports", str(bad_report)]) == 2
     assert "error:" in capsys.readouterr().err
 
@@ -1339,12 +1354,13 @@ def test_main_ds_to_snes_writes_output_and_report(
 
     captured = capsys.readouterr()
     assert captured.out.strip() == str(out_path)
-    assert "outcome: transferred names, resources, party, progress" in captured.err
+    assert "outcome: transferred names, resources, party, inventory, progress" in captured.err
     report = json.loads(report_path.read_text(encoding="utf-8"))
     assert report["outcome_summary"]["transferred"] == [
         "names",
         "resources",
         "party",
+        "inventory",
         "progress",
     ]
     reparsed = SnesSaveAdapter().extract_ir(SnesSaveAdapter().parse(out_path.read_bytes()), 1)
@@ -1364,7 +1380,7 @@ def test_main_ds_to_snes_dry_run_and_error_cases(
     _write_ds_raw_fixture(raw_path)
     _write_snes_fixture(template_path)
     decisions_path.write_text(
-        "{\"game\": \"chrono-trigger\", \"decisions\": []}\n",
+        '{"game": "chrono-trigger", "decisions": []}\n',
         encoding="utf-8",
     )
 
@@ -1652,13 +1668,16 @@ def test_main_summarize_ds_compare_reports_prints_corpus_summary(
         encoding="utf-8",
     )
 
-    assert main(
-        [
-            "summarize-ds-compare-reports",
-            str(first_path),
-            str(second_path),
-        ]
-    ) == 0
+    assert (
+        main(
+            [
+                "summarize-ds-compare-reports",
+                str(first_path),
+                str(second_path),
+            ]
+        )
+        == 0
+    )
 
     report = json.loads(capsys.readouterr().out)
     assert report["report_count"] == 2
@@ -1742,7 +1761,8 @@ def test_main_summarize_ds_inspection_reports_prints_corpus_summary(
                         "characters": {"Crono": {"level": 10}},
                         "confidence": {
                             "canonical.progress.timer": "confirmed",
-                            "canonical.characters.exp": "provisional",
+                            "canonical.characters.exp": "confirmed",
+                            "canonical.characters.next_level_exp": "confirmed",
                         },
                         "exploration": {
                             "slot_state": "valid",
@@ -1772,7 +1792,7 @@ def test_main_summarize_ds_inspection_reports_returns_error_for_bad_input(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     bad_path = tmp_path / "bad.inspect.json"
-    bad_path.write_text("{\"slots\": [1]}\n", encoding="utf-8")
+    bad_path.write_text('{"slots": [1]}\n', encoding="utf-8")
 
     assert main(["summarize-ds-inspection-reports", str(bad_path)]) == 2
 
@@ -2092,7 +2112,7 @@ def test_main_compare_ds_raw_recognizes_confirmed_map_and_position_changes(
             "field": "progress.world",
             "before": {"map_id": 464},
             "after": {"map_id": 496},
-        }
+        },
     ]
     assert report["exploration"]["experiment_assessment"] == {
         "status": "clean_candidate",

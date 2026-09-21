@@ -20,6 +20,8 @@ progress:
   partial:
     - CT-011
     - CT-012
+    - CT-014
+    - CT-016
   next_up:
     - CT-016
     - CT-011
@@ -29,9 +31,9 @@ progress:
     - CT-015
   notes:
     - Active work order and runtime acceptance are in docs/implementation/implementation-plan.md.
-    - Both directions have real template writers; reverse ownership is narrower.
+    - Both directions have real template writers, confirmed character mapping, and direction-specific inventory policies.
     - Template selection and parser output validation are implemented, but do not establish gameplay fidelity.
-    - Inventory merging retains destination-only items; story, location, EXP, and learned techs remain template-dependent.
+    - Forward ordinary inventory merging retains destination-only items; both directions preserve template key items, story, location, and party availability.
     - Archive evidence and failed hypotheses remain in docs/research and the field-specific validation notes.
     - Runtime payloads remain ignored under local-data; commit only derived findings and provenance.
 tasks:
@@ -189,7 +191,8 @@ tasks:
       - Mapping documented and tested
     notes:
       - Completed with a broader public/local DS raw-save corpus plus the machine-readable `data/verified_party_ids.json` source of truth.
-      - Remaining party-region work is adjacent metadata analysis, not roster-order verification.
+      - Active-party writes only reorder the same unique members; membership changes preserve the target and report loss.
+      - Joined/reserve state remains unwritten; equal story counters do not establish checkpoint compatibility.
     sources: [SRC-08, SRC-10, SRC-11]
 
   - id: CT-010
@@ -213,18 +216,20 @@ tasks:
     priority: P3
     depends_on: [CT-002, CT-008]
     done_when:
-      - Level/HP/MP/equipment offsets are verified
+      - Level/HP/MP/equipment offsets and combat-cache behavior are verified
+      - Total EXP, next-level distance, learned techs, and tech points have explicit mappings or preserved boundaries
       - At least one stat fixture per field exists
       - Mapping documented and tested
     notes:
       - Partially completed. DS character block is 96 bytes at slot-local 0x045C + i*96.
       - Character ID byte at +0x00 is now corroborated as the stable roster index on populated slots; erased slots use 0xFF and corrupted slots can carry garbage.
-      - Corrected write-owned fields: level (u8 at +0x19), current/max HP and MP, 6 base stats (u8), 6 current stats (u8), 4 equipment slots (u16le category-prefixed).
-      - EXP candidate at +0x1C remains provisional and is preserved as the target template value in the current default profile; the current expanded corpus is now strong enough to treat that preserve-target posture as the working decision until controlled fixtures appear.
+      - Corrected write-owned fields include level, EXP/next-level distance, current/base/effective HP, MP, 6 growth baselines, 7 base stats, 9 current stats, and shared equipment.
+      - EXP +0x1C u32 and next-level distance +0x3A u16 are confirmed by controlled battles and ARM9 code; old archive comparisons grouped by MP and are superseded.
       - US cartridge-load checks identify max MP at +0x0C and current MP at +0x0E; the old level and level-copy interpretation was wrong.
       - Base accuracy/evasion are +0x16/+0x17; current accuracy/evasion are +0x48/+0x49. Old writes at +0x18/+0x19 and +0x4A/+0x4B were incorrect.
-      - The existing +0x10 max-HP mirror write remains a retained hypothesis, not independently confirmed by the new runtime checks.
-      - Corrected mapping evidence is tracked in docs/implementation/runtime-mapping-corrections.md; older status archive interpretations are superseded.
+      - DS +0x10 is base max HP, +0x08 effective max HP, and +0x0A current HP; SNES equivalents are +0x05, +0x3F, and +0x03.
+      - Learned counts, 37 mask bytes, TP total/countdown, and magic access now transfer together when confirmed and all character loadouts are representable; opaque bits are preserved.
+      - Current mapping evidence is tracked in docs/implementation/character-fidelity-validation.md; older status and initial mirror/EXP interpretations are superseded.
     sources: [SRC-09]
 
   - id: CT-012
@@ -257,7 +262,7 @@ tasks:
       - Names, money, save count, party, and timer transfer; unsupported groups remain explicit
     notes:
       - Implemented by ds-to-snes with chrono_trigger.snes.default; ds-to-snes-report remains available separately.
-      - Character stats/equipment and inventory reverse writes remain blocked.
+      - Default reverse character, shared ordinary inventory, and coupled tech/TP/magic writes are implemented with representability checks; template key items and progression remain preserved.
     sources: []
 
   - id: CT-014
@@ -293,6 +298,10 @@ tasks:
       - Returned SNES save loads, battles, saves, and reloads successfully
       - Observed results and any blocked steps are recorded separately from parser checks
     notes:
+      - Partial acceptance recorded in docs/implementation/converted-gameplay-validation.md and data/converted_gameplay_validation.json.
+      - Converted DS battles, Cyclone use, learned-tech advancement, Cathedral event, normal save/reload, reverse conversion, returned SNES battle/level-up, normal save, and fresh-process reload are observed; all bounded runtime stages completed.
+      - Cathedral testing required an explicit manual DS position fixture, and return used an independently advanced SNES checkpoint; general story transport and uninterrupted converter-only progression remain unverified.
+      - Initial EXP/combat-cache and fullwidth-name failures were corrected; their failed observations remain in the evidence history.
       - Passing this fixture is limited evidence, not a claim of general playthrough fidelity.
       - Existing progression-band validation cannot satisfy runtime acceptance.
     sources: []
@@ -305,9 +314,9 @@ release_gates:
       - corrected_character_subset_including_mp_write
       - template_aware_inventory_merge
       - timer_write
+      - coupled_learned_tech_tp_magic_write_with_loadout_guards
     forbids:
-      - exp_write
-      - learned_tech_write
+      - party_membership_change
       - story_write
       - map_era_position_write
     notes:
@@ -320,10 +329,11 @@ release_gates:
     permits:
       - names_resources_party_write
       - timer_write
+      - confirmed_character_write_with_representability_guards
+      - shared_ordinary_inventory_write
+      - coupled_learned_tech_tp_magic_write_with_loadout_guards
     forbids:
-      - character_status_write
-      - inventory_write
-      - learned_tech_write
+      - party_membership_change
       - story_write
       - map_era_position_write
     notes:

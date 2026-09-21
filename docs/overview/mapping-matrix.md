@@ -32,11 +32,14 @@ with the [DS adapter](../../src/saveconv/games/chrono_trigger/adapters/ds.py) an
 | Cat Food | no known SNES equivalent | `0x0287` | Blocked | DS-only / preserve |
 | Character level | `+0x12` (u8) | `+0x19` (u8) | Implemented | No level-copy field; prior interpretation overwrote MP |
 | Character current HP | `+0x03` (u16le) | `+0x0A` (u16le) | Implemented | Current HP only |
-| Character max HP | `+0x05` (u16le) | `+0x08` (u16le) | Implemented | Existing `+0x10` mirror write retained; mirror semantics not independently established |
-| Character base stats | 6 u8 at `+0x0B..+0x10` | 6 u8 at `+0x12..+0x17` | Implemented | Direct byte copy |
-| Character current stats | 6 u8 at `+0x36..+0x3B` | 6 u8 at `+0x44..+0x49` | Implemented | Direct byte copy |
+| Character base max HP | `+0x05` (u16le) | `+0x10` (u16le) | Implemented | Growth input before equipment bonuses |
+| Character effective max HP | `+0x3F` (u16le) | `+0x08` (u16le) | Implemented | Includes equipment effects; caps current HP |
+| Character base stats | 7 u8 at `+0x0B..+0x11` | 7 u8 at `+0x12..+0x18` | Implemented | Includes magic defense |
+| Level-growth baselines | `+0x2F,+0x30,+0x32..+0x35` (u8) | `+0x3E..+0x43` (u8) | Implemented | Power, stamina, accuracy, evasion, magic, magic defense |
+| Character current stats | 9 u8 at `+0x36..+0x3E` | 9 u8 at `+0x44..+0x4C` | Implemented | Includes magic defense, attack, defense |
 | Character equipment | Helmet `+0x27`, armor `+0x28`, weapon `+0x29`, accessory `+0x2A` (u8) | Weapon `+0x32`, armor `+0x34`, helmet `+0x36`, accessory `+0x38` (u16le) | Implemented | Category-prefix crosswalk; source order differs from destination |
-| Character experience | `+0x13` (u24le) | `+0x1C` (u32le) | Provisional | Direct widening candidate; preserved in the current default profile |
+| Character experience | `+0x13` (u24le) | `+0x1C` (u32le) | Implemented | Runtime battle/level-up and ROM word access; shared cap 9,999,999 |
+| EXP to next level | `+0x2B` (u16le) | `+0x3A` (u16le) | Implemented | Remaining countdown transferred with total EXP and level |
 | Character current MP | `+0x07` (u16le) | `+0x0E` (u16le) | Implemented | Corrected from the old level-copy interpretation |
 | Character max MP | `+0x09` (u16le) | `+0x0C` (u16le) | Implemented | Corrected from the old level interpretation |
 | Weapons inventory | `0x000 + 0x100` flat arrays | `0x06FC`, 111 × 4B | Implemented | Identity crosswalk; template-aware merge implemented in the default migration profile |
@@ -44,29 +47,38 @@ with the [DS adapter](../../src/saveconv/games/chrono_trigger/adapters/ds.py) an
 | Helmet inventory | same flat arrays | `0x0980`, 39 × 4B | Implemented | Crosswalk confirmed; template-aware merge implemented in the default migration profile |
 | Accessories inventory | same flat arrays | `0x0A1C`, 59 × 4B | Implemented | Crosswalk confirmed; template-aware merge implemented in the default migration profile |
 | Consumable items | same flat arrays | `0x0B08`, 43 × 4B | Implemented | Crosswalk confirmed; template-aware merge implemented in the default migration profile |
-| Key items | same flat arrays | `0x0BB4`, 45 × 4B | Implemented | Crosswalk confirmed; template-aware merge implemented in the default migration profile |
+| Key items | same flat arrays | `0x0BB4`, 45 × 4B | Implemented preservation | Target key array stays byte-identical with story state; source differences reported |
 | Play time | `0x5E3` (6 clock counters + overflow flag) | `0x0D4C` (u32le seconds) | Implemented | DS mirror at `0x21E8`; sub-second precision lost; SNES caps at `99:59:59` |
 | Map ID | `0x5F3` (u16le) | `0x0428` (u16le) | Provisional | DS read-side field is corroborated on checksum-valid slots, but SNES->DS write remains preserve-target until world/era splitting is resolved |
 | World / era | `0x5F3` | partially mapped | Provisional | Only 3 of ~7 era values confirmed |
 | X/Y position | `0x5F5` | `0x042A` packed `X | (Y << 8)` | Provisional | DS read-side field is corroborated on checksum-valid slots; SNES->DS write remains preserve-target until CT-012 closes |
 | Story / event flags | not confirmed here | not confirmed here | Blocked | Needs dedicated reverse engineering |
-| Learned techs / tech points | not mapped by current planners | not mapped by current planners | Blocked | Preserved from destination template |
+| Learned counts | `0x0430`, 7 bytes | `0x0C68`, 7 bytes | Implemented | Counts 0..8 must agree with single masks |
+| Single-tech masks | `0x0437`, 7 bytes | `0x0C6F`, 7 bytes | Implemented | Eight MSB-first learned bits per character |
+| Dual-tech masks | `0x043E`, 15 bytes | `0x0C76`, 15 bytes | Implemented | Own upper three bits; preserve lower five |
+| Triple-tech masks | `0x044D`, 15 bytes | `0x0C85`, 15 bytes | Implemented | Own upper bit; preserve lower seven |
+| Magic access | `0x07E3`, 1 byte | `0x0408`, 1 byte | Implemented | Own low seven character bits; preserve bit 7 |
+| Total TP | character `+0x16` (u24le) | character `+0x20` (u32le) | Implemented | Shared range 0..9,999,999 |
+| TP to next tech | character `+0x2D` (u16le) | character `+0x3C` (u16le) | Implemented | Remaining countdown |
 
 ## Validation limits
 
 The “Implemented” label describes code ownership and current mapping evidence.
 It is separate from observing the converted values in a running game. The US DS game display exposed errors in the old status map; see
-[runtime mapping corrections](../implementation/runtime-mapping-corrections.md).
+[character fidelity validation](../implementation/character-fidelity-validation.md).
 The earlier [status analysis](../implementation/status-block-validation.md) is
 superseded for those fields. Consult
 [progress validation](../implementation/progress-validation.md), and
 [runtime validation](../implementation/retroarch-runtime-validation.md) for the
 scope of evidence. Parser agreement alone cannot validate field semantics.
 
-Two fidelity gaps remain even in mapped groups: inventory merging retains
-items absent from the source, and character writes can change level while EXP
-remains that of the template. Map/era/story preservation means the
-output continues the template's progression, not necessarily the source's.
+Forward ordinary inventory merging retains items absent from the source; both
+directions retain template key items. Tech state transfers as one coupled unit
+only with confirmed valid counts/masks/TP and representable character loadouts.
+Opaque flag bits remain unchanged. Active-party writes require the same unique
+members in source and target; membership changes preserve the target with loss.
+Story, location, and party availability still follow the template. Equal story
+counters alone do not establish a matching checkpoint.
 
 ## Current default migration write set
 
@@ -77,9 +89,10 @@ The default migration profile (`chrono_trigger.ds.default`) now owns:
 - target slot money
 - target slot character-name buffers
 - target slot Epoch-name buffer
-- target slot active-party bytes
-- target slot character status fields for level, HP, MP, base stats, current stats, and equipment
-- target slot inventory arrays through template-aware merge when a decoded target template inventory is available
+- target slot active-party bytes, only reordering the same unique members
+- target slot character status fields for level, EXP/next-level distance, HP/MP, growth baselines, base/current stats, and equipment
+- target slot ordinary inventory arrays through template-aware merge; key items and each entry's opaque fourth byte remain preserved
+- coupled learned-tech counts/masks, TP totals/countdowns, and magic access when all character loadouts are representable
 - target slot timer + mirror
 
 Operator-facing reports should summarize that owned surface through
@@ -103,8 +116,8 @@ The converter preserves these without attempting semantic edits:
 - DS header bytes
 - other DS slots
 - DS-only feature state (Arena, Lost Sanctum, Dimensional Vortex)
-- character EXP (still provisional)
-- learned techs and tech points (not mapped by current planners)
+- unrelated tech-mask bits and unknown character flags
+- key items and party availability/reserve slots
 - story/event flags (not mapped)
 - world/map word (DS field confirmed on read, but still mixed with unresolved source era semantics for writes)
 - era indicator (partially mapped, not written)
@@ -120,10 +133,13 @@ needed.
 ## DS → SNES boundary
 
 `ds-to-snes` has a real template writer using `chrono_trigger.snes.default`.
-It currently transfers names, Epoch name, money, save count, active party,
-and play time. Character stats/equipment, inventory, learned techs, and
-story/location remain preserved from the SNES template. DS-only features are
-reported as losses. The `ds-to-snes-report` command exposes planning separately.
+It transfers names, Epoch name, money, save count, party, time, and the
+confirmed character subset above when representable. Unrepresentable equipment
+or EXP preserves the entire destination character. Shared ordinary inventory
+replaces destination shared items; key items and unknown IDs remain from the
+SNES template. Learned techs, TP, and magic access use the same coupled guards
+as forward conversion. Story/location and party availability stay preserved.
+DS-only features are reported as losses. `ds-to-snes-report` exposes planning separately.
 See [reverse representability](../implementation/reverse-representability.md).
 
 ## Suggested controlled-fixture tasks
@@ -158,5 +174,5 @@ Every row in this matrix should eventually carry one of these handling classes i
 - Arena/Lost Sanctum/Dimensional Vortex during DS → SNES: `lossy`
 - gold overflow when moving into a smaller target range: `lossy`
 - long names that exceed target encoding/length: `lossy` or `ambiguous` depending on policy
-- party mapping in the default DS migration surface: `exact`
+- same-member party reordering: `exact`; membership changes: preserve target with `lossy` source difference
 - inventory crosswalk entries with multiple plausible targets: `ambiguous`

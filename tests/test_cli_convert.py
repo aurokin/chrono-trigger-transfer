@@ -92,8 +92,8 @@ def _make_ds_slot(
     slot[SAVE_COUNT_OFFSET : SAVE_COUNT_OFFSET + 4] = save_count.to_bytes(4, "little")
     slot[MAP_ID_OFFSET : MAP_ID_OFFSET + 2] = map_id.to_bytes(2, "little")
     slot[POSITION_WORD_OFFSET : POSITION_WORD_OFFSET + 2] = (
-        (position[0] | (position[1] << 8)).to_bytes(2, "little")
-    )
+        position[0] | (position[1] << 8)
+    ).to_bytes(2, "little")
     for index, name in enumerate(("Crono", "Marle", "Lucca", "Robo", "Frog", "Ayla", "Magus")):
         start = NAME_OFFSET + index * NAME_STRIDE
         slot[start : start + NAME_TEXT_LENGTH] = _encode_ds_text(name)
@@ -319,8 +319,8 @@ def _replace_ds_slot_progress(
     slot_start = SLOT_BASE + slot_index * SLOT_SIZE
     raw[slot_start + MAP_ID_OFFSET : slot_start + MAP_ID_OFFSET + 2] = map_id.to_bytes(2, "little")
     raw[slot_start + POSITION_WORD_OFFSET : slot_start + POSITION_WORD_OFFSET + 2] = (
-        (position[0] | (position[1] << 8)).to_bytes(2, "little")
-    )
+        position[0] | (position[1] << 8)
+    ).to_bytes(2, "little")
     return write_ds_slot_checksum(bytes(raw), slot_index)
 
 
@@ -422,7 +422,7 @@ def test_main_snes_to_ds_converts_raw_template_and_writes_report(
     assert report["status"] == "warning"
     assert report["byte_diff_summary"]["comparison_space"] == "raw"
     assert report["template_compatibility"]["classification"] == "risky"
-    assert report["playable_output_validation"]["classification"] == "matches_template"
+    assert report["template_band_validation"]["classification"] == "matches_template"
     assert converted.canonical["names"]["epoch"] == "WINGS"
     assert converted.canonical["resources"]["gold"] == 654321
     assert converted.canonical["resources"]["save_count"] == 9
@@ -537,8 +537,8 @@ def test_main_auto_snes_to_ds_selects_template_and_writes_report(
     assert report["template_selection"]["spawn_safety"]["level"] == "trusted_anchor"
     assert report["template_selection"]["override_used"] is True
     assert report["template_compatibility"]["classification"] == "risky"
-    assert report["playable_output_validation"]["classification"] == "matches_template"
-    assert report["playable_output_validation"]["output_band"]["band_id"] == "early_present"
+    assert report["template_band_validation"]["classification"] == "matches_template"
+    assert report["template_band_validation"]["output_band"]["band_id"] == "early_present"
     assert report["outcome_summary"]["continuation_status"] == "risky"
     assert converted.canonical["resources"]["gold"] == 654321
 
@@ -640,8 +640,8 @@ def test_main_auto_snes_to_ds_marks_trusted_continuation_for_compatible_template
     assert report["template_selection"]["selection_policy"]["action"] == "allow"
     assert report["template_selection"]["override_used"] is False
     assert report["template_compatibility"]["classification"] == "compatible"
-    assert report["playable_output_validation"]["classification"] == "matches_template"
-    assert report["playable_output_validation"]["source_output_classification"] == "compatible"
+    assert report["template_band_validation"]["classification"] == "matches_template"
+    assert report["template_band_validation"]["source_output_classification"] == "compatible"
     assert report["outcome_summary"]["continuation_status"] == "trusted"
     assert converted.canonical["resources"]["gold"] == 654321
 
@@ -842,14 +842,14 @@ def test_main_auto_snes_to_ds_marks_trusted_continuation_for_late_open_hub_templ
     assert report["template_selection"]["spawn_safety"]["level"] == "trusted_anchor"
     assert report["template_selection"]["selection_policy"]["action"] == "allow"
     assert report["template_compatibility"]["classification"] == "compatible"
-    assert report["playable_output_validation"]["classification"] == "matches_template"
-    assert report["playable_output_validation"]["output_band"]["band_id"] == "late_open_hub"
+    assert report["template_band_validation"]["classification"] == "matches_template"
+    assert report["template_band_validation"]["output_band"]["band_id"] == "late_open_hub"
     assert report["outcome_summary"]["continuation_status"] == "trusted"
     assert converted.canonical["progress"]["world"] == {"map_id": 464}
     assert converted.canonical["progress"]["position"] == {"x": 24, "y": 22}
 
 
-def test_main_auto_snes_to_ds_reports_shifted_playable_output_validation(
+def test_main_auto_snes_to_ds_reports_shifted_template_band_validation(
     tmp_path: Path,
     capsys: pytest.CaptureFixture[str],
     monkeypatch: pytest.MonkeyPatch,
@@ -949,15 +949,15 @@ def test_main_auto_snes_to_ds_reports_shifted_playable_output_validation(
     report = json.loads(report_path.read_text(encoding="utf-8"))
     converted = DsSaveAdapter().extract_ir(DsSaveAdapter().parse(out_path.read_bytes()), 0)
     assert report["template_selection"]["selection_policy"]["action"] == "allow"
-    assert report["playable_output_validation"]["classification"] == "shifted"
-    assert report["playable_output_validation"]["source_output_classification"] == "compatible"
-    assert report["playable_output_validation"]["output_band"]["band_id"] == "final_approach"
+    assert report["template_band_validation"]["classification"] == "shifted"
+    assert report["template_band_validation"]["source_output_classification"] == "compatible"
+    assert report["template_band_validation"]["output_band"]["band_id"] == "final_approach"
     assert report["outcome_summary"]["continuation_status"] == "risky"
     assert converted.canonical["progress"]["world"] == {"map_id": 474}
     assert converted.canonical["progress"]["position"] == {"x": 11, "y": 60}
 
 
-def test_main_auto_snes_to_ds_reports_unknown_playable_output_validation(
+def test_main_auto_snes_to_ds_reports_unknown_template_band_validation(
     tmp_path: Path,
     capsys: pytest.CaptureFixture[str],
     monkeypatch: pytest.MonkeyPatch,
@@ -1057,9 +1057,9 @@ def test_main_auto_snes_to_ds_reports_unknown_playable_output_validation(
     report = json.loads(report_path.read_text(encoding="utf-8"))
     converted = DsSaveAdapter().extract_ir(DsSaveAdapter().parse(out_path.read_bytes()), 0)
     assert report["template_selection"]["selection_policy"]["action"] == "allow"
-    assert report["playable_output_validation"]["classification"] == "unknown"
-    assert report["playable_output_validation"]["source_output_classification"] == "compatible"
-    assert report["playable_output_validation"]["output_band"]["band_id"] == "unknown"
+    assert report["template_band_validation"]["classification"] == "unknown"
+    assert report["template_band_validation"]["source_output_classification"] == "compatible"
+    assert report["template_band_validation"]["output_band"]["band_id"] == "unknown"
     assert report["outcome_summary"]["continuation_status"] == "unknown"
     assert converted.canonical["progress"]["world"] == {"map_id": 123}
     assert converted.canonical["progress"]["position"] == {"x": 9, "y": 9}
@@ -1441,8 +1441,8 @@ def test_main_auto_snes_to_ds_allows_override_for_conditional_final_approach_wri
     assert report["template_selection"]["spawn_safety"]["level"] == "conditional_anchor"
     assert report["template_selection"]["override_used"] is True
     assert report["template_compatibility"]["classification"] == "compatible"
-    assert report["playable_output_validation"]["classification"] == "matches_template"
-    assert report["playable_output_validation"]["output_band"]["band_id"] == "final_approach"
+    assert report["template_band_validation"]["classification"] == "matches_template"
+    assert report["template_band_validation"]["output_band"]["band_id"] == "final_approach"
     assert report["outcome_summary"]["continuation_status"] == "risky"
     assert converted.canonical["progress"]["world"] == {"map_id": 474}
     assert converted.canonical["progress"]["position"] == {"x": 11, "y": 60}
@@ -1573,7 +1573,7 @@ def test_main_auto_snes_to_ds_dry_run_writes_report_with_decisions_file(
     assert report["template_selection"]["selection_policy"]["action"] == "require_override"
     assert report["template_selection"]["spawn_safety"]["level"] == "trusted_anchor"
     assert report["template_selection"]["override_used"] is False
-    assert report["playable_output_validation"] is None
+    assert report["template_band_validation"] is None
     assert report["outcome_summary"]["continuation_status"] == "risky"
 
 
@@ -1805,8 +1805,7 @@ def test_main_snes_to_ds_dry_run_prints_plan_json(
     assert any(write["field"] == "canonical.party.active[2]" for write in payload["writes"])
     assert (
         "outcome: transferred names, resources, party; preserved none; "
-        "blocked characters, inventory, progress; resolution resolved; continuation"
-        in captured.err
+        "blocked characters, inventory, progress; resolution resolved; continuation" in captured.err
     )
 
 
@@ -1848,19 +1847,14 @@ def test_main_snes_to_ds_dry_run_supports_safe_v2_target_profile(
     assert payload["meta"]["target_profile"] == "chrono_trigger.ds.safe_v2"
     assert "inventory" in payload["owned_field_groups"]
     assert report["template_compatibility"]["classification"] == "risky"
-    assert report["playable_output_validation"] is None
+    assert report["template_band_validation"] is None
     assert report["outcome_summary"]["continuation_status"] == "risky"
     assert any(
-        write["field"] == "canonical.inventory.consumable[0].count"
-        for write in payload["writes"]
+        write["field"] == "canonical.inventory.consumable[0].count" for write in payload["writes"]
     )
+    assert not any(".key_item[" in write["field"] for write in payload["writes"])
     assert any(
-        issue["classification"] == "preserve_target"
-        and issue["field"] == "canonical.inventory.key_item[0x5001]"
-        for issue in report["issues"]
-    )
-    assert any(
-        feature["field"] == "canonical.inventory.key_item[0x5001]"
+        feature["field"] == "canonical.inventory.key_item"
         for feature in report["preserved_target_features"]
     )
     assert (
@@ -2053,12 +2047,14 @@ def test_main_snes_to_ds_default_profile_writes_inventory(
     assert report["meta"]["target_profile"] == "chrono_trigger.ds.default"
     assert report["outcome_summary"]["resolution_status"] == "resolved"
     assert report["outcome_summary"]["continuation_status"] == "risky"
-    assert "canonical.inventory.consumable[0x4090]" in report["outcome_summary"][
-        "preservation_posture"
-    ]["source_absent"]
-    assert "canonical.inventory.consumable[0x4090]" not in report["outcome_summary"][
-        "preservation_posture"
-    ]["unresolved_mapping"]
+    assert (
+        "canonical.inventory.consumable[0x4090]"
+        in report["outcome_summary"]["preservation_posture"]["source_absent"]
+    )
+    assert (
+        "canonical.inventory.consumable[0x4090]"
+        not in report["outcome_summary"]["preservation_posture"]["unresolved_mapping"]
+    )
     assert converted.canonical["inventory"]["native_items"][:4] == [
         {"category": "weapon", "ds_id": 0x0005, "count": 2},
         {"category": "weapon", "ds_id": 0x0001, "count": 1},
@@ -2066,13 +2062,13 @@ def test_main_snes_to_ds_default_profile_writes_inventory(
         {"category": "consumable", "ds_id": 0x4090, "count": 1},
     ]
     assert any(
-        feature["field"] == "canonical.inventory.key_item[0x5001]"
+        feature["field"] == "canonical.inventory.key_item"
         for feature in report["preserved_target_features"]
     )
     assert (
         "preservation source-absent 1" in captured.err
-        and
-        "outcome: transferred names, resources, party, characters, inventory, progress; preserved"
+        and "outcome: transferred names, resources, party, characters, inventory, "
+        "progress, techs; preserved"
         in captured.err
     )
 
@@ -2184,8 +2180,8 @@ def test_main_auto_snes_to_ds_default_profile_writes_inventory_and_preserves_tem
     assert report["template_selection"]["selection_policy"]["action"] == "require_override"
     assert report["template_selection"]["override_used"] is True
     assert report["template_compatibility"]["classification"] == "risky"
-    assert report["playable_output_validation"]["classification"] == "matches_template"
-    assert report["playable_output_validation"]["output_band"]["band_id"] == "early_present"
+    assert report["template_band_validation"]["classification"] == "matches_template"
+    assert report["template_band_validation"]["output_band"]["band_id"] == "early_present"
     assert report["outcome_summary"]["continuation_status"] == "risky"
     assert converted.canonical["inventory"]["native_items"][:4] == [
         {"category": "weapon", "ds_id": 0x0005, "count": 2},
@@ -2196,7 +2192,7 @@ def test_main_auto_snes_to_ds_default_profile_writes_inventory_and_preserves_tem
     assert progress["world"] == {"map_id": 496}
     assert progress["position"] == {"x": 53, "y": 29}
     assert any(
-        feature["field"] == "canonical.inventory.key_item[0x5001]"
+        feature["field"] == "canonical.inventory.key_item"
         for feature in report["preserved_target_features"]
     )
     assert "continuation risky" in captured.err
@@ -2296,7 +2292,7 @@ def test_main_snes_to_ds_rejects_invalid_dsv_cookie_tail_with_dsv_hint(
     out_path = tmp_path / "result.sav"
     _write_snes_fixture(snes_path)
     _write_ds_raw_fixture(ds_template_path)
-    ds_template_path.write_bytes(ds_template_path.read_bytes() + b"\xAA|-DESMUME SAVE-|")
+    ds_template_path.write_bytes(ds_template_path.read_bytes() + b"\xaa|-DESMUME SAVE-|")
 
     assert (
         main(
@@ -2752,7 +2748,7 @@ def test_main_snes_to_ds_rolls_back_output_when_report_commit_fails(
     _write_snes_fixture(snes_path)
     _write_ds_raw_fixture(ds_template_path)
     out_path.write_bytes(b"original output")
-    report_path.write_text("{\"original\": true}\n", encoding="utf-8")
+    report_path.write_text('{"original": true}\n', encoding="utf-8")
 
     original_replace = cli_module.os.replace
     failure_injected = False
@@ -2791,7 +2787,7 @@ def test_main_snes_to_ds_rolls_back_output_when_report_commit_fails(
     err = capsys.readouterr().err
     assert "simulated report commit failure" in err
     assert out_path.read_bytes() == b"original output"
-    assert report_path.read_text(encoding="utf-8") == "{\"original\": true}\n"
+    assert report_path.read_text(encoding="utf-8") == '{"original": true}\n'
 
 
 def test_main_snes_to_ds_cleans_up_temp_files_after_internal_stage_failure(
@@ -2902,7 +2898,7 @@ def test_main_snes_to_ds_restores_remaining_backups_when_one_backup_is_missing(
     _write_snes_fixture(snes_path)
     _write_ds_raw_fixture(ds_template_path)
     out_path.write_bytes(b"original output")
-    report_path.write_text("{\"original\": true}\n", encoding="utf-8")
+    report_path.write_text('{"original": true}\n', encoding="utf-8")
 
     original_replace = cli_module.os.replace
     failure_injected = False
@@ -2957,7 +2953,7 @@ def test_main_snes_to_ds_restores_existing_targets_when_second_backup_fails(
     _write_snes_fixture(snes_path)
     _write_ds_raw_fixture(ds_template_path)
     out_path.write_bytes(b"original output")
-    report_path.write_text("{\"original\": true}\n", encoding="utf-8")
+    report_path.write_text('{"original": true}\n', encoding="utf-8")
 
     original_replace = cli_module.os.replace
 
@@ -2992,7 +2988,7 @@ def test_main_snes_to_ds_restores_existing_targets_when_second_backup_fails(
 
     assert "simulated second backup failure" in capsys.readouterr().err
     assert out_path.read_bytes() == b"original output"
-    assert report_path.read_text(encoding="utf-8") == "{\"original\": true}\n"
+    assert report_path.read_text(encoding="utf-8") == '{"original": true}\n'
     backup_files = tuple(path for path in tmp_path.iterdir() if path.name.endswith(".bak"))
     assert backup_files == ()
 
@@ -3009,7 +3005,7 @@ def test_main_snes_to_ds_restores_existing_targets_when_second_backup_allocation
     _write_snes_fixture(snes_path)
     _write_ds_raw_fixture(ds_template_path)
     out_path.write_bytes(b"original output")
-    report_path.write_text("{\"original\": true}\n", encoding="utf-8")
+    report_path.write_text('{"original": true}\n', encoding="utf-8")
 
     original_mkstemp: Callable[..., tuple[int, str]] = cli_module.tempfile.mkstemp
     call_count = 0
@@ -3051,7 +3047,7 @@ def test_main_snes_to_ds_restores_existing_targets_when_second_backup_allocation
 
     assert "simulated second backup allocation failure" in capsys.readouterr().err
     assert out_path.read_bytes() == b"original output"
-    assert report_path.read_text(encoding="utf-8") == "{\"original\": true}\n"
+    assert report_path.read_text(encoding="utf-8") == '{"original": true}\n'
     backup_files = tuple(path for path in tmp_path.iterdir() if path.name.endswith(".bak"))
     assert backup_files == ()
 
@@ -3068,7 +3064,7 @@ def test_main_snes_to_ds_preserves_backup_files_when_restore_fails(
     _write_snes_fixture(snes_path)
     _write_ds_raw_fixture(ds_template_path)
     out_path.write_bytes(b"original output")
-    report_path.write_text("{\"original\": true}\n", encoding="utf-8")
+    report_path.write_text('{"original": true}\n', encoding="utf-8")
 
     original_replace = cli_module.os.replace
     commit_failure_injected = False
@@ -3131,7 +3127,7 @@ def test_main_snes_to_ds_reports_output_unlink_failure_during_rollback(
     report_path = tmp_path / "report.json"
     _write_snes_fixture(snes_path)
     _write_ds_raw_fixture(ds_template_path)
-    report_path.write_text("{\"original\": true}\n", encoding="utf-8")
+    report_path.write_text('{"original": true}\n', encoding="utf-8")
 
     original_replace = cli_module.os.replace
     original_unlink = Path.unlink
@@ -3178,7 +3174,7 @@ def test_main_snes_to_ds_reports_output_unlink_failure_during_rollback(
     assert "rollback failed; backup files preserved" in captured.err
     assert out_path.exists()
     assert out_path.read_bytes()
-    assert report_path.read_text(encoding="utf-8") == "{\"original\": true}\n"
+    assert report_path.read_text(encoding="utf-8") == '{"original": true}\n'
 
 
 def test_main_snes_to_ds_ignores_output_unlink_failure_when_backup_restore_succeeds(
@@ -3193,7 +3189,7 @@ def test_main_snes_to_ds_ignores_output_unlink_failure_when_backup_restore_succe
     _write_snes_fixture(snes_path)
     _write_ds_raw_fixture(ds_template_path)
     out_path.write_bytes(b"original output")
-    report_path.write_text("{\"original\": true}\n", encoding="utf-8")
+    report_path.write_text('{"original": true}\n', encoding="utf-8")
 
     original_replace = cli_module.os.replace
     original_unlink = Path.unlink
@@ -3240,7 +3236,7 @@ def test_main_snes_to_ds_ignores_output_unlink_failure_when_backup_restore_succe
     assert "simulated report commit failure" in captured.err
     assert "rollback failed; backup files preserved" not in captured.err
     assert out_path.read_bytes() == b"original output"
-    assert report_path.read_text(encoding="utf-8") == "{\"original\": true}\n"
+    assert report_path.read_text(encoding="utf-8") == '{"original": true}\n'
     backup_files = tuple(path for path in tmp_path.iterdir() if path.name.endswith(".bak"))
     assert backup_files == ()
 
@@ -3257,7 +3253,7 @@ def test_main_snes_to_ds_preserves_backup_files_when_backup_rollback_fails(
     _write_snes_fixture(snes_path)
     _write_ds_raw_fixture(ds_template_path)
     out_path.write_bytes(b"original output")
-    report_path.write_text("{\"original\": true}\n", encoding="utf-8")
+    report_path.write_text('{"original": true}\n', encoding="utf-8")
 
     original_replace = cli_module.os.replace
 

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections import Counter
 from typing import cast
 
 from saveconv.core.plans.conversion_plan import (
@@ -24,6 +25,8 @@ from saveconv.games.chrono_trigger.inventory_merge import (
 )
 from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
 from saveconv.games.chrono_trigger.planners.common import blocked_plan, planner_meta
+
+_ORDINARY_INVENTORY_LAYOUT = tuple(entry for entry in INVENTORY_LAYOUT if entry[0] != "key_item")
 
 
 class InventoryPlanner:
@@ -84,7 +87,6 @@ class InventoryPlanner:
 
         normalized = normalize_snes_inventory(
             source_inventory.get("native_items", []),
-            cast(dict[str, object], source_ir.canonical.get("characters", {})),
         )
         target_entries = _group_target_entries(target_inventory.get("native_items", []))
         if target_entries is None:
@@ -102,7 +104,13 @@ class InventoryPlanner:
         for merge_issue in normalized.issues:
             _append_merge_issue(merge_issue, issues=issues, losses=losses, preserved=preserved)
 
-        for category, base_offset, capacity in INVENTORY_LAYOUT:
+        _preserve_key_items(
+            source_counts=normalized.counts_by_category.get("key_item", {}),
+            target_entries=target_entries["key_item"],
+            losses=losses,
+            preserved=preserved,
+        )
+        for category, base_offset, capacity in _ORDINARY_INVENTORY_LAYOUT:
             result = merge_inventory_category(
                 category=category,
                 source_counts=normalized.counts_by_category.get(category, {}),
@@ -134,6 +142,39 @@ class InventoryPlanner:
             losses=tuple(losses),
             preserved_target_features=tuple(preserved),
         )
+
+
+def _preserve_key_items(
+    *,
+    source_counts: dict[int, int],
+    target_entries: list[DsInventoryEntry],
+    losses: list[PlanLoss],
+    preserved: list[PreservedTargetFeature],
+) -> None:
+    reason = "key items follow preserved DS template story state"
+    preserved.append(
+        PreservedTargetFeature(
+            field="canonical.inventory.key_item",
+            class_="preserve_target",
+            reason=reason,
+        )
+    )
+    target_counts: Counter[int] = Counter()
+    for entry in target_entries:
+        target_counts[entry.ds_id] += entry.count
+    for ds_id, count in source_counts.items():
+        target_count = target_counts[ds_id]
+        if count != target_count:
+            losses.append(
+                PlanLoss(
+                    field=f"canonical.inventory.key_item[0x{ds_id:04X}]",
+                    class_="lossy",
+                    reason=reason,
+                    source_value={"ds_id": ds_id, "count": count},
+                    written_value=target_count,
+                    severity="warning",
+                )
+            )
 
 
 def _group_target_entries(
@@ -224,8 +265,8 @@ def _append_inventory_writes(
                 space="slot",
                 field=f"{field_base}.count",
                 offset=entry_offset + 2,
-                length=2,
-                encoding="u16le",
+                length=1,
+                encoding="u8",
                 planner="inventory",
                 value_preview=count,
             )

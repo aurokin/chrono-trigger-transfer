@@ -7,7 +7,9 @@
 > Consequently, archive conclusions based on the old level or stat fields
 > (including EXP-versus-level comparisons and the failed MP search) must be
 > reassessed. See [runtime mapping corrections](runtime-mapping-corrections.md)
-> for the current map. EXP remains preserved pending independent validation.
+> for the initial corrections, then [character validation](character-fidelity-validation.md)
+> for confirmed EXP/next-level distance, growth baselines, and base/effective HP.
+> Preserved-EXP and mirror claims below are historical, not current policy.
 
 This note records the current evidence boundary for `CT-011`.
 

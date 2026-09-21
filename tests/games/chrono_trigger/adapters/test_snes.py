@@ -54,6 +54,7 @@ def _set_character_fields(
     slot[start + 0x13 : start + 0x16] = exp.to_bytes(3, "little")
     slot[start + 0x03 : start + 0x05] = current_hp.to_bytes(2, "little")
     slot[start + 0x05 : start + 0x07] = max_hp.to_bytes(2, "little")
+    slot[start + 0x3F : start + 0x41] = max_hp.to_bytes(2, "little")
     slot[start + 0x07 : start + 0x09] = current_mp.to_bytes(2, "little")
 
 
@@ -501,9 +502,10 @@ def test_encode_timer_seconds_and_write_single_slot_checksum() -> None:
     status = validate_snes_checksums(rewritten)
     assert status.expected[1] == status.actual[1]
     assert rewritten[CHECKSUM_BASE : CHECKSUM_BASE + 2] == raw[CHECKSUM_BASE : CHECKSUM_BASE + 2]
-    assert rewritten[CHECKSUM_BASE + 4 : CHECKSUM_BASE + 6] == raw[
-        CHECKSUM_BASE + 4 : CHECKSUM_BASE + 6
-    ]
+    assert (
+        rewritten[CHECKSUM_BASE + 4 : CHECKSUM_BASE + 6]
+        == raw[CHECKSUM_BASE + 4 : CHECKSUM_BASE + 6]
+    )
 
 
 def test_encode_timer_seconds_rejects_out_of_range() -> None:
@@ -641,3 +643,44 @@ def test_timer_decodes_native_digits_and_saturation(raw_timer: str, seconds: int
 def test_timer_encoder_writes_decimal_digits_and_clears_overflow_flag() -> None:
     assert encode_timer_seconds(12 * 3600 + 34 * 60 + 56) == bytes.fromhex("00 38 04 03 02 01 00")
     assert encode_timer_seconds(99 * 3600 + 59 * 60 + 59) == bytes.fromhex("00 3B 09 05 09 09 00")
+
+
+def test_character_reads_native_combat_caches_and_experience_fields() -> None:
+    slot = bytearray(SLOT_SIZE)
+    slot[0x211] = 7
+    slot[0x213:0x217] = bytes.fromhex("56 34 12 AA")
+    slot[0x22B:0x22E] = bytes.fromhex("32 01 AA")
+    slot[0x22F:0x236] = bytes((11, 22, 0xAA, 33, 44, 55, 66))
+    slot[0x23B:0x240] = bytes.fromhex("43 1F 63 58 AA")
+
+    character = decode_character_stats(bytes(slot))["Crono"]
+
+    assert character.exp == 0x123456
+    assert character.next_level_exp == 0x132
+    assert character.stats is not None
+    assert character.stats["base_magdef"] == 7
+    assert character.stats["current_evade"] == 67
+    assert character.stats["current_magdef"] == 31
+    assert character.stats["current_attack"] == 99
+    assert character.stats["current_defense"] == 88
+    baseline = {key: value for key, value in character.stats.items() if key.startswith("baseline_")}
+    assert baseline == {
+        "baseline_power": 11,
+        "baseline_stamina": 22,
+        "baseline_hit": 33,
+        "baseline_evade": 44,
+        "baseline_magic": 55,
+        "baseline_magdef": 66,
+    }
+
+
+def test_character_reads_current_base_and_effective_hp_separately() -> None:
+    slot = bytearray(SLOT_SIZE)
+    slot[0x203:0x207] = bytes.fromhex("64 00 78 00")
+    slot[0x23F:0x241] = bytes.fromhex("96 00")
+
+    character = decode_character_stats(bytes(slot))["Crono"]
+
+    assert character.current_hp == 100
+    assert character.base_max_hp == 120
+    assert character.max_hp == 150

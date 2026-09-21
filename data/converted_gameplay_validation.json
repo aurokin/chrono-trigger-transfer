@@ -1,0 +1,818 @@
+{
+  "date": "2026-09-21",
+  "status": "bounded_gameplay_roundtrip_stages_completed_with_manual_position_fixture_and_independent_snes_checkpoint",
+  "method": "Controller-driven original SNES Cathedral sequence and converted DS Guardia Forest battle; read-only RAM capture corroborates post-battle character changes. Original source-game event and converted gameplay are distinct stages. Later Cathedral testing uses an explicitly prepared position-only checkpoint fixture; this is a separate branch, not uninterrupted converter-only gameplay.",
+  "emulator_versions": {
+    "frontend": {
+      "name": "RetroArch",
+      "version": "1.22.2",
+      "git": "00dc81041d",
+      "evidence": "local-data/runtime-probe/character-fidelity-20260921/logs/converted-ds.log:1-6"
+    },
+    "ds": {
+      "name": "melonDS DS",
+      "version": "1.2.0",
+      "evidence": "local-data/runtime-probe/character-fidelity-20260921/logs/converted-ds.log:40"
+    },
+    "snes": {
+      "name": "Snes9x",
+      "version": "1.63",
+      "evidence": "Previously queried from the loaded core through libretro_get_system_info; reported by runtime operator."
+    }
+  },
+  "artifacts": {
+    "snes_before_event": {
+      "path": "local-data/runtime-probe/character-fidelity-20260921/story-snes-before.srm",
+      "size_bytes": 8192,
+      "sha256": "d1c79c29342ad3328e25123356bf19385219a1865ae3ef5705ab22d2fdd03f1e"
+    },
+    "snes_after_event": {
+      "path": "local-data/runtime-probe/character-fidelity-20260921/story-snes-after.srm",
+      "size_bytes": 8192,
+      "sha256": "3228411f36abea0dcfc71905e4a0eb442927b2e21fed36bc14d5989330c809fa"
+    },
+    "ds_template": {
+      "path": "local-data/runtime-probe/character-fidelity-20260921/before.sav",
+      "size_bytes": 65536,
+      "sha256": "68d5349d1fa925a752c7dec0b481ea3c749dbb05bd3e137479f3a8e00fc1e66a"
+    },
+    "converted_output": {
+      "path": "local-data/runtime-probe/character-fidelity-20260921/converted-final.sav",
+      "size_bytes": 65536,
+      "sha256": "43176b5daf6786f7f406ae2cea338e25ad0630d02362fd1ceeded1c445e576cd"
+    },
+    "loaded_converted_save": {
+      "path": "local-data/runtime-probe/character-fidelity-20260921/converted-tech.sav",
+      "size_bytes": 65536,
+      "sha256": "43176b5daf6786f7f406ae2cea338e25ad0630d02362fd1ceeded1c445e576cd"
+    },
+    "forward_report": {
+      "path": "local-data/runtime-probe/character-fidelity-20260921/forward-final.report.json",
+      "size_bytes": 60154,
+      "sha256": "3cf0da356a55663763702979defd2c07c5c8f1d26a7497142c675e7631adb417"
+    },
+    "ds_status_menu": {
+      "path": "local-data/runtime-probe/character-fidelity-20260921/screenshots/ct-converted-260921-101242.png",
+      "size_bytes": 26886,
+      "sha256": "95a248bc22e2fb271eb52d50303ab9cd31d3e74ca0d3c93bcd9bafbe082f7c8c"
+    },
+    "ds_tech_menu": {
+      "path": "local-data/runtime-probe/character-fidelity-20260921/screenshots/ct-converted-260921-101303.png",
+      "size_bytes": 20772,
+      "sha256": "3a73e1a9a21886d761018b6d7d0db5e390542bc3e10d051f0965ccae729cc489"
+    },
+    "ds_cyclone_used": {
+      "path": "local-data/runtime-probe/character-fidelity-20260921/screenshots/ct-converted-260921-101620.png",
+      "size_bytes": 54876,
+      "sha256": "cca4e7b9da8a9be7d6316d24b31e5e2909a53334b46365c3e864b789e9c7c369"
+    },
+    "ds_battle_complete": {
+      "path": "local-data/runtime-probe/character-fidelity-20260921/screenshots/ct-converted-260921-101644.png",
+      "size_bytes": 52856,
+      "sha256": "1309ae8ec4de6b37f9acb8ed09a44fb80c20e22960059dfec86a1bbdb500f633"
+    },
+    "ds_after_battle_ram": {
+      "path": "local-data/runtime-probe/character-fidelity-20260921/converted-after-battle-status.bin",
+      "size_bytes": 672,
+      "sha256": "5a57363ededff4c9904b6e2ca76708fae6dddae5ea7d3dc3cf92694a109bc9fe"
+    },
+    "ds_after_battle_ram_response": {
+      "path": "local-data/runtime-probe/character-fidelity-20260921/converted-after-battle-status.txt",
+      "size_bytes": 2039,
+      "sha256": "c47d5b6f54e122483cea30c3b3d8ce0133e7c21926616471e5edad47a1b774ef"
+    },
+    "ds_after_forest_save": {
+      "path": "local-data/runtime-probe/character-fidelity-20260921/converted-after-forest.sav",
+      "size_bytes": 65536,
+      "sha256": "b9180155b937e3addc81e121d9e445ec32cb35ba36c8919645902df0b218303e"
+    },
+    "checkpoint_position_fixture": {
+      "path": "local-data/runtime-probe/character-fidelity-20260921/checkpoint-position-probe.sav",
+      "size_bytes": 65536,
+      "sha256": "75a062d7d1c8c5dea6780fb1fb8f78fc8f299f8b650e162562bff010673216ba"
+    },
+    "checkpoint_outside_cathedral": {
+      "path": "local-data/runtime-probe/character-fidelity-20260921/screenshots/ct-checkpoint-260921-103536.png",
+      "size_bytes": 87561,
+      "sha256": "94259ccdf474e5c3746c2fa95d887b6be06b5831d0c4ff598e320fc0dcff8f44"
+    },
+    "checkpoint_entry_loading": {
+      "path": "local-data/runtime-probe/character-fidelity-20260921/screenshots/ct-checkpoint-260921-103559.png",
+      "size_bytes": 366,
+      "sha256": "76689c5a953ac4862072624b35bdcb7d52d419ccfd21ed9ab63545d36a53fe47"
+    },
+    "checkpoint_after_battle_ram": {
+      "path": "local-data/runtime-probe/character-fidelity-20260921/checkpoint-after-battle-status.bin",
+      "size_bytes": 672,
+      "sha256": "604e8234135f00731fd83d11cbbec36f14c3b41b5662f373aa50fbf507d23d1c"
+    },
+    "checkpoint_after_battle_tech_ram": {
+      "path": "local-data/runtime-probe/character-fidelity-20260921/checkpoint-after-battle-tech.bin",
+      "size_bytes": 44,
+      "sha256": "5a97e8f6318fea40555b2e182fad959396f1ec44c5db4d2709228f765ffc826d"
+    },
+    "checkpoint_frog_postbattle": {
+      "path": "local-data/runtime-probe/character-fidelity-20260921/screenshots/ct-checkpoint-260921-104130.png",
+      "size_bytes": 33883,
+      "sha256": "43420598cd62dbe404e43ad0f2ece75fee1397a86f0112c1ea0df51c77ae3510"
+    },
+    "checkpoint_frog_name_accepted": {
+      "path": "local-data/runtime-probe/character-fidelity-20260921/screenshots/ct-checkpoint-260921-104306.png",
+      "size_bytes": 29505,
+      "sha256": "82ff007a5a1b3aecf015ae72792774de1a1668270d8550a15a8f8e3b2798ac91"
+    },
+    "checkpoint_after_event_save": {
+      "path": "local-data/runtime-probe/character-fidelity-20260921/checkpoint-after-event.sav",
+      "size_bytes": 65536,
+      "sha256": "cec74b467108714f62546c6e1180556536606784a0ea6c4318e113658d2714c4"
+    },
+    "checkpoint_world_after_event": {
+      "path": "local-data/runtime-probe/character-fidelity-20260921/screenshots/ct-checkpoint-260921-104326.png",
+      "size_bytes": 88087,
+      "sha256": "3c36c3dad27972c3b9c11c8b0c497d9f35e8498621b3228272c4cc28ab6c5860"
+    },
+    "checkpoint_saved_party": {
+      "path": "local-data/runtime-probe/character-fidelity-20260921/screenshots/ct-checkpoint-260921-104508.png",
+      "size_bytes": 31789,
+      "sha256": "494e62b59746996470a3fd7414cca5f01ca6f55a8dcadd69783e3492b077297b"
+    },
+    "ds_event_reload_status": {
+      "path": "local-data/runtime-probe/character-fidelity-20260921/screenshots/ct-checkpoint-260921-104729.png",
+      "size_bytes": 28514,
+      "sha256": "b6de64cbc8bb26de77df071b7e9b327c02f0d302772d96b329355a3224b6e8e9"
+    },
+    "ds_event_reload_techs": {
+      "path": "local-data/runtime-probe/character-fidelity-20260921/screenshots/ct-checkpoint-260921-104819.png",
+      "size_bytes": 21201,
+      "sha256": "9970cd175caf08e328b486a6e3f85800e4e7d7094ad42ce79acb6f7d3e2e4892"
+    },
+    "returned_snes_save": {
+      "path": "local-data/runtime-probe/character-fidelity-20260921/returned-after-event.srm",
+      "size_bytes": 8192,
+      "sha256": "5e63501c7a2aed901401fb8902d1ec7f3069dff9ddee32f7b8572850f8621334"
+    },
+    "reverse_report": {
+      "path": "local-data/runtime-probe/character-fidelity-20260921/reverse-after-event.report.json",
+      "size_bytes": 47118,
+      "sha256": "e209ec9ff25b0cc65da020714cbe24d782e63cd10a7a0259359c4604f29913d9"
+    },
+    "returned_snes_loaded_status": {
+      "path": "local-data/runtime-probe/character-fidelity-20260921/screenshots/ct-return-260921-104917.png",
+      "size_bytes": 22415,
+      "sha256": "500bccf37dc7c950b9aa4609ed8ba58a708627ab06644f2d826e2a3a63dccd0a"
+    },
+    "returned_snes_levelup": {
+      "path": "local-data/runtime-probe/character-fidelity-20260921/screenshots/ct-return-260921-105357.png",
+      "size_bytes": 23430,
+      "sha256": "7fccf78bdbd7a13545206aa3e06f5cd3957653773fcf6607dc883f856ac0dd02"
+    },
+    "returned_snes_after_battle_ram": {
+      "path": "local-data/runtime-probe/character-fidelity-20260921/returned-after-battle-status.bin",
+      "size_bytes": 560,
+      "sha256": "8efedf398f788d088e964e32ae0fd14cd67347adda044459843cf0a7aee1dcb6"
+    },
+    "returned_snes_after_battle_ram_response": {
+      "path": "local-data/runtime-probe/character-fidelity-20260921/returned-after-battle-status.txt",
+      "size_bytes": 1702,
+      "sha256": "8d07dd3ff6be16449d7f0fc6443f2f0c00a7beccdc1795b3f3ed08ed97f238fc"
+    },
+    "returned_snes_after_battle_save": {
+      "path": "local-data/runtime-probe/character-fidelity-20260921/returned-after-battle.srm",
+      "size_bytes": 8192,
+      "sha256": "3e17fbe2937b562242fdaf72e31fe582ffe77a21df1766bf49a980edbad71a62"
+    },
+    "returned_snes_world_save": {
+      "path": "local-data/runtime-probe/character-fidelity-20260921/screenshots/ct-return-260921-105940.png",
+      "size_bytes": 15960,
+      "sha256": "035a6aaffb09d1a606e5bd31b2859d57735f561ff9a83e3fa341e3e1931a5b67"
+    },
+    "returned_snes_final_reload": {
+      "path": "local-data/runtime-probe/character-fidelity-20260921/screenshots/ct-return-260921-110049.png",
+      "size_bytes": 23436,
+      "sha256": "c1a1776feb449ad1c72bd819c5136915e1b91f34a3971e3f933df13aaeccd3ba"
+    }
+  },
+  "forward_conversion": {
+    "source_artifact": "snes_before_event",
+    "source_slot_1_based": 2,
+    "template_artifact": "ds_template",
+    "target_slot_1_based": 1,
+    "target_profile": "chrono_trigger.ds.default",
+    "command": [
+      "ct-convert",
+      "snes-to-ds",
+      "--snes",
+      "local-data/runtime-probe/character-fidelity-20260921/story-snes-before.srm",
+      "--snes-slot",
+      "2",
+      "--ds-template",
+      "local-data/runtime-probe/character-fidelity-20260921/before.sav",
+      "--ds-slot",
+      "1",
+      "--target-profile",
+      "chrono_trigger.ds.default",
+      "--out",
+      "local-data/runtime-probe/character-fidelity-20260921/converted-final.sav",
+      "--json-report",
+      "local-data/runtime-probe/character-fidelity-20260921/forward-final.report.json"
+    ],
+    "loaded_rom_path": "local-data/runtime-probe/character-fidelity-20260921/content/ct-converted.nds",
+    "loaded_save_equals_output": true
+  },
+  "snes_source_event": {
+    "observed": "Defeated four Cathedral Nagaettes, recruited Frog, and saved normally on the world map.",
+    "event_buffer_slot_offset": "0x0603",
+    "event_buffer_size": 512,
+    "event_differences": [
+      {
+        "relative_offset": "0x000",
+        "before": "0x12",
+        "after": "0x15"
+      },
+      {
+        "relative_offset": "0x1EE",
+        "before": "0x51",
+        "after": "0x0F"
+      }
+    ],
+    "roster_slot_offset": "0x0580",
+    "roster_before": "000280018080808080",
+    "roster_after": "000204018080808080",
+    "joined_mask_reported": {
+      "before": "0xE0",
+      "after": "0xE8"
+    },
+    "crono_exp": {
+      "before": 440,
+      "after": 472
+    },
+    "crono_next_level_exp": {
+      "before": 180,
+      "after": 148
+    }
+  },
+  "converted_ds_load": {
+    "observed": true,
+    "levels": [
+      6,
+      4
+    ],
+    "max_hp": [
+      135,
+      101
+    ],
+    "max_mp": [
+      18,
+      18
+    ],
+    "crono_status": {
+      "level": 6,
+      "hp": 135,
+      "mp": 18,
+      "attack": 23,
+      "defense": 34,
+      "exp": 440,
+      "next_level_exp": 180
+    },
+    "visible_techs": [
+      "Cyclone",
+      "Wind Slash",
+      "Fire Whirl"
+    ]
+  },
+  "converted_ds_battle": {
+    "observed": true,
+    "location": "Guardia Forest",
+    "opponents": "three Roundillo Riders",
+    "outcome": "won",
+    "tech_used": "Cyclone",
+    "crono_mp": {
+      "before": 18,
+      "after": 16
+    },
+    "character_values": {
+      "Crono": {
+        "exp": {
+          "before": 440,
+          "after": 455
+        },
+        "next_level_exp": {
+          "before": 180,
+          "after": 165
+        },
+        "total_tp": {
+          "before": 152,
+          "after": 158
+        },
+        "next_tech_tp": {
+          "before": 0,
+          "after": 0
+        },
+        "current_mp": {
+          "before": 18,
+          "after": 16
+        }
+      },
+      "Lucca": {
+        "exp": {
+          "before": 167,
+          "after": 182
+        },
+        "next_level_exp": {
+          "before": 73,
+          "after": 58
+        },
+        "total_tp": {
+          "before": 54,
+          "after": 60
+        },
+        "next_tech_tp": {
+          "before": 12,
+          "after": 6
+        },
+        "current_mp": {
+          "before": 18,
+          "after": 18
+        }
+      }
+    },
+    "comparison_method": "Before values decoded from converted output slot1 character blocks; after values decoded from seven 96-byte read-only RAM character records."
+  },
+  "pending_stages": [],
+  "limits": [
+    "A source-game recruitment is not proof of transferred story or joined state.",
+    "Current conversion preserves template story, location, key items, reserve/joined state; active-party writes only reorder the same unique members.",
+    "Menu visibility of dual techniques is not proof of their combat behavior.",
+    "This fixture does not establish complete faithful playthrough transport.",
+    "Cathedral navigation required a manually prepared XY checkpoint fixture; distinguish this branch from unmodified converted gameplay."
+  ],
+  "converted_ds_forest_save": {
+    "observed": true,
+    "artifact": "ds_after_forest_save",
+    "method": "Normal in-game DS save after two Guardia Forest battles.",
+    "character_values": {
+      "Crono": {
+        "exp": 465,
+        "next_level_exp": 155,
+        "total_tp": 161,
+        "next_tech_tp": 0
+      },
+      "Lucca": {
+        "exp": 192,
+        "next_level_exp": 48,
+        "total_tp": 63,
+        "next_tech_tp": 3
+      }
+    },
+    "unmodified_save_reload_observed": false,
+    "second_battle_rewards": {
+      "exp": 10,
+      "tp": 3
+    }
+  },
+  "manual_checkpoint_fixture": {
+    "status": "cathedral_battle_recruitment_and_normal_world_save_observed",
+    "base_artifact": "ds_after_forest_save",
+    "output_artifact": "checkpoint_position_fixture",
+    "target_slot_1_based": 1,
+    "preparation": "Copied game-written DS save, replaced only slot-local XY bytes0x042A/0x042B with observed SNES after-event checkpoint coordinates, then recomputed slot checksum. Production conversion does not own these position writes.",
+    "map_unchanged": "0x01F1",
+    "position_before": {
+      "x": 31,
+      "y": 37
+    },
+    "position_after": {
+      "x": 25,
+      "y": 35
+    },
+    "raw_differences": [
+      {
+        "offset": "0x0028",
+        "before": 141,
+        "after": 133
+      },
+      {
+        "offset": "0x0452",
+        "before": 31,
+        "after": 25
+      },
+      {
+        "offset": "0x0453",
+        "before": 37,
+        "after": 35
+      }
+    ],
+    "loaded_rom_path": "local-data/runtime-probe/character-fidelity-20260921/content/ct-checkpoint.nds",
+    "observations": [
+      "Loaded outside Cathedral: Crono HP98/135 and MP16/18; Lucca HP77/101.",
+      "Upward movement and A input reached building-entry loading screen."
+    ],
+    "limits": [
+      "Only this fixture/map coordinate correspondence was observed.",
+      "This does not enable production position mapping or prove general SNES/DS coordinate equivalence.",
+      "This branch is not an uninterrupted converter-only roundtrip."
+    ]
+  },
+  "checkpoint_ds_cathedral_battle": {
+    "observed": true,
+    "fixture_artifact": "checkpoint_position_fixture",
+    "outcome": "won",
+    "character_values": {
+      "Crono": {
+        "exp": {
+          "before": 465,
+          "after": 497
+        },
+        "next_level_exp": {
+          "before": 155,
+          "after": 123
+        },
+        "total_tp": {
+          "before": 161,
+          "after": 165
+        },
+        "next_tech_tp": {
+          "before": 0,
+          "after": 0
+        }
+      },
+      "Lucca": {
+        "exp": {
+          "before": 192,
+          "after": 224
+        },
+        "next_level_exp": {
+          "before": 48,
+          "after": 16
+        },
+        "total_tp": {
+          "before": 63,
+          "after": 67
+        },
+        "next_tech_tp": {
+          "before": 3,
+          "after": 0
+        }
+      }
+    },
+    "lucca_learning": {
+      "learned_count": {
+        "before": 1,
+        "after": 2
+      },
+      "single_mask": {
+        "before": "0x80",
+        "after": "0xC0"
+      },
+      "interpretation": "Second single-tech learned after remaining TP reached zero."
+    },
+    "postbattle_observations": [
+      "Frog appeared after battle.",
+      "Correct Frog name accepted."
+    ],
+    "limits": [
+      "This battle ran on the manually prepared position fixture."
+    ]
+  },
+  "checkpoint_ds_event_save": {
+    "observed": true,
+    "artifact": "checkpoint_after_event_save",
+    "story_counter": "0x15",
+    "roster_hex": "000204018080808080",
+    "joined_mask_reported": "0xE8",
+    "event_buffer_slot_offset": "0x0228",
+    "event_buffer_size": 512,
+    "ds_event_differences": [
+      {
+        "relative_offset": "0x000",
+        "before": "0x12",
+        "after": "0x15"
+      },
+      {
+        "relative_offset": "0x1EE",
+        "before": "0x51",
+        "after": "0x0F"
+      }
+    ],
+    "snes_event_differences": [
+      {
+        "relative_offset": "0x000",
+        "before": "0x12",
+        "after": "0x15"
+      },
+      {
+        "relative_offset": "0x1EE",
+        "before": "0x51",
+        "after": "0x0F"
+      }
+    ],
+    "event_deltas_equal": true,
+    "remaining_cross_platform_differences": {
+      "before_and_after_equal": true,
+      "entries": [
+        {
+          "relative_offset": "0x004",
+          "snes_value": "0x58",
+          "ds_value": "0x18"
+        },
+        {
+          "relative_offset": "0x01E",
+          "snes_value": "0x08",
+          "ds_value": "0x00"
+        },
+        {
+          "relative_offset": "0x052",
+          "snes_value": "0x00",
+          "ds_value": "0x0F"
+        },
+        {
+          "relative_offset": "0x055",
+          "snes_value": "0x95",
+          "ds_value": "0xB3"
+        },
+        {
+          "relative_offset": "0x056",
+          "snes_value": "0x00",
+          "ds_value": "0x02"
+        },
+        {
+          "relative_offset": "0x144",
+          "snes_value": "0x00",
+          "ds_value": "0x28"
+        },
+        {
+          "relative_offset": "0x1D3",
+          "snes_value": "0x08",
+          "ds_value": "0x00"
+        }
+      ]
+    },
+    "healing_observed": {
+      "item": "Potion",
+      "count_before": 22,
+      "count_after": 20,
+      "Crono_hp": {
+        "before": 59,
+        "after": 109
+      },
+      "Lucca_hp": {
+        "before": 39,
+        "after": 89
+      }
+    },
+    "limits": [
+      "Exact matching delta for this event does not prove the seven unchanged cross-platform differences are safe to copy.",
+      "No general event-buffer or production position mapping is enabled by this fixture."
+    ],
+    "reload": {
+      "observed": true,
+      "Lucca": {
+        "current_hp": 89,
+        "max_hp": 101,
+        "exp": 224,
+        "next_level_exp": 16
+      },
+      "visible_techs": [
+        "Flamethrower",
+        "Hypnowave",
+        "Fire Whirl"
+      ],
+      "screenshots": [
+        "ds_event_reload_status",
+        "ds_event_reload_techs"
+      ]
+    }
+  },
+  "reverse_attempt": {
+    "status": "initial_failure_resolved_later_conversion_and_load_succeeded",
+    "observed_failure": "DS default Frog name uses fullwidth characters \uff26\uff52\uff4f\uff47 unsupported by current SNES name writer.",
+    "fix_status": "Implemented limited full-width ASCII/ideographic-space mapping plus per-name preservation/loss for unsupported text; actual reverse report records derived Frog normalization.",
+    "runtime_success": true,
+    "resolution_assumption": {
+      "field": "canonical.names.characters.Frog",
+      "source_value": "\uff26\uff52\uff4f\uff47",
+      "chosen_value": "Frog",
+      "class": "derived"
+    }
+  },
+  "reverse_conversion": {
+    "source_artifact": "checkpoint_after_event_save",
+    "source_slot_1_based": 1,
+    "template_artifact": "snes_after_event",
+    "target_slot_1_based": 2,
+    "target_profile": "chrono_trigger.snes.default",
+    "command": [
+      "ct-convert",
+      "ds-to-snes",
+      "--ds",
+      "local-data/runtime-probe/character-fidelity-20260921/checkpoint-after-event.sav",
+      "--ds-slot",
+      "1",
+      "--snes-template",
+      "local-data/runtime-probe/character-fidelity-20260921/story-snes-after.srm",
+      "--snes-slot",
+      "2",
+      "--target-profile",
+      "chrono_trigger.snes.default",
+      "--out",
+      "local-data/runtime-probe/character-fidelity-20260921/returned-after-event.srm",
+      "--json-report",
+      "local-data/runtime-probe/character-fidelity-20260921/reverse-after-event.report.json"
+    ],
+    "loaded_in_game": true,
+    "observed_status": {
+      "Crono": {
+        "exp": 497,
+        "next_level_exp": 123,
+        "attack": 23,
+        "defense": 34,
+        "current_hp": 109,
+        "max_hp": 135
+      },
+      "Lucca": {
+        "current_hp": 89,
+        "max_hp": 101
+      },
+      "Frog": {
+        "current_hp": 128,
+        "max_hp": 128,
+        "name": "Frog"
+      },
+      "timer_display": "1:41"
+    },
+    "limits": [
+      "The SNES template was the separately played after-event checkpoint; story progression was not transported.",
+      "The DS source descends from the manual position fixture."
+    ]
+  },
+  "returned_snes_battle": {
+    "observed": true,
+    "outcome": "won stairs Gnasher battle after opening the organ passage",
+    "levelup": "Lucca4to5",
+    "ram_address": "0x7E2600",
+    "ram_bytes": 560,
+    "character_values": {
+      "Crono": {
+        "level": {
+          "before": 6,
+          "after": 6
+        },
+        "exp": {
+          "before": 497,
+          "after": 513
+        },
+        "next_level_exp": {
+          "before": 123,
+          "after": 107
+        },
+        "max_hp": {
+          "before": 135,
+          "after": 135
+        },
+        "max_mp": {
+          "before": 18,
+          "after": 18
+        },
+        "current_hp": {
+          "before": 109,
+          "after": 90
+        },
+        "current_mp": {
+          "before": 14,
+          "after": 14
+        },
+        "current_attack": {
+          "before": 23,
+          "after": 23
+        },
+        "current_defense": {
+          "before": 34,
+          "after": 34
+        },
+        "current_magic_defense": {
+          "before": 10,
+          "after": 10
+        }
+      },
+      "Lucca": {
+        "level": {
+          "before": 4,
+          "after": 5
+        },
+        "exp": {
+          "before": 224,
+          "after": 240
+        },
+        "next_level_exp": {
+          "before": 16,
+          "after": 160
+        },
+        "max_hp": {
+          "before": 101,
+          "after": 114
+        },
+        "max_mp": {
+          "before": 18,
+          "after": 20
+        },
+        "current_hp": {
+          "before": 89,
+          "after": 89
+        },
+        "current_mp": {
+          "before": 17,
+          "after": 17
+        },
+        "current_attack": {
+          "before": 10,
+          "after": 10
+        },
+        "current_defense": {
+          "before": 26,
+          "after": 27
+        },
+        "current_magic_defense": {
+          "before": 12,
+          "after": 13
+        }
+      }
+    },
+    "comparison_method": "Returned save slot2 seven80-byte character blocks compared against read-only postbattle RAM capture.",
+    "limits": [
+      "The trajectory used a manual DS position fixture and an independently advanced SNES template.",
+      "No general story or position transport is established."
+    ]
+  },
+  "returned_snes_after_battle_save": {
+    "observed": true,
+    "artifact": "returned_snes_after_battle_save",
+    "method": "Normal world-map in-game save after the returned-character battle and level-up.",
+    "character_values": {
+      "Crono": {
+        "level": 6,
+        "exp": 513,
+        "next_level_exp": 107,
+        "current_hp": 90,
+        "max_hp": 135,
+        "current_mp": 14,
+        "max_mp": 18,
+        "total_tp": 167
+      },
+      "Lucca": {
+        "level": 5,
+        "exp": 240,
+        "next_level_exp": 160,
+        "current_hp": 89,
+        "max_hp": 114,
+        "current_mp": 17,
+        "max_mp": 20,
+        "total_tp": 69
+      }
+    },
+    "comparison_method": "Independently decoded from the game-written slot2 save."
+  },
+  "acceptance_scope": {
+    "bounded_stages_completed": true,
+    "uninterrupted_converter_only_roundtrip_verified": false,
+    "general_story_transport_verified": false,
+    "remaining_work": [
+      "Remove the need for manual position preparation with independently verified progression/location handling.",
+      "Establish coupled story and party-availability transport instead of relying on an independently advanced return template.",
+      "Broaden beyond the inspected US versions and this checkpoint family."
+    ]
+  },
+  "returned_snes_final_reload": {
+    "observed": true,
+    "method": "Terminated the owned emulator process, launched a fresh process with the same ROM and game-written SRAM, then Start/A/A loaded slot2 normally. No savestate load.",
+    "log_path": "local-data/runtime-probe/character-fidelity-20260921/logs/returned-snes-reload.log",
+    "screenshot_artifact": "returned_snes_final_reload",
+    "save_artifact": "returned_snes_after_battle_save",
+    "observed_values": {
+      "Lucca": {
+        "level": 5,
+        "current_hp": 89,
+        "max_hp": 114,
+        "current_mp": 17,
+        "max_mp": 20,
+        "exp": 240,
+        "next_level_exp": 160,
+        "attack": 10,
+        "defense": 27,
+        "magic_defense": 13
+      },
+      "Crono": {
+        "current_hp": 90,
+        "max_hp": 135,
+        "current_mp": 14,
+        "max_mp": 18
+      },
+      "Frog": {
+        "current_hp": 128,
+        "max_hp": 128,
+        "current_mp": 17,
+        "max_mp": 17
+      }
+    },
+    "scope": "Completes the bounded runtime trajectory; manual DS position fixture and independent SNES checkpoint limitations still apply."
+  }
+}

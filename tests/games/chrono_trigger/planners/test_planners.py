@@ -248,10 +248,12 @@ def test_resources_planner_preserves_target_when_confirmed_fields_are_absent() -
 
 
 def test_party_planner_emits_verified_party_writes() -> None:
+    target = _make_source_ir()
+    target.meta["source"]["format"] = "ds-raw"
     plan = PartyPlanner().build_plan(
         source=_make_source_ir(),
         source_slot=0,
-        target=None,
+        target=target,
         target_slot=1,
         profile=_profile_with("party"),
         policy=compatible_policy(),
@@ -276,10 +278,13 @@ def test_party_planner_emits_verified_party_writes_for_full_roster_trio() -> Non
     source = _make_source_ir()
     source.canonical["party"]["active"] = ["Robo", "Ayla", "Magus"]
 
+    target = _make_source_ir()
+    target.meta["source"]["format"] = "ds-raw"
+    target.canonical["party"]["active"] = ["Magus", "Ayla", "Robo"]
     plan = PartyPlanner().build_plan(
         source=source,
         source_slot=0,
-        target=None,
+        target=target,
         target_slot=1,
         profile=_profile_with("party"),
         policy=compatible_policy(),
@@ -357,11 +362,24 @@ def test_characters_planner_emits_verified_stat_and_equipment_writes() -> None:
     source = _make_source_ir()
     source.confidence["canonical.characters.stats"] = "confirmed"
     source.confidence["canonical.characters.equipment"] = "confirmed"
+    for field in (
+        "level",
+        "exp",
+        "next_level_exp",
+        "current_hp",
+        "max_hp",
+        "base_max_hp",
+        "current_mp",
+        "max_mp",
+    ):
+        source.confidence[f"canonical.characters.{field}"] = "confirmed"
     source.canonical["characters"]["Crono"] = {
         "level": 12,
         "exp": 34567,
+        "next_level_exp": 123,
         "current_hp": 222,
         "max_hp": 250,
+        "base_max_hp": 200,
         "current_mp": 18,
         "max_mp": 24,
         "stats": {
@@ -400,7 +418,7 @@ def test_characters_planner_emits_verified_stat_and_equipment_writes() -> None:
 
     assert plan.owned_field_groups == ("characters",)
     assert any(write.field == "canonical.characters.Crono.level" for write in plan.writes)
-    assert any(write.field == "canonical.characters.Crono.max_hp_mirror" for write in plan.writes)
+    assert any(write.field == "canonical.characters.Crono.base_max_hp" for write in plan.writes)
     assert any(
         write.field == "canonical.characters.Crono.equipment.weapon"
         and write.value_preview == 0x0001
@@ -428,27 +446,18 @@ def test_characters_planner_emits_verified_stat_and_equipment_writes() -> None:
     for field, (offset, value) in expected_resources.items():
         write = writes_by_field[f"canonical.characters.Crono.{field}"]
         assert (write.offset, write.length, write.encoding, write.value_preview) == (
-            offset, 2, "u16le", value,
+            offset,
+            2,
+            "u16le",
+            value,
         )
     assert writes_by_field["canonical.characters.Crono.stats.base_hit"].offset == 0x472
     assert writes_by_field["canonical.characters.Crono.stats.current_hit"].offset == 0x4A4
+    assert writes_by_field["canonical.characters.Crono.exp"].value_preview == 34567
+    assert writes_by_field["canonical.characters.Crono.next_level_exp"].value_preview == 123
+    assert any(loss.field == "canonical.characters.Magus.equipment.weapon" for loss in plan.losses)
     assert any(
-        feature.field == "canonical.characters.Crono.exp"
-        for feature in plan.preserved_target_features
-    )
-    assert any(
-        issue.field == "canonical.characters.Crono.exp"
-        and issue.severity == "warning"
-        and "inconsistent" in issue.message
-        for issue in plan.issues
-    )
-    assert any(
-        loss.field == "canonical.characters.Magus.equipment.weapon"
-        for loss in plan.losses
-    )
-    assert any(
-        issue.field == "canonical.characters.Magus.equipment.weapon"
-        and issue.classification == "lossy"
+        issue.field == "canonical.characters.Magus" and issue.classification == "blocked"
         for issue in plan.issues
     )
 
@@ -562,8 +571,9 @@ def test_inventory_planner_blocks_when_target_inventory_entry_values_are_invalid
     assert "target DS inventory decode is malformed" in plan.blocked_field_groups[0].reason
 
 
-def test_inventory_planner_emits_preserved_and_zero_fill_writes_for_empty_source_inventory(
-) -> None:
+def test_inventory_planner_emits_preserved_and_zero_fill_writes_for_empty_source_inventory() -> (
+    None
+):
     source = _make_source_ir()
     source.canonical["inventory"]["mapping_ready"] = True
 
@@ -583,20 +593,65 @@ def test_inventory_planner_emits_preserved_and_zero_fill_writes_for_empty_source
         for feature in plan.preserved_target_features
     )
     assert any(
-        write.field == "canonical.inventory.weapon[0].ds_id"
-        and write.value_preview == 0x0001
+        write.field == "canonical.inventory.weapon[0].ds_id" and write.value_preview == 0x0001
         for write in plan.writes
     )
     assert any(
-        write.field == "canonical.inventory.consumable[0].ds_id"
-        and write.value_preview == 0x4001
+        write.field == "canonical.inventory.consumable[0].ds_id" and write.value_preview == 0x4001
         for write in plan.writes
+    )
+    assert not any(".key_item[" in write.field for write in plan.writes)
+
+
+@pytest.mark.parametrize(
+    ("source_count", "target_counts", "expected_loss_count"),
+    [(1, [], 0), (5, [1, 2], 3), (3, [1, 2], None)],
+)
+def test_inventory_planner_preserves_template_keys_with_story_state(
+    source_count: int, target_counts: list[int], expected_loss_count: int | None
+) -> None:
+    source = _make_source_ir()
+    source.canonical["inventory"]["mapping_ready"] = True
+    source.canonical["inventory"]["native_items"] = [
+        {"snes_id": 0xD5, "count": source_count},
+        {"snes_id": 0xBD, "count": 7},
+    ]
+    target = _make_target_inventory_ir()
+    target.canonical["inventory"]["native_items"].extend(
+        {"category": "key_item", "ds_id": 0x5001, "count": count} for count in target_counts
+    )
+    target.canonical["inventory"]["native_items"].append(
+        {"category": "key_item", "ds_id": 0x5002, "count": 120}
+    )
+
+    plan = InventoryPlanner().build_plan(
+        source=source,
+        source_slot=0,
+        target=target,
+        target_slot=1,
+        profile=_profile_with("inventory"),
+        policy=compatible_policy(),
+    )
+
+    # No key-array writes means source-only keys cannot be inserted and existing
+    # keys cannot be reordered, merged, clamped, or zero-filled.
+    assert not any(".key_item[" in write.field for write in plan.writes)
+    assert any(
+        feature.field == "canonical.inventory.key_item"
+        for feature in plan.preserved_target_features
     )
     assert any(
-        write.field == "canonical.inventory.key_item[0].ds_id"
-        and write.value_preview == 0
+        write.field == "canonical.inventory.consumable[0].count" and write.value_preview == 7
         for write in plan.writes
     )
+    key_losses = [loss for loss in plan.losses if ".key_item[" in loss.field]
+    if expected_loss_count is None:
+        assert key_losses == []
+    else:
+        assert len(key_losses) == 1
+        assert key_losses[0].source_value == {"ds_id": 0x5001, "count": source_count}
+        assert key_losses[0].written_value == expected_loss_count
+        assert "template story state" in key_losses[0].reason
 
 
 def test_inventory_planner_preserves_duplicate_shared_target_ids() -> None:
@@ -649,10 +704,7 @@ def test_inventory_planner_emits_inventory_writes_and_losses() -> None:
     target.canonical["inventory"]["native_items"] = [
         {"category": "weapon", "ds_id": 0x0001, "count": 1},
         {"category": "consumable", "ds_id": 0x4001, "count": 3},
-        *[
-            {"category": "consumable", "ds_id": 0x4100 + index, "count": 1}
-            for index in range(41)
-        ],
+        *[{"category": "consumable", "ds_id": 0x4100 + index, "count": 1} for index in range(41)],
     ]
     source.canonical["inventory"] = {
         "native_items": cast(
@@ -696,7 +748,7 @@ def test_inventory_planner_emits_inventory_writes_and_losses() -> None:
     assert any("maximum 99" in loss.reason for loss in plan.losses)
 
 
-def test_inventory_planner_subtracts_equipped_items_by_quantity() -> None:
+def test_inventory_planner_preserves_spares_of_equipped_items() -> None:
     source = _make_source_ir()
     source.canonical["inventory"] = {
         "native_items": cast(
@@ -728,38 +780,7 @@ def test_inventory_planner_subtracts_equipped_items_by_quantity() -> None:
     assert plan.owned_field_groups == ("inventory",)
     assert not any("0x0001" in loss.reason for loss in plan.losses)
     assert any(
-        write.field == "canonical.inventory.weapon[0].count" and write.value_preview == 1
-        for write in plan.writes
-    )
-
-
-def test_inventory_planner_handles_more_equipped_copies_than_inventory_count() -> None:
-    source = _make_source_ir()
-    source.canonical["inventory"] = {
-        "native_items": cast(list[object], [{"snes_id": 0x01, "count": 1}]),
-        "canonical_items": [],
-        "mapping_ready": True,
-    }
-    source.canonical["characters"]["Crono"] = {
-        "equipment": {"weapon": 0x01, "helmet": 0, "armor": None, "accessory": 0}
-    }
-    source.canonical["characters"]["Marle"] = {
-        "equipment": {"weapon": 0x01, "helmet": 0, "armor": None, "accessory": 0}
-    }
-
-    plan = InventoryPlanner().build_plan(
-        source=source,
-        source_slot=0,
-        target=_make_target_inventory_ir(),
-        target_slot=1,
-        profile=_profile_with("inventory"),
-        policy=compatible_policy(),
-    )
-
-    assert plan.owned_field_groups == ("inventory",)
-    assert any("exceeds normalized weapon inventory count" in loss.reason for loss in plan.losses)
-    assert any(
-        write.field == "canonical.inventory.weapon[0].count" and write.value_preview == 1
+        write.field == "canonical.inventory.weapon[0].count" and write.value_preview == 3
         for write in plan.writes
     )
 
@@ -788,8 +809,7 @@ def test_progress_planner_emits_timer_and_preserves_world() -> None:
         "canonical.progress.timer_mirror",
     ]
     assert any(
-        feature.field == "canonical.progress.world"
-        for feature in plan.preserved_target_features
+        feature.field == "canonical.progress.world" for feature in plan.preserved_target_features
     )
     assert any(
         feature.field == "canonical.progress.story_state"
@@ -834,12 +854,10 @@ def test_progress_planner_preserves_target_for_unmapped_position() -> None:
     )
 
     assert any(
-        feature.field == "canonical.progress.position"
-        for feature in plan.preserved_target_features
+        feature.field == "canonical.progress.position" for feature in plan.preserved_target_features
     )
     assert any(
-        issue.field == "canonical.progress.position"
-        and issue.classification == "preserve_target"
+        issue.field == "canonical.progress.position" and issue.classification == "preserve_target"
         for issue in plan.issues
     )
 
@@ -1024,10 +1042,12 @@ def test_helper_plans_preserve_expected_metadata() -> None:
 
 
 def test_build_profiled_plan_merges_owned_and_blocked_groups() -> None:
+    target = _make_source_ir()
+    target.meta["source"]["format"] = "ds-raw"
     plan = build_profiled_plan(
         source=_make_source_ir(),
         source_slot=0,
-        target=None,
+        target=target,
         target_slot=1,
         profile=CHRONO_TRIGGER_DS_SAFE_V1,
         policy=compatible_policy(),
@@ -1127,6 +1147,7 @@ def _make_v2_source_ir() -> ChronoTriggerIr:
                 "Crono": {
                     "level": 36,
                     "exp": 6882,
+                    "next_level_exp": 123,
                     "current_hp": 262,
                     "max_hp": 262,
                     "current_mp": 30,
@@ -1187,6 +1208,9 @@ def _make_v2_source_ir() -> ChronoTriggerIr:
         confidence={
             "canonical.names": "confirmed",
             "canonical.party.active": "confirmed",
+            "canonical.characters.level": "confirmed",
+            "canonical.characters.exp": "confirmed",
+            "canonical.characters.next_level_exp": "confirmed",
             "canonical.characters.stats": "confirmed",
             "canonical.characters.equipment": "confirmed",
             "canonical.inventory": "confirmed",
@@ -1208,7 +1232,12 @@ def test_v2_profiled_plan_owns_all_field_groups() -> None:
     )
 
     assert set(plan.owned_field_groups) == {
-        "names", "resources", "party", "characters", "inventory", "progress",
+        "names",
+        "resources",
+        "party",
+        "characters",
+        "inventory",
+        "progress",
     }
     assert plan.blocked_field_groups == ()
 
@@ -1242,10 +1271,9 @@ def test_v2_characters_planner_emits_stat_writes() -> None:
     armor_writes = [w for w in plan.writes if "Crono" in w.field and "equipment.armor" in w.field]
     assert len(armor_writes) == 1
     assert armor_writes[0].value_preview == 0x1001
-    assert not any(write.field.endswith(".exp") for write in plan.writes)
     assert any(
-        feature.field == "canonical.characters.Crono.exp"
-        for feature in plan.preserved_target_features
+        write.field == "canonical.characters.Crono.exp" and write.value_preview == 6882
+        for write in plan.writes
     )
 
 
@@ -1307,11 +1335,9 @@ def test_v2_progress_planner_emits_timer_and_preserves_world_state() -> None:
 
     assert not any("map_id" in w.field for w in plan.writes)
     assert any(
-        feature.field == "canonical.progress.world"
-        for feature in plan.preserved_target_features
+        feature.field == "canonical.progress.world" for feature in plan.preserved_target_features
     )
     assert any(
-        issue.field == "canonical.progress.world"
-        and issue.classification == "preserve_target"
+        issue.field == "canonical.progress.world" and issue.classification == "preserve_target"
         for issue in plan.issues
     )

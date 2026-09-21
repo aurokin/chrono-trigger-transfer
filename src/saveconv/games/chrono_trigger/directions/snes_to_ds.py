@@ -10,8 +10,8 @@ from saveconv.core.errors import PlanResolutionError, SaveconvError
 from saveconv.core.plans.conversion_plan import AppliedDecision, ConversionPlan
 from saveconv.core.plans.report import (
     ConversionReport,
-    PlayableOutputValidationPayload,
     TargetTemplateCompatibilityBand,
+    TemplateBandValidationPayload,
     TemplateSelectionPayload,
     build_conversion_report,
 )
@@ -270,12 +270,14 @@ def _target_progression_band_payload(band: ProgressionBand) -> TargetTemplateCom
     return cast(TargetTemplateCompatibilityBand, payload)
 
 
-def _build_playable_output_validation(
+def _build_template_band_validation(
     *,
     source: ChronoTriggerIr,
     selected_template_band: ProgressionBand,
     output: ChronoTriggerIr,
-) -> PlayableOutputValidationPayload:
+) -> TemplateBandValidationPayload:
+    """Compare inferred progression bands; this does not test emulator playability."""
+
     output_band = infer_progression_band(output)
     source_output_compatibility = score_template_compatibility(
         source=source,
@@ -285,22 +287,18 @@ def _build_playable_output_validation(
     if selected_template_band.band_id == "unknown":
         classification: Literal["matches_template", "shifted", "unknown"] = "unknown"
         reasons.append(
-            "selected template progression band is unknown, so output preservation "
-            "cannot be confirmed"
+            "selected template progression band is unknown, so agreement with the output "
+            "band cannot be confirmed"
         )
     elif output_band.band_id == "unknown":
         classification = "unknown"
         reasons.append("output progression band is unknown after write")
     elif output_band.band_id == selected_template_band.band_id:
         classification = "matches_template"
-        reasons.append(
-            "output progression band remains aligned with the selected template band"
-        )
+        reasons.append("output progression band remains aligned with the selected template band")
     else:
         classification = "shifted"
-        reasons.append(
-            "output progression band no longer matches the selected template band"
-        )
+        reasons.append("output progression band no longer matches the selected template band")
     if source_output_compatibility.classification != "compatible":
         reasons.append(
             "post-write source/output compatibility remains "
@@ -497,7 +495,7 @@ class SnesToDsDirection:
                 comparison_space = "raw"
         output_save = self._ds_adapter.parse(output_raw)
         output_ir = self._ds_adapter.extract_ir(output_save, target_slot)
-        playable_output_validation = _build_playable_output_validation(
+        template_band_validation = _build_template_band_validation(
             source=source_ir,
             selected_template_band=template_compatibility.target_band,
             output=output_ir,
@@ -519,7 +517,7 @@ class SnesToDsDirection:
             ),
             template_compatibility=template_compatibility,
             template_selection=template_selection,
-            playable_output_validation=playable_output_validation,
+            template_band_validation=template_band_validation,
             runtime_crosswalk_validation=runtime_crosswalk_validation,
         )
         return SnesToDsExecution(

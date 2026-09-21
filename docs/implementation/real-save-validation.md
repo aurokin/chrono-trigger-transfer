@@ -142,7 +142,7 @@ Completed since the original adapter gate:
 
 Current status after later follow-on work:
 - `CT-010` is integrated for the item crosswalk
-- `CT-011` remains partial: runtime checks corrected HP/MP/level and accuracy/evasion; EXP is still provisional. See [runtime mapping corrections](runtime-mapping-corrections.md).
+- `CT-011` remains partial: runtime checks corrected HP/MP/level and accuracy/evasion; EXP/next-level distance, growth baselines, and base/effective HP are now mapped; learned-tech/TP gates remain unresolved. See [character validation](character-fidelity-validation.md).
 - `CT-012` is partially integrated; timer, DS map ID, and DS packed position now have read-side extraction on checksum-valid slots, but world/map write splitting, story flags, and era mapping remain unresolved
 
 Dedicated follow-on validation notes now exist for the partially integrated work:

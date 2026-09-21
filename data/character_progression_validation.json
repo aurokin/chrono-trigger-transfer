@@ -1,0 +1,155 @@
+{
+  "date": "2026-09-21",
+  "method": "Normal DS cartridge save and controller-driven Guardia Forest battle in melonDS DS 1.2.0. Read-only RAM capture corroborates menu and game-written save. No cheats or RAM writes.",
+  "artifacts": {
+    "before": {
+      "path": "local-data/runtime-probe/character-fidelity-20260921/before.sav",
+      "sha256": "68d5349d1fa925a752c7dec0b481ea3c749dbb05bd3e137479f3a8e00fc1e66a"
+    },
+    "after_battle": {
+      "path": "local-data/runtime-probe/character-fidelity-20260921/after-battle.sav",
+      "sha256": "b1cbe758ee76b7006d2d281b8f20f59d458a5c8710e68c83440003d11d74fbf3"
+    },
+    "battle_reward": {
+      "path": "local-data/runtime-probe/character-fidelity-20260921/screenshots/ct-battle-260921-092719.png",
+      "sha256": "75182a0441bb68d88560bee43eff9e3a1b754e959dbf59b70182eb9dd9bb337f"
+    },
+    "post_battle_equipment": {
+      "path": "local-data/runtime-probe/character-fidelity-20260921/screenshots/ct-battle-260921-092753.png",
+      "sha256": "dda2cfd52d50bcb077a72f7a93ea38b47829dd336435f3fbabc3bd7fd6142ff6"
+    },
+    "post_battle_tech": {
+      "path": "local-data/runtime-probe/character-fidelity-20260921/screenshots/ct-battle-260921-093030.png",
+      "sha256": "953e2101c6f1493c30643795a6237735f27205d3856a5792a2876aadb4f48f84"
+    },
+    "post_battle_ram": {
+      "path": "local-data/runtime-probe/character-fidelity-20260921/after-battle-status.bin",
+      "sha256": "50d5c31ca75deb119b4c645faf162961114d0af65bb37df940e50bc7710c2646"
+    },
+    "after_level": {
+      "path": "local-data/runtime-probe/character-fidelity-20260921/after-level.sav",
+      "sha256": "6ddf16719633b2742a0781e487e23e2b418fae27d067fe133acf80af2ddd3504"
+    },
+    "level_equipment": {
+      "path": "local-data/runtime-probe/character-fidelity-20260921/screenshots/ct-battle-260921-093736.png",
+      "sha256": "31f975061d58fa8555f4bc8e9e916db65a7d956fe7d78fe59054603010e507c4"
+    },
+    "level_saved": {
+      "path": "local-data/runtime-probe/character-fidelity-20260921/screenshots/ct-battle-260921-093920.png",
+      "sha256": "8624142f1362c6a5ff3330ea6fd5d15cbb04923369c6bd53550f302acb3b7ace"
+    },
+    "level_ram": {
+      "path": "local-data/runtime-probe/character-fidelity-20260921/after-level-status.bin",
+      "sha256": "c9325a85a730834fcdd611769c4a782ad762c4d01327acbe74597649a138b597"
+    },
+    "level_tech_ram": {
+      "path": "local-data/runtime-probe/character-fidelity-20260921/after-level-tech.bin",
+      "sha256": "748ae73dc5d84e4525fd786e3437abe0012f3e6d646fd9c64a2fe2be5bd82720"
+    },
+    "earring_probe": {
+      "path": "local-data/runtime-probe/character-fidelity-20260921/earring-probe.sav",
+      "sha256": "edd1d502ae2533be9597925aff6a1a538a291ae2ddcb3f13c231df041d7dfce7"
+    },
+    "earring_equipped": {
+      "path": "local-data/runtime-probe/character-fidelity-20260921/screenshots/ct-earring-260921-094637.png",
+      "sha256": "9f05a648c4d0f47c33f3e57e3973d298d87b3261895814ea82aced9223f54041"
+    }
+  },
+  "battle_one": {
+    "crono_exp": [
+      42,
+      57
+    ],
+    "crono_next_level_exp": [
+      18,
+      3
+    ],
+    "crono_total_tp_candidate": [
+      15,
+      21
+    ],
+    "crono_next_tech_tp": [
+      78,
+      72
+    ],
+    "lucca_exp": [
+      20,
+      35
+    ],
+    "lucca_next_level_exp": [
+      40,
+      25
+    ],
+    "lucca_next_tech_tp": [
+      10,
+      4
+    ]
+  },
+  "limits": [
+    "TP widths and the shared tech flags/magic gate mapping now have static corroboration in data/character_runtime_static_evidence.json. Broader story-state equivalence remains unproven.",
+    "Baseline battles validate field semantics, not converted progression or full cross-platform story equivalence."
+  ],
+  "battle_two": {
+    "crono_level": [
+      2,
+      3
+    ],
+    "crono_exp": [
+      57,
+      72
+    ],
+    "crono_next_level_exp": [
+      3,
+      58
+    ],
+    "crono_max_hp": [
+      83,
+      96
+    ],
+    "crono_max_mp": [
+      10,
+      12
+    ],
+    "crono_total_tp": [
+      21,
+      27
+    ],
+    "crono_next_tech_tp": [
+      72,
+      66
+    ],
+    "lucca_exp": [
+      35,
+      50
+    ],
+    "lucca_next_level_exp": [
+      25,
+      10
+    ],
+    "lucca_total_tp": [
+      6,
+      12
+    ],
+    "lucca_next_tech_tp": [
+      4,
+      52
+    ],
+    "lucca_learned_count": [
+      0,
+      1
+    ],
+    "lucca_single_mask": [
+      0,
+      128
+    ]
+  },
+  "earring_probe": {
+    "setup": "Copy of normal after-level save, adding one Silver Earring300C to an empty bag entry; checksum recomputed. Item equipped through game menu.",
+    "base_max_hp": 96,
+    "effective_max_hp_before": 96,
+    "effective_max_hp_after": 120,
+    "current_hp": 34,
+    "base_max_hp_offset": "character+0x10",
+    "effective_max_hp_offset": "character+0x08"
+  }
+}

@@ -38,9 +38,7 @@ class SnesSlotWriter:
             raise SnesSlotWriterError("invalid SNES target template") from exc
         checksum_status = validate_snes_checksums(raw_bytes)
         if not checksum_status.is_valid():
-            raise SnesSlotWriterError(
-                "SNES target template must be checksum-valid in all slots"
-            )
+            raise SnesSlotWriterError("SNES target template must be checksum-valid in all slots")
 
     def apply_plan(self, raw_bytes: bytes, plan: ConversionPlan) -> bytes:
         """Patch one SNES slot using only explicit plan writes, then refresh its checksum."""
@@ -84,16 +82,16 @@ class SnesSlotWriter:
                 "SNES slot write is out of bounds: "
                 f"offset=0x{write.offset:X}, length=0x{write.length:X}"
             )
-        if write.encoding not in {"snes_text", "u8", "u24le", "snes_timer"}:
-            raise SnesSlotWriterError(
-                f"unsupported SNES slot write encoding: {write.encoding!r}"
-            )
+        if write.encoding not in {"snes_text", "u8", "u16le", "u24le", "snes_timer"}:
+            raise SnesSlotWriterError(f"unsupported SNES slot write encoding: {write.encoding!r}")
 
     def _encode_write(self, write: PatchWrite) -> bytes:
         if write.encoding == "snes_text":
             return self._encode_snes_text_write(write)
         if write.encoding == "u8":
             return self._encode_u8_write(write)
+        if write.encoding == "u16le":
+            return self._encode_u16le_write(write)
         if write.encoding == "u24le":
             return self._encode_u24le_write(write)
         return self._encode_snes_timer_write(write)
@@ -117,18 +115,30 @@ class SnesSlotWriter:
     def _encode_u8_write(self, write: PatchWrite) -> bytes:
         value = write.value_preview
         if type(value) is not int:
-            raise SnesSlotWriterError(
-                f"SNES u8 write requires integer value for {write.field!r}"
-            )
+            raise SnesSlotWriterError(f"SNES u8 write requires integer value for {write.field!r}")
         if not 0 <= value <= 0xFF:
-            raise SnesSlotWriterError(
-                f"SNES u8 write is out of range for {write.field!r}: {value}"
-            )
+            raise SnesSlotWriterError(f"SNES u8 write is out of range for {write.field!r}: {value}")
         if write.length != 1:
             raise SnesSlotWriterError(
                 f"SNES u8 write must have length 1 for {write.field!r}, got {write.length}"
             )
         return bytes((value,))
+
+    def _encode_u16le_write(self, write: PatchWrite) -> bytes:
+        value = write.value_preview
+        if type(value) is not int:
+            raise SnesSlotWriterError(
+                f"SNES u16le write requires integer value for {write.field!r}"
+            )
+        if not 0 <= value <= 0xFFFF:
+            raise SnesSlotWriterError(
+                f"SNES u16le write is out of range for {write.field!r}: {value}"
+            )
+        if write.length != 2:
+            raise SnesSlotWriterError(
+                f"SNES u16le write must have length 2 for {write.field!r}, got {write.length}"
+            )
+        return value.to_bytes(2, "little")
 
     def _encode_u24le_write(self, write: PatchWrite) -> bytes:
         value = write.value_preview

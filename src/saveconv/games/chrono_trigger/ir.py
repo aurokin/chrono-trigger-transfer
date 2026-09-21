@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import TypedDict
+from typing import NotRequired, TypedDict
 
 
 class CharacterCanonicalDict(TypedDict, total=False):
@@ -11,8 +11,12 @@ class CharacterCanonicalDict(TypedDict, total=False):
 
     level: int | None
     exp: int | None
+    next_level_exp: int | None
+    total_tp: int | None
+    next_tech_tp: int | None
     current_hp: int | None
     max_hp: int | None
+    base_max_hp: int | None
     current_mp: int | None
     max_mp: int | None
     stats: dict[str, int | None]
@@ -91,6 +95,16 @@ class InventoryCanonicalDict(TypedDict):
     mapping_ready: bool
 
 
+class TechsCanonicalDict(TypedDict):
+    """Shared learned-tech state, retaining opaque bits for masked target writes."""
+
+    counts: list[int]
+    single_masks: list[int]
+    dual_masks: list[int]
+    triple_masks: list[int]
+    magic_access_mask: int
+
+
 class PositionDict(TypedDict):
     """Canonical position section."""
 
@@ -116,6 +130,7 @@ class CanonicalDict(TypedDict):
     characters: CharactersCanonicalDict
     inventory: InventoryCanonicalDict
     progress: ProgressCanonicalDict
+    techs: NotRequired[TechsCanonicalDict]
 
 
 FormatSpecificDict = dict[str, object]
@@ -163,8 +178,12 @@ class CharacterCanonical:
 
     level: int | None = None
     exp: int | None = None
+    next_level_exp: int | None = None
+    total_tp: int | None = None
+    next_tech_tp: int | None = None
     current_hp: int | None = None
     max_hp: int | None = None
+    base_max_hp: int | None = None
     current_mp: int | None = None
     max_mp: int | None = None
     stats: dict[str, int | None] | None = None
@@ -173,19 +192,32 @@ class CharacterCanonical:
     def to_dict(self) -> CharacterCanonicalDict:
         """Serialize only fields that are actually known."""
 
-        out: CharacterCanonicalDict = {}
-        if self.level is not None:
-            out["level"] = self.level
-        if self.exp is not None:
-            out["exp"] = self.exp
-        if self.current_hp is not None:
-            out["current_hp"] = self.current_hp
-        if self.max_hp is not None:
-            out["max_hp"] = self.max_hp
-        if self.current_mp is not None:
-            out["current_mp"] = self.current_mp
-        if self.max_mp is not None:
-            out["max_mp"] = self.max_mp
+        out: CharacterCanonicalDict = {
+            "level": self.level,
+            "exp": self.exp,
+            "next_level_exp": self.next_level_exp,
+            "total_tp": self.total_tp,
+            "next_tech_tp": self.next_tech_tp,
+            "current_hp": self.current_hp,
+            "max_hp": self.max_hp,
+            "base_max_hp": self.base_max_hp,
+            "current_mp": self.current_mp,
+            "max_mp": self.max_mp,
+        }
+        for field in (
+            "level",
+            "exp",
+            "next_level_exp",
+            "total_tp",
+            "next_tech_tp",
+            "current_hp",
+            "max_hp",
+            "base_max_hp",
+            "current_mp",
+            "max_mp",
+        ):
+            if out[field] is None:
+                del out[field]
         if self.stats is not None:
             out["stats"] = self.stats
         if self.equipment is not None:

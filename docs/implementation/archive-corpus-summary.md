@@ -1,7 +1,10 @@
 # Archive Corpus Summary
 
-This note records the current corpus-level output from the repo's local-data
-tooling pass.
+This note preserves the **2026-04-13 historical tooling output**, not a live
+capability report. Counts and parser confidence below describe that run.
+[Runtime checks](runtime-mapping-corrections.md) later corrected HP/MP/level,
+accuracy/evasion, equipment, and clock mappings. The old MP-unknown result and
+EXP-versus-level conclusions do not describe current evidence.
 
 Run date:
 
@@ -63,7 +66,7 @@ This is enough to support corpus-level read-side conclusions, but it also means
 that a meaningful fraction of the saved archive is still placeholder or
 checksum-invalid noise rather than clean ownership evidence.
 
-## Current DS Read-Side Baseline
+## Historical DS Read-Side Baseline
 
 Across the current DS inspection corpus, the saved reports consistently support
 these conclusions:
@@ -86,7 +89,7 @@ Presence counts in the saved DS inspection reports:
 - `canonical.progress.world`: `26`
 - `canonical.progress.position`: `26`
 
-That split matches the current repo posture:
+That split described the parser posture at the time:
 
 - character-block reads are stronger than progression semantics
 - timer is stronger than world/position
@@ -149,26 +152,36 @@ Current implication:
 - `0x0D5C` remains worth watching as part of the adjacent party/resource
   metadata family, but not strong enough for promotion
 
-## What This Summary Confirms
+## How to use this snapshot now
 
-- `status-mp` is still blocked on a controlled fixture or runtime probing, not
-  on more archive mining.
-- `status-exp` should remain `preserve_target` for the current shipping scope.
-- map and packed-position reads are corroborated at corpus level, but safe write
-  ownership is still blocked on era/story separation.
-- archive-only compare evidence is still too sparse to close
-  `progress-map-vs-story`.
+The original run established the need for controlled fixtures rather than more
+undirected archive mining. Its MP-discovery blocker is closed by runtime
+observations; its EXP analysis must be re-evaluated with the corrected level
+field. Progression, tech state, combat caches, and remaining name/metadata
+semantics still require narrower experiments. The active priorities are in the
+[implementation plan](implementation-plan.md), not this historical snapshot.
 
-## What Still Needs New Fixtures
+## Preserved local evidence index
 
-- `progress-map-vs-story`
-- `status-mp`
-- `names-padding`
-- `party-region-metadata`
+These inputs remain under ignored `local-data/agent-ingest/claude-findings/`.
+They were referenced by the removed duplicate phase plans; retain them as
+provenance, not as an independently verified field map.
 
-Deferred unless product goals change:
-
-- `status-exp`
+- Intake and corpus: `ingest-audit.md`, `ct-ds-triage.md`, `save-inventory.md`,
+  `archive-usage-plan.md`, `ct-011-ct-012-corpus-matrix.md`.
+- Character/item analysis: `ct-011-mp-candidate-hunt.md`,
+  `ds-stat-block-analysis.md`, `ds-item-id-analysis.md`,
+  `phase2-conversion/inventory-conversion.md`. Status/MP interpretations need
+  the corrections above.
+- Progression: `ct-012-story-hotspots.md`, `ct-012-progression-bands.md`,
+  `ds-location-analysis.md`, `ds-binary-diff-summary.md`.
+- Fixture manifests: `saves/fixtures.ds.manifest.json`,
+  `saves/fixtures.snes.manifest.json`; the public SNES manifest is separately at
+  `local-data/saves/chrono-trigger-snes/public-archives/fixtures.manifest.json`.
+- Original comparison: `saves/gamefaqs/chrono-trigger.18484__vs__18485.compare.json`.
+- Supporting payload families: `saves/gamefaqs/`, `saves/snes-additional/`,
+  `saves/steam/`, `saves/chrono_trigger_desmume.ds1`, and
+  `saves/chrono_trigger_desmume_flash_extracted.bin`.
 
 ## Relationship To Other Notes
 
@@ -176,7 +189,7 @@ Use this note as the aggregate readout for corpus-level evidence.
 
 Use these notes for the family-specific conclusions behind it:
 
-- [reverse-engineering-scoreboard.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/reverse-engineering-scoreboard.md)
-- [status-mp-archive-pass.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/status-mp-archive-pass.md)
-- [status-exp-archive-pass.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/status-exp-archive-pass.md)
-- [progress-map-vs-story-archive-pass.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/progress-map-vs-story-archive-pass.md)
+- [reverse-engineering-scoreboard.md](reverse-engineering-scoreboard.md)
+- [status-mp-archive-pass.md](status-mp-archive-pass.md)
+- [status-exp-archive-pass.md](status-exp-archive-pass.md)
+- [progress-map-vs-story-archive-pass.md](progress-map-vs-story-archive-pass.md)

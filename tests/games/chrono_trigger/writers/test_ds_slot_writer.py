@@ -57,9 +57,9 @@ def _make_slot(
     slot[EPOCH_NAME_OFFSET : EPOCH_NAME_OFFSET + NAME_TEXT_LENGTH] = _encode_ds_text(epoch_name)
     slot[MONEY_OFFSET : MONEY_OFFSET + 4] = money.to_bytes(4, "little")
     slot[SAVE_COUNT_OFFSET : SAVE_COUNT_OFFSET + 4] = save_count.to_bytes(4, "little")
-    slot[NAME_OFFSET + 10 : NAME_OFFSET + 16] = b"\xAA" * 6
-    slot[NAME_OFFSET + NAME_STRIDE + 10 : NAME_OFFSET + NAME_STRIDE + 16] = b"\xBB" * 6
-    slot[EPOCH_NAME_OFFSET + 10 : EPOCH_NAME_OFFSET + 16] = b"\xCC" * 6
+    slot[NAME_OFFSET + 10 : NAME_OFFSET + 16] = b"\xaa" * 6
+    slot[NAME_OFFSET + NAME_STRIDE + 10 : NAME_OFFSET + NAME_STRIDE + 16] = b"\xbb" * 6
+    slot[EPOCH_NAME_OFFSET + 10 : EPOCH_NAME_OFFSET + 16] = b"\xcc" * 6
     slot[PARTY_OFFSET : PARTY_OFFSET + 3] = bytes(party)
     default_names = names or (
         "Crono",
@@ -95,7 +95,7 @@ def _make_raw_file() -> bytes:
     for index, slot in enumerate(slots):
         start = ds_abs(index, 0)
         raw[start : start + SLOT_SIZE] = slot
-    raw[-4:] = b"\xDE\xAD\xBE\xEF"
+    raw[-4:] = b"\xde\xad\xbe\xef"
     out = bytes(raw)
     for slot_index in range(3):
         out = write_ds_slot_checksum(out, slot_index)
@@ -173,12 +173,14 @@ def _changed_offsets(before: bytes, after: bytes) -> set[int]:
 
 
 def test_ds_slot_writer_patches_one_slot_and_preserves_everything_else() -> None:
-    raw = _make_raw_file()
+    template = bytearray(_make_raw_file())
+    template[ds_abs(1, PARTY_OFFSET) : ds_abs(1, PARTY_OFFSET) + 3] = bytes((2, 1, 0))
+    raw = write_ds_slot_checksum(bytes(template), 1)
     source = _make_source_ir()
     plan = build_profiled_plan(
         source=source,
         source_slot=0,
-        target=None,
+        target=DsSaveAdapter().extract_ir(DsSaveAdapter().parse(raw), 1),
         target_slot=1,
         profile=CHRONO_TRIGGER_DS_SAFE_V1,
         policy=compatible_policy(),
@@ -204,36 +206,40 @@ def test_ds_slot_writer_patches_one_slot_and_preserves_everything_else() -> None
     assert reparsed.canonical["resources"]["gold"] == 987654
     assert reparsed.canonical["resources"]["save_count"] == 44
     assert reparsed.canonical["party"]["active"] == ["Crono", "Marle", "Lucca"]
-    assert out[ds_abs(0, 0) : ds_abs(0, 0) + SLOT_SIZE] == raw[
-        ds_abs(0, 0) : ds_abs(0, 0) + SLOT_SIZE
-    ]
-    assert out[ds_abs(2, 0) : ds_abs(2, 0) + SLOT_SIZE] == raw[
-        ds_abs(2, 0) : ds_abs(2, 0) + SLOT_SIZE
-    ]
+    assert (
+        out[ds_abs(0, 0) : ds_abs(0, 0) + SLOT_SIZE] == raw[ds_abs(0, 0) : ds_abs(0, 0) + SLOT_SIZE]
+    )
+    assert (
+        out[ds_abs(2, 0) : ds_abs(2, 0) + SLOT_SIZE] == raw[ds_abs(2, 0) : ds_abs(2, 0) + SLOT_SIZE]
+    )
     assert out[: ds_abs(0, 0)] == raw[: ds_abs(0, 0)]
     assert out[MIN_FILE_SIZE:] == raw[MIN_FILE_SIZE:]
     assert changed_offsets <= allowed_offsets
-    assert out[ds_abs(1, NAME_OFFSET + 10) : ds_abs(1, NAME_OFFSET + 16)] == b"\xAA" * 6
+    assert out[ds_abs(1, NAME_OFFSET + 10) : ds_abs(1, NAME_OFFSET + 16)] == b"\xaa" * 6
     assert out[
         ds_abs(1, NAME_OFFSET + NAME_STRIDE + 10) : ds_abs(1, NAME_OFFSET + NAME_STRIDE + 16)
-    ] == (b"\xBB" * 6)
-    assert out[ds_abs(1, EPOCH_NAME_OFFSET + 10) : ds_abs(1, EPOCH_NAME_OFFSET + 16)] == b"\xCC" * 6
-    assert out[ds_abs(0, CHECKSUM_OFFSET) : ds_abs(0, CHECKSUM_OFFSET + CHECKSUM_SIZE)] == raw[
-        ds_abs(0, CHECKSUM_OFFSET) : ds_abs(0, CHECKSUM_OFFSET + CHECKSUM_SIZE)
-    ]
-    assert out[ds_abs(2, CHECKSUM_OFFSET) : ds_abs(2, CHECKSUM_OFFSET + CHECKSUM_SIZE)] == raw[
-        ds_abs(2, CHECKSUM_OFFSET) : ds_abs(2, CHECKSUM_OFFSET + CHECKSUM_SIZE)
-    ]
+    ] == (b"\xbb" * 6)
+    assert out[ds_abs(1, EPOCH_NAME_OFFSET + 10) : ds_abs(1, EPOCH_NAME_OFFSET + 16)] == b"\xcc" * 6
+    assert (
+        out[ds_abs(0, CHECKSUM_OFFSET) : ds_abs(0, CHECKSUM_OFFSET + CHECKSUM_SIZE)]
+        == raw[ds_abs(0, CHECKSUM_OFFSET) : ds_abs(0, CHECKSUM_OFFSET + CHECKSUM_SIZE)]
+    )
+    assert (
+        out[ds_abs(2, CHECKSUM_OFFSET) : ds_abs(2, CHECKSUM_OFFSET + CHECKSUM_SIZE)]
+        == raw[ds_abs(2, CHECKSUM_OFFSET) : ds_abs(2, CHECKSUM_OFFSET + CHECKSUM_SIZE)]
+    )
 
 
 def test_ds_slot_writer_roundtrips_verified_full_roster_trio() -> None:
-    raw = _make_raw_file()
+    template = bytearray(_make_raw_file())
+    template[ds_abs(1, PARTY_OFFSET) : ds_abs(1, PARTY_OFFSET) + 3] = bytes((6, 5, 3))
+    raw = write_ds_slot_checksum(bytes(template), 1)
     source = _make_source_ir()
     source.canonical["party"]["active"] = ["Robo", "Ayla", "Magus"]
     plan = build_profiled_plan(
         source=source,
         source_slot=0,
-        target=None,
+        target=DsSaveAdapter().extract_ir(DsSaveAdapter().parse(raw), 1),
         target_slot=1,
         profile=CHRONO_TRIGGER_DS_SAFE_V1,
         policy=compatible_policy(),
@@ -1028,15 +1034,15 @@ def test_v2_end_to_end_writes_confirmed_fields_and_preserves_blocked_ones() -> N
     crono_block = ds_abs(1, STATUS_BLOCK_OFFSET)
     raw_mutable[crono_block + 0x18] = 0xAA
     raw_mutable[crono_block + 0x1A] = 0xBB
-    raw_mutable[ds_abs(1, WEAPONS_OFFSET) : ds_abs(1, WEAPONS_OFFSET) + 4] = (
-        (0x0005).to_bytes(2, "little") + (2).to_bytes(2, "little")
-    )
+    raw_mutable[ds_abs(1, WEAPONS_OFFSET) : ds_abs(1, WEAPONS_OFFSET) + 4] = (0x0005).to_bytes(
+        2, "little"
+    ) + (2).to_bytes(2, "little")
     raw_mutable[ds_abs(1, CONSUMABLES_OFFSET) : ds_abs(1, CONSUMABLES_OFFSET) + 4] = (
-        (0x4001).to_bytes(2, "little") + (3).to_bytes(2, "little")
-    )
+        0x4001
+    ).to_bytes(2, "little") + (3).to_bytes(2, "little")
     raw_mutable[ds_abs(1, CONSUMABLES_OFFSET + 4) : ds_abs(1, CONSUMABLES_OFFSET + 8)] = (
-        (0x4090).to_bytes(2, "little") + (1).to_bytes(2, "little")
-    )
+        0x4090
+    ).to_bytes(2, "little") + (1).to_bytes(2, "little")
     raw = write_ds_slot_checksum(bytes(raw_mutable), 1)
     target_ir = DsSaveAdapter().extract_ir(DsSaveAdapter().parse(raw), 1)
     source = ChronoTriggerIr(
@@ -1050,8 +1056,13 @@ def test_v2_end_to_end_writes_confirmed_fields_and_preserves_blocked_ones() -> N
         canonical={
             "names": {
                 "characters": {
-                    "Crono": "NOVA", "Marle": "MIRA", "Lucca": "LUNA",
-                    "Robo": "BOLT", "Frog": "GLEN", "Ayla": "AYLA", "Magus": "JANUS",
+                    "Crono": "NOVA",
+                    "Marle": "MIRA",
+                    "Lucca": "LUNA",
+                    "Robo": "BOLT",
+                    "Frog": "GLEN",
+                    "Ayla": "AYLA",
+                    "Magus": "JANUS",
                 },
                 "epoch": "Wings",
             },
@@ -1059,15 +1070,30 @@ def test_v2_end_to_end_writes_confirmed_fields_and_preserves_blocked_ones() -> N
             "party": {"active": ["Crono", "Marle", "Lucca"]},
             "characters": {
                 "Crono": {
-                    "level": 36, "exp": 6882, "current_hp": 262, "max_hp": 262,
+                    "level": 36,
+                    "exp": 6882,
+                    "next_level_exp": 123,
+                    "current_hp": 262,
+                    "max_hp": 262,
                     "stats": {
-                        "base_power": 25, "base_stamina": 31, "base_speed": 12,
-                        "base_magic": 10, "base_hit": 24, "base_evade": 15,
-                        "current_power": 27, "current_stamina": 31, "current_speed": 12,
-                        "current_magic": 10, "current_hit": 24, "current_evade": 49,
+                        "base_power": 25,
+                        "base_stamina": 31,
+                        "base_speed": 12,
+                        "base_magic": 10,
+                        "base_hit": 24,
+                        "base_evade": 15,
+                        "current_power": 27,
+                        "current_stamina": 31,
+                        "current_speed": 12,
+                        "current_magic": 10,
+                        "current_hit": 24,
+                        "current_evade": 49,
                     },
                     "equipment": {
-                        "weapon": 0x0F, "helmet": 0x7C, "armor": 0x5B, "accessory": 0x95,
+                        "weapon": 0x0F,
+                        "helmet": 0x7C,
+                        "armor": 0x5B,
+                        "accessory": 0x95,
                     },
                 },
                 "Marle": {"level": 38, "exp": 6524, "current_hp": 214, "max_hp": 214},
@@ -1103,6 +1129,12 @@ def test_v2_end_to_end_writes_confirmed_fields_and_preserves_blocked_ones() -> N
         confidence={
             "canonical.names": "confirmed",
             "canonical.party.active": "confirmed",
+            "canonical.characters.level": "confirmed",
+            "canonical.characters.exp": "confirmed",
+            "canonical.characters.next_level_exp": "confirmed",
+            "canonical.characters.current_hp": "confirmed",
+            "canonical.characters.max_hp": "confirmed",
+            "canonical.characters.current_mp": "confirmed",
             "canonical.characters.stats": "confirmed",
             "canonical.characters.equipment": "confirmed",
             "canonical.inventory": "confirmed",
@@ -1126,19 +1158,24 @@ def test_v2_end_to_end_writes_confirmed_fields_and_preserves_blocked_ones() -> N
 
     # Character stats
     assert out[crono_block + CHAR_LEVEL_OFFSET] == 36
-    assert int.from_bytes(
-        out[crono_block + CHAR_HP_OFFSET : crono_block + CHAR_HP_OFFSET + 2],
-        "little",
-    ) == 262
-    assert out[crono_block + CHAR_BASE_POWER_OFFSET] == 25
-    assert int.from_bytes(
-        out[crono_block + CHAR_WEAPON_OFFSET : crono_block + CHAR_WEAPON_OFFSET + 2],
-        "little",
-    ) == 0x0F
     assert (
-        out[crono_block + CHAR_EXP_OFFSET : crono_block + CHAR_EXP_OFFSET + 4]
-        == raw[crono_block + CHAR_EXP_OFFSET : crono_block + CHAR_EXP_OFFSET + 4]
+        int.from_bytes(
+            out[crono_block + CHAR_HP_OFFSET : crono_block + CHAR_HP_OFFSET + 2],
+            "little",
+        )
+        == 262
     )
+    assert out[crono_block + CHAR_BASE_POWER_OFFSET] == 25
+    assert (
+        int.from_bytes(
+            out[crono_block + CHAR_WEAPON_OFFSET : crono_block + CHAR_WEAPON_OFFSET + 2],
+            "little",
+        )
+        == 0x0F
+    )
+    assert out[crono_block + CHAR_EXP_OFFSET : crono_block + CHAR_EXP_OFFSET + 4] == (
+        6882
+    ).to_bytes(4, "little")
     assert out[crono_block + 0x18] == 0xAA
     assert out[crono_block + 0x1A] == 0xBB
 
@@ -1173,9 +1210,9 @@ def test_v2_end_to_end_writes_confirmed_fields_and_preserves_blocked_ones() -> N
     assert out[key_abs + 4 : key_abs + 8] == b"\x00\x00\x00\x00"
 
     # Untouched slots preserved
-    assert out[ds_abs(0, 0) : ds_abs(0, 0) + SLOT_SIZE] == raw[
-        ds_abs(0, 0) : ds_abs(0, 0) + SLOT_SIZE
-    ]
-    assert out[ds_abs(2, 0) : ds_abs(2, 0) + SLOT_SIZE] == raw[
-        ds_abs(2, 0) : ds_abs(2, 0) + SLOT_SIZE
-    ]
+    assert (
+        out[ds_abs(0, 0) : ds_abs(0, 0) + SLOT_SIZE] == raw[ds_abs(0, 0) : ds_abs(0, 0) + SLOT_SIZE]
+    )
+    assert (
+        out[ds_abs(2, 0) : ds_abs(2, 0) + SLOT_SIZE] == raw[ds_abs(2, 0) : ds_abs(2, 0) + SLOT_SIZE]
+    )

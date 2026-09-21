@@ -310,11 +310,7 @@ def _make_late_open_snes_raw_file() -> bytes:
 
 
 def _changed_offsets(before: bytes, after: bytes) -> set[int]:
-    return {
-        index
-        for index, (lhs, rhs) in enumerate(zip(before, after, strict=True))
-        if lhs != rhs
-    }
+    return {index for index, (lhs, rhs) in enumerate(zip(before, after, strict=True)) if lhs != rhs}
 
 
 def _allowed_offsets_from_writes(
@@ -457,8 +453,9 @@ def test_execute_conversion_raw_template_patches_names_and_resources_only() -> N
     assert summary["changed_ranges"]
 
 
-def test_execute_conversion_raw_template_preserves_non_target_bytes_and_reports_exact_diff(
-) -> None:
+def test_execute_conversion_raw_template_preserves_non_target_bytes_and_reports_exact_diff() -> (
+    None
+):
     direction = SnesToDsDirection()
     target_bytes = _make_ds_raw_file()
 
@@ -481,12 +478,14 @@ def test_execute_conversion_raw_template_preserves_non_target_bytes_and_reports_
 
     assert changed_offsets <= allowed_offsets
     assert execution.output_bytes[: ds_abs(0, 0)] == target_bytes[: ds_abs(0, 0)]
-    assert execution.output_bytes[ds_abs(0, 0) : ds_abs(0, 0) + SLOT_SIZE] == target_bytes[
-        ds_abs(0, 0) : ds_abs(0, 0) + SLOT_SIZE
-    ]
-    assert execution.output_bytes[ds_abs(2, 0) : ds_abs(2, 0) + SLOT_SIZE] == target_bytes[
-        ds_abs(2, 0) : ds_abs(2, 0) + SLOT_SIZE
-    ]
+    assert (
+        execution.output_bytes[ds_abs(0, 0) : ds_abs(0, 0) + SLOT_SIZE]
+        == target_bytes[ds_abs(0, 0) : ds_abs(0, 0) + SLOT_SIZE]
+    )
+    assert (
+        execution.output_bytes[ds_abs(2, 0) : ds_abs(2, 0) + SLOT_SIZE]
+        == target_bytes[ds_abs(2, 0) : ds_abs(2, 0) + SLOT_SIZE]
+    )
     assert summary is not None
     assert summary["changed_byte_count"] == len(changed_offsets)
     assert summary["changed_ranges"] == list(
@@ -522,7 +521,7 @@ def test_execute_conversion_dsv_template_preserves_non_target_and_wrapper_bytes(
     direction = SnesToDsDirection()
     wrapped_template = (
         _make_ds_raw_file()
-        + b"\xAA\xBB\xCC\xDD"
+        + b"\xaa\xbb\xcc\xdd"
         + build_dsv_footer_bytes(
             actually_written_size=MIN_FILE_SIZE,
             padded_size=MIN_FILE_SIZE,
@@ -554,18 +553,19 @@ def test_execute_conversion_dsv_template_preserves_non_target_and_wrapper_bytes(
 
     assert wrapped_after.footer == wrapped_before.footer
     assert wrapped_after.raw_bytes[: ds_abs(0, 0)] == wrapped_before.raw_bytes[: ds_abs(0, 0)]
-    assert wrapped_after.raw_bytes[ds_abs(0, 0) : ds_abs(0, 0) + SLOT_SIZE] == (
-        wrapped_before.raw_bytes[ds_abs(0, 0) : ds_abs(0, 0) + SLOT_SIZE]
+    assert (
+        wrapped_after.raw_bytes[ds_abs(0, 0) : ds_abs(0, 0) + SLOT_SIZE]
+        == (wrapped_before.raw_bytes[ds_abs(0, 0) : ds_abs(0, 0) + SLOT_SIZE])
     )
-    assert wrapped_after.raw_bytes[ds_abs(2, 0) : ds_abs(2, 0) + SLOT_SIZE] == (
-        wrapped_before.raw_bytes[ds_abs(2, 0) : ds_abs(2, 0) + SLOT_SIZE]
+    assert (
+        wrapped_after.raw_bytes[ds_abs(2, 0) : ds_abs(2, 0) + SLOT_SIZE]
+        == (wrapped_before.raw_bytes[ds_abs(2, 0) : ds_abs(2, 0) + SLOT_SIZE])
     )
-    assert wrapped_after.wrapped_bytes[MIN_FILE_SIZE:] == (
-        wrapped_before.wrapped_bytes[MIN_FILE_SIZE:]
+    assert (
+        wrapped_after.wrapped_bytes[MIN_FILE_SIZE:]
+        == (wrapped_before.wrapped_bytes[MIN_FILE_SIZE:])
     )
-    assert {
-        offset for offset in changed_offsets if offset < MIN_FILE_SIZE
-    } <= allowed_offsets
+    assert {offset for offset in changed_offsets if offset < MIN_FILE_SIZE} <= allowed_offsets
     assert summary is not None
     assert summary["changed_byte_count"] == len(changed_offsets)
     assert summary["changed_ranges"] == list(
@@ -733,7 +733,7 @@ def test_execute_conversion_rejects_out_of_range_source_slot() -> None:
 
 def test_execute_conversion_treats_invalid_dsv_cookie_tail_as_raw_template() -> None:
     direction = SnesToDsDirection()
-    raw_template = _make_ds_raw_file() + b"\xAA|-DESMUME SAVE-|"
+    raw_template = _make_ds_raw_file() + b"\xaa|-DESMUME SAVE-|"
 
     execution = direction.execute_conversion(
         source_bytes=_make_snes_raw_file(),
@@ -750,7 +750,7 @@ def test_execute_conversion_treats_invalid_dsv_cookie_tail_as_raw_template() -> 
 
 def test_execute_conversion_rejects_invalid_dsv_cookie_tail_with_dsv_hint() -> None:
     direction = SnesToDsDirection()
-    raw_template = _make_ds_raw_file() + b"\xAA|-DESMUME SAVE-|"
+    raw_template = _make_ds_raw_file() + b"\xaa|-DESMUME SAVE-|"
 
     with pytest.raises(SaveconvError, match=r"malformed DeSmuME \.dsv template"):
         direction.execute_conversion(
@@ -766,7 +766,7 @@ def test_execute_conversion_rejects_invalid_dsv_cookie_tail_with_dsv_hint() -> N
 
 def test_execute_conversion_treats_long_cookie_terminated_raw_tail_as_raw_template() -> None:
     direction = SnesToDsDirection()
-    raw_template = _make_ds_raw_file() + (b"\xAA" * 24) + b"|-DESMUME SAVE-|"
+    raw_template = _make_ds_raw_file() + (b"\xaa" * 24) + b"|-DESMUME SAVE-|"
 
     execution = direction.execute_conversion(
         source_bytes=_make_snes_raw_file(),
@@ -888,7 +888,7 @@ def test_execute_conversion_preserves_noop_wrapped_output_bytes() -> None:
     raw_template = _make_matching_ds_raw_file()
     wrapped_template = (
         raw_template
-        + b"\xAA\xBB"
+        + b"\xaa\xbb"
         + build_dsv_footer_bytes(
             actually_written_size=len(raw_template) - 16,
             padded_size=len(raw_template),
@@ -984,9 +984,9 @@ def test_protocol_execute_returns_raw_output_and_report() -> None:
     assert report.byte_diff_summary is not None
     assert report.template_compatibility is not None
     assert report.template_compatibility["classification"] == "risky"
-    assert report.playable_output_validation is not None
-    assert report.playable_output_validation["classification"] == "matches_template"
-    assert report.playable_output_validation["output_band"]["band_id"] == "early_present"
+    assert report.template_band_validation is not None
+    assert report.template_band_validation["classification"] == "matches_template"
+    assert report.template_band_validation["output_band"]["band_id"] == "early_present"
     assert report.runtime_crosswalk_validation is not None
     assert report.runtime_crosswalk_validation["mode"] == "predict"
     assert report.runtime_crosswalk_validation["status"] == "predicted"
@@ -1034,7 +1034,7 @@ def test_execute_conversion_reports_risky_related_template_band_match() -> None:
     assert execution.report.template_compatibility["classification"] == "risky"
 
 
-def test_execute_conversion_reports_playable_output_validation_for_matching_band() -> None:
+def test_execute_conversion_reports_template_band_validation_for_matching_band() -> None:
     direction = SnesToDsDirection()
 
     execution = direction.execute_conversion(
@@ -1046,13 +1046,13 @@ def test_execute_conversion_reports_playable_output_validation_for_matching_band
         policy=compatible_policy(),
     )
 
-    assert execution.report.playable_output_validation is not None
-    assert execution.report.playable_output_validation["classification"] == "matches_template"
+    assert execution.report.template_band_validation is not None
+    assert execution.report.template_band_validation["classification"] == "matches_template"
     assert (
-        execution.report.playable_output_validation["selected_template_band"]["band_id"]
+        execution.report.template_band_validation["selected_template_band"]["band_id"]
         == "late_open_hub"
     )
-    assert execution.report.playable_output_validation["output_band"]["band_id"] == "late_open_hub"
+    assert execution.report.template_band_validation["output_band"]["band_id"] == "late_open_hub"
 
 
 def test_execute_conversion_keeps_incompatible_template_blocked_after_matching_output_validation(
@@ -1091,19 +1091,18 @@ def test_execute_conversion_keeps_incompatible_template_blocked_after_matching_o
         policy=compatible_policy(),
     )
 
-    playable_output_validation = execution.report.playable_output_validation
-    assert playable_output_validation is not None
-    assert playable_output_validation["classification"] == "matches_template"
-    assert (
-        playable_output_validation["source_output_classification"] == "incompatible"
-    )
+    template_band_validation = execution.report.template_band_validation
+    assert template_band_validation is not None
+    assert template_band_validation["classification"] == "matches_template"
+    assert template_band_validation["source_output_classification"] == "incompatible"
     outcome_summary = execution.report.outcome_summary
     assert outcome_summary is not None
     assert outcome_summary["continuation_status"] == "blocked"
 
 
-def test_execute_conversion_reports_unknown_playable_output_when_selected_template_band_unknown(
-) -> None:
+def test_execute_conversion_reports_unknown_template_band_when_selected_template_band_unknown() -> (
+    None
+):
     direction = SnesToDsDirection()
 
     execution = direction.execute_conversion(
@@ -1115,15 +1114,14 @@ def test_execute_conversion_reports_unknown_playable_output_when_selected_templa
         policy=compatible_policy(),
     )
 
-    assert execution.report.playable_output_validation is not None
-    assert execution.report.playable_output_validation["classification"] == "unknown"
+    assert execution.report.template_band_validation is not None
+    assert execution.report.template_band_validation["classification"] == "unknown"
     assert (
-        execution.report.playable_output_validation["selected_template_band"]["band_id"]
-        == "unknown"
+        execution.report.template_band_validation["selected_template_band"]["band_id"] == "unknown"
     )
 
 
-def test_execute_conversion_reports_shifted_playable_output_validation(
+def test_execute_conversion_reports_shifted_template_band_validation(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     direction = SnesToDsDirection()
@@ -1142,13 +1140,13 @@ def test_execute_conversion_reports_shifted_playable_output_validation(
         policy=compatible_policy(),
     )
 
-    assert execution.report.playable_output_validation is not None
-    assert execution.report.playable_output_validation["classification"] == "shifted"
-    assert execution.report.playable_output_validation["source_output_classification"] == "risky"
-    assert execution.report.playable_output_validation["output_band"]["band_id"] == "final_approach"
+    assert execution.report.template_band_validation is not None
+    assert execution.report.template_band_validation["classification"] == "shifted"
+    assert execution.report.template_band_validation["source_output_classification"] == "risky"
+    assert execution.report.template_band_validation["output_band"]["band_id"] == "final_approach"
 
 
-def test_execute_conversion_reports_unknown_playable_output_validation(
+def test_execute_conversion_reports_unknown_template_band_validation(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     direction = SnesToDsDirection()
@@ -1167,9 +1165,9 @@ def test_execute_conversion_reports_unknown_playable_output_validation(
         policy=compatible_policy(),
     )
 
-    assert execution.report.playable_output_validation is not None
-    assert execution.report.playable_output_validation["classification"] == "unknown"
-    assert execution.report.playable_output_validation["output_band"]["band_id"] == "unknown"
+    assert execution.report.template_band_validation is not None
+    assert execution.report.template_band_validation["classification"] == "unknown"
+    assert execution.report.template_band_validation["output_band"]["band_id"] == "unknown"
 
 
 def test_execute_conversion_normalizes_non_target_output_band_to_unknown(
@@ -1202,12 +1200,12 @@ def test_execute_conversion_normalizes_non_target_output_band_to_unknown(
         policy=compatible_policy(),
     )
 
-    assert execution.report.playable_output_validation is not None
-    assert execution.report.playable_output_validation["classification"] == "shifted"
-    assert execution.report.playable_output_validation["output_band"]["band_id"] == "unknown"
+    assert execution.report.template_band_validation is not None
+    assert execution.report.template_band_validation["classification"] == "shifted"
+    assert execution.report.template_band_validation["output_band"]["band_id"] == "unknown"
 
 
-def test_execute_conversion_reports_playable_output_without_extra_reason_when_compatible(
+def test_execute_conversion_reports_template_band_without_extra_reason_when_compatible(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     direction = SnesToDsDirection()
@@ -1243,13 +1241,10 @@ def test_execute_conversion_reports_playable_output_without_extra_reason_when_co
         policy=compatible_policy(),
     )
 
-    assert execution.report.playable_output_validation is not None
-    assert execution.report.playable_output_validation["classification"] == "matches_template"
-    assert (
-        execution.report.playable_output_validation["source_output_classification"]
-        == "compatible"
-    )
-    assert execution.report.playable_output_validation["reasons"] == [
+    assert execution.report.template_band_validation is not None
+    assert execution.report.template_band_validation["classification"] == "matches_template"
+    assert execution.report.template_band_validation["source_output_classification"] == "compatible"
+    assert execution.report.template_band_validation["reasons"] == [
         "output progression band remains aligned with the selected template band"
     ]
 

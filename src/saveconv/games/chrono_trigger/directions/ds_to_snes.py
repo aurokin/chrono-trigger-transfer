@@ -21,13 +21,14 @@ from saveconv.games.chrono_trigger.adapters.ds import (
 )
 from saveconv.games.chrono_trigger.adapters.snes import (
     SnesSaveAdapter,
+    is_empty_slot,
 )
 from saveconv.games.chrono_trigger.adapters.snes import (
     validate_slot_index as validate_snes_slot_index,
 )
 from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
-from saveconv.games.chrono_trigger.planners.ds_to_snes_report import (
-    build_ds_to_snes_report_plan,
+from saveconv.games.chrono_trigger.planners.ds_to_snes import (
+    build_ds_to_snes_plan,
 )
 from saveconv.games.chrono_trigger.writers.snes_slot_writer import SnesSlotWriter
 
@@ -176,12 +177,12 @@ class DsToSnesDirection:
     ) -> ConversionPlan:
         """Build the reverse plan from parsed DS source IR."""
 
-        del target
         if not isinstance(source, ChronoTriggerIr):
             raise TypeError("DS-to-SNES direction expects ChronoTriggerIr source")
-        return build_ds_to_snes_report_plan(
+        return build_ds_to_snes_plan(
             source=source,
             source_slot=source_slot,
+            target=target,
             target_slot=target_slot,
             profile=profile,
             policy=policy,
@@ -253,10 +254,15 @@ class DsToSnesDirection:
 
         validate_snes_slot_index(target_slot)
         source_ir = _load_source_ir(self._ds_adapter, source_bytes, source_slot)
+        self._writer.validate_template(target_bytes, target_slot=target_slot)
+        target_file = self._snes_adapter.parse(target_bytes)
+        if is_empty_slot(target_file.slots[target_slot].data):
+            raise DsToSnesDirectionError("selected SNES target template slot is empty")
+        target_ir = self._snes_adapter.extract_ir(target_file, target_slot)
         plan = self.build_plan(
             source=source_ir,
             source_slot=source_slot,
-            target=None,
+            target=target_ir,
             target_slot=target_slot,
             profile=profile,
             policy=policy,
@@ -267,7 +273,6 @@ class DsToSnesDirection:
             supplied_decisions=supplied_decisions,
             cli_overrides=cli_overrides,
         )
-        self._writer.validate_template(target_bytes, target_slot=target_slot)
         if dry_run:
             return DsToSnesExecution(
                 plan=resolved,

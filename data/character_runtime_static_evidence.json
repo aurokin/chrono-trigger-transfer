@@ -1,0 +1,929 @@
+{
+  "version": 1,
+  "recorded_at": "2026-09-21",
+  "method": "Read-only ARM disassembly of decompressed ARM9, cross-referenced with controlled character UI observations. No source-save payloads included.",
+  "source": {
+    "local_rom_path": "local-data/roms/chrono-trigger/ds/Chrono Trigger (USA) (En,Fr) [NDS].nds",
+    "rom_sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5",
+    "game_code": "YQUE",
+    "arm9_rom_offset": "0x4000",
+    "arm9_load_address": "0x02000000",
+    "arm9_raw_size": 262152,
+    "arm9_raw_sha256": "0104b19b4b4e596d4b6abb8f72ace6af976daa93b434aa9083d0a2c88133662c",
+    "arm9_decompressed_size": 416024,
+    "arm9_decompressed_sha256": "4c5b89f97ef65ff14f0da9b3b27412857f875e8b2f9bd4b29233ce2379dddfb5",
+    "raw_extraction_verified_against_rom": true
+  },
+  "tools": {
+    "disassembler": "Capstone",
+    "capstone_version": "5.0.7",
+    "mode": "ARM little endian",
+    "decompressor": "local vendored ndspy.codeCompression.decompress",
+    "decompressor_source_sha256": "977513a94e20bee7d61b522764182c8e680dc48b3b4588d2fcbf5f4804d178a3"
+  },
+  "addressing": {
+    "character_record": "object base + 0x88C + character_index * 0x60",
+    "record_stride": 96,
+    "save_character_base_slot_local": "0x045C",
+    "runtime_character_base_observed": "0x02072914"
+  },
+  "fields": [
+    {
+      "field": "total_exp",
+      "character_relative_offset": "0x1C",
+      "width_bytes": 4,
+      "finding": "EXP accumulation loads/stores a 32-bit word; clamps to 9999999.",
+      "instructions": [
+        {
+          "address": "0x0202BE6C",
+          "decompressed_offset": "0x02BE6C",
+          "opcode_le": "1c1093e5",
+          "instruction": "ldr r1, [r3, #0x1c]"
+        },
+        {
+          "address": "0x0202BE78",
+          "decompressed_offset": "0x02BE78",
+          "opcode_le": "1c1083e5",
+          "instruction": "str r1, [r3, #0x1c]"
+        },
+        {
+          "address": "0x0202BE80",
+          "decompressed_offset": "0x02BE80",
+          "opcode_le": "1c008385",
+          "instruction": "strhi r0, [r3, #0x1c]"
+        }
+      ],
+      "cap_literal": {
+        "address": "0x0202BE88",
+        "value": 9999999
+      }
+    },
+    {
+      "field": "total_tp",
+      "character_relative_offset": "0x20",
+      "width_bytes": 4,
+      "finding": "Character record copy loads/stores a 32-bit word. Width confirmed; TP label depends on controlled runtime evidence, not this copy routine.",
+      "instructions": [
+        {
+          "address": "0x0202D618",
+          "decompressed_offset": "0x02D618",
+          "opcode_le": "202091e5",
+          "instruction": "ldr r2, [r1, #0x20]"
+        },
+        {
+          "address": "0x0202D61C",
+          "decompressed_offset": "0x02D61C",
+          "opcode_le": "202080e5",
+          "instruction": "str r2, [r0, #0x20]"
+        }
+      ],
+      "runtime_evidence": "data/character_progression_validation.json"
+    },
+    {
+      "field": "exp_to_next_level",
+      "character_relative_offset": "0x3A",
+      "width_bytes": 2,
+      "finding": "Level-up routine subtracts awarded EXP from this 16-bit countdown, increments level when exhausted, then loads a new threshold.",
+      "instructions": [
+        {
+          "address": "0x0202BEE8",
+          "decompressed_offset": "0x02BEE8",
+          "opcode_le": "ba33d1e1",
+          "instruction": "ldrh r3, [r1, #0x3a]"
+        },
+        {
+          "address": "0x0202BF18",
+          "decompressed_offset": "0x02BF18",
+          "opcode_le": "1920c1e5",
+          "instruction": "strb r2, [r1, #0x19]"
+        },
+        {
+          "address": "0x0202BF34",
+          "decompressed_offset": "0x02BF34",
+          "opcode_le": "ba23c191",
+          "instruction": "strhls r2, [r1, #0x3a]"
+        },
+        {
+          "address": "0x0202BF40",
+          "decompressed_offset": "0x02BF40",
+          "opcode_le": "ba33c1e1",
+          "instruction": "strh r3, [r1, #0x3a]"
+        }
+      ]
+    },
+    {
+      "field": "next_tech_tp",
+      "character_relative_offset": "0x3C",
+      "width_bytes": 2,
+      "finding": "Character record copy loads/stores a 16-bit halfword. Width confirmed; TP label depends on controlled runtime evidence.",
+      "instructions": [
+        {
+          "address": "0x0202D680",
+          "decompressed_offset": "0x02D680",
+          "opcode_le": "bc23d1e1",
+          "instruction": "ldrh r2, [r1, #0x3c]"
+        },
+        {
+          "address": "0x0202D684",
+          "decompressed_offset": "0x02D684",
+          "opcode_le": "bc23c0e1",
+          "instruction": "strh r2, [r0, #0x3c]"
+        }
+      ],
+      "runtime_evidence": "data/character_progression_validation.json"
+    },
+    {
+      "field": "base_max_hp",
+      "character_relative_offset": "0x10",
+      "width_bytes": 2,
+      "finding": "Level-up growth reads this halfword, adds HP growth, writes it back, and clamps to 999. Equipment calculation copies it before applying HP accessories.",
+      "instructions": [
+        {
+          "address": "0x0202BF8C",
+          "decompressed_offset": "0x02BF8C",
+          "opcode_le": "b0c1d0e1",
+          "instruction": "ldrh ip, [r0, #0x10]"
+        },
+        {
+          "address": "0x0202BFA0",
+          "decompressed_offset": "0x02BFA0",
+          "opcode_le": "b031c0e1",
+          "instruction": "strh r3, [r0, #0x10]"
+        },
+        {
+          "address": "0x0202BFAC",
+          "decompressed_offset": "0x02BFAC",
+          "opcode_le": "b021c081",
+          "instruction": "strhhi r2, [r0, #0x10]"
+        },
+        {
+          "address": "0x0202B608",
+          "decompressed_offset": "0x02B608",
+          "opcode_le": "bc69d1e1",
+          "instruction": "ldrh r6, [r1, #0x9c]"
+        }
+      ],
+      "cap_literal": {
+        "address": "0x0202C028",
+        "value": 999
+      }
+    },
+    {
+      "field": "baseline_power",
+      "character_relative_offset": "0x3E",
+      "width_bytes": 1,
+      "finding": "Stat recomputation adds this baseline to growth * (level - 1) / 100, then stores the resulting unequipped stat.",
+      "instructions": [
+        {
+          "address": "0x0202B9E8",
+          "decompressed_offset": "0x02B9E8",
+          "opcode_le": "3e10d4e5",
+          "instruction": "ldrb r1, [r4, #0x3e]"
+        },
+        {
+          "address": "0x0202B9F8",
+          "decompressed_offset": "0x02B9F8",
+          "opcode_le": "1210c4e5",
+          "instruction": "strb r1, [r4, #0x12]"
+        }
+      ],
+      "derived_stat_offset": "0x12"
+    },
+    {
+      "field": "baseline_stamina",
+      "character_relative_offset": "0x3F",
+      "width_bytes": 1,
+      "finding": "Stat recomputation adds this baseline to growth * (level - 1) / 100, then stores the resulting unequipped stat.",
+      "instructions": [
+        {
+          "address": "0x0202BA24",
+          "decompressed_offset": "0x02BA24",
+          "opcode_le": "3f10d4e5",
+          "instruction": "ldrb r1, [r4, #0x3f]"
+        },
+        {
+          "address": "0x0202BA34",
+          "decompressed_offset": "0x02BA34",
+          "opcode_le": "1310c4e5",
+          "instruction": "strb r1, [r4, #0x13]"
+        }
+      ],
+      "derived_stat_offset": "0x13"
+    },
+    {
+      "field": "baseline_hit",
+      "character_relative_offset": "0x40",
+      "width_bytes": 1,
+      "finding": "Stat recomputation adds this baseline to growth * (level - 1) / 100, then stores the resulting unequipped stat.",
+      "instructions": [
+        {
+          "address": "0x0202BA60",
+          "decompressed_offset": "0x02BA60",
+          "opcode_le": "4010d4e5",
+          "instruction": "ldrb r1, [r4, #0x40]"
+        },
+        {
+          "address": "0x0202BA70",
+          "decompressed_offset": "0x02BA70",
+          "opcode_le": "1610c4e5",
+          "instruction": "strb r1, [r4, #0x16]"
+        }
+      ],
+      "derived_stat_offset": "0x16"
+    },
+    {
+      "field": "baseline_evade",
+      "character_relative_offset": "0x41",
+      "width_bytes": 1,
+      "finding": "Stat recomputation adds this baseline to growth * (level - 1) / 100, then stores the resulting unequipped stat.",
+      "instructions": [
+        {
+          "address": "0x0202BA9C",
+          "decompressed_offset": "0x02BA9C",
+          "opcode_le": "4110d4e5",
+          "instruction": "ldrb r1, [r4, #0x41]"
+        },
+        {
+          "address": "0x0202BAAC",
+          "decompressed_offset": "0x02BAAC",
+          "opcode_le": "1710c4e5",
+          "instruction": "strb r1, [r4, #0x17]"
+        }
+      ],
+      "derived_stat_offset": "0x17"
+    },
+    {
+      "field": "baseline_magic",
+      "character_relative_offset": "0x42",
+      "width_bytes": 1,
+      "finding": "Stat recomputation adds this baseline to growth * (level - 1) / 100, then stores the resulting unequipped stat.",
+      "instructions": [
+        {
+          "address": "0x0202BAD8",
+          "decompressed_offset": "0x02BAD8",
+          "opcode_le": "4210d4e5",
+          "instruction": "ldrb r1, [r4, #0x42]"
+        },
+        {
+          "address": "0x0202BAE8",
+          "decompressed_offset": "0x02BAE8",
+          "opcode_le": "1510c4e5",
+          "instruction": "strb r1, [r4, #0x15]"
+        }
+      ],
+      "derived_stat_offset": "0x15"
+    },
+    {
+      "field": "baseline_magdef",
+      "character_relative_offset": "0x43",
+      "width_bytes": 1,
+      "finding": "Stat recomputation adds this baseline to growth * (level - 1) / 100, then stores the resulting unequipped stat.",
+      "instructions": [
+        {
+          "address": "0x0202BB14",
+          "decompressed_offset": "0x02BB14",
+          "opcode_le": "4310d4e5",
+          "instruction": "ldrb r1, [r4, #0x43]"
+        },
+        {
+          "address": "0x0202BB28",
+          "decompressed_offset": "0x02BB28",
+          "opcode_le": "1810c4e5",
+          "instruction": "strb r1, [r4, #0x18]"
+        }
+      ],
+      "derived_stat_offset": "0x18"
+    },
+    {
+      "field": "effective_max_hp",
+      "character_relative_offset": "0x08",
+      "width_bytes": 2,
+      "finding": "The equipment-result commit calls the max-HP setter with computed HP; setter writes object+0x894+character*0x60 (character+0x08), clamped to 1..999.",
+      "instructions": [
+        {
+          "address": "0x0202BDBC",
+          "decompressed_offset": "0x02BDBC",
+          "opcode_le": "b020d4e1",
+          "instruction": "ldrh r2, [r4]"
+        },
+        {
+          "address": "0x0202BDC8",
+          "decompressed_offset": "0x02BDC8",
+          "opcode_le": "0efdffeb",
+          "instruction": "bl #0x202b208"
+        },
+        {
+          "address": "0x0202B218",
+          "decompressed_offset": "0x02B218",
+          "opcode_le": "b3208ce1",
+          "instruction": "strh r2, [ip, r3]"
+        }
+      ]
+    },
+    {
+      "field": "current_hp",
+      "character_relative_offset": "0x0A",
+      "width_bytes": 2,
+      "finding": "Current-HP setter writes object+0x896+character*0x60 (character+0x0A), then compares against effective max HP at object+0x894 and clamps to it.",
+      "instructions": [
+        {
+          "address": "0x0202B258",
+          "decompressed_offset": "0x02B258",
+          "opcode_le": "bc2083e1",
+          "instruction": "strh r2, [r3, ip]"
+        },
+        {
+          "address": "0x0202B260",
+          "decompressed_offset": "0x02B260",
+          "opcode_le": "b419d0e1",
+          "instruction": "ldrh r1, [r0, #0x94]"
+        },
+        {
+          "address": "0x0202B26C",
+          "decompressed_offset": "0x02B26C",
+          "opcode_le": "bc108381",
+          "instruction": "strhhi r1, [r3, ip]"
+        }
+      ]
+    }
+  ],
+  "equipment_hp": {
+    "finding": "Accessory IDs 0x300C and 0x300D add 25% and 50% to the working HP value copied from base_max_hp; the result clamps to 999.",
+    "accessory_id_literal": {
+      "address": "0x0202B998",
+      "value": 12300
+    },
+    "instructions": [
+      {
+        "address": "0x0202B7D8",
+        "decompressed_offset": "0x02B7D8",
+        "opcode_le": "200180e0",
+        "instruction": "add r0, r0, r0, lsr #2"
+      },
+      {
+        "address": "0x0202B7E8",
+        "decompressed_offset": "0x02B7E8",
+        "opcode_le": "a00080e0",
+        "instruction": "add r0, r0, r0, lsr #1"
+      },
+      {
+        "address": "0x0202B81C",
+        "decompressed_offset": "0x02B81C",
+        "opcode_le": "b000c781",
+        "instruction": "strhhi r0, [r7]"
+      }
+    ]
+  },
+  "limitations": [
+    "TP field labels combine controlled battle observations with static copy-width evidence; the copy routine alone proves widths.",
+    "Shared tech IDs, masks, counters and the magic access gate are established below. Broader story/event equivalence is not established.",
+    "The six baseline fields matter to later stat recomputation; transferring only displayed stats can lose source stat boosts."
+  ],
+  "tech_progression": {
+    "overlay_source": {
+      "overlay_id": 3,
+      "load_address": "0x021216E0",
+      "raw_sha256": "bc5dd14c774fb31f6436eee46b1521c5f7c4167a4f0751518342deb307a40741",
+      "decompressed_sha256": "82658380dfe96179f1b2b344a46f770edea263dd64a7116d57482166278721be",
+      "raw_extraction_verified_against_rom": true
+    },
+    "snes_source": {
+      "local_rom_path": "local-data/roms/chrono-trigger/snes/Chrono Trigger (USA) [SNES].sfc",
+      "sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9",
+      "magic_gate_instruction": {
+        "address": "C1:F49A",
+        "opcode_le": "2fe0017f",
+        "instruction": "AND.L $7F01E0"
+      },
+      "disassembly_reference": "local-data/references/dscotton-ct-disassembly/bank_C1.asm",
+      "save_region_table_reference": "local-data/references/dscotton-ct-disassembly/bank_FF.asm:1181"
+    },
+    "layout": {
+      "snes": {
+        "counts": "0x0430 (7 bytes)",
+        "single_masks": "0x0437 (7 bytes)",
+        "dual_masks": "0x043E (15 bytes)",
+        "triple_masks": "0x044D (15 bytes)",
+        "magic_access": "0x07E3"
+      },
+      "ds": {
+        "counts": "0x0C68 (7 bytes)",
+        "single_masks": "0x0C6F (7 bytes)",
+        "dual_masks": "0x0C76 (15 bytes)",
+        "triple_masks": "0x0C85 (15 bytes)",
+        "magic_access": "0x0408"
+      }
+    },
+    "save_binding": "Serializer 0x0202CCA0 copies live field buffer [object] length 0x200 to slot+0x228; gate is buffer+0x1E0. It separately copies object+0x1098 to slot+0xC68 through 0x0202D060: seven counters, seven single masks, fifteen dual masks, fifteen triple masks, then one unrelated byte. Loader 0x0202D7A0 reverses the field-buffer copy.",
+    "save_binding_instructions": [
+      {
+        "address": "0x0202CCCC",
+        "decompressed_offset": "0x02CCCC",
+        "opcode_le": "8a1f85e2",
+        "instruction": "add r1, r5, #0x228"
+      },
+      {
+        "address": "0x0202CCD0",
+        "decompressed_offset": "0x02CCD0",
+        "opcode_le": "022ca0e3",
+        "instruction": "mov r2, #0x200"
+      },
+      {
+        "address": "0x0202CD3C",
+        "decompressed_offset": "0x02CD3C",
+        "opcode_le": "000096e5",
+        "instruction": "ldr r0, [r6]"
+      },
+      {
+        "address": "0x0202CD40",
+        "decompressed_offset": "0x02CD40",
+        "opcode_le": "f872ffeb",
+        "instruction": "bl #0x2009928"
+      },
+      {
+        "address": "0x0202CDFC",
+        "decompressed_offset": "0x02CDFC",
+        "opcode_le": "680085e2",
+        "instruction": "add r0, r5, #0x68"
+      },
+      {
+        "address": "0x0202CE00",
+        "decompressed_offset": "0x02CE00",
+        "opcode_le": "981086e2",
+        "instruction": "add r1, r6, #0x98"
+      },
+      {
+        "address": "0x0202CE04",
+        "decompressed_offset": "0x02CE04",
+        "opcode_le": "030b80e2",
+        "instruction": "add r0, r0, #0xc00"
+      },
+      {
+        "address": "0x0202CE08",
+        "decompressed_offset": "0x02CE08",
+        "opcode_le": "011a81e2",
+        "instruction": "add r1, r1, #0x1000"
+      },
+      {
+        "address": "0x0202CE0C",
+        "decompressed_offset": "0x02CE0C",
+        "opcode_le": "930000eb",
+        "instruction": "bl #0x202d060"
+      },
+      {
+        "address": "0x0202D06C",
+        "decompressed_offset": "0x02D06C",
+        "opcode_le": "0730a0e3",
+        "instruction": "mov r3, #7"
+      },
+      {
+        "address": "0x0202D088",
+        "decompressed_offset": "0x02D088",
+        "opcode_le": "0730a0e3",
+        "instruction": "mov r3, #7"
+      },
+      {
+        "address": "0x0202D0A4",
+        "decompressed_offset": "0x02D0A4",
+        "opcode_le": "0f30a0e3",
+        "instruction": "mov r3, #0xf"
+      },
+      {
+        "address": "0x0202D0C0",
+        "decompressed_offset": "0x02D0C0",
+        "opcode_le": "0f30a0e3",
+        "instruction": "mov r3, #0xf"
+      },
+      {
+        "address": "0x0202D7C4",
+        "decompressed_offset": "0x02D7C4",
+        "opcode_le": "8a0f85e2",
+        "instruction": "add r0, r5, #0x228"
+      },
+      {
+        "address": "0x0202D7D0",
+        "decompressed_offset": "0x02D7D0",
+        "opcode_le": "022ca0e3",
+        "instruction": "mov r2, #0x200"
+      },
+      {
+        "address": "0x0202D83C",
+        "decompressed_offset": "0x02D83C",
+        "opcode_le": "001096e5",
+        "instruction": "ldr r1, [r6]"
+      }
+    ],
+    "magic_gate": "Next-tech descriptor byte0 bit0x80 requires field-buffer byte+0x1E0 bit(1<<character_index) before learning. Runtime pointer [0x0207B50C] observed0x021C0000 on 2026-09-21; initialization returns [object+0x532C]+0x10000. Only low seven gate bits are interpreted here.",
+    "magic_gate_instructions": [
+      {
+        "address": "0x0212FC30",
+        "decompressed_offset": "0x00E550",
+        "opcode_le": "4954fceb",
+        "instruction": "bl #0x2044d5c"
+      },
+      {
+        "address": "0x0212FC34",
+        "decompressed_offset": "0x00E554",
+        "opcode_le": "0000d0e5",
+        "instruction": "ldrb r0, [r0]"
+      },
+      {
+        "address": "0x0212FC38",
+        "decompressed_offset": "0x00E558",
+        "opcode_le": "800010e3",
+        "instruction": "tst r0, #0x80"
+      },
+      {
+        "address": "0x0212FC5C",
+        "decompressed_offset": "0x00E57C",
+        "opcode_le": "a8009fe5",
+        "instruction": "ldr r0, [pc, #0xa8]"
+      },
+      {
+        "address": "0x0212FC60",
+        "decompressed_offset": "0x00E580",
+        "opcode_le": "000090e5",
+        "instruction": "ldr r0, [r0]"
+      },
+      {
+        "address": "0x0212FC64",
+        "decompressed_offset": "0x00E584",
+        "opcode_le": "e001d0e5",
+        "instruction": "ldrb r0, [r0, #0x1e0]"
+      },
+      {
+        "address": "0x0212FC68",
+        "decompressed_offset": "0x00E588",
+        "opcode_le": "000011e1",
+        "instruction": "tst r1, r0"
+      },
+      {
+        "address": "0x0212FC6C",
+        "decompressed_offset": "0x00E58C",
+        "opcode_le": "3880bd08",
+        "instruction": "popeq {r3, r4, r5, pc}"
+      }
+    ],
+    "shared_tech_identity": {
+      "first_id": 1,
+      "last_id": 116,
+      "snes_table_rom_offset": "0x0C1BEB",
+      "snes_stride": 11,
+      "ds_arm9_table_address": "0x02061420",
+      "ds_stride": 15,
+      "comparison": "All 116 shared descriptors have identical first eleven bytes; the four DS extension bytes are not copied or interpreted. This proves shared original tech IDs and participant/property records, not every DS runtime behavior."
+    },
+    "mask_semantics": "Singles: eight MSB-first bits per character. Dual group g: tech IDs 0x39+3*g through +2, mask0xE0. Triple group g: tech ID0x66+g, mask0x80. Preserve lower opaque group bits. Learned counters advance from0 to8; learning sets single mask bit0x80>>old_counter.",
+    "mask_instructions": [
+      {
+        "address": "0x0202C6B0",
+        "decompressed_offset": "0x02C6B0",
+        "opcode_le": "9800d0e5",
+        "instruction": "ldrb r0, [r0, #0x98]"
+      },
+      {
+        "address": "0x0202C6D4",
+        "decompressed_offset": "0x02C6D4",
+        "opcode_le": "010080e2",
+        "instruction": "add r0, r0, #1"
+      },
+      {
+        "address": "0x0202C6E8",
+        "decompressed_offset": "0x02C6E8",
+        "opcode_le": "9f00d0e5",
+        "instruction": "ldrb r0, [r0, #0x9f]"
+      },
+      {
+        "address": "0x0202C718",
+        "decompressed_offset": "0x02C718",
+        "opcode_le": "022083e1",
+        "instruction": "orr r2, r3, r2"
+      },
+      {
+        "address": "0x0202C730",
+        "decompressed_offset": "0x02C730",
+        "opcode_le": "a600d0e5",
+        "instruction": "ldrb r0, [r0, #0xa6]"
+      },
+      {
+        "address": "0x0202C758",
+        "decompressed_offset": "0x02C758",
+        "opcode_le": "b500d0e5",
+        "instruction": "ldrb r0, [r0, #0xb5]"
+      },
+      {
+        "address": "0x0202C810",
+        "decompressed_offset": "0x02C810",
+        "opcode_le": "810081e0",
+        "instruction": "add r0, r1, r1, lsl #1"
+      },
+      {
+        "address": "0x0202C814",
+        "decompressed_offset": "0x02C814",
+        "opcode_le": "390080e2",
+        "instruction": "add r0, r0, #0x39"
+      },
+      {
+        "address": "0x0202C820",
+        "decompressed_offset": "0x02C820",
+        "opcode_le": "800016e3",
+        "instruction": "tst r6, #0x80"
+      },
+      {
+        "address": "0x0202C83C",
+        "decompressed_offset": "0x02C83C",
+        "opcode_le": "030057e3",
+        "instruction": "cmp r7, #3"
+      },
+      {
+        "address": "0x0202C85C",
+        "decompressed_offset": "0x02C85C",
+        "opcode_le": "661081e2",
+        "instruction": "add r1, r1, #0x66"
+      },
+      {
+        "address": "0x0202C860",
+        "decompressed_offset": "0x02C860",
+        "opcode_le": "800012e3",
+        "instruction": "tst r2, #0x80"
+      }
+    ],
+    "learning_instructions": [
+      {
+        "address": "0x0212FD34",
+        "decompressed_offset": "0x00E654",
+        "opcode_le": "5bf2fbeb",
+        "instruction": "bl #0x202c6a8"
+      },
+      {
+        "address": "0x0212FD38",
+        "decompressed_offset": "0x00E658",
+        "opcode_le": "8020a0e3",
+        "instruction": "mov r2, #0x80"
+      },
+      {
+        "address": "0x0212FD40",
+        "decompressed_offset": "0x00E660",
+        "opcode_le": "c210a0e1",
+        "instruction": "asr r1, r2, #1"
+      },
+      {
+        "address": "0x0212FD5C",
+        "decompressed_offset": "0x00E67C",
+        "opcode_le": "69f2fbeb",
+        "instruction": "bl #0x202c708"
+      },
+      {
+        "address": "0x0212FDD4",
+        "decompressed_offset": "0x00E6F4",
+        "opcode_le": "3bf2fbeb",
+        "instruction": "bl #0x202c6c8"
+      }
+    ],
+    "limitations": [
+      "Story/event state is broader than this independently mapped magic gate; do not copy neighboring flags.",
+      "Rock triple techniques still depend on equipped accessories. All character loadouts must be representable before transferring coupled tech state.",
+      "Total TP semantic and next-tech countdown labels also rely on controlled battle observations; the base ARM9 copy alone proves their widths."
+    ]
+  },
+  "story_counter": {
+    "finding": "The first event-buffer byte is a shared storyline counter: SNES slot+0x603 and DS slot+0x228. Independent save-menu consumers use identical original chapter threshold values. This does not authorize copying the entire event buffer or a counter without its coupled event state.",
+    "status": "confirmed_read_mapping_only",
+    "ds_overlay_source": {
+      "overlay_id": 12,
+      "load_address": "0x021216E0",
+      "rom_start": "0x108200",
+      "rom_end": "0x128310",
+      "raw_sha256": "3a565e67b16a88e07155ea05125f1a11d426682e1c741e144300412baa90a18c",
+      "decompressed_sha256": "5aed67a043d5ecce33c384cc4d0b508d756549c95bfb27849bcecd70721098d8",
+      "raw_extraction_verified_against_rom": true
+    },
+    "snes_rom_sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9",
+    "ds_rom_sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5",
+    "ds_arm9_decompressed_sha256": "4c5b89f97ef65ff14f0da9b3b27412857f875e8b2f9bd4b29233ce2379dddfb5",
+    "tools_reference": "tools (Capstone ARM little endian; vendored ndspy decompression)",
+    "save_binding": {
+      "snes_slot_local_offset": "0x0603",
+      "snes_runtime_address": "0x7F0000",
+      "snes_save_table_rom_offset": "0x3FFA7B",
+      "snes_event_region_size": 512,
+      "snes_prior_region_lengths": [
+        1456,
+        51,
+        16,
+        16
+      ],
+      "ds_slot_local_offset": "0x0228",
+      "ds_event_region_size": 512,
+      "ds_serializer": "0x0202CCA0",
+      "ds_serializer_evidence_reference": "tech_progression.save_binding_instructions"
+    },
+    "chapter_thresholds": {
+      "entries": 26,
+      "snes_rom_offset": "0x3FD024",
+      "snes_cpu_address": "0xFFD024",
+      "ds_overlay_decompressed_offset": "0x033E06",
+      "ds_runtime_address": "0x021554E6",
+      "bytes_equal": true,
+      "shared_table_sha256": "b032211b1a7e032b902a7480cfdd009231fecd8c4dd9059e97a38d5000e76898",
+      "method": "Byte-for-byte equality of all twenty-six chapter thresholds; no chapter text or ROM payload stored here."
+    },
+    "ds_consumer": "Overlay12 copies slot+0x228 to per-slot menu cache+0xC55 at0x02146F38..44 (also0x02147D30..3C and0x02148B44..50);0x0214B0C8 scans the26thresholds descending and returns chapterindex.",
+    "ds_consumer_instructions": [
+      {
+        "address": "0x02146F38",
+        "decompressed_offset": "0x025858",
+        "opcode_le": "2822d9e5",
+        "instruction": "ldrb r2, [sb, #0x228]"
+      },
+      {
+        "address": "0x02146F44",
+        "decompressed_offset": "0x025864",
+        "opcode_le": "552cc6e5",
+        "instruction": "strb r2, [r6, #0xc55]"
+      },
+      {
+        "address": "0x0214B0D0",
+        "decompressed_offset": "0x0299F0",
+        "opcode_le": "44e09fe5",
+        "instruction": "ldr lr, [pc, #0x44]"
+      },
+      {
+        "address": "0x0214B0D8",
+        "decompressed_offset": "0x0299F8",
+        "opcode_le": "1a30a0e3",
+        "instruction": "mov r3, #0x1a"
+      },
+      {
+        "address": "0x0214B0F0",
+        "decompressed_offset": "0x029A10",
+        "opcode_le": "553cd0e5",
+        "instruction": "ldrb r3, [r0, #0xc55]"
+      },
+      {
+        "address": "0x0214B0F4",
+        "decompressed_offset": "0x029A14",
+        "opcode_le": "1900a0e3",
+        "instruction": "mov r0, #0x19"
+      },
+      {
+        "address": "0x0214B0FC",
+        "decompressed_offset": "0x029A1C",
+        "opcode_le": "0010d2e7",
+        "instruction": "ldrb r1, [r2, r0]"
+      },
+      {
+        "address": "0x0214B100",
+        "decompressed_offset": "0x029A20",
+        "opcode_le": "030051e1",
+        "instruction": "cmp r1, r3"
+      },
+      {
+        "address": "0x0214B104",
+        "decompressed_offset": "0x029A24",
+        "opcode_le": "0200009a",
+        "instruction": "bls #0x214b114"
+      },
+      {
+        "address": "0x0214B108",
+        "decompressed_offset": "0x029A28",
+        "opcode_le": "010040e2",
+        "instruction": "sub r0, r0, #1"
+      }
+    ],
+    "snes_consumer": "C2:D276 reads slot+0603;C2:D27F compares against FFD024 in a descending26-entry scan. Independently, C0:198E reads7F0000 and checks party-menu threshold49.",
+    "snes_consumer_instructions": [
+      {
+        "address": "C2:D276",
+        "rom_offset": "0x02D276",
+        "opcode_le": "bf030630",
+        "instruction": "LDA.L $300603,X"
+      },
+      {
+        "address": "C2:D27F",
+        "rom_offset": "0x02D27F",
+        "opcode_le": "df24d0ff",
+        "instruction": "CMP.L $FFD024,X"
+      },
+      {
+        "address": "C0:198E",
+        "rom_offset": "0x00198E",
+        "opcode_le": "af00007f",
+        "instruction": "LDA.L $7F0000"
+      }
+    ],
+    "ds_secondary_consumer": "ARM9 0203F2B4..CC dereferences the live object event buffer and compares its first byte to the same49 threshold.",
+    "ds_secondary_instructions": [
+      {
+        "address": "0x0203F2B4",
+        "decompressed_offset": "0x03F2B4",
+        "opcode_le": "1c009fe5",
+        "instruction": "ldr r0, [pc, #0x1c]"
+      },
+      {
+        "address": "0x0203F2B8",
+        "decompressed_offset": "0x03F2B8",
+        "opcode_le": "000090e5",
+        "instruction": "ldr r0, [r0]"
+      },
+      {
+        "address": "0x0203F2BC",
+        "decompressed_offset": "0x03F2BC",
+        "opcode_le": "000090e5",
+        "instruction": "ldr r0, [r0]"
+      },
+      {
+        "address": "0x0203F2C0",
+        "decompressed_offset": "0x03F2C0",
+        "opcode_le": "0000d0e5",
+        "instruction": "ldrb r0, [r0]"
+      },
+      {
+        "address": "0x0203F2C4",
+        "decompressed_offset": "0x03F2C4",
+        "opcode_le": "490050e3",
+        "instruction": "cmp r0, #0x49"
+      }
+    ],
+    "limitations": [
+      "Identical chapter thresholds establish the counter scale, not all event-flag meanings.",
+      "A chapter-counter-only write can disagree with party recruitment, maps, quest flags and game events.",
+      "Controlled matched-checkpoint before/after saves remain necessary for broader story transport."
+    ]
+  },
+  "inventory_entry": {
+    "stride": 4,
+    "id_offset": 0,
+    "id_width_bytes": 2,
+    "count_offset": 2,
+    "count_width_bytes": 1,
+    "opaque_offset": 3,
+    "opaque_width_bytes": 1,
+    "count_cap": 99,
+    "finding": "ARM9 inventory setter and empty-entry search read/write quantity with LDRB/STRB at object+0xB2E+entry_index*4. Item ID is LDRH/STRH at object+0xB2C. Byte+3 is not modified by these setters and remains template-owned. The older editor-derived u16 quantity interpretation is superseded by this consumer evidence.",
+    "save_binding": "Serializer0x0202CDD8..CDF8 copies object+0xB2C to slot+0x6FC as halfwords, preserving all four bytes per entry.",
+    "instructions": [
+      {
+        "address": "0x0202C170",
+        "decompressed_offset": "0x02C170",
+        "opcode_le": "083187e0",
+        "instruction": "add r3, r7, r8, lsl #2"
+      },
+      {
+        "address": "0x0202C174",
+        "decompressed_offset": "0x02C174",
+        "opcode_le": "0b1c83e2",
+        "instruction": "add r1, r3, #0xb00"
+      },
+      {
+        "address": "0x0202C178",
+        "decompressed_offset": "0x02C178",
+        "opcode_le": "bc22d1e1",
+        "instruction": "ldrh r2, [r1, #0x2c]"
+      },
+      {
+        "address": "0x0202C188",
+        "decompressed_offset": "0x02C188",
+        "opcode_le": "2e5bc3e5",
+        "instruction": "strb r5, [r3, #0xb2e]"
+      },
+      {
+        "address": "0x0202C198",
+        "decompressed_offset": "0x02C198",
+        "opcode_le": "2e0bd1e5",
+        "instruction": "ldrb r0, [r1, #0xb2e]"
+      },
+      {
+        "address": "0x0202C19C",
+        "decompressed_offset": "0x02C19C",
+        "opcode_le": "630050e3",
+        "instruction": "cmp r0, #0x63"
+      },
+      {
+        "address": "0x0202C1A4",
+        "decompressed_offset": "0x02C1A4",
+        "opcode_le": "2e0bc185",
+        "instruction": "strbhi r0, [r1, #0xb2e]"
+      },
+      {
+        "address": "0x0202C1C8",
+        "decompressed_offset": "0x02C1C8",
+        "opcode_le": "2e1bd2e5",
+        "instruction": "ldrb r1, [r2, #0xb2e]"
+      },
+      {
+        "address": "0x0202C1D8",
+        "decompressed_offset": "0x02C1D8",
+        "opcode_le": "bc62c0e1",
+        "instruction": "strh r6, [r0, #0x2c]"
+      },
+      {
+        "address": "0x0202C1E0",
+        "decompressed_offset": "0x02C1E0",
+        "opcode_le": "2e5bc2e5",
+        "instruction": "strb r5, [r2, #0xb2e]"
+      }
+    ],
+    "scope": "The count width is confirmed. No semantic meaning is assigned to the fourth byte."
+  }
+}

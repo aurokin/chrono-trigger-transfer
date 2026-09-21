@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import pytest
+
 from saveconv.games.chrono_trigger.crosswalk import (
     ACCESSORY_SHARED_COUNT,
     ARMOR_SHARED_COUNT,
@@ -70,9 +72,7 @@ def test_ds_to_snes_shared_item_maps_shared_ids_back_to_snes() -> None:
     assert ds_to_snes_shared_item(DS_CONSUMABLE_PREFIX | 0x0001) == CrosswalkResult(
         0xBD, "consumable"
     )
-    assert ds_to_snes_shared_item(DS_KEY_ITEM_PREFIX | 0x0001) == CrosswalkResult(
-        0xD5, "key_item"
-    )
+    assert ds_to_snes_shared_item(DS_KEY_ITEM_PREFIX | 0x0001) == CrosswalkResult(0xD5, "key_item")
 
 
 def test_ds_to_snes_shared_item_rejects_ds_exclusive_dummy_and_unknown_ids() -> None:
@@ -83,3 +83,8 @@ def test_ds_to_snes_shared_item_rejects_ds_exclusive_dummy_and_unknown_ids() -> 
     assert ds_to_snes_shared_item(DS_ACCESSORY_PREFIX | (ACCESSORY_SHARED_COUNT + 1)) is None
     assert ds_to_snes_shared_item(DS_CONSUMABLE_PREFIX | (CONSUMABLE_SHARED_COUNT + 1)) is None
     assert ds_to_snes_shared_item(DS_KEY_ITEM_PREFIX | (KEY_ITEM_SHARED_COUNT + 1)) is None
+
+
+@pytest.mark.parametrize("ds_id", [-1, 0x0102, 0x1101, 0x2101, 0x3101, 0x4101, 0x5101, 0x10001])
+def test_ds_to_snes_shared_item_does_not_alias_malformed_ids(ds_id: int) -> None:
+    assert ds_to_snes_shared_item(ds_id) is None

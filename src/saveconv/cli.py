@@ -13,7 +13,8 @@ from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any, Literal, cast
 
-from saveconv import __version__
+from saveconv.cli_parser import add_resolution_args as add_resolution_args
+from saveconv.cli_parser import build_parser as _build_parser
 from saveconv.core.errors import SaveconvError
 from saveconv.core.fixtures import (
     index_fixture_corpus,
@@ -62,15 +63,11 @@ from saveconv.games.chrono_trigger.directions.ds_to_snes import (
     get_write_target_profile,
 )
 from saveconv.games.chrono_trigger.directions.ds_to_snes import (
-    available_target_profiles as available_reverse_target_profiles,
-)
-from saveconv.games.chrono_trigger.directions.ds_to_snes import (
     get_target_profile as get_reverse_target_profile,
 )
 from saveconv.games.chrono_trigger.directions.snes_to_ds import (
     SnesToDsDirection,
     SnesToDsExecution,
-    available_target_profiles,
     get_target_profile,
 )
 from saveconv.games.chrono_trigger.ds_runtime_crosswalk import (
@@ -80,54 +77,6 @@ from saveconv.games.chrono_trigger.template_compatibility import (
     RankedTemplateCandidate,
     assess_template_selection_policy,
 )
-
-
-def add_resolution_args(parser: argparse.ArgumentParser) -> argparse.ArgumentParser:
-    """Add shared policy and decision flags for future conversion commands."""
-
-    parser.add_argument(
-        "--policy",
-        choices=[mode.value for mode in PolicyMode],
-        help="Base mismatch-policy profile.",
-        default=argparse.SUPPRESS,
-    )
-    parser.add_argument(
-        "--on-ambiguous",
-        choices=[behavior.value for behavior in AmbiguousBehavior],
-        help="Override how unresolved ambiguity is handled.",
-        default=argparse.SUPPRESS,
-    )
-    parser.add_argument(
-        "--on-lossy",
-        choices=[behavior.value for behavior in LossyBehavior],
-        help="Override how lossy mappings are handled.",
-        default=argparse.SUPPRESS,
-    )
-    parser.add_argument(
-        "--sidecar",
-        choices=[mode.value for mode in SidecarMode],
-        help="Override sidecar behavior for lossy runs.",
-        default=argparse.SUPPRESS,
-    )
-    parser.add_argument(
-        "--interactive",
-        action="store_true",
-        help="Leave unresolved prompts available for future interactive resolution.",
-        default=argparse.SUPPRESS,
-    )
-    parser.add_argument(
-        "--decision",
-        action="append",
-        metavar="KEY=VALUE",
-        help="Apply one per-run decision override by decision id or field path.",
-        default=argparse.SUPPRESS,
-    )
-    parser.add_argument(
-        "--decisions-file",
-        help="Load decision overrides from a JSON bundle file.",
-        default=argparse.SUPPRESS,
-    )
-    return parser
 
 
 def _base_policy_from_name(name: str) -> ConversionPolicy:
@@ -155,9 +104,7 @@ def build_policy_from_args(args: argparse.Namespace) -> ConversionPolicy:
             else LossyBehavior(args.on_lossy)
         ),
         sidecar=(
-            policy.sidecar
-            if getattr(args, "sidecar", None) is None
-            else SidecarMode(args.sidecar)
+            policy.sidecar if getattr(args, "sidecar", None) is None else SidecarMode(args.sidecar)
         ),
         interactive=bool(getattr(args, "interactive", False)),
     )
@@ -179,458 +126,31 @@ def load_decision_inputs_from_args(
 
 
 def build_parser() -> argparse.ArgumentParser:
-    """Build the top-level CLI parser."""
+    """Bind the CLI grammar to this module's command implementations."""
 
-    parser = argparse.ArgumentParser(
-        prog="ct-convert",
-        description=(
-            "Chrono Trigger save conversion tooling. Use auto-snes-to-ds for the "
-            "standard migration workflow; use snes-to-ds when you need to supply "
-            "a template manually."
-        ),
+    return _build_parser(
+        {
+            "run_snes_to_ds": run_snes_to_ds,
+            "run_ds_to_snes": run_ds_to_snes,
+            "run_ds_to_snes_report": run_ds_to_snes_report,
+            "run_rank_ds_templates": run_rank_ds_templates,
+            "run_validate_ds_template_catalog": run_validate_ds_template_catalog,
+            "run_batch_auto_snes_to_ds": run_batch_auto_snes_to_ds,
+            "run_summarize_batch_auto_snes_to_ds": run_summarize_batch_auto_snes_to_ds,
+            "run_auto_snes_to_ds": run_auto_snes_to_ds,
+            "run_inspect_ds_raw": run_inspect_ds_raw,
+            "run_snapshot_ds_raw": run_snapshot_ds_raw,
+            "run_compare_ds_raw": run_compare_ds_raw,
+            "run_validate_ds_runtime_crosswalk": run_validate_ds_runtime_crosswalk,
+            "run_summarize_ds_compare_reports": run_summarize_ds_compare_reports,
+            "run_summarize_ds_inspection_reports": run_summarize_ds_inspection_reports,
+            "run_inspect_snes_raw": run_inspect_snes_raw,
+            "run_snapshot_snes_raw": run_snapshot_snes_raw,
+            "run_probe_fixture": run_probe_fixture,
+            "run_index_fixture_corpus": run_index_fixture_corpus,
+            "run_validate_fixture_manifest": run_validate_fixture_manifest,
+        }
     )
-    parser.add_argument(
-        "--version",
-        action="version",
-        version=f"%(prog)s {__version__}",
-    )
-    subparsers = parser.add_subparsers(dest="command")
-    snes_to_ds = add_resolution_args(
-        subparsers.add_parser(
-            "snes-to-ds",
-            help="Manual workflow: convert one SNES slot into one chosen DS template slot.",
-        )
-    )
-    snes_to_ds.add_argument("--snes", required=True, help="Path to a raw Chrono Trigger SNES save.")
-    snes_to_ds.add_argument(
-        "--snes-slot",
-        required=True,
-        type=int,
-        choices=(1, 2, 3),
-        help="1-based SNES source slot number.",
-    )
-    snes_to_ds.add_argument(
-        "--ds-template",
-        required=True,
-        help="Path to a raw DS .sav or DeSmuME .dsv template save.",
-    )
-    snes_to_ds.add_argument(
-        "--ds-slot",
-        required=True,
-        type=int,
-        choices=(1, 2, 3),
-        help="1-based DS target slot number.",
-    )
-    snes_to_ds.add_argument(
-        "--target-profile",
-        choices=[profile.profile_id for profile in available_target_profiles()],
-        help=(
-            "Maintenance/debug capability-profile override. Defaults to "
-            "chrono_trigger.ds.safe_v1 on the manual path so hand-picked templates "
-            "stay conservative by default. Use chrono_trigger.ds.default or "
-            "safe_v2 explicitly when you need the broader migration write surface."
-        ),
-    )
-    snes_to_ds.add_argument(
-        "--out",
-        help="Output path for the converted DS save. Required unless --dry-run is used.",
-    )
-    snes_to_ds.add_argument(
-        "--dry-run",
-        action="store_true",
-        help="Print the resolved conversion plan JSON instead of writing an output save.",
-    )
-    snes_to_ds.add_argument(
-        "--json-report",
-        help="Optional path to write a machine-readable conversion report JSON.",
-    )
-    wrapper_group = snes_to_ds.add_mutually_exclusive_group()
-    wrapper_group.add_argument(
-        "--output-raw",
-        action="store_true",
-        help="Force raw .sav output even when the template input is wrapped.",
-    )
-    wrapper_group.add_argument(
-        "--output-dsv",
-        action="store_true",
-        help="Force DeSmuME .dsv output even when the template input is raw.",
-    )
-    input_wrapper_group = snes_to_ds.add_mutually_exclusive_group()
-    input_wrapper_group.add_argument(
-        "--template-raw",
-        action="store_true",
-        help="Treat --ds-template as a raw DS save if wrapper detection is ambiguous.",
-    )
-    input_wrapper_group.add_argument(
-        "--template-dsv",
-        action="store_true",
-        help="Treat --ds-template as a DeSmuME .dsv wrapper if detection is ambiguous.",
-    )
-    snes_to_ds.set_defaults(handler=run_snes_to_ds)
-    ds_to_snes = add_resolution_args(
-        subparsers.add_parser(
-            "ds-to-snes",
-            help="Convert one DS slot into one chosen SNES template slot.",
-        )
-    )
-    ds_to_snes.add_argument(
-        "--ds",
-        required=True,
-        help="Path to a raw Chrono Trigger DS save.",
-    )
-    ds_to_snes.add_argument(
-        "--ds-slot",
-        required=True,
-        type=int,
-        choices=(1, 2, 3),
-        help="1-based DS source slot number.",
-    )
-    ds_to_snes.add_argument(
-        "--snes-template",
-        required=True,
-        help="Path to a raw Chrono Trigger SNES template save.",
-    )
-    ds_to_snes.add_argument(
-        "--snes-slot",
-        required=True,
-        type=int,
-        choices=(1, 2, 3),
-        help="1-based SNES target slot number.",
-    )
-    ds_to_snes.add_argument(
-        "--target-profile",
-        choices=[
-            profile.profile_id
-            for profile in available_reverse_target_profiles()
-            if profile.profile_id != "chrono_trigger.snes.report_v1"
-        ],
-        help=(
-            "Reverse write capability-profile override. Defaults to "
-            "chrono_trigger.snes.default."
-        ),
-    )
-    ds_to_snes.add_argument(
-        "--out",
-        help="Output path for the converted SNES save. Required unless --dry-run is used.",
-    )
-    ds_to_snes.add_argument(
-        "--dry-run",
-        action="store_true",
-        help="Print the resolved reverse conversion plan JSON instead of writing output bytes.",
-    )
-    ds_to_snes.add_argument(
-        "--json-report",
-        help="Optional path to write a machine-readable reverse conversion report JSON.",
-    )
-    ds_to_snes.set_defaults(handler=run_ds_to_snes)
-    ds_to_snes_report = add_resolution_args(
-        subparsers.add_parser(
-            "ds-to-snes-report",
-            help=(
-                "Reverse dry-run: plan one DS slot into one SNES slot "
-                "without writing output bytes."
-            ),
-        )
-    )
-    ds_to_snes_report.add_argument(
-        "--ds",
-        required=True,
-        help="Path to a raw Chrono Trigger DS save.",
-    )
-    ds_to_snes_report.add_argument(
-        "--ds-slot",
-        required=True,
-        type=int,
-        choices=(1, 2, 3),
-        help="1-based DS source slot number.",
-    )
-    ds_to_snes_report.add_argument(
-        "--target-profile",
-        choices=[profile.profile_id for profile in available_reverse_target_profiles()],
-        help=(
-            "Reverse dry-run capability-profile override. Defaults to "
-            "chrono_trigger.snes.report_v1."
-        ),
-    )
-    ds_to_snes_report.add_argument(
-        "--json-report",
-        help="Optional path to write a machine-readable reverse dry-run report JSON.",
-    )
-    ds_to_snes_report.set_defaults(handler=run_ds_to_snes_report)
-    rank_ds_templates = subparsers.add_parser(
-        "rank-ds-templates",
-        help="Rank curated DS templates for one SNES source slot.",
-    )
-    rank_ds_templates.add_argument(
-        "--snes",
-        required=True,
-        help="Path to a raw Chrono Trigger SNES save.",
-    )
-    rank_ds_templates.add_argument(
-        "--snes-slot",
-        required=True,
-        type=int,
-        choices=(1, 2, 3),
-        help="1-based SNES source slot number.",
-    )
-    rank_ds_templates.add_argument(
-        "--top",
-        type=int,
-        help="Optional maximum number of ranked templates to print.",
-    )
-    rank_ds_templates.add_argument(
-        "--exclude-supporting-only",
-        action="store_true",
-        help="Exclude supporting-only catalog templates from the ranking output.",
-    )
-    rank_ds_templates.set_defaults(handler=run_rank_ds_templates)
-    validate_catalog = subparsers.add_parser(
-        "validate-ds-template-catalog",
-        help="Validate curated DS template catalog entries against local save bytes.",
-    )
-    validate_catalog.add_argument(
-        "--root",
-        default=".",
-        help="Root used to resolve relative catalog paths. Defaults to the current directory.",
-    )
-    validate_catalog.add_argument(
-        "--exclude-supporting-only",
-        action="store_true",
-        help="Skip supporting-only catalog templates during validation.",
-    )
-    validate_catalog.set_defaults(handler=run_validate_ds_template_catalog)
-    batch_auto = add_resolution_args(
-        subparsers.add_parser(
-            "batch-auto-snes-to-ds",
-            help="Dry-run auto SNES-to-DS migration across a SNES fixture manifest.",
-        )
-    )
-    batch_auto.add_argument(
-        "--manifest",
-        required=True,
-        help="Path to a validated fixture manifest containing SNES raw fixtures.",
-    )
-    batch_auto.add_argument(
-        "--dry-run",
-        action="store_true",
-        help="Required. Batch mode currently emits dry-run planning reports only.",
-    )
-    batch_auto.add_argument(
-        "--out-report",
-        required=True,
-        help="Path to write the aggregate batch JSON report.",
-    )
-    batch_auto.add_argument(
-        "--template-root",
-        default=".",
-        help="Root used to resolve relative curated DS template paths.",
-    )
-    batch_auto.add_argument(
-        "--target-profile",
-        choices=[profile.profile_id for profile in available_target_profiles()],
-        help=(
-            "Capability-profile override. Defaults to chrono_trigger.ds.default, "
-            "matching the standard auto migration surface."
-        ),
-    )
-    batch_auto.add_argument(
-        "--exclude-supporting-only",
-        action="store_true",
-        help="Do not consider supporting-only catalog templates.",
-    )
-    batch_auto.set_defaults(handler=run_batch_auto_snes_to_ds)
-    summarize_batch_auto = subparsers.add_parser(
-        "summarize-batch-auto-snes-to-ds",
-        help="Aggregate one or more batch auto SNES-to-DS JSON reports.",
-    )
-    summarize_batch_auto.add_argument(
-        "paths",
-        nargs="+",
-        help="Path(s) to batch-auto-snes-to-ds JSON reports.",
-    )
-    summarize_batch_auto.set_defaults(handler=run_summarize_batch_auto_snes_to_ds)
-    auto_snes_to_ds = add_resolution_args(
-        subparsers.add_parser(
-            "auto-snes-to-ds",
-            help=(
-                "Primary workflow: auto-pick the best curated DS template and "
-                "convert one SNES slot."
-            ),
-        )
-    )
-    auto_snes_to_ds.add_argument(
-        "--snes",
-        required=True,
-        help="Path to a raw Chrono Trigger SNES save.",
-    )
-    auto_snes_to_ds.add_argument(
-        "--snes-slot",
-        required=True,
-        type=int,
-        choices=(1, 2, 3),
-        help="1-based SNES source slot number.",
-    )
-    auto_snes_to_ds.add_argument(
-        "--target-profile",
-        choices=[profile.profile_id for profile in available_target_profiles()],
-        help=(
-            "Maintenance/debug capability-profile override. Defaults to "
-            "chrono_trigger.ds.default, which uses the standard migration write "
-            "surface behind auto template-selection policy gates. Legacy "
-            "safe_v1/safe_v2 ids remain available for compatibility and debugging."
-        ),
-    )
-    auto_snes_to_ds.add_argument(
-        "--exclude-supporting-only",
-        action="store_true",
-        help="Do not auto-pick supporting-only catalog templates.",
-    )
-    auto_snes_to_ds.add_argument(
-        "--allow-untrusted-template",
-        action="store_true",
-        help=(
-            "Allow real writes when the best curated template is risky, unknown, "
-            "or supporting-only. Incompatible templates remain blocked."
-        ),
-    )
-    auto_snes_to_ds.add_argument(
-        "--out",
-        help="Output path for the converted DS save. Required unless --dry-run is used.",
-    )
-    auto_snes_to_ds.add_argument(
-        "--dry-run",
-        action="store_true",
-        help="Print the resolved conversion plan JSON instead of writing an output save.",
-    )
-    auto_snes_to_ds.add_argument(
-        "--json-report",
-        help="Optional path to write a machine-readable conversion report JSON.",
-    )
-    auto_output_group = auto_snes_to_ds.add_mutually_exclusive_group()
-    auto_output_group.add_argument(
-        "--output-raw",
-        action="store_true",
-        help="Force raw .sav output. This is also the default for auto-selected templates.",
-    )
-    auto_output_group.add_argument(
-        "--output-dsv",
-        action="store_true",
-        help="Wrap the selected raw template output as DeSmuME .dsv.",
-    )
-    auto_snes_to_ds.set_defaults(handler=run_auto_snes_to_ds)
-    inspect_ds_raw = subparsers.add_parser(
-        "inspect-ds-raw",
-        help="Inspect one raw Chrono Trigger DS save and print a JSON summary.",
-    )
-    inspect_ds_raw.add_argument("path", help="Path to a raw Chrono Trigger DS .sav file.")
-    inspect_ds_raw.set_defaults(handler=run_inspect_ds_raw)
-    snapshot_ds_raw = subparsers.add_parser(
-        "snapshot-ds-raw",
-        help="Write a JSON inspection snapshot next to one raw Chrono Trigger DS save.",
-    )
-    snapshot_ds_raw.add_argument("path", help="Path to a raw Chrono Trigger DS .sav file.")
-    snapshot_ds_raw.add_argument(
-        "--out",
-        help="Optional output path for the JSON snapshot. Defaults to <input>.inspect.json.",
-    )
-    snapshot_ds_raw.set_defaults(handler=run_snapshot_ds_raw)
-    compare_ds_raw = subparsers.add_parser(
-        "compare-ds-raw",
-        help="Compare two raw Chrono Trigger DS saves and print a JSON diff summary.",
-    )
-    compare_ds_raw.add_argument("before", help="Path to the baseline raw Chrono Trigger DS .sav.")
-    compare_ds_raw.add_argument("after", help="Path to the changed raw Chrono Trigger DS .sav.")
-    compare_ds_raw.set_defaults(handler=run_compare_ds_raw)
-    validate_ds_runtime_crosswalk = subparsers.add_parser(
-        "validate-ds-runtime-crosswalk",
-        help=(
-            "Predict or validate observed DS save-to-runtime RAM mirror regions "
-            "for one slot."
-        ),
-    )
-    validate_ds_runtime_crosswalk.add_argument(
-        "path",
-        help="Path to a raw Chrono Trigger DS .sav file.",
-    )
-    validate_ds_runtime_crosswalk.add_argument(
-        "--ds-slot",
-        type=int,
-        choices=(1, 2, 3),
-        default=3,
-        help="1-based DS save slot to validate. Defaults to 3.",
-    )
-    validate_ds_runtime_crosswalk.add_argument(
-        "--ram-dump",
-        help=(
-            "Optional runtime RAM dump to compare against. Supports binary dumps "
-            "or whitespace-separated byte-hex dumps."
-        ),
-    )
-    validate_ds_runtime_crosswalk.set_defaults(
-        handler=run_validate_ds_runtime_crosswalk
-    )
-    summarize_ds_compare_reports_parser = subparsers.add_parser(
-        "summarize-ds-compare-reports",
-        help="Aggregate saved compare-ds-raw JSON reports into one corpus summary.",
-    )
-    summarize_ds_compare_reports_parser.add_argument(
-        "paths",
-        nargs="+",
-        help="Path(s) to saved compare-ds-raw JSON reports.",
-    )
-    summarize_ds_compare_reports_parser.set_defaults(
-        handler=run_summarize_ds_compare_reports
-    )
-    summarize_ds_inspection_reports_parser = subparsers.add_parser(
-        "summarize-ds-inspection-reports",
-        help=(
-            "Aggregate saved inspect-ds-raw or snapshot-ds-raw JSON reports "
-            "into one corpus summary."
-        ),
-    )
-    summarize_ds_inspection_reports_parser.add_argument(
-        "paths",
-        nargs="+",
-        help="Path(s) to saved DS inspection JSON reports.",
-    )
-    summarize_ds_inspection_reports_parser.set_defaults(
-        handler=run_summarize_ds_inspection_reports
-    )
-    inspect_snes_raw = subparsers.add_parser(
-        "inspect-snes-raw",
-        help="Inspect one raw Chrono Trigger SNES save and print a JSON summary.",
-    )
-    inspect_snes_raw.add_argument("path", help="Path to a raw Chrono Trigger SNES .srm file.")
-    inspect_snes_raw.set_defaults(handler=run_inspect_snes_raw)
-    snapshot_snes_raw = subparsers.add_parser(
-        "snapshot-snes-raw",
-        help="Write a JSON inspection snapshot next to one raw Chrono Trigger SNES save.",
-    )
-    snapshot_snes_raw.add_argument("path", help="Path to a raw Chrono Trigger SNES .srm file.")
-    snapshot_snes_raw.add_argument(
-        "--out",
-        help="Optional output path for the JSON snapshot. Defaults to <input>.inspect.json.",
-    )
-    snapshot_snes_raw.set_defaults(handler=run_snapshot_snes_raw)
-    probe_fixture = subparsers.add_parser(
-        "probe-fixture",
-        help="Fingerprint one local save fixture and report which known formats parse.",
-    )
-    probe_fixture.add_argument("path", help="Path to one local save fixture file.")
-    probe_fixture.set_defaults(handler=run_probe_fixture)
-    index_fixture = subparsers.add_parser(
-        "index-fixture-corpus",
-        help="Recursively index likely save fixtures under one local root path.",
-    )
-    index_fixture.add_argument("root", help="Root directory or file to index.")
-    index_fixture.set_defaults(handler=run_index_fixture_corpus)
-    validate_fixture = subparsers.add_parser(
-        "validate-fixture-manifest",
-        help="Validate one fixture provenance manifest against local files.",
-    )
-    validate_fixture.add_argument("path", help="Path to one fixture manifest JSON file.")
-    validate_fixture.set_defaults(handler=run_validate_fixture_manifest)
-    return parser
 
 
 def _selected_output_wrapper(args: argparse.Namespace) -> Literal["match_input", "raw", "dsv"]:
@@ -698,15 +218,11 @@ def _raise_for_existing_alias(
 
     try:
         if left_path.samefile(right_path):
-            raise SaveconvError(
-                f"{right_label} must not reuse the same path as {left_label}"
-            )
+            raise SaveconvError(f"{right_label} must not reuse the same path as {left_label}")
     except OSError:
         try:
             if os.path.samestat(left_path.stat(), right_path.stat()):
-                raise SaveconvError(
-                    f"{right_label} must not reuse the same path as {left_label}"
-                )
+                raise SaveconvError(f"{right_label} must not reuse the same path as {left_label}")
         except OSError as exc:
             raise SaveconvError(
                 f"could not verify whether {right_label} reuses the same path as {left_label}"
@@ -763,9 +279,7 @@ def _finalize_execution_output(
     output_bytes = cast(bytes | None, dynamic_execution.output_bytes)
     if dry_run:
         if report_path is not None:
-            pending_writes = _stage_pending_writes(
-                ((report_path, _json_bytes(report.to_dict())),)
-            )
+            pending_writes = _stage_pending_writes(((report_path, _json_bytes(report.to_dict())),))
             _commit_staged_writes(pending_writes)
         print(json.dumps(plan.to_dict(), ensure_ascii=False, indent=2))
         return 0
@@ -1115,9 +629,7 @@ def run_summarize_batch_auto_snes_to_ds(args: argparse.Namespace) -> int:
     """Aggregate one or more batch auto SNES-to-DS JSON reports."""
 
     try:
-        summary = summarize_batch_auto_snes_to_ds_reports(
-            [Path(path) for path in args.paths]
-        )
+        summary = summarize_batch_auto_snes_to_ds_reports([Path(path) for path in args.paths])
     except (OSError, SaveconvError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
@@ -1270,9 +782,7 @@ def _prepare_auto_snes_to_ds_execution(
         )
     override_requested = bool(args.allow_untrusted_template)
     override_used = (
-        selection_policy.action == "require_override"
-        and not args.dry_run
-        and override_requested
+        selection_policy.action == "require_override" and not args.dry_run and override_requested
     )
     if (
         selection_policy.action == "require_override"
@@ -1470,9 +980,7 @@ def run_snapshot_snes_raw(args: argparse.Namespace) -> int:
     """Write one SNES inspection report to disk and print the output path."""
 
     input_path = Path(args.path)
-    output_path = (
-        Path(args.out) if args.out is not None else default_snes_snapshot_path(input_path)
-    )
+    output_path = Path(args.out) if args.out is not None else default_snes_snapshot_path(input_path)
     try:
         _validate_distinct_paths((("input", input_path), ("--out", output_path)))
         written_path = write_snes_raw_inspection_snapshot(input_path, output_path=output_path)

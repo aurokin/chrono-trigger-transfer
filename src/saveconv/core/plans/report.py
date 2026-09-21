@@ -41,7 +41,7 @@ TargetTemplateBandId = Literal[
 ]
 TemplateBandConfidence = Literal["strong", "moderate", "weak", "unknown"]
 TemplateClassification = Literal["compatible", "risky", "incompatible", "unknown"]
-PlayableOutputClassification = Literal["matches_template", "shifted", "unknown"]
+TemplateBandClassification = Literal["matches_template", "shifted", "unknown"]
 TemplateSelectionRole = Literal["primary", "alternate", "supporting_only"]
 TemplateSupportLevel = Literal["trusted", "supporting_only"]
 TemplateSelectionPolicyAction = Literal["allow", "require_override", "block"]
@@ -139,8 +139,10 @@ class TemplatePartyMatchPayload(TypedDict):
     reason: str | None
 
 
-class PlayableOutputValidationPayload(TypedDict):
-    classification: PlayableOutputClassification
+class TemplateBandValidationPayload(TypedDict):
+    """Static comparison of the selected template and output progression bands."""
+
+    classification: TemplateBandClassification
     source_output_classification: TemplateClassification
     selected_template_band: TargetTemplateCompatibilityBand
     output_band: TargetTemplateCompatibilityBand
@@ -194,7 +196,7 @@ class ConversionReport:
     byte_diff_summary: dict[str, object] | None = None
     template_compatibility: TemplateCompatibilityPayload | None = None
     template_selection: TemplateSelectionPayload | None = None
-    playable_output_validation: PlayableOutputValidationPayload | None = None
+    template_band_validation: TemplateBandValidationPayload | None = None
     runtime_crosswalk_validation: dict[str, object] | None = None
     outcome_summary: OutcomeSummaryPayload | None = None
 
@@ -210,7 +212,7 @@ class ConversionReport:
                 blocked_field_groups=self.blocked_field_groups,
                 template_compatibility=self.template_compatibility,
                 template_selection=self.template_selection,
-                playable_output_validation=self.playable_output_validation,
+                template_band_validation=self.template_band_validation,
             )
         return {
             "status": self.status,
@@ -235,7 +237,7 @@ class ConversionReport:
             "byte_diff_summary": self.byte_diff_summary,
             "template_compatibility": self.template_compatibility,
             "template_selection": self.template_selection,
-            "playable_output_validation": self.playable_output_validation,
+            "template_band_validation": self.template_band_validation,
             "runtime_crosswalk_validation": self.runtime_crosswalk_validation,
         }
 
@@ -276,21 +278,17 @@ def _compatibility_status(
     return "ok" if classification == "compatible" else "warning"
 
 
-def _playable_output_status(
-    playable_output_validation: PlayableOutputValidationPayload | None,
+def _template_band_status(
+    template_band_validation: TemplateBandValidationPayload | None,
 ) -> ReportStatus:
-    if playable_output_validation is None:
+    if template_band_validation is None:
         return "ok"
-    classification = playable_output_validation.get("classification")
+    classification = template_band_validation.get("classification")
     return "ok" if classification == "matches_template" else "warning"
 
 
 def _field_group_from_field_path(field: str) -> str | None:
-    remainder = (
-        field.removeprefix("canonical.")
-        if field.startswith("canonical.")
-        else field
-    )
+    remainder = field.removeprefix("canonical.") if field.startswith("canonical.") else field
     remainder = remainder.split(".", 1)[0]
     remainder = remainder.split("[", 1)[0]
     return remainder or None
@@ -328,13 +326,13 @@ def _template_selection_immediately_blocks(
     )
 
 
-def _continuation_from_playable_output(
+def _continuation_from_template_band(
     *,
-    playable_output_validation: PlayableOutputValidationPayload,
+    template_band_validation: TemplateBandValidationPayload,
     template_selection: TemplateSelectionPayload | None,
 ) -> ContinuationStatus:
-    classification = playable_output_validation["classification"]
-    source_output = playable_output_validation["source_output_classification"]
+    classification = template_band_validation["classification"]
+    source_output = template_band_validation["source_output_classification"]
     if classification == "matches_template":
         if (
             source_output == "compatible"
@@ -362,7 +360,7 @@ def _derive_continuation_status(
     *,
     template_compatibility: TemplateCompatibilityPayload | None,
     template_selection: TemplateSelectionPayload | None,
-    playable_output_validation: PlayableOutputValidationPayload | None,
+    template_band_validation: TemplateBandValidationPayload | None,
 ) -> ContinuationStatus:
     template_classification = (
         None if template_compatibility is None else template_compatibility["classification"]
@@ -373,9 +371,9 @@ def _derive_continuation_status(
         return "blocked"
     if _template_selection_override_required(template_selection):
         return "risky"
-    if playable_output_validation is not None:
-        return _continuation_from_playable_output(
-            playable_output_validation=playable_output_validation,
+    if template_band_validation is not None:
+        return _continuation_from_template_band(
+            template_band_validation=template_band_validation,
             template_selection=template_selection,
         )
     return _continuation_from_template_classification(template_classification)
@@ -424,7 +422,7 @@ def _build_outcome_summary(
     blocked_field_groups: tuple[BlockedFieldGroup, ...],
     template_compatibility: TemplateCompatibilityPayload | None,
     template_selection: TemplateSelectionPayload | None,
-    playable_output_validation: PlayableOutputValidationPayload | None,
+    template_band_validation: TemplateBandValidationPayload | None,
 ) -> OutcomeSummaryPayload:
     transferred_groups = {
         group
@@ -443,16 +441,12 @@ def _build_outcome_summary(
         "transferred": _sorted_group_list(transferred_groups),
         "preserved": _sorted_group_list(preserved_groups),
         "blocked": _sorted_group_list(blocked_groups),
-        "preservation_posture": _build_preservation_posture(
-            preserved_target_features
-        ),
-        "resolution_status": (
-            "needs_decision" if unresolved_decision_requests else "resolved"
-        ),
+        "preservation_posture": _build_preservation_posture(preserved_target_features),
+        "resolution_status": ("needs_decision" if unresolved_decision_requests else "resolved"),
         "continuation_status": _derive_continuation_status(
             template_compatibility=template_compatibility,
             template_selection=template_selection,
-            playable_output_validation=playable_output_validation,
+            template_band_validation=template_band_validation,
         ),
     }
 
@@ -588,9 +582,7 @@ def _normalize_template_selection(
             action in {"allow", "require_override", "block"}
             and (override_flag is None or isinstance(override_flag, str))
             and isinstance(reasons, list)
-            and not any(
-                not isinstance(item, str) for item in cast(list[object], reasons)
-            )
+            and not any(not isinstance(item, str) for item in cast(list[object], reasons))
         )
     valid_party_match = False
     if isinstance(party_match, dict):
@@ -604,9 +596,7 @@ def _normalize_template_selection(
             and isinstance(source_party, list)
             and not any(not isinstance(item, str) for item in cast(list[object], source_party))
             and isinstance(candidate_party, list)
-            and not any(
-                not isinstance(item, str) for item in cast(list[object], candidate_party)
-            )
+            and not any(not isinstance(item, str) for item in cast(list[object], candidate_party))
             and (reason is None or isinstance(reason, str))
             and candidate_party == active_party
         )
@@ -620,11 +610,7 @@ def _normalize_template_selection(
         label = spawn_mapping.get("label")
         band_id = spawn_mapping.get("band_id")
         reasons = spawn_mapping.get("reasons")
-        profile = (
-            _SAFE_SPAWN_PROFILES.get(profile_id)
-            if isinstance(profile_id, str)
-            else None
-        )
+        profile = _SAFE_SPAWN_PROFILES.get(profile_id) if isinstance(profile_id, str) else None
         if profile is not None:
             spawn_profile_band_id = profile.get("band_id")
             spawn_profile_level = profile.get("level")
@@ -645,10 +631,7 @@ def _normalize_template_selection(
             and profile is not None
             and profile_id == spawn_profile_id
             and band_id == spawn_profile_band_id
-            and (
-                support_level != "supporting_only"
-                or level == "supporting_only"
-            )
+            and (support_level != "supporting_only" or level == "supporting_only")
             and (
                 level == spawn_profile_level
                 or (
@@ -683,12 +666,12 @@ def _normalize_template_selection(
     return cast(TemplateSelectionPayload, payload)
 
 
-def _normalize_playable_output_validation(
-    playable_output_validation: object | None,
-) -> PlayableOutputValidationPayload | None:
-    if playable_output_validation is None:
+def _normalize_template_band_validation(
+    template_band_validation: object | None,
+) -> TemplateBandValidationPayload | None:
+    if template_band_validation is None:
         return None
-    payload = playable_output_validation
+    payload = template_band_validation
     if not isinstance(payload, dict):
         to_dict = getattr(payload, "to_dict", None)
         if not callable(to_dict):
@@ -727,7 +710,7 @@ def _normalize_playable_output_validation(
         not isinstance(item, str) for item in cast(list[object], reasons)
     ):
         return None
-    return cast(PlayableOutputValidationPayload, payload)
+    return cast(TemplateBandValidationPayload, payload)
 
 
 def build_conversion_report(
@@ -739,23 +722,21 @@ def build_conversion_report(
     byte_diff_summary: dict[str, object] | None = None,
     template_compatibility: object | None = None,
     template_selection: object | None = None,
-    playable_output_validation: object | None = None,
+    template_band_validation: object | None = None,
     runtime_crosswalk_validation: dict[str, object] | None = None,
 ) -> ConversionReport:
     """Build a conversion report directly from one resolved conversion plan."""
 
     derived_status = derive_report_status(plan) if status is None else status
-    normalized_template_compatibility = _normalize_template_compatibility(
-        template_compatibility
-    )
+    normalized_template_compatibility = _normalize_template_compatibility(template_compatibility)
     normalized_template_selection = _normalize_template_selection(template_selection)
-    normalized_playable_output_validation = _normalize_playable_output_validation(
-        playable_output_validation
+    normalized_template_band_validation = _normalize_template_band_validation(
+        template_band_validation
     )
     compatibility_status = _compatibility_status(normalized_template_compatibility)
-    playable_output_status = _playable_output_status(normalized_playable_output_validation)
+    template_band_status = _template_band_status(normalized_template_band_validation)
     final_status = derived_status
-    for candidate in (compatibility_status, playable_output_status):
+    for candidate in (compatibility_status, template_band_status):
         if _status_rank(candidate) > _status_rank(final_status):
             final_status = candidate
     return ConversionReport(
@@ -781,7 +762,7 @@ def build_conversion_report(
         byte_diff_summary=byte_diff_summary,
         template_compatibility=normalized_template_compatibility,
         template_selection=normalized_template_selection,
-        playable_output_validation=normalized_playable_output_validation,
+        template_band_validation=normalized_template_band_validation,
         runtime_crosswalk_validation=runtime_crosswalk_validation,
         outcome_summary=_build_outcome_summary(
             mapped_fields=plan.mapped_fields(),
@@ -790,6 +771,6 @@ def build_conversion_report(
             blocked_field_groups=plan.blocked_field_groups,
             template_compatibility=normalized_template_compatibility,
             template_selection=normalized_template_selection,
-            playable_output_validation=normalized_playable_output_validation,
+            template_band_validation=normalized_template_band_validation,
         ),
     )

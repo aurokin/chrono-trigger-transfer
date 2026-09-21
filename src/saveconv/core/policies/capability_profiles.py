@@ -49,9 +49,16 @@ CHRONO_TRIGGER_DS_DEFAULT = CapabilityProfile(
     profile_id="chrono_trigger.ds.default",
     game="chrono-trigger",
     target_format="ds-raw",
-    write_enabled_field_groups=frozenset({
-        "names", "resources", "party", "characters", "inventory", "progress",
-    }),
+    write_enabled_field_groups=frozenset(
+        {
+            "names",
+            "resources",
+            "party",
+            "characters",
+            "inventory",
+            "progress",
+        }
+    ),
     description=(
         "Default SNES->DS migration profile for names, resources, party, confirmed "
         "character stats and equipment, timer mirroring, and template-aware inventory "
@@ -64,9 +71,7 @@ CHRONO_TRIGGER_DS_SAFE_V2 = CapabilityProfile(
     game="chrono-trigger",
     target_format="ds-raw",
     write_enabled_field_groups=CHRONO_TRIGGER_DS_DEFAULT.write_enabled_field_groups,
-    description=(
-        "Legacy compatibility alias matching the default SNES->DS migration profile."
-    ),
+    description=("Legacy compatibility alias matching the default SNES->DS migration profile."),
 )
 
 CHRONO_TRIGGER_SNES_SAFE_V1 = CapabilityProfile(
@@ -81,10 +86,19 @@ CHRONO_TRIGGER_SNES_DEFAULT = CapabilityProfile(
     profile_id="chrono_trigger.snes.default",
     game="chrono-trigger",
     target_format="snes-raw",
-    write_enabled_field_groups=frozenset({"names", "resources", "party", "progress"}),
+    write_enabled_field_groups=frozenset(
+        {
+            "names",
+            "resources",
+            "party",
+            "progress",
+            "inventory",
+            "characters",
+        }
+    ),
     description=(
-        "Minimal DS->SNES write profile for names, gold, save count, active party, "
-        "and play-time writes."
+        "DS->SNES write profile for names, resources, party, verified character fields, "
+        "shared ordinary inventory, and play time; template key items and story are preserved."
     ),
 )
 

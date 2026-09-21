@@ -18,31 +18,43 @@ from saveconv.games.chrono_trigger.adapters.ds import (
     CHAR_ARMOR_OFFSET,
     CHAR_BASE_EVADE_OFFSET,
     CHAR_BASE_HIT_OFFSET,
+    CHAR_BASE_MAGDEF_OFFSET,
     CHAR_BASE_MAGIC_OFFSET,
+    CHAR_BASE_MAX_HP_OFFSET,
     CHAR_BASE_POWER_OFFSET,
     CHAR_BASE_SPEED_OFFSET,
     CHAR_BASE_STAMINA_OFFSET,
+    CHAR_CURRENT_ATTACK_OFFSET,
+    CHAR_CURRENT_DEFENSE_OFFSET,
     CHAR_CURRENT_EVADE_OFFSET,
     CHAR_CURRENT_HIT_OFFSET,
+    CHAR_CURRENT_MAGDEF_OFFSET,
     CHAR_CURRENT_MAGIC_OFFSET,
     CHAR_CURRENT_POWER_OFFSET,
     CHAR_CURRENT_SPEED_OFFSET,
     CHAR_CURRENT_STAMINA_OFFSET,
+    CHAR_EXP_OFFSET,
     CHAR_HELMET_OFFSET,
     CHAR_HP_OFFSET,
     CHAR_LEVEL_OFFSET,
-    CHAR_MAX_HP_MIRROR_OFFSET,
     CHAR_MAX_HP_OFFSET,
     CHAR_MAX_MP_OFFSET,
     CHAR_MP_OFFSET,
+    CHAR_NEXT_LEVEL_EXP_OFFSET,
     CHAR_WEAPON_OFFSET,
     STATUS_BLOCK_OFFSET,
     STATUS_BLOCK_SIZE,
 )
 from saveconv.games.chrono_trigger.adapters.snes import CHARACTER_NAMES
-from saveconv.games.chrono_trigger.crosswalk import snes_equipment_to_ds
+from saveconv.games.chrono_trigger.crosswalk import snes_to_ds_item
 from saveconv.games.chrono_trigger.ir import CharacterCanonicalDict, ChronoTriggerIr
+from saveconv.games.chrono_trigger.planners.character_fields import (
+    character_preservation_losses,
+    field_is_confirmed,
+    progression_preservation_reason,
+)
 from saveconv.games.chrono_trigger.planners.common import blocked_plan, planner_meta
+from saveconv.games.chrono_trigger.planners.techs import emit_tech_state
 
 
 class CharactersPlanner:
@@ -60,7 +72,7 @@ class CharactersPlanner:
         profile: CapabilityProfile,
         policy: ConversionPolicy,
     ):
-        del target, policy
+        del policy
         source_ir = source
         if not isinstance(source_ir, ChronoTriggerIr):
             raise TypeError("characters planner expects ChronoTriggerIr source")
@@ -78,9 +90,10 @@ class CharactersPlanner:
                 reason="target profile does not allow characters writes",
             )
         characters = source_ir.canonical["characters"]
-        stats_confirmed = source_ir.confidence.get("canonical.characters.stats") == "confirmed"
-        equip_confirmed = source_ir.confidence.get("canonical.characters.equipment") == "confirmed"
-        if not stats_confirmed and not equip_confirmed:
+        if not any(
+            key.startswith("canonical.characters.") and value == "confirmed"
+            for key, value in source_ir.confidence.items()
+        ):
             return blocked_plan(
                 meta,
                 field_group=self.field_group,
@@ -92,8 +105,9 @@ class CharactersPlanner:
         losses: list[PlanLoss] = []
         preserved: list[PreservedTargetFeature] = []
 
+        loadouts_safe = True
         for char_index, name in enumerate(CHARACTER_NAMES):
-            _emit_character_fields(
+            transferred = _emit_character_fields(
                 writes=writes,
                 losses=losses,
                 issues=issues,
@@ -101,27 +115,20 @@ class CharactersPlanner:
                 name=name,
                 block_base=STATUS_BLOCK_OFFSET + char_index * STATUS_BLOCK_SIZE,
                 char_data=cast(CharacterCanonicalDict, characters[name]),
-                stats_confirmed=stats_confirmed,
-                equip_confirmed=equip_confirmed,
+                source=source_ir,
             )
+            loadouts_safe = loadouts_safe and transferred
 
-        reason = (
-            "Attack, defense, magic defense, and learned techs remain from the template; "
-            "transferred stats and equipment do not establish combat fidelity"
+        emit_tech_state(
+            source=source_ir,
+            target=target,
+            target_format=profile.target_format,
+            loadouts_safe=loadouts_safe,
+            writes=writes,
+            issues=issues,
+            losses=losses,
+            preserved=preserved,
         )
-        preserved.append(PreservedTargetFeature(
-            field="canonical.characters.combat_state",
-            class_="preserve_target",
-            reason=reason,
-        ))
-        issues.append(PlanIssue(
-            field_group=self.field_group,
-            field="canonical.characters.combat_state",
-            classification="preserve_target",
-            severity="warning",
-            message=reason,
-            default_action="preserve_target",
-        ))
 
         return ConversionPlan(
             meta=meta,
@@ -135,16 +142,24 @@ class CharactersPlanner:
 
 def _u8_write(field: str, offset: int, value: int) -> PatchWrite:
     return PatchWrite(
-        space="slot", field=field, offset=offset,
-        length=1, encoding="u8", planner="characters",
+        space="slot",
+        field=field,
+        offset=offset,
+        length=1,
+        encoding="u8",
+        planner="characters",
         value_preview=value,
     )
 
 
 def _u16_write(field: str, offset: int, value: int) -> PatchWrite:
     return PatchWrite(
-        space="slot", field=field, offset=offset,
-        length=2, encoding="u16le", planner="characters",
+        space="slot",
+        field=field,
+        offset=offset,
+        length=2,
+        encoding="u16le",
+        planner="characters",
         value_preview=value,
     )
 
@@ -158,108 +173,123 @@ def _emit_character_fields(
     name: str,
     block_base: int,
     char_data: CharacterCanonicalDict,
-    stats_confirmed: bool,
-    equip_confirmed: bool,
-) -> None:
-    level = char_data.get("level")
-    if level is not None:
-        writes.append(
-            _u8_write(
-                f"canonical.characters.{name}.level",
-                block_base + CHAR_LEVEL_OFFSET,
-                level,
-            )
+    source: ChronoTriggerIr,
+) -> bool:
+    if not char_data:
+        return False
+    equipment_writes = _equipment_writes(source, name, block_base, char_data.get("equipment", {}))
+    reason = progression_preservation_reason(source, name, char_data)
+    if reason is not None or equipment_writes is None:
+        reason = reason or (
+            "equipment lacks a confirmed same-category DS equivalent; "
+            "preserving the entire target character to keep combat stats coherent"
         )
-
-    hp = char_data.get("current_hp")
-    if hp is not None:
-        writes.append(
-            _u16_write(
-                f"canonical.characters.{name}.current_hp",
-                block_base + CHAR_HP_OFFSET,
-                hp,
-            )
-        )
-    max_hp = char_data.get("max_hp")
-    if max_hp is not None:
-        writes.append(
-            _u16_write(
-                f"canonical.characters.{name}.max_hp",
-                block_base + CHAR_MAX_HP_OFFSET,
-                max_hp,
-            )
-        )
-        writes.append(
-            _u16_write(
-                f"canonical.characters.{name}.max_hp_mirror",
-                block_base + CHAR_MAX_HP_MIRROR_OFFSET,
-                max_hp,
-            )
-        )
-
-    mp_fields = (
-        ("current_mp", CHAR_MP_OFFSET, char_data.get("current_mp")),
-        ("max_mp", CHAR_MAX_MP_OFFSET, char_data.get("max_mp")),
-    )
-    for field_name, offset, value in mp_fields:
-        if value is not None:
-            writes.append(
-                _u16_write(f"canonical.characters.{name}.{field_name}", block_base + offset, value)
-            )
-
-    exp = char_data.get("exp")
-    if exp is not None:
+        losses.extend(character_preservation_losses(name, char_data, reason))
         preserved.append(
             PreservedTargetFeature(
-                field=f"canonical.characters.{name}.exp",
+                field=f"canonical.characters.{name}",
                 class_="preserve_target",
-                reason=(
-                    "DS EXP field remains provisional; preserving target template value"
-                ),
+                reason=reason,
             )
         )
         issues.append(
             PlanIssue(
                 field_group="characters",
-                field=f"canonical.characters.{name}.exp",
-                classification="preserve_target",
+                field=f"canonical.characters.{name}",
+                classification="blocked",
                 severity="warning",
-                message=(
-                    "Level is transferred but EXP and next-level progress remain from the "
-                    "template; character progression may be inconsistent"
-                ),
+                message=reason,
                 default_action="preserve_target",
             )
         )
+        return False
 
-    stats = char_data.get("stats")
-    if stats is not None and stats_confirmed:
-        _emit_base_stats(writes, name, block_base, stats)
-        _emit_current_stats(writes, name, block_base, stats)
+    candidates: list[PatchWrite] = []
+    scalar_fields = (
+        ("level", CHAR_LEVEL_OFFSET, 1, char_data.get("level")),
+        ("current_hp", CHAR_HP_OFFSET, 2, char_data.get("current_hp")),
+        ("max_hp", CHAR_MAX_HP_OFFSET, 2, char_data.get("max_hp")),
+        ("base_max_hp", CHAR_BASE_MAX_HP_OFFSET, 2, char_data.get("base_max_hp")),
+        ("current_mp", CHAR_MP_OFFSET, 2, char_data.get("current_mp")),
+        ("max_mp", CHAR_MAX_MP_OFFSET, 2, char_data.get("max_mp")),
+    )
+    for field, offset, width, value in scalar_fields:
+        if value is not None:
+            encode = _u8_write if width == 1 else _u16_write
+            candidates.append(
+                encode(f"canonical.characters.{name}.{field}", block_base + offset, value)
+            )
 
-    equipment = char_data.get("equipment")
-    if equipment is not None and equip_confirmed:
-        _emit_equipment(writes, losses, issues, preserved, name, block_base, equipment)
+    exp = char_data.get("exp")
+    next_level_exp = char_data.get("next_level_exp")
+    assert exp is not None and next_level_exp is not None
+    candidates.append(
+        PatchWrite(
+            space="slot",
+            field=f"canonical.characters.{name}.exp",
+            offset=block_base + CHAR_EXP_OFFSET,
+            length=4,
+            encoding="u32le",
+            planner="characters",
+            value_preview=exp,
+        )
+    )
+    candidates.append(
+        _u16_write(
+            f"canonical.characters.{name}.next_level_exp",
+            block_base + CHAR_NEXT_LEVEL_EXP_OFFSET,
+            next_level_exp,
+        )
+    )
+
+    stats = char_data.get("stats", {})
+    _emit_base_stats(candidates, name, block_base, stats)
+    _emit_current_stats(candidates, name, block_base, stats)
+    assert equipment_writes is not None
+    writes.extend(equipment_writes)
+    prefix = f"canonical.characters.{name}."
+    for write in candidates:
+        if field_is_confirmed(source, name, write.field.removeprefix(prefix)):
+            writes.append(write)
+        else:
+            preserved.append(
+                PreservedTargetFeature(
+                    field=write.field,
+                    class_="preserve_target",
+                    reason="source field is unconfirmed",
+                )
+            )
+    return True
 
 
 def _emit_base_stats(
     writes: list[PatchWrite], name: str, block_base: int, stats: dict[str, int | None]
 ) -> None:
     base_fields = (
+        ("baseline_power", 0x3E),
+        ("baseline_stamina", 0x3F),
+        ("baseline_hit", 0x40),
+        ("baseline_evade", 0x41),
+        ("baseline_magic", 0x42),
+        ("baseline_magdef", 0x43),
         ("base_power", CHAR_BASE_POWER_OFFSET),
         ("base_stamina", CHAR_BASE_STAMINA_OFFSET),
         ("base_speed", CHAR_BASE_SPEED_OFFSET),
         ("base_magic", CHAR_BASE_MAGIC_OFFSET),
         ("base_hit", CHAR_BASE_HIT_OFFSET),
         ("base_evade", CHAR_BASE_EVADE_OFFSET),
+        ("base_magdef", CHAR_BASE_MAGDEF_OFFSET),
     )
     for stat_name, ds_offset in base_fields:
         value = stats.get(stat_name)
         if value is not None:
-            writes.append(_u8_write(
-                f"canonical.characters.{name}.stats.{stat_name}",
-                block_base + ds_offset, value,
-            ))
+            writes.append(
+                _u8_write(
+                    f"canonical.characters.{name}.stats.{stat_name}",
+                    block_base + ds_offset,
+                    value,
+                )
+            )
 
 
 def _emit_current_stats(
@@ -272,64 +302,47 @@ def _emit_current_stats(
         ("current_magic", CHAR_CURRENT_MAGIC_OFFSET),
         ("current_hit", CHAR_CURRENT_HIT_OFFSET),
         ("current_evade", CHAR_CURRENT_EVADE_OFFSET),
+        ("current_magdef", CHAR_CURRENT_MAGDEF_OFFSET),
+        ("current_attack", CHAR_CURRENT_ATTACK_OFFSET),
+        ("current_defense", CHAR_CURRENT_DEFENSE_OFFSET),
     )
     for stat_name, ds_offset in current_fields:
         value = stats.get(stat_name)
         if value is not None:
-            writes.append(_u8_write(
-                f"canonical.characters.{name}.stats.{stat_name}",
-                block_base + ds_offset, value,
-            ))
+            writes.append(
+                _u8_write(
+                    f"canonical.characters.{name}.stats.{stat_name}",
+                    block_base + ds_offset,
+                    value,
+                )
+            )
 
 
-def _emit_equipment(
-    writes: list[PatchWrite],
-    losses: list[PlanLoss],
-    issues: list[PlanIssue],
-    preserved: list[PreservedTargetFeature],
+def _equipment_writes(
+    source: ChronoTriggerIr,
     name: str,
     block_base: int,
     equipment: dict[str, int | None],
-) -> None:
+) -> list[PatchWrite] | None:
     slots = (
         ("weapon", CHAR_WEAPON_OFFSET),
         ("armor", CHAR_ARMOR_OFFSET),
         ("helmet", CHAR_HELMET_OFFSET),
         ("accessory", CHAR_ACCESSORY_OFFSET),
     )
-    for slot_name, ds_offset in slots:
-        snes_id = equipment.get(slot_name)
-        if snes_id is None or snes_id == 0:
-            writes.append(_u16_write(
-                f"canonical.characters.{name}.equipment.{slot_name}",
-                block_base + ds_offset, 0,
-            ))
-            continue
-        ds_id = snes_equipment_to_ds(snes_id)
-        if ds_id is None:
-            issues.append(PlanIssue(
-                field_group="characters",
-                field=f"canonical.characters.{name}.equipment.{slot_name}",
-                classification="lossy",
-                severity="warning",
-                message=(
-                    f"SNES equipment ID 0x{snes_id:02X} has no DS equivalent; "
-                    "preserving target"
-                ),
-            ))
-            preserved.append(PreservedTargetFeature(
-                field=f"canonical.characters.{name}.equipment.{slot_name}",
-                class_="preserve_target",
-                reason=f"SNES equipment ID 0x{snes_id:02X} has no DS equivalent",
-            ))
-            losses.append(PlanLoss(
-                field=f"canonical.characters.{name}.equipment.{slot_name}",
-                class_="lossy",
-                reason=f"SNES equipment ID 0x{snes_id:02X} has no DS equivalent",
-                source_value=snes_id,
-            ))
-            continue
-        writes.append(_u16_write(
-            f"canonical.characters.{name}.equipment.{slot_name}",
-            block_base + ds_offset, ds_id,
-        ))
+    writes: list[PatchWrite] = []
+    for slot, offset in slots:
+        value = equipment.get(slot)
+        if value is None or not field_is_confirmed(source, name, f"equipment.{slot}"):
+            return None
+        mapped = snes_to_ds_item(value) if value else None
+        if value != 0 and (mapped is None or mapped.category != slot):
+            return None
+        writes.append(
+            _u16_write(
+                f"canonical.characters.{name}.equipment.{slot}",
+                block_base + offset,
+                0 if mapped is None else mapped.ds_id,
+            )
+        )
+    return writes

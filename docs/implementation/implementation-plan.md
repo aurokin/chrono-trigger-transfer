@@ -4,14 +4,33 @@
 
 The goal is faithful Chrono Trigger SNES ↔ DS playthrough transport. Both
 conversion directions already parse, plan, patch a destination template, and
-recompute checksums. SNES → DS supports more player state than DS → SNES;
-neither direction transports story progression.
+recompute checksums. Both now support the confirmed character subset and
+shared inventory under direction-specific policies, plus coupled learned-tech/TP/magic
+state. Active-party changes are restricted to reordering the same unique members.
+Neither direction transports story progression or party availability.
 
 The [mapping matrix](../overview/mapping-matrix.md) records current ownership.
 The [task board](../../plans/task-board.yaml) tracks unfinished work. Earlier
-phase plans remain research history, not instructions to rebuild existing code.
+research notes retain historical evidence; they do not define parallel roadmaps.
 
-## Next acceptance target: one observed round trip
+## Established baseline and next acceptance target
+
+The [runtime experiment](runtime-mapping-corrections.md) demonstrated forward
+loading, an in-game DS save, reverse conversion, and a returned SNES load with
+the corrected clock. It also exposed level/EXP and combat-cache mismatches
+that survived the in-game save. Subsequent [controlled battles and ROM analysis](character-fidelity-validation.md)
+resolved EXP, next-level distance, base/effective HP, growth baselines, and combat
+stats. Converted-character battles and a returned SNES level-up have now been
+observed; general cross-platform story progression remains unsupported.
+
+The [converted gameplay experiment](converted-gameplay-validation.md) records
+DS battles, Cyclone use, a learned-tech transition, normal DS save/reload, reverse
+conversion, a returned SNES battle/level-up, and a normal SNES save followed by
+successful fresh-process reload. All bounded runtime stages are complete. This
+is partial acceptance of the broader goal: Cathedral access used an
+explicit manual DS position fixture, and the return used an independently
+advanced SNES checkpoint. Neither general story transport nor an uninterrupted
+converter-only playthrough round trip has been established.
 
 Choose one known-good SNES save and a DS template at a corresponding story point.
 Record the source/template hashes, slots, game versions, emulator/core versions,
@@ -36,18 +55,20 @@ reach a step, record the blocker and retain the last reproducible state.
 
 ## Prioritize fixes from the experiment
 
-- **Character fidelity:** verify EXP and level consistency with
-  controlled changes, and map learned tech state. Consult
-  [runtime mapping corrections](runtime-mapping-corrections.md). The earlier
+- **Character fidelity:** exercise transferred EXP, growth baselines, HP, and
+  combat stats through later level-ups and equipment changes; verify transferred
+  techs/TP and magic access through learning and dual/triple use. Consult
+  [character validation](character-fidelity-validation.md). The earlier
   [status](status-block-validation.md), [MP](status-mp-archive-pass.md), and
   [EXP](status-exp-archive-pass.md) archive notes retain superseded interpretations.
 - **Inventory fidelity:** current merging retains template-only items. Define and
   verify source-faithful handling of shared items and key items before changing
-  the [merge contract](inventory-merge-design.md). Map reverse inventory and
-  equipment only where representability is established.
+  the [merge contract](inventory-merge-design.md). Reverse ordinary-item
+  replacement is implemented; validate its retained key-item/story boundary.
 - **Progression fidelity:** identify coupled story/event flags, map/era/position,
   and party availability around the chosen event. Template ranking is a fallback
-  selection aid, not progression transfer. Start with
+  selection aid, not progression transfer. Equal story counters do not establish
+  checkpoint equivalence. Start with
   [progress validation](progress-validation.md) and
   [controlled-fixture design](progress-map-vs-story-controlled-fixture.md).
 - **Reverse coverage:** extend the existing DS → SNES planner and writer as

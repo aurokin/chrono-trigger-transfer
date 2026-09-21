@@ -1,4 +1,14 @@
-# Stream 1: NDS ROM Static Analysis
+# NDS ROM Static Analysis — Historical Investigation
+
+> This note retains earlier search methods, addresses, and dead ends. Its
+> discovery priorities and claims about missing ARM9 bindings are historical.
+> HP/MP, EXP, growth baselines, and battle fields now have newer evidence in
+> [character validation](../implementation/character-fidelity-validation.md).
+> Learned-tech, TP, and magic-gate bindings are recorded in the
+> [static evidence manifest](../../data/character_runtime_static_evidence.json);
+> the old `0x1F`-byte tech description below is not the complete mask layout.
+> Use the [mapping matrix](../overview/mapping-matrix.md) for write ownership and
+> the [implementation plan](../implementation/implementation-plan.md) for active work.
 
 This is the highest-leverage non-manual research stream. One careful session
 can resolve MP, EXP, era/world semantics, story/event flags, and several
@@ -108,9 +118,9 @@ Important boundary:
 
 ## Questions Closed By This Stream If Successful
 
-- Where is DS `current_mp` inside the 96-byte character block?
-- Is EXP at `+0x1C` the whole field, or paired with a level-progress word?
-- What are bytes `+0x16/+0x17` and `+0x48/+0x49` in the character block?
+- MP location was resolved by [runtime checks](../implementation/runtime-mapping-corrections.md); investigate consumers only when needed to explain gameplay behavior.
+- EXP `+0x1C` and next-level countdown `+0x3A` are mapped; see [character validation](../implementation/character-fidelity-validation.md).
+- Base/current accuracy, evasion, and combat caches are mapped; validate their behavior after cross-version equipment and level changes.
 - What encoding and bit width does the era/world indicator use?
 - Where do DS story/event flags live and what are their widths?
 - What is the meaning of the adjacent metadata at `0x0D5C` and `0x0D70`?
@@ -124,13 +134,13 @@ Important boundary:
 
 ## Supporting Inputs
 
-- [data/confirmed_ds_offsets.json](/home/auro/code/chrono_trigger_transfer/data/confirmed_ds_offsets.json)
+- [data/confirmed_ds_offsets.json](../../data/confirmed_ds_offsets.json)
   as ground truth for anchoring the disassembly.
-- [docs/reference/file-format-ds.md](/home/auro/code/chrono_trigger_transfer/docs/reference/file-format-ds.md)
+- [docs/reference/file-format-ds.md](../reference/file-format-ds.md)
   for the current DS format model.
-- [docs/research/action-replay-codes.md](/home/auro/code/chrono_trigger_transfer/docs/research/action-replay-codes.md)
+- [docs/research/action-replay-codes.md](action-replay-codes.md)
   for named RAM anchors recovered from public US-region AR listings.
-- [docs/implementation/reverse-engineering-scoreboard.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/reverse-engineering-scoreboard.md)
+- [docs/implementation/reverse-engineering-scoreboard.md](../implementation/reverse-engineering-scoreboard.md)
   for the open-question list this stream is trying to shrink.
 
 ## Required Tooling
@@ -256,7 +266,7 @@ Current foothold:
 - the first DS / Steam cross-corpus pass now strengthens `slot+0x0D41`:
   DS `0x0D41` shares the mask-like values `0xC0`, `0xE8`, `0xF8`, `0xFC`,
   and `0xFE` with Steam `0x0B18`. See
-  [ds-steam-gate-alignment.md](/home/auro/code/chrono_trigger_transfer/docs/research/ds-steam-gate-alignment.md).
+  [ds-steam-gate-alignment.md](ds-steam-gate-alignment.md).
 - the bridge should currently stay narrow:
   do not extend it yet to `0x02073219` or `0x0207321C`, because deeper overlay
   work now shows both bytes behaving like mutable selector/control state rather

@@ -151,6 +151,35 @@ def _make_plan() -> ConversionPlan:
     )
 
 
+@pytest.mark.parametrize(
+    "value,length,message",
+    [
+        (True, 2, "requires integer"),
+        (-1, 2, "out of range"),
+        (0x10000, 2, "out of range"),
+        (1, 1, "must have length 2"),
+    ],
+)
+def test_snes_writer_rejects_invalid_u16_writes(value: int, length: int, message: str) -> None:
+    plan = ConversionPlan(
+        meta=_make_plan().meta,
+        writes=(
+            PatchWrite(
+                space="slot",
+                field="canonical.characters.Crono.current_mp",
+                offset=0x207,
+                length=length,
+                encoding="u16le",
+                planner="characters",
+                value_preview=value,
+            ),
+        ),
+    )
+
+    with pytest.raises(SnesSlotWriterError, match=message):
+        SnesSlotWriter().apply_plan(_make_raw_file(), plan)
+
+
 def _changed_offsets(before: bytes, after: bytes) -> set[int]:
     return {index for index, (lhs, rhs) in enumerate(zip(before, after, strict=True)) if lhs != rhs}
 
@@ -379,7 +408,7 @@ def test_snes_slot_writer_rejects_bad_write_shapes_and_values() -> None:
                         field="x",
                         offset=0,
                         length=1,
-                        encoding="u16le",
+                        encoding="u32le",
                         planner="x",
                         value_preview=1,
                     ),

@@ -108,24 +108,48 @@ Offsets below are relative to `0x045C + i*0x60`.
 
 | Offset | Size | Current meaning |
 |---|---:|---|
-| `+0x08` | 2 | Max HP |
+| `+0x08` | 2 | Effective max HP, including equipment effects |
 | `+0x0A` | 2 | Current HP |
 | `+0x0C` | 2 | Max MP |
 | `+0x0E` | 2 | Current MP |
-| `+0x10` | 2 | Existing max-HP mirror hypothesis; retained write, not independently verified |
-| `+0x12..+0x17` | 6 | Base power, stamina, speed, magic, accuracy, evasion |
+| `+0x10` | 2 | Base max HP before equipment effects |
+| `+0x12..+0x18` | 7 | Base power, stamina, speed, magic, accuracy, evasion, magic defense |
 | `+0x19` | 1 | Level |
-| `+0x1C` | 4 | EXP candidate; preserve target |
+| `+0x1C` | 4 | Total EXP, cap 9,999,999 |
+| `+0x20` | 4 | Total TP |
 | `+0x32/+0x34/+0x36/+0x38` | 2 each | Weapon, armor, helmet, accessory |
-| `+0x44..+0x49` | 6 | Current power, stamina, speed, magic, accuracy, evasion |
+| `+0x3A` | 2 | EXP remaining to next level |
+| `+0x3C` | 2 | TP remaining to next tech |
+| `+0x3E..+0x43` | 6 | Growth baselines: power, stamina, accuracy, evasion, magic, magic defense |
+| `+0x44..+0x4C` | 9 | Current power, stamina, speed, magic, accuracy, evasion, magic defense, attack, defense |
 
-There is no verified level-copy field. `+0x18`, `+0x4A`, and `+0x4B` are
-not accuracy/evasion fields and remain outside this corrected write subset.
+There is no level-copy field. `+0x18`, `+0x4A`, and `+0x4B` are
+not accuracy/evasion fields; their meanings are listed above. See
+[character validation](../implementation/character-fidelity-validation.md) for
+ROM and controlled battle evidence, including the base/effective HP distinction.
 These observations do not independently establish every region or every
 unmapped status byte.
 
+### Learned techs and magic access
+
+| Slot offset | Length | Meaning |
+|---|---:|---|
+| `0x0C68` | 7 | Learned single-tech counts, 0..8 |
+| `0x0C6F` | 7 | Single masks, eight MSB-first bits per character |
+| `0x0C76` | 15 | Dual groups, upper three bits owned |
+| `0x0C85` | 15 | Triple groups, upper bit owned |
+| `0x0408` | 1 | Magic access, low seven character bits owned |
+
+Counts, learned masks, magic access, and character TP transfer together only
+with confirmed valid state and representable loadouts. Unrelated bits remain
+from the target. See [character evidence](../implementation/character-fidelity-validation.md).
+
 ### Inventory-related
-Each inventory entry is 4 bytes (`u16 id`, `u16 count`) according to `Item.cs`. [SRC-12]
+
+Each inventory entry is 4 bytes: `u16le id`, `u8 count` at `+2`, and an opaque
+byte at `+3` that the writer preserves. Direct ARM9 count consumers at
+`0202C188/0202C198/0202C1A4` use byte accesses and cap quantities at 99.
+This supersedes the reference editor's `u16 count` interpretation. [SRC-12]
 
 The editor groups them into these ranges: [SRC-09]
 
@@ -159,7 +183,7 @@ The editor groups them into these ranges: [SRC-09]
 - cross-version world/era/story mapping and location write safety
 - exact meaning of all bytes before absolute `0x28`
 - exact meaning of any bytes beyond the 3 visible slot blocks
-- complete reverse item/equipment write policy
+- complete treatment of DS-only item/equipment state beyond explicit reverse losses
 
 ## Hard safety rule for the writer
 
@@ -196,5 +220,7 @@ The conservative manual default `chrono_trigger.ds.safe_v1` owns:
 
 The broader `chrono_trigger.ds.default` profile also owns the corrected
 character subset, template-aware inventory merging, and timer plus mirror.
-EXP, learned techs, story, map/era/position, and unmapped bytes remain preserved.
+Confirmed learned-tech state, TP totals/countdowns, and magic access transfer
+together when all loadouts are representable; opaque bits remain preserved.
+Story, map/era/position, party availability, and unmapped bytes remain preserved.
 See the [mapping matrix](../overview/mapping-matrix.md) for the full boundary.

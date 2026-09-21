@@ -42,7 +42,7 @@
       "length": 560,
       "entry_size": 80,
       "entry_count": 7,
-      "notes": "Seven playable character blocks. SRC-06 also exposes an Epoch pseudo-entry at slot offset 0x430, outside this array."
+      "notes": "Seven playable character blocks. Tech counts follow at slot+0x430; this region is not an eighth playable-character record."
     },
     "party_members": {
       "offset": 1408,
@@ -75,11 +75,22 @@
         "hour_tens",
         "overflow_flag"
       ],
-      "counter_limits": [60, 60, 10, 6, 10, 10],
+      "counter_limits": [
+        60,
+        60,
+        10,
+        6,
+        10,
+        10
+      ],
       "max_seconds": 359999,
       "notes": "Nonzero overflow flag forces display 99:59; canonical decoding saturates at 99:59:59. Encoding resets frames and overflow flag to zero.",
       "runtime_evidence": "data/runtime_mapping_validation.json",
-      "rom_routines": ["C285AE", "C2F28D", "FFFA7B"]
+      "rom_routines": [
+        "C285AE",
+        "C2F28D",
+        "FFFA7B"
+      ]
     },
     "world": {
       "offset": 1523,
@@ -88,6 +99,41 @@
     "player_xy": {
       "offset": 1525,
       "length": 2
+    },
+    "tech_counts": {
+      "offset": 1072,
+      "length": 7,
+      "owned_bit_mask": 255,
+      "static_evidence": "data/character_runtime_static_evidence.json",
+      "notes": "Transport with coupled TP/counts/masks/magic state only when every source loadout can transfer; preserve unrelated flag bits."
+    },
+    "single_tech_masks": {
+      "offset": 1079,
+      "length": 7,
+      "owned_bit_mask": 255,
+      "static_evidence": "data/character_runtime_static_evidence.json",
+      "notes": "Transport with coupled TP/counts/masks/magic state only when every source loadout can transfer; preserve unrelated flag bits."
+    },
+    "dual_tech_masks": {
+      "offset": 1086,
+      "length": 15,
+      "owned_bit_mask": 224,
+      "static_evidence": "data/character_runtime_static_evidence.json",
+      "notes": "Transport with coupled TP/counts/masks/magic state only when every source loadout can transfer; preserve unrelated flag bits."
+    },
+    "triple_tech_masks": {
+      "offset": 1101,
+      "length": 15,
+      "owned_bit_mask": 128,
+      "static_evidence": "data/character_runtime_static_evidence.json",
+      "notes": "Transport with coupled TP/counts/masks/magic state only when every source loadout can transfer; preserve unrelated flag bits."
+    },
+    "magic_access_mask": {
+      "offset": 2019,
+      "length": 1,
+      "owned_bit_mask": 127,
+      "static_evidence": "data/character_runtime_static_evidence.json",
+      "notes": "Transport with coupled TP/counts/masks/magic state only when every source loadout can transfer; preserve unrelated flag bits."
     }
   },
   "character_entry": {
@@ -103,10 +149,6 @@
       },
       "current_hp": {
         "offset": 3,
-        "length": 2
-      },
-      "max_hp": {
-        "offset": 5,
         "length": 2
       },
       "current_mp": {
@@ -220,9 +262,51 @@
         "offset": 62,
         "length": 1
       },
-      "current_max_hp": {
+      "base_max_hp": {
+        "offset": 5,
+        "length": 2
+      },
+      "max_hp": {
         "offset": 63,
         "length": 2
+      },
+      "baseline_power": {
+        "offset": 47,
+        "length": 1
+      },
+      "baseline_stamina": {
+        "offset": 48,
+        "length": 1
+      },
+      "baseline_hit": {
+        "offset": 50,
+        "length": 1
+      },
+      "baseline_evade": {
+        "offset": 51,
+        "length": 1
+      },
+      "baseline_magic": {
+        "offset": 52,
+        "length": 1
+      },
+      "baseline_magdef": {
+        "offset": 53,
+        "length": 1
+      },
+      "total_tp": {
+        "offset": 22,
+        "length": 3,
+        "encoding": "u24le",
+        "static_evidence": "data/character_runtime_static_evidence.json",
+        "runtime_evidence": "data/character_progression_validation.json"
+      },
+      "next_tech_tp": {
+        "offset": 45,
+        "length": 2,
+        "encoding": "u16le",
+        "static_evidence": "data/character_runtime_static_evidence.json",
+        "runtime_evidence": "data/character_progression_validation.json"
       }
     }
   },

@@ -1,5 +1,9 @@
 # Runtime mapping corrections — 2026-09-21
 
+> Follow-up [character fidelity validation](character-fidelity-validation.md)
+> supersedes the EXP-preservation and max-HP-mirror interpretations below.
+> This initial experiment remains preserved as failure evidence.
+
 Normal cartridge-save loads exposed incorrect mappings that the synthetic tests
 had reproduced rather than independently checked. This evidence supersedes the
 earlier status-block, MP-search, and same-level EXP comparisons wherever those

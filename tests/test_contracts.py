@@ -350,9 +350,7 @@ def test_conversion_plan_serializes_schema_shape() -> None:
 
 
 def test_conversion_plan_schema_requires_nonempty_option_ids() -> None:
-    schema = json.loads(
-        Path("schemas/conversion-plan.schema.json").read_text(encoding="utf-8")
-    )
+    schema = json.loads(Path("schemas/conversion-plan.schema.json").read_text(encoding="utf-8"))
     decision_request = schema["properties"]["decision_requests"]["items"]
     options = decision_request["properties"]["options"]
     option_item = options["items"]
@@ -362,9 +360,7 @@ def test_conversion_plan_schema_requires_nonempty_option_ids() -> None:
 
 
 def test_fixture_manifest_schema_requires_hash_origin_and_usage() -> None:
-    schema = json.loads(
-        Path("schemas/fixture-manifest.schema.json").read_text(encoding="utf-8")
-    )
+    schema = json.loads(Path("schemas/fixture-manifest.schema.json").read_text(encoding="utf-8"))
     fixture = schema["properties"]["fixtures"]["items"]
     required = fixture["required"]
     origin = fixture["properties"]["origin"]
@@ -498,9 +494,7 @@ def test_conversion_report_serializes_schema_shape() -> None:
             "selection_policy": {
                 "action": "allow",
                 "override_flag": None,
-                "reasons": [
-                    "compatibility score is trusted enough for default auto-selection"
-                ],
+                "reasons": ["compatibility score is trusted enough for default auto-selection"],
             },
             "party_match": {
                 "classification": "exact",
@@ -517,7 +511,7 @@ def test_conversion_report_serializes_schema_shape() -> None:
             },
             "override_used": False,
         },
-        playable_output_validation={
+        template_band_validation={
             "classification": "matches_template",
             "source_output_classification": "risky",
             "selected_template_band": {
@@ -552,7 +546,7 @@ def test_conversion_report_serializes_schema_shape() -> None:
     )
     template_compatibility = cast(dict[str, Any], payload["template_compatibility"])
     template_selection = cast(dict[str, Any], payload["template_selection"])
-    playable_output_validation = cast(dict[str, Any], payload["playable_output_validation"])
+    template_band_validation = cast(dict[str, Any], payload["template_band_validation"])
     sidecar_recommendation = cast(dict[str, Any], payload["sidecar_recommendation"])
 
     assert payload["status"] == "warning"
@@ -592,9 +586,9 @@ def test_conversion_report_serializes_schema_shape() -> None:
     assert sidecar_recommendation["recommended"] is True
     assert sidecar_recommendation["filename_suffix"] == ".saveconv.sidecar.json"
     assert sidecar_recommendation["payload_keys"] == ["losses", "issues"]
-    assert playable_output_validation["classification"] == "matches_template"
-    assert playable_output_validation["source_output_classification"] == "risky"
-    assert playable_output_validation["output_band"]["band_id"] == "early_present"
+    assert template_band_validation["classification"] == "matches_template"
+    assert template_band_validation["source_output_classification"] == "risky"
+    assert template_band_validation["output_band"]["band_id"] == "early_present"
 
 
 def test_verified_party_ids_data_matches_ds_adapter_mapping() -> None:

@@ -3,9 +3,11 @@
 ## Project State
 
 - Python package managed with `uv`; CLI entry point is `ct-convert`.
-- Active shipping direction: Chrono Trigger SNES -> DS.
-- Preferred write mode: template-first patching of one DS slot.
-- Keep DS -> SNES and multi-game support scaffolded, not enabled by default.
+- Goal: faithful Chrono Trigger SNES <-> DS transport; both directions currently transfer partial state.
+- Patch only one selected slot in a target template; preserve unowned bytes.
+- Reverse writes exist for names, resources, party, and time; character/inventory/progression work remains incomplete.
+- Runtime mapping evidence: `docs/implementation/runtime-mapping-corrections.md`.
+- Keep multi-game support out of scope.
 
 ## First Read
 

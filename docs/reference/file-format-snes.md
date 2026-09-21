@@ -32,18 +32,21 @@ Per Data Crystal, each save slot is `0x0A00` bytes and includes at least the fol
 |---|---:|---|
 | `0x000` | 256 | Item Type array |
 | `0x100` | 256 | Item Count array |
-| `0x200` | 560 | Character block array (`8 * 0x50`) |
+| `0x200` | 560 | Seven playable character blocks (`7 * 0x50`) |
 | `0x580` | 3 | Active party members |
 | `0x59C` | 1 | Save count |
 | `0x5B0` | 48 | Name area (`8 * 6`) |
 | `0x5E0` | 3 | Gold |
-| `0x5E3` | 6 | Time (`MS, SS, MM, HH`) |
+| `0x5E3` | 6 | Clock counters: frames, seconds, minute ones/tens, hour ones/tens |
+| `0x5E9` | 1 | Clock overflow flag; nonzero displays `99:59` |
 | `0x5F3` | 2 | World |
 | `0x5F5` | 2 | Player X/Y |
 
 ## Confirmed character block structure
 
-Data Crystal describes each SNES character block as `0x50` bytes and lists these stable fields: [SRC-04]
+Each playable SNES character block is `0x50` bytes. The table combines the
+original source [SRC-04] with local editor corroboration correcting max MP and
+equipment order; see [runtime mapping corrections](../implementation/runtime-mapping-corrections.md).
 
 | Local offset within character block | Length | Meaning |
 |---|---:|---|
@@ -52,7 +55,7 @@ Data Crystal describes each SNES character block as `0x50` bytes and lists these
 | `0x03` | 2 | Current HP |
 | `0x05` | 2 | Max HP |
 | `0x07` | 2 | Current MP |
-| `0x09` | 2 | Base Max HP |
+| `0x09` | 2 | Max MP |
 | `0x0B` | 1 | Base Power |
 | `0x0C` | 1 | Base Stamina |
 | `0x0D` | 1 | Base Speed |
@@ -62,7 +65,10 @@ Data Crystal describes each SNES character block as `0x50` bytes and lists these
 | `0x11` | 1 | Base Magic Defence |
 | `0x12` | 1 | Level |
 | `0x13` | 3 | Experience |
-| `0x27` | 4 | Equipped items |
+| `0x27` | 1 | Helmet |
+| `0x28` | 1 | Armor |
+| `0x29` | 1 | Weapon |
+| `0x2A` | 1 | Accessory |
 | `0x2B` | 2 | Exp to level |
 | `0x36` | 1 | Current Power |
 | `0x37` | 1 | Current Stamina |
@@ -121,6 +127,12 @@ Unknown bytes should not crash parsing. Use either:
 ## Numeric interpretation
 
 Use little-endian numeric reads for multi-byte scalar fields unless a field-specific source contradicts that. The open-source SNES editor uses little-endian 16-bit word reads in its checksum logic. [SRC-06]
+
+The clock is an exception: its six counters have respective limits
+`60, 60, 10, 6, 10, 10`. A seventh byte records overflow. Conversion drops
+fractional seconds, caps at `99:59:59`, and clears the overflow flag when writing
+a representable time. See the ROM-backed evidence in
+[runtime mapping corrections](../implementation/runtime-mapping-corrections.md).
 
 ### Party empty sentinel
 

@@ -20,6 +20,7 @@ from saveconv.games.chrono_trigger.adapters.snes import (
     SnesAdapterError,
     SnesSaveAdapter,
     compute_slot_checksum,
+    decode_character_stats,
     decode_inventory,
     decode_party,
     decode_slot_names,
@@ -220,7 +221,7 @@ def test_checksum_algorithm_rejects_odd_length_input() -> None:
 def test_name_decoder_handles_known_tokens_and_unknown_bytes() -> None:
     assert decode_snes_name(b"\x13\x00\x00\x00\x00\x00") == "Crono"
     assert decode_snes_name(b"\xa0\xba\xd4\xef\xde\x00") == "Aa0 !"
-    assert decode_snes_name(b"\xff\x00\x00\x00\x00\x00") == "<0xFF>"
+    assert decode_snes_name(b"\xfe\x00\x00\x00\x00\x00") == "<0xFE>"
     assert decode_snes_name(b"\xef\x00\x00\x00\x00\x00") == ""
     assert decode_snes_name(b"\xa0\xa1\xa2\xa3\xa4\xa5") == "ABCDEF"
 
@@ -234,7 +235,7 @@ def test_decode_slot_names_returns_eight_entries() -> None:
 
 
 def test_names_have_unknown_bytes_detects_placeholders() -> None:
-    assert names_have_unknown_bytes(("Crono", "<0xFF>", "Epoch"))
+    assert names_have_unknown_bytes(("Crono", "<0xFE>", "Epoch"))
     assert not names_have_unknown_bytes(("Crono", "Marle", "Epoch"))
 
 
@@ -265,6 +266,38 @@ def test_party_decoder_only_emits_known_roster_names() -> None:
     assert party.active == ("Crono", "Lucca")
     assert party.raw_ids == (0, 99, 2)
     assert party.unknown_ids == (99,)
+
+
+@pytest.mark.parametrize(
+    "raw_party, expected_names, unknown_ids, confidence",
+    [
+        (b"\x00\x02\x80", ("Crono", "Lucca"), (), "confirmed"),
+        (b"\x80\x05\x06", ("Ayla", "Magus"), (), "confirmed"),
+        (b"\x00\x80\x02", ("Crono", "Lucca"), (), "confirmed"),
+        (b"\x80\x80\x80", (), (), "confirmed"),
+        (b"\x00\x81\x80", ("Crono",), (0x81,), "provisional"),
+    ],
+)
+def test_party_empty_slots_preserve_roster_order_and_confidence(
+    raw_party: bytes,
+    expected_names: tuple[str, ...],
+    unknown_ids: tuple[int, ...],
+    confidence: str,
+) -> None:
+    slot = bytearray(_make_slot())
+    slot[0x580:0x583] = raw_party
+
+    party = decode_party(bytes(slot))
+    raw = bytearray(FILE_SIZE)
+    raw[:SLOT_SIZE] = slot
+    adapter = SnesSaveAdapter()
+    ir = adapter.extract_ir(adapter.parse(write_snes_checksums(bytes(raw))), 0)
+
+    assert party.active == expected_names
+    assert party.raw_ids == tuple(raw_party)
+    assert party.unknown_ids == unknown_ids
+    assert ir.canonical["party"]["active"] == list(expected_names)
+    assert ir.confidence["canonical.party.active"] == confidence
 
 
 def test_adapter_extracts_slot_one_and_two_with_expected_offsets() -> None:
@@ -346,7 +379,7 @@ def test_adapter_extracts_core_ir_fields() -> None:
     assert party["active"] == ["Crono", "Marle", "Lucca"]
     assert name_characters["Crono"] == "Crono"
     assert names["epoch"] == "Epoch"
-    assert progress["timer"] == {"seconds": 1541 * 3600 + 4 * 60 + 3}
+    assert progress["timer"] == {"seconds": 65 * 3600 + 43 * 60 + 2}
     assert progress["world"] == {"map_id": 0x1234}
     assert progress["position"] == {"x": 0x56, "y": 0x78}
     assert inventory["native_items"] == []
@@ -363,7 +396,7 @@ def test_adapter_downgrades_name_confidence_for_placeholder_decodes() -> None:
     raw = bytearray(FILE_SIZE)
     raw[:SLOT_SIZE] = _make_slot(
         names=(
-            b"\xff\x00\x00\x00\x00\x00",
+            b"\xfe\x00\x00\x00\x00\x00",
             b"\x14\x00\x00\x00\x00\x00",
             b"\x15\x00\x00\x00\x00\x00",
             b"\x16\x00\x00\x00\x00\x00",
@@ -381,7 +414,7 @@ def test_adapter_downgrades_name_confidence_for_placeholder_decodes() -> None:
     names = cast(dict[str, Any], cast(dict[str, Any], ir["canonical"])["names"])
     name_characters = cast(dict[str, Any], names["characters"])
 
-    assert name_characters["Crono"] == "<0xFF>"
+    assert name_characters["Crono"] == "<0xFE>"
     assert confidence["canonical.names"] == "provisional"
     assert meta["warnings"] == ["unsupported SNES name bytes rendered as placeholder text"]
 
@@ -407,6 +440,23 @@ def test_adapter_extracts_confirmed_character_stats() -> None:
     assert magus["max_hp"] == 777
     assert magus["current_mp"] == 88
     assert confidence["canonical.characters.level"] == "confirmed"
+
+
+@pytest.mark.parametrize("character_index, name", [(0, "Crono"), (6, "Magus")])
+def test_character_equipment_decodes_native_slot_order(character_index: int, name: str) -> None:
+    slot = bytearray(SLOT_SIZE)
+    start = CHARACTER_BLOCK_OFFSET + character_index * CHARACTER_BLOCK_SIZE
+    # SNES stores helmet, armor, weapon, accessory in this order.
+    slot[start + 0x27 : start + 0x2B] = bytes.fromhex("7D 5C 02 95")
+
+    character = decode_character_stats(bytes(slot))[name]
+
+    assert character.equipment == {
+        "weapon": 0x02,
+        "helmet": 0x7D,
+        "armor": 0x5C,
+        "accessory": 0x95,
+    }
 
 
 def test_decode_inventory_returns_only_nonzero_entries() -> None:
@@ -443,7 +493,7 @@ def test_encode_snes_name_rejects_unsupported_or_long_values() -> None:
 
 def test_encode_timer_seconds_and_write_single_slot_checksum() -> None:
     timer = encode_timer_seconds(3661)
-    assert timer == b"\x00\x00\x01\x01\x01\x00"
+    assert timer == bytes.fromhex("00 01 01 00 01 00 00")
 
     raw = bytearray(_make_raw_file())
     raw[CHECKSUM_BASE + 2 : CHECKSUM_BASE + 4] = b"\x00\x00"
@@ -458,7 +508,7 @@ def test_encode_timer_seconds_and_write_single_slot_checksum() -> None:
 
 def test_encode_timer_seconds_rejects_out_of_range() -> None:
     with pytest.raises(SnesAdapterError, match="SNES timer seconds are out of range"):
-        encode_timer_seconds((0xFFFF * 3600 + 59 * 60 + 59) + 1)
+        encode_timer_seconds(100 * 3600)
 
 
 def test_adapter_exposes_native_timer_world_offsets_and_checksums() -> None:
@@ -473,9 +523,9 @@ def test_adapter_exposes_native_timer_world_offsets_and_checksums() -> None:
     assert format_specific["is_empty_slot"] is False
     assert format_specific["party_ids"] == [0, 1, 2]
     assert format_specific["unknown_party_ids"] == []
-    assert format_specific["timer_bytes"] == [1, 2, 3, 4, 5, 6]
+    assert format_specific["timer_bytes"] == [1, 2, 3, 4, 5, 6, 0]
     assert format_specific["world_raw"] == 0x1234
-    assert offsets["timer"] == list(range(TIME_OFFSET, TIME_OFFSET + 6))
+    assert offsets["timer"] == list(range(TIME_OFFSET, TIME_OFFSET + 7))
     assert offsets["world"] == [WORLD_OFFSET, WORLD_OFFSET + 1]
     assert raw_checksum["expected"] == raw_checksum["actual"]
 
@@ -538,3 +588,56 @@ def test_gold_supports_full_u24_range() -> None:
     resources = cast(dict[str, Any], cast(dict[str, Any], ir["canonical"])["resources"])
 
     assert resources["gold"] == 0xFFFFFF
+
+
+def test_character_mp_decodes_current_and_maximum_separately() -> None:
+    slot = bytearray(SLOT_SIZE)
+    slot[0x207:0x20B] = bytes.fromhex("12 00 18 00")
+
+    character = decode_character_stats(bytes(slot))["Crono"]
+
+    assert character.current_mp == 18
+    assert character.max_mp == 24
+    assert character.to_dict().get("max_mp") == 24
+
+
+@pytest.mark.parametrize(
+    "raw_name, expected_name",
+    [
+        (bytes.fromhex("A5 CB C8 C0 FF 00"), "Frog"),
+        (bytes.fromhex("A0 FF A1 00 00 00"), "A B"),
+        (bytes.fromhex("FF A0 FF A1 FF 00"), " A B"),
+        (bytes.fromhex("A0 00 FF A1 00 00"), "A"),
+    ],
+)
+def test_name_decoder_recognizes_ff_as_space(raw_name: bytes, expected_name: str) -> None:
+    assert decode_snes_name(raw_name) == expected_name
+    raw = bytearray(_make_raw_file())
+    raw[0x5B0:0x5B6] = raw_name
+    adapter = SnesSaveAdapter()
+    ir = adapter.extract_ir(adapter.parse(write_snes_checksums(bytes(raw))), 0)
+
+    assert ir.canonical["names"]["characters"]["Crono"] == expected_name
+    assert ir.confidence["canonical.names"] == "confirmed"
+
+
+@pytest.mark.parametrize(
+    "raw_timer, seconds",
+    [
+        ("00 38 04 03 02 01 00", 12 * 3600 + 34 * 60 + 56),
+        ("2F 2D 01 01 01 00 00", 3600 + 11 * 60 + 45),
+        ("26 27 04 04 00 00 00", 44 * 60 + 39),
+        ("3B 3B 09 05 09 09 00", 99 * 3600 + 59 * 60 + 59),
+        ("00 00 00 00 00 00 01", 99 * 3600 + 59 * 60 + 59),
+    ],
+)
+def test_timer_decodes_native_digits_and_saturation(raw_timer: str, seconds: int) -> None:
+    slot = bytearray(SLOT_SIZE)
+    slot[0x5E3:0x5EA] = bytes.fromhex(raw_timer)
+
+    assert decode_timer_seconds(bytes(slot)) == seconds
+
+
+def test_timer_encoder_writes_decimal_digits_and_clears_overflow_flag() -> None:
+    assert encode_timer_seconds(12 * 3600 + 34 * 60 + 56) == bytes.fromhex("00 38 04 03 02 01 00")
+    assert encode_timer_seconds(99 * 3600 + 59 * 60 + 59) == bytes.fromhex("00 3B 09 05 09 09 00")

@@ -362,6 +362,8 @@ def test_characters_planner_emits_verified_stat_and_equipment_writes() -> None:
         "exp": 34567,
         "current_hp": 222,
         "max_hp": 250,
+        "current_mp": 18,
+        "max_mp": 24,
         "stats": {
             "base_power": 10,
             "base_stamina": 11,
@@ -398,7 +400,6 @@ def test_characters_planner_emits_verified_stat_and_equipment_writes() -> None:
 
     assert plan.owned_field_groups == ("characters",)
     assert any(write.field == "canonical.characters.Crono.level" for write in plan.writes)
-    assert any(write.field == "canonical.characters.Crono.level_copy" for write in plan.writes)
     assert any(write.field == "canonical.characters.Crono.max_hp_mirror" for write in plan.writes)
     assert any(
         write.field == "canonical.characters.Crono.equipment.weapon"
@@ -415,18 +416,31 @@ def test_characters_planner_emits_verified_stat_and_equipment_writes() -> None:
         and write.value_preview == 0x3001
         for write in plan.writes
     )
-    assert any(
-        feature.field == "canonical.characters.current_mp"
-        for feature in plan.preserved_target_features
-    )
-    assert any(
-        assumption.field == "canonical.characters.Crono.level_copy"
-        and assumption.class_ == "derived"
-        for assumption in plan.assumptions
-    )
+    writes_by_field = {write.field: write for write in plan.writes}
+    level_write = writes_by_field["canonical.characters.Crono.level"]
+    assert (level_write.offset, level_write.length, level_write.encoding) == (0x475, 1, "u8")
+    expected_resources = {
+        "current_hp": (0x466, 222),
+        "max_hp": (0x464, 250),
+        "current_mp": (0x46A, 18),
+        "max_mp": (0x468, 24),
+    }
+    for field, (offset, value) in expected_resources.items():
+        write = writes_by_field[f"canonical.characters.Crono.{field}"]
+        assert (write.offset, write.length, write.encoding, write.value_preview) == (
+            offset, 2, "u16le", value,
+        )
+    assert writes_by_field["canonical.characters.Crono.stats.base_hit"].offset == 0x472
+    assert writes_by_field["canonical.characters.Crono.stats.current_hit"].offset == 0x4A4
     assert any(
         feature.field == "canonical.characters.Crono.exp"
         for feature in plan.preserved_target_features
+    )
+    assert any(
+        issue.field == "canonical.characters.Crono.exp"
+        and issue.severity == "warning"
+        and "inconsistent" in issue.message
+        for issue in plan.issues
     )
     assert any(
         loss.field == "canonical.characters.Magus.equipment.weapon"

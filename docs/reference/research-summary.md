@@ -173,44 +173,21 @@ therefore not more DS-only template UX, but a shared SNES↔DS coarse
 progression-band model plus a portability-first matrix for high-value unresolved
 fields.
 
-### B) Ship a “safe transplant” before a “full migration”
-The shipped default should continue to move only the safest fields:
-- names,
-- party composition,
-- gold,
-- save count,
+### B) Current transport boundary
 
-while leaving:
-- event flags,
-- location,
-- stats,
-- inventory,
-- extras
+Both conversion directions have template writers. The default SNES → DS profile
+writes names, party, resources, corrected character fields including HP/MP and
+level, template-aware inventory, and timer. Story/location, learned techs, and
+EXP remain destination-template state. Reverse ownership is narrower; consult
+the [mapping matrix](../overview/mapping-matrix.md).
 
-untouched until each mapping is verified.
-
-The repo can still carry legacy compatibility/debug profiles, but the default
-user path should stay at the validated migration boundary until each added
-field group is fully justified. In practice, that means the current default
-migration profile can claim template-aware inventory writes when a decoded
-target template inventory is available, but should still avoid world/map writes
-until world/era splitting is implemented.
-
-That validation work is now being tracked explicitly in:
-- [status-block-validation.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/status-block-validation.md)
-- [progress-validation.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/progress-validation.md)
-
-Recent corpus-wide CT-011 tightening adds three practical conclusions:
-- DS `char_id` at `+0x00` is stable as the roster index `0..6` on populated slots,
-  while erased slots use `0xFF` and corrupted slots can carry garbage.
-- DS EXP at `+0x1C` behaves like a real experience field, but public edited saves
-  show same-level divergence large enough that it remains preserve-target for the
-  current v2 scope unless controlled fixtures later justify something stronger.
-- DS MP still has no corroborated field candidate, so it remains explicitly
-  `unknown` in the machine-readable offset map.
-- DS bytes `+0x16/+0x17` and `+0x48/+0x49` are clearly stat-like, but the current
-  checksum-valid corpus now shows multiple real populated-slot deviations,
-  especially on level-99 Marle blocks, so they remain exploratory only.
+Runtime cartridge-load observations disproved the old status map. The former
+level/level-copy pair is max/current MP; level is `u8 +0x19`, HP ordering is
+reversed from the old claim, and accuracy/evasion use different offsets. The
+old EXP-versus-level corpus comparisons must be reassessed. See
+[runtime mapping corrections](../implementation/runtime-mapping-corrections.md).
+The original observations are retained in the superseded status/MP/EXP archive
+notes, but their interpretations cannot justify new writes.
 
 Recent corpus-wide CT-012 tightening adds two practical conclusions:
 - DS map ID and packed position now have enough corroboration to be promoted on

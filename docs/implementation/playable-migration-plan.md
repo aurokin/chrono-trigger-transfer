@@ -1,5 +1,12 @@
 # Playable Migration Plan
 
+> **Historical plan.** The active work order is the
+> [implementation plan](implementation-plan.md). Status/MP discovery assumptions
+> below were superseded by [runtime mapping corrections](runtime-mapping-corrections.md):
+> max/current MP are `+0x0C/+0x0E`, level is `u8 +0x19`, and accuracy/evasion
+> offsets are now identified. Retain these older plans as rationale and methods,
+> not current mapping authority. EXP remains preserved pending reassessment.
+
 This note reframes the next product goal for the converter.
 
 The question is no longer only “which DS bytes are mapped?” It is:
@@ -48,11 +55,11 @@ archive.
 
 Tracked inputs:
 
-- [progress-validation.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/progress-validation.md)
-- [status-block-validation.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/status-block-validation.md)
-- [real-save-validation.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/real-save-validation.md)
-- [research-summary.md](/home/auro/code/chrono_trigger_transfer/docs/reference/research-summary.md)
-- [confirmed_ds_offsets.json](/home/auro/code/chrono_trigger_transfer/data/confirmed_ds_offsets.json)
+- [progress-validation.md](progress-validation.md)
+- [status-block-validation.md](status-block-validation.md)
+- [real-save-validation.md](real-save-validation.md)
+- [research-summary.md](../reference/research-summary.md)
+- [confirmed_ds_offsets.json](../../data/confirmed_ds_offsets.json)
 
 Local evidence inputs:
 
@@ -189,7 +196,7 @@ That sequencing is more aligned with what users actually expect from the tool.
 ## Immediate Execution Note
 
 The next code-bearing phase is now narrowed further in
-[template-selection-and-playable-validation-plan.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/template-selection-and-playable-validation-plan.md).
+[template-selection-and-playable-validation-plan.md](template-selection-and-playable-validation-plan.md).
 That plan turns this product goal into a concrete sequence:
 
 1. define the curated DS template set

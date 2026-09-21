@@ -434,7 +434,7 @@ def test_ds_slot_writer_rejects_checksum_invalid_target_slot_template() -> None:
         raise AssertionError("expected DsSlotWriterError")
 
 
-def test_ds_slot_writer_rejects_checksum_invalid_non_target_slot_template() -> None:
+def test_ds_slot_writer_preserves_invalid_non_target_slot_when_patching_valid_slot() -> None:
     raw = bytearray(_make_raw_file())
     raw[ds_abs(0, MONEY_OFFSET)] ^= 0x01
     plan = ConversionPlan(
@@ -448,12 +448,9 @@ def test_ds_slot_writer_rejects_checksum_invalid_non_target_slot_template() -> N
         )
     )
 
-    try:
-        DsSlotWriter().apply_plan(bytes(raw), plan)
-    except DsSlotWriterError as exc:
-        assert "checksum-valid" in str(exc)
-    else:
-        raise AssertionError("expected DsSlotWriterError")
+    out = DsSlotWriter().apply_plan(bytes(raw), plan)
+
+    assert out == bytes(raw)
 
 
 def test_ds_slot_writer_rejects_checksum_writes_in_plan() -> None:
@@ -1029,8 +1026,8 @@ def test_v2_end_to_end_writes_confirmed_fields_and_preserves_blocked_ones() -> N
     raw = _make_raw_file()
     raw_mutable = bytearray(raw)
     crono_block = ds_abs(1, STATUS_BLOCK_OFFSET)
-    raw_mutable[crono_block + 0x16] = 0xAA
-    raw_mutable[crono_block + 0x17] = 0xBB
+    raw_mutable[crono_block + 0x18] = 0xAA
+    raw_mutable[crono_block + 0x1A] = 0xBB
     raw_mutable[ds_abs(1, WEAPONS_OFFSET) : ds_abs(1, WEAPONS_OFFSET) + 4] = (
         (0x0005).to_bytes(2, "little") + (2).to_bytes(2, "little")
     )
@@ -1128,10 +1125,7 @@ def test_v2_end_to_end_writes_confirmed_fields_and_preserves_blocked_ones() -> N
     out = DsSlotWriter().apply_plan(raw, plan)
 
     # Character stats
-    assert int.from_bytes(
-        out[crono_block + CHAR_LEVEL_OFFSET : crono_block + CHAR_LEVEL_OFFSET + 2],
-        "little",
-    ) == 36
+    assert out[crono_block + CHAR_LEVEL_OFFSET] == 36
     assert int.from_bytes(
         out[crono_block + CHAR_HP_OFFSET : crono_block + CHAR_HP_OFFSET + 2],
         "little",
@@ -1145,8 +1139,8 @@ def test_v2_end_to_end_writes_confirmed_fields_and_preserves_blocked_ones() -> N
         out[crono_block + CHAR_EXP_OFFSET : crono_block + CHAR_EXP_OFFSET + 4]
         == raw[crono_block + CHAR_EXP_OFFSET : crono_block + CHAR_EXP_OFFSET + 4]
     )
-    assert out[crono_block + 0x16] == 0xAA
-    assert out[crono_block + 0x17] == 0xBB
+    assert out[crono_block + 0x18] == 0xAA
+    assert out[crono_block + 0x1A] == 0xBB
 
     # Timer
     timer_abs = ds_abs(1, TIMER_OFFSET)

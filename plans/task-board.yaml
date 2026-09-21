@@ -1,6 +1,6 @@
-version: 2
+version: 3
 project: chrono-trigger-conversion
-focus: Chrono Trigger only, reverse-ready architecture
+focus: Faithful Chrono Trigger SNES <=> DS playthrough transport
 progress:
   completed:
     - CT-000
@@ -8,6 +8,7 @@ progress:
     - CT-002
     - CT-002A
     - CT-003
+    - CT-004
     - CT-005
     - CT-005A
     - CT-006
@@ -15,59 +16,24 @@ progress:
     - CT-008
     - CT-009
     - CT-010
-  implemented_early:
-    - CT-004
-  next_up:
+    - CT-013
+  partial:
     - CT-011
     - CT-012
+  next_up:
+    - CT-016
+    - CT-011
+    - CT-012
+    - CT-014
+  deferred:
+    - CT-015
   notes:
-    - The active next-phase execution order is documented in `docs/implementation/next-phase-program.md`.
-    - Pass 1 is now defined as archive exploitation, CT-011 closure, CT-012 closure, SNES public-fixture hardening, and template-aware inventory-merge design before choosing the next implementation branch.
-    - The current product gap is no longer basic player-state transfer; it is playable progression compatibility on the DS side. The next product-facing plan is captured in `docs/implementation/playable-migration-plan.md`.
-    - The current bridge toward a genuinely useful DS migration is a portability-first progression model backed by `data/progression_band_model.json`, `data/portability_matrix.json`, and the local DS/SNES band notes under `local-data/agent-ingest/claude-findings/`.
-    - Those SNES-side progression bands are currently planning signals derived from the source corpus, not newly owned write-safe progression semantics.
-    - The current code-bearing next step is template selection and playable-output validation, as captured in `docs/implementation/template-selection-and-playable-validation-plan.md`.
-    - Runtime emulator validation now has a tracked non-payload contract in `docs/implementation/retroarch-runtime-validation.md`; raw ROMs, saves, cores, screenshots, dumps, logs, and control scripts remain ignored under `local-data/`.
-    - The first curated DS template pool for that phase is now tracked in `data/ds_template_catalog.json` and summarized in `docs/implementation/template-catalog.md`.
-    - SNES raw adapter work is implemented with contract, regression, and schema coverage.
-    - External research now independently corroborates the SNES SRAM layout and checksum model through `EpochEditor`.
-    - The direction-neutral IR landed early and is already integrated with both raw adapters.
-    - DS raw adapter work is implemented with synthetic coverage and documented real-save validation.
-    - The DeSmuME `.dsv` wrapper adapter is implemented with footer detection, raw unwrap, and rewrap coverage.
-    - External research now independently corroborates the `.dsv` wrapper model through `dsv2sav` and DeSmuME docs.
-    - A local DS inspection command now baselines raw `.sav` fixtures, and mixed valid/invalid slot checksum states are covered synthetically with one real-save baseline already captured.
-    - A DS-only raw save diff helper now reports changed absolute offsets, slot-local offsets, and known decoded field deltas for controlled-fixture work.
-    - Local DS fixture work now has documented naming, snapshot, and compare workflows so future manual captures can be promoted into evidence quickly.
-    - CT-009 is now closed: the expanded local/public DS raw corpus corroborates the full active-party roster order `0 = Crono`, `1 = Marle`, `2 = Lucca`, `3 = Robo`, `4 = Frog`, `5 = Ayla`, `6 = Magus`, with `0x80` as the empty padding marker.
-    - A read-only DS research CLI exists alongside the shipping `snes-to-ds` conversion CLI for inspect/snapshot/compare workflows and controlled-fixture work.
-    - CT-005 is now implemented with tested field-group planners, plan merging, and capability-profile-gated ownership for safe DS name/resource writes.
-    - CT-005A is now implemented with decisions-file loading, CLI decision parsing helpers, prompt-bundle generation, policy-aware plan resolution, report construction, and sidecar manifest scaffolding.
-    - CT-006 is now implemented with a strict DS slot writer that applies only explicit plan writes, rejects unsafe/unresolved plans, recomputes only the target-slot checksum, and preserves all other bytes.
-    - CT-007 is now implemented with a real `snes-to-ds` CLI path that supports slot selection, raw and `.dsv` DS templates, dry-run plan output, policy/decision resolution, machine-readable report files, and wrapped/raw output selection.
-    - CT-008 is now implemented with end-to-end byte-diff invariants around actual writes, explicit non-target byte preservation checks for raw and wrapped outputs, post-write reparse coverage for owned fields, and strengthened regression coverage for ambiguous wrapper handling.
-    - Fixture provenance intake is now anchored by a committed schema, an example manifest, and CLI validation/fingerprinting commands so public and local save files can be promoted into evidence without committing the raw payloads.
-    - Operator-facing docs now cover the shipped `snes-to-ds` workflow, report interpretation, and the fixture intake process.
-    - CI can now lock the current quality bar to the same Ruff, BasedPyright, and pytest commands used locally.
-    - Public SNES raw fixture archives are now available for regression hardening, and a small public DS raw fixture corpus is now validated locally as exploration input.
-    - Public DS evidence now includes the Deth Guild direct `.sav`, the Reddit / Google Drive raw save, and multiple raw saves extracted from GameFAQs Action Replay `.duc` / `.dst` containers even though the inspected GitHub save-editor / converter codebases did not yield embedded samples.
-    - The Action Replay code-mining pass is now complete enough to help Stream 1: public US-region CT DS codes narrow the likely save-backed RAM band to `0x0207291C..0x0207455F` and provide named RAM anchors for money, NG+, extras, bestiary, inventory, and the character block, but remain evidence-poor for direct story/event and era semantics.
-    - The decompressed-overlay sweep in Stream 1 now directly attributes several save-band anchors in recovered code, including overlay-9 read/write ownership of a logical `0x0207450E..0x0207458A` block, overlay-6 ending-path literal-`1` writes at `0x02073219`, overlay-0/6/16 writes at `0x0207321C`, and overlay-16 read/write ownership of `0x020745C8` as the only recovered writer in the imported overlays so far, while still leaving story/event semantics unresolved.
-    - A first runtime-plus-corpus cross-check now exists for the late save band: using the confirmed `money` binding at `0x020731FC -> slot+0x0D44`, Stream 1 can provisionally bridge `0x020731F9 -> slot+0x0D41`, `0x0207450E -> slot+0x2056`, and `0x020745C8 -> slot+0x2110`; early fixtures currently show `0x00` / zero-heavy states there while advanced and NG+ saves saturate to `0xFF` / populated blocks, which materially strengthens the extras / unlock branch without yet making it write-safe.
-    - The staged public ending saves now suggest that the inferred `slot+0x2056..0x20D2` block changes sparsely rather than uniformly: `slot+0x2110` saturates too early, `slot+0x0D41` behaves like a coarse gate, and the finer-grained late differentiation appears in narrower hotspots near `slot+0x2056..0x205D`, `0x206C..0x2070`, `0x207A..0x2082`, and `0x209D..0x20A7`.
-    - The late hotspot near `slot+0x20A4..0x20A7` now also lines up with the inferred start of the AR-labeled bestiary slice inside the larger `slot+0x2056..0x20D2` block, which gives the sparse-diff pattern a stronger structural tie to the recovered extras / monster-album region.
-    - Capstone-backed recovery now resolves that inferred `slot+0x2056..0x20D2` block into `2 + 4 + 9 + 15 + 44 + 3 + 48` byte internal families, and the staged public saves move by those family boundaries rather than by one flat blob: the first jumps hit the leading `2 + 4 + 9` bytes, intermediate churn lives in the `15`- and `44`-byte middle segments, and the clearest late-only bytes land in the final inferred bestiary-side segment.
-    - CT-010 is complete as a verified crosswalk/research task, and CT-011 / CT-012 are partially integrated into the default `chrono_trigger.ds.default` migration profile. Legacy `safe_v1` / `safe_v2` ids remain for compatibility/debug use.
-    - Remaining knowledge gaps (MP location, story flags, and fuller era values) are documented in v2 write_policy unowned_notes and preserved as target template values.
-    - Current CT-011 corpus totals now cover 25 checksum-valid DS slots / 175 populated character blocks; `char_id` is fully stable in that set, EXP still diverges too widely for ownership, and the extra status bytes now show multiple real populated-slot mismatches rather than a one-off anomaly.
-    - CT-011 archive-only closure is now explicit for the current corpus: no viable DS MP candidate survived, EXP is frozen as `preserve_target` for the current shipping scope, and the extra stat-adjacent bytes remain exploratory rather than write-owned.
-    - Current CT-012 corpus totals now cover 25 checksum-valid DS slots; maps `464`, `496`, and `502` each still pair cleanly with one era value, while map `474` still appears with both era `2` and `3`.
-    - A broader CT-012 compare sweep across the expanded public DS corpus did not isolate a cleaner story/event-heavy region than the original `18484 -> 18485` pair, so the current archive is now close to exhausted for story/event narrowing without better controlled fixtures.
-    - CT-012 archive-only closure is now explicit for the current corpus: timer, map ID, and packed position are read-safe on checksum-valid slots, `0x204A` remains informative but not stable enough to promote, and broader story/event ownership remains blocked on cleaner fixtures or ROM-derived confirmation.
-    - The normalized SNES archive now has a shortlist-backed regression subset spanning early, midgame, late, endgame, and one mixed valid/invalid-slot public edge case under `local-data/agent-ingest/claude-findings/saves/fixtures.snes.manifest.json`.
-    - CT-011 and CT-012 now have dedicated validation notes so future write-surface expansion can be justified field by field instead of by broad profile claims.
-    - The normalized local evidence archive under `local-data/agent-ingest/claude-findings/` is now the preserved source for DS corpus analysis, phase2 inventory notes, DeSmuME artifacts, and the larger SNES/Steam fixture sets.
-    - The archived Steam `.bin` corpus is no longer blocked behind a hypothetical encryption barrier: the executable-derived `ChronoMod` key schedule now decrypts the archived slot saves and `meta.bin`, which turns Steam into a real supporting cross-reference corpus for future layout/progression analysis rather than inventory-only preservation.
-    - The inventory merge contract in `docs/implementation/inventory-merge-design.md` is now implemented under the default `chrono_trigger.ds.default` migration profile when a decoded target template inventory is available.
+    - Active work order and runtime acceptance are in docs/implementation/implementation-plan.md.
+    - Both directions have real template writers; reverse ownership is narrower.
+    - Template selection and parser output validation are implemented, but do not establish gameplay fidelity.
+    - Inventory merging retains destination-only items; story, location, EXP, and learned techs remain template-dependent.
+    - Archive evidence and failed hypotheses remain in docs/research and the field-specific validation notes.
+    - Runtime payloads remain ignored under local-data; commit only derived findings and provenance.
 tasks:
   - id: CT-000
     title: Establish core repository boundaries and contracts
@@ -253,12 +219,12 @@ tasks:
     notes:
       - Partially completed. DS character block is 96 bytes at slot-local 0x045C + i*96.
       - Character ID byte at +0x00 is now corroborated as the stable roster index on populated slots; erased slots use 0xFF and corrupted slots can carry garbage.
-      - Mapped write-owned fields: level (u16le), level_copy, current_hp, max_hp, max_hp_mirror, 6 base stats (u8), 6 current stats (u8), 4 equipment slots (u16le category-prefixed).
+      - Corrected write-owned fields: level (u8 at +0x19), current/max HP and MP, 6 base stats (u8), 6 current stats (u8), 4 equipment slots (u16le category-prefixed).
       - EXP candidate at +0x1C remains provisional and is preserved as the target template value in the current default profile; the current expanded corpus is now strong enough to treat that preserve-target posture as the working decision until controlled fixtures appear.
-      - MP field location in DS is unknown — preserved as target template value.
-      - Unknown bytes at DS char offsets 0x16-0x17 and 0x48-0x49 remain exploratory; they often correlate but do not behave like a simple confirmed mirror pair.
-      - Characters planner writes the confirmed non-EXP fields and logs level_copy as a derived value.
-      - Validation boundary is tracked in `docs/implementation/status-block-validation.md`.
+      - US cartridge-load checks identify max MP at +0x0C and current MP at +0x0E; the old level and level-copy interpretation was wrong.
+      - Base accuracy/evasion are +0x16/+0x17; current accuracy/evasion are +0x48/+0x49. Old writes at +0x18/+0x19 and +0x4A/+0x4B were incorrect.
+      - The existing +0x10 max-HP mirror write remains a retained hypothesis, not independently confirmed by the new runtime checks.
+      - Corrected mapping evidence is tracked in docs/implementation/runtime-mapping-corrections.md; older status archive interpretations are superseded.
     sources: [SRC-09]
 
   - id: CT-012
@@ -281,22 +247,27 @@ tasks:
     sources: [SRC-01, SRC-14, SRC-15]
 
   - id: CT-013
-    title: Add DS-to-SNES direction scaffold using existing contracts
+    title: Implement limited DS-to-SNES template conversion using existing contracts
     priority: P4
     depends_on: [CT-004, CT-005, CT-008]
     done_when:
       - DS-to-SNES orchestration module exists
-      - SNES target writer stub shares the same writer contract as DS
-      - Reverse direction can run in dry-run plan-only mode
+      - SNES target writer applies explicit plan writes and recomputes the selected checksum
+      - Reverse direction supports dry-run and real writes
+      - Names, money, save count, party, and timer transfer; unsupported groups remain explicit
+    notes:
+      - Implemented by ds-to-snes with chrono_trigger.snes.default; ds-to-snes-report remains available separately.
+      - Character stats/equipment and inventory reverse writes remain blocked.
     sources: []
 
   - id: CT-014
-    title: Add partial roundtrip invariants for future reverse work
+    title: Verify partial roundtrip invariants for both implemented directions
     priority: P4
     depends_on: [CT-013]
     done_when:
       - SNES→DS→SNES owned-field invariants are defined
       - DS→SNES→DS owned-field invariants are defined
+      - Lossy names, resource ranges, and timer precision have explicit expectations
       - Disabled field groups are proven preserved in templates
     sources: []
 
@@ -310,48 +281,61 @@ tasks:
       - Adding a second game would require a sibling package, not edits to core Chrono Trigger files
     sources: []
 
+  - id: CT-016
+    title: Observe one SNES-to-DS-to-SNES gameplay round trip
+    priority: P0
+    depends_on: [CT-007, CT-013]
+    done_when:
+      - Source and destination templates have recorded hashes, slots, game versions, and baseline visible state
+      - Converted DS save loads and party, stats, inventory, and learned techs are compared with expectations
+      - A battle and chosen story event complete; DS in-game save reloads successfully
+      - The in-game DS save converts back to SNES with every preserved or lost field accounted for
+      - Returned SNES save loads, battles, saves, and reloads successfully
+      - Observed results and any blocked steps are recorded separately from parser checks
+    notes:
+      - Passing this fixture is limited evidence, not a claim of general playthrough fidelity.
+      - Existing progression-band validation cannot satisfy runtime acceptance.
+    sources: []
+
 release_gates:
   default_migration:
-    requires:
-      - CT-000
-      - CT-001
-      - CT-002
-      - CT-003
-      - CT-004
-      - CT-005
-      - CT-005A
-      - CT-006
-      - CT-007
-      - CT-008
+    requires: [CT-000, CT-001, CT-002, CT-003, CT-004, CT-005, CT-005A, CT-006, CT-007, CT-008, CT-010]
+    permits:
+      - names_resources_party_write
+      - corrected_character_subset_including_mp_write
+      - template_aware_inventory_merge
+      - timer_write
     forbids:
+      - exp_write
+      - learned_tech_write
+      - story_write
+      - map_era_position_write
+    notes:
+      - Describes the implemented chrono_trigger.ds.default surface, not a gameplay certification.
+      - Manual snes-to-ds defaults to safe_v1; auto-snes-to-ds defaults to this broader surface.
+      - safe_v2 is a compatibility alias for the default DS surface, not a separate future release.
+      - CT-011 and CT-012 remain partial; their unknown fields stay preserved.
+  reverse_migration:
+    requires: [CT-013]
+    permits:
+      - names_resources_party_write
+      - timer_write
+    forbids:
+      - character_status_write
       - inventory_write
-      - status_write
+      - learned_tech_write
       - story_write
-      - reverse_shipping_mode
+      - map_era_position_write
     notes:
-      - Verified active-party writes are now part of the safe v1 ownership set
-      - DS-to-SNES may exist only as dry-run scaffolding before later research completes
-  v2-safe:
-    requires:
-      - CT-000
-      - CT-001
-      - CT-002
-      - CT-003
-      - CT-004
-      - CT-005
-      - CT-005A
-      - CT-006
-      - CT-007
-      - CT-008
-      - CT-010
-      - CT-011
-      - CT-012
-    forbids:
-      - mp_write
-      - story_write
-      - reverse_shipping_mode
+      - Describes the implemented chrono_trigger.snes.default surface.
+      - DS-only losses and destination-template state must remain visible in reports.
+  faithful_roundtrip:
+    requires: [CT-011, CT-012, CT-014, CT-016]
+    additional_requirements:
+      - Source-faithful inventory policy and verified reverse inventory/equipment mappings
+      - Verified MP, EXP, and learned-tech mappings in both directions
+      - Story, location, and party-availability consistency across the chosen transition
+      - No unreported substitution of destination-template progression for source progression
     notes:
-      - Adds character stats/equipment and timer to the v1 set
-      - Inventory crosswalk and world/map research are integrated but still blocked behind preservation boundaries
-      - MP field location unknown; story/event flags unmapped; era indicator partially mapped
-      - Experience remains provisional and preserved as the target template value
+      - Not currently satisfied; implemented field transfer is not faithful playthrough transport.
+      - One successful runtime fixture establishes only that fixture's supported scope.

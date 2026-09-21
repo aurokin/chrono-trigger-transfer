@@ -52,7 +52,7 @@ Additional preserved supporting DS artifacts outside that canonical working subs
 - `chrono_trigger_desmume_flash_extracted.bin`
 
 These are now classified in the local Stream A disposition note:
-- [archive-usage-plan.md](/home/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/archive-usage-plan.md)
+- [archive-usage-plan.md](../../local-data/agent-ingest/claude-findings/archive-usage-plan.md)
 
 ## What Real Saves Confirmed
 
@@ -142,12 +142,12 @@ Completed since the original adapter gate:
 
 Current status after later follow-on work:
 - `CT-010` is integrated for the item crosswalk
-- `CT-011` is partially integrated; MP remains unresolved and EXP is still treated as provisional
+- `CT-011` remains partial: runtime checks corrected HP/MP/level and accuracy/evasion; EXP is still provisional. See [runtime mapping corrections](runtime-mapping-corrections.md).
 - `CT-012` is partially integrated; timer, DS map ID, and DS packed position now have read-side extraction on checksum-valid slots, but world/map write splitting, story flags, and era mapping remain unresolved
 
 Dedicated follow-on validation notes now exist for the partially integrated work:
-- [status-block-validation.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/status-block-validation.md)
-- [progress-validation.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/progress-validation.md)
+- [status-block-validation.md](status-block-validation.md)
+- [progress-validation.md](progress-validation.md)
 
 For the SNES side, the normalized local archive now also carries a shortlist-backed
 regression corpus under:

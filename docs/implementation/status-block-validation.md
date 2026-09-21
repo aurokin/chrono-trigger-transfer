@@ -1,5 +1,14 @@
 # Status Block Validation
 
+> **Superseded status interpretation (2026-09-21).** Retained as historical
+> archive evidence. Runtime cartridge-load checks established that `+0x0C` and
+> `+0x0E` are max/current MP, not level/level-copy; level is `u8 +0x19`.
+> HP ordering and accuracy/evasion offsets were also wrong in the old map.
+> Consequently, archive conclusions based on the old level or stat fields
+> (including EXP-versus-level comparisons and the failed MP search) must be
+> reassessed. See [runtime mapping corrections](runtime-mapping-corrections.md)
+> for the current map. EXP remains preserved pending independent validation.
+
 This note records the current evidence boundary for `CT-011`.
 
 It does not widen the shipping write surface by itself. Its job is to explain
@@ -24,7 +33,7 @@ It does **not** claim:
 ## Corpus Used
 
 The current validation set comes from the local/public DS raw corpus documented in
-[real-save-validation.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/real-save-validation.md),
+[real-save-validation.md](real-save-validation.md),
 especially:
 
 - `public-candidates/dethguild-ct.sav`
@@ -67,8 +76,8 @@ The current committed boundary for write-owned DS character fields is:
 
 The current code reflects exactly that subset in:
 
-- [confirmed_ds_offsets.json](/home/auro/code/chrono_trigger_transfer/data/confirmed_ds_offsets.json)
-- [characters.py](/home/auro/code/chrono_trigger_transfer/src/saveconv/games/chrono_trigger/planners/characters.py)
+- [confirmed_ds_offsets.json](../../data/confirmed_ds_offsets.json)
+- [characters.py](../../src/saveconv/games/chrono_trigger/planners/characters.py)
 
 That machine-readable offset file now also records `current_mp` explicitly as
 `unknown` rather than leaving the gap implicit.
@@ -108,7 +117,7 @@ The following fields remain out of write ownership:
 
 - EXP at `+0x1C`
   Reason: still only provisional in
-  [confirmed_ds_offsets.json](/home/auro/code/chrono_trigger_transfer/data/confirmed_ds_offsets.json)
+  [confirmed_ds_offsets.json](../../data/confirmed_ds_offsets.json)
   and public edited saves show widely divergent same-level values
 - current MP
   Reason: DS offset still unknown

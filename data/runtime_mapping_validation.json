@@ -1,0 +1,240 @@
+{
+  "version": 1,
+  "date": "2026-09-21",
+  "method": "Normal cartridge-save loads in isolated RetroArch with melonDS DS 1.2.0 and Snes9x 1.63; no savestates, cheats, or RAM writes. A separate timer probe explicitly modified save clock counters and recomputed checksums.",
+  "artifacts": {
+    "early_save": {
+      "path": "local-data/saves/chrono-trigger-ds/chrono-trigger-ds-raw-early-slot1.sav",
+      "sha256": "68d5349d1fa925a752c7dec0b481ea3c749dbb05bd3e137479f3a8e00fc1e66a"
+    },
+    "unequal_save": {
+      "path": "local-data/agent-ingest/claude-findings/saves/gamefaqs/chrono-trigger.22851.trimmed.sav",
+      "sha256": "5d8ea4b5ca63eb9addf0f3c5533a846fe1fdf2679552b87127da00b30c54ed82"
+    },
+    "early_load_menu": {
+      "path": "local-data/runtime-probe/roundtrip-20260921/screenshots/ct-ds-260921-083143.png",
+      "sha256": "182f5d5e1bb3801c80b774613f07a47f09803237dca0287c651fb4b7cd0f6bde"
+    },
+    "unequal_load_menu": {
+      "path": "local-data/runtime-probe/roundtrip-20260921/screenshots/ct-status-260921-084054.png",
+      "sha256": "5f1555f24625f41b512ba00e77aef852ad9d8319d1724d41ae5d6b175a5b28ce"
+    },
+    "unequal_equipment": {
+      "path": "local-data/runtime-probe/roundtrip-20260921/screenshots/ct-status-260921-084146.png",
+      "sha256": "0a9376fa7eb2c13362ad1b15192e5f8cffae434b80bcbad2c26a005041b7db7d"
+    },
+    "early_equipment": {
+      "path": "local-data/runtime-probe/roundtrip-20260921/screenshots/ct-ds-260921-083321.png",
+      "sha256": "5daabb816ad5a3184879a35fdad3d2244703967236931380c9d7cde186f1c935"
+    },
+    "converted_save": {
+      "path": "local-data/runtime-probe/roundtrip-20260921/converted.sav",
+      "sha256": "7fef320561a4ea134cdadcc2561102b2a13a3cc1f76bc92d24ad245730784336"
+    },
+    "ds_game_resave": {
+      "path": "local-data/runtime-probe/roundtrip-20260921/saves/melonDS DS/ct-converted.srm",
+      "sha256": "89fc9a2987bd387009c36a4d1156a3cd27ce3253b481416ae9edce043e013629"
+    },
+    "returned_snes_save": {
+      "path": "local-data/runtime-probe/roundtrip-20260921/returned.srm",
+      "sha256": "843ca0ed134da0a6a43fc317d58a677f06a5b5758e8f3240c98824581bb734b9"
+    },
+    "converted_load_menu": {
+      "path": "local-data/runtime-probe/roundtrip-20260921/screenshots/ct-converted-260921-084510.png",
+      "sha256": "1b1a21e3c63f3723e8e5070031b5d6cf2e50dbe8a91b4659758117186a170ade"
+    },
+    "converted_equipment": {
+      "path": "local-data/runtime-probe/roundtrip-20260921/screenshots/ct-converted-260921-084654.png",
+      "sha256": "781039dd52a713af3567f2fc4845bab090e687b86126363f156f3eb8f3ad5804"
+    },
+    "ds_save_completed": {
+      "path": "local-data/runtime-probe/roundtrip-20260921/screenshots/ct-converted-260921-084909.png",
+      "sha256": "882cf693d95cabe13ffc2214b07caad00a49ac6869ca4f3f9c19c8fae0aa4b62"
+    },
+    "snes_source": {
+      "path": "local-data/agent-ingest/claude-findings/saves/snes-additional/fantanime-ctsave01-kidnapping/chrono_trigger.srm",
+      "sha256": "d1c79c29342ad3328e25123356bf19385219a1865ae3ef5705ab22d2fdd03f1e"
+    },
+    "snes_return_load_menu": {
+      "path": "local-data/runtime-probe/roundtrip-20260921/screenshots/ct-return-260921-085541.png",
+      "sha256": "f6a1ed61040f1f330562bd857ded4d0a935e850bd7cc756594ef7966bc766cf4"
+    },
+    "snes_return_world": {
+      "path": "local-data/runtime-probe/roundtrip-20260921/screenshots/ct-return-260921-085704.png",
+      "sha256": "22274ce54b49f992158a75b9be96fea7b66ed9478d4b5abb36db25a8cf2d9ab3"
+    },
+    "timer_probe": {
+      "path": "local-data/runtime-probe/roundtrip-20260921/timer-probe.srm",
+      "sha256": "029a782ac8b1c3235a3ee202f4cb34a44f42a5d034dd441d0f6414d4ea8a5bfc"
+    },
+    "timer_probe_save_menu": {
+      "path": "local-data/runtime-probe/roundtrip-20260921/screenshots/ct-timer-260921-090157.png",
+      "sha256": "147156e7d59b78358ed9d5f87fee1ec26bc0f7f98c0d2464fbbfa7770c94e144"
+    },
+    "timer_probe_running_menu": {
+      "path": "local-data/runtime-probe/roundtrip-20260921/screenshots/ct-timer-260921-090128.png",
+      "sha256": "26042ff308ea31f1a9fb3f6f6d4898287b82e9a6fe281c83367f9be2ed473514"
+    },
+    "corrected_forward_save": {
+      "path": "local-data/runtime-probe/roundtrip-20260921/converted-fixed-time.sav",
+      "sha256": "762c8c1a88fd232ac2a7b065f4e02d3f3f1005cbfa5cdc996d483733e90a69df"
+    },
+    "corrected_ds_load_menu": {
+      "path": "local-data/runtime-probe/roundtrip-20260921/screenshots/ct-fixed-260921-090346.png",
+      "sha256": "c041920dbbad50d62be00f1d03043e760b3d812cccf072292fcc89d47366c72d"
+    },
+    "corrected_ds_resave": {
+      "path": "local-data/runtime-probe/roundtrip-20260921/saves/melonDS DS/ct-fixed.srm",
+      "sha256": "8d091d515a1ebd41d9c655bed67dbe26f6fdb003440a9d7d744b799f44d8977d"
+    },
+    "corrected_ds_save_menu": {
+      "path": "local-data/runtime-probe/roundtrip-20260921/screenshots/ct-fixed-260921-090440.png",
+      "sha256": "75663148ea50b01b0da6864d02851cd97d595ee5e2529c09adb10542737e2a19"
+    },
+    "corrected_return_save": {
+      "path": "local-data/runtime-probe/roundtrip-20260921/returned-fixed-time.srm",
+      "sha256": "364fb89c2b0946342a644b7a8448d9d7ccfd2d3cccc24faa877b33bf71bc1675"
+    },
+    "corrected_forward_report": {
+      "path": "local-data/runtime-probe/roundtrip-20260921/forward-fixed-time.report.json",
+      "sha256": "3354c5f3a17c07c9fd84552866b69cd5c4f3cadd430cdd028ae2795e8823afb9"
+    },
+    "corrected_reverse_report": {
+      "path": "local-data/runtime-probe/roundtrip-20260921/reverse-fixed-time.report.json",
+      "sha256": "a3ad3ee86543937cf31a1a677f111bb1b8be597764ba8b9bdc36c61f2ad3173e"
+    },
+    "corrected_snes_load_menu": {
+      "path": "local-data/runtime-probe/roundtrip-20260921/screenshots/ct-return-fixed-260921-090535.png",
+      "sha256": "cede661e78fe388fc0ee9ad6e9adf0d113dd9e90edcbe4f4aeb68f2830f15d57"
+    },
+    "corrected_snes_world": {
+      "path": "local-data/runtime-probe/roundtrip-20260921/screenshots/ct-return-fixed-260921-090600.png",
+      "sha256": "6da72ef32213acf7cc3eb9e2db9c177df7a44d48e72fc65c52683c3bc59f659a"
+    }
+  },
+  "observations": [
+    {
+      "fixture": "early_save",
+      "slot_number": 1,
+      "character": "Crono",
+      "level": 2,
+      "current_hp": 83,
+      "max_hp": 83,
+      "current_mp": 10,
+      "max_mp": 10,
+      "accuracy": 8,
+      "evasion": 8,
+      "experience": 42,
+      "next_level_experience": 18
+    },
+    {
+      "fixture": "unequal_save",
+      "slot_number": 2,
+      "character": "Ayla",
+      "level": 70,
+      "current_hp": 250,
+      "max_hp": 999,
+      "current_mp": 72,
+      "max_mp": 99,
+      "accuracy": 59,
+      "evasion": 67,
+      "attack": 255,
+      "experience": 554897,
+      "next_level_experience": 7510
+    },
+    {
+      "fixture": "unequal_save",
+      "slot_number": 2,
+      "character": "Robo",
+      "level": 66,
+      "current_hp": 993,
+      "max_hp": 999,
+      "current_mp": 94,
+      "max_mp": 98
+    },
+    {
+      "fixture": "unequal_save",
+      "slot_number": 2,
+      "character": "Marle",
+      "level": 65,
+      "current_hp": 999,
+      "max_hp": 999,
+      "current_mp": 93,
+      "max_mp": 99
+    }
+  ],
+  "limits": [
+    "Observational field mapping, not proof of faithful progression conversion.",
+    "The retained +0x10 max-HP mirror write has not been independently manipulated.",
+    "Base accuracy/evasion agree with displayed current values in Ayla; no independent base-only mutation was performed.",
+    "EXP matches menus but write ownership remains deferred pending controlled level progression."
+  ],
+  "conversion_observation": {
+    "source": "snes_source",
+    "source_slot_number": 2,
+    "ds_template": "early_save",
+    "ds_slot_number": 1,
+    "loaded_in_ds": true,
+    "game_save_count_before": 3,
+    "game_save_count_after": 4,
+    "converted_crono": {
+      "level": 6,
+      "current_hp": 135,
+      "max_hp": 135,
+      "current_mp": 18,
+      "max_mp": 18,
+      "experience": 42,
+      "next_level_experience": 18,
+      "attack": 9,
+      "defense": 17,
+      "magic_defense": 3
+    },
+    "source_crono": {
+      "experience": 440,
+      "next_level_experience": 180,
+      "attack": 23,
+      "defense": 34,
+      "magic_defense": 10
+    },
+    "full_fidelity": "failed",
+    "battle_validated": false,
+    "story_event_validated": false,
+    "snes_return_slot_number": 2,
+    "snes_game_load_validated": true,
+    "initial_timer_fidelity": "failed; initial return displayed01:98, prompting ROM-backed correction"
+  },
+  "timer_evidence": {
+    "disassembly_url": "https://github.com/dscotton/ct_disassembly",
+    "disassembly_commit": "eeae27acdb6565e96d1d796a3d60792c250c0aa1",
+    "verified_rom_sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9",
+    "clock_routine": "C285AE",
+    "display_routine": "C2F28D",
+    "save_table": "FFFA7B",
+    "counter_limits": [
+      60,
+      60,
+      10,
+      6,
+      10,
+      10
+    ],
+    "overflow_flag_slot_offset": "0x5E9",
+    "probe_counter_bytes": "00 38 04 03 02 01",
+    "probe_stored_menu": "12:34",
+    "probe_running_menu": "12:35",
+    "corrected_source_seconds": 4305
+  },
+  "corrected_conversion_observation": {
+    "source_seconds": 4305,
+    "ds_load_display": "01:11",
+    "ds_resave_seconds": 4383,
+    "snes_return_seconds": 4383,
+    "ds_save_count_before": 3,
+    "ds_save_count_after": 4,
+    "snes_return_save_count": 4,
+    "full_fidelity": false,
+    "snes_load_display": "01:13",
+    "snes_load_menu_validated": true,
+    "snes_world_load_validated": true
+  }
+}

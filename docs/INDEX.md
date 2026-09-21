@@ -1,83 +1,85 @@
 # Documentation Index
 
-## Layer 0: Start Here
+## Start here
 
-- [README.md](/home/auro/code/chrono_trigger_transfer/README.md) for scope, repo map, and operating rules.
-- [../plans/task-board.yaml](/home/auro/code/chrono_trigger_transfer/plans/task-board.yaml) for the current implementation sequence.
+- [README](../README.md): current capabilities, limitations, and commands.
+- [Implementation plan](implementation/implementation-plan.md): active round-trip
+  acceptance target and architectural boundaries.
+- [Task board](../plans/task-board.yaml): completed work and remaining gates.
+- [Mapping matrix](overview/mapping-matrix.md): current field ownership and unknowns.
+- [Conversion strategy](overview/conversion-strategy.md): template patching and
+  mapping policy; use the mapping matrix for the current implementation boundary.
 
-## Layer 1: MVP Decisions
+## Operating and implementation contracts
 
-- [overview/scope-and-goals.md](/home/auro/code/chrono_trigger_transfer/docs/overview/scope-and-goals.md)
-- [overview/conversion-strategy.md](/home/auro/code/chrono_trigger_transfer/docs/overview/conversion-strategy.md)
-- [overview/mapping-matrix.md](/home/auro/code/chrono_trigger_transfer/docs/overview/mapping-matrix.md)
+- [Operator guide](implementation/operator-guide.md)
+- [Mismatch policy](implementation/mismatch-policy.md)
+- [Test plan](implementation/test-plan.md)
+- [Fixture provenance](implementation/fixture-provenance.md)
+- [Inventory merge design](implementation/inventory-merge-design.md)
+- [Reverse representability](implementation/reverse-representability.md)
+- [Template catalog](implementation/template-catalog.md)
+- [IR schema](../schemas/chrono-trigger-ir.schema.json)
+- [Conversion-plan schema](../schemas/conversion-plan.schema.json)
 
-Stop after Layer 1 if the task is high-level planning, repo setup, or architecture scaffolding.
+Reports expose `outcome_summary` for transferred, preserved, and blocked state.
+Lower-level planner arrays explain individual decisions. Compatibility and parser
+validation results do not establish that gameplay has been tested.
 
-## Layer 2: Implementation Contracts
+## Evidence and runtime validation
 
-- [implementation/implementation-plan.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/implementation-plan.md)
-- [implementation/test-plan.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/test-plan.md)
-- [implementation/mismatch-policy.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/mismatch-policy.md)
-- [implementation/operator-guide.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/operator-guide.md)
-- [implementation/fixture-provenance.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/fixture-provenance.md)
-- [implementation/inventory-merge-design.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/inventory-merge-design.md)
-- [implementation/next-phase-program.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/next-phase-program.md)
-- [implementation/reverse-engineering-plan.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/reverse-engineering-plan.md)
-- [implementation/reverse-engineering-scoreboard.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/reverse-engineering-scoreboard.md)
-- [implementation/archive-corpus-summary.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/archive-corpus-summary.md)
-- [implementation/non-manual-research-pass.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/non-manual-research-pass.md)
-- [implementation/reverse-representability.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/reverse-representability.md)
-- [implementation/playable-migration-plan.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/playable-migration-plan.md)
-- [implementation/template-catalog.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/template-catalog.md)
-- [implementation/template-selection-and-playable-validation-plan.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/template-selection-and-playable-validation-plan.md)
-- [implementation/retroarch-runtime-validation.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/retroarch-runtime-validation.md)
-- [implementation/open-questions-and-experiments.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/open-questions-and-experiments.md)
-- [implementation/status-mp-archive-pass.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/status-mp-archive-pass.md)
-- [implementation/status-exp-archive-pass.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/status-exp-archive-pass.md)
-- [implementation/progress-map-vs-story-controlled-fixture.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/progress-map-vs-story-controlled-fixture.md)
-- [implementation/progress-map-vs-story-archive-pass.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/progress-map-vs-story-archive-pass.md)
-- [implementation/real-save-validation.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/real-save-validation.md)
-- [implementation/status-block-validation.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/status-block-validation.md)
-- [implementation/progress-validation.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/progress-validation.md)
-- [schemas/chrono-trigger-ir.schema.json](/home/auro/code/chrono_trigger_transfer/schemas/chrono-trigger-ir.schema.json)
-- [schemas/conversion-plan.schema.json](/home/auro/code/chrono_trigger_transfer/schemas/conversion-plan.schema.json)
+- [Runtime mapping corrections](implementation/runtime-mapping-corrections.md):
+  current HP/MP/level, accuracy/evasion, and equipment evidence.
+- [Runtime validation](implementation/retroarch-runtime-validation.md)
+- [Real-save validation](implementation/real-save-validation.md)
+- [Historical status-block validation](implementation/status-block-validation.md):
+  superseded interpretations retained for provenance.
+- [Progress validation](implementation/progress-validation.md)
+- [Archive corpus summary](implementation/archive-corpus-summary.md)
+- [Historical MP archive pass](implementation/status-mp-archive-pass.md)
+- [Historical EXP archive pass](implementation/status-exp-archive-pass.md)
+- [Controlled map/story fixture](implementation/progress-map-vs-story-controlled-fixture.md)
+- [Map/story archive pass](implementation/progress-map-vs-story-archive-pass.md)
+- [Open questions and experiments](implementation/open-questions-and-experiments.md)
 
-Read Layer 2 before implementing adapters, planners, writers, reports, or CLI behavior.
-When reading report-related docs, treat `outcome_summary` as the operator-facing
-result and use the lower-level planner arrays only when you need diagnostics.
+## Research and format references
 
-## Research Streams
+- [Research overview](research/README.md)
+- [DS ROM analysis](research/nds-rom-analysis.md)
+- [SNES ROM cross-reference](research/snes-rom-cross-ref.md)
+- [Statistical corpus](research/statistical-corpus.md)
+- [Action Replay codes](research/action-replay-codes.md)
+- [DS runtime RAM crosswalk](research/ds-runtime-ram-crosswalk.md)
+- [DS/Steam gate alignment](research/ds-steam-gate-alignment.md)
+- [Steam save decryption](research/steam-save-decryption/README.md)
+- [Research summary](reference/research-summary.md)
+- [SNES file format](reference/file-format-snes.md)
+- [DS file format](reference/file-format-ds.md)
+- [Canonical IR](reference/canonical-ir.md)
+- [Encoding and pseudocode appendices](appendices/)
+- [Machine-readable mappings and models](../data/)
 
-- [research/README.md](/home/auro/code/chrono_trigger_transfer/docs/research/README.md)
-- [research/nds-rom-analysis.md](/home/auro/code/chrono_trigger_transfer/docs/research/nds-rom-analysis.md)
-- [research/snes-rom-cross-ref.md](/home/auro/code/chrono_trigger_transfer/docs/research/snes-rom-cross-ref.md)
-- [research/statistical-corpus.md](/home/auro/code/chrono_trigger_transfer/docs/research/statistical-corpus.md)
-- [research/action-replay-codes.md](/home/auro/code/chrono_trigger_transfer/docs/research/action-replay-codes.md)
-- [research/ds-runtime-ram-crosswalk.md](/home/auro/code/chrono_trigger_transfer/docs/research/ds-runtime-ram-crosswalk.md)
-- [research/ds-steam-gate-alignment.md](/home/auro/code/chrono_trigger_transfer/docs/research/ds-steam-gate-alignment.md)
-- [research/steam-save-decryption/README.md](/home/auro/code/chrono_trigger_transfer/docs/research/steam-save-decryption/README.md)
-- [research/steam-save-decryption/plan.md](/home/auro/code/chrono_trigger_transfer/docs/research/steam-save-decryption/plan.md)
+Research hypotheses are not write authorization. Check source provenance and
+controlled-fixture evidence before promoting a field to a capability profile.
 
-Research docs are evidence, not contract. Findings only enter Layer 2 or the
-`data/` truth set through the existing promotion gate.
+## Historical plans
 
-## Layer 3: Deep Reference
+These retain useful rationale and research leads, but may describe work that is
+already implemented. The active work order is the implementation plan above.
 
-- [reference/research-summary.md](/home/auro/code/chrono_trigger_transfer/docs/reference/research-summary.md)
-- [reference/file-format-snes.md](/home/auro/code/chrono_trigger_transfer/docs/reference/file-format-snes.md)
-- [reference/file-format-ds.md](/home/auro/code/chrono_trigger_transfer/docs/reference/file-format-ds.md)
-- [reference/canonical-ir.md](/home/auro/code/chrono_trigger_transfer/docs/reference/canonical-ir.md)
-- [appendices/](/home/auro/code/chrono_trigger_transfer/docs/appendices)
-- [data/](/home/auro/code/chrono_trigger_transfer/data)
-  especially `progression_band_model.json` and `portability_matrix.json`
+- [Original scope](overview/scope-and-goals.md)
+- [Next-phase program](implementation/next-phase-program.md)
+- [Reverse-engineering plan](implementation/reverse-engineering-plan.md)
+- [Reverse-engineering scoreboard](implementation/reverse-engineering-scoreboard.md)
+- [Non-manual research pass](implementation/non-manual-research-pass.md)
+- [Playable-migration plan](implementation/playable-migration-plan.md)
+- [Template-selection plan](implementation/template-selection-and-playable-validation-plan.md)
+- [Steam decryption plan](research/steam-save-decryption/plan.md)
+- [Original reverse-direction plan](future/ds-to-snes-plan.md)
+- [Architecture phases](future/phases-and-architecture.md)
+- [Architecture addendum](future/architecture-addendum.md)
+- [Future task board](../plans/task-board-future.yaml)
 
-Use Layer 3 only when touching a specific field family, offset range, checksum rule, or encoding detail.
-
-## Layer 4: Future Work
-
-- [future/phases-and-architecture.md](/home/auro/code/chrono_trigger_transfer/docs/future/phases-and-architecture.md)
-- [future/ds-to-snes-plan.md](/home/auro/code/chrono_trigger_transfer/docs/future/ds-to-snes-plan.md)
-- [future/architecture-addendum.md](/home/auro/code/chrono_trigger_transfer/docs/future/architecture-addendum.md)
-- [../plans/task-board-future.yaml](/home/auro/code/chrono_trigger_transfer/plans/task-board-future.yaml)
-
-Ignore Layer 4 unless the task expands beyond the shipping SNES -> DS MVP.
+Reverse conversion already has a limited write path; its placement under
+`future/` in historical documents does not mean it is still a stub. Multi-game
+expansion remains deferred.

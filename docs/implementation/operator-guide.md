@@ -3,6 +3,20 @@
 This is the shortest reliable path for using the shipped SNES -> DS converter.
 The standard operator path is `auto-snes-to-ds`.
 
+## Current fidelity boundary
+
+The broader DS profile transfers current/max HP and MP, level, selected stats,
+and equipment using the [corrected status map](runtime-mapping-corrections.md).
+Earlier versions misidentified MP as level and used incorrect equipment order.
+EXP, learned techs, and progression still come from the destination template;
+inventory merging also retains template-only items. Recreate experimental
+outputs made with the old mapping before interpreting their gameplay results.
+
+The selected DS destination slot must have a valid checksum. Non-target empty
+or invalid slots stay byte-identical; the writer does not repair them.
+`playable_output_validation` is parser/classification evidence, not proof of
+battling, event advancement, or an in-game save/reload round trip.
+
 ## Quality Gate
 
 Before trusting a local change, the repo standard is:
@@ -107,7 +121,7 @@ If the input looks like a malformed real `.dsv`, the command fails loudly instea
 ## Report Shape
 
 `--json-report` writes the machine-readable conversion report described by:
-- [conversion-report.schema.json](/home/auro/code/chrono_trigger_transfer/schemas/conversion-report.schema.json)
+- [conversion-report.schema.json](../../schemas/conversion-report.schema.json)
 
 High-value fields:
 - `status`: `ok`, `warning`, or `error`
@@ -275,7 +289,7 @@ uv run ct-convert auto-snes-to-ds ... --dry-run
 ```
 
 `auto-snes-to-ds` currently uses the curated catalog in
-[ds_template_catalog.json](/home/auro/code/chrono_trigger_transfer/data/ds_template_catalog.json).
+[ds_template_catalog.json](../../data/ds_template_catalog.json).
 It blocks a best-ranked template when the selection policy marks it
 `incompatible`. For real writes, a best-ranked template that is only `risky`,
 `unknown`, `supporting_only`, or only conditionally spawn-safe now requires
@@ -432,8 +446,9 @@ uv run ct-convert index-fixture-corpus local-data/saves
 ```
 
 Treat `exploration` output as heuristic research support, not a stable semantic contract.
-The confirmed DS status subset now appears in `slots[].characters`; provisional
-EXP and bytes `0x16/0x17` stay under
+The corrected DS status subset, including MP and accuracy/evasion, appears in
+`slots[].characters`; provisional
+EXP stays under
 `slots[].exploration.character_status_blocks[*].exploration`.
 Confirmed DS timer seconds now appear in `slots[].progress.timer`, and the
 corroborated DS map/packed-position fields now appear in

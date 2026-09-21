@@ -1,9 +1,6 @@
 # Reverse Representability
 
-This note turns the future DS -> SNES discussion into a concrete field-group
-table for current planning.
-
-It is not a promise that DS -> SNES is implemented now. It defines which DS
+DS -> SNES already has a limited template writer. This table defines which DS
 semantic groups are:
 
 - shared with SNES,
@@ -12,6 +9,9 @@ semantic groups are:
 
 Use this note to keep reverse work honest and to stop spending reverse-
 engineering time on fields that can never become exact.
+
+See [runtime mapping corrections](runtime-mapping-corrections.md) for the
+corrected HP/MP/level, accuracy/evasion, and SNES equipment map.
 
 ## Current Reverse Posture
 
@@ -39,8 +39,8 @@ That means this table is about representability first, not writer readiness.
 | Shared inventory categories | partial | forward crosswalk confirmed, reverse write path not defined | `blocked` | keep out until reverse planner + policy are explicit |
 | Play time | yes | confirmed on DS read-side | `derived` or `lossy` if clamped | include in reverse-report MVP; still the only owned progress field |
 | EXP at `+0x1C` | partial | candidate only, preserve-target on forward writes | `blocked` | keep out of reverse MVP |
-| Current MP | unknown | unresolved | `blocked` | keep out of reverse MVP |
-| Unknown status-adjacent bytes | unknown | candidate only | `blocked` | keep out of reverse MVP |
+| Current/max MP | yes | corrected DS read-side mapping; reverse writes not yet owned | `blocked` | extend only with explicit reverse planner coverage |
+| Remaining unmapped status bytes | unknown | preserve-target | `blocked` | investigate only with a concrete hypothesis |
 | Map/location | partial | read-safe only | `blocked` | keep out until story/era semantics are closed |
 | Packed position | partial | read-safe only | `blocked` | keep out until safe-spawn rules are justified |
 | Era/world | partial | candidate only | `blocked` | keep out of reverse MVP |

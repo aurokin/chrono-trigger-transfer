@@ -27,10 +27,12 @@ CHECKSUM_BASE: Final[int] = 0x1FF0
 NAME_AREA_OFFSET: Final[int] = 0x5B0
 NAME_ENTRY_SIZE: Final[int] = 6
 PARTY_OFFSET: Final[int] = 0x580
+PARTY_EMPTY_SENTINEL: Final[int] = 0x80
 SAVE_COUNT_OFFSET: Final[int] = 0x59C
 GOLD_OFFSET: Final[int] = 0x5E0
 TIME_OFFSET: Final[int] = 0x5E3
-TIME_SIZE: Final[int] = 6
+TIME_SIZE: Final[int] = 7
+TIMER_MAX_SECONDS: Final[int] = 99 * 3600 + 59 * 60 + 59
 WORLD_OFFSET: Final[int] = 0x5F3
 PLAYER_XY_OFFSET: Final[int] = 0x5F5
 CHARACTER_BLOCK_OFFSET: Final[int] = 0x200
@@ -88,6 +90,7 @@ NAME_DECODE_TABLE: Final[dict[int, str]] = {
     0xE8: ".",
     0xE9: ",",
     0xEF: " ",
+    0xFF: " ",
     0xF1: "...",
     0x13: "Crono",
     0x14: "Marle",
@@ -328,6 +331,7 @@ class SnesSaveAdapter:
                 "canonical.characters.current_hp": character_field_confidence,
                 "canonical.characters.max_hp": character_field_confidence,
                 "canonical.characters.current_mp": character_field_confidence,
+                "canonical.characters.max_mp": character_field_confidence,
                 "canonical.characters.stats": character_field_confidence,
                 "canonical.characters.equipment": character_field_confidence,
                 "canonical.inventory": "unknown" if empty_slot else "confirmed",
@@ -508,6 +512,8 @@ def decode_party(slot_bytes: bytes) -> DecodedParty:
     raw_ids = tuple(slot_bytes[PARTY_OFFSET : PARTY_OFFSET + 3])
     unknown_ids: list[int] = []
     for value in raw_ids:
+        if value == PARTY_EMPTY_SENTINEL:
+            continue
         name = PARTY_ID_TO_NAME.get(value)
         if name is not None:
             party.append(name)
@@ -561,6 +567,7 @@ def decode_character_stats(slot_bytes: bytes) -> dict[str, CharacterCanonical]:
             current_hp=read_u16le(block, 0x03),
             max_hp=read_u16le(block, 0x05),
             current_mp=read_u16le(block, 0x07),
+            max_mp=read_u16le(block, 0x09),
             stats={
                 "base_power": block[0x0B],
                 "base_stamina": block[0x0C],
@@ -577,9 +584,9 @@ def decode_character_stats(slot_bytes: bytes) -> dict[str, CharacterCanonical]:
                 "current_evade": block[0x3B],
             },
             equipment={
-                "weapon": block[0x27],
-                "helmet": block[0x28],
-                "armor": block[0x29],
+                "weapon": block[0x29],
+                "helmet": block[0x27],
+                "armor": block[0x28],
                 "accessory": block[0x2A],
             },
         )
@@ -602,26 +609,28 @@ def decode_inventory(
 
 
 def decode_timer_seconds(slot_bytes: bytes) -> int | None:
-    """Convert the 6-byte SNES timer at TIME_OFFSET to total seconds.
+    """Decode frames, seconds, minute/hour digits, and the overflow flag.
 
-    Format per Data Crystal: MS, SS, MM, HH across 6 bytes.
-    Interpreted as: u16 LE sub-seconds, u8 seconds, u8 minutes, u16 LE hours.
+    The game displays 99:59 once the flag is set; elapsed time beyond that
+    is unrecoverable, so the canonical value saturates at 99:59:59.
     """
 
     timer = slot_bytes[TIME_OFFSET : TIME_OFFSET + TIME_SIZE]
     if len(timer) < TIME_SIZE:
         return None
-    seconds = timer[2]
-    minutes = timer[3]
-    hours = read_u16le(timer, 4)
+    if timer[6]:
+        return TIMER_MAX_SECONDS
+    seconds = timer[1]
+    minutes = timer[2] + 10 * timer[3]
+    hours = timer[4] + 10 * timer[5]
     return hours * 3600 + minutes * 60 + seconds
 
 
 def encode_timer_seconds(total_seconds: int) -> bytes:
-    """Encode total seconds into the SNES 6-byte play-time field."""
+    """Encode whole seconds, resetting the frame counter and overflow flag."""
 
-    if not 0 <= total_seconds <= (0xFFFF * 3600 + 59 * 60 + 59):
+    if not 0 <= total_seconds <= TIMER_MAX_SECONDS:
         raise SnesAdapterError(f"SNES timer seconds are out of range: {total_seconds}")
     hours, remainder = divmod(total_seconds, 3600)
     minutes, seconds = divmod(remainder, 60)
-    return b"\x00\x00" + bytes((seconds, minutes)) + hours.to_bytes(2, "little")
+    return bytes((0, seconds, minutes % 10, minutes // 10, hours % 10, hours // 10, 0))

@@ -1,5 +1,14 @@
 # Status-EXP Archive Pass
 
+> **Superseded status interpretation (2026-09-21).** Retained as historical
+> archive evidence. Runtime cartridge-load checks established that `+0x0C` and
+> `+0x0E` are max/current MP, not level/level-copy; level is `u8 +0x19`.
+> HP ordering and accuracy/evasion offsets were also wrong in the old map.
+> Consequently, archive conclusions based on the old level or stat fields
+> (including EXP-versus-level comparisons and the failed MP search) must be
+> reassessed. See [runtime mapping corrections](runtime-mapping-corrections.md)
+> for the current map. EXP remains preserved pending independent validation.
+
 This note is the Phase 1 archive-only output for the DS EXP field at `+0x1C`.
 
 Its job is not to prove EXP write ownership. Its job is to decide whether the
@@ -22,11 +31,11 @@ It does not use new controlled fixtures or a DS level-curve model.
 
 ## Inputs
 
-- [status-block-validation.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/status-block-validation.md)
+- [status-block-validation.md](status-block-validation.md)
 - `local-data/agent-ingest/claude-findings/ds-stat-block-analysis.md`
 - `local-data/agent-ingest/claude-findings/ct-011-ct-012-corpus-matrix.md`
-- [confirmed_ds_offsets.json](/home/auro/code/chrono_trigger_transfer/data/confirmed_ds_offsets.json:90)
-- [mapping-matrix.md](/home/auro/code/chrono_trigger_transfer/docs/overview/mapping-matrix.md)
+- [confirmed_ds_offsets.json](../../data/confirmed_ds_offsets.json)
+- [mapping-matrix.md](../overview/mapping-matrix.md)
 
 ## Archive-Only Findings
 

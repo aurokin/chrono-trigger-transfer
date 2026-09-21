@@ -63,7 +63,11 @@ For one DS slot:
 - `checksum = sum(slot_bytes[0x0004:0x2800])`
 - write that value as little-endian `u32` at local offset `0x0000`
 
-Do **not** generalize beyond this until another source confirms it.
+Validate the selected target slot before patching and recompute only its
+checksum. Empty non-target slots can have invalid checksums in a cartridge save
+that loads normally. Preserve those slots byte-for-byte; do not reject a valid
+selected slot or repair its neighbors merely because their checksums differ.
+See [runtime mapping corrections](../implementation/runtime-mapping-corrections.md).
 
 ## Confirmed general-field offsets
 
@@ -96,6 +100,30 @@ Do **not** generalize beyond this until another source confirms it.
 
 `Character.cs` reads each character name as text length `10`. [SRC-16]
 
+### Character status fields
+
+US DS cartridge-load observations corrected the earlier archive interpretation;
+see [runtime mapping corrections](../implementation/runtime-mapping-corrections.md).
+Offsets below are relative to `0x045C + i*0x60`.
+
+| Offset | Size | Current meaning |
+|---|---:|---|
+| `+0x08` | 2 | Max HP |
+| `+0x0A` | 2 | Current HP |
+| `+0x0C` | 2 | Max MP |
+| `+0x0E` | 2 | Current MP |
+| `+0x10` | 2 | Existing max-HP mirror hypothesis; retained write, not independently verified |
+| `+0x12..+0x17` | 6 | Base power, stamina, speed, magic, accuracy, evasion |
+| `+0x19` | 1 | Level |
+| `+0x1C` | 4 | EXP candidate; preserve target |
+| `+0x32/+0x34/+0x36/+0x38` | 2 each | Weapon, armor, helmet, accessory |
+| `+0x44..+0x49` | 6 | Current power, stamina, speed, magic, accuracy, evasion |
+
+There is no verified level-copy field. `+0x18`, `+0x4A`, and `+0x4B` are
+not accuracy/evasion fields and remain outside this corrected write subset.
+These observations do not independently establish every region or every
+unmapped status byte.
+
 ### Inventory-related
 Each inventory entry is 4 bytes (`u16 id`, `u16 count`) according to `Item.cs`. [SRC-12]
 
@@ -122,16 +150,16 @@ The editor groups them into these ranges: [SRC-09]
 - name storage area
 - item-category block ranges
 - per-item entry size and count field size
+- corrected status subset above, forward item crosswalk, and timer plus mirror
+- map and packed position on the read side; no progression write ownership
 
 ### Not confirmed enough for production mapping
 - complete semantics of the status blocks at `0x045C + i*96`
 - DS-native story/event flags
-- DS location/world/coordinate fields
-- DS play-time/timer field
+- cross-version world/era/story mapping and location write safety
 - exact meaning of all bytes before absolute `0x28`
 - exact meaning of any bytes beyond the 3 visible slot blocks
-- audited item-ID dictionaries for all DS categories
-- audited SNES↔DS item/equipment crosswalks
+- complete reverse item/equipment write policy
 
 ## Hard safety rule for the writer
 
@@ -156,9 +184,9 @@ unwrap_dsv(dsv_bytes) -> raw_save_bytes
 wrap_dsv(raw_save_bytes, previous_dsv_footer_or_policy) -> dsv_bytes
 ```
 
-## Recommended ownership map for v1
+## Capability-profile ownership
 
-The converter may own only these DS fields in v1:
+The conservative manual default `chrono_trigger.ds.safe_v1` owns:
 - target slot checksum
 - target slot character names
 - target slot Epoch name
@@ -166,4 +194,7 @@ The converter may own only these DS fields in v1:
 - target slot money
 - target slot save count
 
-Everything else stays preserved from the DS template.
+The broader `chrono_trigger.ds.default` profile also owns the corrected
+character subset, template-aware inventory merging, and timer plus mirror.
+EXP, learned techs, story, map/era/position, and unmapped bytes remain preserved.
+See the [mapping matrix](../overview/mapping-matrix.md) for the full boundary.

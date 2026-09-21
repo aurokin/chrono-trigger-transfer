@@ -2,10 +2,8 @@
 
 This document is intentionally blunt. These are the parts that are **not solved yet**.
 
-Use [reverse-engineering-plan.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/reverse-engineering-plan.md)
-as the execution program for closing these questions. This file remains the
-question catalog and experiment registry; the reverse-engineering plan defines
-phase order, deliverables, and promotion gates.
+Use the [implementation plan](implementation-plan.md) for the active work
+order. This file retains the question catalog and controlled-fixture methods.
 
 ## Open technical questions
 
@@ -29,29 +27,23 @@ cannot be created from SNES source data and must be preserved from the target
 template.
 
 The current design target for that missing piece is now documented in:
-- [inventory-merge-design.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/inventory-merge-design.md)
+- [inventory-merge-design.md](inventory-merge-design.md)
 
-## Q2 — What is the exact field map of the DS character status blocks? **[MOSTLY RESOLVED]**
-What we know:
-- 7 blocks, each 96 bytes at `0x045C + i*96`
-- Mapped fields within each block:
-  - `+0x00`: char_id (u8)
-  - `+0x08`: current_hp (u16le), `+0x0A`: max_hp (u16le)
-  - `+0x0C`: level (u16le), `+0x0E`: level_copy (u16le), `+0x10`: max_hp_mirror (u16le)
-  - `+0x12`: base_power, `+0x13`: base_stamina, `+0x14`: base_speed, `+0x15`: base_magic
-  - `+0x18`: base_hit, `+0x19`: base_evade
-  - `+0x1C`: exp (u32le, status: probable)
-  - `+0x32`: weapon (u16le), `+0x34`: armor (u16le), `+0x36`: helmet (u16le), `+0x38`: accessory (u16le)
-  - `+0x44`: current_power, `+0x45`: current_stamina, `+0x46`: current_speed, `+0x47`: current_magic
-  - `+0x4A`: current_hit, `+0x4B`: current_evade
+## Q2 — What remains unresolved in DS character status?
 
-What we still do not know:
-- MP field offset (not located in DS)
-- bytes at `+0x16` and `+0x17` (purpose unknown)
-- per-block padding or flags in unmapped regions
+The old archive status map misidentified HP, MP, level, and accuracy/evasion.
+The [runtime mapping corrections](runtime-mapping-corrections.md) replace that
+map; the [DS format reference](../reference/file-format-ds.md) lists the current
+subset. SNES equipment order and max MP were also corrected against local editor
+source. Current code transfers those corrected fields.
 
-### Current policy
-v2 writes the confirmed non-EXP fields in the block. MP and EXP are preserved as target values, and unknown bytes within the block are untouched.
+Remaining questions:
+- independently validate EXP at `+0x1C` against the corrected `u8 +0x19` level;
+- independently test the retained `+0x10` max-HP mirror hypothesis;
+- map learned techs and tech points;
+- determine meanings of remaining padding/flags only when needed for fidelity.
+
+EXP, learned techs, and unmapped bytes remain preserved from the template.
 
 ## Q3 — Where are DS story flags and location fields? **[PARTIALLY RESOLVED]**
 What we know:
@@ -161,7 +153,10 @@ Deliverable:
 - `verified_name_buffers.md`
 
 ## Experiment E3 — map one DS stat block **[RESOLVED]**
-Resolved via source analysis (SRC-09) and binary diffing of the DS save corpus. Full field map in `data/confirmed_ds_offsets.json` under `character_status_blocks.field_map`. Remaining gap: MP offset unknown.
+The original archive resolution was incorrect for several fields. Runtime
+cartridge-load checks corrected HP/MP/level and accuracy/evasion; see
+[runtime mapping corrections](runtime-mapping-corrections.md). EXP and the
+retained HP-mirror hypothesis still need independent validation.
 
 ## Experiment E4 — derive DS item IDs **[RESOLVED]**
 Resolved via crosswalk analysis of SNES→DS category ranges, verified against real save data, and implemented in `src/saveconv/games/chrono_trigger/crosswalk.py`.
@@ -229,8 +224,8 @@ Interpretation rule:
   label, not a proof of what changed semantically.
 - Some decoded values outside `exploration` are still provisional, but DS `party_active`
   is now treated as verified when `confidence["canonical.party.active"] == "confirmed"`.
-- The confirmed DS status subset may appear in `slots[].characters`, but EXP and
-  bytes `0x16/0x17` remain exploratory until CT-011 is closed.
+- The corrected DS status subset, including MP and accuracy/evasion, appears in
+  `slots[].characters`; EXP remains exploratory.
 - Confirmed DS timer seconds may appear in `slots[].progress.timer`.
 - Confirmed DS map ID and packed position may appear in
   `slots[].progress.world` and `slots[].progress.position`.

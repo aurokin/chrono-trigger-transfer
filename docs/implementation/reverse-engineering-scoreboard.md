@@ -12,7 +12,7 @@ It turns the current archive and validation notes into one working scoreboard:
 This file is intentionally execution-oriented. It should be easier to use as a
 day-to-day tracker than the broader archive notes under `local-data/`.
 
-Use [archive-corpus-summary.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/archive-corpus-summary.md)
+Use [archive-corpus-summary.md](archive-corpus-summary.md)
 as the aggregate readout for corpus-level local-data tooling output.
 
 ## Status Legend
@@ -31,10 +31,10 @@ Separate rule:
 | Family | State | Current boundary | Primary evidence | Next action |
 |---|---|---|---|---|
 | DS `char_id` in status block | `confirmed` | Stable read-side sanity marker only; not write-owned | `status-block-validation.md`, `ct-011-ct-012-corpus-matrix.md` | Keep as parse validation only |
-| DS HP / level / base-current stats / equipment | `confirmed` | Owned by current default SNES -> DS profile | `status-block-validation.md`, `ds-stat-block-analysis.md` | No reverse-engineering needed beyond regression coverage |
-| DS current MP field | `unknown` | No viable field candidate in current corpus | `status-block-validation.md`, `status-mp-archive-pass.md`, `ct-011-mp-candidate-hunt.md` | Controlled `status-mp` fixture or runtime probing |
+| DS HP / level / base-current stats / equipment | `confirmed subset` | Corrected default SNES → DS writes; old archive map superseded | [Runtime corrections](runtime-mapping-corrections.md) | Validate gameplay and independently test retained HP-mirror hypothesis |
+| DS current/max MP | `confirmed` | Current `+0x0E`, max `+0x0C`, both u16le and forward-owned | [Runtime corrections](runtime-mapping-corrections.md) | Exercise casting and in-game save/reload |
 | DS EXP field at `+0x1C` | `candidate` | Plausible field, but frozen as preserve-target for the current shipping scope | `status-block-validation.md`, `status-exp-archive-pass.md`, `ct-011-ct-012-corpus-matrix.md`, `ds-stat-block-analysis.md` | Revisit only with a controlled fixture or a stronger DS level-curve model |
-| DS stat-adjacent bytes `+0x16/+0x17` and `+0x48/+0x49` | `candidate` | Strongly related, not semantically closed, not write-owned | `status-block-validation.md`, `ct-011-ct-012-corpus-matrix.md`, `ds-stat-block-analysis.md` | Controlled status fixture focused on one stat-changing action |
+| DS accuracy/evasion | `confirmed` | Base `+0x16/+0x17`, current `+0x48/+0x49`, forward-owned | [Runtime corrections](runtime-mapping-corrections.md) | Keep base/current differences meaningful in tests |
 | DS timer at `0x0D4C` and mirror at `0x21E8` | `confirmed` | Read-safe and write-owned today | `progress-validation.md`, `ds-location-analysis.md` | No new reverse-engineering needed unless reverse mode needs mirror policy |
 | DS map/location at `0x0428` | `confirmed` | Read-safe, preserve-target on writes | `progress-validation.md`, `ds-location-analysis.md` | Keep preserved until era/story semantics are split cleanly |
 | DS packed position at `0x042A` | `confirmed` | Read-safe, preserve-target on writes | `progress-validation.md`, `ds-location-analysis.md` | Keep preserved until safe-spawn/write rules are justified |
@@ -51,8 +51,8 @@ Separate rule:
 These are the main conclusions the current archive already supports without new
 fixtures:
 
-- DS `current_mp` is still `unknown`; the current corpus does not yield a credible field candidate and archive-only hunting is now exhausted.
-- DS EXP behaves like a real field, but the current corpus is too noisy for safe ownership; it is now frozen as preserve-target for the current shipping scope.
+- The archive MP search is superseded: the supposed level/level-copy pair was max/current MP. See [runtime corrections](runtime-mapping-corrections.md).
+- EXP remains preserve-target. Reassess old EXP-versus-level conclusions using corrected level `u8 +0x19`; the prior analysis compared against MP.
 - DS map and packed position are strong enough for read-side promotion.
 - DS era/world remains only a candidate because map `474` still appears with conflicting era values.
 - Current public progression pairs are useful for hotspot narrowing, but not clean enough to isolate story/event semantics.
@@ -74,7 +74,7 @@ fixtures:
   inner layout mapping, not first-pass decryption.
 
 For the corpus-level command output behind those conclusions, see
-[archive-corpus-summary.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/archive-corpus-summary.md).
+[archive-corpus-summary.md](archive-corpus-summary.md).
 
 ## Immediate Controlled-Fixture Queue
 
@@ -83,17 +83,16 @@ archive-only triage:
 
 1. `progress-map-vs-story`
    Reason: progression compatibility remains the biggest product blocker.
-2. `status-mp`
-   Reason: MP is still the largest hard gap inside the DS status block.
+2. `status-exp`
+   Reason: reassess EXP using the corrected level field; level/EXP consistency is
+   necessary for faithful character transport.
 3. `names-padding`
    Reason: closes one lingering low-risk write-boundary question cleanly.
 4. `party-region-metadata`
    Reason: resolves adjacent unknowns only after higher-value semantic work.
 
-Deferred unless product goals change:
-
-- `status-exp`
-  Reason: ownership is no longer on the current critical path after the explicit preserve-target freeze.
+The former `status-mp` discovery task is closed by runtime evidence; controlled
+casting and save/reload checks still test the corrected implementation.
 
 ## Active Archive Working Set
 
@@ -166,7 +165,7 @@ The following should remain explicitly non-owned until the scoreboard changes:
 - DS-only extras and side-content state
 - story/event flags
 - precise map/position transfer
-- unresolved status fields such as MP
+- unresolved EXP and learned-tech state
 - EXP unless a stronger ownership case is made
 
 ## Phase 0 Exit Status

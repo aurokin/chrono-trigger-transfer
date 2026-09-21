@@ -78,7 +78,7 @@ def test_build_snes_raw_inspection_report_reports_slots_and_checksums(tmp_path: 
     assert slot0["epoch_name"] == "WINGS"
     assert cast(dict[str, Any], slot0["progress"]) == {
         "position": {"x": 0, "y": 0},
-        "timer": [0, 0, 0, 0, 0, 0],
+        "timer": [0, 0, 0, 0, 0, 0, 0],
         "world_raw": 0,
     }
     assert slot2["is_empty_slot"] is True

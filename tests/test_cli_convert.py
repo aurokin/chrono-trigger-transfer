@@ -3351,7 +3351,7 @@ def test_main_snes_to_ds_dry_run_returns_error_for_invalid_template(
     _write_snes_fixture(snes_path)
     _write_ds_raw_fixture(ds_template_path)
     raw = bytearray(ds_template_path.read_bytes())
-    raw[SLOT_BASE + MONEY_OFFSET] ^= 0x01
+    raw[SLOT_BASE + SLOT_SIZE + MONEY_OFFSET] ^= 0x01
     ds_template_path.write_bytes(bytes(raw))
 
     assert (

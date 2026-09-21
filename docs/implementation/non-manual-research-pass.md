@@ -1,5 +1,12 @@
 # Non-Manual Research Pass
 
+> **Historical plan.** The active work order is the
+> [implementation plan](implementation-plan.md). Status/MP discovery assumptions
+> below were superseded by [runtime mapping corrections](runtime-mapping-corrections.md):
+> max/current MP are `+0x0C/+0x0E`, level is `u8 +0x19`, and accuracy/evasion
+> offsets are now identified. Retain these older plans as rationale and methods,
+> not current mapping authority. EXP remains preserved pending reassessment.
+
 This note records what the repo can still close without manual playtesting or
 new save collection.
 
@@ -11,7 +18,7 @@ It folds together:
 - DS -> SNES dry-run readiness.
 
 The current corpus-level output from that work now lives in
-[archive-corpus-summary.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/archive-corpus-summary.md).
+[archive-corpus-summary.md](archive-corpus-summary.md).
 
 ## What This Pass Closed
 
@@ -23,7 +30,7 @@ This pass is now implemented in the repo:
 - `ds-to-snes-report` provides the reverse dry-run/report-only CLI.
 
 The current aggregate archive readout is now captured in
-[archive-corpus-summary.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/archive-corpus-summary.md)
+[archive-corpus-summary.md](archive-corpus-summary.md)
 rather than being left as an implicit `local-data` exercise.
 
 ### CT-011 archive-only decisions
@@ -34,8 +41,8 @@ rather than being left as an implicit `local-data` exercise.
 
 Those decisions are recorded in:
 
-- [status-mp-archive-pass.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/status-mp-archive-pass.md)
-- [status-exp-archive-pass.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/status-exp-archive-pass.md)
+- [status-mp-archive-pass.md](status-mp-archive-pass.md)
+- [status-exp-archive-pass.md](status-exp-archive-pass.md)
 
 ### Local reference-repo mining
 
@@ -49,25 +56,25 @@ The local reference repos were useful in four concrete ways:
 
 The strongest DS-side corroboration came from:
 
-- [SaveData.cs](/home/auro/code/chrono_trigger_transfer/local-data/references/turtle-insect-ChronoTrigger/ChronoTrigger/SaveData.cs:22)
-- [General.cs](/home/auro/code/chrono_trigger_transfer/local-data/references/turtle-insect-ChronoTrigger/ChronoTrigger/General.cs:7)
-- [Character.cs](/home/auro/code/chrono_trigger_transfer/local-data/references/turtle-insect-ChronoTrigger/ChronoTrigger/Character.cs:5)
+- [SaveData.cs](../../local-data/references/turtle-insect-ChronoTrigger/ChronoTrigger/SaveData.cs)
+- [General.cs](../../local-data/references/turtle-insect-ChronoTrigger/ChronoTrigger/General.cs)
+- [Character.cs](../../local-data/references/turtle-insect-ChronoTrigger/ChronoTrigger/Character.cs)
 
 The strongest SNES-side corroboration came from:
 
-- [SramConstants.cs](/home/auro/code/chrono_trigger_transfer/local-data/references/EpochEditor/src/EpochEditor.SramUtilities/SramConstants.cs:8)
-- [GameSlot.cs](/home/auro/code/chrono_trigger_transfer/local-data/references/EpochEditor/src/EpochEditor.SramUtilities/GameSlot.cs:23)
+- [SramConstants.cs](../../local-data/references/EpochEditor/src/EpochEditor.SramUtilities/SramConstants.cs)
+- [GameSlot.cs](../../local-data/references/EpochEditor/src/EpochEditor.SramUtilities/GameSlot.cs)
 
 ## Tooling Already In Place
 
 The repo already has enough analysis plumbing to keep moving without new
 fixtures:
 
-- CLI analysis commands in [cli.py](/home/auro/code/chrono_trigger_transfer/src/saveconv/cli.py)
-- DS reverse-analysis helpers in [ds_analysis.py](/home/auro/code/chrono_trigger_transfer/src/saveconv/games/chrono_trigger/adapters/ds_analysis.py)
-- DS read-side reports in [ds.py](/home/auro/code/chrono_trigger_transfer/src/saveconv/games/chrono_trigger/adapters/ds.py)
-- fixture inventory helpers in [fixtures.py](/home/auro/code/chrono_trigger_transfer/src/saveconv/core/fixtures.py)
-- plan/report machinery in [conversion_plan.py](/home/auro/code/chrono_trigger_transfer/src/saveconv/core/plans/conversion_plan.py) and [report.py](/home/auro/code/chrono_trigger_transfer/src/saveconv/core/plans/report.py)
+- CLI analysis commands in [cli.py](../../src/saveconv/cli.py)
+- DS reverse-analysis helpers in [ds_analysis.py](../../src/saveconv/games/chrono_trigger/adapters/ds_analysis.py)
+- DS read-side reports in [ds.py](../../src/saveconv/games/chrono_trigger/adapters/ds.py)
+- fixture inventory helpers in [fixtures.py](../../src/saveconv/core/fixtures.py)
+- plan/report machinery in [conversion_plan.py](../../src/saveconv/core/plans/conversion_plan.py) and [report.py](../../src/saveconv/core/plans/report.py)
 
 So the next non-manual work should reuse those hooks rather than inventing new
 analysis surfaces.

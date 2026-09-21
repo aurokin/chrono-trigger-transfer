@@ -5,7 +5,7 @@ This project should use a **direction-neutral Chrono Trigger internal representa
 The IR is not meant to be “every possible Chrono Trigger field.” It is meant to:
 - separate parsing from writing,
 - separate game meaning from file-layout meaning,
-- support **SNES → DS** now and **DS → SNES** later,
+- support **SNES → DS** and **DS → SNES**,
 - keep partial conversion possible,
 - preserve native opaque bytes when needed.
 
@@ -93,7 +93,8 @@ Each group should be independently plannable, testable, and disable-able.
         "exp": 34567,
         "current_hp": 222,
         "max_hp": 222,
-        "current_mp": 18
+        "current_mp": 18,
+        "max_mp": 24
       }
     },
     "inventory": {

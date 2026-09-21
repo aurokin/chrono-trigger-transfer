@@ -7,7 +7,6 @@ from typing import cast
 from saveconv.core.plans.conversion_plan import (
     ConversionPlan,
     PatchWrite,
-    PlanAssumption,
     PlanIssue,
     PlanLoss,
     PreservedTargetFeature,
@@ -31,10 +30,11 @@ from saveconv.games.chrono_trigger.adapters.ds import (
     CHAR_CURRENT_STAMINA_OFFSET,
     CHAR_HELMET_OFFSET,
     CHAR_HP_OFFSET,
-    CHAR_LEVEL_COPY_OFFSET,
     CHAR_LEVEL_OFFSET,
     CHAR_MAX_HP_MIRROR_OFFSET,
     CHAR_MAX_HP_OFFSET,
+    CHAR_MAX_MP_OFFSET,
+    CHAR_MP_OFFSET,
     CHAR_WEAPON_OFFSET,
     STATUS_BLOCK_OFFSET,
     STATUS_BLOCK_SIZE,
@@ -88,7 +88,6 @@ class CharactersPlanner:
             )
 
         writes: list[PatchWrite] = []
-        assumptions: list[PlanAssumption] = []
         issues: list[PlanIssue] = []
         losses: list[PlanLoss] = []
         preserved: list[PreservedTargetFeature] = []
@@ -96,7 +95,6 @@ class CharactersPlanner:
         for char_index, name in enumerate(CHARACTER_NAMES):
             _emit_character_fields(
                 writes=writes,
-                assumptions=assumptions,
                 losses=losses,
                 issues=issues,
                 preserved=preserved,
@@ -107,18 +105,21 @@ class CharactersPlanner:
                 equip_confirmed=equip_confirmed,
             )
 
-        # MP is not located in DS; preserve target
+        reason = (
+            "Attack, defense, magic defense, and learned techs remain from the template; "
+            "transferred stats and equipment do not establish combat fidelity"
+        )
         preserved.append(PreservedTargetFeature(
-            field="canonical.characters.current_mp",
+            field="canonical.characters.combat_state",
             class_="preserve_target",
-            reason="DS MP field location is unknown; preserving target template value",
+            reason=reason,
         ))
         issues.append(PlanIssue(
             field_group=self.field_group,
-            field="canonical.characters.current_mp",
+            field="canonical.characters.combat_state",
             classification="preserve_target",
-            severity="info",
-            message="DS MP field location is unknown; preserving target template value",
+            severity="warning",
+            message=reason,
             default_action="preserve_target",
         ))
 
@@ -126,7 +127,6 @@ class CharactersPlanner:
             meta=meta,
             owned_field_groups=(self.field_group,),
             writes=tuple(writes),
-            assumptions=tuple(assumptions),
             issues=tuple(issues),
             losses=tuple(losses),
             preserved_target_features=tuple(preserved),
@@ -152,7 +152,6 @@ def _u16_write(field: str, offset: int, value: int) -> PatchWrite:
 def _emit_character_fields(
     *,
     writes: list[PatchWrite],
-    assumptions: list[PlanAssumption],
     losses: list[PlanLoss],
     issues: list[PlanIssue],
     preserved: list[PreservedTargetFeature],
@@ -165,25 +164,10 @@ def _emit_character_fields(
     level = char_data.get("level")
     if level is not None:
         writes.append(
-            _u16_write(
+            _u8_write(
                 f"canonical.characters.{name}.level",
                 block_base + CHAR_LEVEL_OFFSET,
                 level,
-            )
-        )
-        writes.append(
-            _u16_write(
-                f"canonical.characters.{name}.level_copy",
-                block_base + CHAR_LEVEL_COPY_OFFSET,
-                level,
-            )
-        )
-        assumptions.append(
-            PlanAssumption(
-                field=f"canonical.characters.{name}.level_copy",
-                class_="derived",
-                reason="DS level copy field mirrors level",
-                chosen_value=level,
             )
         )
 
@@ -213,6 +197,16 @@ def _emit_character_fields(
             )
         )
 
+    mp_fields = (
+        ("current_mp", CHAR_MP_OFFSET, char_data.get("current_mp")),
+        ("max_mp", CHAR_MAX_MP_OFFSET, char_data.get("max_mp")),
+    )
+    for field_name, offset, value in mp_fields:
+        if value is not None:
+            writes.append(
+                _u16_write(f"canonical.characters.{name}.{field_name}", block_base + offset, value)
+            )
+
     exp = char_data.get("exp")
     if exp is not None:
         preserved.append(
@@ -229,9 +223,10 @@ def _emit_character_fields(
                 field_group="characters",
                 field=f"canonical.characters.{name}.exp",
                 classification="preserve_target",
-                severity="info",
+                severity="warning",
                 message=(
-                    "DS EXP field remains provisional; preserving target template value"
+                    "Level is transferred but EXP and next-level progress remain from the "
+                    "template; character progression may be inconsistent"
                 ),
                 default_action="preserve_target",
             )

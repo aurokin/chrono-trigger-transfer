@@ -24,6 +24,7 @@ from saveconv.games.chrono_trigger.adapters.snes import (
     SAVE_COUNT_OFFSET,
     TIME_OFFSET,
     TIME_SIZE,
+    TIMER_MAX_SECONDS,
 )
 from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
 from saveconv.games.chrono_trigger.planners.common import (
@@ -38,7 +39,6 @@ from saveconv.games.chrono_trigger.verified_party import (
 
 _SNES_GOLD_MAX = 0xFFFFFF
 _SNES_SAVE_COUNT_MAX = 0xFF
-_SNES_TIMER_MAX_SECONDS = 0xFFFF * 3600 + 59 * 60 + 59
 
 
 class ReverseNamesPlanner:
@@ -366,7 +366,7 @@ class ReverseProgressPlanner:
                 reason="source timer is absent for reverse SNES planning",
             )
 
-        written_seconds = min(timer_seconds, _SNES_TIMER_MAX_SECONDS)
+        written_seconds = min(timer_seconds, TIMER_MAX_SECONDS)
         writes = (
             PatchWrite(
                 space="slot",
@@ -383,7 +383,7 @@ class ReverseProgressPlanner:
                 field="canonical.progress.timer",
                 class_="derived",
                 reason=(
-                    "DS timer stores whole seconds; SNES timer sub-second bytes "
+                    "DS timer stores whole seconds; SNES frame counter and overflow flag "
                     "are written as zero in reverse mode"
                 ),
                 source_value=timer,
@@ -396,7 +396,7 @@ class ReverseProgressPlanner:
                 PlanLoss(
                     field="canonical.progress.timer",
                     class_="lossy",
-                    reason="SNES timer stores at most 65535:59:59",
+                    reason="SNES timer stores at most 99:59:59",
                     source_value=timer_seconds,
                     written_value=written_seconds,
                     severity="warning",
@@ -507,6 +507,7 @@ def build_ds_to_snes_report_plan(
     source_slot: int | None,
     profile: CapabilityProfile,
     policy: ConversionPolicy,
+    target_slot: int | None = 1,
 ) -> ConversionPlan:
     """Build the reverse dry-run plan for the current minimal DS->SNES surface."""
 
@@ -521,7 +522,7 @@ def build_ds_to_snes_report_plan(
             source=source,
             source_slot=source_slot,
             target=None,
-            target_slot=1,
+            target_slot=target_slot,
             profile=profile,
             policy=policy,
         )

@@ -1,13 +1,20 @@
 # Reverse-Engineering Plan
 
+> **Historical plan.** The active work order is the
+> [implementation plan](implementation-plan.md). Status/MP discovery assumptions
+> below were superseded by [runtime mapping corrections](runtime-mapping-corrections.md):
+> max/current MP are `+0x0C/+0x0E`, level is `u8 +0x19`, and accuracy/evasion
+> offsets are now identified. Retain these older plans as rationale and methods,
+> not current mapping authority. EXP remains preserved pending reassessment.
+
 This note turns the current archive, open questions, and tooling into one
 concrete reverse-engineering program.
 
-Use [reverse-engineering-scoreboard.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/reverse-engineering-scoreboard.md)
+Use [reverse-engineering-scoreboard.md](reverse-engineering-scoreboard.md)
 as the live Phase 0 tracker for field-family state, archive usefulness, and the
 current controlled-fixture queue.
 
-Use [archive-corpus-summary.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/archive-corpus-summary.md)
+Use [archive-corpus-summary.md](archive-corpus-summary.md)
 as the repo-owned aggregate output for Phase 1 archive tooling passes.
 
 The repo already has scattered evidence, partial field promotion, and stable

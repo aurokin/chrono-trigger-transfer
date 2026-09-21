@@ -39,10 +39,11 @@ from saveconv.games.chrono_trigger.adapters.ds import (
     CHAR_EXP_OFFSET,
     CHAR_HELMET_OFFSET,
     CHAR_HP_OFFSET,
-    CHAR_LEVEL_COPY_OFFSET,
     CHAR_LEVEL_OFFSET,
     CHAR_MAX_HP_MIRROR_OFFSET,
     CHAR_MAX_HP_OFFSET,
+    CHAR_MAX_MP_OFFSET,
+    CHAR_MP_OFFSET,
     CHAR_WEAPON_OFFSET,
     EPOCH_NAME_OFFSET,
     ERA_INDICATOR_OFFSET,
@@ -137,12 +138,13 @@ def _make_ds_slot(*, money: int, save_count: int, silver_points: int, cat_food: 
         slot[block_base + CHAR_MAX_HP_OFFSET : block_base + CHAR_MAX_HP_OFFSET + 2] = (
             150 + index
         ).to_bytes(2, "little")
-        slot[block_base + CHAR_LEVEL_OFFSET : block_base + CHAR_LEVEL_OFFSET + 2] = (
-            10 + index
+        slot[block_base + CHAR_LEVEL_OFFSET] = 10 + index
+        slot[block_base + CHAR_MP_OFFSET : block_base + CHAR_MP_OFFSET + 2] = (
+            8 + index
         ).to_bytes(2, "little")
-        slot[
-            block_base + CHAR_LEVEL_COPY_OFFSET : block_base + CHAR_LEVEL_COPY_OFFSET + 2
-        ] = (10 + index).to_bytes(2, "little")
+        slot[block_base + CHAR_MAX_MP_OFFSET : block_base + CHAR_MAX_MP_OFFSET + 2] = (
+            12 + index
+        ).to_bytes(2, "little")
         slot[
             block_base + CHAR_MAX_HP_MIRROR_OFFSET : block_base + CHAR_MAX_HP_MIRROR_OFFSET + 2
         ] = (150 + index).to_bytes(2, "little")
@@ -150,8 +152,6 @@ def _make_ds_slot(*, money: int, save_count: int, silver_points: int, cat_food: 
         slot[block_base + CHAR_BASE_STAMINA_OFFSET] = 21 + index
         slot[block_base + CHAR_BASE_SPEED_OFFSET] = 22 + index
         slot[block_base + CHAR_BASE_MAGIC_OFFSET] = 23 + index
-        slot[block_base + 0x16] = 0x40 + index
-        slot[block_base + 0x17] = 0x50 + index
         slot[block_base + CHAR_BASE_HIT_OFFSET] = 24 + index
         slot[block_base + CHAR_BASE_EVADE_OFFSET] = 25 + index
         slot[block_base + CHAR_EXP_OFFSET : block_base + CHAR_EXP_OFFSET + 4] = (
@@ -395,6 +395,8 @@ def test_main_inspect_ds_raw_prints_json(
         "level": 10,
         "current_hp": 100,
         "max_hp": 150,
+        "current_mp": 8,
+        "max_mp": 12,
         "stats": {
             "base_power": 20,
             "base_stamina": 21,
@@ -434,8 +436,9 @@ def test_main_inspect_ds_raw_prints_json(
         "char_id": 0,
         "current_hp": 100,
         "max_hp": 150,
+        "current_mp": 8,
+        "max_mp": 12,
         "level": 10,
-        "level_copy": 10,
         "max_hp_mirror": 150,
         "stats": {
             "base_power": 20,
@@ -459,8 +462,6 @@ def test_main_inspect_ds_raw_prints_json(
         },
         "exploration": {
             "exp": 1000,
-            "unknown_bytes_0x16_0x17": [0x40, 0x50],
-            "current_unknown_bytes_0x48_0x49": [0, 0],
         },
     }
     assert report["slots"][0]["exploration"]["progress_candidates"] == {
@@ -475,7 +476,8 @@ def test_main_inspect_ds_raw_prints_json(
         "canonical.characters.level": "confirmed",
         "canonical.characters.current_hp": "confirmed",
         "canonical.characters.max_hp": "confirmed",
-        "canonical.characters.current_mp": "unknown",
+        "canonical.characters.current_mp": "confirmed",
+        "canonical.characters.max_mp": "confirmed",
         "canonical.characters.exp": "provisional",
         "canonical.characters.stats": "confirmed",
         "canonical.characters.equipment": "confirmed",

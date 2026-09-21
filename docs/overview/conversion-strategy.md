@@ -169,11 +169,14 @@ profile. Map/location research remains integrated separately, and safe writes
 remain blocked there until world/era splitting is resolved.
 
 ### Do not map location / world / coordinates yet
-The SNES side is known, but the DS side is not confirmed enough.
+DS map and packed position can be read, but cross-version story/era consistency
+and safe write ownership remain unresolved.
 
 ### Do not map unresolved character fields yet
 The current default migration profile writes the confirmed subset of DS
-character fields, while MP and EXP remain preserved.
+character fields including current/max MP, while EXP remains preserved. The
+[runtime mapping corrections](../implementation/runtime-mapping-corrections.md)
+supersede the earlier HP/MP/level and accuracy/evasion interpretations.
 
 ## Patch ownership table
 
@@ -185,11 +188,11 @@ character fields, while MP and EXP remain preserved.
 | Epoch name | high | high | yes |
 | Active party | high | high | yes |
 | Inventory | high | medium-low | yes |
-| Equipment | high | medium-low | yes |
-| Character stats | high | low | yes |
+| Equipment | high | runtime-corroborated subset | yes |
+| Character stats, HP/MP, level | high | runtime-corroborated subset | yes |
 | Story flags | low in this folder | low | no |
 | Map position | medium | low | no |
-| Timer | medium | low | yes |
+| Timer | medium | corroborated | yes |
 
 ## Required verification before enabling more fields
 

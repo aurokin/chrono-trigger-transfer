@@ -176,12 +176,13 @@ class DsToSnesDirection:
     ) -> ConversionPlan:
         """Build the reverse plan from parsed DS source IR."""
 
-        del target, target_slot
+        del target
         if not isinstance(source, ChronoTriggerIr):
             raise TypeError("DS-to-SNES direction expects ChronoTriggerIr source")
         return build_ds_to_snes_report_plan(
             source=source,
             source_slot=source_slot,
+            target_slot=target_slot,
             profile=profile,
             policy=policy,
         )

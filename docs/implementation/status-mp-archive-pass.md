@@ -1,5 +1,14 @@
 # Status-MP Archive Pass
 
+> **Superseded status interpretation (2026-09-21).** Retained as historical
+> archive evidence. Runtime cartridge-load checks established that `+0x0C` and
+> `+0x0E` are max/current MP, not level/level-copy; level is `u8 +0x19`.
+> HP ordering and accuracy/evasion offsets were also wrong in the old map.
+> Consequently, archive conclusions based on the old level or stat fields
+> (including EXP-versus-level comparisons and the failed MP search) must be
+> reassessed. See [runtime mapping corrections](runtime-mapping-corrections.md)
+> for the current map. EXP remains preserved pending independent validation.
+
 This note is the Phase 1 archive-only output for the DS `current_mp` question.
 
 Its job is to close the "keep searching the current archive" loop for CT-011.
@@ -22,13 +31,13 @@ It does not use new controlled fixtures or runtime memory probing.
 
 ## Inputs
 
-- [status-block-validation.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/status-block-validation.md)
+- [status-block-validation.md](status-block-validation.md)
 - `local-data/agent-ingest/claude-findings/ct-011-mp-candidate-hunt.md`
 - `local-data/agent-ingest/claude-findings/ds-stat-block-analysis.md`
 - `local-data/agent-ingest/claude-findings/ct-011-ct-012-corpus-matrix.md`
-- [SaveData.cs](/home/auro/code/chrono_trigger_transfer/local-data/references/turtle-insect-ChronoTrigger/ChronoTrigger/SaveData.cs:22)
-- [Character.cs](/home/auro/code/chrono_trigger_transfer/local-data/references/turtle-insect-ChronoTrigger/ChronoTrigger/Character.cs:5)
-- [ViewModel.cs](/home/auro/code/chrono_trigger_transfer/local-data/references/turtle-insect-ChronoTrigger/ChronoTrigger/ViewModel.cs:91)
+- [SaveData.cs](../../local-data/references/turtle-insect-ChronoTrigger/ChronoTrigger/SaveData.cs)
+- [Character.cs](../../local-data/references/turtle-insect-ChronoTrigger/ChronoTrigger/Character.cs)
+- [ViewModel.cs](../../local-data/references/turtle-insect-ChronoTrigger/ChronoTrigger/ViewModel.cs)
 
 ## Archive-Only Findings
 

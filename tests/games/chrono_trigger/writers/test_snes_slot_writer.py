@@ -142,7 +142,7 @@ def _make_plan() -> ConversionPlan:
                 space="slot",
                 field="canonical.progress.timer",
                 offset=TIME_OFFSET,
-                length=6,
+                length=7,
                 encoding="snes_timer",
                 planner="progress",
                 value_preview=3661,
@@ -530,7 +530,7 @@ def test_snes_slot_writer_rejects_bad_write_shapes_and_values() -> None:
                         space="slot",
                         field="canonical.progress.timer",
                         offset=TIME_OFFSET,
-                        length=6,
+                        length=7,
                         encoding="snes_timer",
                         planner="progress",
                         value_preview="3661",
@@ -539,7 +539,7 @@ def test_snes_slot_writer_rejects_bad_write_shapes_and_values() -> None:
             ),
         )
 
-    with pytest.raises(SnesSlotWriterError, match="must have length 6"):
+    with pytest.raises(SnesSlotWriterError, match="must have length 7"):
         writer.apply_plan(
             _make_raw_file(),
             ConversionPlan(
@@ -568,10 +568,10 @@ def test_snes_slot_writer_rejects_bad_write_shapes_and_values() -> None:
                         space="slot",
                         field="canonical.progress.timer",
                         offset=TIME_OFFSET,
-                        length=6,
+                        length=7,
                         encoding="snes_timer",
                         planner="progress",
-                        value_preview=(0xFFFF * 3600 + 59 * 60 + 60),
+                        value_preview=100 * 3600,
                     ),
                 ),
             ),

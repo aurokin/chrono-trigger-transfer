@@ -299,7 +299,7 @@ def test_reverse_progress_planner_handles_blocked_missing_and_lossy_timer() -> N
     assert blocked_missing.blocked_field_groups[0].group == "progress"
 
     lossy = _make_source_ir()
-    lossy.canonical["progress"]["timer"] = {"seconds": 0xFFFF * 3600 + 59 * 60 + 65}
+    lossy.canonical["progress"]["timer"] = {"seconds": 100 * 3600}
     plan = planner.build_plan(
         source=lossy,
         source_slot=0,
@@ -310,6 +310,8 @@ def test_reverse_progress_planner_handles_blocked_missing_and_lossy_timer() -> N
     )
     assert plan.writes[0].field == "canonical.progress.timer"
     assert plan.writes[0].encoding == "snes_timer"
+    assert plan.writes[0].value_preview == 359999
+    assert plan.writes[0].length == 7
     assert [loss.field for loss in plan.losses] == ["canonical.progress.timer"]
     assert [issue.field for issue in plan.issues] == [
         "canonical.progress.world",

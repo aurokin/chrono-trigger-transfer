@@ -1,5 +1,12 @@
 # Next-Phase Program
 
+> **Historical plan.** The active work order is the
+> [implementation plan](implementation-plan.md). Status/MP discovery assumptions
+> below were superseded by [runtime mapping corrections](runtime-mapping-corrections.md):
+> max/current MP are `+0x0C/+0x0E`, level is `u8 +0x19`, and accuracy/evasion
+> offsets are now identified. Retain these older plans as rationale and methods,
+> not current mapping authority. EXP remains preserved pending reassessment.
+
 This note turns the current committed state, local evidence archive, and remaining
 roadmap work into one executable program.
 
@@ -16,13 +23,13 @@ This program is the bridge between:
 - and the remaining roadmap items from `CT-011` onward.
 
 The current product-facing objective is now documented separately in
-[playable-migration-plan.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/playable-migration-plan.md).
+[playable-migration-plan.md](playable-migration-plan.md).
 That note should drive prioritization whenever there is a tradeoff between
 generic reverse engineering and making the converter produce a genuinely useful
 DS continuation save.
 
 The concrete implementation sequence for that product branch is now captured in
-[template-selection-and-playable-validation-plan.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/template-selection-and-playable-validation-plan.md).
+[template-selection-and-playable-validation-plan.md](template-selection-and-playable-validation-plan.md).
 That note should drive the next code-bearing phase unless new fixture evidence
 materially changes the progression model.
 
@@ -30,32 +37,32 @@ materially changes the progression model.
 
 ### Tracked repo truth
 
-- [plans/task-board.yaml](/home/auro/code/chrono_trigger_transfer/plans/task-board.yaml)
-- [docs/implementation/status-block-validation.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/status-block-validation.md)
-- [docs/implementation/progress-validation.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/progress-validation.md)
-- [docs/reference/research-summary.md](/home/auro/code/chrono_trigger_transfer/docs/reference/research-summary.md)
-- [data/confirmed_ds_offsets.json](/home/auro/code/chrono_trigger_transfer/data/confirmed_ds_offsets.json)
-- [src/saveconv/games/chrono_trigger/crosswalk.py](/home/auro/code/chrono_trigger_transfer/src/saveconv/games/chrono_trigger/crosswalk.py)
+- [plans/task-board.yaml](../../plans/task-board.yaml)
+- [docs/implementation/status-block-validation.md](status-block-validation.md)
+- [docs/implementation/progress-validation.md](progress-validation.md)
+- [docs/reference/research-summary.md](../reference/research-summary.md)
+- [data/confirmed_ds_offsets.json](../../data/confirmed_ds_offsets.json)
+- [src/saveconv/games/chrono_trigger/crosswalk.py](../../src/saveconv/games/chrono_trigger/crosswalk.py)
 
 ### Local evidence archive
 
-- [ingest-audit.md](/home/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/ingest-audit.md)
-- [ct-ds-triage.md](/home/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/ct-ds-triage.md)
-- [ct-011-ct-012-corpus-matrix.md](/home/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/ct-011-ct-012-corpus-matrix.md)
-- [ct-011-mp-candidate-hunt.md](/home/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/ct-011-mp-candidate-hunt.md)
-- [ct-012-story-hotspots.md](/home/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/ct-012-story-hotspots.md)
-- [ds-item-id-analysis.md](/home/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/ds-item-id-analysis.md)
-- [ds-stat-block-analysis.md](/home/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/ds-stat-block-analysis.md)
-- [ds-location-analysis.md](/home/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/ds-location-analysis.md)
-- [ds-binary-diff-summary.md](/home/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/ds-binary-diff-summary.md)
-- [save-inventory.md](/home/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/save-inventory.md)
-- [phase2-conversion/inventory-conversion.md](/home/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/phase2-conversion/inventory-conversion.md)
+- [ingest-audit.md](../../local-data/agent-ingest/claude-findings/ingest-audit.md)
+- [ct-ds-triage.md](../../local-data/agent-ingest/claude-findings/ct-ds-triage.md)
+- [ct-011-ct-012-corpus-matrix.md](../../local-data/agent-ingest/claude-findings/ct-011-ct-012-corpus-matrix.md)
+- [ct-011-mp-candidate-hunt.md](../../local-data/agent-ingest/claude-findings/ct-011-mp-candidate-hunt.md)
+- [ct-012-story-hotspots.md](../../local-data/agent-ingest/claude-findings/ct-012-story-hotspots.md)
+- [ds-item-id-analysis.md](../../local-data/agent-ingest/claude-findings/ds-item-id-analysis.md)
+- [ds-stat-block-analysis.md](../../local-data/agent-ingest/claude-findings/ds-stat-block-analysis.md)
+- [ds-location-analysis.md](../../local-data/agent-ingest/claude-findings/ds-location-analysis.md)
+- [ds-binary-diff-summary.md](../../local-data/agent-ingest/claude-findings/ds-binary-diff-summary.md)
+- [save-inventory.md](../../local-data/agent-ingest/claude-findings/save-inventory.md)
+- [phase2-conversion/inventory-conversion.md](../../local-data/agent-ingest/claude-findings/phase2-conversion/inventory-conversion.md)
 
 ### Canonical local fixture sets
 
-- [fixtures.ds.manifest.json](/home/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/fixtures.ds.manifest.json)
-- [fixtures.snes.manifest.json](/home/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/fixtures.snes.manifest.json)
-- [public SNES archives manifest](/home/auro/code/chrono_trigger_transfer/local-data/saves/chrono-trigger-snes/public-archives/fixtures.manifest.json)
+- [fixtures.ds.manifest.json](../../local-data/agent-ingest/claude-findings/saves/fixtures.ds.manifest.json)
+- [fixtures.snes.manifest.json](../../local-data/agent-ingest/claude-findings/saves/fixtures.snes.manifest.json)
+- [public SNES archives manifest](../../local-data/saves/chrono-trigger-snes/public-archives/fixtures.manifest.json)
 
 ## Phase Structure
 
@@ -78,9 +85,9 @@ Local inputs:
 - `local-data/agent-ingest/claude-findings/saves/steam/*`
 
 Repo-facing file targets:
-- [docs/reference/research-summary.md](/home/auro/code/chrono_trigger_transfer/docs/reference/research-summary.md)
-- [docs/implementation/real-save-validation.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/real-save-validation.md)
-- [local-data/README.md](/home/auro/code/chrono_trigger_transfer/local-data/README.md)
+- [docs/reference/research-summary.md](../reference/research-summary.md)
+- [docs/implementation/real-save-validation.md](real-save-validation.md)
+- [local-data/README.md](../../local-data/README.md)
 
 Expected outputs:
 - one archive-usage note describing what still needs mining
@@ -106,17 +113,17 @@ Open questions:
 - can bytes `+0x16/+0x17` and `+0x48/+0x49` be reclassified from generic exploration?
 
 Primary inputs:
-- [status-block-validation.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/status-block-validation.md)
-- [ct-011-ct-012-corpus-matrix.md](/home/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/ct-011-ct-012-corpus-matrix.md)
-- [ct-011-mp-candidate-hunt.md](/home/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/ct-011-mp-candidate-hunt.md)
-- [ds-stat-block-analysis.md](/home/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/ds-stat-block-analysis.md)
+- [status-block-validation.md](status-block-validation.md)
+- [ct-011-ct-012-corpus-matrix.md](../../local-data/agent-ingest/claude-findings/ct-011-ct-012-corpus-matrix.md)
+- [ct-011-mp-candidate-hunt.md](../../local-data/agent-ingest/claude-findings/ct-011-mp-candidate-hunt.md)
+- [ds-stat-block-analysis.md](../../local-data/agent-ingest/claude-findings/ds-stat-block-analysis.md)
 
 Repo-facing file targets:
-- [docs/implementation/status-block-validation.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/status-block-validation.md)
-- [docs/reference/research-summary.md](/home/auro/code/chrono_trigger_transfer/docs/reference/research-summary.md)
-- [data/confirmed_ds_offsets.json](/home/auro/code/chrono_trigger_transfer/data/confirmed_ds_offsets.json)
-- [src/saveconv/games/chrono_trigger/adapters/ds.py](/home/auro/code/chrono_trigger_transfer/src/saveconv/games/chrono_trigger/adapters/ds.py)
-- [src/saveconv/games/chrono_trigger/adapters/ds_analysis.py](/home/auro/code/chrono_trigger_transfer/src/saveconv/games/chrono_trigger/adapters/ds_analysis.py)
+- [docs/implementation/status-block-validation.md](status-block-validation.md)
+- [docs/reference/research-summary.md](../reference/research-summary.md)
+- [data/confirmed_ds_offsets.json](../../data/confirmed_ds_offsets.json)
+- [src/saveconv/games/chrono_trigger/adapters/ds.py](../../src/saveconv/games/chrono_trigger/adapters/ds.py)
+- [src/saveconv/games/chrono_trigger/adapters/ds_analysis.py](../../src/saveconv/games/chrono_trigger/adapters/ds_analysis.py)
 - related adapter/CLI tests
 
 Expected outputs:
@@ -139,18 +146,18 @@ Open questions:
 - is any further read-side promotion justified beyond timer, map ID, and packed position?
 
 Primary inputs:
-- [progress-validation.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/progress-validation.md)
-- [ct-011-ct-012-corpus-matrix.md](/home/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/ct-011-ct-012-corpus-matrix.md)
-- [ct-012-story-hotspots.md](/home/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/ct-012-story-hotspots.md)
-- [ds-location-analysis.md](/home/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/ds-location-analysis.md)
-- [chrono-trigger.18484__vs__18485.compare.json](/home/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/gamefaqs/chrono-trigger.18484__vs__18485.compare.json)
+- [progress-validation.md](progress-validation.md)
+- [ct-011-ct-012-corpus-matrix.md](../../local-data/agent-ingest/claude-findings/ct-011-ct-012-corpus-matrix.md)
+- [ct-012-story-hotspots.md](../../local-data/agent-ingest/claude-findings/ct-012-story-hotspots.md)
+- [ds-location-analysis.md](../../local-data/agent-ingest/claude-findings/ds-location-analysis.md)
+- [chrono-trigger.18484__vs__18485.compare.json](../../local-data/agent-ingest/claude-findings/saves/gamefaqs/chrono-trigger.18484__vs__18485.compare.json)
 
 Repo-facing file targets:
-- [docs/implementation/progress-validation.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/progress-validation.md)
-- [docs/reference/research-summary.md](/home/auro/code/chrono_trigger_transfer/docs/reference/research-summary.md)
-- [data/confirmed_ds_offsets.json](/home/auro/code/chrono_trigger_transfer/data/confirmed_ds_offsets.json)
-- [src/saveconv/games/chrono_trigger/adapters/ds.py](/home/auro/code/chrono_trigger_transfer/src/saveconv/games/chrono_trigger/adapters/ds.py)
-- [src/saveconv/games/chrono_trigger/adapters/ds_analysis.py](/home/auro/code/chrono_trigger_transfer/src/saveconv/games/chrono_trigger/adapters/ds_analysis.py)
+- [docs/implementation/progress-validation.md](progress-validation.md)
+- [docs/reference/research-summary.md](../reference/research-summary.md)
+- [data/confirmed_ds_offsets.json](../../data/confirmed_ds_offsets.json)
+- [src/saveconv/games/chrono_trigger/adapters/ds.py](../../src/saveconv/games/chrono_trigger/adapters/ds.py)
+- [src/saveconv/games/chrono_trigger/adapters/ds_analysis.py](../../src/saveconv/games/chrono_trigger/adapters/ds_analysis.py)
 - related adapter/CLI tests
 
 Expected outputs:
@@ -168,15 +175,15 @@ Objective:
 - use the broader SNES public corpus more aggressively for parser and regression confidence.
 
 Primary inputs:
-- [fixtures.snes.manifest.json](/home/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/fixtures.snes.manifest.json)
-- [public SNES archives manifest](/home/auro/code/chrono_trigger_transfer/local-data/saves/chrono-trigger-snes/public-archives/fixtures.manifest.json)
+- [fixtures.snes.manifest.json](../../local-data/agent-ingest/claude-findings/saves/fixtures.snes.manifest.json)
+- [public SNES archives manifest](../../local-data/saves/chrono-trigger-snes/public-archives/fixtures.manifest.json)
 - `local-data/agent-ingest/claude-findings/saves/snes-additional/*`
 
 Repo-facing file targets:
-- [src/saveconv/games/chrono_trigger/adapters/snes_analysis.py](/home/auro/code/chrono_trigger_transfer/src/saveconv/games/chrono_trigger/adapters/snes_analysis.py)
-- [tests/games/chrono_trigger/adapters/test_snes_analysis.py](/home/auro/code/chrono_trigger_transfer/tests/games/chrono_trigger/adapters/test_snes_analysis.py)
-- [tests/games/chrono_trigger/adapters/test_snes.py](/home/auro/code/chrono_trigger_transfer/tests/games/chrono_trigger/adapters/test_snes.py)
-- [docs/implementation/real-save-validation.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/real-save-validation.md)
+- [src/saveconv/games/chrono_trigger/adapters/snes_analysis.py](../../src/saveconv/games/chrono_trigger/adapters/snes_analysis.py)
+- [tests/games/chrono_trigger/adapters/test_snes_analysis.py](../../tests/games/chrono_trigger/adapters/test_snes_analysis.py)
+- [tests/games/chrono_trigger/adapters/test_snes.py](../../tests/games/chrono_trigger/adapters/test_snes.py)
+- [docs/implementation/real-save-validation.md](real-save-validation.md)
 
 Expected outputs:
 - a larger documented regression-grade SNES subset
@@ -201,14 +208,14 @@ Objective:
 - turn the current crosswalk success into the next realistic implementation target.
 
 Primary inputs:
-- [crosswalk.py](/home/auro/code/chrono_trigger_transfer/src/saveconv/games/chrono_trigger/crosswalk.py)
-- [phase2-conversion/inventory-conversion.md](/home/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/phase2-conversion/inventory-conversion.md)
-- [ds-item-id-analysis.md](/home/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/ds-item-id-analysis.md)
+- [crosswalk.py](../../src/saveconv/games/chrono_trigger/crosswalk.py)
+- [phase2-conversion/inventory-conversion.md](../../local-data/agent-ingest/claude-findings/phase2-conversion/inventory-conversion.md)
+- [ds-item-id-analysis.md](../../local-data/agent-ingest/claude-findings/ds-item-id-analysis.md)
 - current inventory planner and tests
 
 Repo-facing file targets:
-- [docs/implementation/implementation-plan.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/implementation-plan.md)
-- [docs/implementation/open-questions-and-experiments.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/open-questions-and-experiments.md)
+- [docs/implementation/implementation-plan.md](implementation-plan.md)
+- [docs/implementation/open-questions-and-experiments.md](open-questions-and-experiments.md)
 - possibly a new focused design note if the merge rules are non-trivial
 
 Expected outputs:
@@ -220,7 +227,7 @@ Expected outputs:
 
 Current status:
 - the design target now exists in
-  [inventory-merge-design.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/inventory-merge-design.md)
+  [inventory-merge-design.md](inventory-merge-design.md)
 - the deterministic merge helper now exists in code, and the default migration
   profile owns the six DS inventory category arrays when a decoded
   target template inventory is available
@@ -252,8 +259,8 @@ The working local evidence note for that effort is:
 
 The first tracked DS template pool for that branch now exists in:
 
-- [data/ds_template_catalog.json](/home/auro/code/chrono_trigger_transfer/data/ds_template_catalog.json)
-- [docs/implementation/template-catalog.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/template-catalog.md)
+- [data/ds_template_catalog.json](../../data/ds_template_catalog.json)
+- [docs/implementation/template-catalog.md](template-catalog.md)
 
 This branch should precede any broader story/event ownership push unless new
 controlled fixtures arrive.

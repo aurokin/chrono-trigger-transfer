@@ -41,9 +41,9 @@ class DsSlotWriter:
         except SaveconvError as exc:
             raise DsSlotWriterError("DS slot writer target_slot is out of range") from exc
         checksum_status = validate_ds_checksums(raw_bytes)
-        if not checksum_status.is_valid():
+        if checksum_status.expected[target_slot] != checksum_status.actual[target_slot]:
             raise DsSlotWriterError(
-                "DS target template must be checksum-valid in all visible slots"
+                "selected DS target slot must be checksum-valid"
             )
 
     def apply_plan(self, raw_bytes: bytes, plan: ConversionPlan) -> bytes:

@@ -21,10 +21,11 @@ from saveconv.games.chrono_trigger.adapters.ds import (
     CHAR_EXP_OFFSET,
     CHAR_HELMET_OFFSET,
     CHAR_HP_OFFSET,
-    CHAR_LEVEL_COPY_OFFSET,
     CHAR_LEVEL_OFFSET,
     CHAR_MAX_HP_MIRROR_OFFSET,
     CHAR_MAX_HP_OFFSET,
+    CHAR_MAX_MP_OFFSET,
+    CHAR_MP_OFFSET,
     CHAR_WEAPON_OFFSET,
     CHECKSUM_OFFSET,
     EPOCH_NAME_OFFSET,
@@ -129,12 +130,13 @@ def _make_slot(
         slot[block_base + CHAR_MAX_HP_OFFSET : block_base + CHAR_MAX_HP_OFFSET + 2] = (
             150 + index
         ).to_bytes(2, "little")
-        slot[block_base + CHAR_LEVEL_OFFSET : block_base + CHAR_LEVEL_OFFSET + 2] = (
-            10 + index
+        slot[block_base + CHAR_LEVEL_OFFSET] = 10 + index
+        slot[block_base + CHAR_MP_OFFSET : block_base + CHAR_MP_OFFSET + 2] = (
+            20 + index
         ).to_bytes(2, "little")
         slot[
-            block_base + CHAR_LEVEL_COPY_OFFSET : block_base + CHAR_LEVEL_COPY_OFFSET + 2
-        ] = (10 + index).to_bytes(2, "little")
+            block_base + CHAR_MAX_MP_OFFSET : block_base + CHAR_MAX_MP_OFFSET + 2
+        ] = (30 + index).to_bytes(2, "little")
         slot[
             block_base + CHAR_MAX_HP_MIRROR_OFFSET : block_base + CHAR_MAX_HP_MIRROR_OFFSET + 2
         ] = (150 + index).to_bytes(2, "little")
@@ -142,8 +144,6 @@ def _make_slot(
         slot[block_base + CHAR_BASE_STAMINA_OFFSET] = 21 + index
         slot[block_base + CHAR_BASE_SPEED_OFFSET] = 22 + index
         slot[block_base + CHAR_BASE_MAGIC_OFFSET] = 23 + index
-        slot[block_base + 0x16] = 0x40 + index
-        slot[block_base + 0x17] = 0x50 + index
         slot[block_base + CHAR_BASE_HIT_OFFSET] = 24 + index
         slot[block_base + CHAR_BASE_EVADE_OFFSET] = 25 + index
         slot[block_base + CHAR_EXP_OFFSET : block_base + CHAR_EXP_OFFSET + 4] = (
@@ -444,6 +444,8 @@ def test_adapter_extracts_core_ir_fields() -> None:
         "level": 10,
         "current_hp": 100,
         "max_hp": 150,
+        "current_mp": 20,
+        "max_mp": 30,
         "stats": {
             "base_power": 20,
             "base_stamina": 21,
@@ -471,7 +473,8 @@ def test_adapter_extracts_core_ir_fields() -> None:
     assert confidence["canonical.characters.level"] == "confirmed"
     assert confidence["canonical.characters.current_hp"] == "confirmed"
     assert confidence["canonical.characters.max_hp"] == "confirmed"
-    assert confidence["canonical.characters.current_mp"] == "unknown"
+    assert confidence["canonical.characters.current_mp"] == "confirmed"
+    assert confidence["canonical.characters.max_mp"] == "confirmed"
     assert confidence["canonical.characters.exp"] == "provisional"
     assert confidence["canonical.characters.stats"] == "confirmed"
     assert confidence["canonical.characters.equipment"] == "confirmed"
@@ -558,8 +561,9 @@ def test_adapter_exposes_native_offsets_and_checksums() -> None:
         "char_id": 0,
         "current_hp": 100,
         "max_hp": 150,
+        "current_mp": 20,
+        "max_mp": 30,
         "level": 10,
-        "level_copy": 10,
         "max_hp_mirror": 150,
         "stats": {
             "base_power": 20,
@@ -583,8 +587,6 @@ def test_adapter_exposes_native_offsets_and_checksums() -> None:
         },
         "exploration": {
             "exp": 1000,
-            "unknown_bytes_0x16_0x17": [0x40, 0x50],
-            "current_unknown_bytes_0x48_0x49": [0x00, 0x00],
         },
     }
     assert offsets["character_names"] == [
@@ -616,6 +618,8 @@ def test_decode_character_status_blocks_returns_confirmed_subset_only() -> None:
         "level": 10,
         "current_hp": 100,
         "max_hp": 150,
+        "current_mp": 20,
+        "max_mp": 30,
         "stats": {
             "base_power": 20,
             "base_stamina": 21,
@@ -645,8 +649,6 @@ def test_build_status_block_report_keeps_provisional_exp_in_exploration_only() -
     assert report[0]["name"] == "Crono"
     assert report[0]["exploration"] == {
         "exp": 1000,
-        "unknown_bytes_0x16_0x17": [0x40, 0x50],
-        "current_unknown_bytes_0x48_0x49": [0x00, 0x00],
     }
 
 
@@ -773,3 +775,50 @@ def test_read_helpers_reject_out_of_bounds_offsets() -> None:
             assert "out of range" in str(exc) or "read out of bounds" in str(exc)
         else:
             raise AssertionError("expected DsAdapterError")
+
+
+def test_status_block_matches_emulator_character_menu() -> None:
+    slot = bytearray(SLOT_SIZE)
+    # Literal bytes from the early US save, checked against its equipment menu.
+    block = bytearray(0x60)
+    block[0x08:0x1A] = bytes.fromhex("53 00 53 00 0A 00 0A 00 53 00 06 09 0C 05 08 08 03 02")
+    block[0x1A] = 0xAA  # Adjacent data must not be included in the one-byte level.
+    block[0x1C:0x20] = bytes.fromhex("2A 00 00 00")
+    block[0x44:0x4C] = bytes.fromhex("06 09 0D 05 08 08 03 09")
+    slot[0x45C:0x4BC] = block
+
+    character = decode_character_status_blocks(bytes(slot))["Crono"]
+
+    assert character.level == 2
+    assert character.current_hp == 83
+    assert character.max_hp == 83
+    assert character.current_mp == 10
+    assert character.max_mp == 10
+    assert character.stats == {
+        "base_power": 6, "base_stamina": 9, "base_speed": 12, "base_magic": 5,
+        "base_hit": 8, "base_evade": 8,
+        "current_power": 6, "current_stamina": 9, "current_speed": 13,
+        "current_magic": 5, "current_hit": 8, "current_evade": 8,
+    }
+
+
+def test_status_block_matches_unequal_ayla_menu_values() -> None:
+    slot = bytearray(SLOT_SIZE)
+    # Ayla in the loaded 22851 slot 2: menu HP 250/999 and MP 72/99.
+    block_start = 0x45C + 5 * 0x60
+    slot[block_start + 0x08:block_start + 0x10] = bytes.fromhex("E7 03 FA 00 63 00 48 00")
+    slot[block_start + 0x16:block_start + 0x1A] = bytes.fromhex("3B 43 63 46")
+    slot[block_start + 0x48:block_start + 0x4C] = bytes.fromhex("3B 43 63 FF")
+
+    character = decode_character_status_blocks(bytes(slot))["Ayla"]
+
+    assert character.current_hp == 250
+    assert character.max_hp == 999
+    assert character.current_mp == 72
+    assert character.max_mp == 99
+    assert character.level == 70
+    assert character.stats is not None
+    assert character.stats["base_hit"] == 59
+    assert character.stats["base_evade"] == 67
+    assert character.stats["current_hit"] == 59
+    assert character.stats["current_evade"] == 67

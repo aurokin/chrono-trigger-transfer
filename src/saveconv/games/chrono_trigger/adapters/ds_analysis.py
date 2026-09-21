@@ -370,6 +370,7 @@ def build_ds_raw_inspection_report(path: Path) -> dict[str, object]:
                 "canonical.characters.current_hp": confidence["canonical.characters.current_hp"],
                 "canonical.characters.max_hp": confidence["canonical.characters.max_hp"],
                 "canonical.characters.current_mp": confidence["canonical.characters.current_mp"],
+                "canonical.characters.max_mp": confidence["canonical.characters.max_mp"],
                 "canonical.characters.exp": confidence["canonical.characters.exp"],
                 "canonical.characters.stats": confidence["canonical.characters.stats"],
                 "canonical.characters.equipment": confidence["canonical.characters.equipment"],

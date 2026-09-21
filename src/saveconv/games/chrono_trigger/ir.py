@@ -14,6 +14,7 @@ class CharacterCanonicalDict(TypedDict, total=False):
     current_hp: int | None
     max_hp: int | None
     current_mp: int | None
+    max_mp: int | None
     stats: dict[str, int | None]
     equipment: dict[str, int | None]
 
@@ -165,6 +166,7 @@ class CharacterCanonical:
     current_hp: int | None = None
     max_hp: int | None = None
     current_mp: int | None = None
+    max_mp: int | None = None
     stats: dict[str, int | None] | None = None
     equipment: dict[str, int | None] | None = None
 
@@ -182,6 +184,8 @@ class CharacterCanonical:
             out["max_hp"] = self.max_hp
         if self.current_mp is not None:
             out["current_mp"] = self.current_mp
+        if self.max_mp is not None:
+            out["max_mp"] = self.max_mp
         if self.stats is not None:
             out["stats"] = self.stats
         if self.equipment is not None:

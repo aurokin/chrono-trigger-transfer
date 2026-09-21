@@ -264,6 +264,13 @@
                   ],
                   "minimum": 0
                 },
+                "max_mp": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
                 "stats": {
                   "type": "object"
                 },
@@ -305,6 +312,13 @@
                   "minimum": 0
                 },
                 "current_mp": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "max_mp": {
                   "type": [
                     "integer",
                     "null"
@@ -358,6 +372,13 @@
                   ],
                   "minimum": 0
                 },
+                "max_mp": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
                 "stats": {
                   "type": "object"
                 },
@@ -399,6 +420,13 @@
                   "minimum": 0
                 },
                 "current_mp": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "max_mp": {
                   "type": [
                     "integer",
                     "null"
@@ -452,6 +480,13 @@
                   ],
                   "minimum": 0
                 },
+                "max_mp": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
                 "stats": {
                   "type": "object"
                 },
@@ -499,6 +534,13 @@
                   ],
                   "minimum": 0
                 },
+                "max_mp": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
                 "stats": {
                   "type": "object"
                 },
@@ -540,6 +582,13 @@
                   "minimum": 0
                 },
                 "current_mp": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "max_mp": {
                   "type": [
                     "integer",
                     "null"

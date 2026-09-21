@@ -55,17 +55,18 @@ ERA_INDICATOR_OFFSET: Final[int] = 0x204A
 
 # DS character status block field offsets (relative to each 96-byte character block)
 CHAR_ID_OFFSET: Final[int] = 0x00
-CHAR_HP_OFFSET: Final[int] = 0x08
-CHAR_MAX_HP_OFFSET: Final[int] = 0x0A
-CHAR_LEVEL_OFFSET: Final[int] = 0x0C
-CHAR_LEVEL_COPY_OFFSET: Final[int] = 0x0E
+CHAR_HP_OFFSET: Final[int] = 0x0A
+CHAR_MAX_HP_OFFSET: Final[int] = 0x08
+CHAR_MP_OFFSET: Final[int] = 0x0E
+CHAR_MAX_MP_OFFSET: Final[int] = 0x0C
+CHAR_LEVEL_OFFSET: Final[int] = 0x19
 CHAR_MAX_HP_MIRROR_OFFSET: Final[int] = 0x10
 CHAR_BASE_POWER_OFFSET: Final[int] = 0x12
 CHAR_BASE_STAMINA_OFFSET: Final[int] = 0x13
 CHAR_BASE_SPEED_OFFSET: Final[int] = 0x14
 CHAR_BASE_MAGIC_OFFSET: Final[int] = 0x15
-CHAR_BASE_HIT_OFFSET: Final[int] = 0x18
-CHAR_BASE_EVADE_OFFSET: Final[int] = 0x19
+CHAR_BASE_HIT_OFFSET: Final[int] = 0x16
+CHAR_BASE_EVADE_OFFSET: Final[int] = 0x17
 CHAR_EXP_OFFSET: Final[int] = 0x1C
 CHAR_WEAPON_OFFSET: Final[int] = 0x32
 CHAR_ARMOR_OFFSET: Final[int] = 0x34
@@ -75,8 +76,8 @@ CHAR_CURRENT_POWER_OFFSET: Final[int] = 0x44
 CHAR_CURRENT_STAMINA_OFFSET: Final[int] = 0x45
 CHAR_CURRENT_SPEED_OFFSET: Final[int] = 0x46
 CHAR_CURRENT_MAGIC_OFFSET: Final[int] = 0x47
-CHAR_CURRENT_HIT_OFFSET: Final[int] = 0x4A
-CHAR_CURRENT_EVADE_OFFSET: Final[int] = 0x4B
+CHAR_CURRENT_HIT_OFFSET: Final[int] = 0x48
+CHAR_CURRENT_EVADE_OFFSET: Final[int] = 0x49
 
 # DS inventory category offsets and max entries (slot-local)
 WEAPONS_OFFSET: Final[int] = 0x06FC
@@ -334,7 +335,8 @@ class DsSaveAdapter:
                 "canonical.characters.level": "confirmed",
                 "canonical.characters.current_hp": "confirmed",
                 "canonical.characters.max_hp": "confirmed",
-                "canonical.characters.current_mp": "unknown",
+                "canonical.characters.current_mp": "confirmed",
+                "canonical.characters.max_mp": "confirmed",
                 "canonical.characters.exp": "provisional",
                 "canonical.characters.stats": "confirmed",
                 "canonical.characters.equipment": "confirmed",
@@ -518,7 +520,9 @@ def decode_character_status_blocks(slot_bytes: bytes) -> dict[str, CharacterCano
         start = STATUS_BLOCK_OFFSET + index * STATUS_BLOCK_SIZE
         block = slot_bytes[start : start + STATUS_BLOCK_SIZE]
         characters[name] = CharacterCanonical(
-            level=read_u16le(block, CHAR_LEVEL_OFFSET),
+            level=block[CHAR_LEVEL_OFFSET],
+            current_mp=read_u16le(block, CHAR_MP_OFFSET),
+            max_mp=read_u16le(block, CHAR_MAX_MP_OFFSET),
             current_hp=read_u16le(block, CHAR_HP_OFFSET),
             max_hp=read_u16le(block, CHAR_MAX_HP_OFFSET),
             stats={
@@ -567,14 +571,13 @@ def build_status_block_report(slot_bytes: bytes) -> list[dict[str, object]]:
                 "current_hp": character.current_hp,
                 "max_hp": character.max_hp,
                 "level": character.level,
-                "level_copy": read_u16le(block, CHAR_LEVEL_COPY_OFFSET),
+                "current_mp": character.current_mp,
+                "max_mp": character.max_mp,
                 "max_hp_mirror": read_u16le(block, CHAR_MAX_HP_MIRROR_OFFSET),
                 "stats": character.stats,
                 "equipment": character.equipment,
                 "exploration": {
                     "exp": read_u32le(block, CHAR_EXP_OFFSET),
-                    "unknown_bytes_0x16_0x17": [block[0x16], block[0x17]],
-                    "current_unknown_bytes_0x48_0x49": [block[0x48], block[0x49]],
                 },
             }
         )

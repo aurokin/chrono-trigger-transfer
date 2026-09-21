@@ -41,8 +41,8 @@
       "offset": 512,
       "length": 560,
       "entry_size": 80,
-      "entry_count": 8,
-      "notes": "Playable cast plus Epoch pseudo-entry per Data Crystal description."
+      "entry_count": 7,
+      "notes": "Seven playable character blocks. SRC-06 also exposes an Epoch pseudo-entry at slot offset 0x430, outside this array."
     },
     "party_members": {
       "offset": 1408,
@@ -65,13 +65,21 @@
     },
     "time": {
       "offset": 1507,
-      "length": 6,
+      "length": 7,
       "order": [
-        "ms",
-        "ss",
-        "mm",
-        "hh"
-      ]
+        "frames",
+        "seconds",
+        "minute_ones",
+        "minute_tens",
+        "hour_ones",
+        "hour_tens",
+        "overflow_flag"
+      ],
+      "counter_limits": [60, 60, 10, 6, 10, 10],
+      "max_seconds": 359999,
+      "notes": "Nonzero overflow flag forces display 99:59; canonical decoding saturates at 99:59:59. Encoding resets frames and overflow flag to zero.",
+      "runtime_evidence": "data/runtime_mapping_validation.json",
+      "rom_routines": ["C285AE", "C2F28D", "FFFA7B"]
     },
     "world": {
       "offset": 1523,
@@ -105,9 +113,11 @@
         "offset": 7,
         "length": 2
       },
-      "base_max_hp": {
+      "max_mp": {
         "offset": 9,
-        "length": 2
+        "length": 2,
+        "reference_source": "SRC-06",
+        "reference_path": "internal/app/characters/Character.go"
       },
       "base_power": {
         "offset": 11,
@@ -147,7 +157,28 @@
       },
       "equipment": {
         "offset": 39,
-        "length": 4
+        "length": 4,
+        "reference_source": "SRC-06",
+        "reference_path": "internal/app/characters/Character.go",
+        "notes": "Subfield offsets are relative to the character block.",
+        "fields": {
+          "helmet": {
+            "offset": 39,
+            "length": 1
+          },
+          "armor": {
+            "offset": 40,
+            "length": 1
+          },
+          "weapon": {
+            "offset": 41,
+            "length": 1
+          },
+          "accessory": {
+            "offset": 42,
+            "length": 1
+          }
+        }
       },
       "exp_to_level": {
         "offset": 43,

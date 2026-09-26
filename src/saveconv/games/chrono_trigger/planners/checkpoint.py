@@ -174,6 +174,10 @@ def _matches_reference(ir: ChronoTriggerIr, format_id: str, stage: _Stage) -> bo
         and isinstance(state, dict)
         and isinstance(cast(dict[str, object], state).get("queen_chamber_chest_open"), bool)
         and isinstance(cast(dict[str, object], state).get("queen_tower_chest_open"), bool)
+        and isinstance(
+            cast(dict[str, object], state).get("guardia_forest_power_tab_collected"), bool
+        )
+        and isinstance(cast(dict[str, object], state).get("hall_encounters_suppressed"), bool)
         and cast(dict[str, object], state).get("fingerprint_sha256")
         in {
             value
@@ -277,6 +281,13 @@ def _checkpoint_writes(
             story + 0xFF,
             0x16 if rescue else 0x10 if stage == "post_organ" else 0,
         ),
+        # The forest sparkle awards a permanent-stat consumable. Both templates
+        # have no other bits set here; its availability travels with bag/stats.
+        (
+            "canonical.progress.story_state.guardia_forest_power_tab",
+            story + 0x1D3,
+            8 if state["guardia_forest_power_tab_collected"] else 0,
+        ),
         ("canonical.party.joined_mask", joined, 0xE8),
         ("canonical.progress.position.x", xy, 35 if rescue else 25),
         ("canonical.progress.position.y", xy + 1, 26 if rescue else 35),
@@ -293,7 +304,11 @@ def _checkpoint_writes(
         values.extend(
             (
                 ("canonical.progress.story_state.frog_farewell", story + 0xA1, 0x23),
-                ("canonical.progress.story_state.hall_encounter_latch", story + 0xF3, 0x08),
+                (
+                    "canonical.progress.story_state.hall_encounter_latch",
+                    story + 0xF3,
+                    8 if state["hall_encounters_suppressed"] else 0,
+                ),
                 ("canonical.progress.story_state.east_conveyor", story + 0xFE, 0x08),
             )
         )

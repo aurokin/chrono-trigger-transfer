@@ -94,7 +94,9 @@
           "joined_mask": 224,
           "fingerprint_v1_sha256": "73ff27c1963bfd842d8401ca4a7e16ebe561c376e6486db2197b67bed535f5fa",
           "queen_chamber_chest_open": true,
-          "queen_tower_chest_open": true
+          "queen_tower_chest_open": true,
+          "guardia_forest_power_tab_collected": true,
+          "hall_encounters_suppressed": false
         },
         "post": {
           "path": "local-data/runtime-probe/character-fidelity-20260921/story-snes-after.srm",
@@ -120,7 +122,9 @@
           "joined_mask": 232,
           "fingerprint_v1_sha256": "96054b5e6daea7c95888549b322d3bcc684e24e8ca716cee7927f52a0590fa50",
           "queen_chamber_chest_open": true,
-          "queen_tower_chest_open": true
+          "queen_tower_chest_open": true,
+          "guardia_forest_power_tab_collected": true,
+          "hall_encounters_suppressed": false
         },
         "post_organ": {
           "path": "local-data/runtime-probe/story-transport-20260925/reverse-game-saved.srm",
@@ -184,7 +188,9 @@
           "qualification": "Exact observed native family for all remaining event/location/opaque differences; only validated ordinary inventory and documented player/RNG fields are normalized.",
           "fingerprint_v1_sha256": "2c29b5dad758879dbad98094b11f02b82a9aebebb6a394f37145552680960ab7",
           "queen_chamber_chest_open": true,
-          "queen_tower_chest_open": true
+          "queen_tower_chest_open": true,
+          "guardia_forest_power_tab_collected": true,
+          "hall_encounters_suppressed": false
         },
         "post_organ_return": {
           "path": "local-data/runtime-probe/story-transport-20260925/roundtrip-return-game-saved.srm",
@@ -248,7 +254,9 @@
           "provenance": "Normal game-written result of the profile round trip, fresh-process reloaded; secondary-location state remains exact.",
           "fingerprint_v1_sha256": "4d313864b701e1aad640a2f3ca9882ef02f25ffe272d90b6ea0eae042fd1051c",
           "queen_chamber_chest_open": true,
-          "queen_tower_chest_open": true
+          "queen_tower_chest_open": true,
+          "guardia_forest_power_tab_collected": true,
+          "hall_encounters_suppressed": false
         }
       }
     },
@@ -367,7 +375,9 @@
           "joined_mask": 224,
           "fingerprint_v1_sha256": "492f484d46f27c4544d71975e37d81a50fd6bac38baaec2d03cb1114da169e7f",
           "queen_chamber_chest_open": false,
-          "queen_tower_chest_open": false
+          "queen_tower_chest_open": false,
+          "guardia_forest_power_tab_collected": false,
+          "hall_encounters_suppressed": false
         },
         "post": {
           "path": "local-data/runtime-probe/character-fidelity-20260921/checkpoint-after-event.sav",
@@ -393,7 +403,9 @@
           "joined_mask": 232,
           "fingerprint_v1_sha256": "95905ae68d7c4cc3a9234e5807d76ca328d5e69010d7437a31a79f0d8fb28ccf",
           "queen_chamber_chest_open": false,
-          "queen_tower_chest_open": false
+          "queen_tower_chest_open": false,
+          "guardia_forest_power_tab_collected": false,
+          "hall_encounters_suppressed": false
         },
         "post_organ": {
           "path": "local-data/runtime-probe/story-transport-20260925/forward-game-saved.sav",
@@ -473,14 +485,16 @@
           "qualification": "Exact observed native family for all remaining event/location/opaque differences; only validated ordinary inventory and documented player/RNG fields are normalized.",
           "fingerprint_v1_sha256": "e97de19120e07b892a1af505117f5fc28c0d5808b795ec1b7fe34eb8d62b493c",
           "queen_chamber_chest_open": false,
-          "queen_tower_chest_open": false
+          "queen_tower_chest_open": false,
+          "guardia_forest_power_tab_collected": false,
+          "hall_encounters_suppressed": false
         },
         "post_organ_treasure_return": {
-          "path": "local-data/runtime-probe/rescue-transport-20260925/treasure-control/immediate-game-saved.sav",
-          "file_sha256": "69bcf8f4b54e73e1b2e6d8b76df11d154b73a9aa1b060e747c5ff3a4c607a371",
+          "path": "local-data/runtime-probe/rescue-transport-20260925/pickup-control/immediate-game-saved.sav",
+          "file_sha256": "91e128bb9618620e70f25a94a4b810674ca7de2ee828833cee452e118126b4a8",
           "slot_zero_based": 0,
           "slot_file_offset": 40,
-          "fingerprint_sha256": "e1e65aafb03a01ea70b247ec9d198523ee53b6f872a0b49959148bc79cb5015e",
+          "fingerprint_sha256": "d23579184606dc76c13372709a15785564f4f0a836a117d22bc500f37ebcb5e3",
           "story_counter": 21,
           "map_id": 497,
           "x": 25,
@@ -500,8 +514,10 @@
           "queen_chamber_chest_open": true,
           "queen_tower_chest_open": true,
           "organ_flag": 16,
-          "provenance": "Normal immediate world save of the corrected Cathedral output before any map transition; PID98419 exited and PID99646 loaded it fresh. Subsequent controller-driven castle visits showed both corrected chests empty without an award. This frozen game-written save supplied the corrected reverse conversion.",
-          "runtime_evidence": "data/rescue_treasure_evidence.json"
+          "provenance": "Normal immediate world save of the three-pickup corrected Cathedral output before map transition, independently fresh-process reloaded with identical events, inventory, keys, roster/joined and gold. Supersedes the earlier two-chest-only descendant, which retained incorrect forest pickup availability.",
+          "runtime_evidence": "data/retained_event_evidence.json",
+          "guardia_forest_power_tab_collected": true,
+          "hall_encounters_suppressed": false
         }
       }
     }
@@ -527,6 +543,13 @@
       "mask": 8,
       "reward": "Tonic / Potion",
       "evidence": "data/rescue_treasure_evidence.json"
+    },
+    {
+      "field": "guardia_forest_power_tab_collected",
+      "event_offset": 467,
+      "mask": 8,
+      "reward": "Guardia Forest (Middle Ages) Power Tab / Strength Capsule",
+      "evidence": "data/retained_event_evidence.json"
     }
   ]
 }

@@ -1018,7 +1018,20 @@
       "Both versions have independently verified corresponding commands and consumers. DS native gameplay confirmation is still required.",
       "Existing production masks and progression ownership remain unchanged."
     ],
-    "native_snes_observation": "The pre-Yakra normal save changes F3 from00 to08 versus HQ-puzzle-complete; its map84 and XY3,39 match the Hall save point. No other event byte survives the existing fingerprint masks in that segment."
+    "native_snes_observation": "The pre-Yakra normal save changes F3 from00 to08 versus HQ-puzzle-complete; its map84 and XY3,39 match the Hall save point. No other event byte survives the existing fingerprint masks in that segment.",
+    "native_ds_observation": {
+      "path": "local-data/runtime-probe/rescue-transport-20260925/ds-control/pre-yakra.sav",
+      "sha256": "527cea7017a086dd7051fb9dbeb44b787736fea9b7553eb1b412c067762f39cd",
+      "map": "0x84",
+      "xy": [
+        3,
+        39
+      ],
+      "counter": "0x15",
+      "F3": "0x00",
+      "save_path": "X main menu Save, after using a Shelter",
+      "interpretation": "The conditional direct save-point producer does not imply all normal save paths set the bit. A main-menu bypass is consistent with the native difference, but the global dispatcher was not traced. Preserve the actual source bit in any bounded rescue transfer."
+    }
   },
   "frog_farewell_A1_20": {
     "event_relative_offset": "0xA1",

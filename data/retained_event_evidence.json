@@ -1,0 +1,1856 @@
+{
+  "date": "2026-09-26",
+  "scope": "Read-only retained-event investigation. Derived claims with ignored ROM/script payloads. No new write ownership or fingerprint masks.",
+  "sources": {
+    "snes_rom": {
+      "path": "local-data/roms/chrono-trigger/snes/Chrono Trigger (USA) [SNES].sfc",
+      "sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9"
+    },
+    "ds_rom": {
+      "local_path": "local-data/roms/chrono-trigger/ds/Chrono Trigger (USA) (En,Fr) [NDS].nds",
+      "sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5",
+      "game_code": "YQUE",
+      "size": 134217728
+    },
+    "ds_arm9": {
+      "load_address": "0x02000000",
+      "raw_sha256": "0104b19b4b4e596d4b6abb8f72ace6af976daa93b434aa9083d0a2c88133662c",
+      "decompressed_sha256": "4c5b89f97ef65ff14f0da9b3b27412857f875e8b2f9bd4b29233ce2379dddfb5"
+    },
+    "ds_overlay4": {
+      "load_address": "0x21216e0",
+      "raw_sha256": "d446192aae032005372561db6f0959e00e15b7afffba0a66fce3aab8015a205f",
+      "decompressed_sha256": "017e0056c8c3165b21283f0d262526d6fe9b9297b696822473d20be7da6e5304",
+      "raw_size": 80560,
+      "decompressed_size": 141600,
+      "verified_against_rom_file_id": 4
+    },
+    "ds_resources": {
+      "27": {
+        "path": "PS_BIN/Atel/Atel_0027.dat",
+        "file_id": 7798,
+        "rom_start": "0x1ee9c00",
+        "rom_end_exclusive": "0x1eea63b",
+        "sha256": "c8deed2577505778155099084f342ba741d58c2c6788decf96548f2f7503c3aa",
+        "size": 2619
+      },
+      "28": {
+        "path": "PS_BIN/Atel/Atel_0028.dat",
+        "file_id": 7799,
+        "rom_start": "0x1eea800",
+        "rom_end_exclusive": "0x1eeb45c",
+        "sha256": "a6e33412bbe0f62879af5ce2a25e3b050e8c8084224eec3fb71a0c384b92107b",
+        "size": 3164
+      },
+      "31": {
+        "path": "PS_BIN/Atel/Atel_0031.dat",
+        "file_id": 7802,
+        "rom_start": "0x1eebc00",
+        "rom_end_exclusive": "0x1eec73d",
+        "sha256": "37624bee05d51c932838eba80e72c5d9d635ec9da0e6bdb934e656a91d4b9311",
+        "size": 2877
+      },
+      "71": {
+        "path": "PS_BIN/Atel/Atel_0071.dat",
+        "file_id": 7842,
+        "rom_start": "0x1ef8400",
+        "rom_end_exclusive": "0x1ef8fe7",
+        "sha256": "213a67dd50034fdcaff333f9e0e838f2f03d09c2f1e19ced97324ccbe8bcf014",
+        "size": 3047
+      },
+      "74": {
+        "path": "PS_BIN/Atel/Atel_0074.dat",
+        "file_id": 7845,
+        "rom_start": "0x1ef9800",
+        "rom_end_exclusive": "0x1efa3b6",
+        "sha256": "05f7931cc175507ed5f5af466678e80984731c1cf56377db76ef9bc9bf226c64",
+        "size": 2998
+      },
+      "111": {
+        "path": "PS_BIN/Atel/Atel_0111.dat",
+        "file_id": 7866,
+        "rom_start": "0x1f01600",
+        "rom_end_exclusive": "0x1f01814",
+        "sha256": "fbba4d720b93211129c6c90258621509014217fe31941eade5c337c7cd31946b",
+        "size": 532
+      },
+      "116": {
+        "path": "PS_BIN/Atel/Atel_0116.dat",
+        "file_id": 7871,
+        "rom_start": "0x1f03600",
+        "rom_end_exclusive": "0x1f046bf",
+        "sha256": "d66868875780e552ccd83f5d117d8937d73e5b1db5dd29a81314d604a3f2a6ad",
+        "size": 4287
+      },
+      "337": {
+        "path": "PS_BIN/Atel/Atel_0337.dat",
+        "file_id": 8087,
+        "rom_start": "0x1f5b000",
+        "rom_end_exclusive": "0x1f5b631",
+        "sha256": "912938221f504cfbfe6c49b63254214217fc97ffd2226f192e4aabf33412b706",
+        "size": 1585
+      }
+    },
+    "snes_forest": {
+      "map": "0x77",
+      "event_id": "0x74",
+      "compressed_rom_address": "0xf80ce6",
+      "decompressed_sha256": "3f5e938517f60713d18a6dec7c69b1d4dcaaabb11405b36743dcc402019df839",
+      "size": 4248,
+      "map_event_selector": {
+        "address": "0xf6068a",
+        "bytes": "74 00"
+      }
+    }
+  },
+  "forest_power_pickup": {
+    "event_offset": "0x1D3",
+    "mask": "0x08",
+    "slot_offsets": {
+      "snes-raw": "0x7D6",
+      "ds-raw": "0x3FB"
+    },
+    "object": 63,
+    "tile_xy": [
+      37,
+      36
+    ],
+    "item": {
+      "snes_id": "0xCD",
+      "snes_name": "Power Tab",
+      "ds_id": "0x4011",
+      "ds_name": "Strength Capsule",
+      "identity_evidence": "data/inventory_transport_evidence.json independently decoded names and legacy-ID arithmetic"
+    },
+    "commands": [
+      {
+        "resource": "snes077",
+        "offset": "0x1072",
+        "bytes": "8B 25 24",
+        "function_start": "0x1070",
+        "function_end_exclusive": "0x1081",
+        "object_functions": [
+          [
+            63,
+            0
+          ]
+        ],
+        "meaning": "Object63 tile position37,36"
+      },
+      {
+        "resource": "snes077",
+        "offset": "0x1079",
+        "bytes": "16 D3 08 86 02 91",
+        "function_start": "0x1070",
+        "function_end_exclusive": "0x1081",
+        "object_functions": [
+          [
+            63,
+            0
+          ]
+        ],
+        "meaning": "Test event1D3 mask08; execute self-hide91 when set"
+      },
+      {
+        "resource": "snes077",
+        "offset": "0x1083",
+        "bytes": "65 83 D3",
+        "function_start": "0x1081",
+        "function_end_exclusive": "0x1097",
+        "object_functions": [
+          [
+            63,
+            1
+          ]
+        ],
+        "meaning": "Set event1D3 mask08"
+      },
+      {
+        "resource": "snes077",
+        "offset": "0x1086",
+        "bytes": "91 CA CD",
+        "function_start": "0x1081",
+        "function_end_exclusive": "0x1097",
+        "object_functions": [
+          [
+            63,
+            1
+          ]
+        ],
+        "meaning": "Hide this object, grant native itemCD"
+      },
+      {
+        "resource": 116,
+        "offset": "0x1097",
+        "bytes": "8B 25 24",
+        "function_start": "0x1095",
+        "function_end_exclusive": "0x10a6",
+        "object_functions": [
+          [
+            63,
+            0
+          ]
+        ],
+        "meaning": "Object63 tile position37,36"
+      },
+      {
+        "resource": 116,
+        "offset": "0x109e",
+        "bytes": "16 D3 08 86 02 91",
+        "function_start": "0x1095",
+        "function_end_exclusive": "0x10a6",
+        "object_functions": [
+          [
+            63,
+            0
+          ]
+        ],
+        "meaning": "Independent DS persistent event1D3 mask08 check and self-hide"
+      },
+      {
+        "resource": 116,
+        "offset": "0x10a8",
+        "bytes": "65 83 D3",
+        "function_start": "0x10a6",
+        "function_end_exclusive": "0x10be",
+        "object_functions": [
+          [
+            63,
+            1
+          ]
+        ],
+        "meaning": "Set persistent event1D3 mask08"
+      },
+      {
+        "resource": 116,
+        "offset": "0x10ab",
+        "bytes": "91 CA 11 40",
+        "function_start": "0x10a6",
+        "function_end_exclusive": "0x10be",
+        "object_functions": [
+          [
+            63,
+            1
+          ]
+        ],
+        "meaning": "Hide this object, grant DS item4011"
+      }
+    ],
+    "interpreter_proof": {
+      "snes": "C06B76..C06BA3 decodes65 low-nibble mask and bit7 selecting event100-page, OR/stores. C04CE0 self-hide sets actor draw flag to0. C037B1..C037C6 reads CA item byte and calls C18003 withservice1. Verified against ROM and local disassembly.",
+      "ds": "Opcode16 handler02123D58 uses comparison highbit80 to select event100 page, operator06 invokesAND-test02123FF4. Opcode65 handler021265B8 masks low nibble, rotates original operand twice to extract bit7, swaps it into high byte, then OR/stores through persistent event pointer at0212666E/78. Opcode91 handler021296C8 passes0 to02129658, which stores actor drawflag+31. OpcodeCA handler0212D870 reads little-endianu16 item and0212D8DE calls020FD848 service1.",
+      "ds_instruction_facts": [
+        {
+          "address": "0x2123d9a",
+          "bytes": "80 21",
+          "instruction": "movs r1, #0x80"
+        },
+        {
+          "address": "0x2123d9c",
+          "bytes": "21 42",
+          "instruction": "tst r1, r4"
+        },
+        {
+          "address": "0x2123dc0",
+          "bytes": "81 32",
+          "instruction": "adds r2, #0x81"
+        },
+        {
+          "address": "0x2123dc8",
+          "bytes": "0a 43",
+          "instruction": "orrs r2, r1"
+        },
+        {
+          "address": "0x2123df4",
+          "bytes": "51 5c",
+          "instruction": "ldrb r1, [r2, r1]"
+        },
+        {
+          "address": "0x2123e56",
+          "bytes": "00 f0 cd f8",
+          "instruction": "bl #0x2123ff4"
+        },
+        {
+          "address": "0x2123e68",
+          "bytes": "ff f7 cc fd",
+          "instruction": "bl #0x2123a04"
+        },
+        {
+          "address": "0x2126604",
+          "bytes": "0f 20",
+          "instruction": "movs r0, #0xf"
+        },
+        {
+          "address": "0x2126606",
+          "bytes": "10 40",
+          "instruction": "ands r0, r2"
+        },
+        {
+          "address": "0x212660e",
+          "bytes": "08 f7 ce e8",
+          "instruction": "blx #0x202e7ac"
+        },
+        {
+          "address": "0x2126638",
+          "bytes": "11 40",
+          "instruction": "ands r1, r2"
+        },
+        {
+          "address": "0x212663c",
+          "bytes": "0a f7 88 e8",
+          "instruction": "blx #0x2030750"
+        },
+        {
+          "address": "0x212666e",
+          "bytes": "29 43",
+          "instruction": "orrs r1, r5"
+        },
+        {
+          "address": "0x2126678",
+          "bytes": "81 54",
+          "instruction": "strb r1, [r0, r2]"
+        },
+        {
+          "address": "0x212d886",
+          "bytes": "5a 5c",
+          "instruction": "ldrb r2, [r3, r1]"
+        },
+        {
+          "address": "0x212d88a",
+          "bytes": "59 5c",
+          "instruction": "ldrb r1, [r3, r1]"
+        },
+        {
+          "address": "0x212d890",
+          "bytes": "09 02",
+          "instruction": "lsls r1, r1, #8"
+        },
+        {
+          "address": "0x212d892",
+          "bytes": "51 18",
+          "instruction": "adds r1, r2, r1"
+        },
+        {
+          "address": "0x212d8a6",
+          "bytes": "00 f0 0b f8",
+          "instruction": "bl #0x212d8c0"
+        },
+        {
+          "address": "0x212d8d0",
+          "bytes": "01 21",
+          "instruction": "movs r1, #1"
+        },
+        {
+          "address": "0x212d8dc",
+          "bytes": "04 80",
+          "instruction": "strh r4, [r0]"
+        },
+        {
+          "address": "0x212d8de",
+          "bytes": "cf f7 b4 ef",
+          "instruction": "blx #0x20fd848"
+        },
+        {
+          "address": "0x21296e0",
+          "bytes": "00 00 a0 e3",
+          "instruction": "mov r0, #0"
+        },
+        {
+          "address": "0x21296e4",
+          "bytes": "1c ff 2f e1",
+          "instruction": "bx ip"
+        },
+        {
+          "address": "0x2129670",
+          "bytes": "31 00 c2 e5",
+          "instruction": "strb r0, [r2, #0x31]"
+        }
+      ],
+      "snes_instruction_spans": [
+        {
+          "address": "0xc06b76",
+          "bytes": "c8 bb 7b eb bf 01 20 7f 85 db 29 0f aa bd 20 ff 85 d9 a5 db 2a 2a 29 01 eb c8 bb bf 01 20 7f aa bf 00 00 7f 05 d9 9f 00 00 7f c8 bb 38 60"
+        },
+        {
+          "address": "0xc04cd9",
+          "bytes": "9d 81 1a bb e8 18 60 a6 6d a9 00 80"
+        },
+        {
+          "address": "0xc037b1",
+          "bytes": "bb e8 7b eb bf 01 20 7f e8 86 c7 a8 a9 01 22 03 80 c1 a6 c7 38 60"
+        }
+      ]
+    },
+    "battle_interaction": "Objects14,15,20,21,35 in both scripts temporarily hide/show object63 (operands7D7E/7C7E) around their battle paths, gated by this same picked-up flag. This does not make1D3&08 a battle-completion bit.",
+    "consequence": "Source SNES refs already have pickup08; source DS refs do not. Preserving the target flag while transporting bag and already-applied character stats can restore a consumed permanent-stat pickup or remove availability in reverse. Exact single-bit source-state transfer is supported by this producer/consumer mapping; arbitrary other1D3 bits are not.",
+    "runtime_status": "No corrected1D3 output runtime has been loaded by this audit; scene absence/non-award and fresh-process persistence remain required.",
+    "map_binding": "DS ARM9 map table02059E04 + map77*20 + event field12 = Atel0116. SNES map tableF60000 + map77*14 + field8 = event74, decompressed through FCF9F0 event pointer table."
+  },
+  "other_offsets": [
+    {
+      "event_offset": "0x52",
+      "classification": "Persistent fair reward/spending accumulator; likely Silver Points (label inference, mechanics verified)",
+      "commands": [
+        {
+          "resource": 111,
+          "offset": "0x121",
+          "bytes": "53 52 00 0B",
+          "function_start": "0x121",
+          "function_end_exclusive": "0x1bd",
+          "object_functions": [
+            [
+              0,
+              0
+            ]
+          ],
+          "meaning": "Gato map06 initialization reads event52 into local0B"
+        },
+        {
+          "resource": 111,
+          "offset": "0x19d",
+          "bytes": "5B 0F 0B",
+          "function_start": "0x121",
+          "function_end_exclusive": "0x1bd",
+          "object_functions": [
+            [
+              0,
+              0
+            ]
+          ],
+          "meaning": "Gato win path adds15 to local0B"
+        },
+        {
+          "resource": 111,
+          "offset": "0x1ab",
+          "bytes": "58 0B 52 00",
+          "function_start": "0x121",
+          "function_end_exclusive": "0x1bd",
+          "object_functions": [
+            [
+              0,
+              0
+            ]
+          ],
+          "meaning": "Writes local0B back to event52"
+        }
+      ],
+      "limitation": "Gameplay label and complete spend paths are not independently decoded here; do not treat00/0F as scratch."
+    },
+    {
+      "event_offset": "0x55",
+      "classification": "Durable fair choice flags consulted in later Courtroom map1B",
+      "commands": [
+        {
+          "resource": 31,
+          "offset": "0x7de",
+          "bytes": "16 55 02 06 0F",
+          "function_start": "0x643",
+          "function_end_exclusive": "0x8e3",
+          "object_functions": [
+            [
+              16,
+              0
+            ]
+          ],
+          "meaning": "Courtroom branches on bit02"
+        },
+        {
+          "resource": 31,
+          "offset": "0x835",
+          "bytes": "16 55 20 06 13",
+          "function_start": "0x643",
+          "function_end_exclusive": "0x8e3",
+          "object_functions": [
+            [
+              16,
+              0
+            ]
+          ],
+          "meaning": "Courtroom branches on bit20"
+        },
+        {
+          "resource": 74,
+          "offset": "0x66c",
+          "bytes": "65 02 55",
+          "function_start": "0x5f7",
+          "function_end_exclusive": "0x675",
+          "object_functions": [
+            [
+              3,
+              1
+            ]
+          ],
+          "meaning": "Leene Square map1B7 sets bit04"
+        },
+        {
+          "resource": 74,
+          "offset": "0x8f0",
+          "bytes": "16 55 04 06 03 10 07 65 01 55",
+          "function_start": "0x8f0",
+          "function_end_exclusive": "0x912",
+          "object_functions": [
+            [
+              15,
+              1
+            ]
+          ],
+          "meaning": "Leene Square tests bit04 before setting bit02"
+        },
+        {
+          "resource": 74,
+          "offset": "0x855",
+          "bytes": "65 05 55",
+          "function_start": "0x837",
+          "function_end_exclusive": "0x863",
+          "object_functions": [
+            [
+              13,
+              4
+            ],
+            [
+              13,
+              5
+            ],
+            [
+              13,
+              6
+            ],
+            [
+              13,
+              7
+            ],
+            [
+              13,
+              8
+            ],
+            [
+              13,
+              9
+            ],
+            [
+              13,
+              10
+            ],
+            [
+              13,
+              11
+            ],
+            [
+              13,
+              12
+            ],
+            [
+              13,
+              13
+            ],
+            [
+              13,
+              14
+            ],
+            [
+              13,
+              15
+            ]
+          ],
+          "meaning": "Leene Square sets bit20"
+        }
+      ],
+      "limitation": "SNES95 xor DSB3 =26, so bits02/04/20 differ. These are not rescue-local flags. Exact moral-choice meanings and every jury consequence remain unclassified."
+    },
+    {
+      "event_offset": "0x56",
+      "classification": "Persistent Telepod Exhibit map08 interaction branch",
+      "commands": [
+        {
+          "resource": 28,
+          "offset": "0x5a2",
+          "bytes": "16 56 02 06 06 BB 54 00",
+          "function_start": "0x598",
+          "function_end_exclusive": "0x5b8",
+          "object_functions": [
+            [
+              10,
+              1
+            ]
+          ],
+          "meaning": "Test bit02 before a dialogue command"
+        },
+        {
+          "resource": 28,
+          "offset": "0x6f9",
+          "bytes": "65 01 56",
+          "function_start": "0x6c7",
+          "function_end_exclusive": "0x701",
+          "object_functions": [
+            [
+              12,
+              2
+            ],
+            [
+              12,
+              3
+            ],
+            [
+              12,
+              4
+            ],
+            [
+              12,
+              5
+            ],
+            [
+              12,
+              6
+            ],
+            [
+              12,
+              7
+            ],
+            [
+              12,
+              8
+            ],
+            [
+              12,
+              9
+            ],
+            [
+              12,
+              10
+            ],
+            [
+              12,
+              11
+            ],
+            [
+              12,
+              12
+            ],
+            [
+              12,
+              13
+            ],
+            [
+              12,
+              14
+            ],
+            [
+              12,
+              15
+            ]
+          ],
+          "meaning": "A separate Telepod object function sets bit02"
+        }
+      ],
+      "limitation": "Exact dialogue meaning and SNES equivalence of this bit are not independently established in this audit."
+    },
+    {
+      "event_offset": "0x144",
+      "classification": "Persistent Truce Inn Middle Ages map74 NPC dialogue branches",
+      "commands": [
+        {
+          "resource": 337,
+          "offset": "0x455",
+          "bytes": "65 83 44",
+          "function_start": "0x43e",
+          "function_end_exclusive": "0x4b3",
+          "object_functions": [
+            [
+              16,
+              1
+            ]
+          ],
+          "meaning": "NPC object16 interaction sets bit08"
+        },
+        {
+          "resource": 337,
+          "offset": "0x45b",
+          "bytes": "16 44 08 86 06",
+          "function_start": "0x43e",
+          "function_end_exclusive": "0x4b3",
+          "object_functions": [
+            [
+              16,
+              1
+            ]
+          ],
+          "meaning": "NPC object16 later branches on bit08"
+        },
+        {
+          "resource": 337,
+          "offset": "0x4c6",
+          "bytes": "16 44 20 86 03 10 09",
+          "function_start": "0x4b4",
+          "function_end_exclusive": "0x4e2",
+          "object_functions": [
+            [
+              16,
+              3
+            ],
+            [
+              16,
+              4
+            ],
+            [
+              16,
+              5
+            ],
+            [
+              16,
+              6
+            ],
+            [
+              16,
+              7
+            ],
+            [
+              16,
+              8
+            ],
+            [
+              16,
+              9
+            ],
+            [
+              16,
+              10
+            ],
+            [
+              16,
+              11
+            ],
+            [
+              16,
+              12
+            ],
+            [
+              16,
+              13
+            ],
+            [
+              16,
+              14
+            ],
+            [
+              16,
+              15
+            ],
+            [
+              17,
+              3
+            ]
+          ],
+          "meaning": "NPC object17 tests bit20"
+        },
+        {
+          "resource": 337,
+          "offset": "0x4cd",
+          "bytes": "65 85 44",
+          "function_start": "0x4b4",
+          "function_end_exclusive": "0x4e2",
+          "object_functions": [
+            [
+              16,
+              3
+            ],
+            [
+              16,
+              4
+            ],
+            [
+              16,
+              5
+            ],
+            [
+              16,
+              6
+            ],
+            [
+              16,
+              7
+            ],
+            [
+              16,
+              8
+            ],
+            [
+              16,
+              9
+            ],
+            [
+              16,
+              10
+            ],
+            [
+              16,
+              11
+            ],
+            [
+              16,
+              12
+            ],
+            [
+              16,
+              13
+            ],
+            [
+              16,
+              14
+            ],
+            [
+              16,
+              15
+            ],
+            [
+              17,
+              3
+            ]
+          ],
+          "meaning": "NPC object17 sets bit20"
+        }
+      ],
+      "limitation": "Observed DS28 means both flags set; SNES00 neither. Full dialogue text, called functions, rewards and cross-platform semantics are not exhaustively decoded."
+    }
+  ],
+  "references": [
+    {
+      "format": "snes-raw",
+      "stage": "pre",
+      "path": "local-data/runtime-probe/character-fidelity-20260921/story-snes-before.srm",
+      "file_sha256": "d1c79c29342ad3328e25123356bf19385219a1865ae3ef5705ab22d2fdd03f1e",
+      "events": {
+        "0x52": "0x0",
+        "0x55": "0x95",
+        "0x56": "0x0",
+        "0x144": "0x0",
+        "0x1d3": "0x8"
+      }
+    },
+    {
+      "format": "snes-raw",
+      "stage": "post",
+      "path": "local-data/runtime-probe/character-fidelity-20260921/story-snes-after.srm",
+      "file_sha256": "3228411f36abea0dcfc71905e4a0eb442927b2e21fed36bc14d5989330c809fa",
+      "events": {
+        "0x52": "0x0",
+        "0x55": "0x95",
+        "0x56": "0x0",
+        "0x144": "0x0",
+        "0x1d3": "0x8"
+      }
+    },
+    {
+      "format": "snes-raw",
+      "stage": "post_organ",
+      "path": "local-data/runtime-probe/story-transport-20260925/reverse-game-saved.srm",
+      "file_sha256": "0560aed8f1dd76f13b17b8c76e35222dafe17c89fa1196ec397f1c9460e7eb20",
+      "events": {
+        "0x52": "0x0",
+        "0x55": "0x95",
+        "0x56": "0x0",
+        "0x144": "0x0",
+        "0x1d3": "0x8"
+      }
+    },
+    {
+      "format": "snes-raw",
+      "stage": "post_organ_return",
+      "path": "local-data/runtime-probe/story-transport-20260925/roundtrip-return-game-saved.srm",
+      "file_sha256": "7770666f4b768b709a0eb7b8d7694b5041c88c538d15aba10fec2e23a8745bee",
+      "events": {
+        "0x52": "0x0",
+        "0x55": "0x95",
+        "0x56": "0x0",
+        "0x144": "0x0",
+        "0x1d3": "0x8"
+      }
+    },
+    {
+      "format": "ds-raw",
+      "stage": "pre",
+      "path": "local-data/runtime-probe/character-fidelity-20260921/before.sav",
+      "file_sha256": "68d5349d1fa925a752c7dec0b481ea3c749dbb05bd3e137479f3a8e00fc1e66a",
+      "events": {
+        "0x52": "0xf",
+        "0x55": "0xb3",
+        "0x56": "0x2",
+        "0x144": "0x28",
+        "0x1d3": "0x0"
+      }
+    },
+    {
+      "format": "ds-raw",
+      "stage": "post",
+      "path": "local-data/runtime-probe/character-fidelity-20260921/checkpoint-after-event.sav",
+      "file_sha256": "cec74b467108714f62546c6e1180556536606784a0ea6c4318e113658d2714c4",
+      "events": {
+        "0x52": "0xf",
+        "0x55": "0xb3",
+        "0x56": "0x2",
+        "0x144": "0x28",
+        "0x1d3": "0x0"
+      }
+    },
+    {
+      "format": "ds-raw",
+      "stage": "post_organ",
+      "path": "local-data/runtime-probe/story-transport-20260925/forward-game-saved.sav",
+      "file_sha256": "16aad2911f23e5c6838972c80cbf29503e1b94e178537b4d8deef2bd3004811d",
+      "events": {
+        "0x52": "0xf",
+        "0x55": "0xb3",
+        "0x56": "0x2",
+        "0x144": "0x28",
+        "0x1d3": "0x0"
+      }
+    },
+    {
+      "format": "ds-raw",
+      "stage": "post_organ_treasure_return",
+      "path": "local-data/runtime-probe/rescue-transport-20260925/treasure-control/immediate-game-saved.sav",
+      "file_sha256": "69bcf8f4b54e73e1b2e6d8b76df11d154b73a9aa1b060e747c5ff3a4c607a371",
+      "events": {
+        "0x52": "0xf",
+        "0x55": "0xb3",
+        "0x56": "0x2",
+        "0x144": "0x28",
+        "0x1d3": "0x0"
+      }
+    },
+    {
+      "format": "snes-raw",
+      "stage": "post_rescue_native",
+      "path": "local-data/runtime-probe/rescue-transport-20260925/snes-post-rescue.srm",
+      "file_sha256": "28d0121636232da9aab0b02d58be8ed3c9decd0cf381409ce5574ed3551bdb08",
+      "events": {
+        "0x52": "0x0",
+        "0x55": "0x95",
+        "0x56": "0x0",
+        "0x144": "0x0",
+        "0x1d3": "0x8"
+      }
+    }
+  ],
+  "limits": [
+    "Candidate scanning is not a complete script parser or whole-game CFG. Recorded short command spans were checked within real object-function boundaries; absence of a candidate is not proof of no consumer.",
+    "Only1D3&08 received independent SNES and DS producer/hide/reward confirmation here. Other offset classifications currently rely on verified DS scenes and require more work before transport ownership.",
+    "Fair/trial flags and the reward accumulator represent preserved target history outside current rescue scope. No claim that all other retained state is equivalent or harmless.",
+    "No emulator, gameplay input, save writes, or memory writes were performed.",
+    "Exact full-slot fingerprints should continue binding every one of these fields; none is justified as a variable hash mask."
+  ],
+  "audit_script": "local-data/runtime-probe/rescue-transport-20260925/retained-event-audit/build_report.py",
+  "version": 1,
+  "source_report": {
+    "path": "local-data/runtime-probe/rescue-transport-20260925/retained-event-audit/retained-event-report.json",
+    "sha256": "c3f432d6c80c6808f2a70f60ff7418c15c5ef9a17b157b229e6a2fe9b4a09a3e"
+  },
+  "implementation": {
+    "owned_event_bits": [
+      "event04&40",
+      "event1E&08",
+      "event1D3&08"
+    ],
+    "forest_flag_source_field": "guardia_forest_power_tab_collected",
+    "fingerprint_masks_unchanged": true,
+    "coupling": "Complete source-exact ordinary inventory, names, character/equipment, tech, gold and save-count transfer remains required.",
+    "runtime_status": "Three-pickup DS immediate normal save/fresh reload and tested no-award forest interactions passed; the game-written DS return also passed SNES immediate save/fresh reload, one battle, and normal save/fresh reload.",
+    "forward_byte_delta": {
+      "prior_sha256": "b72f66eb9eacef558a1cb3992d751921e3d9537a47abbaa29e5c21c242b67b87",
+      "current_sha256": "e28659aa1182885001446c79ee7086384462bab6bfe8c268385011cad5a42c52",
+      "differences": [
+        {
+          "file_offset": 40,
+          "before": 31,
+          "after": 39
+        },
+        {
+          "file_offset": 1059,
+          "before": 0,
+          "after": 8
+        }
+      ],
+      "scope": "Only the additional forest pickup bit and selected DS checksum differ from the two-castle-chest correction output."
+    }
+  },
+  "corrected_forward_runtime": {
+    "converter_output": {
+      "path": "local-data/runtime-probe/rescue-transport-20260925/pickup-forward.sav",
+      "sha256": "e28659aa1182885001446c79ee7086384462bab6bfe8c268385011cad5a42c52"
+    },
+    "normal_immediate_save": {
+      "path": "local-data/runtime-probe/rescue-transport-20260925/pickup-control/immediate-game-saved.sav",
+      "sha256": "91e128bb9618620e70f25a94a4b810674ca7de2ee828833cee452e118126b4a8",
+      "fingerprint_sha256": "d23579184606dc76c13372709a15785564f4f0a836a117d22bc500f37ebcb5e3"
+    },
+    "fresh_reload_verification": {
+      "fresh_process_pid": 18468,
+      "immediate_file_sha256": "91e128bb9618620e70f25a94a4b810674ca7de2ee828833cee452e118126b4a8",
+      "exact_save_to_ram": {
+        "events": true,
+        "inventory": true,
+        "keys": true,
+        "roster_joined": true,
+        "gold": true
+      },
+      "world_location": "0x1F1 at25,35",
+      "counter": "0x15",
+      "three_pickup_flags": {
+        "04": "58",
+        "1E": "08",
+        "1D3": "08"
+      }
+    },
+    "verification_file": {
+      "path": "local-data/runtime-probe/rescue-transport-20260925/pickup-control/immediate-save-verification.json",
+      "sha256": "24420e6f92eaefacde45de8586b25d6efbb408eab701ca612596456eeeac0392"
+    },
+    "superseded_source_fingerprint": "e1e65aafb03a01ea70b247ec9d198523ee53b6f872a0b49959148bc79cb5015e",
+    "superseded_source_rejected": true,
+    "forest_observation": "No sparkle visible; tested interactions awarded nothing.",
+    "runtime_report": {
+      "date": "2026-09-26",
+      "scope": "Production Cathedral SNES\u2192DS output with three verified pickup flags. Native ordinary save/reload plus forest Power Tab/Strength Capsule no-duplicate check.",
+      "input": {
+        "path": "local-data/runtime-probe/rescue-transport-20260925/pickup-forward.sav",
+        "sha256": "e28659aa1182885001446c79ee7086384462bab6bfe8c268385011cad5a42c52"
+      },
+      "owned_runtime": {
+        "pid": 18468,
+        "caffeinate_pid": 18469,
+        "port": 55358,
+        "initial_pid": 17602,
+        "stopped": true
+      },
+      "immediate_save": {
+        "path": "local-data/runtime-probe/rescue-transport-20260925/pickup-control/immediate-game-saved.sav",
+        "sha256": "91e128bb9618620e70f25a94a4b810674ca7de2ee828833cee452e118126b4a8",
+        "size": 65536
+      },
+      "immediate_save_before_any_map_transition": true,
+      "fresh_reload": {
+        "new_process": 18468,
+        "capture": {
+          "path": "local-data/runtime-probe/rescue-transport-20260925/pickup-control/immediate-fresh-reload.json",
+          "sha256": "aaf3268ae9134e188d90ce1f123ed9384e1ff780cb5ac7e74221c7e170ffb266",
+          "size": 5370
+        },
+        "verification": {
+          "path": "local-data/runtime-probe/rescue-transport-20260925/pickup-control/immediate-save-verification.json",
+          "sha256": "24420e6f92eaefacde45de8586b25d6efbb408eab701ca612596456eeeac0392",
+          "size": 400
+        },
+        "world_map": "0x1F1",
+        "xy": [
+          25,
+          35
+        ],
+        "counter": "0x15",
+        "event_04": "0x58",
+        "event_1e": "0x08",
+        "event_1d3": "0x08",
+        "full_roster": "000204018080808080",
+        "joined": "0xE8"
+      },
+      "normal_route": [
+        "World church25,35\u219225,42\u219232,42\u219232,37\u219236,35\u219235,34; A entered Guardia Forest map77",
+        "Forest south entrance19,45; right too early at21,40 was blocked; returned central19,40\u219219,32\u219227,33",
+        "Southern three-enemy encounter triggered; heldL+R6seconds and escaped. No damage, rewards, items or attacks.",
+        "From27,33 moved right0.4seconds,down0.45,right1.0; Xmenu cache confirmed tile37,36",
+        "Closed menu; screenshot confirms absence of sparkle. PressedA at37,36; stepped left0.13/right0.04 andA; down0.15/up0.04 andA. No pickup dialogue or reward."
+      ],
+      "pickup_check": {
+        "map": "0x77",
+        "object": 63,
+        "tile": [
+          37,
+          36
+        ],
+        "flag": "event1D3&08",
+        "item": "SNESCD Power Tab / DS4011 Strength Capsule",
+        "before": {
+          "path": "local-data/runtime-probe/rescue-transport-20260925/pickup-control/pickup-before-interaction.json",
+          "sha256": "07de40c05e5f5d1f88bd4bd5d1e8c30f6dc2731ce212f35133efb98a1e4b566a",
+          "size": 5373
+        },
+        "after": {
+          "path": "local-data/runtime-probe/rescue-transport-20260925/pickup-control/pickup-after-interaction.json",
+          "sha256": "bd56ea646c88800eb538c6450eedd32f685242262bb977c1ab5be935c6a52e1f",
+          "size": 5372
+        },
+        "whole_regions_unchanged": {
+          "events": true,
+          "inventory": true,
+          "keys": true,
+          "gold": true,
+          "roster_joined": true
+        },
+        "inventory_unchanged_since_fresh_reload": true,
+        "gold_unchanged_since_fresh_reload": true,
+        "counter_unchanged": "0x15"
+      },
+      "screenshots": [
+        {
+          "path": "local-data/runtime-probe/rescue-transport-20260925/pickup-control/screenshots/ct-pickup-260926-013214.png",
+          "sha256": "b9c3269d9c7811a67496665324aa076d8dd4e2f83bdd06119948d1f55c54b18f",
+          "size": 30580
+        },
+        {
+          "path": "local-data/runtime-probe/rescue-transport-20260925/pickup-control/screenshots/ct-pickup-260926-013314.png",
+          "sha256": "0ed50bbc852730e9ef07aa574c1b95e4177b6e10672c70f52e57e2892b09b82a",
+          "size": 88009
+        },
+        {
+          "path": "local-data/runtime-probe/rescue-transport-20260925/pickup-control/screenshots/ct-pickup-260926-013718.png",
+          "sha256": "d3fc9424d184a8e51e16e27d695af2569f7402c29a45b601b01a9f9f44cccad7",
+          "size": 69946
+        },
+        {
+          "path": "local-data/runtime-probe/rescue-transport-20260925/pickup-control/screenshots/ct-pickup-260926-013746.png",
+          "sha256": "4d1f3c51fb31a880818c6589d0cb23545bc57d3ec0e66f8435f2da999d5b35b4",
+          "size": 69093
+        }
+      ],
+      "limits": [
+        "Normal controllers and read-only RAM only; no cheats, savestates, RAM edits or save edits after installing production output.",
+        "All interaction attempts used an already hidden object; no uncollected positive-control award was performed in this branch. Static independent producer/hide/reward proof is in retained-event-audit/retained-event-report.json.",
+        "Counter15 and original no-Marle full roster retained; no rescue or Marle recovery tested here.",
+        "No normal save after forest visit. Frozen return file represents immediate world save and remains byte-identical.",
+        "Two castle chest checks were previously performed on the two-flag production output; this branch only repeats the new forest pickup check."
+      ]
+    },
+    "runtime_report_source": {
+      "path": "local-data/runtime-probe/rescue-transport-20260925/pickup-control/runtime-report.json",
+      "sha256": "7fff6071c835224bc4e7fbd84d953aa2ca7322e0e4c46afbfa4f4ffbe5c81a27"
+    }
+  },
+  "reverse_converter_output": {
+    "path": "local-data/runtime-probe/rescue-transport-20260925/pickup-reverse.srm",
+    "sha256": "ca7fc3f3f0ac2581309f456905549c98496b6c563b5d1145d9af562c7cfef9dc",
+    "source": "corrected_forward_runtime.normal_immediate_save",
+    "runtime_status": "passed within the corrected_reverse_runtime scope"
+  },
+  "offline_validation": {
+    "manifest": "data/repeatable_transport_cases.json",
+    "report_path": "local-data/runtime-probe/rescue-transport-20260925/pickup-eight-case-validation.json",
+    "report_sha256": "a4c99da0dafda9a6db7ffe6ac63840f492868dc104337b1b7a9cae6ed6c9e41e",
+    "case_count": 8,
+    "all_passed": true,
+    "corrected_return_output_sha256": "ca7fc3f3f0ac2581309f456905549c98496b6c563b5d1145d9af562c7cfef9dc",
+    "runtime_input_matches": true,
+    "scope": "Offline selected checksum, exact expected ordinary inventory counts and declared-byte ownership. Gameplay acceptance is separate."
+  },
+  "snes_retained_state_counterparts": {
+    "scope": "Bounded independent SNES counterpart audit; no transfer implementation/masks. Frozen for runtime priority.",
+    "rom_sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9",
+    "facts": [
+      {
+        "map": "0x6",
+        "offset": "0x121",
+        "bytes": "53 52 00 0B",
+        "meaning": "Read persistent byte7F0052 into script local0B",
+        "resource_sha256": "1f7be3b88351c1767963b01fc40a944d17dd5741fd6389590dc87fe209767893"
+      },
+      {
+        "map": "0x6",
+        "offset": "0x19c",
+        "bytes": "5B 0F 0B",
+        "meaning": "Add15 fair reward",
+        "resource_sha256": "1f7be3b88351c1767963b01fc40a944d17dd5741fd6389590dc87fe209767893"
+      },
+      {
+        "map": "0x6",
+        "offset": "0x1a9",
+        "bytes": "58 0B 52 00",
+        "meaning": "Store byte to persistent7F0052",
+        "resource_sha256": "1f7be3b88351c1767963b01fc40a944d17dd5741fd6389590dc87fe209767893"
+      },
+      {
+        "map": "0x1b7",
+        "offset": "0xaac",
+        "bytes": "5F 0A 21",
+        "meaning": "Subtract10 from local fair currency",
+        "resource_sha256": "af1b377d5cfe997225ffc708df1b798140d38274aa956ba10c131a59b87e7bf0"
+      },
+      {
+        "map": "0x1b7",
+        "offset": "0xaa9",
+        "bytes": "CD 32 00",
+        "meaning": "Award50 gold",
+        "resource_sha256": "af1b377d5cfe997225ffc708df1b798140d38274aa956ba10c131a59b87e7bf0"
+      },
+      {
+        "map": "0x1b7",
+        "offset": "0xaaf",
+        "bytes": "58 21 52 00",
+        "meaning": "Store remaining fair currency",
+        "resource_sha256": "af1b377d5cfe997225ffc708df1b798140d38274aa956ba10c131a59b87e7bf0"
+      },
+      {
+        "map": "0x1b",
+        "offset": "0x7d7",
+        "bytes": "16 55 02 06 0D",
+        "meaning": "Courtroom tests event55bit02",
+        "resource_sha256": "23ea8d20b0e7e62fbf6574d5964cb9dc0eca0e960958c19001ec7e5e27a7a623"
+      },
+      {
+        "map": "0x1b",
+        "offset": "0x828",
+        "bytes": "16 55 20 06 10",
+        "meaning": "Courtroom tests event55bit20",
+        "resource_sha256": "23ea8d20b0e7e62fbf6574d5964cb9dc0eca0e960958c19001ec7e5e27a7a623"
+      },
+      {
+        "map": "0x1b7",
+        "offset": "0x608",
+        "bytes": "65 02 55",
+        "meaning": "Fair sets event55bit04",
+        "resource_sha256": "af1b377d5cfe997225ffc708df1b798140d38274aa956ba10c131a59b87e7bf0"
+      },
+      {
+        "map": "0x1b7",
+        "offset": "0x874",
+        "bytes": "16 55 04 06 03 10 07 65 01 55",
+        "meaning": "Fair tests04 before setting02",
+        "resource_sha256": "af1b377d5cfe997225ffc708df1b798140d38274aa956ba10c131a59b87e7bf0"
+      },
+      {
+        "map": "0x1b7",
+        "offset": "0x7e2",
+        "bytes": "65 05 55",
+        "meaning": "Fair sets55bit20",
+        "resource_sha256": "af1b377d5cfe997225ffc708df1b798140d38274aa956ba10c131a59b87e7bf0"
+      }
+    ],
+    "conclusions": {
+      "event52": "Persistent u8 fair currency; Gato+15 and exchange10 for50gold independently establish resource semantics. In-game Silver Points label not decoded here. SNES slot offset603+52=655.",
+      "event55": "Bits02/04/20 independently match DS fair producers/courtroom consumers. Durable fair choices, not rescue scratch. Exact moral choices/text not decoded."
+    },
+    "limits": [
+      "Candidate spans checked directly against decompressed ROM scripts; not complete whole-game parser.",
+      "No gameplay validation or variable-mask changes."
+    ],
+    "handler_verification": {
+      "rom_path": "local-data/roms/chrono-trigger/snes/Chrono Trigger (USA) [SNES].sfc",
+      "rom_sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9",
+      "dispatch": [
+        {
+          "opcode": "0x53",
+          "table_address": "0xc05e14",
+          "target": "0xc0693d"
+        },
+        {
+          "opcode": "0x58",
+          "table_address": "0xc05e1e",
+          "target": "0xc069c4"
+        },
+        {
+          "opcode": "0x5b",
+          "table_address": "0xc05e24",
+          "target": "0xc06a1f"
+        },
+        {
+          "opcode": "0x5f",
+          "table_address": "0xc05e2c",
+          "target": "0xc06aa3"
+        }
+      ],
+      "conclusion": "Byte read/write and u8 immediate add/subtract handlers match annotated instructions in the exact ROM. Script spans in retained-snes-audit/report.json establish use for the fair currency at event52.",
+      "ranges": [
+        {
+          "start": "0xc0693d",
+          "end_exclusive": "0xc06964",
+          "sha256": "2eb4945674723bb912cbbca1818edfd515ca7e8a7479bc639375c20215e05023"
+        },
+        {
+          "start": "0xc069c4",
+          "end_exclusive": "0xc069eb",
+          "sha256": "e9475e6a33cdf0a83dc099f67b4d0e620f96ab34d7c40e297ef11a90da856a83"
+        },
+        {
+          "start": "0xc06a1f",
+          "end_exclusive": "0xc06a45",
+          "sha256": "34c0c113bcbfc9de3c3829bbf32bbefa63804e5aa40d95a2d0c42aa1a2fcefcb"
+        },
+        {
+          "start": "0xc06aa3",
+          "end_exclusive": "0xc06ac9",
+          "sha256": "49bd0c02e422c830370665e606b386f64a55de9ecc5408b5e56a3bc1ad1e2942"
+        }
+      ],
+      "instruction_count": 82
+    },
+    "implementation_boundary": "No fair currency or choice writes added by this audit; checkpoint sources still bind these values and outputs retain template history."
+  },
+  "corrected_reverse_runtime": {
+    "kind": "Three-pickup-corrected Cathedral DS-to-SNES regression, not rescue acceptance",
+    "input_sha256": "ca7fc3f3f0ac2581309f456905549c98496b6c563b5d1145d9af562c7cfef9dc",
+    "slot": 2,
+    "normal_actions": [
+      "Loaded converted slot2",
+      "Menu navigation accidentally moved one tile west on same world map; no map transition occurred before immediate save",
+      "Normal save9 at world24,35",
+      "Fresh process and slot2 reload, all6regions exact",
+      "Walk to Guardia Forest south entrance",
+      "One ordinary southern forest encounter with attack inputs only",
+      "Return south to world35,35",
+      "Normal save10",
+      "Fresh process and slot2 reload, all6regions exact"
+    ],
+    "files": {
+      "input": {
+        "path": "local-data/runtime-probe/rescue-transport-20260925/pickup-reverse-control/input.srm",
+        "sha256": "ca7fc3f3f0ac2581309f456905549c98496b6c563b5d1145d9af562c7cfef9dc",
+        "all_checksums_valid": true,
+        "resources": {
+          "gold": 1820,
+          "save_count": 8,
+          "silver_points": null,
+          "cat_food": null
+        },
+        "active_characters": {
+          "Crono": {
+            "level": 6,
+            "exp": 504,
+            "next_level_exp": 116,
+            "total_tp": 160,
+            "next_tech_tp": 0,
+            "current_hp": 44,
+            "max_hp": 135,
+            "base_max_hp": 135,
+            "current_mp": 18,
+            "max_mp": 18,
+            "stats": {
+              "baseline_power": 6,
+              "baseline_stamina": 8,
+              "baseline_hit": 8,
+              "baseline_evade": 8,
+              "baseline_magic": 5,
+              "baseline_magdef": 2,
+              "base_power": 13,
+              "base_stamina": 16,
+              "base_speed": 12,
+              "base_magic": 7,
+              "base_hit": 9,
+              "base_evade": 9,
+              "base_magdef": 10,
+              "current_power": 15,
+              "current_stamina": 16,
+              "current_speed": 12,
+              "current_magic": 7,
+              "current_hit": 9,
+              "current_evade": 9,
+              "current_magdef": 10,
+              "current_attack": 23,
+              "current_defense": 34
+            },
+            "equipment": {
+              "weapon": 2,
+              "helmet": 125,
+              "armor": 92,
+              "accessory": 151
+            }
+          },
+          "Lucca": {
+            "level": 4,
+            "exp": 231,
+            "next_level_exp": 9,
+            "total_tp": 62,
+            "next_tech_tp": 4,
+            "current_hp": 64,
+            "max_hp": 101,
+            "base_max_hp": 101,
+            "current_mp": 18,
+            "max_mp": 18,
+            "stats": {
+              "baseline_power": 2,
+              "baseline_stamina": 6,
+              "baseline_hit": 8,
+              "baseline_evade": 7,
+              "baseline_magic": 8,
+              "baseline_magdef": 7,
+              "base_power": 2,
+              "base_stamina": 8,
+              "base_speed": 6,
+              "base_magic": 11,
+              "base_hit": 9,
+              "base_evade": 7,
+              "base_magdef": 12,
+              "current_power": 2,
+              "current_stamina": 8,
+              "current_speed": 6,
+              "current_magic": 11,
+              "current_hit": 9,
+              "current_evade": 7,
+              "current_magdef": 12,
+              "current_attack": 10,
+              "current_defense": 26
+            },
+            "equipment": {
+              "weapon": 32,
+              "helmet": 125,
+              "armor": 92,
+              "accessory": 164
+            }
+          },
+          "Frog": {
+            "level": 5,
+            "exp": 272,
+            "next_level_exp": 128,
+            "total_tp": 16,
+            "next_tech_tp": 11,
+            "current_hp": 128,
+            "max_hp": 128,
+            "base_max_hp": 128,
+            "current_mp": 17,
+            "max_mp": 17,
+            "stats": {
+              "baseline_power": 4,
+              "baseline_stamina": 8,
+              "baseline_hit": 8,
+              "baseline_evade": 8,
+              "baseline_magic": 6,
+              "baseline_magdef": 3,
+              "base_power": 9,
+              "base_stamina": 14,
+              "base_speed": 11,
+              "base_magic": 8,
+              "base_hit": 9,
+              "base_evade": 9,
+              "base_magdef": 9,
+              "current_power": 11,
+              "current_stamina": 14,
+              "current_speed": 11,
+              "current_magic": 8,
+              "current_hit": 9,
+              "current_evade": 9,
+              "current_magdef": 9,
+              "current_attack": 18,
+              "current_defense": 38
+            },
+            "equipment": {
+              "weapon": 59,
+              "helmet": 125,
+              "armor": 93,
+              "accessory": 151
+            }
+          }
+        },
+        "events": {
+          "0x0": "0x15",
+          "0x4": "0x58",
+          "0x1e": "0x8",
+          "0xff": "0x10",
+          "0x1d3": "0x8"
+        },
+        "location": "f10119230274000e1e00740005170a00"
+      },
+      "immediate-saved": {
+        "path": "local-data/runtime-probe/rescue-transport-20260925/pickup-reverse-control/immediate-saved.srm",
+        "sha256": "c2701d686f613b1c280cecfd7f2c85343b866dbb29a30214d0713877f4f15a40",
+        "all_checksums_valid": true,
+        "resources": {
+          "gold": 1820,
+          "save_count": 9,
+          "silver_points": null,
+          "cat_food": null
+        },
+        "active_characters": {
+          "Crono": {
+            "level": 6,
+            "exp": 504,
+            "next_level_exp": 116,
+            "total_tp": 160,
+            "next_tech_tp": 0,
+            "current_hp": 44,
+            "max_hp": 135,
+            "base_max_hp": 135,
+            "current_mp": 18,
+            "max_mp": 18,
+            "stats": {
+              "baseline_power": 6,
+              "baseline_stamina": 8,
+              "baseline_hit": 8,
+              "baseline_evade": 8,
+              "baseline_magic": 5,
+              "baseline_magdef": 2,
+              "base_power": 13,
+              "base_stamina": 16,
+              "base_speed": 12,
+              "base_magic": 7,
+              "base_hit": 9,
+              "base_evade": 9,
+              "base_magdef": 10,
+              "current_power": 15,
+              "current_stamina": 16,
+              "current_speed": 12,
+              "current_magic": 7,
+              "current_hit": 9,
+              "current_evade": 9,
+              "current_magdef": 10,
+              "current_attack": 23,
+              "current_defense": 34
+            },
+            "equipment": {
+              "weapon": 2,
+              "helmet": 125,
+              "armor": 92,
+              "accessory": 151
+            }
+          },
+          "Lucca": {
+            "level": 4,
+            "exp": 231,
+            "next_level_exp": 9,
+            "total_tp": 62,
+            "next_tech_tp": 4,
+            "current_hp": 64,
+            "max_hp": 101,
+            "base_max_hp": 101,
+            "current_mp": 18,
+            "max_mp": 18,
+            "stats": {
+              "baseline_power": 2,
+              "baseline_stamina": 6,
+              "baseline_hit": 8,
+              "baseline_evade": 7,
+              "baseline_magic": 8,
+              "baseline_magdef": 7,
+              "base_power": 2,
+              "base_stamina": 8,
+              "base_speed": 6,
+              "base_magic": 11,
+              "base_hit": 9,
+              "base_evade": 7,
+              "base_magdef": 12,
+              "current_power": 2,
+              "current_stamina": 8,
+              "current_speed": 6,
+              "current_magic": 11,
+              "current_hit": 9,
+              "current_evade": 7,
+              "current_magdef": 12,
+              "current_attack": 10,
+              "current_defense": 26
+            },
+            "equipment": {
+              "weapon": 32,
+              "helmet": 125,
+              "armor": 92,
+              "accessory": 164
+            }
+          },
+          "Frog": {
+            "level": 5,
+            "exp": 272,
+            "next_level_exp": 128,
+            "total_tp": 16,
+            "next_tech_tp": 11,
+            "current_hp": 128,
+            "max_hp": 128,
+            "base_max_hp": 128,
+            "current_mp": 17,
+            "max_mp": 17,
+            "stats": {
+              "baseline_power": 4,
+              "baseline_stamina": 8,
+              "baseline_hit": 8,
+              "baseline_evade": 8,
+              "baseline_magic": 6,
+              "baseline_magdef": 3,
+              "base_power": 9,
+              "base_stamina": 14,
+              "base_speed": 11,
+              "base_magic": 8,
+              "base_hit": 9,
+              "base_evade": 9,
+              "base_magdef": 9,
+              "current_power": 11,
+              "current_stamina": 14,
+              "current_speed": 11,
+              "current_magic": 8,
+              "current_hit": 9,
+              "current_evade": 9,
+              "current_magdef": 9,
+              "current_attack": 18,
+              "current_defense": 38
+            },
+            "equipment": {
+              "weapon": 59,
+              "helmet": 125,
+              "armor": 93,
+              "accessory": 151
+            }
+          }
+        },
+        "events": {
+          "0x0": "0x15",
+          "0x4": "0x58",
+          "0x1e": "0x8",
+          "0xff": "0x10",
+          "0x1d3": "0x8"
+        },
+        "location": "f10118230274000e1e00740005170a00"
+      },
+      "battle-saved": {
+        "path": "local-data/runtime-probe/rescue-transport-20260925/pickup-reverse-control/battle-saved.srm",
+        "sha256": "a70467a9854e9a51c76d751ef6115d5fb25d20fc2070ed5c0dabba88223382f5",
+        "all_checksums_valid": true,
+        "resources": {
+          "gold": 1894,
+          "save_count": 10,
+          "silver_points": null,
+          "cat_food": null
+        },
+        "active_characters": {
+          "Crono": {
+            "level": 6,
+            "exp": 514,
+            "next_level_exp": 106,
+            "total_tp": 163,
+            "next_tech_tp": 0,
+            "current_hp": 44,
+            "max_hp": 135,
+            "base_max_hp": 135,
+            "current_mp": 18,
+            "max_mp": 18,
+            "stats": {
+              "baseline_power": 6,
+              "baseline_stamina": 8,
+              "baseline_hit": 8,
+              "baseline_evade": 8,
+              "baseline_magic": 5,
+              "baseline_magdef": 2,
+              "base_power": 13,
+              "base_stamina": 16,
+              "base_speed": 12,
+              "base_magic": 7,
+              "base_hit": 9,
+              "base_evade": 9,
+              "base_magdef": 10,
+              "current_power": 15,
+              "current_stamina": 16,
+              "current_speed": 12,
+              "current_magic": 7,
+              "current_hit": 9,
+              "current_evade": 9,
+              "current_magdef": 10,
+              "current_attack": 23,
+              "current_defense": 34
+            },
+            "equipment": {
+              "weapon": 2,
+              "helmet": 125,
+              "armor": 92,
+              "accessory": 151
+            }
+          },
+          "Lucca": {
+            "level": 5,
+            "exp": 241,
+            "next_level_exp": 159,
+            "total_tp": 65,
+            "next_tech_tp": 1,
+            "current_hp": 64,
+            "max_hp": 114,
+            "base_max_hp": 114,
+            "current_mp": 18,
+            "max_mp": 20,
+            "stats": {
+              "baseline_power": 2,
+              "baseline_stamina": 6,
+              "baseline_hit": 8,
+              "baseline_evade": 7,
+              "baseline_magic": 8,
+              "baseline_magdef": 7,
+              "base_power": 3,
+              "base_stamina": 9,
+              "base_speed": 6,
+              "base_magic": 12,
+              "base_hit": 9,
+              "base_evade": 8,
+              "base_magdef": 13,
+              "current_power": 3,
+              "current_stamina": 9,
+              "current_speed": 6,
+              "current_magic": 12,
+              "current_hit": 9,
+              "current_evade": 8,
+              "current_magdef": 13,
+              "current_attack": 10,
+              "current_defense": 27
+            },
+            "equipment": {
+              "weapon": 32,
+              "helmet": 125,
+              "armor": 92,
+              "accessory": 164
+            }
+          },
+          "Frog": {
+            "level": 5,
+            "exp": 282,
+            "next_level_exp": 118,
+            "total_tp": 19,
+            "next_tech_tp": 8,
+            "current_hp": 124,
+            "max_hp": 128,
+            "base_max_hp": 128,
+            "current_mp": 17,
+            "max_mp": 17,
+            "stats": {
+              "baseline_power": 4,
+              "baseline_stamina": 8,
+              "baseline_hit": 8,
+              "baseline_evade": 8,
+              "baseline_magic": 6,
+              "baseline_magdef": 3,
+              "base_power": 9,
+              "base_stamina": 14,
+              "base_speed": 11,
+              "base_magic": 8,
+              "base_hit": 9,
+              "base_evade": 9,
+              "base_magdef": 9,
+              "current_power": 11,
+              "current_stamina": 14,
+              "current_speed": 11,
+              "current_magic": 8,
+              "current_hit": 9,
+              "current_evade": 9,
+              "current_magdef": 9,
+              "current_attack": 18,
+              "current_defense": 38
+            },
+            "equipment": {
+              "weapon": 59,
+              "helmet": 125,
+              "armor": 93,
+              "accessory": 151
+            }
+          }
+        },
+        "events": {
+          "0x0": "0x15",
+          "0x4": "0x58",
+          "0x1e": "0x8",
+          "0xff": "0x10",
+          "0x1d3": "0x8"
+        },
+        "location": "f1012323017700142f007700132d0000"
+      }
+    },
+    "ram_comparisons": {
+      "immediate-saved_to_immediate-fresh-reload": {
+        "location": true,
+        "inventory": true,
+        "characters": true,
+        "roster": true,
+        "joined": true,
+        "events": true
+      },
+      "battle-world-saved_to_battle-fresh-reload": {
+        "location": true,
+        "inventory": true,
+        "characters": true,
+        "roster": true,
+        "joined": true,
+        "events": true
+      }
+    },
+    "forest_route": {
+      "world": [
+        [
+          24,
+          35
+        ],
+        [
+          25,
+          42
+        ],
+        [
+          33,
+          42
+        ],
+        [
+          35,
+          35
+        ]
+      ],
+      "field": [
+        [
+          19.5,
+          45.5
+        ],
+        [
+          19.5,
+          32.5
+        ],
+        [
+          29.4,
+          34.3
+        ],
+        [
+          28.2,
+          32.8
+        ]
+      ],
+      "return": [
+        [
+          27.94,
+          33.94
+        ],
+        [
+          27.94,
+          32.25
+        ],
+        [
+          19.44,
+          32.25
+        ],
+        [
+          20,
+          36
+        ],
+        [
+          20,
+          47
+        ]
+      ]
+    },
+    "battle_result": {
+      "gold_gain": 74,
+      "no_items_used": true,
+      "no_chests_or_pickups_interacted": true,
+      "each_active_exp_gain": 10,
+      "each_active_tp_gain": 3,
+      "lucca_level": [
+        4,
+        5
+      ],
+      "frog_hp": [
+        128,
+        124
+      ]
+    },
+    "event_sha256": "1662cd8149dc89bf1572a99679a61b8daa1f41104f1d7792717c363bc0342286",
+    "event_block_unchanged_all_stages": true,
+    "controller_stopped": {
+      "pid": 22969,
+      "assertion_pid": 22970,
+      "earlier_owned_pids": [
+        20123,
+        20641
+      ]
+    },
+    "limits": [
+      "No optional chest/pickup scene absence test in this SNES run; DS counterpart handles scene validation.",
+      "No generic story or rescue profile acceptance.",
+      "No cheats, savestates, RAM writes or gameplay save patches.",
+      "Intermediate attempt to save while still in forest was unavailable; no save was produced until returning to overworld."
+    ],
+    "report_source": {
+      "path": "local-data/runtime-probe/rescue-transport-20260925/pickup-reverse-control/validation.json",
+      "sha256": "0c0122c5ba0053dea3a385d761e2eed9be100ffe5fbefa811fcb99eba3c294f3"
+    }
+  }
+}

@@ -22,6 +22,8 @@ def test_checkpoint_state_exposes_exact_location_and_roster(format_id: str, size
     slot[story] = 0x15
     slot[story + 4] = 0x58
     slot[story + 0x1E] = 8
+    slot[story + 0x1D3] = 8
+    slot[story + 0xF3] = 8
     slot[location : location + 4] = bytes((0xF1, 1, 25, 35))
     slot[roster : roster + 9] = bytes((0, 2, 4, 1, 128, 128, 128, 128, 128))
     slot[joined] = 0xE8
@@ -32,6 +34,8 @@ def test_checkpoint_state_exposes_exact_location_and_roster(format_id: str, size
     assert state["joined_mask"] == 0xE8
     assert state["queen_chamber_chest_open"] is True
     assert state["queen_tower_chest_open"] is True
+    assert state["guardia_forest_power_tab_collected"] is True
+    assert state["hall_encounters_suppressed"] is True
     assert len(state["fingerprint_sha256"]) == 64
     assert json.loads(json.dumps(state)) == state
 

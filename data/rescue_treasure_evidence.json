@@ -1105,7 +1105,8 @@
       "queen_tower_chest_open": true,
       "organ_flag": 16,
       "provenance": "Normal immediate world save of the corrected Cathedral output before any map transition; PID98419 exited and PID99646 loaded it fresh. Subsequent controller-driven castle visits showed both corrected chests empty without an award. This frozen game-written save supplied the corrected reverse conversion.",
-      "runtime_evidence": "data/rescue_treasure_evidence.json"
+      "runtime_evidence": "data/rescue_treasure_evidence.json",
+      "admission_status": "Superseded: retained wrong forest pickup state; no longer an accepted source fingerprint. See data/retained_event_evidence.json."
     },
     "fresh_reload_capture": {
       "path": "local-data/runtime-probe/rescue-transport-20260925/treasure-control/immediate-fresh-reload.json",
@@ -1505,5 +1506,10 @@
     "corrected_return_output_sha256": "eaa0f926c3d3bd55a8352a3dbe285c0c06683a103b49f1f2681efcb445e6db0a",
     "runtime_input_matches": true,
     "scope": "Offline checksum, exact expected ordinary counts and declared-byte ownership checks. Gameplay evidence is separate above."
+  },
+  "subsequent_audit": {
+    "evidence": "data/retained_event_evidence.json",
+    "finding": "A third persistent pickup, event1D3&08, is outside the audited64-byte chest bitmap. It controls the Guardia Forest Power Tab/Strength Capsule and also differs across the original templates.",
+    "historical_scope": "The two-chest runtime and offline sections above predate the third-bit correction. Their old converted DS return retained incorrect forest pickup availability relative to its SNES ancestor; its fingerprint is now rejected and replaced by the three-pickup corrected normal save/fresh reload. Historical payloads and observations remain retained."
   }
 }

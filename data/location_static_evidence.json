@@ -753,5 +753,476 @@
       "Whether saved source coordinates update continuously at runtime",
       "Universal safe overworld walkability bounds"
     ]
+  },
+  "ds_ordinary_overworld_exit": {
+    "scope": "Read-only DS location history producer audit",
+    "rom": {
+      "path": "local-data/roms/chrono-trigger/ds/Chrono Trigger (USA) (En,Fr) [NDS].nds",
+      "sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5"
+    },
+    "sources": {
+      "overlay_0": {
+        "load_address": "0x20fd800",
+        "raw_sha256": "be4a9bb6ac4b26dd08305039b8c2b1f2b1272bd9169fda554db3017ab91e6400",
+        "decompressed_sha256": "f28b63604ddbc61bd1c781b169d08119a5c9ddc6dec70c1ba52dafdb87166f0a",
+        "fat_file_id": 0,
+        "raw_rom_range": [
+          "0x44600",
+          "0x55660"
+        ],
+        "raw_verified_against_rom": true
+      },
+      "overlay_2": {
+        "load_address": "0x20fd800",
+        "raw_sha256": "308071f8af0ad2319d9940ac3fadba4c51c3c9c611791f61a73f343970116d26",
+        "decompressed_sha256": "5138071242cb0204061722317209a25486a1c5a695e36fbe0ea58d2bfe01fcae",
+        "fat_file_id": 2,
+        "raw_rom_range": [
+          "0x56200",
+          "0x6929c"
+        ],
+        "raw_verified_against_rom": true
+      },
+      "arm9": {
+        "load_address": "0x02000000",
+        "decompressed_sha256": "4c5b89f97ef65ff14f0da9b3b27412857f875e8b2f9bd4b29233ce2379dddfb5"
+      }
+    },
+    "tools": {
+      "capstone": "5.0.7",
+      "decompressor": "existing local ndspy codeCompression"
+    },
+    "facts": [
+      {
+        "name": "overworld_command_dispatch",
+        "semantics": "The overworld interpreter reads a command byte and calls table[byte]. Entry5 at021207B0 is02103970. This identifies the destination-record handler; this audit does not independently extract the castle world event record to prove its opcode byte.",
+        "instructions": [
+          {
+            "source": "overlay_2",
+            "address": "0x210326c",
+            "mode": "arm",
+            "bytes": "f8b2fceb",
+            "instruction": "bl #0x202fe54"
+          },
+          {
+            "source": "overlay_2",
+            "address": "0x2103274",
+            "mode": "arm",
+            "bytes": "ff0000e2",
+            "instruction": "and r0, r0, #0xff"
+          },
+          {
+            "source": "overlay_2",
+            "address": "0x2103288",
+            "mode": "arm",
+            "bytes": "000195e7",
+            "instruction": "ldr r0, [r5, r0, lsl #2]"
+          },
+          {
+            "source": "overlay_2",
+            "address": "0x210328c",
+            "mode": "arm",
+            "bytes": "30ff2fe1",
+            "instruction": "blx r0"
+          }
+        ],
+        "table_entry": {
+          "address": "0x021207B0",
+          "bytes": "70391002",
+          "value": "0x02103970"
+        }
+      },
+      {
+        "name": "secondary_tuple_producers",
+        "semantics": "Handler02103970 reads current legacy map100 and stores it to105; computes X from current worldE5 plus10 with horizontal wrapping then stores107; computes Y fromE9 plus10 masked7F and writes runtime object[020708D4]+2D. This is before destination primary map/XY/facing is installed. Secondary facing is derived from the new destination facing low2bits through tableoffset2509 and writtenlegacy109. Other handler activity also updates mirrors4FC..4FF and sets action27C=2; this audit does not authorize writing those fields.",
+        "instructions": [
+          {
+            "source": "overlay_2",
+            "address": "0x2103990",
+            "mode": "arm",
+            "bytes": "21b1fceb",
+            "instruction": "bl #0x202fe1c"
+          },
+          {
+            "source": "overlay_2",
+            "address": "0x21039a0",
+            "mode": "arm",
+            "bytes": "051081e2",
+            "instruction": "add r1, r1, #5"
+          },
+          {
+            "source": "overlay_2",
+            "address": "0x21039a4",
+            "mode": "arm",
+            "bytes": "011c81e2",
+            "instruction": "add r1, r1, #0x100"
+          },
+          {
+            "source": "overlay_2",
+            "address": "0x21039a8",
+            "mode": "arm",
+            "bytes": "34b1fceb",
+            "instruction": "bl #0x202fe80"
+          },
+          {
+            "source": "overlay_2",
+            "address": "0x21039d0",
+            "mode": "arm",
+            "bytes": "e51081e2",
+            "instruction": "add r1, r1, #0xe5"
+          },
+          {
+            "source": "overlay_2",
+            "address": "0x2103a1c",
+            "mode": "arm",
+            "bytes": "071081e2",
+            "instruction": "add r1, r1, #7"
+          },
+          {
+            "source": "overlay_2",
+            "address": "0x2103a24",
+            "mode": "arm",
+            "bytes": "15b1fceb",
+            "instruction": "bl #0x202fe80"
+          },
+          {
+            "source": "overlay_2",
+            "address": "0x2103a4c",
+            "mode": "arm",
+            "bytes": "e91081e2",
+            "instruction": "add r1, r1, #0xe9"
+          },
+          {
+            "source": "overlay_2",
+            "address": "0x2103a70",
+            "mode": "arm",
+            "bytes": "7f2002e2",
+            "instruction": "and r2, r2, #0x7f"
+          },
+          {
+            "source": "overlay_2",
+            "address": "0x2103a78",
+            "mode": "arm",
+            "bytes": "002090e5",
+            "instruction": "ldr r2, [r0]"
+          },
+          {
+            "source": "overlay_2",
+            "address": "0x2103a88",
+            "mode": "arm",
+            "bytes": "2dc0c2e5",
+            "instruction": "strb ip, [r2, #0x2d]"
+          },
+          {
+            "source": "overlay_2",
+            "address": "0x2103ac8",
+            "mode": "arm",
+            "bytes": "011c81e2",
+            "instruction": "add r1, r1, #0x100"
+          },
+          {
+            "source": "overlay_2",
+            "address": "0x2103b20",
+            "mode": "arm",
+            "bytes": "0421c1e5",
+            "instruction": "strb r2, [r1, #0x104]"
+          },
+          {
+            "source": "overlay_2",
+            "address": "0x2103b50",
+            "mode": "arm",
+            "bytes": "0211c0e5",
+            "instruction": "strb r1, [r0, #0x102]"
+          },
+          {
+            "source": "overlay_2",
+            "address": "0x2103b88",
+            "mode": "arm",
+            "bytes": "0331c2e5",
+            "instruction": "strb r3, [r2, #0x103]"
+          },
+          {
+            "source": "overlay_2",
+            "address": "0x2103bd4",
+            "mode": "arm",
+            "bytes": "0905d0e5",
+            "instruction": "ldrb r0, [r0, #0x509]"
+          },
+          {
+            "source": "overlay_2",
+            "address": "0x2103bec",
+            "mode": "arm",
+            "bytes": "09e1cce5",
+            "instruction": "strb lr, [ip, #0x109]"
+          }
+        ]
+      },
+      {
+        "name": "legacy_to_runtime_bridge",
+        "semantics": "Thumb bridge02101370 copies legacy105/107/108/109 into runtimeobject2A/2C/2D/2E. Calls found atoverlay2 020FDED4 and020FE160. Mixed direct-runtime Y producer and legacy copies mean this audit has not established a complete end-to-end call order for all overworld exits; do not assume every pointer-backed legacy cell is a simple contiguous mirror.",
+        "instructions": [
+          {
+            "source": "overlay_2",
+            "address": "0x20fded4",
+            "mode": "thumb",
+            "bytes": "03f04cfa",
+            "instruction": "bl #0x2101370"
+          },
+          {
+            "source": "overlay_2",
+            "address": "0x20fe160",
+            "mode": "thumb",
+            "bytes": "03f006f9",
+            "instruction": "bl #0x2101370"
+          },
+          {
+            "source": "overlay_2",
+            "address": "0x21015a4",
+            "mode": "thumb",
+            "bytes": "00f0bef8",
+            "instruction": "bl #0x2101724"
+          },
+          {
+            "source": "overlay_2",
+            "address": "0x21015a8",
+            "mode": "thumb",
+            "bytes": "6085",
+            "instruction": "strh r0, [r4, #0x2a]"
+          },
+          {
+            "source": "overlay_2",
+            "address": "0x21015ba",
+            "mode": "thumb",
+            "bytes": "0870",
+            "instruction": "strb r0, [r1]"
+          },
+          {
+            "source": "overlay_2",
+            "address": "0x21015ce",
+            "mode": "thumb",
+            "bytes": "0870",
+            "instruction": "strb r0, [r1]"
+          },
+          {
+            "source": "overlay_2",
+            "address": "0x21015e0",
+            "mode": "thumb",
+            "bytes": "0870",
+            "instruction": "strb r0, [r1]"
+          }
+        ]
+      },
+      {
+        "name": "third_tuple_replacement",
+        "semantics": "Field initializer02100884 performs no call before loading runtimeobject[020708D4] and copying primary map18 tothird30, X1A to32,Y1B to33,facing1C to34. It does not read the old third values before these stores. Caller020FE27A invokes it before020FE4AC/0213DD30/021216E0 field setup calls. Earlier caller routines exist and were not recursively audited, so no global first-read guarantee.",
+        "instructions": [
+          {
+            "source": "overlay_0",
+            "address": "0x20fe27a",
+            "mode": "thumb",
+            "bytes": "02f003fb",
+            "instruction": "bl #0x2100884"
+          },
+          {
+            "source": "overlay_0",
+            "address": "0x20fe27e",
+            "mode": "thumb",
+            "bytes": "00f015f9",
+            "instruction": "bl #0x20fe4ac"
+          },
+          {
+            "source": "overlay_0",
+            "address": "0x20fe282",
+            "mode": "thumb",
+            "bytes": "3ff056ed",
+            "instruction": "blx #0x213dd30"
+          },
+          {
+            "source": "overlay_0",
+            "address": "0x20fe286",
+            "mode": "thumb",
+            "bytes": "23f02cea",
+            "instruction": "blx #0x21216e0"
+          },
+          {
+            "source": "overlay_0",
+            "address": "0x2100888",
+            "mode": "thumb",
+            "bytes": "8e48",
+            "instruction": "ldr r0, [pc, #0x238]"
+          },
+          {
+            "source": "overlay_0",
+            "address": "0x210088c",
+            "mode": "thumb",
+            "bytes": "0468",
+            "instruction": "ldr r4, [r0]"
+          },
+          {
+            "source": "overlay_0",
+            "address": "0x2100892",
+            "mode": "thumb",
+            "bytes": "208b",
+            "instruction": "ldrh r0, [r4, #0x18]"
+          },
+          {
+            "source": "overlay_0",
+            "address": "0x2100894",
+            "mode": "thumb",
+            "bytes": "2086",
+            "instruction": "strh r0, [r4, #0x30]"
+          },
+          {
+            "source": "overlay_0",
+            "address": "0x2100898",
+            "mode": "thumb",
+            "bytes": "a17e",
+            "instruction": "ldrb r1, [r4, #0x1a]"
+          },
+          {
+            "source": "overlay_0",
+            "address": "0x210089c",
+            "mode": "thumb",
+            "bytes": "0170",
+            "instruction": "strb r1, [r0]"
+          },
+          {
+            "source": "overlay_0",
+            "address": "0x21008a0",
+            "mode": "thumb",
+            "bytes": "e17e",
+            "instruction": "ldrb r1, [r4, #0x1b]"
+          },
+          {
+            "source": "overlay_0",
+            "address": "0x21008a4",
+            "mode": "thumb",
+            "bytes": "0170",
+            "instruction": "strb r1, [r0]"
+          },
+          {
+            "source": "overlay_0",
+            "address": "0x21008a8",
+            "mode": "thumb",
+            "bytes": "217f",
+            "instruction": "ldrb r1, [r4, #0x1c]"
+          },
+          {
+            "source": "overlay_0",
+            "address": "0x21008ac",
+            "mode": "thumb",
+            "bytes": "0170",
+            "instruction": "strb r1, [r0]"
+          }
+        ]
+      },
+      {
+        "name": "unaligned_word_helpers",
+        "semantics": "0202FE1C reads two little-endian bytes;0202FE80 writes low then high bytes. These confirm widths of legacy map/X helper accesses rather than treating BL as an unknown store.",
+        "instructions": [
+          {
+            "source": "arm9",
+            "address": "0x202fe1c",
+            "mode": "arm",
+            "bytes": "0020d1e5",
+            "instruction": "ldrb r2, [r1]"
+          },
+          {
+            "source": "arm9",
+            "address": "0x202fe20",
+            "mode": "arm",
+            "bytes": "0110d1e5",
+            "instruction": "ldrb r1, [r1, #1]"
+          },
+          {
+            "source": "arm9",
+            "address": "0x202fe24",
+            "mode": "arm",
+            "bytes": "011482e1",
+            "instruction": "orr r1, r2, r1, lsl #8"
+          },
+          {
+            "source": "arm9",
+            "address": "0x202fe80",
+            "mode": "arm",
+            "bytes": "0000c1e5",
+            "instruction": "strb r0, [r1]"
+          },
+          {
+            "source": "arm9",
+            "address": "0x202fe84",
+            "mode": "arm",
+            "bytes": "4004a0e1",
+            "instruction": "asr r0, r0, #8"
+          },
+          {
+            "source": "arm9",
+            "address": "0x202fe88",
+            "mode": "arm",
+            "bytes": "0100c1e5",
+            "instruction": "strb r0, [r1, #1]"
+          }
+        ]
+      }
+    ],
+    "ranges": [
+      {
+        "source": "overlay_2",
+        "start": "0x21031dc",
+        "end_exclusive": "0x2103290",
+        "sha256": "c0eb8354b026c05075a744ef2abec7b8090403ea9613409abd2a110efb587a8c",
+        "mode": "arm"
+      },
+      {
+        "source": "overlay_2",
+        "start": "0x2103970",
+        "end_exclusive": "0x2103c10",
+        "sha256": "c0ca848eb78ce2191c3f80572ce805b6d8a18b71f5a8150b69111a80f7e10e7a",
+        "mode": "arm"
+      },
+      {
+        "source": "overlay_2",
+        "start": "0x210159c",
+        "end_exclusive": "0x21015e2",
+        "sha256": "2c380d7cfa511adfcf2f492d35e02848779d6e528a8079a3658b0c9fc5cabb6e",
+        "mode": "thumb"
+      },
+      {
+        "source": "overlay_0",
+        "start": "0x20fe23a",
+        "end_exclusive": "0x20fe28a",
+        "sha256": "b13ebf03501ad64568873b291b0a53c858db0e26ffd95a3074ed521395ff590e",
+        "mode": "thumb"
+      },
+      {
+        "source": "overlay_0",
+        "start": "0x2100884",
+        "end_exclusive": "0x21008ae",
+        "sha256": "88219385b85c226dd55d7042a89aadb64d83af15721fa62cc1acc73e01bdd434",
+        "mode": "thumb"
+      },
+      {
+        "source": "arm9",
+        "start": "0x202fe1c",
+        "end_exclusive": "0x202fe30",
+        "sha256": "ee24e455565cae91331119c5faf3d690dd50c616fa5f222ddc9716ab4ab317a8",
+        "mode": "arm"
+      },
+      {
+        "source": "arm9",
+        "start": "0x202fe80",
+        "end_exclusive": "0x202fe90",
+        "sha256": "7408253b22a73ac0124790fb388b916ef6df52e5c703afb8c9c505f1d3cae574",
+        "mode": "arm"
+      }
+    ],
+    "conclusion": "Positive DS producer evidence supports the same masking concern as SNES: a later ordinary field entry can replace third history and the overworld destination handler regenerates secondary history. Successful castle gameplay after entry cannot by itself establish validity of original history bytes. Preserve template history and require immediate normal save/fresh reload before transitions.",
+    "limits": [
+      "No global no-read-before-write proof",
+      "No independent castle destination resource record extracted in this bounded audit",
+      "Full mixed legacy/direct-object bridge ordering not exhaustively followed",
+      "No new ownership or production write authorized",
+      "No emulator interaction"
+    ]
   }
 }

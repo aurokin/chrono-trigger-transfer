@@ -13,10 +13,12 @@ that earlier boundary: the original SNES template has two castle chests opened
 that remain closed in the DS template. Copying the bag without those pickup
 flags changes reward availability. Both ROMs independently identify event
 `04&40` as the Queen's Chamber Ether chest and `1E&08` as the Queen's Tower
-Potion/Tonic chest. Checkpoint plans now carry those two source bits; every
-other chest bit remains bound and target-owned. Seven offline fixture cases
-and declared-byte tests pass. The corrected outputs still need gameplay
-acceptance; earlier runtime evidence predates these two writes.
+Potion/Tonic chest. Both corrected DS chests report empty without an award, and
+the game-written DS return passes reverse SNES battle/save/fresh reload. A
+further audit identifies `1D3&08` as the Guardia Forest Power Tab/Strength Capsule
+pickup. Checkpoint plans now carry all three source bits with the bag and stats;
+other event bits remain bound and target-owned. The forest correction passed
+DS immediate save/fresh reload and tested no-award interactions; its game-written DS return also passed SNES battle/save/fresh reload.
 
 As of September 25, 2026 (local time), normal SNES gameplay completed the
 Headquarters puzzle, defeated Yakra, completed the Queen interaction and Frog's
@@ -53,7 +55,7 @@ addresses are recorded in the evidence JSONs.
 |---|---|---|
 | Headquarters puzzle, map `83` | Event `FF` bit `04` opens the onward north door. Bit `02` controls other puzzle tiles; bit `08` can reset on initialization. The normal completed-puzzle save has `FF=16`, including `02`, `04`, and the prior organ bit `10`. | Preserve distinct puzzle bits; do not infer completion from the chapter counter. |
 | Headquarters stair conveyor | Independently traced DS reload logic restores the east southward conveyor when `FE&18=08`; values `10` or `18` select the west layout. The SNES normal route retained `FE=08`. | The west bit must remain bound. Setting the east bit without accounting for the west bit does not select the east layout. |
-| Royal Guard Hall, map `84` | The save-menu path sets `F3` bit `08`; initialization uses it to suppress encounter objects. Headquarters initialization clears it. Native pre-Yakra save has `F3=08`. | This Hall encounter latch is distinct from a boss-defeated flag. |
+| Royal Guard Hall, map `84` | The direct save-point menu path sets `F3` bit `08`; initialization uses it to suppress encounter objects. Headquarters initialization clears it. Native SNES pre-Yakra has `F3=08`, while the DS main-menu save has `00`. | This Hall encounter latch is distinct from a boss-defeated flag. The rescue candidate copies the actual source bit. |
 | Yakra battle, map `C6` | The postbattle sequence sets event `1ED` to `01`. The SNES consumer identifies it as a keep-current-song latch. | This is not a boss-defeated flag. Winning the battle and completing the Queen interaction are separate stages. |
 | Queen interaction | Sets counter `1B` and warps to castle map `78`, X/Y `(31,30)`. | Bind the completed interaction and its location state together. |
 | Throne-room departure | Clears event `1ED`, sets counter `1C`, removes Frog from the active party and marks his roster entry inactive. | Counter, full roster and party availability must remain coherent. |
@@ -134,3 +136,12 @@ requires the following evidence in both formats:
 Equal story counters and similar parties are insufficient evidence of equivalent
 progression. No whole event-buffer copying or general location transport follows
 from these findings.
+
+The DS exit audit independently found the overworld destination handler at
+`0x02103970` regenerating secondary history, and the field initializer at
+`0x02100884` replacing the third tuple from the destination primary tuple.
+The castle-specific command record and complete legacy/runtime bridge order
+remain unverified. This positive producer evidence reinforces the immediate
+save/fresh-reload requirement; it does not prove that every earlier consumer
+ignores old history. See the DS exit section of
+[location evidence](../../data/location_static_evidence.json).

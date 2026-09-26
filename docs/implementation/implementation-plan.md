@@ -117,7 +117,7 @@ reach a step, record the blocker and retain the last reproducible state.
 The [Cathedral checkpoint evidence](cathedral-checkpoint-validation.md) now has
 independent DS scene-consumer traces and eight strict reference fingerprints,
 including the corrected game-written DS return. The experimental profiles own
-only the recorded counter, organ state, two castle pickup bits, nine-entry
+only the recorded counter, organ state, three pickup bits, nine-entry
 roster, joined mask, and same-map coordinates. The original-template
 return experiment closes CT-016's bounded acceptance. Broaden to other checkpoints
 only with new evidence; CT-011 and CT-012 remain partial.

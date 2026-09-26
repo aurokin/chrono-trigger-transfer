@@ -147,7 +147,7 @@ CHRONO_TRIGGER_DS_CATHEDRAL_EXPERIMENTAL = replace(
     write_enabled_field_groups=CHRONO_TRIGGER_DS_DEFAULT.write_enabled_field_groups
     | {"checkpoint"},
     description=(
-        "Experimental transfer of Cathedral recruitment, organ state and two castle chest flags "
+        "Experimental transfer of Cathedral recruitment, organ state and three pickup flags "
         "into the tested DS template family. "
         "Requires source-exact ordinary inventory and matched event/location/opaque state."
     ),
@@ -160,7 +160,7 @@ CHRONO_TRIGGER_SNES_CATHEDRAL_EXPERIMENTAL = replace(
     write_enabled_field_groups=CHRONO_TRIGGER_SNES_DEFAULT.write_enabled_field_groups
     | {"checkpoint"},
     description=(
-        "Experimental transfer of Cathedral recruitment, organ state and two castle chest flags "
+        "Experimental transfer of Cathedral recruitment, organ state and three pickup flags "
         "into the tested SNES template family. "
         "Requires source-exact ordinary inventory and matched event/location/opaque state."
     ),

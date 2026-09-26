@@ -47,8 +47,10 @@ Step 2 now includes normal SNES saves after the Headquarters puzzle, before
 Yakra, and on the overworld after the rescue and Frog's farewell. The post-rescue
 save reloads in a fresh process with identical events, location and roster.
 Counter `1C` alone is insufficient: farewell completion also sets `A1&20`, and
-the game retains two inactive Frog markers in its full roster. Hall saving sets
-a separate encounter-suppression latch, cleared on returning to Headquarters.
+the game retains two inactive Frog markers in its full roster. The direct Hall
+save-point menu path sets an encounter-suppression latch, cleared on returning
+to Headquarters. The independent DS main-menu pre-Yakra save retains00 instead
+of the SNES reference08, so the rescue candidate copies the actual source bit.
 
 Hashes, converted-save ancestry and limits are recorded in
 `data/rescue_runtime_progress.json`. An independent DS run from the original
@@ -91,7 +93,7 @@ existing references; all SNES references retain both opened, all DS references
 retain both closed. Keeping those flags from the target can duplicate pickups
 forward and remove available treasure in reverse.
 
-Checkpoint plans now copy only those two source flags alongside the bag. No
+The first correction copied those two source flags alongside the bag. No
 fingerprint mask is relaxed. This correction also applies to the earlier
 Cathedral profiles; their historical runtime results remain historical, and
 new game-written return families must be observed before admission. The rescue
@@ -105,3 +107,13 @@ immediate save/fresh reload and a forest battle/save/fresh reload pass. The
 corrected return is an explicit eighth fixture in
 `data/repeatable_transport_cases.json`, which reproduces the runtime-tested
 output exactly. These checks close the treasure correction, not rescue transport.
+
+A subsequent audit of event bits outside the chest bitmap identified a third
+pickup mismatch: `event1D3&08` controls the Guardia Forest (Middle Ages)
+Power Tab/Strength Capsule sparkle. Both games hide it when the bit is set and
+set the bit before awarding the item. That flag must travel with inventory and
+character stats to avoid repeating a permanent-stat reward. The planner now
+copies it without relaxing fingerprints. The corrected output passed immediate DS save/fresh reload and tested no-award
+forest interactions, followed by a game-written reverse SNES battle/save/fresh
+reload. Its new exact return fingerprint replaces the earlier two-chest-only
+descendant; that old hash is rejected and its evidence retained historically.

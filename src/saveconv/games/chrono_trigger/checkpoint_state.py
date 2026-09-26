@@ -20,6 +20,8 @@ class CathedralCheckpointState(TypedDict):
     joined_mask: int
     queen_chamber_chest_open: bool
     queen_tower_chest_open: bool
+    guardia_forest_power_tab_collected: bool
+    hall_encounters_suppressed: bool
 
 
 class _Layout(NamedTuple):
@@ -86,7 +88,7 @@ CATHEDRAL_CHECKPOINT_FINGERPRINTS: Final[dict[str, dict[str, str]]] = {
         "post": "233793cb97d0d676b3df0a3ab02bd8d882bb716165869656ee89086603395c7b",
         "post_organ": "9ecb031972de3b68719a76fc69e648f8887f24ffd582f938e7ec2e1dc35e6075",
         "post_organ_treasure_return": (
-            "e1e65aafb03a01ea70b247ec9d198523ee53b6f872a0b49959148bc79cb5015e"
+            "d23579184606dc76c13372709a15785564f4f0a836a117d22bc500f37ebcb5e3"
         ),
     },
 }
@@ -128,4 +130,6 @@ def build_cathedral_checkpoint_state(
         "joined_mask": slot_bytes[layout.joined],
         "queen_chamber_chest_open": bool(slot_bytes[layout.story + 4] & 0x40),
         "queen_tower_chest_open": bool(slot_bytes[layout.story + 0x1E] & 8),
+        "guardia_forest_power_tab_collected": bool(slot_bytes[layout.story + 0x1D3] & 8),
+        "hall_encounters_suppressed": bool(slot_bytes[layout.story + 0xF3] & 8),
     }

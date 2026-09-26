@@ -167,8 +167,8 @@
       "id": "ds-to-snes-cathedral_experimental-corrected-treasure-return",
       "direction": "ds-to-snes",
       "source": {
-        "path": "local-data/runtime-probe/rescue-transport-20260925/treasure-control/immediate-game-saved.sav",
-        "sha256": "69bcf8f4b54e73e1b2e6d8b76df11d154b73a9aa1b060e747c5ff3a4c607a371",
+        "path": "local-data/runtime-probe/rescue-transport-20260925/pickup-control/immediate-game-saved.sav",
+        "sha256": "91e128bb9618620e70f25a94a4b810674ca7de2ee828833cee452e118126b4a8",
         "slot": 1
       },
       "template": {

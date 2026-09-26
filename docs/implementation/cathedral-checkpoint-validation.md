@@ -27,6 +27,19 @@ Normal SNES menu sorting preserved item/count pairs. These checks cover the
 corrected Cathedral checkpoint; rescue conversion remains disabled.
 See [treasure evidence](../../data/rescue_treasure_evidence.json).
 
+A follow-up [retained-event audit](../../data/retained_event_evidence.json) found
+that `event1D3&08` also differed: it controls the Guardia Forest Power Tab/Strength
+Capsule pickup. The planner now copies that source flag with inventory and stats.
+The three-pickup output passed immediate DS save/fresh reload; no sparkle was
+visible at the pickup tile and tested interactions awarded nothing. This new
+normal save replaces the earlier two-chest-only return fingerprint, which is now
+rejected. The new game-written return passed SNES normal immediate save/fresh
+reload, a forest battle and another save/fresh reload. One same-map tile movement
+preceded the first SNES save; no map transition occurred, so location history had
+not been replaced by map entry. All six captured regions matched after reload.
+Fair currency, trial choices and other unowned event history still come from the
+template; the bounded checkpoint does not establish faithful whole-game history.
+
 The reproducible map for that historical trajectory is
 [cathedral_profile_validation.json](../../data/cathedral_profile_validation.json):
 42 hashed local artifacts, input/output slots, ROM/core versions, save-state
@@ -72,6 +85,8 @@ own these checkpoint writes only:
 - Organ state `0x00` or `0x10`, selected from the recognized source family.
 - Queen's Chamber Ether and Queen's Tower Potion/Tonic pickup bits (`event04&40`
   and `event1E&08`), copied from the source. Other bits in those bytes remain intact.
+- Guardia Forest (Middle Ages) Power Tab/Strength Capsule pickup (`event1D3&08`),
+  copied with inventory and character stats. See the bounded runtime check above.
 - Nine-entry roster `00 02 04 01 80 80 80 80 80` and joined mask `0xE8`.
 - X/Y `(25,35)` on the already-matching map `0x1F1`.
 

@@ -95,9 +95,9 @@ records a bounded SNES → DS → SNES round trip using the original pre-event
 templates, with gameplay, normal saves, and fresh-process reloads. Opt-in
 `chrono_trigger.ds.cathedral_experimental` and
 `chrono_trigger.snes.cathedral_experimental` profiles transport recruitment,
-organ state, two matched castle-chest pickup flags, coherent party membership,
-and tested same-map position. The chest correction has static and software
-verification; the recorded gameplay trajectory predates that correction. They
+organ state, three matched pickup flags, coherent party membership,
+and tested same-map position. Separate pickup regression checks cover DS
+no-award interactions and the game-written reverse SNES battle/save/reload. They
 recognize only recorded US save families, require complete character/name/tech,
 gold/save-count, and source-exact ordinary inventory transfer, and reject mismatched key, event,
 map, roster, or opaque state. Valid ordinary bag changes are allowed.

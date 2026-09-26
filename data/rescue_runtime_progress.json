@@ -778,5 +778,51 @@
       "These hashes and parsed states establish frozen normal saves, not fresh-process reload acceptance for every intermediate stage.",
       "Native post-farewell1C capture, cross-platform comparison and rescue transport remain pending."
     ]
+  },
+  "native_ds_pre_yakra": {
+    "path": "local-data/runtime-probe/rescue-transport-20260925/ds-control/pre-yakra.sav",
+    "sha256": "527cea7017a086dd7051fb9dbeb44b787736fea9b7553eb1b412c067762f39cd",
+    "selected_slot": 1,
+    "selected_checksum_valid": true,
+    "checkpoint": {
+      "fingerprint_sha256": "560ba9a238d97514097e7393fc87dad723e760aa46b6f0912f6b19ec077be6f7",
+      "story_counter": 21,
+      "map_id": 132,
+      "x": 3,
+      "y": 39,
+      "roster": [
+        0,
+        2,
+        4,
+        1,
+        128,
+        128,
+        128,
+        128,
+        128
+      ],
+      "joined_mask": 232,
+      "queen_chamber_chest_open": false,
+      "queen_tower_chest_open": false,
+      "guardia_forest_power_tab_collected": false,
+      "hall_encounters_suppressed": false
+    },
+    "resources": {
+      "gold": 3950,
+      "save_count": 6,
+      "silver_points": 15,
+      "cat_food": 0
+    },
+    "normal_actions": "Completed HQ puzzle, traversed Hall84, consumed one Shelter and saved normally through main-menu Save at3,39. No optional pickups, cheats, savestates or gameplay edits.",
+    "event_bits": {
+      "0x0": "0x15",
+      "0xa1": "0x3",
+      "0xf3": "0x0",
+      "0xfe": "0x8",
+      "0xff": "0x16",
+      "0x1cf": "0x80"
+    },
+    "comparison": "Native DS F3=00 differs from native SNES F3=08. Matching scripts set08 only on the direct save-point menu path; the DS main-menu save bypass explanation is an inference, not a traced global menu path. Rescue candidate now copies the actual source latch under unchanged full-slot fingerprints.",
+    "runtime_limit": "Normal save captured; not separately fresh-process reloaded at this intermediate stage. Post-rescue native control remains in progress."
   }
 }

@@ -36,7 +36,7 @@ progress:
     - Template selection and parser output validation are implemented, but do not establish gameplay fidelity.
     - Default forward inventory merging retains destination-only items; opt-in source_inventory and Cathedral profiles require exact shared ordinary source counts. Template keys remain preserved.
     - The corrected consumable/key boundary applies to every profile; defaults still preserve story, location, and party availability.
-    - Opt-in Cathedral profiles add the fingerprint-bound counter, organ state, two matched castle pickup flags, full roster/joined state, and same-map coordinates; general progression remains unsupported.
+    - Opt-in Cathedral profiles add the fingerprint-bound counter, organ state, three matched pickup flags, full roster/joined state, and same-map coordinates; general progression remains unsupported.
     - Archive evidence and failed hypotheses remain in docs/research and the field-specific validation notes.
     - Runtime payloads remain ignored under local-data; commit only derived findings and provenance.
 tasks:
@@ -362,7 +362,8 @@ tasks:
       - Native farewell completion sets A1 bit20 while counter1C remains unchanged; two inactive Frog84 entries survive save/reload. Both ROMs independently corroborate farewell and Hall encounter-suppression semantics.
       - Independent DS gameplay from the original pre-recruitment save is underway; DS post-rescue references and converted continuation remain pending.
       - The treasure audit found two original-template pickup mismatches; independent ROM producers/consumers support copying only event04 bit40 and event1E bit08 with the source bag. Existing Cathedral plans now include that correction; corrected DS chest interactions and a game-written DS-to-SNES return with battle/save/fresh reload have passed.
-      - The separate rescue policy has synthetic write-boundary and substage rejection tests, but no registered profile or accepted native rescue fingerprint.
+      - The third pickup bit, event1D3 bit08, now follows the source bag/stats; DS no-award forest interaction and game-written reverse battle/save/reload passed. The old two-chest-only return hash is rejected.
+      - The separate rescue policy has synthetic write-boundary and substage rejection tests, but no registered profile or accepted native rescue fingerprint. Native DS pre-Yakra saving retained F3=00; the candidate now copies the actual source Hall latch rather than forcing08.
       - No rescue profile has been enabled. The two-chest correction is separate from rescue advancement; see plans/rescue-transport.md and docs/implementation/rescue-progression-evidence.md.
     sources: []
 
@@ -402,7 +403,7 @@ release_gates:
   cathedral_experimental:
     requires: [CT-007, CT-013]
     permits:
-      - fingerprint_bound_cathedral_counter_organ_castle_pickups_roster_joined_xy_write
+      - fingerprint_bound_cathedral_counter_organ_pickups_roster_joined_xy_write
       - raw_validated_source_exact_shared_ordinary_inventory_write
     forbids:
       - arbitrary_story_or_location_write

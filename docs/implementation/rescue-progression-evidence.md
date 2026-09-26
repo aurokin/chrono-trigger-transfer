@@ -8,14 +8,32 @@ This research adds no profile or production progression writes. The existing
 [Cathedral validation](cathedral-checkpoint-validation.md) covers the earlier
 recruitment and organ checkpoint only.
 
-As of September 25, 2026 (local time), the current SNES runtime reached
-Headquarters and made a normal save in slot 2: map `0x83`, X/Y `(17,41)`, story
-counter `0x15`, event byte `0xFF = 0x10`. It has not reached the rescue. This
-confirms the Headquarters save point, not a post-rescue checkpoint. A fresh
-process loaded the normal save into Headquarters with the same event-buffer
-hash, roster and joined mask. Save count 11 and 2,110 gold were observed.
-[Intermediate runtime provenance](../../data/rescue_runtime_progress.json) records
-hashes, ancestry, the interrupted restart attempt, and remaining limits.
+As of September 25, 2026 (local time), normal SNES gameplay completed the
+Headquarters puzzle, defeated Yakra, completed the Queen interaction and Frog's
+departure/farewell, and saved on the world map before Marle recovery. A fresh
+process loaded that normal slot-2 save successfully. This run descends from the
+previously validated converted SNES save; it is not an untouched original-save
+control. No DS native rescue control or rescue conversion result is claimed.
+
+[Runtime provenance](../../data/rescue_runtime_progress.json) preserves the earlier
+Headquarters save/reload history and records the new save, inspection, screenshot,
+and read-only RAM hashes. The normal save sequence is:
+
+| Save | Map (hex) | X/Y | Counter (hex) | Gold | Save count |
+|---|---|---|---|---:|---:|
+| Headquarters before puzzle | `83` | `(17,41)` | `15` | 2,110 | 11 |
+| Headquarters puzzle complete | `83` | `(17,41)` | `15` | 3,670 | 12 |
+| Royal Guard Hall before Yakra | `84` | `(3,39)` | `15` | 4,100 | 13 |
+| World after rescue/farewell | `1F1` | `(35,26)` | `1C` | 4,700 | 14 |
+
+All four saves are slot 2. The new post-rescue file is `snes-post-rescue.srm`,
+SHA-256 `28d0121636232da9aab0b02d58be8ed3c9decd0cf381409ce5574ed3551bdb08`.
+Its full roster is `00 02 84 84 01 80 80 80 80`, joined mask `E8`.
+The final save screenshot is `ct-rescue-260925-234837.png`; fresh reload is
+`ct-rescue-260925-235005.png`. PID `52901` exited before PID `77464` loaded slot 2.
+The fresh read-only capture matches the saved-world event-buffer, location,
+roster, and joined-mask hashes. Payloads remain under ignored
+`local-data/runtime-probe/rescue-transport-20260925/`.
 
 All counters, map IDs, event offsets and masks below are hexadecimal; coordinates
 are decimal. Exact ROM hashes, resource hashes, command bytes and interpreter
@@ -23,10 +41,12 @@ addresses are recorded in the evidence JSONs.
 
 | Stage | Confirmed script behavior | Transport consequence |
 |---|---|---|
-| Headquarters puzzle, map `83` | Event `FF` bit `04` opens the onward north door. Bit `02` controls other puzzle tiles; bit `08` can reset on initialization. | Preserve distinct puzzle bits; do not infer completion from the chapter counter. Whether the `02` switch is required on the chosen route remains unresolved. |
+| Headquarters puzzle, map `83` | Event `FF` bit `04` opens the onward north door. Bit `02` controls other puzzle tiles; bit `08` can reset on initialization. The normal completed-puzzle save has `FF=16`, including `02`, `04`, and the prior organ bit `10`. | Preserve distinct puzzle bits; do not infer completion from the chapter counter. |
+| Royal Guard Hall, map `84` | The save-menu path sets `F3` bit `08`; initialization uses it to suppress encounter objects. Headquarters initialization clears it. Native pre-Yakra save has `F3=08`. | This Hall encounter latch is distinct from a boss-defeated flag. |
 | Yakra battle, map `C6` | The postbattle sequence sets event `1ED` to `01`. The SNES consumer identifies it as a keep-current-song latch. | This is not a boss-defeated flag. Winning the battle and completing the Queen interaction are separate stages. |
 | Queen interaction | Sets counter `1B` and warps to castle map `78`, X/Y `(31,30)`. | Bind the completed interaction and its location state together. |
 | Throne-room departure | Clears event `1ED`, sets counter `1C`, removes Frog from the active party and marks his roster entry inactive. | Counter, full roster and party availability must remain coherent. |
+| Southern castle farewell | Sets `A1` bit `20` without advancing counter `1C`; initialization uses it to hide Frog after the farewell. Native `A1` changes `03 → 23` before world save. | A counter-`1C` checkpoint must distinguish before/after farewell; preserve other `A1` bits. |
 | Marle recovery, map `7A` | Adds Marle, clears event `A1` bit `04`, and sets counter `21`. | This is a later checkpoint with different membership and event state; `1C` and `21` are not interchangeable. |
 
 Both games retain character identity in inactive roster bytes: `80..86` are
@@ -35,11 +55,36 @@ Frog slot can contain `84`, rather than `80`. DS active-member lookup scans all
 three slots instead of stopping at an inactive entry. Canonical active membership
 must exclude these entries while native roster bytes remain available for
 preservation. Inactive membership does not imply that the historical joined bit
-should be cleared. The exact final nine-byte roster still requires normal native
-saves after the complete departure scene.
+should be cleared. SNES `D4` leaves inactive `84` in the vacated active slot and
+inserts active `04` in the reserve area; the following `D1` finds that active
+entry and marks it `84` too. The resulting **two inactive `84` entries** are
+now observed in the post-rescue normal save and fresh reload. Do not replace
+either with `80` or deduplicate them. The southern farewell does not perform
+another roster removal. Independent DS traces corroborate the inactive-ID and
+farewell semantics; the equivalent native DS rescue save/reload is still needed.
 
-A normal world save after counter `1C`, before Marle recovery, is the proposed
-next capture point. Its availability and stability remain unverified. Acceptance
+The stage captures distinguish the transient audio latch from persistent story
+progress: `snes-yakra-won` is still counter `15`; `snes-castle-arrival` has counter
+`1B` with `1ED=01`; `snes-frog-departed` has counter `1C` with `1ED=00` and the
+double-`84` roster. `snes-rescue-world` adds `A1=23` without another counter or
+roster change. These snapshots do not establish ownership of every changed byte.
+
+## Runtime-control qualification
+
+The earlier claim that a `caffeinate` assertion alone stabilized the controller
+is superseded: stalls also occurred while that assertion remained active.
+The [task-local workaround record](../../data/retroarch_runtime_workaround.json)
+documents the normal-speed FASTMOTION wakeup path (`fastforward_ratio=1.0`) and
+its separate display-sleep mitigation. The runtime operator observed continued
+gameplay from `04:38:19` through `05:49:17` UTC on September 26, with no further
+CUA window wake after `04:38:13`. Occasional UDP/screenshot latency remained.
+This bounded result is not a general RetroArch fix or proof of exact pacing;
+no persistent system power settings were changed.
+
+## Remaining acceptance
+
+The SNES world save and fresh reload after counter `1C`, before Marle recovery,
+are now captured. Marle continuation is a separate branch. Rescue transport still
 requires the following evidence in both formats:
 
 1. Normal native saves before and after the selected transition, with hashes and

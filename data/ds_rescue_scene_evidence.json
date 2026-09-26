@@ -69,6 +69,15 @@
         "size": 2810,
         "sha256": "9837e254a6e11c4350b13340a008f9f17f855fe3019ea3cbfe1dfd14824175cc",
         "fat_verified": true
+      },
+      "0180": {
+        "path": "PS_BIN/Atel/Atel_0180.dat",
+        "file_id": 7935,
+        "rom_start": "0x1f1be00",
+        "rom_end_exclusive": "0x1f1c4da",
+        "size": 1754,
+        "sha256": "7b6b4280d87ce43e302220e69cfa66e18f98a63e0771c93487504f5118a855d5",
+        "fat_verified": true
       }
     }
   },
@@ -716,5 +725,355 @@
     "north_door": "SNES reference exit trigger at tile (21,5) is inside the rectangle opened by object 36: (21,2)..(22,5). DS exact E4 operands at resource +0xF73 are 3E 2C 3F 2F 15 02 3B, matching that destination. Therefore FF bit 0x04 is the mandatory onward organ-door flag.",
     "side_switches": "FF bit 0x02 controls other rectangles, but collision reachability has not established whether it is necessary to reach the organ. FF bit 0x08 is cleared on initialization and should be treated as local door state.",
     "source": "Independent local SNES script research by the sibling task, with the corresponding DS command bytes independently verified here."
+  },
+  "save_point_latch_1CF_80": {
+    "event_relative_offset": "0x1CF",
+    "mask": "0x80",
+    "snes_slot_offset": "0x7D2",
+    "ds_slot_offset": "0x3F7",
+    "meaning": "Save-point occupancy/entry latch in the inspected Headquarters and Royal Guard Hall scripts. It suppresses repeated entry sound while standing on the save point and gates the save-menu interaction. Leaving its coordinate clears it.",
+    "persistence": "The event buffer serializes this bit, so a normal save made on the save point can contain 0x80. Serialization does not make it durable story progression.",
+    "ownership": "No planner ownership or fingerprint normalization is added. Preserve it under existing profiles; any future normalization or write must account for the target location/save-point script. Do not clear or copy the entire byte.",
+    "headquarters_scripts": [
+      {
+        "format": "snes",
+        "local_resource_path": "local-data/runtime-probe/rescue-transport-20260925/research-snes/event-083.bin",
+        "sha256": "0e3f60d2ecc58c3afdfb738f8fb6f718a1e68d2b27418a47a65fb53f00cf4e60",
+        "commands": [
+          {
+            "offset": "0xd9b",
+            "bytes": "12 06 11 00 1D 12 07 29 00 13"
+          },
+          {
+            "offset": "0xda5",
+            "bytes": "16 CF 80 86 07"
+          },
+          {
+            "offset": "0xdb2",
+            "bytes": "65 87 CF"
+          },
+          {
+            "offset": "0xdb7",
+            "bytes": "66 87 CF"
+          },
+          {
+            "offset": "0xdbc",
+            "bytes": "66 87 CF"
+          }
+        ],
+        "coordinate_gate": "X=17 and Y=41; either failed test reaches a clear-bit command.",
+        "on_tile_flow": "If bit 0x80 is clear, branch to E8 0B sound then set the bit. If already set, opcode 31 tests the menu button before C8 40 opens the save menu. The loop revisits these tests."
+      },
+      {
+        "format": "ds",
+        "local_resource_path": "local-data/rom-analysis/nds/unpacked/Atel_0179.dat",
+        "sha256": "901bb81748fb6771bb36267c03ad8714b0c03016658fe6a4100bad52fba35a37",
+        "commands": [
+          {
+            "offset": "0xdad",
+            "bytes": "12 06 11 00 1D 12 07 29 00 13"
+          },
+          {
+            "offset": "0xdb7",
+            "bytes": "16 CF 80 86 07"
+          },
+          {
+            "offset": "0xdc4",
+            "bytes": "65 87 CF"
+          },
+          {
+            "offset": "0xdc9",
+            "bytes": "66 87 CF"
+          },
+          {
+            "offset": "0xdce",
+            "bytes": "66 87 CF"
+          }
+        ],
+        "coordinate_gate": "X=17 and Y=41; either failed test reaches a clear-bit command.",
+        "on_tile_flow": "If bit 0x80 is clear, branch to E8 0B sound then set the bit. If already set, opcode 31 tests the menu button before C8 40 opens the save menu. The loop revisits these tests."
+      }
+    ],
+    "royal_guard_hall": "Same set/test/clear pattern: SNES event-084 offsets 0x2EF/0x2FF/0x304/0x309; DS Atel_0180 offsets 0x2ED/0x2FD/0x302/0x307. The gate uses tile X=3,Y=39.",
+    "interpreter_proof": {
+      "snes": "Opcode16 operator high bit adds 0x100 to the event offset (C0640A). Opcode65/66 operand 0x87 combines mask index7 with the upper event page via ROL/ROL/AND01; the OR/AND writes modify only bit0x80. Opcode31 tests pressed-button bit80 at C066BD.",
+      "ds": "Opcode16 tests operator bit80 at 02123D9C, forms 0x100 at 02123DC0, ORs the event offset at 02123DC8, and reads through object+0 at 02123DF4. Set/clear handlers and mask tables are documented above; 0x87 chooses index7 and event page1.",
+      "snes_verified_instruction_bytes": [
+        {
+          "address": "0xc0640a",
+          "bytes": "09 00 01"
+        },
+        {
+          "address": "0xc06b80",
+          "bytes": "29 0f"
+        },
+        {
+          "address": "0xc06b8a",
+          "bytes": "2a 2a 29 01 eb"
+        },
+        {
+          "address": "0xc06b9a",
+          "bytes": "05 d9 9f 00 00 7f"
+        },
+        {
+          "address": "0xc06bc8",
+          "bytes": "25 d9 9f 00 00 7f"
+        },
+        {
+          "address": "0xc066bd",
+          "bytes": "ad f8 00 89 80"
+        }
+      ]
+    },
+    "runtime_capture_correlation": [
+      {
+        "local_path": "local-data/runtime-probe/rescue-transport-20260925/snes-hq-saved-events.bin",
+        "sha256": "70d3224ecf060b619894bff85c6c3fe1bb7c6ba30ebaeb994a4ff34ab8830729",
+        "event_1CF": "0x80"
+      },
+      {
+        "local_path": "local-data/runtime-probe/rescue-transport-20260925/snes-east-switch-events.bin",
+        "sha256": "8b898ebce7367226703b0caaa0eb64e687e20716f4152dd565484f74deef8fd0",
+        "event_1CF": "0x0"
+      }
+    ],
+    "observed_capture_deltas": [
+      {
+        "event_offset": "0xFE",
+        "before": "00",
+        "after": "08"
+      },
+      {
+        "event_offset": "0xFF",
+        "before": "10",
+        "after": "12"
+      },
+      {
+        "event_offset": "0x1CF",
+        "before": "80",
+        "after": "00"
+      },
+      {
+        "event_offset": "0x1EE",
+        "before": "0F",
+        "after": "E0"
+      }
+    ],
+    "limits": [
+      "Only bit0x80 is identified here. The local SNES symbol NewGameRightTelepod labels the whole byte and must not be used as the meaning of this bit.",
+      "No DS native save-point capture was generated in this task; the DS conclusion is static script/interpreter evidence.",
+      "The other bits of event1CF remain unowned; the SNES menu-audio consumer independently uses bit0x40."
+    ]
+  },
+  "royal_guard_hall_latch_F3_08": {
+    "event_relative_offset": "0x0F3",
+    "mask": "0x08",
+    "snes_slot_offset": "0x6F6",
+    "ds_slot_offset": "0x31B",
+    "meaning": "Serialized Royal Guard Hall encounter-suppression latch. The save-point menu path sets it; Hall initialization uses it to remove and disable encounter objects11..18. Returning to HQ clears it.",
+    "commands": [
+      {
+        "format": "ds",
+        "resource": "Atel_0180.dat",
+        "resource_sha256": "7b6b4280d87ce43e302220e69cfa66e18f98a63e0771c93487504f5118a855d5",
+        "offset": "0x273",
+        "bytes": "16 F3 08 06 21",
+        "meaning": "Initialization tests the latch before removing/disabling objects11..18."
+      },
+      {
+        "format": "ds",
+        "resource": "Atel_0180.dat",
+        "resource_sha256": "7b6b4280d87ce43e302220e69cfa66e18f98a63e0771c93487504f5118a855d5",
+        "offset": "0x2f4",
+        "bytes": "65 03 F3 C8 40",
+        "meaning": "Save-point button path sets the bit immediately before invoking the save menu."
+      },
+      {
+        "format": "ds",
+        "resource": "Atel_0180.dat",
+        "resource_sha256": "7b6b4280d87ce43e302220e69cfa66e18f98a63e0771c93487504f5118a855d5",
+        "offset": "0x319",
+        "bytes": "D8 10 00",
+        "meaning": "Hall encounter uses battle settings10."
+      },
+      {
+        "format": "ds",
+        "resource": "Atel_0179.dat",
+        "resource_sha256": "901bb81748fb6771bb36267c03ad8714b0c03016658fe6a4100bad52fba35a37",
+        "offset": "0x70b",
+        "bytes": "66 03 F3",
+        "meaning": "HQ initialization clears the Hall latch."
+      },
+      {
+        "format": "snes",
+        "resource": "event-084.bin",
+        "resource_sha256": "d8ba175680d2902d0da9e86a1bff4b5df326df4bd64cb8242277307f269198ac",
+        "offset": "0x275",
+        "bytes": "16 F3 08 06 21",
+        "meaning": "Matching Hall initialization test."
+      },
+      {
+        "format": "snes",
+        "resource": "event-084.bin",
+        "resource_sha256": "d8ba175680d2902d0da9e86a1bff4b5df326df4bd64cb8242277307f269198ac",
+        "offset": "0x2f6",
+        "bytes": "65 03 F3 C8 40",
+        "meaning": "Matching save-menu setter."
+      },
+      {
+        "format": "snes",
+        "resource": "event-084.bin",
+        "resource_sha256": "d8ba175680d2902d0da9e86a1bff4b5df326df4bd64cb8242277307f269198ac",
+        "offset": "0x31b",
+        "bytes": "D8 10 00",
+        "meaning": "Matching Hall battle settings."
+      },
+      {
+        "format": "snes",
+        "resource": "event-083.bin",
+        "resource_sha256": "0e3f60d2ecc58c3afdfb738f8fb6f718a1e68d2b27418a47a65fb53f00cf4e60",
+        "offset": "0x70c",
+        "bytes": "66 03 F3",
+        "meaning": "Matching HQ initialization clear."
+      }
+    ],
+    "consumer_objects": {
+      "object_ids": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "roles": "Objects11/12 are encounter controllers. Objects13..18 initialize enemy IDs4B/1E. Object operands encode ID*2; both resources contain the same eight remove/disable pairs.",
+      "handlers": "SNES opcode0A marks inactive and clears drawing;0B sets processing-disable bit80. DS0A handler021234CC writes actor+11=80 and +31=0;0B handler0212350C ORs80 into actor+0D."
+    },
+    "instruction_facts": [
+      {
+        "format": "snes",
+        "address": "0xc0625d",
+        "bytes": "A9 80 9D 00 11 A9 00 9D 81 1A"
+      },
+      {
+        "format": "snes",
+        "address": "0xc06272",
+        "bytes": "BD 00 10 09 80 9D 00 10"
+      },
+      {
+        "format": "ds",
+        "address": "0x21234e2",
+        "bytes": "53 10",
+        "instruction": "asrs r3, r2, #1"
+      },
+      {
+        "format": "ds",
+        "address": "0x21234ea",
+        "bytes": "80 21",
+        "instruction": "movs r1, #0x80"
+      },
+      {
+        "format": "ds",
+        "address": "0x21234ec",
+        "bytes": "51 74",
+        "instruction": "strb r1, [r2, #0x11]"
+      },
+      {
+        "format": "ds",
+        "address": "0x21234f4",
+        "bytes": "11 70",
+        "instruction": "strb r1, [r2]"
+      },
+      {
+        "format": "ds",
+        "address": "0x2123526",
+        "bytes": "42 10",
+        "instruction": "asrs r2, r0, #1"
+      },
+      {
+        "format": "ds",
+        "address": "0x212352e",
+        "bytes": "80 21",
+        "instruction": "movs r1, #0x80"
+      },
+      {
+        "format": "ds",
+        "address": "0x2123530",
+        "bytes": "11 43",
+        "instruction": "orrs r1, r2"
+      },
+      {
+        "format": "ds",
+        "address": "0x2123532",
+        "bytes": "59 73",
+        "instruction": "strb r1, [r3, #0xd]"
+      }
+    ],
+    "persistence_and_limits": [
+      "It survives a normal Hall save and influences Hall reload; do not classify it as harmless UI-only state or discard it as battle-result scratch.",
+      "It is not a permanent Yakra-defeated flag: the producer is the save-menu path, and HQ initialization clears it.",
+      "No claim is made that these are the only references anywhere in the ROM; the bounded Cathedral resources and relevant handlers were inspected.",
+      "Both versions have independently verified corresponding commands and consumers. DS native gameplay confirmation is still required.",
+      "Existing production masks and progression ownership remain unchanged."
+    ],
+    "native_snes_observation": "The pre-Yakra normal save changes F3 from00 to08 versus HQ-puzzle-complete; its map84 and XY3,39 match the Hall save point. No other event byte survives the existing fingerprint masks in that segment."
+  },
+  "frog_farewell_A1_20": {
+    "event_relative_offset": "0xA1",
+    "mask": "0x20",
+    "ds_slot_offset": "0x2C9",
+    "snes_slot_offset": "0x6A4",
+    "resource": "PS_BIN/Atel/Atel_0240.dat",
+    "resource_sha256": "62aae0e182650594179c2751651bde63cd6d3260c7990cbdba3b7e43a3dc4a39",
+    "farewell_object": 12,
+    "farewell_function": 0,
+    "farewell_function_start": "0x8A9",
+    "commands": [
+      {
+        "resource_offset": "0x93b",
+        "bytes": "65 05 A1",
+        "meaning": "Farewell scene sets eventA1 mask20."
+      },
+      {
+        "resource_offset": "0x857",
+        "bytes": "16 A1 20 06 06 91",
+        "meaning": "Frog initialization tests A1mask20; the true branch executes opcode91 to hide the actor."
+      }
+    ],
+    "interpreter": "Established opcode65 selects mask20 using operand05 and modifies eventA1 through the persistent event buffer. Opcode16 uses test operator06. Opcode91 dispatches in ARM mode to021296C8, obtains the current actor ID, passes zero to02129658, and clears actor draw-state byte+31 at02129670.",
+    "instruction_facts": [
+      {
+        "address": "0x21296d8",
+        "bytes": "ba 29 d0 e1",
+        "instruction": "ldrh r2, [r0, #0x9a]"
+      },
+      {
+        "address": "0x21296e0",
+        "bytes": "00 00 a0 e3",
+        "instruction": "mov r0, #0"
+      },
+      {
+        "address": "0x21296e4",
+        "bytes": "1c ff 2f e1",
+        "instruction": "bx ip"
+      },
+      {
+        "address": "0x2129660",
+        "bytes": "c2 c0 a0 e1",
+        "instruction": "asr ip, r2, #1"
+      },
+      {
+        "address": "0x2129670",
+        "bytes": "31 00 c2 e5",
+        "instruction": "strb r0, [r2, #0x31]"
+      }
+    ],
+    "stage_boundary": "This is a separate farewell-completed substage after throne departure. Counter1C alone does not identify whether Frog has finished his farewell or should still appear in the throne room. The corresponding native SNES post-rescue save has A1=23 and counter1C; DS native capture is still required.",
+    "limits": [
+      "Own only A1mask20 if a future validated stage explicitly authorizes it; preserve unrelated A1 bits, including the separate Marle-recovery bit04.",
+      "No profile, mask or production write changes follow from this static trace."
+    ]
   }
 }

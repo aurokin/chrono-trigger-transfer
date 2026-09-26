@@ -30,8 +30,8 @@ explicit event, roster, and return-location ownership in both directions.
 - The castle scene advances again and removes Frog. These are coupled stages,
   not interchangeable saves with the same boss result.
 - The name audit found a valid SNES ellipsis sequence that expands beyond the
-  DS field size. The current forward planner incorrectly calls it exact before
-  the writer rejects it; the fix must expose representability in the plan.
+  DS field size. The planner now reports that representability failure before
+  writing, preserving the individual target name and blocking coupled checkpoints.
 
 No new story writes or gameplay claims follow from this plan alone.
 
@@ -43,8 +43,15 @@ groups. Concrete fixes handle DS name capacity, inactive party identity, explici
 checkpoint stage recognition, and mandatory gold/save-count transfer. All 1,110
 tests pass with full statement/branch coverage; lint and type checks pass.
 
-Step 2 reached a normal SNES Headquarters save and a fresh-process reload.
-The raw save is preserved locally; hashes and limits are recorded in
-`data/rescue_runtime_progress.json`. Both-platform post-rescue captures, new
-profile ownership, and bidirectional rescue runtime validation remain pending.
-Continue CT-018 from that save; do not treat the static traces as promotion.
+Step 2 now includes normal SNES saves after the Headquarters puzzle, before
+Yakra, and on the overworld after the rescue and Frog's farewell. The post-rescue
+save reloads in a fresh process with identical events, location and roster.
+Counter `1C` alone is insufficient: farewell completion also sets `A1&20`, and
+the game retains two inactive Frog markers in its full roster. Hall saving sets
+a separate encounter-suppression latch, cleared on returning to Headquarters.
+
+Hashes, converted-save ancestry and limits are recorded in
+`data/rescue_runtime_progress.json`. An independent DS run from the original
+pre-recruitment save is underway. DS post-rescue captures, new profile ownership,
+and bidirectional rescue transport validation remain pending. Native gameplay
+and static traces do not establish conversion acceptance.

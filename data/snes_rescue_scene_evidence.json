@@ -735,8 +735,87 @@
   "roster_coupling": {
     "D4": "C0394E invokes party operation 2; C28CA2 removes the active character, shifts active slots and inserts the removed character into reserve.",
     "D1": "C038D3 invokes operation 5; C28CF7 marks a matching active/reserve roster entry with bit 80.",
-    "joined_mask": "The removal/inactive routines do not clear the ever-joined mask at 7E29AF. Capture native save bytes before asserting an exact final roster encoding.",
-    "inactive_active_slot_caution": "C28CB7 ORs 80 into the vacated active slot. Native counter 1C capture must determine the final serialized bytes after all later routines; do not assume all empty active slots are exactly 80."
+    "joined_mask": "The removal/inactive routines do not clear the ever-joined mask at 7E29AF. Native counter 1C RAM capture retains E8; normal save/reload corroboration remains pending for this observation.",
+    "inactive_active_slot_caution": "Confirmed normal post-rescue/post-farewell SNES slot2 and fresh-process reload retain roster00 02 84 84 01 80 80 80 80. The inactive Frog marker84 appears in both the third active slot and first reserve slot; active membership is Crono and Lucca. Do not normalize these bytes to80.",
+    "native_counter_1c_observation": {
+      "capture_manifest": "local-data/runtime-probe/rescue-transport-20260925/snes-frog-departed-ram.json",
+      "provenance": "The runtime operator completed the Queen rescue and castle departure through native SNES gameplay. The baseline descended from an earlier bounded conversion; rescue state was not prepopulated. This observation is live RAM at counter 1C, before normal save/reload corroboration.",
+      "before_roster_reported_by_runtime_operator": "00 02 04 01 80 80 80 80 80",
+      "predicted_after_D4": "00 02 84 04 01 80 80 80 80",
+      "observed_after_D4_then_D1": "00 02 84 84 01 80 80 80 80",
+      "handler_derivation": [
+        "D4 calls C28CA2. Frog occupies active index 2, so the shift loop finishes immediately; C28CB4..C28CB9 changes that slot from 04 to 84.",
+        "C28CBC loads the removed character ID 04. C28CBE..C28CCC inserts it at reserve index 3, shifts the former 01 to index 4, and stops after encountering the old inactive entry.",
+        "D1 calls C28CF7. Its C28CCF lookup compares exact IDs at C28CD6..C28CE0, skipping inactive 84 at index 2 and finding 04 at index 3. C28CFC..C28D01 changes that second occurrence to 84.",
+        "These routines do not clear the historical joined mask, consistent with captured E8. The final duplicate inactive identities are therefore predicted native behavior, not evidence of two active Frogs."
+      ],
+      "rom_verification": "Read-only comparisons against the recorded SNES ROM verified the instruction sequences at C28CB4, C28CBE, C28CD6 and C28CF7 used in this derivation.",
+      "captures": {
+        "roster": {
+          "path": "local-data/runtime-probe/rescue-transport-20260925/snes-frog-departed-roster.bin",
+          "ram_address": "0x7E2980",
+          "size": 9,
+          "sha256": "70031e9d197afa8ded8116485407ff73ce0773b9994d120947103fdbf12e8f5b"
+        },
+        "joined": {
+          "path": "local-data/runtime-probe/rescue-transport-20260925/snes-frog-departed-joined.bin",
+          "ram_address": "0x7E29AF",
+          "size": 1,
+          "value": "0xE8",
+          "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+        },
+        "events": {
+          "path": "local-data/runtime-probe/rescue-transport-20260925/snes-frog-departed-events.bin",
+          "ram_address": "0x7F0000",
+          "size": 512,
+          "counter": "0x1C",
+          "event_FF": "0x16",
+          "sha256": "88fd6c632f4321b394e94d57b4fb54103d3fe94ae98940cf901f593edec170ff"
+        }
+      },
+      "parser_boundary": "Current adapters omit inactive 80..86 entries from canonical active membership while retaining raw bytes. Default party reordering preserves target inactive positions; neither parser normalization nor new checkpoint ownership is needed for this observation.",
+      "ds_boundary": "The independently traced DS D4/D1 helpers have analogous removal and exact-ID inactivation operations, but no final DS roster is inferred from this SNES capture. A native DS capture is still required."
+    },
+    "native_save_reload_confirmation": {
+      "normal_save_path": "local-data/runtime-probe/rescue-transport-20260925/snes-post-rescue.srm",
+      "normal_save_sha256": "28d0121636232da9aab0b02d58be8ed3c9decd0cf381409ce5574ed3551bdb08",
+      "slot": 2,
+      "counter": "0x1C",
+      "farewell_event_A1_mask20": "set",
+      "roster_hex": "000284840180808080",
+      "joined_hex": "e8",
+      "current_map": "0x1F1",
+      "current_xy": [
+        35,
+        26
+      ],
+      "fresh_reload_process_metadata": "local-data/runtime-probe/rescue-transport-20260925/snes-post-rescue-reload-process.json",
+      "process_pid": 77464,
+      "read_only_captures": {
+        "roster": {
+          "local_path": "local-data/runtime-probe/rescue-transport-20260925/snes-post-rescue-fresh-reload-roster.bin",
+          "sha256": "70031e9d197afa8ded8116485407ff73ce0773b9994d120947103fdbf12e8f5b",
+          "length": 9
+        },
+        "joined": {
+          "local_path": "local-data/runtime-probe/rescue-transport-20260925/snes-post-rescue-fresh-reload-joined.bin",
+          "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e",
+          "length": 1
+        },
+        "events": {
+          "local_path": "local-data/runtime-probe/rescue-transport-20260925/snes-post-rescue-fresh-reload-events.bin",
+          "sha256": "caf976a22d0fece1c4b73967ddb84bd7fa79b22b05711a2d965ae1c760a5bd42",
+          "length": 512
+        },
+        "location": {
+          "local_path": "local-data/runtime-probe/rescue-transport-20260925/snes-post-rescue-fresh-reload-location.bin",
+          "sha256": "5b70772dd64ed3e128eb06b57e8edbfb703e8bba018755ce64ad1627e1a310bd",
+          "length": 16
+        }
+      },
+      "verification": "Capture bytes were compared directly with their serialized slot counterparts and match exactly. Native gameplay loading was performed and reported by the parent task; this audit independently verifies the resulting files.",
+      "scope": "SNES native post-farewell state only; not cross-version conversion acceptance or Marle-recovery validation."
+    }
   },
   "save_points": {
     "candidates": [
@@ -1042,7 +1121,7 @@
         18
       ],
       "effects": "Opens vertical door tiles at (34,14)..(34,18) and modifies rectangle (16,22)..(27,24).",
-      "mandatory_route_status": "Not proven from collision data."
+      "mandatory_route_status": "The east skull removes the central spike rectangle. Root runtime confirmed interaction changes event FF from 0x10 to 0x12; onward organ access remains separately validated."
     },
     "FF_mask_04": {
       "interacting_object": 36,
@@ -1061,6 +1140,373 @@
       ],
       "effects": "Opens vertical door tiles at (9,14)..(9,18); object initialization clears it.",
       "mandatory_route_status": "Transient side-door state; do not treat as a monotonically completed milestone."
+    },
+    "map_and_collision_provenance": {
+      "location_id": "0x083",
+      "map_id": "0x066",
+      "map_pointer_table_rom_address": "0xF61E00",
+      "compressed_map_rom_address": "0xF27483",
+      "decompressed_header": "BB 8B 00 00 BF 04",
+      "layer_dimensions_tiles": [
+        64,
+        48
+      ],
+      "layer_count": 3,
+      "local_derived_assets": [
+        {
+          "path": "local-data/runtime-probe/rescue-transport-20260925/research-snes/map-083.bin",
+          "size": 12306,
+          "sha256": "49d29effadab2c628ba7f803e787cdaab355604e981bbf0992757438d1b48ea8"
+        },
+        {
+          "path": "local-data/runtime-probe/rescue-transport-20260925/research-snes/map-083-properties.json",
+          "size": 37333,
+          "sha256": "4d931ac292c92556a2ec231ed48dd488994dadad1069abe557c5ce48cd34f77e"
+        }
+      ],
+      "extraction": "Map loader C0A33B selects the location record map ID and F61E00 pointer. C0A521 reads three 64x48 tile layers following the six-byte header, then expands property triples, with bit 7 of the first encoded property selecting a repetition count. Expansion consumes all 12306 decompressed bytes.",
+      "property_planes": [
+        "0x7E30C0 + y*0x100 + x",
+        "0x7E7000 + y*0x100 + x",
+        "0x7E7040 + y*0x100 + x"
+      ],
+      "elevation_consumer": "C09B41 selects property-plane-3 bits 0..1; C09B62 selects bits 3..4 according to tile shape. C09C37 checks that against current elevation at 7E0155, permitting state 3 as a transition. Property bit 7 alone is not a sufficient walkability test.",
+      "verified_rom_bytes": [
+        {
+          "rom_address": "0xC0A521",
+          "bytes": "A2 06 B5"
+        },
+        {
+          "rom_address": "0xC03DC5",
+          "bytes": "BB E8 C2 20"
+        },
+        {
+          "rom_address": "0xC0AF8B",
+          "bytes": "89 10"
+        },
+        {
+          "rom_address": "0xC0AF99",
+          "bytes": "89 20"
+        },
+        {
+          "rom_address": "0xC09D6E",
+          "bytes": "A5 5A 29 0C"
+        },
+        {
+          "rom_address": "0xC09D7C",
+          "bytes": "A9 20 85 52"
+        },
+        {
+          "rom_address": "0xC09DAD",
+          "bytes": "A5 52 85 2B"
+        },
+        {
+          "rom_address": "0xC09B41",
+          "bytes": "A5 5C 29 03"
+        },
+        {
+          "rom_address": "0xC09B62",
+          "bytes": "A5 5C 29 18"
+        },
+        {
+          "rom_address": "0xC09C37",
+          "bytes": "A5 6C"
+        },
+        {
+          "rom_address": "0xC06497",
+          "bytes": "A5 D9 C5 DB"
+        }
+      ],
+      "asset_boundary": "Raw decompressed map and property arrays remain ignored local analysis assets; this manifest records hashes and derived findings only."
+    },
+    "underpasses_and_crossings": {
+      "west_lower_underpass": {
+        "x_columns": [
+          6,
+          7
+        ],
+        "y_range": [
+          28,
+          39
+        ],
+        "elevation": 2
+      },
+      "east_lower_underpass": {
+        "x_columns": [
+          36,
+          37
+        ],
+        "y_range": [
+          28,
+          39
+        ],
+        "elevation": 2
+      },
+      "lower_transition_tiles": {
+        "west_rectangle": [
+          5,
+          40,
+          8,
+          41
+        ],
+        "east_rectangle": [
+          35,
+          40,
+          38,
+          41
+        ],
+        "elevation": 3
+      },
+      "upper_transition_tiles": {
+        "west_rectangle": [
+          6,
+          26,
+          7,
+          27
+        ],
+        "east_rectangle": [
+          36,
+          26,
+          37,
+          27
+        ],
+        "elevation": 3
+      },
+      "crossing": "The horizontal bridge near y32..34 is elevation 1; approaching the underpass directly from this bridge is blocked by the elevation mismatch.",
+      "upper_room_passages": {
+        "west_columns": [
+          6,
+          7
+        ],
+        "east_columns": [
+          36,
+          37
+        ],
+        "y_range": [
+          11,
+          18
+        ],
+        "elevation": 1
+      },
+      "upper_cross_corridor": {
+        "y_rows": [
+          8,
+          9
+        ],
+        "x_range": [
+          6,
+          37
+        ],
+        "elevation": 1
+      },
+      "bottom_partition": "Solid tiles separate the central save alcove from side alcoves near x14..15 and x28..29,y42..43; reaching a side entrance requires the bridge and its side stairs."
+    },
+    "stair_conveyors": {
+      "source_rectangle": [
+        61,
+        21,
+        63,
+        26
+      ],
+      "source_property_triple": "01 0D 01",
+      "copy_semantics": "E5 at C03DC5 schedules the tile copy. Flags 0x71 copy layer 1 and property planes 2 and 3, plus the wrapped-copy path; they do not copy property plane 1. C0AF8B/C0AF99 select planes 2 and 3.",
+      "movement_consumer": "C09D6E masks plane 2 with 0x0C. For 0x0D it selects speed 0x20 at C09D7C, then low bits 0x01 select positive Y at C09DAD, writing 7E1D2B. This southward conveyor cancels normal northward running speed; alignment below y43 does not restore upward travel.",
+      "east": {
+        "destination_rectangle": [
+          31,
+          36,
+          33,
+          41
+        ],
+        "script_copy_offset": "0x0E46",
+        "script_copy_bytes": "E5 3D 15 3F 1A 1F 24 71",
+        "completion_flag_offset": "0x0E6A",
+        "completion_flag_bytes": "65 03 FE",
+        "persistent_flag": "event FE mask 0x08",
+        "meaning": "The east stair encounter sequence makes the stairs slide south, then sets FE08 following its battle/cutscene. Reload code uses FE08 to restore the east conveyor; this flag does not mean upward stairs are unlocked.",
+        "runtime_status": "Root reported east lower-alcove battle completion and FE08, then inability to run north from approximately (32.7,42), consistent with the conveyor."
+      },
+      "west": {
+        "destination_rectangle": [
+          10,
+          36,
+          12,
+          41
+        ],
+        "script_copy_offset": "0x1298",
+        "script_copy_bytes": "E5 3D 15 3F 1A 0A 24 71",
+        "completion_flag_offset": "0x12BD",
+        "completion_flag_bytes": "65 04 FE",
+        "persistent_flag": "event FE mask 0x10",
+        "meaning": "The analogous west stair encounter sequence installs a southward conveyor and sets FE10. Reload logic reads FE masked by 0x18 to select the stair layout.",
+        "runtime_status": "Static evidence only in this task; no west completion was observed."
+      },
+      "reload_script_offsets": [
+        "0x7ea",
+        "0x803",
+        "0x814"
+      ],
+      "state_boundary": "FE08/FE10 are persistent local encounter and geometry state. Do not infer a rescue milestone or copy the whole event byte from these observations."
+    },
+    "organ_interaction_guard": {
+      "object_id": 36,
+      "object_tile": [
+        16,
+        19
+      ],
+      "script_offset": "0x0F28",
+      "bytes": "12 06 11 02 02 00",
+      "semantics": "Operator 2 at C06497 is strictly greater-than. When leader X is greater than 17, the script executes the following return. Otherwise it skips that return and processes the organ. Thus X must be at most 17.",
+      "suggested_stand_tile": [
+        17,
+        20
+      ],
+      "navigation_status": "Static suggested interaction tile; (17,19) itself is a wall in the unmodified map."
+    },
+    "navigation_routes": {
+      "east_skull": {
+        "waypoints": [
+          [
+            22,
+            33
+          ],
+          [
+            32,
+            33
+          ],
+          [
+            32,
+            42
+          ],
+          [
+            36,
+            42
+          ],
+          [
+            36,
+            25
+          ],
+          [
+            34,
+            19
+          ]
+        ],
+        "interact_toward": [
+          34,
+          18
+        ],
+        "status": "Root runtime confirmed east underpass traversal, east skull interaction FF10->FF12, and subsequent east-room/lower-alcove battles. The exact waypoint sequence is a static navigation aid, not a frame-by-frame runtime record."
+      },
+      "return_after_east_conveyor": {
+        "waypoints": [
+          [
+            36,
+            42
+          ],
+          [
+            36,
+            25
+          ],
+          [
+            36,
+            19
+          ],
+          [
+            36,
+            9
+          ],
+          [
+            6,
+            9
+          ],
+          [
+            6,
+            25
+          ],
+          [
+            6,
+            42
+          ],
+          [
+            11,
+            42
+          ],
+          [
+            11,
+            33
+          ],
+          [
+            22,
+            33
+          ]
+        ],
+        "status": "Static route pending runtime confirmation, especially the upper crossing. Requires west stairs not already converted to their southward conveyor. Subtile alignment within the listed two-column passages may be needed."
+      },
+      "onward": {
+        "description": "After FF02 removes central spikes, proceed north through the center room to the organ. FF04 opens the native exit at (21..22,5), leading to Royal Guard Hall 0x084.",
+        "status": "Static linkage; organ interaction and onward traversal are not claimed as confirmed here."
+      }
+    }
+  },
+  "castle_farewell_substage": {
+    "location_id": "0x078",
+    "event_id": "0xF0",
+    "resource_sha256": "16a522c5dea543d573bdc214f404b3d97e5610869daa4d0b049618e6a115a536",
+    "throne_departure": {
+      "script_offset": "0x0B5A",
+      "bytes": "5A 1C D4 04 D1 04",
+      "meaning": "The earlier throne scene advances story to 0x1C and removes/marks Frog inactive. This is separate from the southern farewell."
+    },
+    "farewell_trigger": {
+      "object": 12,
+      "function": 0,
+      "script_offset": "0x088E",
+      "object_tile_xy": [
+        31,
+        45
+      ],
+      "runtime_status": "Root reported the normal southward walk at counter 0x1C triggered Frog's apology, departure, and subsequent dialogue before castle exit."
+    },
+    "farewell_completion_write": {
+      "script_offset": "0x091B",
+      "bytes": "65 05 A1",
+      "event_offset": "0x0A1",
+      "mask": "0x20",
+      "snes_slot_relative_offset": "0x6A4",
+      "meaning": "Marks the southern Frog farewell complete. The sequence has no story-counter write, so both pre-farewell and post-farewell remain counter 0x1C.",
+      "native_consumer": "Opcode 65 handler C06B76 reads bit index 5, obtains mask 0x20 from the table at C0FF20, and ORs it into event memory at 7F0000+A1 via C06B96..C06B9C.",
+      "verified_consumer_bytes": {
+        "address": "0xC06B96",
+        "bytes": "BF 00 00 7F 05 D9 9F 00 00 7F"
+      }
+    },
+    "reload_visibility_consumer": {
+      "object": 11,
+      "initialization_offset": "0x0837",
+      "test_offset": "0x083C",
+      "bytes": "16 A1 20 06 06 91",
+      "meaning": "Frog initialization checks A1 mask 0x20 and hides him when set. Without it, the counter 0x1C..0x23 path positions him at (31,46)."
+    },
+    "roster_on_farewell_path": {
+      "finding": "No second Frog removal or active-party change on the traced farewell path. Frog was already removed and marked inactive by the throne scene.",
+      "conditional_helper_detail": "The farewell sets work byte 0B=3 at resource 0x08AD and 0x08C8 before calling Lucca object3 function15 at 0x05CD. That shared helper contains D3 02 in its work0B=0 branch, but the farewell selects work0B=3, whose body is animation A8 16. The visible D3 command must not be treated as an unconditional farewell roster write.",
+      "other_helpers": "Called Frog object11 functions4..9 animate/move him, ending at (31,55) and hiding him. These functions contain no D1/D3/D4 roster commands."
+    },
+    "continuation_implications": [
+      "Counter 0x1C alone does not identify whether the castle farewell has already completed.",
+      "A checkpoint captured after normal castle exit must account for A1 mask0x20 to avoid replaying or incorrectly suppressing this farewell when reentering the castle.",
+      "This evidence establishes one bit, not ownership of all event A1 or a whole event-buffer transfer. Preserve the other A1 bits.",
+      "Before/after native save comparison remains the independent check for any additional coupled persistent changes; this trace does not assert every byte in the save remains unchanged."
+    ],
+    "ds_parallel_cross_check": {
+      "resource": "PS_BIN/Atel/Atel_0240.dat",
+      "sha256": "62aae0e182650594179c2751651bde63cd6d3260c7990cbdba3b7e43a3dc4a39",
+      "set_offset": "0x093B",
+      "set_bytes": "65 05 A1",
+      "test_offset": "0x0857",
+      "test_bytes": "16 A1 20 06 06 91",
+      "ds_slot_relative_offset": "0x2C9",
+      "status": "Resource hash and both byte sequences independently checked against the previously ROM/FAT-verified DS extraction. DS interpreter provenance is in data/ds_rescue_scene_evidence.json; native DS farewell runtime not claimed by this section."
     }
   }
 }

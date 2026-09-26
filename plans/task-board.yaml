@@ -358,7 +358,9 @@ tasks:
     notes:
       - Independent rescue and castle traces are recorded in data/snes_rescue_scene_evidence.json and data/ds_rescue_scene_evidence.json.
       - Inactive roster identity is now parsed and preserved correctly; default party writes still only reorder the same active members.
-      - A new native SNES Headquarters save is available locally; post-rescue native references and DS control remain pending.
+      - Normal SNES puzzle, pre-Yakra and post-rescue saves are captured; the post-rescue overworld save reloads in a fresh process with identical events, location, roster and joined flags. Its earlier converted-save ancestry remains explicit.
+      - Native farewell completion sets A1 bit20 while counter1C remains unchanged; two inactive Frog84 entries survive save/reload. Both ROMs independently corroborate farewell and Hall encounter-suppression semantics.
+      - Independent DS gameplay from the original pre-recruitment save is underway; DS post-rescue references and converted continuation remain pending.
       - No rescue profile or new story writes have been enabled. See plans/rescue-transport.md and docs/implementation/rescue-progression-evidence.md.
     sources: []
 

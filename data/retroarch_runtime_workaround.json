@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "recorded_at_utc": "2026-09-26T04:44:50Z",
+  "scope": "Task-local workaround for intermittent Cocoa event-loop stalls during emulator validation; not a converter change or universal RetroArch fix.",
+  "environment": {
+    "retroarch_version": "1.22.2",
+    "retroarch_commit": "00dc81041d",
+    "macos_version": "27.0",
+    "macos_build": "26A428",
+    "architecture": "arm64",
+    "executable_path": "local-data/tools/retroarch/RetroArch-agent.app/Contents/MacOS/RetroArch",
+    "executable_sha256": "e0a19338a576bbedbfc175bd7bad41017bcf10d6a89906c10fcde7a1e81a127f",
+    "video_driver": "gl",
+    "video_threaded": false,
+    "video_vsync": true,
+    "pause_nonactive": false,
+    "network_command_port": 55356,
+    "core": "Snes9x",
+    "reported_core_fps": 60.1
+  },
+  "symptom": "The process and UDP socket remained present, but GET_STATUS and controller commands intermittently stopped responding. Raising the existing window through CUA restored responsiveness temporarily.",
+  "verified_static_mechanism": {
+    "method": "Read-only otool disassembly of the isolated executable, checked against its exact upstream build commit. Addresses below are unslid executable virtual addresses; no binary payload is included.",
+    "draw_observer": {
+      "symbol": "_rarch_draw_observer",
+      "address": "0x100631164",
+      "fastmotion_branch": "At 0x100631180, runloop flag bit 26 branches to the CFRunLoopWakeUp path at 0x1006311A4.",
+      "normal_mode_branch": "Otherwise, a macOS version test at 0x100631184..0x100631198 reaches the wake path only below macOS 15. On macOS 15 or later, the observer returns without explicitly waking the main run loop."
+    },
+    "display_link_callback": {
+      "symbol": "-[CocoaView step:]",
+      "address": "0x100631210",
+      "finding": "The installed macOS callback immediately returns; the exact-version source places its iteration body behind the IOS compile-time guard."
+    },
+    "frame_limiter": {
+      "symbol": "_runloop_set_frame_limit",
+      "address": "0x100010720",
+      "finding": "Source and executable compute round(1000000 / (core_fps * ratio)) microseconds per frame for ratio >= 0.1; smaller ratios disable this limit. The run loop applies the resulting sleep when FASTMOTION is enabled."
+    },
+    "interpretation": "Missing normal-mode self-wakeup is a concrete mechanism consistent with recovery after window events. A sample taken while responsive also showed main-thread OpenGL presentation waits; that sample does not prove a separate graphics deadlock."
+  },
+  "upstream_sources": {
+    "cocoa_observer_and_callback": "https://raw.githubusercontent.com/libretro/RetroArch/00dc81041d/ui/drivers/cocoa/cocoa_common.m",
+    "cocoa_relevant_lines": "93..124: observer; 156..181: display-link callback",
+    "frame_limiter": "https://raw.githubusercontent.com/libretro/RetroArch/00dc81041d/runloop.c",
+    "frame_limiter_relevant_lines": "4122..4133: ratio formula; 6957..6985: FASTMOTION limiter and sleep",
+    "udp_command_map": "https://raw.githubusercontent.com/libretro/RetroArch/00dc81041d/command.h",
+    "udp_command_relevant_lines": "472..482: FAST_FORWARD toggle and other hotkeys"
+  },
+  "workaround": {
+    "configuration_path": "local-data/runtime-probe/rescue-transport-20260925/config/snes.cfg",
+    "configuration_change": "fastforward_ratio = 1.0",
+    "activation": "After loading this task configuration, send the supported UDP FAST_FORWARD toggle once to enable FASTMOTION. The explicit wake branch then runs while the limiter caps execution at native core FPS.",
+    "ordering_requirement": "The previous task configuration used ratio 0.0, which is unlimited. Set and load ratio 1.0 before enabling FAST_FORWARD.",
+    "scope": "Only the isolated task configuration and owned emulator process were changed; no persistent system power settings or daily-driver RetroArch configuration were changed.",
+    "threaded_video": "Left unchanged. Threaded presentation does not itself change the observer's self-wakeup condition."
+  },
+  "display_sleep_contributor": {
+    "observation": "Power logs showed display-off at 2026-09-26T04:08:32Z and display-on at 04:09:00Z following CUA interaction. Later UDP stalls persisted with a live caffeinate display assertion and no subsequent display-off event in the inspected log.",
+    "mitigation": "A task-owned caffeinate -d -w <owned-emulator-pid> assertion remains active for each emulator run and releases when that process exits.",
+    "limit": "Preventing display sleep alone did not eliminate the stalls."
+  },
+  "runtime_observation": {
+    "provenance": "Reported by the root runtime operator; the reviewing agent performed the static and power-log checks without driving the emulator.",
+    "owned_pid": 52901,
+    "last_cua_interaction_utc": "2026-09-26T04:38:13Z",
+    "workaround_active_since_utc": "2026-09-26T04:38:19Z",
+    "observed_through_utc": "2026-09-26T05:49:17Z",
+    "frame_measurement": {
+      "elapsed_seconds_reported": 10,
+      "start_frame": 2435,
+      "end_frame": 2955,
+      "observed_fps": 52,
+      "interpretation": "Below the configured native-FPS cap; not proof of exact real-time pacing."
+    },
+    "result": "UDP/controller responses continued through the Headquarters puzzle, Yakra victory, castle farewell and normal overworld save without another CUA wake. The owned process was then stopped for a fresh-process save reload.",
+    "residual_latency": "At 04:44:22Z one battle-helper command exceeded its one-second UDP timeout. Fresh SCREENSHOT and GET_STATUS subsequently worked without CUA recovery. The operator increased the ignored helper's socket timeout to three seconds; occasional latency remains.",
+    "limitations": "Approximately 71 minutes without another window-wake intervention in this runtime, with occasional command and screenshot latency. This is not uninterrupted low-latency service or proof for other builds, drivers or cores."
+  }
+}

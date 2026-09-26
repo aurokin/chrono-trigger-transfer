@@ -1,19 +1,23 @@
 # Conversion Strategy
 
-This file is the core implementation recommendation.
+This file describes the implemented template-first conversion strategy. The
+[mapping matrix](mapping-matrix.md) records exact ownership and its limits.
 
 ## Recommended current strategy
 
-Use **SNES IR + DS template slot patching**.
+Both directions parse the source into the shared IR and patch one destination
+template slot through an explicit plan. The forward pipeline below produces DS
+saves; `ds-to-snes` applies the same boundaries through the SNES writer.
+Neither default direction transports general story/location state.
 
 ### Inputs
 - SNES raw save (`.srm` or raw `.sav`)
-- source SNES slot index (`0..2`)
+- source SNES slot (CLI `1..3`; internal index `0..2`)
 - DS template save (raw `.sav` or `.dsv`)
-- target DS slot index (`0..2`)
+- target DS slot (CLI `1..3`; internal index `0..2`)
 
 ### Output
-- DS save of the same wrapper type as the input template, unless the CLI explicitly asks for raw output.
+- DS save matching the template's wrapper type unless an explicit raw/DSV output format is requested.
 
 ## Pipeline
 
@@ -42,8 +46,9 @@ currently owned DS write surface:
 - Epoch name
 - money
 - save count
-- active party
+- active-party reordering within the same unique members
 - confirmed character status fields
+- guarded coupled learned-tech, TP, and magic-access state
 - template-aware inventory merge
 - confirmed timer fields
 
@@ -75,7 +80,7 @@ The DS save has:
 
 A template-first approach preserves all of that while still enabling useful migration.
 
-## Initial mapping policy
+## Implemented mapping policy
 
 ## 1. Money / gold
 Map SNES gold directly into DS `Money` with range clamp to DS editor’s observed bounds.
@@ -100,7 +105,8 @@ Map SNES active party to DS party slots at:
 - `0x0D3A`
 
 ### Verified roster order
-The DS editor proves these are the party bytes, and the current public/local raw-save corpus now corroborates the playable roster order:
+The corpus establishes the active roster order; independent SNES and DS code
+traces also establish inactive IDs and retained native positions:
 
 ```text
 0 Crono
@@ -110,13 +116,21 @@ The DS editor proves these are the party bytes, and the current public/local raw
 4 Frog
 5 Ayla
 6 Magus
-0x80 empty padding marker
+0x80..0x86 inactive Crono..Magus, retaining the low character ID
 ```
+
+`0x80` must not be treated as an interchangeable empty marker for every
+inactive entry. Values `0x87..0xFF` remain unsupported. See
+[roster evidence](../../data/story_roster_static_evidence.json) and
+[DS rescue evidence](../../data/ds_rescue_scene_evidence.json).
 
 ### Shipping rule
 Default party writes only reorder the same unique active members in the decoded target.
 Membership changes preserve the target and report loss, avoiding duplicate
-reserve or unavailable characters. Default profiles preserve reserve slots and joined flags.
+reserve or unavailable characters. Writes use only the target's active native
+positions and leave inactive bytes untouched. Sparse parties require matching
+native-position metadata; unknown high-bit IDs prevent ordinary party writes.
+Default profiles preserve reserve slots and joined flags.
 The opt-in [Cathedral profiles](../implementation/cathedral-checkpoint-validation.md)
 write the recorded coherent roster/joined state only after strict native-state
 and complete coupled player-state checks.
@@ -124,20 +138,47 @@ and complete coupled player-state checks.
 ## 4. Character names
 Map the 7 playable character names from SNES name storage into the 7 DS character-name buffers.
 
-### Recommended rule
+### Implemented rule
 - decode SNES 6-byte custom names to Unicode
 - encode to Shift_JIS
-- reject encoded names longer than the 10-byte field
+- preserve the individual target name with an explicit loss if Shift_JIS encoding fails or exceeds 10 bytes; other representable names may still transfer
 - zero-pad remaining bytes in the 10-byte field
 - leave the unused bytes in the 16-byte name stride alone unless a stronger source later says they are safe to zero
 
 ## 5. Epoch name
 Map the 8th SNES name slot to DS local offset `0x0D08`, text length 10.
+It uses the same per-name preservation rule. Reverse conversion maps only
+fullwidth ASCII and ideographic spaces to their narrow forms, records that as a
+derived assumption, and writes at most six supported SNES glyphs. Encoding or
+length failure preserves that individual target name with explicit loss.
+Incomplete or unconfirmed source names do not produce name writes. Cathedral
+profiles require all names, so a preserved name blocks the checkpoint output.
+
+## 6. Inventory and characters
+
+The shared item crosswalk and direction-specific planners are implemented.
+Default forward ordinary inventory merges with the template; default reverse
+ordinary inventory replaces shared counts while preserving template keys and
+opaque IDs. Both formats already exclude equipped copies from the bag, so
+equipment is transferred separately without subtracting it from bag counts.
+
+Opt-in `source_inventory` profiles and Cathedral profiles require exact shared
+source ordinary counts, remove items absent from the source, and reject uncertain
+raw inventory. Key-item bytes remain from the template, with source differences
+reported. See the [inventory contract](../implementation/inventory-merge-design.md)
+for category boundaries, validation, and loss handling.
+
+Character planners transfer the confirmed level, EXP/countdowns, current/base/
+effective HP, MP, growth baselines, base/current stats, equipment, and guarded
+tech state. Unknown flags remain preserved. Mapping and bounded gameplay evidence
+are recorded in [character validation](../implementation/character-fidelity-validation.md)
+and the [mapping matrix](mapping-matrix.md).
 
 
 ## Cross-version mismatch policy
 
-The planner must classify every candidate field using the mismatch policy from `../implementation/mismatch-policy.md`.
+The planner classifies candidate fields using the
+[mismatch policy](../implementation/mismatch-policy.md).
 
 Allowed per-field outcomes:
 - `exact`
@@ -173,9 +214,10 @@ profile. Default location/story writes remain blocked; the opt-in Cathedral
 profiles own only the fingerprint-bound counter, organ state, and tested same-map
 coordinates. General location/story compatibility remains unresolved.
 
-### Do not map location / world / coordinates yet
+### Default location and broader progression remain preserved
 DS map and packed position can be read, but cross-version story/era consistency
-and safe write ownership remain unresolved.
+outside the exact Cathedral family remains unresolved. The experimental exception
+does not authorize arbitrary coordinates, maps, rosters, or whole event buffers.
 
 ### Do not map unresolved character fields yet
 The current default migration profile writes the confirmed subset of DS
@@ -192,8 +234,9 @@ supersedes the earlier EXP and HP-mirror interpretations.
 | Save count | high | high | yes |
 | Character names | high | high | yes |
 | Epoch name | high | high | yes |
-| Active party | high | high | yes |
-| Inventory | high | medium-low | yes |
+| Active party | confirmed IDs/native positions | confirmed IDs/native positions | same-member reorder only |
+| Ordinary inventory | shared crosswalk confirmed | shared crosswalk confirmed | direction/profile-specific policy |
+| Key inventory | shared crosswalk confirmed | shared crosswalk confirmed | preserved from template |
 | Equipment | high | runtime-corroborated subset | yes |
 | Character stats, HP/MP, level | high | runtime-corroborated subset | yes |
 | Story flags | Cathedral counter/organ confirmed; others unknown | Same bounded evidence | no |
@@ -203,17 +246,15 @@ supersedes the earlier EXP and HP-mirror interpretations.
 ## Required verification before enabling more fields
 
 ### Inventory
-Need:
-- DS item dictionaries,
-- renamed-item normalization,
-- category placement rules,
-- evidence that all relevant IDs are stable.
+The shared crosswalk, categories, and strict ordinary transport are implemented.
+Remaining work is broader regional/runtime validation and explicit treatment of
+DS-only items and key-item/event coupling. Do not infer portable meaning for
+unknown IDs or opaque entry bytes.
 
 ### Stats
-Need:
-- DS block field map,
-- controlled-save diff confirmation,
-- safe handling for temporary buffs/current-vs-base values.
+The confirmed field map and current/base/effective distinctions are implemented
+and have bounded battle, learning, and level-up evidence. Broaden gameplay
+coverage across equipment effects and states; unknown status bits remain unowned.
 
 ### Story progress
 Need:
@@ -251,12 +292,12 @@ The conversion strategy must explicitly classify every non-trivial mapping as on
 - **ambiguous**: ask the user in interactive mode, or follow the configured unattended policy
 - **blocked**: preserve bytes and refuse to guess
 
-### Important example for future DS -> SNES
-When DS-only state cannot fit into SNES, the output should be:
-- a valid SNES save, and
-- optionally a sidecar containing the dropped DS-only meaning and the resolution decisions used during conversion.
-
-That design preserves portability while keeping future reverse expansion possible.
+### Implemented DS → SNES boundary
+`ds-to-snes` writes an accepted plan into one SNES template slot;
+`ds-to-snes-report` provides planning separately. Reports identify DS-only losses,
+preserved destination state, and sidecar recommendations. A sidecar recommendation
+does not mean that the lost state was restored in SNES or a sidecar was written.
+See [reverse representability](../implementation/reverse-representability.md).
 
 ## Recommended preflight UX
 

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "date": "2026-09-25",
-  "status": "intermediate_native_save_only",
+  "status": "snes_post_rescue_normal_save_and_fresh_reload_observed",
   "platform": "snes_us",
   "local_root": "local-data/runtime-probe/rescue-transport-20260925",
   "ancestry": "Normal gameplay descendant of the prior validated converted SNES save; not an independent untouched original save.",
@@ -36,17 +36,428 @@
     "Main Hall battles completed; Lucca advanced from level 4 to level 5.",
     "Normal item use restored Crono and Lucca HP before the Headquarters save.",
     "No optional chests intentionally opened.",
-    "Read-only fresh-load capture retained the event-buffer hash, roster, and joined mask from the saved Headquarters capture."
+    "Read-only fresh-load capture retained the event-buffer hash, roster, and joined mask from the saved Headquarters capture.",
+    "Headquarters puzzle completed through normal gameplay: saved FF=0x16 includes spike-switch bit0x02 and onward-door bit0x04 as well as the prior organ bit0x10.",
+    "Normal Royal Guard Hall pre-Yakra save has map 0x84, X/Y (3,39) and F3=0x08; independent scripts identify the Hall encounter-suppression latch set by its save-menu path.",
+    "Yakra was defeated, Queen interaction advanced to castle counter 0x1B, and throne-room departure advanced to0x1C with roster 000284840180808080 and joined 0xE8.",
+    "The southern castle farewell completed without another counter advance; A1 changed 0x03 to0x23 while the double-inactive-Frog roster remained unchanged.",
+    "Normal world-map save after farewell serialized both inactive 0x84 entries, counter 0x1C, A1=0x23, map 0x1F1, X/Y (35,26), gold 4700 and save count 14.",
+    "Fresh process PID 77464 loaded the normal post-rescue slot2 save into the world; event buffer, location, full double 0x84 roster and joined-mask hashes match the preceding saved-world capture."
   ],
   "limits": [
-    "Rescue, Frog departure, and Marle recovery have not been reached in this run.",
-    "No new DS native control or rescue conversion was run.",
-    "No new checkpoint ownership is established by this intermediate save."
+    "Marle recovery has not been reached in this run.",
+    "No new DS native rescue control or rescue conversion was run.",
+    "This run descends from a prior converted SNES save; it is not an independent untouched original-save control.",
+    "Normal save and static corroboration do not by themselves authorize a new rescue profile, checkpoint ownership, or whole event-buffer transport."
   ],
   "runtime_notes": [
     "Display-off interrupted the UDP controller during an earlier battle; native recovery used ordinary Revive and healing actions.",
-    "A process-scoped caffeinate display assertion stabilized subsequent controller replies; no persistent power settings were changed.",
-    "First restart attempt left the prior process alive; it is excluded from fresh-process evidence. Both processes were stopped before accepted PID47422 load.",
-    "All owned emulator processes and process-scoped display assertions stopped after capture."
+    "The earlier caffeinate-alone stabilization claim is superseded: UDP stalls also occurred while a display assertion remained active. The task-local ratio 1.0 plus FASTMOTION wakeup workaround is documented in data/retroarch_runtime_workaround.json.",
+    "First Headquarters restart attempt left the prior process alive; it is excluded from fresh-process evidence. Both processes were stopped before accepted PID 47422 load.",
+    "Owned processes/assertions from the earlier Headquarters session were stopped. The post-rescue reload used PID 77464 after confirmed exit of prior PID 52901 and successfully loaded normal slot2 SRAM. Subsequent native Marle research is a separate continuation; the captured post-rescue file remains immutable."
+  ],
+  "updated_utc_date": "2026-09-26",
+  "headquarters_puzzle_complete": {
+    "path": "snes-hq-puzzle-complete.srm",
+    "sha256": "f8bd2ba3eaaa55eead41cce802b730dd9202715221339a7de665c33c04997897",
+    "size_bytes": 8192,
+    "inspection": {
+      "path": "snes-hq-puzzle-complete.inspect.json",
+      "sha256": "9bd9d0a2ed5407d2a340dddf4d28be51752ed068129b4d11e7d145d96b6f5db6",
+      "size_bytes": 3322
+    },
+    "slot": 2,
+    "map": "0x83",
+    "position": [
+      17,
+      41
+    ],
+    "story_counter": "0x15",
+    "roster": "000204018080808080",
+    "joined": "0xE8",
+    "gold": 3670,
+    "save_count": 12,
+    "normal_save_observed": true,
+    "all_slot_checksums_valid": true,
+    "event_bytes": {
+      "0x000": "0x15",
+      "0x0A1": "0x03",
+      "0x0F3": "0x00",
+      "0x0FF": "0x16",
+      "0x1CF": "0x80",
+      "0x1ED": "0x00",
+      "0x1EE": "0x1F"
+    }
+  },
+  "pre_yakra": {
+    "path": "snes-pre-yakra.srm",
+    "sha256": "922fe12997474757f2a0e78174899fa35655c03aaeca7ecd57c5e5f3462de070",
+    "size_bytes": 8192,
+    "inspection": {
+      "path": "snes-pre-yakra.inspect.json",
+      "sha256": "0d0efbae8829936901ed9b053d4603823eee46dc7f48f2dd78ee203aaaa5a2ba",
+      "size_bytes": 3312
+    },
+    "slot": 2,
+    "map": "0x84",
+    "position": [
+      3,
+      39
+    ],
+    "story_counter": "0x15",
+    "roster": "000204018080808080",
+    "joined": "0xE8",
+    "gold": 4100,
+    "save_count": 13,
+    "normal_save_observed": true,
+    "all_slot_checksums_valid": true,
+    "event_bytes": {
+      "0x000": "0x15",
+      "0x0A1": "0x03",
+      "0x0F3": "0x08",
+      "0x0FF": "0x16",
+      "0x1CF": "0x80",
+      "0x1ED": "0x00",
+      "0x1EE": "0x33"
+    }
+  },
+  "post_rescue": {
+    "path": "snes-post-rescue.srm",
+    "sha256": "28d0121636232da9aab0b02d58be8ed3c9decd0cf381409ce5574ed3551bdb08",
+    "size_bytes": 8192,
+    "inspection": {
+      "path": "snes-post-rescue.inspect.json",
+      "sha256": "2e19d8ef2d8aa7a0033825260453b41298c970cbb6a85b125912381d135f2616",
+      "size_bytes": 3301
+    },
+    "slot": 2,
+    "map": "0x1F1",
+    "position": [
+      35,
+      26
+    ],
+    "story_counter": "0x1C",
+    "roster": "000284840180808080",
+    "joined": "0xE8",
+    "gold": 4700,
+    "save_count": 14,
+    "normal_save_observed": true,
+    "all_slot_checksums_valid": true,
+    "event_bytes": {
+      "0x000": "0x1C",
+      "0x0A1": "0x23",
+      "0x0F3": "0x08",
+      "0x0FF": "0x16",
+      "0x1CF": "0x00",
+      "0x1ED": "0x00",
+      "0x1EE": "0x01"
+    },
+    "screenshot": {
+      "path": "screenshots/ct-rescue-260925-234837.png",
+      "sha256": "b16f10c262873e1e8650171fe84c3bfbf412001a9936221192e51c9f8426c6ba",
+      "size_bytes": 15136
+    },
+    "fresh_process_reload": {
+      "status": "passed",
+      "success_observed": true,
+      "process_evidence": {
+        "path": "snes-post-rescue-reload-process.json",
+        "sha256": "99cc826846d9d39aabf7c780d0e3fd6c8ac2b5eb7ec49ba7815fa4e44f401f03",
+        "size_bytes": 99
+      },
+      "prior_pid": 52901,
+      "prior_exit_confirmed": true,
+      "pid": 77464,
+      "assertion_pid": 77465,
+      "screenshot": {
+        "path": "screenshots/ct-rescue-260925-235005.png",
+        "sha256": "4df796d89672729d88cad150a0753b5c15eb35f7f25f1026926f9e13bf00095c",
+        "size_bytes": 73943
+      },
+      "ram_metadata": {
+        "path": "snes-post-rescue-fresh-reload-ram.json",
+        "sha256": "4536d5e1df35cf7ba06d7fe772d61ec7b55a70a79f4bebe3b616b26b64fa65e6",
+        "size_bytes": 1886
+      },
+      "matched_saved_world_capture": {
+        "events": "caf976a22d0fece1c4b73967ddb84bd7fa79b22b05711a2d965ae1c760a5bd42",
+        "location": "5b70772dd64ed3e128eb06b57e8edbfb703e8bba018755ce64ad1627e1a310bd",
+        "roster": "70031e9d197afa8ded8116485407ff73ce0773b9994d120947103fdbf12e8f5b",
+        "joined": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+      },
+      "method": "Fresh process PID 77464 loaded the normal slot-2 save into the world after prior PID 52901 exit was confirmed."
+    }
+  },
+  "stage_captures": {
+    "snes-yakra-won": {
+      "metadata": {
+        "path": "snes-yakra-won-ram.json",
+        "sha256": "085a3d39ce9f94426722763459a5d0ce46a17732a404377e045aca33bbce05e3",
+        "size_bytes": 1796
+      },
+      "map": "0xC6",
+      "position": [
+        8,
+        15
+      ],
+      "event_bytes": {
+        "0x000": "0x15",
+        "0x0A1": "0x03",
+        "0x0F3": "0x08",
+        "0x0FF": "0x16",
+        "0x1CF": "0x00",
+        "0x1ED": "0x00",
+        "0x1EE": "0x01"
+      },
+      "records": {
+        "location": {
+          "path": "snes-yakra-won-location.bin",
+          "address": "0x100",
+          "size": 16,
+          "sha256": "5c5402ea3b343e83f45298260c5efdea3119018ab699ef89e99f9b2165a73d3f",
+          "hex": "c600080f008400072601c60008160400"
+        },
+        "inventory": {
+          "path": "snes-yakra-won-inventory.bin",
+          "address": "0x2400",
+          "size": 512,
+          "sha256": "e37bb0c09dfda29ef43a822273cd6e562c656078717ba2e3b1f7751d272bdb7f"
+        },
+        "characters": {
+          "path": "snes-yakra-won-characters.bin",
+          "address": "0x2600",
+          "size": 560,
+          "sha256": "cc4ed868406c0f543d696efd4f371cd1c4d5a03308e2044e4af873ab0e128648"
+        },
+        "roster": {
+          "path": "snes-yakra-won-roster.bin",
+          "address": "0x2980",
+          "size": 9,
+          "sha256": "89773a9adc1e4fd450d94dfae55305347a5739fe1e7e564e1a9dab6dc157ad98",
+          "hex": "000204018080808080"
+        },
+        "joined": {
+          "path": "snes-yakra-won-joined.bin",
+          "address": "0x29af",
+          "size": 1,
+          "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e",
+          "hex": "e8"
+        },
+        "events": {
+          "path": "snes-yakra-won-events.bin",
+          "address": "0x10000",
+          "size": 512,
+          "sha256": "cba45ed272be9963855f85b76a0eaae7c4ad1f90b5e4857a5882c74c25cd01d0",
+          "counter": 21,
+          "ff": 22
+        }
+      }
+    },
+    "snes-castle-arrival": {
+      "metadata": {
+        "path": "snes-castle-arrival-ram.json",
+        "sha256": "c15729bc1d892d1f33dca90494048294acea8d22b0b587812ad98f411ba2eb27",
+        "size_bytes": 1826
+      },
+      "map": "0x78",
+      "position": [
+        31,
+        30
+      ],
+      "event_bytes": {
+        "0x000": "0x1B",
+        "0x0A1": "0x03",
+        "0x0F3": "0x08",
+        "0x0FF": "0x16",
+        "0x1CF": "0x00",
+        "0x1ED": "0x01",
+        "0x1EE": "0x01"
+      },
+      "records": {
+        "location": {
+          "path": "snes-castle-arrival-location.bin",
+          "address": "0x100",
+          "size": 16,
+          "sha256": "532d3eeb05d6faefabf13c8e194cd4642fd223362504848380c2352fe3cae25e",
+          "hex": "78001f1e00c600071b0078001f1e0000"
+        },
+        "inventory": {
+          "path": "snes-castle-arrival-inventory.bin",
+          "address": "0x2400",
+          "size": 512,
+          "sha256": "e37bb0c09dfda29ef43a822273cd6e562c656078717ba2e3b1f7751d272bdb7f"
+        },
+        "characters": {
+          "path": "snes-castle-arrival-characters.bin",
+          "address": "0x2600",
+          "size": 560,
+          "sha256": "cc4ed868406c0f543d696efd4f371cd1c4d5a03308e2044e4af873ab0e128648"
+        },
+        "roster": {
+          "path": "snes-castle-arrival-roster.bin",
+          "address": "0x2980",
+          "size": 9,
+          "sha256": "89773a9adc1e4fd450d94dfae55305347a5739fe1e7e564e1a9dab6dc157ad98",
+          "hex": "000204018080808080"
+        },
+        "joined": {
+          "path": "snes-castle-arrival-joined.bin",
+          "address": "0x29af",
+          "size": 1,
+          "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e",
+          "hex": "e8"
+        },
+        "events": {
+          "path": "snes-castle-arrival-events.bin",
+          "address": "0x10000",
+          "size": 512,
+          "sha256": "a3725dadf316045181527620b8e09d314c0921fb50dba432a730f09d41a1f97d",
+          "counter": 27,
+          "ff": 22
+        }
+      }
+    },
+    "snes-frog-departed": {
+      "metadata": {
+        "path": "snes-frog-departed-ram.json",
+        "sha256": "05e774b1a54cb646144a9aac44c60f8b84ad7513af774956973ca34072257781",
+        "size_bytes": 1820
+      },
+      "map": "0x78",
+      "position": [
+        31,
+        30
+      ],
+      "event_bytes": {
+        "0x000": "0x1C",
+        "0x0A1": "0x03",
+        "0x0F3": "0x08",
+        "0x0FF": "0x16",
+        "0x1CF": "0x00",
+        "0x1ED": "0x00",
+        "0x1EE": "0x01"
+      },
+      "records": {
+        "location": {
+          "path": "snes-frog-departed-location.bin",
+          "address": "0x100",
+          "size": 16,
+          "sha256": "532d3eeb05d6faefabf13c8e194cd4642fd223362504848380c2352fe3cae25e",
+          "hex": "78001f1e00c600071b0078001f1e0000"
+        },
+        "inventory": {
+          "path": "snes-frog-departed-inventory.bin",
+          "address": "0x2400",
+          "size": 512,
+          "sha256": "e37bb0c09dfda29ef43a822273cd6e562c656078717ba2e3b1f7751d272bdb7f"
+        },
+        "characters": {
+          "path": "snes-frog-departed-characters.bin",
+          "address": "0x2600",
+          "size": 560,
+          "sha256": "cc4ed868406c0f543d696efd4f371cd1c4d5a03308e2044e4af873ab0e128648"
+        },
+        "roster": {
+          "path": "snes-frog-departed-roster.bin",
+          "address": "0x2980",
+          "size": 9,
+          "sha256": "70031e9d197afa8ded8116485407ff73ce0773b9994d120947103fdbf12e8f5b",
+          "hex": "000284840180808080"
+        },
+        "joined": {
+          "path": "snes-frog-departed-joined.bin",
+          "address": "0x29af",
+          "size": 1,
+          "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e",
+          "hex": "e8"
+        },
+        "events": {
+          "path": "snes-frog-departed-events.bin",
+          "address": "0x10000",
+          "size": 512,
+          "sha256": "88fd6c632f4321b394e94d57b4fb54103d3fe94ae98940cf901f593edec170ff",
+          "counter": 28,
+          "ff": 22
+        }
+      }
+    },
+    "snes-rescue-world": {
+      "metadata": {
+        "path": "snes-rescue-world-ram.json",
+        "sha256": "86567c3fad67604ba2288c3ff5df21afcc4922eb8d4cea81ac385d4494d98921",
+        "size_bytes": 1814
+      },
+      "map": "0x1F1",
+      "position": [
+        35,
+        26
+      ],
+      "event_bytes": {
+        "0x000": "0x1C",
+        "0x0A1": "0x23",
+        "0x0F3": "0x08",
+        "0x0FF": "0x16",
+        "0x1CF": "0x00",
+        "0x1ED": "0x00",
+        "0x1EE": "0x01"
+      },
+      "records": {
+        "location": {
+          "path": "snes-rescue-world-location.bin",
+          "address": "0x100",
+          "size": 16,
+          "sha256": "5b70772dd64ed3e128eb06b57e8edbfb703e8bba018755ce64ad1627e1a310bd",
+          "hex": "f101231a0178001f370078001f1e0000"
+        },
+        "inventory": {
+          "path": "snes-rescue-world-inventory.bin",
+          "address": "0x2400",
+          "size": 512,
+          "sha256": "e37bb0c09dfda29ef43a822273cd6e562c656078717ba2e3b1f7751d272bdb7f"
+        },
+        "characters": {
+          "path": "snes-rescue-world-characters.bin",
+          "address": "0x2600",
+          "size": 560,
+          "sha256": "cc4ed868406c0f543d696efd4f371cd1c4d5a03308e2044e4af873ab0e128648"
+        },
+        "roster": {
+          "path": "snes-rescue-world-roster.bin",
+          "address": "0x2980",
+          "size": 9,
+          "sha256": "70031e9d197afa8ded8116485407ff73ce0773b9994d120947103fdbf12e8f5b",
+          "hex": "000284840180808080"
+        },
+        "joined": {
+          "path": "snes-rescue-world-joined.bin",
+          "address": "0x29af",
+          "size": 1,
+          "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e",
+          "hex": "e8"
+        },
+        "events": {
+          "path": "snes-rescue-world-events.bin",
+          "address": "0x10000",
+          "size": 512,
+          "sha256": "caf976a22d0fece1c4b73967ddb84bd7fa79b22b05711a2d965ae1c760a5bd42",
+          "counter": 28,
+          "ff": 22
+        }
+      }
+    }
+  },
+  "workaround_extended_observation": {
+    "evidence_manifest": "data/retroarch_runtime_workaround.json",
+    "provenance": "Reported by root runtime operator; this record adds the longer bounded observation to the earlier static/short-window manifest.",
+    "owned_pid": 52901,
+    "last_cua_wake_utc": "2026-09-26T04:38:13Z",
+    "workaround_active_since_utc": "2026-09-26T04:38:19Z",
+    "observed_through_utc": "2026-09-26T05:49:17Z",
+    "result": "Normal puzzle, Yakra, castle departure/farewell, and world-save gameplay continued without another CUA wake during this window.",
+    "limits": "Occasional UDP and screenshot latency remained. This is not a caffeinate-only result, a universal emulator fix, or proof of exact real-time pacing."
+  },
+  "static_evidence": [
+    "data/snes_rescue_scene_evidence.json",
+    "data/ds_rescue_scene_evidence.json"
   ]
 }

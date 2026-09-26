@@ -925,5 +925,343 @@
       }
     ],
     "scope": "The count width is confirmed. No semantic meaning is assigned to the fourth byte."
+  },
+  "snes_battle_tail_and_menu_hp": {
+    "recorded_at": "2026-09-26",
+    "method": "Read-only tracing of local SNES disassembly, verification of instruction bytes against the US ROM, and comparison of existing normal-gameplay RAM captures with a normal save and fresh reload. No ROM/save payload is included.",
+    "source": {
+      "local_path": "local-data/roms/chrono-trigger/snes/Chrono Trigger (USA) [SNES].sfc",
+      "size": 4194304,
+      "sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9",
+      "mapping": "Unheadered HiROM; CPU address masked with 0x3FFFFF gives ROM file offset.",
+      "local_disassembly_root": "local-data/references/dscotton-ct-disassembly"
+    },
+    "finding": "Saved character bytes +0x41..0x4E contain retained battle-derived elemental/equipment caches. Their all-FF pre-battle value is not evidence of an uninitialized recruitment flag. Battle work +0x3F..0x40 temporarily holds elemental modifiers; the menu later replaces those two bytes in the live character record with effective maximum HP.",
+    "record_addresses": {
+      "live_character": "0x7E2600 + character_id * 0x50",
+      "save_character": "selected_slot + 0x200 + character_id * 0x50",
+      "battle_work": "0x7E5E2D + active_party_index * 0x80",
+      "frog_live_tail": "0x7E2781..0x7E278E",
+      "frog_slot_local_tail": "0x381..0x38E"
+    },
+    "verified_rom_sequences": [
+      {
+        "cpu_start": "0xFDAE52",
+        "cpu_end_inclusive": "0xFDAE98",
+        "rom_offset": "0x3DAE52",
+        "size": 71,
+        "sha256": "491e4819b830e21bc875ea8cc82ded3027f7b14ac17784e2e3b09ea6a631923d",
+        "finding": "Copies the complete 0x50-byte live character record into the active battle work record, then zero-fills work +0x50..0x7F.",
+        "local_disassembly_reference": "bank_FD.asm:812"
+      },
+      {
+        "cpu_start": "0xC1FAC1",
+        "cpu_end_inclusive": "0xC1FB54",
+        "rom_offset": "0x01FAC1",
+        "size": 148,
+        "sha256": "5c7e8d85d19acd4d3e9898046cccf26c5db4008c458f6dbda161c0f9c7cc4831",
+        "finding": "Battle initialization loads all three active character records, then calls elemental initialization for each active work record.",
+        "local_disassembly_reference": "bank_C1.asm:31935"
+      },
+      {
+        "cpu_start": "0xFDB3FE",
+        "cpu_end_inclusive": "0xFDB437",
+        "rom_offset": "0x3DB3FE",
+        "size": 58,
+        "sha256": "dd47c49f6339480fc40e2ffdb832b547978d055cfb2b5bf70e0f6c532ce68e76",
+        "finding": "For active participants, initializes work +0x3F..0x42 to 4 and changes the innate-element entry to 5. Element order follows record+0x01 bits 0x80,0x40,0x20,0x10.",
+        "local_disassembly_reference": "bank_FD.asm:1646"
+      },
+      {
+        "cpu_start": "0xC1CF69",
+        "cpu_end_inclusive": "0xC1CFBD",
+        "rom_offset": "0x01CF69",
+        "size": 85,
+        "sha256": "4a248aaba9b4819de33adaa449e537ab68ba776c1d731aced02940f009a9f256",
+        "finding": "Gear record byte5 high-nibble element flags select work +0x3F..0x42; low nibble is added to selected modifier bytes. This follows elemental initialization.",
+        "local_disassembly_reference": "bank_C1.asm:26366"
+      },
+      {
+        "cpu_start": "0xC1FC08",
+        "cpu_end_inclusive": "0xC1FC43",
+        "rom_offset": "0x01FC08",
+        "size": 60,
+        "sha256": "a13f4c8fb62b6cda2476844aa9414deb52454efeede31c16a696c29a758d1fab",
+        "finding": "Equipment cache setup requests weapon+0x29 -> work+0x43 for six bytes, helmet+0x27 -> work+0x70 for three, armor+0x28 -> work+0x48 for three, accessory+0x2A -> work+0x4B for four. Armor overwrites the sixth copied weapon byte.",
+        "local_disassembly_reference": "bank_C1.asm:32073"
+      },
+      {
+        "cpu_start": "0xC1CF15",
+        "cpu_end_inclusive": "0xC1CF50",
+        "rom_offset": "0x01CF15",
+        "size": 60,
+        "sha256": "0ac9a1d11704594daa82c2d37f9d427a793c9612d928867d1944b66565044b8a",
+        "finding": "For each of three party work records, reads the equipment ID, resolves its ROM record through FDB033, and copies the requested bytes from bank CC. The local label mentioning CharInitData does not mean character initialization here.",
+        "local_disassembly_reference": "bank_C1.asm:26308"
+      },
+      {
+        "cpu_start": "0xFDB033",
+        "cpu_end_inclusive": "0xFDB0B4",
+        "rom_offset": "0x3DB033",
+        "size": 130,
+        "sha256": "0672dc651cf62bf44f07de9f2fa4ac2e5c7b8ce68cdc4790b96a396b7dc9a707",
+        "finding": "Equipment ID dispatcher: weapon IDs below0x5A use CC0262+id*5, armor IDs0x5A..0x7A use CC047E+(id-0x5A)*3, helmet IDs0x7B..0x93 use CC04E1+(id-0x7B)*3, accessory IDs0x94..0xBB use CC052C+(id-0x94)*4.",
+        "local_disassembly_reference": "bank_FD.asm:1085"
+      },
+      {
+        "cpu_start": "0xC1EF3A",
+        "cpu_end_inclusive": "0xC1EFBB",
+        "rom_offset": "0x01EF3A",
+        "size": 130,
+        "sha256": "b494da1f1d274ca151df568085c1646dc77152b8c9eecb1c1a703fb1b582b394",
+        "finding": "Elemental damage consumer chooses work+0x3F..0x42 by attack element, then scales damage using the selected modifier. Water selects+0x41 and fire+0x42.",
+        "local_disassembly_reference": "bank_C1.asm:30488"
+      },
+      {
+        "cpu_start": "0xC1FC5D",
+        "cpu_end_inclusive": "0xC1FC97",
+        "rom_offset": "0x01FC5D",
+        "size": 59,
+        "sha256": "4b3f3820bc247f23f52c62a8126c9904e7bf369b07b43ca1c5b3a35c76144a35",
+        "finding": "Armor cache+0x48 and helmet cache+0x70 contribute to defense; accessory cache+0x4C bit0x40 and+0x4D select a stat bonus.",
+        "local_disassembly_reference": "bank_C1.asm:32119"
+      },
+      {
+        "cpu_start": "0xC1FD27",
+        "cpu_end_inclusive": "0xC1FD52",
+        "rom_offset": "0x01FD27",
+        "size": 44,
+        "sha256": "9375920bf8046c0805f4371dda6d6821bb070a2d3554aba69607f169b90f43d9",
+        "finding": "Backs up work maxHP+0x05 for all three PCs to B316/B318/B31A, then applies HP-accessory effects. Battle maxHP uses+0x05, not the elemental bytes+0x3F..0x40.",
+        "local_disassembly_reference": "bank_C1.asm:32213"
+      },
+      {
+        "cpu_start": "0xC183BB",
+        "cpu_end_inclusive": "0xC183FE",
+        "rom_offset": "0x0183BB",
+        "size": 68,
+        "sha256": "1563ad9e39f83ea0bcc358f26a509bd265e23d381f31573cefca6dc904d23990",
+        "finding": "Victory restores work maxHP+0x05 from backups, awards progression, clears status, and copies work records to live records. It does not restore+0x3F..0x40 to HP here.",
+        "local_disassembly_reference": "bank_C1.asm:16487"
+      },
+      {
+        "cpu_start": "0xC1B442",
+        "cpu_end_inclusive": "0xC1B487",
+        "rom_offset": "0x01B442",
+        "size": 70,
+        "sha256": "db022f8c6940837fa2325dd6b0bbf8832ddd5919303dcbed590a5ffd49b930b2",
+        "finding": "Copies the first0x50 bytes of each active party work record directly to live7E2600+id*0x50, retaining tail caches and temporary elemental bytes.",
+        "local_disassembly_reference": "bank_C1.asm:22726"
+      },
+      {
+        "cpu_start": "0xC28139",
+        "cpu_end_inclusive": "0xC2813B",
+        "rom_offset": "0x028139",
+        "size": 3,
+        "sha256": "75eef8576b26972dad2b06c86ca1bf0d7ca749387a43f957adb00844d05bb41c",
+        "finding": "Menu initialization calls C29875, whose C29977 call recomputes all character stats.",
+        "local_disassembly_reference": "bank_C2.asm:11967"
+      },
+      {
+        "cpu_start": "0xC29973",
+        "cpu_end_inclusive": "0xC29979",
+        "rom_offset": "0x029973",
+        "size": 7,
+        "sha256": "1b95d92dea17cf46efec9be5e9fb01ee07461a38fad1de24db279c4601776596",
+        "finding": "Item-info/menu initialization calls the all-character recompute routine C299B2.",
+        "local_disassembly_reference": "bank_C2.asm:15076"
+      },
+      {
+        "cpu_start": "0xC299B2",
+        "cpu_end_inclusive": "0xC299C9",
+        "rom_offset": "0x0299B2",
+        "size": 24,
+        "sha256": "96f272ad59db9c31e8d7b3226a7ced90d062ca0f6b306affb5c935be9f9de1c6",
+        "finding": "Loops character IDs0 through6; loads each record and calls C29137. This includes inactive/unjoined characters.",
+        "local_disassembly_reference": "bank_C2.asm:15112"
+      },
+      {
+        "cpu_start": "0xC29295",
+        "cpu_end_inclusive": "0xC292C0",
+        "rom_offset": "0x029295",
+        "size": 44,
+        "sha256": "143d7a34109912a25bf2834845bcbe9231d45063712311424ed89aac436f56a4",
+        "finding": "Reads base maxHP from display-buffer+0x05, applies accessory A0/A1 bonus, clamps999, and stores effective maxHP to9B25.",
+        "local_disassembly_reference": "bank_C2.asm:14273"
+      },
+      {
+        "cpu_start": "0xC29137",
+        "cpu_end_inclusive": "0xC2916D",
+        "rom_offset": "0x029137",
+        "size": 55,
+        "sha256": "0b5c974a7eff44ce29daa231d38f78deb9347c1bfe6f0401b8880b4eb880c9e9",
+        "finding": "Recomputes equipment stats and copies11 bytes9B1C..9B26 to live character+0x36..0x40. Effective maxHP9B25 lands at+0x3F; bytes+0x41..0x4E are outside the copy.",
+        "local_disassembly_reference": "bank_C2.asm:14120"
+      },
+      {
+        "cpu_start": "0xC28E82",
+        "cpu_end_inclusive": "0xC28EAA",
+        "rom_offset": "0x028E82",
+        "size": 41,
+        "sha256": "66e0fc396e16eb14598f3ec9ba47e1fb155b091e65b58b3c21830cc7d7738534",
+        "finding": "Menu HP-item consumer reads effective maximum HP at live character+0x3F and clamps currentHP+0x03 against it.",
+        "local_disassembly_reference": "bank_C2.asm:13753"
+      }
+    ],
+    "frog_exact_tail_derivation": {
+      "observed_tail_hex": "05 04 06 00 17 00 00 10 00 00 00 40 03 00",
+      "equipment_ids": {
+        "helmet": "0x7D",
+        "armor": "0x5D",
+        "weapon": "0x3B",
+        "accessory": "0x97"
+      },
+      "fields": [
+        {
+          "character_offsets": "0x41..0x42",
+          "hex": "05 04",
+          "meaning": "Water and fire elemental modifiers. Frog record+0x01 is0x24, so innate water bit0x20 selects5; fire stays4 for this loadout."
+        },
+        {
+          "character_offsets": "0x43..0x47",
+          "hex": "06 00 17 00 00",
+          "meaning": "Five retained weapon descriptor bytes.",
+          "rom_cpu_address": "0xCC0389",
+          "rom_bytes_sha256": "d6311d5c28301d03ae1a89ca0d25aed60c9d8b775cc03fa731f2dc233efac040"
+        },
+        {
+          "character_offsets": "0x48..0x4A",
+          "hex": "10 00 00",
+          "meaning": "Three armor descriptor bytes.",
+          "rom_cpu_address": "0xCC0487",
+          "rom_bytes_sha256": "b3e5e46cae04efa2320a4a5febe7ab238c01d08d2a5127685ed9d92e359a5517"
+        },
+        {
+          "character_offsets": "0x4B..0x4E",
+          "hex": "00 40 03 00",
+          "meaning": "Four accessory descriptor bytes.",
+          "rom_cpu_address": "0xCC0538",
+          "rom_bytes_sha256": "2aa3106188829c4a4682d7c9419e163bb3760783ec439ee76ad567c20278cedb"
+        }
+      ]
+    },
+    "runtime_temporal_comparison": [
+      {
+        "local_path": "local-data/runtime-probe/rescue-transport-20260925/snes-yakra-won-characters.bin",
+        "size": 560,
+        "sha256": "cc4ed868406c0f543d696efd4f371cd1c4d5a03308e2044e4af873ab0e128648",
+        "characters": {
+          "0": {
+            "offset_3f_through_42_hex": "05 04 04 04",
+            "tail_41_through_4e_hex": "04 04 07 00 0a 00 00 0a 00 00 00 40 03 00"
+          },
+          "2": {
+            "offset_3f_through_42_hex": "04 04 04 05",
+            "tail_41_through_4e_hex": "04 05 07 00 14 00 00 0a 00 00 00 00 00 00"
+          },
+          "4": {
+            "offset_3f_through_42_hex": "04 04 05 04",
+            "tail_41_through_4e_hex": "05 04 06 00 17 00 00 10 00 00 00 40 03 00"
+          }
+        }
+      },
+      {
+        "local_path": "local-data/runtime-probe/rescue-transport-20260925/snes-castle-arrival-characters.bin",
+        "size": 560,
+        "sha256": "cc4ed868406c0f543d696efd4f371cd1c4d5a03308e2044e4af873ab0e128648",
+        "characters": {
+          "0": {
+            "offset_3f_through_42_hex": "05 04 04 04",
+            "tail_41_through_4e_hex": "04 04 07 00 0a 00 00 0a 00 00 00 40 03 00"
+          },
+          "2": {
+            "offset_3f_through_42_hex": "04 04 04 05",
+            "tail_41_through_4e_hex": "04 05 07 00 14 00 00 0a 00 00 00 00 00 00"
+          },
+          "4": {
+            "offset_3f_through_42_hex": "04 04 05 04",
+            "tail_41_through_4e_hex": "05 04 06 00 17 00 00 10 00 00 00 40 03 00"
+          }
+        }
+      },
+      {
+        "local_path": "local-data/runtime-probe/rescue-transport-20260925/snes-frog-departed-characters.bin",
+        "size": 560,
+        "sha256": "cc4ed868406c0f543d696efd4f371cd1c4d5a03308e2044e4af873ab0e128648",
+        "characters": {
+          "0": {
+            "offset_3f_through_42_hex": "05 04 04 04",
+            "tail_41_through_4e_hex": "04 04 07 00 0a 00 00 0a 00 00 00 40 03 00"
+          },
+          "2": {
+            "offset_3f_through_42_hex": "04 04 04 05",
+            "tail_41_through_4e_hex": "04 05 07 00 14 00 00 0a 00 00 00 00 00 00"
+          },
+          "4": {
+            "offset_3f_through_42_hex": "04 04 05 04",
+            "tail_41_through_4e_hex": "05 04 06 00 17 00 00 10 00 00 00 40 03 00"
+          }
+        }
+      },
+      {
+        "local_path": "local-data/runtime-probe/rescue-transport-20260925/snes-rescue-world-characters.bin",
+        "size": 560,
+        "sha256": "cc4ed868406c0f543d696efd4f371cd1c4d5a03308e2044e4af873ab0e128648",
+        "characters": {
+          "0": {
+            "offset_3f_through_42_hex": "05 04 04 04",
+            "tail_41_through_4e_hex": "04 04 07 00 0a 00 00 0a 00 00 00 40 03 00"
+          },
+          "2": {
+            "offset_3f_through_42_hex": "04 04 04 05",
+            "tail_41_through_4e_hex": "04 05 07 00 14 00 00 0a 00 00 00 00 00 00"
+          },
+          "4": {
+            "offset_3f_through_42_hex": "04 04 05 04",
+            "tail_41_through_4e_hex": "05 04 06 00 17 00 00 10 00 00 00 40 03 00"
+          }
+        }
+      },
+      {
+        "local_path": "local-data/runtime-probe/rescue-transport-20260925/snes-post-rescue-fresh-reload-characters.bin",
+        "size": 560,
+        "sha256": "dfafeaee823a377d2adea060028081f003d4a819f693b4e649698aefd72b6f15",
+        "characters": {
+          "0": {
+            "offset_3f_through_42_hex": "94 00 04 04",
+            "tail_41_through_4e_hex": "04 04 07 00 0a 00 00 0a 00 00 00 40 03 00"
+          },
+          "2": {
+            "offset_3f_through_42_hex": "7f 00 04 05",
+            "tail_41_through_4e_hex": "04 05 07 00 14 00 00 0a 00 00 00 00 00 00"
+          },
+          "4": {
+            "offset_3f_through_42_hex": "8c 00 05 04",
+            "tail_41_through_4e_hex": "05 04 06 00 17 00 00 10 00 00 00 40 03 00"
+          }
+        }
+      }
+    ],
+    "normal_save_proof": {
+      "local_path": "local-data/runtime-probe/rescue-transport-20260925/snes-post-rescue.srm",
+      "size": 8192,
+      "sha256": "28d0121636232da9aab0b02d58be8ed3c9decd0cf381409ce5574ed3551bdb08",
+      "slot_1_based": 2,
+      "slot_file_offset": "0x0A00",
+      "frog_record_file_offset": "0x0D40",
+      "frog_base_max_hp": 140,
+      "frog_effective_max_hp": 140,
+      "frog_tail_hex": "05 04 06 00 17 00 00 10 00 00 00 40 03 00",
+      "comparison": "Normal save and fresh-reload capture agree: effectiveHP140 (8C00), water/fire0504, and the equipment cache unchanged. The prior world RAM capture still held0404 in+3F..40 before menu recomputation."
+    },
+    "preservation_conclusion": {
+      "scope": "For these specific SNES bytes+0x41..0x4E, battle initialization rebuilds the active character element/equipment caches before the traced battle consumers use them. Preserving an original template FF tail therefore does not retain FF for those consumers in the next normal battle.",
+      "policy": "This finding does not authorize masking or writing the tail. Preserve it under current ownership rules.",
+      "limits": [
+        "No future Frog rejoin was played in this investigation; the conclusion is about the traced initialization and consumers, not a universal future-gameplay guarantee.",
+        "No DS counterpart for this SNES tail has been independently established here. Do not infer shared tail offsets or copy these caches across platforms.",
+        "This conclusion does not apply to any other opaque character bytes."
+      ]
+    }
   }
 }

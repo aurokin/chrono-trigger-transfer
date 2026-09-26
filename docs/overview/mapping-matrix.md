@@ -176,8 +176,8 @@ fingerprint. Other event bits, location, roster, and opaque bytes stay bound;
 the extra SNES family records a different secondary X rather than relaxing
 secondary-location ownership.
 
-All character, equipment, name, tech, and ordinary inventory writes must
-complete without loss or preservation. Template key preservation is explicit.
+All character, equipment, name, tech, gold, save-count, and ordinary inventory
+writes must complete without loss or preservation. Template key preservation is explicit.
 Failed guards create an error and prevent output. The
 [checkpoint model](../../data/cathedral_checkpoint_model.json) defines exact
 masks; [DS scene evidence](../../data/ds_cathedral_scene_evidence.json) binds the

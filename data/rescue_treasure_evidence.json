@@ -1494,5 +1494,16 @@
     "source": "local-data/runtime-probe/rescue-transport-20260925/treasure-control/immediate-game-saved.sav",
     "source_sha256": "69bcf8f4b54e73e1b2e6d8b76df11d154b73a9aa1b060e747c5ff3a4c607a371",
     "admission": "These SNES descendants are runtime acceptance artifacts, not additional accepted source fingerprint families. The battle endpoint has moved to world35,35; unknown fingerprints still fail closed."
+  },
+  "repeatable_corrected_return": {
+    "manifest": "data/repeatable_transport_cases.json",
+    "report_path": "local-data/runtime-probe/rescue-transport-20260925/treasure-eight-case-validation.json",
+    "report_sha256": "2c80b47042915fdc8d87b48b0da85366edbdff348e009ed149f2fbe15cefc993",
+    "case_count": 8,
+    "all_passed": true,
+    "corrected_return_case": "ds-to-snes-cathedral_experimental-corrected-treasure-return",
+    "corrected_return_output_sha256": "eaa0f926c3d3bd55a8352a3dbe285c0c06683a103b49f1f2681efcb445e6db0a",
+    "runtime_input_matches": true,
+    "scope": "Offline checksum, exact expected ordinary counts and declared-byte ownership checks. Gameplay evidence is separate above."
   }
 }

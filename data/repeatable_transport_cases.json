@@ -162,6 +162,29 @@
         "198": 7,
         "199": 2
       }
+    },
+    {
+      "id": "ds-to-snes-cathedral_experimental-corrected-treasure-return",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/rescue-transport-20260925/treasure-control/immediate-game-saved.sav",
+        "sha256": "69bcf8f4b54e73e1b2e6d8b76df11d154b73a9aa1b060e747c5ff3a4c607a371",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/character-fidelity-20260921/story-snes-before.srm",
+        "sha256": "d1c79c29342ad3328e25123356bf19385219a1865ae3ef5705ab22d2fdd03f1e",
+        "slot": 2
+      },
+      "profile": "chrono_trigger.snes.cathedral_experimental",
+      "expected_ordinary_counts": {
+        "31": 1,
+        "149": 1,
+        "151": 1,
+        "189": 21,
+        "198": 7,
+        "199": 2
+      }
     }
   ]
 }

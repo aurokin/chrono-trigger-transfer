@@ -97,3 +97,11 @@ Cathedral profiles; their historical runtime results remain historical, and
 new game-written return families must be observed before admission. The rescue
 policy has synthetic write-boundary and substage-rejection tests but has no
 registered profile or accepted native rescue reference yet.
+
+The corrected Cathedral output now passes immediate DS save/fresh reload and
+both castle chest interactions: each reports empty without awarding anything.
+That frozen game-written DS save converts back to the original SNES template;
+immediate save/fresh reload and a forest battle/save/fresh reload pass. The
+corrected return is an explicit eighth fixture in
+`data/repeatable_transport_cases.json`, which reproduces the runtime-tested
+output exactly. These checks close the treasure correction, not rescue transport.

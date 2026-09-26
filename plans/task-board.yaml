@@ -249,7 +249,7 @@ tasks:
       - Partially completed. Timer mapped to DS u32le seconds at 0x0D4C + mirror at 0x21E8.
       - DS adapter / inspection now decode timer, map ID, and packed position into canonical progress fields on checksum-valid slots while leaving era under exploration for corpus validation.
       - Map ID and packed position are corroborated on DS read-side; default location writes remain blocked, with an opt-in exact Cathedral coordinate exception.
-      - Story counter, organ bit, and nine-entry roster/joined mappings have independent DS/SNES traces; seven native Cathedral references under model version 2 guard the implemented experimental profiles.
+      - Story counter, organ bit, and nine-entry roster/joined mappings have independent DS/SNES traces; eight Cathedral references under model version 2 guard the implemented experimental profiles.
       - DS 0x204A is an independently consumed u8, corrected from u16 decoding; its era interpretation remains unconfirmed and 0x204B stays separate.
       - Cathedral profiles write counter 0x15, organ state 0x00/0x10, roster/joined state, and X/Y (25,35) on matching map 0x01F1; validated ordinary inventory is normalized, while key state, unrelated events, secondary locations, and opaque bytes remain signature-bound.
       - Default progress writes timer only; checkpoint guards require complete character/name/tech and strict ordinary inventory writes without coupled loss or preservation, otherwise the whole output is blocked with an error.
@@ -402,7 +402,7 @@ release_gates:
   cathedral_experimental:
     requires: [CT-007, CT-013]
     permits:
-      - fingerprint_bound_cathedral_counter_organ_roster_joined_xy_write
+      - fingerprint_bound_cathedral_counter_organ_castle_pickups_roster_joined_xy_write
       - raw_validated_source_exact_shared_ordinary_inventory_write
     forbids:
       - arbitrary_story_or_location_write
@@ -410,8 +410,8 @@ release_gates:
       - partial_output_after_checkpoint_guard_failure
     notes:
       - Opt-in chrono_trigger.ds.cathedral_experimental and chrono_trigger.snes.cathedral_experimental only; defaults are unchanged.
-      - Source must match a recorded post-Frog, post-organ, or SNES post_organ_return family; target must match the original pre-Frog family.
-      - Model version 2 uses seven native reference fingerprints; validated ordinary counts and proven scratch/RNG may vary, while ordered SNES keys, full DS key bytes, secondary locations, and opaque state remain bound.
+      - Source must match a recorded post-Frog, post-organ, SNES post_organ_return, or DS post_organ_treasure_return family; target must match the original pre-Frog family.
+      - Model version 2 uses eight reference fingerprints, including the corrected game-written DS return; validated ordinary counts and proven scratch/RNG may vary, while ordered SNES keys, full DS key bytes, secondary locations, and opaque state remain bound.
       - Complete loss-free and preservation-free coupled character/name/tech and strict ordinary inventory writes are required; target key preservation is explicit.
       - CT-017 bounded repeated-inventory acceptance is complete, including normal saves and fresh-process gameplay reloads in SNES and the final DS leg. Ordinary inventory profiles still preserve template progression.
       - CT-016 and CT-017 bounded runtime acceptance is complete for the recorded US fixtures; CT-011 and CT-012 remain partial and general faithful transport is unproven.

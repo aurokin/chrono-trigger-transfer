@@ -640,6 +640,20 @@ Unrepresentable equipment or EXP preserves the entire destination character.
 Tech state transfers as a guarded unit, preserving opaque bits. Active-party
 changes under the default profile only reorder the same unique members; other changes preserve the target
 and report loss. Default story/location and party availability remain template state.
+Inactive roster bytes `0x80..0x86` retain a character identity and are preserved
+at their template positions. A departure encoding such as `[00,02,84]` therefore
+decodes as Crono and Lucca; reordering them leaves `84` intact. Inactive holes do
+not hide later active members. Unknown IDs `0x87..0xFF` or missing/inconsistent
+native positions prevent sparse-party reordering. This follows the static
+[SNES](../../data/snes_rescue_scene_evidence.json) and
+[DS](../../data/ds_rescue_scene_evidence.json) rescue handlers; native departure
+save/reload validation is still pending.
+
+Names that cannot fit the destination encoding preserve that individual template
+name and report the lost source text. SNES has six encoded glyphs; DS has ten
+Shift_JIS bytes. For example, four SNES ellipsis glyphs expand to twelve periods
+and cannot fit the DS field. See [partial round-trip invariants](roundtrip-invariants.md).
+
 The opt-in Cathedral exception is described above. Reverse
 default JSON reports describe each unsupported field and DS-only loss:
 - DS-only/unmapped items and resources such as cat food are reported as losses.

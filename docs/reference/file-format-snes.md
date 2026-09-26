@@ -175,9 +175,24 @@ fractional seconds, caps at `99:59:59`, and clears the overflow flag when writin
 a representable time. See the ROM-backed evidence in
 [runtime mapping corrections](../implementation/runtime-mapping-corrections.md).
 
-### Party empty sentinel
+### Active and inactive party IDs
 
 `EpochEditor` also treats `0x80` as the empty-party sentinel in SNES SRAM party slots. [SRC-17]
+
+That historical UI convention is narrower than the native encoding. Active IDs
+are `0x00..0x06`; `0x80..0x86` retain the same character identity with the inactive
+bit set. Removal at `C28CA2` shifts active entries and ORs `0x80` into the vacated
+slot at `C28CB7`; `C28CF7` marks an existing roster occurrence inactive. See the
+[rescue-scene producer evidence](../../data/snes_rescue_scene_evidence.json).
+The roster rebuild at `C2816A` skips high-bit entries while scanning the roster;
+see the [roster consumer evidence](../../data/story_roster_static_evidence.json).
+
+Adapters omit valid inactive entries from the active-name list but retain all
+native bytes and positions, including inactive holes and repeated inactive
+identities. `0x87..0xFF` remain unknown. Ordinary conversion reorders only the
+same active members at the template's active positions; it never changes `0x84`
+into `0x80`. Native departure save/reload validation remains pending; these static
+facts do not establish a complete rescue checkpoint.
 
 ## Adapter API recommendation
 

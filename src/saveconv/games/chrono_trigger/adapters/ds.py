@@ -65,8 +65,11 @@ from saveconv.games.chrono_trigger.ir import (
     ProgressCanonicalDict,
 )
 from saveconv.games.chrono_trigger.verified_party import (
-    PARTY_EMPTY_SENTINEL,
+    PARTY_EMPTY_SENTINEL as PARTY_EMPTY_SENTINEL,
+)
+from saveconv.games.chrono_trigger.verified_party import (
     PARTY_ID_TO_NAME,
+    PARTY_INACTIVE_IDS,
 )
 
 HEADER_SIZE: Final[int] = 0x28
@@ -547,14 +550,9 @@ def decode_party(slot_bytes: bytes) -> DecodedParty:
     raw_ids = tuple(slot_bytes[PARTY_OFFSET : PARTY_OFFSET + PARTY_SIZE])
     active: list[str] = []
     unknown_ids: list[int] = []
-    trailing_padding = False
-    for index, value in enumerate(raw_ids):
-        if value == PARTY_EMPTY_SENTINEL:
-            trailing_padding = True
+    for value in raw_ids:
+        if value in PARTY_INACTIVE_IDS:
             continue
-        if trailing_padding:
-            unknown_ids.extend(raw_ids[index:])
-            break
         name = PARTY_ID_TO_NAME.get(value)
         if name is None:
             unknown_ids.append(value)

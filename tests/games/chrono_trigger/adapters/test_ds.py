@@ -344,15 +344,15 @@ def test_party_decoder_handles_empty_sentinel() -> None:
     assert party.unknown_ids == ()
 
 
-def test_party_decoder_rejects_non_trailing_empty_padding_marker() -> None:
+def test_party_decoder_keeps_active_positions_after_inactive_identity() -> None:
     slot = bytearray(_make_slot())
     slot[PARTY_OFFSET : PARTY_OFFSET + 3] = bytes((PARTY_EMPTY_SENTINEL, 2, 4))
 
     party = decode_party(bytes(slot))
 
     assert party.raw_ids == (PARTY_EMPTY_SENTINEL, 2, 4)
-    assert party.active == ()
-    assert party.unknown_ids == (2, 4)
+    assert party.active == ("Lucca", "Frog")
+    assert party.unknown_ids == ()
 
 
 def test_party_decoder_preserves_unknown_ids() -> None:

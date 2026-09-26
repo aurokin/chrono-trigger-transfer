@@ -20,6 +20,7 @@ from saveconv.games.chrono_trigger.ir import (
     OpaqueDict,
     PositionDict,
 )
+from saveconv.games.chrono_trigger.verified_party import PARTY_INACTIVE_IDS
 
 FILE_SIZE: Final[int] = 0x2000
 SLOT_SIZE: Final[int] = 0x0A00
@@ -542,7 +543,7 @@ def decode_party(slot_bytes: bytes) -> DecodedParty:
     raw_ids = tuple(slot_bytes[PARTY_OFFSET : PARTY_OFFSET + 3])
     unknown_ids: list[int] = []
     for value in raw_ids:
-        if value == PARTY_EMPTY_SENTINEL:
+        if value in PARTY_INACTIVE_IDS:
             continue
         name = PARTY_ID_TO_NAME.get(value)
         if name is not None:

@@ -62,8 +62,10 @@ trace the coupled event and return-location consumers, implement only confirmed
 writes, and complete an original-template gameplay round trip. Include a later
 level-up and tech-learning transition in that trajectory to exercise the current
 character mappings. Do not generalize the existing fingerprints before this
-evidence exists. CT-014's remaining name/resource/timer invariants should be
-closed alongside that integration work.
+evidence exists. CT-014's name/resource/timer and disabled-group invariants are
+now defined and tested in [partial round-trip invariants](roundtrip-invariants.md).
+The active evidence and runtime sequence is in the
+[rescue work block](../../plans/rescue-transport.md).
 
 For each additional checkpoint family, choose a known-good SNES save and a DS
 template at a corresponding story point, then repeat the acceptance sequence.
@@ -117,7 +119,7 @@ independent DS scene-consumer traces and seven strict native reference
 fingerprints. The experimental profiles own only the recorded counter, organ
 state, nine-entry roster, joined mask, and same-map coordinates. The original-template
 return experiment closes CT-016's bounded acceptance. Broaden to other checkpoints
-only with new evidence; CT-011, CT-012, and CT-014 remain partial.
+only with new evidence; CT-011 and CT-012 remain partial.
 DS `0x204A` is read as u8; its interpretation as an era remains unconfirmed.
 
 Promote one evidence-backed field family at a time, with a focused behavioral

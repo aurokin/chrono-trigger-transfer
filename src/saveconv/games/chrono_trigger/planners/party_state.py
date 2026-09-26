@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import cast
+
 from saveconv.core.plans.conversion_plan import (
     ConversionPlan,
     PlanIssue,
@@ -10,6 +12,30 @@ from saveconv.core.plans.conversion_plan import (
     PreservedTargetFeature,
 )
 from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
+from saveconv.games.chrono_trigger.verified_party import PARTY_ID_TO_NAME, PARTY_INACTIVE_IDS
+
+
+def target_active_party_indices(target: ChronoTriggerIr) -> tuple[int, ...] | None:
+    """Retain native inactive identities and holes; sparse parties need raw positions."""
+
+    active = target.canonical["party"]["active"]
+    raw = target.native["source"]["format_specific"].get("party_ids")
+    if raw is None:
+        return (0, 1, 2) if len(active) == 3 else None
+    if not isinstance(raw, list):
+        return None
+    values = cast(list[object], raw)
+    if len(values) != 3:
+        return None
+    ids: list[int] = []
+    for value in values:
+        if type(value) is not int or value not in PARTY_ID_TO_NAME.keys() | PARTY_INACTIVE_IDS:
+            return None
+        ids.append(value)
+    indices = tuple(index for index, value in enumerate(ids) if value in PARTY_ID_TO_NAME)
+    if [PARTY_ID_TO_NAME[ids[index]] for index in indices] != active:
+        return None
+    return indices
 
 
 def guard_party_reordering(
@@ -39,6 +65,8 @@ def guard_party_reordering(
                 "active party membership differs or contains duplicates; preserve target "
                 "because reserve roster and joined flags are not owned"
             )
+        elif target_active_party_indices(target) is None:
+            reason = "confirmed native target party positions are required to preserve inactive IDs"
     if reason is None:
         return None
     return ConversionPlan(

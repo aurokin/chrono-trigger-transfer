@@ -1,0 +1,720 @@
+{
+  "version": 1,
+  "recorded_at": "2026-09-26",
+  "scope": "Read-only DS Cathedral rescue transition research. This establishes named commands and roster semantics, not a production checkpoint, complete reward ownership, or whole event-buffer equivalence.",
+  "method": "ROM FAT checks, decompressed ARM9 map table, object-function resource offsets, overlay opcode dispatch table, and Capstone 5.0.7 ARM/Thumb disassembly. Extracted payloads remain in ignored local-data.",
+  "sources": {
+    "rom": {
+      "local_path": "local-data/roms/chrono-trigger/ds/Chrono Trigger (USA) (En,Fr) [NDS].nds",
+      "sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5",
+      "game_code": "YQUE",
+      "size": 134217728
+    },
+    "arm9": {
+      "load_address": "0x02000000",
+      "raw_sha256": "0104b19b4b4e596d4b6abb8f72ace6af976daa93b434aa9083d0a2c88133662c",
+      "decompressed_sha256": "4c5b89f97ef65ff14f0da9b3b27412857f875e8b2f9bd4b29233ce2379dddfb5"
+    },
+    "overlays": {
+      "0": {
+        "load_address": "0x20fd800",
+        "raw_sha256": "be4a9bb6ac4b26dd08305039b8c2b1f2b1272bd9169fda554db3017ab91e6400",
+        "decompressed_sha256": "f28b63604ddbc61bd1c781b169d08119a5c9ddc6dec70c1ba52dafdb87166f0a",
+        "raw_size": 69728,
+        "decompressed_size": 111616,
+        "verified_against_rom_file_id": 0
+      },
+      "4": {
+        "load_address": "0x21216e0",
+        "raw_sha256": "d446192aae032005372561db6f0959e00e15b7afffba0a66fce3aab8015a205f",
+        "decompressed_sha256": "017e0056c8c3165b21283f0d262526d6fe9b9297b696822473d20be7da6e5304",
+        "raw_size": 80560,
+        "decompressed_size": 141600,
+        "verified_against_rom_file_id": 4
+      }
+    },
+    "resources": {
+      "0179": {
+        "path": "PS_BIN/Atel/Atel_0179.dat",
+        "file_id": 7934,
+        "rom_start": "0x1f1aa00",
+        "rom_end_exclusive": "0x1f1bdaa",
+        "size": 5034,
+        "sha256": "901bb81748fb6771bb36267c03ad8714b0c03016658fe6a4100bad52fba35a37",
+        "fat_verified": true
+      },
+      "0190": {
+        "path": "PS_BIN/Atel/Atel_0190.dat",
+        "file_id": 7945,
+        "rom_start": "0x1f21400",
+        "rom_end_exclusive": "0x1f21a94",
+        "size": 1684,
+        "sha256": "e46a5bcbbc1ca42d5e8b29abeec032a0141ec590404472c478ddf4b2869b13bc",
+        "fat_verified": true
+      },
+      "0240": {
+        "path": "PS_BIN/Atel/Atel_0240.dat",
+        "file_id": 7990,
+        "rom_start": "0x1f34c00",
+        "rom_end_exclusive": "0x1f35b35",
+        "size": 3893,
+        "sha256": "62aae0e182650594179c2751651bde63cd6d3260c7990cbdba3b7e43a3dc4a39",
+        "fat_verified": true
+      },
+      "0242": {
+        "path": "PS_BIN/Atel/Atel_0242.dat",
+        "file_id": 7992,
+        "rom_start": "0x1f36000",
+        "rom_end_exclusive": "0x1f36afa",
+        "size": 2810,
+        "sha256": "9837e254a6e11c4350b13340a008f9f17f855fe3019ea3cbfe1dfd14824175cc",
+        "fat_verified": true
+      }
+    }
+  },
+  "locations": [
+    {
+      "map_id": "0x81",
+      "reference_label": "Sanctuary",
+      "arm9_record": "0x205a818",
+      "event_id": "0xb1",
+      "resource": "Atel_0177.dat"
+    },
+    {
+      "map_id": "0x82",
+      "reference_label": "Main Hall",
+      "arm9_record": "0x205a82c",
+      "event_id": "0xb2",
+      "resource": "Atel_0178.dat"
+    },
+    {
+      "map_id": "0x83",
+      "reference_label": "Headquarters",
+      "arm9_record": "0x205a840",
+      "event_id": "0xb3",
+      "resource": "Atel_0179.dat"
+    },
+    {
+      "map_id": "0x84",
+      "reference_label": "Royal Guard Hall",
+      "arm9_record": "0x205a854",
+      "event_id": "0xb4",
+      "resource": "Atel_0180.dat"
+    },
+    {
+      "map_id": "0xc6",
+      "reference_label": "Command",
+      "arm9_record": "0x205ad7c",
+      "event_id": "0xbe",
+      "resource": "Atel_0190.dat"
+    },
+    {
+      "map_id": "0x78",
+      "reference_label": "Castle throne room",
+      "arm9_record": "0x205a764",
+      "event_id": "0xf0",
+      "resource": "Atel_0240.dat"
+    },
+    {
+      "map_id": "0x7a",
+      "reference_label": "Queen Room",
+      "arm9_record": "0x205a78c",
+      "event_id": "0xf2",
+      "resource": "Atel_0242.dat"
+    }
+  ],
+  "label_provenance": "Labels are matched to local SNES references; the DS numeric map-to-event associations are independently read from the verified ARM9 table. No DS localized-name table was decoded.",
+  "route": "The SNES reference route is Sanctuary 81 \u2192 Main Hall 82 \u2192 Headquarters 83 \u2192 Royal Guard Hall 84 \u2192 Command C6. DS uses the corresponding event resources. The exact DS exit-coordinate graph and save-point placement have not been independently decoded.",
+  "commands": [
+    {
+      "resource": "0190",
+      "offset": "0x34c",
+      "bytes": "D8 92 40",
+      "function_start": "0x322",
+      "function_end_exclusive": "0x37e",
+      "object_functions": [
+        [
+          8,
+          0
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          8,
+          4
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          8,
+          11
+        ],
+        [
+          8,
+          12
+        ],
+        [
+          8,
+          13
+        ],
+        [
+          8,
+          14
+        ],
+        [
+          8,
+          15
+        ]
+      ],
+      "meaning": "Battle command in object 8 cutscene. Enemy identity and reward table are not independently decoded in this artifact."
+    },
+    {
+      "resource": "0190",
+      "offset": "0x375",
+      "bytes": "56 01 ED 01",
+      "function_start": "0x322",
+      "function_end_exclusive": "0x37e",
+      "object_functions": [
+        [
+          8,
+          0
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          8,
+          4
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          8,
+          11
+        ],
+        [
+          8,
+          12
+        ],
+        [
+          8,
+          13
+        ],
+        [
+          8,
+          14
+        ],
+        [
+          8,
+          15
+        ]
+      ],
+      "meaning": "After the battle sequence, writes 1 to event byte 0x1ED."
+    },
+    {
+      "resource": "0190",
+      "offset": "0x53c",
+      "bytes": "5A 1B",
+      "function_start": "0x504",
+      "function_end_exclusive": "0x54a",
+      "object_functions": [
+        [
+          12,
+          1
+        ]
+      ],
+      "meaning": "Queen interaction advances the story counter to 0x1B."
+    },
+    {
+      "resource": "0190",
+      "offset": "0x53e",
+      "bytes": "E0 78 00 00 1F 1E",
+      "function_start": "0x504",
+      "function_end_exclusive": "0x54a",
+      "object_functions": [
+        [
+          12,
+          1
+        ]
+      ],
+      "meaning": "Requests warp to map 0x78, X=31, Y=30, facing operand 0. DS carries a separate facing byte."
+    },
+    {
+      "resource": "0240",
+      "offset": "0xb73",
+      "bytes": "56 00 ED 01",
+      "function_start": "0xb43",
+      "function_end_exclusive": "0xbac",
+      "object_functions": [
+        [
+          18,
+          0
+        ]
+      ],
+      "meaning": "Castle return scene clears event byte 0x1ED."
+    },
+    {
+      "resource": "0240",
+      "offset": "0xba2",
+      "bytes": "5A 1C D4 04 D1 04",
+      "function_start": "0xb43",
+      "function_end_exclusive": "0xbac",
+      "object_functions": [
+        [
+          18,
+          0
+        ]
+      ],
+      "meaning": "Sets counter 0x1C, removes Frog from active party, then marks his roster entry inactive."
+    },
+    {
+      "resource": "0242",
+      "offset": "0x4a0",
+      "bytes": "D3 01",
+      "function_start": "0x497",
+      "function_end_exclusive": "0x4a4",
+      "object_functions": [
+        [
+          2,
+          14
+        ],
+        [
+          2,
+          15
+        ]
+      ],
+      "meaning": "Queen Room scene adds character 1 (Marle) through the established join service."
+    },
+    {
+      "resource": "0242",
+      "offset": "0xa94",
+      "bytes": "66 02 A1 5A 21",
+      "function_start": "0x98d",
+      "function_end_exclusive": "0xa9b",
+      "object_functions": [
+        [
+          24,
+          0
+        ]
+      ],
+      "meaning": "Clears event A1 bit 0x04 and advances counter to 0x21."
+    },
+    {
+      "resource": "0179",
+      "offset": "0xcbd",
+      "bytes": "65 01 FF",
+      "function_start": "0xc9e",
+      "function_end_exclusive": "0xcd1",
+      "object_functions": [
+        [
+          24,
+          1
+        ]
+      ],
+      "meaning": "HQ interaction sets event FF bit 0x02 after updating two door rectangles."
+    },
+    {
+      "resource": "0179",
+      "offset": "0xf6a",
+      "bytes": "65 02 FF",
+      "function_start": "0xf55",
+      "function_end_exclusive": "0xf92",
+      "object_functions": [
+        [
+          36,
+          1
+        ]
+      ],
+      "meaning": "HQ organ interaction sets event FF bit 0x04 and updates the north passage rectangle."
+    },
+    {
+      "resource": "0179",
+      "offset": "0x1182",
+      "bytes": "65 03 FF",
+      "function_start": "0x116f",
+      "function_end_exclusive": "0x1199",
+      "object_functions": [
+        [
+          46,
+          1
+        ]
+      ],
+      "meaning": "HQ interaction sets event FF bit 0x08 for another door rectangle."
+    },
+    {
+      "resource": "0179",
+      "offset": "0x717",
+      "bytes": "66 03 FF",
+      "function_start": "0x701",
+      "function_end_exclusive": "0x7b2",
+      "object_functions": [
+        [
+          0,
+          0
+        ]
+      ],
+      "meaning": "HQ initialization can clear FF bit 0x08; it is not an unconditional durable puzzle milestone."
+    },
+    {
+      "resource": "0179",
+      "offset": "0x1168",
+      "bytes": "66 03 FF",
+      "function_start": "0x1162",
+      "function_end_exclusive": "0x116f",
+      "object_functions": [
+        [
+          46,
+          0
+        ]
+      ],
+      "meaning": "Object 46 initialization also clears FF bit 0x08."
+    },
+    {
+      "resource": "0179",
+      "offset": "0x7b2",
+      "bytes": "16 FF 02 06 13",
+      "function_start": "0x7b2",
+      "function_end_exclusive": "0x826",
+      "object_functions": [
+        [
+          0,
+          1
+        ]
+      ],
+      "meaning": "HQ reload checks FF bit 0x02 and restores its door rectangles."
+    },
+    {
+      "resource": "0179",
+      "offset": "0x7c9",
+      "bytes": "16 FF 04 06 12",
+      "function_start": "0x7b2",
+      "function_end_exclusive": "0x826",
+      "object_functions": [
+        [
+          0,
+          1
+        ]
+      ],
+      "meaning": "HQ reload checks FF bit 0x04 and restores the north passage."
+    },
+    {
+      "resource": "0179",
+      "offset": "0x7df",
+      "bytes": "16 FF 08 06 0B",
+      "function_start": "0x7b2",
+      "function_end_exclusive": "0x826",
+      "object_functions": [
+        [
+          0,
+          1
+        ]
+      ],
+      "meaning": "HQ reload checks FF bit 0x08 and restores its door rectangle."
+    }
+  ],
+  "instruction_facts": [
+    {
+      "overlay": 4,
+      "address": "0x2125d38",
+      "bytes": "10 5c",
+      "instruction": "ldrb r0, [r2, r0]"
+    },
+    {
+      "overlay": 4,
+      "address": "0x2125d5e",
+      "bytes": "0a f7 5e e8",
+      "instruction": "blx #0x202fe1c"
+    },
+    {
+      "overlay": 4,
+      "address": "0x2125d78",
+      "bytes": "12 68",
+      "instruction": "ldr r2, [r2]"
+    },
+    {
+      "overlay": 4,
+      "address": "0x2125d7a",
+      "bytes": "13 54",
+      "instruction": "strb r3, [r2, r0]"
+    },
+    {
+      "overlay": 4,
+      "address": "0x2126770",
+      "bytes": "29 40",
+      "instruction": "ands r1, r5"
+    },
+    {
+      "overlay": 4,
+      "address": "0x212677a",
+      "bytes": "81 54",
+      "instruction": "strb r1, [r0, r2]"
+    },
+    {
+      "overlay": 4,
+      "address": "0x212dfa8",
+      "bytes": "05 22",
+      "instruction": "movs r2, #5"
+    },
+    {
+      "overlay": 4,
+      "address": "0x212dfbe",
+      "bytes": "d8 f7 94 ea",
+      "instruction": "blx #0x21064e8"
+    },
+    {
+      "overlay": 4,
+      "address": "0x212e32c",
+      "bytes": "02 21",
+      "instruction": "movs r1, #2"
+    },
+    {
+      "overlay": 4,
+      "address": "0x212e338",
+      "bytes": "d8 f7 d6 e8",
+      "instruction": "blx #0x21064e8"
+    },
+    {
+      "overlay": 4,
+      "address": "0x212e6a0",
+      "bytes": "11 40",
+      "instruction": "ands r1, r2"
+    },
+    {
+      "overlay": 4,
+      "address": "0x212e6a2",
+      "bytes": "e9 86",
+      "instruction": "strh r1, [r5, #0x36]"
+    },
+    {
+      "overlay": 4,
+      "address": "0x212e6b0",
+      "bytes": "0a 70",
+      "instruction": "strb r2, [r1]"
+    },
+    {
+      "overlay": 4,
+      "address": "0x212e6c8",
+      "bytes": "13 70",
+      "instruction": "strb r3, [r2]"
+    },
+    {
+      "overlay": 4,
+      "address": "0x212e6d8",
+      "bytes": "01 70",
+      "instruction": "strb r1, [r0]"
+    },
+    {
+      "overlay": 4,
+      "address": "0x212e60e",
+      "bytes": "fc f6 46 e9",
+      "instruction": "blx #0x202a89c"
+    },
+    {
+      "overlay": 4,
+      "address": "0x212e624",
+      "bytes": "21 20",
+      "instruction": "movs r0, #0x21"
+    },
+    {
+      "overlay": 0,
+      "address": "0x21065b4",
+      "bytes": "c3 00 00 eb",
+      "instruction": "bl #0x21068c8"
+    },
+    {
+      "overlay": 0,
+      "address": "0x21065d0",
+      "bytes": "a1 00 00 eb",
+      "instruction": "bl #0x210685c"
+    },
+    {
+      "overlay": 0,
+      "address": "0x2106898",
+      "bytes": "0c 30 de e7",
+      "instruction": "ldrb r3, [lr, ip]"
+    },
+    {
+      "overlay": 0,
+      "address": "0x210689c",
+      "bytes": "80 30 83 e3",
+      "instruction": "orr r3, r3, #0x80"
+    },
+    {
+      "overlay": 0,
+      "address": "0x21068a0",
+      "bytes": "0c 30 ce e7",
+      "instruction": "strb r3, [lr, ip]"
+    },
+    {
+      "overlay": 0,
+      "address": "0x2106930",
+      "bytes": "00 30 dc e7",
+      "instruction": "ldrb r3, [ip, r0]"
+    },
+    {
+      "overlay": 0,
+      "address": "0x2106934",
+      "bytes": "80 30 83 e3",
+      "instruction": "orr r3, r3, #0x80"
+    },
+    {
+      "overlay": 0,
+      "address": "0x2106938",
+      "bytes": "00 30 cc e7",
+      "instruction": "strb r3, [ip, r0]"
+    },
+    {
+      "binary": "ARM9",
+      "address": "0x202a810",
+      "bytes": "00 20 d2 e7",
+      "instruction": "ldrb r2, [r2, r0]"
+    },
+    {
+      "binary": "ARM9",
+      "address": "0x202a814",
+      "bytes": "02 00 51 e1",
+      "instruction": "cmp r1, r2"
+    },
+    {
+      "binary": "ARM9",
+      "address": "0x202a820",
+      "bytes": "03 00 50 e3",
+      "instruction": "cmp r0, #3"
+    },
+    {
+      "binary": "ARM9",
+      "address": "0x202a824",
+      "bytes": "f8 ff ff ba",
+      "instruction": "blt #0x202a80c"
+    },
+    {
+      "binary": "ARM9",
+      "address": "0x202a864",
+      "bytes": "02 00 51 e1",
+      "instruction": "cmp r1, r2"
+    },
+    {
+      "binary": "ARM9",
+      "address": "0x202a870",
+      "bytes": "09 00 50 e3",
+      "instruction": "cmp r0, #9"
+    },
+    {
+      "binary": "ARM9",
+      "address": "0x202e79c",
+      "bytes": "04 10 9f e5",
+      "instruction": "ldr r1, [pc, #4]"
+    },
+    {
+      "binary": "ARM9",
+      "address": "0x202e7a0",
+      "bytes": "00 00 d1 e7",
+      "instruction": "ldrb r0, [r1, r0]"
+    }
+  ],
+  "interpreter": {
+    "dispatch_table": "0x0213EE30",
+    "0x56": "Handler 0x02125D10 reads an immediate byte and a little-endian u16 event offset, then stores through object +0 at 0x02125D7A. This confirms event 0x1ED independently of SNES labels.",
+    "0x66": "Handler 0x021266B8 obtains the complemented mask from ARM9 0x0202E79C; AND at 0x02126770 and store at 0x0212677A clear the requested event bit.",
+    "0xE0": "Handler 0x0212E664 masks the u16 map operand with 0x03FF and stores pending map at object +0x36; subsequent bytes become facing +0x3A, X +0x38, Y +0x39. The established current-location serializer uses object +0x18/+0x1A/+0x1B, so the warp staging tuple must not be mistaken for a second save mirror.",
+    "0xD4": "Handler 0x0212E200 sets party operation 2 and invokes overlay 0 0x021064E8. Its branch at 0x021065B4 calls 0x021068C8, shifts active entries, ORs the final active byte with 0x80, then inserts the removed member in the reserve list.",
+    "0xD1": "Handler 0x0212DF58 sets party operation 5. Dispatcher branch 0x021065D0 calls 0x0210685C, searches all nine entries, and ORs the matching roster byte with 0x80 at 0x0210689C.",
+    "shared_handlers": "Story set 5A, story guard 18, event bit test 16, event set 65 and character join D3 are independently traced in data/ds_cathedral_scene_evidence.json.",
+    "inactive_roster_consumer": "ARM9 0x0202A7FC searches all first three roster bytes for exact character ID and returns 0xFF when absent. The loop at 0x0202A820 does not stop at an inactive entry. ARM9 0x0202A84C searches all nine entries similarly. An inactive 0x84 does not match active Frog ID 4; a later active entry can still be found.",
+    "clear_mask_table": "ARM9 0x0205510C contains FE FD FB F7 EF DF BF 7F, independently confirming the clear-bit helper 0x0202E79C."
+  },
+  "serialized_fields": {
+    "story_counter": "DS slot +0x228; SNES slot +0x603.",
+    "event_1ED": "DS slot +0x415; SNES slot +0x7F0. Scene state set after the boss sequence and cleared in the castle; exact music-state semantics not independently established here.",
+    "event_FF": "DS slot +0x327; SNES slot +0x702. Sanctuary uses bit 0x10; HQ uses distinct bits 0x02/0x04/0x08. Preserve other bits.",
+    "event_A1": "DS slot +0x2C9; SNES slot +0x6A4; bit 0x04 clears during Queen Room sequence.",
+    "roster": "Nine bytes use high bit 0x80 as inactive while retaining character ID. Valid 0x80..0x86 entries in active slots must decode as empty, without rewriting or discarding their native bytes. No historical joined-mask clear was established in the traced roster helpers; do not derive that mask from current active membership."
+  },
+  "checkpoint_implications": [
+    "Winning the boss battle is not the same milestone as counter 0x1B: the counter changes only in the later Queen interaction.",
+    "The castle automatically introduces another stage, counter 0x1C, coupled to Frog becoming inactive and event 0x1ED clearing.",
+    "Returning to Queen Room introduces counter 0x21, Marle joining, and event A1 bit 0x04 clearing. Treat this as a separate transition.",
+    "A safe future fingerprint must include all route-dependent event and opaque differences until controlled native saves establish ownership. These static commands alone do not provide complete post-rescue fingerprints.",
+    "Generic battle rewards, optional chests and the real Chancellor interaction were not exhaustively traced; absence of an identified key-item grant is not proof that inventory is uncoupled."
+  ],
+  "uncertainties": [
+    "No new emulator session or runtime save validation was performed by this research task.",
+    "The onward organ door is correlated with FF bit 0x04; whether the FF bit 0x02 side switch is required on the actual collision route remains unverified.",
+    "No complete event-script parser or control-flow graph was available; recorded commands were checked against object-function boundaries and relevant interpreter handlers.",
+    "The battle opcode consumer was checked, but enemy/reward tables and all postbattle calls were not exhaustively decoded.",
+    "No general chapter, position, joined-mask or reserve-party transport is authorized by this artifact."
+  ],
+  "related_evidence": [
+    "data/ds_cathedral_scene_evidence.json",
+    "data/story_roster_static_evidence.json",
+    "data/location_static_evidence.json"
+  ],
+  "hq_route_correlation": {
+    "north_door": "SNES reference exit trigger at tile (21,5) is inside the rectangle opened by object 36: (21,2)..(22,5). DS exact E4 operands at resource +0xF73 are 3E 2C 3F 2F 15 02 3B, matching that destination. Therefore FF bit 0x04 is the mandatory onward organ-door flag.",
+    "side_switches": "FF bit 0x02 controls other rectangles, but collision reachability has not established whether it is necessary to reach the organ. FF bit 0x08 is cleared on initialization and should be treated as local door state.",
+    "source": "Independent local SNES script research by the sibling task, with the corresponding DS command bytes independently verified here."
+  }
+}

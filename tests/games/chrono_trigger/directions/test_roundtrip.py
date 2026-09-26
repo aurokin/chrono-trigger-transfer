@@ -5,9 +5,11 @@ from typing import cast
 
 import pytest
 
+from saveconv.core.plans.conversion_plan import ConversionPlan
 from saveconv.core.policies.capability_profiles import (
     CHRONO_TRIGGER_DS_DEFAULT,
     CHRONO_TRIGGER_DS_SOURCE_INVENTORY,
+    CHRONO_TRIGGER_SNES_DEFAULT,
     CHRONO_TRIGGER_SNES_SOURCE_INVENTORY,
 )
 from saveconv.core.policies.mismatch_policy import compatible_policy
@@ -17,7 +19,11 @@ from saveconv.games.chrono_trigger.adapters.ds import (
     DsSaveAdapter,
     write_ds_slot_checksum,
 )
-from saveconv.games.chrono_trigger.adapters.snes import SnesSaveAdapter, write_snes_checksums
+from saveconv.games.chrono_trigger.adapters.snes import (
+    SnesSaveAdapter,
+    encode_snes_name,
+    write_snes_checksums,
+)
 from saveconv.games.chrono_trigger.crosswalk import ds_to_snes_shared_item, snes_to_ds_item
 from saveconv.games.chrono_trigger.directions.ds_to_snes import (
     DsToSnesDirection,
@@ -25,6 +31,7 @@ from saveconv.games.chrono_trigger.directions.ds_to_snes import (
 )
 from saveconv.games.chrono_trigger.directions.snes_to_ds import SnesToDsDirection
 from saveconv.games.chrono_trigger.inventory_layout import INVENTORY_LAYOUT
+from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
 
 
 @pytest.mark.parametrize("return_slot", [0, 1, 2])
@@ -234,3 +241,290 @@ def test_source_exact_inventory_survives_repeated_bidirectional_transfer(start_d
             assert current[250] == template[250] == 0xD6
             assert current[0x100 + 250] == template[0x100 + 250] == 1
         current_ds = target_ds
+
+
+def _field_fixture(
+    *,
+    ds_format: bool,
+    name: str = "Hero",
+    gold: int = 31,
+    save_count: int = 7,
+    seconds: int = 3723,
+    frames: int = 0,
+) -> bytes:
+    raw = bytearray(_inventory_fixture({}, ds_format=ds_format))
+    if ds_format:
+        encoded = name.encode("shift_jis")
+        assert len(encoded) <= 10
+        for index in range(8):
+            start = 0x28 + 0xC98 + index * 16
+            raw[start : start + 10] = encoded.ljust(10, b"\0")
+        raw[0x28 + 0xD44 : 0x28 + 0xD48] = gold.to_bytes(4, "little")
+        raw[0x28 + 0xD48 : 0x28 + 0xD4C] = save_count.to_bytes(4, "little")
+        for offset in (0xD4C, 0x21E8):
+            raw[0x28 + offset : 0x28 + offset + 4] = seconds.to_bytes(4, "little")
+        return write_ds_slot_checksum(bytes(raw), 0)
+    for index in range(8):
+        raw[0x5B0 + index * 6 : 0x5B6 + index * 6] = encode_snes_name(name)
+    raw[0x5E0:0x5E3] = gold.to_bytes(3, "little")
+    raw[0x59C] = save_count
+    hours, remaining = divmod(seconds, 3600)
+    minutes, seconds = divmod(remaining, 60)
+    raw[0x5E3:0x5EA] = bytes(
+        (frames, seconds, minutes % 10, minutes // 10, hours % 10, hours // 10, 0)
+    )
+    return write_snes_checksums(bytes(raw))
+
+
+def _decoded_fields(raw: bytes, *, ds_format: bool) -> ChronoTriggerIr:
+    if ds_format:
+        adapter = DsSaveAdapter()
+        parsed = adapter.parse(raw)
+        assert parsed.checksum_status.is_valid()
+        return adapter.extract_ir(parsed, 0)
+    adapter_snes = SnesSaveAdapter()
+    parsed_snes = adapter_snes.parse(raw)
+    assert parsed_snes.checksum_status.is_valid()
+    return adapter_snes.extract_ir(parsed_snes, 0)
+
+
+def _convert_fields(
+    source: bytes,
+    template: bytes,
+    *,
+    target_ds: bool,
+    enabled: frozenset[str] = frozenset({"names", "resources", "progress"}),
+) -> tuple[bytes, ConversionPlan]:
+    profile = replace(
+        CHRONO_TRIGGER_DS_DEFAULT if target_ds else CHRONO_TRIGGER_SNES_DEFAULT,
+        write_enabled_field_groups=enabled,
+    )
+    direction = SnesToDsDirection() if target_ds else DsToSnesDirection()
+    result = direction.execute_conversion(
+        source_bytes=source,
+        source_slot=0,
+        target_bytes=template,
+        target_slot=0,
+        profile=profile,
+        policy=compatible_policy(),
+    )
+    assert result.output_bytes is not None
+    assert not any(issue.severity == "error" for issue in result.plan.issues)
+    return result.output_bytes, result.plan
+
+
+@pytest.mark.parametrize("name", ["ABCDEF", "A...BCDE", "............"])
+def test_snes_names_roundtrip_by_encoded_capacity_with_explicit_template_fallback(
+    name: str,
+) -> None:
+    source = _field_fixture(ds_format=False, name=name)
+    forward, forward_plan = _convert_fields(
+        source,
+        _field_fixture(ds_format=True, name="Keep"),
+        target_ds=True,
+    )
+    expected = "Keep" if name == "............" else name
+    forward_names = _decoded_fields(forward, ds_format=True).canonical["names"]
+    assert set(forward_names["characters"].values()) == {expected}
+    assert forward_names["epoch"] == expected
+    if expected != name:
+        assert len(forward_plan.losses) == 8
+        assert all(
+            loss.source_value == name and loss.written_value == "Keep"
+            for loss in forward_plan.losses
+        )
+        assert not any(write.planner == "names" for write in forward_plan.writes)
+    else:
+        assert not forward_plan.losses
+    returned, _ = _convert_fields(
+        forward,
+        _field_fixture(ds_format=False, name="Other"),
+        target_ds=False,
+    )
+    assert _decoded_fields(returned, ds_format=False).canonical["names"] == forward_names
+
+
+@pytest.mark.parametrize(
+    "name,expected,lossy",
+    [
+        ("ABCDEF", "ABCDEF", False),
+        ("\uff21\u3000\uff22\uff01", "A B!", False),
+        ("ABCDEFG", "Keep", True),
+        ("フロッグ", "Keep", True),
+    ],
+)
+def test_ds_names_roundtrip_reports_loss_and_normalization_without_truncation(
+    name: str,
+    expected: str,
+    lossy: bool,
+) -> None:
+    source = _field_fixture(ds_format=True, name=name)
+    reverse, plan = _convert_fields(
+        source,
+        _field_fixture(ds_format=False, name="Keep"),
+        target_ds=False,
+    )
+    names = _decoded_fields(reverse, ds_format=False).canonical["names"]
+    assert set(names["characters"].values()) == {expected}
+    assert names["epoch"] == expected
+    name_losses = [loss for loss in plan.losses if loss.field.startswith("canonical.names.")]
+    if lossy:
+        assert len(name_losses) == 8
+        assert all(
+            loss.source_value == name and loss.written_value == "Keep" for loss in name_losses
+        )
+    else:
+        assert not name_losses
+    if name == "\uff21\u3000\uff22\uff01":
+        assert len(plan.assumptions) >= 8
+        assert any(
+            assumption.source_value == name and assumption.chosen_value == expected
+            for assumption in plan.assumptions
+        )
+    returned, _ = _convert_fields(
+        reverse,
+        _field_fixture(ds_format=True, name="Other"),
+        target_ds=True,
+    )
+    assert _decoded_fields(returned, ds_format=True).canonical["names"] == names
+
+
+@pytest.mark.parametrize(
+    "gold,save_count,seconds",
+    [
+        (0, 0, 0),
+        (0xFFFFFF, 255, 359999),
+        (0x1000000, 256, 360000),
+        (0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF),
+    ],
+)
+def test_ds_resource_and_timer_roundtrip_saturates_once_with_explicit_losses(
+    gold: int,
+    save_count: int,
+    seconds: int,
+) -> None:
+    source = _field_fixture(ds_format=True, gold=gold, save_count=save_count, seconds=seconds)
+    snes, plan = _convert_fields(source, _field_fixture(ds_format=False), target_ds=False)
+    expected_gold, expected_count, expected_seconds = (
+        min(gold, 0xFFFFFF),
+        min(save_count, 255),
+        min(seconds, 359999),
+    )
+    expected_losses = {
+        field: (original, written)
+        for field, original, written in (
+            ("canonical.resources.gold", gold, expected_gold),
+            ("canonical.resources.save_count", save_count, expected_count),
+            ("canonical.progress.timer", seconds, expected_seconds),
+        )
+        if original != written
+    }
+    actual_losses = {loss.field: (loss.source_value, loss.written_value) for loss in plan.losses}
+    for field, values in expected_losses.items():
+        assert actual_losses[field] == values
+    assert all(
+        field not in actual_losses
+        for field in (
+            "canonical.resources.gold",
+            "canonical.resources.save_count",
+            "canonical.progress.timer",
+        )
+        if field not in expected_losses
+    )
+    returned, _ = _convert_fields(snes, _field_fixture(ds_format=True), target_ds=True)
+    for raw, ds_format in ((snes, False), (returned, True)):
+        canonical = _decoded_fields(raw, ds_format=ds_format).canonical
+        assert canonical["resources"]["gold"] == expected_gold
+        assert canonical["resources"]["save_count"] == expected_count
+        assert canonical["progress"]["timer"] == {"seconds": expected_seconds}
+    assert int.from_bytes(returned[0x28 + 0xD4C : 0x28 + 0xD50], "little") == expected_seconds
+    assert returned[0x28 + 0xD4C : 0x28 + 0xD50] == returned[0x28 + 0x21E8 : 0x28 + 0x21EC]
+
+
+@pytest.mark.parametrize("seconds,frames", [(0, 0), (59, 59), (3600, 1), (359999, 59)])
+def test_snes_whole_seconds_and_resource_limits_survive_while_frames_are_explicitly_lost(
+    seconds: int,
+    frames: int,
+) -> None:
+    source = _field_fixture(
+        ds_format=False, gold=0xFFFFFF, save_count=255, seconds=seconds, frames=frames
+    )
+    ds, forward = _convert_fields(source, _field_fixture(ds_format=True), target_ds=True)
+    returned, reverse = _convert_fields(ds, _field_fixture(ds_format=False), target_ds=False)
+    result = _decoded_fields(returned, ds_format=False).canonical
+    assert result["resources"]["gold"] == 0xFFFFFF
+    assert result["resources"]["save_count"] == 255
+    assert result["progress"]["timer"] == {"seconds": seconds}
+    assert returned[0x5E3] == returned[0x5E9] == 0
+    assert returned[0x5E4:0x5E9] == source[0x5E4:0x5E9]
+    assert any("sub-second" in assumption.reason for assumption in forward.assumptions)
+    assert any("frame counter" in assumption.reason for assumption in reverse.assumptions)
+
+
+@pytest.mark.parametrize("target_ds", [False, True])
+@pytest.mark.parametrize(
+    "disabled", ["names", "resources", "progress", "characters", "inventory", "party"]
+)
+def test_disabled_field_group_preserves_template_bytes_while_other_groups_transfer(
+    target_ds: bool,
+    disabled: str,
+) -> None:
+    source = _disabled_group_fixture(ds_format=not target_ds, source=True)
+    template = _disabled_group_fixture(ds_format=target_ds, source=False)
+    output, plan = _convert_fields(
+        source,
+        template,
+        target_ds=target_ds,
+        enabled=frozenset({"names", "resources", "progress", "characters", "inventory", "party"})
+        - {disabled},
+    )
+    before = _decoded_fields(template, ds_format=target_ds).canonical
+    after = _decoded_fields(output, ds_format=target_ds).canonical
+    assert after[disabled] == before[disabled]
+    assert not any(write.planner == disabled for write in plan.writes)
+    if disabled != "names":
+        assert after["names"]["characters"]["Crono"] == "Source"
+    if disabled != "resources":
+        assert after["resources"]["gold"] == 111
+    if disabled != "progress":
+        assert after["progress"]["timer"] == {"seconds": 333}
+    if disabled != "party":
+        assert after["party"]["active"] == ["Crono", "Lucca"]
+    if disabled != "characters":
+        assert after["characters"]["Crono"].get("current_hp") == 100
+    if disabled != "inventory":
+        assert _decoded_inventory_counts(output, ds_format=target_ds) == {1: 9}
+    allowed = set(range(0x28, 0x2C)) if target_ds else set(range(0x1FF0, 0x1FF2))
+    base = 0x28 if target_ds else 0
+    for write in plan.writes:
+        allowed.update(range(base + write.offset, base + write.offset + write.length))
+    assert all(
+        before == after
+        for index, (before, after) in enumerate(zip(template, output, strict=True))
+        if index not in allowed
+    )
+
+
+def _disabled_group_fixture(*, ds_format: bool, source: bool) -> bytes:
+    raw = bytearray(
+        _field_fixture(
+            ds_format=ds_format,
+            name="Source" if source else "Target",
+            gold=111 if source else 444,
+            save_count=22 if source else 55,
+            seconds=333 if source else 666,
+        )
+    )
+    party = bytes((0, 2, 128)) if source else bytes((2, 0, 128))
+    count, hp = (9, 100) if source else (2, 50)
+    if ds_format:
+        raw[0x28 + 0x6FC : 0x28 + 0x700] = bytes((1, 0, count, 0))
+        raw[0x28 + 0xD38 : 0x28 + 0xD3B] = party
+        raw[0x28 + 0x464 : 0x28 + 0x468] = (120).to_bytes(2, "little") + hp.to_bytes(2, "little")
+        raw[0x28 + 0x475] = 5
+        return write_ds_slot_checksum(bytes(raw), 0)
+    raw[0], raw[0x100] = 1, count
+    raw[0x580:0x583] = party
+    raw[0x203:0x207] = hp.to_bytes(2, "little") + (120).to_bytes(2, "little")
+    raw[0x212] = 5
+    return write_snes_checksums(bytes(raw))

@@ -17,16 +17,17 @@ progress:
     - CT-009
     - CT-010
     - CT-013
+    - CT-014
     - CT-016
     - CT-017
   partial:
+    - CT-018
     - CT-011
     - CT-012
-    - CT-014
   next_up:
+    - CT-018
     - CT-011
     - CT-012
-    - CT-014
   deferred:
     - CT-015
   notes:
@@ -279,6 +280,11 @@ tasks:
       - DS→SNES→DS owned-field invariants are defined
       - Lossy names, resource ranges, and timer precision have explicit expectations
       - Disabled field groups are proven preserved in templates
+    notes:
+      - Completed for explicitly partial ownership contracts; see docs/implementation/roundtrip-invariants.md.
+      - Both directions cover representable and lossy names, serialized resource limits, timer precision/saturation, and disabled default groups with byte-boundary assertions.
+      - Forward names are preflighted for Shift_JIS representability and byte length. Unrepresentable individual names preserve their template values with explicit losses; coupled checkpoint advancement rejects the incomplete name transfer.
+      - These software invariants do not establish general story transport or gameplay behavior at synthetic resource limits.
     sources: []
 
   - id: CT-015
@@ -340,6 +346,22 @@ tasks:
       - Seven offline fixture cases pass expected ordinary quantities, checksums, hashes, and declared byte boundaries. The shop checkpoint attempt correctly rejects rather than widening story/location guards.
     sources: []
 
+  - id: CT-018
+    title: Establish the next bounded rescue progression checkpoint
+    priority: P0
+    depends_on: [CT-014, CT-016, CT-017]
+    done_when:
+      - Both ROMs independently corroborate persistent scene, party, reward, and location semantics
+      - Native pre/post saves and fresh reloads establish each explicitly named stage on both platforms
+      - A bounded profile owns only corroborated changes and rejects incomplete coupled state
+      - Both directions continue through castle and party changes, battle, normal save, and fresh reload
+    notes:
+      - Independent rescue and castle traces are recorded in data/snes_rescue_scene_evidence.json and data/ds_rescue_scene_evidence.json.
+      - Inactive roster identity is now parsed and preserved correctly; default party writes still only reorder the same active members.
+      - A new native SNES Headquarters save is available locally; post-rescue native references and DS control remain pending.
+      - No rescue profile or new story writes have been enabled. See plans/rescue-transport.md and docs/implementation/rescue-progression-evidence.md.
+    sources: []
+
 release_gates:
   default_migration:
     requires: [CT-000, CT-001, CT-002, CT-003, CT-004, CT-005, CT-005A, CT-006, CT-007, CT-008, CT-010]
@@ -388,7 +410,7 @@ release_gates:
       - Model version 2 uses seven native reference fingerprints; validated ordinary counts and proven scratch/RNG may vary, while ordered SNES keys, full DS key bytes, secondary locations, and opaque state remain bound.
       - Complete loss-free and preservation-free coupled character/name/tech and strict ordinary inventory writes are required; target key preservation is explicit.
       - CT-017 bounded repeated-inventory acceptance is complete, including normal saves and fresh-process gameplay reloads in SNES and the final DS leg. Ordinary inventory profiles still preserve template progression.
-      - CT-016 and CT-017 bounded runtime acceptance is complete for the recorded US fixtures; CT-011, CT-012, and CT-014 remain partial and general faithful transport is unproven.
+      - CT-016 and CT-017 bounded runtime acceptance is complete for the recorded US fixtures; CT-011 and CT-012 remain partial and general faithful transport is unproven.
   faithful_roundtrip:
     requires: [CT-011, CT-012, CT-014, CT-016, CT-017]
     additional_requirements:

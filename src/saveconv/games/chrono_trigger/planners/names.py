@@ -4,7 +4,13 @@ from __future__ import annotations
 
 from typing import cast
 
-from saveconv.core.plans.conversion_plan import PatchWrite
+from saveconv.core.plans.conversion_plan import (
+    ConversionPlan,
+    PatchWrite,
+    PlanIssue,
+    PlanLoss,
+    PreservedTargetFeature,
+)
 from saveconv.core.policies.capability_profiles import CapabilityProfile
 from saveconv.core.policies.mismatch_policy import ConversionPolicy
 from saveconv.games.chrono_trigger.adapters.ds import EPOCH_NAME_OFFSET, NAME_OFFSET, NAME_STRIDE
@@ -12,7 +18,6 @@ from saveconv.games.chrono_trigger.adapters.snes import CHARACTER_NAMES
 from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
 from saveconv.games.chrono_trigger.planners.common import (
     blocked_plan,
-    exact_write_plan,
     planner_meta,
     preserve_target_plan,
 )
@@ -33,7 +38,7 @@ class NamesPlanner:
         profile: CapabilityProfile,
         policy: ConversionPolicy,
     ):
-        del target, policy
+        del policy
         if not isinstance(source, ChronoTriggerIr):
             raise TypeError("names planner expects ChronoTriggerIr source")
         source_ir = source
@@ -89,4 +94,67 @@ class NamesPlanner:
                 value_preview=names["epoch"],
             )
         )
-        return exact_write_plan(meta, field_group=self.field_group, writes=tuple(writes))
+        accepted: list[PatchWrite] = []
+        losses: list[PlanLoss] = []
+        issues: list[PlanIssue] = []
+        preserved: list[PreservedTargetFeature] = []
+        for write in writes:
+            problem = _ds_name_problem(cast(str, write.value_preview))
+            if problem is None:
+                accepted.append(write)
+                continue
+            target_name = _target_name(target, write.field)
+            reason = f"name cannot be represented in DS: {problem}; preserving target name"
+            losses.append(
+                PlanLoss(
+                    field=write.field,
+                    class_="lossy",
+                    reason=reason,
+                    source_value=write.value_preview,
+                    written_value=target_name,
+                )
+            )
+            issues.append(
+                PlanIssue(
+                    field_group=self.field_group,
+                    field=write.field,
+                    classification="lossy",
+                    severity="warning",
+                    message=reason,
+                    default_action="preserve_target",
+                )
+            )
+            preserved.append(
+                PreservedTargetFeature(
+                    field=write.field,
+                    class_="preserve_target",
+                    reason=reason,
+                )
+            )
+        return ConversionPlan(
+            meta=meta,
+            owned_field_groups=((self.field_group,) if accepted else ()),
+            writes=tuple(accepted),
+            losses=tuple(losses),
+            issues=tuple(issues),
+            preserved_target_features=tuple(preserved),
+        )
+
+
+def _ds_name_problem(name: str) -> str | None:
+    try:
+        encoded = name.encode("shift_jis")
+    except UnicodeEncodeError:
+        return "unsupported Shift_JIS character"
+    if len(encoded) > 10:
+        return f"encoded name exceeds 10 bytes ({len(encoded)})"
+    return None
+
+
+def _target_name(target: object, field: str) -> str | None:
+    if not isinstance(target, ChronoTriggerIr):
+        return None
+    names = target.canonical["names"]
+    if field == "canonical.names.epoch":
+        return names["epoch"]
+    return cast(dict[str, str | None], names["characters"])[field.rsplit(".", 1)[1]]

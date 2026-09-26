@@ -27,3 +27,6 @@ PARTY_ID_TO_NAME: Final[dict[int, str]] = {
 PARTY_NAME_TO_ID: Final[dict[str, int]] = {
     value: key for key, value in PARTY_ID_TO_NAME.items()
 }
+# Native removal retains the character ID with bit 7 set; see the SNES roster
+# and DS rescue-scene evidence. Values 0x87..0xFF remain unsupported.
+PARTY_INACTIVE_IDS: Final[frozenset[int]] = frozenset(0x80 | value for value in PARTY_ID_TO_NAME)

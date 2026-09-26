@@ -276,7 +276,11 @@ def test_party_decoder_only_emits_known_roster_names() -> None:
         (b"\x80\x05\x06", ("Ayla", "Magus"), (), "confirmed"),
         (b"\x00\x80\x02", ("Crono", "Lucca"), (), "confirmed"),
         (b"\x80\x80\x80", (), (), "confirmed"),
-        (b"\x00\x81\x80", ("Crono",), (0x81,), "provisional"),
+        (b"\x00\x81\x80", ("Crono",), (), "confirmed"),
+        (b"\x00\x02\x84", ("Crono", "Lucca"), (), "confirmed"),
+        (b"\x80\x05\x86", ("Ayla",), (), "confirmed"),
+        (b"\x00\x84\x02", ("Crono", "Lucca"), (), "confirmed"),
+        (b"\x00\x87\xff", ("Crono",), (0x87, 0xFF), "provisional"),
     ],
 )
 def test_party_empty_slots_preserve_roster_order_and_confidence(

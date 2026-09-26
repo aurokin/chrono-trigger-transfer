@@ -1,0 +1,1066 @@
+{
+  "version": 1,
+  "recorded_at": "2026-09-26",
+  "status": "Read-only static evidence for selecting the next bounded checkpoint; no new production write ownership.",
+  "sources": {
+    "rom_path": "local-data/roms/chrono-trigger/snes/Chrono Trigger (USA) [SNES].sfc",
+    "rom_sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9",
+    "rom_size": 4194304,
+    "reference_repository": "https://github.com/dscotton/ct_disassembly",
+    "reference_commit": "eeae27acdb6565e96d1d796a3d60792c250c0aa1",
+    "location_labels_source": "Local mcred-chrono-trigger-save-editor internal/app/locations/Locations.go; labels are navigational annotations, ROM IDs and links are independently extracted.",
+    "rom_byte_verification": [
+      {
+        "address": "0xC01B53",
+        "expected": "AF ED 01 7F"
+      },
+      {
+        "address": "0xC038D3",
+        "expected": "BB E8 7B EB"
+      },
+      {
+        "address": "0xC065F4",
+        "expected": "B5 97 80 BA"
+      },
+      {
+        "address": "0xFDABD6",
+        "expected": "BF 00 5E CC"
+      }
+    ]
+  },
+  "extraction": {
+    "location_table_rom_address": "0xF60000",
+    "record_stride": 14,
+    "event_id_offset": 8,
+    "event_pointer_table_rom_address": "0xFCF9F0",
+    "event_pointer_stride": 3,
+    "decompressor_rom_address": "0xC30557",
+    "function_offsets": "Decompressed offsets include the initial object-count byte. Each object has 16 u16 function offsets relative to the next byte.",
+    "scratch_script_path": "local-data/runtime-probe/rescue-transport-20260925/research-snes/extract.py",
+    "scratch_script_sha256": "2ceb70f01061e9df12e6be78653e865c425f2772787eba484a6efe10e7f1b8c3"
+  },
+  "scenes": {
+    "0x077": {
+      "label": "Guardia Forest",
+      "location_record_rom_address": "0xf60682",
+      "event_id": "0x74",
+      "event_pointer_rom_address": "0xfcfb4c",
+      "compressed_script_rom_address": "0xf80ce6",
+      "decompressed_size": 4248,
+      "decompressed_sha256": "3f5e938517f60713d18a6dec7c69b1d4dcaaabb11405b36743dcc402019df839",
+      "object_count": 64
+    },
+    "0x078": {
+      "label": "Guardia Throne Room",
+      "location_record_rom_address": "0xf60690",
+      "event_id": "0xf0",
+      "event_pointer_rom_address": "0xfcfcc0",
+      "compressed_script_rom_address": "0xfa086b",
+      "decompressed_size": 3768,
+      "decompressed_sha256": "16a522c5dea543d573bdc214f404b3d97e5610869daa4d0b049618e6a115a536",
+      "object_count": 33
+    },
+    "0x07A": {
+      "label": "Guardia Queen Room",
+      "location_record_rom_address": "0xf606ac",
+      "event_id": "0xf2",
+      "event_pointer_rom_address": "0xfcfcc6",
+      "compressed_script_rom_address": "0xfa1449",
+      "decompressed_size": 2640,
+      "decompressed_sha256": "2c1fa46bd039caa23bc8222071291f4dd1cb8352fc44dae5aadc5d933c54c07f",
+      "object_count": 27
+    },
+    "0x081": {
+      "label": "Manoria Sanctuary",
+      "location_record_rom_address": "0xf6070e",
+      "event_id": "0xb1",
+      "event_pointer_rom_address": "0xfcfc03",
+      "compressed_script_rom_address": "0xf90000",
+      "decompressed_size": 2342,
+      "decompressed_sha256": "cbc9dede4b988ae7b48169b68aa0d7b30ef0ace10788be329a2d4899f0162527",
+      "object_count": 25
+    },
+    "0x082": {
+      "label": "Manoria Main Hall",
+      "location_record_rom_address": "0xf6071c",
+      "event_id": "0xb2",
+      "event_pointer_rom_address": "0xfcfc06",
+      "compressed_script_rom_address": "0xf90617",
+      "decompressed_size": 2946,
+      "decompressed_sha256": "f3ea46cbf4281263a404cbe5d813f647986810446c84289fb5977873c8938c2b",
+      "object_count": 36
+    },
+    "0x083": {
+      "label": "Manoria Headquarters",
+      "location_record_rom_address": "0xf6072a",
+      "event_id": "0xb3",
+      "event_pointer_rom_address": "0xfcfc09",
+      "compressed_script_rom_address": "0xf90c62",
+      "decompressed_size": 4951,
+      "decompressed_sha256": "0e3f60d2ecc58c3afdfb738f8fb6f718a1e68d2b27418a47a65fb53f00cf4e60",
+      "object_count": 56
+    },
+    "0x084": {
+      "label": "Manoria Royal Guard Hall",
+      "location_record_rom_address": "0xf60738",
+      "event_id": "0xb4",
+      "event_pointer_rom_address": "0xfcfc0c",
+      "compressed_script_rom_address": "0xf91690",
+      "decompressed_size": 1750,
+      "decompressed_sha256": "d8ba175680d2902d0da9e86a1bff4b5df326df4bd64cb8242277307f269198ac",
+      "object_count": 19
+    },
+    "0x0C6": {
+      "label": "Manoria Command",
+      "location_record_rom_address": "0xf60ad4",
+      "event_id": "0xbe",
+      "event_pointer_rom_address": "0xfcfc2a",
+      "compressed_script_rom_address": "0xf9442c",
+      "decompressed_size": 1666,
+      "decompressed_sha256": "349f46980e4a2370a97c45dde3c51fb08f77989ad312ca9fd3675fbfdfaee269",
+      "object_count": 16
+    },
+    "0x0C7": {
+      "label": "Manoria Confinement",
+      "location_record_rom_address": "0xf60ae2",
+      "event_id": "0xbf",
+      "event_pointer_rom_address": "0xfcfc2d",
+      "compressed_script_rom_address": "0xf94917",
+      "decompressed_size": 530,
+      "decompressed_sha256": "109faebf72ba9787227cf5b33ee8f42f99b55de41499b68e8066a53dfcc58619",
+      "object_count": 11
+    },
+    "0x0C8": {
+      "label": "Manoria Shrine Antechamber",
+      "location_record_rom_address": "0xf60af0",
+      "event_id": "0xc0",
+      "event_pointer_rom_address": "0xfcfc30",
+      "compressed_script_rom_address": "0xf94a19",
+      "decompressed_size": 1031,
+      "decompressed_sha256": "b9822cf74a00ad9cd27ce7531495fcf0ecef9545e9c42f6d1f2b6a8563bec3f6",
+      "object_count": 18
+    },
+    "0x0C9": {
+      "label": "Manoria Storage",
+      "location_record_rom_address": "0xf60afe",
+      "event_id": "0xc1",
+      "event_pointer_rom_address": "0xfcfc33",
+      "compressed_script_rom_address": "0xf94bf8",
+      "decompressed_size": 673,
+      "decompressed_sha256": "edf38f959a1c9409d27ad4daf702bf786c4d8399cd13688f9279a30d89e661a5",
+      "object_count": 12
+    },
+    "0x0CA": {
+      "label": "Manoria Kitchen",
+      "location_record_rom_address": "0xf60b0c",
+      "event_id": "0xc2",
+      "event_pointer_rom_address": "0xfcfc36",
+      "compressed_script_rom_address": "0xf94d53",
+      "decompressed_size": 600,
+      "decompressed_sha256": "f681b40e181b0e306524d3963f5ac74e14389eb237539e1e56c81badc9fe3d20",
+      "object_count": 11
+    },
+    "0x0CB": {
+      "label": "Manoria Shrine",
+      "location_record_rom_address": "0xf60b1a",
+      "event_id": "0xc3",
+      "event_pointer_rom_address": "0xfcfc39",
+      "compressed_script_rom_address": "0xf94e83",
+      "decompressed_size": 1168,
+      "decompressed_sha256": "ae0facd59300495955788354dc48049b017435fa6541f0bddef6a33028bcbcfe",
+      "object_count": 17
+    }
+  },
+  "main_route": [
+    "0x81 Sanctuary",
+    "0x82 Main Hall",
+    "0x83 Headquarters",
+    "0x84 Royal Guard Hall",
+    "0xC6 Command (Yakra/rescue)"
+  ],
+  "native_exits": {
+    "pointer_table_rom_address": "0xE50000",
+    "pointer_stride": 2,
+    "record_stride": 7,
+    "consumer": "C0A695..C0A6A9 loads the location range; C09CF5..C09D21 decodes destination map and spawn XY. Actual traversal still depends on collision and puzzle tiles.",
+    "records": [
+      {
+        "source_map": "0x77",
+        "record_rom_address": "0xe5092d",
+        "bytes": "0f 2f 0b f1 03 23 23",
+        "trigger_start_xy": [
+          15,
+          47
+        ],
+        "additional_tiles": 11,
+        "vertical": false,
+        "destination_map": "0x1f1",
+        "destination_xy": [
+          35,
+          35
+        ]
+      },
+      {
+        "source_map": "0x77",
+        "record_rom_address": "0xe50934",
+        "bytes": "0f 01 06 f1 01 23 1e",
+        "trigger_start_xy": [
+          15,
+          1
+        ],
+        "additional_tiles": 6,
+        "vertical": false,
+        "destination_map": "0x1f1",
+        "destination_xy": [
+          35,
+          30
+        ]
+      },
+      {
+        "source_map": "0x78",
+        "record_rom_address": "0xe5093b",
+        "bytes": "1e 37 02 f1 03 23 1a",
+        "trigger_start_xy": [
+          30,
+          55
+        ],
+        "additional_tiles": 2,
+        "vertical": false,
+        "destination_map": "0x1f1",
+        "destination_xy": [
+          35,
+          26
+        ]
+      },
+      {
+        "source_map": "0x78",
+        "record_rom_address": "0xe50942",
+        "bytes": "0c 24 81 7c 14 1f 08",
+        "trigger_start_xy": [
+          12,
+          36
+        ],
+        "additional_tiles": 1,
+        "vertical": true,
+        "destination_map": "0x7c",
+        "destination_xy": [
+          31,
+          8
+        ]
+      },
+      {
+        "source_map": "0x78",
+        "record_rom_address": "0xe50949",
+        "bytes": "1a 08 81 e0 17 08 07",
+        "trigger_start_xy": [
+          26,
+          8
+        ],
+        "additional_tiles": 1,
+        "vertical": true,
+        "destination_map": "0x1e0",
+        "destination_xy": [
+          8,
+          7
+        ]
+      },
+      {
+        "source_map": "0x78",
+        "record_rom_address": "0xe50950",
+        "bytes": "26 08 81 d4 17 08 28",
+        "trigger_start_xy": [
+          38,
+          8
+        ],
+        "additional_tiles": 1,
+        "vertical": true,
+        "destination_map": "0x1d4",
+        "destination_xy": [
+          8,
+          40
+        ]
+      },
+      {
+        "source_map": "0x78",
+        "record_rom_address": "0xe50957",
+        "bytes": "30 22 81 7b 14 06 07",
+        "trigger_start_xy": [
+          48,
+          34
+        ],
+        "additional_tiles": 1,
+        "vertical": true,
+        "destination_map": "0x7b",
+        "destination_xy": [
+          6,
+          7
+        ]
+      },
+      {
+        "source_map": "0x7a",
+        "record_rom_address": "0xe50965",
+        "bytes": "36 2d 81 d4 15 08 07",
+        "trigger_start_xy": [
+          54,
+          45
+        ],
+        "additional_tiles": 1,
+        "vertical": true,
+        "destination_map": "0x1d4",
+        "destination_xy": [
+          8,
+          7
+        ]
+      },
+      {
+        "source_map": "0x81",
+        "record_rom_address": "0xe50996",
+        "bytes": "07 1e 01 f1 03 19 23",
+        "trigger_start_xy": [
+          7,
+          30
+        ],
+        "additional_tiles": 1,
+        "vertical": false,
+        "destination_map": "0x1f1",
+        "destination_xy": [
+          25,
+          35
+        ]
+      },
+      {
+        "source_map": "0x81",
+        "record_rom_address": "0xe5099d",
+        "bytes": "0c 07 01 82 08 36 2d",
+        "trigger_start_xy": [
+          12,
+          7
+        ],
+        "additional_tiles": 1,
+        "vertical": false,
+        "destination_map": "0x82",
+        "destination_xy": [
+          54,
+          45
+        ]
+      },
+      {
+        "source_map": "0x82",
+        "record_rom_address": "0xe509a4",
+        "bytes": "35 17 01 ca 08 28 1c",
+        "trigger_start_xy": [
+          53,
+          23
+        ],
+        "additional_tiles": 1,
+        "vertical": false,
+        "destination_map": "0xca",
+        "destination_xy": [
+          40,
+          28
+        ]
+      },
+      {
+        "source_map": "0x82",
+        "record_rom_address": "0xe509ab",
+        "bytes": "35 0c 01 c8 08 28 0c",
+        "trigger_start_xy": [
+          53,
+          12
+        ],
+        "additional_tiles": 1,
+        "vertical": false,
+        "destination_map": "0xc8",
+        "destination_xy": [
+          40,
+          12
+        ]
+      },
+      {
+        "source_map": "0x82",
+        "record_rom_address": "0xe509b2",
+        "bytes": "19 17 01 c9 08 18 1c",
+        "trigger_start_xy": [
+          25,
+          23
+        ],
+        "additional_tiles": 1,
+        "vertical": false,
+        "destination_map": "0xc9",
+        "destination_xy": [
+          24,
+          28
+        ]
+      },
+      {
+        "source_map": "0x82",
+        "record_rom_address": "0xe509b9",
+        "bytes": "19 0c 01 c7 08 18 0c",
+        "trigger_start_xy": [
+          25,
+          12
+        ],
+        "additional_tiles": 1,
+        "vertical": false,
+        "destination_map": "0xc7",
+        "destination_xy": [
+          24,
+          12
+        ]
+      },
+      {
+        "source_map": "0x82",
+        "record_rom_address": "0xe509c0",
+        "bytes": "35 2e 01 81 0a 0d 08",
+        "trigger_start_xy": [
+          53,
+          46
+        ],
+        "additional_tiles": 1,
+        "vertical": false,
+        "destination_map": "0x81",
+        "destination_xy": [
+          13,
+          8
+        ]
+      },
+      {
+        "source_map": "0x82",
+        "record_rom_address": "0xe509c7",
+        "bytes": "27 04 01 83 08 16 2c",
+        "trigger_start_xy": [
+          39,
+          4
+        ],
+        "additional_tiles": 1,
+        "vertical": false,
+        "destination_map": "0x83",
+        "destination_xy": [
+          22,
+          44
+        ]
+      },
+      {
+        "source_map": "0x83",
+        "record_rom_address": "0xe509ce",
+        "bytes": "15 2e 01 82 0a 28 05",
+        "trigger_start_xy": [
+          21,
+          46
+        ],
+        "additional_tiles": 1,
+        "vertical": false,
+        "destination_map": "0x82",
+        "destination_xy": [
+          40,
+          5
+        ]
+      },
+      {
+        "source_map": "0x83",
+        "record_rom_address": "0xe509d5",
+        "bytes": "15 05 01 84 08 08 3d",
+        "trigger_start_xy": [
+          21,
+          5
+        ],
+        "additional_tiles": 1,
+        "vertical": false,
+        "destination_map": "0x84",
+        "destination_xy": [
+          8,
+          61
+        ]
+      },
+      {
+        "source_map": "0x84",
+        "record_rom_address": "0xe509dc",
+        "bytes": "07 3e 01 83 0a 16 06",
+        "trigger_start_xy": [
+          7,
+          62
+        ],
+        "additional_tiles": 1,
+        "vertical": false,
+        "destination_map": "0x83",
+        "destination_xy": [
+          22,
+          6
+        ]
+      },
+      {
+        "source_map": "0x84",
+        "record_rom_address": "0xe509e3",
+        "bytes": "07 26 01 c6 08 08 16",
+        "trigger_start_xy": [
+          7,
+          38
+        ],
+        "additional_tiles": 1,
+        "vertical": false,
+        "destination_map": "0xc6",
+        "destination_xy": [
+          8,
+          22
+        ]
+      },
+      {
+        "source_map": "0xc6",
+        "record_rom_address": "0xe50d01",
+        "bytes": "07 19 01 84 0a 08 27",
+        "trigger_start_xy": [
+          7,
+          25
+        ],
+        "additional_tiles": 1,
+        "vertical": false,
+        "destination_map": "0x84",
+        "destination_xy": [
+          8,
+          39
+        ]
+      },
+      {
+        "source_map": "0xc7",
+        "record_rom_address": "0xe50d08",
+        "bytes": "17 0d 01 82 0a 1a 0d",
+        "trigger_start_xy": [
+          23,
+          13
+        ],
+        "additional_tiles": 1,
+        "vertical": false,
+        "destination_map": "0x82",
+        "destination_xy": [
+          26,
+          13
+        ]
+      },
+      {
+        "source_map": "0xc8",
+        "record_rom_address": "0xe50d0f",
+        "bytes": "27 0d 01 82 0a 36 0d",
+        "trigger_start_xy": [
+          39,
+          13
+        ],
+        "additional_tiles": 1,
+        "vertical": false,
+        "destination_map": "0x82",
+        "destination_xy": [
+          54,
+          13
+        ]
+      },
+      {
+        "source_map": "0xc8",
+        "record_rom_address": "0xe50d16",
+        "bytes": "2f 09 80 cb 00 37 16",
+        "trigger_start_xy": [
+          47,
+          9
+        ],
+        "additional_tiles": 0,
+        "vertical": true,
+        "destination_map": "0xcb",
+        "destination_xy": [
+          55,
+          22
+        ]
+      },
+      {
+        "source_map": "0xc9",
+        "record_rom_address": "0xe50d1d",
+        "bytes": "17 1d 01 82 0a 1a 18",
+        "trigger_start_xy": [
+          23,
+          29
+        ],
+        "additional_tiles": 1,
+        "vertical": false,
+        "destination_map": "0x82",
+        "destination_xy": [
+          26,
+          24
+        ]
+      },
+      {
+        "source_map": "0xca",
+        "record_rom_address": "0xe50d24",
+        "bytes": "27 1d 01 82 0a 36 18",
+        "trigger_start_xy": [
+          39,
+          29
+        ],
+        "additional_tiles": 1,
+        "vertical": false,
+        "destination_map": "0x82",
+        "destination_xy": [
+          54,
+          24
+        ]
+      },
+      {
+        "source_map": "0xcb",
+        "record_rom_address": "0xe50d2b",
+        "bytes": "36 18 02 c8 04 2c 09",
+        "trigger_start_xy": [
+          54,
+          24
+        ],
+        "additional_tiles": 2,
+        "vertical": false,
+        "destination_map": "0xc8",
+        "destination_xy": [
+          44,
+          9
+        ]
+      }
+    ]
+  },
+  "scene_facts": [
+    {
+      "map": "0xc6",
+      "event_id": "0xbe",
+      "decompressed_offset": "0x429",
+      "command_bytes": "83 90 03",
+      "meaning": "Loads enemy ID 90, identified as Yakra by the local disassembly enum, into battle slot 3."
+    },
+    {
+      "map": "0xc6",
+      "event_id": "0xbe",
+      "decompressed_offset": "0x34b",
+      "command_bytes": "D8 92 40",
+      "meaning": "Starts the Yakra battle inside object 8 main scene; after victory the same scene resumes."
+    },
+    {
+      "map": "0xc6",
+      "event_id": "0xbe",
+      "decompressed_offset": "0x375",
+      "command_bytes": "56 01 ED 01",
+      "meaning": "After battle/dialogue, sets event-memory 1ED to 01. Native C01B53 music consumer treats this as keep-current-song, not a rescue-complete bit."
+    },
+    {
+      "map": "0xc6",
+      "event_id": "0xbe",
+      "decompressed_offset": "0x535",
+      "command_bytes": "5A 1B E0 78 00 1F 1E",
+      "meaning": "Queen interaction writes story counter 1B and changes location to Guardia Throne Room 78 at tile 31,30. This is later than the battle itself."
+    },
+    {
+      "map": "0x78",
+      "event_id": "0xf0",
+      "decompressed_offset": "0xb03",
+      "command_bytes": "18 1B 04",
+      "meaning": "Throne-room scene only begins once story reaches 1B."
+    },
+    {
+      "map": "0x78",
+      "event_id": "0xf0",
+      "decompressed_offset": "0xb09",
+      "command_bytes": "18 1C 58",
+      "meaning": "Throne-room scene skips its rescue/departure sequence once story reaches 1C."
+    },
+    {
+      "map": "0x78",
+      "event_id": "0xf0",
+      "decompressed_offset": "0xb2d",
+      "command_bytes": "56 00 ED 01",
+      "meaning": "Throne-room sequence clears the temporary keep-song event flag 1ED."
+    },
+    {
+      "map": "0x78",
+      "event_id": "0xf0",
+      "decompressed_offset": "0xb5a",
+      "command_bytes": "5A 1C D4 04 D1 04",
+      "meaning": "Advances story to 1C, removes Frog from the active party, then marks his roster entry inactive. This must be coupled to full roster state, not an isolated counter write."
+    },
+    {
+      "map": "0x7a",
+      "event_id": "0xf2",
+      "decompressed_offset": "0x4cd",
+      "command_bytes": "65 02 A1",
+      "meaning": "Queen-room initialization sets event A1 bit 04 while arranging the Marle recovery scene between counters 1C and 21."
+    },
+    {
+      "map": "0x7a",
+      "event_id": "0xf2",
+      "decompressed_offset": "0x46a",
+      "command_bytes": "D3 01 5C",
+      "meaning": "Marle rejoins through the native add-party-member command in object 2 function 14; 5C loads Marle graphics."
+    },
+    {
+      "map": "0x7a",
+      "event_id": "0xf2",
+      "decompressed_offset": "0xa22",
+      "command_bytes": "66 02 A1 5A 21",
+      "meaning": "Recovery completion clears event A1 bit 04 and writes story counter 21. This is a separate later checkpoint from throne-room 1C."
+    },
+    {
+      "map": "0x83",
+      "event_id": "0xb3",
+      "decompressed_offset": "0xcae",
+      "command_bytes": "65 01 FF",
+      "meaning": "HQ interaction sets event FF bit 02 and updates its puzzle tiles."
+    },
+    {
+      "map": "0x83",
+      "event_id": "0xb3",
+      "decompressed_offset": "0xf3d",
+      "command_bytes": "65 02 FF",
+      "meaning": "HQ organ interaction sets event FF bit 04 and copies tiles opening the onward route."
+    },
+    {
+      "map": "0x83",
+      "event_id": "0xb3",
+      "decompressed_offset": "0x71a",
+      "command_bytes": "66 03 FF",
+      "meaning": "HQ initialization can clear event FF bit 08; this bit is not monotonically completed progression."
+    },
+    {
+      "map": "0x83",
+      "event_id": "0xb3",
+      "decompressed_offset": "0x114a",
+      "command_bytes": "65 03 FF",
+      "meaning": "HQ switch interaction sets event FF bit 08; its state is reset by location/script paths."
+    },
+    {
+      "map": "0x84",
+      "event_id": "0xb4",
+      "decompressed_offset": "0x2f6",
+      "command_bytes": "65 03 F3 C8 40",
+      "meaning": "Royal Guard Hall save-menu trigger sets event F3 bit 08 before invoking menu operand 40. Preserve or establish the bit independently; it is not a boss-defeated flag."
+    }
+  ],
+  "roster_coupling": {
+    "D4": "C0394E invokes party operation 2; C28CA2 removes the active character, shifts active slots and inserts the removed character into reserve.",
+    "D1": "C038D3 invokes operation 5; C28CF7 marks a matching active/reserve roster entry with bit 80.",
+    "joined_mask": "The removal/inactive routines do not clear the ever-joined mask at 7E29AF. Capture native save bytes before asserting an exact final roster encoding.",
+    "inactive_active_slot_caution": "C28CB7 ORs 80 into the vacated active slot. Native counter 1C capture must determine the final serialized bytes after all later routines; do not assume all empty active slots are exactly 80."
+  },
+  "save_points": {
+    "candidates": [
+      {
+        "map": "0x83",
+        "tile_xy": [
+          17,
+          41
+        ],
+        "script_offset": "0x0D97",
+        "menu_command_offset": "0x0DAC"
+      },
+      {
+        "map": "0x84",
+        "tile_xy": [
+          3,
+          39
+        ],
+        "script_offset": "0x02E1",
+        "menu_command_offset": "0x02F9"
+      }
+    ],
+    "proof": "Scripts compare leader tile XY and button state, then invoke C8 40. C03757 queues operand 40; C00CF0 selects menu mode 6 and calls C28000. Exact user-visible save flow remains a runtime check."
+  },
+  "live_coordinate_read": {
+    "leader_actor_index": "byte at 7E0197; high bit indicates no active actor",
+    "x_tile": "byte at 7E1801 + actor index",
+    "y_tile": "byte at 7E1881 + actor index",
+    "proof": "C065EB GetPcCoords reads actor index through DP 97; C065B2 reads 1801/1881. Read-only navigation aid, never a transport field."
+  },
+  "treasure_coupling": {
+    "consumer": "C01E22..C01E48 derives chest index from (record_offset - first_record_offset)/4, uses event byte 1+index/8 and bit 1<<(index%8), checks and sets it before awarding the item/gold.",
+    "records": [
+      {
+        "map": "0x82",
+        "record_rom_address": "0xf5f486",
+        "tile_xy": [
+          34,
+          8
+        ],
+        "record_bytes": "22 08 03 00",
+        "event_offset": "0x5",
+        "mask": "0x2",
+        "reward": {
+          "item_id": "0x3",
+          "local_enum_label": "SteelSaber"
+        }
+      },
+      {
+        "map": "0x82",
+        "record_rom_address": "0xf5f48a",
+        "tile_xy": [
+          35,
+          42
+        ],
+        "record_bytes": "23 2a bd 00",
+        "event_offset": "0x5",
+        "mask": "0x4",
+        "reward": {
+          "item_id": "0xbd",
+          "local_enum_label": "Tonic"
+        }
+      },
+      {
+        "map": "0x82",
+        "record_rom_address": "0xf5f48e",
+        "tile_xy": [
+          37,
+          42
+        ],
+        "record_bytes": "25 2a c7 00",
+        "event_offset": "0x5",
+        "mask": "0x8",
+        "reward": {
+          "item_id": "0xc7",
+          "local_enum_label": "Revive"
+        }
+      },
+      {
+        "map": "0x83",
+        "record_rom_address": "0xf5f492",
+        "tile_xy": [
+          16,
+          7
+        ],
+        "record_bytes": "10 07 bd 00",
+        "event_offset": "0x5",
+        "mask": "0x10",
+        "reward": {
+          "item_id": "0xbd",
+          "local_enum_label": "Tonic"
+        }
+      },
+      {
+        "map": "0x83",
+        "record_rom_address": "0xf5f496",
+        "tile_xy": [
+          17,
+          7
+        ],
+        "record_bytes": "11 07 c6 00",
+        "event_offset": "0x5",
+        "mask": "0x20",
+        "reward": {
+          "item_id": "0xc6",
+          "local_enum_label": "Heal"
+        }
+      },
+      {
+        "map": "0x83",
+        "record_rom_address": "0xf5f49a",
+        "tile_xy": [
+          26,
+          19
+        ],
+        "record_bytes": "1a 13 3c 00",
+        "event_offset": "0x5",
+        "mask": "0x40",
+        "reward": {
+          "item_id": "0x3c",
+          "local_enum_label": "Iron_Sword"
+        }
+      },
+      {
+        "map": "0x83",
+        "record_rom_address": "0xf5f49e",
+        "tile_xy": [
+          4,
+          32
+        ],
+        "record_bytes": "04 20 c8 00",
+        "event_offset": "0x5",
+        "mask": "0x80",
+        "reward": {
+          "item_id": "0xc8",
+          "local_enum_label": "Shelter"
+        }
+      },
+      {
+        "map": "0xc6",
+        "record_rom_address": "0xf5f582",
+        "tile_xy": [
+          12,
+          9
+        ],
+        "record_bytes": "0c 09 c1 00",
+        "event_offset": "0xd",
+        "mask": "0x1",
+        "reward": {
+          "item_id": "0xc1",
+          "local_enum_label": "Mid_Ether"
+        }
+      },
+      {
+        "map": "0xc8",
+        "record_rom_address": "0xf5f586",
+        "tile_xy": [
+          36,
+          7
+        ],
+        "record_bytes": "24 07 32 80",
+        "event_offset": "0xd",
+        "mask": "0x2",
+        "reward": {
+          "gold": 100
+        }
+      },
+      {
+        "map": "0xc8",
+        "record_rom_address": "0xf5f58a",
+        "tile_xy": [
+          43,
+          7
+        ],
+        "record_bytes": "2b 07 c0 00",
+        "event_offset": "0xd",
+        "mask": "0x4",
+        "reward": {
+          "item_id": "0xc0",
+          "local_enum_label": "Ether"
+        }
+      },
+      {
+        "map": "0xc9",
+        "record_rom_address": "0xf5f58e",
+        "tile_xy": [
+          24,
+          22
+        ],
+        "record_bytes": "18 16 5e 00",
+        "event_offset": "0xd",
+        "mask": "0x8",
+        "reward": {
+          "item_id": "0x5e",
+          "local_enum_label": "MaidenSuit"
+        }
+      },
+      {
+        "map": "0xc9",
+        "record_rom_address": "0xf5f592",
+        "tile_xy": [
+          25,
+          22
+        ],
+        "record_bytes": "19 16 bd 00",
+        "event_offset": "0xd",
+        "mask": "0x10",
+        "reward": {
+          "item_id": "0xbd",
+          "local_enum_label": "Tonic"
+        }
+      },
+      {
+        "map": "0xc9",
+        "record_rom_address": "0xf5f596",
+        "tile_xy": [
+          26,
+          22
+        ],
+        "record_bytes": "1a 16 c0 00",
+        "event_offset": "0xd",
+        "mask": "0x20",
+        "reward": {
+          "item_id": "0xc0",
+          "local_enum_label": "Ether"
+        }
+      },
+      {
+        "map": "0xcb",
+        "record_rom_address": "0xf5f59a",
+        "tile_xy": [
+          52,
+          8
+        ],
+        "record_bytes": "34 08 ad 00",
+        "event_offset": "0xd",
+        "mask": "0x40",
+        "reward": {
+          "item_id": "0xad",
+          "local_enum_label": "Speed_Belt"
+        }
+      },
+      {
+        "map": "0xcb",
+        "record_rom_address": "0xf5f59e",
+        "tile_xy": [
+          58,
+          8
+        ],
+        "record_bytes": "3a 08 98 00",
+        "event_offset": "0xd",
+        "mask": "0x80",
+        "reward": {
+          "item_id": "0x98",
+          "local_enum_label": "Defender"
+        }
+      }
+    ],
+    "boundary": "Inventory transport without corresponding opened-chest state can allow duplicate pickups. Do not infer DS chest flag equivalence merely from these SNES records; require independent DS mapping or a guard retaining exact chest state."
+  },
+  "yakra_rewards": {
+    "enemy_id": "0x90",
+    "record_rom_address": "0xCC61F0",
+    "record_bytes": "32 00 58 02 00 00 05",
+    "exp": 50,
+    "gold": 600,
+    "tp": 5,
+    "item_fields": [
+      0,
+      0
+    ],
+    "consumer": "FDABD6 adds record +0 to total EXP; FDABE1 adds +2 to gold; FDABEF adds +6 to TP.",
+    "key_item_limit": "No Yakra Key reward is established for this rescue. The boss reward record has no item; scene scans are not a comprehensive proof of every possible route reward."
+  },
+  "recommended_checkpoint": {
+    "candidate": "Native world-save after throne-room departure, story 1C, before Marle recovery.",
+    "reason": "Stable story milestone after Queen warp and Frog departure; avoids capturing an unfinished boss/Queen interaction.",
+    "requirements": [
+      "Capture native before/after event buffer, full 9-byte roster, joined mask, characters, techs, inventory, names and location fields.",
+      "Verify that a normal world save is available at counter 1C without automatically triggering Marle recovery.",
+      "Match only independently proven story/puzzle/chest bits across versions; preserve unrelated fields.",
+      "Treat post-throne 1C and recovered-Marle 21 as distinct transitions.",
+      "Verify map reentry, no repeated rescue, party availability, later Marle recovery, battle, save and reload."
+    ],
+    "uncertainties": [
+      "No native post-rescue save pair was generated or inspected in this research task.",
+      "Full HQ puzzle bit meanings and all auxiliary encounter flags are not resolved.",
+      "Event 1ED is an audio latch; its transient set/clear must not become an invented boss-defeated bit.",
+      "Exact roster bytes after Frog departure and DS equivalents need native evidence.",
+      "Cross-version treasure and key-item state still needs independent DS proof."
+    ]
+  },
+  "related_evidence": [
+    "data/cathedral_checkpoint_evidence.json",
+    "data/story_roster_static_evidence.json",
+    "data/ds_cathedral_scene_evidence.json"
+  ],
+  "headquarters_geometry": {
+    "FF_mask_02": {
+      "interacting_object": 24,
+      "object_tile_xy": [
+        34,
+        18
+      ],
+      "effects": "Opens vertical door tiles at (34,14)..(34,18) and modifies rectangle (16,22)..(27,24).",
+      "mandatory_route_status": "Not proven from collision data."
+    },
+    "FF_mask_04": {
+      "interacting_object": 36,
+      "object_tile_xy": [
+        16,
+        19
+      ],
+      "effects": "Organ copies rectangle to (21,2)..(22,5), matching the native onward exit trigger at (21,5).",
+      "mandatory_route_status": "Strong static identification as the north exit opening."
+    },
+    "FF_mask_08": {
+      "interacting_object": 46,
+      "object_tile_xy": [
+        9,
+        18
+      ],
+      "effects": "Opens vertical door tiles at (9,14)..(9,18); object initialization clears it.",
+      "mandatory_route_status": "Transient side-door state; do not treat as a monotonically completed milestone."
+    }
+  }
+}

@@ -91,7 +91,9 @@ has its own reference; the seven cross-platform differences are not wildcarded.
 
 A guard failure adds an error, preventing the writer from producing even a partial
 ordinary conversion. Complete names, all confirmed character fields, equipment,
-coupled tech writes, and source-exact ordinary inventory writes are required.
+coupled tech writes, gold, save count, and source-exact ordinary inventory writes
+are required. Recognition uses only explicitly named stages; a new stage cannot
+qualify by sharing an existing reference-name prefix.
 The additional played SNES return family retains its exact secondary-location
 state; unrelated coordinates are not wildcarded. Unmatched and organ-open states outside
 the explicitly recorded families are rejected. See the
@@ -99,7 +101,7 @@ the explicitly recorded families are rejected. See the
 [runtime validation](cathedral-checkpoint-validation.md).
 
 Next, broaden only with independent fixtures and consumer evidence. General
-chapter mapping, source-faithful inventory, vehicle/return-location state, and
+chapter mapping, vehicle/return-location state, and
 other regions remain unresolved.
 
 The [controlled-fixture method](progress-map-vs-story-controlled-fixture.md)

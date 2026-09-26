@@ -2,7 +2,7 @@
   "game": "chrono-trigger",
   "format": "ds-raw",
   "field": "canonical.party.active",
-  "version": 1,
+  "version": 2,
   "verified_party_ids": {
     "0": "Crono",
     "1": "Marle",
@@ -29,11 +29,49 @@
       "SRC-08",
       "SRC-10",
       "SRC-11"
+    ],
+    "static_roster_proofs": [
+      {
+        "artifact": "data/snes_rescue_scene_evidence.json",
+        "section": "roster_coupling",
+        "producer": "C28CA2 removal shifts active entries; C28CB7 ORs 0x80 into the vacated slot; C28CF7 marks an existing roster occurrence inactive."
+      },
+      {
+        "artifact": "data/story_roster_static_evidence.json",
+        "section": "snes_evidence",
+        "consumer": "C2816A roster rebuild scans entries and skips high-bit IDs; inactive entries retain low character bits."
+      },
+      {
+        "artifact": "data/ds_rescue_scene_evidence.json",
+        "section": "interpreter",
+        "producer": "Overlay 0 removal at 0x021068C8 uses ORR #0x80 at 0x02106934; inactive operation at 0x0210685C uses ORR #0x80 at 0x0210689C.",
+        "consumer": "ARM9 0x0202A7FC compares exact IDs across all three active entries; 0x0202A84C searches all nine roster entries."
+      }
     ]
   },
   "confidence": "confirmed",
   "notes": [
-    "The roster order is treated as verified for active-party byte decoding and planning.",
+    "The historical verified_party_ids mapping retains active IDs and the legacy 0x80 empty UI entry; inactive_ids defines the complete currently supported inactive range.",
+    "The roster order is treated as verified for active-party decoding and same-member reordering; inactive native positions and identities remain template-owned.",
     "Adjacent unknown metadata near the party region remains unresolved and preserved."
-  ]
+  ],
+  "inactive_ids": [
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134
+  ],
+  "inactive_semantics": {
+    "encoding": "Known playable character ID 0..6 with bit 7 set; inactive entries retain their low-bit identity.",
+    "legacy_empty_sentinel": "0x80 remains the historical UI/corpus empty marker; it is not the only valid inactive value.",
+    "active_iteration": "Inspect all three active positions; an inactive entry does not terminate the scan.",
+    "duplicates": "An inactive identity may duplicate another active or reserve entry. Active-member duplicates remain unsafe for ordinary reordering.",
+    "unsupported_high_bit_ids": "0x87..0xFF remain unknown and are preserved.",
+    "ordinary_write_policy": "Reorder the same unique active members only at confirmed target active positions; preserve every inactive byte and all reserve/joined state.",
+    "sparse_target_guard": "Sparse targets require native party_ids matching decoded active order. Missing or inconsistent positions preserve the target party.",
+    "runtime_departure_validation": "Pending native departure save/reload capture; static producer/consumer proof establishes the encoding, not a completed rescue checkpoint."
+  }
 }

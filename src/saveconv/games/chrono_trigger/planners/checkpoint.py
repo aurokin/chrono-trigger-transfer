@@ -57,7 +57,13 @@ _CHARACTER_FIELDS = (
     "stats.current_attack",
     "stats.current_defense",
 )
-_COUPLED_PREFIXES = ("canonical.names", "canonical.characters", "canonical.techs")
+_RESOURCE_FIELDS = ("canonical.resources.gold", "canonical.resources.save_count")
+_COUPLED_PREFIXES = (
+    "canonical.names",
+    "canonical.characters",
+    "canonical.techs",
+    *_RESOURCE_FIELDS,
+)
 _REPLACED_FIELDS = (
     "canonical.party",
     "canonical.progress.position",
@@ -142,6 +148,13 @@ def apply_cathedral_checkpoint(
 
 def _matches_reference(ir: ChronoTriggerIr, format_id: str, stage: str) -> bool:
     state = ir.native["source"]["format_specific"].get("cathedral_checkpoint")
+    names = {
+        "pre": ("pre",),
+        "post": ("post",),
+        "post_organ": (
+            ("post_organ", "post_organ_return") if format_id == "snes-raw" else ("post_organ",)
+        ),
+    }[stage]
     return (
         ir.meta["source"]["format"] == format_id
         and ir.meta["checksum_valid"] is True
@@ -150,7 +163,7 @@ def _matches_reference(ir: ChronoTriggerIr, format_id: str, stage: str) -> bool:
         in {
             value
             for name, value in CATHEDRAL_CHECKPOINT_FINGERPRINTS[format_id].items()
-            if name == stage or name.startswith(stage + "_")
+            if name in names
         }
     )
 
@@ -180,11 +193,17 @@ def _guard_failure(
 
     fields = {write.field for write in plan.writes}
     if not _required_coupled_fields().issubset(fields):
-        return "Checkpoint advancement requires complete character, equipment, name and tech writes"
+        return (
+            "Checkpoint advancement requires complete character, equipment, name, tech, "
+            "gold and save-count writes"
+        )
     if any(loss.field.startswith(_COUPLED_PREFIXES) for loss in plan.losses) or any(
         feature.field.startswith(_COUPLED_PREFIXES) for feature in plan.preserved_target_features
     ):
-        return "Checkpoint requires character, name and tech state without preservation or loss"
+        return (
+            "Checkpoint requires character, name, tech, gold and save-count state "
+            "without preservation or loss"
+        )
     return None
 
 
@@ -196,6 +215,7 @@ def _required_coupled_fields() -> set[str]:
     }
     fields.update(f"canonical.names.characters.{name}" for name in CHARACTER_NAMES)
     fields.update(("canonical.names.epoch", "canonical.techs.magic_access_mask"))
+    fields.update(_RESOURCE_FIELDS)
     fields.update(
         f"canonical.techs.{group}[{index}]"
         for group, count in (

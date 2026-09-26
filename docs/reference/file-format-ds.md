@@ -84,11 +84,25 @@ See [runtime mapping corrections](../implementation/runtime-mapping-corrections.
 | `0x0D44` | 4 | Money |
 | `0x0D48` | 4 | Save count |
 
-### Party empty sentinel
+### Active and inactive party IDs
 
 `PartyIDConverter.cs` maps party value `0x80` to an empty UI selection. [SRC-11]
 
-**Practical rule:** treat `0x80` as the currently observed empty/unused party sentinel on DS.
+That historical UI/corpus observation does not make `0x80` the only valid inactive
+byte. Active IDs are `0x00..0x06`; `0x80..0x86` retain the character identity with
+the inactive bit set. The native removal handler at `0x021068C8` shifts active
+entries and ORs `0x80` into the vacated slot at `0x02106934`. The inactive operation
+at `0x0210685C` similarly retains the low character bits. ARM9 lookup `0x0202A7FC`
+scans all three active positions without stopping at an inactive byte; lookup
+`0x0202A84C` scans the full nine-entry roster. See the independent
+[DS rescue-scene producer and consumer evidence](../../data/ds_rescue_scene_evidence.json).
+
+Adapters preserve native positions and bytes while omitting valid inactive IDs
+from the active-name list. An inactive identity may duplicate another roster
+entry. `0x87..0xFF` remain unknown. Ordinary conversion writes only the template's
+active positions, preserving inactive holes and retained identities. Native
+departure save/reload validation remains pending; a full rescue checkpoint is
+not established by this encoding evidence alone.
 
 ## Confirmed character-name and inventory ranges
 

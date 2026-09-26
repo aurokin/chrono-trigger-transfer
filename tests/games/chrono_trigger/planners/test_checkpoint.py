@@ -10,6 +10,7 @@ from saveconv.core.policies.capability_profiles import (
     CHRONO_TRIGGER_DS_DEFAULT,
     CHRONO_TRIGGER_SNES_CATHEDRAL_EXPERIMENTAL,
     CHRONO_TRIGGER_SNES_DEFAULT,
+    CapabilityProfile,
 )
 from saveconv.core.policies.mismatch_policy import compatible_policy
 from saveconv.games.chrono_trigger.adapters import ds, snes
@@ -108,9 +109,10 @@ def _plan(
     target_format: str,
     *,
     experimental: bool = True,
+    profile: CapabilityProfile | None = None,
 ) -> ConversionPlan:
     if target_format == "ds-raw":
-        profile = (
+        profile = profile or (
             CHRONO_TRIGGER_DS_CATHEDRAL_EXPERIMENTAL if experimental else CHRONO_TRIGGER_DS_DEFAULT
         )
         return build_profiled_plan(
@@ -121,7 +123,7 @@ def _plan(
             profile=profile,
             policy=compatible_policy(),
         )
-    profile = (
+    profile = profile or (
         CHRONO_TRIGGER_SNES_CATHEDRAL_EXPERIMENTAL if experimental else CHRONO_TRIGGER_SNES_DEFAULT
     )
     return build_ds_to_snes_plan(
@@ -234,7 +236,7 @@ def test_checkpoint_rejects_changed_bound_state(
 
 
 @pytest.mark.parametrize("fmt", ["ds-raw", "snes-raw"])
-@pytest.mark.parametrize("fault", ["equipment", "name", "tech", "partial_character"])
+@pytest.mark.parametrize("fault", ["equipment", "name", "long_name", "tech", "partial_character"])
 def test_checkpoint_rejects_incomplete_coupled_transfer(
     monkeypatch: pytest.MonkeyPatch,
     fmt: str,
@@ -243,6 +245,10 @@ def test_checkpoint_rejects_incomplete_coupled_transfer(
     _, source, template, target = _pair(monkeypatch, fmt)
     if fault == "equipment":
         source.canonical["characters"]["Frog"]["equipment"] = {"weapon": 0xFFFF}
+    elif fault == "long_name":
+        source.canonical["names"]["characters"]["Frog"] = (
+            "............" if fmt == "ds-raw" else "ABCDEFG"
+        )
     elif fault == "name":
         if fmt == "snes-raw":
             source.canonical["names"]["characters"]["Frog"] = "雪"
@@ -410,3 +416,116 @@ def test_checkpoint_accepts_earned_ordinary_items_without_weakening_key_guard(
     # A bag that the raw adapter cannot validate must never advance progression.
     earned.native["source"]["format_specific"].pop("inventory_validation")
     _assert_rejected(_plan(earned, target, fmt), template, fmt)
+
+
+@pytest.mark.parametrize("fmt", ["ds-raw", "snes-raw"])
+@pytest.mark.parametrize("reference", ["post_rescue", "post_organ_unreviewed"])
+def test_checkpoint_rejects_unreviewed_reference_stages(
+    monkeypatch: pytest.MonkeyPatch,
+    fmt: str,
+    reference: str,
+) -> None:
+    _, source, template, target = _pair(monkeypatch, fmt)
+    source_format = source.meta["source"]["format"]
+    known = CATHEDRAL_CHECKPOINT_FINGERPRINTS[source_format]
+    monkeypatch.setitem(
+        CATHEDRAL_CHECKPOINT_FINGERPRINTS,
+        source_format,
+        {**known, "post": "0" * 64, reference: known["post"]},
+    )
+    _assert_rejected(_plan(source, target, fmt), template, fmt)
+
+
+@pytest.mark.parametrize("fmt", ["ds-raw", "snes-raw"])
+def test_checkpoint_organ_return_alias_is_snes_only(
+    monkeypatch: pytest.MonkeyPatch,
+    fmt: str,
+) -> None:
+    _, source, template, target = _pair(monkeypatch, fmt, post_organ=True)
+    source_format = source.meta["source"]["format"]
+    known = CATHEDRAL_CHECKPOINT_FINGERPRINTS[source_format]
+    monkeypatch.setitem(
+        CATHEDRAL_CHECKPOINT_FINGERPRINTS,
+        source_format,
+        {**known, "post_organ": "0" * 64, "post_organ_return": known["post_organ"]},
+    )
+    plan = _plan(source, target, fmt)
+    if source_format == "ds-raw":
+        _assert_rejected(plan, template, fmt)
+    else:
+        organ = next(
+            write
+            for write in plan.writes
+            if write.field == "canonical.progress.story_state.cathedral_organ_open"
+        )
+        assert organ.value_preview == 0x10
+        assert not any(issue.severity == "error" for issue in plan.issues)
+
+
+@pytest.mark.parametrize("fmt", ["ds-raw", "snes-raw"])
+def test_checkpoint_requires_enabled_resource_transfer(
+    monkeypatch: pytest.MonkeyPatch,
+    fmt: str,
+) -> None:
+    _, source, template, target = _pair(monkeypatch, fmt)
+    source.canonical["resources"]["gold"] = 600
+    source.canonical["resources"]["save_count"] = 3
+    normal = _plan(source, target, fmt)
+    assert not any(issue.severity == "error" for issue in normal.issues)
+    assert {
+        write.field: write.value_preview for write in normal.writes if write.planner == "resources"
+    } == {"canonical.resources.gold": 600, "canonical.resources.save_count": 3}
+    profile = (
+        CHRONO_TRIGGER_DS_CATHEDRAL_EXPERIMENTAL
+        if fmt == "ds-raw"
+        else CHRONO_TRIGGER_SNES_CATHEDRAL_EXPERIMENTAL
+    )
+    disabled = replace(
+        profile, write_enabled_field_groups=profile.write_enabled_field_groups - {"resources"}
+    )
+    _assert_rejected(_plan(source, target, fmt, profile=disabled), template, fmt)
+
+
+@pytest.mark.parametrize("field,value", [("gold", 0x1000000), ("save_count", 256)])
+def test_checkpoint_rejects_reverse_resource_clamping(
+    monkeypatch: pytest.MonkeyPatch,
+    field: str,
+    value: int,
+) -> None:
+    _, source, template, target = _pair(monkeypatch, "snes-raw")
+    if field == "gold":
+        source.canonical["resources"]["gold"] = value
+    else:
+        source.canonical["resources"]["save_count"] = value
+    plan = _plan(source, target, "snes-raw")
+    assert any(loss.field == f"canonical.resources.{field}" for loss in plan.losses)
+    _assert_rejected(plan, template, "snes-raw")
+
+
+@pytest.mark.parametrize("fmt", ["ds-raw", "snes-raw"])
+@pytest.mark.parametrize("field", ["gold", "save_count"])
+def test_checkpoint_rejects_resource_preservation_even_with_writes(
+    monkeypatch: pytest.MonkeyPatch,
+    fmt: str,
+    field: str,
+) -> None:
+    _, source, template, target = _pair(monkeypatch, fmt)
+    plan = _plan(source, target, fmt)
+    plan = replace(
+        plan,
+        writes=tuple(write for write in plan.writes if write.planner != "checkpoint"),
+        preserved_target_features=(
+            PreservedTargetFeature(
+                field=f"canonical.resources.{field}",
+                class_="preserve_target",
+                reason="resource was preserved",
+            ),
+        ),
+    )
+    profile = (
+        CHRONO_TRIGGER_DS_CATHEDRAL_EXPERIMENTAL
+        if fmt == "ds-raw"
+        else CHRONO_TRIGGER_SNES_CATHEDRAL_EXPERIMENTAL
+    )
+    result = apply_cathedral_checkpoint(plan, source=source, target=target, profile=profile)
+    _assert_rejected(result, template, fmt)

@@ -23,10 +23,10 @@ with the [DS adapter](../../src/saveconv/games/chrono_trigger/adapters/ds.py) an
 |---|---|---|---|---|
 | Save count | `0x59C` (1 byte) | `0x0D48` (u32) | Implemented | Direct numeric widening |
 | Gold | `0x5E0` (3 bytes) | `0x0D44` (u32) | Implemented | Clamp to DS-safe range if needed |
-| Party slot 1 | `0x580` | `0x0D38` | Implemented | Current DS corpus corroborates playable roster ordering and `0x80` empty padding marker |
+| Party slot 1 | `0x580` | `0x0D38` | Implemented | Active IDs `00..06`; inactive IDs `80..86` retain identity. Only template active positions are reordered. |
 | Party slot 2 | `0x581` | `0x0D39` | Implemented | Same verified roster ordering as slot 1 |
 | Party slot 3 | `0x582` | `0x0D3A` | Implemented | Same verified roster ordering as slot 1 |
-| Character names (7) | `0x5B0 + i*6` | `0x0C98 + i*16` | Implemented | Decode SNES text, encode Shift_JIS up to 10 bytes |
+| Character names (7) | `0x5B0 + i*6` | `0x0C98 + i*16` | Implemented | Six SNES glyphs / ten Shift_JIS bytes; preserve individual unrepresentable template names with explicit loss |
 | Epoch name | `0x5B0 + 7*6` | `0x0D08` | Implemented | Treat as separate name field on DS |
 | Silver Points | no confirmed SNES mapping in this folder | `0x027A` | Blocked | DS target known; SNES source not confirmed here |
 | Cat Food | no known SNES equivalent | `0x0287` | Blocked | DS-only / preserve |
@@ -78,6 +78,9 @@ counts in both directions. Both directions retain template key items. Tech state
 only with confirmed valid counts/masks/TP and representable character loadouts.
 Opaque flag bits remain unchanged. Default active-party writes require the same unique
 members in source and target; membership changes preserve the target with loss.
+Inactive IDs `0x80..0x86` retain their native positions and low character identity.
+Sparse target parties require matching native position metadata; unsupported
+high-bit IDs remain unknown and prevent ordinary party writes.
 Default story, location, and party availability still follow the template. Equal story
 counters alone do not establish a matching checkpoint.
 
@@ -90,7 +93,7 @@ The default migration profile (`chrono_trigger.ds.default`) now owns:
 - target slot money
 - target slot character-name buffers
 - target slot Epoch-name buffer
-- target slot active-party bytes, only reordering the same unique members
+- target slot active-party positions, only reordering the same unique members and preserving inactive bytes
 - target slot character status fields for level, EXP/next-level distance, HP/MP, growth baselines, base/current stats, and equipment
 - target slot ordinary inventory arrays through template-aware merge; key items and each entry's opaque fourth byte remain preserved
 - coupled learned-tech counts/masks, TP totals/countdowns, and magic access when all character loadouts are representable
@@ -205,7 +208,15 @@ See [reverse representability](../implementation/reverse-representability.md).
 ## Suggested controlled-fixture tasks
 
 ### Party verification
-CT-009 is complete. Current evidence spans the Deth Guild raw save, Reddit / Google Drive raw save, multiple GameFAQs extractions, the GBAtemp JP save, and the earlier local before/after pair. Remaining work around the party region is limited to adjacent unknown metadata, not roster ordering itself.
+CT-009's active-ID mapping is complete. Historical evidence spans the Deth Guild
+raw save, Reddit / Google Drive raw save, multiple GameFAQs extractions, the GBAtemp
+JP save, and the earlier local before/after pair. Independent
+[SNES rescue producers](../../data/snes_rescue_scene_evidence.json),
+[SNES roster consumers](../../data/story_roster_static_evidence.json), and
+[DS rescue producers/consumers](../../data/ds_rescue_scene_evidence.json) establish
+inactive IDs `0x80..0x86` and retained native positions. Native departure save/reload
+validation is pending. Reserve membership, joined flags, and unknown adjacent
+metadata remain outside ordinary same-member reorder ownership.
 
 ### Name verification
 Rename one character at a time in DS, export raw saves, and confirm:
@@ -233,6 +244,6 @@ Every row in this matrix should eventually carry one of these handling classes i
 - DS-only side-content state during SNES → DS: `preserve_target`
 - Arena/Lost Sanctum/Dimensional Vortex during DS → SNES: `lossy`
 - gold overflow when moving into a smaller target range: `lossy`
-- long names that exceed target encoding/length: `lossy` or `ambiguous` depending on policy
+- names that exceed target encoding/length: preserve the individual template name with an explicit `lossy` source difference
 - same-member party reordering: `exact`; membership changes: preserve target with `lossy` source difference
 - inventory crosswalk entries with multiple plausible targets: `ambiguous`

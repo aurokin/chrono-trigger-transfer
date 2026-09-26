@@ -35,14 +35,14 @@ from saveconv.games.chrono_trigger.planners.common import (
     exact_write_plan,
     planner_meta,
 )
-from saveconv.games.chrono_trigger.planners.party_state import guard_party_reordering
+from saveconv.games.chrono_trigger.planners.party_state import (
+    guard_party_reordering,
+    target_active_party_indices,
+)
 from saveconv.games.chrono_trigger.planners.reverse_characters import ReverseCharactersPlanner
 from saveconv.games.chrono_trigger.planners.reverse_inventory import ReverseInventoryPlanner
 from saveconv.games.chrono_trigger.planners.source_inventory import SourceInventoryPlanner
-from saveconv.games.chrono_trigger.verified_party import (
-    PARTY_EMPTY_SENTINEL,
-    PARTY_NAME_TO_ID,
-)
+from saveconv.games.chrono_trigger.verified_party import PARTY_NAME_TO_ID
 
 _SNES_GOLD_MAX = 0xFFFFFF
 _SNES_SAVE_COUNT_MAX = 0xFF
@@ -350,7 +350,9 @@ class ReversePartyPlanner:
         preserved = guard_party_reordering(source, target, meta)
         if preserved is not None:
             return preserved
-        padded_party = encoded_party + (PARTY_EMPTY_SENTINEL,) * (3 - len(encoded_party))
+        assert isinstance(target, ChronoTriggerIr)
+        indices = target_active_party_indices(target)
+        assert indices is not None
         writes = tuple(
             PatchWrite(
                 space="slot",
@@ -361,7 +363,7 @@ class ReversePartyPlanner:
                 planner=self.field_group,
                 value_preview=value,
             )
-            for index, value in enumerate(padded_party)
+            for index, value in zip(indices, encoded_party, strict=True)
         )
         return exact_write_plan(meta, field_group=self.field_group, writes=writes)
 

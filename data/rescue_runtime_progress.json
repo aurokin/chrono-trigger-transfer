@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "date": "2026-09-25",
+  "status": "intermediate_native_save_only",
+  "platform": "snes_us",
+  "local_root": "local-data/runtime-probe/rescue-transport-20260925",
+  "ancestry": "Normal gameplay descendant of the prior validated converted SNES save; not an independent untouched original save.",
+  "before": {
+    "path": "snes-before.srm",
+    "sha256": "2446a43f5c585f61043203d5cb629044d3b08701cdd549d1e9e6bdceffbeaea8"
+  },
+  "headquarters": {
+    "path": "snes-hq-before.srm",
+    "sha256": "a63be7352b01c6f1ff9b0a180941764e9e41f80b8dd286e3c7b8167d7e7e7ae4",
+    "slot": 2,
+    "map": "0x83",
+    "position": [
+      17,
+      41
+    ],
+    "story_counter": "0x15",
+    "event_ff": "0x10",
+    "roster": "000204018080808080",
+    "joined": "0xe8",
+    "gold": 2110,
+    "save_count": 11,
+    "normal_save_observed": true,
+    "all_slot_checksums_valid": true,
+    "fresh_process_load_observed": true,
+    "fresh_process_pid": 47422,
+    "screenshot": "screenshots/ct-rescue-260925-222829.png",
+    "screenshot_sha256": "1b487c14dda83960bdaf827aeca831a3e9301ed864fe8bd31d017072c611200b",
+    "ram_metadata": "snes-hq-fresh-reload-ram.json"
+  },
+  "observations": [
+    "Main Hall battles completed; Lucca advanced from level 4 to level 5.",
+    "Normal item use restored Crono and Lucca HP before the Headquarters save.",
+    "No optional chests intentionally opened.",
+    "Read-only fresh-load capture retained the event-buffer hash, roster, and joined mask from the saved Headquarters capture."
+  ],
+  "limits": [
+    "Rescue, Frog departure, and Marle recovery have not been reached in this run.",
+    "No new DS native control or rescue conversion was run.",
+    "No new checkpoint ownership is established by this intermediate save."
+  ],
+  "runtime_notes": [
+    "Display-off interrupted the UDP controller during an earlier battle; native recovery used ordinary Revive and healing actions.",
+    "A process-scoped caffeinate display assertion stabilized subsequent controller replies; no persistent power settings were changed.",
+    "First restart attempt left the prior process alive; it is excluded from fresh-process evidence. Both processes were stopped before accepted PID47422 load.",
+    "All owned emulator processes and process-scoped display assertions stopped after capture."
+  ]
+}

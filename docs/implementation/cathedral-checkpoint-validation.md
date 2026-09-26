@@ -42,7 +42,7 @@ secondary X byte rather than masking secondary locations. See
 six-reference raw audit, final-save differences, and executable proofs.
 
 The profile requires complete names, all confirmed character/equipment fields,
-coupled tech state, and exact shared ordinary bag counts without loss or
+coupled tech state, gold, save count, and exact shared ordinary bag counts without loss or
 preservation of those fields. Source and target raw inventory validation rejects
 unknown/dummy/DS-only IDs, duplicates, half-empty entries, counts above 99,
 wrong-category DS entries, and nonzero ordinary DS fourth bytes. A genuine

@@ -15,6 +15,7 @@
 - [Operator guide](implementation/operator-guide.md)
 - [Mismatch policy](implementation/mismatch-policy.md)
 - [Test plan](implementation/test-plan.md)
+- [Partial round-trip invariants](implementation/roundtrip-invariants.md)
 - [Fixture provenance](implementation/fixture-provenance.md)
 - [Inventory merge design](implementation/inventory-merge-design.md)
 - [Reverse representability](implementation/reverse-representability.md)
@@ -43,6 +44,8 @@ validation results do not establish that gameplay has been tested.
   guarded profile round trip through original pre-event DS and SNES templates.
 - [Repeated inventory transport validation](implementation/repeatable-transport-validation.md):
   earned/purchased items, normal consumption, and repeat-transfer persistence.
+- [Rescue progression evidence](implementation/rescue-progression-evidence.md):
+  independently traced next stages; native rescue and transport validation remain pending.
 - [Progress validation](implementation/progress-validation.md)
 - [Archive corpus summary](implementation/archive-corpus-summary.md)
 - [Historical MP archive pass](implementation/status-mp-archive-pass.md)

@@ -96,8 +96,8 @@ templates, with gameplay, normal saves, and fresh-process reloads. Opt-in
 `chrono_trigger.ds.cathedral_experimental` and
 `chrono_trigger.snes.cathedral_experimental` profiles transport recruitment,
 organ state, coherent party membership, and tested same-map position. They
-recognize only recorded US save families, require complete character/name/tech
-and source-exact ordinary inventory transfer, and reject mismatched key, event,
+recognize only recorded US save families, require complete character/name/tech,
+gold/save-count, and source-exact ordinary inventory transfer, and reject mismatched key, event,
 map, roster, or opaque state. Valid ordinary bag changes are allowed.
 Default profiles still preserve story. General story transport and an entire
 converter-only playthrough remain unproven.

@@ -52,7 +52,7 @@ with the [DS adapter](../../src/saveconv/games/chrono_trigger/adapters/ds.py) an
 | Map ID | `0x5F3` (u16le) | `0x0428` (u16le) | Provisional | DS read-side field is corroborated on checksum-valid slots, but SNES->DS write remains preserve-target until world/era splitting is resolved |
 | World / era | unresolved | `0x204A` is an independent u8 candidate | Blocked | Era interpretation remains unconfirmed; adjacent `0x204B` is separate |
 | X/Y position | `0x5F5` | `0x042A` packed `X | (Y << 8)` | Default preservation; experimental exception | Cathedral profiles write only the recorded `(25,35)` on matching map `0x01F1` |
-| Story counter / event flags | counter `0x603`; event buffer `0x603..0x802` | counter `0x228`; event buffer `0x228..0x427` | Default preservation; experimental exception | Cathedral profiles own the recorded counter/organ state only; no whole-buffer mapping |
+| Story counter / event flags | counter `0x603`; event buffer `0x603..0x802` | counter `0x228`; event buffer `0x228..0x427` | Default preservation; experimental exception | Cathedral profiles own the recorded counter/organ state and two matched castle chest bits; no whole-buffer mapping |
 | Learned counts | `0x0430`, 7 bytes | `0x0C68`, 7 bytes | Implemented | Counts 0..8 must agree with single masks |
 | Single-tech masks | `0x0437`, 7 bytes | `0x0C6F`, 7 bytes | Implemented | Eight MSB-first learned bits per character |
 | Dual-tech masks | `0x043E`, 15 bytes | `0x0C76`, 15 bytes | Implemented | Own upper three bits; preserve lower five |
@@ -160,12 +160,15 @@ source-exact ordinary inventory policy:
 |---|---|---|---|
 | Recruitment counter | `0x603` | `0x228` | `0x15` |
 | Organ passage | `0x702` | `0x327` | Recorded event `+0xFF` state, `0x00` or `0x10` |
+| Two castle chest pickups | `0x607` bit `40`; `0x621` bit `08` | `0x22C` bit `40`; `0x246` bit `08` | Source Ether and Potion/Tonic chest state; preserve all other bits |
 | Complete roster | `0x580..0x588` | `0xD38..0xD40` | `00 02 04 01 80 80 80 80 80` |
 | Joined mask | `0x5AF` | `0xD41` | `0xE8` |
 | X/Y | `0x5F5/0x5F6` | `0x42A/0x42B` | Decimal `(25,35)`; map stays `0x01F1` |
 
 Source must match a recorded post-Frog family: pre-organ, post-organ/battle, or
-the additional SNES `post_organ_return` family. Destination must match the
+the additional SNES `post_organ_return` or DS `post_organ_treasure_return` family.
+The latter records the corrected chest flags after a normal immediate save and
+fresh reload; its further gameplay acceptance is in progress. Destination must match the
 original pre-Frog family; both slots must have valid checksums. Fingerprints
 normalize validated ordinary inventory and documented player fields. SNES uses
 an ordered key projection for hashing only; actual key positions remain
@@ -184,6 +187,12 @@ masks; [DS scene evidence](../../data/ds_cathedral_scene_evidence.json) binds th
 counter, organ bit, and Frog roster service. Runtime scope is recorded in
 [checkpoint validation](../implementation/cathedral-checkpoint-validation.md).
 No arbitrary roster, chapter, map, or whole event-buffer transport is enabled.
+
+The two castle pickup flags were added after an independent September 26
+[treasure audit](../../data/rescue_treasure_evidence.json) found that the original
+templates disagree. Their source state must accompany the bag to avoid duplicate
+pickups or lost availability. The runtime trajectory below predates this
+correction; the revised outputs still need gameplay acceptance.
 
 Runtime acceptance passed for this recorded family: forward DS load, organ
 opening, battle, normal save/reload, followed by reverse conversion of that
@@ -214,8 +223,8 @@ JP save, and the earlier local before/after pair. Independent
 [SNES rescue producers](../../data/snes_rescue_scene_evidence.json),
 [SNES roster consumers](../../data/story_roster_static_evidence.json), and
 [DS rescue producers/consumers](../../data/ds_rescue_scene_evidence.json) establish
-inactive IDs `0x80..0x86` and retained native positions. Native departure save/reload
-validation is pending. Reserve membership, joined flags, and unknown adjacent
+inactive IDs `0x80..0x86` and retained native positions. Native SNES departure
+save/reload is observed; the DS control remains pending. Reserve membership, joined flags, and unknown adjacent
 metadata remain outside ordinary same-member reorder ownership.
 
 ### Name verification

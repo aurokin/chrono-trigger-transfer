@@ -79,3 +79,21 @@ unowned chest/key equivalence across the exact references as well; recognizing
 each file independently does not prove that their unowned progression agrees.
 The traced SNES battle tail can remain preserved for the examined consumers;
 future Frog rejoin and the DS counterpart remain outside that evidence.
+
+## Treasure mismatch found September 26
+
+The exact original templates have equal unopened Cathedral chests and matching
+Pendant ownership, but differ on two castle pickups: Queen's Chamber Ether at
+event `04&40` and Queen's Tower Potion/Tonic at `1E&08`. Independent SNES and DS
+record tables and pickup consumers identify the same rewards and bits. These
+are the only differences in the full 64-byte chest bitmap across all seven
+existing references; all SNES references retain both opened, all DS references
+retain both closed. Keeping those flags from the target can duplicate pickups
+forward and remove available treasure in reverse.
+
+Checkpoint plans now copy only those two source flags alongside the bag. No
+fingerprint mask is relaxed. This correction also applies to the earlier
+Cathedral profiles; their historical runtime results remain historical, and
+new game-written return families must be observed before admission. The rescue
+policy has synthetic write-boundary and substage-rejection tests but has no
+registered profile or accepted native rescue reference yet.

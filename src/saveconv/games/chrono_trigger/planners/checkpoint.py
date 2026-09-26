@@ -1,9 +1,9 @@
-"""Opt-in transport of the fingerprint-bound Cathedral recruitment checkpoint."""
+"""Opt-in transport of fingerprint-bound Cathedral checkpoints."""
 
 from __future__ import annotations
 
 from dataclasses import replace
-from typing import cast
+from typing import Literal, cast
 
 from saveconv.core.plans.conversion_plan import (
     BlockedFieldGroup,
@@ -14,7 +14,10 @@ from saveconv.core.plans.conversion_plan import (
 )
 from saveconv.core.policies.capability_profiles import CapabilityProfile
 from saveconv.games.chrono_trigger.adapters.snes import CHARACTER_NAMES
-from saveconv.games.chrono_trigger.checkpoint_state import CATHEDRAL_CHECKPOINT_FINGERPRINTS
+from saveconv.games.chrono_trigger.checkpoint_state import (
+    CATHEDRAL_CHECKPOINT_FINGERPRINTS,
+    CathedralCheckpointState,
+)
 from saveconv.games.chrono_trigger.inventory_layout import INVENTORY_LAYOUT
 from saveconv.games.chrono_trigger.inventory_state import InventoryState
 from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
@@ -69,6 +72,7 @@ _REPLACED_FIELDS = (
     "canonical.progress.position",
     "canonical.progress.story_state",
 )
+_Stage = Literal["pre", "post", "post_organ", "post_rescue"]
 
 
 def apply_cathedral_checkpoint(
@@ -111,10 +115,16 @@ def apply_cathedral_checkpoint(
             ),
         )
 
-    writes = _checkpoint_writes(
-        plan.meta.target_format,
-        organ_open=_matches_reference(source, source.meta["source"]["format"], "post_organ"),
+    stage: _Stage = "post"
+    if profile.checkpoint_policy == "rescue":
+        stage = "post_rescue"
+    elif _matches_reference(source, source.meta["source"]["format"], "post_organ"):
+        stage = "post_organ"
+    state = cast(
+        CathedralCheckpointState,
+        source.native["source"]["format_specific"]["cathedral_checkpoint"],
     )
+    writes = _checkpoint_writes(plan.meta.target_format, stage=stage, state=state)
     return replace(
         plan,
         owned_field_groups=tuple(dict.fromkeys((*plan.owned_field_groups, "party", "checkpoint"))),
@@ -133,7 +143,7 @@ def apply_cathedral_checkpoint(
                 field="canonical.progress.story_state.other_flags",
                 class_="preserve_target",
                 reason=(
-                    "Only the tested recruitment counter and organ bit transfer; "
+                    "Only the tested checkpoint counter and declared event bits transfer; "
                     "other event bits are preserved"
                 ),
             ),
@@ -146,19 +156,24 @@ def apply_cathedral_checkpoint(
     )
 
 
-def _matches_reference(ir: ChronoTriggerIr, format_id: str, stage: str) -> bool:
+def _matches_reference(ir: ChronoTriggerIr, format_id: str, stage: _Stage) -> bool:
     state = ir.native["source"]["format_specific"].get("cathedral_checkpoint")
     names = {
         "pre": ("pre",),
         "post": ("post",),
         "post_organ": (
-            ("post_organ", "post_organ_return") if format_id == "snes-raw" else ("post_organ",)
+            ("post_organ", "post_organ_return")
+            if format_id == "snes-raw"
+            else ("post_organ", "post_organ_treasure_return")
         ),
+        "post_rescue": ("post_rescue",),
     }[stage]
     return (
         ir.meta["source"]["format"] == format_id
         and ir.meta["checksum_valid"] is True
         and isinstance(state, dict)
+        and isinstance(cast(dict[str, object], state).get("queen_chamber_chest_open"), bool)
+        and isinstance(cast(dict[str, object], state).get("queen_tower_chest_open"), bool)
         and cast(dict[str, object], state).get("fingerprint_sha256")
         in {
             value
@@ -174,16 +189,17 @@ def _guard_failure(
     plan: ConversionPlan,
     profile: CapabilityProfile,
 ) -> str | None:
-    if profile.checkpoint_policy != "cathedral":
+    if profile.checkpoint_policy not in ("cathedral", "rescue"):
         return "Checkpoint ownership requires an explicit supported checkpoint policy"
     target_format = plan.meta.target_format
     if target_format not in ("snes-raw", "ds-raw"):
         return "Cathedral checkpoint requires a SNES or DS target"
     source_format = "snes-raw" if target_format == "ds-raw" else "ds-raw"
-    if not any(
-        _matches_reference(source, source_format, stage) for stage in ("post", "post_organ")
-    ):
-        return "Source does not match a recorded post-Frog Cathedral checkpoint family"
+    stages: tuple[_Stage, ...] = (
+        ("post_rescue",) if profile.checkpoint_policy == "rescue" else ("post", "post_organ")
+    )
+    if not any(_matches_reference(source, source_format, stage) for stage in stages):
+        return "Source does not match a recorded family for the selected checkpoint policy"
     if not isinstance(target, ChronoTriggerIr) or not _matches_reference(
         target, target_format, "pre"
     ):
@@ -231,26 +247,56 @@ def _required_coupled_fields() -> set[str]:
     return fields
 
 
-def _checkpoint_writes(target_format: str, *, organ_open: bool) -> tuple[PatchWrite, ...]:
+def _checkpoint_writes(
+    target_format: str, *, stage: _Stage, state: CathedralCheckpointState
+) -> tuple[PatchWrite, ...]:
     story, roster, joined, xy = (
         (0x228, 0xD38, 0xD41, 0x42A) if target_format == "ds-raw" else (0x603, 0x580, 0x5AF, 0x5F5)
     )
-    # The reference fingerprints bind these exact values, including joined bit0.
+    rescue = stage == "post_rescue"
+    # The reference fingerprints bind these exact target values. Rescue owns
+    # A1&20, F3&08, FE&08 and FF&16; A1's preexisting 03 remains intact.
     values = [
-        ("canonical.progress.story_state.counter", story, 0x15),
+        ("canonical.progress.story_state.counter", story, 0x1C if rescue else 0x15),
+        # Both bound templates have 18/00 outside these two independently mapped
+        # chest bits. Copy pickup state with the bag to avoid replaying treasure.
         (
-            "canonical.progress.story_state.cathedral_organ_open",
+            "canonical.progress.story_state.queen_chamber_chest",
+            story + 4,
+            0x18 | (0x40 if state["queen_chamber_chest_open"] else 0),
+        ),
+        (
+            "canonical.progress.story_state.queen_tower_chest",
+            story + 0x1E,
+            8 if state["queen_tower_chest_open"] else 0,
+        ),
+        (
+            "canonical.progress.story_state.cathedral_puzzle"
+            if rescue
+            else "canonical.progress.story_state.cathedral_organ_open",
             story + 0xFF,
-            0x10 if organ_open else 0,
+            0x16 if rescue else 0x10 if stage == "post_organ" else 0,
         ),
         ("canonical.party.joined_mask", joined, 0xE8),
-        ("canonical.progress.position.x", xy, 25),
-        ("canonical.progress.position.y", xy + 1, 35),
+        ("canonical.progress.position.x", xy, 35 if rescue else 25),
+        ("canonical.progress.position.y", xy + 1, 26 if rescue else 35),
         *(
             (f"canonical.party.roster[{index}]", roster + index, value)
-            for index, value in enumerate((0, 2, 4, 1, 0x80, 0x80, 0x80, 0x80, 0x80))
+            for index, value in enumerate(
+                (0, 2, 0x84, 0x84, 1, 0x80, 0x80, 0x80, 0x80)
+                if rescue
+                else (0, 2, 4, 1, 0x80, 0x80, 0x80, 0x80, 0x80)
+            )
         ),
     ]
+    if rescue:
+        values.extend(
+            (
+                ("canonical.progress.story_state.frog_farewell", story + 0xA1, 0x23),
+                ("canonical.progress.story_state.hall_encounter_latch", story + 0xF3, 0x08),
+                ("canonical.progress.story_state.east_conveyor", story + 0xFE, 0x08),
+            )
+        )
     return tuple(
         PatchWrite(
             space="slot",

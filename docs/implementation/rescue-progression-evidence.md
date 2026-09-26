@@ -4,9 +4,19 @@ The next rescue checkpoint remains research. Independent
 [SNES scene evidence](../../data/snes_rescue_scene_evidence.json) and
 [DS scene evidence](../../data/ds_rescue_scene_evidence.json) identify matching
 script stages, but ROM tracing does not establish successful gameplay transport.
-This research adds no profile or production progression writes. The existing
+No rescue profile or native rescue fingerprint has been enabled. The existing
 [Cathedral validation](cathedral-checkpoint-validation.md) covers the earlier
 recruitment and organ checkpoint only.
+
+The [treasure audit](../../data/rescue_treasure_evidence.json) found a defect in
+that earlier boundary: the original SNES template has two castle chests opened
+that remain closed in the DS template. Copying the bag without those pickup
+flags changes reward availability. Both ROMs independently identify event
+`04&40` as the Queen's Chamber Ether chest and `1E&08` as the Queen's Tower
+Potion/Tonic chest. Checkpoint plans now carry those two source bits; every
+other chest bit remains bound and target-owned. Seven offline fixture cases
+and declared-byte tests pass. The corrected outputs still need gameplay
+acceptance; earlier runtime evidence predates these two writes.
 
 As of September 25, 2026 (local time), normal SNES gameplay completed the
 Headquarters puzzle, defeated Yakra, completed the Queen interaction and Frog's
@@ -76,8 +86,19 @@ Marle, and saved normally on the world map. Counter `21`, roster
 `00 02 01 84 81 80 80 80 80`, joined `E8`, 4,700 gold and save count 15 survived
 a fresh-process gameplay reload. The saved and reloaded event buffer, location,
 roster and joined bytes match exactly. The normal menu showed Marle at level 7,
-HP 109 and MP 20. No battle was performed on this later branch, and it does not
+HP 109 and MP 20. No battle had been performed when that save was frozen; it does not
 establish converted-save continuation or make `21` an accepted rescue source.
+
+A subsequent native branch won two normal Guardia Forest encounters and
+revisited Sanctuary, Headquarters, Hall and Command. The organ and north
+passages remained open. Headquarters cleared `F3&08`, while `FE=08` restored
+the east conveyor: walking south descended the stair, and repeated north input
+could not ascend it. Command had no Yakra or Queen and no rescue/reward replay.
+Events and inventory were byte-identical from Headquarters entry through
+Command. The party saved at world `(25,35)`, counter `21`, gold 4,894 and save
+count 16; a fresh process reloaded matching events, roster, joined state,
+location and inventory. This remains a native control, separate from converted
+rescue acceptance.
 
 ## Runtime-control qualification
 

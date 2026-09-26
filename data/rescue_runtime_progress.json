@@ -535,5 +535,248 @@
       "No battle was performed on this separate post-Marle branch.",
       "This later stage is not an accepted source for the proposed post-farewell1C rescue profile."
     ]
+  },
+  "native_cathedral_revisit": {
+    "scope": "native post-Marle control; not converted rescue acceptance",
+    "baseline": {
+      "path": "snes-post-marle.srm",
+      "sha256": "52ef2204db8ba670b884fd41ab0c7d34a5f31478b294a293a3012926f119df6f"
+    },
+    "actions": [
+      "Two Tonics used on Lucca, 7 to 5 remaining",
+      "Two normal Guardia Forest encounters resolved with attacks",
+      "No purchases or optional chests"
+    ],
+    "observations": [
+      "Sanctuary organ passage open and traversed",
+      "HQ F3 cleared on entry; FE08 and FF16 retained",
+      "HQ north passage open and traversed",
+      "East conveyor prevents normal north ascent",
+      "Hall had no encounter at counter21",
+      "Command altar area had no Yakra or Queen; A interaction did not trigger rescue or rewards",
+      "HQ-entry and Command events and inventory byte-identical"
+    ],
+    "route_record": {
+      "path": "snes-native-revisit-route.json",
+      "sha256": "8af3bfd4fbd0b2bc6a92173e1d1604ad0996c7569a2a6c9d56533929313cd249"
+    },
+    "save": {
+      "path": "snes-native-revisit-saved.srm",
+      "sha256": "c2ad7f5dbfd33af069d2dfc20ba7f1c8d579b18d6ec8a92daf117e0bee80ba05",
+      "slot": 2,
+      "counter": "0x21",
+      "map": "0x1F1",
+      "xy": [
+        25,
+        35
+      ],
+      "gold": 4894,
+      "save_counter": 16,
+      "all_slot_checksums_valid": true
+    },
+    "capture_records": [
+      {
+        "path": "snes-native-revisit-hq-entry-ram.json",
+        "sha256": "7c8fa0023028c7a892d838b44229d1ed1c43e1125b5414bae2593b509c5ae976"
+      },
+      {
+        "path": "snes-native-revisit-command-ram.json",
+        "sha256": "152f6ebe497aa6e6fabdc57f09d50f38fcb9d678d6aa03c963cd38496195dad3"
+      },
+      {
+        "path": "snes-native-revisit-world-saved-ram.json",
+        "sha256": "65df9c33c88d77080ca08e69983ed105b745e7f1745e2fd5aa8fbf5529c43b27"
+      },
+      {
+        "path": "snes-native-revisit-fresh-reload-ram.json",
+        "sha256": "ccbe974460c75d2b88c8c66774e8acf0d03e340bfb8d3c2751df45dd2450f1e8"
+      }
+    ],
+    "fresh_reload": {
+      "pid": 3988,
+      "stopped": true,
+      "capture": "snes-native-revisit-fresh-reload-ram.json",
+      "events_equal_saved_capture": true,
+      "prior_pid": 87748,
+      "prior_exit_confirmed": true,
+      "comparisons": {
+        "events": {
+          "sha256": "ffe5758bd5c29ceb0eca78c90a3828f3016280c0d765a0573f3f3a5c7187e0d5",
+          "matches_normal_save": true,
+          "path": "snes-native-revisit-fresh-reload-events.bin"
+        },
+        "roster": {
+          "sha256": "b259768124fda2cc817655d95cd82c4179c00807332f9740d39dbe5e2be12d76",
+          "matches_normal_save": true,
+          "path": "snes-native-revisit-fresh-reload-roster.bin"
+        },
+        "joined": {
+          "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e",
+          "matches_normal_save": true,
+          "path": "snes-native-revisit-fresh-reload-joined.bin"
+        },
+        "location": {
+          "sha256": "fd327bd717d4aed5a51719ee9a92e299ec97465b31a1f9e26af0f9fecb3cbdc8",
+          "matches_normal_save": true,
+          "path": "snes-native-revisit-fresh-reload-location.bin"
+        },
+        "inventory": {
+          "sha256": "9005d3e8ae241f76e77043c3a30ea9aa9d4368fb290570b28fff8bd02bdea1e2",
+          "matches_normal_save": true,
+          "path": "snes-native-revisit-fresh-reload-inventory.bin"
+        }
+      }
+    },
+    "limits": [
+      "Native SNES control only",
+      "No converted rescue profile tested",
+      "No optional chest interactions"
+    ]
+  },
+  "native_ds_control_progress": {
+    "status": "Independent original-save gameplay in progress; native rescue and fresh post-rescue reload are not yet complete.",
+    "original_pre_reference": "data/cathedral_checkpoint_model.json#formats.ds-raw.references.pre",
+    "ancestry": "Original DS before.sav, SHA68d5349d1fa925a752c7dec0b481ea3c749dbb05bd3e137479f3a8e00fc1e66a; no converted baseline, save/RAM gameplay edits or savestates.",
+    "normal_save_checkpoints": [
+      {
+        "path": "local-data/runtime-probe/rescue-transport-20260925/ds-control/post-forest.sav",
+        "sha256": "dfa26d2daad292853848e8fe22f6939e26b7e826642207311a336f834aa02e8e",
+        "slot": 1,
+        "selected_checksum_valid": true,
+        "checkpoint": {
+          "fingerprint_sha256": "923c09e9e23f71b06cff77b88c0a56123234d677ce2b6fdd4a90dfa9c32a53e7",
+          "story_counter": 18,
+          "map_id": 497,
+          "x": 48,
+          "y": 33,
+          "roster": [
+            0,
+            2,
+            128,
+            1,
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "joined_mask": 224,
+          "queen_chamber_chest_open": false,
+          "queen_tower_chest_open": false
+        },
+        "event_buffer_sha256": "a4d942af63bca27e1fe8d399137ea1992dbfd094f29c041f03bbc64dee687ac3",
+        "event_values": {
+          "000": "12",
+          "004": "18",
+          "01E": "00",
+          "0A1": "03",
+          "0F3": "00",
+          "0FE": "00",
+          "0FF": "00"
+        },
+        "resources": {
+          "gold": 693,
+          "save_count": 2,
+          "silver_points": 15,
+          "cat_food": 0
+        }
+      },
+      {
+        "path": "local-data/runtime-probe/rescue-transport-20260925/ds-control/post-grind.sav",
+        "sha256": "fc0ffe2516e816dce63b14bd38de1c1b7a112a50c18af61c81999b0c5795b396",
+        "slot": 1,
+        "selected_checksum_valid": true,
+        "checkpoint": {
+          "fingerprint_sha256": "fddf9eec5fea1640d116febcb065f222ee166bde885ceda406790126f5f34e10",
+          "story_counter": 18,
+          "map_id": 497,
+          "x": 35,
+          "y": 35,
+          "roster": [
+            0,
+            2,
+            128,
+            1,
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "joined_mask": 224,
+          "queen_chamber_chest_open": false,
+          "queen_tower_chest_open": false
+        },
+        "event_buffer_sha256": "a4d942af63bca27e1fe8d399137ea1992dbfd094f29c041f03bbc64dee687ac3",
+        "event_values": {
+          "000": "12",
+          "004": "18",
+          "01E": "00",
+          "0A1": "03",
+          "0F3": "00",
+          "0FE": "00",
+          "0FF": "00"
+        },
+        "resources": {
+          "gold": 705,
+          "save_count": 3,
+          "silver_points": 15,
+          "cat_food": 0
+        }
+      },
+      {
+        "path": "local-data/runtime-probe/rescue-transport-20260925/ds-control/post-organ-prepared.sav",
+        "sha256": "ac6a086eca095e2568523336e75eb500188966d936ed60985337cafbf0db3633",
+        "slot": 1,
+        "selected_checksum_valid": true,
+        "checkpoint": {
+          "fingerprint_sha256": "ea8ef724542fd79688a8b3f8541ae6415c49fc3f5cad78dcc5a9cd6df0cf2a9a",
+          "story_counter": 21,
+          "map_id": 497,
+          "x": 46,
+          "y": 37,
+          "roster": [
+            0,
+            2,
+            4,
+            1,
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "joined_mask": 232,
+          "queen_chamber_chest_open": false,
+          "queen_tower_chest_open": false
+        },
+        "event_buffer_sha256": "18603a577690ca6462d3ec42cb2137f49871d33c8abe2eb2f1a76ebe72fd347a",
+        "event_values": {
+          "000": "15",
+          "004": "18",
+          "01E": "00",
+          "0A1": "03",
+          "0F3": "00",
+          "0FE": "00",
+          "0FF": "10"
+        },
+        "resources": {
+          "gold": 875,
+          "save_count": 4,
+          "silver_points": 15,
+          "cat_food": 0
+        }
+      }
+    ],
+    "observations": [
+      "First Nagaette attempt was lost; ordinary Continue restored the preceding normal post-forest save. Failed battle state was not persisted.",
+      "Native settings changed to Wait and slow battle speed; ordinary forest battles earned levels and Flamethrower/FireWhirl.",
+      "Normal market purchases supplied Potions and three Shelters; one Shelter restored HP/MP before the prepared post-organ save.",
+      "Frog recruitment and organ opening completed through normal gameplay. No optional chests were opened."
+    ],
+    "limits": [
+      "These hashes and parsed states establish frozen normal saves, not fresh-process reload acceptance for every intermediate stage.",
+      "Native post-farewell1C capture, cross-platform comparison and rescue transport remain pending."
+    ]
   }
 }

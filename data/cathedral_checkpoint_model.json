@@ -7,7 +7,8 @@
     "data/cathedral_checkpoint_validation.json",
     "data/location_static_evidence.json",
     "data/character_runtime_static_evidence.json",
-    "data/inventory_transport_evidence.json"
+    "data/inventory_transport_evidence.json",
+    "data/rescue_treasure_evidence.json"
   ],
   "formats": {
     "snes-raw": {
@@ -91,7 +92,9 @@
             128
           ],
           "joined_mask": 224,
-          "fingerprint_v1_sha256": "73ff27c1963bfd842d8401ca4a7e16ebe561c376e6486db2197b67bed535f5fa"
+          "fingerprint_v1_sha256": "73ff27c1963bfd842d8401ca4a7e16ebe561c376e6486db2197b67bed535f5fa",
+          "queen_chamber_chest_open": true,
+          "queen_tower_chest_open": true
         },
         "post": {
           "path": "local-data/runtime-probe/character-fidelity-20260921/story-snes-after.srm",
@@ -115,7 +118,9 @@
             128
           ],
           "joined_mask": 232,
-          "fingerprint_v1_sha256": "96054b5e6daea7c95888549b322d3bcc684e24e8ca716cee7927f52a0590fa50"
+          "fingerprint_v1_sha256": "96054b5e6daea7c95888549b322d3bcc684e24e8ca716cee7927f52a0590fa50",
+          "queen_chamber_chest_open": true,
+          "queen_tower_chest_open": true
         },
         "post_organ": {
           "path": "local-data/runtime-probe/story-transport-20260925/reverse-game-saved.srm",
@@ -177,7 +182,9 @@
             "0x702"
           ],
           "qualification": "Exact observed native family for all remaining event/location/opaque differences; only validated ordinary inventory and documented player/RNG fields are normalized.",
-          "fingerprint_v1_sha256": "2c29b5dad758879dbad98094b11f02b82a9aebebb6a394f37145552680960ab7"
+          "fingerprint_v1_sha256": "2c29b5dad758879dbad98094b11f02b82a9aebebb6a394f37145552680960ab7",
+          "queen_chamber_chest_open": true,
+          "queen_tower_chest_open": true
         },
         "post_organ_return": {
           "path": "local-data/runtime-probe/story-transport-20260925/roundtrip-return-game-saved.srm",
@@ -239,7 +246,9 @@
           ],
           "qualification": "Exact observed native family for all remaining event/location/opaque differences; only validated ordinary inventory and documented player/RNG fields are normalized.",
           "provenance": "Normal game-written result of the profile round trip, fresh-process reloaded; secondary-location state remains exact.",
-          "fingerprint_v1_sha256": "4d313864b701e1aad640a2f3ca9882ef02f25ffe272d90b6ea0eae042fd1051c"
+          "fingerprint_v1_sha256": "4d313864b701e1aad640a2f3ca9882ef02f25ffe272d90b6ea0eae042fd1051c",
+          "queen_chamber_chest_open": true,
+          "queen_tower_chest_open": true
         }
       }
     },
@@ -356,7 +365,9 @@
             128
           ],
           "joined_mask": 224,
-          "fingerprint_v1_sha256": "492f484d46f27c4544d71975e37d81a50fd6bac38baaec2d03cb1114da169e7f"
+          "fingerprint_v1_sha256": "492f484d46f27c4544d71975e37d81a50fd6bac38baaec2d03cb1114da169e7f",
+          "queen_chamber_chest_open": false,
+          "queen_tower_chest_open": false
         },
         "post": {
           "path": "local-data/runtime-probe/character-fidelity-20260921/checkpoint-after-event.sav",
@@ -380,7 +391,9 @@
             128
           ],
           "joined_mask": 232,
-          "fingerprint_v1_sha256": "95905ae68d7c4cc3a9234e5807d76ca328d5e69010d7437a31a79f0d8fb28ccf"
+          "fingerprint_v1_sha256": "95905ae68d7c4cc3a9234e5807d76ca328d5e69010d7437a31a79f0d8fb28ccf",
+          "queen_chamber_chest_open": false,
+          "queen_tower_chest_open": false
         },
         "post_organ": {
           "path": "local-data/runtime-probe/story-transport-20260925/forward-game-saved.sav",
@@ -458,7 +471,37 @@
             "0x20FC"
           ],
           "qualification": "Exact observed native family for all remaining event/location/opaque differences; only validated ordinary inventory and documented player/RNG fields are normalized.",
-          "fingerprint_v1_sha256": "e97de19120e07b892a1af505117f5fc28c0d5808b795ec1b7fe34eb8d62b493c"
+          "fingerprint_v1_sha256": "e97de19120e07b892a1af505117f5fc28c0d5808b795ec1b7fe34eb8d62b493c",
+          "queen_chamber_chest_open": false,
+          "queen_tower_chest_open": false
+        },
+        "post_organ_treasure_return": {
+          "path": "local-data/runtime-probe/rescue-transport-20260925/treasure-control/immediate-game-saved.sav",
+          "file_sha256": "69bcf8f4b54e73e1b2e6d8b76df11d154b73a9aa1b060e747c5ff3a4c607a371",
+          "slot_zero_based": 0,
+          "slot_file_offset": 40,
+          "fingerprint_sha256": "e1e65aafb03a01ea70b247ec9d198523ee53b6f872a0b49959148bc79cb5015e",
+          "story_counter": 21,
+          "map_id": 497,
+          "x": 25,
+          "y": 35,
+          "roster": [
+            0,
+            2,
+            4,
+            1,
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "joined_mask": 232,
+          "queen_chamber_chest_open": true,
+          "queen_tower_chest_open": true,
+          "organ_flag": 16,
+          "provenance": "Normal immediate world save of the corrected Cathedral output before any map transition; PID98419 exited and PID99646 loaded it fresh. Subsequent controller-driven castle visits showed both corrected chests empty without an award. This frozen game-written save supplied the corrected reverse conversion.",
+          "runtime_evidence": "data/rescue_treasure_evidence.json"
         }
       }
     }
@@ -469,5 +512,21 @@
     "masked_ranges": "Only owned dual mask 0xE0, triple mask 0x80 and magic access mask 0x7F bits; opaque bits remain bound.",
     "exact_fields": "Ordered SNES key ID/count projection; full DS key array and every inventory fourth byte; all remaining opaque/event/location/facing/roster/joined state.",
     "ordinary_inventory": "Only raw-validated shared ordinary IDs/counts are normalized. Strict source inventory planning must fully succeed before checkpoint writes. SNES key positions may shift during native sorting, so hashing retains their ordered fixed-width projection; output retains target key positions."
-  }
+  },
+  "checkpoint_owned_treasure": [
+    {
+      "field": "queen_chamber_chest_open",
+      "event_offset": 4,
+      "mask": 64,
+      "reward": "Ether",
+      "evidence": "data/rescue_treasure_evidence.json"
+    },
+    {
+      "field": "queen_tower_chest_open",
+      "event_offset": 30,
+      "mask": 8,
+      "reward": "Tonic / Potion",
+      "evidence": "data/rescue_treasure_evidence.json"
+    }
+  ]
 }

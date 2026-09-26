@@ -1,0 +1,1498 @@
+{
+  "version": 1,
+  "recorded_at": "2026-09-26",
+  "scope": "Independent cross-platform chest-bit mapping and exact-reference key/chest comparison for bounded Cathedral/rescue transport. No raw save or ROM payloads are included.",
+  "sources": {
+    "snes": {
+      "rom_path": "local-data/roms/chrono-trigger/snes/Chrono Trigger (USA) [SNES].sfc",
+      "rom_sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9",
+      "rom_size": 4194304,
+      "reference_repository": "https://github.com/dscotton/ct_disassembly",
+      "reference_commit": "eeae27acdb6565e96d1d796a3d60792c250c0aa1",
+      "location_labels_source": "Local mcred-chrono-trigger-save-editor internal/app/locations/Locations.go; labels are navigational annotations, ROM IDs and links are independently extracted.",
+      "rom_byte_verification": [
+        {
+          "address": "0xC01B53",
+          "expected": "AF ED 01 7F"
+        },
+        {
+          "address": "0xC038D3",
+          "expected": "BB E8 7B EB"
+        },
+        {
+          "address": "0xC065F4",
+          "expected": "B5 97 80 BA"
+        },
+        {
+          "address": "0xFDABD6",
+          "expected": "BF 00 5E CC"
+        }
+      ]
+    },
+    "ds_rom": {
+      "local_path": "local-data/roms/chrono-trigger/ds/Chrono Trigger (USA) (En,Fr) [NDS].nds",
+      "sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5",
+      "game_code": "YQUE",
+      "size": 134217728
+    },
+    "ds_arm9": {
+      "load_address": "0x02000000",
+      "raw_sha256": "0104b19b4b4e596d4b6abb8f72ace6af976daa93b434aa9083d0a2c88133662c",
+      "decompressed_sha256": "4c5b89f97ef65ff14f0da9b3b27412857f875e8b2f9bd4b29233ce2379dddfb5"
+    },
+    "ds_overlays": {
+      "0": {
+        "load_address": "0x20fd800",
+        "raw_sha256": "be4a9bb6ac4b26dd08305039b8c2b1f2b1272bd9169fda554db3017ab91e6400",
+        "decompressed_sha256": "f28b63604ddbc61bd1c781b169d08119a5c9ddc6dec70c1ba52dafdb87166f0a",
+        "raw_size": 69728,
+        "decompressed_size": 111616,
+        "verified_against_rom_file_id": 0
+      },
+      "4": {
+        "load_address": "0x21216e0",
+        "raw_sha256": "d446192aae032005372561db6f0959e00e15b7afffba0a66fce3aab8015a205f",
+        "decompressed_sha256": "017e0056c8c3165b21283f0d262526d6fe9b9297b696822473d20be7da6e5304",
+        "raw_size": 80560,
+        "decompressed_size": 141600,
+        "verified_against_rom_file_id": 4
+      }
+    },
+    "range_hashes": [
+      {
+        "label": "snes_pickup",
+        "start_address": "0xc01e22",
+        "end_address_exclusive": "0xc01e90",
+        "sha256": "b2085caf31a1e8ff0f662cc97a76a1ee86d1173661f79fe7327c3fc89bf900a5"
+      },
+      {
+        "label": "snes_map_index",
+        "start_address": "0xf5f000",
+        "end_address_exclusive": "0xf5f402",
+        "sha256": "70cad908bca0730e0969113c269eea69b111aa071abfb0515589b18256c8d5cb"
+      },
+      {
+        "label": "ds_pickup",
+        "start_address": "0x2102452",
+        "end_address_exclusive": "0x210258a",
+        "sha256": "7150bfd96c1241b0dea8259541316859ea9ebba32167587e0a9fe899c2b6c905"
+      },
+      {
+        "label": "ds_render",
+        "start_address": "0x2130834",
+        "end_address_exclusive": "0x2130998",
+        "sha256": "124b0fadfe2fb13763f26b83faf44ba7ec4caa5458f85e05fd8533d992eb7d9b"
+      },
+      {
+        "label": "ds_lookup_helpers",
+        "start_address": "0x213edfc",
+        "end_address_exclusive": "0x213ee20",
+        "sha256": "390fdae824cf0ea1127015f12412630669a133851026b2fe3abd804c93d6e9f6"
+      },
+      {
+        "label": "ds_map_index",
+        "start_address": "0x2140b04",
+        "end_address_exclusive": "0x2140f06",
+        "sha256": "d8adb2c8fdf94a34dea12dc07d0c2288a5154c91bc1d3f72f4ef003639ed6ac1"
+      }
+    ],
+    "audit_script": "local-data/runtime-probe/rescue-transport-20260925/treasure-audit/build_evidence.py",
+    "audit_script_sha256": "c5ae0c51dc4fa4cc27da74ca911623a9cdeb47bffe6bea3195a42b1ca7dc59e5"
+  },
+  "finding": "Cathedral chests are identically unopened, but the original templates differ at two earlier Guardia castle chests. Pre-correction Cathedral profiles preserved the target opened bits while replacing ordinary inventory with source inventory, so pickup availability was not faithful in either direction.",
+  "ds_mapping": {
+    "map_index_table": "0x02140B04: u16 start index per map; next map gives end",
+    "record_table": "0x0214157C: 4 bytes per record, X,Y,u16 reward",
+    "event_formula": "event[1 + ((chest_index >> 3) & 0x3F)] & (1 << (chest_index & 7))",
+    "event_pointer": "Both consumers dereference the object at global 0x020708D4, then object+0 to reach the persistent event buffer.",
+    "render_consumer": "Overlay4 ARM 021307F4..0213099C obtains current map at object+18, reads map-index bounds through0213EDFC, gets records through0213EE10, stores first index at object+86C, and tests the opened bit at02130920..54 before replacing closed chest graphics.",
+    "pickup_consumer": "Overlay0 Thumb02102452..02102464 adds the tile-local chest index to object+86C, then looks up the same record.021024AC..021024DE computes its mask and event byte, branches to the already-open message when set, otherwise ORs and writes the bit.021024FC reads the reward; item path invokes0x020FD848 at0210253A. Already-open branch02102580 skips the award path.",
+    "mask_helper": {
+      "function": "0x0202E7AC",
+      "table_address": "0x2055114",
+      "verified_first_eight_masks": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        64,
+        128
+      ]
+    },
+    "saved_event_buffer_offset": "DS slot+0x228, SNES slot+0x603; existing serializer evidence is retained in the related format/scene artifacts.",
+    "instruction_facts": [
+      {
+        "overlay": 4,
+        "address": "0x2130840",
+        "bytes": "b8 11 d5 e1",
+        "instruction": "ldrh r1, [r5, #0x18]"
+      },
+      {
+        "overlay": 4,
+        "address": "0x213084c",
+        "bytes": "6a 39 00 eb",
+        "instruction": "bl #0x213edfc"
+      },
+      {
+        "overlay": 4,
+        "address": "0x2130858",
+        "bytes": "67 39 00 eb",
+        "instruction": "bl #0x213edfc"
+      },
+      {
+        "overlay": 4,
+        "address": "0x213086c",
+        "bytes": "67 39 00 eb",
+        "instruction": "bl #0x213ee10"
+      },
+      {
+        "overlay": 4,
+        "address": "0x2130888",
+        "bytes": "bc 86 c0 e1",
+        "instruction": "strh r8, [r0, #0x6c]"
+      },
+      {
+        "overlay": 4,
+        "address": "0x2130920",
+        "bytes": "07 00 08 e2",
+        "instruction": "and r0, r8, #7"
+      },
+      {
+        "overlay": 4,
+        "address": "0x2130934",
+        "bytes": "9c f7 fb eb",
+        "instruction": "bl #0x202e7ac"
+      },
+      {
+        "overlay": 4,
+        "address": "0x2130940",
+        "bytes": "a8 11 a0 e1",
+        "instruction": "lsr r1, r8, #3"
+      },
+      {
+        "overlay": 4,
+        "address": "0x2130944",
+        "bytes": "00 20 92 e5",
+        "instruction": "ldr r2, [r2]"
+      },
+      {
+        "overlay": 4,
+        "address": "0x2130948",
+        "bytes": "3f 10 01 e2",
+        "instruction": "and r1, r1, #0x3f"
+      },
+      {
+        "overlay": 4,
+        "address": "0x2130950",
+        "bytes": "01 10 d1 e5",
+        "instruction": "ldrb r1, [r1, #1]"
+      },
+      {
+        "overlay": 4,
+        "address": "0x2130954",
+        "bytes": "00 00 11 e1",
+        "instruction": "tst r1, r0"
+      },
+      {
+        "overlay": 4,
+        "address": "0x2130958",
+        "bytes": "0a 00 00 0a",
+        "instruction": "beq #0x2130988"
+      },
+      {
+        "overlay": 4,
+        "address": "0x213edfc",
+        "bytes": "08 10 9f e5",
+        "instruction": "ldr r1, [pc, #8]"
+      },
+      {
+        "overlay": 4,
+        "address": "0x213ee04",
+        "bytes": "b0 00 91 e1",
+        "instruction": "ldrh r0, [r1, r0]"
+      },
+      {
+        "overlay": 4,
+        "address": "0x213ee10",
+        "bytes": "04 10 9f e5",
+        "instruction": "ldr r1, [pc, #4]"
+      },
+      {
+        "overlay": 4,
+        "address": "0x213ee14",
+        "bytes": "00 01 81 e0",
+        "instruction": "add r0, r1, r0, lsl #2"
+      },
+      {
+        "overlay": 0,
+        "address": "0x210245a",
+        "bytes": "12 5a",
+        "instruction": "ldrh r2, [r2, r0]"
+      },
+      {
+        "overlay": 0,
+        "address": "0x2102460",
+        "bytes": "15 18",
+        "instruction": "adds r5, r2, r0"
+      },
+      {
+        "overlay": 0,
+        "address": "0x2102464",
+        "bytes": "3c f0 d4 ec",
+        "instruction": "blx #0x213ee10"
+      },
+      {
+        "overlay": 0,
+        "address": "0x21024ac",
+        "bytes": "07 20",
+        "instruction": "movs r0, #7"
+      },
+      {
+        "overlay": 0,
+        "address": "0x21024ae",
+        "bytes": "28 40",
+        "instruction": "ands r0, r5"
+      },
+      {
+        "overlay": 0,
+        "address": "0x21024b0",
+        "bytes": "2c f7 7c e9",
+        "instruction": "blx #0x202e7ac"
+      },
+      {
+        "overlay": 0,
+        "address": "0x21024c2",
+        "bytes": "ea 08",
+        "instruction": "lsrs r2, r5, #3"
+      },
+      {
+        "overlay": 0,
+        "address": "0x21024c4",
+        "bytes": "3f 20",
+        "instruction": "movs r0, #0x3f"
+      },
+      {
+        "overlay": 0,
+        "address": "0x21024c6",
+        "bytes": "10 40",
+        "instruction": "ands r0, r2"
+      },
+      {
+        "overlay": 0,
+        "address": "0x21024ce",
+        "bytes": "00 68",
+        "instruction": "ldr r0, [r0]"
+      },
+      {
+        "overlay": 0,
+        "address": "0x21024d2",
+        "bytes": "46 1c",
+        "instruction": "adds r6, r0, #1"
+      },
+      {
+        "overlay": 0,
+        "address": "0x21024d6",
+        "bytes": "70 5d",
+        "instruction": "ldrb r0, [r6, r5]"
+      },
+      {
+        "overlay": 0,
+        "address": "0x21024d8",
+        "bytes": "02 42",
+        "instruction": "tst r2, r0"
+      },
+      {
+        "overlay": 0,
+        "address": "0x21024da",
+        "bytes": "51 d1",
+        "instruction": "bne #0x2102580"
+      },
+      {
+        "overlay": 0,
+        "address": "0x21024dc",
+        "bytes": "18 43",
+        "instruction": "orrs r0, r3"
+      },
+      {
+        "overlay": 0,
+        "address": "0x21024de",
+        "bytes": "70 55",
+        "instruction": "strb r0, [r6, r5]"
+      },
+      {
+        "overlay": 0,
+        "address": "0x21024fc",
+        "bytes": "61 88",
+        "instruction": "ldrh r1, [r4, #2]"
+      },
+      {
+        "overlay": 0,
+        "address": "0x210253a",
+        "bytes": "fb f7 86 e9",
+        "instruction": "blx #0x20fd848"
+      },
+      {
+        "overlay": 0,
+        "address": "0x2102580",
+        "bytes": "0a 20",
+        "instruction": "movs r0, #0xa"
+      }
+    ]
+  },
+  "snes_mapping": {
+    "map_index_table": "0xF5F000: u16 record pointers; first pointer F402 is subtracted before dividing by4",
+    "record_table": "0xF5F402: 4 bytes per record, X,Y,u16 reward",
+    "consumer": "C01E22..48 derives index, checks event1+((index>>3)&3F), skips award if set, otherwise ORs/stores the bit before reading reward atC01E58. ROM bytes were independently checked against the cited disassembly and range hash."
+  },
+  "records": [
+    {
+      "map_id": "0x82",
+      "chest_index": 33,
+      "tile_xy": [
+        34,
+        8
+      ],
+      "event_offset": "0x5",
+      "mask": "0x2",
+      "snes_record_address": "0xf5f486",
+      "snes_record_bytes": "22 08 03 00",
+      "ds_record_address": "0x2141600",
+      "ds_record_bytes": "22 08 03 00",
+      "reward_snes_native": "0x3",
+      "reward_ds_native": "0x3",
+      "distinction": "Cathedral chest; unopened in all inspected references"
+    },
+    {
+      "map_id": "0x82",
+      "chest_index": 34,
+      "tile_xy": [
+        35,
+        42
+      ],
+      "event_offset": "0x5",
+      "mask": "0x4",
+      "snes_record_address": "0xf5f48a",
+      "snes_record_bytes": "23 2a bd 00",
+      "ds_record_address": "0x2141604",
+      "ds_record_bytes": "23 2a 01 40",
+      "reward_snes_native": "0xbd",
+      "reward_ds_native": "0x4001",
+      "distinction": "Cathedral chest; unopened in all inspected references"
+    },
+    {
+      "map_id": "0x82",
+      "chest_index": 35,
+      "tile_xy": [
+        37,
+        42
+      ],
+      "event_offset": "0x5",
+      "mask": "0x8",
+      "snes_record_address": "0xf5f48e",
+      "snes_record_bytes": "25 2a c7 00",
+      "ds_record_address": "0x2141608",
+      "ds_record_bytes": "25 2a 0b 40",
+      "reward_snes_native": "0xc7",
+      "reward_ds_native": "0x400b",
+      "distinction": "Cathedral chest; unopened in all inspected references"
+    },
+    {
+      "map_id": "0x83",
+      "chest_index": 36,
+      "tile_xy": [
+        16,
+        7
+      ],
+      "event_offset": "0x5",
+      "mask": "0x10",
+      "snes_record_address": "0xf5f492",
+      "snes_record_bytes": "10 07 bd 00",
+      "ds_record_address": "0x214160c",
+      "ds_record_bytes": "10 07 01 40",
+      "reward_snes_native": "0xbd",
+      "reward_ds_native": "0x4001",
+      "distinction": "Cathedral chest; unopened in all inspected references"
+    },
+    {
+      "map_id": "0x83",
+      "chest_index": 37,
+      "tile_xy": [
+        17,
+        7
+      ],
+      "event_offset": "0x5",
+      "mask": "0x20",
+      "snes_record_address": "0xf5f496",
+      "snes_record_bytes": "11 07 c6 00",
+      "ds_record_address": "0x2141610",
+      "ds_record_bytes": "11 07 0a 40",
+      "reward_snes_native": "0xc6",
+      "reward_ds_native": "0x400a",
+      "distinction": "Cathedral chest; unopened in all inspected references"
+    },
+    {
+      "map_id": "0x83",
+      "chest_index": 38,
+      "tile_xy": [
+        26,
+        19
+      ],
+      "event_offset": "0x5",
+      "mask": "0x40",
+      "snes_record_address": "0xf5f49a",
+      "snes_record_bytes": "1a 13 3c 00",
+      "ds_record_address": "0x2141614",
+      "ds_record_bytes": "1a 13 3c 00",
+      "reward_snes_native": "0x3c",
+      "reward_ds_native": "0x3c",
+      "distinction": "Cathedral chest; unopened in all inspected references"
+    },
+    {
+      "map_id": "0x83",
+      "chest_index": 39,
+      "tile_xy": [
+        4,
+        32
+      ],
+      "event_offset": "0x5",
+      "mask": "0x80",
+      "snes_record_address": "0xf5f49e",
+      "snes_record_bytes": "04 20 c8 00",
+      "ds_record_address": "0x2141618",
+      "ds_record_bytes": "04 20 0c 40",
+      "reward_snes_native": "0xc8",
+      "reward_ds_native": "0x400c",
+      "distinction": "Cathedral chest; unopened in all inspected references"
+    },
+    {
+      "map_id": "0xc6",
+      "chest_index": 96,
+      "tile_xy": [
+        12,
+        9
+      ],
+      "event_offset": "0xd",
+      "mask": "0x1",
+      "snes_record_address": "0xf5f582",
+      "snes_record_bytes": "0c 09 c1 00",
+      "ds_record_address": "0x21416fc",
+      "ds_record_bytes": "0c 09 05 40",
+      "reward_snes_native": "0xc1",
+      "reward_ds_native": "0x4005",
+      "distinction": "Cathedral chest; unopened in all inspected references"
+    },
+    {
+      "map_id": "0xc8",
+      "chest_index": 97,
+      "tile_xy": [
+        36,
+        7
+      ],
+      "event_offset": "0xd",
+      "mask": "0x2",
+      "snes_record_address": "0xf5f586",
+      "snes_record_bytes": "24 07 32 80",
+      "ds_record_address": "0x2141700",
+      "ds_record_bytes": "24 07 32 80",
+      "reward_snes_native": "0x8032",
+      "reward_ds_native": "0x8032",
+      "distinction": "Cathedral chest; unopened in all inspected references"
+    },
+    {
+      "map_id": "0xc8",
+      "chest_index": 98,
+      "tile_xy": [
+        43,
+        7
+      ],
+      "event_offset": "0xd",
+      "mask": "0x4",
+      "snes_record_address": "0xf5f58a",
+      "snes_record_bytes": "2b 07 c0 00",
+      "ds_record_address": "0x2141704",
+      "ds_record_bytes": "2b 07 04 40",
+      "reward_snes_native": "0xc0",
+      "reward_ds_native": "0x4004",
+      "distinction": "Cathedral chest; unopened in all inspected references"
+    },
+    {
+      "map_id": "0xc9",
+      "chest_index": 99,
+      "tile_xy": [
+        24,
+        22
+      ],
+      "event_offset": "0xd",
+      "mask": "0x8",
+      "snes_record_address": "0xf5f58e",
+      "snes_record_bytes": "18 16 5e 00",
+      "ds_record_address": "0x2141708",
+      "ds_record_bytes": "18 16 04 10",
+      "reward_snes_native": "0x5e",
+      "reward_ds_native": "0x1004",
+      "distinction": "Cathedral chest; unopened in all inspected references"
+    },
+    {
+      "map_id": "0xc9",
+      "chest_index": 100,
+      "tile_xy": [
+        25,
+        22
+      ],
+      "event_offset": "0xd",
+      "mask": "0x10",
+      "snes_record_address": "0xf5f592",
+      "snes_record_bytes": "19 16 bd 00",
+      "ds_record_address": "0x214170c",
+      "ds_record_bytes": "19 16 01 40",
+      "reward_snes_native": "0xbd",
+      "reward_ds_native": "0x4001",
+      "distinction": "Cathedral chest; unopened in all inspected references"
+    },
+    {
+      "map_id": "0xc9",
+      "chest_index": 101,
+      "tile_xy": [
+        26,
+        22
+      ],
+      "event_offset": "0xd",
+      "mask": "0x20",
+      "snes_record_address": "0xf5f596",
+      "snes_record_bytes": "1a 16 c0 00",
+      "ds_record_address": "0x2141710",
+      "ds_record_bytes": "1a 16 04 40",
+      "reward_snes_native": "0xc0",
+      "reward_ds_native": "0x4004",
+      "distinction": "Cathedral chest; unopened in all inspected references"
+    },
+    {
+      "map_id": "0xcb",
+      "chest_index": 102,
+      "tile_xy": [
+        52,
+        8
+      ],
+      "event_offset": "0xd",
+      "mask": "0x40",
+      "snes_record_address": "0xf5f59a",
+      "snes_record_bytes": "34 08 ad 00",
+      "ds_record_address": "0x2141714",
+      "ds_record_bytes": "34 08 19 30",
+      "reward_snes_native": "0xad",
+      "reward_ds_native": "0x3019",
+      "distinction": "Cathedral chest; unopened in all inspected references"
+    },
+    {
+      "map_id": "0xcb",
+      "chest_index": 103,
+      "tile_xy": [
+        58,
+        8
+      ],
+      "event_offset": "0xd",
+      "mask": "0x80",
+      "snes_record_address": "0xf5f59e",
+      "snes_record_bytes": "3a 08 98 00",
+      "ds_record_address": "0x2141718",
+      "ds_record_bytes": "3a 08 04 30",
+      "reward_snes_native": "0x98",
+      "reward_ds_native": "0x3004",
+      "distinction": "Cathedral chest; unopened in all inspected references"
+    },
+    {
+      "map_id": "0x7a",
+      "chest_index": 30,
+      "tile_xy": [
+        36,
+        43
+      ],
+      "event_offset": "0x4",
+      "mask": "0x40",
+      "snes_record_address": "0xf5f47a",
+      "snes_record_bytes": "24 2b c0 00",
+      "ds_record_address": "0x21415f4",
+      "ds_record_bytes": "24 2b 04 40",
+      "reward_snes_native": "0xc0",
+      "reward_ds_native": "0x4004",
+      "label": "Guardia Queen Chamber, Middle Ages",
+      "reward": "Ether",
+      "distinction": "Mismatched original opened state"
+    },
+    {
+      "map_id": "0x1d4",
+      "chest_index": 235,
+      "tile_xy": [
+        13,
+        28
+      ],
+      "event_offset": "0x1e",
+      "mask": "0x8",
+      "snes_record_address": "0xf5f7ae",
+      "snes_record_bytes": "0d 1c bd 00",
+      "ds_record_address": "0x2141928",
+      "ds_record_bytes": "0d 1c 01 40",
+      "reward_snes_native": "0xbd",
+      "reward_ds_native": "0x4001",
+      "label": "Guardia Queen Tower, Middle Ages",
+      "reward": "Tonic / Potion",
+      "distinction": "Mismatched original opened state"
+    }
+  ],
+  "reference_comparison": [
+    {
+      "format": "snes-raw",
+      "stage": "pre",
+      "path": "local-data/runtime-probe/character-fidelity-20260921/story-snes-before.srm",
+      "file_sha256": "d1c79c29342ad3328e25123356bf19385219a1865ae3ef5705ab22d2fdd03f1e",
+      "slot_zero_based": 1,
+      "slot_file_offset": 2560,
+      "chest_bitmap_sha256": "0efef8d6fa23aff600e4a246fe213bf7d4bcbe6792baa454c1b39cc31e16b31d",
+      "nonzero_chest_event_bytes": [
+        {
+          "event_offset": "0x4",
+          "value": "0x58"
+        },
+        {
+          "event_offset": "0x1e",
+          "value": "0x8"
+        }
+      ],
+      "queen_room_ether_opened": true,
+      "queen_tower_potion_opened": true,
+      "cathedral_chests_all_unopened": true,
+      "key_items": [
+        {
+          "physical_index": 2,
+          "native_id": "0xd6",
+          "count": 1
+        }
+      ],
+      "key_bytes_sha256": "4999f9e683fa977be9e05e52b9064799de9981401fa759ab8b875655c3431dd9",
+      "key_hash_scope": "ordered (native_id,count) projection"
+    },
+    {
+      "format": "snes-raw",
+      "stage": "post",
+      "path": "local-data/runtime-probe/character-fidelity-20260921/story-snes-after.srm",
+      "file_sha256": "3228411f36abea0dcfc71905e4a0eb442927b2e21fed36bc14d5989330c809fa",
+      "slot_zero_based": 1,
+      "slot_file_offset": 2560,
+      "chest_bitmap_sha256": "0efef8d6fa23aff600e4a246fe213bf7d4bcbe6792baa454c1b39cc31e16b31d",
+      "nonzero_chest_event_bytes": [
+        {
+          "event_offset": "0x4",
+          "value": "0x58"
+        },
+        {
+          "event_offset": "0x1e",
+          "value": "0x8"
+        }
+      ],
+      "queen_room_ether_opened": true,
+      "queen_tower_potion_opened": true,
+      "cathedral_chests_all_unopened": true,
+      "key_items": [
+        {
+          "physical_index": 2,
+          "native_id": "0xd6",
+          "count": 1
+        }
+      ],
+      "key_bytes_sha256": "4999f9e683fa977be9e05e52b9064799de9981401fa759ab8b875655c3431dd9",
+      "key_hash_scope": "ordered (native_id,count) projection"
+    },
+    {
+      "format": "snes-raw",
+      "stage": "post_organ",
+      "path": "local-data/runtime-probe/story-transport-20260925/reverse-game-saved.srm",
+      "file_sha256": "0560aed8f1dd76f13b17b8c76e35222dafe17c89fa1196ec397f1c9460e7eb20",
+      "slot_zero_based": 1,
+      "slot_file_offset": 2560,
+      "chest_bitmap_sha256": "0efef8d6fa23aff600e4a246fe213bf7d4bcbe6792baa454c1b39cc31e16b31d",
+      "nonzero_chest_event_bytes": [
+        {
+          "event_offset": "0x4",
+          "value": "0x58"
+        },
+        {
+          "event_offset": "0x1e",
+          "value": "0x8"
+        }
+      ],
+      "queen_room_ether_opened": true,
+      "queen_tower_potion_opened": true,
+      "cathedral_chests_all_unopened": true,
+      "key_items": [
+        {
+          "physical_index": 5,
+          "native_id": "0xd6",
+          "count": 1
+        }
+      ],
+      "key_bytes_sha256": "4999f9e683fa977be9e05e52b9064799de9981401fa759ab8b875655c3431dd9",
+      "key_hash_scope": "ordered (native_id,count) projection"
+    },
+    {
+      "format": "snes-raw",
+      "stage": "post_organ_return",
+      "path": "local-data/runtime-probe/story-transport-20260925/roundtrip-return-game-saved.srm",
+      "file_sha256": "7770666f4b768b709a0eb7b8d7694b5041c88c538d15aba10fec2e23a8745bee",
+      "slot_zero_based": 1,
+      "slot_file_offset": 2560,
+      "chest_bitmap_sha256": "0efef8d6fa23aff600e4a246fe213bf7d4bcbe6792baa454c1b39cc31e16b31d",
+      "nonzero_chest_event_bytes": [
+        {
+          "event_offset": "0x4",
+          "value": "0x58"
+        },
+        {
+          "event_offset": "0x1e",
+          "value": "0x8"
+        }
+      ],
+      "queen_room_ether_opened": true,
+      "queen_tower_potion_opened": true,
+      "cathedral_chests_all_unopened": true,
+      "key_items": [
+        {
+          "physical_index": 6,
+          "native_id": "0xd6",
+          "count": 1
+        }
+      ],
+      "key_bytes_sha256": "4999f9e683fa977be9e05e52b9064799de9981401fa759ab8b875655c3431dd9",
+      "key_hash_scope": "ordered (native_id,count) projection"
+    },
+    {
+      "format": "ds-raw",
+      "stage": "pre",
+      "path": "local-data/runtime-probe/character-fidelity-20260921/before.sav",
+      "file_sha256": "68d5349d1fa925a752c7dec0b481ea3c749dbb05bd3e137479f3a8e00fc1e66a",
+      "slot_zero_based": 0,
+      "slot_file_offset": 40,
+      "chest_bitmap_sha256": "d04db14f26f5236f1ad015a3e7eb0f7ae810776bb2ee752bbb75f0e42b6d93e6",
+      "nonzero_chest_event_bytes": [
+        {
+          "event_offset": "0x4",
+          "value": "0x18"
+        }
+      ],
+      "queen_room_ether_opened": false,
+      "queen_tower_potion_opened": false,
+      "cathedral_chests_all_unopened": true,
+      "key_items": [
+        {
+          "physical_index": 0,
+          "native_id": "0x5007",
+          "count": 1,
+          "opaque": 0
+        }
+      ],
+      "key_bytes_sha256": "e6d59df596c982462ab80f31456ec121576bd53fb2c6ff301df131186316eea5",
+      "key_hash_scope": "complete key array slot BB4..C67"
+    },
+    {
+      "format": "ds-raw",
+      "stage": "post",
+      "path": "local-data/runtime-probe/character-fidelity-20260921/checkpoint-after-event.sav",
+      "file_sha256": "cec74b467108714f62546c6e1180556536606784a0ea6c4318e113658d2714c4",
+      "slot_zero_based": 0,
+      "slot_file_offset": 40,
+      "chest_bitmap_sha256": "d04db14f26f5236f1ad015a3e7eb0f7ae810776bb2ee752bbb75f0e42b6d93e6",
+      "nonzero_chest_event_bytes": [
+        {
+          "event_offset": "0x4",
+          "value": "0x18"
+        }
+      ],
+      "queen_room_ether_opened": false,
+      "queen_tower_potion_opened": false,
+      "cathedral_chests_all_unopened": true,
+      "key_items": [
+        {
+          "physical_index": 0,
+          "native_id": "0x5007",
+          "count": 1,
+          "opaque": 0
+        }
+      ],
+      "key_bytes_sha256": "e6d59df596c982462ab80f31456ec121576bd53fb2c6ff301df131186316eea5",
+      "key_hash_scope": "complete key array slot BB4..C67"
+    },
+    {
+      "format": "ds-raw",
+      "stage": "post_organ",
+      "path": "local-data/runtime-probe/story-transport-20260925/forward-game-saved.sav",
+      "file_sha256": "16aad2911f23e5c6838972c80cbf29503e1b94e178537b4d8deef2bd3004811d",
+      "slot_zero_based": 0,
+      "slot_file_offset": 40,
+      "chest_bitmap_sha256": "d04db14f26f5236f1ad015a3e7eb0f7ae810776bb2ee752bbb75f0e42b6d93e6",
+      "nonzero_chest_event_bytes": [
+        {
+          "event_offset": "0x4",
+          "value": "0x18"
+        }
+      ],
+      "queen_room_ether_opened": false,
+      "queen_tower_potion_opened": false,
+      "cathedral_chests_all_unopened": true,
+      "key_items": [
+        {
+          "physical_index": 0,
+          "native_id": "0x5007",
+          "count": 1,
+          "opaque": 0
+        }
+      ],
+      "key_bytes_sha256": "e6d59df596c982462ab80f31456ec121576bd53fb2c6ff301df131186316eea5",
+      "key_hash_scope": "complete key array slot BB4..C67"
+    },
+    {
+      "format": "snes-raw",
+      "stage": "native_post_rescue",
+      "path": "local-data/runtime-probe/rescue-transport-20260925/snes-post-rescue.srm",
+      "file_sha256": "28d0121636232da9aab0b02d58be8ed3c9decd0cf381409ce5574ed3551bdb08",
+      "slot_zero_based": 1,
+      "slot_file_offset": 2560,
+      "chest_bitmap_sha256": "0efef8d6fa23aff600e4a246fe213bf7d4bcbe6792baa454c1b39cc31e16b31d",
+      "nonzero_chest_event_bytes": [
+        {
+          "event_offset": "0x4",
+          "value": "0x58"
+        },
+        {
+          "event_offset": "0x1e",
+          "value": "0x8"
+        }
+      ],
+      "queen_room_ether_opened": true,
+      "queen_tower_potion_opened": true,
+      "cathedral_chests_all_unopened": true,
+      "key_items": [
+        {
+          "physical_index": 6,
+          "native_id": "0xd6",
+          "count": 1
+        }
+      ],
+      "key_bytes_sha256": "4999f9e683fa977be9e05e52b9064799de9981401fa759ab8b875655c3431dd9",
+      "key_hash_scope": "ordered (native_id,count) projection"
+    }
+  ],
+  "original_pre_bitmap_differences": [
+    {
+      "event_offset": "0x4",
+      "snes_value": "0x58",
+      "ds_value": "0x18",
+      "xor": "0x40"
+    },
+    {
+      "event_offset": "0x1e",
+      "snes_value": "0x8",
+      "ds_value": "0x0",
+      "xor": "0x8"
+    }
+  ],
+  "key_equivalence": "Every inspected reference has only one Pendant: SNES D6 count1 and DS5007 count1. Identity is supported by the independently decoded names and legacy-ID arithmetic in data/inventory_transport_evidence.json. Native physical placement and DS opaque bytes stay format-specific and bound.",
+  "recommended_ownership": [
+    "Keep all 15 audited Cathedral chest bits target-owned because they are unopened in every admitted original reference and the native SNES post-rescue control.",
+    "For fingerprint-bound checkpoint transport, copy source opened state for only event04 mask40 (Queen Room Ether) and event1E mask08 (Queen Tower Tonic/Potion), preserving every other target bit.",
+    "Apply this coupling to existing Cathedral profiles as well as any future rescue profile: the mismatch precedes recruitment and persists across every reference in the pre-correction audit.",
+    "Keep both bits in full-slot fingerprints. New normal-game-save descendants after corrected transport require their own observed, explicitly admitted fingerprints; do not mask away chest history.",
+    "Source-exact inventory and gold remain coupled requirements. Do not generalize these two proven writes to arbitrary chest, sealed-chest, scripted-reward, or full story-buffer transport."
+  ],
+  "limitations": [
+    "The static mapping audit used no emulator. Subsequent runtime evidence is recorded separately below; native DS post-rescue evidence remains pending.",
+    "The inspected original and descendant files are specific reference families, not a general corpus or proof that arbitrary rescue saves have equivalent chest state.",
+    "Chest-bit equality does not establish equality of every scripted gift, monster drop, key-item acquisition, treasure outside the audited records, or other event-buffer byte.",
+    "Static map/record/consumer proof alone does not demonstrate converted pickup behavior or save persistence. Separate runtime sections delimit what has subsequently been observed.",
+    "The SNES post-rescue control descends from a prior converted SNES save, not an untouched original SNES playthrough. Its chest bitmap exactly matches the original SNES template, but ancestry is retained in runtime evidence."
+  ],
+  "related_evidence": [
+    "data/snes_rescue_scene_evidence.json",
+    "data/ds_rescue_scene_evidence.json",
+    "data/cathedral_checkpoint_model.json",
+    "data/inventory_transport_evidence.json",
+    "data/rescue_runtime_progress.json"
+  ],
+  "implementation_validation": {
+    "scope": "Offline conversion and software tests. Separate corrected_forward_runtime records normal immediate save and fresh reload; chest interactions and reverse gameplay remain under validation.",
+    "report_path": "local-data/runtime-probe/rescue-transport-20260925/treasure-offline-validation.json",
+    "report_sha256": "38239ca78f09bdcd413b98698d9a73b86a1be486972d2ca9a2e69cc3633ab711",
+    "tests": {
+      "passed": 1138,
+      "statement_and_branch_coverage_percent": 100,
+      "ruff": "passed",
+      "basedpyright": "passed"
+    },
+    "cases": [
+      {
+        "id": "snes-to-ds-source_inventory-earned-items",
+        "passed": true,
+        "checks": {
+          "input_hashes": true,
+          "output_size": true,
+          "selected_checksum": true,
+          "declared_byte_changes_only": true,
+          "ordinary_counts": true
+        },
+        "output_sha256": "8ace547ff57f3897f8243f300b28823ee04eb954e9b4641dafe6297b4dc20e25",
+        "changed_byte_count": 183
+      },
+      {
+        "id": "snes-to-ds-cathedral_experimental-earned-items",
+        "passed": true,
+        "checks": {
+          "input_hashes": true,
+          "output_size": true,
+          "selected_checksum": true,
+          "declared_byte_changes_only": true,
+          "ordinary_counts": true
+        },
+        "output_sha256": "b72f66eb9eacef558a1cb3992d751921e3d9537a47abbaa29e5c21c242b67b87",
+        "changed_byte_count": 191
+      },
+      {
+        "id": "ds-to-snes-source_inventory-earned-items",
+        "passed": true,
+        "checks": {
+          "input_hashes": true,
+          "output_size": true,
+          "selected_checksum": true,
+          "declared_byte_changes_only": true,
+          "ordinary_counts": true
+        },
+        "output_sha256": "062cdccd3ac9120a5eed409dae53f8414b6ba687cdbc2e5faafc45657b72ed19",
+        "changed_byte_count": 47
+      },
+      {
+        "id": "ds-to-snes-cathedral_experimental-earned-items",
+        "passed": true,
+        "checks": {
+          "input_hashes": true,
+          "output_size": true,
+          "selected_checksum": true,
+          "declared_byte_changes_only": true,
+          "ordinary_counts": true
+        },
+        "output_sha256": "3e7b90f5967f2b7e88a1989014a816268870ac718b538cb4adeb58db7ec1243a",
+        "changed_byte_count": 54
+      },
+      {
+        "id": "ds-to-snes-source_inventory-purchased-shelter",
+        "passed": true,
+        "checks": {
+          "input_hashes": true,
+          "output_size": true,
+          "selected_checksum": true,
+          "declared_byte_changes_only": true,
+          "ordinary_counts": true
+        },
+        "output_sha256": "9b6902d853c822ff11a4d370c7e031201d776d6f5771dd19e6757224ab4a67d9",
+        "changed_byte_count": 14
+      },
+      {
+        "id": "ds-to-snes-source_inventory-consumed-shelter",
+        "passed": true,
+        "checks": {
+          "input_hashes": true,
+          "output_size": true,
+          "selected_checksum": true,
+          "declared_byte_changes_only": true,
+          "ordinary_counts": true
+        },
+        "output_sha256": "1e7406ae90cf2f178204ad5a1c42f5c58bfcc9d4de0c6bd92c8fa548cb249d02",
+        "changed_byte_count": 9
+      },
+      {
+        "id": "snes-to-ds-source_inventory-consumed-shelter",
+        "passed": true,
+        "checks": {
+          "input_hashes": true,
+          "output_size": true,
+          "selected_checksum": true,
+          "declared_byte_changes_only": true,
+          "ordinary_counts": true
+        },
+        "output_sha256": "6f2e7783cf8b5562fc8bced568f3b24f8c1b2827abc2cc9cc43022fd01d98e84",
+        "changed_byte_count": 12
+      }
+    ],
+    "comparison_with_historical_output": [
+      {
+        "case": "snes-to-ds-cathedral_experimental-earned-items",
+        "historical_output_sha256": "167bdcda851a623dbc41da7e3da17eae029535e82fefa538658fc60e07ef6333",
+        "corrected_output_sha256": "b72f66eb9eacef558a1cb3992d751921e3d9537a47abbaa29e5c21c242b67b87",
+        "differences": [
+          {
+            "offset": 40,
+            "before": 215,
+            "after": 31
+          },
+          {
+            "offset": 41,
+            "before": 98,
+            "after": 99
+          },
+          {
+            "offset": 596,
+            "before": 24,
+            "after": 88
+          },
+          {
+            "offset": 622,
+            "before": 0,
+            "after": 8
+          }
+        ],
+        "only_two_pickup_bits_and_checksum_changed": true
+      },
+      {
+        "case": "ds-to-snes-cathedral_experimental-earned-items",
+        "historical_output_sha256": "e089537e2a4f008bc359803843dba3ecb700b7964a4d53df2b7905c4f2ea95bc",
+        "corrected_output_sha256": "3e7b90f5967f2b7e88a1989014a816268870ac718b538cb4adeb58db7ec1243a",
+        "differences": [
+          {
+            "offset": 4103,
+            "before": 88,
+            "after": 24
+          },
+          {
+            "offset": 4129,
+            "before": 8,
+            "after": 0
+          },
+          {
+            "offset": 8179,
+            "before": 80,
+            "after": 8
+          }
+        ],
+        "only_two_pickup_bits_and_checksum_changed": true
+      }
+    ]
+  },
+  "corrected_forward_runtime": {
+    "source": "local-data/runtime-probe/story-transport-20260925/roundtrip-return-game-saved.srm",
+    "converter_output_path": "local-data/runtime-probe/rescue-transport-20260925/treasure-forward.sav",
+    "converter_output_sha256": "b72f66eb9eacef558a1cb3992d751921e3d9537a47abbaa29e5c21c242b67b87",
+    "immediate_save": {
+      "path": "local-data/runtime-probe/rescue-transport-20260925/treasure-control/immediate-game-saved.sav",
+      "file_sha256": "69bcf8f4b54e73e1b2e6d8b76df11d154b73a9aa1b060e747c5ff3a4c607a371",
+      "slot_zero_based": 0,
+      "slot_file_offset": 40,
+      "fingerprint_sha256": "e1e65aafb03a01ea70b247ec9d198523ee53b6f872a0b49959148bc79cb5015e",
+      "story_counter": 21,
+      "map_id": 497,
+      "x": 25,
+      "y": 35,
+      "roster": [
+        0,
+        2,
+        4,
+        1,
+        128,
+        128,
+        128,
+        128,
+        128
+      ],
+      "joined_mask": 232,
+      "queen_chamber_chest_open": true,
+      "queen_tower_chest_open": true,
+      "organ_flag": 16,
+      "provenance": "Normal immediate world save of the corrected Cathedral output before any map transition; PID98419 exited and PID99646 loaded it fresh. Subsequent controller-driven castle visits showed both corrected chests empty without an award. This frozen game-written save supplied the corrected reverse conversion.",
+      "runtime_evidence": "data/rescue_treasure_evidence.json"
+    },
+    "fresh_reload_capture": {
+      "path": "local-data/runtime-probe/rescue-transport-20260925/treasure-control/immediate-fresh-reload.json",
+      "sha256": "7fe640475186fdbf044cf1f9b4a19c329937c1fff596dacd44f0359550d6323f"
+    },
+    "processes": {
+      "normal_save_pid": 98419,
+      "fresh_reload_pid": 99646,
+      "prior_process_exited": true,
+      "fresh_reload_process_stopped": true
+    },
+    "fresh_reload_screenshot": "local-data/runtime-probe/rescue-transport-20260925/treasure-control/screenshots/ct-treasure-260926-004734.png",
+    "regions": {
+      "events": {
+        "address": "0x1c0000",
+        "size": 512,
+        "sha256": "ab60bb5cef271311e2fb22f0fa8448b4a1cf94f940a8f8db1a3bb71714757bf9"
+      },
+      "location": {
+        "address": "0x720a0",
+        "size": 24,
+        "sha256": "034e309e18bfa09e225de04575ecad7bd8977aea81fc16903d1b4b515a5159ef"
+      },
+      "roster_joined": {
+        "address": "0x731f0",
+        "size": 10,
+        "sha256": "83093c385c4e4e1110ec1343f8fd35dba1196a5171389fbd6167e50569d2a98f"
+      },
+      "inventory": {
+        "address": "0x72bb4",
+        "size": 1388,
+        "sha256": "b381e3afe926cba6197bbd3308e6efa2e534abf86bb606926c0b1cb5c6ae8294"
+      },
+      "keys": {
+        "address": "0x7306c",
+        "size": 180,
+        "sha256": "e6d59df596c982462ab80f31456ec121576bd53fb2c6ff301df131186316eea5"
+      },
+      "gold": {
+        "address": "0x731fc",
+        "size": 4,
+        "sha256": "85ecabd1eae862d539aa376d898816096836ffbcf7ade7662c2e3e58b1ce47f7"
+      }
+    },
+    "exact_saved_region_matches": [
+      "events",
+      "roster_joined",
+      "inventory",
+      "keys",
+      "gold"
+    ],
+    "limits": [
+      "No final normal save was made after castle interactions; the pre-transition immediate save is the frozen return-family candidate. Runtime captures prove the visited chest behavior, while the castle continuation is not itself a saved checkpoint.",
+      "No Marle recovery was attempted; the story counter stayed15 throughout both chest checks.",
+      "Only controller input, normal in-game save, read-only RAM requests, screenshots, and isolated process lifecycle were used. No savestates, cheats or gameplay memory/save editing.",
+      "The generated input came from the production Cathedral conversion prepared by root; this run validates the corrected target opened bits, not general chest-state transport."
+    ],
+    "chest_interactions": [
+      {
+        "chest": "queen_tower_potion",
+        "dialogue": "It's empty!",
+        "screenshot": {
+          "path": "local-data/runtime-probe/rescue-transport-20260925/treasure-control/screenshots/ct-treasure-260926-010528.png",
+          "sha256": "b3bb8e325a3296a72eb7c9651177672b493c2ea7961598a7c554707fd83bb676",
+          "size": 45837
+        },
+        "regions": {
+          "events": {
+            "before": {
+              "path": "local-data/runtime-probe/rescue-transport-20260925/treasure-control/tower-before-interaction-events.bin",
+              "sha256": "e35fcdc74d02b3daeb7f1bee72a8a801e9b66d1d94c1dfe95912be1dbaf327de",
+              "size": 512
+            },
+            "after": {
+              "path": "local-data/runtime-probe/rescue-transport-20260925/treasure-control/tower-after-interaction-events.bin",
+              "sha256": "e35fcdc74d02b3daeb7f1bee72a8a801e9b66d1d94c1dfe95912be1dbaf327de",
+              "size": 512
+            },
+            "equal": true
+          },
+          "roster_joined": {
+            "before": {
+              "path": "local-data/runtime-probe/rescue-transport-20260925/treasure-control/tower-before-interaction-roster_joined.bin",
+              "sha256": "83093c385c4e4e1110ec1343f8fd35dba1196a5171389fbd6167e50569d2a98f",
+              "size": 10
+            },
+            "after": {
+              "path": "local-data/runtime-probe/rescue-transport-20260925/treasure-control/tower-after-interaction-roster_joined.bin",
+              "sha256": "83093c385c4e4e1110ec1343f8fd35dba1196a5171389fbd6167e50569d2a98f",
+              "size": 10
+            },
+            "equal": true
+          },
+          "inventory": {
+            "before": {
+              "path": "local-data/runtime-probe/rescue-transport-20260925/treasure-control/tower-before-interaction-inventory.bin",
+              "sha256": "b381e3afe926cba6197bbd3308e6efa2e534abf86bb606926c0b1cb5c6ae8294",
+              "size": 1388
+            },
+            "after": {
+              "path": "local-data/runtime-probe/rescue-transport-20260925/treasure-control/tower-after-interaction-inventory.bin",
+              "sha256": "b381e3afe926cba6197bbd3308e6efa2e534abf86bb606926c0b1cb5c6ae8294",
+              "size": 1388
+            },
+            "equal": true
+          },
+          "keys": {
+            "before": {
+              "path": "local-data/runtime-probe/rescue-transport-20260925/treasure-control/tower-before-interaction-keys.bin",
+              "sha256": "e6d59df596c982462ab80f31456ec121576bd53fb2c6ff301df131186316eea5",
+              "size": 180
+            },
+            "after": {
+              "path": "local-data/runtime-probe/rescue-transport-20260925/treasure-control/tower-after-interaction-keys.bin",
+              "sha256": "e6d59df596c982462ab80f31456ec121576bd53fb2c6ff301df131186316eea5",
+              "size": 180
+            },
+            "equal": true
+          },
+          "gold": {
+            "before": {
+              "path": "local-data/runtime-probe/rescue-transport-20260925/treasure-control/tower-before-interaction-gold.bin",
+              "sha256": "2b38bffea2005aa59b9c3e3b2b0fd82e032d90b5b375377bde5dc5157dee79cc",
+              "size": 4
+            },
+            "after": {
+              "path": "local-data/runtime-probe/rescue-transport-20260925/treasure-control/tower-after-interaction-gold.bin",
+              "sha256": "2b38bffea2005aa59b9c3e3b2b0fd82e032d90b5b375377bde5dc5157dee79cc",
+              "size": 4
+            },
+            "equal": true
+          }
+        }
+      },
+      {
+        "chest": "queen_chamber_ether",
+        "dialogue": "It's empty!",
+        "screenshot": {
+          "path": "local-data/runtime-probe/rescue-transport-20260925/treasure-control/screenshots/ct-treasure-260926-011019.png",
+          "sha256": "73042594717149ea4cf5234a190a74b3fe1520eb94871f69e0b4d6214ab6f661",
+          "size": 45708
+        },
+        "regions": {
+          "events": {
+            "before": {
+              "path": "local-data/runtime-probe/rescue-transport-20260925/treasure-control/chamber-before-interaction-events.bin",
+              "sha256": "e35fcdc74d02b3daeb7f1bee72a8a801e9b66d1d94c1dfe95912be1dbaf327de",
+              "size": 512
+            },
+            "after": {
+              "path": "local-data/runtime-probe/rescue-transport-20260925/treasure-control/chamber-empty-dialogue-events.bin",
+              "sha256": "e35fcdc74d02b3daeb7f1bee72a8a801e9b66d1d94c1dfe95912be1dbaf327de",
+              "size": 512
+            },
+            "equal": true
+          },
+          "roster_joined": {
+            "before": {
+              "path": "local-data/runtime-probe/rescue-transport-20260925/treasure-control/chamber-before-interaction-roster_joined.bin",
+              "sha256": "83093c385c4e4e1110ec1343f8fd35dba1196a5171389fbd6167e50569d2a98f",
+              "size": 10
+            },
+            "after": {
+              "path": "local-data/runtime-probe/rescue-transport-20260925/treasure-control/chamber-empty-dialogue-roster_joined.bin",
+              "sha256": "83093c385c4e4e1110ec1343f8fd35dba1196a5171389fbd6167e50569d2a98f",
+              "size": 10
+            },
+            "equal": true
+          },
+          "inventory": {
+            "before": {
+              "path": "local-data/runtime-probe/rescue-transport-20260925/treasure-control/chamber-before-interaction-inventory.bin",
+              "sha256": "b381e3afe926cba6197bbd3308e6efa2e534abf86bb606926c0b1cb5c6ae8294",
+              "size": 1388
+            },
+            "after": {
+              "path": "local-data/runtime-probe/rescue-transport-20260925/treasure-control/chamber-empty-dialogue-inventory.bin",
+              "sha256": "b381e3afe926cba6197bbd3308e6efa2e534abf86bb606926c0b1cb5c6ae8294",
+              "size": 1388
+            },
+            "equal": true
+          },
+          "keys": {
+            "before": {
+              "path": "local-data/runtime-probe/rescue-transport-20260925/treasure-control/chamber-before-interaction-keys.bin",
+              "sha256": "e6d59df596c982462ab80f31456ec121576bd53fb2c6ff301df131186316eea5",
+              "size": 180
+            },
+            "after": {
+              "path": "local-data/runtime-probe/rescue-transport-20260925/treasure-control/chamber-empty-dialogue-keys.bin",
+              "sha256": "e6d59df596c982462ab80f31456ec121576bd53fb2c6ff301df131186316eea5",
+              "size": 180
+            },
+            "equal": true
+          },
+          "gold": {
+            "before": {
+              "path": "local-data/runtime-probe/rescue-transport-20260925/treasure-control/chamber-before-interaction-gold.bin",
+              "sha256": "2b38bffea2005aa59b9c3e3b2b0fd82e032d90b5b375377bde5dc5157dee79cc",
+              "size": 4
+            },
+            "after": {
+              "path": "local-data/runtime-probe/rescue-transport-20260925/treasure-control/chamber-empty-dialogue-gold.bin",
+              "sha256": "2b38bffea2005aa59b9c3e3b2b0fd82e032d90b5b375377bde5dc5157dee79cc",
+              "size": 4
+            },
+            "equal": true
+          }
+        }
+      }
+    ],
+    "normal_gameplay_changes_before_chest_checks": {
+      "forest_encounters_won": 1,
+      "forest_encounters_fled": 2,
+      "gold_before": 1820,
+      "gold_after": 1894,
+      "potions_used": 1,
+      "potions_dropped": 1,
+      "potions_initial": 21,
+      "potions_final": 21,
+      "lucca_level_before": 4,
+      "lucca_level_after": 5,
+      "fire_whirl_casts": 1,
+      "optional_chests_opened": 0,
+      "inventory_arrays_unchanged_from_fresh_reload": true
+    }
+  },
+  "immediate_save_canonical_comparison": {
+    "report_path": "local-data/runtime-probe/rescue-transport-20260925/treasure-immediate-canonical-diff.json",
+    "report_sha256": "3bd62965d4b2164c7f8bb0f418c24773cbe94c93bcdd0b26c01b513e7605de1e",
+    "changed_fields": {
+      "ds": [
+        "canonical.progress.timer.seconds",
+        "canonical.resources.save_count"
+      ],
+      "snes": [
+        "canonical.inventory.native_items",
+        "canonical.progress.timer.seconds",
+        "canonical.resources.save_count"
+      ]
+    },
+    "observations": [
+      "Both formats retained every decoded canonical character, equipment, name, tech, gold and party field through the immediate normal save.",
+      "Both incremented the save counter by one and advanced the timer.",
+      "SNES normal saving/menu sorting reordered native inventory entries; independently compared ordinary and key ID/count multisets remain identical."
+    ],
+    "limits": [
+      "This comparison is between parsed input/output files; separate captures establish actual gameplay load.",
+      "Later battle and chest interactions are recorded separately."
+    ]
+  },
+  "reference_comparison_scope": "Pre-correction audit: the seven then-admitted model references plus native SNES post-rescue. Later corrected return references are recorded in separate runtime sections.",
+  "corrected_reverse_runtime": {
+    "kind": "corrected Cathedral DS-to-SNES output runtime regression; not rescue acceptance",
+    "input": {
+      "path": "local-data/runtime-probe/rescue-transport-20260925/treasure-reverse.srm",
+      "sha256": "eaa0f926c3d3bd55a8352a3dbe285c0c06683a103b49f1f2681efcb445e6db0a"
+    },
+    "slot": 2,
+    "normal_actions": [
+      "Load converted slot2 without map movement",
+      "Normal save9 at world25,35",
+      "Fresh process and slot2 reload",
+      "Walk to Guardia Forest south entrance",
+      "One normal southern forest encounter using attack inputs",
+      "Return south to world35,35",
+      "Normal save10",
+      "Fresh process and slot2 reload"
+    ],
+    "ram_comparisons": {
+      "initial-slot2-loaded_to_immediate-fresh-reload-slot2": {
+        "location": {
+          "equal": true,
+          "changed_bytes": 0
+        },
+        "inventory": {
+          "equal": false,
+          "changed_bytes": 13
+        },
+        "characters": {
+          "equal": true,
+          "changed_bytes": 0
+        },
+        "roster": {
+          "equal": true,
+          "changed_bytes": 0
+        },
+        "joined": {
+          "equal": true,
+          "changed_bytes": 0
+        },
+        "events": {
+          "equal": true,
+          "changed_bytes": 0
+        }
+      },
+      "battle-world-saved_to_battle-fresh-reload-slot2": {
+        "location": {
+          "equal": true,
+          "changed_bytes": 0
+        },
+        "inventory": {
+          "equal": true,
+          "changed_bytes": 0
+        },
+        "characters": {
+          "equal": true,
+          "changed_bytes": 0
+        },
+        "roster": {
+          "equal": true,
+          "changed_bytes": 0
+        },
+        "joined": {
+          "equal": true,
+          "changed_bytes": 0
+        },
+        "events": {
+          "equal": true,
+          "changed_bytes": 0
+        }
+      }
+    },
+    "battle_result": {
+      "gold_gain": 74,
+      "each_active_exp_gain": 10,
+      "each_active_tp_gain": 3,
+      "lucca_level": [
+        4,
+        5
+      ],
+      "crono_hp": [
+        44,
+        34
+      ],
+      "no_items_used": true
+    },
+    "event_sha256": "1662cd8149dc89bf1572a99679a61b8daa1f41104f1d7792717c363bc0342286",
+    "controller_stopped": {
+      "pid": 9308,
+      "assertion_pid": 9309
+    },
+    "excluded_attempts": [
+      "Initial wrong slot3 load was stopped without gameplay or save, then exact immutable source restaged",
+      "immediate-fresh-reload captures without slot2 suffix were attract-mode RAM, not loaded-save validation"
+    ],
+    "limits": [
+      "No optional chests visited in this SNES control",
+      "No generic story transport validated",
+      "No rescue profile validated",
+      "No cheats, savestates, RAM writes or edited save payloads during gameplay"
+    ],
+    "initial_inventory_normalization": {
+      "changed_bytes": 13,
+      "item_quantity_pairs_preserved": true,
+      "explanation": "Normal item menu interaction reordered bag records; no quantity changes or purchases. Immediate means before map transition, not zero menu interaction."
+    },
+    "files": {
+      "immediate-saved": {
+        "path": "local-data/runtime-probe/rescue-transport-20260925/treasure-reverse-control/immediate-saved.srm",
+        "sha256": "7fe652d9ee9c18792a14ce096a9e447befdb1a9f3648c88d55c68289422fe9ce",
+        "all_checksums_valid": true,
+        "resources": {
+          "gold": 1820,
+          "save_count": 9,
+          "silver_points": null,
+          "cat_food": null
+        },
+        "event_04": "0x58",
+        "event_1e": "0x8"
+      },
+      "battle-saved": {
+        "path": "local-data/runtime-probe/rescue-transport-20260925/treasure-reverse-control/battle-saved.srm",
+        "sha256": "0a89cc4cc8614d519b4a148391c25ca3a870308aaf3b734aa2573b88adc35bb8",
+        "all_checksums_valid": true,
+        "resources": {
+          "gold": 1894,
+          "save_count": 10,
+          "silver_points": null,
+          "cat_food": null
+        },
+        "event_04": "0x58",
+        "event_1e": "0x8"
+      }
+    },
+    "source": "local-data/runtime-probe/rescue-transport-20260925/treasure-control/immediate-game-saved.sav",
+    "source_sha256": "69bcf8f4b54e73e1b2e6d8b76df11d154b73a9aa1b060e747c5ff3a4c607a371",
+    "admission": "These SNES descendants are runtime acceptance artifacts, not additional accepted source fingerprint families. The battle endpoint has moved to world35,35; unknown fingerprints still fail closed."
+  }
+}

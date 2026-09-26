@@ -66,6 +66,11 @@ def _fixture(fmt: str, *, post: bool) -> tuple[bytes, ChronoTriggerIr]:
     inventory_start, inventory_end = (0x6FC, 0xC68) if fmt == "ds-raw" else (0, 0x200)
     data[inventory_start:inventory_end] = bytes(inventory_end - inventory_start)
     data[layout.story] = 0x15 if post else 0x12
+    data[layout.story + 4] = 0x58 if fmt == "snes-raw" else 0x18
+    data[layout.story + 0x1E] = 8 if fmt == "snes-raw" else 0
+    data[layout.story + 0xA1] = 3
+    data[layout.story + 0xF3] = 0
+    data[layout.story + 0xFE] = 0
     data[layout.story + 0xFF] = 0
     data[layout.map_id : layout.map_id + 4] = bytes((0xF1, 1, 25, 35 if post else 34))
     data[layout.roster : layout.roster + 9] = bytes((0, 2, 4 if post else 128, 1, *([128] * 5)))
@@ -150,6 +155,137 @@ def _assert_rejected(plan: ConversionPlan, template: bytes, fmt: str) -> None:
             SnesSlotWriter().apply_plan(template, plan)
 
 
+def _rescue_pair(
+    monkeypatch: pytest.MonkeyPatch, fmt: str
+) -> tuple[bytes, ChronoTriggerIr, bytes, ChronoTriggerIr, CapabilityProfile]:
+    raw, source, template, target = _pair(monkeypatch, fmt)
+    source_format = source.meta["source"]["format"]
+    layout = CATHEDRAL_CHECKPOINT_LAYOUTS[source_format]
+    base = 0x28 if source_format == "ds-raw" else 0
+    changed = bytearray(raw)
+    for offset, value in ((0, 0x1C), (0xA1, 0x23), (0xF3, 8), (0xFE, 8), (0xFF, 0x16)):
+        changed[base + layout.story + offset] = value
+    changed[base + layout.roster : base + layout.roster + 9] = bytes.fromhex(
+        "00 02 84 84 01 80 80 80 80"
+    )
+    changed[base + layout.map_id + 2 : base + layout.map_id + 4] = bytes((35, 26))
+    raw, source = _decode(bytes(changed), source_format, 0)
+    fingerprint = build_cathedral_checkpoint_state(
+        raw[base : base + layout.size], source_format
+    )["fingerprint_sha256"]
+    monkeypatch.setitem(
+        CATHEDRAL_CHECKPOINT_FINGERPRINTS,
+        source_format,
+        {**CATHEDRAL_CHECKPOINT_FINGERPRINTS[source_format], "post_rescue": fingerprint},
+    )
+    profile = replace(
+        CHRONO_TRIGGER_DS_CATHEDRAL_EXPERIMENTAL
+        if fmt == "ds-raw"
+        else CHRONO_TRIGGER_SNES_CATHEDRAL_EXPERIMENTAL,
+        checkpoint_policy="rescue",
+    )
+    return raw, source, template, target, profile
+
+
+@pytest.mark.parametrize("fmt", ["ds-raw", "snes-raw"])
+def test_rescue_writes_coupled_farewell_roster_and_puzzle_state(
+    monkeypatch: pytest.MonkeyPatch, fmt: str
+) -> None:
+    _, source, template, target, profile = _rescue_pair(monkeypatch, fmt)
+    plan = _plan(source, target, fmt, profile=profile)
+    assert not any(issue.severity == "error" for issue in plan.issues)
+    layout = CATHEDRAL_CHECKPOINT_LAYOUTS[fmt]
+    expected = {
+        layout.story: 0x1C,
+        layout.story + 4: 0x58 if fmt == "ds-raw" else 0x18,
+        layout.story + 0x1E: 8 if fmt == "ds-raw" else 0,
+        layout.story + 0xA1: 0x23,
+        layout.story + 0xF3: 8,
+        layout.story + 0xFE: 8,
+        layout.story + 0xFF: 0x16,
+        layout.joined: 0xE8,
+        layout.map_id + 2: 35,
+        layout.map_id + 3: 26,
+        **{
+            layout.roster + i: value
+            for i, value in enumerate(bytes.fromhex("00 02 84 84 01 80 80 80 80"))
+        },
+    }
+    assert {w.offset: w.value_preview for w in plan.writes if w.planner == "checkpoint"} == expected
+    base = (0x28 if fmt == "ds-raw" else 0) + 2 * layout.size
+    if fmt == "ds-raw":
+        output = DsSlotWriter().apply_plan(template, plan)
+        assert ds.DsSaveAdapter().parse(output).checksum_status.is_valid()
+        allowed = set(range(base, base + 4))
+    else:
+        output = SnesSlotWriter().apply_plan(template, plan)
+        assert snes.SnesSaveAdapter().parse(output).checksum_status.is_valid()
+        allowed = set(range(0x1FF4, 0x1FF6))
+    for write in plan.writes:
+        allowed.update(range(base + write.offset, base + write.offset + write.length))
+    assert all(
+        a == b for i, (a, b) in enumerate(zip(template, output, strict=True)) if i not in allowed
+    )
+    for offset, value in expected.items():
+        assert output[base + offset] == value
+    # Only the declared event bits change; history, facing and unrelated bits stay bound.
+    for offset, mask in ((4, 0x40), (0x1E, 8), (0xA1, 0x20), (0xF3, 8), (0xFE, 8), (0xFF, 0x16)):
+        before, after = template[base + layout.story + offset], output[base + layout.story + offset]
+        assert before & ~mask == after & ~mask
+    _assert_rejected(_plan(source, target, fmt), template, fmt)
+
+
+@pytest.mark.parametrize("fmt", ["ds-raw", "snes-raw"])
+@pytest.mark.parametrize("fault", ["farewell", "marle", "hall", "conveyor", "roster", "history"])
+def test_rescue_rejects_other_substages_and_changed_bound_state(
+    monkeypatch: pytest.MonkeyPatch, fmt: str, fault: str
+) -> None:
+    raw, source, template, target, profile = _rescue_pair(monkeypatch, fmt)
+    source_format = source.meta["source"]["format"]
+    layout = CATHEDRAL_CHECKPOINT_LAYOUTS[source_format]
+    base = 0x28 if source_format == "ds-raw" else 0
+    offset, value = {
+        "farewell": (layout.story + 0xA1, 3),
+        "marle": (layout.story, 0x21),
+        "hall": (layout.story + 0xF3, 0),
+        "conveyor": (layout.story + 0xFE, 0x10),
+        "roster": (layout.roster + 3, 4),
+        "history": (layout.map_id + 6, 0),
+    }[fault]
+    changed = bytearray(raw)
+    changed[base + offset] = value
+    _, source = _decode(bytes(changed), source_format, 0)
+    _assert_rejected(_plan(source, target, fmt, profile=profile), template, fmt)
+
+
+@pytest.mark.parametrize("fmt", ["ds-raw", "snes-raw"])
+def test_rescue_requires_its_own_reference_and_complete_player_transfer(
+    monkeypatch: pytest.MonkeyPatch, fmt: str
+) -> None:
+    _, source, template, target, profile = _rescue_pair(monkeypatch, fmt)
+    source.canonical["names"]["characters"]["Frog"] = (
+        "ABCDEFG" if fmt == "snes-raw" else "............"
+    )
+    _assert_rejected(_plan(source, target, fmt, profile=profile), template, fmt)
+    _, source, template, target = _pair(monkeypatch, fmt, post_organ=True)
+    _assert_rejected(_plan(source, target, fmt, profile=profile), template, fmt)
+
+
+@pytest.mark.parametrize("fmt", ["ds-raw", "snes-raw"])
+def test_rescue_does_not_admit_unreviewed_return_aliases(
+    monkeypatch: pytest.MonkeyPatch, fmt: str
+) -> None:
+    _, source, template, target, profile = _rescue_pair(monkeypatch, fmt)
+    source_format = source.meta["source"]["format"]
+    known = CATHEDRAL_CHECKPOINT_FINGERPRINTS[source_format]
+    monkeypatch.setitem(
+        CATHEDRAL_CHECKPOINT_FINGERPRINTS,
+        source_format,
+        {**known, "post_rescue": "0" * 64, "post_rescue_unreviewed": known["post_rescue"]},
+    )
+    _assert_rejected(_plan(source, target, fmt, profile=profile), template, fmt)
+
+
 @pytest.mark.parametrize("fmt", ["ds-raw", "snes-raw"])
 def test_checkpoint_capability_without_policy_cannot_advance_story(
     monkeypatch: pytest.MonkeyPatch,
@@ -182,6 +318,8 @@ def test_checkpoint_complete_plans_write_only_declared_bytes(
     layout = CATHEDRAL_CHECKPOINT_LAYOUTS[fmt]
     expected = {
         layout.story: 0x15,
+        layout.story + 4: 0x58 if fmt == "ds-raw" else 0x18,
+        layout.story + 0x1E: 8 if fmt == "ds-raw" else 0,
         layout.story + 0xFF: 0x10 if post_organ else 0,
         layout.joined: 0xE8,
         layout.map_id + 2: 25,
@@ -220,7 +358,7 @@ def test_checkpoint_complete_plans_write_only_declared_bytes(
 @pytest.mark.parametrize("fmt", ["ds-raw", "snes-raw"])
 @pytest.mark.parametrize("side", ["source", "target"])
 @pytest.mark.parametrize(
-    "field", ["event", "organ", "inventory", "opaque", "roster", "joined", "map"]
+    "field", ["event", "organ", "treasure", "inventory", "opaque", "roster", "joined", "map"]
 )
 def test_checkpoint_rejects_changed_bound_state(
     monkeypatch: pytest.MonkeyPatch,
@@ -237,6 +375,7 @@ def test_checkpoint_rejects_changed_bound_state(
     offsets = {
         "event": layout.story + 4,
         "organ": layout.story + 0xFF,
+        "treasure": layout.story + 0x1E,
         "inventory": 0x6FC if changed_format == "ds-raw" else 0,
         "opaque": layout.character_base + 1,
         "roster": layout.roster + 8,
@@ -244,7 +383,7 @@ def test_checkpoint_rejects_changed_bound_state(
         "map": layout.map_id,
     }
     raw = bytearray(source_raw if side == "source" else template)
-    raw[base + offsets[field]] ^= 0x10 if field == "organ" else 1
+    raw[base + offsets[field]] ^= {"organ": 0x10, "treasure": 8}.get(field, 1)
     _, changed_ir = _decode(bytes(raw), changed_format, index)
     if side == "source":
         source = changed_ir
@@ -289,6 +428,8 @@ def test_checkpoint_rejects_incomplete_coupled_transfer(
         "source_format",
         "target_format",
         "metadata",
+        "queen_chamber_chest_open",
+        "queen_tower_chest_open",
     ],
 )
 def test_checkpoint_requires_verified_native_pair(
@@ -308,8 +449,15 @@ def test_checkpoint_requires_verified_native_pair(
         source.meta["source"]["format"] = fmt
     elif fault == "target_format":
         target.meta["source"]["format"] = source.meta["source"]["format"]
-    else:
+    elif fault == "metadata":
         source.native["source"]["format_specific"].pop("cathedral_checkpoint")
+    else:
+        from typing import cast
+
+        state = cast(
+            dict[str, object], source.native["source"]["format_specific"]["cathedral_checkpoint"]
+        )
+        state.pop(fault)
     _assert_rejected(_plan(source, candidate, fmt), template, fmt)
 
 
@@ -455,9 +603,15 @@ def test_checkpoint_rejects_unreviewed_reference_stages(
 
 
 @pytest.mark.parametrize("fmt", ["ds-raw", "snes-raw"])
-def test_checkpoint_organ_return_alias_is_snes_only(
+@pytest.mark.parametrize(
+    "reference,allowed_source",
+    [("post_organ_return", "snes-raw"), ("post_organ_treasure_return", "ds-raw")],
+)
+def test_checkpoint_organ_return_aliases_are_format_specific(
     monkeypatch: pytest.MonkeyPatch,
     fmt: str,
+    reference: str,
+    allowed_source: str,
 ) -> None:
     _, source, template, target = _pair(monkeypatch, fmt, post_organ=True)
     source_format = source.meta["source"]["format"]
@@ -465,10 +619,10 @@ def test_checkpoint_organ_return_alias_is_snes_only(
     monkeypatch.setitem(
         CATHEDRAL_CHECKPOINT_FINGERPRINTS,
         source_format,
-        {**known, "post_organ": "0" * 64, "post_organ_return": known["post_organ"]},
+        {**known, "post_organ": "0" * 64, reference: known["post_organ"]},
     )
     plan = _plan(source, target, fmt)
-    if source_format == "ds-raw":
+    if source_format != allowed_source:
         _assert_rejected(plan, template, fmt)
     else:
         organ = next(

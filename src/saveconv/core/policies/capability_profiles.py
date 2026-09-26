@@ -18,7 +18,7 @@ class CapabilityProfile:
     write_enabled_field_groups: frozenset[str]
     description: str
     inventory_policy: Literal["direction_default", "source_shared"] = "direction_default"
-    checkpoint_policy: Literal["none", "cathedral"] = "none"
+    checkpoint_policy: Literal["none", "cathedral", "rescue"] = "none"
 
     def can_write(self, field_group: str) -> bool:
         """Return whether ``field_group`` is owned by this profile."""
@@ -147,7 +147,8 @@ CHRONO_TRIGGER_DS_CATHEDRAL_EXPERIMENTAL = replace(
     write_enabled_field_groups=CHRONO_TRIGGER_DS_DEFAULT.write_enabled_field_groups
     | {"checkpoint"},
     description=(
-        "Experimental Cathedral recruitment and organ transfer into the tested DS template family. "
+        "Experimental transfer of Cathedral recruitment, organ state and two castle chest flags "
+        "into the tested DS template family. "
         "Requires source-exact ordinary inventory and matched event/location/opaque state."
     ),
 )
@@ -159,7 +160,7 @@ CHRONO_TRIGGER_SNES_CATHEDRAL_EXPERIMENTAL = replace(
     write_enabled_field_groups=CHRONO_TRIGGER_SNES_DEFAULT.write_enabled_field_groups
     | {"checkpoint"},
     description=(
-        "Experimental Cathedral recruitment and organ transfer "
+        "Experimental transfer of Cathedral recruitment, organ state and two castle chest flags "
         "into the tested SNES template family. "
         "Requires source-exact ordinary inventory and matched event/location/opaque state."
     ),

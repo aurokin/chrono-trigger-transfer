@@ -508,7 +508,230 @@
         "meaning": "field initialization copies map, X/Y and facing at 0x0100/0x0102/0x0104 into the last-location tuple at 0x010A/0x010C/0x010E"
       }
     ],
-    "warning": "The local reference comment claiming 0xC25F33 derives overworld ID is misleading: that instruction is inside Text_DrawGlyph4bpp; use 0xC2274F..0xC2275B instead."
+    "warning": "The local reference comment claiming 0xC25F33 derives overworld ID is misleading: that instruction is inside Text_DrawGlyph4bpp; use 0xC2274F..0xC2275B instead.",
+    "ordinary_overworld_exit": {
+      "recorded_at": "2026-09-26",
+      "scope": "Positive producer evidence for the ordinary overworld destination-record path; not a complete proof of every return-location consumer.",
+      "facts": [
+        "C22472..C2249A replaces secondary map/XY at0105/0107/0108 from the current overworld map and current world coordinates before loading a destination.",
+        "C224A5..C224C4 loads primary map/facing/XY from the selected overworld destination record;C224C8..C224D2 derives secondary facing from its low facing bits.",
+        "C22505 jumps to engine entry. On a field destination, C0007F..C00085 selectsDP0100 and callsC00B86; that routine replaces third map/XY/facing at010A/010C/010E from the newly selected primary tuple."
+      ],
+      "implication": "The examined ordinary overworld-to-field entry regenerates secondary and third tuples before field initialization. Preserve them in the output and verify immediate save/reload before that entry; a later successful castle visit alone could conceal bad initial history.",
+      "limits": [
+        "No global no-read-before-write claim is made for indexed accesses, special overworld scripts, vehicles or Epoch.",
+        "This trace does not establish DS counterpart equivalence or authorize copying either tuple."
+      ],
+      "verified_instructions": [
+        {
+          "cpu_address": "0xC00066",
+          "opcode_hex": "ae0001",
+          "instruction": "LDX.W $0100"
+        },
+        {
+          "cpu_address": "0xC00069",
+          "opcode_hex": "e0f001",
+          "instruction": "CPX.W #$01F0"
+        },
+        {
+          "cpu_address": "0xC0006C",
+          "opcode_hex": "3004",
+          "instruction": "BMI +"
+        },
+        {
+          "cpu_address": "0xC0006E",
+          "opcode_hex": "5c0000c2",
+          "instruction": "JML.L Menu_ShellEntryVector"
+        },
+        {
+          "cpu_address": "0xC0007F",
+          "opcode_hex": "a90001",
+          "instruction": "LDA.W #$0100"
+        },
+        {
+          "cpu_address": "0xC00082",
+          "opcode_hex": "5b",
+          "instruction": "TCD"
+        },
+        {
+          "cpu_address": "0xC00085",
+          "opcode_hex": "20860b",
+          "instruction": "JSR.W Field_InitLocationStateVars"
+        },
+        {
+          "cpu_address": "0xC00B86",
+          "opcode_hex": "a600",
+          "instruction": "Field_InitLocationStateVars: LDX.B $00"
+        },
+        {
+          "cpu_address": "0xC00B88",
+          "opcode_hex": "860a",
+          "instruction": "STX.B $0A"
+        },
+        {
+          "cpu_address": "0xC00B8A",
+          "opcode_hex": "a602",
+          "instruction": "LDX.B $02"
+        },
+        {
+          "cpu_address": "0xC00B8C",
+          "opcode_hex": "860c",
+          "instruction": "STX.B $0C"
+        },
+        {
+          "cpu_address": "0xC00B8E",
+          "opcode_hex": "a504",
+          "instruction": "LDA.B $04"
+        },
+        {
+          "cpu_address": "0xC00B90",
+          "opcode_hex": "850e",
+          "instruction": "STA.B $0E"
+        },
+        {
+          "cpu_address": "0xC22472",
+          "opcode_hex": "ad0001",
+          "instruction": "LDA.W $0100"
+        },
+        {
+          "cpu_address": "0xC22475",
+          "opcode_hex": "8d0501",
+          "instruction": "STA.W $0105"
+        },
+        {
+          "cpu_address": "0xC2247B",
+          "opcode_hex": "a5e5",
+          "instruction": "LDA.B $E5"
+        },
+        {
+          "cpu_address": "0xC2247E",
+          "opcode_hex": "691000",
+          "instruction": "ADC.W #$0010"
+        },
+        {
+          "cpu_address": "0xC22489",
+          "opcode_hex": "8d0701",
+          "instruction": "+ STA.W $0107"
+        },
+        {
+          "cpu_address": "0xC2248F",
+          "opcode_hex": "a5e9",
+          "instruction": "LDA.B $E9"
+        },
+        {
+          "cpu_address": "0xC22492",
+          "opcode_hex": "691000",
+          "instruction": "ADC.W #$0010"
+        },
+        {
+          "cpu_address": "0xC22495",
+          "opcode_hex": "297f00",
+          "instruction": "AND.W #$007F"
+        },
+        {
+          "cpu_address": "0xC2249A",
+          "opcode_hex": "8d0801",
+          "instruction": "STA.W $0108"
+        },
+        {
+          "cpu_address": "0xC224A5",
+          "opcode_hex": "bf037e7e",
+          "instruction": "LDA.L $7E7E03,X"
+        },
+        {
+          "cpu_address": "0xC224A9",
+          "opcode_hex": "29ff01",
+          "instruction": "AND.W #$01FF"
+        },
+        {
+          "cpu_address": "0xC224AC",
+          "opcode_hex": "8d0001",
+          "instruction": "STA.W $0100"
+        },
+        {
+          "cpu_address": "0xC224B1",
+          "opcode_hex": "bf047e7e",
+          "instruction": "LDA.L $7E7E04,X"
+        },
+        {
+          "cpu_address": "0xC224B5",
+          "opcode_hex": "4a",
+          "instruction": "LSR A"
+        },
+        {
+          "cpu_address": "0xC224B6",
+          "opcode_hex": "8d0401",
+          "instruction": "STA.W $0104"
+        },
+        {
+          "cpu_address": "0xC224B9",
+          "opcode_hex": "bf057e7e",
+          "instruction": "LDA.L $7E7E05,X"
+        },
+        {
+          "cpu_address": "0xC224BD",
+          "opcode_hex": "8d0201",
+          "instruction": "STA.W $0102"
+        },
+        {
+          "cpu_address": "0xC224C0",
+          "opcode_hex": "bf067e7e",
+          "instruction": "LDA.L $7E7E06,X"
+        },
+        {
+          "cpu_address": "0xC224C4",
+          "opcode_hex": "8d0301",
+          "instruction": "STA.W $0103"
+        },
+        {
+          "cpu_address": "0xC224C8",
+          "opcode_hex": "ad0401",
+          "instruction": "LDA.W $0104"
+        },
+        {
+          "cpu_address": "0xC224CB",
+          "opcode_hex": "2903",
+          "instruction": "AND.B #$03"
+        },
+        {
+          "cpu_address": "0xC224CE",
+          "opcode_hex": "bf0925c2",
+          "instruction": "LDA.L DATA8_C22509,X"
+        },
+        {
+          "cpu_address": "0xC224D2",
+          "opcode_hex": "8d0901",
+          "instruction": "STA.W $0109"
+        },
+        {
+          "cpu_address": "0xC22505",
+          "opcode_hex": "5c0000c0",
+          "instruction": "JML.L Engine_EntryTable"
+        }
+      ],
+      "ranges": [
+        {
+          "start": "0xc22472",
+          "end_exclusive": "0xc224d5",
+          "sha256": "61d622dbcd42192f20f9ba3c15c237bf6a42efd5578c32a139358582e58c1d44"
+        },
+        {
+          "start": "0xc22505",
+          "end_exclusive": "0xc22509",
+          "sha256": "105d0e5fa3a3470c040a88fc1f1f9d525c16008cd6cedd9a3fbb23a25f8b56a2"
+        },
+        {
+          "start": "0xc00066",
+          "end_exclusive": "0xc00088",
+          "sha256": "87d5fa94c888bc302d95435f57fb73fe5fa0de611382cc872ae49ea7bfff2f1a"
+        },
+        {
+          "start": "0xc00b86",
+          "end_exclusive": "0xc00b92",
+          "sha256": "d2e8951c74d175e54eed075ee42683ff72e1de4e0b22f4c51b05a767ea3ac570"
+        }
+      ]
+    }
   },
   "ownership_recommendation": {
     "safe_minimum": "Same confirmed map and same story checkpoint: only X/Y may be considered for a narrowly tested checkpoint mapping. Validate spawning, collision navigation, exit/reentry, battle and normal save/reload. No default writes established by this artifact.",

@@ -18,6 +18,8 @@ class CathedralCheckpointState(TypedDict):
     y: int
     roster: list[int]
     joined_mask: int
+    queen_chamber_chest_open: bool
+    queen_tower_chest_open: bool
 
 
 class _Layout(NamedTuple):
@@ -77,13 +79,16 @@ CATHEDRAL_CHECKPOINT_FINGERPRINTS: Final[dict[str, dict[str, str]]] = {
         "pre": "6b7a78b825b6f65cf2f31c085d48b0ef05125a3ec3db88749c79cba9e90fe33a",
         "post": "f2ed2973d2fdce0aa2d669b60718d45de0dd455fbd89a016b3f1ecfa0321f9c6",
         "post_organ": "37eed2cde5ae6bfa2ed0dc6fda3308177133eab0e8574a615771700b034f612b",
-        "post_organ_return": "f1128a72d54aba51ee84c909342ef759d7cdb5cf3c740d1d6e740d59f30f0af1"
+        "post_organ_return": "f1128a72d54aba51ee84c909342ef759d7cdb5cf3c740d1d6e740d59f30f0af1",
     },
     "ds-raw": {
         "pre": "2c5efc97dc8da1a60b8b05f1cc90e06ac611b9b821d727091aaf13bfd18eb9cb",
         "post": "233793cb97d0d676b3df0a3ab02bd8d882bb716165869656ee89086603395c7b",
-        "post_organ": "9ecb031972de3b68719a76fc69e648f8887f24ffd582f938e7ec2e1dc35e6075"
-    }
+        "post_organ": "9ecb031972de3b68719a76fc69e648f8887f24ffd582f938e7ec2e1dc35e6075",
+        "post_organ_treasure_return": (
+            "e1e65aafb03a01ea70b247ec9d198523ee53b6f872a0b49959148bc79cb5015e"
+        ),
+    },
 }
 
 
@@ -121,4 +126,6 @@ def build_cathedral_checkpoint_state(
         "y": slot_bytes[layout.map_id + 3],
         "roster": list(slot_bytes[layout.roster : layout.roster + 9]),
         "joined_mask": slot_bytes[layout.joined],
+        "queen_chamber_chest_open": bool(slot_bytes[layout.story + 4] & 0x40),
+        "queen_tower_chest_open": bool(slot_bytes[layout.story + 0x1E] & 8),
     }

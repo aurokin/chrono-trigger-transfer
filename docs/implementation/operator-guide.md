@@ -106,7 +106,8 @@ still reject a save at the same visible chapter. See the
 
 The profile writes story counter `0x15`, the recorded organ state at event
 `+0xFF` (`0x00` or bit `0x10`), the complete nine-entry roster, joined mask
-`0xE8`, and X/Y `(25,35)` on the already matching map `0x01F1`. It requires
+`0xE8`, two castle chest pickup bits (`event04&40`, `event1E&08`), and X/Y
+`(25,35)` on the already matching map `0x01F1`. It requires
 complete character, equipment, name, tech, and ordinary inventory writes. A failed fingerprint,
 missing coupled write, or loss/preservation in those coupled fields produces an
 error and prevents output; it does not fall back to a partial conversion.
@@ -142,6 +143,9 @@ That recorded trajectory used no manual save patches or savestates. It validates
 that bounded checkpoint, not an indefinitely repeatable playthrough. Consult the
 linked validation record for the separately observed scope of later inventory
 policy changes.
+The September 26 two-chest correction has independent ROM and software checks;
+the earlier gameplay trajectory predates those writes. Fresh runtime acceptance
+and game-written return references are being collected for the revised output.
 
 ## Quality Gate
 

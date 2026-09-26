@@ -4,12 +4,28 @@ The September 25, 2026 version of the opt-in
 `chrono_trigger.ds.cathedral_experimental` and
 `chrono_trigger.snes.cathedral_experimental` profiles passed a bounded
 SNES → DS → SNES gameplay round trip using the **original pre-Frog templates**.
-That trajectory needed no manual save patch or savestate. The current profiles
+That trajectory needed no manual save patch or savestate. The profiles
 also require strict ordinary inventory transport under model version 2; its
 implementation, regression checks, and bounded follow-up runtime are complete.
 Normal item use, purchase, reverse transfer, SNES consumption/save/reload, and
 a further DS conversion/save/fresh reload retained the expected ordinary bag.
 Default profiles preserve story, location, and party availability.
+
+The September 26 treasure audit found that those original templates disagree on
+two already-collected castle chests. Checkpoint plans now carry these two source
+pickup flags with the ordinary bag. Independent ROM consumers and byte-boundary
+tests support the correction; the historical gameplay runs below predate it.
+The corrected DS output has now saved normally before any map transition and
+reloaded in a fresh process with identical events, roster, inventory, keys and
+gold. Its exact `post_organ_treasure_return` family is recognized for the reverse
+leg. Both castle chests displayed “It's empty!” with no change to inventory, keys,
+gold, events or roster across either interaction. Converting that immediate
+game-written DS save back into the original SNES template passed an immediate
+save/fresh reload, one forest battle, and another save/fresh reload. The battle
+awarded 74G, 10 EXP and 3 TP per active character; Lucca leveled from 4 to 5.
+Normal SNES menu sorting preserved item/count pairs. These checks cover the
+corrected Cathedral checkpoint; rescue conversion remains disabled.
+See [treasure evidence](../../data/rescue_treasure_evidence.json).
 
 The reproducible map for that historical trajectory is
 [cathedral_profile_validation.json](../../data/cathedral_profile_validation.json):
@@ -20,8 +36,9 @@ ignored under `local-data/runtime-probe/story-transport-20260925/`.
 ## Shipped boundary
 
 The version-2 [checkpoint model](../../data/cathedral_checkpoint_model.json)
-defines seven exact native references: pre-Frog, post-Frog before the organ, and
-post-organ on both platforms, plus SNES `post_organ_return`. A source must match
+defines exact native references: pre-Frog, post-Frog before the organ, and
+post-organ on both platforms, plus SNES `post_organ_return` and the corrected
+DS `post_organ_treasure_return`. A source must match
 an allowed post-event family; the target must match its platform's pre-event
 family. Equal chapter counters alone are insufficient.
 
@@ -53,6 +70,8 @@ own these checkpoint writes only:
 
 - Recruitment counter `0x15`.
 - Organ state `0x00` or `0x10`, selected from the recognized source family.
+- Queen's Chamber Ether and Queen's Tower Potion/Tonic pickup bits (`event04&40`
+  and `event1E&08`), copied from the source. Other bits in those bytes remain intact.
 - Nine-entry roster `00 02 04 01 80 80 80 80 80` and joined mask `0xE8`.
 - X/Y `(25,35)` on the already-matching map `0x1F1`.
 

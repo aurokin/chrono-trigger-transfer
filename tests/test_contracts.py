@@ -179,10 +179,12 @@ def test_capability_profiles_expose_safe_v1_defaults() -> None:
         "chrono_trigger.ds.safe_v2",
         "chrono_trigger.ds.source_inventory",
         "chrono_trigger.ds.cathedral_experimental",
+        "chrono_trigger.ds.rescue_experimental",
         "chrono_trigger.snes.default",
         "chrono_trigger.snes.safe_v1",
         "chrono_trigger.snes.source_inventory",
         "chrono_trigger.snes.cathedral_experimental",
+        "chrono_trigger.snes.rescue_experimental",
         "chrono_trigger.snes.report_v1",
     ]
 

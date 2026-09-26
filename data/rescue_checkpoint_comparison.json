@@ -1,0 +1,494 @@
+{
+  "scope": "Normal post-farewell checkpoint comparison; SNES descends from an earlier conversion, DS from original native gameplay. No converted rescue acceptance is implied.",
+  "files": {
+    "snes_pre": {
+      "path": "local-data/runtime-probe/character-fidelity-20260921/story-snes-before.srm",
+      "sha256": "d1c79c29342ad3328e25123356bf19385219a1865ae3ef5705ab22d2fdd03f1e",
+      "slot": 2,
+      "selected_checksum_valid": true,
+      "checkpoint": {
+        "fingerprint_sha256": "6b7a78b825b6f65cf2f31c085d48b0ef05125a3ec3db88749c79cba9e90fe33a",
+        "story_counter": 18,
+        "map_id": 497,
+        "x": 25,
+        "y": 34,
+        "roster": [
+          0,
+          2,
+          128,
+          1,
+          128,
+          128,
+          128,
+          128,
+          128
+        ],
+        "joined_mask": 224,
+        "queen_chamber_chest_open": true,
+        "queen_tower_chest_open": true,
+        "guardia_forest_power_tab_collected": true,
+        "hall_encounters_suppressed": false
+      },
+      "party": {
+        "active": [
+          "Crono",
+          "Lucca"
+        ]
+      },
+      "resources": {
+        "gold": 1220,
+        "save_count": 3,
+        "silver_points": null,
+        "cat_food": null
+      },
+      "inventory": {
+        "native_items": [
+          {
+            "snes_id": 189,
+            "count": 21
+          },
+          {
+            "snes_id": 198,
+            "count": 7
+          },
+          {
+            "snes_id": 214,
+            "count": 1
+          },
+          {
+            "snes_id": 31,
+            "count": 1
+          },
+          {
+            "snes_id": 149,
+            "count": 1
+          }
+        ],
+        "canonical_items": [],
+        "mapping_ready": true
+      }
+    },
+    "snes_post": {
+      "path": "local-data/runtime-probe/rescue-transport-20260925/snes-post-rescue.srm",
+      "sha256": "28d0121636232da9aab0b02d58be8ed3c9decd0cf381409ce5574ed3551bdb08",
+      "slot": 2,
+      "selected_checksum_valid": true,
+      "checkpoint": {
+        "fingerprint_sha256": "538a7e8e720a77ac772e4fbbfc40787f5852dcaa24237bb73a21016b3575ed4c",
+        "story_counter": 28,
+        "map_id": 497,
+        "x": 35,
+        "y": 26,
+        "roster": [
+          0,
+          2,
+          132,
+          132,
+          1,
+          128,
+          128,
+          128,
+          128
+        ],
+        "joined_mask": 232,
+        "queen_chamber_chest_open": true,
+        "queen_tower_chest_open": true,
+        "guardia_forest_power_tab_collected": true,
+        "hall_encounters_suppressed": true
+      },
+      "party": {
+        "active": [
+          "Crono",
+          "Lucca"
+        ]
+      },
+      "resources": {
+        "gold": 4700,
+        "save_count": 14,
+        "silver_points": null,
+        "cat_food": null
+      },
+      "inventory": {
+        "native_items": [
+          {
+            "snes_id": 31,
+            "count": 1
+          },
+          {
+            "snes_id": 149,
+            "count": 1
+          },
+          {
+            "snes_id": 151,
+            "count": 1
+          },
+          {
+            "snes_id": 189,
+            "count": 7
+          },
+          {
+            "snes_id": 198,
+            "count": 7
+          },
+          {
+            "snes_id": 199,
+            "count": 2
+          },
+          {
+            "snes_id": 214,
+            "count": 1
+          }
+        ],
+        "canonical_items": [],
+        "mapping_ready": true
+      }
+    },
+    "ds_pre": {
+      "path": "local-data/runtime-probe/character-fidelity-20260921/before.sav",
+      "sha256": "68d5349d1fa925a752c7dec0b481ea3c749dbb05bd3e137479f3a8e00fc1e66a",
+      "slot": 1,
+      "selected_checksum_valid": true,
+      "checkpoint": {
+        "fingerprint_sha256": "2c5efc97dc8da1a60b8b05f1cc90e06ac611b9b821d727091aaf13bfd18eb9cb",
+        "story_counter": 18,
+        "map_id": 497,
+        "x": 35,
+        "y": 26,
+        "roster": [
+          0,
+          2,
+          128,
+          1,
+          128,
+          128,
+          128,
+          128,
+          128
+        ],
+        "joined_mask": 224,
+        "queen_chamber_chest_open": false,
+        "queen_tower_chest_open": false,
+        "guardia_forest_power_tab_collected": false,
+        "hall_encounters_suppressed": false
+      },
+      "party": {
+        "active": [
+          "Crono",
+          "Lucca"
+        ]
+      },
+      "resources": {
+        "gold": 619,
+        "save_count": 1,
+        "silver_points": 15,
+        "cat_food": 0
+      },
+      "inventory": {
+        "native_items": [
+          {
+            "category": "accessory",
+            "ds_id": 12291,
+            "count": 1
+          },
+          {
+            "category": "consumable",
+            "ds_id": 16385,
+            "count": 2
+          },
+          {
+            "category": "key_item",
+            "ds_id": 20487,
+            "count": 1
+          }
+        ],
+        "canonical_items": [],
+        "mapping_ready": true
+      }
+    },
+    "ds_post": {
+      "path": "local-data/runtime-probe/rescue-transport-20260925/ds-control/post-rescue.sav",
+      "sha256": "4d802120bfc870577c434661abcee0907c7b38bfc7b4803cf3b54cbac5f79ece",
+      "slot": 1,
+      "selected_checksum_valid": true,
+      "checkpoint": {
+        "fingerprint_sha256": "c4d16b58dbb27a87c4056732af33aa8f401cc92ee9d6841215835d71e1201d8a",
+        "story_counter": 28,
+        "map_id": 497,
+        "x": 35,
+        "y": 26,
+        "roster": [
+          0,
+          2,
+          132,
+          132,
+          1,
+          128,
+          128,
+          128,
+          128
+        ],
+        "joined_mask": 232,
+        "queen_chamber_chest_open": false,
+        "queen_tower_chest_open": false,
+        "guardia_forest_power_tab_collected": false,
+        "hall_encounters_suppressed": false
+      },
+      "party": {
+        "active": [
+          "Crono",
+          "Lucca"
+        ]
+      },
+      "resources": {
+        "gold": 4550,
+        "save_count": 7,
+        "silver_points": 15,
+        "cat_food": 0
+      },
+      "inventory": {
+        "native_items": [
+          {
+            "category": "accessory",
+            "ds_id": 12291,
+            "count": 1
+          },
+          {
+            "category": "consumable",
+            "ds_id": 16396,
+            "count": 1
+          },
+          {
+            "category": "consumable",
+            "ds_id": 16395,
+            "count": 2
+          },
+          {
+            "category": "consumable",
+            "ds_id": 16385,
+            "count": 2
+          },
+          {
+            "category": "key_item",
+            "ds_id": 20487,
+            "count": 1
+          }
+        ],
+        "canonical_items": [],
+        "mapping_ready": true
+      }
+    }
+  },
+  "events": {
+    "snes_progression": [
+      {
+        "event_offset": "0x000",
+        "before": "0x12",
+        "after": "0x1C",
+        "changed_mask": "0x0E"
+      },
+      {
+        "event_offset": "0x0A1",
+        "before": "0x03",
+        "after": "0x23",
+        "changed_mask": "0x20"
+      },
+      {
+        "event_offset": "0x0F3",
+        "before": "0x00",
+        "after": "0x08",
+        "changed_mask": "0x08"
+      },
+      {
+        "event_offset": "0x0FE",
+        "before": "0x00",
+        "after": "0x08",
+        "changed_mask": "0x08"
+      },
+      {
+        "event_offset": "0x0FF",
+        "before": "0x00",
+        "after": "0x16",
+        "changed_mask": "0x16"
+      },
+      {
+        "event_offset": "0x1EE",
+        "before": "0x51",
+        "after": "0x01",
+        "changed_mask": "0x50"
+      }
+    ],
+    "ds_progression": [
+      {
+        "event_offset": "0x000",
+        "before": "0x12",
+        "after": "0x1C",
+        "changed_mask": "0x0E"
+      },
+      {
+        "event_offset": "0x0A1",
+        "before": "0x03",
+        "after": "0x23",
+        "changed_mask": "0x20"
+      },
+      {
+        "event_offset": "0x0FE",
+        "before": "0x00",
+        "after": "0x08",
+        "changed_mask": "0x08"
+      },
+      {
+        "event_offset": "0x0FF",
+        "before": "0x00",
+        "after": "0x16",
+        "changed_mask": "0x16"
+      },
+      {
+        "event_offset": "0x1EE",
+        "before": "0x51",
+        "after": "0x01",
+        "changed_mask": "0x50"
+      }
+    ],
+    "pre_cross_platform": [
+      {
+        "event_offset": "0x004",
+        "before": "0x58",
+        "after": "0x18",
+        "changed_mask": "0x40"
+      },
+      {
+        "event_offset": "0x01E",
+        "before": "0x08",
+        "after": "0x00",
+        "changed_mask": "0x08"
+      },
+      {
+        "event_offset": "0x052",
+        "before": "0x00",
+        "after": "0x0F",
+        "changed_mask": "0x0F"
+      },
+      {
+        "event_offset": "0x055",
+        "before": "0x95",
+        "after": "0xB3",
+        "changed_mask": "0x26"
+      },
+      {
+        "event_offset": "0x056",
+        "before": "0x00",
+        "after": "0x02",
+        "changed_mask": "0x02"
+      },
+      {
+        "event_offset": "0x144",
+        "before": "0x00",
+        "after": "0x28",
+        "changed_mask": "0x28"
+      },
+      {
+        "event_offset": "0x1D3",
+        "before": "0x08",
+        "after": "0x00",
+        "changed_mask": "0x08"
+      }
+    ],
+    "post_cross_platform": [
+      {
+        "event_offset": "0x004",
+        "before": "0x58",
+        "after": "0x18",
+        "changed_mask": "0x40"
+      },
+      {
+        "event_offset": "0x01E",
+        "before": "0x08",
+        "after": "0x00",
+        "changed_mask": "0x08"
+      },
+      {
+        "event_offset": "0x052",
+        "before": "0x00",
+        "after": "0x0F",
+        "changed_mask": "0x0F"
+      },
+      {
+        "event_offset": "0x055",
+        "before": "0x95",
+        "after": "0xB3",
+        "changed_mask": "0x26"
+      },
+      {
+        "event_offset": "0x056",
+        "before": "0x00",
+        "after": "0x02",
+        "changed_mask": "0x02"
+      },
+      {
+        "event_offset": "0x0F3",
+        "before": "0x08",
+        "after": "0x00",
+        "changed_mask": "0x08"
+      },
+      {
+        "event_offset": "0x144",
+        "before": "0x00",
+        "after": "0x28",
+        "changed_mask": "0x28"
+      },
+      {
+        "event_offset": "0x1D3",
+        "before": "0x08",
+        "after": "0x00",
+        "changed_mask": "0x08"
+      }
+    ]
+  },
+  "version": 1,
+  "date": "2026-09-26",
+  "source_report": {
+    "path": "local-data/runtime-probe/rescue-transport-20260925/native-rescue-comparison.json",
+    "sha256": "654170d75ed2b15e09f0aa7fa0668107e390a2d8f2c11239a8186d50a102c7ab"
+  },
+  "classification": {
+    "rescue_progression": "Counter1C, A1&20 farewell, FE&08 east conveyor and FF&16 completed puzzle match. Fullroster 00 02 84 84 01 80 80 80 80 and joinedE8 match; world map1F1 at35,26 matches.",
+    "hall_latch": "F3&08 differs because normal save paths produced different latch states; copy actual source bit. Both bound references retain all other F3 bits clear.",
+    "pickups": "Three source pickup flags follow complete player/inventory transport: event04&40,1E&08,1D3&08. No other chest bitmap differences; Pendant key ownership matches.",
+    "retained_history": "Events52,55,56,144 differ exactly as in original templates. Fair currency/choices and other partially traced history remain bound and target-owned; this is partial story transport.",
+    "battle_scratch": "Event1EE differs from each original template but both native post-farewell files have01. Its documented scratch mask is unchanged.",
+    "location_history": "Only current X/Y are owned. Secondary/third location tuples remain target-owned; immediate save/fresh reload before a map transition remains an acceptance requirement."
+  },
+  "evidence": [
+    "data/snes_rescue_scene_evidence.json",
+    "data/ds_rescue_scene_evidence.json",
+    "data/retained_event_evidence.json",
+    "data/location_static_evidence.json"
+  ],
+  "independent_boundary_review": {
+    "result": "No concrete missing ownership found that prevents bounded experimental admission after native DS fresh reload.",
+    "verified": "All four file hashes and the full 512-byte cross-platform event comparison.",
+    "conditions": [
+      "Keep exact target and source references, all masks, and complete coupled state requirements unchanged.",
+      "Immediate converted normal save/fresh reload before map transition, then castle/Marle/battle and Cathedral revisit acceptance in both directions.",
+      "Admit only observed game-written reverse return fingerprint; do not normalize new location or opaque fields."
+    ],
+    "most_uncertain_assumption": "Preserved target secondary locations/facing remain safe at this exact checkpoint.",
+    "limits": "SNES converted ancestry and target-owned fair/trial history remain explicit; not full story faithfulness."
+  },
+  "implementation": {
+    "profiles": [
+      "chrono_trigger.ds.rescue_experimental",
+      "chrono_trigger.snes.rescue_experimental"
+    ],
+    "fingerprint_masks_changed": false,
+    "converted_runtime_acceptance": "passed_for_recorded_checkpoint",
+    "offline_cases": 11,
+    "offline_report": "local-data/runtime-probe/rescue-transport-20260925/rescue-eleven-case-validation.json",
+    "independent_final_review": {
+      "result": "no_concrete_findings",
+      "scope": "Read-only production/test diff and model/fixture review; all ten references and three added cases independently hash-checked. Admission remains policy-specific, all fingerprint masks unchanged, full coupling required.",
+      "limits": "No additional gameplay or full suite rerun in this review."
+    },
+    "runtime_record": "data/rescue_transport_validation.json"
+  }
+}

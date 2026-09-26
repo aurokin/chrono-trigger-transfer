@@ -20,12 +20,11 @@ progress:
     - CT-014
     - CT-016
     - CT-017
-  partial:
     - CT-018
+  partial:
     - CT-011
     - CT-012
   next_up:
-    - CT-018
     - CT-011
     - CT-012
   deferred:
@@ -248,8 +247,8 @@ tasks:
     notes:
       - Partially completed. Timer mapped to DS u32le seconds at 0x0D4C + mirror at 0x21E8.
       - DS adapter / inspection now decode timer, map ID, and packed position into canonical progress fields on checksum-valid slots while leaving era under exploration for corpus validation.
-      - Map ID and packed position are corroborated on DS read-side; default location writes remain blocked, with an opt-in exact Cathedral coordinate exception.
-      - Story counter, organ bit, and nine-entry roster/joined mappings have independent DS/SNES traces; explicit Cathedral references under model version 2 guard the implemented experimental profiles.
+      - Map ID and packed position are corroborated on DS read-side; default location writes remain blocked, with opt-in exact Cathedral and rescue coordinate exceptions.
+      - Story counter, organ bit, and nine-entry roster/joined mappings have independent DS/SNES traces; explicit Cathedral and rescue references under model version 2 guard the implemented experimental profiles.
       - DS 0x204A is an independently consumed u8, corrected from u16 decoding; its era interpretation remains unconfirmed and 0x204B stays separate.
       - Cathedral profiles write counter 0x15, organ state 0x00/0x10, roster/joined state, and X/Y (25,35) on matching map 0x01F1; validated ordinary inventory is normalized, while key state, unrelated events, secondary locations, and opaque bytes remain signature-bound.
       - Default progress writes timer only; checkpoint guards require complete character/name/tech and strict ordinary inventory writes without coupled loss or preservation, otherwise the whole output is blocked with an error.
@@ -360,13 +359,13 @@ tasks:
       - Inactive roster identity is now parsed and preserved correctly; default party writes still only reorder the same active members.
       - Normal SNES puzzle, pre-Yakra and post-rescue saves are captured; the post-rescue overworld save reloads in a fresh process with identical events, location, roster and joined flags. Its earlier converted-save ancestry remains explicit.
       - Native farewell completion sets A1 bit20 while counter1C remains unchanged; two inactive Frog84 entries survive save/reload. Both ROMs independently corroborate farewell and Hall encounter-suppression semantics.
-      - Independent DS gameplay from the original pre-recruitment save is underway; DS post-rescue references and converted continuation remain pending.
+      - Independent DS gameplay from the original pre-recruitment save reached post-farewell1C; normal save and fresh-process gameplay reload match the full event buffer and inactive-Frog roster. Converted immediate reload and castle/Marle/battle continuation have passed in both directions.
       - The treasure audit found two original-template pickup mismatches; independent ROM producers/consumers support copying only event04 bit40 and event1E bit08 with the source bag. Existing Cathedral plans now include that correction; corrected DS chest interactions and a game-written DS-to-SNES return with battle/save/fresh reload have passed.
       - The third pickup bit, event1D3 bit08, now follows the source bag/stats; DS no-award forest interaction and game-written reverse battle/save/reload passed. The old two-chest-only return hash is rejected.
-      - The separate rescue policy has synthetic write-boundary and substage rejection tests, but no registered profile or accepted native rescue fingerprint. Native DS pre-Yakra saving retained F3=00; the candidate now copies the actual source Hall latch rather than forcing08.
+      - Separate opt-in rescue profiles admit only the recorded post-farewell1C references with unchanged masks and complete coupling. Write-boundary and substage rejection tests pass. The Hall latch follows the actual source bit, including native DS F3=00.
       - The two older DS checkpoint references are rejected after provenance confirmed lost pickup flags in converted descendants; independent native DS post-organ and corrected DS return references replace them.
-      - The native DS replacement converts to SNES with uncollected Power Tab availability intact; one award, no repeat award, and normal save/fresh reload persistence passed. Both immediate and final reloads match all six captured regions.
-      - No rescue profile has been enabled. The pickup corrections are separate from rescue advancement; see plans/rescue-transport.md and docs/implementation/rescue-progression-evidence.md.
+      - The native DS replacement converts to SNES with uncollected Power Tab availability intact; one award, no repeat award, and normal save/fresh reload persistence passed. Both immediate and final reloads match all six captured regions; a separate positive castle branch also awarded both chest items once and retained their flags/items after fresh reload.
+      - CT-018 bounded acceptance is complete: eleven offline fixture cases and both converted immediate reload, castle/Marle/battle and Cathedral revisit branches pass, including normal save/fresh reload. See plans/rescue-transport.md and docs/implementation/rescue-progression-evidence.md.
     sources: []
 
 release_gates:
@@ -418,6 +417,19 @@ release_gates:
       - Complete loss-free and preservation-free coupled character/name/tech and strict ordinary inventory writes are required; target key preservation is explicit.
       - CT-017 bounded repeated-inventory acceptance is complete, including normal saves and fresh-process gameplay reloads in SNES and the final DS leg. Ordinary inventory profiles still preserve template progression.
       - CT-016 and CT-017 bounded runtime acceptance is complete for the recorded US fixtures; CT-011 and CT-012 remain partial and general faithful transport is unproven.
+  rescue_experimental:
+    requires: [CT-014, CT-016, CT-017, CT-018]
+    permits:
+      - fingerprint_bound_post_farewell_rescue_event_roster_joined_xy_write
+      - complete_coupled_player_state_and_source_exact_ordinary_inventory_write
+    forbids:
+      - arbitrary_story_or_location_write
+      - whole_event_buffer_copy
+      - partial_output_after_checkpoint_guard_failure
+    notes:
+      - Opt-in rescue_experimental profiles only; exact recorded post-farewell1C sources and original pre-Frog targets, with unchanged fingerprint masks.
+      - Actual SNES-to-DS conversion and game-written DS-to-SNES return passed immediate pre-transition normal save/fresh reload, castle/Marle/battle continuation and Cathedral revisit/save/reload.
+      - Fair/trial history and secondary locations remain target-owned; post-Marle21 is not an admitted source. General faithful playthrough transport remains unproven.
   faithful_roundtrip:
     requires: [CT-011, CT-012, CT-014, CT-016, CT-017]
     additional_requirements:

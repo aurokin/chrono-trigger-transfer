@@ -166,7 +166,11 @@ def _matches_reference(ir: ChronoTriggerIr, format_id: str, stage: _Stage) -> bo
             if format_id == "snes-raw"
             else ("post_organ", "post_organ_treasure_return")
         ),
-        "post_rescue": ("post_rescue",),
+        "post_rescue": (
+            ("post_rescue", "post_rescue_return")
+            if format_id == "ds-raw"
+            else ("post_rescue",)
+        ),
     }[stage]
     return (
         ir.meta["source"]["format"] == format_id

@@ -9,7 +9,8 @@
     "data/character_runtime_static_evidence.json",
     "data/inventory_transport_evidence.json",
     "data/rescue_treasure_evidence.json",
-    "data/checkpoint_reference_provenance.json"
+    "data/checkpoint_reference_provenance.json",
+    "data/rescue_checkpoint_comparison.json"
   ],
   "formats": {
     "snes-raw": {
@@ -259,6 +260,37 @@
           "queen_tower_chest_open": true,
           "guardia_forest_power_tab_collected": true,
           "hall_encounters_suppressed": false
+        },
+        "post_rescue": {
+          "path": "local-data/runtime-probe/rescue-transport-20260925/snes-post-rescue.srm",
+          "file_sha256": "28d0121636232da9aab0b02d58be8ed3c9decd0cf381409ce5574ed3551bdb08",
+          "slot_zero_based": 1,
+          "slot_file_offset": 2560,
+          "fingerprint_sha256": "538a7e8e720a77ac772e4fbbfc40787f5852dcaa24237bb73a21016b3575ed4c",
+          "story_counter": 28,
+          "map_id": 497,
+          "x": 35,
+          "y": 26,
+          "roster": [
+            0,
+            2,
+            132,
+            132,
+            1,
+            128,
+            128,
+            128,
+            128
+          ],
+          "joined_mask": 232,
+          "queen_chamber_chest_open": true,
+          "queen_tower_chest_open": true,
+          "guardia_forest_power_tab_collected": true,
+          "hall_encounters_suppressed": true,
+          "organ_flag": 22,
+          "provenance": "Normal gameplay descendant of prior converted SNES save; post-farewell normal save and fresh reload. Not an independent original-save control.",
+          "runtime_evidence": "data/rescue_runtime_progress.json",
+          "comparison_evidence": "data/rescue_checkpoint_comparison.json"
         }
       }
     },
@@ -440,6 +472,67 @@
           "organ_flag": 16,
           "provenance": "Independent original DS before.sav playthrough: normal recruitment/organ, ordinary supplies, then normal overworld navigation to25,35 and game save. Fresh process loaded this exact file. No converted baseline, field entry during final navigation, optional pickups, cheats or savestates.",
           "runtime_evidence": "data/checkpoint_reference_provenance.json"
+        },
+        "post_rescue": {
+          "path": "local-data/runtime-probe/rescue-transport-20260925/ds-control/post-rescue.sav",
+          "file_sha256": "4d802120bfc870577c434661abcee0907c7b38bfc7b4803cf3b54cbac5f79ece",
+          "slot_zero_based": 0,
+          "slot_file_offset": 40,
+          "fingerprint_sha256": "c4d16b58dbb27a87c4056732af33aa8f401cc92ee9d6841215835d71e1201d8a",
+          "story_counter": 28,
+          "map_id": 497,
+          "x": 35,
+          "y": 26,
+          "roster": [
+            0,
+            2,
+            132,
+            132,
+            1,
+            128,
+            128,
+            128,
+            128
+          ],
+          "joined_mask": 232,
+          "queen_chamber_chest_open": false,
+          "queen_tower_chest_open": false,
+          "guardia_forest_power_tab_collected": false,
+          "hall_encounters_suppressed": false,
+          "organ_flag": 22,
+          "provenance": "Independent original DS before.sav playthrough, normal post-farewell save and fresh-process gameplay reload before Marle. No converted baseline, cheats or savestates.",
+          "runtime_evidence": "data/rescue_runtime_progress.json",
+          "comparison_evidence": "data/rescue_checkpoint_comparison.json"
+        },
+        "post_rescue_return": {
+          "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-forward-revisit-control/immediate-game-saved.sav",
+          "file_sha256": "6b85cc40777dbd908d5cd92a1c91f290584a6accfba51c6711b861d63e0b69b1",
+          "slot_zero_based": 0,
+          "slot_file_offset": 40,
+          "fingerprint_sha256": "45fa688688aa477d11d7a3f51c28afa9c3e133a3c65d0e66c3017803f1263995",
+          "story_counter": 28,
+          "map_id": 497,
+          "x": 35,
+          "y": 26,
+          "roster": [
+            0,
+            2,
+            132,
+            132,
+            1,
+            128,
+            128,
+            128,
+            128
+          ],
+          "joined_mask": 232,
+          "queen_chamber_chest_open": true,
+          "queen_tower_chest_open": true,
+          "guardia_forest_power_tab_collected": true,
+          "hall_encounters_suppressed": true,
+          "organ_flag": 22,
+          "provenance": "Normal immediate save of the production SNES-to-DS rescue conversion before movement or map transition; fresh process reloaded matching events, inventory, keys, roster/joined, gold, names and primary location. Converted descendant, not independent native control.",
+          "runtime_evidence": "data/rescue_transport_validation.json"
         }
       }
     }

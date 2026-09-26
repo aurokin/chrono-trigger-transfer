@@ -167,6 +167,29 @@ CHRONO_TRIGGER_SNES_CATHEDRAL_EXPERIMENTAL = replace(
 )
 
 
+CHRONO_TRIGGER_DS_RESCUE_EXPERIMENTAL = replace(
+    CHRONO_TRIGGER_DS_CATHEDRAL_EXPERIMENTAL,
+    profile_id="chrono_trigger.ds.rescue_experimental",
+    checkpoint_policy="rescue",
+    description=(
+        "Experimental transfer of the recorded post-rescue, post-farewell checkpoint "
+        "before Marle rejoins into the original DS template. Requires complete coupled "
+        "player state and exact event/location/opaque references."
+    ),
+)
+
+CHRONO_TRIGGER_SNES_RESCUE_EXPERIMENTAL = replace(
+    CHRONO_TRIGGER_SNES_CATHEDRAL_EXPERIMENTAL,
+    profile_id="chrono_trigger.snes.rescue_experimental",
+    checkpoint_policy="rescue",
+    description=(
+        "Experimental transfer of the recorded post-rescue, post-farewell checkpoint "
+        "before Marle rejoins into the original SNES template. Requires complete coupled "
+        "player state and exact event/location/opaque references."
+    ),
+)
+
+
 def default_profiles() -> tuple[CapabilityProfile, ...]:
     """Return the built-in capability profiles shipped by the package."""
 
@@ -176,9 +199,11 @@ def default_profiles() -> tuple[CapabilityProfile, ...]:
         CHRONO_TRIGGER_DS_SAFE_V2,
         CHRONO_TRIGGER_DS_SOURCE_INVENTORY,
         CHRONO_TRIGGER_DS_CATHEDRAL_EXPERIMENTAL,
+        CHRONO_TRIGGER_DS_RESCUE_EXPERIMENTAL,
         CHRONO_TRIGGER_SNES_DEFAULT,
         CHRONO_TRIGGER_SNES_SAFE_V1,
         CHRONO_TRIGGER_SNES_SOURCE_INVENTORY,
         CHRONO_TRIGGER_SNES_CATHEDRAL_EXPERIMENTAL,
+        CHRONO_TRIGGER_SNES_RESCUE_EXPERIMENTAL,
         CHRONO_TRIGGER_SNES_REPORT_V1,
     )

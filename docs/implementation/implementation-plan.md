@@ -8,9 +8,9 @@ recompute checksums. Both now support the confirmed character subset and
 shared inventory under direction-specific policies, plus coupled learned-tech/TP/magic
 state. Default active-party changes only reorder the same unique members;
 default story/location and party availability remain template-owned.
-Opt-in Cathedral profiles now transport the narrow recorded recruitment/organ
-checkpoint with strict native fingerprints and complete coupled player-state
-writes. General progression transfer remains unsupported.
+Opt-in Cathedral and rescue profiles transport their recorded recruitment/organ
+and post-farewell checkpoints with strict fingerprints and complete coupled
+player-state writes. General progression transfer remains unsupported.
 
 The [mapping matrix](../overview/mapping-matrix.md) records current ownership.
 The [task board](../../plans/task-board.yaml) tracks unfinished work. Earlier
@@ -56,16 +56,34 @@ contains the consumed item. The final DS save also reloads in a fresh process.
 The shop return uses source-exact inventory profiles with matched post-organ
 templates; story and each template's return location remain preserved.
 
-The next large block should establish a second story-transition family beyond
-the organ checkpoint. Capture native before/after saves on both platforms,
-trace the coupled event and return-location consumers, implement only confirmed
-writes, and complete an original-template gameplay round trip. Include a later
-level-up and tech-learning transition in that trajectory to exercise the current
-character mappings. Do not generalize the existing fingerprints before this
-evidence exists. CT-014's name/resource/timer and disabled-group invariants are
-now defined and tested in [partial round-trip invariants](roundtrip-invariants.md).
-The active evidence and runtime sequence is in the
-[rescue work block](../../plans/rescue-transport.md).
+The second transition now has opt-in `chrono_trigger.ds.rescue_experimental`
+and `chrono_trigger.snes.rescue_experimental` profiles. They accept only the
+recorded post-farewell counter-`0x1C` family before Marle rejoins, at world map
+`0x01F1`, coordinates `(35,26)`, with roster `00 02 84 84 01 80 80 80 80` and
+joined mask `0xE8`. The independent DS original-save control has completed
+Yakra, Queen return, farewell, normal save and fresh reload. The SNES reference
+is a played converted descendant; its provenance remains distinct.
+
+Rescue ownership is counter `1C`, farewell `A1&20`, Hall latch `F3&08`, conveyor
+`FE&08`, puzzle `FF&16`, the three source pickup flags, full roster/joined mask,
+and same-map X/Y. Exact reference admission retains the existing fingerprint
+masks and complete player-state coupling. Fair/trial history, key items,
+secondary location tuples and other opaque state remain target-owned. Neither
+pre-farewell `1C` nor post-Marle `21` is an accepted source stage.
+
+All 11 offline cases pass. Both converted directions have passed immediate
+normal save/fresh reload before any map transition, then castle reentry without
+farewell replay, Marle recovery, ordinary battle, and normal save/fresh reload.
+The reverse leg uses the forward conversion's game-written DS save rather than
+substituting the native DS control. Both converted Cathedral revisit branches also pass the open passage, conveyor,
+Hall-latch reset and empty rescue altar checks, followed by normal save and fresh
+reload. See the [rescue validation record](../../data/rescue_transport_validation.json). Do not infer general progression support from these bounded checks.
+
+The completed evidence and recorded limits are in the
+[rescue work block](../../plans/rescue-transport.md). Later level-up and
+tech-learning checks remain useful character-fidelity targets, without widening
+checkpoint admission. CT-014's name/resource/timer and disabled-group invariants
+are defined and tested in [partial round-trip invariants](roundtrip-invariants.md).
 
 For each additional checkpoint family, choose a known-good SNES save and a DS
 template at a corresponding story point, then repeat the acceptance sequence.
@@ -98,7 +116,7 @@ reach a step, record the blocker and retain the last reproducible state.
   [status](status-block-validation.md), [MP](status-mp-archive-pass.md), and
   [EXP](status-exp-archive-pass.md) archive notes retain superseded interpretations.
 - **Inventory fidelity:** opt-in `source_inventory` profiles replace ordinary bag
-  counts exactly in both directions; Cathedral profiles require that policy.
+  counts exactly in both directions; Cathedral and rescue profiles require that policy.
   Raw validation blocks unsupported, malformed, duplicate, or lossy ordinary
   items. The corrected executable-backed crosswalk retains barter materials
   and other keys with template story state. Native item use and repeated
@@ -116,11 +134,12 @@ reach a step, record the blocker and retain the last reproducible state.
 
 The [Cathedral checkpoint evidence](cathedral-checkpoint-validation.md) now has
 independent DS scene-consumer traces and strict reference fingerprints,
-including the corrected game-written DS return. The experimental profiles own
+including the corrected game-written DS return. The Cathedral profiles own
 only the recorded counter, organ state, three pickup bits, nine-entry
 roster, joined mask, and same-map coordinates. The original-template
 return experiment closes CT-016's bounded acceptance. Broaden to other checkpoints
-only with new evidence; CT-011 and CT-012 remain partial.
+only with new evidence; the rescue profiles add only the separate bounded family
+described above. CT-011 and CT-012 remain partial.
 DS `0x204A` is read as u8; its interpretation as an era remains unconfirmed.
 
 Promote one evidence-backed field family at a time, with a focused behavioral

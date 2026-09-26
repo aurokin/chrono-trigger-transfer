@@ -153,6 +153,24 @@ audit also identified the Guardia Forest Power Tab/Strength Capsule flag. Its
 source state now accompanies the bag and character stats. Its DS immediate
 save/fresh reload and tested no-award forest interactions pass; the game-written DS return also passed SNES battle/save/fresh reload.
 
+## Experimental rescue checkpoint
+
+`chrono_trigger.ds.rescue_experimental` and
+`chrono_trigger.snes.rescue_experimental` select the separate post-rescue,
+post-farewell checkpoint before Marle rejoins. Use the same explicit-template
+commands above with the rescue profile and an admitted rescue source. The target
+is still the original pre-Frog reference. Earlier Cathedral sources, incomplete
+farewell state and later Marle-recovered saves are not interchangeable.
+
+The profile writes counter `1C`, farewell, Hall-latch and puzzle state, three
+source pickup bits, the full roster/joined mask, and world-map X/Y `(35,26)`.
+Complete coupled player/inventory transfer is required; all fingerprint masks
+remain unchanged. Fair/trial history and secondary locations remain target-owned.
+See [rescue evidence and acceptance](rescue-progression-evidence.md) for the
+recorded successful immediate reload, castle/Marle/battle and Cathedral revisit
+checks in both directions, with their exact limitations. These results apply to
+the recorded references, not arbitrary post-rescue saves.
+
 ## Quality Gate
 
 Before trusting a local change, the repo standard is:

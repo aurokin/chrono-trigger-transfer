@@ -45,7 +45,10 @@ validation results do not establish that gameplay has been tested.
 - [Repeated inventory transport validation](implementation/repeatable-transport-validation.md):
   earned/purchased items, normal consumption, and repeat-transfer persistence.
 - [Rescue progression evidence](implementation/rescue-progression-evidence.md):
-  independently traced next stages; native rescue and transport validation remain pending.
+  opt-in post-farewell rescue profiles, independent DS control, and bounded ownership.
+- [Rescue transport validation](../data/rescue_transport_validation.json):
+  11 offline cases, immediate save/reload and castle/Marle/battle acceptance in both
+  directions; current converted Cathedral revisit status.
 - [Progress validation](implementation/progress-validation.md)
 - [Archive corpus summary](implementation/archive-corpus-summary.md)
 - [Historical MP archive pass](implementation/status-mp-archive-pass.md)

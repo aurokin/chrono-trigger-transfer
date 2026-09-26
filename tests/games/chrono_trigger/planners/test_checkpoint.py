@@ -8,8 +8,10 @@ from saveconv.core.plans.conversion_plan import ConversionPlan, PlanLoss, Preser
 from saveconv.core.policies.capability_profiles import (
     CHRONO_TRIGGER_DS_CATHEDRAL_EXPERIMENTAL,
     CHRONO_TRIGGER_DS_DEFAULT,
+    CHRONO_TRIGGER_DS_RESCUE_EXPERIMENTAL,
     CHRONO_TRIGGER_SNES_CATHEDRAL_EXPERIMENTAL,
     CHRONO_TRIGGER_SNES_DEFAULT,
+    CHRONO_TRIGGER_SNES_RESCUE_EXPERIMENTAL,
     CapabilityProfile,
 )
 from saveconv.core.policies.mismatch_policy import compatible_policy
@@ -185,11 +187,10 @@ def _rescue_pair(
         source_format,
         {**CATHEDRAL_CHECKPOINT_FINGERPRINTS[source_format], "post_rescue": fingerprint},
     )
-    profile = replace(
-        CHRONO_TRIGGER_DS_CATHEDRAL_EXPERIMENTAL
+    profile = (
+        CHRONO_TRIGGER_DS_RESCUE_EXPERIMENTAL
         if fmt == "ds-raw"
-        else CHRONO_TRIGGER_SNES_CATHEDRAL_EXPERIMENTAL,
-        checkpoint_policy="rescue",
+        else CHRONO_TRIGGER_SNES_RESCUE_EXPERIMENTAL
     )
     return raw, source, template, target, profile
 
@@ -295,6 +296,23 @@ def test_rescue_does_not_admit_unreviewed_return_aliases(
         {**known, "post_rescue": "0" * 64, "post_rescue_unreviewed": known["post_rescue"]},
     )
     _assert_rejected(_plan(source, target, fmt, profile=profile), template, fmt)
+
+
+def test_rescue_accepts_observed_ds_return_only_under_rescue_policy(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    _, source, template, target, profile = _rescue_pair(monkeypatch, "snes-raw")
+    known = CATHEDRAL_CHECKPOINT_FINGERPRINTS["ds-raw"]
+    monkeypatch.setitem(
+        CATHEDRAL_CHECKPOINT_FINGERPRINTS,
+        "ds-raw",
+        {**known, "post_rescue": "0" * 64, "post_rescue_return": known["post_rescue"]},
+    )
+    plan = _plan(source, target, "snes-raw", profile=profile)
+    assert not any(issue.severity == "error" for issue in plan.issues)
+    output = SnesSlotWriter().apply_plan(template, plan)
+    assert snes.SnesSaveAdapter().parse(output).checksum_status.is_valid()
+    _assert_rejected(_plan(source, target, "snes-raw"), template, "snes-raw")
 
 
 @pytest.mark.parametrize("fmt", ["ds-raw", "snes-raw"])

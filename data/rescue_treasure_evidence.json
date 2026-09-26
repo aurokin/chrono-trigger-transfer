@@ -1511,5 +1511,241 @@
     "evidence": "data/retained_event_evidence.json",
     "finding": "A third persistent pickup, event1D3&08, is outside the audited64-byte chest bitmap. It controls the Guardia Forest Power Tab/Strength Capsule and also differs across the original templates.",
     "historical_scope": "The two-chest runtime and offline sections above predate the third-bit correction. Their old converted DS return retained incorrect forest pickup availability relative to its SNES ancestor; its fingerprint is now rejected and replaced by the three-pickup corrected normal save/fresh reload. Historical payloads and observations remain retained."
+  },
+  "native_ds_reverse_positive_castle_runtime": {
+    "kind": "Two castle positive pickups on separate native DS-derived SNES branch",
+    "slot": 2,
+    "files": {
+      "input": {
+        "path": "local-data/runtime-probe/rescue-transport-20260925/native-castle-positive-control/input.srm",
+        "sha256": "652fd60d9ecbe31ea60f76ac9656792056048c60350fd8fcd0fc08d9f636bfb0",
+        "all_checksums_valid": true,
+        "resources": {
+          "gold": 875,
+          "save_count": 7,
+          "silver_points": null,
+          "cat_food": null
+        },
+        "location_hex": "f1012323017700142f007700132d0000",
+        "event_values": {
+          "0x0": "0x15",
+          "0x4": "0x18",
+          "0x1e": "0x0",
+          "0xff": "0x10",
+          "0x1d3": "0x8",
+          "0x1ee": "0x0"
+        },
+        "item_counts": {
+          "0xbd": 18,
+          "0xc0": 0,
+          "0xcd": 1
+        }
+      },
+      "castle-saved-verified": {
+        "path": "local-data/runtime-probe/rescue-transport-20260925/native-castle-positive-control/castle-saved-verified.srm",
+        "sha256": "5592229ec9ff4e1856cd55827c515e2346858c89247f39667ec9d93a0a6d074f",
+        "all_checksums_valid": true,
+        "resources": {
+          "gold": 875,
+          "save_count": 8,
+          "silver_points": null,
+          "cat_food": null
+        },
+        "location_hex": "f101231a0178001f3700780025090a00",
+        "event_values": {
+          "0x0": "0x15",
+          "0x4": "0x58",
+          "0x1e": "0x8",
+          "0xff": "0x10",
+          "0x1d3": "0x8",
+          "0x1ee": "0x0"
+        },
+        "item_counts": {
+          "0xbd": 19,
+          "0xc0": 1,
+          "0xcd": 1
+        }
+      }
+    },
+    "item_stages": {
+      "tower-before": {
+        "counts": {
+          "0xbd": 18,
+          "0xc0": 0,
+          "0xcd": 1
+        },
+        "event04": "0x18",
+        "event1e": "0x0",
+        "counter": "0x15",
+        "inventory_sha256": "b008ca53a8409d7bf6bfb3ed3be2cb2de8baf20a59bad4cbd31e90e8e5d8f01a",
+        "event_sha256": "3f91fa4de28243c6d9d81e2623444a58fcb6a995091a21e582da3407800c51c1"
+      },
+      "tower-awarded": {
+        "counts": {
+          "0xbd": 19,
+          "0xc0": 0,
+          "0xcd": 1
+        },
+        "event04": "0x18",
+        "event1e": "0x8",
+        "counter": "0x15",
+        "inventory_sha256": "a58201456b4ebe671b43cc309166ef4fef8d2151ef52509d15c1a41fd469b88a",
+        "event_sha256": "2880eeabc99beccce50ee675e8008c019001d909c5904c4db01c63bee3db9e18"
+      },
+      "tower-repeat": {
+        "counts": {
+          "0xbd": 19,
+          "0xc0": 0,
+          "0xcd": 1
+        },
+        "event04": "0x18",
+        "event1e": "0x8",
+        "counter": "0x15",
+        "inventory_sha256": "a58201456b4ebe671b43cc309166ef4fef8d2151ef52509d15c1a41fd469b88a",
+        "event_sha256": "2880eeabc99beccce50ee675e8008c019001d909c5904c4db01c63bee3db9e18"
+      },
+      "chamber-before": {
+        "counts": {
+          "0xbd": 19,
+          "0xc0": 0,
+          "0xcd": 1
+        },
+        "event04": "0x18",
+        "event1e": "0x8",
+        "counter": "0x15",
+        "inventory_sha256": "a58201456b4ebe671b43cc309166ef4fef8d2151ef52509d15c1a41fd469b88a",
+        "event_sha256": "2880eeabc99beccce50ee675e8008c019001d909c5904c4db01c63bee3db9e18"
+      },
+      "chamber-award-confirmed": {
+        "counts": {
+          "0xbd": 19,
+          "0xc0": 1,
+          "0xcd": 1
+        },
+        "event04": "0x58",
+        "event1e": "0x8",
+        "counter": "0x15",
+        "inventory_sha256": "0944381fd24a53d62fb147c214c51938b3433aadeb30d66a588c128ab58dd3a1",
+        "event_sha256": "66a1d1bf2500c2f45f08680942192751ef8b751f36a96372a7488bed3bc9ad86"
+      },
+      "chamber-repeat": {
+        "counts": {
+          "0xbd": 19,
+          "0xc0": 1,
+          "0xcd": 1
+        },
+        "event04": "0x58",
+        "event1e": "0x8",
+        "counter": "0x15",
+        "inventory_sha256": "0944381fd24a53d62fb147c214c51938b3433aadeb30d66a588c128ab58dd3a1",
+        "event_sha256": "66a1d1bf2500c2f45f08680942192751ef8b751f36a96372a7488bed3bc9ad86"
+      },
+      "retry-tower-awarded": {
+        "counts": {
+          "0xbd": 19,
+          "0xc0": 0,
+          "0xcd": 1
+        },
+        "event04": "0x18",
+        "event1e": "0x8",
+        "counter": "0x15",
+        "inventory_sha256": "a58201456b4ebe671b43cc309166ef4fef8d2151ef52509d15c1a41fd469b88a",
+        "event_sha256": "2880eeabc99beccce50ee675e8008c019001d909c5904c4db01c63bee3db9e18"
+      },
+      "retry-chamber-award-confirmed": {
+        "counts": {
+          "0xbd": 19,
+          "0xc0": 1,
+          "0xcd": 1
+        },
+        "event04": "0x58",
+        "event1e": "0x8",
+        "counter": "0x15",
+        "inventory_sha256": "0944381fd24a53d62fb147c214c51938b3433aadeb30d66a588c128ab58dd3a1",
+        "event_sha256": "66a1d1bf2500c2f45f08680942192751ef8b751f36a96372a7488bed3bc9ad86"
+      },
+      "verified-fresh-reload": {
+        "counts": {
+          "0xbd": 19,
+          "0xc0": 1,
+          "0xcd": 1
+        },
+        "event04": "0x58",
+        "event1e": "0x8",
+        "counter": "0x15",
+        "inventory_sha256": "0944381fd24a53d62fb147c214c51938b3433aadeb30d66a588c128ab58dd3a1",
+        "event_sha256": "66a1d1bf2500c2f45f08680942192751ef8b751f36a96372a7488bed3bc9ad86"
+      }
+    },
+    "fresh_reload_six_regions": {
+      "location": true,
+      "inventory": true,
+      "characters": true,
+      "roster": true,
+      "joined": true,
+      "events": true
+    },
+    "final_event_delta": [
+      {
+        "offset": "0x4",
+        "before": "0x18",
+        "after": "0x58"
+      },
+      {
+        "offset": "0x1e",
+        "before": "0x0",
+        "after": "0x8"
+      }
+    ],
+    "normal_actions": [
+      "Normal slot2 load from completed forest-pickup branch",
+      "Ordinary walk through Forest77; two encounters escaped on accepted retry, no items used",
+      "Castle eastern stairs to QueenTower1D4 chest13,28: TonicBD18\u219219, bit1E08 set",
+      "QueenChamber7A chest36,43: EtherC00\u21921, bit0440 set",
+      "Repeated interactions did not grant second awards",
+      "Returned world35,26, normal save8, SAVE_FILES returnedOK, parsed disk count8 and pickup flags before exit",
+      "Fresh process loaded slot2; all6regions identical"
+    ],
+    "screenshots": {
+      "first_tonic_award": "screenshots/ct-native-castle-positive-260926-021651.png",
+      "first_ether_award": "screenshots/ct-native-castle-positive-260926-021910.png",
+      "retry_tonic_award": "screenshots/ct-native-castle-positive-260926-022829.png",
+      "retry_ether_award": "screenshots/ct-native-castle-positive-260926-023021.png",
+      "save_confirmation": "screenshots/ct-native-castle-positive-260926-023255.png",
+      "saved_list": "screenshots/ct-native-castle-positive-260926-023326.png",
+      "fresh_load_menu": "screenshots/ct-native-castle-positive-260926-023357.png",
+      "fresh_world": "screenshots/ct-native-castle-positive-260926-023419.png"
+    },
+    "excluded_persistence_attempt": {
+      "path": "castle-saved.srm",
+      "sha256": "652fd60d9ecbe31ea60f76ac9656792056048c60350fd8fcd0fc08d9f636bfb0",
+      "reason": "First route awards existed in live RAM, but after termination file still held input save7. No persistence claimed. Entire route repeated normally; accepted file is castle-saved-verified.srm."
+    },
+    "route": {
+      "forest": "South19.5,45.5\u219219.5,32.2\u219229,27.5\u219236.9,19.3\u219218,19.3\u219217.4,15.9\u21929.6,12.9; escape encounter, north9.6,4.5\u2192east18,4.5\u2192northout. World35,30\u219235,26 thennorth/A castle.",
+      "castle": "31.5,53.5\u219231.5,29.1\u219238.7,29.1\u219238.7,8;right into1D4. Right again as needed reaches middlelanding8.5,25.5.",
+      "tower_chest": "Down to28.5 before east pastpillar; approach12.3,28.5 facingright+A. Return8.5,28.5\u21928.5,25.5\u2192right to8.5,7.5\u2192right intoQueenChamber55.5,46.",
+      "chamber": "55.5,46\u219255.5,51\u219253,51\u219253,60.5\u219242.5,60.5\u219242.5,47\u219236,47\u219236,45.5 faceup+A. Corridor must cross at y60.5 or lower.",
+      "return": "From chest36,45.5\u219236,47.5\u219242.5,47.5\u219242.5,60.75\u219253,60.75\u219253,51\u219255.5,51\u219255.5,46;LEFT returns1D4. Left at each3landing returnsCastle37.5,9.5; keepx38+ clear ofguards/pillars to29.3 thenleft31.5,29.3\u2192south56 exitsworld35,26."
+    },
+    "story_counter_unchanged": "0x15",
+    "roster_unchanged": "000204018080808080",
+    "joined_unchanged": "E8",
+    "no_item_use_or_other_pickups": true,
+    "no_cheats_savestates_or_gameplay_patches": true,
+    "stopped_owned_processes": [
+      32023,
+      37365,
+      41660
+    ],
+    "limits": [
+      "First pass live award/repeat captures and accepted retry persistence are distinguished.",
+      "No Marle recovery or rescue progression tested; story remains15.",
+      "No repeat scene reentry after final reload; bag/flags persisted and same-visit repeat award was tested."
+    ],
+    "report_source": {
+      "path": "local-data/runtime-probe/rescue-transport-20260925/native-castle-positive-control/validation.json",
+      "sha256": "341813b655b5c2f9adeaabbb725d28ba938bd1cca93242db434fa66a71618bf1"
+    }
   }
 }

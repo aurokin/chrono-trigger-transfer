@@ -182,6 +182,73 @@
         "198": 7,
         "199": 2
       }
+    },
+    {
+      "id": "snes-to-ds-rescue_experimental-post-farewell",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/rescue-transport-20260925/snes-post-rescue.srm",
+        "sha256": "28d0121636232da9aab0b02d58be8ed3c9decd0cf381409ce5574ed3551bdb08",
+        "slot": 2
+      },
+      "template": {
+        "path": "local-data/runtime-probe/character-fidelity-20260921/before.sav",
+        "sha256": "68d5349d1fa925a752c7dec0b481ea3c749dbb05bd3e137479f3a8e00fc1e66a",
+        "slot": 1
+      },
+      "profile": "chrono_trigger.ds.rescue_experimental",
+      "expected_ordinary_counts": {
+        "31": 1,
+        "149": 1,
+        "151": 1,
+        "189": 7,
+        "198": 7,
+        "199": 2
+      }
+    },
+    {
+      "id": "ds-to-snes-rescue_experimental-native-post-farewell",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/rescue-transport-20260925/ds-control/post-rescue.sav",
+        "sha256": "4d802120bfc870577c434661abcee0907c7b38bfc7b4803cf3b54cbac5f79ece",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/character-fidelity-20260921/story-snes-before.srm",
+        "sha256": "d1c79c29342ad3328e25123356bf19385219a1865ae3ef5705ab22d2fdd03f1e",
+        "slot": 2
+      },
+      "profile": "chrono_trigger.snes.rescue_experimental",
+      "expected_ordinary_counts": {
+        "151": 1,
+        "189": 2,
+        "199": 2,
+        "200": 1
+      }
+    },
+    {
+      "id": "ds-to-snes-rescue_experimental-converted-return",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-forward-revisit-control/immediate-game-saved.sav",
+        "sha256": "6b85cc40777dbd908d5cd92a1c91f290584a6accfba51c6711b861d63e0b69b1",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/character-fidelity-20260921/story-snes-before.srm",
+        "sha256": "d1c79c29342ad3328e25123356bf19385219a1865ae3ef5705ab22d2fdd03f1e",
+        "slot": 2
+      },
+      "profile": "chrono_trigger.snes.rescue_experimental",
+      "expected_ordinary_counts": {
+        "31": 1,
+        "149": 1,
+        "151": 1,
+        "189": 7,
+        "198": 7,
+        "199": 2
+      }
     }
   ]
 }

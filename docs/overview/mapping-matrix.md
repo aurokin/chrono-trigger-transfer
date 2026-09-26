@@ -51,8 +51,8 @@ with the [DS adapter](../../src/saveconv/games/chrono_trigger/adapters/ds.py) an
 | Play time | `0x5E3` (6 clock counters + overflow flag) | `0x0D4C` (u32le seconds) | Implemented | DS mirror at `0x21E8`; sub-second precision lost; SNES caps at `99:59:59` |
 | Map ID | `0x5F3` (u16le) | `0x0428` (u16le) | Provisional | DS read-side field is corroborated on checksum-valid slots, but SNES->DS write remains preserve-target until world/era splitting is resolved |
 | World / era | unresolved | `0x204A` is an independent u8 candidate | Blocked | Era interpretation remains unconfirmed; adjacent `0x204B` is separate |
-| X/Y position | `0x5F5` | `0x042A` packed `X | (Y << 8)` | Default preservation; experimental exception | Cathedral profiles write only the recorded `(25,35)` on matching map `0x01F1` |
-| Story counter / event flags | counter `0x603`; event buffer `0x603..0x802` | counter `0x228`; event buffer `0x228..0x427` | Default preservation; experimental exception | Cathedral profiles own the recorded counter/organ state and three matched pickup bits; no whole-buffer mapping |
+| X/Y position | `0x5F5` | `0x042A` packed `X | (Y << 8)` | Default preservation; experimental exception | Cathedral profiles write recorded `(25,35)`; rescue profiles write `(35,26)`; both require matching map `0x01F1` |
+| Story counter / event flags | counter `0x603`; event buffer `0x603..0x802` | counter `0x228`; event buffer `0x228..0x427` | Default preservation; experimental exception | Cathedral and rescue profiles own only their recorded counter/event bits and three matched pickup bits; no whole-buffer mapping |
 | Learned counts | `0x0430`, 7 bytes | `0x0C68`, 7 bytes | Implemented | Counts 0..8 must agree with single masks |
 | Single-tech masks | `0x0437`, 7 bytes | `0x0C6F`, 7 bytes | Implemented | Eight MSB-first learned bits per character |
 | Dual-tech masks | `0x043E`, 15 bytes | `0x0C76`, 15 bytes | Implemented | Own upper three bits; preserve lower five |
@@ -73,7 +73,7 @@ superseded for those fields. Consult
 scope of evidence. Parser agreement alone cannot validate field semantics.
 
 Default forward ordinary inventory merging retains items absent from the source;
-the opt-in `source_inventory` and Cathedral profiles use exact source ordinary
+the opt-in `source_inventory`, Cathedral, and rescue profiles use exact source ordinary
 counts in both directions. Both directions retain template key items. Tech state transfers as one coupled unit
 only with confirmed valid counts/masks/TP and representable character loadouts.
 Opaque flag bits remain unchanged. Default active-party writes require the same unique
@@ -111,7 +111,7 @@ Legacy internal profile ids:
 
 Default preservation boundaries:
 - target slot map/world word (DS field is confirmed on read, but source world word still carries unresolved era semantics)
-- target slot packed X/Y position (the Cathedral exception below does not enable arbitrary coordinates)
+- target slot packed X/Y position (the checkpoint exceptions below do not enable arbitrary coordinates)
 
 ## Preserve-only set (default DS migration profiles)
 
@@ -207,6 +207,44 @@ the open passage, won a battle, saved, and reloaded in a fresh process. No manua
 patches or savestates were used in this profile-driven trajectory. This validates
 the narrow checkpoint path and does not widen the fingerprint or field boundary.
 
+## Experimental rescue checkpoint ownership
+
+The opt-in `chrono_trigger.ds.rescue_experimental` and
+`chrono_trigger.snes.rescue_experimental` profiles accept only recorded
+post-farewell, pre-Marle sources at counter `0x1C`, world map `0x01F1`, and
+coordinates `(35,26)`, against the original pre-Frog target families. Counter
+`0x1C` before farewell and counter `0x21` after Marle recovery are not admitted.
+
+In addition to the three source pickup bits above, this checkpoint owns:
+
+| State | Event-relative offset or field | Written state |
+|---|---|---|
+| Story counter | `+0x00` | `0x1C` |
+| Frog farewell | `+0xA1`, mask `0x20` | Set; retained lower bits produce `0x23` |
+| Hall encounter latch | `+0xF3`, mask `0x08` | Actual source bit; native DS and SNES references differ |
+| East conveyor | `+0xFE`, mask `0x08` | Set |
+| Cathedral puzzle | `+0xFF`, mask `0x16` | Set |
+| Complete roster | Nine entries | `00 02 84 84 01 80 80 80 80` |
+| Joined mask | Joined characters | `0xE8` |
+| X/Y | Same map `0x01F1` | Decimal `(35,26)` |
+
+Admission adds exact source references without broadening fingerprint masks or
+relaxing complete character, equipment, names, tech, resources, and ordinary-bag
+coupling. Key items, fair/trial history, secondary location tuples, and unrelated
+bits remain target-owned. Unknown event/location/opaque differences reject;
+there is no whole-buffer story copy. The
+[checkpoint model](../../data/cathedral_checkpoint_model.json) records exact
+references and masks; [rescue evidence](../implementation/rescue-progression-evidence.md)
+explains the independently traced producers and consumers.
+
+All 11 offline cases pass. Both converted directions have completed immediate
+normal save/fresh reload before map transitions and castle reentry without
+farewell replay, Marle recovery, ordinary battle, and normal save/fresh reload.
+The reverse input is the actual forward output's game-written DS descendant,
+not the independent DS control. Converted Cathedral revisits are tracked
+separately in [rescue transport validation](../../data/rescue_transport_validation.json);
+these observations do not admit arbitrary `0x1C` or post-Marle saves.
+
 ## DS → SNES boundary
 
 `ds-to-snes` has a real template writer using `chrono_trigger.snes.default`.
@@ -216,7 +254,7 @@ or EXP preserves the entire destination character. Shared ordinary inventory
 replaces destination shared items; key items and unknown IDs remain from the
 SNES template. Learned techs, TP, and magic access use the same coupled guards
 as forward conversion. Default story/location and party availability stay preserved;
-the opt-in Cathedral profile adds only the guarded transition above.
+the opt-in Cathedral and rescue profiles add only their guarded transitions above.
 DS-only features are reported as losses. `ds-to-snes-report` exposes planning separately.
 See [reverse representability](../implementation/reverse-representability.md).
 
@@ -229,9 +267,11 @@ JP save, and the earlier local before/after pair. Independent
 [SNES rescue producers](../../data/snes_rescue_scene_evidence.json),
 [SNES roster consumers](../../data/story_roster_static_evidence.json), and
 [DS rescue producers/consumers](../../data/ds_rescue_scene_evidence.json) establish
-inactive IDs `0x80..0x86` and retained native positions. Native SNES departure
-save/reload is observed; the DS control remains pending. Reserve membership, joined flags, and unknown adjacent
-metadata remain outside ordinary same-member reorder ownership.
+inactive IDs `0x80..0x86` and retained native positions. Native SNES and independent DS departure save/reload are observed, including
+the retained duplicate inactive Frog entries `84 84`. See the
+[rescue comparison](../../data/rescue_checkpoint_comparison.json). Reserve
+membership, joined flags, and unknown adjacent metadata remain outside ordinary
+same-member reorder ownership.
 
 ### Name verification
 Rename one character at a time in DS, export raw saves, and confirm:

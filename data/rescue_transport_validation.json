@@ -1,0 +1,470 @@
+{
+  "version": 1,
+  "date": "2026-09-26",
+  "scope": "Recorded US post-farewell1C checkpoint: production forward, normal DS return, production reverse, immediate pre-transition reloads and both continuation branches.",
+  "status": "bounded_bidirectional_runtime_acceptance_passed",
+  "native_comparison": "data/rescue_checkpoint_comparison.json",
+  "forward": {
+    "source": {
+      "path": "local-data/runtime-probe/rescue-transport-20260925/snes-post-rescue.srm",
+      "sha256": "28d0121636232da9aab0b02d58be8ed3c9decd0cf381409ce5574ed3551bdb08"
+    },
+    "template": {
+      "path": "local-data/runtime-probe/character-fidelity-20260921/before.sav",
+      "sha256": "68d5349d1fa925a752c7dec0b481ea3c749dbb05bd3e137479f3a8e00fc1e66a"
+    },
+    "profile": "chrono_trigger.ds.rescue_experimental",
+    "output": {
+      "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-forward.sav",
+      "sha256": "b42df8956976a1c3ca94bc031c11cc3a64726bac72e1f7866aeaa265aa9d66b7"
+    },
+    "normal_immediate_return": {
+      "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-forward-revisit-control/immediate-game-saved.sav",
+      "sha256": "6b85cc40777dbd908d5cd92a1c91f290584a6accfba51c6711b861d63e0b69b1"
+    },
+    "before_movement_or_map_transition": true,
+    "fresh_reload": {
+      "file_sha256": "6b85cc40777dbd908d5cd92a1c91f290584a6accfba51c6711b861d63e0b69b1",
+      "fresh_process": 40806,
+      "save_count": 15,
+      "world": "1F1(35,26)",
+      "counter": "1C",
+      "events": {
+        "0x0": "0x1c",
+        "0x4": "0x58",
+        "0x1e": "0x8",
+        "0xa1": "0x23",
+        "0xf3": "0x8",
+        "0xfe": "0x8",
+        "0xff": "0x16",
+        "0x1d3": "0x8"
+      },
+      "checks": {
+        "events": {
+          "exact": true,
+          "differences": []
+        },
+        "inventory": {
+          "exact": true,
+          "differences": []
+        },
+        "keys": {
+          "exact": true,
+          "differences": []
+        },
+        "roster_joined": {
+          "exact": true,
+          "differences": []
+        },
+        "gold": {
+          "exact": true,
+          "differences": []
+        },
+        "characters": {
+          "exact": false,
+          "differences": [
+            {
+              "offset": "0x7",
+              "saved": 104,
+              "ram": 0
+            },
+            {
+              "offset": "0x1a",
+              "saved": 153,
+              "ram": 0
+            },
+            {
+              "offset": "0x1b",
+              "saved": 119,
+              "ram": 0
+            },
+            {
+              "offset": "0x5e",
+              "saved": 104,
+              "ram": 0
+            },
+            {
+              "offset": "0x5f",
+              "saved": 85,
+              "ram": 0
+            },
+            {
+              "offset": "0x67",
+              "saved": 134,
+              "ram": 0
+            },
+            {
+              "offset": "0x7a",
+              "saved": 146,
+              "ram": 0
+            },
+            {
+              "offset": "0x7b",
+              "saved": 23,
+              "ram": 0
+            }
+          ]
+        },
+        "names": {
+          "exact": true,
+          "differences": []
+        },
+        "location": {
+          "exact": false,
+          "differences": [
+            {
+              "offset": "0x5",
+              "saved": 46,
+              "ram": 0
+            },
+            {
+              "offset": "0x6",
+              "saved": 120,
+              "ram": 0
+            },
+            {
+              "offset": "0x8",
+              "saved": 32,
+              "ram": 0
+            },
+            {
+              "offset": "0x9",
+              "saved": 55,
+              "ram": 0
+            },
+            {
+              "offset": "0xb",
+              "saved": 151,
+              "ram": 0
+            },
+            {
+              "offset": "0xc",
+              "saved": 120,
+              "ram": 0
+            },
+            {
+              "offset": "0xe",
+              "saved": 13,
+              "ram": 0
+            },
+            {
+              "offset": "0xf",
+              "saved": 37,
+              "ram": 0
+            },
+            {
+              "offset": "0x10",
+              "saved": 11,
+              "ram": 0
+            },
+            {
+              "offset": "0x11",
+              "saved": 45,
+              "ram": 0
+            },
+            {
+              "offset": "0x12",
+              "saved": 0,
+              "ram": 120
+            },
+            {
+              "offset": "0x14",
+              "saved": 0,
+              "ram": 32
+            },
+            {
+              "offset": "0x15",
+              "saved": 0,
+              "ram": 55
+            }
+          ]
+        }
+      }
+    },
+    "castle_marle_battle": {
+      "status": "passed",
+      "report": {
+        "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-forward-castle-control/validation-summary.json",
+        "sha256": "0793ef21aa5b0394ee42222c4dc946de7c083ef7bc261428e945f1621bccf628"
+      },
+      "final_save": {
+        "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-forward-castle-control/post-marle-battle.sav",
+        "sha256": "bfd52ebf9b5092ad2857e85193ece0eed58627f63460fccf20df7ee3f4dec6e7"
+      },
+      "save_count": 17,
+      "gold": 4774,
+      "castle_farewell_replayed": false,
+      "marle_event_delta": [
+        {
+          "offset": "0x0",
+          "before": 28,
+          "after": 33
+        }
+      ],
+      "roster_joined": "000201848180808080e8",
+      "battle": {
+        "gold_gain": 74,
+        "per_active_character_exp_gain": 10,
+        "per_active_character_tp_gain": 3,
+        "inactive_frog_exp_gain": 7,
+        "potion_drop": 1
+      },
+      "potions_consumed": 4,
+      "final_potion_count": 4,
+      "final_reload_report": {
+        "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-forward-castle-control/final-reload-byte-comparison.json",
+        "sha256": "ac1e861a8dd91d5f68bc441af8e941698fd1dbb1c0afb9fbebf8e9fc98c74c04"
+      },
+      "final_reload_exact_regions": [
+        "events_512",
+        "roster_joined_10",
+        "primary_location_5",
+        "keys_180",
+        "inventory_1388",
+        "gold_4"
+      ],
+      "runtime_stopped": true
+    },
+    "cathedral_revisit": {
+      "status": "passed",
+      "report": {
+        "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-forward-revisit-control/runtime-report.json",
+        "sha256": "4f29c4fa8691a0442e42d7f54bc25de30df1c1e4631a2a04b7576ea92c44b751"
+      },
+      "final_save": {
+        "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-forward-revisit-control/revisit-game-saved.sav",
+        "sha256": "f200331f39647b16d0241e3a5ac46151bacf0af61a17dcbff17bda8bb1341e3f"
+      },
+      "save_count": 16,
+      "gold": 4140,
+      "counter": "1C",
+      "world_xy": [
+        25,
+        35
+      ],
+      "preparation": [
+        "Three Potions used before forest:7\u21924; Crono83\u2192133/148,Lucca30\u2192127/127.",
+        "One ordinary northeast Guardia Forest encounter triggered and escaped withL+R. No damage, attacks, rewards or drops.",
+        "Market bought11Potions at10G and3Shelters at150G:4700\u21924140G, Potion15,Shelter3.",
+        "One Shelter used normally onworld:fullHP148/127 andMP20/22; Shelter2.",
+        "No Cathedral encounters, optional pickups, chest openings or purchases after this recovery."
+      ],
+      "conveyor_north_ascent_blocked": true,
+      "organ_passage_open": true,
+      "rescue_or_rewards_replayed": false,
+      "cathedral_trip": {
+        "events": {
+          "unchanged": false,
+          "differences": [
+            {
+              "offset": "0xf3",
+              "before": "0x8",
+              "after": "0x0"
+            }
+          ]
+        },
+        "inventory": {
+          "unchanged": true,
+          "differences": []
+        },
+        "keys": {
+          "unchanged": true,
+          "differences": []
+        },
+        "gold": {
+          "unchanged": true,
+          "differences": []
+        },
+        "roster_joined": {
+          "unchanged": true,
+          "differences": []
+        },
+        "characters": {
+          "unchanged": true,
+          "differences": []
+        },
+        "names": {
+          "unchanged": true,
+          "differences": []
+        }
+      },
+      "fresh_reload_report": {
+        "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-forward-revisit-control/revisit-verification.json",
+        "sha256": "2dd12d084d892b9b1e2ccf735694320b546433313e86f7913b710137e453dfc5"
+      },
+      "fresh_reload_exact_regions": [
+        "events_512",
+        "inventory_1388",
+        "keys_180",
+        "roster_joined_10",
+        "gold_4",
+        "names",
+        "primary_location_5"
+      ],
+      "fresh_reload_opaque_differences": "Eight character bytes and thirteen secondary cache bytes differ; details remain in verification report.",
+      "runtime_stopped": true
+    }
+  },
+  "reverse": {
+    "source": {
+      "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-forward-revisit-control/immediate-game-saved.sav",
+      "sha256": "6b85cc40777dbd908d5cd92a1c91f290584a6accfba51c6711b861d63e0b69b1"
+    },
+    "template": {
+      "path": "local-data/runtime-probe/character-fidelity-20260921/story-snes-before.srm",
+      "sha256": "d1c79c29342ad3328e25123356bf19385219a1865ae3ef5705ab22d2fdd03f1e"
+    },
+    "profile": "chrono_trigger.snes.rescue_experimental",
+    "output": {
+      "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-reverse.srm",
+      "sha256": "63d0fc8aec6e65e4f313384e13e2611953b9891fc43f5333efcab044891c1e23"
+    },
+    "immediate_save_reload": {
+      "normal_save": {
+        "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-reverse-control/immediate-saved.srm",
+        "sha256": "892b8100e06e0c2e76e29279284c220fc3cac8b4c857bcc11859736116e9c5fa"
+      },
+      "before_any_movement_or_map_transition": true,
+      "save_count": 16,
+      "fresh_reload": {
+        "location": true,
+        "inventory": true,
+        "characters": true,
+        "roster": true,
+        "joined": true,
+        "events": true
+      },
+      "verification_source": {
+        "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-reverse-control/immediate-reload-comparison.json",
+        "sha256": "dfd3a66bd4f35bab817ee9bad13cdcea141679ea58fc52fcb563438012e0ea16"
+      }
+    },
+    "castle_marle_battle": {
+      "status": "passed",
+      "report": {
+        "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-reverse-control/validation.json",
+        "sha256": "80392f35454741ea226726eb66ee51027a1fb0316d6dc4526b088c3d40b8801e"
+      },
+      "final_save": {
+        "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-reverse-control/post-marle-battle-saved.srm",
+        "sha256": "ad238360cf17cf4a2eee5c19db97e52130a90286c496d821f093965101f32745",
+        "save_count": 17,
+        "gold": 4820,
+        "counter": "0x21",
+        "roster": "000201848180808080",
+        "joined": "0xe8",
+        "tonic_count": 3
+      },
+      "castle_farewell_replayed": false,
+      "marle_event_delta": [
+        {
+          "event_offset": "0x0",
+          "before": "0x1c",
+          "after": "0x21"
+        }
+      ],
+      "battle": {
+        "gold_gain": 120,
+        "per_active_character_exp_gain": 15,
+        "per_active_character_tp_gain": 6,
+        "tonics_consumed": 1
+      },
+      "total_tonics_consumed": 4,
+      "final_reload": {
+        "location": true,
+        "inventory": true,
+        "characters": true,
+        "roster": true,
+        "joined": true,
+        "events": true
+      },
+      "runtime_stopped": true
+    },
+    "cathedral_revisit": {
+      "status": "passed",
+      "report": {
+        "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-reverse-revisit-control/validation.json",
+        "sha256": "5a3c2d7b37326cf7a2e72576e9bd2b20b9bae4391dc956ce438057c15daaa6fd"
+      },
+      "input": {
+        "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-reverse-revisit-control/input.srm",
+        "sha256": "892b8100e06e0c2e76e29279284c220fc3cac8b4c857bcc11859736116e9c5fa"
+      },
+      "final_save": {
+        "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-reverse-revisit-control/revisit-game-saved.srm",
+        "sha256": "153ba75f7a07d9d54eef0d5ee5ac29770409f01f69634eef6c4ba473752b7d51"
+      },
+      "save_count": 17,
+      "gold": 4550,
+      "counter": "1C",
+      "world_xy": [
+        25,
+        35
+      ],
+      "preparation": {
+        "tonics_consumed": 3,
+        "tonic_count_before": 7,
+        "tonic_count_after": 4,
+        "forest_encounters_escaped": 2,
+        "all_seven_exp_tp_unchanged": true,
+        "shelters_purchased": 1,
+        "shelters_consumed": 1,
+        "gold_before": 4700,
+        "gold_after": 4550,
+        "final_crono_hp_mp": [
+          148,
+          20
+        ],
+        "final_lucca_hp_mp": [
+          127,
+          22
+        ]
+      },
+      "conveyor_north_ascent_blocked": true,
+      "organ_passage_open": true,
+      "rescue_or_rewards_replayed": false,
+      "cathedral_trip": {
+        "events": [
+          {
+            "offset": "0xf3",
+            "before": 8,
+            "after": 0
+          }
+        ],
+        "inventory": [],
+        "characters": [],
+        "roster": [],
+        "joined": []
+      },
+      "fresh_reload": {
+        "location": true,
+        "inventory": true,
+        "characters": true,
+        "roster": true,
+        "joined": true,
+        "events": true
+      },
+      "runtime_stopped": true
+    }
+  },
+  "limits": [
+    "Only recorded US references and the tested checkpoint; no full-playthrough or arbitrary story transport claim.",
+    "The SNES source descends from an earlier conversion. The independent DS native control is separate; it is not substituted for the actual converted return in the reverse leg.",
+    "Fair/trial history and secondary location fields remain target-owned.",
+    "DS fresh reload character/cache differences are explicitly recorded; full raw character-block equality is not claimed."
+  ],
+  "offline_validation": {
+    "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-eleven-case-validation.json",
+    "sha256": "ea089cac3995d17273628a9e7674b77db66f7f033f395b6f079a0d5f755b8b50",
+    "cases": 11,
+    "passed": true
+  },
+  "quality_checks": {
+    "tests_passed": 1154,
+    "statement_branch_coverage_percent": 100,
+    "ruff": "passed",
+    "basedpyright": "passed",
+    "offline_fixture_cases_passed": 11,
+    "diffwarden": "Unavailable: configured model unsupported by local account; independent read-only reviews completed instead."
+  }
+}

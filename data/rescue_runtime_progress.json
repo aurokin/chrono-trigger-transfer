@@ -1,7 +1,7 @@
 {
   "version": 1,
   "date": "2026-09-25",
-  "status": "snes_post_rescue_normal_save_and_fresh_reload_observed",
+  "status": "snes_and_independent_ds_post_farewell_saves_and_fresh_reloads_observed",
   "platform": "snes_us",
   "local_root": "local-data/runtime-probe/rescue-transport-20260925",
   "ancestry": "Normal gameplay descendant of the prior validated converted SNES save; not an independent untouched original save.",
@@ -46,7 +46,7 @@
     "A separate post-rescue continuation recovered Marle, saved normally at counter0x21, and fresh-reloaded with all three active members."
   ],
   "limits": [
-    "No new DS native rescue control or rescue conversion was run.",
+    "Native rescue controls do not establish converted rescue continuation; that acceptance is recorded separately.",
     "This run descends from a prior converted SNES save; it is not an independent untouched original-save control.",
     "Normal save and static corroboration do not by themselves authorize a new rescue profile, checkpoint ownership, or whole event-buffer transport."
   ],
@@ -634,7 +634,7 @@
     ]
   },
   "native_ds_control_progress": {
-    "status": "Independent original-save gameplay in progress; native rescue and fresh post-rescue reload are not yet complete.",
+    "status": "Historical intermediate captures; the completed native post-farewell control is recorded in independent_ds_post_rescue.",
     "original_pre_reference": "data/cathedral_checkpoint_model.json#formats.ds-raw.references.pre",
     "ancestry": "Original DS before.sav, SHA68d5349d1fa925a752c7dec0b481ea3c749dbb05bd3e137479f3a8e00fc1e66a; no converted baseline, save/RAM gameplay edits or savestates.",
     "normal_save_checkpoints": [
@@ -776,7 +776,7 @@
     ],
     "limits": [
       "These hashes and parsed states establish frozen normal saves, not fresh-process reload acceptance for every intermediate stage.",
-      "Native post-farewell1C capture, cross-platform comparison and rescue transport remain pending."
+      "Native post-farewell capture and comparison are complete; converted acceptance is recorded separately in data/rescue_transport_validation.json."
     ]
   },
   "native_ds_pre_yakra": {
@@ -823,6 +823,111 @@
       "0x1cf": "0x80"
     },
     "comparison": "Native DS F3=00 differs from native SNES F3=08. Matching scripts set08 only on the direct save-point menu path; the DS main-menu save bypass explanation is an inference, not a traced global menu path. Rescue candidate now copies the actual source latch under unchanged full-slot fingerprints.",
-    "runtime_limit": "Normal save captured; not separately fresh-process reloaded at this intermediate stage. Post-rescue native control remains in progress."
+    "runtime_limit": "Normal intermediate save captured; not separately fresh-process reloaded. The later post-rescue control passed fresh reload."
+  },
+  "independent_ds_post_rescue": {
+    "path": "local-data/runtime-probe/rescue-transport-20260925/ds-control/post-rescue.sav",
+    "sha256": "4d802120bfc870577c434661abcee0907c7b38bfc7b4803cf3b54cbac5f79ece",
+    "slot": 1,
+    "provenance": "Normal original-before.sav gameplay through recruitment, organ, puzzle, Yakra, Queen return and farewell. No converted baseline, save/RAM edits or savestates.",
+    "checkpoint": {
+      "story_counter": "0x1C",
+      "map": "0x1F1",
+      "position": [
+        35,
+        26
+      ],
+      "roster": "000284840180808080",
+      "joined": "0xE8",
+      "A1": "0x23",
+      "F3": "0x00",
+      "FE": "0x08",
+      "FF": "0x16",
+      "gold": 4550,
+      "save_count": 7
+    },
+    "boss_retry": "First Fire Whirl attempt failed and was discarded through ordinary game-over/Continue. Retry won with eight X-Strikes, Lucca using Potions, no knockouts; observed early hits122 and130, twoMP cost each from Crono/Frog. No optional chests opened.",
+    "fresh_reload": {
+      "save_sha256": "4d802120bfc870577c434661abcee0907c7b38bfc7b4803cf3b54cbac5f79ece",
+      "slot": 1,
+      "fresh_process_pid": 39470,
+      "event_flat_pointer": "0x1c0000",
+      "regions": {
+        "events": {
+          "runtime_offset": "0x1c0000",
+          "slot_offset": "0x228",
+          "length": 512,
+          "match": true,
+          "runtime_sha256": "e11aacde80835f63d04f0d72c112dad720315bd2c11726d84434f0d477adf2c5",
+          "saved_sha256": "e11aacde80835f63d04f0d72c112dad720315bd2c11726d84434f0d477adf2c5",
+          "differences": []
+        },
+        "roster_and_joined": {
+          "runtime_offset": "0x731f0",
+          "slot_offset": "0xd38",
+          "length": 10,
+          "match": true,
+          "runtime_sha256": "51a05b5d27444600698a89937796874608ebb0e1ea135a5234595cd30dce3423",
+          "saved_sha256": "51a05b5d27444600698a89937796874608ebb0e1ea135a5234595cd30dce3423",
+          "differences": [],
+          "runtime_hex": "000284840180808080e8",
+          "saved_hex": "000284840180808080e8"
+        },
+        "primary_location_first5": {
+          "runtime_offset": "0x720a0",
+          "slot_offset": "0x428",
+          "length": 5,
+          "match": true,
+          "runtime_sha256": "6febba3c40b84ac7f88c50384c19a2f2f3eeda5bc8f7bbe3e720173a53cb793c",
+          "saved_sha256": "6febba3c40b84ac7f88c50384c19a2f2f3eeda5bc8f7bbe3e720173a53cb793c",
+          "differences": [],
+          "runtime_hex": "f101231a01",
+          "saved_hex": "f101231a01"
+        },
+        "keys": {
+          "runtime_offset": "0x7306c",
+          "slot_offset": "0xbb4",
+          "length": 180,
+          "match": true,
+          "runtime_sha256": "e6d59df596c982462ab80f31456ec121576bd53fb2c6ff301df131186316eea5",
+          "saved_sha256": "e6d59df596c982462ab80f31456ec121576bd53fb2c6ff301df131186316eea5",
+          "differences": []
+        },
+        "all_inventory_arrays": {
+          "runtime_offset": "0x72bb4",
+          "slot_offset": "0x6fc",
+          "length": 1388,
+          "match": true,
+          "runtime_sha256": "b7b81c430cce790d4bc8b740efb59d9b3ef11a519ab8a6a93a8c2c9352bd34be",
+          "saved_sha256": "b7b81c430cce790d4bc8b740efb59d9b3ef11a519ab8a6a93a8c2c9352bd34be",
+          "differences": []
+        },
+        "gold": {
+          "runtime_offset": "0x731fc",
+          "slot_offset": "0xd44",
+          "length": 4,
+          "match": true,
+          "runtime_sha256": "4a0f8ed5e98154c64a19bcc5eda8ba572944049395e317954cbeeefbc2a9ca5c",
+          "saved_sha256": "4a0f8ed5e98154c64a19bcc5eda8ba572944049395e317954cbeeefbc2a9ca5c",
+          "differences": [],
+          "runtime_hex": "c6110000",
+          "saved_hex": "c6110000"
+        }
+      }
+    },
+    "comparison_source": {
+      "path": "local-data/runtime-probe/rescue-transport-20260925/ds-control/native-reload-byte-comparison.json",
+      "sha256": "a4c1d763ffdeca0223948389c99ec6a921ff6c7084e9d61c7dc5be791ac33273"
+    },
+    "limits": [
+      "Live pre-reload roster cache731F0 was stale; serialized save and fresh-reloaded roster both contain two inactive84 entries.",
+      "Primary location match covers first5bytes, not every later location/cache byte.",
+      "Full character block equality was not claimed; menus confirmed active HP/MP and inventory."
+    ],
+    "owned_processes_stopped": [
+      78293,
+      37806,
+      39470
+    ]
   }
 }

@@ -82,10 +82,13 @@ CATHEDRAL_CHECKPOINT_FINGERPRINTS: Final[dict[str, dict[str, str]]] = {
         "post": "f2ed2973d2fdce0aa2d669b60718d45de0dd455fbd89a016b3f1ecfa0321f9c6",
         "post_organ": "37eed2cde5ae6bfa2ed0dc6fda3308177133eab0e8574a615771700b034f612b",
         "post_organ_return": "f1128a72d54aba51ee84c909342ef759d7cdb5cf3c740d1d6e740d59f30f0af1",
+        "post_rescue": "538a7e8e720a77ac772e4fbbfc40787f5852dcaa24237bb73a21016b3575ed4c",
     },
     "ds-raw": {
         "pre": "2c5efc97dc8da1a60b8b05f1cc90e06ac611b9b821d727091aaf13bfd18eb9cb",
         "post_organ": "f8caf6bd291165818abe9cee48a229f60271a5e914ea7cb6707128a7bd039f1a",
+        "post_rescue": "c4d16b58dbb27a87c4056732af33aa8f401cc92ee9d6841215835d71e1201d8a",
+        "post_rescue_return": "45fa688688aa477d11d7a3f51c28afa9c3e133a3c65d0e66c3017803f1263995",
         "post_organ_treasure_return": (
             "d23579184606dc76c13372709a15785564f4f0a836a117d22bc500f37ebcb5e3"
         ),

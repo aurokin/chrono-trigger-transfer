@@ -1,8 +1,10 @@
 # Rescue progression and round-trip invariants
 
 Started September 25, 2026, after the repeated ordinary-inventory milestone.
-The next acceptance target is a second bounded story-transition family with
-explicit event, roster, and return-location ownership in both directions.
+This block implements a second bounded story-transition family with explicit
+event, roster, and return-location ownership in both directions. Earlier dated
+sections preserve the investigation history; current acceptance is recorded in
+[data/rescue_transport_validation.json](../data/rescue_transport_validation.json).
 
 ## Work sequence
 
@@ -97,8 +99,8 @@ The first correction copied those two source flags alongside the bag. No
 fingerprint mask is relaxed. This correction also applies to the earlier
 Cathedral profiles; their historical runtime results remain historical, and
 new game-written return families must be observed before admission. The rescue
-policy has synthetic write-boundary and substage-rejection tests but has no
-registered profile or accepted native rescue reference yet.
+policy initially had only synthetic boundary tests. Separate registered profiles
+and observed references now exist; see the September 26 completion below.
 
 The corrected Cathedral output now passes immediate DS save/fresh reload and
 both castle chest interactions: each reports empty without awarding anything.
@@ -125,6 +127,41 @@ production SNES conversion passed immediate save/fresh reload, a positive
 Power Tab pickup, repeated interaction without a second award, and another
 normal save/fresh reload retaining the item and collection flag. This tests
 uncollected availability as well as the earlier collected-state checks.
-The castle chests did not receive a positive availability test on this branch.
+A subsequent separate native-DS-derived SNES branch also collected both castle
+chests once, checked repeat interactions, and passed normal save/fresh reload
+with both collection flags and awards retained.
 See `data/checkpoint_reference_provenance.json` and
 `data/retained_event_evidence.json` for ancestry and runtime limits.
+
+## September 26 native comparison and implementation
+
+The independent DS run now reached the post-farewell world checkpoint and
+fresh-reloaded its normal save. Full event comparison and serialized roster
+match the proposed boundary; only known baseline history, three pickups and
+the route-specific Hall latch differ across platforms. Separate rescue profiles
+now admit these exact references without changing masks. Eleven offline fixture
+cases pass; converted immediate save/reload and the two continuation branches
+in each direction are complete. See
+`data/rescue_checkpoint_comparison.json` for the comparison and second opinion.
+
+## September 26 completion and next priorities
+
+CT-018 is complete for the recorded post-farewell `1C` family. Both production
+outputs saved and fresh-reloaded before movement. Separate copies passed castle
+reentry, one Marle recovery, an ordinary battle and save/reload; other copies
+traversed the Cathedral's open passage, completed conveyor and empty rescue
+altar, then saved and fresh-reloaded. The reverse source is the actual converted
+DS normal return. All isolated runtime processes were stopped.
+
+The final implementation passes 1,154 tests with full statement/branch coverage,
+lint, type checks and eleven offline conversion cases. Independent boundary and
+final code reviews found no additional ownership defect. Diffwarden was
+unavailable because its configured model was unsupported by the local account.
+Hashes, item use, battle rewards, reload comparisons and limits are recorded in
+[data/rescue_transport_validation.json](../data/rescue_transport_validation.json).
+
+Next work remains within CT-011/CT-012: establish the remaining character/cache
+boundaries, then trace retained fair/trial history and the next coherent story
+family before extending admission. The DS silver-point mapping is evidence for
+future work, not an implemented transfer. General location transport and an
+entire converter-only playthrough remain unverified.

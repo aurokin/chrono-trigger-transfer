@@ -103,6 +103,13 @@ gold/save-count, and source-exact ordinary inventory transfer, and reject mismat
 map, roster, or opaque state. Valid ordinary bag changes are allowed.
 Default profiles still preserve story. General story transport and an entire
 converter-only playthrough remain unproven.
+Separate `chrono_trigger.ds.rescue_experimental` and
+`chrono_trigger.snes.rescue_experimental` profiles recognize the recorded
+post-rescue, post-farewell stage before Marle rejoins. They retain exact
+checkpoint guards and complete player-state coupling. Both directions pass
+immediate save/reload, castle/Marle/battle continuation, and Cathedral revisits. See
+[rescue validation](docs/implementation/rescue-progression-evidence.md) for
+native controls, converted acceptance status, and retained-history limitations.
 The [repeated inventory validation](docs/implementation/repeatable-transport-validation.md)
 records the subsequent earned, purchased, and consumed-item checks and their limits.
 The [earlier gameplay experiment](docs/implementation/converted-gameplay-validation.md)

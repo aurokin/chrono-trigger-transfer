@@ -1,10 +1,15 @@
 # Cathedral Rescue Progression Evidence
 
-The next rescue checkpoint remains research. Independent
+The rescue checkpoint has separate opt-in experimental profiles. Independent
 [SNES scene evidence](../../data/snes_rescue_scene_evidence.json) and
 [DS scene evidence](../../data/ds_rescue_scene_evidence.json) identify matching
 script stages, but ROM tracing does not establish successful gameplay transport.
-No rescue profile or native rescue fingerprint has been enabled. The existing
+`chrono_trigger.ds.rescue_experimental` and
+`chrono_trigger.snes.rescue_experimental` admit only the recorded post-farewell
+`1C` references, before Marle rejoins. Both directions pass immediate normal
+save/fresh reload and castle, Marle recovery, and battle continuation. The
+[acceptance record](../../data/rescue_transport_validation.json) tracks the
+completed Cathedral revisit branches. The existing
 [Cathedral validation](cathedral-checkpoint-validation.md) covers the earlier
 recruitment and organ checkpoint only.
 
@@ -25,7 +30,7 @@ Headquarters puzzle, defeated Yakra, completed the Queen interaction and Frog's
 departure/farewell, and saved on the world map before Marle recovery. A fresh
 process loaded that normal slot-2 save successfully. This run descends from the
 previously validated converted SNES save; it is not an untouched original-save
-control. No DS native rescue control or rescue conversion result is claimed.
+control. The independent DS control described below was completed subsequently.
 
 [Runtime provenance](../../data/rescue_runtime_progress.json) preserves the earlier
 Headquarters save/reload history and records the new save, inspection, screenshot,
@@ -74,7 +79,7 @@ entry and marks it `84` too. The resulting **two inactive `84` entries** are
 now observed in the post-rescue normal save and fresh reload. Do not replace
 either with `80` or deduplicate them. The southern farewell does not perform
 another roster removal. Independent DS traces corroborate the inactive-ID and
-farewell semantics; the equivalent native DS rescue save/reload is still needed.
+farewell semantics; the subsequent native DS save/reload retains the same roster.
 
 The stage captures distinguish the transient audio latch from persistent story
 progress: `snes-yakra-won` is still counter `15`; `snes-castle-arrival` has counter
@@ -102,6 +107,38 @@ count 16; a fresh process reloaded matching events, roster, joined state,
 location and inventory. This remains a native control, separate from converted
 rescue acceptance.
 
+## Independent DS checkpoint and admission
+
+The original DS pre-recruitment save was played through recruitment, the organ,
+Headquarters puzzle, Yakra, Queen return and Frog's farewell without a converted
+baseline. The normal slot-1 save at world `(35,26)` has counter `1C`, `A1=23`,
+`FE=08`, `FF=16`, full roster `00 02 84 84 01 80 80 80 80`, and joined `E8`.
+Its SHA-256 is
+`4d802120bfc870577c434661abcee0907c7b38bfc7b4803cf3b54cbac5f79ece`.
+A fresh process returned to gameplay; all 512 event bytes match the save.
+The pre-reload live roster cache was stale, while the serialized file and
+fresh-reloaded roster agree. Do not treat that old cache as current party state.
+
+The [full comparison](../../data/rescue_checkpoint_comparison.json) found only
+the known cross-platform pickup/history differences and Hall latch. The native
+DS main-menu save retained `F3=00`, unlike the SNES reference's `08`; the planner
+copies the actual source latch. Both native bags pass complete coupled planning.
+Fair currency, trial choices and other retained history remain target-owned,
+so this is partial progression transport.
+
+The rescue profiles require their own exact source references and the original
+pre-Frog target templates. They write counter `1C`, farewell `A1&20`, Hall
+`F3&08`, conveyor `FE&08`, puzzle `FF&16`, three source pickup flags, the full
+roster/joined mask, and same-map X/Y `(35,26)`. They retain all fingerprint masks
+and complete coupled player-state requirements. Other stages and unknown
+location/event/opaque differences reject; no whole event-buffer copy is allowed.
+
+An independent boundary review found no additional required write in the native
+comparison. Preserved target secondary location/facing remains the most uncertain
+assumption. Both converted outputs now pass immediate normal save/fresh reload
+before any movement or map transition. The reverse input is the actual
+game-written DS return, with its explicitly observed fingerprint.
+
 ## Runtime-control qualification
 
 The earlier claim that a `caffeinate` assertion alone stabilized the controller
@@ -114,28 +151,30 @@ CUA window wake after `04:38:13`. Occasional UDP/screenshot latency remained.
 This bounded result is not a general RetroArch fix or proof of exact pacing;
 no persistent system power settings were changed.
 
-## Remaining acceptance
+## Converted continuation acceptance
 
-The SNES world save and fresh reload after counter `1C`, before Marle recovery,
-are now captured. The separate Marle branch also saved and reloaded. Rescue transport still
-requires the following evidence in both formats:
+The [runtime record](../../data/rescue_transport_validation.json) identifies
+production outputs, immutable normal saves, hashes, and separate branch reports.
+Both directions first saved and fresh-reloaded on the overworld before moving.
+The SNES reload matches all six captured regions. The DS reload matches all 512
+event bytes, inventory, keys, roster/joined, gold, names and primary location;
+its eight opaque character bytes and thirteen secondary-cache bytes change on
+load and are recorded explicitly rather than described as raw equality.
 
-1. Normal native saves before and after the selected transition, with hashes and
-   full event, roster/joined, location, inventory, character and tech comparisons.
-   Record the actual puzzle route, optional pickups and battle rewards.
-2. Independent ownership evidence for every changed persistent bit. SNES chest
-   flags and rewards alone do not establish DS equivalents; transferring a bag
-   while leaving collected treasure available could duplicate rewards. Bind
-   unexplained event and opaque differences instead of masking them away.
-3. A bounded conversion plan that rejects unmatched stages or incomplete coupled
-   player state and changes only declared bytes plus checksums.
-4. Gameplay continuation in each direction: load normally, re-enter relevant
-   maps without repeating the rescue, verify party availability, continue to
-   Marle recovery, battle, save normally, and reload in a fresh process.
+Separate copies re-entered and exited the castle without replaying the farewell,
+recovered Marle once (`1C→21`), completed an ordinary forest battle, saved and
+fresh-reloaded. DS earned 74G and a Potion; SNES earned 120G. Four healing items
+were consumed in each branch, including one inferred battle Tonic on SNES.
+These later `21` saves are validation outputs, not newly admitted source families.
 
-Equal story counters and similar parties are insufficient evidence of equivalent
-progression. No whole event-buffer copying or general location transport follows
-from these findings.
+The Cathedral branches separately exercise the open organ passage, Headquarters
+Hall-latch reset, completed conveyor, Royal Guard Hall and empty Command altar.
+Both branches saved normally and passed fresh-process gameplay reload. The only
+event change across each Cathedral trip was `F3:08→00`; inventory, keys/roster
+and character state stayed unchanged. Equal story counters
+alone do not establish equivalent progression. All unowned event, key and opaque
+state stays bound; whole event-buffer copying and general location transport
+remain unsupported.
 
 The DS exit audit independently found the overworld destination handler at
 `0x02103970` regenerating secondary history, and the field initializer at

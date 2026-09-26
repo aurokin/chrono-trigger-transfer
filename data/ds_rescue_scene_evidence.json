@@ -1075,5 +1075,348 @@
       "Own only A1mask20 if a future validated stage explicitly authorizes it; preserve unrelated A1 bits, including the separate Marle-recovery bit04.",
       "No profile, mask or production write changes follow from this static trace."
     ]
+  },
+  "headquarters_conveyor_FE_08": {
+    "scope": "Independent DS resource, interpreter, tile-copy and movement-consumer proof. SNES geometry is a cross-check, not the source of the DS conclusion. No production ownership changes.",
+    "persistent_field": {
+      "event_offset": "0xFE",
+      "east_mask": "0x08",
+      "west_mask": "0x10",
+      "ds_slot_offset": "0x326",
+      "snes_slot_offset": "0x701"
+    },
+    "scene_resource": {
+      "path": "PS_BIN/Atel/Atel_0179.dat",
+      "file_id": 7934,
+      "rom_start": "0x1f1aa00",
+      "rom_end_exclusive": "0x1f1bdaa",
+      "size": 5034,
+      "sha256": "901bb81748fb6771bb36267c03ad8714b0c03016658fe6a4100bad52fba35a37",
+      "fat_verified": true
+    },
+    "commands": [
+      {
+        "offset": "0x7ee",
+        "bytes": "53 FE 00 0B",
+        "meaning": "Read event byteFE into local script variable 0B."
+      },
+      {
+        "offset": "0x7f2",
+        "bytes": "67 18 0B",
+        "meaning": "Mask the local copy with 18; persistent event memory is not modified."
+      },
+      {
+        "offset": "0x7f5",
+        "bytes": "12 0B 10 03 1C",
+        "meaning": "If local value is less than 10, continue; otherwise jump to west setup 815."
+      },
+      {
+        "offset": "0x7fa",
+        "bytes": "12 0B 08 03 07",
+        "meaning": "If local value is less than 08, continue to no-copy path; otherwise jump to east setup 805."
+      },
+      {
+        "offset": "0x807",
+        "bytes": "E4 3D 15 3F 1A 1F 24 71",
+        "meaning": "Reload applies source (61,21)..(63,26) to east destination (31,36), flags 71."
+      },
+      {
+        "offset": "0x818",
+        "bytes": "E4 3D 15 3F 1A 0A 24 71",
+        "meaning": "Reload applies the same source to west destination (10,36), flags 71."
+      },
+      {
+        "offset": "0xe62",
+        "bytes": "E5 3D 15 3F 1A 1F 24 71",
+        "meaning": "East encounter queues the same rectangle/configuration before its completion flag."
+      },
+      {
+        "offset": "0xe86",
+        "bytes": "65 03 FE",
+        "meaning": "East encounter sets event FE mask 08."
+      },
+      {
+        "offset": "0x12de",
+        "bytes": "E5 3D 15 3F 1A 0A 24 71",
+        "meaning": "West encounter queues the corresponding west rectangle."
+      },
+      {
+        "offset": "0x1303",
+        "bytes": "65 04 FE",
+        "meaning": "West encounter sets event FE mask 10."
+      }
+    ],
+    "reload_cases": [
+      {
+        "event_FE_and_18": "0x0",
+        "copy_destinations": []
+      },
+      {
+        "event_FE_and_18": "0x8",
+        "copy_destinations": [
+          [
+            31,
+            36
+          ]
+        ]
+      },
+      {
+        "event_FE_and_18": "0x10",
+        "copy_destinations": [
+          [
+            10,
+            36
+          ]
+        ]
+      },
+      {
+        "event_FE_and_18": "0x18",
+        "copy_destinations": [
+          [
+            10,
+            36
+          ]
+        ]
+      }
+    ],
+    "local_variable_interpreter": "Opcode 53 handler 02125AD4 reads through object+0 (persistent events), then writes one byte through object+4 (local script memory). Opcode 67 handler 021267BC ANDs that local byte with 18. Opcode 12 operator 03 dispatches to 02123F7C, which returns true only for unsigned local < immediate; false invokes the relative skip helper 02123A04. Thus unrelated FE bits cannot select these branches.",
+    "map_resource": {
+      "path": "PS_BIN/MapTable/MapTable_0102.dat",
+      "file_id": 9139,
+      "rom_start": "0x1c99a00",
+      "rom_end_exclusive": "0x1c9c9fc",
+      "size": 12284,
+      "sha256": "8f2cf8fa318d9e5c8e194446011a5b324a69f4ac9cd69aa740545412e4196e93",
+      "fat_verified": true,
+      "loader_proof": "Map 83 record at ARM9 0205A840 has map-table ID 0066 at +8. Overlay 4 address 0212FCE4 reads the map record; 0212FD04 loads that +8 field and formats MapTable_%04d.dat using string 02143FD0. The resource is loaded at tile-buffer+9500.",
+      "dimensions": [
+        64,
+        48
+      ],
+      "header": "bb 8b 00 00 bf 04",
+      "property_decoder": "DS loader 021303D0..D8 assigns property-plane destinations+10C0/+5000/+5040, then expands the same encoded literal/run triples. Local decoding consumed all 12284 resource bytes and produced 3072 triples.",
+      "source_rectangle": [
+        61,
+        21,
+        63,
+        26
+      ],
+      "all_source_property_triples": [
+        1,
+        13,
+        1
+      ]
+    },
+    "copy_semantics": "E4 copies its seven operands and calls ARM helper 02131834 directly. Flags 71 select tile plane 1, full property planes 2 and 3, and only bit 0 of property plane 1 (masked-copy helper 0213194C). E5 stores the same seven operands in deferred-update state; its queued source and destination are verified, while reload E4 provides the direct persistent consumer proof.",
+    "movement_consumer": "0213C4D4..DC reads property plane 2 at tile-buffer+5000+tileIndex into movement state+5A. 0213CB70 masks with 0C; value 0C chooses speed 20 at 0213CBA4. 0213CBD0 masks low bits 03; value 01 selects 0213CC04..0C, setting the X movement component to 0 and Y component to +20. Therefore source property 0D is a southward conveyor, not a stair unlock.",
+    "instruction_facts": [
+      {
+        "address": "0x2125b10",
+        "bytes": "09 68",
+        "instruction": "ldr r1, [r1]"
+      },
+      {
+        "address": "0x2125b12",
+        "bytes": "89 18",
+        "instruction": "adds r1, r1, r2"
+      },
+      {
+        "address": "0x2125b6e",
+        "bytes": "52 68",
+        "instruction": "ldr r2, [r2, #4]"
+      },
+      {
+        "address": "0x2125b70",
+        "bytes": "13 54",
+        "instruction": "strb r3, [r2, r0]"
+      },
+      {
+        "address": "0x2126824",
+        "bytes": "6a 68",
+        "instruction": "ldr r2, [r5, #4]"
+      },
+      {
+        "address": "0x2126832",
+        "bytes": "1a 40",
+        "instruction": "ands r2, r3"
+      },
+      {
+        "address": "0x212683c",
+        "bytes": "13 54",
+        "instruction": "strb r3, [r2, r0]"
+      },
+      {
+        "address": "0x21237fa",
+        "bytes": "00 f0 bf fb",
+        "instruction": "bl #0x2123f7c"
+      },
+      {
+        "address": "0x2123f8a",
+        "bytes": "81 42",
+        "instruction": "cmp r1, r0"
+      },
+      {
+        "address": "0x2123f8c",
+        "bytes": "03 d2",
+        "instruction": "bhs #0x2123f96"
+      },
+      {
+        "address": "0x2123820",
+        "bytes": "00 2c",
+        "instruction": "cmp r4, #0"
+      },
+      {
+        "address": "0x2123824",
+        "bytes": "00 f0 ee f8",
+        "instruction": "bl #0x2123a04"
+      },
+      {
+        "address": "0x212f148",
+        "bytes": "02 f0 74 eb",
+        "instruction": "blx #0x2131834"
+      },
+      {
+        "address": "0x212fce4",
+        "bytes": "67 6f fc eb",
+        "instruction": "bl #0x204ba88"
+      },
+      {
+        "address": "0x212fd04",
+        "bytes": "b8 22 dd e1",
+        "instruction": "ldrh r2, [sp, #0x28]"
+      },
+      {
+        "address": "0x212fd08",
+        "bytes": "7c 18 9f e5",
+        "instruction": "ldr r1, [pc, #0x87c]"
+      },
+      {
+        "address": "0x212fd2c",
+        "bytes": "14 fd fb eb",
+        "instruction": "bl #0x202f184"
+      },
+      {
+        "address": "0x21303d0",
+        "bytes": "43 ed 83 e2",
+        "instruction": "add lr, r3, #0x10c0"
+      },
+      {
+        "address": "0x21303d4",
+        "bytes": "05 ca 83 e2",
+        "instruction": "add ip, r3, #0x5000"
+      },
+      {
+        "address": "0x21303d8",
+        "bytes": "01 39 80 e2",
+        "instruction": "add r3, r0, #0x4000"
+      },
+      {
+        "address": "0x2131840",
+        "bytes": "01 00 11 e3",
+        "instruction": "tst r1, #1"
+      },
+      {
+        "address": "0x2131850",
+        "bytes": "01 1a 81 e2",
+        "instruction": "add r1, r1, #0x1000"
+      },
+      {
+        "address": "0x21318bc",
+        "bytes": "10 00 10 e3",
+        "instruction": "tst r0, #0x10"
+      },
+      {
+        "address": "0x21318d0",
+        "bytes": "05 1a 81 e2",
+        "instruction": "add r1, r1, #0x5000"
+      },
+      {
+        "address": "0x21318dc",
+        "bytes": "20 00 10 e3",
+        "instruction": "tst r0, #0x20"
+      },
+      {
+        "address": "0x21318f8",
+        "bytes": "3d 00 00 eb",
+        "instruction": "bl #0x21319f4"
+      },
+      {
+        "address": "0x2131900",
+        "bytes": "40 00 10 e3",
+        "instruction": "tst r0, #0x40"
+      },
+      {
+        "address": "0x2131914",
+        "bytes": "01 20 a0 e3",
+        "instruction": "mov r2, #1"
+      },
+      {
+        "address": "0x213191c",
+        "bytes": "0a 00 00 eb",
+        "instruction": "bl #0x213194c"
+      },
+      {
+        "address": "0x213c4d4",
+        "bytes": "05 2a 82 e2",
+        "instruction": "add r2, r2, #0x5000"
+      },
+      {
+        "address": "0x213c4d8",
+        "bytes": "00 20 d2 e5",
+        "instruction": "ldrb r2, [r2]"
+      },
+      {
+        "address": "0x213c4dc",
+        "bytes": "ba 25 c1 e1",
+        "instruction": "strh r2, [r1, #0x5a]"
+      },
+      {
+        "address": "0x213cb6c",
+        "bytes": "ba 05 d7 e1",
+        "instruction": "ldrh r0, [r7, #0x5a]"
+      },
+      {
+        "address": "0x213cb70",
+        "bytes": "0c 00 00 e2",
+        "instruction": "and r0, r0, #0xc"
+      },
+      {
+        "address": "0x213cba4",
+        "bytes": "20 60 a0 03",
+        "instruction": "moveq r6, #0x20"
+      },
+      {
+        "address": "0x213cbd0",
+        "bytes": "03 00 00 e2",
+        "instruction": "and r0, r0, #3"
+      },
+      {
+        "address": "0x213cbd8",
+        "bytes": "00 f1 8f 90",
+        "instruction": "addls pc, pc, r0, lsl #2"
+      },
+      {
+        "address": "0x213cc04",
+        "bytes": "00 00 a0 e3",
+        "instruction": "mov r0, #0"
+      },
+      {
+        "address": "0x213cc08",
+        "bytes": "2c 00 c7 e5",
+        "instruction": "strb r0, [r7, #0x2c]"
+      },
+      {
+        "address": "0x213cc0c",
+        "bytes": "2d 60 c7 e5",
+        "instruction": "strb r6, [r7, #0x2d]"
+      }
+    ],
+    "ownership_boundary": [
+      "An east-only checkpoint needs FE & 18 = 08, not merely FE & 08 != 0. West bit 10 takes precedence in the reload branch, including state 18.",
+      "Preserve all FE bits outside any explicitly approved 08 mask. Do not copy the byte or normalize away west 10.",
+      "The east producer modifies only 08; the west producer modifies only 10. Both are persistent geometry/encounter state, separate from the story counter.",
+      "No DS runtime save/reload or cross-version conversion validation was performed by this research task.",
+      "The full deferred E5 execution path was not exhaustively traced; direct E4 reload, source property bytes and movement consumption were independently established."
+    ]
   }
 }

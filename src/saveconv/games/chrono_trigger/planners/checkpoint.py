@@ -174,6 +174,8 @@ def _guard_failure(
     plan: ConversionPlan,
     profile: CapabilityProfile,
 ) -> str | None:
+    if profile.checkpoint_policy != "cathedral":
+        return "Checkpoint ownership requires an explicit supported checkpoint policy"
     target_format = plan.meta.target_format
     if target_format not in ("snes-raw", "ds-raw"):
         return "Cathedral checkpoint requires a SNES or DS target"

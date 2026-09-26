@@ -18,6 +18,7 @@ class CapabilityProfile:
     write_enabled_field_groups: frozenset[str]
     description: str
     inventory_policy: Literal["direction_default", "source_shared"] = "direction_default"
+    checkpoint_policy: Literal["none", "cathedral"] = "none"
 
     def can_write(self, field_group: str) -> bool:
         """Return whether ``field_group`` is owned by this profile."""
@@ -34,6 +35,7 @@ class CapabilityProfile:
             "write_enabled_field_groups": sorted(self.write_enabled_field_groups),
             "description": self.description,
             "inventory_policy": self.inventory_policy,
+            "checkpoint_policy": self.checkpoint_policy,
         }
 
 
@@ -141,6 +143,7 @@ CHRONO_TRIGGER_SNES_SOURCE_INVENTORY = replace(
 CHRONO_TRIGGER_DS_CATHEDRAL_EXPERIMENTAL = replace(
     CHRONO_TRIGGER_DS_SOURCE_INVENTORY,
     profile_id="chrono_trigger.ds.cathedral_experimental",
+    checkpoint_policy="cathedral",
     write_enabled_field_groups=CHRONO_TRIGGER_DS_DEFAULT.write_enabled_field_groups
     | {"checkpoint"},
     description=(
@@ -152,6 +155,7 @@ CHRONO_TRIGGER_DS_CATHEDRAL_EXPERIMENTAL = replace(
 CHRONO_TRIGGER_SNES_CATHEDRAL_EXPERIMENTAL = replace(
     CHRONO_TRIGGER_SNES_SOURCE_INVENTORY,
     profile_id="chrono_trigger.snes.cathedral_experimental",
+    checkpoint_policy="cathedral",
     write_enabled_field_groups=CHRONO_TRIGGER_SNES_DEFAULT.write_enabled_field_groups
     | {"checkpoint"},
     description=(

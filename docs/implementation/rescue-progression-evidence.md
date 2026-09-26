@@ -42,6 +42,7 @@ addresses are recorded in the evidence JSONs.
 | Stage | Confirmed script behavior | Transport consequence |
 |---|---|---|
 | Headquarters puzzle, map `83` | Event `FF` bit `04` opens the onward north door. Bit `02` controls other puzzle tiles; bit `08` can reset on initialization. The normal completed-puzzle save has `FF=16`, including `02`, `04`, and the prior organ bit `10`. | Preserve distinct puzzle bits; do not infer completion from the chapter counter. |
+| Headquarters stair conveyor | Independently traced DS reload logic restores the east southward conveyor when `FE&18=08`; values `10` or `18` select the west layout. The SNES normal route retained `FE=08`. | The west bit must remain bound. Setting the east bit without accounting for the west bit does not select the east layout. |
 | Royal Guard Hall, map `84` | The save-menu path sets `F3` bit `08`; initialization uses it to suppress encounter objects. Headquarters initialization clears it. Native pre-Yakra save has `F3=08`. | This Hall encounter latch is distinct from a boss-defeated flag. |
 | Yakra battle, map `C6` | The postbattle sequence sets event `1ED` to `01`. The SNES consumer identifies it as a keep-current-song latch. | This is not a boss-defeated flag. Winning the battle and completing the Queen interaction are separate stages. |
 | Queen interaction | Sets counter `1B` and warps to castle map `78`, X/Y `(31,30)`. | Bind the completed interaction and its location state together. |
@@ -69,6 +70,15 @@ progress: `snes-yakra-won` is still counter `15`; `snes-castle-arrival` has coun
 double-`84` roster. `snes-rescue-world` adds `A1=23` without another counter or
 roster change. These snapshots do not establish ownership of every changed byte.
 
+On September 26, a separate continuation from the fresh-reloaded SNES rescue
+save re-entered the castle without replaying the rescue or farewell, recovered
+Marle, and saved normally on the world map. Counter `21`, roster
+`00 02 01 84 81 80 80 80 80`, joined `E8`, 4,700 gold and save count 15 survived
+a fresh-process gameplay reload. The saved and reloaded event buffer, location,
+roster and joined bytes match exactly. The normal menu showed Marle at level 7,
+HP 109 and MP 20. No battle was performed on this later branch, and it does not
+establish converted-save continuation or make `21` an accepted rescue source.
+
 ## Runtime-control qualification
 
 The earlier claim that a `caffeinate` assertion alone stabilized the controller
@@ -84,7 +94,7 @@ no persistent system power settings were changed.
 ## Remaining acceptance
 
 The SNES world save and fresh reload after counter `1C`, before Marle recovery,
-are now captured. Marle continuation is a separate branch. Rescue transport still
+are now captured. The separate Marle branch also saved and reloaded. Rescue transport still
 requires the following evidence in both formats:
 
 1. Normal native saves before and after the selected transition, with hashes and

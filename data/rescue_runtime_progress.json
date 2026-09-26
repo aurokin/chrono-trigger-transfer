@@ -42,10 +42,10 @@
     "Yakra was defeated, Queen interaction advanced to castle counter 0x1B, and throne-room departure advanced to0x1C with roster 000284840180808080 and joined 0xE8.",
     "The southern castle farewell completed without another counter advance; A1 changed 0x03 to0x23 while the double-inactive-Frog roster remained unchanged.",
     "Normal world-map save after farewell serialized both inactive 0x84 entries, counter 0x1C, A1=0x23, map 0x1F1, X/Y (35,26), gold 4700 and save count 14.",
-    "Fresh process PID 77464 loaded the normal post-rescue slot2 save into the world; event buffer, location, full double 0x84 roster and joined-mask hashes match the preceding saved-world capture."
+    "Fresh process PID 77464 loaded the normal post-rescue slot2 save into the world; event buffer, location, full double 0x84 roster and joined-mask hashes match the preceding saved-world capture.",
+    "A separate post-rescue continuation recovered Marle, saved normally at counter0x21, and fresh-reloaded with all three active members."
   ],
   "limits": [
-    "Marle recovery has not been reached in this run.",
     "No new DS native rescue control or rescue conversion was run.",
     "This run descends from a prior converted SNES save; it is not an independent untouched original-save control.",
     "Normal save and static corroboration do not by themselves authorize a new rescue profile, checkpoint ownership, or whole event-buffer transport."
@@ -54,7 +54,8 @@
     "Display-off interrupted the UDP controller during an earlier battle; native recovery used ordinary Revive and healing actions.",
     "The earlier caffeinate-alone stabilization claim is superseded: UDP stalls also occurred while a display assertion remained active. The task-local ratio 1.0 plus FASTMOTION wakeup workaround is documented in data/retroarch_runtime_workaround.json.",
     "First Headquarters restart attempt left the prior process alive; it is excluded from fresh-process evidence. Both processes were stopped before accepted PID 47422 load.",
-    "Owned processes/assertions from the earlier Headquarters session were stopped. The post-rescue reload used PID 77464 after confirmed exit of prior PID 52901 and successfully loaded normal slot2 SRAM. Subsequent native Marle research is a separate continuation; the captured post-rescue file remains immutable."
+    "Owned processes/assertions from the earlier Headquarters session were stopped. The post-rescue reload used PID 77464 after confirmed exit of prior PID 52901 and successfully loaded normal slot2 SRAM. Subsequent native Marle research is a separate continuation; the captured post-rescue file remains immutable.",
+    "Root-owned SNES process86205 stopped after successful post-Marle fresh reload; the independent DS control uses its own process and UDP55357."
   ],
   "updated_utc_date": "2026-09-26",
   "headquarters_puzzle_complete": {
@@ -459,5 +460,80 @@
   "static_evidence": [
     "data/snes_rescue_scene_evidence.json",
     "data/ds_rescue_scene_evidence.json"
-  ]
+  ],
+  "marle_continuation": {
+    "scope": "Separate normal-gameplay continuation from the fresh-reloaded SNES post-rescue save; not a rescue conversion test.",
+    "save": {
+      "path": "snes-post-marle.srm",
+      "sha256": "52ef2204db8ba670b884fd41ab0c7d34a5f31478b294a293a3012926f119df6f"
+    },
+    "inspection": {
+      "path": "snes-post-marle.inspect.json",
+      "sha256": "f4db50d411b6d5a89ccf67cb8c7697a35822a88d6be55fd4fdfb86d202c7680f"
+    },
+    "slot": 2,
+    "map": "0x1F1",
+    "position": [
+      35,
+      26
+    ],
+    "story_counter": "0x21",
+    "event_a1": "0x23",
+    "event_ff": "0x16",
+    "roster": "000201848180808080",
+    "joined": "0xE8",
+    "gold": 4700,
+    "save_count": 15,
+    "all_slot_checksums_valid": true,
+    "observations": [
+      "Castle reentry did not replay rescue or Frog farewell.",
+      "Normal Queen Room recovery added Marle and completed at counter0x21.",
+      "Normal menu/save showed Crono level7, Lucca level6 and Marle level7; Marle HP109 and MP20.",
+      "Normal world save was followed by confirmed process77464 exit and fresh process86205 load of slot2."
+    ],
+    "save_screenshot": {
+      "path": "screenshots/ct-rescue-260926-001146.png",
+      "sha256": "cdb22b6cd046c5b1c2463917b79299d86baf30a29ad11a1c74059f180d4e7047"
+    },
+    "fresh_reload": {
+      "pid": 86205,
+      "prior_pid": 77464,
+      "prior_exit_confirmed": true,
+      "gameplay_load_observed": true,
+      "screenshot": {
+        "path": "screenshots/ct-rescue-260926-001356.png",
+        "sha256": "2b4fc6a5b477c0ff349596e3fe84518814507c834909e2b62abef7683f544f6e"
+      },
+      "ram_metadata": {
+        "path": "snes-post-marle-fresh-reload-ram.json",
+        "sha256": "5c7154998ecc7af96063b8dce2216812da7ea8239a43324cf4df6a847cdc5f9c"
+      },
+      "comparisons": {
+        "events": {
+          "path": "snes-post-marle-fresh-reload-events.bin",
+          "sha256": "3228c12d91f2b2b03199d29b1b8a278804c13a0431c5d8da27b5b04354b98497",
+          "matches_normal_save": true
+        },
+        "location": {
+          "path": "snes-post-marle-fresh-reload-location.bin",
+          "sha256": "961be9140656ebe75a5fe2d5a7e646f854f1856d39cf120cab1b42ea1744ec1e",
+          "matches_normal_save": true
+        },
+        "roster": {
+          "path": "snes-post-marle-fresh-reload-roster.bin",
+          "sha256": "b259768124fda2cc817655d95cd82c4179c00807332f9740d39dbe5e2be12d76",
+          "matches_normal_save": true
+        },
+        "joined": {
+          "path": "snes-post-marle-fresh-reload-joined.bin",
+          "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e",
+          "matches_normal_save": true
+        }
+      }
+    },
+    "limits": [
+      "No battle was performed on this separate post-Marle branch.",
+      "This later stage is not an accepted source for the proposed post-farewell1C rescue profile."
+    ]
+  }
 }

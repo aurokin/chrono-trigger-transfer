@@ -203,6 +203,7 @@ def test_capability_profile_serialization_is_sorted() -> None:
         "write_enabled_field_groups": ["names", "resources"],
         "description": "example profile",
         "inventory_policy": "direction_default",
+        "checkpoint_policy": "none",
     }
 
 

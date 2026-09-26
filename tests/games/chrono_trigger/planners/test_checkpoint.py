@@ -151,6 +151,24 @@ def _assert_rejected(plan: ConversionPlan, template: bytes, fmt: str) -> None:
 
 
 @pytest.mark.parametrize("fmt", ["ds-raw", "snes-raw"])
+def test_checkpoint_capability_without_policy_cannot_advance_story(
+    monkeypatch: pytest.MonkeyPatch,
+    fmt: str,
+) -> None:
+    _, source, template, target = _pair(monkeypatch, fmt)
+    profile = replace(
+        CHRONO_TRIGGER_DS_CATHEDRAL_EXPERIMENTAL
+        if fmt == "ds-raw"
+        else CHRONO_TRIGGER_SNES_CATHEDRAL_EXPERIMENTAL,
+        checkpoint_policy="none",
+    )
+    plan = _plan(source, target, fmt, profile=profile)
+    _assert_rejected(plan, template, fmt)
+    assert "explicit supported checkpoint policy" in plan.blocked_field_groups[-1].reason
+    assert profile.to_dict()["checkpoint_policy"] == "none"
+
+
+@pytest.mark.parametrize("fmt", ["ds-raw", "snes-raw"])
 @pytest.mark.parametrize("post_organ", [False, True])
 def test_checkpoint_complete_plans_write_only_declared_bytes(
     monkeypatch: pytest.MonkeyPatch,

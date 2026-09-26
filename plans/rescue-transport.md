@@ -55,3 +55,27 @@ Hashes, converted-save ancestry and limits are recorded in
 pre-recruitment save is underway. DS post-rescue captures, new profile ownership,
 and bidirectional rescue transport validation remain pending. Native gameplay
 and static traces do not establish conversion acceptance.
+
+## Rescue boundary review
+
+The next opt-in profile must recognize only the recorded post-farewell `1C`
+family. Earlier throne-room `1C` and later Marle-recovered `21` are distinct
+stages. Keep current fingerprint masks and coupled player-state requirements;
+enumerate accepted stages explicitly. Independent DS conveyor-flag evidence now
+corroborates the east-stair reload and movement consumers. The native DS save
+and cross-platform comparison remain prerequisites.
+
+The runtime round trip must first save and fresh-reload each converted overworld
+output **before entering another map**, preserving that game-written file for
+the reverse leg. Castle entry otherwise replaces location history and could hide
+a bad starting state. From separate copies, test castle entry/exit and one Marle
+recovery followed by battle/save/reload, and revisit Sanctuary, Headquarters,
+Royal Guard Hall and Command to exercise puzzle geometry, the Hall latch reset,
+and absence of repeated rescue/rewards. The reverse source must descend from
+the converted DS output; an independent native DS source is additional evidence.
+
+Preserving secondary location history is the most uncertain assumption. Verify
+unowned chest/key equivalence across the exact references as well; recognizing
+each file independently does not prove that their unowned progression agrees.
+The traced SNES battle tail can remain preserved for the examined consumers;
+future Frog rejoin and the DS counterpart remain outside that evidence.

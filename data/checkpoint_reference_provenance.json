@@ -1,0 +1,297 @@
+{
+  "version": 1,
+  "recorded_at": "2026-09-26",
+  "scope": "Admission correction from verified local save provenance; historical artifacts remain retained.",
+  "retired_ds_references": {
+    "post": {
+      "path": "local-data/runtime-probe/character-fidelity-20260921/checkpoint-after-event.sav",
+      "file_sha256": "cec74b467108714f62546c6e1180556536606784a0ea6c4318e113658d2714c4",
+      "slot_zero_based": 0,
+      "slot_file_offset": 40,
+      "fingerprint_sha256": "233793cb97d0d676b3df0a3ab02bd8d882bb716165869656ee89086603395c7b",
+      "story_counter": 21,
+      "map_id": 497,
+      "x": 25,
+      "y": 35,
+      "roster": [
+        0,
+        2,
+        4,
+        1,
+        128,
+        128,
+        128,
+        128,
+        128
+      ],
+      "joined_mask": 232,
+      "fingerprint_v1_sha256": "95905ae68d7c4cc3a9234e5807d76ca328d5e69010d7437a31a79f0d8fb28ccf",
+      "queen_chamber_chest_open": false,
+      "queen_tower_chest_open": false,
+      "guardia_forest_power_tab_collected": false,
+      "hall_encounters_suppressed": false
+    },
+    "post_organ": {
+      "path": "local-data/runtime-probe/story-transport-20260925/forward-game-saved.sav",
+      "file_sha256": "16aad2911f23e5c6838972c80cbf29503e1b94e178537b4d8deef2bd3004811d",
+      "slot_zero_based": 0,
+      "slot_file_offset": 40,
+      "fingerprint_sha256": "9ecb031972de3b68719a76fc69e648f8887f24ffd582f938e7ec2e1dc35e6075",
+      "story_counter": 21,
+      "map_id": 497,
+      "x": 25,
+      "y": 35,
+      "roster": [
+        0,
+        2,
+        4,
+        1,
+        128,
+        128,
+        128,
+        128,
+        128
+      ],
+      "joined_mask": 232,
+      "organ_flag": 16,
+      "event_differences_from_post": [
+        {
+          "offset": 255,
+          "before": 0,
+          "after": 16,
+          "classification": "organ passage flag"
+        },
+        {
+          "offset": 494,
+          "before": 15,
+          "after": 6,
+          "classification": "battle scratch"
+        }
+      ],
+      "signature_bound_differences_from_post": [
+        "0x034",
+        "0x03A",
+        "0x03B",
+        "0x03C",
+        "0x03E",
+        "0x042",
+        "0x226",
+        "0x327",
+        "0x430",
+        "0x436",
+        "0x437",
+        "0x438",
+        "0x43E",
+        "0x43F",
+        "0xD42",
+        "0xD57",
+        "0xD5A",
+        "0xD6F",
+        "0xFCD",
+        "0xFCE",
+        "0xFD0",
+        "0xFD1",
+        "0xFF5",
+        "0xFF6",
+        "0x20AE",
+        "0x20B3",
+        "0x20B4",
+        "0x20BD",
+        "0x20BF",
+        "0x20CE",
+        "0x20D8",
+        "0x20DE",
+        "0x20E5",
+        "0x20EB",
+        "0x20FA",
+        "0x20FC"
+      ],
+      "qualification": "Retired converted descendant; the earlier native-family label was incorrect. Preserved here as historical metadata, not an admitted reference.",
+      "fingerprint_v1_sha256": "e97de19120e07b892a1af505117f5fc28c0d5808b795ec1b7fe34eb8d62b493c",
+      "queen_chamber_chest_open": false,
+      "queen_tower_chest_open": false,
+      "guardia_forest_power_tab_collected": false,
+      "hall_encounters_suppressed": false,
+      "original_qualification": "Exact observed native family for all remaining event/location/opaque differences; only validated ordinary inventory and documented player/RNG fields are normalized."
+    }
+  },
+  "reason": "Both DS descendants copied SNES inventory and character state while retaining DS template pickup bytes18/00/00 instead of ancestor58/08/08. They cannot remain admitted as corrected checkpoint sources.",
+  "ancestry": {
+    "post": [
+      "SNES story-snes-before.srm",
+      "converted-tech/final.sav",
+      "converted-after-forest.sav",
+      "checkpoint-position-probe.sav (manual XY-only fixture)",
+      "checkpoint-after-event.sav"
+    ],
+    "post_organ": [
+      "SNES story-snes-after.srm",
+      "forward-checkpoint-probe.sav",
+      "forward-game-saved.sav"
+    ]
+  },
+  "evidence": [
+    "data/converted_gameplay_validation.json",
+    "data/cathedral_profile_validation.json",
+    "data/retained_event_evidence.json"
+  ],
+  "replacement_status": "Independent native DS post_organ church save and the three-pickup corrected DS return are admitted. No independent DS pre-organ post reference is admitted.",
+  "snes_descendants": {
+    "post_organ": "Converted descendant via reverse-checkpoint-probe, not an independent native control; observed pickup bytes match original SNES ancestry.",
+    "post_organ_return": "Converted descendant via the earlier profile round trip, not an independent native control; observed pickup bytes match original SNES ancestry."
+  },
+  "native_ds_post_organ_runtime": {
+    "date": "2026-09-26",
+    "scope": "Independent fresh reload of existing native DS post-organ normal save, followed by world-only normal walk to church checkpoint, normal save and second fresh reload. No conversion.",
+    "input": {
+      "path": "local-data/runtime-probe/rescue-transport-20260925/ds-control/post-organ-prepared.sav",
+      "sha256": "ac6a086eca095e2568523336e75eb500188966d936ed60985337cafbf0db3633",
+      "size": 65536
+    },
+    "input_provenance": "Root identifies immutable native DS playthrough from original before.sav; this branch independently verifies load/persistence, not all upstream gameplay.",
+    "processes": {
+      "pid": 26737,
+      "caffeinate_pid": 26738,
+      "port": 55358,
+      "initial_pid": 25644,
+      "stopped": true
+    },
+    "original_reload": {
+      "capture": {
+        "path": "local-data/runtime-probe/rescue-transport-20260925/native-post-organ-reload/original-fresh-reload.json",
+        "sha256": "f32af54279aa8b35e56afec58d8147fafb16d8bac545ca1bb1bf9ea6af0d3fef",
+        "size": 7280
+      },
+      "verification": {
+        "path": "local-data/runtime-probe/rescue-transport-20260925/native-post-organ-reload/original-verification.json",
+        "sha256": "5f42954ef30cba7f15062c035cc77a682535ae8781a11e67a63a143d94b9556d",
+        "size": 2285
+      },
+      "location": "world1F1(46,37)",
+      "counter": "15",
+      "gold": 875
+    },
+    "normal_route": {
+      "field_map_entries": 0,
+      "battles": 0,
+      "items_used": 0,
+      "purchases": 0,
+      "optional_pickups": 0,
+      "description": "Walked world from market46,37 toward church. Southern direct route met terrain; adjusted west through market approach and around pond. Refreshed menu coordinate samples:40,37;30,41;25,35. Final approach30,41\u219230,42\u219225,42\u219225,35. No A inputs on world map; only menu save."
+    },
+    "normal_church_save": {
+      "path": "local-data/runtime-probe/rescue-transport-20260925/native-post-organ-reload/church-game-saved.sav",
+      "sha256": "c9500fbebeb30158c5ef9d1f8b32c9a08e85cdfe8aa651964b72f0733b30ce95",
+      "size": 65536
+    },
+    "preserved_across_world_walk_and_save": {
+      "events": true,
+      "inventory": true,
+      "roster_joined": true,
+      "gold": true,
+      "names": true
+    },
+    "church_fresh_reload": {
+      "capture": {
+        "path": "local-data/runtime-probe/rescue-transport-20260925/native-post-organ-reload/church-fresh-reload.json",
+        "sha256": "494f2946d5992cf252f8ccd8280e10f02296a2bfe2fcc48a9427b2d3cab28537",
+        "size": 7278
+      },
+      "verification": {
+        "path": "local-data/runtime-probe/rescue-transport-20260925/native-post-organ-reload/church-verification.json",
+        "sha256": "5f42954ef30cba7f15062c035cc77a682535ae8781a11e67a63a143d94b9556d",
+        "size": 2285
+      },
+      "location": "world1F1(25,35)",
+      "counter": "15",
+      "gold": 875,
+      "roster_joined": "000204018080808080e8",
+      "events_flags": {
+        "0x0": "0x15",
+        "0x4": "0x18",
+        "0x1e": "0x0",
+        "0xa0": "0x20",
+        "0xa1": "0x3",
+        "0xf3": "0x0",
+        "0xfe": "0x0",
+        "0xff": "0x10",
+        "0x1d3": "0x0"
+      }
+    },
+    "screenshots": [
+      {
+        "path": "local-data/runtime-probe/rescue-transport-20260925/native-post-organ-reload/screenshots/ct-native-post-organ-260926-015423.png",
+        "sha256": "a5a8cfa201282d91120c3dfb075a82b1b23a8a742640ee303dc9dcfdb8126f1b",
+        "size": 87665
+      },
+      {
+        "path": "local-data/runtime-probe/rescue-transport-20260925/native-post-organ-reload/screenshots/ct-native-post-organ-260926-015650.png",
+        "sha256": "b4664c60b0cddb1dfe8d4072ebbea403ec14d4eea0d0c45031ea2310633205ad",
+        "size": 30477
+      },
+      {
+        "path": "local-data/runtime-probe/rescue-transport-20260925/native-post-organ-reload/screenshots/ct-native-post-organ-260926-015810.png",
+        "sha256": "09e3e39a1a3653d57a8bbf59937001aeb99489acb19311f95311e746a84b0a21",
+        "size": 88213
+      }
+    ],
+    "limits": [
+      "No cheats, savestates, RAM edits or save edits; installed a byte-identical input copy for isolated runtime only.",
+      "Full512events, entireinventory/keys, fullroster+joined, gold andnames match each corresponding normal save exactly on freshreload.",
+      "Character blocks were captured completely; eight opaque bytes across Crono/Marle differ saved\u2192RAM, explicitly listed in verification files. Do not claim whole-character-block equality.",
+      "Primary location first5bytes match map/XY/facing; later24byte RAM cache is not an exact whole serialized location copy. Raw differences are recorded.",
+      "This verifies native post-organ reload and world checkpoint save. It does not independently replay organ recruitment or rescue in this branch.",
+      "Owned runtime stopped; separate55357 native boss controller and prepared rescue-forward-revisit subtree untouched."
+    ]
+  },
+  "offline_validation": {
+    "path": "local-data/runtime-probe/rescue-transport-20260925/native-reference-eight-case-validation.json",
+    "sha256": "3ddebc050d62bbb34872ab8b59c08e15a2692da53dc6237eafdff48f1995ce38",
+    "cases": 8,
+    "passed": true,
+    "scope": "Input hashes, expected ordinary inventory, selected checksum, output size and declared-write boundaries; not gameplay."
+  },
+  "retired_fixture_rejection": {
+    "scope": "Actual retired files run through production direction in memory; no output save written.",
+    "results": [
+      {
+        "id": "retired-ds-post",
+        "direction": "ds-to-snes",
+        "profile": "chrono_trigger.snes.cathedral_experimental",
+        "inputs": {
+          "source": {
+            "path": "local-data/runtime-probe/character-fidelity-20260921/checkpoint-after-event.sav",
+            "sha256": "cec74b467108714f62546c6e1180556536606784a0ea6c4318e113658d2714c4",
+            "slot": 1
+          },
+          "template": {
+            "path": "local-data/runtime-probe/character-fidelity-20260921/story-snes-before.srm",
+            "sha256": "d1c79c29342ad3328e25123356bf19385219a1865ae3ef5705ab22d2fdd03f1e",
+            "slot": 2
+          }
+        },
+        "passed": false,
+        "error": "cannot apply conversion plan with error-level issues: canonical.progress.story_state: Source does not match a recorded family for the selected checkpoint policy"
+      },
+      {
+        "id": "retired-ds-post_organ",
+        "direction": "ds-to-snes",
+        "profile": "chrono_trigger.snes.cathedral_experimental",
+        "inputs": {
+          "source": {
+            "path": "local-data/runtime-probe/story-transport-20260925/forward-game-saved.sav",
+            "sha256": "16aad2911f23e5c6838972c80cbf29503e1b94e178537b4d8deef2bd3004811d",
+            "slot": 1
+          },
+          "template": {
+            "path": "local-data/runtime-probe/character-fidelity-20260921/story-snes-before.srm",
+            "sha256": "d1c79c29342ad3328e25123356bf19385219a1865ae3ef5705ab22d2fdd03f1e",
+            "slot": 2
+          }
+        },
+        "passed": false,
+        "error": "cannot apply conversion plan with error-level issues: canonical.progress.story_state: Source does not match a recorded family for the selected checkpoint policy"
+      }
+    ]
+  }
+}

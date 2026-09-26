@@ -117,3 +117,14 @@ copies it without relaxing fingerprints. The corrected output passed immediate D
 forest interactions, followed by a game-written reverse SNES battle/save/fresh
 reload. Its new exact return fingerprint replaces the earlier two-chest-only
 descendant; that old hash is rejected and its evidence retained historically.
+
+The provenance audit also retired the older DS pre-organ and post-organ
+references: both descended from conversions that lost pickup flags. An
+independent native DS post-organ church save replaces the latter. Its current
+production SNES conversion passed immediate save/fresh reload, a positive
+Power Tab pickup, repeated interaction without a second award, and another
+normal save/fresh reload retaining the item and collection flag. This tests
+uncollected availability as well as the earlier collected-state checks.
+The castle chests did not receive a positive availability test on this branch.
+See `data/checkpoint_reference_provenance.json` and
+`data/retained_event_evidence.json` for ancestry and runtime limits.

@@ -88,9 +88,13 @@ Keep raw fixtures under ignored `local-data/` paths.
 to the corresponding character/resource write surface and require the strict
 ordinary inventory policy above. Default story ownership remains unchanged.
 
-Only recorded US save families are accepted: a post-Frog source before the organ
-opens, a recorded post-organ/battle source, or the separately recorded SNES
-`post_organ_return` source; the destination is the original pre-Frog template.
+Only recorded US save families are accepted. SNES sources include the recorded
+pre-organ, post-organ and `post_organ_return` families. DS sources include the
+independently played post-organ church save and the corrected
+`post_organ_treasure_return`. The older DS pre-organ and post-organ converted
+references lost pickup flags and are now rejected; see
+[reference provenance](../../data/checkpoint_reference_provenance.json). The
+destination is the original pre-Frog template.
 Both selected slots need valid checksums. Fingerprints retain event state,
 location, roster, key state, and opaque bytes. Validated ordinary IDs/counts are
 normalized. SNES hashes an ordered key projection so normal bag sorting can move

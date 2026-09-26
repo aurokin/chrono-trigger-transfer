@@ -115,7 +115,7 @@ reach a step, record the blocker and retain the last reproducible state.
   [reverse representability](reverse-representability.md).
 
 The [Cathedral checkpoint evidence](cathedral-checkpoint-validation.md) now has
-independent DS scene-consumer traces and eight strict reference fingerprints,
+independent DS scene-consumer traces and strict reference fingerprints,
 including the corrected game-written DS return. The experimental profiles own
 only the recorded counter, organ state, three pickup bits, nine-entry
 roster, joined mask, and same-map coordinates. The original-template

@@ -49,9 +49,14 @@ ignored under `local-data/runtime-probe/story-transport-20260925/`.
 ## Shipped boundary
 
 The version-2 [checkpoint model](../../data/cathedral_checkpoint_model.json)
-defines exact native references: pre-Frog, post-Frog before the organ, and
-post-organ on both platforms, plus SNES `post_organ_return` and the corrected
-DS `post_organ_treasure_return`. A source must match
+defines exact references with explicit ancestry. SNES admits the recorded
+post-Frog, post-organ and `post_organ_return` sources; its post-organ references
+are converted descendants. DS admits the independently played native post-organ
+church save and corrected `post_organ_treasure_return`. The older DS `post` and
+`post_organ` references were pickup-inconsistent converted descendants, not
+native controls, and are now rejected. Their historical observations below remain
+retained; see [reference provenance](../../data/checkpoint_reference_provenance.json).
+A source must match
 an allowed post-event family; the target must match its platform's pre-event
 family. Equal chapter counters alone are insufficient.
 

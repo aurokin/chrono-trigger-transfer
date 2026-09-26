@@ -249,7 +249,7 @@ tasks:
       - Partially completed. Timer mapped to DS u32le seconds at 0x0D4C + mirror at 0x21E8.
       - DS adapter / inspection now decode timer, map ID, and packed position into canonical progress fields on checksum-valid slots while leaving era under exploration for corpus validation.
       - Map ID and packed position are corroborated on DS read-side; default location writes remain blocked, with an opt-in exact Cathedral coordinate exception.
-      - Story counter, organ bit, and nine-entry roster/joined mappings have independent DS/SNES traces; eight Cathedral references under model version 2 guard the implemented experimental profiles.
+      - Story counter, organ bit, and nine-entry roster/joined mappings have independent DS/SNES traces; explicit Cathedral references under model version 2 guard the implemented experimental profiles.
       - DS 0x204A is an independently consumed u8, corrected from u16 decoding; its era interpretation remains unconfirmed and 0x204B stays separate.
       - Cathedral profiles write counter 0x15, organ state 0x00/0x10, roster/joined state, and X/Y (25,35) on matching map 0x01F1; validated ordinary inventory is normalized, while key state, unrelated events, secondary locations, and opaque bytes remain signature-bound.
       - Default progress writes timer only; checkpoint guards require complete character/name/tech and strict ordinary inventory writes without coupled loss or preservation, otherwise the whole output is blocked with an error.
@@ -339,7 +339,7 @@ tasks:
       - A separate DS-consumption branch proved a normal save and reload-menu values only; its return to gameplay was not observed and is not needed for the completed main chain.
       - Opt-in chrono_trigger.ds.source_inventory and chrono_trigger.snes.source_inventory preserve template key byte positions and use exact ordinary source counts. Default merge/reverse policies remain unchanged apart from corrected item mapping.
       - Strict raw validation rejects unknown or DS-only IDs, dummies, duplicates, half-empty entries, counts above 99, DS category mismatches, and nonzero ordinary DS fourth bytes.
-      - Model version 2 normalizes validated ordinary inventory and ROM-identified SNES saved RNG. Seven exact references include post_organ_return; secondary locations remain bound.
+      - Model version 2 normalizes validated ordinary inventory and ROM-identified SNES saved RNG. Exact references include post_organ_return; secondary locations remain bound.
       - The SNES ordered key projection is hash-only normalization; DS key bytes and fourth bytes remain bound, and output key positions remain from the template.
       - The offline transport_validation module checks fixture hashes, expected ordinary counts, selected checksum, and declared byte changes; it does not establish gameplay.
       - Static evidence is in data/inventory_transport_evidence.json; the completed runtime record is data/repeatable_transport_validation.json and docs/implementation/repeatable-transport-validation.md.
@@ -364,7 +364,9 @@ tasks:
       - The treasure audit found two original-template pickup mismatches; independent ROM producers/consumers support copying only event04 bit40 and event1E bit08 with the source bag. Existing Cathedral plans now include that correction; corrected DS chest interactions and a game-written DS-to-SNES return with battle/save/fresh reload have passed.
       - The third pickup bit, event1D3 bit08, now follows the source bag/stats; DS no-award forest interaction and game-written reverse battle/save/reload passed. The old two-chest-only return hash is rejected.
       - The separate rescue policy has synthetic write-boundary and substage rejection tests, but no registered profile or accepted native rescue fingerprint. Native DS pre-Yakra saving retained F3=00; the candidate now copies the actual source Hall latch rather than forcing08.
-      - No rescue profile has been enabled. The two-chest correction is separate from rescue advancement; see plans/rescue-transport.md and docs/implementation/rescue-progression-evidence.md.
+      - The two older DS checkpoint references are rejected after provenance confirmed lost pickup flags in converted descendants; independent native DS post-organ and corrected DS return references replace them.
+      - The native DS replacement converts to SNES with uncollected Power Tab availability intact; one award, no repeat award, and normal save/fresh reload persistence passed. Both immediate and final reloads match all six captured regions.
+      - No rescue profile has been enabled. The pickup corrections are separate from rescue advancement; see plans/rescue-transport.md and docs/implementation/rescue-progression-evidence.md.
     sources: []
 
 release_gates:
@@ -411,8 +413,8 @@ release_gates:
       - partial_output_after_checkpoint_guard_failure
     notes:
       - Opt-in chrono_trigger.ds.cathedral_experimental and chrono_trigger.snes.cathedral_experimental only; defaults are unchanged.
-      - Source must match a recorded post-Frog, post-organ, SNES post_organ_return, or DS post_organ_treasure_return family; target must match the original pre-Frog family.
-      - Model version 2 uses eight reference fingerprints, including the corrected game-written DS return; validated ordinary counts and proven scratch/RNG may vary, while ordered SNES keys, full DS key bytes, secondary locations, and opaque state remain bound.
+      - SNES sources match recorded post-Frog, post-organ or post_organ_return; DS sources match the independent native post-organ church save or corrected post_organ_treasure_return; target must match the original pre-Frog family.
+      - Model version 2 uses explicit reference fingerprints, including the corrected game-written DS return; validated ordinary counts and proven scratch/RNG may vary, while ordered SNES keys, full DS key bytes, secondary locations, and opaque state remain bound.
       - Complete loss-free and preservation-free coupled character/name/tech and strict ordinary inventory writes are required; target key preservation is explicit.
       - CT-017 bounded repeated-inventory acceptance is complete, including normal saves and fresh-process gameplay reloads in SNES and the final DS leg. Ordinary inventory profiles still preserve template progression.
       - CT-016 and CT-017 bounded runtime acceptance is complete for the recorded US fixtures; CT-011 and CT-012 remain partial and general faithful transport is unproven.

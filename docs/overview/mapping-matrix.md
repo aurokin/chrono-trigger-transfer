@@ -166,10 +166,12 @@ source-exact ordinary inventory policy:
 | Joined mask | `0x5AF` | `0xD41` | `0xE8` |
 | X/Y | `0x5F5/0x5F6` | `0x42A/0x42B` | Decimal `(25,35)`; map stays `0x01F1` |
 
-Source must match a recorded post-Frog family: pre-organ, post-organ/battle, or
-the additional SNES `post_organ_return` or DS `post_organ_treasure_return` family.
-The latter records the corrected chest flags after a normal immediate save and
-fresh reload; its further gameplay acceptance is in progress. Destination must match the
+SNES sources must match the recorded pre-organ, post-organ or
+`post_organ_return` family. DS sources must match the independent native
+post-organ church save or corrected `post_organ_treasure_return`; older
+pickup-inconsistent DS descendants are rejected. The corrected return passed
+immediate save/fresh reload and reverse battle/save/reload. See
+[reference provenance](../../data/checkpoint_reference_provenance.json). Destination must match the
 original pre-Frog family; both slots must have valid checksums. Fingerprints
 normalize validated ordinary inventory and documented player fields. SNES uses
 an ordered key projection for hashing only; actual key positions remain

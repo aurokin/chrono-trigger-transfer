@@ -8,7 +8,8 @@
     "data/location_static_evidence.json",
     "data/character_runtime_static_evidence.json",
     "data/inventory_transport_evidence.json",
-    "data/rescue_treasure_evidence.json"
+    "data/rescue_treasure_evidence.json",
+    "data/checkpoint_reference_provenance.json"
   ],
   "formats": {
     "snes-raw": {
@@ -185,12 +186,13 @@
             "0x601",
             "0x702"
           ],
-          "qualification": "Exact observed native family for all remaining event/location/opaque differences; only validated ordinary inventory and documented player/RNG fields are normalized.",
+          "qualification": "Exact observed game-written family for all remaining event/location/opaque differences; only validated ordinary inventory and documented player/RNG fields are normalized.",
           "fingerprint_v1_sha256": "2c29b5dad758879dbad98094b11f02b82a9aebebb6a394f37145552680960ab7",
           "queen_chamber_chest_open": true,
           "queen_tower_chest_open": true,
           "guardia_forest_power_tab_collected": true,
-          "hall_encounters_suppressed": false
+          "hall_encounters_suppressed": false,
+          "provenance": "Converted descendant via reverse-checkpoint-probe, not an independent native control; observed pickup bytes match original SNES ancestry."
         },
         "post_organ_return": {
           "path": "local-data/runtime-probe/story-transport-20260925/roundtrip-return-game-saved.srm",
@@ -250,8 +252,8 @@
             "0x601",
             "0x702"
           ],
-          "qualification": "Exact observed native family for all remaining event/location/opaque differences; only validated ordinary inventory and documented player/RNG fields are normalized.",
-          "provenance": "Normal game-written result of the profile round trip, fresh-process reloaded; secondary-location state remains exact.",
+          "qualification": "Exact observed game-written family for all remaining event/location/opaque differences; only validated ordinary inventory and documented player/RNG fields are normalized.",
+          "provenance": "Converted descendant via the earlier profile round trip, not an independent native control; observed pickup bytes match original SNES ancestry.",
           "fingerprint_v1_sha256": "4d313864b701e1aad640a2f3ca9882ef02f25ffe272d90b6ea0eae042fd1051c",
           "queen_chamber_chest_open": true,
           "queen_tower_chest_open": true,
@@ -379,116 +381,6 @@
           "guardia_forest_power_tab_collected": false,
           "hall_encounters_suppressed": false
         },
-        "post": {
-          "path": "local-data/runtime-probe/character-fidelity-20260921/checkpoint-after-event.sav",
-          "file_sha256": "cec74b467108714f62546c6e1180556536606784a0ea6c4318e113658d2714c4",
-          "slot_zero_based": 0,
-          "slot_file_offset": 40,
-          "fingerprint_sha256": "233793cb97d0d676b3df0a3ab02bd8d882bb716165869656ee89086603395c7b",
-          "story_counter": 21,
-          "map_id": 497,
-          "x": 25,
-          "y": 35,
-          "roster": [
-            0,
-            2,
-            4,
-            1,
-            128,
-            128,
-            128,
-            128,
-            128
-          ],
-          "joined_mask": 232,
-          "fingerprint_v1_sha256": "95905ae68d7c4cc3a9234e5807d76ca328d5e69010d7437a31a79f0d8fb28ccf",
-          "queen_chamber_chest_open": false,
-          "queen_tower_chest_open": false,
-          "guardia_forest_power_tab_collected": false,
-          "hall_encounters_suppressed": false
-        },
-        "post_organ": {
-          "path": "local-data/runtime-probe/story-transport-20260925/forward-game-saved.sav",
-          "file_sha256": "16aad2911f23e5c6838972c80cbf29503e1b94e178537b4d8deef2bd3004811d",
-          "slot_zero_based": 0,
-          "slot_file_offset": 40,
-          "fingerprint_sha256": "9ecb031972de3b68719a76fc69e648f8887f24ffd582f938e7ec2e1dc35e6075",
-          "story_counter": 21,
-          "map_id": 497,
-          "x": 25,
-          "y": 35,
-          "roster": [
-            0,
-            2,
-            4,
-            1,
-            128,
-            128,
-            128,
-            128,
-            128
-          ],
-          "joined_mask": 232,
-          "organ_flag": 16,
-          "event_differences_from_post": [
-            {
-              "offset": 255,
-              "before": 0,
-              "after": 16,
-              "classification": "organ passage flag"
-            },
-            {
-              "offset": 494,
-              "before": 15,
-              "after": 6,
-              "classification": "battle scratch"
-            }
-          ],
-          "signature_bound_differences_from_post": [
-            "0x034",
-            "0x03A",
-            "0x03B",
-            "0x03C",
-            "0x03E",
-            "0x042",
-            "0x226",
-            "0x327",
-            "0x430",
-            "0x436",
-            "0x437",
-            "0x438",
-            "0x43E",
-            "0x43F",
-            "0xD42",
-            "0xD57",
-            "0xD5A",
-            "0xD6F",
-            "0xFCD",
-            "0xFCE",
-            "0xFD0",
-            "0xFD1",
-            "0xFF5",
-            "0xFF6",
-            "0x20AE",
-            "0x20B3",
-            "0x20B4",
-            "0x20BD",
-            "0x20BF",
-            "0x20CE",
-            "0x20D8",
-            "0x20DE",
-            "0x20E5",
-            "0x20EB",
-            "0x20FA",
-            "0x20FC"
-          ],
-          "qualification": "Exact observed native family for all remaining event/location/opaque differences; only validated ordinary inventory and documented player/RNG fields are normalized.",
-          "fingerprint_v1_sha256": "e97de19120e07b892a1af505117f5fc28c0d5808b795ec1b7fe34eb8d62b493c",
-          "queen_chamber_chest_open": false,
-          "queen_tower_chest_open": false,
-          "guardia_forest_power_tab_collected": false,
-          "hall_encounters_suppressed": false
-        },
         "post_organ_treasure_return": {
           "path": "local-data/runtime-probe/rescue-transport-20260925/pickup-control/immediate-game-saved.sav",
           "file_sha256": "91e128bb9618620e70f25a94a4b810674ca7de2ee828833cee452e118126b4a8",
@@ -518,6 +410,36 @@
           "runtime_evidence": "data/retained_event_evidence.json",
           "guardia_forest_power_tab_collected": true,
           "hall_encounters_suppressed": false
+        },
+        "post_organ": {
+          "path": "local-data/runtime-probe/rescue-transport-20260925/native-post-organ-reload/church-game-saved.sav",
+          "file_sha256": "c9500fbebeb30158c5ef9d1f8b32c9a08e85cdfe8aa651964b72f0733b30ce95",
+          "slot_zero_based": 0,
+          "slot_file_offset": 40,
+          "fingerprint_sha256": "f8caf6bd291165818abe9cee48a229f60271a5e914ea7cb6707128a7bd039f1a",
+          "story_counter": 21,
+          "map_id": 497,
+          "x": 25,
+          "y": 35,
+          "roster": [
+            0,
+            2,
+            4,
+            1,
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "joined_mask": 232,
+          "queen_chamber_chest_open": false,
+          "queen_tower_chest_open": false,
+          "guardia_forest_power_tab_collected": false,
+          "hall_encounters_suppressed": false,
+          "organ_flag": 16,
+          "provenance": "Independent original DS before.sav playthrough: normal recruitment/organ, ordinary supplies, then normal overworld navigation to25,35 and game save. Fresh process loaded this exact file. No converted baseline, field entry during final navigation, optional pickups, cheats or savestates.",
+          "runtime_evidence": "data/checkpoint_reference_provenance.json"
         }
       }
     }

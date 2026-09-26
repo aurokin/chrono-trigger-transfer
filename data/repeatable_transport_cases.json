@@ -71,11 +71,11 @@
       }
     },
     {
-      "id": "ds-to-snes-cathedral_experimental-earned-items",
+      "id": "ds-to-snes-cathedral_experimental-native-post-organ",
       "direction": "ds-to-snes",
       "source": {
-        "path": "local-data/runtime-probe/story-transport-20260925/forward-game-saved.sav",
-        "sha256": "16aad2911f23e5c6838972c80cbf29503e1b94e178537b4d8deef2bd3004811d",
+        "path": "local-data/runtime-probe/rescue-transport-20260925/native-post-organ-reload/church-game-saved.sav",
+        "sha256": "c9500fbebeb30158c5ef9d1f8b32c9a08e85cdfe8aa651964b72f0733b30ce95",
         "slot": 1
       },
       "template": {
@@ -85,12 +85,9 @@
       },
       "profile": "chrono_trigger.snes.cathedral_experimental",
       "expected_ordinary_counts": {
-        "31": 1,
-        "149": 1,
         "151": 1,
-        "189": 21,
-        "198": 7,
-        "199": 1
+        "189": 18,
+        "200": 2
       }
     },
     {

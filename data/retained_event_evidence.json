@@ -1,6 +1,6 @@
 {
   "date": "2026-09-26",
-  "scope": "Read-only retained-event investigation. Derived claims with ignored ROM/script payloads. No new write ownership or fingerprint masks.",
+  "scope": "Retained-event investigation and bounded pickup correction acceptance. Remaining unowned history and fingerprint masks stay preserved.",
   "sources": {
     "snes_rom": {
       "path": "local-data/roms/chrono-trigger/snes/Chrono Trigger (USA) [SNES].sfc",
@@ -1851,6 +1851,221 @@
     "report_source": {
       "path": "local-data/runtime-probe/rescue-transport-20260925/pickup-reverse-control/validation.json",
       "sha256": "0c0122c5ba0053dea3a385d761e2eed9be100ffe5fbefa811fcb99eba3c294f3"
+    }
+  },
+  "native_ds_reverse_positive_pickup_runtime": {
+    "kind": "Native DS post-organ production reverse: positive uncollected forest pickup and normal save/reload acceptance",
+    "input_sha256": "562d05a242d6dc91f8ca1e473a969a532293adf643ffef45164967145d05ea16",
+    "slot": 2,
+    "files": {
+      "input": {
+        "path": "local-data/runtime-probe/rescue-transport-20260925/native-pickup-positive-control/input.srm",
+        "sha256": "562d05a242d6dc91f8ca1e473a969a532293adf643ffef45164967145d05ea16",
+        "all_checksums_valid": true,
+        "resources": {
+          "gold": 875,
+          "save_count": 5,
+          "silver_points": null,
+          "cat_food": null
+        },
+        "location_hex": "f10119230274000e1e00740005170a00",
+        "event_values": {
+          "0x0": "0x15",
+          "0x4": "0x18",
+          "0x1e": "0x0",
+          "0xff": "0x10",
+          "0x1d3": "0x0",
+          "0x1ee": "0x51"
+        },
+        "power_tab_count": 0
+      },
+      "immediate-saved": {
+        "path": "local-data/runtime-probe/rescue-transport-20260925/native-pickup-positive-control/immediate-saved.srm",
+        "sha256": "f1149aefe9253f5d5fd18640bd55154d4b77984eadd390c772992f3135282a6c",
+        "all_checksums_valid": true,
+        "resources": {
+          "gold": 875,
+          "save_count": 6,
+          "silver_points": null,
+          "cat_food": null
+        },
+        "location_hex": "f10119230274000e1e00740005170a00",
+        "event_values": {
+          "0x0": "0x15",
+          "0x4": "0x18",
+          "0x1e": "0x0",
+          "0xff": "0x10",
+          "0x1d3": "0x0",
+          "0x1ee": "0x51"
+        },
+        "power_tab_count": 0
+      },
+      "pickup-saved": {
+        "path": "local-data/runtime-probe/rescue-transport-20260925/native-pickup-positive-control/pickup-saved.srm",
+        "sha256": "652fd60d9ecbe31ea60f76ac9656792056048c60350fd8fcd0fc08d9f636bfb0",
+        "all_checksums_valid": true,
+        "resources": {
+          "gold": 875,
+          "save_count": 7,
+          "silver_points": null,
+          "cat_food": null
+        },
+        "location_hex": "f1012323017700142f007700132d0000",
+        "event_values": {
+          "0x0": "0x15",
+          "0x4": "0x18",
+          "0x1e": "0x0",
+          "0xff": "0x10",
+          "0x1d3": "0x8",
+          "0x1ee": "0x0"
+        },
+        "power_tab_count": 1
+      }
+    },
+    "normal_actions": [
+      "Loaded converted slot2; no movement before immediate normal save6 atworld25,35",
+      "Fresh process loaded slot2; all6 RAMregions exact",
+      "Walked Guardia Forest south entrance to pickup tile37,36 without initial encounter",
+      "Faced down from37.5,35.5 and pressedA; found1PowerTab",
+      "Closed dialogue and retried same position twice; no second award",
+      "Southern forest encounter triggered on return; escaped normally withL+R",
+      "Returned world35,35; normal save7",
+      "Fresh process loaded slot2; all6 RAMregions exact"
+    ],
+    "pickup_stages": {
+      "forest-before-pickup": {
+        "power_tab_count": 0,
+        "event_1d3": "0x0",
+        "inventory_sha256": "87424a302a59984d642755aad16ad8226ca31692b1a8a8dc5bf60408a4bd65e4",
+        "event_sha256": "cd11ed6a0d4a67254cc49e8f5e054fb1203edb1a6a8f0eb126f47b6f028cc2c7"
+      },
+      "pickup-awarded": {
+        "power_tab_count": 1,
+        "event_1d3": "0x8",
+        "inventory_sha256": "b008ca53a8409d7bf6bfb3ed3be2cb2de8baf20a59bad4cbd31e90e8e5d8f01a",
+        "event_sha256": "71ca3ad78ff2936978b081152ab30874c829f79a4ffb1bdc2b5b354b4e1e396b"
+      },
+      "pickup-repeat-attempt": {
+        "power_tab_count": 1,
+        "event_1d3": "0x8",
+        "inventory_sha256": "b008ca53a8409d7bf6bfb3ed3be2cb2de8baf20a59bad4cbd31e90e8e5d8f01a",
+        "event_sha256": "71ca3ad78ff2936978b081152ab30874c829f79a4ffb1bdc2b5b354b4e1e396b"
+      },
+      "pickup-fresh-reload": {
+        "power_tab_count": 1,
+        "event_1d3": "0x8",
+        "inventory_sha256": "b008ca53a8409d7bf6bfb3ed3be2cb2de8baf20a59bad4cbd31e90e8e5d8f01a",
+        "event_sha256": "3f91fa4de28243c6d9d81e2623444a58fcb6a995091a21e582da3407800c51c1"
+      }
+    },
+    "ram_comparisons": {
+      "immediate-saved_to_immediate-fresh-reload": {
+        "location": true,
+        "inventory": true,
+        "characters": true,
+        "roster": true,
+        "joined": true,
+        "events": true
+      },
+      "pickup-world-saved_to_pickup-fresh-reload": {
+        "location": true,
+        "inventory": true,
+        "characters": true,
+        "roster": true,
+        "joined": true,
+        "events": true
+      }
+    },
+    "final_event_delta": [
+      {
+        "offset": "0x1d3",
+        "before": "0x0",
+        "after": "0x8"
+      },
+      {
+        "offset": "0x1ee",
+        "before": "0x51",
+        "after": "0x0"
+      }
+    ],
+    "event_delta_classification": {
+      "0x1d3": "PowerTab collection bit08 set",
+      "0x1ee": "Battle scratch changed after ordinary encounter/escape"
+    },
+    "screenshots": {
+      "award": "screenshots/ct-native-pickup-positive-260926-020411.png",
+      "repeat_attempt": "screenshots/ct-native-pickup-positive-260926-020428.png",
+      "final_load_menu": "screenshots/ct-native-pickup-positive-260926-020658.png",
+      "final_loaded_world": "screenshots/ct-native-pickup-positive-260926-020715.png"
+    },
+    "route": {
+      "world": [
+        [
+          25,
+          35
+        ],
+        [
+          25,
+          42
+        ],
+        [
+          33,
+          42
+        ],
+        [
+          35,
+          35
+        ]
+      ],
+      "forest_outbound": [
+        [
+          19.5,
+          45.5
+        ],
+        [
+          19.5,
+          32.4
+        ],
+        [
+          31.5,
+          32.4
+        ],
+        [
+          31.5,
+          36.94
+        ],
+        [
+          37.125,
+          36.94
+        ],
+        [
+          37.5,
+          35.5
+        ]
+      ],
+      "interaction": "Face down withbriefDown thenA",
+      "forest_return": "West via31.5,36.94, north thenwest triggered southern encounter. Afterescape position27.94,33.94: north32.25, west20, south48 exits."
+    },
+    "no_items_used": true,
+    "no_cheats_savestates_or_gameplay_patches": true,
+    "stopped_owned_processes": [
+      28127,
+      28231,
+      30265
+    ],
+    "stopped_caffeinate": [
+      28128,
+      28232,
+      30266
+    ],
+    "limits": [
+      "This validates the forest positive pickup and persistence, not positive availability of the two castle chests.",
+      "This is the bounded Cathedral profile/native DS replacement reference; not rescue checkpoint transport acceptance.",
+      "No second map reentry after final reload; repeat-interaction non-award was checked immediately after initial collection."
+    ],
+    "report_source": {
+      "path": "local-data/runtime-probe/rescue-transport-20260925/native-pickup-positive-control/validation.json",
+      "sha256": "381a6ea720fed70b30846755aa53ca4a68a6b0d2010ce3671302af55c3d46732"
     }
   }
 }

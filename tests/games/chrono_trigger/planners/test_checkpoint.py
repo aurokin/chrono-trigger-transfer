@@ -719,13 +719,21 @@ def test_checkpoint_rejects_resource_preservation_even_with_writes(
     _assert_rejected(result, template, fmt)
 
 
-def test_superseded_return_cannot_restore_collected_forest_reward(
+@pytest.mark.parametrize(
+    "fingerprint",
+    [
+        "233793cb97d0d676b3df0a3ab02bd8d882bb716165869656ee89086603395c7b",
+        "9ecb031972de3b68719a76fc69e648f8887f24ffd582f938e7ec2e1dc35e6075",
+        "e1e65aafb03a01ea70b247ec9d198523ee53b6f872a0b49959148bc79cb5015e",
+    ],
+)
+def test_superseded_returns_cannot_restore_collected_pickups(
     monkeypatch: pytest.MonkeyPatch,
+    fingerprint: str,
 ) -> None:
     _, source, template, target = _pair(monkeypatch, "snes-raw", post_organ=True)
     state = source.native["source"]["format_specific"]["cathedral_checkpoint"]
     assert isinstance(state, dict)
-    # This observed descendant copied boosted stats/bag but lost the forest
-    # pickup flag. Only the subsequently corrected return is admitted.
-    state["fingerprint_sha256"] = "e1e65aafb03a01ea70b247ec9d198523ee53b6f872a0b49959148bc79cb5015e"
+    # These descendants copied player state while losing collected pickup flags.
+    state["fingerprint_sha256"] = fingerprint
     _assert_rejected(_plan(source, target, "snes-raw"), template, "snes-raw")

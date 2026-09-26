@@ -86,7 +86,7 @@ def apply_cathedral_checkpoint(
 
     Failure is an error, not permission to write a partial ordinary conversion.
     Fingerprints bind all event, inventory, location, roster and opaque bytes to
-    the inspected native pre/post fixtures; only documented player fields vary.
+    the inspected pre/post fixtures; only documented player fields vary.
     """
 
     if not profile.can_write("checkpoint"):

@@ -1,0 +1,167 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "snes-to-ds-source_inventory-earned-items",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/story-transport-20260925/roundtrip-return-game-saved.srm",
+        "sha256": "7770666f4b768b709a0eb7b8d7694b5041c88c538d15aba10fec2e23a8745bee",
+        "slot": 2
+      },
+      "template": {
+        "path": "local-data/runtime-probe/character-fidelity-20260921/before.sav",
+        "sha256": "68d5349d1fa925a752c7dec0b481ea3c749dbb05bd3e137479f3a8e00fc1e66a",
+        "slot": 1
+      },
+      "profile": "chrono_trigger.ds.source_inventory",
+      "expected_ordinary_counts": {
+        "31": 1,
+        "149": 1,
+        "151": 1,
+        "189": 21,
+        "198": 7,
+        "199": 2
+      }
+    },
+    {
+      "id": "snes-to-ds-cathedral_experimental-earned-items",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/story-transport-20260925/roundtrip-return-game-saved.srm",
+        "sha256": "7770666f4b768b709a0eb7b8d7694b5041c88c538d15aba10fec2e23a8745bee",
+        "slot": 2
+      },
+      "template": {
+        "path": "local-data/runtime-probe/character-fidelity-20260921/before.sav",
+        "sha256": "68d5349d1fa925a752c7dec0b481ea3c749dbb05bd3e137479f3a8e00fc1e66a",
+        "slot": 1
+      },
+      "profile": "chrono_trigger.ds.cathedral_experimental",
+      "expected_ordinary_counts": {
+        "31": 1,
+        "149": 1,
+        "151": 1,
+        "189": 21,
+        "198": 7,
+        "199": 2
+      }
+    },
+    {
+      "id": "ds-to-snes-source_inventory-earned-items",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/story-transport-20260925/forward-game-saved.sav",
+        "sha256": "16aad2911f23e5c6838972c80cbf29503e1b94e178537b4d8deef2bd3004811d",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/character-fidelity-20260921/story-snes-before.srm",
+        "sha256": "d1c79c29342ad3328e25123356bf19385219a1865ae3ef5705ab22d2fdd03f1e",
+        "slot": 2
+      },
+      "profile": "chrono_trigger.snes.source_inventory",
+      "expected_ordinary_counts": {
+        "31": 1,
+        "149": 1,
+        "151": 1,
+        "189": 21,
+        "198": 7,
+        "199": 1
+      }
+    },
+    {
+      "id": "ds-to-snes-cathedral_experimental-earned-items",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/story-transport-20260925/forward-game-saved.sav",
+        "sha256": "16aad2911f23e5c6838972c80cbf29503e1b94e178537b4d8deef2bd3004811d",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/character-fidelity-20260921/story-snes-before.srm",
+        "sha256": "d1c79c29342ad3328e25123356bf19385219a1865ae3ef5705ab22d2fdd03f1e",
+        "slot": 2
+      },
+      "profile": "chrono_trigger.snes.cathedral_experimental",
+      "expected_ordinary_counts": {
+        "31": 1,
+        "149": 1,
+        "151": 1,
+        "189": 21,
+        "198": 7,
+        "199": 1
+      }
+    },
+    {
+      "id": "ds-to-snes-source_inventory-purchased-shelter",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/repeatable-transport-20260925/ds-shelter-purchased.sav",
+        "sha256": "d79624a4c1aaedec7c164ccbc9c81cfb4282ca0e47f6c83ddcac2f379b8217fe",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-transport-20260925/roundtrip-return-game-saved.srm",
+        "sha256": "7770666f4b768b709a0eb7b8d7694b5041c88c538d15aba10fec2e23a8745bee",
+        "slot": 2
+      },
+      "profile": "chrono_trigger.snes.source_inventory",
+      "expected_ordinary_counts": {
+        "31": 1,
+        "149": 1,
+        "151": 1,
+        "189": 20,
+        "198": 7,
+        "199": 2,
+        "200": 1
+      }
+    },
+    {
+      "id": "ds-to-snes-source_inventory-consumed-shelter",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/repeatable-transport-20260925/ds-shelter-consumed.sav",
+        "sha256": "7c202e16db7a90ff33a0c90ddff62962c450513fbc9fb63dc8f64e78da1bfe0d",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/repeatable-transport-20260925/reverse-purchased.srm",
+        "sha256": "9b6902d853c822ff11a4d370c7e031201d776d6f5771dd19e6757224ab4a67d9",
+        "slot": 2
+      },
+      "profile": "chrono_trigger.snes.source_inventory",
+      "expected_ordinary_counts": {
+        "31": 1,
+        "149": 1,
+        "151": 1,
+        "189": 20,
+        "198": 7,
+        "199": 2
+      }
+    },
+    {
+      "id": "snes-to-ds-source_inventory-consumed-shelter",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/repeatable-transport-20260925/snes-shelter-consumed.srm",
+        "sha256": "2446a43f5c585f61043203d5cb629044d3b08701cdd549d1e9e6bdceffbeaea8",
+        "slot": 2
+      },
+      "template": {
+        "path": "local-data/runtime-probe/repeatable-transport-20260925/ds-shelter-purchased.sav",
+        "sha256": "d79624a4c1aaedec7c164ccbc9c81cfb4282ca0e47f6c83ddcac2f379b8217fe",
+        "slot": 1
+      },
+      "profile": "chrono_trigger.ds.source_inventory",
+      "expected_ordinary_counts": {
+        "31": 1,
+        "149": 1,
+        "151": 1,
+        "189": 20,
+        "198": 7,
+        "199": 2
+      }
+    }
+  ]
+}

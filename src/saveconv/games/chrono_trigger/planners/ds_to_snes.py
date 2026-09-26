@@ -38,6 +38,7 @@ from saveconv.games.chrono_trigger.planners.common import (
 from saveconv.games.chrono_trigger.planners.party_state import guard_party_reordering
 from saveconv.games.chrono_trigger.planners.reverse_characters import ReverseCharactersPlanner
 from saveconv.games.chrono_trigger.planners.reverse_inventory import ReverseInventoryPlanner
+from saveconv.games.chrono_trigger.planners.source_inventory import SourceInventoryPlanner
 from saveconv.games.chrono_trigger.verified_party import (
     PARTY_EMPTY_SENTINEL,
     PARTY_NAME_TO_ID,
@@ -521,7 +522,8 @@ def build_ds_to_snes_plan(
         ReversePartyPlanner(),
         ReverseProgressPlanner(),
         ReverseCharactersPlanner(),
-        ReverseInventoryPlanner(),
+        (SourceInventoryPlanner() if profile.inventory_policy == "source_shared"
+         else ReverseInventoryPlanner()),
     )
     plans = tuple(
         planner.build_plan(

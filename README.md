@@ -25,6 +25,14 @@ differing source key quantities as losses. Reverse conversion also reports DS-on
 item losses. Tech transfer preserves unrelated flag bits and is skipped as a whole
 if any character loadout cannot transfer. Story, location, and party availability
 still come from the template; this is not complete playthrough equivalence.
+For source-exact **ordinary bag counts**, opt into
+`chrono_trigger.ds.source_inventory` or `chrono_trigger.snes.source_inventory`.
+These profiles remove absent shared template items and reject malformed,
+unsupported, duplicate, or unrepresentable inventory. Key items remain
+byte-identical to the target template, with differences reported. The item
+crosswalk now follows the game's executable mapping, including barter materials
+and the Pendant; see [inventory evidence](data/inventory_transport_evidence.json).
+
 Runtime checks corrected the earlier HP/MP/level, stat, and equipment mappings;
 see [character fidelity evidence](docs/implementation/character-fidelity-validation.md).
 See the [mapping matrix](docs/overview/mapping-matrix.md) for exact ownership.
@@ -89,9 +97,12 @@ templates, with gameplay, normal saves, and fresh-process reloads. Opt-in
 `chrono_trigger.snes.cathedral_experimental` profiles transport recruitment,
 organ state, coherent party membership, and tested same-map position. They
 recognize only recorded US save families, require complete character/name/tech
-transfer, and reject mismatched event, inventory, map, roster, or opaque state.
+and source-exact ordinary inventory transfer, and reject mismatched key, event,
+map, roster, or opaque state. Valid ordinary bag changes are allowed.
 Default profiles still preserve story. General story transport and an entire
 converter-only playthrough remain unproven.
+The [repeated inventory validation](docs/implementation/repeatable-transport-validation.md)
+records the subsequent earned, purchased, and consumed-item checks and their limits.
 The [earlier gameplay experiment](docs/implementation/converted-gameplay-validation.md)
 records additional tech learning and level-up evidence with its separate fixture
 limitations.

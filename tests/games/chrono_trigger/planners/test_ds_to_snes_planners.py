@@ -373,7 +373,7 @@ def test_reverse_inventory_replaces_shared_bag_preserves_keys_and_reports_losses
         {"category": "consumable", "ds_id": 0x4001, "count": 40},
         {"category": "weapon", "ds_id": 0x0060, "count": 2},
         {"category": "key_item", "ds_id": 0x5001, "count": 1},
-        {"category": "key_item", "ds_id": 0x5002, "count": 1},
+        {"category": "key_item", "ds_id": 0x5007, "count": 1},
     ]
     target.canonical["inventory"]["native_items"] = [
         {"snes_id": 0x03, "count": 8},

@@ -8,6 +8,49 @@ from typing import Final, cast
 from saveconv.core.errors import SaveconvError
 from saveconv.games.chrono_trigger.adapters.snes import CHARACTER_NAMES
 from saveconv.games.chrono_trigger.checkpoint_state import build_cathedral_checkpoint_state
+from saveconv.games.chrono_trigger.inventory_layout import (
+    ACCESSORIES_MAX as ACCESSORIES_MAX,
+)
+from saveconv.games.chrono_trigger.inventory_layout import (
+    ACCESSORIES_OFFSET as ACCESSORIES_OFFSET,
+)
+from saveconv.games.chrono_trigger.inventory_layout import (
+    ARMORS_MAX as ARMORS_MAX,
+)
+from saveconv.games.chrono_trigger.inventory_layout import (
+    ARMORS_OFFSET as ARMORS_OFFSET,
+)
+from saveconv.games.chrono_trigger.inventory_layout import (
+    CONSUMABLES_MAX as CONSUMABLES_MAX,
+)
+from saveconv.games.chrono_trigger.inventory_layout import (
+    CONSUMABLES_OFFSET as CONSUMABLES_OFFSET,
+)
+from saveconv.games.chrono_trigger.inventory_layout import (
+    HELMETS_MAX as HELMETS_MAX,
+)
+from saveconv.games.chrono_trigger.inventory_layout import (
+    HELMETS_OFFSET as HELMETS_OFFSET,
+)
+from saveconv.games.chrono_trigger.inventory_layout import (
+    INVENTORY_ENTRY_SIZE as INVENTORY_ENTRY_SIZE,
+)
+from saveconv.games.chrono_trigger.inventory_layout import (
+    INVENTORY_LAYOUT as INVENTORY_LAYOUT,
+)
+from saveconv.games.chrono_trigger.inventory_layout import (
+    KEY_ITEMS_MAX as KEY_ITEMS_MAX,
+)
+from saveconv.games.chrono_trigger.inventory_layout import (
+    KEY_ITEMS_OFFSET as KEY_ITEMS_OFFSET,
+)
+from saveconv.games.chrono_trigger.inventory_layout import (
+    WEAPONS_MAX as WEAPONS_MAX,
+)
+from saveconv.games.chrono_trigger.inventory_layout import (
+    WEAPONS_OFFSET as WEAPONS_OFFSET,
+)
+from saveconv.games.chrono_trigger.inventory_state import inspect_inventory
 from saveconv.games.chrono_trigger.ir import (
     CanonicalDict,
     CharacterCanonical,
@@ -95,28 +138,6 @@ CHAR_CURRENT_MAGDEF_OFFSET: Final[int] = 0x4A
 CHAR_CURRENT_ATTACK_OFFSET: Final[int] = 0x4B
 CHAR_CURRENT_DEFENSE_OFFSET: Final[int] = 0x4C
 
-# DS inventory category offsets and max entries (slot-local)
-WEAPONS_OFFSET: Final[int] = 0x06FC
-WEAPONS_MAX: Final[int] = 111
-ARMORS_OFFSET: Final[int] = 0x08B8
-ARMORS_MAX: Final[int] = 50
-HELMETS_OFFSET: Final[int] = 0x0980
-HELMETS_MAX: Final[int] = 39
-ACCESSORIES_OFFSET: Final[int] = 0x0A1C
-ACCESSORIES_MAX: Final[int] = 59
-CONSUMABLES_OFFSET: Final[int] = 0x0B08
-CONSUMABLES_MAX: Final[int] = 43
-KEY_ITEMS_OFFSET: Final[int] = 0x0BB4
-KEY_ITEMS_MAX: Final[int] = 45
-INVENTORY_ENTRY_SIZE: Final[int] = 4
-INVENTORY_LAYOUT: Final[tuple[tuple[str, int, int], ...]] = (
-    ("weapon", WEAPONS_OFFSET, WEAPONS_MAX),
-    ("armor", ARMORS_OFFSET, ARMORS_MAX),
-    ("helmet", HELMETS_OFFSET, HELMETS_MAX),
-    ("accessory", ACCESSORIES_OFFSET, ACCESSORIES_MAX),
-    ("consumable", CONSUMABLES_OFFSET, CONSUMABLES_MAX),
-    ("key_item", KEY_ITEMS_OFFSET, KEY_ITEMS_MAX),
-)
 
 
 class DsAdapterError(SaveconvError):
@@ -253,6 +274,7 @@ class DsSaveAdapter:
             "character_status_blocks": build_status_block_report(slot.data),
             "progress_candidates": build_progress_candidate_report(slot.data),
             "cathedral_checkpoint": build_cathedral_checkpoint_state(slot.data, self.format_id),
+            "inventory_validation": inspect_inventory(slot.data, self.format_id),
         }
         meta: MetaDict = {
             "game": "chrono-trigger",

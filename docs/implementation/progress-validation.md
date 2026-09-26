@@ -84,13 +84,16 @@ The `cathedral_experimental` profiles in both directions own the counter,
 organ bit, nine roster entries, joined mask, and tested same-map X/Y only for
 recognized native checkpoint families. Fingerprints bind the complete selected
 slot after masking documented variable player fields, the DS checksum, and battle
-scratch. Inventory, unowned tech bits, unknown character bytes, secondary location
+scratch, SNES saved RNG, and validated ordinary bag entries. Ordered SNES key
+state, the DS key array, unowned tech bits, unknown character bytes, secondary location
 tuples, and all other event/opaque state remain signature-bound. Each platform
 has its own reference; the seven cross-platform differences are not wildcarded.
 
 A guard failure adds an error, preventing the writer from producing even a partial
 ordinary conversion. Complete names, all confirmed character fields, equipment,
-and coupled tech writes are required. Unmatched and organ-open states outside
+coupled tech writes, and source-exact ordinary inventory writes are required.
+The additional played SNES return family retains its exact secondary-location
+state; unrelated coordinates are not wildcarded. Unmatched and organ-open states outside
 the explicitly recorded families are rejected. See the
 [checkpoint model](../../data/cathedral_checkpoint_model.json) and
 [runtime validation](cathedral-checkpoint-validation.md).

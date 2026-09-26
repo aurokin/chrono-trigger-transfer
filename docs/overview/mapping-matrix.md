@@ -46,8 +46,8 @@ with the [DS adapter](../../src/saveconv/games/chrono_trigger/adapters/ds.py) an
 | Armor inventory | same flat arrays | `0x08B8`, 50 × 4B | Implemented | Crosswalk confirmed; template-aware merge implemented in the default migration profile |
 | Helmet inventory | same flat arrays | `0x0980`, 39 × 4B | Implemented | Crosswalk confirmed; template-aware merge implemented in the default migration profile |
 | Accessories inventory | same flat arrays | `0x0A1C`, 59 × 4B | Implemented | Crosswalk confirmed; template-aware merge implemented in the default migration profile |
-| Consumable items | same flat arrays | `0x0B08`, 43 × 4B | Implemented | Crosswalk confirmed; template-aware merge implemented in the default migration profile |
-| Key items | same flat arrays | `0x0BB4`, 45 × 4B | Implemented preservation | Target key array stays byte-identical with story state; source differences reported |
+| Consumable items | IDs `0xBD..0xCF` in flat arrays | `0x0B08`, 43 × 4B; shared IDs `0x4001..0x4013` | Implemented | Default merge; opt-in exact source ordinary counts |
+| Key items | IDs `0xD0..0xE7` in flat arrays | `0x0BB4`, 45 × 4B; shared IDs `0x5001..0x5018` | Implemented preservation | Includes barter materials; Pendant `D6` maps to `5007`; target key bytes preserved |
 | Play time | `0x5E3` (6 clock counters + overflow flag) | `0x0D4C` (u32le seconds) | Implemented | DS mirror at `0x21E8`; sub-second precision lost; SNES caps at `99:59:59` |
 | Map ID | `0x5F3` (u16le) | `0x0428` (u16le) | Provisional | DS read-side field is corroborated on checksum-valid slots, but SNES->DS write remains preserve-target until world/era splitting is resolved |
 | World / era | unresolved | `0x204A` is an independent u8 candidate | Blocked | Era interpretation remains unconfirmed; adjacent `0x204B` is separate |
@@ -72,8 +72,9 @@ superseded for those fields. Consult
 [runtime validation](../implementation/retroarch-runtime-validation.md) for the
 scope of evidence. Parser agreement alone cannot validate field semantics.
 
-Forward ordinary inventory merging retains items absent from the source; both
-directions retain template key items. Tech state transfers as one coupled unit
+Default forward ordinary inventory merging retains items absent from the source;
+the opt-in `source_inventory` and Cathedral profiles use exact source ordinary
+counts in both directions. Both directions retain template key items. Tech state transfers as one coupled unit
 only with confirmed valid counts/masks/TP and representable character loadouts.
 Opaque flag bits remain unchanged. Default active-party writes require the same unique
 members in source and target; membership changes preserve the target with loss.
@@ -130,11 +131,27 @@ Operator-facing reports should surface this through
 drill into `preserved_target_features` and `blocked_field_groups` only when
 needed.
 
+## Source-exact ordinary inventory profiles
+
+`chrono_trigger.ds.source_inventory` and `chrono_trigger.snes.source_inventory`
+replace the ordinary bag with shared source counts, including removing items
+absent from the source. Both slots need checksum-valid raw inventory evidence.
+Unknown/dummy/DS-only IDs, duplicates, half-empty entries, wrong DS categories,
+counts above 99, and nonzero DS ordinary fourth bytes reject output. Key bytes
+stay at their target positions; genuine source-key differences remain reported.
+
+The corrected crosswalk applies to every profile: SNES `BD..CF` are consumables,
+while `D0..E7` map to DS keys `5001..5018`. This fixes barter-material category
+placement and the old Pendant mismatch. See the
+[inventory contract](../implementation/inventory-merge-design.md) and
+[ROM evidence](../../data/inventory_transport_evidence.json).
+
 ## Experimental Cathedral checkpoint ownership
 
 The opt-in `chrono_trigger.ds.cathedral_experimental` and
 `chrono_trigger.snes.cathedral_experimental` profiles add the same narrow
-transition to their respective default surfaces:
+transition to their respective character/resource surfaces, with the strict
+source-exact ordinary inventory policy:
 
 | State | SNES offset | DS offset | Written value |
 |---|---|---|---|
@@ -144,19 +161,25 @@ transition to their respective default surfaces:
 | Joined mask | `0x5AF` | `0xD41` | `0xE8` |
 | X/Y | `0x5F5/0x5F6` | `0x42A/0x42B` | Decimal `(25,35)`; map stays `0x01F1` |
 
-Source must match either recorded post-Frog native family (pre-organ or the
-separately recorded post-organ/battle save); destination must match the original
-pre-Frog family; both slots must have valid checksums. The six fingerprints retain inventory, other event bits,
-location, roster, and opaque bytes. Exclusions cover only documented owned
-player fields, DS checksum, and proven battle scratch. This is stricter than
-matching a story counter or screen location.
+Source must match a recorded post-Frog family: pre-organ, post-organ/battle, or
+the additional SNES `post_organ_return` family. Destination must match the
+original pre-Frog family; both slots must have valid checksums. Fingerprints
+normalize validated ordinary inventory and documented player fields. SNES uses
+an ordered key projection for hashing only; actual key positions remain
+preserved in the output. DS key bytes and all fourth bytes stay bound.
 
-All character, equipment, name, and tech writes must complete without loss or
-preservation. Failed guards create an error and prevent output. Defaults remain
-unchanged. The [checkpoint model](../../data/cathedral_checkpoint_model.json)
-defines exact masks; [DS scene evidence](../../data/ds_cathedral_scene_evidence.json)
-binds the counter, organ bit, and Frog roster service. Runtime scope is recorded
-in [checkpoint validation](../implementation/cathedral-checkpoint-validation.md).
+Proven battle scratch and SNES menu/battle RNG `0x5AD` are excluded from the
+fingerprint. Other event bits, location, roster, and opaque bytes stay bound;
+the extra SNES family records a different secondary X rather than relaxing
+secondary-location ownership.
+
+All character, equipment, name, tech, and ordinary inventory writes must
+complete without loss or preservation. Template key preservation is explicit.
+Failed guards create an error and prevent output. The
+[checkpoint model](../../data/cathedral_checkpoint_model.json) defines exact
+masks; [DS scene evidence](../../data/ds_cathedral_scene_evidence.json) binds the
+counter, organ bit, and Frog roster service. Runtime scope is recorded in
+[checkpoint validation](../implementation/cathedral-checkpoint-validation.md).
 No arbitrary roster, chapter, map, or whole event-buffer transport is enabled.
 
 Runtime acceptance passed for this recorded family: forward DS load, organ

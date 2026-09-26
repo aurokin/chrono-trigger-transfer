@@ -261,15 +261,33 @@ def test_snes_slot_writer_rejects_invalid_templates_and_plans() -> None:
         ),
         issues=(
             PlanIssue(
-                field_group="names",
+                field_group="checkpoint",
                 classification="blocked",
                 severity="error",
-                message="bad",
+                message="source checkpoint is not recognized",
+            ),
+            PlanIssue(
+                field_group="inventory",
+                field="canonical.inventory.items",
+                classification="blocked",
+                severity="error",
+                message="source item has no target mapping",
+            ),
+            PlanIssue(
+                field_group="progress",
+                classification="preserve_target",
+                severity="warning",
+                message="target location retained",
             ),
         ),
     )
-    with pytest.raises(SnesSlotWriterError, match="error-level issues"):
-        writer.apply_plan(_make_raw_file(), error_issue)
+    with pytest.raises(SnesSlotWriterError, match="error-level issues") as exc_info:
+        writer.apply_plan(b"", error_issue)
+    assert str(exc_info.value) == (
+        "cannot apply conversion plan with error-level issues: "
+        "checkpoint: source checkpoint is not recognized; "
+        "canonical.inventory.items: source item has no target mapping"
+    )
 
     missing_target_slot = ConversionPlan(
         meta=PlanMeta(

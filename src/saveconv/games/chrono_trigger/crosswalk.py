@@ -4,13 +4,14 @@ from __future__ import annotations
 
 from typing import Final, NamedTuple
 
-# SNES ID ranges per category (inclusive)
+# SNES ID ranges per DS category (inclusive). The DS legacy-ID converter
+# routes D0..D4 barter items into the key array: data/inventory_transport_evidence.json.
 WEAPON_RANGE: Final[tuple[int, int]] = (0x01, 0x55)
 ARMOR_RANGE: Final[tuple[int, int]] = (0x5B, 0x7A)
 HELMET_RANGE: Final[tuple[int, int]] = (0x7C, 0x93)
 ACCESSORY_RANGE: Final[tuple[int, int]] = (0x95, 0xBB)
-CONSUMABLE_RANGE: Final[tuple[int, int]] = (0xBD, 0xD4)
-KEY_ITEM_RANGE: Final[tuple[int, int]] = (0xD5, 0xE7)
+CONSUMABLE_RANGE: Final[tuple[int, int]] = (0xBD, 0xCF)
+KEY_ITEM_RANGE: Final[tuple[int, int]] = (0xD0, 0xE7)
 
 # SNES weapon dummy IDs (no DS equivalent)
 WEAPON_DUMMIES: Final[frozenset[int]] = frozenset(

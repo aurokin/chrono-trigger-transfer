@@ -50,7 +50,7 @@ def test_snes_to_ds_item_maps_every_supported_category() -> None:
         DS_CONSUMABLE_PREFIX | 0x0001,
         "consumable",
     )
-    assert snes_to_ds_item(0xD5) == CrosswalkResult(
+    assert snes_to_ds_item(0xD0) == CrosswalkResult(
         DS_KEY_ITEM_PREFIX | 0x0001,
         "key_item",
     )
@@ -72,7 +72,7 @@ def test_ds_to_snes_shared_item_maps_shared_ids_back_to_snes() -> None:
     assert ds_to_snes_shared_item(DS_CONSUMABLE_PREFIX | 0x0001) == CrosswalkResult(
         0xBD, "consumable"
     )
-    assert ds_to_snes_shared_item(DS_KEY_ITEM_PREFIX | 0x0001) == CrosswalkResult(0xD5, "key_item")
+    assert ds_to_snes_shared_item(DS_KEY_ITEM_PREFIX | 0x0001) == CrosswalkResult(0xD0, "key_item")
 
 
 def test_ds_to_snes_shared_item_rejects_ds_exclusive_dummy_and_unknown_ids() -> None:
@@ -88,3 +88,14 @@ def test_ds_to_snes_shared_item_rejects_ds_exclusive_dummy_and_unknown_ids() -> 
 @pytest.mark.parametrize("ds_id", [-1, 0x0102, 0x1101, 0x2101, 0x3101, 0x4101, 0x5101, 0x10001])
 def test_ds_to_snes_shared_item_does_not_alias_malformed_ids(ds_id: int) -> None:
     assert ds_to_snes_shared_item(ds_id) is None
+
+
+def test_rom_confirmed_barter_and_pendant_boundary() -> None:
+    # DS ARM9 02040238 converts legacy IDs directly; both ROM name tables agree.
+    assert snes_to_ds_item(0xCF) == CrosswalkResult(0x4013, "consumable")
+    assert ds_to_snes_shared_item(0x4014) is None
+    for snes_id in range(0xD0, 0xE8):
+        ds_id = 0x5001 + snes_id - 0xD0
+        assert snes_to_ds_item(snes_id) == CrosswalkResult(ds_id, "key_item")
+        assert ds_to_snes_shared_item(ds_id) == CrosswalkResult(snes_id, "key_item")
+    assert snes_to_ds_item(0xD6) == CrosswalkResult(0x5007, "key_item")

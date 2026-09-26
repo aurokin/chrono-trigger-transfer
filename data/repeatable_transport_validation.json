@@ -1,0 +1,2156 @@
+{
+  "version": 1,
+  "date_local": "2026-09-25",
+  "status": "bounded_repeated_ordinary_inventory_transport_passed",
+  "scope": "SNES -> DS purchase -> SNES depletion -> DS, with normal save and fresh-process reload on both returned platforms; separate DS depletion branch.",
+  "runtime": {
+    "frontend": "RetroArch 1.22.2",
+    "ds_core": "melonDS DS 1.2.0",
+    "snes_core": "Snes9x 1.63 fae2fea",
+    "region": "US",
+    "savestates_used": false,
+    "manual_save_or_ram_gameplay_patches": false,
+    "isolated_processes_stopped": true
+  },
+  "conversions": [
+    {
+      "source": "native_snes_source",
+      "template": "original_ds_template",
+      "output": "forward_checkpoint_output",
+      "profile": "chrono_trigger.ds.cathedral_experimental",
+      "report": "forward.report.json"
+    },
+    {
+      "source": "ds_shelter_purchased",
+      "template": "native_snes_source",
+      "output": "snes_purchased_return",
+      "profile": "chrono_trigger.snes.source_inventory",
+      "report": "reverse-purchased.report.json"
+    },
+    {
+      "source": "snes_shelter_consumed",
+      "template": "ds_shelter_purchased",
+      "output": "ds_consumed_return",
+      "profile": "chrono_trigger.ds.source_inventory",
+      "report": "forward-consumed.report.json"
+    }
+  ],
+  "observations": [
+    "Initial source includes Revive2 earned in the previous recorded SNES battle. The post-organ checkpoint output loaded on DS with AthenianWater2.",
+    "Normal DS Potion use changed quantity21 to20 and CronoHP44 to94. Cathedral exit and road travel reached Truce Market.",
+    "Normal DS purchase changed Shelter0 to1 and gold1820 to1670; the party saved in DSslot1.",
+    "Separate DS branch consumed the sole Shelter, restored active HP135/101/128 and MP18/18/17, and saved normally. A fresh process showed those HP/gold values on the load screen; subsequent branch gameplay was not observed.",
+    "The purchased DS save converted into the prior post-organ SNES save. Normal SNES load showed Tonic20, Heal7, Revive2, Shelter1 and Pendant1.",
+    "Normal SNES use depleted Shelter1 to0 and restored active HP/MP. A normal slot2 save and fresh process loaded the world and bag with Shelter absent.",
+    "That game-written SNES save converted into the older DS purchase save, whose template still contained Shelter1. DS gameplay loaded Potion20, Panacea7, AthenianWater2 and no Shelter.",
+    "The final DS state saved normally and reloaded in a fresh process; world, bag quantities, absence of Shelter and healed active HP/MP were observed.",
+    "DS native depletion clears all four bytes of the consumed entry. SNES native depletion clears both item ID and quantity. No half-empty entry was produced in these two observations."
+  ],
+  "limits": [
+    "Ordinary-inventory profiles retain template progression and keys. Both return templates were already at the same post-organ story stage; SNES returned to Cathedral and DS to Truce according to each template.",
+    "The Truce shop save is not a recognized Cathedral checkpoint source. The experimental profile rejects it with a named checkpoint error and no output; no event/location guard was broadened for travel.",
+    "No new battles or story events were exercised in this iteration; the starting battle award is inherited from the prior documented runtime.",
+    "No general story/location transport, key migration, DS-exclusive inventory transport, other region/ROM version, or indefinite playthrough claim."
+  ],
+  "native_depletion": {
+    "ds": {
+      "artifact": "ds_shelter_consumed_branch",
+      "slot_offset": 2824,
+      "empty_entry_hex": "00000000"
+    },
+    "snes": {
+      "artifact": "snes_shelter_consumed",
+      "id_slot_offset": 7,
+      "count_slot_offset": 263,
+      "empty_id": 0,
+      "empty_count": 0
+    }
+  },
+  "offline_checks": {
+    "manifest": {
+      "path": "data/repeatable_transport_cases.json",
+      "size_bytes": 5436,
+      "sha256": "485f93b6d386d3a07965dbc3bb289307394831178224fbf9946a908b0d97e25b"
+    },
+    "passed": true,
+    "cases": [
+      {
+        "id": "snes-to-ds-source_inventory-earned-items",
+        "passed": true,
+        "checks": {
+          "input_hashes": true,
+          "output_size": true,
+          "selected_checksum": true,
+          "declared_byte_changes_only": true,
+          "ordinary_counts": true
+        }
+      },
+      {
+        "id": "snes-to-ds-cathedral_experimental-earned-items",
+        "passed": true,
+        "checks": {
+          "input_hashes": true,
+          "output_size": true,
+          "selected_checksum": true,
+          "declared_byte_changes_only": true,
+          "ordinary_counts": true
+        }
+      },
+      {
+        "id": "ds-to-snes-source_inventory-earned-items",
+        "passed": true,
+        "checks": {
+          "input_hashes": true,
+          "output_size": true,
+          "selected_checksum": true,
+          "declared_byte_changes_only": true,
+          "ordinary_counts": true
+        }
+      },
+      {
+        "id": "ds-to-snes-cathedral_experimental-earned-items",
+        "passed": true,
+        "checks": {
+          "input_hashes": true,
+          "output_size": true,
+          "selected_checksum": true,
+          "declared_byte_changes_only": true,
+          "ordinary_counts": true
+        }
+      },
+      {
+        "id": "ds-to-snes-source_inventory-purchased-shelter",
+        "passed": true,
+        "checks": {
+          "input_hashes": true,
+          "output_size": true,
+          "selected_checksum": true,
+          "declared_byte_changes_only": true,
+          "ordinary_counts": true
+        }
+      },
+      {
+        "id": "ds-to-snes-source_inventory-consumed-shelter",
+        "passed": true,
+        "checks": {
+          "input_hashes": true,
+          "output_size": true,
+          "selected_checksum": true,
+          "declared_byte_changes_only": true,
+          "ordinary_counts": true
+        }
+      },
+      {
+        "id": "snes-to-ds-source_inventory-consumed-shelter",
+        "passed": true,
+        "checks": {
+          "input_hashes": true,
+          "output_size": true,
+          "selected_checksum": true,
+          "declared_byte_changes_only": true,
+          "ordinary_counts": true
+        }
+      }
+    ]
+  },
+  "checkpoint_rejection": {
+    "argv": [
+      "uv",
+      "run",
+      "ct-convert",
+      "ds-to-snes",
+      "--ds",
+      "local-data/runtime-probe/repeatable-transport-20260925/ds-shelter-purchased.sav",
+      "--ds-slot",
+      "1",
+      "--snes-template",
+      "local-data/runtime-probe/character-fidelity-20260921/story-snes-before.srm",
+      "--snes-slot",
+      "2",
+      "--target-profile",
+      "chrono_trigger.snes.cathedral_experimental",
+      "--out",
+      "local-data/runtime-probe/repeatable-transport-20260925/rejected-shop-checkpoint.srm"
+    ],
+    "returncode": 2,
+    "stdout": "",
+    "stderr": "error: cannot apply conversion plan with error-level issues: canonical.progress.story_state: Source does not match a recorded post-Frog Cathedral checkpoint family\n",
+    "output_exists": false
+  },
+  "save_states": {
+    "native_snes_source": {
+      "path": "local-data/runtime-probe/story-transport-20260925/roundtrip-return-game-saved.srm",
+      "size_bytes": 8192,
+      "sha256": "7770666f4b768b709a0eb7b8d7694b5041c88c538d15aba10fec2e23a8745bee",
+      "format": "snes-raw",
+      "slot": 2,
+      "checksum_valid": true,
+      "ordinary_counts_common_snes_ids": {
+        "31": 1,
+        "149": 1,
+        "151": 1,
+        "189": 21,
+        "198": 7,
+        "199": 2
+      },
+      "template_owned_keys_native": [
+        {
+          "item_id": 214,
+          "count": 1,
+          "index": 6
+        }
+      ],
+      "resources": {
+        "gold": 1820,
+        "save_count": 7,
+        "silver_points": null,
+        "cat_food": null
+      },
+      "active_party": {
+        "active": [
+          "Crono",
+          "Lucca",
+          "Frog"
+        ]
+      },
+      "active_characters": {
+        "Crono": {
+          "level": 6,
+          "exp": 504,
+          "next_level_exp": 116,
+          "total_tp": 160,
+          "next_tech_tp": 0,
+          "current_hp": 44,
+          "max_hp": 135,
+          "base_max_hp": 135,
+          "current_mp": 18,
+          "max_mp": 18,
+          "stats": {
+            "baseline_power": 6,
+            "baseline_stamina": 8,
+            "baseline_hit": 8,
+            "baseline_evade": 8,
+            "baseline_magic": 5,
+            "baseline_magdef": 2,
+            "base_power": 13,
+            "base_stamina": 16,
+            "base_speed": 12,
+            "base_magic": 7,
+            "base_hit": 9,
+            "base_evade": 9,
+            "base_magdef": 10,
+            "current_power": 15,
+            "current_stamina": 16,
+            "current_speed": 12,
+            "current_magic": 7,
+            "current_hit": 9,
+            "current_evade": 9,
+            "current_magdef": 10,
+            "current_attack": 23,
+            "current_defense": 34
+          },
+          "equipment": {
+            "weapon": 2,
+            "helmet": 125,
+            "armor": 92,
+            "accessory": 151
+          }
+        },
+        "Lucca": {
+          "level": 4,
+          "exp": 231,
+          "next_level_exp": 9,
+          "total_tp": 62,
+          "next_tech_tp": 4,
+          "current_hp": 64,
+          "max_hp": 101,
+          "base_max_hp": 101,
+          "current_mp": 18,
+          "max_mp": 18,
+          "stats": {
+            "baseline_power": 2,
+            "baseline_stamina": 6,
+            "baseline_hit": 8,
+            "baseline_evade": 7,
+            "baseline_magic": 8,
+            "baseline_magdef": 7,
+            "base_power": 2,
+            "base_stamina": 8,
+            "base_speed": 6,
+            "base_magic": 11,
+            "base_hit": 9,
+            "base_evade": 7,
+            "base_magdef": 12,
+            "current_power": 2,
+            "current_stamina": 8,
+            "current_speed": 6,
+            "current_magic": 11,
+            "current_hit": 9,
+            "current_evade": 7,
+            "current_magdef": 12,
+            "current_attack": 10,
+            "current_defense": 26
+          },
+          "equipment": {
+            "weapon": 32,
+            "helmet": 125,
+            "armor": 92,
+            "accessory": 164
+          }
+        },
+        "Frog": {
+          "level": 5,
+          "exp": 272,
+          "next_level_exp": 128,
+          "total_tp": 16,
+          "next_tech_tp": 11,
+          "current_hp": 128,
+          "max_hp": 128,
+          "base_max_hp": 128,
+          "current_mp": 17,
+          "max_mp": 17,
+          "stats": {
+            "baseline_power": 4,
+            "baseline_stamina": 8,
+            "baseline_hit": 8,
+            "baseline_evade": 8,
+            "baseline_magic": 6,
+            "baseline_magdef": 3,
+            "base_power": 9,
+            "base_stamina": 14,
+            "base_speed": 11,
+            "base_magic": 8,
+            "base_hit": 9,
+            "base_evade": 9,
+            "base_magdef": 9,
+            "current_power": 11,
+            "current_stamina": 14,
+            "current_speed": 11,
+            "current_magic": 8,
+            "current_hit": 9,
+            "current_evade": 9,
+            "current_magdef": 9,
+            "current_attack": 18,
+            "current_defense": 38
+          },
+          "equipment": {
+            "weapon": 59,
+            "helmet": 125,
+            "armor": 93,
+            "accessory": 151
+          }
+        }
+      },
+      "checkpoint": {
+        "fingerprint_sha256": "f1128a72d54aba51ee84c909342ef759d7cdb5cf3c740d1d6e740d59f30f0af1",
+        "story_counter": 21,
+        "map_id": 497,
+        "x": 25,
+        "y": 35,
+        "roster": [
+          0,
+          2,
+          4,
+          1,
+          128,
+          128,
+          128,
+          128,
+          128
+        ],
+        "joined_mask": 232
+      }
+    },
+    "original_ds_template": {
+      "path": "local-data/runtime-probe/character-fidelity-20260921/before.sav",
+      "size_bytes": 65536,
+      "sha256": "68d5349d1fa925a752c7dec0b481ea3c749dbb05bd3e137479f3a8e00fc1e66a",
+      "format": "ds-raw",
+      "slot": 1,
+      "checksum_valid": true,
+      "ordinary_counts_common_snes_ids": {
+        "151": 1,
+        "189": 2
+      },
+      "template_owned_keys_native": [
+        {
+          "item_id": 20487,
+          "count": 1,
+          "index": 0
+        }
+      ],
+      "resources": {
+        "gold": 619,
+        "save_count": 1,
+        "silver_points": 15,
+        "cat_food": 0
+      },
+      "active_party": {
+        "active": [
+          "Crono",
+          "Lucca"
+        ]
+      },
+      "active_characters": {
+        "Crono": {
+          "level": 2,
+          "exp": 42,
+          "next_level_exp": 18,
+          "total_tp": 15,
+          "next_tech_tp": 78,
+          "current_hp": 83,
+          "max_hp": 83,
+          "base_max_hp": 83,
+          "current_mp": 10,
+          "max_mp": 10,
+          "stats": {
+            "baseline_power": 5,
+            "baseline_stamina": 8,
+            "baseline_hit": 8,
+            "baseline_evade": 8,
+            "baseline_magic": 5,
+            "baseline_magdef": 2,
+            "base_power": 6,
+            "base_stamina": 9,
+            "base_speed": 12,
+            "base_magic": 5,
+            "base_hit": 8,
+            "base_evade": 8,
+            "base_magdef": 3,
+            "current_power": 6,
+            "current_stamina": 9,
+            "current_speed": 13,
+            "current_magic": 5,
+            "current_hit": 8,
+            "current_evade": 8,
+            "current_magdef": 3,
+            "current_attack": 9,
+            "current_defense": 17
+          },
+          "equipment": {
+            "weapon": 1,
+            "armor": 4097,
+            "helmet": 8193,
+            "accessory": 12289
+          }
+        },
+        "Lucca": {
+          "level": 2,
+          "exp": 20,
+          "next_level_exp": 40,
+          "total_tp": 0,
+          "next_tech_tp": 10,
+          "current_hp": 75,
+          "max_hp": 75,
+          "base_max_hp": 75,
+          "current_mp": 14,
+          "max_mp": 14,
+          "stats": {
+            "baseline_power": 2,
+            "baseline_stamina": 6,
+            "baseline_hit": 8,
+            "baseline_evade": 7,
+            "baseline_magic": 8,
+            "baseline_magdef": 7,
+            "base_power": 2,
+            "base_stamina": 6,
+            "base_speed": 6,
+            "base_magic": 8,
+            "base_hit": 8,
+            "base_evade": 8,
+            "base_magdef": 10,
+            "current_power": 2,
+            "current_stamina": 6,
+            "current_speed": 6,
+            "current_magic": 8,
+            "current_hit": 8,
+            "current_evade": 8,
+            "current_magdef": 10,
+            "current_attack": 8,
+            "current_defense": 19
+          },
+          "equipment": {
+            "weapon": 31,
+            "armor": 4098,
+            "helmet": 8193,
+            "accessory": 12304
+          }
+        },
+        "Frog": {
+          "level": 5,
+          "exp": 240,
+          "next_level_exp": 160,
+          "total_tp": 12,
+          "next_tech_tp": 15,
+          "current_hp": 128,
+          "max_hp": 128,
+          "base_max_hp": 128,
+          "current_mp": 17,
+          "max_mp": 17,
+          "stats": {
+            "baseline_power": 4,
+            "baseline_stamina": 8,
+            "baseline_hit": 8,
+            "baseline_evade": 8,
+            "baseline_magic": 6,
+            "baseline_magdef": 3,
+            "base_power": 9,
+            "base_stamina": 14,
+            "base_speed": 11,
+            "base_magic": 8,
+            "base_hit": 9,
+            "base_evade": 9,
+            "base_magdef": 9,
+            "current_power": 11,
+            "current_stamina": 14,
+            "current_speed": 11,
+            "current_magic": 8,
+            "current_hit": 9,
+            "current_evade": 9,
+            "current_magdef": 9,
+            "current_attack": 18,
+            "current_defense": 38
+          },
+          "equipment": {
+            "weapon": 59,
+            "armor": 4099,
+            "helmet": 8194,
+            "accessory": 12291
+          }
+        }
+      },
+      "checkpoint": {
+        "fingerprint_sha256": "2c5efc97dc8da1a60b8b05f1cc90e06ac611b9b821d727091aaf13bfd18eb9cb",
+        "story_counter": 18,
+        "map_id": 497,
+        "x": 35,
+        "y": 26,
+        "roster": [
+          0,
+          2,
+          128,
+          1,
+          128,
+          128,
+          128,
+          128,
+          128
+        ],
+        "joined_mask": 224
+      }
+    },
+    "forward_checkpoint_output": {
+      "path": "local-data/runtime-probe/repeatable-transport-20260925/forward.sav",
+      "size_bytes": 65536,
+      "sha256": "167bdcda851a623dbc41da7e3da17eae029535e82fefa538658fc60e07ef6333",
+      "format": "ds-raw",
+      "slot": 1,
+      "checksum_valid": true,
+      "ordinary_counts_common_snes_ids": {
+        "31": 1,
+        "149": 1,
+        "151": 1,
+        "189": 21,
+        "198": 7,
+        "199": 2
+      },
+      "template_owned_keys_native": [
+        {
+          "item_id": 20487,
+          "count": 1,
+          "index": 0
+        }
+      ],
+      "resources": {
+        "gold": 1820,
+        "save_count": 7,
+        "silver_points": 15,
+        "cat_food": 0
+      },
+      "active_party": {
+        "active": [
+          "Crono",
+          "Lucca",
+          "Frog"
+        ]
+      },
+      "active_characters": {
+        "Crono": {
+          "level": 6,
+          "exp": 504,
+          "next_level_exp": 116,
+          "total_tp": 160,
+          "next_tech_tp": 0,
+          "current_hp": 44,
+          "max_hp": 135,
+          "base_max_hp": 135,
+          "current_mp": 18,
+          "max_mp": 18,
+          "stats": {
+            "baseline_power": 6,
+            "baseline_stamina": 8,
+            "baseline_hit": 8,
+            "baseline_evade": 8,
+            "baseline_magic": 5,
+            "baseline_magdef": 2,
+            "base_power": 13,
+            "base_stamina": 16,
+            "base_speed": 12,
+            "base_magic": 7,
+            "base_hit": 9,
+            "base_evade": 9,
+            "base_magdef": 10,
+            "current_power": 15,
+            "current_stamina": 16,
+            "current_speed": 12,
+            "current_magic": 7,
+            "current_hit": 9,
+            "current_evade": 9,
+            "current_magdef": 10,
+            "current_attack": 23,
+            "current_defense": 34
+          },
+          "equipment": {
+            "weapon": 2,
+            "armor": 4098,
+            "helmet": 8194,
+            "accessory": 12291
+          }
+        },
+        "Lucca": {
+          "level": 4,
+          "exp": 231,
+          "next_level_exp": 9,
+          "total_tp": 62,
+          "next_tech_tp": 4,
+          "current_hp": 64,
+          "max_hp": 101,
+          "base_max_hp": 101,
+          "current_mp": 18,
+          "max_mp": 18,
+          "stats": {
+            "baseline_power": 2,
+            "baseline_stamina": 6,
+            "baseline_hit": 8,
+            "baseline_evade": 7,
+            "baseline_magic": 8,
+            "baseline_magdef": 7,
+            "base_power": 2,
+            "base_stamina": 8,
+            "base_speed": 6,
+            "base_magic": 11,
+            "base_hit": 9,
+            "base_evade": 7,
+            "base_magdef": 12,
+            "current_power": 2,
+            "current_stamina": 8,
+            "current_speed": 6,
+            "current_magic": 11,
+            "current_hit": 9,
+            "current_evade": 7,
+            "current_magdef": 12,
+            "current_attack": 10,
+            "current_defense": 26
+          },
+          "equipment": {
+            "weapon": 32,
+            "armor": 4098,
+            "helmet": 8194,
+            "accessory": 12304
+          }
+        },
+        "Frog": {
+          "level": 5,
+          "exp": 272,
+          "next_level_exp": 128,
+          "total_tp": 16,
+          "next_tech_tp": 11,
+          "current_hp": 128,
+          "max_hp": 128,
+          "base_max_hp": 128,
+          "current_mp": 17,
+          "max_mp": 17,
+          "stats": {
+            "baseline_power": 4,
+            "baseline_stamina": 8,
+            "baseline_hit": 8,
+            "baseline_evade": 8,
+            "baseline_magic": 6,
+            "baseline_magdef": 3,
+            "base_power": 9,
+            "base_stamina": 14,
+            "base_speed": 11,
+            "base_magic": 8,
+            "base_hit": 9,
+            "base_evade": 9,
+            "base_magdef": 9,
+            "current_power": 11,
+            "current_stamina": 14,
+            "current_speed": 11,
+            "current_magic": 8,
+            "current_hit": 9,
+            "current_evade": 9,
+            "current_magdef": 9,
+            "current_attack": 18,
+            "current_defense": 38
+          },
+          "equipment": {
+            "weapon": 59,
+            "armor": 4099,
+            "helmet": 8194,
+            "accessory": 12291
+          }
+        }
+      },
+      "checkpoint": {
+        "fingerprint_sha256": "ecfe3259292b7b9d668791fe2f9f73177a20a2b389b143488cc53cf6023922e4",
+        "story_counter": 21,
+        "map_id": 497,
+        "x": 25,
+        "y": 35,
+        "roster": [
+          0,
+          2,
+          4,
+          1,
+          128,
+          128,
+          128,
+          128,
+          128
+        ],
+        "joined_mask": 232
+      }
+    },
+    "ds_potion_used": {
+      "path": "local-data/runtime-probe/repeatable-transport-20260925/ds-potion-used.sav",
+      "size_bytes": 65536,
+      "sha256": "7a5144e173be687a01e91ed5e4f2482c05d42d24a330465ef4843d18a4c7f19d",
+      "format": "ds-raw",
+      "slot": 1,
+      "checksum_valid": true,
+      "ordinary_counts_common_snes_ids": {
+        "31": 1,
+        "149": 1,
+        "151": 1,
+        "189": 20,
+        "198": 7,
+        "199": 2
+      },
+      "template_owned_keys_native": [
+        {
+          "item_id": 20487,
+          "count": 1,
+          "index": 0
+        }
+      ],
+      "resources": {
+        "gold": 1820,
+        "save_count": 8,
+        "silver_points": 15,
+        "cat_food": 0
+      },
+      "active_party": {
+        "active": [
+          "Crono",
+          "Lucca",
+          "Frog"
+        ]
+      },
+      "active_characters": {
+        "Crono": {
+          "level": 6,
+          "exp": 504,
+          "next_level_exp": 116,
+          "total_tp": 160,
+          "next_tech_tp": 0,
+          "current_hp": 94,
+          "max_hp": 135,
+          "base_max_hp": 135,
+          "current_mp": 18,
+          "max_mp": 18,
+          "stats": {
+            "baseline_power": 6,
+            "baseline_stamina": 8,
+            "baseline_hit": 8,
+            "baseline_evade": 8,
+            "baseline_magic": 5,
+            "baseline_magdef": 2,
+            "base_power": 13,
+            "base_stamina": 16,
+            "base_speed": 12,
+            "base_magic": 7,
+            "base_hit": 9,
+            "base_evade": 9,
+            "base_magdef": 10,
+            "current_power": 15,
+            "current_stamina": 16,
+            "current_speed": 12,
+            "current_magic": 7,
+            "current_hit": 9,
+            "current_evade": 9,
+            "current_magdef": 10,
+            "current_attack": 23,
+            "current_defense": 34
+          },
+          "equipment": {
+            "weapon": 2,
+            "armor": 4098,
+            "helmet": 8194,
+            "accessory": 12291
+          }
+        },
+        "Lucca": {
+          "level": 4,
+          "exp": 231,
+          "next_level_exp": 9,
+          "total_tp": 62,
+          "next_tech_tp": 4,
+          "current_hp": 64,
+          "max_hp": 101,
+          "base_max_hp": 101,
+          "current_mp": 18,
+          "max_mp": 18,
+          "stats": {
+            "baseline_power": 2,
+            "baseline_stamina": 6,
+            "baseline_hit": 8,
+            "baseline_evade": 7,
+            "baseline_magic": 8,
+            "baseline_magdef": 7,
+            "base_power": 2,
+            "base_stamina": 8,
+            "base_speed": 6,
+            "base_magic": 11,
+            "base_hit": 9,
+            "base_evade": 7,
+            "base_magdef": 12,
+            "current_power": 2,
+            "current_stamina": 8,
+            "current_speed": 6,
+            "current_magic": 11,
+            "current_hit": 9,
+            "current_evade": 7,
+            "current_magdef": 12,
+            "current_attack": 10,
+            "current_defense": 26
+          },
+          "equipment": {
+            "weapon": 32,
+            "armor": 4098,
+            "helmet": 8194,
+            "accessory": 12304
+          }
+        },
+        "Frog": {
+          "level": 5,
+          "exp": 272,
+          "next_level_exp": 128,
+          "total_tp": 16,
+          "next_tech_tp": 11,
+          "current_hp": 128,
+          "max_hp": 128,
+          "base_max_hp": 128,
+          "current_mp": 17,
+          "max_mp": 17,
+          "stats": {
+            "baseline_power": 4,
+            "baseline_stamina": 8,
+            "baseline_hit": 8,
+            "baseline_evade": 8,
+            "baseline_magic": 6,
+            "baseline_magdef": 3,
+            "base_power": 9,
+            "base_stamina": 14,
+            "base_speed": 11,
+            "base_magic": 8,
+            "base_hit": 9,
+            "base_evade": 9,
+            "base_magdef": 9,
+            "current_power": 11,
+            "current_stamina": 14,
+            "current_speed": 11,
+            "current_magic": 8,
+            "current_hit": 9,
+            "current_evade": 9,
+            "current_magdef": 9,
+            "current_attack": 18,
+            "current_defense": 38
+          },
+          "equipment": {
+            "weapon": 59,
+            "armor": 4099,
+            "helmet": 8194,
+            "accessory": 12291
+          }
+        }
+      },
+      "checkpoint": {
+        "fingerprint_sha256": "7ef76256be337832480abbc98c43499b200e3cd5b6504b2666fc8a1e665efd6e",
+        "story_counter": 21,
+        "map_id": 497,
+        "x": 23,
+        "y": 35,
+        "roster": [
+          0,
+          2,
+          4,
+          1,
+          128,
+          128,
+          128,
+          128,
+          128
+        ],
+        "joined_mask": 232
+      }
+    },
+    "ds_shelter_purchased": {
+      "path": "local-data/runtime-probe/repeatable-transport-20260925/ds-shelter-purchased.sav",
+      "size_bytes": 65536,
+      "sha256": "d79624a4c1aaedec7c164ccbc9c81cfb4282ca0e47f6c83ddcac2f379b8217fe",
+      "format": "ds-raw",
+      "slot": 1,
+      "checksum_valid": true,
+      "ordinary_counts_common_snes_ids": {
+        "31": 1,
+        "149": 1,
+        "151": 1,
+        "189": 20,
+        "198": 7,
+        "199": 2,
+        "200": 1
+      },
+      "template_owned_keys_native": [
+        {
+          "item_id": 20487,
+          "count": 1,
+          "index": 0
+        }
+      ],
+      "resources": {
+        "gold": 1670,
+        "save_count": 9,
+        "silver_points": 15,
+        "cat_food": 0
+      },
+      "active_party": {
+        "active": [
+          "Crono",
+          "Lucca",
+          "Frog"
+        ]
+      },
+      "active_characters": {
+        "Crono": {
+          "level": 6,
+          "exp": 504,
+          "next_level_exp": 116,
+          "total_tp": 160,
+          "next_tech_tp": 0,
+          "current_hp": 94,
+          "max_hp": 135,
+          "base_max_hp": 135,
+          "current_mp": 18,
+          "max_mp": 18,
+          "stats": {
+            "baseline_power": 6,
+            "baseline_stamina": 8,
+            "baseline_hit": 8,
+            "baseline_evade": 8,
+            "baseline_magic": 5,
+            "baseline_magdef": 2,
+            "base_power": 13,
+            "base_stamina": 16,
+            "base_speed": 12,
+            "base_magic": 7,
+            "base_hit": 9,
+            "base_evade": 9,
+            "base_magdef": 10,
+            "current_power": 15,
+            "current_stamina": 16,
+            "current_speed": 12,
+            "current_magic": 7,
+            "current_hit": 9,
+            "current_evade": 9,
+            "current_magdef": 10,
+            "current_attack": 23,
+            "current_defense": 34
+          },
+          "equipment": {
+            "weapon": 2,
+            "armor": 4098,
+            "helmet": 8194,
+            "accessory": 12291
+          }
+        },
+        "Lucca": {
+          "level": 4,
+          "exp": 231,
+          "next_level_exp": 9,
+          "total_tp": 62,
+          "next_tech_tp": 4,
+          "current_hp": 64,
+          "max_hp": 101,
+          "base_max_hp": 101,
+          "current_mp": 18,
+          "max_mp": 18,
+          "stats": {
+            "baseline_power": 2,
+            "baseline_stamina": 6,
+            "baseline_hit": 8,
+            "baseline_evade": 7,
+            "baseline_magic": 8,
+            "baseline_magdef": 7,
+            "base_power": 2,
+            "base_stamina": 8,
+            "base_speed": 6,
+            "base_magic": 11,
+            "base_hit": 9,
+            "base_evade": 7,
+            "base_magdef": 12,
+            "current_power": 2,
+            "current_stamina": 8,
+            "current_speed": 6,
+            "current_magic": 11,
+            "current_hit": 9,
+            "current_evade": 7,
+            "current_magdef": 12,
+            "current_attack": 10,
+            "current_defense": 26
+          },
+          "equipment": {
+            "weapon": 32,
+            "armor": 4098,
+            "helmet": 8194,
+            "accessory": 12304
+          }
+        },
+        "Frog": {
+          "level": 5,
+          "exp": 272,
+          "next_level_exp": 128,
+          "total_tp": 16,
+          "next_tech_tp": 11,
+          "current_hp": 128,
+          "max_hp": 128,
+          "base_max_hp": 128,
+          "current_mp": 17,
+          "max_mp": 17,
+          "stats": {
+            "baseline_power": 4,
+            "baseline_stamina": 8,
+            "baseline_hit": 8,
+            "baseline_evade": 8,
+            "baseline_magic": 6,
+            "baseline_magdef": 3,
+            "base_power": 9,
+            "base_stamina": 14,
+            "base_speed": 11,
+            "base_magic": 8,
+            "base_hit": 9,
+            "base_evade": 9,
+            "base_magdef": 9,
+            "current_power": 11,
+            "current_stamina": 14,
+            "current_speed": 11,
+            "current_magic": 8,
+            "current_hit": 9,
+            "current_evade": 9,
+            "current_magdef": 9,
+            "current_attack": 18,
+            "current_defense": 38
+          },
+          "equipment": {
+            "weapon": 59,
+            "armor": 4099,
+            "helmet": 8194,
+            "accessory": 12291
+          }
+        }
+      },
+      "checkpoint": {
+        "fingerprint_sha256": "c1dba4b1b6859d006b28cf3f3a512a14a0b844cba9c9d6cab3ba556a5350ff8f",
+        "story_counter": 21,
+        "map_id": 497,
+        "x": 46,
+        "y": 41,
+        "roster": [
+          0,
+          2,
+          4,
+          1,
+          128,
+          128,
+          128,
+          128,
+          128
+        ],
+        "joined_mask": 232
+      }
+    },
+    "ds_shelter_consumed_branch": {
+      "path": "local-data/runtime-probe/repeatable-transport-20260925/ds-shelter-consumed.sav",
+      "size_bytes": 65536,
+      "sha256": "7c202e16db7a90ff33a0c90ddff62962c450513fbc9fb63dc8f64e78da1bfe0d",
+      "format": "ds-raw",
+      "slot": 1,
+      "checksum_valid": true,
+      "ordinary_counts_common_snes_ids": {
+        "31": 1,
+        "149": 1,
+        "151": 1,
+        "198": 7,
+        "199": 2,
+        "189": 20
+      },
+      "template_owned_keys_native": [
+        {
+          "item_id": 20487,
+          "count": 1,
+          "index": 0
+        }
+      ],
+      "resources": {
+        "gold": 1670,
+        "save_count": 10,
+        "silver_points": 15,
+        "cat_food": 0
+      },
+      "active_party": {
+        "active": [
+          "Crono",
+          "Lucca",
+          "Frog"
+        ]
+      },
+      "active_characters": {
+        "Crono": {
+          "level": 6,
+          "exp": 504,
+          "next_level_exp": 116,
+          "total_tp": 160,
+          "next_tech_tp": 0,
+          "current_hp": 135,
+          "max_hp": 135,
+          "base_max_hp": 135,
+          "current_mp": 18,
+          "max_mp": 18,
+          "stats": {
+            "baseline_power": 6,
+            "baseline_stamina": 8,
+            "baseline_hit": 8,
+            "baseline_evade": 8,
+            "baseline_magic": 5,
+            "baseline_magdef": 2,
+            "base_power": 13,
+            "base_stamina": 16,
+            "base_speed": 12,
+            "base_magic": 7,
+            "base_hit": 9,
+            "base_evade": 9,
+            "base_magdef": 10,
+            "current_power": 15,
+            "current_stamina": 16,
+            "current_speed": 12,
+            "current_magic": 7,
+            "current_hit": 9,
+            "current_evade": 9,
+            "current_magdef": 10,
+            "current_attack": 23,
+            "current_defense": 34
+          },
+          "equipment": {
+            "weapon": 2,
+            "armor": 4098,
+            "helmet": 8194,
+            "accessory": 12291
+          }
+        },
+        "Lucca": {
+          "level": 4,
+          "exp": 231,
+          "next_level_exp": 9,
+          "total_tp": 62,
+          "next_tech_tp": 4,
+          "current_hp": 101,
+          "max_hp": 101,
+          "base_max_hp": 101,
+          "current_mp": 18,
+          "max_mp": 18,
+          "stats": {
+            "baseline_power": 2,
+            "baseline_stamina": 6,
+            "baseline_hit": 8,
+            "baseline_evade": 7,
+            "baseline_magic": 8,
+            "baseline_magdef": 7,
+            "base_power": 2,
+            "base_stamina": 8,
+            "base_speed": 6,
+            "base_magic": 11,
+            "base_hit": 9,
+            "base_evade": 7,
+            "base_magdef": 12,
+            "current_power": 2,
+            "current_stamina": 8,
+            "current_speed": 6,
+            "current_magic": 11,
+            "current_hit": 9,
+            "current_evade": 7,
+            "current_magdef": 12,
+            "current_attack": 10,
+            "current_defense": 26
+          },
+          "equipment": {
+            "weapon": 32,
+            "armor": 4098,
+            "helmet": 8194,
+            "accessory": 12304
+          }
+        },
+        "Frog": {
+          "level": 5,
+          "exp": 272,
+          "next_level_exp": 128,
+          "total_tp": 16,
+          "next_tech_tp": 11,
+          "current_hp": 128,
+          "max_hp": 128,
+          "base_max_hp": 128,
+          "current_mp": 17,
+          "max_mp": 17,
+          "stats": {
+            "baseline_power": 4,
+            "baseline_stamina": 8,
+            "baseline_hit": 8,
+            "baseline_evade": 8,
+            "baseline_magic": 6,
+            "baseline_magdef": 3,
+            "base_power": 9,
+            "base_stamina": 14,
+            "base_speed": 11,
+            "base_magic": 8,
+            "base_hit": 9,
+            "base_evade": 9,
+            "base_magdef": 9,
+            "current_power": 11,
+            "current_stamina": 14,
+            "current_speed": 11,
+            "current_magic": 8,
+            "current_hit": 9,
+            "current_evade": 9,
+            "current_magdef": 9,
+            "current_attack": 18,
+            "current_defense": 38
+          },
+          "equipment": {
+            "weapon": 59,
+            "armor": 4099,
+            "helmet": 8194,
+            "accessory": 12291
+          }
+        }
+      },
+      "checkpoint": {
+        "fingerprint_sha256": "c1dba4b1b6859d006b28cf3f3a512a14a0b844cba9c9d6cab3ba556a5350ff8f",
+        "story_counter": 21,
+        "map_id": 497,
+        "x": 46,
+        "y": 41,
+        "roster": [
+          0,
+          2,
+          4,
+          1,
+          128,
+          128,
+          128,
+          128,
+          128
+        ],
+        "joined_mask": 232
+      }
+    },
+    "snes_purchased_return": {
+      "path": "local-data/runtime-probe/repeatable-transport-20260925/reverse-purchased.srm",
+      "size_bytes": 8192,
+      "sha256": "9b6902d853c822ff11a4d370c7e031201d776d6f5771dd19e6757224ab4a67d9",
+      "format": "snes-raw",
+      "slot": 2,
+      "checksum_valid": true,
+      "ordinary_counts_common_snes_ids": {
+        "31": 1,
+        "149": 1,
+        "151": 1,
+        "189": 20,
+        "198": 7,
+        "199": 2,
+        "200": 1
+      },
+      "template_owned_keys_native": [
+        {
+          "item_id": 214,
+          "count": 1,
+          "index": 6
+        }
+      ],
+      "resources": {
+        "gold": 1670,
+        "save_count": 9,
+        "silver_points": null,
+        "cat_food": null
+      },
+      "active_party": {
+        "active": [
+          "Crono",
+          "Lucca",
+          "Frog"
+        ]
+      },
+      "active_characters": {
+        "Crono": {
+          "level": 6,
+          "exp": 504,
+          "next_level_exp": 116,
+          "total_tp": 160,
+          "next_tech_tp": 0,
+          "current_hp": 94,
+          "max_hp": 135,
+          "base_max_hp": 135,
+          "current_mp": 18,
+          "max_mp": 18,
+          "stats": {
+            "baseline_power": 6,
+            "baseline_stamina": 8,
+            "baseline_hit": 8,
+            "baseline_evade": 8,
+            "baseline_magic": 5,
+            "baseline_magdef": 2,
+            "base_power": 13,
+            "base_stamina": 16,
+            "base_speed": 12,
+            "base_magic": 7,
+            "base_hit": 9,
+            "base_evade": 9,
+            "base_magdef": 10,
+            "current_power": 15,
+            "current_stamina": 16,
+            "current_speed": 12,
+            "current_magic": 7,
+            "current_hit": 9,
+            "current_evade": 9,
+            "current_magdef": 10,
+            "current_attack": 23,
+            "current_defense": 34
+          },
+          "equipment": {
+            "weapon": 2,
+            "helmet": 125,
+            "armor": 92,
+            "accessory": 151
+          }
+        },
+        "Lucca": {
+          "level": 4,
+          "exp": 231,
+          "next_level_exp": 9,
+          "total_tp": 62,
+          "next_tech_tp": 4,
+          "current_hp": 64,
+          "max_hp": 101,
+          "base_max_hp": 101,
+          "current_mp": 18,
+          "max_mp": 18,
+          "stats": {
+            "baseline_power": 2,
+            "baseline_stamina": 6,
+            "baseline_hit": 8,
+            "baseline_evade": 7,
+            "baseline_magic": 8,
+            "baseline_magdef": 7,
+            "base_power": 2,
+            "base_stamina": 8,
+            "base_speed": 6,
+            "base_magic": 11,
+            "base_hit": 9,
+            "base_evade": 7,
+            "base_magdef": 12,
+            "current_power": 2,
+            "current_stamina": 8,
+            "current_speed": 6,
+            "current_magic": 11,
+            "current_hit": 9,
+            "current_evade": 7,
+            "current_magdef": 12,
+            "current_attack": 10,
+            "current_defense": 26
+          },
+          "equipment": {
+            "weapon": 32,
+            "helmet": 125,
+            "armor": 92,
+            "accessory": 164
+          }
+        },
+        "Frog": {
+          "level": 5,
+          "exp": 272,
+          "next_level_exp": 128,
+          "total_tp": 16,
+          "next_tech_tp": 11,
+          "current_hp": 128,
+          "max_hp": 128,
+          "base_max_hp": 128,
+          "current_mp": 17,
+          "max_mp": 17,
+          "stats": {
+            "baseline_power": 4,
+            "baseline_stamina": 8,
+            "baseline_hit": 8,
+            "baseline_evade": 8,
+            "baseline_magic": 6,
+            "baseline_magdef": 3,
+            "base_power": 9,
+            "base_stamina": 14,
+            "base_speed": 11,
+            "base_magic": 8,
+            "base_hit": 9,
+            "base_evade": 9,
+            "base_magdef": 9,
+            "current_power": 11,
+            "current_stamina": 14,
+            "current_speed": 11,
+            "current_magic": 8,
+            "current_hit": 9,
+            "current_evade": 9,
+            "current_magdef": 9,
+            "current_attack": 18,
+            "current_defense": 38
+          },
+          "equipment": {
+            "weapon": 59,
+            "helmet": 125,
+            "armor": 93,
+            "accessory": 151
+          }
+        }
+      },
+      "checkpoint": {
+        "fingerprint_sha256": "f1128a72d54aba51ee84c909342ef759d7cdb5cf3c740d1d6e740d59f30f0af1",
+        "story_counter": 21,
+        "map_id": 497,
+        "x": 25,
+        "y": 35,
+        "roster": [
+          0,
+          2,
+          4,
+          1,
+          128,
+          128,
+          128,
+          128,
+          128
+        ],
+        "joined_mask": 232
+      }
+    },
+    "snes_shelter_consumed": {
+      "path": "local-data/runtime-probe/repeatable-transport-20260925/snes-shelter-consumed.srm",
+      "size_bytes": 8192,
+      "sha256": "2446a43f5c585f61043203d5cb629044d3b08701cdd549d1e9e6bdceffbeaea8",
+      "format": "snes-raw",
+      "slot": 2,
+      "checksum_valid": true,
+      "ordinary_counts_common_snes_ids": {
+        "31": 1,
+        "149": 1,
+        "151": 1,
+        "189": 20,
+        "198": 7,
+        "199": 2
+      },
+      "template_owned_keys_native": [
+        {
+          "item_id": 214,
+          "count": 1,
+          "index": 6
+        }
+      ],
+      "resources": {
+        "gold": 1670,
+        "save_count": 10,
+        "silver_points": null,
+        "cat_food": null
+      },
+      "active_party": {
+        "active": [
+          "Crono",
+          "Lucca",
+          "Frog"
+        ]
+      },
+      "active_characters": {
+        "Crono": {
+          "level": 6,
+          "exp": 504,
+          "next_level_exp": 116,
+          "total_tp": 160,
+          "next_tech_tp": 0,
+          "current_hp": 135,
+          "max_hp": 135,
+          "base_max_hp": 135,
+          "current_mp": 18,
+          "max_mp": 18,
+          "stats": {
+            "baseline_power": 6,
+            "baseline_stamina": 8,
+            "baseline_hit": 8,
+            "baseline_evade": 8,
+            "baseline_magic": 5,
+            "baseline_magdef": 2,
+            "base_power": 13,
+            "base_stamina": 16,
+            "base_speed": 12,
+            "base_magic": 7,
+            "base_hit": 9,
+            "base_evade": 9,
+            "base_magdef": 10,
+            "current_power": 15,
+            "current_stamina": 16,
+            "current_speed": 12,
+            "current_magic": 7,
+            "current_hit": 9,
+            "current_evade": 9,
+            "current_magdef": 10,
+            "current_attack": 23,
+            "current_defense": 34
+          },
+          "equipment": {
+            "weapon": 2,
+            "helmet": 125,
+            "armor": 92,
+            "accessory": 151
+          }
+        },
+        "Lucca": {
+          "level": 4,
+          "exp": 231,
+          "next_level_exp": 9,
+          "total_tp": 62,
+          "next_tech_tp": 4,
+          "current_hp": 101,
+          "max_hp": 101,
+          "base_max_hp": 101,
+          "current_mp": 18,
+          "max_mp": 18,
+          "stats": {
+            "baseline_power": 2,
+            "baseline_stamina": 6,
+            "baseline_hit": 8,
+            "baseline_evade": 7,
+            "baseline_magic": 8,
+            "baseline_magdef": 7,
+            "base_power": 2,
+            "base_stamina": 8,
+            "base_speed": 6,
+            "base_magic": 11,
+            "base_hit": 9,
+            "base_evade": 7,
+            "base_magdef": 12,
+            "current_power": 2,
+            "current_stamina": 8,
+            "current_speed": 6,
+            "current_magic": 11,
+            "current_hit": 9,
+            "current_evade": 7,
+            "current_magdef": 12,
+            "current_attack": 10,
+            "current_defense": 26
+          },
+          "equipment": {
+            "weapon": 32,
+            "helmet": 125,
+            "armor": 92,
+            "accessory": 164
+          }
+        },
+        "Frog": {
+          "level": 5,
+          "exp": 272,
+          "next_level_exp": 128,
+          "total_tp": 16,
+          "next_tech_tp": 11,
+          "current_hp": 128,
+          "max_hp": 128,
+          "base_max_hp": 128,
+          "current_mp": 17,
+          "max_mp": 17,
+          "stats": {
+            "baseline_power": 4,
+            "baseline_stamina": 8,
+            "baseline_hit": 8,
+            "baseline_evade": 8,
+            "baseline_magic": 6,
+            "baseline_magdef": 3,
+            "base_power": 9,
+            "base_stamina": 14,
+            "base_speed": 11,
+            "base_magic": 8,
+            "base_hit": 9,
+            "base_evade": 9,
+            "base_magdef": 9,
+            "current_power": 11,
+            "current_stamina": 14,
+            "current_speed": 11,
+            "current_magic": 8,
+            "current_hit": 9,
+            "current_evade": 9,
+            "current_magdef": 9,
+            "current_attack": 18,
+            "current_defense": 38
+          },
+          "equipment": {
+            "weapon": 59,
+            "helmet": 125,
+            "armor": 93,
+            "accessory": 151
+          }
+        }
+      },
+      "checkpoint": {
+        "fingerprint_sha256": "f1128a72d54aba51ee84c909342ef759d7cdb5cf3c740d1d6e740d59f30f0af1",
+        "story_counter": 21,
+        "map_id": 497,
+        "x": 25,
+        "y": 35,
+        "roster": [
+          0,
+          2,
+          4,
+          1,
+          128,
+          128,
+          128,
+          128,
+          128
+        ],
+        "joined_mask": 232
+      }
+    },
+    "ds_consumed_return": {
+      "path": "local-data/runtime-probe/repeatable-transport-20260925/forward-consumed.sav",
+      "size_bytes": 65536,
+      "sha256": "6f2e7783cf8b5562fc8bced568f3b24f8c1b2827abc2cc9cc43022fd01d98e84",
+      "format": "ds-raw",
+      "slot": 1,
+      "checksum_valid": true,
+      "ordinary_counts_common_snes_ids": {
+        "31": 1,
+        "149": 1,
+        "151": 1,
+        "189": 20,
+        "198": 7,
+        "199": 2
+      },
+      "template_owned_keys_native": [
+        {
+          "item_id": 20487,
+          "count": 1,
+          "index": 0
+        }
+      ],
+      "resources": {
+        "gold": 1670,
+        "save_count": 10,
+        "silver_points": 15,
+        "cat_food": 0
+      },
+      "active_party": {
+        "active": [
+          "Crono",
+          "Lucca",
+          "Frog"
+        ]
+      },
+      "active_characters": {
+        "Crono": {
+          "level": 6,
+          "exp": 504,
+          "next_level_exp": 116,
+          "total_tp": 160,
+          "next_tech_tp": 0,
+          "current_hp": 135,
+          "max_hp": 135,
+          "base_max_hp": 135,
+          "current_mp": 18,
+          "max_mp": 18,
+          "stats": {
+            "baseline_power": 6,
+            "baseline_stamina": 8,
+            "baseline_hit": 8,
+            "baseline_evade": 8,
+            "baseline_magic": 5,
+            "baseline_magdef": 2,
+            "base_power": 13,
+            "base_stamina": 16,
+            "base_speed": 12,
+            "base_magic": 7,
+            "base_hit": 9,
+            "base_evade": 9,
+            "base_magdef": 10,
+            "current_power": 15,
+            "current_stamina": 16,
+            "current_speed": 12,
+            "current_magic": 7,
+            "current_hit": 9,
+            "current_evade": 9,
+            "current_magdef": 10,
+            "current_attack": 23,
+            "current_defense": 34
+          },
+          "equipment": {
+            "weapon": 2,
+            "armor": 4098,
+            "helmet": 8194,
+            "accessory": 12291
+          }
+        },
+        "Lucca": {
+          "level": 4,
+          "exp": 231,
+          "next_level_exp": 9,
+          "total_tp": 62,
+          "next_tech_tp": 4,
+          "current_hp": 101,
+          "max_hp": 101,
+          "base_max_hp": 101,
+          "current_mp": 18,
+          "max_mp": 18,
+          "stats": {
+            "baseline_power": 2,
+            "baseline_stamina": 6,
+            "baseline_hit": 8,
+            "baseline_evade": 7,
+            "baseline_magic": 8,
+            "baseline_magdef": 7,
+            "base_power": 2,
+            "base_stamina": 8,
+            "base_speed": 6,
+            "base_magic": 11,
+            "base_hit": 9,
+            "base_evade": 7,
+            "base_magdef": 12,
+            "current_power": 2,
+            "current_stamina": 8,
+            "current_speed": 6,
+            "current_magic": 11,
+            "current_hit": 9,
+            "current_evade": 7,
+            "current_magdef": 12,
+            "current_attack": 10,
+            "current_defense": 26
+          },
+          "equipment": {
+            "weapon": 32,
+            "armor": 4098,
+            "helmet": 8194,
+            "accessory": 12304
+          }
+        },
+        "Frog": {
+          "level": 5,
+          "exp": 272,
+          "next_level_exp": 128,
+          "total_tp": 16,
+          "next_tech_tp": 11,
+          "current_hp": 128,
+          "max_hp": 128,
+          "base_max_hp": 128,
+          "current_mp": 17,
+          "max_mp": 17,
+          "stats": {
+            "baseline_power": 4,
+            "baseline_stamina": 8,
+            "baseline_hit": 8,
+            "baseline_evade": 8,
+            "baseline_magic": 6,
+            "baseline_magdef": 3,
+            "base_power": 9,
+            "base_stamina": 14,
+            "base_speed": 11,
+            "base_magic": 8,
+            "base_hit": 9,
+            "base_evade": 9,
+            "base_magdef": 9,
+            "current_power": 11,
+            "current_stamina": 14,
+            "current_speed": 11,
+            "current_magic": 8,
+            "current_hit": 9,
+            "current_evade": 9,
+            "current_magdef": 9,
+            "current_attack": 18,
+            "current_defense": 38
+          },
+          "equipment": {
+            "weapon": 59,
+            "armor": 4099,
+            "helmet": 8194,
+            "accessory": 12291
+          }
+        }
+      },
+      "checkpoint": {
+        "fingerprint_sha256": "c1dba4b1b6859d006b28cf3f3a512a14a0b844cba9c9d6cab3ba556a5350ff8f",
+        "story_counter": 21,
+        "map_id": 497,
+        "x": 46,
+        "y": 41,
+        "roster": [
+          0,
+          2,
+          4,
+          1,
+          128,
+          128,
+          128,
+          128,
+          128
+        ],
+        "joined_mask": 232
+      }
+    },
+    "ds_final_game_saved": {
+      "path": "local-data/runtime-probe/repeatable-transport-20260925/ds-final-game-saved.sav",
+      "size_bytes": 65536,
+      "sha256": "05d3c2879a39be1ccbed4f208b8ec88f91a4bff5dfabbe8c630a947fd05ca200",
+      "format": "ds-raw",
+      "slot": 1,
+      "checksum_valid": true,
+      "ordinary_counts_common_snes_ids": {
+        "31": 1,
+        "149": 1,
+        "151": 1,
+        "189": 20,
+        "198": 7,
+        "199": 2
+      },
+      "template_owned_keys_native": [
+        {
+          "item_id": 20487,
+          "count": 1,
+          "index": 0
+        }
+      ],
+      "resources": {
+        "gold": 1670,
+        "save_count": 11,
+        "silver_points": 15,
+        "cat_food": 0
+      },
+      "active_party": {
+        "active": [
+          "Crono",
+          "Lucca",
+          "Frog"
+        ]
+      },
+      "active_characters": {
+        "Crono": {
+          "level": 6,
+          "exp": 504,
+          "next_level_exp": 116,
+          "total_tp": 160,
+          "next_tech_tp": 0,
+          "current_hp": 135,
+          "max_hp": 135,
+          "base_max_hp": 135,
+          "current_mp": 18,
+          "max_mp": 18,
+          "stats": {
+            "baseline_power": 6,
+            "baseline_stamina": 8,
+            "baseline_hit": 8,
+            "baseline_evade": 8,
+            "baseline_magic": 5,
+            "baseline_magdef": 2,
+            "base_power": 13,
+            "base_stamina": 16,
+            "base_speed": 12,
+            "base_magic": 7,
+            "base_hit": 9,
+            "base_evade": 9,
+            "base_magdef": 10,
+            "current_power": 15,
+            "current_stamina": 16,
+            "current_speed": 12,
+            "current_magic": 7,
+            "current_hit": 9,
+            "current_evade": 9,
+            "current_magdef": 10,
+            "current_attack": 23,
+            "current_defense": 34
+          },
+          "equipment": {
+            "weapon": 2,
+            "armor": 4098,
+            "helmet": 8194,
+            "accessory": 12291
+          }
+        },
+        "Lucca": {
+          "level": 4,
+          "exp": 231,
+          "next_level_exp": 9,
+          "total_tp": 62,
+          "next_tech_tp": 4,
+          "current_hp": 101,
+          "max_hp": 101,
+          "base_max_hp": 101,
+          "current_mp": 18,
+          "max_mp": 18,
+          "stats": {
+            "baseline_power": 2,
+            "baseline_stamina": 6,
+            "baseline_hit": 8,
+            "baseline_evade": 7,
+            "baseline_magic": 8,
+            "baseline_magdef": 7,
+            "base_power": 2,
+            "base_stamina": 8,
+            "base_speed": 6,
+            "base_magic": 11,
+            "base_hit": 9,
+            "base_evade": 7,
+            "base_magdef": 12,
+            "current_power": 2,
+            "current_stamina": 8,
+            "current_speed": 6,
+            "current_magic": 11,
+            "current_hit": 9,
+            "current_evade": 7,
+            "current_magdef": 12,
+            "current_attack": 10,
+            "current_defense": 26
+          },
+          "equipment": {
+            "weapon": 32,
+            "armor": 4098,
+            "helmet": 8194,
+            "accessory": 12304
+          }
+        },
+        "Frog": {
+          "level": 5,
+          "exp": 272,
+          "next_level_exp": 128,
+          "total_tp": 16,
+          "next_tech_tp": 11,
+          "current_hp": 128,
+          "max_hp": 128,
+          "base_max_hp": 128,
+          "current_mp": 17,
+          "max_mp": 17,
+          "stats": {
+            "baseline_power": 4,
+            "baseline_stamina": 8,
+            "baseline_hit": 8,
+            "baseline_evade": 8,
+            "baseline_magic": 6,
+            "baseline_magdef": 3,
+            "base_power": 9,
+            "base_stamina": 14,
+            "base_speed": 11,
+            "base_magic": 8,
+            "base_hit": 9,
+            "base_evade": 9,
+            "base_magdef": 9,
+            "current_power": 11,
+            "current_stamina": 14,
+            "current_speed": 11,
+            "current_magic": 8,
+            "current_hit": 9,
+            "current_evade": 9,
+            "current_magdef": 9,
+            "current_attack": 18,
+            "current_defense": 38
+          },
+          "equipment": {
+            "weapon": 59,
+            "armor": 4099,
+            "helmet": 8194,
+            "accessory": 12291
+          }
+        }
+      },
+      "checkpoint": {
+        "fingerprint_sha256": "c1dba4b1b6859d006b28cf3f3a512a14a0b844cba9c9d6cab3ba556a5350ff8f",
+        "story_counter": 21,
+        "map_id": 497,
+        "x": 46,
+        "y": 41,
+        "roster": [
+          0,
+          2,
+          4,
+          1,
+          128,
+          128,
+          128,
+          128,
+          128
+        ],
+        "joined_mask": 232
+      }
+    }
+  },
+  "artifacts": {
+    "ds_initial_bag": {
+      "path": "local-data/runtime-probe/repeatable-transport-20260925/screenshots/ct-repeatable-260925-210342.png",
+      "size_bytes": 23607,
+      "sha256": "4d2fc66277fbfdc24ec66c924c511cb645f938cdd584584092023187f43ad436"
+    },
+    "ds_potion_consumed": {
+      "path": "local-data/runtime-probe/repeatable-transport-20260925/screenshots/ct-repeatable-260925-210527.png",
+      "size_bytes": 23615,
+      "sha256": "f9f4818f5e953162286758ceba7b177d5bb324ebe9ae75b7c94685e7c3024a5d"
+    },
+    "ds_shelter_purchase": {
+      "path": "local-data/runtime-probe/repeatable-transport-20260925/screenshots/ct-repeatable-260925-211758.png",
+      "size_bytes": 27087,
+      "sha256": "32050da7c8e736a2afd0cef6a422107ee0718499be09f41a52fda28d7a24b947"
+    },
+    "ds_last_shelter_consumed": {
+      "path": "local-data/runtime-probe/repeatable-transport-20260925/screenshots/ct-repeatable-260925-212546.png",
+      "size_bytes": 30692,
+      "sha256": "8dd55e84ea43013b484ed2c5864367c76087f9c7afef8942b95bdf3f05290fa0"
+    },
+    "ds_branch_reload_load_screen_only": {
+      "path": "local-data/runtime-probe/repeatable-transport-20260925/screenshots/ct-repeatable-260925-212702.png",
+      "size_bytes": 30227,
+      "sha256": "1de18cee7a53907bd54fd3980a862e73ccc943a88f0c2de9df0372c39cf6f6a3"
+    },
+    "snes_return_bag": {
+      "path": "local-data/runtime-probe/repeatable-transport-20260925/screenshots/ct-repeatable-return-260925-212813.png",
+      "size_bytes": 13326,
+      "sha256": "7b242fddf0bd193df79b2105ebfa407433bc7ce92914defba0b89f248334941c"
+    },
+    "snes_last_shelter_consumed": {
+      "path": "local-data/runtime-probe/repeatable-transport-20260925/screenshots/ct-repeatable-return-260925-212920.png",
+      "size_bytes": 16432,
+      "sha256": "e2161b642fd3080a29a8259cd020113790f3716643e4da468494ed74d9882a71"
+    },
+    "snes_normal_save": {
+      "path": "local-data/runtime-probe/repeatable-transport-20260925/screenshots/ct-repeatable-return-260925-213021.png",
+      "size_bytes": 15997,
+      "sha256": "daac45d916b93278ca049092450835128a9bcd87207c9de0923c2a5eb3261003"
+    },
+    "snes_fresh_process_world": {
+      "path": "local-data/runtime-probe/repeatable-transport-20260925/screenshots/ct-repeatable-return-260925-213101.png",
+      "size_bytes": 55731,
+      "sha256": "a7d61531d4bc0b48ff0294cc5bae98c201e22b270caf6ede286b7328dc8aaafe"
+    },
+    "snes_fresh_process_bag": {
+      "path": "local-data/runtime-probe/repeatable-transport-20260925/screenshots/ct-repeatable-return-260925-213129.png",
+      "size_bytes": 12612,
+      "sha256": "6efc5ca24a297f2e958af9e14084db14f859e6ee612abec5bbf2c2c6fd401b25"
+    },
+    "ds_final_return_world": {
+      "path": "local-data/runtime-probe/repeatable-transport-20260925/screenshots/ct-repeatable-260925-213300.png",
+      "size_bytes": 84066,
+      "sha256": "81f48dc156c47368aa3f232e59df492a2b3145ae198463277ce62a9dfa61d9ad"
+    },
+    "ds_final_return_bag": {
+      "path": "local-data/runtime-probe/repeatable-transport-20260925/screenshots/ct-repeatable-260925-213313.png",
+      "size_bytes": 23546,
+      "sha256": "9a898eb145d406651a0a84ea76d1d635f7e7d2f2413689d33095b6eefbaafcef"
+    },
+    "ds_final_fresh_process_world": {
+      "path": "local-data/runtime-probe/repeatable-transport-20260925/screenshots/ct-repeatable-260925-213533.png",
+      "size_bytes": 83525,
+      "sha256": "c55c6b728a64b8398d45dcbecc2f430d74649c2b041d8dd4202743db69702c3f"
+    },
+    "ds_final_fresh_process_bag": {
+      "path": "local-data/runtime-probe/repeatable-transport-20260925/screenshots/ct-repeatable-260925-213544.png",
+      "size_bytes": 23546,
+      "sha256": "9a898eb145d406651a0a84ea76d1d635f7e7d2f2413689d33095b6eefbaafcef"
+    },
+    "forward.report.json": {
+      "path": "local-data/runtime-probe/repeatable-transport-20260925/forward.report.json",
+      "size_bytes": 59499,
+      "sha256": "1e1a8ad66928ef6732d285e2d75c12936b40cb95b4fc7c3b6dd8d18d1420dfce"
+    },
+    "reverse-purchased.report.json": {
+      "path": "local-data/runtime-probe/repeatable-transport-20260925/reverse-purchased.report.json",
+      "size_bytes": 45299,
+      "sha256": "b9665db5462bb77718ab44416442d311538f1b55d2b3405c48b7440460073647"
+    },
+    "forward-consumed.report.json": {
+      "path": "local-data/runtime-probe/repeatable-transport-20260925/forward-consumed.report.json",
+      "size_bytes": 55460,
+      "sha256": "ebfdb88fa61dd66864927a5900f1a0bfa83f9fa694e2e851ec55f12c2cf98e9b"
+    },
+    "offline-validation.json": {
+      "path": "local-data/runtime-probe/repeatable-transport-20260925/offline-validation.json",
+      "size_bytes": 1667269,
+      "sha256": "6df7f529e9ec3a2bf6c8391a73b6ec7d120a3c8a43f6df385741f629a001a840"
+    },
+    "rejected-shop-checkpoint.json": {
+      "path": "local-data/runtime-probe/repeatable-transport-20260925/rejected-shop-checkpoint.json",
+      "size_bytes": 754,
+      "sha256": "31c4d206229d30a61356053cf8fb0672c5c1e9b2ef86a0a2795de4da348521a5"
+    },
+    "ds-forward_log": {
+      "path": "local-data/runtime-probe/repeatable-transport-20260925/logs/ds-forward.log",
+      "size_bytes": 9818,
+      "sha256": "69a8c7df4f696b76fd4c8708672327e7ed6820e031dd9e594f966f7645d9492f"
+    },
+    "ds-consumed-reload_log": {
+      "path": "local-data/runtime-probe/repeatable-transport-20260925/logs/ds-consumed-reload.log",
+      "size_bytes": 8006,
+      "sha256": "ddb300df88bdec623ffce70c35c6367aed75d264ee226b59566354b1aa100e9d"
+    },
+    "snes-return_log": {
+      "path": "local-data/runtime-probe/repeatable-transport-20260925/logs/snes-return.log",
+      "size_bytes": 4323,
+      "sha256": "753c2b76fbf72586c64b402b1cf813dc75e90a8ed8019a91868c547f3c822857"
+    },
+    "snes-consumed-reload_log": {
+      "path": "local-data/runtime-probe/repeatable-transport-20260925/logs/snes-consumed-reload.log",
+      "size_bytes": 3776,
+      "sha256": "63ac024498b1e4688b148654e874509f30cc5793a105274790190c982c127106"
+    },
+    "ds-final_log": {
+      "path": "local-data/runtime-probe/repeatable-transport-20260925/logs/ds-final.log",
+      "size_bytes": 8544,
+      "sha256": "9f4af80b204b0bedab2da535f3b931140f705b59719185f3918ea2fe1914c05a"
+    },
+    "ds-final-reload_log": {
+      "path": "local-data/runtime-probe/repeatable-transport-20260925/logs/ds-final-reload.log",
+      "size_bytes": 8006,
+      "sha256": "ddb300df88bdec623ffce70c35c6367aed75d264ee226b59566354b1aa100e9d"
+    },
+    "ds_rom": {
+      "path": "local-data/runtime-probe/repeatable-transport-20260925/content/ct-repeatable.nds",
+      "size_bytes": 134217728,
+      "sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5"
+    },
+    "snes_rom": {
+      "path": "local-data/runtime-probe/repeatable-transport-20260925/content/ct-repeatable-return.sfc",
+      "size_bytes": 4194304,
+      "sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9"
+    },
+    "ds_core": {
+      "path": "local-data/tools/retroarch/cores/melondsds_libretro.dylib",
+      "size_bytes": 5433432,
+      "sha256": "74ba0dcd5f79a8ae9f91f091d53145dc09e72e1dc298721f763ea1df073d43a2"
+    },
+    "snes_core": {
+      "path": "local-data/tools/retroarch/cores/snes9x_libretro.dylib",
+      "size_bytes": 2915160,
+      "sha256": "8ed333ac04544cc6ab67ceb445d095f7600bb17586d4887d99117fbd1ef776f6"
+    }
+  }
+}

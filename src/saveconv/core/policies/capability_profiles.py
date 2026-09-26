@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, replace
+from typing import Literal
 
 from saveconv.core.types import GameId
 
@@ -16,6 +17,7 @@ class CapabilityProfile:
     target_format: str
     write_enabled_field_groups: frozenset[str]
     description: str
+    inventory_policy: Literal["direction_default", "source_shared"] = "direction_default"
 
     def can_write(self, field_group: str) -> bool:
         """Return whether ``field_group`` is owned by this profile."""
@@ -31,6 +33,7 @@ class CapabilityProfile:
             "target_format": self.target_format,
             "write_enabled_field_groups": sorted(self.write_enabled_field_groups),
             "description": self.description,
+            "inventory_policy": self.inventory_policy,
         }
 
 
@@ -114,26 +117,47 @@ CHRONO_TRIGGER_SNES_REPORT_V1 = CapabilityProfile(
 )
 
 
-CHRONO_TRIGGER_DS_CATHEDRAL_EXPERIMENTAL = replace(
+CHRONO_TRIGGER_DS_SOURCE_INVENTORY = replace(
     CHRONO_TRIGGER_DS_DEFAULT,
+    profile_id="chrono_trigger.ds.source_inventory",
+    inventory_policy="source_shared",
+    description=(
+        "Source-exact shared ordinary inventory; template key items and progression remain. "
+        "Rejects unsupported or malformed inventory instead of merging, dropping or clamping."
+    ),
+)
+
+CHRONO_TRIGGER_SNES_SOURCE_INVENTORY = replace(
+    CHRONO_TRIGGER_SNES_DEFAULT,
+    profile_id="chrono_trigger.snes.source_inventory",
+    inventory_policy="source_shared",
+    description=(
+        "Source-exact shared ordinary inventory; template key items and progression remain. "
+        "Rejects unsupported or malformed inventory instead of dropping or clamping."
+    ),
+)
+
+
+CHRONO_TRIGGER_DS_CATHEDRAL_EXPERIMENTAL = replace(
+    CHRONO_TRIGGER_DS_SOURCE_INVENTORY,
     profile_id="chrono_trigger.ds.cathedral_experimental",
     write_enabled_field_groups=CHRONO_TRIGGER_DS_DEFAULT.write_enabled_field_groups
     | {"checkpoint"},
     description=(
         "Experimental Cathedral recruitment and organ transfer into the tested DS template family. "
-        "Rejects unmatched event, inventory, location or opaque state; not general story transport."
+        "Requires source-exact ordinary inventory and matched event/location/opaque state."
     ),
 )
 
 CHRONO_TRIGGER_SNES_CATHEDRAL_EXPERIMENTAL = replace(
-    CHRONO_TRIGGER_SNES_DEFAULT,
+    CHRONO_TRIGGER_SNES_SOURCE_INVENTORY,
     profile_id="chrono_trigger.snes.cathedral_experimental",
     write_enabled_field_groups=CHRONO_TRIGGER_SNES_DEFAULT.write_enabled_field_groups
     | {"checkpoint"},
     description=(
         "Experimental Cathedral recruitment and organ transfer "
         "into the tested SNES template family. "
-        "Rejects unmatched event, inventory, location or opaque state; not general story transport."
+        "Requires source-exact ordinary inventory and matched event/location/opaque state."
     ),
 )
 
@@ -145,9 +169,11 @@ def default_profiles() -> tuple[CapabilityProfile, ...]:
         CHRONO_TRIGGER_DS_DEFAULT,
         CHRONO_TRIGGER_DS_SAFE_V1,
         CHRONO_TRIGGER_DS_SAFE_V2,
+        CHRONO_TRIGGER_DS_SOURCE_INVENTORY,
         CHRONO_TRIGGER_DS_CATHEDRAL_EXPERIMENTAL,
         CHRONO_TRIGGER_SNES_DEFAULT,
         CHRONO_TRIGGER_SNES_SAFE_V1,
+        CHRONO_TRIGGER_SNES_SOURCE_INVENTORY,
         CHRONO_TRIGGER_SNES_CATHEDRAL_EXPERIMENTAL,
         CHRONO_TRIGGER_SNES_REPORT_V1,
     )

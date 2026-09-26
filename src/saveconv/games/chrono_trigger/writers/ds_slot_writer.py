@@ -72,8 +72,15 @@ class DsSlotWriter:
             raise DsSlotWriterError("DS slot writer requires plan.meta.target_slot")
         if plan.decision_requests:
             raise DsSlotWriterError("cannot apply unresolved conversion plan")
-        if any(issue.severity == "error" for issue in plan.issues):
-            raise DsSlotWriterError("cannot apply conversion plan with error-level issues")
+        errors = [
+            f"{issue.field or issue.field_group}: {issue.message}"
+            for issue in plan.issues
+            if issue.severity == "error"
+        ]
+        if errors:
+            raise DsSlotWriterError(
+                "cannot apply conversion plan with error-level issues: " + "; ".join(errors)
+            )
         for write in plan.writes:
             self._validate_write(write)
         self._validate_non_overlapping_writes(plan.writes)

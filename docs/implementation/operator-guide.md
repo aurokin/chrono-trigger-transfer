@@ -11,7 +11,8 @@ remaining EXP, growth baselines, base/current stats, and supported equipment; se
 Earlier versions misidentified MP as level and used incorrect equipment order.
 Learned techs, TP, and magic access now transfer together when confirmed and all
 loadouts are representable. Under the default profiles, story/location progression comes from the template;
-inventory merging also retains template-only items. Recreate experimental
+default forward inventory merging also retains template-only items. The opt-in
+source inventory policy below removes ordinary items absent from the source. Recreate experimental
 outputs made with the old mapping before interpreting their gameplay results.
 
 The selected DS destination slot must have a valid checksum. Non-target empty
@@ -19,25 +20,94 @@ or invalid slots stay byte-identical; the writer does not repair them.
 `template_band_validation` is parser/classification evidence, not proof of
 battling, event advancement, or an in-game save/reload round trip.
 
+## Source-exact ordinary inventory profiles
+
+Use `chrono_trigger.ds.source_inventory` or
+`chrono_trigger.snes.source_inventory` when ordinary bag quantities should
+exactly follow the source, including an item consumed down to zero. Default
+forward conversion still merges with the template; default reverse conversion
+retains its existing replacement/preservation policy.
+
+```sh
+uv run ct-convert snes-to-ds \
+  --snes source.srm --snes-slot 2 \
+  --ds-template template.sav --ds-slot 1 \
+  --target-profile chrono_trigger.ds.source_inventory \
+  --out result.sav --json-report inventory-forward.report.json
+
+uv run ct-convert ds-to-snes \
+  --ds source.sav --ds-slot 1 \
+  --snes-template template.srm --snes-slot 2 \
+  --target-profile chrono_trigger.snes.source_inventory \
+  --out result.srm --json-report inventory-reverse.report.json
+```
+
+Replace `--out ...` with `--dry-run` to inspect first. Both selected slots must
+have valid checksums and clean raw inventories. Unknown/dummy/DS-only IDs,
+duplicates, half-empty ID/count pairs, wrong DS categories, counts above 99, or
+nonzero DS ordinary fourth bytes prevent output. The strict policy does not
+clamp counts or retain uncertain ordinary entries. Key IDs/counts stay at their
+template byte positions, DS fourth bytes remain unchanged, and genuine source
+key differences are reported. Story/location stays template-owned under these
+profiles.
+
+The shared item crosswalk is corrected for all profiles: SNES `BD..CF` are
+consumables, while `D0..E7` are DS-key-category items. Petal/Fang/Horn/Feather/Seed
+remain with the template keys; Pendant is SNES `D6` → DS `5007`. See the
+[inventory contract](inventory-merge-design.md) for the ROM evidence and exact
+ownership rules.
+
+## Offline inventory fixture validation
+
+The module runner converts fixtures in memory and writes a JSON report:
+
+```sh
+uv run python -m saveconv.games.chrono_trigger.transport_validation \
+  local-data/runtime-probe/inventory-cases.json \
+  --output local-data/runtime-probe/inventory-validation.report.json
+```
+
+The manifest path above is a placeholder. Its JSON object has `version: 1` and a
+nonempty `cases` array. Each case supplies `id`, `direction` (`snes-to-ds` or
+`ds-to-snes`), `profile`, `source`, `template`, and `expected_ordinary_counts`.
+Both fixture objects contain `path`, lowercase SHA-256 `sha256`, and a one-based
+`slot`. Paths resolve from the working directory. Expected counts use decimal
+SNES item IDs as string keys, for example `{"189": 20, "199": 2}`; omit absent
+items and all keys.
+
+The runner checks fixture hashes, selected checksum, output size, changes only
+at declared write/checksum bytes, and exact expected ordinary counts. Its exit
+status is nonzero on failure. It creates no converted save files and does not
+establish gameplay, item effects, or successful normal save/reload behavior.
+Keep raw fixtures under ignored `local-data/` paths.
+
 ## Opt-in Cathedral checkpoint profiles
 
 `chrono_trigger.ds.cathedral_experimental` and
 `chrono_trigger.snes.cathedral_experimental` add a narrow checkpoint transition
-to the corresponding default write surface. Defaults remain unchanged.
+to the corresponding character/resource write surface and require the strict
+ordinary inventory policy above. Default story ownership remains unchanged.
 
-Only the recorded US save families are accepted: a post-Frog source before the
-organ opens, or the separately recorded post-organ/battle source, and the
-original pre-Frog destination template, both checksum-valid. Six native reference fingerprints
-(three per format) bind inventory, event state, location, roster, and opaque
-bytes exactly. Only documented owned player fields, DS checksum bytes, and
-proven battle scratch are excluded; changing an arbitrary byte can reject a save
-even when its visible chapter looks right. See the
+Only recorded US save families are accepted: a post-Frog source before the organ
+opens, a recorded post-organ/battle source, or the separately recorded SNES
+`post_organ_return` source; the destination is the original pre-Frog template.
+Both selected slots need valid checksums. Fingerprints retain event state,
+location, roster, key state, and opaque bytes. Validated ordinary IDs/counts are
+normalized. SNES hashes an ordered key projection so normal bag sorting can move
+keys without changing checkpoint identity; output key positions remain intact.
+DS key-array bytes and every fourth byte stay bound.
+
+Other exclusions cover documented player fields, DS checksum bytes, proven
+battle scratch, and the ROM-identified SNES menu/battle RNG byte `0x5AD`.
+Secondary locations remain exact: the additional SNES return reference records
+its observed secondary X instead of masking it. Changing an arbitrary byte can
+still reject a save at the same visible chapter. See the
 [checkpoint model](../../data/cathedral_checkpoint_model.json) for exact masks.
 
 The profile writes story counter `0x15`, the recorded organ state at event
 `+0xFF` (`0x00` or bit `0x10`), the complete nine-entry roster, joined mask
 `0xE8`, and X/Y `(25,35)` on the already matching map `0x01F1`. It requires
-complete character, equipment, name, and tech writes. A failed fingerprint,
+complete character, equipment, name, tech, and ordinary inventory writes. A failed fingerprint,
 missing coupled write, or loss/preservation in those coupled fields produces an
 error and prevents output; it does not fall back to a partial conversion.
 
@@ -68,8 +138,10 @@ The recorded profile-driven round trip passed: forward output loaded in DS,
 opened the organ, battled, saved, and reloaded; that played DS save then converted
 into the original pre-Frog SNES template, retained the open passage without
 replaying recruitment or the organ, battled, saved, and freshly reloaded.
-The new trajectory used no manual save patches or savestates. This completes
-bounded checkpoint acceptance, not general faithful playthrough transport.
+That recorded trajectory used no manual save patches or savestates. It validates
+that bounded checkpoint, not an indefinitely repeatable playthrough. Consult the
+linked validation record for the separately observed scope of later inventory
+policy changes.
 
 ## Quality Gate
 
@@ -553,7 +625,7 @@ uv run ct-convert ds-to-snes-report \
   --json-report reverse-report.json
 ```
 
-Current reverse write ownership:
+Current default reverse write ownership:
 
 - names
 - Epoch name
@@ -569,7 +641,7 @@ Tech state transfers as a guarded unit, preserving opaque bits. Active-party
 changes under the default profile only reorder the same unique members; other changes preserve the target
 and report loss. Default story/location and party availability remain template state.
 The opt-in Cathedral exception is described above. Reverse
-JSON reports describe each unsupported field and DS-only loss:
+default JSON reports describe each unsupported field and DS-only loss:
 - DS-only/unmapped items and resources such as cat food are reported as losses.
 - Inventory counts clamp to 99 with loss; over-capacity or malformed inventories
   block bag writes. Source key-item differences are reported while template key
@@ -578,3 +650,7 @@ JSON reports describe each unsupported field and DS-only loss:
 Current reverse reports also expose `sidecar_recommendation` so tooling can see
 that lossy DS-only details should eventually land in a
 `*.saveconv.sidecar.json` payload even before actual sidecar writing exists.
+
+The strict source inventory profiles reject the uncertain inventory cases above
+instead of clamping or dropping them; their contract is described near the top
+of this guide.

@@ -162,6 +162,23 @@ The editor groups them into these ranges: [SRC-09]
 | Items | `0x0B08` | 43 | 4 |
 | Important items | `0x0BB4` | 45 | 4 |
 
+### Shared consumable and key IDs
+
+DS `0x4001..0x4013` correspond to SNES consumables `0xBD..0xCF`.
+DS `0x5001..0x5018` correspond to SNES keys `0xD0..0xE7`; the first five
+are Petal, Fang, Horn, Feather, and Seed, and `0x5007` is Pendant (`0xD6`).
+The executable legacy-ID converter at `0x02040238` and both ROM name tables
+establish this correction to the old sequential key boundary. The corrected
+mapping applies to defaults too. See
+[inventory evidence](../../data/inventory_transport_evidence.json).
+
+The strict `source_inventory` and Cathedral profiles require raw source and
+target inventory validation. They reject unsupported/DS-only IDs, duplicates,
+half-empty entries, wrong-category IDs, counts above 99, and nonzero fourth bytes
+in ordinary arrays. The key array and every fourth byte remain preserved. Other
+default merge/reverse policy remains as described in the
+[inventory contract](../implementation/inventory-merge-design.md).
+
 ## What is confirmed vs not confirmed
 
 ### Confirmed

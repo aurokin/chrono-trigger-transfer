@@ -613,7 +613,7 @@ def test_inventory_planner_preserves_template_keys_with_story_state(
     source = _make_source_ir()
     source.canonical["inventory"]["mapping_ready"] = True
     source.canonical["inventory"]["native_items"] = [
-        {"snes_id": 0xD5, "count": source_count},
+        {"snes_id": 0xD0, "count": source_count},
         {"snes_id": 0xBD, "count": 7},
     ]
     target = _make_target_inventory_ir()

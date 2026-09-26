@@ -390,7 +390,6 @@ def test_ds_slot_writer_rejects_out_of_range_target_slot() -> None:
 
 
 def test_ds_slot_writer_rejects_error_level_plan_issues() -> None:
-    raw = _make_raw_file()
     plan = ConversionPlan(
         meta=PlanMeta(
             game="chrono-trigger",
@@ -402,18 +401,35 @@ def test_ds_slot_writer_rejects_error_level_plan_issues() -> None:
         ),
         issues=(
             PlanIssue(
-                field_group="names",
+                field_group="checkpoint",
                 classification="blocked",
                 severity="error",
-                message="fatal",
+                message="source checkpoint is not recognized",
+            ),
+            PlanIssue(
+                field_group="inventory",
+                field="canonical.inventory.items",
+                classification="blocked",
+                severity="error",
+                message="source item has no target mapping",
+            ),
+            PlanIssue(
+                field_group="progress",
+                classification="preserve_target",
+                severity="warning",
+                message="target location retained",
             ),
         ),
     )
 
     try:
-        DsSlotWriter().apply_plan(raw, plan)
+        DsSlotWriter().apply_plan(b"", plan)
     except DsSlotWriterError as exc:
-        assert "error-level issues" in str(exc)
+        assert str(exc) == (
+            "cannot apply conversion plan with error-level issues: "
+            "checkpoint: source checkpoint is not recognized; "
+            "canonical.inventory.items: source item has no target mapping"
+        )
     else:
         raise AssertionError("expected DsSlotWriterError")
 

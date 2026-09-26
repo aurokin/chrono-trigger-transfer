@@ -48,6 +48,23 @@ for the recorded checkpoint family; general faithful transport remains unproven.
 See [checkpoint validation](cathedral-checkpoint-validation.md) and the
 [operator guide](operator-guide.md#opt-in-cathedral-checkpoint-profiles).
 
+CT-017 also passes the bounded [repeated inventory cycle](repeatable-transport-validation.md):
+the battle-earned SNES bag loads on DS, normal use and a shop purchase change its
+contents, the purchased bag returns to SNES, and complete depletion survives
+normal saving, fresh reload, and a final DS return against a template that still
+contains the consumed item. The final DS save also reloads in a fresh process.
+The shop return uses source-exact inventory profiles with matched post-organ
+templates; story and each template's return location remain preserved.
+
+The next large block should establish a second story-transition family beyond
+the organ checkpoint. Capture native before/after saves on both platforms,
+trace the coupled event and return-location consumers, implement only confirmed
+writes, and complete an original-template gameplay round trip. Include a later
+level-up and tech-learning transition in that trajectory to exercise the current
+character mappings. Do not generalize the existing fingerprints before this
+evidence exists. CT-014's remaining name/resource/timer invariants should be
+closed alongside that integration work.
+
 For each additional checkpoint family, choose a known-good SNES save and a DS
 template at a corresponding story point, then repeat the acceptance sequence.
 Record the source/template hashes, slots, game versions, emulator/core versions,
@@ -78,10 +95,13 @@ reach a step, record the blocker and retain the last reproducible state.
   [character validation](character-fidelity-validation.md). The earlier
   [status](status-block-validation.md), [MP](status-mp-archive-pass.md), and
   [EXP](status-exp-archive-pass.md) archive notes retain superseded interpretations.
-- **Inventory fidelity:** current merging retains template-only items. Define and
-  verify source-faithful handling of shared items and key items before changing
-  the [merge contract](inventory-merge-design.md). Reverse ordinary-item
-  replacement is implemented; validate its retained key-item/story boundary.
+- **Inventory fidelity:** opt-in `source_inventory` profiles replace ordinary bag
+  counts exactly in both directions; Cathedral profiles require that policy.
+  Raw validation blocks unsupported, malformed, duplicate, or lossy ordinary
+  items. The corrected executable-backed crosswalk retains barter materials
+  and other keys with template story state. Native item use and repeated
+  transfers pass the [completed work block](../../plans/repeatable-transport.md);
+  the [inventory contract](inventory-merge-design.md) defines the boundaries.
 - **Progression fidelity:** identify coupled story/event flags, map/era/position,
   and party availability around the chosen event. Template ranking is a fallback
   selection aid, not progression transfer. Equal story counters do not establish
@@ -93,7 +113,7 @@ reach a step, record the blocker and retain the last reproducible state.
   [reverse representability](reverse-representability.md).
 
 The [Cathedral checkpoint evidence](cathedral-checkpoint-validation.md) now has
-independent DS scene-consumer traces and six strict native reference
+independent DS scene-consumer traces and seven strict native reference
 fingerprints. The experimental profiles own only the recorded counter, organ
 state, nine-entry roster, joined mask, and same-map coordinates. The original-template
 return experiment closes CT-016's bounded acceptance. Broaden to other checkpoints

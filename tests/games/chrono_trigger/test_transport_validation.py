@@ -1,0 +1,286 @@
+from __future__ import annotations
+
+import hashlib
+import json
+from dataclasses import replace
+from pathlib import Path
+from typing import cast
+
+import pytest
+
+from saveconv.core.plans.conversion_plan import ConversionPlan, PatchWrite, PlanMeta
+from saveconv.games.chrono_trigger import transport_validation as validation
+from saveconv.games.chrono_trigger.adapters import ds, snes
+
+
+def _fixtures(tmp_path: Path) -> tuple[validation.Fixture, validation.Fixture]:
+    snes_raw = bytearray(snes.FILE_SIZE)
+    ds_raw = bytearray(ds.MIN_FILE_SIZE)
+    ds_raw[
+        ds.FILE_HEADER_MARKER_OFFSET : ds.FILE_HEADER_MARKER_OFFSET
+        + len(ds.FILE_HEADER_MARKER_BYTES)
+    ] = ds.FILE_HEADER_MARKER_BYTES
+    for index in range(3):
+        s = index * snes.SLOT_SIZE
+        snes_raw[s + snes.PARTY_OFFSET : s + snes.PARTY_OFFSET + 3] = bytes((0, 1, 2))
+        snes_raw[s + snes.ITEM_TYPE_OFFSET : s + snes.ITEM_TYPE_OFFSET + 3] = bytes((189, 213, 255))
+        snes_raw[s + snes.ITEM_COUNT_OFFSET : s + snes.ITEM_COUNT_OFFSET + 3] = bytes((7, 1, 2))
+        d = ds.ds_abs(index, 0)
+        ds_raw[d + ds.PARTY_OFFSET : d + ds.PARTY_OFFSET + 3] = bytes((0, 1, 2))
+        ds_raw[d + ds.CONSUMABLES_OFFSET : d + ds.CONSUMABLES_OFFSET + 4] = b"\x01\x40\x07\x00"
+        ds_raw[d + ds.KEY_ITEMS_OFFSET : d + ds.KEY_ITEMS_OFFSET + 4] = b"\x01\x50\x01\x00"
+        ds_raw[d + ds.WEAPONS_OFFSET : d + ds.WEAPONS_OFFSET + 4] = b"\x56\x00\x03\x00"
+    snes_bytes = snes.write_snes_checksums(bytes(snes_raw))
+    ds_bytes = bytes(ds_raw)
+    for index in range(3):
+        ds_bytes = ds.write_ds_slot_checksum(ds_bytes, index)
+    fixtures: list[validation.Fixture] = []
+    for name, payload in (("test.srm", snes_bytes), ("test.sav", ds_bytes)):
+        path = tmp_path / name
+        path.write_bytes(payload)
+        fixtures.append(validation.Fixture(path, hashlib.sha256(payload).hexdigest(), 1))
+    return fixtures[0], fixtures[1]
+
+
+def _cases(tmp_path: Path) -> tuple[validation.TransportCase, ...]:
+    snes_fixture, ds_fixture = _fixtures(tmp_path)
+    return (
+        validation.TransportCase(
+            "forward",
+            "snes-to-ds",
+            snes_fixture,
+            ds_fixture,
+            "chrono_trigger.ds.default",
+            {"189": 7},
+        ),
+        validation.TransportCase(
+            "reverse",
+            "ds-to-snes",
+            ds_fixture,
+            snes_fixture,
+            "chrono_trigger.snes.default",
+            {"189": 7},
+        ),
+    )
+
+
+def _manifest(case: validation.TransportCase) -> dict[str, object]:
+    def fixture(value: validation.Fixture) -> dict[str, object]:
+        return {"path": str(value.path), "sha256": value.sha256, "slot": value.slot + 1}
+
+    return {
+        "id": case.case_id,
+        "direction": case.direction,
+        "source": fixture(case.source),
+        "template": fixture(case.template),
+        "profile": case.profile,
+        "expected_ordinary_counts": case.expected_ordinary_counts,
+    }
+
+
+def test_both_directions_check_counts_bytes_and_selected_checksums(tmp_path: Path) -> None:
+    cases = _cases(tmp_path)
+    manifest = tmp_path / "cases.json"
+    manifest.write_text(json.dumps({"version": 1, "cases": [_manifest(case) for case in cases]}))
+    assert validation.load_cases(manifest) == cases
+    output = tmp_path / "reports" / "result.json"
+    assert validation.main([str(manifest), "--output", str(output)]) == 0
+    report = cast(dict[str, object], json.loads(output.read_text()))
+    assert report["passed"] is True
+    for result in cast(list[dict[str, object]], report["cases"]):
+        assert result["passed"] is True
+        assert result["actual_ordinary_counts"] == {"189": 7}
+        assert result["undeclared_changed_offsets"] == []
+        assert len(cast(str, result["output_sha256"])) == 64
+        assert result["plan"]
+    assert sorted(path.name for path in tmp_path.iterdir()) == [
+        "cases.json",
+        "reports",
+        "test.sav",
+        "test.srm",
+    ]
+
+
+@pytest.mark.parametrize("failure", ["hash", "missing", "conversion", "counts"])
+def test_fixture_failures_have_actionable_reports(tmp_path: Path, failure: str) -> None:
+    case = _cases(tmp_path)[0]
+    if failure == "hash":
+        case = replace(case, source=replace(case.source, sha256="0" * 64))
+    elif failure == "missing":
+        case = replace(case, source=replace(case.source, path=tmp_path / "missing.srm"))
+    elif failure == "conversion":
+        case = replace(case, profile="nonexistent")
+    else:
+        case = replace(case, expected_ordinary_counts={"189": 8})
+    result = validation.run_case(case)
+    assert result["passed"] is False
+    if failure == "counts":
+        assert result["actual_ordinary_counts"] == {"189": 7}
+        assert result["expected_ordinary_counts"] == {"189": 8}
+    else:
+        assert {
+            "hash": "SHA-256 mismatch",
+            "missing": "missing.srm",
+            "conversion": "unknown target profile",
+        }[failure] in str(result["error"])
+
+
+def _empty_plan() -> ConversionPlan:
+    return ConversionPlan(
+        meta=PlanMeta(
+            game="chrono-trigger",
+            source_format="snes-raw",
+            target_format="ds-raw",
+            target_profile="test",
+            source_slot=1,
+            target_slot=1,
+        )
+    )
+
+
+@pytest.mark.parametrize("mutation", ["undeclared", "checksum", "size", "space"])
+def test_output_validation_catches_writer_regressions(tmp_path: Path, mutation: str) -> None:
+    case = _cases(tmp_path)[0]
+    template = case.template.path.read_bytes()
+    output = bytearray(template)
+    plan = _empty_plan()
+    if mutation == "undeclared":
+        output[ds.ds_abs(0, 0x200)] ^= 1
+        output = bytearray(ds.write_ds_slot_checksum(bytes(output), 0))
+    elif mutation == "checksum":
+        output[ds.ds_abs(case.template.slot, ds.CHECKSUM_OFFSET)] ^= 1
+    elif mutation == "size":
+        output.append(0)
+    else:
+        plan = replace(
+            plan,
+            writes=(
+                PatchWrite(
+                    space="file",
+                    field="bad",
+                    offset=0,
+                    length=1,
+                    encoding="u8",
+                    planner="bad",
+                ),
+            ),
+        )
+        with pytest.raises(ValueError, match="unsupported plan write space"):
+            validation.check_output(case, template, bytes(output), plan)
+        return
+    result = validation.check_output(case, template, bytes(output), plan)
+    assert result["passed"] is False
+    checks = cast(dict[str, bool], result["checks"])
+    assert (
+        checks[
+            {
+                "undeclared": "declared_byte_changes_only",
+                "checksum": "selected_checksum",
+                "size": "output_size",
+            }[mutation]
+        ]
+        is False
+    )
+
+
+@pytest.mark.parametrize(
+    "replacement, message",
+    [
+        ([], "JSON object"),
+        ({"version": True}, "version"),
+        ({"version": 2}, "version"),
+        ({"version": 1, "cases": []}, "nonempty list"),
+        ({"version": 1, "cases": {}}, "nonempty list"),
+    ],
+)
+def test_rejects_bad_manifest(tmp_path: Path, replacement: object, message: str) -> None:
+    path = tmp_path / "cases.json"
+    path.write_text(json.dumps(replacement))
+    report = tmp_path / "report.json"
+    assert validation.main([str(path), "--output", str(report)]) == 1
+    assert message in report.read_text()
+
+
+@pytest.mark.parametrize(
+    "key, value, message",
+    [
+        ("id", "", "nonempty string"),
+        ("id", 3, "nonempty string"),
+        ("direction", "bad", "unsupported direction"),
+        ("source", {"slot": True}, "one-based"),
+        ("source", {"slot": 4}, "one-based"),
+        ("source", {"slot": 1, "sha256": "abc"}, "hexadecimal"),
+        ("source", {"slot": 1, "sha256": "z" * 64}, "hexadecimal"),
+        ("expected_ordinary_counts", {"01": 2}, "decimal"),
+        ("expected_ordinary_counts", {"a": 2}, "decimal"),
+        ("expected_ordinary_counts", {"\u0661": 2}, "decimal"),
+        ("expected_ordinary_counts", {"0": 2}, "ordinary item"),
+        ("expected_ordinary_counts", {"213": 2}, "ordinary item"),
+        ("expected_ordinary_counts", {"189": True}, "positive integers"),
+        ("expected_ordinary_counts", {"189": 0}, "positive integers"),
+    ],
+)
+def test_rejects_invalid_case_fields(
+    tmp_path: Path,
+    key: str,
+    value: object,
+    message: str,
+) -> None:
+    case = _manifest(_cases(tmp_path)[0])
+    case[key] = value
+    path = tmp_path / "cases.json"
+    path.write_text(json.dumps({"version": 1, "cases": [case]}))
+    with pytest.raises(ValueError, match=message):
+        validation.load_cases(path)
+
+
+def test_duplicate_case_and_unwritable_report(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    case = _manifest(_cases(tmp_path)[0])
+    manifest = tmp_path / "cases.json"
+    manifest.write_text(json.dumps({"version": 1, "cases": [case, case]}))
+    with pytest.raises(ValueError, match="duplicate case ID"):
+        validation.load_cases(manifest)
+    assert validation.main([str(manifest), "--output", str(tmp_path)]) == 1
+    assert "cannot write validation report" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("input_kind", ["manifest", "source", "template"])
+def test_report_cannot_overwrite_inputs(
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+    input_kind: str,
+) -> None:
+    case = _cases(tmp_path)[0]
+    manifest = tmp_path / "cases.json"
+    manifest.write_text(json.dumps({"version": 1, "cases": [_manifest(case)]}))
+    target = {"manifest": manifest, "source": case.source.path, "template": case.template.path}[
+        input_kind
+    ]
+    before = target.read_bytes()
+    assert validation.main([str(manifest), "--output", str(target)]) == 1
+    assert target.read_bytes() == before
+    assert "must not overwrite" in capsys.readouterr().out
+
+
+def test_case_failure_returns_nonzero_and_continues_other_cases(tmp_path: Path) -> None:
+    forward, reverse = _cases(tmp_path)
+    forward = replace(forward, expected_ordinary_counts={"189": 99})
+    manifest = tmp_path / "cases.json"
+    manifest.write_text(
+        json.dumps(
+            {
+                "version": 1,
+                "cases": [
+                    _manifest(forward),
+                    _manifest(reverse),
+                ],
+            }
+        )
+    )
+    report_path = tmp_path / "result.json"
+    assert validation.main([str(manifest), "--output", str(report_path)]) == 1
+    report = cast(dict[str, object], json.loads(report_path.read_text()))
+    results = cast(list[dict[str, object]], report["cases"])
+    assert [result["passed"] for result in results] == [False, True]

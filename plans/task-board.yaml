@@ -18,6 +18,7 @@ progress:
     - CT-010
     - CT-013
     - CT-016
+    - CT-017
   partial:
     - CT-011
     - CT-012
@@ -32,7 +33,8 @@ progress:
     - Active work order and runtime acceptance are in docs/implementation/implementation-plan.md.
     - Both directions have real template writers, confirmed character mapping, and direction-specific inventory policies.
     - Template selection and parser output validation are implemented, but do not establish gameplay fidelity.
-    - Forward ordinary inventory merging retains destination-only items; default profiles preserve template key items, story, location, and party availability.
+    - Default forward inventory merging retains destination-only items; opt-in source_inventory and Cathedral profiles require exact shared ordinary source counts. Template keys remain preserved.
+    - The corrected consumable/key boundary applies to every profile; defaults still preserve story, location, and party availability.
     - Opt-in Cathedral profiles add only the fingerprint-bound counter, organ state, full roster/joined state, and same-map coordinates; general progression remains unsupported.
     - Archive evidence and failed hypotheses remain in docs/research and the field-specific validation notes.
     - Runtime payloads remain ignored under local-data; commit only derived findings and provenance.
@@ -206,6 +208,8 @@ tasks:
     notes:
       - Completed. The SNES→DS item crosswalk covers all 6 categories (weapons, armors, helmets, accessories, consumables, key items).
       - Weapons use identity mapping; non-weapons use sequential 1-based indexing with DS category prefixes (0x1000-0x5000).
+      - Direct DS legacy-ID conversion and both ROM name tables correct shared consumables to SNES BD..CF and keys to D0..E7; Pendant D6 maps to DS5007, with barter materials remaining key-category items.
+      - The old key boundary was shifted by five; current derived proofs and all 43 consumable/key mappings are in data/inventory_transport_evidence.json.
       - Crosswalk module at `src/saveconv/games/chrono_trigger/crosswalk.py` with full test coverage.
       - The crosswalk is integrated in code, and the default migration profile now owns template-aware inventory writes when a decoded target template inventory is available.
       - DS-exclusive items (11 weapons, 7 armors, 4 helmets, 9 accessories) are documented but not in the crosswalk (no SNES source).
@@ -244,10 +248,11 @@ tasks:
       - Partially completed. Timer mapped to DS u32le seconds at 0x0D4C + mirror at 0x21E8.
       - DS adapter / inspection now decode timer, map ID, and packed position into canonical progress fields on checksum-valid slots while leaving era under exploration for corpus validation.
       - Map ID and packed position are corroborated on DS read-side; default location writes remain blocked, with an opt-in exact Cathedral coordinate exception.
-      - Story counter, organ bit, and nine-entry roster/joined mappings have independent DS/SNES traces; six native Cathedral fingerprints guard the implemented experimental profiles.
+      - Story counter, organ bit, and nine-entry roster/joined mappings have independent DS/SNES traces; seven native Cathedral references under model version 2 guard the implemented experimental profiles.
       - DS 0x204A is an independently consumed u8, corrected from u16 decoding; its era interpretation remains unconfirmed and 0x204B stays separate.
-      - Cathedral profiles write counter 0x15, organ state 0x00/0x10, roster/joined state, and X/Y (25,35) on matching map 0x01F1; inventory, unrelated event state, and opaque bytes remain signature-bound.
-      - Default progress writes timer only; checkpoint guards require complete character/name/tech writes without coupled loss or preservation, otherwise the whole output is blocked with an error.
+      - Cathedral profiles write counter 0x15, organ state 0x00/0x10, roster/joined state, and X/Y (25,35) on matching map 0x01F1; validated ordinary inventory is normalized, while key state, unrelated events, secondary locations, and opaque bytes remain signature-bound.
+      - Default progress writes timer only; checkpoint guards require complete character/name/tech and strict ordinary inventory writes without coupled loss or preservation, otherwise the whole output is blocked with an error.
+      - SNES saved RNG at 0x5AD is normalized only for hashing; output remains template-owned. The post_organ_return reference retains its exact secondary-location state, and SNES ordered key projection ignores native sorting positions for hashing only.
       - Validation boundary is tracked in `docs/implementation/progress-validation.md`; the original-template reverse recruitment experiment is recorded in `docs/implementation/cathedral-checkpoint-validation.md`.
     sources: [SRC-01, SRC-14, SRC-15]
 
@@ -301,12 +306,38 @@ tasks:
       - Completed for the recorded Cathedral family through the opt-in profiles; current evidence is in docs/implementation/cathedral-checkpoint-validation.md and data/cathedral_profile_validation.json.
       - Converted DS battles, Cyclone use, learned-tech advancement, Cathedral event, normal save/reload, reverse conversion, returned SNES battle/level-up, normal save, and fresh-process reload are observed; all bounded runtime stages completed.
       - The earlier trajectory in docs/implementation/converted-gameplay-validation.md used a manual DS position fixture and independently advanced SNES checkpoint; those historical limitations do not describe the newer profile-driven trajectory.
-      - Opt-in Cathedral profiles now have strict guards; both profile outputs match the recorded probe bytes, and forward pre-organ SNES to original pre-Frog DS has loaded, opened the organ, battled, saved, and reloaded.
+      - At the September 25 model-version-1 milestone, both profile outputs matched the recorded probe bytes, and forward pre-organ SNES to original pre-Frog DS has loaded, opened the organ, battled, saved, and reloaded.
       - Played post-organ DS return through the experimental profile into the original pre-Frog SNES template passed load, open-passage traversal without replaying recruitment/organ, Gnasher battle, normal slot-2 save, and fresh-process reload.
       - The new trajectory used no manual save patches or savestates; actual forward runtime input matched final profile output byte-for-byte. Crono EXP advanced 488 to 504 and reloaded with HP 44/135 and all three party members.
       - Initial EXP/combat-cache and fullwidth-name failures were corrected; their failed observations remain in the evidence history.
       - Passing this fixture is limited evidence, not a claim of general playthrough fidelity.
       - Existing progression-band validation cannot satisfy runtime acceptance.
+    sources: []
+
+  - id: CT-017
+    title: Preserve earned and consumed ordinary inventory across repeated transport
+    priority: P0
+    depends_on: [CT-010, CT-013, CT-016]
+    done_when:
+      - Independent executable evidence confirms consumable and key boundaries without importing source keys
+      - Both directions offer source-exact shared ordinary inventory with raw validation and error-level rejection of uncertain bags
+      - Cathedral profiles require complete ordinary inventory writes and retain event, key, opaque, and secondary-location guards
+      - Independent fixture expectations verify earned items and complete depletion without template-item resurrection
+      - A further game-written save transfers with its earned ordinary inventory, loads in the other game, and supports item consumption
+      - Consumed quantities survive a normal save and fresh reload, then transfer back without restored template extras
+      - Hashes, byte-preservation results, runtime observations, and remaining limits are recorded separately
+    notes:
+      - Completed for the recorded US trajectory. Earlier battle-earned Revive 2 transferred to DS; normal Potion use reduced 21 to 20 and a market purchase added Shelter 1.
+      - Purchased Shelter transferred to SNES, was consumed, and stayed absent after normal save and fresh-process gameplay reload. A further conversion into an older DS template containing Shelter 1 kept it absent through DS gameplay, normal save, and fresh-process reload.
+      - Final DS save count 11, Potion 20, Panacea 7, Athenian Water 2, no Shelter, HP 135/101/128, and MP 18/18/17 were observed. All owned emulator processes were stopped.
+      - A separate DS-consumption branch proved a normal save and reload-menu values only; its return to gameplay was not observed and is not needed for the completed main chain.
+      - Opt-in chrono_trigger.ds.source_inventory and chrono_trigger.snes.source_inventory preserve template key byte positions and use exact ordinary source counts. Default merge/reverse policies remain unchanged apart from corrected item mapping.
+      - Strict raw validation rejects unknown or DS-only IDs, dummies, duplicates, half-empty entries, counts above 99, DS category mismatches, and nonzero ordinary DS fourth bytes.
+      - Model version 2 normalizes validated ordinary inventory and ROM-identified SNES saved RNG. Seven exact references include post_organ_return; secondary locations remain bound.
+      - The SNES ordered key projection is hash-only normalization; DS key bytes and fourth bytes remain bound, and output key positions remain from the template.
+      - The offline transport_validation module checks fixture hashes, expected ordinary counts, selected checksum, and declared byte changes; it does not establish gameplay.
+      - Static evidence is in data/inventory_transport_evidence.json; the completed runtime record is data/repeatable_transport_validation.json and docs/implementation/repeatable-transport-validation.md.
+      - Seven offline fixture cases pass expected ordinary quantities, checksums, hashes, and declared byte boundaries. The shop checkpoint attempt correctly rejects rather than widening story/location guards.
     sources: []
 
 release_gates:
@@ -346,19 +377,23 @@ release_gates:
     requires: [CT-007, CT-013]
     permits:
       - fingerprint_bound_cathedral_counter_organ_roster_joined_xy_write
+      - raw_validated_source_exact_shared_ordinary_inventory_write
     forbids:
       - arbitrary_story_or_location_write
       - whole_event_buffer_copy
       - partial_output_after_checkpoint_guard_failure
     notes:
       - Opt-in chrono_trigger.ds.cathedral_experimental and chrono_trigger.snes.cathedral_experimental only; defaults are unchanged.
-      - Source must match a recorded post-Frog or post-organ family; target must match the original pre-Frog family.
-      - Six strict native fingerprints retain inventory and opaque state; complete loss-free and preservation-free coupled character/name/tech writes are required.
-      - CT-016 bounded runtime acceptance is complete for the recorded US fixtures; CT-011, CT-012, and CT-014 remain partial and general faithful transport is unproven.
+      - Source must match a recorded post-Frog, post-organ, or SNES post_organ_return family; target must match the original pre-Frog family.
+      - Model version 2 uses seven native reference fingerprints; validated ordinary counts and proven scratch/RNG may vary, while ordered SNES keys, full DS key bytes, secondary locations, and opaque state remain bound.
+      - Complete loss-free and preservation-free coupled character/name/tech and strict ordinary inventory writes are required; target key preservation is explicit.
+      - CT-017 bounded repeated-inventory acceptance is complete, including normal saves and fresh-process gameplay reloads in SNES and the final DS leg. Ordinary inventory profiles still preserve template progression.
+      - CT-016 and CT-017 bounded runtime acceptance is complete for the recorded US fixtures; CT-011, CT-012, and CT-014 remain partial and general faithful transport is unproven.
   faithful_roundtrip:
-    requires: [CT-011, CT-012, CT-014, CT-016]
+    requires: [CT-011, CT-012, CT-014, CT-016, CT-017]
     additional_requirements:
-      - Source-faithful inventory policy and verified reverse inventory/equipment mappings
+      - Runtime-verified source-exact ordinary inventory and explicit key/event fidelity boundaries
+      - Verified reverse inventory/equipment mappings
       - Verified MP, EXP, and learned-tech mappings in both directions
       - Story, location, and party-availability consistency across the chosen transition
       - No unreported substitution of destination-template progression for source progression

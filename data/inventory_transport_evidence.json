@@ -1,0 +1,1126 @@
+{
+  "version": 1,
+  "status": "Derived inventory transport evidence and conservative validation boundary; not a full-game fidelity claim.",
+  "date_utc": "2026-09-26",
+  "related_evidence": [
+    "data/character_runtime_static_evidence.json",
+    "data/cathedral_checkpoint_model.json",
+    "data/cathedral_profile_validation.json",
+    "data/location_static_evidence.json",
+    "docs/implementation/inventory-merge-design.md"
+  ],
+  "layout": {
+    "snes-raw": {
+      "entry_capacity": 256,
+      "ids_range": [
+        0,
+        256
+      ],
+      "counts_range": [
+        256,
+        512
+      ],
+      "id_width": 1,
+      "count_width": 1,
+      "count_cap": 99
+    },
+    "ds-raw": {
+      "entry_stride": 4,
+      "id_offset": 0,
+      "id_width": 2,
+      "count_offset": 2,
+      "count_width": 1,
+      "opaque_offset": 3,
+      "count_cap": 99,
+      "arrays": [
+        {
+          "category": "weapon",
+          "start": 1788,
+          "capacity": 111,
+          "end_exclusive": 2232
+        },
+        {
+          "category": "armor",
+          "start": 2232,
+          "capacity": 50,
+          "end_exclusive": 2432
+        },
+        {
+          "category": "helmet",
+          "start": 2432,
+          "capacity": 39,
+          "end_exclusive": 2588
+        },
+        {
+          "category": "accessory",
+          "start": 2588,
+          "capacity": 59,
+          "end_exclusive": 2824
+        },
+        {
+          "category": "consumable",
+          "start": 2824,
+          "capacity": 43,
+          "end_exclusive": 2996
+        },
+        {
+          "category": "key_item",
+          "start": 2996,
+          "capacity": 45,
+          "end_exclusive": 3176
+        }
+      ],
+      "independent_count_evidence": "data/character_runtime_static_evidence.json#/inventory_entry"
+    }
+  },
+  "raw_decoder_audit": {
+    "symbols": [
+      "src/saveconv/games/chrono_trigger/adapters/snes.py:decode_inventory",
+      "src/saveconv/games/chrono_trigger/adapters/ds.py:decode_inventory_entries"
+    ],
+    "discarded_information": [
+      "Entries with nonzero ID and zero count disappear.",
+      "Entries with zero ID and nonzero count disappear.",
+      "Original physical entry indices disappear.",
+      "DS opaque fourth bytes are absent from normalized entries."
+    ],
+    "retained_but_not_validated": [
+      "Duplicate IDs",
+      "Counts above99",
+      "Unknown, dummy or DS-only IDs",
+      "DS category/ID mismatch"
+    ],
+    "implication": "Strict transport needs validation against raw inventory arrays before normalized values authorize replacement. DS opaque bytes must remain preserved even when entries are cleared."
+  },
+  "reference_audit": {
+    "source_model": "data/cathedral_checkpoint_model.json",
+    "checks": [
+      "ID/count pair both empty or both nonempty",
+      "Count at most99",
+      "No repeated nonempty IDs",
+      "Every nonempty ID is supported by the crosswalk; the corrected key boundary does not change cleanliness of these six references.",
+      "DS ID category matches array",
+      "DS fourth bytes are all zero in these references"
+    ],
+    "references": [
+      {
+        "format": "snes-raw",
+        "stage": "pre",
+        "path": "local-data/runtime-probe/character-fidelity-20260921/story-snes-before.srm",
+        "file_sha256": "d1c79c29342ad3328e25123356bf19385219a1865ae3ef5705ab22d2fdd03f1e",
+        "slot_zero_based": 1,
+        "slot_file_offset": 2560,
+        "slot_sha256": "abdbe9c6cf35843917f7a1f118f8b3a9177e795bdb4298ceaeea525ab8578acd",
+        "raw_validation_findings": [],
+        "nonempty_entries": [
+          {
+            "index": 0,
+            "id": 189,
+            "count": 21,
+            "category": "consumable"
+          },
+          {
+            "index": 1,
+            "id": 198,
+            "count": 7,
+            "category": "consumable"
+          },
+          {
+            "index": 2,
+            "id": 214,
+            "count": 1,
+            "category": "key_item"
+          },
+          {
+            "index": 3,
+            "id": 31,
+            "count": 1,
+            "category": "weapon"
+          },
+          {
+            "index": 5,
+            "id": 149,
+            "count": 1,
+            "category": "accessory"
+          }
+        ]
+      },
+      {
+        "format": "snes-raw",
+        "stage": "post",
+        "path": "local-data/runtime-probe/character-fidelity-20260921/story-snes-after.srm",
+        "file_sha256": "3228411f36abea0dcfc71905e4a0eb442927b2e21fed36bc14d5989330c809fa",
+        "slot_zero_based": 1,
+        "slot_file_offset": 2560,
+        "slot_sha256": "3092599e2731903b7f3f62f896153d1808367b13de80a26a8f4e583140205950",
+        "raw_validation_findings": [],
+        "nonempty_entries": [
+          {
+            "index": 0,
+            "id": 189,
+            "count": 21,
+            "category": "consumable"
+          },
+          {
+            "index": 1,
+            "id": 198,
+            "count": 7,
+            "category": "consumable"
+          },
+          {
+            "index": 2,
+            "id": 214,
+            "count": 1,
+            "category": "key_item"
+          },
+          {
+            "index": 3,
+            "id": 31,
+            "count": 1,
+            "category": "weapon"
+          },
+          {
+            "index": 5,
+            "id": 149,
+            "count": 1,
+            "category": "accessory"
+          }
+        ]
+      },
+      {
+        "format": "snes-raw",
+        "stage": "post_organ",
+        "path": "local-data/runtime-probe/story-transport-20260925/reverse-game-saved.srm",
+        "file_sha256": "0560aed8f1dd76f13b17b8c76e35222dafe17c89fa1196ec397f1c9460e7eb20",
+        "slot_zero_based": 1,
+        "slot_file_offset": 2560,
+        "slot_sha256": "490f02434ee7da300912fd6e77533803206c11bbf4c06931ae76ca9f48829b05",
+        "raw_validation_findings": [],
+        "nonempty_entries": [
+          {
+            "index": 0,
+            "id": 31,
+            "count": 1,
+            "category": "weapon"
+          },
+          {
+            "index": 1,
+            "id": 149,
+            "count": 1,
+            "category": "accessory"
+          },
+          {
+            "index": 2,
+            "id": 151,
+            "count": 1,
+            "category": "accessory"
+          },
+          {
+            "index": 3,
+            "id": 189,
+            "count": 20,
+            "category": "consumable"
+          },
+          {
+            "index": 4,
+            "id": 198,
+            "count": 7,
+            "category": "consumable"
+          },
+          {
+            "index": 5,
+            "id": 214,
+            "count": 1,
+            "category": "key_item"
+          },
+          {
+            "index": 6,
+            "id": 199,
+            "count": 1,
+            "category": "consumable"
+          }
+        ]
+      },
+      {
+        "format": "ds-raw",
+        "stage": "pre",
+        "path": "local-data/runtime-probe/character-fidelity-20260921/before.sav",
+        "file_sha256": "68d5349d1fa925a752c7dec0b481ea3c749dbb05bd3e137479f3a8e00fc1e66a",
+        "slot_zero_based": 0,
+        "slot_file_offset": 40,
+        "slot_sha256": "3d1fe0fd59de1ac8b68641c4990c843113859bee462ef4a039d93a5e9404e9e3",
+        "raw_validation_findings": [],
+        "nonempty_entries": [
+          {
+            "category": "accessory",
+            "index": 0,
+            "id": 12291,
+            "count": 1
+          },
+          {
+            "category": "consumable",
+            "index": 0,
+            "id": 16385,
+            "count": 2
+          },
+          {
+            "category": "key_item",
+            "index": 0,
+            "id": 20487,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "format": "ds-raw",
+        "stage": "post",
+        "path": "local-data/runtime-probe/character-fidelity-20260921/checkpoint-after-event.sav",
+        "file_sha256": "cec74b467108714f62546c6e1180556536606784a0ea6c4318e113658d2714c4",
+        "slot_zero_based": 0,
+        "slot_file_offset": 40,
+        "slot_sha256": "4d5f500d397a1aec4d91e5f41be01cc21a734c11127dca35262ccd8c1d896435",
+        "raw_validation_findings": [],
+        "nonempty_entries": [
+          {
+            "category": "weapon",
+            "index": 0,
+            "id": 31,
+            "count": 1
+          },
+          {
+            "category": "accessory",
+            "index": 0,
+            "id": 12291,
+            "count": 1
+          },
+          {
+            "category": "accessory",
+            "index": 1,
+            "id": 12289,
+            "count": 1
+          },
+          {
+            "category": "consumable",
+            "index": 0,
+            "id": 16385,
+            "count": 20
+          },
+          {
+            "category": "consumable",
+            "index": 1,
+            "id": 16394,
+            "count": 7
+          },
+          {
+            "category": "key_item",
+            "index": 0,
+            "id": 20487,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "format": "ds-raw",
+        "stage": "post_organ",
+        "path": "local-data/runtime-probe/story-transport-20260925/forward-game-saved.sav",
+        "file_sha256": "16aad2911f23e5c6838972c80cbf29503e1b94e178537b4d8deef2bd3004811d",
+        "slot_zero_based": 0,
+        "slot_file_offset": 40,
+        "slot_sha256": "bbb0f4ee09e3e2399b7cf04200db4eb49f3a82d49559eaab7fa8a1dfbc2edb4a",
+        "raw_validation_findings": [],
+        "nonempty_entries": [
+          {
+            "category": "weapon",
+            "index": 0,
+            "id": 31,
+            "count": 1
+          },
+          {
+            "category": "accessory",
+            "index": 0,
+            "id": 12291,
+            "count": 1
+          },
+          {
+            "category": "accessory",
+            "index": 1,
+            "id": 12289,
+            "count": 1
+          },
+          {
+            "category": "consumable",
+            "index": 0,
+            "id": 16385,
+            "count": 21
+          },
+          {
+            "category": "consumable",
+            "index": 1,
+            "id": 16394,
+            "count": 7
+          },
+          {
+            "category": "consumable",
+            "index": 2,
+            "id": 16395,
+            "count": 1
+          },
+          {
+            "category": "key_item",
+            "index": 0,
+            "id": 20487,
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "qualification": "Six observed references are clean under these checks. This does not establish that every game-written save or ordinary item is represented by this sample."
+  },
+  "final_snes_comparison": {
+    "reference_path": "local-data/runtime-probe/story-transport-20260925/reverse-game-saved.srm",
+    "reference_file_sha256": "0560aed8f1dd76f13b17b8c76e35222dafe17c89fa1196ec397f1c9460e7eb20",
+    "final_path": "local-data/runtime-probe/story-transport-20260925/roundtrip-return-game-saved.srm",
+    "final_file_sha256": "7770666f4b768b709a0eb7b8d7694b5041c88c538d15aba10fec2e23a8745bee",
+    "slot_zero_based": 1,
+    "mask_model": "data/cathedral_checkpoint_model.json version1",
+    "remaining_differences": [
+      {
+        "slot_offset": 5,
+        "before": 214,
+        "after": 199,
+        "classification": "inventory"
+      },
+      {
+        "slot_offset": 6,
+        "before": 199,
+        "after": 214,
+        "classification": "inventory"
+      },
+      {
+        "slot_offset": 259,
+        "before": 20,
+        "after": 21,
+        "classification": "inventory"
+      },
+      {
+        "slot_offset": 261,
+        "before": 1,
+        "after": 2,
+        "classification": "inventory"
+      },
+      {
+        "slot_offset": 1453,
+        "before": 134,
+        "after": 171,
+        "classification": "rng"
+      },
+      {
+        "slot_offset": 1530,
+        "before": 7,
+        "after": 8,
+        "classification": "secondary_location_x"
+      }
+    ],
+    "finding": "Four inventory bytes and two non-inventory bytes remain different after the existing character/resource/time/tech/checksum/scratch masks. It is incorrect to attribute the failed fingerprint only to inventory.",
+    "final_masked_fingerprint_sha256": "4d313864b701e1aad640a2f3ca9882ef02f25ffe272d90b6ea0eae042fd1051c",
+    "inventory_change": "Ordinary bag contains Potion21 and Revive2 versus old post-organ reference Potion20 and Revive1. KeyD6 remains quantity1 but moved from physical entry5 to6."
+  },
+  "snes_rom_provenance": {
+    "path": "local-data/roms/chrono-trigger/snes/Chrono Trigger (USA) [SNES].sfc",
+    "file_sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9",
+    "size": 4194304,
+    "reference_checkout": "local-data/references/dscotton-ct-disassembly",
+    "verified_regions": [
+      {
+        "cpu_address": "0xc29cc1",
+        "file_offset": 171201,
+        "length": 27,
+        "bytes_sha256": "327e75ec2397cafce11a577b6d1c2cc7d242373c99d9a35edead6102b900bd0e",
+        "derived_finding": "Equipment change adds old equipped item to bag then removes newly equipped item; stored bag excludes equipped copies."
+      },
+      {
+        "cpu_address": "0xfffa7b",
+        "file_offset": 4192891,
+        "length": 40,
+        "bytes_sha256": "30dfb2fbcf65bb8a21f09a2f1048d0615cf9b5127b02db9e1a94ee66f453d12a",
+        "derived_finding": "Save region table maps RAM 7E2400 to slot0, length0x5B0; RAM000100 to slot0x5F3, length0x10."
+      },
+      {
+        "cpu_address": "0xc18443",
+        "file_offset": 99395,
+        "length": 5,
+        "bytes_sha256": "f5859d67688bf9fa7310026e72713be634168ecae0ab7097299bf9a4505c954d",
+        "derived_finding": "Battle exit stores RNG byte at direct-page26 into RAM7E29AD, slot0x5AD."
+      },
+      {
+        "cpu_address": "0xc2e6a5",
+        "file_offset": 190117,
+        "length": 6,
+        "bytes_sha256": "704d66b54e7025252493869a63a4425c63a372704feafd9a17004ed7b21530a7",
+        "derived_finding": "Menu exit stores RNG byte RAM7E0D00 into RAM7E29AD, slot0x5AD."
+      },
+      {
+        "cpu_address": "0xc03b79",
+        "file_offset": 15225,
+        "length": 12,
+        "bytes_sha256": "3d72ce818db0f72152841731a83cccec71904cd64881a7c4ac7c633877204d6b",
+        "derived_finding": "Field transition copies current map/XY/facing at0100/0102/0104 to secondary tuple0105/0107/0109; slot0x5FA is secondary X."
+      }
+    ],
+    "boundary": "No ROM, disassembly or raw save bytes are included here; hashes bind independently checked local instruction regions."
+  },
+  "permission_boundary": {
+    "may_vary": "Only confirmed shared ordinary item IDs and counts may vary after strict raw validation. This evidence alone does not authorize changing defaults.",
+    "strict_rejections": [
+      "Unknown IDs",
+      "DS-only IDs without a confirmed SNES equivalent",
+      "Dummy IDs",
+      "Duplicate nonempty IDs",
+      "Half-empty ID/count pairs",
+      "Counts above99",
+      "Category/ID mismatch",
+      "Capacity loss"
+    ],
+    "preserve": [
+      "Target key-item IDs, quantities and physical byte positions",
+      "Every DS fourth byte",
+      "Unknown noninventory bytes",
+      "Secondary/return location state, including SNES slot0x5FA"
+    ],
+    "key_policy": "The source_shared policy owns ordinary inventory only. Preserve template key positions and bytes; report genuine key differences using the corrected crosswalk. Cathedral signature guards bind native key state. Neither mapping a key nor observing its presence authorizes progression writes.",
+    "checkpoint_signature": "Normalize only validated ordinary entries. For hashing only, SNES packs its ordered key ID/count projection, ignoring physical positions changed by normal inventory sorting. Actual writes preserve every target key ID/count byte at its original position. DS key-array bytes and every fourth byte stay signature-bound. Unknown/malformed inventory and secondary locations remain bound; the additional observed return-save reference admits its exact secondary-location state.",
+    "rng": "Independent executable consumers identify SNES0x5AD as menu/battle RNG. The checkpoint fingerprint excludes that byte from recognition; this is not new write ownership, and output RNG remains from the template.",
+    "bag_count_rule": "Do not subtract equipped copies: the source bag already excludes them. Character equipment is planned separately."
+  },
+  "limitations": [
+    "Evidence is for the recorded US ROM and fixture family.",
+    "The corrected consumable/key boundary is supported by executable conversion and ROM names. This audit did not playtest every item or independently revalidate all weapon dummy semantics.",
+    "No conclusion about safe key-item/event coupling follows from ordinary item mapping.",
+    "Reference cleanliness and passing software tests cannot substitute for earned, consumed, saved and freshly reloaded in-game validation."
+  ],
+  "crosswalk_boundary_correction": {
+    "status": "Independently confirmed by the DS executable legacy-ID conversion routine and both ROM item-name resources. No source key bytes become owned by this correction.",
+    "previous_error": "The old implementation classified SNESD0..D4 as consumables and started key items atD5. The ingested source mapping itself marked the key rule as not empirically verified. DS keys start with the five barter materials, so the old key rule was shifted by5.",
+    "corrected_ranges": {
+      "consumable": {
+        "snes_inclusive": [
+          189,
+          207
+        ],
+        "ds_inclusive": [
+          16385,
+          16403
+        ],
+        "count": 19
+      },
+      "key_item": {
+        "snes_inclusive": [
+          208,
+          231
+        ],
+        "ds_inclusive": [
+          20481,
+          20504
+        ],
+        "count": 24
+      }
+    },
+    "legacy_conversion_arithmetic": "At020402AC subtractBC; values below14 become4000|value. Otherwise addFFED modulo65536 (subtract13), then OR5000. Therefore D0 maps5001,D6 maps5007,E7 maps5018, with no exceptions acrossBD..E7.",
+    "unchanged_ranges": "The same routine subtracts5A and prefixes1000 for armor, subtracts7B and prefixes2000 for helmets, subtracts94 and prefixes3000 for accessories. Below5A it returns the input unchanged. Existing validity bounds and weapon dummy exclusions remain necessary; the conversion routine alone does not validate an item.",
+    "mappings": [
+      {
+        "snes_id": 189,
+        "ds_id": 16385,
+        "category": "consumable",
+        "snes_name": "Tonic",
+        "ds_english_name": "Potion",
+        "snes_name_record_file_offset": 791421,
+        "snes_name_record_sha256": "a2b3234e717eaf092dd54f4845d402175ec8b9377ae934cb82434366117c2abd",
+        "ds_flat_index": 260,
+        "ds_message_pointer_index": 1041,
+        "ds_message_file_offset": 12460
+      },
+      {
+        "snes_id": 190,
+        "ds_id": 16386,
+        "category": "consumable",
+        "snes_name": "Mid Tonic",
+        "ds_english_name": "Mid-Potion",
+        "snes_name_record_file_offset": 791432,
+        "snes_name_record_sha256": "283b4fa2d70b37573fb8cbea0c07cf4fa3fcbbadc27d8187c34cf873156679b4",
+        "ds_flat_index": 261,
+        "ds_message_pointer_index": 1045,
+        "ds_message_file_offset": 12478
+      },
+      {
+        "snes_id": 191,
+        "ds_id": 16387,
+        "category": "consumable",
+        "snes_name": "Full Tonic",
+        "ds_english_name": "Hi-Potion",
+        "snes_name_record_file_offset": 791443,
+        "snes_name_record_sha256": "c5b6100e7802ef25381ab635693d7c21f32c0a60b4248b222e3a33ce6ec79da3",
+        "ds_flat_index": 262,
+        "ds_message_pointer_index": 1049,
+        "ds_message_file_offset": 12506
+      },
+      {
+        "snes_id": 192,
+        "ds_id": 16388,
+        "category": "consumable",
+        "snes_name": "Ether",
+        "ds_english_name": "Ether",
+        "snes_name_record_file_offset": 791454,
+        "snes_name_record_sha256": "aaf9964ae01516b8306db0e72870668cbde1d5a229cd5e91587e97872482355f",
+        "ds_flat_index": 263,
+        "ds_message_pointer_index": 1053,
+        "ds_message_file_offset": 12532
+      },
+      {
+        "snes_id": 193,
+        "ds_id": 16389,
+        "category": "consumable",
+        "snes_name": "Mid Ether",
+        "ds_english_name": "Mid-Ether",
+        "snes_name_record_file_offset": 791465,
+        "snes_name_record_sha256": "7b353dd635b8aeaff7df6f5483e8437d6f196691c8bf9ad5d231c788938fc948",
+        "ds_flat_index": 264,
+        "ds_message_pointer_index": 1057,
+        "ds_message_file_offset": 12548
+      },
+      {
+        "snes_id": 194,
+        "ds_id": 16390,
+        "category": "consumable",
+        "snes_name": "Full Ether",
+        "ds_english_name": "Hi-Ether",
+        "snes_name_record_file_offset": 791476,
+        "snes_name_record_sha256": "380b0c034dd05859b708f08e0935088bc4269386f1e4b9375fc5a28e2dfb137f",
+        "ds_flat_index": 265,
+        "ds_message_pointer_index": 1061,
+        "ds_message_file_offset": 12574
+      },
+      {
+        "snes_id": 195,
+        "ds_id": 16391,
+        "category": "consumable",
+        "snes_name": "Elixir",
+        "ds_english_name": "Elixir",
+        "snes_name_record_file_offset": 791487,
+        "snes_name_record_sha256": "c09604c1b1b80ee072a6209e51c98417d6fc24e64205909b686ac1f91b9ea337",
+        "ds_flat_index": 266,
+        "ds_message_pointer_index": 1065,
+        "ds_message_file_offset": 12598
+      },
+      {
+        "snes_id": 196,
+        "ds_id": 16392,
+        "category": "consumable",
+        "snes_name": "HyperEther",
+        "ds_english_name": "Turbo Ether",
+        "snes_name_record_file_offset": 791498,
+        "snes_name_record_sha256": "08c62734e0b3f6e1336cdbb5e91b96bd948c84878d14fda4d1dc7d0d98a665b7",
+        "ds_flat_index": 267,
+        "ds_message_pointer_index": 1069,
+        "ds_message_file_offset": 12616
+      },
+      {
+        "snes_id": 197,
+        "ds_id": 16393,
+        "category": "consumable",
+        "snes_name": "MegaElixir",
+        "ds_english_name": "Megalixir",
+        "snes_name_record_file_offset": 791509,
+        "snes_name_record_sha256": "17bf7d631b1b3a17c1dfa040fdcfdf21961399ce32069d65073643f5c3aad16c",
+        "ds_flat_index": 268,
+        "ds_message_pointer_index": 1073,
+        "ds_message_file_offset": 12643
+      },
+      {
+        "snes_id": 198,
+        "ds_id": 16394,
+        "category": "consumable",
+        "snes_name": "Heal",
+        "ds_english_name": "Panacea",
+        "snes_name_record_file_offset": 791520,
+        "snes_name_record_sha256": "36fff6bf9ec06fd64fab17fb85f3b4897de395d8c20492382f25ec44fa8fb4da",
+        "ds_flat_index": 269,
+        "ds_message_pointer_index": 1077,
+        "ds_message_file_offset": 12670
+      },
+      {
+        "snes_id": 199,
+        "ds_id": 16395,
+        "category": "consumable",
+        "snes_name": "Revive",
+        "ds_english_name": "Athenian Water",
+        "snes_name_record_file_offset": 791531,
+        "snes_name_record_sha256": "302c2ad88324b0a7b98b6c3643af7a2ad7aac0b96972653d52e0be8c8b30bdb5",
+        "ds_flat_index": 270,
+        "ds_message_pointer_index": 1081,
+        "ds_message_file_offset": 12690
+      },
+      {
+        "snes_id": 200,
+        "ds_id": 16396,
+        "category": "consumable",
+        "snes_name": "Shelter",
+        "ds_english_name": "Shelter",
+        "snes_name_record_file_offset": 791542,
+        "snes_name_record_sha256": "57d356d5b8a1cd6e20cb60e2030a96bd72b5619ab8ec63b86e68a981287de811",
+        "ds_flat_index": 271,
+        "ds_message_pointer_index": 1085,
+        "ds_message_file_offset": 12725
+      },
+      {
+        "snes_id": 201,
+        "ds_id": 16397,
+        "category": "consumable",
+        "snes_name": "Power Meal",
+        "ds_english_name": "Ambrosia",
+        "snes_name_record_file_offset": 791553,
+        "snes_name_record_sha256": "4287cc210c3488b84410a0eb18b0926bd99e87075ab522c9daf73bf192e26807",
+        "ds_flat_index": 272,
+        "ds_message_pointer_index": 1089,
+        "ds_message_file_offset": 12743
+      },
+      {
+        "snes_id": 202,
+        "ds_id": 16398,
+        "category": "consumable",
+        "snes_name": "Lapis",
+        "ds_english_name": "Lapis",
+        "snes_name_record_file_offset": 791564,
+        "snes_name_record_sha256": "71116bf84b1790cace1eb3d53ac6888ecd37e6f2424cc94cd87e580813566096",
+        "ds_flat_index": 273,
+        "ds_message_pointer_index": 1093,
+        "ds_message_file_offset": 12769
+      },
+      {
+        "snes_id": 203,
+        "ds_id": 16399,
+        "category": "consumable",
+        "snes_name": "Barrier",
+        "ds_english_name": "Barrier Sphere",
+        "snes_name_record_file_offset": 791575,
+        "snes_name_record_sha256": "f8b76b1d719856c927410627e2f7fd748e0b1b441fe87abcd71227d0d095e73b",
+        "ds_flat_index": 274,
+        "ds_message_pointer_index": 1097,
+        "ds_message_file_offset": 12792
+      },
+      {
+        "snes_id": 204,
+        "ds_id": 16400,
+        "category": "consumable",
+        "snes_name": "Shield",
+        "ds_english_name": "Shield Sphere",
+        "snes_name_record_file_offset": 791586,
+        "snes_name_record_sha256": "d338b354f7abf23bbf93bc745b2e9be819ea2953f2e63f5e28510a60a6277e7f",
+        "ds_flat_index": 275,
+        "ds_message_pointer_index": 1101,
+        "ds_message_file_offset": 12827
+      },
+      {
+        "snes_id": 205,
+        "ds_id": 16401,
+        "category": "consumable",
+        "snes_name": "Power Tab",
+        "ds_english_name": "Strength Capsule",
+        "snes_name_record_file_offset": 791597,
+        "snes_name_record_sha256": "9dfe86eed60e6b243d599ad1bedf74ae9750f3cca9df5d9ea7211e88362daa25",
+        "ds_flat_index": 276,
+        "ds_message_pointer_index": 1105,
+        "ds_message_file_offset": 12861
+      },
+      {
+        "snes_id": 206,
+        "ds_id": 16402,
+        "category": "consumable",
+        "snes_name": "Magic Tab",
+        "ds_english_name": "Magic Capsule",
+        "snes_name_record_file_offset": 791608,
+        "snes_name_record_sha256": "d2206e8714a4107ce1f9cf41e250811ab24d28fa2ed0f58146cb0ee917d487e6",
+        "ds_flat_index": 277,
+        "ds_message_pointer_index": 1109,
+        "ds_message_file_offset": 12898
+      },
+      {
+        "snes_id": 207,
+        "ds_id": 16403,
+        "category": "consumable",
+        "snes_name": "Speed Tab",
+        "ds_english_name": "Speed Capsule",
+        "snes_name_record_file_offset": 791619,
+        "snes_name_record_sha256": "a540df0eac98a43862436600c1a2c1b7b31c6726678d639b3263717af1c4ad01",
+        "ds_flat_index": 278,
+        "ds_message_pointer_index": 1113,
+        "ds_message_file_offset": 12932
+      },
+      {
+        "snes_id": 208,
+        "ds_id": 20481,
+        "category": "key_item",
+        "snes_name": "Petal",
+        "ds_english_name": "Petal",
+        "snes_name_record_file_offset": 791630,
+        "snes_name_record_sha256": "14bde43c50ce97aa493c76a621f6ca4e3dbadaafe659222b67fb9f5eb481b0af",
+        "ds_flat_index": 303,
+        "ds_message_pointer_index": 1213,
+        "ds_message_file_offset": 13515
+      },
+      {
+        "snes_id": 209,
+        "ds_id": 20482,
+        "category": "key_item",
+        "snes_name": "Fang",
+        "ds_english_name": "Fang",
+        "snes_name_record_file_offset": 791641,
+        "snes_name_record_sha256": "0f79396b3bad88fc95a182d1669eb315802c131dd3b2903cea612d96d223a19d",
+        "ds_flat_index": 304,
+        "ds_message_pointer_index": 1217,
+        "ds_message_file_offset": 13532
+      },
+      {
+        "snes_id": 210,
+        "ds_id": 20483,
+        "category": "key_item",
+        "snes_name": "Horn",
+        "ds_english_name": "Horn",
+        "snes_name_record_file_offset": 791652,
+        "snes_name_record_sha256": "d572f235761b3bab4a7d2e8a689a4e6b43d5887b120cbf26db217c2a090dc9ec",
+        "ds_flat_index": 305,
+        "ds_message_pointer_index": 1221,
+        "ds_message_file_offset": 13546
+      },
+      {
+        "snes_id": 211,
+        "ds_id": 20484,
+        "category": "key_item",
+        "snes_name": "Feather",
+        "ds_english_name": "Feather",
+        "snes_name_record_file_offset": 791663,
+        "snes_name_record_sha256": "6983d6b362992b9a421902f76ccc9fd4ab6141206c9842e457c5015dde962ca1",
+        "ds_flat_index": 306,
+        "ds_message_pointer_index": 1225,
+        "ds_message_file_offset": 13561
+      },
+      {
+        "snes_id": 212,
+        "ds_id": 20485,
+        "category": "key_item",
+        "snes_name": "Seed",
+        "ds_english_name": "Seed",
+        "snes_name_record_file_offset": 791674,
+        "snes_name_record_sha256": "9f37fdf3075b67ba840adcd74671d3f678a5199159fe27c1d284ecff089c47f0",
+        "ds_flat_index": 307,
+        "ds_message_pointer_index": 1229,
+        "ds_message_file_offset": 13579
+      },
+      {
+        "snes_id": 213,
+        "ds_id": 20486,
+        "category": "key_item",
+        "snes_name": "Bike Key",
+        "ds_english_name": "Jetbike Key",
+        "snes_name_record_file_offset": 791685,
+        "snes_name_record_sha256": "bbd3962b860c5efed67f2f2377dd83aab6299efa30492cdf939ecf13dcea75e0",
+        "ds_flat_index": 308,
+        "ds_message_pointer_index": 1233,
+        "ds_message_file_offset": 13596
+      },
+      {
+        "snes_id": 214,
+        "ds_id": 20487,
+        "category": "key_item",
+        "snes_name": "Pendant",
+        "ds_english_name": "Pendant",
+        "snes_name_record_file_offset": 791696,
+        "snes_name_record_sha256": "33a6318309de360ed379d72d858df2be787ab811550e2ba63ff6292c8e50416e",
+        "ds_flat_index": 309,
+        "ds_message_pointer_index": 1237,
+        "ds_message_file_offset": 13625
+      },
+      {
+        "snes_id": 215,
+        "ds_id": 20488,
+        "category": "key_item",
+        "snes_name": "Gate Key",
+        "ds_english_name": "Gate Key",
+        "snes_name_record_file_offset": 791707,
+        "snes_name_record_sha256": "48b13a8d513e5436289287fde6c7bc33eef6ef6b50ec99578bfde940ebf235ee",
+        "ds_flat_index": 310,
+        "ds_message_pointer_index": 1241,
+        "ds_message_file_offset": 13647
+      },
+      {
+        "snes_id": 216,
+        "ds_id": 20489,
+        "category": "key_item",
+        "snes_name": "PrismShard",
+        "ds_english_name": "Rainbow Shard",
+        "snes_name_record_file_offset": 791718,
+        "snes_name_record_sha256": "bb2a02e0d2f495cd482dcc045ffeb78b75042e1be4c08d4ef948ce8c43f86250",
+        "ds_flat_index": 311,
+        "ds_message_pointer_index": 1245,
+        "ds_message_file_offset": 13680
+      },
+      {
+        "snes_id": 217,
+        "ds_id": 20490,
+        "category": "key_item",
+        "snes_name": "C. Trigger",
+        "ds_english_name": "Chrono Trigger",
+        "snes_name_record_file_offset": 791729,
+        "snes_name_record_sha256": "c51679d43e2757433d1173f4a54298e05d8fdcf02b3845d61b81f0eb3478b5d2",
+        "ds_flat_index": 312,
+        "ds_message_pointer_index": 1249,
+        "ds_message_file_offset": 13710
+      },
+      {
+        "snes_id": 218,
+        "ds_id": 20491,
+        "category": "key_item",
+        "snes_name": "Tools",
+        "ds_english_name": "Carpenter's Tools",
+        "snes_name_record_file_offset": 791740,
+        "snes_name_record_sha256": "a909f672db7f7ea54f8ff93cdfcb662e6e45c24b5cf9646c7b30fb18f3468b35",
+        "ds_flat_index": 313,
+        "ds_message_pointer_index": 1253,
+        "ds_message_file_offset": 13744
+      },
+      {
+        "snes_id": 219,
+        "ds_id": 20492,
+        "category": "key_item",
+        "snes_name": "Jerky",
+        "ds_english_name": "Spiced Jerky",
+        "snes_name_record_file_offset": 791751,
+        "snes_name_record_sha256": "d6ba7c744df7524ff9edcb956d3153f8194f1dfb6bf3c2f39ad83612b8258e9f",
+        "ds_flat_index": 314,
+        "ds_message_pointer_index": 1257,
+        "ds_message_file_offset": 13781
+      },
+      {
+        "snes_id": 220,
+        "ds_id": 20493,
+        "category": "key_item",
+        "snes_name": "Dreamstone",
+        "ds_english_name": "Dreamstone",
+        "snes_name_record_file_offset": 791762,
+        "snes_name_record_sha256": "f8ac402f5382917df35ddc0a018a79690d14f4899e0106670410ba8eb2af573e",
+        "ds_flat_index": 315,
+        "ds_message_pointer_index": 1261,
+        "ds_message_file_offset": 13811
+      },
+      {
+        "snes_id": 221,
+        "ds_id": 20494,
+        "category": "key_item",
+        "snes_name": "Race Log",
+        "ds_english_name": "Race Recorder",
+        "snes_name_record_file_offset": 791773,
+        "snes_name_record_sha256": "3417a4164e2a1bfdfb0af5fd6a5f07dfabf9ddb16fce86dee64f2237cbd9fc0d",
+        "ds_flat_index": 316,
+        "ds_message_pointer_index": 1265,
+        "ds_message_file_offset": 13842
+      },
+      {
+        "snes_id": 222,
+        "ds_id": 20495,
+        "category": "key_item",
+        "snes_name": "Moon Stone",
+        "ds_english_name": "Moon Stone",
+        "snes_name_record_file_offset": 791784,
+        "snes_name_record_sha256": "db8c5edb89cc9cb7f7b217f8bea66240c45f219b77f1ea802325e85c6c71120a",
+        "ds_flat_index": 317,
+        "ds_message_pointer_index": 1269,
+        "ds_message_file_offset": 13873
+      },
+      {
+        "snes_id": 223,
+        "ds_id": 20496,
+        "category": "key_item",
+        "snes_name": "Sun Stone",
+        "ds_english_name": "Sun Stone",
+        "snes_name_record_file_offset": 791795,
+        "snes_name_record_sha256": "f198eefce0228cb3d5f2880bf599fae2797523a2962f5c622adf6ccf44c412b5",
+        "ds_flat_index": 318,
+        "ds_message_pointer_index": 1273,
+        "ds_message_file_offset": 13903
+      },
+      {
+        "snes_id": 224,
+        "ds_id": 20497,
+        "category": "key_item",
+        "snes_name": "Ruby Knife",
+        "ds_english_name": "Ruby Knife",
+        "snes_name_record_file_offset": 791806,
+        "snes_name_record_sha256": "f812854e68c89b30097e445f0be593ffe02f7b218fdbbe72c565dc67b6144c4c",
+        "ds_flat_index": 319,
+        "ds_message_pointer_index": 1277,
+        "ds_message_file_offset": 13934
+      },
+      {
+        "snes_id": 225,
+        "ds_id": 20498,
+        "category": "key_item",
+        "snes_name": "Yakra Key",
+        "ds_english_name": "Yakra's Key",
+        "snes_name_record_file_offset": 791817,
+        "snes_name_record_sha256": "847f03b930b85b5e09f1ff1a1baec013df1b2cb5cf7cb0844038a0a74016de8a",
+        "ds_flat_index": 320,
+        "ds_message_pointer_index": 1281,
+        "ds_message_file_offset": 13966
+      },
+      {
+        "snes_id": 226,
+        "ds_id": 20499,
+        "category": "key_item",
+        "snes_name": "Clone",
+        "ds_english_name": "Doppel Doll",
+        "snes_name_record_file_offset": 791828,
+        "snes_name_record_sha256": "5811919773e048f734997b81bf857ef86c21743fa9654cbfdee3e3075ed0d843",
+        "ds_flat_index": 321,
+        "ds_message_pointer_index": 1285,
+        "ds_message_file_offset": 13996
+      },
+      {
+        "snes_id": 227,
+        "ds_id": 20500,
+        "category": "key_item",
+        "snes_name": "Toma's Pop",
+        "ds_english_name": "Toma's Spirits",
+        "snes_name_record_file_offset": 791839,
+        "snes_name_record_sha256": "b6018332374b4fc0b657c3720a750411028048efa1be7d1d66ac3f4c27813cff",
+        "ds_flat_index": 322,
+        "ds_message_pointer_index": 1289,
+        "ds_message_file_offset": 14025
+      },
+      {
+        "snes_id": 228,
+        "ds_id": 20501,
+        "category": "key_item",
+        "snes_name": "2 Petals",
+        "ds_english_name": "2 Petals",
+        "snes_name_record_file_offset": 791850,
+        "snes_name_record_sha256": "a2addaa74decb3f552f686ad9e02b85c34681c3c6d6ff1fc90e5598b88612478",
+        "ds_flat_index": 323,
+        "ds_message_pointer_index": 1293,
+        "ds_message_file_offset": 14056
+      },
+      {
+        "snes_id": 229,
+        "ds_id": 20502,
+        "category": "key_item",
+        "snes_name": "2 Fangs",
+        "ds_english_name": "2 Fangs",
+        "snes_name_record_file_offset": 791861,
+        "snes_name_record_sha256": "aea40493b43f71e502c5eee29eaca111d60d6e36abe6b0cb372c449694e0570a",
+        "ds_flat_index": 324,
+        "ds_message_pointer_index": 1297,
+        "ds_message_file_offset": 14079
+      },
+      {
+        "snes_id": 230,
+        "ds_id": 20503,
+        "category": "key_item",
+        "snes_name": "2 Horns",
+        "ds_english_name": "2 Horns",
+        "snes_name_record_file_offset": 791872,
+        "snes_name_record_sha256": "663151339ab9398956bdca6974cd649fd54064ef0e84afbee22952a26555d15b",
+        "ds_flat_index": 325,
+        "ds_message_pointer_index": 1301,
+        "ds_message_file_offset": 14099
+      },
+      {
+        "snes_id": 231,
+        "ds_id": 20504,
+        "category": "key_item",
+        "snes_name": "2 Feathers",
+        "ds_english_name": "2 Feathers",
+        "snes_name_record_file_offset": 791883,
+        "snes_name_record_sha256": "b7e6a28c3b126740e9ba66356d7fdf13dd0c5d295264c9974409a5df98f4efb2",
+        "ds_flat_index": 326,
+        "ds_message_pointer_index": 1305,
+        "ds_message_file_offset": 14120
+      }
+    ],
+    "ds_rom": {
+      "path": "local-data/roms/chrono-trigger/ds/Chrono Trigger (USA) (En,Fr) [NDS].nds",
+      "file_sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5",
+      "decompressed_arm9_sha256": "4c5b89f97ef65ff14f0da9b3b27412857f875e8b2f9bd4b29233ce2379dddfb5",
+      "verified_regions": [
+        {
+          "start_cpu_address": "0x202c0dc",
+          "end_exclusive_cpu_address": "0x202c100",
+          "decompressed_file_offset": 180444,
+          "length": 36,
+          "bytes_sha256": "04041533305cc9cf223a901d5d91ff4e556ec977f36ff7f728033e841a11d33a",
+          "finding": "Inventory setter takes an optional legacy-ID flag; when set, masks the input to8bits and calls02040238."
+        },
+        {
+          "start_cpu_address": "0x2040238",
+          "end_exclusive_cpu_address": "0x20402ec",
+          "decompressed_file_offset": 262712,
+          "length": 180,
+          "bytes_sha256": "7cc590044945d20ff7cbf62ffa3977707e33d03555ad9e956da9e821e4bea6e6",
+          "finding": "Executable conversion from legacy flat item IDs to DS category-prefixed item IDs."
+        },
+        {
+          "start_cpu_address": "0x2040204",
+          "end_exclusive_cpu_address": "0x2040238",
+          "decompressed_file_offset": 262660,
+          "length": 52,
+          "bytes_sha256": "f068cf27b47951e1a6fdaf25051eda3b7c080217ac035d809c441f2afadf9253",
+          "finding": "Converts a DS prefixed ID to flat database index: categorybase[ID>>12] + (ID&0xFFF). Literal points to0205FB2C."
+        },
+        {
+          "start_cpu_address": "0x205fb2c",
+          "end_exclusive_cpu_address": "0x205fb38",
+          "decompressed_file_offset": 391980,
+          "length": 12,
+          "bytes_sha256": "3d56f9455cc5de929b4d581f18f8995f36188a705f214b5457cb256d58cc2c8f",
+          "finding": "Six u16 category bases:0,111,161,200,259,302."
+        }
+      ]
+    },
+    "ds_name_resources": {
+      "item_message": {
+        "file_id": 7700,
+        "path": "msg/big/item.msg",
+        "sha256": "52bd37860a5c68283d05ec0c30112790834bc998f103e7af43ea463499e3546e"
+      },
+      "font_map": {
+        "file_id": 7728,
+        "path": "msg/big/msgcmn.fnt",
+        "sha256": "ededb72b595fd58127c4c49ed99419a1dd4dd76fec0d621a5564039cd20420cb"
+      },
+      "decode": "ASCII character codes map to glyph indices via u16 entries at font offset12 +2*character. Reverse that mapping for message bytes;02 terminates a message and leading3E is the item icon. Message pointer table starts at16, with four pointers per flat item index; English names use pointer4*index+1. This decode independently yields Pendant at flatindex309 and the24 shared key names.",
+      "qualification": "The message-name resource layout was decoded and checked against names. The renderer call chain was not traced; item-ID equivalence rests independently on executable02040238, not guessed name ordering."
+    },
+    "snes_name_resource": {
+      "cpu_base": "0xCC0B5E",
+      "file_base": 789342,
+      "stride": 11,
+      "range_inclusive": [
+        189,
+        231
+      ],
+      "range_sha256": "31bfba066e08627c5daf8fd790e8b09536d16a1091b08c031207735f52dea48e",
+      "decode": "First byte is the item icon. Following10bytes use A0..B9 uppercase,BA..D3 lowercase,D4..DD digits,FF space,EF padding; punctuation follows the repository SNES text map. Actual ROM names confirm Petal/Fang/Horn/Feather/Seed atD0..D4 and Pendant atD6."
+    },
+    "independent_references": [
+      {
+        "path": "local-data/references/EpochEditor/src/EpochEditor.SramUtilities/ItemList.json",
+        "sha256": "ea2e6ce7b69b385e641155725126f6ef9f68398ebeb592ccca55266a0acd7a2e",
+        "finding": "ListsD0..D4 barter materials andD6Pendant, agreeing with direct SNES ROM names."
+      },
+      {
+        "path": "local-data/agent-ingest/claude-findings/phase2-conversion/item-crosswalk.json",
+        "sha256": "1f18e86282e0d121150fbf0ca4ddc2c1f0d4e6dbb6ff7ac874be156da872c51f",
+        "finding": "Historical key_items._rule explicitly says its old sequential mapping was not verified empirically; superseded by executable evidence."
+      }
+    ],
+    "cathedral_key_reconciliation": "Observed SNESD6 and DS5007 both mean Pendant. Their previously reported mismatch was a crosswalk defect, not evidence of different possessions. Keep native key positions and bytes bound, and continue to report genuine source/template key differences without importing source keys."
+  }
+}

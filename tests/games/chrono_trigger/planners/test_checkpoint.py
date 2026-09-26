@@ -347,3 +347,66 @@ def test_default_profile_preserves_checkpoint_even_with_matching_pair(
     assert not any(
         write.field.startswith("canonical.progress.story_state") for write in plan.writes
     )
+
+
+@pytest.mark.parametrize("fmt", ["ds-raw", "snes-raw"])
+@pytest.mark.parametrize(
+    "fault", ["default_policy", "blocked", "missing_write", "loss", "preserved"]
+)
+def test_checkpoint_requires_complete_source_exact_inventory(
+    monkeypatch: pytest.MonkeyPatch,
+    fmt: str,
+    fault: str,
+) -> None:
+    from saveconv.core.plans.conversion_plan import BlockedFieldGroup
+
+    _, source, template, target = _pair(monkeypatch, fmt)
+    plan = _plan(source, target, fmt)
+    plan = replace(plan, writes=tuple(w for w in plan.writes if w.planner != "checkpoint"))
+    profile = (
+        CHRONO_TRIGGER_DS_CATHEDRAL_EXPERIMENTAL
+        if fmt == "ds-raw"
+        else CHRONO_TRIGGER_SNES_CATHEDRAL_EXPERIMENTAL
+    )
+    if fault == "default_policy":
+        profile = replace(profile, inventory_policy="direction_default")
+    elif fault == "blocked":
+        plan = replace(plan, blocked_field_groups=(BlockedFieldGroup("inventory", "invalid bag"),))
+    elif fault == "missing_write":
+        first = next(write for write in plan.writes if write.planner == "inventory")
+        plan = replace(plan, writes=tuple(write for write in plan.writes if write != first))
+    elif fault == "loss":
+        plan = replace(plan, losses=(PlanLoss("canonical.inventory.consumable", "lossy", "clamp"),))
+    else:
+        plan = replace(
+            plan,
+            preserved_target_features=(
+                PreservedTargetFeature(
+                    "canonical.inventory.weapon", "preserve_target", "extra item"
+                ),
+            ),
+        )
+    result = apply_cathedral_checkpoint(plan, source=source, target=target, profile=profile)
+    _assert_rejected(result, template, fmt)
+
+
+@pytest.mark.parametrize("fmt", ["ds-raw", "snes-raw"])
+def test_checkpoint_accepts_earned_ordinary_items_without_weakening_key_guard(
+    monkeypatch: pytest.MonkeyPatch,
+    fmt: str,
+) -> None:
+    raw, source, template, target = _pair(monkeypatch, fmt, post_organ=True)
+    source_format = source.meta["source"]["format"]
+    changed = bytearray(raw)
+    if source_format == "snes-raw":
+        changed[0] = 0xC7
+        changed[0x100] = 2
+    else:
+        changed[0x28 + 0xB08 : 0x28 + 0xB0B] = bytes.fromhex("0B 40 02")
+    _, earned = _decode(bytes(changed), source_format, 0)
+    plan = _plan(earned, target, fmt)
+    assert not any(issue.severity == "error" for issue in plan.issues)
+    assert any(write.planner == "checkpoint" for write in plan.writes)
+    # A bag that the raw adapter cannot validate must never advance progression.
+    earned.native["source"]["format_specific"].pop("inventory_validation")
+    _assert_rejected(_plan(earned, target, fmt), template, fmt)

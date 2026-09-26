@@ -211,7 +211,8 @@ def test_curated_model_agrees_with_runtime_constants_and_masks() -> None:
         assert entry["variable_ranges"] == [list(r) for r in layout.variable_ranges]
         assert entry["masked_ranges"] == [list(r) for r in layout.masked_ranges]
         references = cast(dict[str, dict[str, object]], entry["references"])
-        for role in ("pre", "post", "post_organ"):
+        assert references.keys() == CATHEDRAL_CHECKPOINT_FINGERPRINTS[format_id].keys()
+        for role in references:
             assert (
                 references[role]["fingerprint_sha256"]
                 == (CATHEDRAL_CHECKPOINT_FINGERPRINTS[format_id][role])

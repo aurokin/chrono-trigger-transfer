@@ -41,6 +41,8 @@ validation results do not establish that gameplay has been tested.
   superseded interpretations retained for provenance.
 - [Cathedral checkpoint validation](implementation/cathedral-checkpoint-validation.md):
   guarded profile round trip through original pre-event DS and SNES templates.
+- [Repeated inventory transport validation](implementation/repeatable-transport-validation.md):
+  earned/purchased items, normal consumption, and repeat-transfer persistence.
 - [Progress validation](implementation/progress-validation.md)
 - [Archive corpus summary](implementation/archive-corpus-summary.md)
 - [Historical MP archive pass](implementation/status-mp-archive-pass.md)

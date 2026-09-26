@@ -15,6 +15,8 @@ from saveconv.core.plans.conversion_plan import (
 from saveconv.core.policies.capability_profiles import CapabilityProfile
 from saveconv.games.chrono_trigger.adapters.snes import CHARACTER_NAMES
 from saveconv.games.chrono_trigger.checkpoint_state import CATHEDRAL_CHECKPOINT_FINGERPRINTS
+from saveconv.games.chrono_trigger.inventory_layout import INVENTORY_LAYOUT
+from saveconv.games.chrono_trigger.inventory_state import InventoryState
 from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
 
 _CHARACTER_FIELDS = (
@@ -79,7 +81,7 @@ def apply_cathedral_checkpoint(
 
     if not profile.can_write("checkpoint"):
         return plan
-    reason = _guard_failure(source, target, plan)
+    reason = _guard_failure(source, target, plan, profile)
     if reason is not None:
         return replace(
             plan,
@@ -145,11 +147,20 @@ def _matches_reference(ir: ChronoTriggerIr, format_id: str, stage: str) -> bool:
         and ir.meta["checksum_valid"] is True
         and isinstance(state, dict)
         and cast(dict[str, object], state).get("fingerprint_sha256")
-        == CATHEDRAL_CHECKPOINT_FINGERPRINTS[format_id][stage]
+        in {
+            value
+            for name, value in CATHEDRAL_CHECKPOINT_FINGERPRINTS[format_id].items()
+            if name == stage or name.startswith(stage + "_")
+        }
     )
 
 
-def _guard_failure(source: ChronoTriggerIr, target: object, plan: ConversionPlan) -> str | None:
+def _guard_failure(
+    source: ChronoTriggerIr,
+    target: object,
+    plan: ConversionPlan,
+    profile: CapabilityProfile,
+) -> str | None:
     target_format = plan.meta.target_format
     if target_format not in ("snes-raw", "ds-raw"):
         return "Cathedral checkpoint requires a SNES or DS target"
@@ -162,6 +173,10 @@ def _guard_failure(source: ChronoTriggerIr, target: object, plan: ConversionPlan
         target, target_format, "pre"
     ):
         return "Template does not match the recorded pre-Frog checkpoint family"
+
+    inventory_failure = _inventory_guard_failure(plan, target, profile)
+    if inventory_failure is not None:
+        return inventory_failure
 
     fields = {write.field for write in plan.writes}
     if not _required_coupled_fields().issubset(fields):
@@ -226,3 +241,42 @@ def _checkpoint_writes(target_format: str, *, organ_open: bool) -> tuple[PatchWr
         )
         for field, offset, value in values
     )
+
+
+def _inventory_guard_failure(
+    plan: ConversionPlan,
+    target: ChronoTriggerIr,
+    profile: CapabilityProfile,
+) -> str | None:
+    if profile.inventory_policy != "source_shared" or "inventory" not in plan.owned_field_groups:
+        return "Checkpoint requires source-exact ordinary inventory transfer"
+    if any(block.group == "inventory" for block in plan.blocked_field_groups):
+        return "Checkpoint inventory validation failed"
+    inventory_fields = {write.field for write in plan.writes if write.planner == "inventory"}
+    if profile.target_format == "ds-raw":
+        required = {
+            f"canonical.inventory.{category}[{index}].{field}"
+            for category, _, capacity in INVENTORY_LAYOUT
+            if category != "key_item"
+            for index in range(capacity)
+            for field in ("ds_id", "count")
+        }
+    else:
+        state = cast(
+            InventoryState, target.native["source"]["format_specific"]["inventory_validation"]
+        )
+        keys = {item["index"] for item in state["keys"]}
+        required = {
+            f"canonical.inventory.native_items[{index}].{field}"
+            for index in range(256)
+            if index not in keys
+            for field in ("snes_id", "count")
+        }
+    if not required.issubset(inventory_fields):
+        return "Checkpoint requires complete ordinary inventory writes"
+    for item in (*plan.losses, *plan.preserved_target_features):
+        if item.field.startswith("canonical.inventory") and not item.field.startswith(
+            "canonical.inventory.key_item"
+        ):
+            return "Checkpoint cannot preserve or lose ordinary source inventory"
+    return None

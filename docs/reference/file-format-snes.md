@@ -42,6 +42,26 @@ Per Data Crystal, each save slot is `0x0A00` bytes and includes at least the fol
 | `0x5F3` | 2 | World |
 | `0x5F5` | 2 | Player X/Y |
 
+## Inventory semantics
+
+The `0x000` ID and `0x100` quantity arrays contain 256 paired byte entries.
+They store bag inventory, excluding equipped copies; equipment changes add the
+old item to the bag and remove the new item. Do not subtract equipment again.
+
+Shared consumables are IDs `0xBD..0xCF`. IDs `0xD0..0xE7` map to the DS key
+category, including Petal/Fang/Horn/Feather/Seed at `0xD0..0xD4`. Pendant `0xD6`
+maps to DS `0x5007`. Direct DS legacy-ID conversion and both ROM name tables
+correct the earlier five-entry category shift; see
+[inventory evidence](../../data/inventory_transport_evidence.json).
+
+The strict `source_inventory` and Cathedral profiles require nonempty entries to
+have a supported ID and count `1..99`, without duplicates or half-empty pairs.
+They preserve every template key entry's ID/count bytes and physical position.
+The fingerprint's ordered key projection is a hash-only normalization; it does
+not move template keys during writing. Default reverse inventory retains its
+existing replacement policy for ordinary items and preservation of key/unknown
+entries; consult the [inventory contract](../implementation/inventory-merge-design.md).
+
 ## Confirmed character block structure
 
 Each playable SNES character block is `0x50` bytes. The table combines the

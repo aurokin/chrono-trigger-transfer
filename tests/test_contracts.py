@@ -177,9 +177,11 @@ def test_capability_profiles_expose_safe_v1_defaults() -> None:
         "chrono_trigger.ds.default",
         "chrono_trigger.ds.safe_v1",
         "chrono_trigger.ds.safe_v2",
+        "chrono_trigger.ds.source_inventory",
         "chrono_trigger.ds.cathedral_experimental",
         "chrono_trigger.snes.default",
         "chrono_trigger.snes.safe_v1",
+        "chrono_trigger.snes.source_inventory",
         "chrono_trigger.snes.cathedral_experimental",
         "chrono_trigger.snes.report_v1",
     ]
@@ -200,6 +202,7 @@ def test_capability_profile_serialization_is_sorted() -> None:
         "target_format": "ds-raw",
         "write_enabled_field_groups": ["names", "resources"],
         "description": "example profile",
+        "inventory_policy": "direction_default",
     }
 
 

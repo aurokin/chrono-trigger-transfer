@@ -1,12 +1,13 @@
 {
-  "version": 1,
+  "version": 2,
   "status": "Experimental exact checkpoint family; a signature is a guard, not permission to write.",
-  "fingerprint_algorithm": "SHA-256 of full selected slot after zeroing excluded bits. All ranges are half-open. No cross-platform normalization.",
+  "fingerprint_algorithm": "SHA-256 of selected native slot after documented player/RNG masks and validated ordinary inventory normalization. SNES ordered key projection is packed into ID/count arrays; DS key bytes and fourth bytes remain bound. Invalid inventory is not normalized.",
   "related_evidence": [
     "data/cathedral_checkpoint_evidence.json",
     "data/cathedral_checkpoint_validation.json",
     "data/location_static_evidence.json",
-    "data/character_runtime_static_evidence.json"
+    "data/character_runtime_static_evidence.json",
+    "data/inventory_transport_evidence.json"
   ],
   "formats": {
     "snes-raw": {
@@ -36,6 +37,10 @@
         [
           1436,
           1437
+        ],
+        [
+          1453,
+          1454
         ],
         [
           1456,
@@ -69,7 +74,7 @@
           "file_sha256": "d1c79c29342ad3328e25123356bf19385219a1865ae3ef5705ab22d2fdd03f1e",
           "slot_zero_based": 1,
           "slot_file_offset": 2560,
-          "fingerprint_sha256": "73ff27c1963bfd842d8401ca4a7e16ebe561c376e6486db2197b67bed535f5fa",
+          "fingerprint_sha256": "6b7a78b825b6f65cf2f31c085d48b0ef05125a3ec3db88749c79cba9e90fe33a",
           "story_counter": 18,
           "map_id": 497,
           "x": 25,
@@ -85,14 +90,15 @@
             128,
             128
           ],
-          "joined_mask": 224
+          "joined_mask": 224,
+          "fingerprint_v1_sha256": "73ff27c1963bfd842d8401ca4a7e16ebe561c376e6486db2197b67bed535f5fa"
         },
         "post": {
           "path": "local-data/runtime-probe/character-fidelity-20260921/story-snes-after.srm",
           "file_sha256": "3228411f36abea0dcfc71905e4a0eb442927b2e21fed36bc14d5989330c809fa",
           "slot_zero_based": 1,
           "slot_file_offset": 2560,
-          "fingerprint_sha256": "96054b5e6daea7c95888549b322d3bcc684e24e8ca716cee7927f52a0590fa50",
+          "fingerprint_sha256": "f2ed2973d2fdce0aa2d669b60718d45de0dd455fbd89a016b3f1ecfa0321f9c6",
           "story_counter": 21,
           "map_id": 497,
           "x": 25,
@@ -108,14 +114,15 @@
             128,
             128
           ],
-          "joined_mask": 232
+          "joined_mask": 232,
+          "fingerprint_v1_sha256": "96054b5e6daea7c95888549b322d3bcc684e24e8ca716cee7927f52a0590fa50"
         },
         "post_organ": {
           "path": "local-data/runtime-probe/story-transport-20260925/reverse-game-saved.srm",
           "file_sha256": "0560aed8f1dd76f13b17b8c76e35222dafe17c89fa1196ec397f1c9460e7eb20",
           "slot_zero_based": 1,
           "slot_file_offset": 2560,
-          "fingerprint_sha256": "2c29b5dad758879dbad98094b11f02b82a9aebebb6a394f37145552680960ab7",
+          "fingerprint_sha256": "37eed2cde5ae6bfa2ed0dc6fda3308177133eab0e8574a615771700b034f612b",
           "story_counter": 21,
           "map_id": 497,
           "x": 25,
@@ -148,18 +155,6 @@
             }
           ],
           "signature_bound_differences_from_post": [
-            "0x000",
-            "0x001",
-            "0x002",
-            "0x003",
-            "0x004",
-            "0x005",
-            "0x006",
-            "0x100",
-            "0x101",
-            "0x103",
-            "0x104",
-            "0x106",
             "0x381",
             "0x382",
             "0x383",
@@ -175,14 +170,76 @@
             "0x38D",
             "0x38E",
             "0x589",
-            "0x5AD",
             "0x5FA",
             "0x5FF",
             "0x600",
             "0x601",
             "0x702"
           ],
-          "qualification": "This is an additional exact save-family signature, not the pre-organ signature with only the organ bit normalized. All inventory and opaque differences remain bound."
+          "qualification": "Exact observed native family for all remaining event/location/opaque differences; only validated ordinary inventory and documented player/RNG fields are normalized.",
+          "fingerprint_v1_sha256": "2c29b5dad758879dbad98094b11f02b82a9aebebb6a394f37145552680960ab7"
+        },
+        "post_organ_return": {
+          "path": "local-data/runtime-probe/story-transport-20260925/roundtrip-return-game-saved.srm",
+          "file_sha256": "7770666f4b768b709a0eb7b8d7694b5041c88c538d15aba10fec2e23a8745bee",
+          "slot_zero_based": 1,
+          "slot_file_offset": 2560,
+          "fingerprint_sha256": "f1128a72d54aba51ee84c909342ef759d7cdb5cf3c740d1d6e740d59f30f0af1",
+          "story_counter": 21,
+          "map_id": 497,
+          "x": 25,
+          "y": 35,
+          "roster": [
+            0,
+            2,
+            4,
+            1,
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "joined_mask": 232,
+          "organ_flag": 16,
+          "event_differences_from_post": [
+            {
+              "offset": 255,
+              "before": 0,
+              "after": 16,
+              "classification": "organ passage flag"
+            },
+            {
+              "offset": 494,
+              "before": 15,
+              "after": 6,
+              "classification": "battle scratch"
+            }
+          ],
+          "signature_bound_differences_from_post": [
+            "0x381",
+            "0x382",
+            "0x383",
+            "0x384",
+            "0x385",
+            "0x386",
+            "0x387",
+            "0x388",
+            "0x389",
+            "0x38A",
+            "0x38B",
+            "0x38C",
+            "0x38D",
+            "0x38E",
+            "0x589",
+            "0x5FF",
+            "0x600",
+            "0x601",
+            "0x702"
+          ],
+          "qualification": "Exact observed native family for all remaining event/location/opaque differences; only validated ordinary inventory and documented player/RNG fields are normalized.",
+          "provenance": "Normal game-written result of the profile round trip, fresh-process reloaded; secondary-location state remains exact.",
+          "fingerprint_v1_sha256": "4d313864b701e1aad640a2f3ca9882ef02f25ffe272d90b6ea0eae042fd1051c"
         }
       }
     },
@@ -282,7 +339,7 @@
           "file_sha256": "68d5349d1fa925a752c7dec0b481ea3c749dbb05bd3e137479f3a8e00fc1e66a",
           "slot_zero_based": 0,
           "slot_file_offset": 40,
-          "fingerprint_sha256": "492f484d46f27c4544d71975e37d81a50fd6bac38baaec2d03cb1114da169e7f",
+          "fingerprint_sha256": "2c5efc97dc8da1a60b8b05f1cc90e06ac611b9b821d727091aaf13bfd18eb9cb",
           "story_counter": 18,
           "map_id": 497,
           "x": 35,
@@ -298,14 +355,15 @@
             128,
             128
           ],
-          "joined_mask": 224
+          "joined_mask": 224,
+          "fingerprint_v1_sha256": "492f484d46f27c4544d71975e37d81a50fd6bac38baaec2d03cb1114da169e7f"
         },
         "post": {
           "path": "local-data/runtime-probe/character-fidelity-20260921/checkpoint-after-event.sav",
           "file_sha256": "cec74b467108714f62546c6e1180556536606784a0ea6c4318e113658d2714c4",
           "slot_zero_based": 0,
           "slot_file_offset": 40,
-          "fingerprint_sha256": "95905ae68d7c4cc3a9234e5807d76ca328d5e69010d7437a31a79f0d8fb28ccf",
+          "fingerprint_sha256": "233793cb97d0d676b3df0a3ab02bd8d882bb716165869656ee89086603395c7b",
           "story_counter": 21,
           "map_id": 497,
           "x": 25,
@@ -321,14 +379,15 @@
             128,
             128
           ],
-          "joined_mask": 232
+          "joined_mask": 232,
+          "fingerprint_v1_sha256": "95905ae68d7c4cc3a9234e5807d76ca328d5e69010d7437a31a79f0d8fb28ccf"
         },
         "post_organ": {
           "path": "local-data/runtime-probe/story-transport-20260925/forward-game-saved.sav",
           "file_sha256": "16aad2911f23e5c6838972c80cbf29503e1b94e178537b4d8deef2bd3004811d",
           "slot_zero_based": 0,
           "slot_file_offset": 40,
-          "fingerprint_sha256": "e97de19120e07b892a1af505117f5fc28c0d5808b795ec1b7fe34eb8d62b493c",
+          "fingerprint_sha256": "9ecb031972de3b68719a76fc69e648f8887f24ffd582f938e7ec2e1dc35e6075",
           "story_counter": 21,
           "map_id": 497,
           "x": 25,
@@ -375,10 +434,6 @@
             "0x438",
             "0x43E",
             "0x43F",
-            "0xB0A",
-            "0xB10",
-            "0xB11",
-            "0xB12",
             "0xD42",
             "0xD57",
             "0xD5A",
@@ -402,15 +457,17 @@
             "0x20FA",
             "0x20FC"
           ],
-          "qualification": "This is an additional exact save-family signature, not the pre-organ signature with only the organ bit normalized. All inventory and opaque differences remain bound."
+          "qualification": "Exact observed native family for all remaining event/location/opaque differences; only validated ordinary inventory and documented player/RNG fields are normalized.",
+          "fingerprint_v1_sha256": "e97de19120e07b892a1af505117f5fc28c0d5808b795ec1b7fe34eb8d62b493c"
         }
       }
     }
   },
   "mask_provenance": {
     "character_ranges": "Confirmed character fields emitted by characters.py and reverse_characters.py, plus TP fields emitted by techs.py; opaque bytes and the SNES baseline speed byte at 0x31 remain bound.",
-    "variable_ranges": "Owned names, gold, save count, timer and full tech counters/singles; DS checksum; proven battle scratch at event offset 0x1EE. Silver points and cat food are not owned and remain bound.",
+    "variable_ranges": "Owned names, gold, save count, timer and full tech counters/singles; DS checksum; proven battle scratch at event offset 0x1EE. Silver points and cat food are not owned and remain bound. SNES saved menu/battle RNG at0x5AD is independently traced; its output byte remains template-owned.",
     "masked_ranges": "Only owned dual mask 0xE0, triple mask 0x80 and magic access mask 0x7F bits; opaque bits remain bound.",
-    "exact_fields": "All inventory including key items, all other opaque bytes, event counter, map/XY/facing, full roster and joined mask remain signature-bound."
+    "exact_fields": "Ordered SNES key ID/count projection; full DS key array and every inventory fourth byte; all remaining opaque/event/location/facing/roster/joined state.",
+    "ordinary_inventory": "Only raw-validated shared ordinary IDs/counts are normalized. Strict source inventory planning must fully succeed before checkpoint writes. SNES key positions may shift during native sorting, so hashing retains their ordered fixed-width projection; output retains target key positions."
   }
 }

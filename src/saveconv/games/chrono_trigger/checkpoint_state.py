@@ -1,9 +1,11 @@
-"""Recognize only the tested Cathedral Cathedral recruitment save family."""
+"""Recognize only the tested Cathedral recruitment save family."""
 
 from __future__ import annotations
 
 from hashlib import sha256
 from typing import Final, NamedTuple, TypedDict
+
+from saveconv.games.chrono_trigger.inventory_state import inspect_inventory, mask_ordinary_inventory
 
 
 class CathedralCheckpointState(TypedDict):
@@ -32,7 +34,8 @@ class _Layout(NamedTuple):
 
 
 # Each range is [start, end). Partial masks name only bits removed from the hash.
-# Opaque bytes, inventory, roster, story and location remain signature-bound.
+# Opaque bytes, ordered key inventory, roster, story and location remain bound.
+# SNES 0x5AD is saved menu/battle RNG: data/inventory_transport_evidence.json.
 CATHEDRAL_CHECKPOINT_LAYOUTS: Final[dict[str, _Layout]] = {
     "snes-raw": _Layout(
         0xA00,
@@ -43,7 +46,7 @@ CATHEDRAL_CHECKPOINT_LAYOUTS: Final[dict[str, _Layout]] = {
         0x200,
         0x50,
         ((0x03, 0x19), (0x27, 0x31), (0x32, 0x41)),
-        ((0x430, 0x43E), (0x59C, 0x59D), (0x5B0, 0x5EA), (0x7F1, 0x7F2)),
+        ((0x430, 0x43E), (0x59C, 0x59D), (0x5AD, 0x5AE), (0x5B0, 0x5EA), (0x7F1, 0x7F2)),
         ((0x43E, 0x44D, 0xE0), (0x44D, 0x45C, 0x80), (0x7E3, 0x7E4, 0x7F)),
     ),
     "ds-raw": _Layout(
@@ -71,15 +74,16 @@ CATHEDRAL_CHECKPOINT_LAYOUTS: Final[dict[str, _Layout]] = {
 # Keep runtime constants importable when the package is installed without repository data.
 CATHEDRAL_CHECKPOINT_FINGERPRINTS: Final[dict[str, dict[str, str]]] = {
     "snes-raw": {
-        "pre": "73ff27c1963bfd842d8401ca4a7e16ebe561c376e6486db2197b67bed535f5fa",
-        "post": "96054b5e6daea7c95888549b322d3bcc684e24e8ca716cee7927f52a0590fa50",
-        "post_organ": "2c29b5dad758879dbad98094b11f02b82a9aebebb6a394f37145552680960ab7",
+        "pre": "6b7a78b825b6f65cf2f31c085d48b0ef05125a3ec3db88749c79cba9e90fe33a",
+        "post": "f2ed2973d2fdce0aa2d669b60718d45de0dd455fbd89a016b3f1ecfa0321f9c6",
+        "post_organ": "37eed2cde5ae6bfa2ed0dc6fda3308177133eab0e8574a615771700b034f612b",
+        "post_organ_return": "f1128a72d54aba51ee84c909342ef759d7cdb5cf3c740d1d6e740d59f30f0af1"
     },
     "ds-raw": {
-        "pre": "492f484d46f27c4544d71975e37d81a50fd6bac38baaec2d03cb1114da169e7f",
-        "post": "95905ae68d7c4cc3a9234e5807d76ca328d5e69010d7437a31a79f0d8fb28ccf",
-        "post_organ": "e97de19120e07b892a1af505117f5fc28c0d5808b795ec1b7fe34eb8d62b493c",
-    },
+        "pre": "2c5efc97dc8da1a60b8b05f1cc90e06ac611b9b821d727091aaf13bfd18eb9cb",
+        "post": "233793cb97d0d676b3df0a3ab02bd8d882bb716165869656ee89086603395c7b",
+        "post_organ": "9ecb031972de3b68719a76fc69e648f8887f24ffd582f938e7ec2e1dc35e6075"
+    }
 }
 
 
@@ -99,6 +103,7 @@ def build_cathedral_checkpoint_state(
     if len(slot_bytes) != layout.size:
         raise ValueError(f"expected {layout.size} bytes for {format_id}, got {len(slot_bytes)}")
     masked = bytearray(slot_bytes)
+    mask_ordinary_inventory(masked, format_id, inspect_inventory(slot_bytes, format_id))
     for start, end in layout.variable_ranges:
         masked[start:end] = bytes(end - start)
     for index in range(7):

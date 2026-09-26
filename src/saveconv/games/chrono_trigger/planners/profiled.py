@@ -14,6 +14,7 @@ from saveconv.games.chrono_trigger.planners.names import NamesPlanner
 from saveconv.games.chrono_trigger.planners.party import PartyPlanner
 from saveconv.games.chrono_trigger.planners.progress import ProgressPlanner
 from saveconv.games.chrono_trigger.planners.resources import ResourcesPlanner
+from saveconv.games.chrono_trigger.planners.source_inventory import SourceInventoryPlanner
 
 DEFAULT_PLANNERS = (
     NamesPlanner(),
@@ -36,6 +37,12 @@ def build_profiled_plan(
 ) -> ConversionPlan:
     """Run the default field-group planners and merge their outputs."""
 
+    planners = tuple(
+        SourceInventoryPlanner()
+        if planner.field_group == "inventory" and profile.inventory_policy == "source_shared"
+        else planner
+        for planner in DEFAULT_PLANNERS
+    )
     plans = tuple(
         planner.build_plan(
             source=source,
@@ -45,7 +52,7 @@ def build_profiled_plan(
             profile=profile,
             policy=policy,
         )
-        for planner in DEFAULT_PLANNERS
+        for planner in planners
     )
     return apply_cathedral_checkpoint(
         merge_plans(plans[0].meta, *plans), source=source, target=target, profile=profile,

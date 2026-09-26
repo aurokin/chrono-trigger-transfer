@@ -114,9 +114,12 @@ The DS editor proves these are the party bytes, and the current public/local raw
 ```
 
 ### Shipping rule
-Party writes only reorder the same unique active members in the decoded target.
+Default party writes only reorder the same unique active members in the decoded target.
 Membership changes preserve the target and report loss, avoiding duplicate
-reserve or unavailable characters. Reserve slots and joined flags stay preserved.
+reserve or unavailable characters. Default profiles preserve reserve slots and joined flags.
+The opt-in [Cathedral profiles](../implementation/cathedral-checkpoint-validation.md)
+write the recorded coherent roster/joined state only after strict native-state
+and complete coupled player-state checks.
 
 ## 4. Character names
 Map the 7 playable character names from SNES name storage into the 7 DS character-name buffers.
@@ -124,7 +127,7 @@ Map the 7 playable character names from SNES name storage into the 7 DS characte
 ### Recommended rule
 - decode SNES 6-byte custom names to Unicode
 - encode to Shift_JIS
-- truncate to at most 10 bytes
+- reject encoded names longer than the 10-byte field
 - zero-pad remaining bytes in the 10-byte field
 - leave the unused bytes in the 16-byte name stride alone unless a stronger source later says they are safe to zero
 
@@ -166,8 +169,9 @@ If a field is materially ambiguous and there is no documented low-risk default, 
 These exclusions now describe the remaining blocked surface for the shipped
 default migration path. Confirmed character-status fields, timer mirroring, and
 template-aware inventory writes are already part of the default DS migration
-profile. Map/location research remains integrated separately, and safe writes
-remain blocked there until world/era splitting is resolved.
+profile. Default location/story writes remain blocked; the opt-in Cathedral
+profiles own only the fingerprint-bound counter, organ state, and tested same-map
+coordinates. General location/story compatibility remains unresolved.
 
 ### Do not map location / world / coordinates yet
 DS map and packed position can be read, but cross-version story/era consistency
@@ -192,8 +196,8 @@ supersedes the earlier EXP and HP-mirror interpretations.
 | Inventory | high | medium-low | yes |
 | Equipment | high | runtime-corroborated subset | yes |
 | Character stats, HP/MP, level | high | runtime-corroborated subset | yes |
-| Story flags | low in this folder | low | no |
-| Map position | medium | low | no |
+| Story flags | Cathedral counter/organ confirmed; others unknown | Same bounded evidence | no |
+| Map position | Confirmed layout; broader semantics unresolved | Confirmed layout; broader semantics unresolved | no |
 | Timer | medium | corroborated | yes |
 
 ## Required verification before enabling more fields

@@ -1,0 +1,416 @@
+{
+  "version": 1,
+  "status": "Experimental exact checkpoint family; a signature is a guard, not permission to write.",
+  "fingerprint_algorithm": "SHA-256 of full selected slot after zeroing excluded bits. All ranges are half-open. No cross-platform normalization.",
+  "related_evidence": [
+    "data/cathedral_checkpoint_evidence.json",
+    "data/cathedral_checkpoint_validation.json",
+    "data/location_static_evidence.json",
+    "data/character_runtime_static_evidence.json"
+  ],
+  "formats": {
+    "snes-raw": {
+      "slot_size": 2560,
+      "character_base": 512,
+      "character_stride": 80,
+      "character_count": 7,
+      "character_ranges": [
+        [
+          3,
+          25
+        ],
+        [
+          39,
+          49
+        ],
+        [
+          50,
+          65
+        ]
+      ],
+      "variable_ranges": [
+        [
+          1072,
+          1086
+        ],
+        [
+          1436,
+          1437
+        ],
+        [
+          1456,
+          1514
+        ],
+        [
+          2033,
+          2034
+        ]
+      ],
+      "masked_ranges": [
+        [
+          1086,
+          1101,
+          224
+        ],
+        [
+          1101,
+          1116,
+          128
+        ],
+        [
+          2019,
+          2020,
+          127
+        ]
+      ],
+      "references": {
+        "pre": {
+          "path": "local-data/runtime-probe/character-fidelity-20260921/story-snes-before.srm",
+          "file_sha256": "d1c79c29342ad3328e25123356bf19385219a1865ae3ef5705ab22d2fdd03f1e",
+          "slot_zero_based": 1,
+          "slot_file_offset": 2560,
+          "fingerprint_sha256": "73ff27c1963bfd842d8401ca4a7e16ebe561c376e6486db2197b67bed535f5fa",
+          "story_counter": 18,
+          "map_id": 497,
+          "x": 25,
+          "y": 34,
+          "roster": [
+            0,
+            2,
+            128,
+            1,
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "joined_mask": 224
+        },
+        "post": {
+          "path": "local-data/runtime-probe/character-fidelity-20260921/story-snes-after.srm",
+          "file_sha256": "3228411f36abea0dcfc71905e4a0eb442927b2e21fed36bc14d5989330c809fa",
+          "slot_zero_based": 1,
+          "slot_file_offset": 2560,
+          "fingerprint_sha256": "96054b5e6daea7c95888549b322d3bcc684e24e8ca716cee7927f52a0590fa50",
+          "story_counter": 21,
+          "map_id": 497,
+          "x": 25,
+          "y": 35,
+          "roster": [
+            0,
+            2,
+            4,
+            1,
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "joined_mask": 232
+        },
+        "post_organ": {
+          "path": "local-data/runtime-probe/story-transport-20260925/reverse-game-saved.srm",
+          "file_sha256": "0560aed8f1dd76f13b17b8c76e35222dafe17c89fa1196ec397f1c9460e7eb20",
+          "slot_zero_based": 1,
+          "slot_file_offset": 2560,
+          "fingerprint_sha256": "2c29b5dad758879dbad98094b11f02b82a9aebebb6a394f37145552680960ab7",
+          "story_counter": 21,
+          "map_id": 497,
+          "x": 25,
+          "y": 35,
+          "roster": [
+            0,
+            2,
+            4,
+            1,
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "joined_mask": 232,
+          "organ_flag": 16,
+          "event_differences_from_post": [
+            {
+              "offset": 255,
+              "before": 0,
+              "after": 16,
+              "classification": "organ passage flag"
+            },
+            {
+              "offset": 494,
+              "before": 15,
+              "after": 6,
+              "classification": "battle scratch"
+            }
+          ],
+          "signature_bound_differences_from_post": [
+            "0x000",
+            "0x001",
+            "0x002",
+            "0x003",
+            "0x004",
+            "0x005",
+            "0x006",
+            "0x100",
+            "0x101",
+            "0x103",
+            "0x104",
+            "0x106",
+            "0x381",
+            "0x382",
+            "0x383",
+            "0x384",
+            "0x385",
+            "0x386",
+            "0x387",
+            "0x388",
+            "0x389",
+            "0x38A",
+            "0x38B",
+            "0x38C",
+            "0x38D",
+            "0x38E",
+            "0x589",
+            "0x5AD",
+            "0x5FA",
+            "0x5FF",
+            "0x600",
+            "0x601",
+            "0x702"
+          ],
+          "qualification": "This is an additional exact save-family signature, not the pre-organ signature with only the organ bit normalized. All inventory and opaque differences remain bound."
+        }
+      }
+    },
+    "ds-raw": {
+      "slot_size": 10240,
+      "character_base": 1116,
+      "character_stride": 96,
+      "character_count": 7,
+      "character_ranges": [
+        [
+          8,
+          26
+        ],
+        [
+          28,
+          36
+        ],
+        [
+          50,
+          77
+        ]
+      ],
+      "variable_ranges": [
+        [
+          0,
+          4
+        ],
+        [
+          1046,
+          1047
+        ],
+        [
+          3176,
+          3190
+        ],
+        [
+          3224,
+          3234
+        ],
+        [
+          3240,
+          3250
+        ],
+        [
+          3256,
+          3266
+        ],
+        [
+          3272,
+          3282
+        ],
+        [
+          3288,
+          3298
+        ],
+        [
+          3304,
+          3314
+        ],
+        [
+          3320,
+          3330
+        ],
+        [
+          3336,
+          3346
+        ],
+        [
+          3396,
+          3408
+        ],
+        [
+          8680,
+          8684
+        ]
+      ],
+      "masked_ranges": [
+        [
+          3190,
+          3205,
+          224
+        ],
+        [
+          3205,
+          3220,
+          128
+        ],
+        [
+          1032,
+          1033,
+          127
+        ]
+      ],
+      "references": {
+        "pre": {
+          "path": "local-data/runtime-probe/character-fidelity-20260921/before.sav",
+          "file_sha256": "68d5349d1fa925a752c7dec0b481ea3c749dbb05bd3e137479f3a8e00fc1e66a",
+          "slot_zero_based": 0,
+          "slot_file_offset": 40,
+          "fingerprint_sha256": "492f484d46f27c4544d71975e37d81a50fd6bac38baaec2d03cb1114da169e7f",
+          "story_counter": 18,
+          "map_id": 497,
+          "x": 35,
+          "y": 26,
+          "roster": [
+            0,
+            2,
+            128,
+            1,
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "joined_mask": 224
+        },
+        "post": {
+          "path": "local-data/runtime-probe/character-fidelity-20260921/checkpoint-after-event.sav",
+          "file_sha256": "cec74b467108714f62546c6e1180556536606784a0ea6c4318e113658d2714c4",
+          "slot_zero_based": 0,
+          "slot_file_offset": 40,
+          "fingerprint_sha256": "95905ae68d7c4cc3a9234e5807d76ca328d5e69010d7437a31a79f0d8fb28ccf",
+          "story_counter": 21,
+          "map_id": 497,
+          "x": 25,
+          "y": 35,
+          "roster": [
+            0,
+            2,
+            4,
+            1,
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "joined_mask": 232
+        },
+        "post_organ": {
+          "path": "local-data/runtime-probe/story-transport-20260925/forward-game-saved.sav",
+          "file_sha256": "16aad2911f23e5c6838972c80cbf29503e1b94e178537b4d8deef2bd3004811d",
+          "slot_zero_based": 0,
+          "slot_file_offset": 40,
+          "fingerprint_sha256": "e97de19120e07b892a1af505117f5fc28c0d5808b795ec1b7fe34eb8d62b493c",
+          "story_counter": 21,
+          "map_id": 497,
+          "x": 25,
+          "y": 35,
+          "roster": [
+            0,
+            2,
+            4,
+            1,
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "joined_mask": 232,
+          "organ_flag": 16,
+          "event_differences_from_post": [
+            {
+              "offset": 255,
+              "before": 0,
+              "after": 16,
+              "classification": "organ passage flag"
+            },
+            {
+              "offset": 494,
+              "before": 15,
+              "after": 6,
+              "classification": "battle scratch"
+            }
+          ],
+          "signature_bound_differences_from_post": [
+            "0x034",
+            "0x03A",
+            "0x03B",
+            "0x03C",
+            "0x03E",
+            "0x042",
+            "0x226",
+            "0x327",
+            "0x430",
+            "0x436",
+            "0x437",
+            "0x438",
+            "0x43E",
+            "0x43F",
+            "0xB0A",
+            "0xB10",
+            "0xB11",
+            "0xB12",
+            "0xD42",
+            "0xD57",
+            "0xD5A",
+            "0xD6F",
+            "0xFCD",
+            "0xFCE",
+            "0xFD0",
+            "0xFD1",
+            "0xFF5",
+            "0xFF6",
+            "0x20AE",
+            "0x20B3",
+            "0x20B4",
+            "0x20BD",
+            "0x20BF",
+            "0x20CE",
+            "0x20D8",
+            "0x20DE",
+            "0x20E5",
+            "0x20EB",
+            "0x20FA",
+            "0x20FC"
+          ],
+          "qualification": "This is an additional exact save-family signature, not the pre-organ signature with only the organ bit normalized. All inventory and opaque differences remain bound."
+        }
+      }
+    }
+  },
+  "mask_provenance": {
+    "character_ranges": "Confirmed character fields emitted by characters.py and reverse_characters.py, plus TP fields emitted by techs.py; opaque bytes and the SNES baseline speed byte at 0x31 remain bound.",
+    "variable_ranges": "Owned names, gold, save count, timer and full tech counters/singles; DS checksum; proven battle scratch at event offset 0x1EE. Silver points and cat food are not owned and remain bound.",
+    "masked_ranges": "Only owned dual mask 0xE0, triple mask 0x80 and magic access mask 0x7F bits; opaque bits remain bound.",
+    "exact_fields": "All inventory including key items, all other opaque bytes, event counter, map/XY/facing, full roster and joined mask remain signature-bound."
+  }
+}

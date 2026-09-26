@@ -82,15 +82,19 @@ uv run basedpyright
 uv run pytest -q
 ```
 
-A [bounded gameplay round trip](docs/implementation/converted-gameplay-validation.md)
-now includes DS battles, tech use and learning, a played Cathedral event, normal
-save/reload, reverse conversion, and a returned SNES battle, level-up, save, and
-fresh-process reload. Cathedral access used a manual DS position fixture, and
-return used an independently advanced SNES checkpoint. General story transport
-and an uninterrupted converter-only playthrough remain unproven.
-A later [experimental recruitment patch](docs/implementation/cathedral-checkpoint-validation.md)
-passed SNES continuation, battle, save, and reload using the original pre-event
-template. That narrow patch is research evidence; production story writes remain disabled.
+The [Cathedral checkpoint validation](docs/implementation/cathedral-checkpoint-validation.md)
+records a bounded SNES → DS → SNES round trip using the original pre-event
+templates, with gameplay, normal saves, and fresh-process reloads. Opt-in
+`chrono_trigger.ds.cathedral_experimental` and
+`chrono_trigger.snes.cathedral_experimental` profiles transport recruitment,
+organ state, coherent party membership, and tested same-map position. They
+recognize only recorded US save families, require complete character/name/tech
+transfer, and reject mismatched event, inventory, map, roster, or opaque state.
+Default profiles still preserve story. General story transport and an entire
+converter-only playthrough remain unproven.
+The [earlier gameplay experiment](docs/implementation/converted-gameplay-validation.md)
+records additional tech learning and level-up evidence with its separate fixture
+limitations.
 The [implementation plan](docs/implementation/implementation-plan.md) defines the
 work and evidence needed; the [task board](plans/task-board.yaml) tracks it.
 

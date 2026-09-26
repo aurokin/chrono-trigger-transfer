@@ -5,8 +5,9 @@
 - Python package managed with `uv`; CLI entry point is `ct-convert`.
 - Goal: faithful Chrono Trigger SNES <-> DS transport; both directions currently transfer partial state.
 - Patch only one selected slot in a target template; preserve unowned bytes.
-- Both directions transfer confirmed characters, guarded tech state, inventory, names, resources, and time; party writes only reorder the same active members.
-- Story/location progression and party availability remain template-owned.
+- Both directions transfer confirmed characters, guarded tech state, inventory, names, resources, and time; default party writes only reorder the same active members.
+- Default profiles preserve story/location progression and party availability.
+- Opt-in `cathedral_experimental` profiles own only fingerprint-bound recruitment/organ checkpoints; see `docs/implementation/cathedral-checkpoint-validation.md`.
 - Current character/tech evidence: `docs/implementation/character-fidelity-validation.md`.
 - Keep multi-game support out of scope.
 

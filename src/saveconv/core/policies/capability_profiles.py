@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from saveconv.core.types import GameId
 
@@ -114,6 +114,30 @@ CHRONO_TRIGGER_SNES_REPORT_V1 = CapabilityProfile(
 )
 
 
+CHRONO_TRIGGER_DS_CATHEDRAL_EXPERIMENTAL = replace(
+    CHRONO_TRIGGER_DS_DEFAULT,
+    profile_id="chrono_trigger.ds.cathedral_experimental",
+    write_enabled_field_groups=CHRONO_TRIGGER_DS_DEFAULT.write_enabled_field_groups
+    | {"checkpoint"},
+    description=(
+        "Experimental Cathedral recruitment and organ transfer into the tested DS template family. "
+        "Rejects unmatched event, inventory, location or opaque state; not general story transport."
+    ),
+)
+
+CHRONO_TRIGGER_SNES_CATHEDRAL_EXPERIMENTAL = replace(
+    CHRONO_TRIGGER_SNES_DEFAULT,
+    profile_id="chrono_trigger.snes.cathedral_experimental",
+    write_enabled_field_groups=CHRONO_TRIGGER_SNES_DEFAULT.write_enabled_field_groups
+    | {"checkpoint"},
+    description=(
+        "Experimental Cathedral recruitment and organ transfer "
+        "into the tested SNES template family. "
+        "Rejects unmatched event, inventory, location or opaque state; not general story transport."
+    ),
+)
+
+
 def default_profiles() -> tuple[CapabilityProfile, ...]:
     """Return the built-in capability profiles shipped by the package."""
 
@@ -121,7 +145,9 @@ def default_profiles() -> tuple[CapabilityProfile, ...]:
         CHRONO_TRIGGER_DS_DEFAULT,
         CHRONO_TRIGGER_DS_SAFE_V1,
         CHRONO_TRIGGER_DS_SAFE_V2,
+        CHRONO_TRIGGER_DS_CATHEDRAL_EXPERIMENTAL,
         CHRONO_TRIGGER_SNES_DEFAULT,
         CHRONO_TRIGGER_SNES_SAFE_V1,
+        CHRONO_TRIGGER_SNES_CATHEDRAL_EXPERIMENTAL,
         CHRONO_TRIGGER_SNES_REPORT_V1,
     )

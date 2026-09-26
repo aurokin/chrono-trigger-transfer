@@ -17,13 +17,12 @@ progress:
     - CT-009
     - CT-010
     - CT-013
+    - CT-016
   partial:
     - CT-011
     - CT-012
     - CT-014
-    - CT-016
   next_up:
-    - CT-016
     - CT-011
     - CT-012
     - CT-014
@@ -33,7 +32,8 @@ progress:
     - Active work order and runtime acceptance are in docs/implementation/implementation-plan.md.
     - Both directions have real template writers, confirmed character mapping, and direction-specific inventory policies.
     - Template selection and parser output validation are implemented, but do not establish gameplay fidelity.
-    - Forward ordinary inventory merging retains destination-only items; both directions preserve template key items, story, location, and party availability.
+    - Forward ordinary inventory merging retains destination-only items; default profiles preserve template key items, story, location, and party availability.
+    - Opt-in Cathedral profiles add only the fingerprint-bound counter, organ state, full roster/joined state, and same-map coordinates; general progression remains unsupported.
     - Archive evidence and failed hypotheses remain in docs/research and the field-specific validation notes.
     - Runtime payloads remain ignored under local-data; commit only derived findings and provenance.
 tasks:
@@ -191,8 +191,8 @@ tasks:
       - Mapping documented and tested
     notes:
       - Completed with a broader public/local DS raw-save corpus plus the machine-readable `data/verified_party_ids.json` source of truth.
-      - Active-party writes only reorder the same unique members; membership changes preserve the target and report loss.
-      - Joined/reserve state remains unwritten; equal story counters do not establish checkpoint compatibility.
+      - Default active-party writes only reorder the same unique members; membership changes preserve the target and report loss.
+      - Default profiles preserve joined/reserve state; the opt-in Cathedral exception requires full native fingerprints, not equal story counters alone.
     sources: [SRC-08, SRC-10, SRC-11]
 
   - id: CT-010
@@ -243,11 +243,11 @@ tasks:
     notes:
       - Partially completed. Timer mapped to DS u32le seconds at 0x0D4C + mirror at 0x21E8.
       - DS adapter / inspection now decode timer, map ID, and packed position into canonical progress fields on checksum-valid slots while leaving era under exploration for corpus validation.
-      - Map ID and packed position are corroborated on DS read-side, but SNES->DS write ownership remains blocked because the source world word still carries unresolved era semantics.
-      - Story counter and nine-entry roster/joined mappings are confirmed by ROM traces; Cathedral native pairs isolate recruitment from battle-result scratch. Production story writes remain disabled.
+      - Map ID and packed position are corroborated on DS read-side; default location writes remain blocked, with an opt-in exact Cathedral coordinate exception.
+      - Story counter, organ bit, and nine-entry roster/joined mappings have independent DS/SNES traces; six native Cathedral fingerprints guard the implemented experimental profiles.
       - DS 0x204A is an independently consumed u8, corrected from u16 decoding; its era interpretation remains unconfirmed and 0x204B stays separate.
-      - X/Y position is now confirmed on DS read-side but is still not written.
-      - Progress planner writes timer only; world/map, position, and story_state are preserved with info-level issues.
+      - Cathedral profiles write counter 0x15, organ state 0x00/0x10, roster/joined state, and X/Y (25,35) on matching map 0x01F1; inventory, unrelated event state, and opaque bytes remain signature-bound.
+      - Default progress writes timer only; checkpoint guards require complete character/name/tech writes without coupled loss or preservation, otherwise the whole output is blocked with an error.
       - Validation boundary is tracked in `docs/implementation/progress-validation.md`; the original-template reverse recruitment experiment is recorded in `docs/implementation/cathedral-checkpoint-validation.md`.
     sources: [SRC-01, SRC-14, SRC-15]
 
@@ -298,10 +298,12 @@ tasks:
       - Returned SNES save loads, battles, saves, and reloads successfully
       - Observed results and any blocked steps are recorded separately from parser checks
     notes:
-      - Partial acceptance recorded in docs/implementation/converted-gameplay-validation.md and data/converted_gameplay_validation.json.
+      - Completed for the recorded Cathedral family through the opt-in profiles; current evidence is in docs/implementation/cathedral-checkpoint-validation.md and data/cathedral_profile_validation.json.
       - Converted DS battles, Cyclone use, learned-tech advancement, Cathedral event, normal save/reload, reverse conversion, returned SNES battle/level-up, normal save, and fresh-process reload are observed; all bounded runtime stages completed.
-      - Cathedral testing required an explicit manual DS position fixture, and return used an independently advanced SNES checkpoint; general story transport and uninterrupted converter-only progression remain unverified.
-      - A separate experimental reverse recruitment patch passed reentry, organ, battle, normal save, and fresh reload against the original pre-event SNES template; production checkpoint guards and forward evidence remain pending.
+      - The earlier trajectory in docs/implementation/converted-gameplay-validation.md used a manual DS position fixture and independently advanced SNES checkpoint; those historical limitations do not describe the newer profile-driven trajectory.
+      - Opt-in Cathedral profiles now have strict guards; both profile outputs match the recorded probe bytes, and forward pre-organ SNES to original pre-Frog DS has loaded, opened the organ, battled, saved, and reloaded.
+      - Played post-organ DS return through the experimental profile into the original pre-Frog SNES template passed load, open-passage traversal without replaying recruitment/organ, Gnasher battle, normal slot-2 save, and fresh-process reload.
+      - The new trajectory used no manual save patches or savestates; actual forward runtime input matched final profile output byte-for-byte. Crono EXP advanced 488 to 504 and reloaded with HP 44/135 and all three party members.
       - Initial EXP/combat-cache and fullwidth-name failures were corrected; their failed observations remain in the evidence history.
       - Passing this fixture is limited evidence, not a claim of general playthrough fidelity.
       - Existing progression-band validation cannot satisfy runtime acceptance.
@@ -340,6 +342,19 @@ release_gates:
     notes:
       - Describes the implemented chrono_trigger.snes.default surface.
       - DS-only losses and destination-template state must remain visible in reports.
+  cathedral_experimental:
+    requires: [CT-007, CT-013]
+    permits:
+      - fingerprint_bound_cathedral_counter_organ_roster_joined_xy_write
+    forbids:
+      - arbitrary_story_or_location_write
+      - whole_event_buffer_copy
+      - partial_output_after_checkpoint_guard_failure
+    notes:
+      - Opt-in chrono_trigger.ds.cathedral_experimental and chrono_trigger.snes.cathedral_experimental only; defaults are unchanged.
+      - Source must match a recorded post-Frog or post-organ family; target must match the original pre-Frog family.
+      - Six strict native fingerprints retain inventory and opaque state; complete loss-free and preservation-free coupled character/name/tech writes are required.
+      - CT-016 bounded runtime acceptance is complete for the recorded US fixtures; CT-011, CT-012, and CT-014 remain partial and general faithful transport is unproven.
   faithful_roundtrip:
     requires: [CT-011, CT-012, CT-014, CT-016]
     additional_requirements:

@@ -29,6 +29,7 @@ from saveconv.games.chrono_trigger.adapters.snes import (
     encode_snes_name,
 )
 from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
+from saveconv.games.chrono_trigger.planners.checkpoint import apply_cathedral_checkpoint
 from saveconv.games.chrono_trigger.planners.common import (
     blocked_plan,
     exact_write_plan,
@@ -534,4 +535,6 @@ def build_ds_to_snes_plan(
         for planner in planners
     )
     meta = plans[0].meta
-    return merge_plans(meta, *plans)
+    return apply_cathedral_checkpoint(
+        merge_plans(meta, *plans), source=source, target=target, profile=profile,
+    )

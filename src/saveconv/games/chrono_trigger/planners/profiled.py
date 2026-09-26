@@ -8,6 +8,7 @@ from saveconv.core.policies.capability_profiles import CapabilityProfile
 from saveconv.core.policies.mismatch_policy import ConversionPolicy
 from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
 from saveconv.games.chrono_trigger.planners.characters import CharactersPlanner
+from saveconv.games.chrono_trigger.planners.checkpoint import apply_cathedral_checkpoint
 from saveconv.games.chrono_trigger.planners.inventory import InventoryPlanner
 from saveconv.games.chrono_trigger.planners.names import NamesPlanner
 from saveconv.games.chrono_trigger.planners.party import PartyPlanner
@@ -46,4 +47,6 @@ def build_profiled_plan(
         )
         for planner in DEFAULT_PLANNERS
     )
-    return merge_plans(plans[0].meta, *plans)
+    return apply_cathedral_checkpoint(
+        merge_plans(plans[0].meta, *plans), source=source, target=target, profile=profile,
+    )

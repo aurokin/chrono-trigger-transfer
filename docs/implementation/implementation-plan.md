@@ -6,8 +6,11 @@ The goal is faithful Chrono Trigger SNES ↔ DS playthrough transport. Both
 conversion directions already parse, plan, patch a destination template, and
 recompute checksums. Both now support the confirmed character subset and
 shared inventory under direction-specific policies, plus coupled learned-tech/TP/magic
-state. Active-party changes are restricted to reordering the same unique members.
-Neither direction transports story progression or party availability.
+state. Default active-party changes only reorder the same unique members;
+default story/location and party availability remain template-owned.
+Opt-in Cathedral profiles now transport the narrow recorded recruitment/organ
+checkpoint with strict native fingerprints and complete coupled player-state
+writes. General progression transfer remains unsupported.
 
 The [mapping matrix](../overview/mapping-matrix.md) records current ownership.
 The [task board](../../plans/task-board.yaml) tracks unfinished work. Earlier
@@ -23,16 +26,30 @@ resolved EXP, next-level distance, base/effective HP, growth baselines, and comb
 stats. Converted-character battles and a returned SNES level-up have now been
 observed; general cross-platform story progression remains unsupported.
 
-The [converted gameplay experiment](converted-gameplay-validation.md) records
+The earlier [converted gameplay experiment](converted-gameplay-validation.md) records
 DS battles, Cyclone use, a learned-tech transition, normal DS save/reload, reverse
 conversion, a returned SNES battle/level-up, and a normal SNES save followed by
 successful fresh-process reload. All bounded runtime stages are complete. This
 is partial acceptance of the broader goal: Cathedral access used an
 explicit manual DS position fixture, and the return used an independently
-advanced SNES checkpoint. Neither general story transport nor an uninterrupted
-converter-only playthrough round trip has been established.
+advanced SNES checkpoint. That earlier trajectory established neither general
+story transport nor an uninterrupted converter-only playthrough round trip.
 
-Choose one known-good SNES save and a DS template at a corresponding story point.
+The newer Cathedral profiles replace manual checkpoint edits for the supported
+save family. Forward pre-organ SNES → original pre-Frog DS output loaded,
+opened the organ passage, won a battle, saved, and reloaded. The played DS save
+then converted into the **original pre-Frog SNES template** and loaded with the
+passage open, without replaying recruitment or the organ. A Gnasher battle,
+normal slot-2 save, and fresh-process reload passed; Crono's EXP advanced
+`488 → 504`, with HP `44/135` and the three-member party retained on reload.
+The actual forward runtime input was byte-identical to the final profile output.
+This new trajectory used no manual save patches or savestates. CT-016 is complete
+for the recorded checkpoint family; general faithful transport remains unproven.
+See [checkpoint validation](cathedral-checkpoint-validation.md) and the
+[operator guide](operator-guide.md#opt-in-cathedral-checkpoint-profiles).
+
+For each additional checkpoint family, choose a known-good SNES save and a DS
+template at a corresponding story point, then repeat the acceptance sequence.
 Record the source/template hashes, slots, game versions, emulator/core versions,
 conversion profile, reports, and expected differences. Keep payloads under
 ignored `local-data/` and commit only derived findings and provenance.
@@ -46,7 +63,7 @@ ignored `local-data/` and commit only derived findings and provenance.
    explicitly for fields that reverse conversion preserves instead of transfers.
 5. Load the returned SNES save, inspect the same state, battle, save, and reload.
 6. Record each observed success or failure in the
-   [runtime validation notes](retroarch-runtime-validation.md). A successful
+   checkpoint's runtime evidence record. A successful
    limited-field round trip is evidence for that fixture, not universal transport.
 
 A same-parser reparse or a matching progression band cannot satisfy these runtime
@@ -75,11 +92,13 @@ reach a step, record the blocker and retain the last reproducible state.
   fields become verified. Keep DS-only losses explicit; see
   [reverse representability](reverse-representability.md).
 
-The [Cathedral checkpoint probe](cathedral-checkpoint-validation.md) now isolates
-recruitment counter/roster/joined state from battle scratch. Next, trace DS scene
-consumers and define explicit checkpoint guards before promoting production
-story writes. The DS `0x204A` read width is corrected to u8; its interpretation
-as an era is still unconfirmed.
+The [Cathedral checkpoint evidence](cathedral-checkpoint-validation.md) now has
+independent DS scene-consumer traces and six strict native reference
+fingerprints. The experimental profiles own only the recorded counter, organ
+state, nine-entry roster, joined mask, and same-map coordinates. The original-template
+return experiment closes CT-016's bounded acceptance. Broaden to other checkpoints
+only with new evidence; CT-011, CT-012, and CT-014 remain partial.
+DS `0x204A` is read as u8; its interpretation as an era remains unconfirmed.
 
 Promote one evidence-backed field family at a time, with a focused behavioral
 regression and a runtime check when game interpretation matters. Retain failed

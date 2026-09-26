@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from typing import Final, cast
 
 from saveconv.core.errors import SaveconvError
+from saveconv.games.chrono_trigger.checkpoint_state import build_cathedral_checkpoint_state
 from saveconv.games.chrono_trigger.ir import (
     CanonicalDict,
     CharacterCanonical,
@@ -250,6 +251,7 @@ class SnesSaveAdapter:
             "unknown_party_ids": list(party.unknown_ids),
             "timer_bytes": timer_bytes,
             "world_raw": world_raw,
+            "cathedral_checkpoint": build_cathedral_checkpoint_state(slot.data, self.format_id),
         }
         meta: MetaDict = {
             "game": "chrono-trigger",

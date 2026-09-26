@@ -51,8 +51,8 @@ with the [DS adapter](../../src/saveconv/games/chrono_trigger/adapters/ds.py) an
 | Play time | `0x5E3` (6 clock counters + overflow flag) | `0x0D4C` (u32le seconds) | Implemented | DS mirror at `0x21E8`; sub-second precision lost; SNES caps at `99:59:59` |
 | Map ID | `0x5F3` (u16le) | `0x0428` (u16le) | Provisional | DS read-side field is corroborated on checksum-valid slots, but SNES->DS write remains preserve-target until world/era splitting is resolved |
 | World / era | unresolved | `0x204A` is an independent u8 candidate | Blocked | Era interpretation remains unconfirmed; adjacent `0x204B` is separate |
-| X/Y position | `0x5F5` | `0x042A` packed `X | (Y << 8)` | Provisional | DS read-side field is corroborated on checksum-valid slots; SNES->DS write remains preserve-target until CT-012 closes |
-| Story counter / event flags | counter `0x603`; event buffer `0x603..0x802` | counter `0x228`; event buffer `0x228..0x427` | Blocked writes | Counter and narrow Cathedral evidence confirmed; no whole-buffer mapping. See [progress validation](../implementation/progress-validation.md) |
+| X/Y position | `0x5F5` | `0x042A` packed `X | (Y << 8)` | Default preservation; experimental exception | Cathedral profiles write only the recorded `(25,35)` on matching map `0x01F1` |
+| Story counter / event flags | counter `0x603`; event buffer `0x603..0x802` | counter `0x228`; event buffer `0x228..0x427` | Default preservation; experimental exception | Cathedral profiles own the recorded counter/organ state only; no whole-buffer mapping |
 | Learned counts | `0x0430`, 7 bytes | `0x0C68`, 7 bytes | Implemented | Counts 0..8 must agree with single masks |
 | Single-tech masks | `0x0437`, 7 bytes | `0x0C6F`, 7 bytes | Implemented | Eight MSB-first learned bits per character |
 | Dual-tech masks | `0x043E`, 15 bytes | `0x0C76`, 15 bytes | Implemented | Own upper three bits; preserve lower five |
@@ -75,9 +75,9 @@ scope of evidence. Parser agreement alone cannot validate field semantics.
 Forward ordinary inventory merging retains items absent from the source; both
 directions retain template key items. Tech state transfers as one coupled unit
 only with confirmed valid counts/masks/TP and representable character loadouts.
-Opaque flag bits remain unchanged. Active-party writes require the same unique
+Opaque flag bits remain unchanged. Default active-party writes require the same unique
 members in source and target; membership changes preserve the target with loss.
-Story, location, and party availability still follow the template. Equal story
+Default story, location, and party availability still follow the template. Equal story
 counters alone do not establish a matching checkpoint.
 
 ## Current default migration write set
@@ -105,11 +105,11 @@ Legacy internal profile ids:
 - `chrono_trigger.ds.safe_v1`: conservative compatibility/debug profile that owns only names, resources, and party
 - `chrono_trigger.ds.safe_v2`: compatibility alias for the current default migration write surface
 
-Integrated but still blocked behind preservation boundaries:
+Default preservation boundaries:
 - target slot map/world word (DS field is confirmed on read, but source world word still carries unresolved era semantics)
-- target slot packed X/Y position (DS field is confirmed on read, but write ownership remains blocked)
+- target slot packed X/Y position (the Cathedral exception below does not enable arbitrary coordinates)
 
-## Preserve-only set (all current DS migration profiles)
+## Preserve-only set (default DS migration profiles)
 
 The converter preserves these without attempting semantic edits:
 
@@ -130,6 +130,42 @@ Operator-facing reports should surface this through
 drill into `preserved_target_features` and `blocked_field_groups` only when
 needed.
 
+## Experimental Cathedral checkpoint ownership
+
+The opt-in `chrono_trigger.ds.cathedral_experimental` and
+`chrono_trigger.snes.cathedral_experimental` profiles add the same narrow
+transition to their respective default surfaces:
+
+| State | SNES offset | DS offset | Written value |
+|---|---|---|---|
+| Recruitment counter | `0x603` | `0x228` | `0x15` |
+| Organ passage | `0x702` | `0x327` | Recorded event `+0xFF` state, `0x00` or `0x10` |
+| Complete roster | `0x580..0x588` | `0xD38..0xD40` | `00 02 04 01 80 80 80 80 80` |
+| Joined mask | `0x5AF` | `0xD41` | `0xE8` |
+| X/Y | `0x5F5/0x5F6` | `0x42A/0x42B` | Decimal `(25,35)`; map stays `0x01F1` |
+
+Source must match either recorded post-Frog native family (pre-organ or the
+separately recorded post-organ/battle save); destination must match the original
+pre-Frog family; both slots must have valid checksums. The six fingerprints retain inventory, other event bits,
+location, roster, and opaque bytes. Exclusions cover only documented owned
+player fields, DS checksum, and proven battle scratch. This is stricter than
+matching a story counter or screen location.
+
+All character, equipment, name, and tech writes must complete without loss or
+preservation. Failed guards create an error and prevent output. Defaults remain
+unchanged. The [checkpoint model](../../data/cathedral_checkpoint_model.json)
+defines exact masks; [DS scene evidence](../../data/ds_cathedral_scene_evidence.json)
+binds the counter, organ bit, and Frog roster service. Runtime scope is recorded
+in [checkpoint validation](../implementation/cathedral-checkpoint-validation.md).
+No arbitrary roster, chapter, map, or whole event-buffer transport is enabled.
+
+Runtime acceptance passed for this recorded family: forward DS load, organ
+opening, battle, normal save/reload, followed by reverse conversion of that
+played save into the original pre-Frog SNES template. The returned game retained
+the open passage, won a battle, saved, and reloaded in a fresh process. No manual
+patches or savestates were used in this profile-driven trajectory. This validates
+the narrow checkpoint path and does not widen the fingerprint or field boundary.
+
 ## DS → SNES boundary
 
 `ds-to-snes` has a real template writer using `chrono_trigger.snes.default`.
@@ -138,7 +174,8 @@ confirmed character subset above when representable. Unrepresentable equipment
 or EXP preserves the entire destination character. Shared ordinary inventory
 replaces destination shared items; key items and unknown IDs remain from the
 SNES template. Learned techs, TP, and magic access use the same coupled guards
-as forward conversion. Story/location and party availability stay preserved.
+as forward conversion. Default story/location and party availability stay preserved;
+the opt-in Cathedral profile adds only the guarded transition above.
 DS-only features are reported as losses. `ds-to-snes-report` exposes planning separately.
 See [reverse representability](../implementation/reverse-representability.md).
 

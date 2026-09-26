@@ -81,6 +81,7 @@ def test_get_default_target_profile_returns_reverse_report_profile() -> None:
     assert [profile.profile_id for profile in available_target_profiles()] == [
         "chrono_trigger.snes.default",
         "chrono_trigger.snes.safe_v1",
+        "chrono_trigger.snes.cathedral_experimental",
         "chrono_trigger.snes.report_v1",
     ]
     assert get_write_target_profile().profile_id == "chrono_trigger.snes.default"

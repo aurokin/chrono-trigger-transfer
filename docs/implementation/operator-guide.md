@@ -10,7 +10,7 @@ remaining EXP, growth baselines, base/current stats, and supported equipment; se
 [character validation](character-fidelity-validation.md).
 Earlier versions misidentified MP as level and used incorrect equipment order.
 Learned techs, TP, and magic access now transfer together when confirmed and all
-loadouts are representable. Story/location progression still comes from the template;
+loadouts are representable. Under the default profiles, story/location progression comes from the template;
 inventory merging also retains template-only items. Recreate experimental
 outputs made with the old mapping before interpreting their gameplay results.
 
@@ -18,6 +18,58 @@ The selected DS destination slot must have a valid checksum. Non-target empty
 or invalid slots stay byte-identical; the writer does not repair them.
 `template_band_validation` is parser/classification evidence, not proof of
 battling, event advancement, or an in-game save/reload round trip.
+
+## Opt-in Cathedral checkpoint profiles
+
+`chrono_trigger.ds.cathedral_experimental` and
+`chrono_trigger.snes.cathedral_experimental` add a narrow checkpoint transition
+to the corresponding default write surface. Defaults remain unchanged.
+
+Only the recorded US save families are accepted: a post-Frog source before the
+organ opens, or the separately recorded post-organ/battle source, and the
+original pre-Frog destination template, both checksum-valid. Six native reference fingerprints
+(three per format) bind inventory, event state, location, roster, and opaque
+bytes exactly. Only documented owned player fields, DS checksum bytes, and
+proven battle scratch are excluded; changing an arbitrary byte can reject a save
+even when its visible chapter looks right. See the
+[checkpoint model](../../data/cathedral_checkpoint_model.json) for exact masks.
+
+The profile writes story counter `0x15`, the recorded organ state at event
+`+0xFF` (`0x00` or bit `0x10`), the complete nine-entry roster, joined mask
+`0xE8`, and X/Y `(25,35)` on the already matching map `0x01F1`. It requires
+complete character, equipment, name, and tech writes. A failed fingerprint,
+missing coupled write, or loss/preservation in those coupled fields produces an
+error and prevents output; it does not fall back to a partial conversion.
+
+Preview with explicit templates and one-based slot numbers:
+
+```sh
+uv run ct-convert snes-to-ds \
+  --snes post-frog.srm --snes-slot 2 \
+  --ds-template pre-frog.sav --ds-slot 1 \
+  --target-profile chrono_trigger.ds.cathedral_experimental \
+  --dry-run --json-report cathedral-forward.report.json
+
+uv run ct-convert ds-to-snes \
+  --ds post-frog.sav --ds-slot 1 \
+  --snes-template pre-frog.srm --snes-slot 2 \
+  --target-profile chrono_trigger.snes.cathedral_experimental \
+  --dry-run --json-report cathedral-reverse.report.json
+```
+
+Use the actual fingerprint-matching saves; the filenames above are placeholders.
+To write an accepted plan, replace `--dry-run` with `--out result.sav` (forward)
+or `--out result.srm` (reverse). Inspect errors and preserved state in the report.
+The [checkpoint validation](cathedral-checkpoint-validation.md) separates static
+scene evidence and observed gameplay. This profile does not support arbitrary
+checkpoints, whole event-buffer copying, or general story/location transport.
+
+The recorded profile-driven round trip passed: forward output loaded in DS,
+opened the organ, battled, saved, and reloaded; that played DS save then converted
+into the original pre-Frog SNES template, retained the open passage without
+replaying recruitment or the organ, battled, saved, and freshly reloaded.
+The new trajectory used no manual save patches or savestates. This completes
+bounded checkpoint acceptance, not general faithful playthrough transport.
 
 ## Quality Gate
 
@@ -514,8 +566,9 @@ Current reverse write ownership:
 
 Unrepresentable equipment or EXP preserves the entire destination character.
 Tech state transfers as a guarded unit, preserving opaque bits. Active-party
-changes only reorder the same unique members; other changes preserve the target
-and report loss. Story/location and party availability remain template state. Reverse
+changes under the default profile only reorder the same unique members; other changes preserve the target
+and report loss. Default story/location and party availability remain template state.
+The opt-in Cathedral exception is described above. Reverse
 JSON reports describe each unsupported field and DS-only loss:
 - DS-only/unmapped items and resources such as cat food are reported as losses.
 - Inventory counts clamp to 99 with loss; over-capacity or malformed inventories

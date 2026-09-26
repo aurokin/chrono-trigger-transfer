@@ -1,0 +1,349 @@
+from __future__ import annotations
+
+from dataclasses import replace
+
+import pytest
+
+from saveconv.core.plans.conversion_plan import ConversionPlan, PlanLoss, PreservedTargetFeature
+from saveconv.core.policies.capability_profiles import (
+    CHRONO_TRIGGER_DS_CATHEDRAL_EXPERIMENTAL,
+    CHRONO_TRIGGER_DS_DEFAULT,
+    CHRONO_TRIGGER_SNES_CATHEDRAL_EXPERIMENTAL,
+    CHRONO_TRIGGER_SNES_DEFAULT,
+)
+from saveconv.core.policies.mismatch_policy import compatible_policy
+from saveconv.games.chrono_trigger.adapters import ds, snes
+from saveconv.games.chrono_trigger.checkpoint_state import (
+    CATHEDRAL_CHECKPOINT_FINGERPRINTS,
+    CATHEDRAL_CHECKPOINT_LAYOUTS,
+    build_cathedral_checkpoint_state,
+)
+from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
+from saveconv.games.chrono_trigger.planners.checkpoint import apply_cathedral_checkpoint
+from saveconv.games.chrono_trigger.planners.ds_to_snes import build_ds_to_snes_plan
+from saveconv.games.chrono_trigger.planners.profiled import build_profiled_plan
+from saveconv.games.chrono_trigger.writers.ds_slot_writer import DsSlotWriter, DsSlotWriterError
+from saveconv.games.chrono_trigger.writers.snes_slot_writer import (
+    SnesSlotWriter,
+    SnesSlotWriterError,
+)
+
+
+def _decode(raw: bytes, fmt: str, slot: int) -> tuple[bytes, ChronoTriggerIr]:
+    if fmt == "ds-raw":
+        for index in range(3):
+            raw = ds.write_ds_slot_checksum(raw, index)
+        adapter = ds.DsSaveAdapter()
+        return raw, adapter.extract_ir(adapter.parse(raw), slot)
+    raw = snes.write_snes_checksums(raw)
+    adapter_snes = snes.SnesSaveAdapter()
+    return raw, adapter_snes.extract_ir(adapter_snes.parse(raw), slot)
+
+
+def _fixture(fmt: str, *, post: bool) -> tuple[bytes, ChronoTriggerIr]:
+    layout = CATHEDRAL_CHECKPOINT_LAYOUTS[fmt]
+    slot = 0 if post else 2
+    base = (0x28 if fmt == "ds-raw" else 0) + slot * layout.size
+    raw = bytearray([0xA5]) * (ds.MIN_FILE_SIZE if fmt == "ds-raw" else snes.FILE_SIZE)
+    data = bytearray([0xA5]) * layout.size
+    for start, end in layout.variable_ranges:
+        data[start:end] = bytes(end - start)
+    for index in range(7):
+        char = layout.character_base + index * layout.character_stride
+        for start, end in layout.character_ranges:
+            data[char + start : char + end] = bytes(end - start)
+        level, exp, next_exp, exp_width = (
+            (0x19, 0x1C, 0x3A, 4) if fmt == "ds-raw" else (0x12, 0x13, 0x2B, 3)
+        )
+        data[char + level] = 5
+        data[char + exp : char + exp + exp_width] = (240).to_bytes(exp_width, "little")
+        data[char + next_exp : char + next_exp + 2] = (160).to_bytes(2, "little")
+    names, stride, width = (0xC98, 16, 10) if fmt == "ds-raw" else (0x5B0, 6, 6)
+    for index in range(8):
+        encoded = b"Hero" + bytes(6) if fmt == "ds-raw" else snes.encode_snes_name("Hero")
+        data[names + index * stride : names + index * stride + width] = encoded
+    inventory_start, inventory_end = (0x6FC, 0xC68) if fmt == "ds-raw" else (0, 0x200)
+    data[inventory_start:inventory_end] = bytes(inventory_end - inventory_start)
+    data[layout.story] = 0x15 if post else 0x12
+    data[layout.story + 0xFF] = 0
+    data[layout.map_id : layout.map_id + 4] = bytes((0xF1, 1, 25, 35 if post else 34))
+    data[layout.roster : layout.roster + 9] = bytes((0, 2, 4 if post else 128, 1, *([128] * 5)))
+    data[layout.joined] = 0xE8 if post else 0xE0
+    raw[base : base + layout.size] = data
+    if fmt == "ds-raw":
+        raw[4 : 4 + len(ds.FILE_HEADER_MARKER_BYTES)] = ds.FILE_HEADER_MARKER_BYTES
+    return _decode(bytes(raw), fmt, slot)
+
+
+def _pair(
+    monkeypatch: pytest.MonkeyPatch,
+    target_format: str,
+    *,
+    post_organ: bool = False,
+) -> tuple[bytes, ChronoTriggerIr, bytes, ChronoTriggerIr]:
+    source_format = "snes-raw" if target_format == "ds-raw" else "ds-raw"
+    source_raw, source = _fixture(source_format, post=True)
+    target_raw, target = _fixture(target_format, post=False)
+    source_stage = "post_organ" if post_organ else "post"
+    if post_organ:
+        changed = bytearray(source_raw)
+        base = 0x28 if source_format == "ds-raw" else 0
+        changed[base + CATHEDRAL_CHECKPOINT_LAYOUTS[source_format].story + 0xFF] = 0x10
+        source_raw, source = _decode(bytes(changed), source_format, 0)
+    for fmt, raw, stage, index in (
+        (source_format, source_raw, source_stage, 0),
+        (target_format, target_raw, "pre", 2),
+    ):
+        layout = CATHEDRAL_CHECKPOINT_LAYOUTS[fmt]
+        base = (0x28 if fmt == "ds-raw" else 0) + index * layout.size
+        state = build_cathedral_checkpoint_state(raw[base : base + layout.size], fmt)
+        values = {**CATHEDRAL_CHECKPOINT_FINGERPRINTS[fmt], stage: state["fingerprint_sha256"]}
+        monkeypatch.setitem(CATHEDRAL_CHECKPOINT_FINGERPRINTS, fmt, values)
+    return source_raw, source, target_raw, target
+
+
+def _plan(
+    source: ChronoTriggerIr,
+    target: object,
+    target_format: str,
+    *,
+    experimental: bool = True,
+) -> ConversionPlan:
+    if target_format == "ds-raw":
+        profile = (
+            CHRONO_TRIGGER_DS_CATHEDRAL_EXPERIMENTAL if experimental else CHRONO_TRIGGER_DS_DEFAULT
+        )
+        return build_profiled_plan(
+            source=source,
+            source_slot=0,
+            target=target,
+            target_slot=2,
+            profile=profile,
+            policy=compatible_policy(),
+        )
+    profile = (
+        CHRONO_TRIGGER_SNES_CATHEDRAL_EXPERIMENTAL if experimental else CHRONO_TRIGGER_SNES_DEFAULT
+    )
+    return build_ds_to_snes_plan(
+        source=source,
+        source_slot=0,
+        target=target,
+        target_slot=2,
+        profile=profile,
+        policy=compatible_policy(),
+    )
+
+
+def _assert_rejected(plan: ConversionPlan, template: bytes, fmt: str) -> None:
+    assert any(
+        issue.field_group == "checkpoint" and issue.severity == "error" for issue in plan.issues
+    )
+    assert any(block.group == "checkpoint" for block in plan.blocked_field_groups)
+    assert not any(write.planner == "checkpoint" for write in plan.writes)
+    if fmt == "ds-raw":
+        with pytest.raises(DsSlotWriterError, match="error-level"):
+            DsSlotWriter().apply_plan(template, plan)
+    else:
+        with pytest.raises(SnesSlotWriterError, match="error-level"):
+            SnesSlotWriter().apply_plan(template, plan)
+
+
+@pytest.mark.parametrize("fmt", ["ds-raw", "snes-raw"])
+@pytest.mark.parametrize("post_organ", [False, True])
+def test_checkpoint_complete_plans_write_only_declared_bytes(
+    monkeypatch: pytest.MonkeyPatch,
+    fmt: str,
+    post_organ: bool,
+) -> None:
+    _, source, template, target = _pair(monkeypatch, fmt, post_organ=post_organ)
+    plan = _plan(source, target, fmt)
+    assert not any(issue.severity == "error" for issue in plan.issues)
+    checkpoint = [write for write in plan.writes if write.planner == "checkpoint"]
+    layout = CATHEDRAL_CHECKPOINT_LAYOUTS[fmt]
+    expected = {
+        layout.story: 0x15,
+        layout.story + 0xFF: 0x10 if post_organ else 0,
+        layout.joined: 0xE8,
+        layout.map_id + 2: 25,
+        layout.map_id + 3: 35,
+        **{layout.roster + i: value for i, value in enumerate((0, 2, 4, 1, *([128] * 5)))},
+    }
+    assert {write.offset: write.value_preview for write in checkpoint} == expected
+    assert all(write.length == 1 for write in checkpoint)
+    assert not any(loss.field.startswith("canonical.party") for loss in plan.losses)
+    assert not any(
+        feature.field in ("canonical.progress.story_state", "canonical.party.active")
+        for feature in plan.preserved_target_features
+    )
+    assert any(
+        feature.field == "canonical.progress.story_state.other_flags"
+        for feature in plan.preserved_target_features
+    )
+    base = (0x28 if fmt == "ds-raw" else 0) + 2 * layout.size
+    if fmt == "ds-raw":
+        output = DsSlotWriter().apply_plan(template, plan)
+        assert ds.DsSaveAdapter().parse(output).checksum_status.is_valid()
+        allowed = set(range(base, base + 4))
+    else:
+        output = SnesSlotWriter().apply_plan(template, plan)
+        assert snes.SnesSaveAdapter().parse(output).checksum_status.is_valid()
+        allowed = set(range(0x1FF4, 0x1FF6))
+    for write in plan.writes:
+        allowed.update(range(base + write.offset, base + write.offset + write.length))
+    assert all(
+        a == b for i, (a, b) in enumerate(zip(template, output, strict=True)) if i not in allowed
+    )
+    for offset, value in expected.items():
+        assert output[base + offset] == value
+
+
+@pytest.mark.parametrize("fmt", ["ds-raw", "snes-raw"])
+@pytest.mark.parametrize("side", ["source", "target"])
+@pytest.mark.parametrize(
+    "field", ["event", "organ", "inventory", "opaque", "roster", "joined", "map"]
+)
+def test_checkpoint_rejects_changed_bound_state(
+    monkeypatch: pytest.MonkeyPatch,
+    fmt: str,
+    side: str,
+    field: str,
+) -> None:
+    source_raw, source, template, target = _pair(monkeypatch, fmt)
+    changed_ir = source if side == "source" else target
+    changed_format = changed_ir.meta["source"]["format"]
+    layout = CATHEDRAL_CHECKPOINT_LAYOUTS[changed_format]
+    index = 0 if side == "source" else 2
+    base = (0x28 if changed_format == "ds-raw" else 0) + index * layout.size
+    offsets = {
+        "event": layout.story + 4,
+        "organ": layout.story + 0xFF,
+        "inventory": 0x6FC if changed_format == "ds-raw" else 0,
+        "opaque": layout.character_base + 1,
+        "roster": layout.roster + 8,
+        "joined": layout.joined,
+        "map": layout.map_id,
+    }
+    raw = bytearray(source_raw if side == "source" else template)
+    raw[base + offsets[field]] ^= 0x10 if field == "organ" else 1
+    _, changed_ir = _decode(bytes(raw), changed_format, index)
+    if side == "source":
+        source = changed_ir
+    else:
+        target = changed_ir
+    _assert_rejected(_plan(source, target, fmt), template, fmt)
+
+
+@pytest.mark.parametrize("fmt", ["ds-raw", "snes-raw"])
+@pytest.mark.parametrize("fault", ["equipment", "name", "tech", "partial_character"])
+def test_checkpoint_rejects_incomplete_coupled_transfer(
+    monkeypatch: pytest.MonkeyPatch,
+    fmt: str,
+    fault: str,
+) -> None:
+    _, source, template, target = _pair(monkeypatch, fmt)
+    if fault == "equipment":
+        source.canonical["characters"]["Frog"]["equipment"] = {"weapon": 0xFFFF}
+    elif fault == "name":
+        if fmt == "snes-raw":
+            source.canonical["names"]["characters"]["Frog"] = "雪"
+        else:
+            source.confidence["canonical.names"] = "unknown"
+    elif fault == "tech":
+        source.confidence["canonical.techs"] = "unknown"
+    else:
+        source.confidence["canonical.characters.Frog.current_hp"] = "unknown"
+    _assert_rejected(_plan(source, target, fmt), template, fmt)
+
+
+@pytest.mark.parametrize("fmt", ["ds-raw", "snes-raw"])
+@pytest.mark.parametrize(
+    "fault",
+    [
+        "no_target",
+        "source_checksum",
+        "target_checksum",
+        "source_format",
+        "target_format",
+        "metadata",
+    ],
+)
+def test_checkpoint_requires_verified_native_pair(
+    monkeypatch: pytest.MonkeyPatch,
+    fmt: str,
+    fault: str,
+) -> None:
+    _, source, template, target = _pair(monkeypatch, fmt)
+    candidate: object = target
+    if fault == "no_target":
+        candidate = None
+    elif fault == "source_checksum":
+        source.meta["checksum_valid"] = False
+    elif fault == "target_checksum":
+        target.meta["checksum_valid"] = False
+    elif fault == "source_format":
+        source.meta["source"]["format"] = fmt
+    elif fault == "target_format":
+        target.meta["source"]["format"] = source.meta["source"]["format"]
+    else:
+        source.native["source"]["format_specific"].pop("cathedral_checkpoint")
+    _assert_rejected(_plan(source, candidate, fmt), template, fmt)
+
+
+@pytest.mark.parametrize("fmt", ["ds-raw", "snes-raw"])
+@pytest.mark.parametrize("problem", ["loss", "preservation", "unsupported_target"])
+def test_checkpoint_rechecks_loss_even_when_complete_writes_exist(
+    monkeypatch: pytest.MonkeyPatch,
+    fmt: str,
+    problem: str,
+) -> None:
+    _, source, _, target = _pair(monkeypatch, fmt)
+    plan = _plan(source, target, fmt)
+    plan = replace(plan, writes=tuple(w for w in plan.writes if w.planner != "checkpoint"))
+    if problem == "loss":
+        plan = replace(
+            plan,
+            losses=(
+                PlanLoss(
+                    field="canonical.characters.Frog.exp",
+                    class_="lossy",
+                    reason="range clamp",
+                ),
+            ),
+        )
+    elif problem == "preservation":
+        plan = replace(
+            plan,
+            preserved_target_features=(
+                PreservedTargetFeature(
+                    field="canonical.techs",
+                    class_="preserve_target",
+                    reason="unsupported tech",
+                ),
+            ),
+        )
+    else:
+        plan = replace(plan, meta=replace(plan.meta, target_format="ds-dsv"))
+    profile = (
+        CHRONO_TRIGGER_DS_CATHEDRAL_EXPERIMENTAL
+        if fmt == "ds-raw"
+        else CHRONO_TRIGGER_SNES_CATHEDRAL_EXPERIMENTAL
+    )
+    result = apply_cathedral_checkpoint(plan, source=source, target=target, profile=profile)
+    assert any(
+        issue.severity == "error" and issue.field_group == "checkpoint" for issue in result.issues
+    )
+    assert not any(w.planner == "checkpoint" for w in result.writes)
+
+
+@pytest.mark.parametrize("fmt", ["ds-raw", "snes-raw"])
+def test_default_profile_preserves_checkpoint_even_with_matching_pair(
+    monkeypatch: pytest.MonkeyPatch,
+    fmt: str,
+) -> None:
+    _, source, _, target = _pair(monkeypatch, fmt)
+    plan = _plan(source, target, fmt, experimental=False)
+    assert not any(write.planner == "checkpoint" for write in plan.writes)
+    assert any(loss.field == "canonical.party.active" for loss in plan.losses)
+    assert not any(
+        write.field.startswith("canonical.progress.story_state") for write in plan.writes
+    )

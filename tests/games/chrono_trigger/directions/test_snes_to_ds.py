@@ -340,6 +340,7 @@ def test_available_target_profiles_excludes_non_ds_targets() -> None:
         "chrono_trigger.ds.default",
         "chrono_trigger.ds.safe_v1",
         "chrono_trigger.ds.safe_v2",
+        "chrono_trigger.ds.cathedral_experimental",
     ]
 
 

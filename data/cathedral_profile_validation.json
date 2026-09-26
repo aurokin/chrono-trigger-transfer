@@ -1,0 +1,776 @@
+{
+  "version": 1,
+  "date_local": "2026-09-25",
+  "status": "bounded_profile_roundtrip_passed_gameplay_normal_save_and_fresh_reload_on_both_platforms",
+  "profiles": {
+    "forward": "chrono_trigger.ds.cathedral_experimental",
+    "reverse": "chrono_trigger.snes.cathedral_experimental"
+  },
+  "runtime": {
+    "frontend": "RetroArch 1.22.2",
+    "ds_core": "melonDS DS 1.2.0",
+    "snes_core": "Snes9x 1.63 fae2fea",
+    "rom_region": "US",
+    "savestates_used": false,
+    "manual_save_patches_required_by_profile_trajectory": false,
+    "isolated_processes_stopped": true
+  },
+  "provenance": [
+    "Native post-Frog, pre-organ SNES source converts into the original pre-Frog DS template.",
+    "The forward runtime consumed the separately prepared probe; its bytes equal the shipped profile output exactly. This equality was rechecked against the final implementation.",
+    "The DS organ and battle results were saved normally and loaded in a fresh process. That game-written save is the unmodified reverse source.",
+    "Reverse conversion uses the original pre-Frog SNES template, not an independently advanced return template.",
+    "The returned SNES save loaded, traversed the already-open passage, battled, saved normally, and reloaded in a fresh process."
+  ],
+  "artifacts": {
+    "native_snes_source": {
+      "path": "local-data/runtime-probe/character-fidelity-20260921/story-snes-after.srm",
+      "size_bytes": 8192,
+      "sha256": "3228411f36abea0dcfc71905e4a0eb442927b2e21fed36bc14d5989330c809fa"
+    },
+    "original_ds_template": {
+      "path": "local-data/runtime-probe/character-fidelity-20260921/before.sav",
+      "size_bytes": 65536,
+      "sha256": "68d5349d1fa925a752c7dec0b481ea3c749dbb05bd3e137479f3a8e00fc1e66a"
+    },
+    "original_snes_template": {
+      "path": "local-data/runtime-probe/character-fidelity-20260921/story-snes-before.srm",
+      "size_bytes": 8192,
+      "sha256": "d1c79c29342ad3328e25123356bf19385219a1865ae3ef5705ab22d2fdd03f1e"
+    },
+    "forward_profile_output": {
+      "path": "local-data/runtime-probe/story-transport-20260925/forward-profile.sav",
+      "size_bytes": 65536,
+      "sha256": "f4dd8ddf770524e119cbddd3d29933feeb369d0f64634f57e085006a18017da6"
+    },
+    "forward_profile_report": {
+      "path": "local-data/runtime-probe/story-transport-20260925/forward-profile.report.json",
+      "size_bytes": 60123,
+      "sha256": "33ba5f85de0878040faaca6297bfaaa9c87dcdd917bcaa14bb0b18b4b7698885"
+    },
+    "forward_runtime_input": {
+      "path": "local-data/runtime-probe/story-transport-20260925/forward-checkpoint-probe.sav",
+      "size_bytes": 65536,
+      "sha256": "f4dd8ddf770524e119cbddd3d29933feeb369d0f64634f57e085006a18017da6"
+    },
+    "ds_organ_only_save": {
+      "path": "local-data/runtime-probe/story-transport-20260925/forward-after-organ.sav",
+      "size_bytes": 65536,
+      "sha256": "deeae4097c0e2233bde2e4ee9bf419af382c9e28617c3260ab53805d8b9f7acd"
+    },
+    "ds_game_written_save": {
+      "path": "local-data/runtime-probe/story-transport-20260925/forward-game-saved.sav",
+      "size_bytes": 65536,
+      "sha256": "16aad2911f23e5c6838972c80cbf29503e1b94e178537b4d8deef2bd3004811d"
+    },
+    "reverse_profile_output": {
+      "path": "local-data/runtime-probe/story-transport-20260925/roundtrip-return-profile.srm",
+      "size_bytes": 8192,
+      "sha256": "55920bf2f8b37ce3b413335049875edbcfc9a5eb6441d51eab4db1979d86b601"
+    },
+    "reverse_profile_report": {
+      "path": "local-data/runtime-probe/story-transport-20260925/roundtrip-return-profile.report.json",
+      "size_bytes": 48276,
+      "sha256": "c934e41344f108c25af538687cf784d00ac139ae0f7d278ae08b500855696174"
+    },
+    "snes_game_written_save": {
+      "path": "local-data/runtime-probe/story-transport-20260925/roundtrip-return-game-saved.srm",
+      "size_bytes": 8192,
+      "sha256": "7770666f4b768b709a0eb7b8d7694b5041c88c538d15aba10fec2e23a8745bee"
+    },
+    "ds_organ_ram": {
+      "path": "local-data/runtime-probe/story-transport-20260925/forward-after-organ-events.bin",
+      "size_bytes": 512,
+      "sha256": "1614a2f14450ed937c1c8191cd29216675a55c0c5131c36e6fe2e85723a05bad"
+    },
+    "ds_postbattle_status_ram": {
+      "path": "local-data/runtime-probe/story-transport-20260925/forward-after-battle-status.bin",
+      "size_bytes": 672,
+      "sha256": "487e48f639d3afbad4947a6a54dabd8a0304c5cc9d5c3b93bbe53ef35936dfd5"
+    },
+    "ds_postbattle_event_ram": {
+      "path": "local-data/runtime-probe/story-transport-20260925/forward-after-battle-events.bin",
+      "size_bytes": 512,
+      "sha256": "814065dd32d7c9a8343ba90775cd048d39e86377a6d300dc54635ff99a265071"
+    },
+    "snes_postbattle_status_ram": {
+      "path": "local-data/runtime-probe/story-transport-20260925/roundtrip-return-after-battle-status.bin",
+      "size_bytes": 560,
+      "sha256": "f71667c198e32f3ccc9f9fba62a4a698f8246ddef85620b09487cf5a8203c322"
+    },
+    "snes_postbattle_event_ram": {
+      "path": "local-data/runtime-probe/story-transport-20260925/roundtrip-return-after-battle-events.bin",
+      "size_bytes": 512,
+      "sha256": "c0b66abd813784a19e85d0429035446120de3c3dc35479fba4409fb7b73a5266"
+    },
+    "ds_runtime_log": {
+      "path": "local-data/runtime-probe/story-transport-20260925/logs/forward-probe.log",
+      "size_bytes": 8363,
+      "sha256": "75652264f39874b865483f64235896fd672c7e229ca65b79921e573ed9f24192"
+    },
+    "ds_reload_log": {
+      "path": "local-data/runtime-probe/story-transport-20260925/logs/forward-probe-reload.log",
+      "size_bytes": 7971,
+      "sha256": "43fdd6997d0579e9ea175e83a76b336139281db7602d55c4d50a9d92a6a587ea"
+    },
+    "snes_runtime_log": {
+      "path": "local-data/runtime-probe/story-transport-20260925/logs/roundtrip-return.log",
+      "size_bytes": 3948,
+      "sha256": "de0644218b0e030f1d514cfb9a0cd427eb9443271b287535d01804b78422f0e1"
+    },
+    "snes_reload_log": {
+      "path": "local-data/runtime-probe/story-transport-20260925/logs/roundtrip-return-reload.log",
+      "size_bytes": 3753,
+      "sha256": "300c12e015ff03f8cb7eceedbbf7b6b2afd784cfe01bdcd0206c1a0b172369f5"
+    },
+    "ds_config": {
+      "path": "local-data/runtime-probe/story-transport-20260925/config/ds.cfg",
+      "size_bytes": 116548,
+      "sha256": "2afc5982ee6fc007ff184bec6a192c171685a458dc4f4b739ba6969624534a45"
+    },
+    "snes_config": {
+      "path": "local-data/runtime-probe/story-transport-20260925/config/snes.cfg",
+      "size_bytes": 116611,
+      "sha256": "01cdc55abb30850ca0443a3647413408d9d0850397c8327f3bb19aea02a06f27"
+    },
+    "ds_rom": {
+      "path": "local-data/runtime-probe/story-transport-20260925/content/ct-forward-probe.nds",
+      "size_bytes": 134217728,
+      "sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5"
+    },
+    "snes_rom": {
+      "path": "local-data/runtime-probe/story-transport-20260925/content/ct-roundtrip-return.sfc",
+      "size_bytes": 4194304,
+      "sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9"
+    },
+    "rejected_source": {
+      "path": "local-data/runtime-probe/story-transport-20260925/rejected-unknown-event-source.srm",
+      "size_bytes": 8192,
+      "sha256": "9dfc0944be94a9d40f280553bb07641d88d43a4c282dfddf62b9d1e1ae26223a"
+    },
+    "rejection_message": {
+      "path": "local-data/runtime-probe/story-transport-20260925/rejection-check.txt",
+      "size_bytes": 60,
+      "sha256": "b6b879ce12c802f202bfa63c19d4591f4700bf66b5ebeecf3898bcfa1aed5c4b"
+    },
+    "ds_initial_party": {
+      "path": "local-data/runtime-probe/story-transport-20260925/screenshots/ct-forward-probe-260925-200143.png",
+      "size_bytes": 87805,
+      "sha256": "605e48a5747a89031765d03d2ec9cc7ea76fe7e69e611c839784a3c1e09d9fec"
+    },
+    "ds_cathedral_reentry": {
+      "path": "local-data/runtime-probe/story-transport-20260925/screenshots/ct-forward-probe-260925-200223.png",
+      "size_bytes": 40149,
+      "sha256": "95e2fefeb812d9eb3a901bb037db2b74202499ecbfe5040f86b96a650f3a2050"
+    },
+    "ds_organ_opened": {
+      "path": "local-data/runtime-probe/story-transport-20260925/screenshots/ct-forward-probe-260925-200336.png",
+      "size_bytes": 35414,
+      "sha256": "a80a579570eec1e8261fd637fc1ba3ccb92f2cf22fd145981355793ea1e56674"
+    },
+    "ds_passage_entered": {
+      "path": "local-data/runtime-probe/story-transport-20260925/screenshots/ct-forward-probe-260925-200924.png",
+      "size_bytes": 34157,
+      "sha256": "3b6ead511c333e6775b50f2de1c37cd2f24a98ee8b5121e8ac5599e0e94f9a64"
+    },
+    "ds_battle": {
+      "path": "local-data/runtime-probe/story-transport-20260925/screenshots/ct-forward-probe-260925-201104.png",
+      "size_bytes": 33397,
+      "sha256": "5f21237e4c7e54fcb84242bf1b3a6db6c243323e4fb954702b1fd8d874b86e82"
+    },
+    "ds_postbattle_status": {
+      "path": "local-data/runtime-probe/story-transport-20260925/screenshots/ct-forward-probe-260925-201359.png",
+      "size_bytes": 27539,
+      "sha256": "3fc4d0754a4c690383129ffc33905d5f5d13524c3a7eadc7c03a8af2b7c5256b"
+    },
+    "ds_fresh_reload_status": {
+      "path": "local-data/runtime-probe/story-transport-20260925/screenshots/ct-forward-probe-260925-201808.png",
+      "size_bytes": 27539,
+      "sha256": "3fc4d0754a4c690383129ffc33905d5f5d13524c3a7eadc7c03a8af2b7c5256b"
+    },
+    "ds_reentry_after_reload": {
+      "path": "local-data/runtime-probe/story-transport-20260925/screenshots/ct-forward-probe-260925-201848.png",
+      "size_bytes": 35412,
+      "sha256": "aaf41a6efc5e17d44abbdff465f55afbd4e05c2db8218ff4fd1fdc7afdcb453c"
+    },
+    "snes_initial_status": {
+      "path": "local-data/runtime-probe/story-transport-20260925/screenshots/ct-roundtrip-return-260925-202001.png",
+      "size_bytes": 22451,
+      "sha256": "2d32bef7fbaa847103e560f7f1336e2e95cb94d0ca298e545ce2074c90cbe613"
+    },
+    "snes_passage_entered_without_organ_interaction": {
+      "path": "local-data/runtime-probe/story-transport-20260925/screenshots/ct-roundtrip-return-260925-202621.png",
+      "size_bytes": 15479,
+      "sha256": "120ffe175fd8645d5c3a6b18d027717156ad9332bc524b0d0ba1496b631574ad"
+    },
+    "snes_battle": {
+      "path": "local-data/runtime-probe/story-transport-20260925/screenshots/ct-roundtrip-return-260925-202719.png",
+      "size_bytes": 16953,
+      "sha256": "cd4491eb989f3a782cefdbaf7d1a862131b0442adc6ef694edad382d7847fbc5"
+    },
+    "snes_battle_reward": {
+      "path": "local-data/runtime-probe/story-transport-20260925/screenshots/ct-roundtrip-return-260925-202754.png",
+      "size_bytes": 18929,
+      "sha256": "0bbd2cf092271805904bd6aed118f4935bdbe51122f7fc2b59d4d243da728533"
+    },
+    "snes_postbattle_status": {
+      "path": "local-data/runtime-probe/story-transport-20260925/screenshots/ct-roundtrip-return-260925-202811.png",
+      "size_bytes": 22976,
+      "sha256": "c90a6898c5a1efa19bbcb3ca60146f53ad60d55177a78fdc042736a62bd1794d"
+    },
+    "snes_open_passage_on_exit": {
+      "path": "local-data/runtime-probe/story-transport-20260925/screenshots/ct-roundtrip-return-260925-202849.png",
+      "size_bytes": 18257,
+      "sha256": "bbffcf92c77cefbcc032528d456f1c3398f2480ba6799785b2482e6d74884108"
+    },
+    "snes_normal_save": {
+      "path": "local-data/runtime-probe/story-transport-20260925/screenshots/ct-roundtrip-return-260925-202958.png",
+      "size_bytes": 15918,
+      "sha256": "ba39671ec8d58c9b50ba85675509e5848b0e62a3c6bfe72cf1d2c4ae64b6fc25"
+    },
+    "snes_fresh_reload_status": {
+      "path": "local-data/runtime-probe/story-transport-20260925/screenshots/ct-roundtrip-return-260925-203032.png",
+      "size_bytes": 22990,
+      "sha256": "239ba9c713cf817d8a0ee6c414f347dbc73aa4e07d5c76888e11e7030ddca072"
+    }
+  },
+  "states": {
+    "native_snes_source": {
+      "slot_one_based": 2,
+      "checksum_valid": true,
+      "checkpoint": {
+        "fingerprint_sha256": "96054b5e6daea7c95888549b322d3bcc684e24e8ca716cee7927f52a0590fa50",
+        "story_counter": 21,
+        "map_id": 497,
+        "x": 25,
+        "y": 35,
+        "roster": [
+          0,
+          2,
+          4,
+          1,
+          128,
+          128,
+          128,
+          128,
+          128
+        ],
+        "joined_mask": 232,
+        "organ_flag": 0,
+        "battle_scratch": 15
+      },
+      "characters": {
+        "Crono": {
+          "level": 6,
+          "exp": 472,
+          "next_level_exp": 148,
+          "current_hp": 107,
+          "base_max_hp": 135,
+          "current_mp": 18,
+          "max_mp": 18,
+          "total_tp": 156,
+          "next_tech_tp": 0
+        },
+        "Lucca": {
+          "level": 4,
+          "exp": 199,
+          "next_level_exp": 41,
+          "current_hp": 64,
+          "base_max_hp": 101,
+          "current_mp": 18,
+          "max_mp": 18,
+          "total_tp": 58,
+          "next_tech_tp": 8
+        },
+        "Frog": {
+          "level": 5,
+          "exp": 240,
+          "next_level_exp": 160,
+          "current_hp": 128,
+          "base_max_hp": 128,
+          "current_mp": 17,
+          "max_mp": 17,
+          "total_tp": 12,
+          "next_tech_tp": 15
+        }
+      }
+    },
+    "original_ds_template": {
+      "slot_one_based": 1,
+      "checksum_valid": true,
+      "checkpoint": {
+        "fingerprint_sha256": "492f484d46f27c4544d71975e37d81a50fd6bac38baaec2d03cb1114da169e7f",
+        "story_counter": 18,
+        "map_id": 497,
+        "x": 35,
+        "y": 26,
+        "roster": [
+          0,
+          2,
+          128,
+          1,
+          128,
+          128,
+          128,
+          128,
+          128
+        ],
+        "joined_mask": 224,
+        "organ_flag": 0,
+        "battle_scratch": 81
+      },
+      "characters": {
+        "Crono": {
+          "level": 2,
+          "exp": 42,
+          "next_level_exp": 18,
+          "current_hp": 83,
+          "base_max_hp": 83,
+          "current_mp": 10,
+          "max_mp": 10,
+          "total_tp": 15,
+          "next_tech_tp": 78
+        },
+        "Lucca": {
+          "level": 2,
+          "exp": 20,
+          "next_level_exp": 40,
+          "current_hp": 75,
+          "base_max_hp": 75,
+          "current_mp": 14,
+          "max_mp": 14,
+          "total_tp": 0,
+          "next_tech_tp": 10
+        },
+        "Frog": {
+          "level": 5,
+          "exp": 240,
+          "next_level_exp": 160,
+          "current_hp": 128,
+          "base_max_hp": 128,
+          "current_mp": 17,
+          "max_mp": 17,
+          "total_tp": 12,
+          "next_tech_tp": 15
+        }
+      }
+    },
+    "original_snes_template": {
+      "slot_one_based": 2,
+      "checksum_valid": true,
+      "checkpoint": {
+        "fingerprint_sha256": "73ff27c1963bfd842d8401ca4a7e16ebe561c376e6486db2197b67bed535f5fa",
+        "story_counter": 18,
+        "map_id": 497,
+        "x": 25,
+        "y": 34,
+        "roster": [
+          0,
+          2,
+          128,
+          1,
+          128,
+          128,
+          128,
+          128,
+          128
+        ],
+        "joined_mask": 224,
+        "organ_flag": 0,
+        "battle_scratch": 81
+      },
+      "characters": {
+        "Crono": {
+          "level": 6,
+          "exp": 440,
+          "next_level_exp": 180,
+          "current_hp": 135,
+          "base_max_hp": 135,
+          "current_mp": 18,
+          "max_mp": 18,
+          "total_tp": 152,
+          "next_tech_tp": 0
+        },
+        "Lucca": {
+          "level": 4,
+          "exp": 167,
+          "next_level_exp": 73,
+          "current_hp": 101,
+          "base_max_hp": 101,
+          "current_mp": 18,
+          "max_mp": 18,
+          "total_tp": 54,
+          "next_tech_tp": 12
+        },
+        "Frog": {
+          "level": 5,
+          "exp": 240,
+          "next_level_exp": 160,
+          "current_hp": 128,
+          "base_max_hp": 128,
+          "current_mp": 17,
+          "max_mp": 17,
+          "total_tp": 12,
+          "next_tech_tp": 15
+        }
+      }
+    },
+    "forward_profile_output": {
+      "slot_one_based": 1,
+      "checksum_valid": true,
+      "checkpoint": {
+        "fingerprint_sha256": "a3c1ce8754f6b4add041785550dfeae00a820ccad60b022cccea76ef1b0b5f65",
+        "story_counter": 21,
+        "map_id": 497,
+        "x": 25,
+        "y": 35,
+        "roster": [
+          0,
+          2,
+          4,
+          1,
+          128,
+          128,
+          128,
+          128,
+          128
+        ],
+        "joined_mask": 232,
+        "organ_flag": 0,
+        "battle_scratch": 81
+      },
+      "characters": {
+        "Crono": {
+          "level": 6,
+          "exp": 472,
+          "next_level_exp": 148,
+          "current_hp": 107,
+          "base_max_hp": 135,
+          "current_mp": 18,
+          "max_mp": 18,
+          "total_tp": 156,
+          "next_tech_tp": 0
+        },
+        "Lucca": {
+          "level": 4,
+          "exp": 199,
+          "next_level_exp": 41,
+          "current_hp": 64,
+          "base_max_hp": 101,
+          "current_mp": 18,
+          "max_mp": 18,
+          "total_tp": 58,
+          "next_tech_tp": 8
+        },
+        "Frog": {
+          "level": 5,
+          "exp": 240,
+          "next_level_exp": 160,
+          "current_hp": 128,
+          "base_max_hp": 128,
+          "current_mp": 17,
+          "max_mp": 17,
+          "total_tp": 12,
+          "next_tech_tp": 15
+        }
+      }
+    },
+    "ds_organ_only_save": {
+      "slot_one_based": 1,
+      "checksum_valid": true,
+      "checkpoint": {
+        "fingerprint_sha256": "049b75b034944ba5723606dfb005c5c392563e319524b30fdb7b8a3e57ad1d8a",
+        "story_counter": 21,
+        "map_id": 497,
+        "x": 25,
+        "y": 35,
+        "roster": [
+          0,
+          2,
+          4,
+          1,
+          128,
+          128,
+          128,
+          128,
+          128
+        ],
+        "joined_mask": 232,
+        "organ_flag": 16,
+        "battle_scratch": 81
+      },
+      "characters": {
+        "Crono": {
+          "level": 6,
+          "exp": 472,
+          "next_level_exp": 148,
+          "current_hp": 107,
+          "base_max_hp": 135,
+          "current_mp": 18,
+          "max_mp": 18,
+          "total_tp": 156,
+          "next_tech_tp": 0
+        },
+        "Lucca": {
+          "level": 4,
+          "exp": 199,
+          "next_level_exp": 41,
+          "current_hp": 64,
+          "base_max_hp": 101,
+          "current_mp": 18,
+          "max_mp": 18,
+          "total_tp": 58,
+          "next_tech_tp": 8
+        },
+        "Frog": {
+          "level": 5,
+          "exp": 240,
+          "next_level_exp": 160,
+          "current_hp": 128,
+          "base_max_hp": 128,
+          "current_mp": 17,
+          "max_mp": 17,
+          "total_tp": 12,
+          "next_tech_tp": 15
+        }
+      }
+    },
+    "ds_game_written_save": {
+      "slot_one_based": 1,
+      "checksum_valid": true,
+      "checkpoint": {
+        "fingerprint_sha256": "e97de19120e07b892a1af505117f5fc28c0d5808b795ec1b7fe34eb8d62b493c",
+        "story_counter": 21,
+        "map_id": 497,
+        "x": 25,
+        "y": 35,
+        "roster": [
+          0,
+          2,
+          4,
+          1,
+          128,
+          128,
+          128,
+          128,
+          128
+        ],
+        "joined_mask": 232,
+        "organ_flag": 16,
+        "battle_scratch": 6
+      },
+      "characters": {
+        "Crono": {
+          "level": 6,
+          "exp": 488,
+          "next_level_exp": 132,
+          "current_hp": 62,
+          "base_max_hp": 135,
+          "current_mp": 18,
+          "max_mp": 18,
+          "total_tp": 158,
+          "next_tech_tp": 0
+        },
+        "Lucca": {
+          "level": 4,
+          "exp": 215,
+          "next_level_exp": 25,
+          "current_hp": 64,
+          "base_max_hp": 101,
+          "current_mp": 18,
+          "max_mp": 18,
+          "total_tp": 60,
+          "next_tech_tp": 6
+        },
+        "Frog": {
+          "level": 5,
+          "exp": 256,
+          "next_level_exp": 144,
+          "current_hp": 128,
+          "base_max_hp": 128,
+          "current_mp": 17,
+          "max_mp": 17,
+          "total_tp": 14,
+          "next_tech_tp": 13
+        }
+      }
+    },
+    "reverse_profile_output": {
+      "slot_one_based": 2,
+      "checksum_valid": true,
+      "checkpoint": {
+        "fingerprint_sha256": "173ea3cde243042d4814d2b373f644c1764c7bd2ee44dd2e6e6d07cdc3800e08",
+        "story_counter": 21,
+        "map_id": 497,
+        "x": 25,
+        "y": 35,
+        "roster": [
+          0,
+          2,
+          4,
+          1,
+          128,
+          128,
+          128,
+          128,
+          128
+        ],
+        "joined_mask": 232,
+        "organ_flag": 16,
+        "battle_scratch": 81
+      },
+      "characters": {
+        "Crono": {
+          "level": 6,
+          "exp": 488,
+          "next_level_exp": 132,
+          "current_hp": 62,
+          "base_max_hp": 135,
+          "current_mp": 18,
+          "max_mp": 18,
+          "total_tp": 158,
+          "next_tech_tp": 0
+        },
+        "Lucca": {
+          "level": 4,
+          "exp": 215,
+          "next_level_exp": 25,
+          "current_hp": 64,
+          "base_max_hp": 101,
+          "current_mp": 18,
+          "max_mp": 18,
+          "total_tp": 60,
+          "next_tech_tp": 6
+        },
+        "Frog": {
+          "level": 5,
+          "exp": 256,
+          "next_level_exp": 144,
+          "current_hp": 128,
+          "base_max_hp": 128,
+          "current_mp": 17,
+          "max_mp": 17,
+          "total_tp": 14,
+          "next_tech_tp": 13
+        }
+      }
+    },
+    "snes_game_written_save": {
+      "slot_one_based": 2,
+      "checksum_valid": true,
+      "checkpoint": {
+        "fingerprint_sha256": "4d313864b701e1aad640a2f3ca9882ef02f25ffe272d90b6ea0eae042fd1051c",
+        "story_counter": 21,
+        "map_id": 497,
+        "x": 25,
+        "y": 35,
+        "roster": [
+          0,
+          2,
+          4,
+          1,
+          128,
+          128,
+          128,
+          128,
+          128
+        ],
+        "joined_mask": 232,
+        "organ_flag": 16,
+        "battle_scratch": 6
+      },
+      "characters": {
+        "Crono": {
+          "level": 6,
+          "exp": 504,
+          "next_level_exp": 116,
+          "current_hp": 44,
+          "base_max_hp": 135,
+          "current_mp": 18,
+          "max_mp": 18,
+          "total_tp": 160,
+          "next_tech_tp": 0
+        },
+        "Lucca": {
+          "level": 4,
+          "exp": 231,
+          "next_level_exp": 9,
+          "current_hp": 64,
+          "base_max_hp": 101,
+          "current_mp": 18,
+          "max_mp": 18,
+          "total_tp": 62,
+          "next_tech_tp": 4
+        },
+        "Frog": {
+          "level": 5,
+          "exp": 272,
+          "next_level_exp": 128,
+          "current_hp": 128,
+          "base_max_hp": 128,
+          "current_mp": 17,
+          "max_mp": 17,
+          "total_tp": 16,
+          "next_tech_tp": 11
+        }
+      }
+    }
+  },
+  "event_deltas": {
+    "ds_organ_only": [
+      {
+        "relative_offset": "0xff",
+        "before": 0,
+        "after": 16
+      }
+    ],
+    "ds_organ_and_battle": [
+      {
+        "relative_offset": "0xff",
+        "before": 0,
+        "after": 16
+      },
+      {
+        "relative_offset": "0x1ee",
+        "before": 81,
+        "after": 6
+      }
+    ],
+    "returned_snes_battle": [
+      {
+        "relative_offset": "0x1ee",
+        "before": 81,
+        "after": 6
+      }
+    ]
+  },
+  "observed_stages": {
+    "ds_normal_load": true,
+    "ds_reentry_without_recruitment_replay": true,
+    "ds_organ_opened_passage": true,
+    "ds_stairs_battle_won": true,
+    "ds_normal_save_and_fresh_reload": true,
+    "snes_normal_load_with_ds_earned_stats": true,
+    "snes_passage_entered_without_replaying_organ": true,
+    "snes_stairs_battle_won": true,
+    "snes_normal_slot2_save_and_fresh_reload": true
+  },
+  "negative_cli_check": {
+    "mutation": "Source SNES selected slot event-relative 0x004 XOR 1, with valid recomputed checksum",
+    "result": "nonzero exit; writer refused error-level plan; output path absent"
+  },
+  "limits": [
+    "Exact recorded US checkpoint families only; default profiles still preserve story/location/availability.",
+    "The checkpoint guard intentionally retains inventory, unknown bytes, unrelated events, and secondary locations; other saves can be rejected even at the same chapter.",
+    "This is one bounded converter-only transition, not a complete or repeatedly portable playthrough.",
+    "The final SNES battle awarded a Revive; its changed inventory means the final save does not match an existing source fingerprint. No guard was weakened to accept it.",
+    "General story mapping, source-faithful inventory and key-item policy, vehicle/return-location state, other regions, and arbitrary party changes remain unverified.",
+    "The post-organ SNES-to-DS variant has unit/static evidence but was not separately exercised in an emulator.",
+    "DS fresh reload status and Cathedral reentry were observed; the open passage itself was not fully framed in the reload screenshot."
+  ],
+  "related_evidence": [
+    "data/cathedral_checkpoint_model.json",
+    "data/ds_cathedral_scene_evidence.json",
+    "data/cathedral_checkpoint_validation.json"
+  ]
+}

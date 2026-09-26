@@ -1,0 +1,215 @@
+{
+  "version": 1,
+  "recorded_at": "2026-09-26",
+  "scope": "Independent static trace of the US DS Sanctuary scene. Establishes the named checkpoint fields, not whole-buffer progression equivalence or general location transport.",
+  "method": "Read-only extraction from the verified local ROM, Nintendo DS file allocation table verification, overlay decompression, ARM/Thumb instruction inspection, and exact command checks against the resource object-function table.",
+  "sources": {
+    "rom": {
+      "local_path": "local-data/roms/chrono-trigger/ds/Chrono Trigger (USA) (En,Fr) [NDS].nds",
+      "sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5",
+      "game_code": "YQUE",
+      "size": 134217728
+    },
+    "arm9": {
+      "load_address": "0x02000000",
+      "raw_sha256": "0104b19b4b4e596d4b6abb8f72ace6af976daa93b434aa9083d0a2c88133662c",
+      "decompressed_sha256": "4c5b89f97ef65ff14f0da9b3b27412857f875e8b2f9bd4b29233ce2379dddfb5"
+    },
+    "overlays": {
+      "0": {
+        "load_address": "0x20fd800",
+        "raw_sha256": "be4a9bb6ac4b26dd08305039b8c2b1f2b1272bd9169fda554db3017ab91e6400",
+        "decompressed_sha256": "f28b63604ddbc61bd1c781b169d08119a5c9ddc6dec70c1ba52dafdb87166f0a",
+        "raw_size": 69728,
+        "decompressed_size": 111616,
+        "verified_against_rom_file_id": 0
+      },
+      "4": {
+        "load_address": "0x21216e0",
+        "raw_sha256": "d446192aae032005372561db6f0959e00e15b7afffba0a66fce3aab8015a205f",
+        "decompressed_sha256": "017e0056c8c3165b21283f0d262526d6fe9b9297b696822473d20be7da6e5304",
+        "raw_size": 80560,
+        "decompressed_size": 141600,
+        "verified_against_rom_file_id": 4
+      }
+    },
+    "resource": {
+      "path": "PS_BIN/Atel/Atel_0177.dat",
+      "file_id": 7932,
+      "rom_start": "0x1f19400",
+      "rom_end_exclusive": "0x1f19d15",
+      "size": 2325,
+      "sha256": "ac9b718ce83d0e37d3f91c573cefbf0ba1a213559bb9fee03b6f421d69158de4",
+      "extraction_verified_against_rom": true
+    }
+  },
+  "loader": {
+    "current_map": "Object +0x18, read at overlay 4 address 0x021217CC.",
+    "location_lookup": "ARM9 0x0204BA88 returns 0x02059E04 + map_id * 0x14.",
+    "sanctuary_location_id": "0x81",
+    "location_record_address": "0x205a818",
+    "event_id_field_offset": "0x0C",
+    "event_id": "0x00B1 (177 decimal)",
+    "filename_construction": "Overlay 4 addresses 0x021217F4..0x02121804 read event ID and format Atel\\Atel_%04d.dat using string at 0x02143E40.",
+    "resource_destination": "Loader 0x0212180C stores file at [0x0207B50C] +0x2000. Object-function offsets are relative to the following byte (+0x2001)."
+  },
+  "scene": {
+    "object_count": 25,
+    "function_offset_convention": "Offsets include the object-count byte; function-table entries are u16 offsets relative to the next byte.",
+    "selected_functions": {
+      "object_0_initialization": "0x0321",
+      "object_0_function_1": "0x0375",
+      "object_4_function_3": "0x04F2",
+      "object_13_function_1": "0x06A2",
+      "object_15_function_1": "0x0715"
+    },
+    "commands": [
+      {
+        "resource_offset": "0x032F",
+        "bytes": "18 15 13",
+        "meaning": "Object 0 initialization branches at story counter 0x15, selecting the completed recruitment scene."
+      },
+      {
+        "resource_offset": "0x0375",
+        "bytes": "16 FF 10 06 10",
+        "meaning": "Object 0 function 1 tests event byte 0xFF against mask 0x10 with bitwise-test operator 6. When set, E4 at 0x037A restores the passage rectangle."
+      },
+      {
+        "resource_offset": "0x037A",
+        "bytes": "E4 27 01 28 04 0C 04 3B",
+        "meaning": "Restores the same passage tile rectangle as the SNES scene."
+      },
+      {
+        "resource_offset": "0x0585",
+        "bytes": "C8 C4",
+        "meaning": "Frog name-entry command in the recruitment scene; name command semantics are not independently re-traced here."
+      },
+      {
+        "resource_offset": "0x05C4",
+        "bytes": "D3 04",
+        "meaning": "Adds character 4 (Frog) through the independently traced roster service."
+      },
+      {
+        "resource_offset": "0x06A8",
+        "bytes": "18 15 02",
+        "meaning": "Object 13 interaction returns when story counter is below 0x15."
+      },
+      {
+        "resource_offset": "0x06B9",
+        "bytes": "16 FF 10 06 03",
+        "meaning": "Checks whether the organ passage has already opened."
+      },
+      {
+        "resource_offset": "0x06C0",
+        "bytes": "12 64 6B 00 17",
+        "meaning": "Additional DS condition on script work-memory index 0x64, comparing with 0x6B. Work-memory pointer is object +4, distinct from the serialized event-buffer pointer at object +0; the local variable purpose was not resolved."
+      },
+      {
+        "resource_offset": "0x06C5",
+        "bytes": "65 04 FF",
+        "meaning": "Sets bit 0x10 in event-buffer byte 0xFF."
+      },
+      {
+        "resource_offset": "0x06CC",
+        "bytes": "E5 27 01 28 04 0C 04 3B",
+        "meaning": "Requests passage tile update after setting the persistent flag."
+      },
+      {
+        "resource_offset": "0x07D2",
+        "bytes": "5A 15",
+        "meaning": "Writes story counter 0x15 after recruitment."
+      }
+    ]
+  },
+  "interpreter": {
+    "dispatch_table": "0x0213EE30",
+    "dispatch_proof": "Overlay 4 0x02121C94 reads opcode, 0x02121CB8 indexes the table by opcode *4, and 0x02121CCC calls the ARM/Thumb function pointer.",
+    "handlers": {
+      "0x12": {
+        "table_entry_address": "0x213ee78",
+        "handler_address": "0x2123724",
+        "mode": "Thumb"
+      },
+      "0x16": {
+        "table_entry_address": "0x213ee88",
+        "handler_address": "0x2123d58",
+        "mode": "Thumb"
+      },
+      "0x18": {
+        "table_entry_address": "0x213ee90",
+        "handler_address": "0x2123eac",
+        "mode": "Thumb"
+      },
+      "0x5A": {
+        "table_entry_address": "0x213ef98",
+        "handler_address": "0x2125f68",
+        "mode": "Thumb"
+      },
+      "0x65": {
+        "table_entry_address": "0x213efc4",
+        "handler_address": "0x21265b8",
+        "mode": "Thumb"
+      },
+      "0xD3": {
+        "table_entry_address": "0x213f17c",
+        "handler_address": "0x212e0dc",
+        "mode": "Thumb"
+      },
+      "0xE4": {
+        "table_entry_address": "0x213f1c0",
+        "handler_address": "0x212f12c",
+        "mode": "Thumb"
+      },
+      "0xE5": {
+        "table_entry_address": "0x213f1c4",
+        "handler_address": "0x212f170",
+        "mode": "Thumb"
+      }
+    },
+    "story_counter_write": "0x02125F90 reads operand; 0x02125F94..0x02125F9C follows global object pointer [0x020708D4], loads its event-buffer pointer at +0, then stores the operand at event-buffer +0.",
+    "event_flag_write": "0x0212660E calls ARM9 0x0202E7AC, which reads mask table 0x02055114 (01 02 04 08 10 20 40 80). Operand 04 selects 10. 0x02126664 reads event byte FF; 0x0212666E ORs the mask; 0x02126678 writes it back through object +0.",
+    "event_flag_read": "0x02123DEE..0x02123DF4 reads from object +0 at the event offset. Operator 6 reaches 0x02123FF4; TST at 0x02124002 returns true for any matching mask bit.",
+    "story_counter_guard": "Handler 0x02123EAC reads event-buffer byte 0 at 0x02123EC6 and compares it with the script operand at 0x02123ECA.",
+    "extra_ds_guard": "Opcode 12 reads through object +4 at 0x0212375A..0x0212375E. The organ work-memory guard is not a second serialized event flag. Its full local purpose and DS-only command A2 are unowned here."
+  },
+  "frog_join": {
+    "script_command": "D3 04 at resource +0x05C4",
+    "chain": [
+      "Overlay 4 handler 0x0212E0DC reads character operand and calls overlay 0 dispatcher 0x021064E8 at 0x0212E154 with party operation 1.",
+      "Overlay 0 branch 0x021065AC calls 0x02106728; this marks an existing occurrence inactive and scans three active slots for an empty entry.",
+      "Overlay 0 0x021067E4 calls ARM9 0x0202A70C with selected roster slot and character ID.",
+      "ARM9 0x0202A764..0x0202A768 ORs 0x80 >> character ID into object +0x1171, giving Frog mask 0x08; 0x0202A7EC..0x0202A7F0 writes character ID into live roster."
+    ],
+    "coupling": "The helper also performs archive/equipment-related work for first joins and has an additional mode gate. This artifact does not authorize arbitrary first-join transitions or copying those DS-only archive bytes. The exact observed checkpoint roster/joined transition is documented separately."
+  },
+  "serialized_fields": {
+    "runtime_pointer_chain": "Read u32 at 0x020708D4 to obtain the runtime object; read u32 at object +0 for the event buffer. The established runtime object is 0x02072088.",
+    "event_buffer": "Existing serializer evidence copies 512 bytes from object +0 to slot +0x228; loader restores that region.",
+    "story_counter": {
+      "event_relative_offset": "0x000",
+      "ds_slot_offset": "0x228",
+      "snes_slot_offset": "0x603"
+    },
+    "organ_passage": {
+      "event_relative_offset": "0x0FF",
+      "mask": "0x10",
+      "ds_slot_offset": "0x327",
+      "snes_slot_offset": "0x702",
+      "write_boundary": "Only bit 0x10 is established. Preserve all other bits."
+    },
+    "roster_reference": "data/story_roster_static_evidence.json"
+  },
+  "conclusion": "The DS and SNES Sanctuary scenes use the same story-counter milestone 0x15 and organ-passage flag at event offset 0xFF bit 0x10, with direct interpreter confirmation. Frog recruitment additionally requires coherent character, roster, joined-mask, names and tech state. The DS resource includes local control differences, so scripts or whole event buffers must not be copied between versions.",
+  "limits": [
+    "No production files were changed.",
+    "This static artifact does not claim runtime conversion validation; the parent task records emulator evidence separately.",
+    "Only the recorded US ROM hashes and resource were inspected.",
+    "No arbitrary chapter, map, reserve-roster, or archive-state transport is inferred.",
+    "The meaning of the seven unchanged cross-platform event-buffer differences remains unowned."
+  ],
+  "related_evidence": [
+    "data/cathedral_checkpoint_evidence.json",
+    "data/story_roster_static_evidence.json",
+    "data/location_static_evidence.json"
+  ]
+}

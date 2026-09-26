@@ -1,20 +1,23 @@
 # Progress Validation
 
 CT-012 has confirmed save layouts and a narrow Cathedral checkpoint experiment,
-but production conversion still preserves story, location, and party availability.
-Read-side confidence, local experiments, and shipping write ownership are separate.
+and opt-in experimental profiles for its recorded save families. Default
+conversion still preserves story, location, and party availability.
+Read-side confidence, bounded runtime evidence, and general write ownership are separate.
 
 ## Current evidence
 
 - [Location ROM trace](../../data/location_static_evidence.json): exact US ROM,
   ARM9, and overlay hashes; save/load instructions and field consumers.
+- [DS Sanctuary scene trace](../../data/ds_cathedral_scene_evidence.json):
+  independent resource loading, opcode dispatch, chapter/joined updates, and organ bit.
 - [Story and roster trace](../../data/story_roster_static_evidence.json): nine
   roster entries, joined-character mask, and shared chapter-counter evidence.
 - [Cathedral event trace](../../data/cathedral_checkpoint_evidence.json): native
   before/after pairs and the distinction between persistent event state and
   battle-result scratch.
-- [Checkpoint runtime experiment](cathedral-checkpoint-validation.md): reverse
-  recruitment experiment against the original pre-event SNES template.
+- [Checkpoint runtime experiment](cathedral-checkpoint-validation.md): guarded
+  SNES → DS → SNES continuation using original pre-event templates.
 - [Earlier gameplay round trip](converted-gameplay-validation.md): character,
   tech, battle, and save/reload evidence with its separate fixture limitations.
 
@@ -26,11 +29,12 @@ All offsets are slot-local. Confirmed layouts do not authorize arbitrary writes.
 |---|---|---|---|
 | Timer | `0x5E3`, clock counters | `0xD4C`, u32 seconds; mirror `0x21E8` | Written in both directions |
 | Current map | `0x5F3`, u16 | `0x428`, u16 | Read; preserve target on conversion |
-| Starting X/Y | `0x5F5/0x5F6`, u8 each | `0x42A/0x42B`, u8 each | Read; preserve target on conversion |
+| Starting X/Y | `0x5F5/0x5F6`, u8 each | `0x42A/0x42B`, u8 each | Experimental profile writes tested same-map X/Y; defaults preserve |
 | Starting facing | `0x5F7` | `0x42C` candidate | Preserve target |
-| Story counter | `0x603` | `0x228` | Confirmed research mapping; no production write |
-| Full roster | `0x580..0x588` | `0xD38..0xD40` | Only same-member active-party reordering is written |
-| Joined characters | `0x5AF`, upper seven bits | `0xD41`, upper seven bits | Preserve target |
+| Story counter | `0x603` | `0x228` | Experimental profile writes tested recruitment counter; defaults preserve |
+| Full roster | `0x580..0x588` | `0xD38..0xD40` | Defaults reorder the same active members; experimental profile writes recorded nine-entry roster |
+| Joined characters | `0x5AF`, upper seven bits | `0xD41`, upper seven bits | Experimental profile writes recorded mask; defaults preserve |
+| Organ flag | `0x702`, bit `0x10` | `0x327`, bit `0x10` | Experimental profile transports recorded open/closed state; defaults preserve |
 
 The first event-buffer byte is a shared story counter, corroborated by save-menu
 chapter consumers and native Cathedral progression. It is not a complete story
@@ -67,23 +71,33 @@ results. That byte is battle scratch, not an additional recruitment flag.
 The organ passage uses a separate persistent flag, relative `0x0FF`, mask `0x10`.
 The SNES scene sets it when the organ is used and reads it when rebuilding the
 passage. It stays clear at the tested post-recruitment, pre-organ checkpoint.
-DS flag equivalence requires its own evidence before this bit can transfer.
+The DS resource and interpreter independently confirm the same flag. A DS
+organ-only game save changes exactly this one event byte, matching read-only RAM.
 
 Full roster, joined state, character/tech state, and names must remain coherent
 with the counter. An isolated chapter-counter write is not a supported migration.
 Seven unchanged cross-platform event-buffer differences also remain preserved.
 
-## Next promotion gates
+## Experimental checkpoint ownership
 
-1. Trace the DS recruitment and organ consumers, including the corresponding
-   persistent flag and any platform-specific scene state.
-2. Define a narrowly recognized checkpoint with explicit source/target guards;
-   reject incompatible story, map, roster, or character state.
-3. Validate both directions against pre-event templates: load, re-enter the
-   scene, continue an event and battle, save normally, and reload a fresh process.
-4. Only then give a planner and capability profile ownership of those specific
-   fields and masks. Keep other story bits, return-location tuples, vehicle state,
-   and DS-only features preserved.
+The `cathedral_experimental` profiles in both directions own the counter,
+organ bit, nine roster entries, joined mask, and tested same-map X/Y only for
+recognized native checkpoint families. Fingerprints bind the complete selected
+slot after masking documented variable player fields, the DS checksum, and battle
+scratch. Inventory, unowned tech bits, unknown character bytes, secondary location
+tuples, and all other event/opaque state remain signature-bound. Each platform
+has its own reference; the seven cross-platform differences are not wildcarded.
+
+A guard failure adds an error, preventing the writer from producing even a partial
+ordinary conversion. Complete names, all confirmed character fields, equipment,
+and coupled tech writes are required. Unmatched and organ-open states outside
+the explicitly recorded families are rejected. See the
+[checkpoint model](../../data/cathedral_checkpoint_model.json) and
+[runtime validation](cathedral-checkpoint-validation.md).
+
+Next, broaden only with independent fixtures and consumer evidence. General
+chapter mapping, source-faithful inventory, vehicle/return-location state, and
+other regions remain unresolved.
 
 The [controlled-fixture method](progress-map-vs-story-controlled-fixture.md)
 remains useful for later locations. The older public archive was insufficient to

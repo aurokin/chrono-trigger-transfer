@@ -364,11 +364,12 @@
     },
     "era_indicator": {
       "offset": 8266,
-      "size": 2,
-      "encoding": "u16le",
+      "size": 1,
+      "encoding": "u8",
       "status": "provisional",
-      "notes": "candidate era/world indicator with only 3 of ~7 values corroborated so far",
-      "source": "empirical"
+      "notes": "Independently consumed byte at 0x204A; adjacent 0x204B has separate consumers. Era/world meaning remains provisional; no writes.",
+      "source": "empirical_and_rom",
+      "static_evidence": "data/location_static_evidence.json"
     },
     "tech_counts": {
       "offset": 3176,

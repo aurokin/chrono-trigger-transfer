@@ -1,0 +1,534 @@
+{
+  "version": 1,
+  "recorded_at": "2026-09-25",
+  "method": "Read-only local ROM disassembly and save serializer/loader tracing; no runtime mutation or universal location compatibility claim.",
+  "sources": {
+    "ds": {
+      "local_rom_path": "local-data/roms/chrono-trigger/ds/Chrono Trigger (USA) (En,Fr) [NDS].nds",
+      "rom_sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5",
+      "game_code": "YQUE",
+      "arm9_rom_offset": "0x4000",
+      "arm9_load_address": "0x02000000",
+      "arm9_raw_size": 262152,
+      "arm9_raw_sha256": "0104b19b4b4e596d4b6abb8f72ace6af976daa93b434aa9083d0a2c88133662c",
+      "arm9_decompressed_size": 416024,
+      "arm9_decompressed_sha256": "4c5b89f97ef65ff14f0da9b3b27412857f875e8b2f9bd4b29233ce2379dddfb5",
+      "raw_extraction_verified_against_rom": true
+    },
+    "snes": {
+      "path": "local-data/roms/chrono-trigger/snes/Chrono Trigger (USA) [SNES].sfc",
+      "sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9",
+      "headerless_size": 4194304
+    },
+    "overlay_2": {
+      "load_address": "0x020FD800",
+      "raw_sha256": "308071f8af0ad2319d9940ac3fadba4c51c3c9c611791f61a73f343970116d26",
+      "decompressed_sha256": "5138071242cb0204061722317209a25486a1c5a695e36fbe0ea58d2bfe01fcae",
+      "mode": "mixed; bridge instructions listed here are Thumb"
+    },
+    "overlay_5": {
+      "load_address": "0x021216E0",
+      "raw_sha256": "abb62c574d2e2abbe09e3b1a34ec7ab9e5280483240547829d24ec5e05847354",
+      "decompressed_sha256": "58c9c1d2d5fbfc7efef8f5f0f448881f13dda776856c51ff4aff321a09c1f454",
+      "mode": "ARM"
+    }
+  },
+  "tools": {
+    "disassembler": "Capstone",
+    "capstone_version": "5.0.7",
+    "mode": "ARM little endian",
+    "decompressor": "local vendored ndspy.codeCompression.decompress",
+    "decompressor_source_sha256": "977513a94e20bee7d61b522764182c8e680dc48b3b4588d2fcbf5f4804d178a3"
+  },
+  "ds_fields": [
+    {
+      "slot_offset": "0x428",
+      "width": 2,
+      "runtime_object_offset": "0x18",
+      "meaning": "current map ID",
+      "encoding": "u16le"
+    },
+    {
+      "slot_offset": "0x42A",
+      "width": 1,
+      "runtime_object_offset": "0x1A",
+      "meaning": "saved starting X tile"
+    },
+    {
+      "slot_offset": "0x42B",
+      "width": 1,
+      "runtime_object_offset": "0x1B",
+      "meaning": "saved starting Y tile"
+    },
+    {
+      "slot_offset": "0x42C",
+      "width": 1,
+      "runtime_object_offset": "0x1C",
+      "meaning": "starting facing candidate; corresponds to legacy buffer offset 0x104 and SNES facing offset 0x104"
+    },
+    {
+      "slot_offset": "0x42E",
+      "width": 2,
+      "runtime_object_offset": "0x2A",
+      "meaning": "secondary map tuple; preserve until return-location semantics verified"
+    },
+    {
+      "slot_offset": "0x430",
+      "width": 1,
+      "runtime_object_offset": "0x2C",
+      "meaning": "secondary X"
+    },
+    {
+      "slot_offset": "0x431",
+      "width": 1,
+      "runtime_object_offset": "0x2D",
+      "meaning": "secondary Y"
+    },
+    {
+      "slot_offset": "0x432",
+      "width": 1,
+      "runtime_object_offset": "0x2E",
+      "meaning": "secondary facing candidate"
+    },
+    {
+      "slot_offset": "0x434",
+      "width": 2,
+      "runtime_object_offset": "0x30",
+      "meaning": "third map tuple; preserve"
+    },
+    {
+      "slot_offset": "0x436",
+      "width": 1,
+      "runtime_object_offset": "0x32",
+      "meaning": "third X candidate"
+    },
+    {
+      "slot_offset": "0x437",
+      "width": 1,
+      "runtime_object_offset": "0x33",
+      "meaning": "third Y candidate"
+    },
+    {
+      "slot_offset": "0x438",
+      "width": 1,
+      "runtime_object_offset": "0x34",
+      "meaning": "third facing candidate"
+    }
+  ],
+  "ds_primary_mapping": {
+    "serializer": "0x0202CCA0",
+    "loader": "0x0202D7A0",
+    "runtime_object_observed": "0x02072088",
+    "legacy_buffer_pointer": "[0x0207B520]",
+    "legacy_offsets": {
+      "map": "0x100 u16le",
+      "x": "0x102 u8",
+      "y": "0x103 u8",
+      "facing_candidate": "0x104 u8"
+    },
+    "instructions": [
+      {
+        "address": "0x0202CCA8",
+        "decompressed_offset": "0x2CCA8",
+        "opcode_le": "b821d6e1",
+        "instruction": "ldrh r2, [r6, #0x18]"
+      },
+      {
+        "address": "0x0202CCB4",
+        "decompressed_offset": "0x2CCB4",
+        "opcode_le": "b822c0e1",
+        "instruction": "strh r2, [r0, #0x28]"
+      },
+      {
+        "address": "0x0202CCB8",
+        "decompressed_offset": "0x2CCB8",
+        "opcode_le": "1a10d6e5",
+        "instruction": "ldrb r1, [r6, #0x1a]"
+      },
+      {
+        "address": "0x0202CCC4",
+        "decompressed_offset": "0x2CCC4",
+        "opcode_le": "2a14c5e5",
+        "instruction": "strb r1, [r5, #0x42a]"
+      },
+      {
+        "address": "0x0202CCC8",
+        "decompressed_offset": "0x2CCC8",
+        "opcode_le": "1b70d6e5",
+        "instruction": "ldrb r7, [r6, #0x1b]"
+      },
+      {
+        "address": "0x0202CCD4",
+        "decompressed_offset": "0x2CCD4",
+        "opcode_le": "2b74c5e5",
+        "instruction": "strb r7, [r5, #0x42b]"
+      },
+      {
+        "address": "0x0202CCD8",
+        "decompressed_offset": "0x2CCD8",
+        "opcode_le": "1c70d6e5",
+        "instruction": "ldrb r7, [r6, #0x1c]"
+      },
+      {
+        "address": "0x0202CCDC",
+        "decompressed_offset": "0x2CCDC",
+        "opcode_le": "2c74c5e5",
+        "instruction": "strb r7, [r5, #0x42c]"
+      },
+      {
+        "address": "0x0202D7AC",
+        "decompressed_offset": "0x2D7AC",
+        "opcode_le": "b822d1e1",
+        "instruction": "ldrh r2, [r1, #0x28]"
+      },
+      {
+        "address": "0x0202D7B8",
+        "decompressed_offset": "0x2D7B8",
+        "opcode_le": "b821c6e1",
+        "instruction": "strh r2, [r6, #0x18]"
+      },
+      {
+        "address": "0x0202D7BC",
+        "decompressed_offset": "0x2D7BC",
+        "opcode_le": "2a24d5e5",
+        "instruction": "ldrb r2, [r5, #0x42a]"
+      },
+      {
+        "address": "0x0202D7C8",
+        "decompressed_offset": "0x2D7C8",
+        "opcode_le": "1a20c6e5",
+        "instruction": "strb r2, [r6, #0x1a]"
+      },
+      {
+        "address": "0x0202D7CC",
+        "decompressed_offset": "0x2D7CC",
+        "opcode_le": "2b74d5e5",
+        "instruction": "ldrb r7, [r5, #0x42b]"
+      },
+      {
+        "address": "0x0202D7D4",
+        "decompressed_offset": "0x2D7D4",
+        "opcode_le": "1b70c6e5",
+        "instruction": "strb r7, [r6, #0x1b]"
+      }
+    ],
+    "legacy_bridge": [
+      {
+        "address": "0x02101560",
+        "decompressed_offset": "0x3D60",
+        "opcode_le": "5c49",
+        "instruction": "ldr r1, [pc, #0x170]"
+      },
+      {
+        "address": "0x02101564",
+        "decompressed_offset": "0x3D64",
+        "opcode_le": "0121",
+        "instruction": "movs r1, #1"
+      },
+      {
+        "address": "0x02101566",
+        "decompressed_offset": "0x3D66",
+        "opcode_le": "0902",
+        "instruction": "lsls r1, r1, #8"
+      },
+      {
+        "address": "0x02101568",
+        "decompressed_offset": "0x3D68",
+        "opcode_le": "4018",
+        "instruction": "adds r0, r0, r1"
+      },
+      {
+        "address": "0x0210156A",
+        "decompressed_offset": "0x3D6A",
+        "opcode_le": "00f0dbf8",
+        "instruction": "bl #0x2101724"
+      },
+      {
+        "address": "0x0210156E",
+        "decompressed_offset": "0x3D6E",
+        "opcode_le": "2083",
+        "instruction": "strh r0, [r4, #0x18]"
+      },
+      {
+        "address": "0x02101574",
+        "decompressed_offset": "0x3D74",
+        "opcode_le": "5848",
+        "instruction": "ldr r0, [pc, #0x160]"
+      },
+      {
+        "address": "0x02101578",
+        "decompressed_offset": "0x3D78",
+        "opcode_le": "00f0c8f8",
+        "instruction": "bl #0x210170c"
+      },
+      {
+        "address": "0x0210157C",
+        "decompressed_offset": "0x3D7C",
+        "opcode_le": "a076",
+        "instruction": "strb r0, [r4, #0x1a]"
+      },
+      {
+        "address": "0x02101582",
+        "decompressed_offset": "0x3D82",
+        "opcode_le": "5648",
+        "instruction": "ldr r0, [pc, #0x158]"
+      },
+      {
+        "address": "0x02101586",
+        "decompressed_offset": "0x3D86",
+        "opcode_le": "00f0c1f8",
+        "instruction": "bl #0x210170c"
+      },
+      {
+        "address": "0x0210158A",
+        "decompressed_offset": "0x3D8A",
+        "opcode_le": "e076",
+        "instruction": "strb r0, [r4, #0x1b]"
+      }
+    ]
+  },
+  "candidate_204a": {
+    "conclusion": "Independently consumed and assigned u8; not confirmed as era. Do not combine 0x204B into a u16 era indicator.",
+    "slot_offset": "0x204A",
+    "width": 1,
+    "runtime": "0x020FCBD8",
+    "legacy_buffer_offset": "0x27C",
+    "adjacent_byte": "slot offset 0x204B maps to RAM 0x020FCBD9 and legacy buffer offset 0x27D; independent byte, semantics unknown",
+    "serializer_call": "0x0202CE5C..CE68, destination slot + 0x204A, source 0x020FCBD8",
+    "loader_call": "0x0202D8E8..D8F4 reverses same copy helper",
+    "copy_instructions": [
+      {
+        "address": "0x0202D230",
+        "decompressed_offset": "0x2D230",
+        "opcode_le": "0020d1e5",
+        "instruction": "ldrb r2, [r1]"
+      },
+      {
+        "address": "0x0202D23C",
+        "decompressed_offset": "0x2D23C",
+        "opcode_le": "0020c0e5",
+        "instruction": "strb r2, [r0]"
+      },
+      {
+        "address": "0x0202D240",
+        "decompressed_offset": "0x2D240",
+        "opcode_le": "0120d1e5",
+        "instruction": "ldrb r2, [r1, #1]"
+      },
+      {
+        "address": "0x0202D248",
+        "decompressed_offset": "0x2D248",
+        "opcode_le": "0120c0e5",
+        "instruction": "strb r2, [r0, #1]"
+      }
+    ],
+    "bridge_instructions": [
+      {
+        "address": "0x02101372",
+        "decompressed_offset": "0x3B72",
+        "opcode_le": "c14b",
+        "instruction": "ldr r3, [pc, #0x304]"
+      },
+      {
+        "address": "0x02101374",
+        "decompressed_offset": "0x3B74",
+        "opcode_le": "9f21",
+        "instruction": "movs r1, #0x9f"
+      },
+      {
+        "address": "0x02101378",
+        "decompressed_offset": "0x3B78",
+        "opcode_le": "8900",
+        "instruction": "lsls r1, r1, #2"
+      },
+      {
+        "address": "0x0210137A",
+        "decompressed_offset": "0x3B7A",
+        "opcode_le": "445c",
+        "instruction": "ldrb r4, [r0, r1]"
+      },
+      {
+        "address": "0x0210137C",
+        "decompressed_offset": "0x3B7C",
+        "opcode_le": "bf4a",
+        "instruction": "ldr r2, [pc, #0x2fc]"
+      },
+      {
+        "address": "0x02101380",
+        "decompressed_offset": "0x3B80",
+        "opcode_le": "1470",
+        "instruction": "strb r4, [r2]"
+      },
+      {
+        "address": "0x02101382",
+        "decompressed_offset": "0x3B82",
+        "opcode_le": "4c1c",
+        "instruction": "adds r4, r1, #1"
+      },
+      {
+        "address": "0x02101384",
+        "decompressed_offset": "0x3B84",
+        "opcode_le": "045d",
+        "instruction": "ldrb r4, [r0, r4]"
+      },
+      {
+        "address": "0x02101386",
+        "decompressed_offset": "0x3B86",
+        "opcode_le": "5470",
+        "instruction": "strb r4, [r2, #1]"
+      }
+    ],
+    "consumer_and_setter_instructions": [
+      {
+        "address": "0x02121C4C",
+        "decompressed_offset": "0x56C",
+        "opcode_le": "5c0d9fe5",
+        "instruction": "ldr r0, [pc, #0xd5c]"
+      },
+      {
+        "address": "0x02121C50",
+        "decompressed_offset": "0x570",
+        "opcode_le": "000090e5",
+        "instruction": "ldr r0, [r0]"
+      },
+      {
+        "address": "0x02121C54",
+        "decompressed_offset": "0x574",
+        "opcode_le": "7c02d0e5",
+        "instruction": "ldrb r0, [r0, #0x27c]"
+      },
+      {
+        "address": "0x02121C58",
+        "decompressed_offset": "0x578",
+        "opcode_le": "010050e3",
+        "instruction": "cmp r0, #1"
+      },
+      {
+        "address": "0x021221BC",
+        "decompressed_offset": "0xADC",
+        "opcode_le": "0300a0e3",
+        "instruction": "mov r0, #3"
+      },
+      {
+        "address": "0x021221C0",
+        "decompressed_offset": "0xAE0",
+        "opcode_le": "0400cde5",
+        "instruction": "strb r0, [sp, #4]"
+      },
+      {
+        "address": "0x021221C4",
+        "decompressed_offset": "0xAE4",
+        "opcode_le": "e4079fe5",
+        "instruction": "ldr r0, [pc, #0x7e4]"
+      },
+      {
+        "address": "0x021221C8",
+        "decompressed_offset": "0xAE8",
+        "opcode_le": "b410dde1",
+        "instruction": "ldrh r1, [sp, #4]"
+      },
+      {
+        "address": "0x021221CC",
+        "decompressed_offset": "0xAEC",
+        "opcode_le": "000090e5",
+        "instruction": "ldr r0, [r0]"
+      },
+      {
+        "address": "0x021221D0",
+        "decompressed_offset": "0xAF0",
+        "opcode_le": "7c12c0e5",
+        "instruction": "strb r1, [r0, #0x27c]"
+      },
+      {
+        "address": "0x021221D8",
+        "decompressed_offset": "0xAF8",
+        "opcode_le": "0500a0e3",
+        "instruction": "mov r0, #5"
+      },
+      {
+        "address": "0x021221EC",
+        "decompressed_offset": "0xB0C",
+        "opcode_le": "7c12c0e5",
+        "instruction": "strb r1, [r0, #0x27c]"
+      },
+      {
+        "address": "0x021221F4",
+        "decompressed_offset": "0xB14",
+        "opcode_le": "0600a0e3",
+        "instruction": "mov r0, #6"
+      },
+      {
+        "address": "0x02122208",
+        "decompressed_offset": "0xB28",
+        "opcode_le": "7c12c0e5",
+        "instruction": "strb r1, [r0, #0x27c]"
+      }
+    ],
+    "caution": "SNES RAM 0x027C is an overworld action state; DS legacy offset coincidence alone does not prove identical semantics. Existing era interpretation remains unconfirmed."
+  },
+  "snes_mapping": {
+    "save_region_table_cpu": "0xFFFA7B",
+    "save_region_table_rom_offset": "0x3FFA7B",
+    "preceding_region_lengths": [
+      "0x5B0",
+      "0x33",
+      "0x10"
+    ],
+    "location_region": {
+      "ram": "0x000100",
+      "length": "0x10",
+      "slot_offset": "0x5F3"
+    },
+    "map": "slot 0x5F3 u16le <- RAM 0x0100",
+    "x": "slot 0x5F5 u8 <- RAM 0x0102",
+    "y": "slot 0x5F6 u8 <- RAM 0x0103",
+    "facing": "slot 0x5F7 u8 <- RAM 0x0104",
+    "last_location": "slot 0x5FD u16le <- RAM 0x010A",
+    "last_x_y": "slot 0x5FF/0x600 <- RAM 0x010C/0x010D",
+    "last_facing": "slot 0x601 <- RAM 0x010E",
+    "rom_verified_facts": [
+      {
+        "cpu_address": "0xC22705",
+        "opcode_le": "ad020129ff000a0a0a8d8302",
+        "meaning": "zero-extend saved X at 0x0102 and multiply by 8 to obtain party pixel X at 0x0283"
+      },
+      {
+        "cpu_address": "0xC22711",
+        "opcode_le": "ad030129ff000a0a0a8d8502",
+        "meaning": "zero-extend saved Y at 0x0103 and multiply by 8 to obtain party pixel Y at 0x0285"
+      },
+      {
+        "cpu_address": "0xC2274F",
+        "opcode_le": "ad000129ff0138e9f0010aaabf00fdc6",
+        "meaning": "overworld map descriptor index = (location & 0x01FF) - 0x01F0; pointer table at 0xC6FD00"
+      },
+      {
+        "cpu_address": "0xC00B86",
+        "opcode_le": "a600860aa602860ca504850e",
+        "meaning": "field initialization copies map, X/Y and facing at 0x0100/0x0102/0x0104 into the last-location tuple at 0x010A/0x010C/0x010E"
+      }
+    ],
+    "warning": "The local reference comment claiming 0xC25F33 derives overworld ID is misleading: that instruction is inside Text_DrawGlyph4bpp; use 0xC2274F..0xC2275B instead."
+  },
+  "ownership_recommendation": {
+    "safe_minimum": "Same confirmed map and same story checkpoint: only X/Y may be considered for a narrowly tested checkpoint mapping. Validate spawning, collision navigation, exit/reentry, battle and normal save/reload. No default writes established by this artifact.",
+    "map_1f1": "SNES map 0x1F1 selects second overworld descriptor, not Cathedral interior. Parent observed both versions there in 600 AD; this observation is external to this static research. Same numeric ID does not prove every coordinate or story state compatible.",
+    "mirrors": "No duplicate-save-byte requirement was found for the primary map/XY tuple in examined serializer/loader. Secondary and third tuples are distinct live fields, not proven mirrors; do not synchronize them blindly.",
+    "preserve": [
+      "DS 0x42C facing unless its mapping is validated",
+      "DS 0x42D padding",
+      "DS 0x42E..0x438 secondary and third tuples",
+      "DS 0x204A/0x204B until semantics and source correspondence proven",
+      "SNES last-location tuple until its mapping is proven",
+      "all story/event flags and opaque bytes"
+    ],
+    "unresolved": [
+      "Complete cross-version map ID correspondence",
+      "All era/world labels and 0x204A semantics",
+      "Return-location/vehicle/epoch state coupling",
+      "DS tile-to-pixel consumer for current coordinates",
+      "Whether saved source coordinates update continuously at runtime",
+      "Universal safe overworld walkability bounds"
+    ]
+  }
+}

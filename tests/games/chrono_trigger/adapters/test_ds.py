@@ -803,6 +803,13 @@ def test_extract_ir_suppresses_promoted_progress_fields_for_invalid_slot() -> No
     }
 
 
+def test_era_candidate_excludes_independent_neighbor_byte() -> None:
+    slot = bytearray(_make_slot())
+    slot[ERA_INDICATOR_OFFSET : ERA_INDICATOR_OFFSET + 2] = bytes((5, 0xA7))
+
+    assert build_progress_candidate_report(bytes(slot))["era_indicator_candidate"] == 5
+
+
 def test_read_helpers_reject_out_of_bounds_offsets() -> None:
     data = b"\x01\x02\x03"
 

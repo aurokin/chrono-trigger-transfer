@@ -635,7 +635,8 @@ def build_progress_candidate_report(slot_bytes: bytes) -> dict[str, object]:
         "timer_mirror_seconds": read_u32le(slot_bytes, TIMER_MIRROR_OFFSET),
         "map_id_candidate": read_u16le(slot_bytes, MAP_ID_OFFSET),
         "position_candidate": build_position_candidate(slot_bytes),
-        "era_indicator_candidate": read_u16le(slot_bytes, ERA_INDICATOR_OFFSET),
+        # Independent byte consumers; 0x204B is not the high byte of this candidate.
+        "era_indicator_candidate": slot_bytes[ERA_INDICATOR_OFFSET],
     }
 
 

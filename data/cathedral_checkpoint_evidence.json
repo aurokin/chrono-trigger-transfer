@@ -1,0 +1,319 @@
+{
+  "version": 1,
+  "recorded_at": "2026-09-26",
+  "status": "Research evidence; no production progression ownership granted.",
+  "method": "Read-only fixture comparisons and direct US SNES ROM extraction/decompression. Event commands interpreted against the verified local disassembly; no emulator actions performed by this research task.",
+  "sources": {
+    "snes": {
+      "local_rom_path": "local-data/roms/chrono-trigger/snes/Chrono Trigger (USA) [SNES].sfc",
+      "rom_sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9",
+      "reference_repository": "https://github.com/dscotton/ct_disassembly",
+      "reference_commit": "eeae27acdb6565e96d1d796a3d60792c250c0aa1"
+    },
+    "ds": {
+      "local_rom_path": "local-data/roms/chrono-trigger/ds/Chrono Trigger (USA) (En,Fr) [NDS].nds",
+      "rom_sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5",
+      "arm9_decompressed_sha256": "4c5b89f97ef65ff14f0da9b3b27412857f875e8b2f9bd4b29233ce2379dddfb5",
+      "arm9_load_address": "0x02000000",
+      "capstone_version": "5.0.7"
+    }
+  },
+  "related_evidence": [
+    "data/story_roster_static_evidence.json",
+    "data/character_runtime_static_evidence.json#/story_counter"
+  ],
+  "fixtures": {
+    "story-snes-before.srm": {
+      "local_path": "local-data/runtime-probe/character-fidelity-20260921/story-snes-before.srm",
+      "sha256": "d1c79c29342ad3328e25123356bf19385219a1865ae3ef5705ab22d2fdd03f1e",
+      "size": 8192,
+      "selected_slot_zero_based": 1,
+      "event_buffer_slot_offset": "0x603",
+      "event_buffer_sha256": "965a794c74060c1afebf1fa755bccafbfcbcaf62a061884da524533ccd3cdf66"
+    },
+    "story-snes-after.srm": {
+      "local_path": "local-data/runtime-probe/character-fidelity-20260921/story-snes-after.srm",
+      "sha256": "3228411f36abea0dcfc71905e4a0eb442927b2e21fed36bc14d5989330c809fa",
+      "size": 8192,
+      "selected_slot_zero_based": 1,
+      "event_buffer_slot_offset": "0x603",
+      "event_buffer_sha256": "8f9e7ee2b586eb18af399ccf33ee554d7f1ccede104861823b2ad63d80fee1b1"
+    },
+    "before.sav": {
+      "local_path": "local-data/runtime-probe/character-fidelity-20260921/before.sav",
+      "sha256": "68d5349d1fa925a752c7dec0b481ea3c749dbb05bd3e137479f3a8e00fc1e66a",
+      "size": 65536,
+      "selected_slot_zero_based": 0,
+      "event_buffer_slot_offset": "0x228",
+      "event_buffer_sha256": "a4d942af63bca27e1fe8d399137ea1992dbfd094f29c041f03bbc64dee687ac3"
+    },
+    "checkpoint-after-event.sav": {
+      "local_path": "local-data/runtime-probe/character-fidelity-20260921/checkpoint-after-event.sav",
+      "sha256": "cec74b467108714f62546c6e1180556536606784a0ea6c4318e113658d2714c4",
+      "size": 65536,
+      "selected_slot_zero_based": 0,
+      "event_buffer_slot_offset": "0x228",
+      "event_buffer_sha256": "b1a139e1383e7ce99c7d3a6044005b38943f5aaa6564b9a388dd111956e88af3"
+    },
+    "returned-after-battle.srm": {
+      "local_path": "local-data/runtime-probe/character-fidelity-20260921/returned-after-battle.srm",
+      "sha256": "3e17fbe2937b562242fdaf72e31fe582ffe77a21df1766bf49a980edbad71a62",
+      "size": 8192,
+      "selected_slot_zero_based": 1,
+      "event_buffer_slot_offset": "0x603",
+      "event_buffer_sha256": "c0b66abd813784a19e85d0429035446120de3c3dc35479fba4409fb7b73a5266"
+    }
+  },
+  "event_buffer_comparisons": {
+    "snes_recruitment": [
+      {
+        "relative_offset": "0x000",
+        "before": "0x12",
+        "after": "0x15"
+      },
+      {
+        "relative_offset": "0x1EE",
+        "before": "0x51",
+        "after": "0x0F"
+      }
+    ],
+    "ds_recruitment": [
+      {
+        "relative_offset": "0x000",
+        "before": "0x12",
+        "after": "0x15"
+      },
+      {
+        "relative_offset": "0x1EE",
+        "before": "0x51",
+        "after": "0x0F"
+      }
+    ],
+    "cross_platform_before": [
+      {
+        "relative_offset": "0x004",
+        "before": "0x58",
+        "after": "0x18"
+      },
+      {
+        "relative_offset": "0x01E",
+        "before": "0x08",
+        "after": "0x00"
+      },
+      {
+        "relative_offset": "0x052",
+        "before": "0x00",
+        "after": "0x0F"
+      },
+      {
+        "relative_offset": "0x055",
+        "before": "0x95",
+        "after": "0xB3"
+      },
+      {
+        "relative_offset": "0x056",
+        "before": "0x00",
+        "after": "0x02"
+      },
+      {
+        "relative_offset": "0x144",
+        "before": "0x00",
+        "after": "0x28"
+      },
+      {
+        "relative_offset": "0x1D3",
+        "before": "0x08",
+        "after": "0x00"
+      }
+    ],
+    "cross_platform_after": [
+      {
+        "relative_offset": "0x004",
+        "before": "0x58",
+        "after": "0x18"
+      },
+      {
+        "relative_offset": "0x01E",
+        "before": "0x08",
+        "after": "0x00"
+      },
+      {
+        "relative_offset": "0x052",
+        "before": "0x00",
+        "after": "0x0F"
+      },
+      {
+        "relative_offset": "0x055",
+        "before": "0x95",
+        "after": "0xB3"
+      },
+      {
+        "relative_offset": "0x056",
+        "before": "0x00",
+        "after": "0x02"
+      },
+      {
+        "relative_offset": "0x144",
+        "before": "0x00",
+        "after": "0x28"
+      },
+      {
+        "relative_offset": "0x1D3",
+        "before": "0x08",
+        "after": "0x00"
+      }
+    ],
+    "snes_later_passage_and_battle": [
+      {
+        "relative_offset": "0x0FF",
+        "before": "0x00",
+        "after": "0x10"
+      },
+      {
+        "relative_offset": "0x1EE",
+        "before": "0x0F",
+        "after": "0x06"
+      }
+    ],
+    "qualification": "The full save pairs include combat, menus, time, and prior supported conversion effects. The exact matching recruitment deltas refer specifically to the 512-byte event buffer, not to every saved field."
+  },
+  "snes_sanctuary_script": {
+    "location_id": "0x081",
+    "event_id": "0x0B1",
+    "location_record_rom_address": "0xF6070E",
+    "location_record_event_id_offset": 8,
+    "event_pointer_rom_address": "0xFCFC03",
+    "compressed_script_rom_address": "0xF90000",
+    "decompressor_rom_address": "0xC30557",
+    "decompressed_length": 2342,
+    "decompressed_sha256": "cbc9dede4b988ae7b48169b68aa0d7b30ef0ace10788be329a2d4899f0162527",
+    "object_count": 25,
+    "offset_convention": "Offsets below include the initial object-count byte. The 25 object tables contain 16 little-endian function offsets each, relative to the byte after the count.",
+    "facts": [
+      {
+        "offset": "0x0321",
+        "object": 0,
+        "function": 0,
+        "meaning": "Initialization branches on storyline thresholds 0x12 and 0x15 to configure/remove scene actors. Story 0x15 selects the completed recruitment scene."
+      },
+      {
+        "offset": "0x0377",
+        "object": 0,
+        "function": 1,
+        "command": "16 FF 10 06 09",
+        "meaning": "Tests event 0x0FF bit 0x10. When set, E4 at 0x037C restores the passage tile rectangle on initialization."
+      },
+      {
+        "offset": "0x0577",
+        "command": "C8 C4",
+        "meaning": "Frog name-entry invocation in object 4 function 3 sequence."
+      },
+      {
+        "offset": "0x05B4",
+        "command": "D3 04",
+        "meaning": "Adds Frog (character 4) to active party. Handler C03919 calls party operation 1 through C28004; C28C79 marks any old roster occurrence inactive, fills active slot, and sets joined mask 08."
+      },
+      {
+        "offset": "0x068D",
+        "object": 13,
+        "function": 1,
+        "meaning": "Interaction returns if the required local state is absent or storyline < 0x15; otherwise plays organ music, checks passage bit, and opens passage if not already open."
+      },
+      {
+        "offset": "0x06AB",
+        "command": "65 04 FF",
+        "meaning": "Sets event 0x0FF bit 0x10; then sound 74 and E5 tile copy at 0x06B2 expose passage. Opcode 65 handler C06B76 uses mask table C0FF20 and ORs the selected bit into event memory."
+      },
+      {
+        "offset": "0x0784",
+        "command": "D8 92 80",
+        "meaning": "Starts battle; opcode D8 handler C03A83 writes first argument 92 to 7E2989 (saved at slot 589)."
+      },
+      {
+        "offset": "0x07B1",
+        "command": "5A 15",
+        "meaning": "After recruitment scene, writes storyline 0x15 via opcode 5A handler C06A12 to 7F0000."
+      },
+      {
+        "offset": "0x07B5",
+        "command": "4A 10 01 00 00",
+        "meaning": "Clears volatile low-WRAM 00110, not a persistent event buffer flag."
+      }
+    ]
+  },
+  "field_classification": {
+    "event_000": {
+      "classification": "persistent shared storyline counter",
+      "observed_transition": "0x12 -> 0x15",
+      "scope": "This checkpoint only; counter equivalence does not establish whole-story-buffer equivalence."
+    },
+    "event_0FF_bit_10": {
+      "classification": "persistent SNES Sanctuary organ passage flag",
+      "snes_slot_offset": "0x702",
+      "ds_candidate_slot_offset": "0x327",
+      "snes_semantics": "Set by interaction and read on map initialization to restore opened tiles. Other bits remain unowned.",
+      "ds_semantics": "Not yet independently traced or isolated by a controlled DS organ-only save pair in this artifact."
+    },
+    "event_1EE": {
+      "classification": "serialized battle-result scratch",
+      "snes_slot_offset": "0x7F1",
+      "ds_slot_offset": "0x416",
+      "snes_rom_proof": {
+        "function": "0xFDAAB0",
+        "caller": "0xC1845A",
+        "instructions": "Clear 7F01EE; for each of 8 AE85 enemy flags, OR 1 << slot into 7F01EE.",
+        "verified_rom_bytes_sha256": "ba480d1e9f5179bc4e5a7b0e6339d702fd3a93541641787a60230af6b1dec72e"
+      },
+      "observations": [
+        "Both recruitment pairs 51 -> 0F.",
+        "Later SNES battle 0F -> 06 with storyline unchanged 15."
+      ],
+      "boundary": "Preserve target scratch for checkpoint experiment; do not treat 51 -> 0F as a recruitment flag. This does not establish that every event script ignores battle results."
+    },
+    "roster_and_joined": {
+      "before_roster": "00 02 80 01 80 80 80 80 80",
+      "after_roster": "00 02 04 01 80 80 80 80 80",
+      "before_joined": "0xE0",
+      "after_joined": "0xE8",
+      "qualification": "All 9 roster bytes and joined mask must remain coherent. Existing general-purpose active-party reordering policy alone cannot recruit Frog."
+    },
+    "frog_character_initialization": {
+      "snes_character_range": "0x340..0x38F",
+      "finding": "All 80 bytes are identical between the native SNES before/after recruitment fixtures. No new hidden Frog record initialization was observed at this checkpoint. Supported character/name/tech transfer still applies to the source state."
+    },
+    "other_snes_coupled_deltas": {
+      "0x589": "D8 battle settings 00 -> 92; script and handler explicitly identified.",
+      "0x5AD": "Battle/menu RNG state.",
+      "0x5AE": "Current song 02 -> 10; opcode EA writes 7E29AE.",
+      "qualification": "These are not promoted to progression transport. Position, ordinary character/resources/time/tech changes occur separately."
+    }
+  },
+  "experimental_boundary": {
+    "candidate": "DS post-Frog/pre-organ fixture into the original SNES pre-Frog template, after ordinary supported conversion.",
+    "additional_fields": [
+      "event counter 0x12 -> 0x15",
+      "full 9-byte roster exactly 00 02 04 01 80 80 80 80 80",
+      "joined mask E0 -> E8",
+      "independently verified same-map location/position fields as required for entering the Sanctuary"
+    ],
+    "preserve": [
+      "event 0x1EE and other battle/audio scratch",
+      "event 0x0FF = 0 at this pre-organ checkpoint",
+      "the seven unchanged cross-platform event differences",
+      "all other event bytes and unowned template fields"
+    ],
+    "required_conditions": [
+      "Exact tested checkpoint family or an independently verified equivalent initial state, not storyline counter alone.",
+      "Source Frog loadout/character/tech/name transfer must succeed; rejected character or tech transport must block checkpoint advancement.",
+      "Target before-roster and joined mask must match the recorded state.",
+      "No whole 512-byte event copy.",
+      "Runtime reentry, organ interaction, subsequent battle, native save and reload must be tested before production ownership."
+    ],
+    "remaining_uncertainties": [
+      "DS organ flag equivalence is pending independent evidence.",
+      "Full location/return-position coupling is outside this script-only audit.",
+      "Existing experimental runtime results must be recorded separately; this manifest establishes static/fixture evidence only.",
+      "No generalized arbitrary-chapter progression mapping follows from this one scene."
+    ]
+  }
+}

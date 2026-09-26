@@ -262,3 +262,10 @@ availability. Active-party writes only reorder the same unique members. Equal
 story counters do not establish equivalent checkpoints. A successful source-side
 recruitment is therefore not evidence that Frog or its associated event state
 was transported to the converted DS save.
+
+## Follow-up checkpoint experiment
+
+The [September 25 checkpoint probe](cathedral-checkpoint-validation.md) tests
+reverse recruitment transport into the original pre-event SNES template using
+explicit experimental writes. It is separate from the trajectory above and does
+not retroactively remove that trajectory's manual-fixture limitations.

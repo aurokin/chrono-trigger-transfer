@@ -39,6 +39,8 @@ validation results do not establish that gameplay has been tested.
 - [Real-save validation](implementation/real-save-validation.md)
 - [Historical status-block validation](implementation/status-block-validation.md):
   superseded interpretations retained for provenance.
+- [Cathedral checkpoint validation](implementation/cathedral-checkpoint-validation.md):
+  experimental recruitment transfer into the original pre-event SNES template.
 - [Progress validation](implementation/progress-validation.md)
 - [Archive corpus summary](implementation/archive-corpus-summary.md)
 - [Historical MP archive pass](implementation/status-mp-archive-pass.md)

@@ -1,0 +1,426 @@
+{
+  "version": 1,
+  "date_local": "2026-09-25",
+  "status": "bounded_reverse_recruitment_fixture_passed_load_reentry_organ_battle_save_fresh_reload",
+  "production_story_writes_enabled": false,
+  "artifacts": {
+    "ds_source": {
+      "path": "local-data/runtime-probe/character-fidelity-20260921/checkpoint-after-event.sav",
+      "size_bytes": 65536,
+      "sha256": "cec74b467108714f62546c6e1180556536606784a0ea6c4318e113658d2714c4"
+    },
+    "original_snes_template": {
+      "path": "local-data/runtime-probe/character-fidelity-20260921/story-snes-before.srm",
+      "size_bytes": 8192,
+      "sha256": "d1c79c29342ad3328e25123356bf19385219a1865ae3ef5705ab22d2fdd03f1e"
+    },
+    "ordinary_reverse_output": {
+      "path": "local-data/runtime-probe/story-transport-20260925/reverse-default.srm",
+      "size_bytes": 8192,
+      "sha256": "eb60cdb7b83549d11848e1e8dc4ec0de7b5e9d78b36a7fdef231fe971ce90d55"
+    },
+    "ordinary_reverse_report": {
+      "path": "local-data/runtime-probe/story-transport-20260925/reverse-default.report.json",
+      "size_bytes": 48627,
+      "sha256": "34eb550a79d1002193c5cd431bf7e9785a62b3093200ad267bf334b6730e3f23"
+    },
+    "experimental_input": {
+      "path": "local-data/runtime-probe/story-transport-20260925/reverse-checkpoint-probe.srm",
+      "size_bytes": 8192,
+      "sha256": "7641b113ae6c7d7e96fe286f27406cbf3612d798aaca6efbf63467d3e73cd4be"
+    },
+    "preparation_plan": {
+      "path": "local-data/runtime-probe/story-transport-20260925/reverse-checkpoint-preparation.json",
+      "size_bytes": 4170,
+      "sha256": "96d62f54727fbca8224a6ea3232d5562e9f8abf3240820b7928efb6b80a97113"
+    },
+    "game_written_save": {
+      "path": "local-data/runtime-probe/story-transport-20260925/reverse-game-saved.srm",
+      "size_bytes": 8192,
+      "sha256": "0560aed8f1dd76f13b17b8c76e35222dafe17c89fa1196ec397f1c9460e7eb20"
+    },
+    "postbattle_character_ram": {
+      "path": "local-data/runtime-probe/story-transport-20260925/reverse-after-battle-status.bin",
+      "size_bytes": 560,
+      "sha256": "c7c175b374346f06c24491a2042a2e2bb2ab25b69574e0e50eee01c5dbf99d61"
+    },
+    "postbattle_character_response": {
+      "path": "local-data/runtime-probe/story-transport-20260925/reverse-after-battle-status.txt",
+      "size_bytes": 1702,
+      "sha256": "126cae89fbb52ae91343416c361208a5b369f64f73a99971f30a7f43b5e1091c"
+    },
+    "postbattle_event_ram": {
+      "path": "local-data/runtime-probe/story-transport-20260925/reverse-after-battle-events.bin",
+      "size_bytes": 512,
+      "sha256": "c0b66abd813784a19e85d0429035446120de3c3dc35479fba4409fb7b73a5266"
+    },
+    "postbattle_event_response": {
+      "path": "local-data/runtime-probe/story-transport-20260925/reverse-after-battle-events.txt",
+      "size_bytes": 1559,
+      "sha256": "ea1bfb7fdc6e7ded1bd6e40b546c258715a0e0f4b567c9dca21045b764d3ca01"
+    },
+    "initial_log": {
+      "path": "local-data/runtime-probe/story-transport-20260925/logs/reverse-probe.log",
+      "size_bytes": 4062,
+      "sha256": "f2681217fad64ef1f9e34c336678f74cada43d1a4a1dffbaeef6a243b8305af7"
+    },
+    "reload_log": {
+      "path": "local-data/runtime-probe/story-transport-20260925/logs/reverse-probe-reload.log",
+      "size_bytes": 3738,
+      "sha256": "97bdd137445807b09cb97efaa6dadc2349ed02c7d6a34b10ff556a179965d394"
+    },
+    "isolated_config": {
+      "path": "local-data/runtime-probe/story-transport-20260925/config/snes.cfg",
+      "size_bytes": 116611,
+      "sha256": "01cdc55abb30850ca0443a3647413408d9d0850397c8327f3bb19aea02a06f27"
+    },
+    "initial_party": {
+      "path": "local-data/runtime-probe/story-transport-20260925/screenshots/ct-story-probe-260925-193947.png",
+      "size_bytes": 22415,
+      "sha256": "500bccf37dc7c950b9aa4609ed8ba58a708627ab06644f2d826e2a3a63dccd0a"
+    },
+    "cathedral_reentry": {
+      "path": "local-data/runtime-probe/story-transport-20260925/screenshots/ct-story-probe-260925-194003.png",
+      "size_bytes": 13153,
+      "sha256": "10e932858c06e037dae442497d760bb5c2d7473ff671ee2e244427ba03a3a281"
+    },
+    "organ_opened": {
+      "path": "local-data/runtime-probe/story-transport-20260925/screenshots/ct-story-probe-260925-194113.png",
+      "size_bytes": 19225,
+      "sha256": "f4c45b2f64afb26253817051394499d24b70d8042e5a0c14b5460d00ad08913c"
+    },
+    "passage_entered": {
+      "path": "local-data/runtime-probe/story-transport-20260925/screenshots/ct-story-probe-260925-194154.png",
+      "size_bytes": 13937,
+      "sha256": "828d15f1a6ac79e001ac14f7d8036568d21868d213bbb2e8aff70bc90dc8a46c"
+    },
+    "stairs_battle_started": {
+      "path": "local-data/runtime-probe/story-transport-20260925/screenshots/ct-story-probe-260925-194304.png",
+      "size_bytes": 17194,
+      "sha256": "8c157d03c12bed603eba46e733c341da8539e71e831b6e6c813cf4ccb6e5cb59"
+    },
+    "postbattle_status": {
+      "path": "local-data/runtime-probe/story-transport-20260925/screenshots/ct-story-probe-260925-194535.png",
+      "size_bytes": 23427,
+      "sha256": "028369cacc7896df47c4fa728b53cc8d6687b0029b2c555264fe330d1b2ba54f"
+    },
+    "normal_save": {
+      "path": "local-data/runtime-probe/story-transport-20260925/screenshots/ct-story-probe-260925-194734.png",
+      "size_bytes": 15978,
+      "sha256": "8ffa7714ec27911d3010933d91e929fbe6beadcb3a3f7a27b4dc7e123985061a"
+    },
+    "fresh_reload_status": {
+      "path": "local-data/runtime-probe/story-transport-20260925/screenshots/ct-story-probe-260925-194817.png",
+      "size_bytes": 23340,
+      "sha256": "bca492370eb76c2513b50a6919b23b05c2cf8da06b068940eb416126b8bd586e"
+    },
+    "fresh_reload_passage": {
+      "path": "local-data/runtime-probe/story-transport-20260925/screenshots/ct-story-probe-260925-194944.png",
+      "size_bytes": 19184,
+      "sha256": "25e0e3bbd5c9c9de428671cc5c1868d563dc8bd2462737904eb36a9490ead1a9"
+    }
+  },
+  "rom_sources": {
+    "snes": {
+      "path": "local-data/roms/chrono-trigger/snes/Chrono Trigger (USA) [SNES].sfc",
+      "size_bytes": 4194304,
+      "sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9"
+    },
+    "ds": {
+      "path": "local-data/roms/chrono-trigger/ds/Chrono Trigger (USA) (En,Fr) [NDS].nds",
+      "size_bytes": 134217728,
+      "sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5"
+    }
+  },
+  "emulator": {
+    "frontend": "RetroArch 1.22.2",
+    "core": "Snes9x 1.63 fae2fea",
+    "initial_process_id": 71402,
+    "fresh_process_id": 77499,
+    "savestates_used": false,
+    "owned_processes_stopped_after_test": true
+  },
+  "conversion": {
+    "source_slot_1_based": 1,
+    "target_slot_1_based": 2,
+    "profile": "chrono_trigger.snes.default",
+    "template": "original_snes_template",
+    "command": "uv run ct-convert ds-to-snes --ds local-data/runtime-probe/character-fidelity-20260921/checkpoint-after-event.sav --ds-slot 1 --snes-template local-data/runtime-probe/character-fidelity-20260921/story-snes-before.srm --snes-slot 2 --target-profile chrono_trigger.snes.default --out local-data/runtime-probe/story-transport-20260925/reverse-default.srm --json-report local-data/runtime-probe/story-transport-20260925/reverse-default.report.json"
+  },
+  "experimental_patch": {
+    "method": "Separate explicit local ConversionPlan applied by SnesSlotWriter; this is not a supported production profile.",
+    "writes": [
+      {
+        "space": "slot",
+        "field": "story_counter",
+        "offset": 1539,
+        "length": 1,
+        "encoding": "u8",
+        "planner": "experimental_checkpoint",
+        "value_preview": 21
+      },
+      {
+        "space": "slot",
+        "field": "joined_mask",
+        "offset": 1455,
+        "length": 1,
+        "encoding": "u8",
+        "planner": "experimental_checkpoint",
+        "value_preview": 232
+      },
+      {
+        "space": "slot",
+        "field": "position.x",
+        "offset": 1525,
+        "length": 1,
+        "encoding": "u8",
+        "planner": "experimental_checkpoint",
+        "value_preview": 25
+      },
+      {
+        "space": "slot",
+        "field": "position.y",
+        "offset": 1526,
+        "length": 1,
+        "encoding": "u8",
+        "planner": "experimental_checkpoint",
+        "value_preview": 35
+      },
+      {
+        "space": "slot",
+        "field": "roster.0",
+        "offset": 1408,
+        "length": 1,
+        "encoding": "u8",
+        "planner": "experimental_checkpoint",
+        "value_preview": 0
+      },
+      {
+        "space": "slot",
+        "field": "roster.1",
+        "offset": 1409,
+        "length": 1,
+        "encoding": "u8",
+        "planner": "experimental_checkpoint",
+        "value_preview": 2
+      },
+      {
+        "space": "slot",
+        "field": "roster.2",
+        "offset": 1410,
+        "length": 1,
+        "encoding": "u8",
+        "planner": "experimental_checkpoint",
+        "value_preview": 4
+      },
+      {
+        "space": "slot",
+        "field": "roster.3",
+        "offset": 1411,
+        "length": 1,
+        "encoding": "u8",
+        "planner": "experimental_checkpoint",
+        "value_preview": 1
+      },
+      {
+        "space": "slot",
+        "field": "roster.4",
+        "offset": 1412,
+        "length": 1,
+        "encoding": "u8",
+        "planner": "experimental_checkpoint",
+        "value_preview": 128
+      },
+      {
+        "space": "slot",
+        "field": "roster.5",
+        "offset": 1413,
+        "length": 1,
+        "encoding": "u8",
+        "planner": "experimental_checkpoint",
+        "value_preview": 128
+      },
+      {
+        "space": "slot",
+        "field": "roster.6",
+        "offset": 1414,
+        "length": 1,
+        "encoding": "u8",
+        "planner": "experimental_checkpoint",
+        "value_preview": 128
+      },
+      {
+        "space": "slot",
+        "field": "roster.7",
+        "offset": 1415,
+        "length": 1,
+        "encoding": "u8",
+        "planner": "experimental_checkpoint",
+        "value_preview": 128
+      },
+      {
+        "space": "slot",
+        "field": "roster.8",
+        "offset": 1416,
+        "length": 1,
+        "encoding": "u8",
+        "planner": "experimental_checkpoint",
+        "value_preview": 128
+      }
+    ],
+    "raw_differences_from_ordinary_conversion": [
+      {
+        "offset": "0xf82",
+        "before": 128,
+        "after": 4
+      },
+      {
+        "offset": "0xfaf",
+        "before": 224,
+        "after": 232
+      },
+      {
+        "offset": "0xff6",
+        "before": 34,
+        "after": 35
+      },
+      {
+        "offset": "0x1003",
+        "before": 18,
+        "after": 21
+      },
+      {
+        "offset": "0x1ff2",
+        "before": 160,
+        "after": 37
+      },
+      {
+        "offset": "0x1ff3",
+        "before": 241,
+        "after": 252
+      }
+    ],
+    "unowned_byte_preservation_asserted": true,
+    "battle_scratch_1ee_preserved": "0x51",
+    "initial_organ_bit_clear": true
+  },
+  "observed_stages": {
+    "normal_cartridge_load": true,
+    "three_member_party": true,
+    "reentry_skipped_completed_recruitment": true,
+    "organ_opened_passage": true,
+    "entered_next_room": true,
+    "stairs_gnasher_battle_won": true,
+    "normal_world_save_slot2": true,
+    "fresh_process_normal_reload": true,
+    "reentered_cathedral_after_reload": true,
+    "opened_passage_restored_after_reload": true
+  },
+  "characters": {
+    "Crono": {
+      "input": {
+        "level": 6,
+        "exp": 497,
+        "next_level_exp": 123,
+        "current_hp": 109,
+        "base_max_hp": 135,
+        "current_mp": 14,
+        "max_mp": 18
+      },
+      "postbattle_ram": {
+        "level": 6,
+        "exp": 513,
+        "next_level_exp": 107,
+        "current_hp": 90,
+        "base_max_hp": 135,
+        "current_mp": 14,
+        "max_mp": 18
+      },
+      "game_written": {
+        "level": 6,
+        "exp": 513,
+        "next_level_exp": 107,
+        "current_hp": 90,
+        "base_max_hp": 135,
+        "current_mp": 14,
+        "max_mp": 18
+      }
+    },
+    "Lucca": {
+      "input": {
+        "level": 4,
+        "exp": 224,
+        "next_level_exp": 16,
+        "current_hp": 89,
+        "base_max_hp": 101,
+        "current_mp": 17,
+        "max_mp": 18
+      },
+      "postbattle_ram": {
+        "level": 5,
+        "exp": 240,
+        "next_level_exp": 160,
+        "current_hp": 89,
+        "base_max_hp": 114,
+        "current_mp": 17,
+        "max_mp": 20
+      },
+      "game_written": {
+        "level": 5,
+        "exp": 240,
+        "next_level_exp": 160,
+        "current_hp": 89,
+        "base_max_hp": 114,
+        "current_mp": 17,
+        "max_mp": 20
+      }
+    },
+    "Frog": {
+      "input": {
+        "level": 5,
+        "exp": 240,
+        "next_level_exp": 160,
+        "current_hp": 128,
+        "base_max_hp": 128,
+        "current_mp": 17,
+        "max_mp": 17
+      },
+      "postbattle_ram": {
+        "level": 5,
+        "exp": 256,
+        "next_level_exp": 144,
+        "current_hp": 128,
+        "base_max_hp": 128,
+        "current_mp": 17,
+        "max_mp": 17
+      },
+      "game_written": {
+        "level": 5,
+        "exp": 256,
+        "next_level_exp": 144,
+        "current_hp": 128,
+        "base_max_hp": 128,
+        "current_mp": 17,
+        "max_mp": 17
+      }
+    }
+  },
+  "game_written_checkpoint": {
+    "story_counter": "0x15",
+    "roster": "000204018080808080",
+    "joined_mask": "0xE8",
+    "organ_flag": "0x10",
+    "battle_scratch": "0x6",
+    "map_id": 497,
+    "x": 25,
+    "y": 35
+  },
+  "limits": [
+    "Experimental local patch; production CLI still preserves story, location, and changed party membership.",
+    "Exact US checkpoint family only; not arbitrary story/chapter transport.",
+    "DS source descends from the prior manual position fixture.",
+    "Forward recruitment transport into a pre-event DS template is not yet tested.",
+    "DS organ flag consumers and return-location/vehicle coupling remain unverified.",
+    "Equal story counters and rosters do not establish equal local event state."
+  ]
+}

@@ -88,6 +88,9 @@ save/reload, reverse conversion, and a returned SNES battle, level-up, save, and
 fresh-process reload. Cathedral access used a manual DS position fixture, and
 return used an independently advanced SNES checkpoint. General story transport
 and an uninterrupted converter-only playthrough remain unproven.
+A later [experimental recruitment patch](docs/implementation/cathedral-checkpoint-validation.md)
+passed SNES continuation, battle, save, and reload using the original pre-event
+template. That narrow patch is research evidence; production story writes remain disabled.
 The [implementation plan](docs/implementation/implementation-plan.md) defines the
 work and evidence needed; the [task board](plans/task-board.yaml) tracks it.
 

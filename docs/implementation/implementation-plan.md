@@ -75,6 +75,12 @@ reach a step, record the blocker and retain the last reproducible state.
   fields become verified. Keep DS-only losses explicit; see
   [reverse representability](reverse-representability.md).
 
+The [Cathedral checkpoint probe](cathedral-checkpoint-validation.md) now isolates
+recruitment counter/roster/joined state from battle scratch. Next, trace DS scene
+consumers and define explicit checkpoint guards before promoting production
+story writes. The DS `0x204A` read width is corrected to u8; its interpretation
+as an era is still unconfirmed.
+
 Promote one evidence-backed field family at a time, with a focused behavioral
 regression and a runtime check when game interpretation matters. Retain failed
 hypotheses and raw evidence locally so they do not need to be rediscovered.

@@ -1,6 +1,8 @@
 # Progress Map-vs-Story Controlled Fixture
 
-This note defines the first controlled fixture family for CT-012.
+This note defines the controlled fixture method for CT-012.
+The [current progress evidence](progress-validation.md) now includes native
+Cathedral pairs and ROM tracing; use that note for the latest ownership boundary.
 
 It exists because the archive-only pass narrowed useful watch regions but did
 not isolate story-only bytes. The next useful step is a small set of
@@ -8,9 +10,9 @@ single-variable DS save pairs captured deliberately for `progress-map-vs-story`.
 
 Read this together with:
 
-- [progress-map-vs-story-archive-pass.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/progress-map-vs-story-archive-pass.md)
-- [reverse-engineering-scoreboard.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/reverse-engineering-scoreboard.md)
-- [open-questions-and-experiments.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/open-questions-and-experiments.md)
+- [progress-map-vs-story-archive-pass.md](progress-map-vs-story-archive-pass.md)
+- [reverse-engineering-scoreboard.md](reverse-engineering-scoreboard.md)
+- [open-questions-and-experiments.md](open-questions-and-experiments.md)
 
 ## Goal
 

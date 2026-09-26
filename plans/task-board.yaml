@@ -244,11 +244,11 @@ tasks:
       - Partially completed. Timer mapped to DS u32le seconds at 0x0D4C + mirror at 0x21E8.
       - DS adapter / inspection now decode timer, map ID, and packed position into canonical progress fields on checksum-valid slots while leaving era under exploration for corpus validation.
       - Map ID and packed position are corroborated on DS read-side, but SNES->DS write ownership remains blocked because the source world word still carries unresolved era semantics.
-      - Story/event flags remain unmapped — preserved as target.
-      - Era indicator only 3 of ~7 values confirmed — not written.
+      - Story counter and nine-entry roster/joined mappings are confirmed by ROM traces; Cathedral native pairs isolate recruitment from battle-result scratch. Production story writes remain disabled.
+      - DS 0x204A is an independently consumed u8, corrected from u16 decoding; its era interpretation remains unconfirmed and 0x204B stays separate.
       - X/Y position is now confirmed on DS read-side but is still not written.
       - Progress planner writes timer only; world/map, position, and story_state are preserved with info-level issues.
-      - Validation boundary is tracked in `docs/implementation/progress-validation.md`.
+      - Validation boundary is tracked in `docs/implementation/progress-validation.md`; the original-template reverse recruitment experiment is recorded in `docs/implementation/cathedral-checkpoint-validation.md`.
     sources: [SRC-01, SRC-14, SRC-15]
 
   - id: CT-013
@@ -301,6 +301,7 @@ tasks:
       - Partial acceptance recorded in docs/implementation/converted-gameplay-validation.md and data/converted_gameplay_validation.json.
       - Converted DS battles, Cyclone use, learned-tech advancement, Cathedral event, normal save/reload, reverse conversion, returned SNES battle/level-up, normal save, and fresh-process reload are observed; all bounded runtime stages completed.
       - Cathedral testing required an explicit manual DS position fixture, and return used an independently advanced SNES checkpoint; general story transport and uninterrupted converter-only progression remain unverified.
+      - A separate experimental reverse recruitment patch passed reentry, organ, battle, normal save, and fresh reload against the original pre-event SNES template; production checkpoint guards and forward evidence remain pending.
       - Initial EXP/combat-cache and fullwidth-name failures were corrected; their failed observations remain in the evidence history.
       - Passing this fixture is limited evidence, not a claim of general playthrough fidelity.
       - Existing progression-band validation cannot satisfy runtime acceptance.

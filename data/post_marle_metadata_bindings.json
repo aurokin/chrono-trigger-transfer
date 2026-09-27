@@ -1,0 +1,320 @@
+{
+  "schema_version": 1,
+  "status": "bounded static audit complete; semantics unresolved",
+  "scope": "DS unresolved post-Marle metadata bindings only",
+  "method": "Read original DS ROM; ndspy decompress ARM9; Capstone5.0.7 ARM disassembly; inspect serializer and reverse loader. No runtime operated and no historical audit rerun.",
+  "address_convention": "Hex offsets are slot-relative; game_object is the serializer r6 argument, not an assertion of a universal absolute runtime allocation. ARM9 spans use end-exclusive addresses.",
+  "sources": {
+    "rom": {
+      "path": "local-data/roms/chrono-trigger/ds/Chrono Trigger (USA) (En,Fr) [NDS].nds",
+      "sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5"
+    },
+    "arm9_decompressed_sha256": "4c5b89f97ef65ff14f0da9b3b27412857f875e8b2f9bd4b29233ce2379dddfb5",
+    "decompressor_source_sha256": "977513a94e20bee7d61b522764182c8e680dc48b3b4588d2fcbf5f4804d178a3"
+  },
+  "input_audit": {
+    "path": "data/post_marle_checkpoint_audit.json",
+    "sha256": "53c315dc9ca61e7fe30a0cf169a223a3c617ee17f9465c848bd24061a1fa231a",
+    "qualification": "Compared saves descend from converted rescue saves and ordinary gameplay; they are not untouched native controls."
+  },
+  "offsets": [
+    {
+      "slot_offset": "0x36",
+      "binding": "*[game_object + 0x4] + 0xE",
+      "classification": "byte in persisted 512-byte local/script-variable buffer",
+      "semantic_meaning": "unresolved",
+      "evidence_group": "local_buffer"
+    },
+    {
+      "slot_offset": "0x38",
+      "binding": "*[game_object + 0x4] + 0x10",
+      "classification": "byte in persisted 512-byte local/script-variable buffer",
+      "semantic_meaning": "unresolved",
+      "evidence_group": "local_buffer"
+    },
+    {
+      "slot_offset": "0x3A",
+      "binding": "*[game_object + 0x4] + 0x12",
+      "classification": "byte in persisted 512-byte local/script-variable buffer",
+      "semantic_meaning": "unresolved",
+      "evidence_group": "local_buffer"
+    },
+    {
+      "slot_offset": "0x3C",
+      "binding": "*[game_object + 0x4] + 0x14",
+      "classification": "byte in persisted 512-byte local/script-variable buffer",
+      "semantic_meaning": "unresolved",
+      "evidence_group": "local_buffer"
+    },
+    {
+      "slot_offset": "0x42",
+      "binding": "*[game_object + 0x4] + 0x1A",
+      "classification": "byte in persisted 512-byte local/script-variable buffer",
+      "semantic_meaning": "unresolved",
+      "evidence_group": "local_buffer"
+    },
+    {
+      "slot_offset": "0x44",
+      "binding": "*[game_object + 0x4] + 0x1C",
+      "classification": "byte in persisted 512-byte local/script-variable buffer",
+      "semantic_meaning": "unresolved",
+      "evidence_group": "local_buffer"
+    },
+    {
+      "slot_offset": "0x226",
+      "binding": "*[game_object + 0x4] + 0x1FE",
+      "classification": "byte in persisted 512-byte local/script-variable buffer",
+      "semantic_meaning": "unresolved",
+      "evidence_group": "local_buffer"
+    },
+    {
+      "slot_offset": "0xD57",
+      "binding": "game_object + 0x1187",
+      "classification": "u8",
+      "semantic_meaning": "unresolved",
+      "evidence_group": "secondary_buffer"
+    },
+    {
+      "slot_offset": "0xD58",
+      "binding": "game_object + 0x1188",
+      "classification": "low byte of little-endian u16 covering D58/D59",
+      "semantic_meaning": "unresolved",
+      "evidence_group": "secondary_buffer"
+    },
+    {
+      "slot_offset": "0xFD0",
+      "binding": "game_object + 0x13FC",
+      "classification": "opaque byte in contiguous 0x12C0-byte saved region",
+      "semantic_meaning": "unresolved",
+      "evidence_group": "opaque_region"
+    },
+    {
+      "slot_offset": "0xFD1",
+      "binding": "game_object + 0x13FD",
+      "classification": "opaque byte in contiguous 0x12C0-byte saved region",
+      "semantic_meaning": "unresolved",
+      "evidence_group": "opaque_region"
+    },
+    {
+      "slot_offset": "0x2054",
+      "binding": "0x20FCBE2",
+      "classification": "part of a u16 copied from static structure+0xA",
+      "semantic_meaning": "unresolved",
+      "evidence_group": "static_structure"
+    },
+    {
+      "slot_offset": "0x2055",
+      "binding": "0x20FCBE3",
+      "classification": "part of a u16 copied from static structure+0xA",
+      "semantic_meaning": "unresolved",
+      "evidence_group": "static_structure"
+    },
+    {
+      "slot_offset": "0x20B6",
+      "binding": "game_object + 0x2490",
+      "classification": "opaque byte in structured copy",
+      "semantic_meaning": "unresolved",
+      "evidence_group": "tail_structure"
+    },
+    {
+      "slot_offset": "0x20FA",
+      "binding": "game_object + 0x24D4",
+      "classification": "opaque byte in structured copy",
+      "semantic_meaning": "unresolved",
+      "evidence_group": "tail_structure"
+    }
+  ],
+  "evidence_groups": {
+    "local_buffer": {
+      "facts": [
+        "Slot offsets0x28..0x227 are copied in both directions to the 512-byte buffer pointed to by game_object+4. These unresolved bytes are not separate fixed save-header scalar fields.",
+        "The existing opcode75 handler dereferences global020708D4, then object+4, and stores a byte at an operand-derived local offset. No specific producer/consumer for the seven individual local offsets was established.",
+        "0x226 is buffer-relative0x1FE; its individual role is unknown."
+      ],
+      "spans": [
+        {
+          "start": "0x202cd44",
+          "end_exclusive": "0x202cd54",
+          "sha256": "9071bd0176e5f70145704c62b7a7255b96063b34dc4b3d9460862fcb58dc1cc9",
+          "role": "save buffer to slot+28, length200"
+        },
+        {
+          "start": "0x202d844",
+          "end_exclusive": "0x202d854",
+          "sha256": "c134b1ed6fcd3788c2e819ea7f05f9da9c820ea6a87db9a417eacc6bf6db97de",
+          "role": "load slot+28 into buffer, length200"
+        }
+      ],
+      "additional_source": {
+        "path": "local-data/runtime-probe/fair-history-20260927/ds/handler-75.txt",
+        "sha256": "e482be088485c073ecf7621aafc8e31dfde4836217e0e2c318747d9ad129b381",
+        "instruction_span": "02126CD0..02126CDA inclusive; literal at02126D0C=020708D4",
+        "qualification": "Previously extracted overlay handler; this audit reads it without regenerating historical output."
+      }
+    },
+    "secondary_buffer": {
+      "facts": [
+        "Save serializer refreshes game_object+1187 from byte *[0207B518]+9AD; loader writes it back.",
+        "Save serializer refreshes game_object+1188 from two bytes *[0207B518]+9AE/+9AF using an explicitly little-endian packing helper. Loader unpacks the u16 back into those bytes.",
+        "Helper0202D0E0 copies game_object+10C8 to slot+C98 on save and in reverse on load: +BF is a byte, +C0 is a u16. This establishes D57 and D58/D59 width/binding without game semantics.",
+        "An additional producer0202FBFC..FC24 reads the word at027FFC3C, calls0202E788 (returns256), calls02021F74, and writes returned r1 to *[0207B518]+9AD. The game role of this producer and the source word was not established."
+      ],
+      "spans": [
+        {
+          "start": "0x202cd90",
+          "end_exclusive": "0x202cdc8",
+          "sha256": "5cd374f089067473ec0b963e6387bca056a01f9464c38375bf6d03e2320d0a88",
+          "role": "refresh from secondary buffer"
+        },
+        {
+          "start": "0x202ce10",
+          "end_exclusive": "0x202ce24",
+          "sha256": "dc29bd614697d19feb343cb309d1a8279157c6e5cb75d60d0f16acb7da987efe",
+          "role": "save helper arguments"
+        },
+        {
+          "start": "0x202d89c",
+          "end_exclusive": "0x202d8b0",
+          "sha256": "d8a695de9f51ed37e393492d4e747203c65beb39c96fb815cc0f6a979f7e01b7",
+          "role": "load helper arguments"
+        },
+        {
+          "start": "0x202d15c",
+          "end_exclusive": "0x202d16c",
+          "sha256": "0dcdeb6ab9f439707fb7463350963ba7bb9aef3479a8d31aa3878240809a8f98",
+          "role": "byte and u16 copy"
+        },
+        {
+          "start": "0x202d9bc",
+          "end_exclusive": "0x202d9f4",
+          "sha256": "3aa5d077bc6d24fbdaab3d82853046c3be747feb8dc332d517278af81da33f4b",
+          "role": "restore secondary buffer"
+        },
+        {
+          "start": "0x202fe1c",
+          "end_exclusive": "0x202fe30",
+          "sha256": "ee24e455565cae91331119c5faf3d690dd50c616fa5f222ddc9716ab4ab317a8",
+          "role": "pack low/high bytes into u16"
+        },
+        {
+          "start": "0x202fe80",
+          "end_exclusive": "0x202fe90",
+          "sha256": "7408253b22a73ac0124790fb388b916ef6df52e5c703afb8c9c505f1d3cae574",
+          "role": "unpack u16 into low/high bytes"
+        },
+        {
+          "start": "0x202fbfc",
+          "end_exclusive": "0x202fc30",
+          "sha256": "944b1546ebbcda1e4f4e6c303806dbb7921df9d2bf86572027e82bd0ad77aa66",
+          "role": "additional9AD writer"
+        },
+        {
+          "start": "0x202e788",
+          "end_exclusive": "0x202e790",
+          "sha256": "426655ff4d20b63d964326f256b0bfa78a8b3b2c14cb8e3843188d8611354e78",
+          "role": "returns256"
+        }
+      ]
+    },
+    "opaque_region": {
+      "facts": [
+        "Slot D8A..2049 is a 0x12C0-byte copy from game_object+11B6 and restored in reverse. FD0/FD1 therefore map to object+13FC/+13FD. No individual readers/writers or semantic width are proven."
+      ],
+      "spans": [
+        {
+          "start": "0x202cedc",
+          "end_exclusive": "0x202cef4",
+          "sha256": "42f992cfcd1494f1bf8a2cf0f2c713769a8a26e82514ac7c906bde77512665b9",
+          "role": "save bulk copy"
+        },
+        {
+          "start": "0x202d968",
+          "end_exclusive": "0x202d980",
+          "sha256": "0dd59aeefe0ac2eea6993e53d2c8b81581d182c3c82719ae3619c13d08a738f3",
+          "role": "load bulk copy"
+        }
+      ]
+    },
+    "static_structure": {
+      "facts": [
+        "Slot204A structure is copied from static address020FCBD8 and restored on load through0202D22C.",
+        "Within that helper, +0xA is copied with ldrh/strh, establishing slot2054/2055 as the two bytes of a u16 at020FCBE2. Its meaning is unresolved."
+      ],
+      "spans": [
+        {
+          "start": "0x202ce5c",
+          "end_exclusive": "0x202ce6c",
+          "sha256": "336e69d99550f6ed4d1ece96b8ac52758828c7d185fea9646f32994737951c3d",
+          "role": "save static structure"
+        },
+        {
+          "start": "0x202d8e8",
+          "end_exclusive": "0x202d8f8",
+          "sha256": "34aabac020b4efa77849810fa2231f129bbfcb9790c610286fccb8e0d32c7723",
+          "role": "load static structure"
+        },
+        {
+          "start": "0x202d27c",
+          "end_exclusive": "0x202d284",
+          "sha256": "c6d863af7fd61ee681d2b28125504930875025ad711989676eb865d4c2218bd2",
+          "role": "u16 copy at relativeA"
+        }
+      ]
+    },
+    "tail_structure": {
+      "facts": [
+        "Slot20AC structure is copied from game_object+2486 and restored through0202CF40.",
+        "20B6 is relative0A within byte loop06..0E;20FA is relative4E within byte loop4D..7C. Byte-copy membership does not prove field width or meaning."
+      ],
+      "spans": [
+        {
+          "start": "0x202ce7c",
+          "end_exclusive": "0x202ce90",
+          "sha256": "27e0b72fc72d0763ca19e81dcac87014a7c25be5eccd920b2d0074b9358912c7",
+          "role": "save structure"
+        },
+        {
+          "start": "0x202d908",
+          "end_exclusive": "0x202d91c",
+          "sha256": "7cb27b32116419b36f3a36357df312ddb5562c0fab2fb04c4325e7de8e18bf87",
+          "role": "load structure"
+        },
+        {
+          "start": "0x202cf70",
+          "end_exclusive": "0x202cf8c",
+          "sha256": "864a2ec1257248b73018b019898ab3e34c1a307b8471b6e182086ed33b21b0fe",
+          "role": "copy bytes06..0E"
+        },
+        {
+          "start": "0x202cfc8",
+          "end_exclusive": "0x202cffc",
+          "sha256": "e3dd29f4ce6a51045912be55ab806e6a2244d0fd632959b34941ff8a7daa7168",
+          "role": "copy bytes4D..7C plus individually handled4A..4C"
+        }
+      ]
+    }
+  },
+  "limits": [
+    "All15 individual gameplay meanings remain unresolved. Structural binding and serialization width are the only classifications admitted here.",
+    "No new masks, fingerprints, write ownership, conversion support, or admission decision follows from these bindings.",
+    "This audit is not an exhaustive scan of all overlay readers/writers. Absolute secondary-buffer target depends on its runtime pointer.",
+    "Disassembly files can contain literal-pool words rendered as instructions; claims cite only verified instruction spans."
+  ],
+  "artifacts": {
+    "copy-helper.txt": "71fd97252bf0c1eeb1c02c757700ac52f1b2b92818c28ca528290d08174b842c",
+    "global-initializer.txt": "24982d74c93022d259da2729d12812b26b645a7ff50bb3571042398bbaf7dcf8",
+    "header.txt": "485a697ce9973c487af09c78a338d2e238f55d49a73ead86c76abd103a4d4368",
+    "helpers.txt": "5d3f84912006e1375f4024efdd0e1289d3800d720b4308284460dfd9d21e3ce8",
+    "loader.txt": "70ac58e5bdf3851639a6ca9b922cb503dbf0334645eaf7e786e76983980d0e90",
+    "packed-helper.txt": "43681616934217688ed33962a2489ffbd6ea4d35b560ef4d8ae7d771af75af18",
+    "secondary-writer.txt": "361ecb9a63bd139d2d07b1a1d45b34ce00ce73c7e199b8797cb09966b65a3a7b",
+    "serializer.txt": "c6749dbee185f4dbd7e8887d62aa893f35d2b269fef1c387c1e0c2fd27fa4de9",
+    "writer-input-helper.txt": "dee5d482aa0306908b1a5ece6cc077ef8ab0e0056604c9e04230ef7492204b5d",
+    "writer-transform.txt": "f48d365cf815f26844d813072a88adde3afe7436c0f593ab123d0733ed1ccaff"
+  },
+  "source_report": {
+    "path": "local-data/runtime-probe/fair-milestone-20260927/metadata-audit/report.json",
+    "sha256": "016ef1a6f1b45ee6ca90128f0af0892a078b5da6580234a4729e8eb012a58f0c"
+  },
+  "artifact_base": "local-data/runtime-probe/fair-milestone-20260927/metadata-audit"
+}

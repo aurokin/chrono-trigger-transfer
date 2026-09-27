@@ -4,7 +4,7 @@ Started September 27, 2026. Target the inspected US SNES and DS versions first.
 The goal is shared-campaign continuation with explicit handling of differences,
 not lossless representation of DS-exclusive content on SNES.
 
-## Work in small, reviewable blocks
+## Acceptance blocks
 
 | Block | Deliverable | Acceptance | Task |
 |---|---|---|---|
@@ -13,7 +13,7 @@ not lossless representation of DS-exclusive content on SNES.
 | Retained fair history | Classify fair currency, fair choices and Telepod state before the trial consumes them | Independent producers/consumers in both games, contrasting normal-save controls, and explicit ownership or refusal for each relevant bit | CT-021 |
 | First return through time | A coherent post-Marle/return-to-present boundary | Native controls, location/history and party/key coupling, then both converted continuation and immediate reload checks | CT-022 |
 | Character behavior matrix | Close one equipment, growth or technique family per experiment | Native and converted outcomes agree, including subsequent normal save/reload; opaque exceptions stay explicit | CT-023 |
-| Existing complexity debt | Simplify one reported module at a time without changing its contract | The configured complexity gate passes alongside behavior and preservation checks | CT-025 |
+| Complexity gate — complete | Report, adapter and planner responsibilities separated without changing their contracts | Configured gate and full checks pass; complexity is enforced in CI | CT-025 |
 | Independent limited release | Reproduce advertised scenarios on independent saves | Supported versions and exclusions are explicit; complete conversion/gameplay/reload reports are reproducible | CT-024 |
 
 CT-011 and CT-012 remain umbrella fidelity work. Completing these blocks does
@@ -28,7 +28,10 @@ CT-019 and CT-020 are complete. The common offline runner reproduces five
 historical rescue reload cases across 36 regions, and the campaign map records
 proposed research packages without admitting new checkpoints. The
 [post-Marle audit](../data/post_marle_checkpoint_audit.json) still retains 15
-unresolved DS metadata differences and different location histories.
+DS metadata differences with unresolved gameplay meanings and different location
+histories. A [follow-up static audit](../data/post_marle_metadata_bindings.json)
+now binds all fifteen to saved/runtime storage; seven belong to the persisted
+local-variable buffer. This does not admit the checkpoint or normalize those bytes.
 
 The [fair-history audit](../docs/implementation/fair-history-validation.md) now
 independently identifies both platforms' Silver Points and Cat Food counters,

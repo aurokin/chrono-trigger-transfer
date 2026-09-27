@@ -69,6 +69,28 @@ that loads normally. Preserve those slots byte-for-byte; do not reject a valid
 selected slot or repair its neighbors merely because their checksums differ.
 See [runtime mapping corrections](../implementation/runtime-mapping-corrections.md).
 
+## Serialized state with unresolved meaning
+
+The US ROM's paired serializer and loader establish the following structural
+bindings. The [metadata audit](../../data/post_marle_metadata_bindings.json)
+records the exact instruction spans and hashes, including all fifteen changed
+bytes from the [post-Marle comparison](../../data/post_marle_checkpoint_audit.json).
+Offsets here are slot-relative; `game_object` denotes the serializer's object
+argument, not a universal absolute RAM address.
+
+| Slot offset | Confirmed storage | Remaining limit |
+|---|---|---|
+| `0x28..0x227` | 512-byte local/script-variable buffer pointed to by `game_object+4` | Individual variables depend on scene code; the seven changed bytes are not separately identified header scalars |
+| `0xD57` | Byte at `game_object+0x1187`, mirrored from a secondary buffer | Gameplay meaning unresolved |
+| `0xD58..0xD59` | Explicit little-endian u16 at `game_object+0x1188`, mirrored from the same buffer | Gameplay meaning unresolved |
+| `0xFD0..0xFD1` | Bytes at `game_object+0x13FC..0x13FD` within a bulk saved region | Field width and meaning unresolved |
+| `0x2054..0x2055` | u16 at US runtime address `0x020FCBE2` | Gameplay meaning unresolved |
+| `0x20B6`, `0x20FA` | Bytes at `game_object+0x2490`, `game_object+0x24D4` within a structured copy | Field widths and meanings unresolved |
+
+Storage bindings do not establish safe normalization, disposal or transport.
+These bytes remain unowned and fingerprint-bound. No post-Marle admission or
+new write mask follows from this static audit.
+
 ## Confirmed general-field offsets
 
 `General.cs` exposes the following confirmed local offsets inside a DS slot: [SRC-08]
@@ -100,9 +122,9 @@ scans all three active positions without stopping at an inactive byte; lookup
 Adapters preserve native positions and bytes while omitting valid inactive IDs
 from the active-name list. An inactive identity may duplicate another roster
 entry. `0x87..0xFF` remain unknown. Ordinary conversion writes only the template's
-active positions, preserving inactive holes and retained identities. Native
-departure save/reload validation remains pending; a full rescue checkpoint is
-not established by this encoding evidence alone.
+active positions, preserving inactive holes and retained identities. The [rescue validation](../implementation/rescue-progression-evidence.md) records
+native departure and bounded checkpoint save/reload evidence. This encoding
+contract alone does not authorize broader party or progression transport.
 
 Silver Points and Cat Food also exist on SNES at slot `0x655` and `0x662`.
 Both remain target-preserved during conversion; the [fair-history audit](../implementation/fair-history-validation.md)

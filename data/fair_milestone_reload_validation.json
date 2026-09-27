@@ -1,0 +1,768 @@
+{
+  "version": 1,
+  "scope": "offline captured-byte comparisons; no emulator operation or gameplay validation",
+  "passed": true,
+  "cases": [
+    {
+      "id": "fair-milestone-native-snes-lunch-currency",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/lunch-currency.srm",
+        "sha256": "ae92292a9b06d3a8d0c6b6ef3f4e2a5e10459eaec693e526af39e438221ea82c",
+        "slot": 1
+      },
+      "evidence": {
+        "kind": "native ordinary-save fresh-process reload",
+        "native_input": {
+          "path": "local-data/runtime-probe/fair-history-next-20260927/snes-runtime/check-first.srm",
+          "sha256": "dae89b636c30591c3795270e53eaf4c0ab6c7fbfc0139b9ac1cfe1d1d1fa5ad1"
+        },
+        "save_process": {
+          "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/initial-process.json",
+          "sha256": "23dfaa93286e454a54e1cf71815ae8a3d797053733e58b6a7342796dfdd84073"
+        },
+        "reload_process": {
+          "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/lunch-currency-reload-process.json",
+          "sha256": "8b70659f2f3267013cf2655223275af661f46e7d37b285f1a3c0ccecbc5a8ec6"
+        },
+        "initial_pid": 25556,
+        "fresh_reload_pid": 32228,
+        "port": 55364,
+        "lineage": "Runtime operator confirmed normal save/menu overwrite and SAVE_FILES; froze lunch-currency.srm before stopping PID25556; fresh PID32228 loaded slot1. Mutable working save is separate from frozen input.",
+        "method": "Ordinary controller input only. No cheats, savestates, conversion, save byte patches or RAM writes.",
+        "limits": "Checks establish only declared byte equality. Do not establish converted continuation, whole-file runtime equality or trial acceptance."
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/lunch-currency-reload-location.bin",
+            "sha256": "fbfbbe057001ff59ffc3428e19749dfd7884617430f1a876edd3bb2446184658"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/lunch-currency-reload-inventory.bin",
+            "sha256": "8166e6d794f6f17be3357050f399030e55046d3bcc081c3f39320c872122ec39"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/lunch-currency-reload-characters.bin",
+            "sha256": "b02f39ad394be10952c2de6e56baef75ae829a957a681055fc5ef7230b68ddda"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/lunch-currency-reload-roster.bin",
+            "sha256": "401b2229d3c5b2975746298494bcf7b4f288675ad509e439b70d7344bc05bb8e"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/lunch-currency-reload-joined.bin",
+            "sha256": "e4ff5e7d7a7f08e9800a3e25cb774533cb20040df30b6ba10f956f9acd0eb3f7"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/lunch-currency-reload-events.bin",
+            "sha256": "15d8a0e8b1bdfea61f1fe6fdcfd4297c68a896ea11b9fac3a60399f25157043a"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/lunch-currency-reload-gold.bin",
+            "sha256": "905186df98c76d290cec8aa421300fe98170a1d168118c7d3ab52c8e177789d4"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/lunch-currency-reload-names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/lunch-currency-reload-techs.bin",
+            "sha256": "371a700d38456ee0098be85f07e98c92be3cc405ef71f35a64fba50fb4dfcff7"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/lunch-currency-reload-save_count.bin",
+            "sha256": "084fed08b978af4d7d196a7446a86b58009e636b611db16211b65a9aadff29c5"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "fair-milestone-native-ds-lunch-absent-cat-currency",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/fair-controls-game-saved.sav",
+        "sha256": "00564010b64900c50d979d4bc2a68292c2b71871492a76f73002951bf0752cca",
+        "slot": 1
+      },
+      "evidence": {
+        "native_input": {
+          "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/check-first-game-saved.sav",
+          "sha256": "d0f957f802d80ad1f82cac5a6bc34ef9e711dded0a0c30934de4cbe784dc86c4"
+        },
+        "save_process": {
+          "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/initial-process.json",
+          "sha256": "ca9abfb1e83aba5e5338cc29f3f8b717ee1590621e357865c9e540f52e1a2e5c"
+        },
+        "reload_process": {
+          "path": "local-data/runtime-probe/fair-milestone-20260927/quality/ds-fair-controls-reload-process.json",
+          "sha256": "63c1d94c001c8650dc06703e962753423ef34b4556dd721db55ff1319cf795a9"
+        },
+        "capture_record": {
+          "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/fair-controls-fresh-reload.json",
+          "sha256": "8c5f06959f2b4e8e2a5482508df4f4c00f4c336168eba2c52255c0e8ac7166ee"
+        },
+        "lineage": "Native ordinary slot1 save after lunch, absent-cat interaction, Gato and exchange; initialPID25615 stopped, freshPID36135 loaded immutable saved copy.",
+        "limits": "Eight exact regions; characters retain eight previously recorded opaque differences at the same offsets and values as the native baseline. Fixture-specific observed differences, not character equality, blanket masks or transport acceptance."
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/fair-controls-fresh-reload-events.bin",
+            "sha256": "74f0cefbcaabdd56fb181cea1f878759a1c2dbf9f3472ab2a04ec33148a9b37f"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/fair-controls-fresh-reload-inventory.bin",
+            "sha256": "7e7ae63c256bd0352013151e21ed0f518cccfcd5e141260ee3bac1ab947ae044"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/fair-controls-fresh-reload-roster_joined.bin",
+            "sha256": "7581dd8ff804fbe519ec074484a3e9ee0f0a5a0d21c4df2e98f0936fdee94e73"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/fair-controls-fresh-reload-gold.bin",
+            "sha256": "00e0455ae7de6eedd14ba6a36ef76bac8d9f5079a643b4815a37f75489ae8dae"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/fair-controls-fresh-reload-names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/fair-controls-fresh-reload-location_primary.bin",
+            "sha256": "3d2b893409e9a1275c1da4f693c60bfa023f86e1e1eca05430295e42c287442d"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/fair-controls-fresh-reload-location_secondary.bin",
+            "sha256": "7d30b1d63d860453c32f039fbb45579fcd584c2abbfd15433fd0c023d06206f5"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/fair-controls-fresh-reload-location_tertiary.bin",
+            "sha256": "43be1172926e0f87cef883a18615676d2c1dd7d1435d21605e7d84af046a42bb"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/fair-controls-fresh-reload-characters.bin",
+            "sha256": "992a769c5445d93f6a384a95c1f37d21f45713d02edd97cd77f6c3cf4977e6ad"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ],
+          "passed": true,
+          "status": "observed_differences",
+          "actual_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "fair-milestone-native-snes-pre-telepod",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/pre-telepod.srm",
+        "sha256": "b01dac830c74ee81be2e5a4975060bd1a87fe7083e747371d0f7abb3f61a922e",
+        "slot": 1
+      },
+      "evidence": {
+        "native_input": {
+          "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/lunch-currency.srm",
+          "sha256": "ae92292a9b06d3a8d0c6b6ef3f4e2a5e10459eaec693e526af39e438221ea82c"
+        },
+        "save_process": {
+          "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/lunch-currency-reload-process.json",
+          "sha256": "8b70659f2f3267013cf2655223275af661f46e7d37b285f1a3c0ccecbc5a8ec6"
+        },
+        "reload_process": {
+          "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/pre-telepod-reload-process.json",
+          "sha256": "e25015627b74553b35f5eedece10dec9cddcb6b8bb70162b3086caa6680c1075"
+        },
+        "capture_record": {
+          "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/pre-telepod-reload-ram.json",
+          "sha256": "b0fd10d5b5312604fb21cd2d8f0ef44d99a71e6dc3a11454e720f1d7b79fc49b"
+        },
+        "lineage": "FreshPID32228 continued from frozen lunch-currency native save, returned cat, heard readiness announcement and completed clean candy wait. Ordinary slot1 save; freshPID39453 loaded it to gameplay.",
+        "limits": "Native exact-region reload, not converted continuation or whole-save equality."
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/pre-telepod-reload-location.bin",
+            "sha256": "3b567f5eabde89ab10c7df74a9d6530cfaf47d8d61962ce1bc856b7b24e937de"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/pre-telepod-reload-inventory.bin",
+            "sha256": "8166e6d794f6f17be3357050f399030e55046d3bcc081c3f39320c872122ec39"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/pre-telepod-reload-characters.bin",
+            "sha256": "b02f39ad394be10952c2de6e56baef75ae829a957a681055fc5ef7230b68ddda"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/pre-telepod-reload-roster.bin",
+            "sha256": "401b2229d3c5b2975746298494bcf7b4f288675ad509e439b70d7344bc05bb8e"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/pre-telepod-reload-joined.bin",
+            "sha256": "e4ff5e7d7a7f08e9800a3e25cb774533cb20040df30b6ba10f956f9acd0eb3f7"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/pre-telepod-reload-events.bin",
+            "sha256": "9916b19ad0ceb75a66c963ce826ade2e4c3871b2757e21f125068edbbbefe1d1"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/pre-telepod-reload-gold.bin",
+            "sha256": "905186df98c76d290cec8aa421300fe98170a1d168118c7d3ab52c8e177789d4"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/pre-telepod-reload-names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/pre-telepod-reload-techs.bin",
+            "sha256": "371a700d38456ee0098be85f07e98c92be3cc405ef71f35a64fba50fb4dfcff7"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/pre-telepod-reload-save_count.bin",
+            "sha256": "e52d9c508c502347344d8c07ad91cbd6068afc75ff6292f062a09ca381c89e71"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "fair-milestone-native-snes-arrival-world",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/arrival-world.srm",
+        "sha256": "df1d7b5174fd9a21dad7bb0a80f4a10e5822eca231acb8eec472f1f2e68550f8",
+        "slot": 1
+      },
+      "evidence": {
+        "native_input": {
+          "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/pre-telepod.srm",
+          "sha256": "b01dac830c74ee81be2e5a4975060bd1a87fe7083e747371d0f7abb3f61a922e"
+        },
+        "save_process": {
+          "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/pre-telepod-reload-process.json",
+          "sha256": "e25015627b74553b35f5eedece10dec9cddcb6b8bb70162b3086caa6680c1075"
+        },
+        "reload_process": {
+          "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/arrival-world-reload-process.json",
+          "sha256": "92947e8d335b797f4b3b9a8112de2d0b02d06fe62c064dc7212aa00fc6a9c089"
+        },
+        "capture_record": {
+          "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/arrival-world-reload-ram.json",
+          "sha256": "1c8049a0cbcf8b5550c984314ca56e16b3ed4802d8871859b947891836cc0d3f"
+        },
+        "lineage": "FreshPID39453 continued native pre-Telepod save through demonstration, Pendant recovery, departure, arrival and two canyon battles. Ordinary world slot1 save; freshPID49736 loaded it to gameplay. No optional pickups.",
+        "limits": "Native exact-region reload, not converted continuation or whole-save equality."
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/arrival-world-reload-location.bin",
+            "sha256": "62aa17b0f76b3b5fad1560a70e1bda94649e1f05d4737e3bb552de24f080ae7d"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/arrival-world-reload-inventory.bin",
+            "sha256": "8166e6d794f6f17be3357050f399030e55046d3bcc081c3f39320c872122ec39"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/arrival-world-reload-characters.bin",
+            "sha256": "b209e2550431ff9c844db7dbef0a23dd1e74bc1e71b0a704b677725c72b7c983"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/arrival-world-reload-roster.bin",
+            "sha256": "2ec3545ad3d19f85045f12b11a7be4e81e1f8e62c501a10ab773e50c1476e26b"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/arrival-world-reload-joined.bin",
+            "sha256": "e4ff5e7d7a7f08e9800a3e25cb774533cb20040df30b6ba10f956f9acd0eb3f7"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/arrival-world-reload-events.bin",
+            "sha256": "f09dbe2790ef9c58240399d46b1ef600617c2a695619ced5a34f9958b35a9223"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/arrival-world-reload-gold.bin",
+            "sha256": "074b0b969fa0d294f0d1498ee9530cb6ba434eec4e4a86d230d8087d0ae9001e"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/arrival-world-reload-names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/arrival-world-reload-techs.bin",
+            "sha256": "ab8d43af037d4f90db62e36b7c8a0acf46b225764dbf9998d76f010c827c6c41"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/arrival-world-reload-save_count.bin",
+            "sha256": "e77b9a9ae9e30b0dbdb6f510a264ef9de781501d7b6b92ae89eb059c5ab743db"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    }
+  ]
+}

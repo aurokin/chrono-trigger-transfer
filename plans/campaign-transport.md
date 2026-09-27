@@ -46,6 +46,14 @@ coverage limits documented in the [control record](../data/fair_history_native_c
 The historical DS location comparisons also now use the traced tuple mapping;
 primary/secondary tuples match, while their uncaptured third tuples remain unclaimed.
 
+The [expanded native controls](../data/fair_milestone_native_controls.json) cover
+lunch, Gato rewards and point exchange on both platforms, positive versus absent
+cat interactions, clean versus adverse candy waits, and Telepod departure into
+600 AD. Paired event comparisons retain the deliberate choice differences;
+arrival additionally exposed a bit difference with matching producers and
+clearers in both ROMs; capture phase is a candidate explanation. These controls do not establish trial or
+converted continuation acceptance.
+
 The [trial/prison audit](../data/trial_prison_evidence.json) now traces replay
 phases, the ordinary prison transition and jury-dependent Ether attempts on
 both platforms. It corrects `57&04` to a special-sequence selector and identifies
@@ -55,8 +63,9 @@ remaining indirect dependencies are still required.
 
 The next acceptance steps are:
 
-1. Add the remaining fair choices, currency and
-   Telepod controls, keeping normal saves and fresh-process reload checks.
+1. Add initial Pendant refusal, attempted sale, alternate cat orders, resource
+   caps and Cat Food/household controls, keeping normal saves and fresh-process
+   reload checks.
 2. Observe actual trial behavior while accounting for answers made during the
    trial and the random juror. Validate the traced flashback side effects and
    prison reward guards, then close remaining indirect dependencies; event `55`
@@ -64,6 +73,24 @@ The next acceptance steps are:
 3. Propose the smallest coherent ownership change, get independent boundary
    review, and verify converted continuation plus immediate save/reload in both
    directions before implementing or advertising trial transport.
+
+The expanded reload record contains four cases: 38 exact regions and one
+fixture-specific observed-difference region. SNES has a verified 600 AD world
+save; DS stalled on the lower canyon results screen before its final save. Its
+earlier fair-controls save remains the durable starting point.
+
+The next native gameplay block first repeats DS departure from that verified
+fair save and establishes a normal 600 AD world save/reload. Then continue the
+native controls through the rescue, return to 1000 AD, trial and first prison
+parcel interaction.
+Freeze ordinary saves and fresh-process reloads at each available stopping point.
+Record each juror's vote, trial answers, flashback route, tally, parcel visibility
+and actual inventory award; a matching verdict alone is insufficient. Preserve
+the deliberate fair-choice differences and incidental canyon history rather than
+calling the pair equivalent. Separate branches from the earlier native saves
+supply the remaining fair producers and capacity boundaries. This larger arc is
+an evidence milestone, not permission to add progression writes before the
+ownership and converted-continuation gates above pass.
 
 Confirmed resource reads do not change checkpoint fingerprints or write masks.
 Post-Marle counter `21` remains a research boundary: the existing later saves

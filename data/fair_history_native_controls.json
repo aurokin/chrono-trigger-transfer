@@ -539,7 +539,9 @@
       "sha256": "49fa1e2f974a84ec4ecd4f912caf19a8e240ab78c75d7d75c4766cb58fa29005"
     },
     "result": "Navigation limit reached without lunch interaction, currency change or new save. Final compared events/inventory/keys/gold/roster/characters/names unchanged from the verified input reload. Existing-input reload is not counted as a new control case.",
-    "remaining": "Lunch producer and downstream behavior remain unverified.",
-    "performance_limit": "Status frame counter advanced about10 per second; its relationship to emulated frames is unverified. Foreground activation did not improve this observation."
-  }
+    "remaining": "At the end of this historical attempt, lunch and downstream behavior were unverified. Later successful controls are in data/fair_milestone_native_controls.json.",
+    "performance_limit": "This attempt recorded about10 status-counter increments per second. The later timing audit established that the default counter includes paused redraws and is not game FPS; the earlier slowdown was not reproduced.",
+    "followup_timing": "data/runtime_input_timing_evidence.json"
+  },
+  "expanded_controls": "data/fair_milestone_native_controls.json"
 }

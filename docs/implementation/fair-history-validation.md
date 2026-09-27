@@ -159,17 +159,66 @@ established that the default counter includes paused redraws and does not measur
 game FPS. Fast-forward-OFF frame stepping now provides bounded controller input;
 the earlier slowdown was not reproduced.
 
-A DS lunch attempt stopped at a bounded navigation limit without reaching the
-interaction. It produced no new ordinary save or producer observation; compared
-events, inventory, keys, gold, roster, characters and names remained unchanged
-from its verified input reload. Its route and performance observations are linked
-from the native-control record. Lunch, currency, Telepod and trial gameplay remain
-unverified. All task-owned emulator and caffeinate processes were stopped.
+The earlier DS lunch attempt stopped without a producer observation. A later
+[expanded native-control run](../../data/fair_milestone_native_controls.json)
+resolved the route and exercised lunch, Gato and the currency exchange on both
+platforms. Lunch changes only `54:00→04`; the complete post-lunch event buffers
+match. Gato changes `52:00→0F` and `1EE:00→08`, with separate battle-related
+character changes. The extra event bit remains uninterpreted. Exchanging ten
+points changes `52:0F→05` and gold from 400 to 450.
+
+The SNES run returned the cat, setting `54:04→05` without the absent-cat bit.
+The DS run instead spoke to the girl without the cat, setting `54:04→06`.
+These are producer controls; their eventual trial consequences have not yet
+been observed. The cat-return condition uses the cat's own x coordinate greater
+than 37 decimal (`25` hex). A second cat interaction clears follow state, and DS
+also clears it when candy starts; the corresponding SNES candy function lacks
+that call. These script details guide navigation and do not grant write ownership.
+
+Both lunch/currency histories have ordinary saves and fresh-process reloads.
+The [expanded reload manifest](../../data/fair_milestone_reload_cases.json) checks
+all ten captured SNES regions exactly. DS checks eight regions exactly, including
+all three meaningful location tuples, and compares its complete 672-byte character
+capture against eight explicit, previously observed opaque differences. Those
+triples match the original native baseline; the other 664 bytes match exactly.
+The character result is `observed_differences`, not equality or a blanket exception.
+The SNES cat return and clean candy wait also survive a separate ordinary
+pre-Telepod save and fresh-process reload, exact across all ten regions.
+
+The routes deliberately contrast candy choices. SNES waits without leaving;
+DS leaves twice and triggers the second complaint. Both clear pending `55&08`,
+leaving `55=84` on SNES and `55=B4` on DS. Both then perform Crono's successful
+Telepod demonstration: setup sets `54&08`, activation sets `56&01` and removes
+the Pendant, and the demonstration sets `56&02`. Departure clears `56&01` and
+advances the chapter to `0C`. The DS capture reaches those flags before Pendant
+restoration, so the chapter/flag combination alone is not a complete boundary.
+Both routes recover the Pendant and reach 600 AD through native gameplay.
+
+Their full event buffers differ only at the intended cat/candy bytes before
+departure. The arrival captures additionally differ at `5B&01`. Independent
+map `71` script traces find matching producers and clearers in both games;
+different scene phases are a possible explanation, not established causality.
+This observation does not justify masking the bit or admitting a checkpoint.
+
+The canyon routes are not identical resource controls. SNES avoids optional
+pickups and the lower encounter; DS opens the Power Glove and Potion chests,
+uses the Potion, and enters the lower encounter. Captures retain these incidental
+changes separately from the fair-choice comparisons.
+
+SNES reaches world `1F1(55,27)`, normally saves at chapter `0C` with 510G,
+5 Silver Points and `54=0D`, `55=84`, `56=02`, then reloads in a fresh process.
+All ten mapped regions match. Across this expanded run, four save/reload cases
+pass **38 exact regions and one explicitly recorded observed-difference region**.
+DS reaches the lower canyon battle's results screen, then its frontend stops
+responding. Targeted activation does not recover it. Its final 600 AD world
+save/reload is **not completed**; the durable DS checkpoint remains the earlier
+fair-controls save. Later DS observations are frozen captures, not proof of
+persistence. The optional local/script-buffer reload comparison was not reached.
 
 ## Remaining acceptance
 
-Expand the native controls to the remaining fair choices, currency and Telepod
-dependencies. Actual trial observations and closure of the remaining indirect
+Expand controls to initial Pendant refusal, attempted sale, alternate cat orders,
+resource caps and Cat Food/household dependencies. Actual trial observations and closure of the remaining indirect
 dependencies are still required before proposing transfer ownership. Any proposed
 coupled write needs independent boundary
 review and converted continuation in both directions.

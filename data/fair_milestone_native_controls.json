@@ -1,0 +1,2201 @@
+{
+  "date": "2026-09-27",
+  "scope": "Native fair producer observations and ordinary-save/fresh-process reloads. No conversion or new write ownership.",
+  "prior_controls": "data/fair_history_native_controls.json",
+  "runtime_protocol": "docs/implementation/retroarch-runtime-validation.md#frame-bounded-native-input",
+  "platforms": {
+    "snes": {
+      "scope": "Native SNES fair choices, resources, Telepod departure and 600 AD arrival; ordinary-save/fresh-process checkpoints are listed separately.",
+      "method": "Ordinary controller input only. No cheats, savestates, conversion, save byte patches or RAM writes.",
+      "baseline": {
+        "path": "local-data/runtime-probe/fair-history-next-20260927/snes-runtime/check-first.srm",
+        "sha256": "dae89b636c30591c3795270e53eaf4c0ab6c7fbfc0139b9ac1cfe1d1d1fa5ad1"
+      },
+      "observations": {
+        "lunch": {
+          "before_capture": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/before-lunch-ram.json",
+            "sha256": "43469d302f1e36e2944669349df6200c1e3d5656799b285b763469bedb518ada"
+          },
+          "after_capture": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/after-lunch-ram.json",
+            "sha256": "777221320ec98226bfab08550e89a860a652ad262d2cee609972308f66bbd521"
+          },
+          "events": {
+            "before": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/before-lunch-events.bin",
+              "sha256": "e1378fe411ed5d6c3fb1a94954e21e63a1d2c99d0bc5e13520caceb8fcb2cc15"
+            },
+            "after": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/after-lunch-events.bin",
+              "sha256": "3298937b971a222ede49caf2a62bada39cae3a76dc289a87308a85d537f67498"
+            },
+            "compared_length": 512,
+            "differences": [
+              {
+                "event_offset": 84,
+                "before": 0,
+                "after": 4
+              }
+            ]
+          },
+          "gold": {
+            "before": 400,
+            "after": 400,
+            "before_artifact": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/before-lunch-gold.bin",
+              "sha256": "6b8929a7db4992fee8d4d1d0dcb651a02c90b0fb24f1eecf54d399bfb00f7382"
+            },
+            "after_artifact": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/after-lunch-gold.bin",
+              "sha256": "6b8929a7db4992fee8d4d1d0dcb651a02c90b0fb24f1eecf54d399bfb00f7382"
+            }
+          },
+          "other_captured_regions_unchanged": [
+            "inventory",
+            "gold",
+            "characters",
+            "roster",
+            "joined",
+            "names",
+            "techs",
+            "save_count"
+          ],
+          "other_captured_regions_changed": []
+        },
+        "gato": {
+          "before_capture": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/before-gato-ram.json",
+            "sha256": "4018994a2197fdb00212f4594c176cbb4ef467f9a985df199b9651fc7ed3303d"
+          },
+          "after_capture": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/after-gato-ram.json",
+            "sha256": "5072d3bba7e53ebb6342607916c968b5109e6eda15385d532ca0ba453ad3c387"
+          },
+          "events": {
+            "before": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/before-gato-events.bin",
+              "sha256": "3298937b971a222ede49caf2a62bada39cae3a76dc289a87308a85d537f67498"
+            },
+            "after": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/after-gato-events.bin",
+              "sha256": "3bc724ec3748cd6daf4dba23a11b02e0420b775247ee7a7402b20240a0dafdd7"
+            },
+            "compared_length": 512,
+            "differences": [
+              {
+                "event_offset": 82,
+                "before": 0,
+                "after": 15
+              },
+              {
+                "event_offset": 494,
+                "before": 0,
+                "after": 8
+              }
+            ]
+          },
+          "gold": {
+            "before": 400,
+            "after": 400,
+            "before_artifact": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/before-gato-gold.bin",
+              "sha256": "6b8929a7db4992fee8d4d1d0dcb651a02c90b0fb24f1eecf54d399bfb00f7382"
+            },
+            "after_artifact": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/after-gato-gold.bin",
+              "sha256": "6b8929a7db4992fee8d4d1d0dcb651a02c90b0fb24f1eecf54d399bfb00f7382"
+            }
+          },
+          "other_captured_regions_unchanged": [
+            "inventory",
+            "gold",
+            "roster",
+            "joined",
+            "names",
+            "techs",
+            "save_count"
+          ],
+          "other_captured_regions_changed": [
+            "characters"
+          ]
+        },
+        "exchange": {
+          "before_capture": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/before-exchange-ram.json",
+            "sha256": "0a43219db77dde157841b8fa47809166d650a47afe8f1ffad53f94199991792c"
+          },
+          "after_capture": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/after-exchange-ram.json",
+            "sha256": "2971b93cf1c3a100a26e8bfca389141079aeedecc4b9e69bedea21c5d9f3454e"
+          },
+          "events": {
+            "before": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/before-exchange-events.bin",
+              "sha256": "3bc724ec3748cd6daf4dba23a11b02e0420b775247ee7a7402b20240a0dafdd7"
+            },
+            "after": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/after-exchange-events.bin",
+              "sha256": "15d8a0e8b1bdfea61f1fe6fdcfd4297c68a896ea11b9fac3a60399f25157043a"
+            },
+            "compared_length": 512,
+            "differences": [
+              {
+                "event_offset": 82,
+                "before": 15,
+                "after": 5
+              }
+            ]
+          },
+          "gold": {
+            "before": 400,
+            "after": 450,
+            "before_artifact": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/before-exchange-gold.bin",
+              "sha256": "6b8929a7db4992fee8d4d1d0dcb651a02c90b0fb24f1eecf54d399bfb00f7382"
+            },
+            "after_artifact": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/after-exchange-gold.bin",
+              "sha256": "905186df98c76d290cec8aa421300fe98170a1d168118c7d3ab52c8e177789d4"
+            }
+          },
+          "other_captured_regions_unchanged": [
+            "inventory",
+            "characters",
+            "roster",
+            "joined",
+            "names",
+            "techs",
+            "save_count"
+          ],
+          "other_captured_regions_changed": [
+            "gold"
+          ]
+        },
+        "cat_return": {
+          "before_capture": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/cat-return-complete-ram.json",
+            "sha256": "e8fbfc203b1af59a060d6643054ad0dec590d9e7d7af85a7b5b044ce7f3cfbec"
+          },
+          "after_capture": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/cat-return-final-ram.json",
+            "sha256": "a99f1e46e80c5176ce11541a42baac93902fef9a7ea355a4b4a778b5a18cb031"
+          },
+          "events": {
+            "before": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/cat-return-complete-events.bin",
+              "sha256": "15d8a0e8b1bdfea61f1fe6fdcfd4297c68a896ea11b9fac3a60399f25157043a"
+            },
+            "after": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/cat-return-final-events.bin",
+              "sha256": "4e7c29b9aeada0317c61ffab7b3b4c8a43cebb3d3456c28605c90be6672e8d96"
+            },
+            "compared_length": 512,
+            "differences": [
+              {
+                "event_offset": 84,
+                "before": 4,
+                "after": 5
+              }
+            ]
+          },
+          "other_captured_regions_unchanged": [
+            "inventory",
+            "characters",
+            "roster",
+            "joined",
+            "gold",
+            "names",
+            "techs",
+            "save_count"
+          ],
+          "other_captured_regions_changed": []
+        },
+        "exhibit_ready": {
+          "before_capture": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/before-ready-ram.json",
+            "sha256": "3c13b07a8dd0c3faa96dfe6a422ababcb16cc521da7da2fb1e1f37c2794c5c18"
+          },
+          "after_capture": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/ready-final-ram.json",
+            "sha256": "ca46b9e309751c0fd18f8e40b7fb7370d43ff9fd8f8051896a8adcbc76ed76c0"
+          },
+          "events": {
+            "before": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/before-ready-events.bin",
+              "sha256": "4e7c29b9aeada0317c61ffab7b3b4c8a43cebb3d3456c28605c90be6672e8d96"
+            },
+            "after": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/ready-final-events.bin",
+              "sha256": "ab9e926be4b7ff5e3f72f2d996caeb1f3f6ba5025648695f540590b6abc090e1"
+            },
+            "compared_length": 512,
+            "differences": [
+              {
+                "event_offset": 85,
+                "before": 12,
+                "after": 140
+              }
+            ]
+          },
+          "other_captured_regions_unchanged": [
+            "inventory",
+            "characters",
+            "roster",
+            "joined",
+            "gold",
+            "names",
+            "techs",
+            "save_count"
+          ],
+          "other_captured_regions_changed": []
+        },
+        "candy_wait": {
+          "before_capture": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/candy-triggered-ram.json",
+            "sha256": "5f44a8bbca28a63b17d52f8fbe3fc520c9ee6d65cfa7439a3ccb661af728a58c"
+          },
+          "after_capture": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/candy-complete-ram.json",
+            "sha256": "9c1e71772d3aeb4b4baa3471aea28df5fb9983f32df2a8c481f40faf63712344"
+          },
+          "events": {
+            "before": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/candy-triggered-events.bin",
+              "sha256": "ab9e926be4b7ff5e3f72f2d996caeb1f3f6ba5025648695f540590b6abc090e1"
+            },
+            "after": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/candy-complete-events.bin",
+              "sha256": "9916b19ad0ceb75a66c963ce826ade2e4c3871b2757e21f125068edbbbefe1d1"
+            },
+            "compared_length": 512,
+            "differences": [
+              {
+                "event_offset": 85,
+                "before": 140,
+                "after": 132
+              }
+            ]
+          },
+          "other_captured_regions_unchanged": [
+            "inventory",
+            "characters",
+            "roster",
+            "joined",
+            "gold",
+            "names",
+            "techs",
+            "save_count"
+          ],
+          "other_captured_regions_changed": [],
+          "capture_phase": "Pending08 has cleared; final thanks dialogue is still visible. Operator subsequently dismissed it before normal saving."
+        },
+        "telepod_setup": {
+          "before_capture": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/telepod-intro-complete-ram.json",
+            "sha256": "3548f338aaef6dfac248807243333ca33ddda3fc1255bf571c84044743403773"
+          },
+          "after_capture": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/telepod-setup-ram.json",
+            "sha256": "e11a23a25d6c71186b890b84e48861b6ccaba5a907939a2cedabf6f65855989c"
+          },
+          "events": {
+            "before": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/telepod-intro-complete-events.bin",
+              "sha256": "9916b19ad0ceb75a66c963ce826ade2e4c3871b2757e21f125068edbbbefe1d1"
+            },
+            "after": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/telepod-setup-events.bin",
+              "sha256": "706cf3f48bcc000469f1c7a9189338260716316145c8a8935eaf6fd76ffc3c4e"
+            },
+            "compared_length": 512,
+            "differences": [
+              {
+                "event_offset": 0,
+                "before": 8,
+                "after": 10
+              },
+              {
+                "event_offset": 84,
+                "before": 5,
+                "after": 13
+              }
+            ]
+          },
+          "other_captured_regions_unchanged": [
+            "inventory",
+            "characters",
+            "roster",
+            "joined",
+            "gold",
+            "names",
+            "techs",
+            "save_count"
+          ],
+          "other_captured_regions_changed": [],
+          "pendant_quantity": {
+            "before": 1,
+            "after": 1
+          }
+        },
+        "telepod_enabled": {
+          "before_capture": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/telepod-setup-ram.json",
+            "sha256": "e11a23a25d6c71186b890b84e48861b6ccaba5a907939a2cedabf6f65855989c"
+          },
+          "after_capture": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/telepod-demo-active-ram.json",
+            "sha256": "3a21559c0420672f9c18ef331c16b44aa6b05064d7b11998d1ad0da786b2a735"
+          },
+          "events": {
+            "before": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/telepod-setup-events.bin",
+              "sha256": "706cf3f48bcc000469f1c7a9189338260716316145c8a8935eaf6fd76ffc3c4e"
+            },
+            "after": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/telepod-demo-active-events.bin",
+              "sha256": "7c763d874ccc3c2dd46c68f07d2f2b91535baa8d294f3c64cc01ac0c1a008360"
+            },
+            "compared_length": 512,
+            "differences": [
+              {
+                "event_offset": 86,
+                "before": 0,
+                "after": 1
+              }
+            ]
+          },
+          "other_captured_regions_unchanged": [
+            "characters",
+            "joined",
+            "gold",
+            "names",
+            "techs",
+            "save_count"
+          ],
+          "other_captured_regions_changed": [
+            "inventory",
+            "roster"
+          ],
+          "pendant_quantity": {
+            "before": 1,
+            "after": 0
+          }
+        },
+        "telepod_demonstration": {
+          "before_capture": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/telepod-demo-active-ram.json",
+            "sha256": "3a21559c0420672f9c18ef331c16b44aa6b05064d7b11998d1ad0da786b2a735"
+          },
+          "after_capture": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/telepod-demo-complete-ram.json",
+            "sha256": "e9021d42ae3d78d09f335c5c2da4ab0c9452e74828b5db0f88d5c743ce227372"
+          },
+          "events": {
+            "before": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/telepod-demo-active-events.bin",
+              "sha256": "7c763d874ccc3c2dd46c68f07d2f2b91535baa8d294f3c64cc01ac0c1a008360"
+            },
+            "after": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/telepod-demo-complete-events.bin",
+              "sha256": "928c5dcfb158fc17b3c60647e6d99626408db428e7fce82b9abd8cfa5204df95"
+            },
+            "compared_length": 512,
+            "differences": [
+              {
+                "event_offset": 86,
+                "before": 1,
+                "after": 3
+              }
+            ]
+          },
+          "other_captured_regions_unchanged": [
+            "inventory",
+            "characters",
+            "roster",
+            "joined",
+            "gold",
+            "names",
+            "techs",
+            "save_count"
+          ],
+          "other_captured_regions_changed": [],
+          "pendant_quantity": {
+            "before": 0,
+            "after": 0
+          }
+        },
+        "marle_disappearance": {
+          "before_capture": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/telepod-demo-complete-ram.json",
+            "sha256": "e9021d42ae3d78d09f335c5c2da4ab0c9452e74828b5db0f88d5c743ce227372"
+          },
+          "after_capture": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/marle-disappeared-ram.json",
+            "sha256": "082eb523394d199cb4d4e2005ce01e238f948e1f46ff397b53940e276f506ef8"
+          },
+          "events": {
+            "before": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/telepod-demo-complete-events.bin",
+              "sha256": "928c5dcfb158fc17b3c60647e6d99626408db428e7fce82b9abd8cfa5204df95"
+            },
+            "after": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/marle-disappeared-events.bin",
+              "sha256": "928c5dcfb158fc17b3c60647e6d99626408db428e7fce82b9abd8cfa5204df95"
+            },
+            "compared_length": 512,
+            "differences": []
+          },
+          "other_captured_regions_unchanged": [
+            "inventory",
+            "characters",
+            "roster",
+            "joined",
+            "gold",
+            "names",
+            "techs",
+            "save_count"
+          ],
+          "other_captured_regions_changed": [],
+          "pendant_quantity": {
+            "before": 0,
+            "after": 0
+          },
+          "limit": "No difference in the captured event buffer does not establish unchanged scene-local or uncaptured actor state."
+        },
+        "pendant_recovery_and_departure": {
+          "before_capture": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/marle-disappeared-ram.json",
+            "sha256": "082eb523394d199cb4d4e2005ce01e238f948e1f46ff397b53940e276f506ef8"
+          },
+          "after_capture": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/before-departure-ram.json",
+            "sha256": "0fca17e433874f2c6a8e6281298260fd153bf38737e648dcb88699b4562bb2a7"
+          },
+          "events": {
+            "before": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/marle-disappeared-events.bin",
+              "sha256": "928c5dcfb158fc17b3c60647e6d99626408db428e7fce82b9abd8cfa5204df95"
+            },
+            "after": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/before-departure-events.bin",
+              "sha256": "579f53849b815d3cf21c8afbb90a36076e938e66d0956de6912672e69c471dd0"
+            },
+            "compared_length": 512,
+            "differences": [
+              {
+                "event_offset": 0,
+                "before": 10,
+                "after": 12
+              },
+              {
+                "event_offset": 86,
+                "before": 3,
+                "after": 2
+              }
+            ]
+          },
+          "other_captured_regions_unchanged": [
+            "characters",
+            "roster",
+            "joined",
+            "gold",
+            "names",
+            "techs",
+            "save_count"
+          ],
+          "other_captured_regions_changed": [
+            "inventory"
+          ],
+          "pendant_quantity": {
+            "before": 0,
+            "after": 1
+          }
+        },
+        "arrival_600ad": {
+          "before_capture": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/before-departure-ram.json",
+            "sha256": "0fca17e433874f2c6a8e6281298260fd153bf38737e648dcb88699b4562bb2a7"
+          },
+          "after_capture": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/arrival-600ad-ram.json",
+            "sha256": "0a6bb925a15a491c31236e2df0012411f9404088af68720318aed8a8e669dcd5"
+          },
+          "events": {
+            "before": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/before-departure-events.bin",
+              "sha256": "579f53849b815d3cf21c8afbb90a36076e938e66d0956de6912672e69c471dd0"
+            },
+            "after": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/arrival-600ad-events.bin",
+              "sha256": "acca7573f955905d280f780481ef0c488fd0102e01aa7dc3bdde0f594b842d55"
+            },
+            "compared_length": 512,
+            "differences": [
+              {
+                "event_offset": 493,
+                "before": 0,
+                "after": 1
+              }
+            ]
+          },
+          "other_captured_regions_unchanged": [
+            "inventory",
+            "characters",
+            "roster",
+            "joined",
+            "gold",
+            "names",
+            "techs",
+            "save_count"
+          ],
+          "other_captured_regions_changed": [],
+          "pendant_quantity": {
+            "before": 1,
+            "after": 1
+          },
+          "limit": "Event1ED bit01 is an observed delta without assigned semantics in this experiment."
+        },
+        "canyon_to_world_save": {
+          "before_capture": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/arrival-600ad-ram.json",
+            "sha256": "0a6bb925a15a491c31236e2df0012411f9404088af68720318aed8a8e669dcd5"
+          },
+          "after_capture": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/arrival-world-saved-ram.json",
+            "sha256": "7ede3a5db959ef261b293b44d5ac3652c6ad604063330a400315dac7bab7d270"
+          },
+          "events": {
+            "before": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/arrival-600ad-events.bin",
+              "sha256": "acca7573f955905d280f780481ef0c488fd0102e01aa7dc3bdde0f594b842d55"
+            },
+            "after": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/arrival-world-saved-events.bin",
+              "sha256": "f09dbe2790ef9c58240399d46b1ef600617c2a695619ced5a34f9958b35a9223"
+            },
+            "compared_length": 512,
+            "differences": [
+              {
+                "event_offset": 326,
+                "before": 0,
+                "after": 3
+              },
+              {
+                "event_offset": 493,
+                "before": 1,
+                "after": 0
+              },
+              {
+                "event_offset": 494,
+                "before": 8,
+                "after": 192
+              }
+            ]
+          },
+          "other_captured_regions_unchanged": [
+            "inventory",
+            "roster",
+            "joined",
+            "names"
+          ],
+          "other_captured_regions_changed": [
+            "characters",
+            "gold",
+            "techs",
+            "save_count"
+          ],
+          "lineage": "Three arrival Blue Imps and two bridge Imps defeated; lower encounter avoided, no optional pickups. Normal world save increments save counter; battle/resource/character changes are not isolated event producers."
+        }
+      },
+      "notes": [
+        "Lunch changes only event54 from00 to04 across the full512-byte event buffer; all other captured non-location regions remain equal.",
+        "Gato changes event52 from00 to0F and event1EE from00 to08. The latter is an observed delta without an assigned meaning. Characters also change across the battle; no isolated-currency or full-character equality claim.",
+        "Exchange changes event52 from0F to05 and gold400 to450; other captured non-location regions remain equal."
+      ],
+      "boundaries": [
+        "Original source naming anomalies remain inherited; this is not a default-name SNES fixture.",
+        "Location changes due to route movement are outside isolated producer comparisons. Reload manifest checks all16 saved location bytes exactly.",
+        "No semantic interpretation assigned to event1EE08 or battle-related opaque character changes.",
+        "No trial continuation, converted checkpoint, general progression fidelity or new writer permission is established."
+      ],
+      "checkpoints": [
+        {
+          "id": "fair-milestone-native-snes-lunch-currency",
+          "save": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/lunch-currency.srm",
+            "sha256": "ae92292a9b06d3a8d0c6b6ef3f4e2a5e10459eaec693e526af39e438221ea82c",
+            "slot": 1
+          },
+          "save_record": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/lunch-currency-save.json",
+            "sha256": "dbcce7119227ffbb2663d5c40407b0e368c8d3348213997b448e49520ee1ce86"
+          },
+          "save_count": 3,
+          "story_counter": 8,
+          "event52": 5,
+          "event54": 4,
+          "event55": 12,
+          "event1ee": 8,
+          "gold": 450,
+          "event_buffer_sha256": "15d8a0e8b1bdfea61f1fe6fdcfd4297c68a896ea11b9fac3a60399f25157043a",
+          "reload_regions": 10,
+          "reload_policy": "All regions exact; no expected differences or masks.",
+          "process_evidence": {
+            "kind": "native ordinary-save fresh-process reload",
+            "native_input": {
+              "path": "local-data/runtime-probe/fair-history-next-20260927/snes-runtime/check-first.srm",
+              "sha256": "dae89b636c30591c3795270e53eaf4c0ab6c7fbfc0139b9ac1cfe1d1d1fa5ad1"
+            },
+            "save_process": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/initial-process.json",
+              "sha256": "23dfaa93286e454a54e1cf71815ae8a3d797053733e58b6a7342796dfdd84073"
+            },
+            "reload_process": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/lunch-currency-reload-process.json",
+              "sha256": "8b70659f2f3267013cf2655223275af661f46e7d37b285f1a3c0ccecbc5a8ec6"
+            },
+            "initial_pid": 25556,
+            "fresh_reload_pid": 32228,
+            "port": 55364,
+            "lineage": "Runtime operator confirmed normal save/menu overwrite and SAVE_FILES; froze lunch-currency.srm before stopping PID25556; fresh PID32228 loaded slot1. Mutable working save is separate from frozen input.",
+            "method": "Ordinary controller input only. No cheats, savestates, conversion, save byte patches or RAM writes.",
+            "limits": "Checks establish only declared byte equality. Do not establish converted continuation, whole-file runtime equality or trial acceptance."
+          }
+        },
+        {
+          "id": "fair-milestone-native-snes-pre-telepod",
+          "save": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/pre-telepod.srm",
+            "sha256": "b01dac830c74ee81be2e5a4975060bd1a87fe7083e747371d0f7abb3f61a922e",
+            "slot": 1
+          },
+          "save_count": 4,
+          "story_counter": 8,
+          "event52": 5,
+          "event54": 5,
+          "event55": 132,
+          "gold": 450,
+          "exact_regions": 10,
+          "process_evidence": {
+            "native_input": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/lunch-currency.srm",
+              "sha256": "ae92292a9b06d3a8d0c6b6ef3f4e2a5e10459eaec693e526af39e438221ea82c"
+            },
+            "save_process": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/lunch-currency-reload-process.json",
+              "sha256": "8b70659f2f3267013cf2655223275af661f46e7d37b285f1a3c0ccecbc5a8ec6"
+            },
+            "reload_process": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/pre-telepod-reload-process.json",
+              "sha256": "e25015627b74553b35f5eedece10dec9cddcb6b8bb70162b3086caa6680c1075"
+            },
+            "capture_record": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/pre-telepod-reload-ram.json",
+              "sha256": "b0fd10d5b5312604fb21cd2d8f0ef44d99a71e6dc3a11454e720f1d7b79fc49b"
+            },
+            "lineage": "FreshPID32228 continued from frozen lunch-currency native save, returned cat, heard readiness announcement and completed clean candy wait. Ordinary slot1 save; freshPID39453 loaded it to gameplay.",
+            "limits": "Native exact-region reload, not converted continuation or whole-save equality."
+          }
+        },
+        {
+          "id": "fair-milestone-native-snes-arrival-world",
+          "save": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/arrival-world.srm",
+            "sha256": "df1d7b5174fd9a21dad7bb0a80f4a10e5822eca231acb8eec472f1f2e68550f8",
+            "slot": 1
+          },
+          "save_record": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/arrival-world-save.json",
+            "sha256": "399e031bd3553b0bb15ed2498229dbec355a1f1dba7b156dc37015eccb0344b1"
+          },
+          "save_count": 5,
+          "story_counter": 12,
+          "event52": 5,
+          "event54": 13,
+          "event55": 132,
+          "event56": 2,
+          "gold": 510,
+          "location": {
+            "map": 497,
+            "x": 55,
+            "y": 27
+          },
+          "exact_regions": 10,
+          "process_evidence": {
+            "native_input": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/pre-telepod.srm",
+              "sha256": "b01dac830c74ee81be2e5a4975060bd1a87fe7083e747371d0f7abb3f61a922e"
+            },
+            "save_process": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/pre-telepod-reload-process.json",
+              "sha256": "e25015627b74553b35f5eedece10dec9cddcb6b8bb70162b3086caa6680c1075"
+            },
+            "reload_process": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/arrival-world-reload-process.json",
+              "sha256": "92947e8d335b797f4b3b9a8112de2d0b02d06fe62c064dc7212aa00fc6a9c089"
+            },
+            "capture_record": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/arrival-world-reload-ram.json",
+              "sha256": "1c8049a0cbcf8b5550c984314ca56e16b3ed4802d8871859b947891836cc0d3f"
+            },
+            "lineage": "FreshPID39453 continued native pre-Telepod save through demonstration, Pendant recovery, departure, arrival and two canyon battles. Ordinary world slot1 save; freshPID49736 loaded it to gameplay. No optional pickups.",
+            "limits": "Native exact-region reload, not converted continuation or whole-save equality."
+          },
+          "gameplay_screenshot": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/screenshots/ct-fair-native-260927-164556.png",
+            "sha256": "469cd175e4ec9424da508d78201e49930131de3d291a3e10cc273a71e02a36a8"
+          }
+        }
+      ],
+      "runtime_report": {
+        "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/native-control-report.json",
+        "sha256": "db946a629702afa4d271617ba0e2f94489ff63fb8438a0bfd7b826ebba03f704"
+      },
+      "route_notes": {
+        "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/route-notes.md",
+        "sha256": "b74fec6e2fbf03f8caef6d1aa3f139b8557809d3f42383c3bb27cd75fe4a3c85"
+      },
+      "cleanup": {
+        "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/stopped-processes.json",
+        "sha256": "d787b006daa9659c52af76ebef48bacbaf02207676a6bcbee918d26125ae7ca8"
+      }
+    },
+    "ds": {
+      "baseline": {
+        "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/check-first-game-saved.sav",
+        "sha256": "d0f957f802d80ad1f82cac5a6bc34ef9e711dded0a0c30934de4cbe784dc86c4"
+      },
+      "method": "Ordinary native controller input; no conversion, cheats, savestates, save edits or RAM writes.",
+      "observations": {
+        "lunch": {
+          "before_capture": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/lunch-interaction.json",
+            "sha256": "cf87e0cea1a9146d00fc07e42503eadc385b1f233e10b8335eb53f773daeb0ee"
+          },
+          "after_capture": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/lunch-complete.json",
+            "sha256": "b63b115ec960a759e710e47c2863ecfb73657a13a70230cab46deb8d523a86e0"
+          },
+          "events": {
+            "before": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/lunch-interaction-events.bin",
+              "sha256": "e1378fe411ed5d6c3fb1a94954e21e63a1d2c99d0bc5e13520caceb8fcb2cc15"
+            },
+            "after": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/lunch-complete-events.bin",
+              "sha256": "3298937b971a222ede49caf2a62bada39cae3a76dc289a87308a85d537f67498"
+            },
+            "compared_length": 512,
+            "differences": [
+              {
+                "event_offset": 84,
+                "before": 0,
+                "after": 4
+              }
+            ]
+          },
+          "gold": {
+            "before": 400,
+            "after": 400
+          },
+          "other_captured_regions_unchanged": [
+            "roster_joined",
+            "inventory",
+            "gold",
+            "characters",
+            "names"
+          ],
+          "other_captured_regions_changed": []
+        },
+        "absent_cat": {
+          "before_capture": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/girl-dialogue.json",
+            "sha256": "4a5bfda8a5ca52552cc8885e41165b842bb9af7cae4abaff75ac23d2774454ee"
+          },
+          "after_capture": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/absent-cat-complete.json",
+            "sha256": "0eda49f006e2e65bc5b62c1b730616ce8be931c3b5a40e918864701038924f13"
+          },
+          "events": {
+            "before": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/girl-dialogue-events.bin",
+              "sha256": "3298937b971a222ede49caf2a62bada39cae3a76dc289a87308a85d537f67498"
+            },
+            "after": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/absent-cat-complete-events.bin",
+              "sha256": "9c1999a2ded1d88532ab629156ada5da70a1b7a8616084ace8129c368772a43f"
+            },
+            "compared_length": 512,
+            "differences": [
+              {
+                "event_offset": 84,
+                "before": 4,
+                "after": 6
+              }
+            ]
+          },
+          "gold": {
+            "before": 400,
+            "after": 400
+          },
+          "other_captured_regions_unchanged": [
+            "roster_joined",
+            "inventory",
+            "gold",
+            "characters",
+            "names"
+          ],
+          "other_captured_regions_changed": []
+        },
+        "gato": {
+          "before_capture": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/before-gato.json",
+            "sha256": "b43fe4b7102e6f4f48a4466a53af2ac7d493769f0e911ec1ac41e2ccccd0c1ef"
+          },
+          "after_capture": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/gato-reward-complete.json",
+            "sha256": "868e76e699cc5b30d451defb4e1c74f547d1da067956cbb80c4e306e0da83881"
+          },
+          "events": {
+            "before": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/before-gato-events.bin",
+              "sha256": "9c1999a2ded1d88532ab629156ada5da70a1b7a8616084ace8129c368772a43f"
+            },
+            "after": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/gato-reward-complete-events.bin",
+              "sha256": "ea351559d8aabf5fbba521a47b5d0ad4e4c1a1baf954fc29d6d07cd1722b5914"
+            },
+            "compared_length": 512,
+            "differences": [
+              {
+                "event_offset": 82,
+                "before": 0,
+                "after": 15
+              },
+              {
+                "event_offset": 494,
+                "before": 0,
+                "after": 8
+              }
+            ]
+          },
+          "gold": {
+            "before": 400,
+            "after": 400
+          },
+          "other_captured_regions_unchanged": [
+            "roster_joined",
+            "inventory",
+            "gold",
+            "names"
+          ],
+          "other_captured_regions_changed": [
+            "characters"
+          ]
+        },
+        "exchange": {
+          "before_capture": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/before-exchange.json",
+            "sha256": "7669786fdec50adc2e5febb46ea847009986b0b3c885cd6089e560ee03895f6c"
+          },
+          "after_capture": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/exchange-complete.json",
+            "sha256": "c2cbf76d7cb4a76a88a08c9427a07ded3632f910eedfc48ca796b01cbef9b12a"
+          },
+          "events": {
+            "before": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/before-exchange-events.bin",
+              "sha256": "ea351559d8aabf5fbba521a47b5d0ad4e4c1a1baf954fc29d6d07cd1722b5914"
+            },
+            "after": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/exchange-complete-events.bin",
+              "sha256": "74f0cefbcaabdd56fb181cea1f878759a1c2dbf9f3472ab2a04ec33148a9b37f"
+            },
+            "compared_length": 512,
+            "differences": [
+              {
+                "event_offset": 82,
+                "before": 15,
+                "after": 5
+              }
+            ]
+          },
+          "gold": {
+            "before": 400,
+            "after": 450
+          },
+          "other_captured_regions_unchanged": [
+            "roster_joined",
+            "inventory",
+            "characters",
+            "names"
+          ],
+          "other_captured_regions_changed": [
+            "gold"
+          ]
+        },
+        "exhibit_ready": {
+          "before_capture": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/before-ready-announcement.json",
+            "sha256": "555cd717edf978786fdd94e1e63491b2d40289cc71f665eb3fc5add56b16b125"
+          },
+          "after_capture": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/ready-announcement.json",
+            "sha256": "62a6d9b4875685aad765f5f963b3657a005987fb57017aa200cb5ce5fe7f7417"
+          },
+          "events": {
+            "before": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/before-ready-announcement-events.bin",
+              "sha256": "74f0cefbcaabdd56fb181cea1f878759a1c2dbf9f3472ab2a04ec33148a9b37f"
+            },
+            "after": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/ready-announcement-events.bin",
+              "sha256": "3ee4bbaf43d299f139f9696900ef852d778d75469f9da916441ce4a42f596541"
+            },
+            "compared_length": 512,
+            "differences": [
+              {
+                "event_offset": 85,
+                "before": 12,
+                "after": 140
+              }
+            ]
+          },
+          "gold": {
+            "before": 450,
+            "after": 450
+          },
+          "other_captured_regions_unchanged": [
+            "roster_joined",
+            "inventory",
+            "gold",
+            "characters",
+            "names"
+          ],
+          "other_captured_regions_changed": []
+        },
+        "candy_drag": {
+          "before_capture": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/candy-start.json",
+            "sha256": "4619144e044fe84ce1ebddbcefc952feca6f2fb5fa7eb9b8fa067c6d1d4b82db"
+          },
+          "after_capture": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/candy-drag-confirmed.json",
+            "sha256": "68be4ea5cdfc4715374bfcc11288b1801eea4b99ec83682636561d5dad2e429c"
+          },
+          "events": {
+            "before": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/candy-start-events.bin",
+              "sha256": "3ee4bbaf43d299f139f9696900ef852d778d75469f9da916441ce4a42f596541"
+            },
+            "after": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/candy-drag-confirmed-events.bin",
+              "sha256": "141f0e5055e74507ef01c35fdf2c26dd5341c9df9b80b9b1ac24d72897c7f5b3"
+            },
+            "compared_length": 512,
+            "differences": [
+              {
+                "event_offset": 85,
+                "before": 140,
+                "after": 188
+              }
+            ]
+          },
+          "gold": {
+            "before": 450,
+            "after": 450
+          },
+          "other_captured_regions_unchanged": [
+            "roster_joined",
+            "inventory",
+            "gold",
+            "characters",
+            "names"
+          ],
+          "other_captured_regions_changed": []
+        },
+        "candy_completion": {
+          "before_capture": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/candy-drag-confirmed.json",
+            "sha256": "68be4ea5cdfc4715374bfcc11288b1801eea4b99ec83682636561d5dad2e429c"
+          },
+          "after_capture": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/candy-purchase.json",
+            "sha256": "f0ace8685b518b9dab7f24129c07e606e31e984404a05cd6ebb2e0d4b3a9ab9e"
+          },
+          "events": {
+            "before": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/candy-drag-confirmed-events.bin",
+              "sha256": "141f0e5055e74507ef01c35fdf2c26dd5341c9df9b80b9b1ac24d72897c7f5b3"
+            },
+            "after": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/candy-purchase-events.bin",
+              "sha256": "09c3dd3116488b99bbff349d53ba1c1b3d0114defef1e05c96a93799f509b271"
+            },
+            "compared_length": 512,
+            "differences": [
+              {
+                "event_offset": 85,
+                "before": 188,
+                "after": 180
+              }
+            ]
+          },
+          "gold": {
+            "before": 450,
+            "after": 450
+          },
+          "other_captured_regions_unchanged": [
+            "roster_joined",
+            "inventory",
+            "gold",
+            "characters",
+            "names"
+          ],
+          "other_captured_regions_changed": []
+        },
+        "telepod_setup_and_enable": {
+          "before_capture": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/telepod-entered.json",
+            "sha256": "7e02bb3d57e8c2924a4a754f036597bc34de2e5c120434df3b31328f1c5b46e5"
+          },
+          "after_capture": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/telepod-first-demo-start.json",
+            "sha256": "f9d6286f3977b8d459c8cdaa1dab6cdce15a56f526d3b805c86c11dadfae8121"
+          },
+          "events": {
+            "before": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/telepod-entered-events.bin",
+              "sha256": "09c3dd3116488b99bbff349d53ba1c1b3d0114defef1e05c96a93799f509b271"
+            },
+            "after": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/telepod-first-demo-start-events.bin",
+              "sha256": "9cda56e638129ebf0bb0af93d2149e3174f7c6a9851d749a016187b909d2b425"
+            },
+            "compared_length": 512,
+            "differences": [
+              {
+                "event_offset": 0,
+                "before": 8,
+                "after": 10
+              },
+              {
+                "event_offset": 84,
+                "before": 6,
+                "after": 14
+              },
+              {
+                "event_offset": 86,
+                "before": 0,
+                "after": 1
+              }
+            ]
+          },
+          "gold": {
+            "before": 450,
+            "after": 450
+          },
+          "other_captured_regions_unchanged": [
+            "roster_joined",
+            "gold",
+            "characters",
+            "names"
+          ],
+          "other_captured_regions_changed": [
+            "inventory"
+          ],
+          "pendant_quantity": {
+            "before": 1,
+            "after": 0
+          }
+        },
+        "telepod_demonstration": {
+          "before_capture": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/telepod-first-demo-start.json",
+            "sha256": "f9d6286f3977b8d459c8cdaa1dab6cdce15a56f526d3b805c86c11dadfae8121"
+          },
+          "after_capture": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/telepod-demo-complete.json",
+            "sha256": "6adef6cf32ea82fd14d73923a4ade68391e517644fe8e501743aadee2b6fdf91"
+          },
+          "events": {
+            "before": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/telepod-first-demo-start-events.bin",
+              "sha256": "9cda56e638129ebf0bb0af93d2149e3174f7c6a9851d749a016187b909d2b425"
+            },
+            "after": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/telepod-demo-complete-events.bin",
+              "sha256": "28ceca942b0db3d404d0aa46a0b72ab3b117e9f48cb905e279462ecbff1350bb"
+            },
+            "compared_length": 512,
+            "differences": [
+              {
+                "event_offset": 86,
+                "before": 1,
+                "after": 3
+              }
+            ]
+          },
+          "gold": {
+            "before": 450,
+            "after": 450
+          },
+          "other_captured_regions_unchanged": [
+            "roster_joined",
+            "inventory",
+            "gold",
+            "characters",
+            "names"
+          ],
+          "other_captured_regions_changed": [],
+          "pendant_quantity": {
+            "before": 0,
+            "after": 0
+          }
+        },
+        "marle_disappearance": {
+          "before_capture": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/telepod-demo-complete.json",
+            "sha256": "6adef6cf32ea82fd14d73923a4ade68391e517644fe8e501743aadee2b6fdf91"
+          },
+          "after_capture": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/marle-gone.json",
+            "sha256": "4d5bff7ec40708a7d4e40812064ec2ccd19a46977e3c2f7be9b32179e2b1a9f3"
+          },
+          "events": {
+            "before": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/telepod-demo-complete-events.bin",
+              "sha256": "28ceca942b0db3d404d0aa46a0b72ab3b117e9f48cb905e279462ecbff1350bb"
+            },
+            "after": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/marle-gone-events.bin",
+              "sha256": "28ceca942b0db3d404d0aa46a0b72ab3b117e9f48cb905e279462ecbff1350bb"
+            },
+            "compared_length": 512,
+            "differences": []
+          },
+          "gold": {
+            "before": 450,
+            "after": 450
+          },
+          "other_captured_regions_unchanged": [
+            "roster_joined",
+            "inventory",
+            "gold",
+            "characters",
+            "names"
+          ],
+          "other_captured_regions_changed": [],
+          "pendant_quantity": {
+            "before": 0,
+            "after": 0
+          }
+        },
+        "departure_flags": {
+          "before_capture": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/marle-gone.json",
+            "sha256": "4d5bff7ec40708a7d4e40812064ec2ccd19a46977e3c2f7be9b32179e2b1a9f3"
+          },
+          "after_capture": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/post-marle-native.json",
+            "sha256": "d1c785b81fc7335f4508320bcc8ce66bd60ecd3a5713ce407d4ef7ce12ebe842"
+          },
+          "events": {
+            "before": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/marle-gone-events.bin",
+              "sha256": "28ceca942b0db3d404d0aa46a0b72ab3b117e9f48cb905e279462ecbff1350bb"
+            },
+            "after": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/post-marle-native-events.bin",
+              "sha256": "f136721da3a686d5871bffe0e6e76e77609dd499a6f3c88d78d232878647d2b8"
+            },
+            "compared_length": 512,
+            "differences": [
+              {
+                "event_offset": 0,
+                "before": 10,
+                "after": 12
+              },
+              {
+                "event_offset": 86,
+                "before": 3,
+                "after": 2
+              }
+            ]
+          },
+          "gold": {
+            "before": 450,
+            "after": 450
+          },
+          "other_captured_regions_unchanged": [
+            "roster_joined",
+            "inventory",
+            "gold",
+            "characters",
+            "names"
+          ],
+          "other_captured_regions_changed": [],
+          "pendant_quantity": {
+            "before": 0,
+            "after": 0
+          },
+          "limit": "At this intermediate capture, chapter0C and56=02 precede Pendant restoration. They do not establish complete departure/key state alone."
+        },
+        "pendant_recovery": {
+          "before_capture": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/post-marle-native.json",
+            "sha256": "d1c785b81fc7335f4508320bcc8ce66bd60ecd3a5713ce407d4ef7ce12ebe842"
+          },
+          "after_capture": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/pendant-recovery.json",
+            "sha256": "c993842fe199ce1142ec8e3dcd84e5a1cbe33e733252363301a5ef5d0b6daf65"
+          },
+          "events": {
+            "before": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/post-marle-native-events.bin",
+              "sha256": "f136721da3a686d5871bffe0e6e76e77609dd499a6f3c88d78d232878647d2b8"
+            },
+            "after": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/pendant-recovery-events.bin",
+              "sha256": "f136721da3a686d5871bffe0e6e76e77609dd499a6f3c88d78d232878647d2b8"
+            },
+            "compared_length": 512,
+            "differences": []
+          },
+          "gold": {
+            "before": 450,
+            "after": 450
+          },
+          "other_captured_regions_unchanged": [
+            "roster_joined",
+            "gold",
+            "characters",
+            "names"
+          ],
+          "other_captured_regions_changed": [
+            "inventory"
+          ],
+          "pendant_quantity": {
+            "before": 0,
+            "after": 1
+          }
+        },
+        "arrival_600ad": {
+          "before_capture": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/departure-gate.json",
+            "sha256": "7539ae3372a2ce7b4c4d67828f6ea2a9d7bbcb774c72730724b96218a6af65eb"
+          },
+          "after_capture": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/six-hundred-arrival.json",
+            "sha256": "8160dc4cc31d6d64fb45a0c72c75339c6c0433280e2968d6a28228ab83da27ad"
+          },
+          "events": {
+            "before": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/departure-gate-events.bin",
+              "sha256": "f136721da3a686d5871bffe0e6e76e77609dd499a6f3c88d78d232878647d2b8"
+            },
+            "after": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/six-hundred-arrival-events.bin",
+              "sha256": "5c3df555a59f828d22c1bf3912f0b5852ded4aa16fc5d8c9b6fc0257f4675a53"
+            },
+            "compared_length": 512,
+            "differences": [
+              {
+                "event_offset": 91,
+                "before": 0,
+                "after": 1
+              },
+              {
+                "event_offset": 493,
+                "before": 0,
+                "after": 1
+              }
+            ]
+          },
+          "gold": {
+            "before": 450,
+            "after": 450
+          },
+          "other_captured_regions_unchanged": [
+            "roster_joined",
+            "inventory",
+            "gold",
+            "characters",
+            "names"
+          ],
+          "other_captured_regions_changed": [],
+          "limit": "DS additionally sets event5B bit01 at this captured arrival; its role is under separate static investigation. Event1ED bit01 is also recorded without a gameplay meaning assigned here."
+        },
+        "arrival_battle": {
+          "before_capture": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/six-hundred-arrival.json",
+            "sha256": "8160dc4cc31d6d64fb45a0c72c75339c6c0433280e2968d6a28228ab83da27ad"
+          },
+          "after_capture": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/arrival-battle-complete.json",
+            "sha256": "d7fbe9c66cac68546040ccb0fd0c3213b280ec1fdd8ddc5f2b5d2433c242d63a"
+          },
+          "events": {
+            "before": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/six-hundred-arrival-events.bin",
+              "sha256": "5c3df555a59f828d22c1bf3912f0b5852ded4aa16fc5d8c9b6fc0257f4675a53"
+            },
+            "after": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/arrival-battle-complete-events.bin",
+              "sha256": "410a3274ae8f4cb0d56d32441948d387f72a8f1a8e6ffa4f15e4ccf5c950489f"
+            },
+            "compared_length": 512,
+            "differences": [
+              {
+                "event_offset": 91,
+                "before": 1,
+                "after": 0
+              },
+              {
+                "event_offset": 326,
+                "before": 0,
+                "after": 1
+              },
+              {
+                "event_offset": 493,
+                "before": 1,
+                "after": 0
+              },
+              {
+                "event_offset": 494,
+                "before": 8,
+                "after": 7
+              }
+            ]
+          },
+          "gold": {
+            "before": 450,
+            "after": 486
+          },
+          "other_captured_regions_unchanged": [
+            "roster_joined",
+            "inventory",
+            "names"
+          ],
+          "other_captured_regions_changed": [
+            "gold",
+            "characters"
+          ],
+          "lineage": "Ordinary three-Imp arrival battle."
+        },
+        "bridge_battle": {
+          "before_capture": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/arrival-battle-complete.json",
+            "sha256": "d7fbe9c66cac68546040ccb0fd0c3213b280ec1fdd8ddc5f2b5d2433c242d63a"
+          },
+          "after_capture": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/before-canyon-chest.json",
+            "sha256": "71cbddde3f425036f3d708a75e6ff16008d2abdb61e3d443cbde0a31016a9aa9"
+          },
+          "events": {
+            "before": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/arrival-battle-complete-events.bin",
+              "sha256": "410a3274ae8f4cb0d56d32441948d387f72a8f1a8e6ffa4f15e4ccf5c950489f"
+            },
+            "after": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/before-canyon-chest-events.bin",
+              "sha256": "1ba6e1513047e450ce7d663bc0808bcb98b3e7fa3ab7c19a2a2afbd28780f884"
+            },
+            "compared_length": 512,
+            "differences": [
+              {
+                "event_offset": 326,
+                "before": 1,
+                "after": 3
+              },
+              {
+                "event_offset": 494,
+                "before": 7,
+                "after": 192
+              }
+            ]
+          },
+          "gold": {
+            "before": 486,
+            "after": 510
+          },
+          "other_captured_regions_unchanged": [
+            "roster_joined",
+            "inventory",
+            "names"
+          ],
+          "other_captured_regions_changed": [
+            "gold",
+            "characters"
+          ],
+          "lineage": "Navigation into map070 and ordinary two-Imp bridge battle, including results dismissal and level-up completion. No intervening encounter before this settled capture. Not an isolated battle flag experiment.",
+          "capture_boundary": "Frozen bridge-battle-complete is premature, during level-up results; its name does not establish completion. Use before-canyon-chest for settled HP2/max83, battle/TP/character state."
+        },
+        "power_glove_pickup": {
+          "before_capture": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/before-canyon-chest.json",
+            "sha256": "71cbddde3f425036f3d708a75e6ff16008d2abdb61e3d443cbde0a31016a9aa9"
+          },
+          "after_capture": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/power-glove-collected.json",
+            "sha256": "fe22c8318545909d00edd27e2524801c3f1f0370d946fb79742a1db70e56a2e8"
+          },
+          "events": {
+            "before": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/before-canyon-chest-events.bin",
+              "sha256": "1ba6e1513047e450ce7d663bc0808bcb98b3e7fa3ab7c19a2a2afbd28780f884"
+            },
+            "after": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/power-glove-collected-events.bin",
+              "sha256": "5d357199898e143747d15add3467d26d28b46be50edc4d4897f1d5e7f8a8b87c"
+            },
+            "compared_length": 512,
+            "differences": [
+              {
+                "event_offset": 4,
+                "before": 0,
+                "after": 16
+              }
+            ]
+          },
+          "gold": {
+            "before": 510,
+            "after": 510
+          },
+          "other_captured_regions_unchanged": [
+            "roster_joined",
+            "gold",
+            "characters",
+            "names"
+          ],
+          "other_captured_regions_changed": [
+            "inventory"
+          ],
+          "lineage": "Incidental chest opened while seeking healing; runtime operator observed Power Glove award.",
+          "inventory_byte_differences": [
+            {
+              "offset": 800,
+              "before": 0,
+              "after": 3
+            },
+            {
+              "offset": 801,
+              "before": 0,
+              "after": 48
+            },
+            {
+              "offset": 802,
+              "before": 0,
+              "after": 1
+            }
+          ]
+        },
+        "potion_pickup": {
+          "before_capture": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/before-potion-chest.json",
+            "sha256": "4de438a67191b53faa42a474de59a8ea1de1582b6bc02ea0f7a3a8e559246a2d"
+          },
+          "after_capture": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/potion-chest-collected.json",
+            "sha256": "3dac861a5480be0644d3c74b9184a97989d63ab97db6504df00fbb96aa5da01d"
+          },
+          "events": {
+            "before": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/before-potion-chest-events.bin",
+              "sha256": "5d357199898e143747d15add3467d26d28b46be50edc4d4897f1d5e7f8a8b87c"
+            },
+            "after": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/potion-chest-collected-events.bin",
+              "sha256": "e4d85908dfdefbbb1b526ae6c06fea5cea8a1da16ec4916b774497e95a6a3b7d"
+            },
+            "compared_length": 512,
+            "differences": [
+              {
+                "event_offset": 4,
+                "before": 16,
+                "after": 24
+              }
+            ]
+          },
+          "gold": {
+            "before": 510,
+            "after": 510
+          },
+          "other_captured_regions_unchanged": [
+            "roster_joined",
+            "gold",
+            "characters",
+            "names"
+          ],
+          "other_captured_regions_changed": [
+            "inventory"
+          ],
+          "lineage": "Upperwest chest opened through ordinary input; runtime operator observed Potion award.",
+          "inventory_byte_differences": [
+            {
+              "offset": 1036,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "offset": 1037,
+              "before": 0,
+              "after": 64
+            },
+            {
+              "offset": 1038,
+              "before": 0,
+              "after": 1
+            }
+          ]
+        },
+        "potion_use": {
+          "before_capture": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/potion-chest-collected.json",
+            "sha256": "3dac861a5480be0644d3c74b9184a97989d63ab97db6504df00fbb96aa5da01d"
+          },
+          "after_capture": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/potion-used.json",
+            "sha256": "594c396e491cf73ea0cdaa6548535a4d9b3c6a6a2fef033cfa9124352ab91d6f"
+          },
+          "events": {
+            "before": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/potion-chest-collected-events.bin",
+              "sha256": "e4d85908dfdefbbb1b526ae6c06fea5cea8a1da16ec4916b774497e95a6a3b7d"
+            },
+            "after": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/potion-used-events.bin",
+              "sha256": "e4d85908dfdefbbb1b526ae6c06fea5cea8a1da16ec4916b774497e95a6a3b7d"
+            },
+            "compared_length": 512,
+            "differences": []
+          },
+          "gold": {
+            "before": 510,
+            "after": 510
+          },
+          "other_captured_regions_unchanged": [
+            "roster_joined",
+            "gold",
+            "names"
+          ],
+          "other_captured_regions_changed": [
+            "inventory",
+            "characters"
+          ],
+          "lineage": "Ordinary menu Potion use; Crono HP2 to52, maximum83.",
+          "inventory_byte_differences": [
+            {
+              "offset": 1036,
+              "before": 1,
+              "after": 0
+            },
+            {
+              "offset": 1037,
+              "before": 64,
+              "after": 0
+            },
+            {
+              "offset": 1038,
+              "before": 1,
+              "after": 0
+            }
+          ]
+        }
+      },
+      "boundaries": [
+        "Cat-return attempts preceding the absent-cat interaction did not set the returned-cat bit.",
+        "Battle changes character state and event1EE08; neither is treated as an isolated currency change."
+      ],
+      "checkpoints": [
+        {
+          "id": "fair-milestone-native-ds-lunch-absent-cat-currency",
+          "save": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/fair-controls-game-saved.sav",
+            "sha256": "00564010b64900c50d979d4bc2a68292c2b71871492a76f73002951bf0752cca",
+            "slot": 1
+          },
+          "gold": 450,
+          "silver_points": 5,
+          "event54": 6,
+          "event55": 12,
+          "story_counter": 8,
+          "exact_regions": 8,
+          "characters": {
+            "compared_length": 672,
+            "observed_differences": [
+              {
+                "offset": 7,
+                "saved": 104,
+                "runtime": 0
+              },
+              {
+                "offset": 26,
+                "saved": 153,
+                "runtime": 0
+              },
+              {
+                "offset": 27,
+                "saved": 119,
+                "runtime": 0
+              },
+              {
+                "offset": 94,
+                "saved": 104,
+                "runtime": 0
+              },
+              {
+                "offset": 95,
+                "saved": 85,
+                "runtime": 0
+              },
+              {
+                "offset": 103,
+                "saved": 134,
+                "runtime": 0
+              },
+              {
+                "offset": 122,
+                "saved": 146,
+                "runtime": 0
+              },
+              {
+                "offset": 123,
+                "saved": 23,
+                "runtime": 0
+              }
+            ],
+            "same_as_native_baseline": true,
+            "scope": "Observed fixture-specific differences; remaining664 bytes exact. No whole-character equality claim."
+          },
+          "process_evidence": {
+            "native_input": {
+              "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/check-first-game-saved.sav",
+              "sha256": "d0f957f802d80ad1f82cac5a6bc34ef9e711dded0a0c30934de4cbe784dc86c4"
+            },
+            "save_process": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/initial-process.json",
+              "sha256": "ca9abfb1e83aba5e5338cc29f3f8b717ee1590621e357865c9e540f52e1a2e5c"
+            },
+            "reload_process": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/quality/ds-fair-controls-reload-process.json",
+              "sha256": "63c1d94c001c8650dc06703e962753423ef34b4556dd721db55ff1319cf795a9"
+            },
+            "capture_record": {
+              "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/fair-controls-fresh-reload.json",
+              "sha256": "8c5f06959f2b4e8e2a5482508df4f4c00f4c336168eba2c52255c0e8ac7166ee"
+            },
+            "lineage": "Native ordinary slot1 save after lunch, absent-cat interaction, Gato and exchange; initialPID25615 stopped, freshPID36135 loaded immutable saved copy.",
+            "limits": "Eight exact regions; characters retain eight previously recorded opaque differences at the same offsets and values as the native baseline. Fixture-specific observed differences, not character equality, blanket masks or transport acceptance."
+          },
+          "gameplay_screenshot": {
+            "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/screenshots/ct-fair-native-260927-161445.png",
+            "sha256": "425869b65950eb420d6300dc8fd3c43a26b12c48652510cd4926ef8ae3bb9650",
+            "observation": "Fresh-process ordinary Load reached world-map gameplay with Crono and Marle."
+          }
+        }
+      ],
+      "final_endpoint": {
+        "status": "not completed",
+        "last_durable_checkpoint": "fair-milestone-native-ds-lunch-absent-cat-currency",
+        "last_gameplay_screenshot": {
+          "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/screenshots/ct-fair-native-260927-165035.png",
+          "sha256": "fe0304460957f26965bff6c97fb1a16b09c3bfcc7d4d73657b3307c593d2ec73"
+        },
+        "observation": "Lower canyon battle results display Earned7EXP, Crono52/83HP. Runtime control subsequently timed out; no final world save/reload. Later fair/Telepod/arrival observations are captures, not persistence evidence.",
+        "diagnosis": {
+          "path": "local-data/runtime-probe/fair-milestone-20260927/timing/review/ds-stall-diagnosis.json",
+          "sha256": "e17df10e8ede5f27cd47c365efd5f99ed53d3db538e5bb70dbfd9759e6ad5b5b"
+        },
+        "recovery": "Exact-process activation attempts did not restore UDP responsiveness; frontend idle stack does not establish cause or core deadlock.",
+        "local_script_buffer_reload_audit": "Not reached; no new equality claim or expected differences admitted.",
+        "stopped_working_save": {
+          "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/stopped-working-sram.srm",
+          "sha256": "00564010b64900c50d979d4bc2a68292c2b71871492a76f73002951bf0752cca"
+        },
+        "invalid_final_step": "Final a:6 log contains stale SET_PAUSE PAUSED acknowledgement rather than GET_STATUS PAUSED; it is not evidence of completed stepping."
+      },
+      "runtime_report": {
+        "path": "local-data/runtime-probe/fair-milestone-20260927/ds-runtime/runtime-report.json",
+        "sha256": "39ae2af972ae2b52ff75e69543d4b16213c0d97012ff27709a64e0fefcb1f44a"
+      }
+    }
+  },
+  "cross_platform": {
+    "post_lunch": {
+      "event_buffers_equal": true,
+      "compared_length": 512
+    },
+    "post_gato": {
+      "compared_length": 512,
+      "differences": [
+        {
+          "event_offset": 84,
+          "snes": 4,
+          "ds": 6
+        }
+      ],
+      "interpretation": "Only the deliberate DS absent-cat bit differs; this is event-buffer comparison, not whole-save equality."
+    },
+    "post_demonstration": {
+      "compared_length": 512,
+      "differences": [
+        {
+          "event_offset": 84,
+          "snes": 13,
+          "ds": 14
+        },
+        {
+          "event_offset": 85,
+          "snes": 132,
+          "ds": 180
+        }
+      ],
+      "interpretation": "Cat-choice bit differences and candy complaint bits persist through the shared Telepod demonstration stage. Character/name state is not claimed equal."
+    },
+    "candy_choices": {
+      "snes_after": 132,
+      "ds_after": 180,
+      "differing_mask": 48,
+      "meaning": "DS deliberate second departure sets55 bits10 and20; both routes subsequently clear pending08. SNES waited without directional input."
+    },
+    "before_departure": {
+      "compared_length": 512,
+      "differences": [
+        {
+          "event_offset": 84,
+          "snes": 13,
+          "ds": 14
+        },
+        {
+          "event_offset": 85,
+          "snes": 132,
+          "ds": 180
+        }
+      ],
+      "pendant_quantity_snes": 1,
+      "pendant_quantity_ds": 1
+    },
+    "arrival_600ad": {
+      "compared_length": 512,
+      "differences": [
+        {
+          "event_offset": 84,
+          "snes": 13,
+          "ds": 14
+        },
+        {
+          "event_offset": 85,
+          "snes": 132,
+          "ds": 180
+        },
+        {
+          "event_offset": 91,
+          "snes": 0,
+          "ds": 1
+        }
+      ],
+      "limit": "Includes deliberate54/55 history differences and additional5B bit01 difference. Both map071 scripts set and clear5B bit01; differing scene phases are a candidate explanation, not established causality or platform-exclusive semantics. No whole-event equality claim."
+    }
+  },
+  "navigation_evidence": {
+    "path": "local-data/runtime-probe/fair-milestone-20260927/timing/review/navigation-evidence.json",
+    "sha256": "45b69de05bcbbf00f58e76f9bc67dfc0139fa75935100445b32bf92aa1a05292",
+    "scope": "Read-only navigation interpretation of already extracted native event scripts; no new writer ownership or gameplay acceptance.",
+    "cat": {
+      "objects": {
+        "girl": 12,
+        "cat": 13
+      },
+      "initial_positions_tiles": {
+        "girl": [
+          38,
+          13
+        ],
+        "cat": [
+          11,
+          11
+        ]
+      },
+      "return_test": "Cat x copied into local19 must be greater than 0x25 (37 decimal), not 0x37. Girl interaction sets event54 bit01. Existing bit02 is not cleared.",
+      "return_test_coordinates": {
+        "ds": "Atel74:07AA, 12 19 25 02 1A",
+        "snes": "map1B7:073C, 12 19 25 02 18"
+      },
+      "follow": "Before return, cat interaction tests local11==0, sets it to1 on first talk; a second talk clears it to0 then runs a movement/hide path. Init loop follows PC0 while local11==1.",
+      "talk_functions": {
+        "ds": "Atel74 object13 fn1 0806..0821",
+        "snes": "map1B7 object13 fn1 0795..07B0"
+      },
+      "reset_functions": {
+        "ds": "Atel74 object13 fn3 0822..0837",
+        "snes": "map1B7 object13 fn3 07B1..07C6"
+      },
+      "scene_resets": [
+        "Marle collision calls cat fn3: DS0689, SNES0625.",
+        "DS candy trigger calls cat fn3 at0881 (02 1A 53). No corresponding call in extracted SNES candy-start function."
+      ],
+      "run_button_limit": "No direct run-button test appears in the inspected cat event functions. This does not prove running cannot interrupt through other engine behavior. Do not assert a run-button cancellation rule from this inspection.",
+      "advice": "Talk once, walk toward girl, confirm cat itself reaches x>=38, then talk to girl. Complete return before DS candy trigger."
+    },
+    "candy": {
+      "condition": "Pending event55 bit08, leader x>23 and x<26 and y<4.",
+      "functions": {
+        "ds": "Atel74 object14 fn0 0863..08C3",
+        "snes": "map1B7 object14 fn0 07F0..084B"
+      },
+      "departure": "Once scene active, leader y>6 invokes cat object13 fn4, used here as shared scene code. First state1 prints warning and sets local1E=2; next state2 prints complaint and sets event55 bits10 and20.",
+      "departure_calls": {
+        "ds": "08A0 tests y;08A5 calls function",
+        "snes": "082A tests y;082F calls function"
+      },
+      "completion": "Wait path increments local1F, tests it >0x60, clears event55 bit08, then purchase/thanks messages. Do not equate loop increments with measured wall time.",
+      "advice": "After triggering scene, keep controller input clear until purchase/thanks completes and55 bit08 is clear."
+    },
+    "telepod_access": {
+      "map": "05 / DS Atel27",
+      "announcement_actors": [
+        {
+          "object": 16,
+          "position": [
+            19,
+            31.25
+          ]
+        },
+        {
+          "object": 17,
+          "position": [
+            25.125,
+            33.9375
+          ]
+        },
+        {
+          "object": 22,
+          "position": [
+            21,
+            32
+          ],
+          "patrol_to": [
+            21,
+            34
+          ]
+        },
+        {
+          "object": 24,
+          "position": [
+            15,
+            37.25
+          ]
+        }
+      ],
+      "behavior": "Announcement branch while story counter<0C sets55 bit80. Object16/24 provide short direct interactions.",
+      "upper_map_blockers": "Map1B7 objects16/17 at24.5,4.5 and25.5,4.5 disappear when55 bit80 is set.",
+      "evidence": "Both extracted map005 SNES and Atel27 DS initial-position and talk functions inspected; coordinates match."
+    },
+    "source_hashes": {
+      "local-data/runtime-probe/fair-history-20260927/ds/Atel_0074.dat": "05f7931cc175507ed5f5af466678e80984731c1cf56377db76ef9bc9bf226c64",
+      "local-data/runtime-probe/fair-history-20260927/ds/Atel_0027.dat": "c8deed2577505778155099084f342ba741d58c2c6788decf96548f2f7503c3aa",
+      "local-data/runtime-probe/fair-history-20260927/snes/event-1b7.bin": "af1b377d5cfe997225ffc708df1b798140d38274aa956ba10c131a59b87e7bf0",
+      "local-data/runtime-probe/fair-history-20260927/snes/event-005.bin": "7960bfbc71ce5b288b8943cbaa01d3010a50f2ef546a740900bde7e2f5127f7f",
+      "local-data/runtime-probe/fair-history-20260927/ds/handler-75.txt": "e482be088485c073ecf7621aafc8e31dfde4836217e0e2c318747d9ad129b381"
+    }
+  },
+  "reload_manifest": "data/fair_milestone_reload_cases.json",
+  "reload_results": "data/fair_milestone_reload_validation.json",
+  "arrival_script_evidence": {
+    "report": {
+      "path": "local-data/runtime-probe/fair-milestone-20260927/timing/review/arrival/event5b-proof.json",
+      "sha256": "83906198f12e8ff34b0be9e5331baffbeb3d446de62a79ff7a298bca5120ff8a"
+    },
+    "sources": {
+      "ds": {
+        "rom_path": "local-data/roms/chrono-trigger/ds/Chrono Trigger (USA) (En,Fr) [NDS].nds",
+        "rom_sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5",
+        "event_path": "local-data/runtime-probe/fair-milestone-20260927/timing/review/arrival/Atel_0334.dat",
+        "event_sha256": "4ba9da54738b3fb9c72e85671c229b038cfbde86b5b5584219d7216120534ea2",
+        "map_id": "0x71",
+        "atel_id": 334,
+        "map_binding": "ARM9 offset0x59E04 + map*20 +12; u16",
+        "arm9_decompressed_sha256": "4c5b89f97ef65ff14f0da9b3b27412857f875e8b2f9bd4b29233ce2379dddfb5"
+      },
+      "snes": {
+        "rom_path": "local-data/roms/chrono-trigger/snes/Chrono Trigger (USA) [SNES].sfc",
+        "rom_sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9",
+        "event_path": "local-data/runtime-probe/fair-milestone-20260927/timing/review/arrival/event-071.bin",
+        "event_sha256": "8c83fff0738780148e02f90ed107d0af9a73c4fa586259ebb705bcc274047dae",
+        "map_id": "0x71",
+        "event_id": "0x14E",
+        "compressed_cpu_address": "0xFB1ECF",
+        "binding": "ROM0x360000 + map*14 +8; u16 event id; event pointer table0x3CF9F0 stride3"
+      }
+    },
+    "platforms": {
+      "ds": {
+        "producer": {
+          "start": "0x460",
+          "end_exclusive": "0x463",
+          "object_functions": [
+            [
+              1,
+              7
+            ]
+          ],
+          "sha256": "293cbb434e4adc490befbb2101aeb2f41335c72a527256aa5175b7f7908fab97",
+          "meaning": "opcode65 sets bit index0 of event5B"
+        },
+        "producer_function": {
+          "start": "0x451",
+          "end_exclusive": "0x48b",
+          "object_functions": [
+            [
+              1,
+              7
+            ]
+          ],
+          "sha256": "dc434b1f615a1fafe68ae32eca90ed3ed4610855a183bca45fc7bd98ef7df423",
+          "meaning": "containing function"
+        },
+        "clearers": [
+          {
+            "start": "0x328",
+            "end_exclusive": "0x32b",
+            "object_functions": [
+              [
+                0,
+                0
+              ]
+            ],
+            "sha256": "cc7b614e339764d3055873b8c586cdeb9f043956c42b31d14fe35a96f15b6f77",
+            "meaning": "opcode66 clears bit index0 of event5B"
+          },
+          {
+            "start": "0x372",
+            "end_exclusive": "0x375",
+            "object_functions": [
+              [
+                0,
+                0
+              ]
+            ],
+            "sha256": "cc7b614e339764d3055873b8c586cdeb9f043956c42b31d14fe35a96f15b6f77",
+            "meaning": "opcode66 clears bit index0 of event5B"
+          }
+        ],
+        "init_test": {
+          "start": "0x27f",
+          "end_exclusive": "0x284",
+          "object_functions": [
+            [
+              0,
+              0
+            ]
+          ],
+          "sha256": "cfeb8f6e98be0ab8837a6e13cbed59071789b192bd4f5cb22508aae5e22f4aa1",
+          "meaning": "opcode16 equality test event5B==1"
+        },
+        "actor_init_tests": [
+          {
+            "offset": "0x55b",
+            "condition": "event5B==1"
+          },
+          {
+            "offset": "0x611",
+            "condition": "event5B==1"
+          },
+          {
+            "offset": "0x703",
+            "condition": "event5B==1"
+          },
+          {
+            "offset": "0x80a",
+            "condition": "event5B==1"
+          },
+          {
+            "offset": "0x825",
+            "condition": "event5B==1"
+          },
+          {
+            "offset": "0x840",
+            "condition": "event5B==1"
+          },
+          {
+            "offset": "0x85b",
+            "condition": "event5B==1"
+          },
+          {
+            "offset": "0x879",
+            "condition": "event5B==1"
+          },
+          {
+            "offset": "0x8aa",
+            "condition": "event5B==1"
+          }
+        ],
+        "adjacent_event1ed_writes": [
+          {
+            "start": "0x27b",
+            "end_exclusive": "0x27f",
+            "object_functions": [
+              [
+                0,
+                0
+              ]
+            ],
+            "sha256": "3c4cdc00b98789c16acd2b579192da4f5c5273f7c6b84366232fdb62f54377dd",
+            "meaning": "assign byte1 to event1ED"
+          },
+          {
+            "start": "0x392",
+            "end_exclusive": "0x396",
+            "object_functions": [
+              [
+                0,
+                0
+              ]
+            ],
+            "sha256": "caf1212703d21f1b975e358c5cc4555330ff8b3f4d2f64822fb25520e7e85ed7",
+            "meaning": "assign byte0 to event1ED"
+          }
+        ]
+      },
+      "snes": {
+        "producer": {
+          "start": "0x462",
+          "end_exclusive": "0x465",
+          "object_functions": [
+            [
+              1,
+              7
+            ]
+          ],
+          "sha256": "293cbb434e4adc490befbb2101aeb2f41335c72a527256aa5175b7f7908fab97",
+          "meaning": "opcode65 sets bit index0 of event5B"
+        },
+        "producer_function": {
+          "start": "0x453",
+          "end_exclusive": "0x48b",
+          "object_functions": [
+            [
+              1,
+              7
+            ]
+          ],
+          "sha256": "78db86557e5881cf4d7165b82e45d3529f884aff58ac460207aaf9fc769ea650",
+          "meaning": "containing function"
+        },
+        "clearers": [
+          {
+            "start": "0x328",
+            "end_exclusive": "0x32b",
+            "object_functions": [
+              [
+                0,
+                0
+              ]
+            ],
+            "sha256": "cc7b614e339764d3055873b8c586cdeb9f043956c42b31d14fe35a96f15b6f77",
+            "meaning": "opcode66 clears bit index0 of event5B"
+          },
+          {
+            "start": "0x372",
+            "end_exclusive": "0x375",
+            "object_functions": [
+              [
+                0,
+                0
+              ]
+            ],
+            "sha256": "cc7b614e339764d3055873b8c586cdeb9f043956c42b31d14fe35a96f15b6f77",
+            "meaning": "opcode66 clears bit index0 of event5B"
+          }
+        ],
+        "init_test": {
+          "start": "0x27e",
+          "end_exclusive": "0x283",
+          "object_functions": [
+            [
+              0,
+              0
+            ]
+          ],
+          "sha256": "caf56165f483ddb301ff6faf3a6163ab98a976b1f9d4094c212da8d31b04a012",
+          "meaning": "opcode16 equality test event5B==1"
+        },
+        "actor_init_tests": [
+          {
+            "offset": "0x559",
+            "condition": "event5B==1"
+          },
+          {
+            "offset": "0x60c",
+            "condition": "event5B==1"
+          },
+          {
+            "offset": "0x6fa",
+            "condition": "event5B==1"
+          },
+          {
+            "offset": "0x7f7",
+            "condition": "event5B==1"
+          },
+          {
+            "offset": "0x812",
+            "condition": "event5B==1"
+          },
+          {
+            "offset": "0x82d",
+            "condition": "event5B==1"
+          },
+          {
+            "offset": "0x848",
+            "condition": "event5B==1"
+          },
+          {
+            "offset": "0x866",
+            "condition": "event5B==1"
+          },
+          {
+            "offset": "0x8ab",
+            "condition": "event5B==1"
+          }
+        ],
+        "adjacent_event1ed_writes": [
+          {
+            "start": "0x27a",
+            "end_exclusive": "0x27e",
+            "object_functions": [
+              [
+                0,
+                0
+              ]
+            ],
+            "sha256": "3c4cdc00b98789c16acd2b579192da4f5c5273f7c6b84366232fdb62f54377dd",
+            "meaning": "assign byte1 to event1ED"
+          },
+          {
+            "start": "0x392",
+            "end_exclusive": "0x396",
+            "object_functions": [
+              [
+                0,
+                0
+              ]
+            ],
+            "sha256": "caf1212703d21f1b975e358c5cc4555330ff8b3f4d2f64822fb25520e7e85ed7",
+            "meaning": "assign byte0 to event1ED"
+          }
+        ]
+      }
+    },
+    "finding": "Both versions contain the same event5B bit01 producer and clears. The differing arrival captures cannot establish a platform-exclusive semantic difference. Different scene phases are a candidate explanation, not proven causal attribution.",
+    "limits": [
+      "Not an exhaustive producer/consumer census outside map071.",
+      "No meaning assigned to event1ED."
+    ]
+  },
+  "cleanup": {
+    "path": "local-data/runtime-probe/fair-milestone-20260927/quality/final-cleanup.json",
+    "sha256": "650544eddec3f2b951466ec0ba4bab1e5a216530db5904b00960491348ee4839"
+  }
+}

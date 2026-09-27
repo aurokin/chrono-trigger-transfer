@@ -63,6 +63,12 @@ validation results do not establish that gameplay has been tested.
   native-control and transport gates.
 - [Native fair controls](../data/fair_history_native_controls.json): deliberate
   Pendant-order histories, ordinary saves and bounded exact reload comparisons.
+- [Expanded native fair controls](../data/fair_milestone_native_controls.json):
+  fair choices, currency and Telepod departure into 600 AD, with qualified
+  controller input and separate save/reload comparisons.
+- [Post-Marle metadata bindings](../data/post_marle_metadata_bindings.json):
+  serializer/loader bindings for all fifteen retained DS differences; individual
+  gameplay meanings and ownership remain unresolved.
 - [Trial and prison dependency audit](../data/trial_prison_evidence.json):
   cross-map replay phases, household side effects and jury-dependent rewards;
   static evidence, with native acceptance still open.

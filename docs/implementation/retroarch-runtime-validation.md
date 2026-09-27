@@ -121,6 +121,23 @@ fresh-process reload evidence separately from navigation attempts. At completion
 clear input, stop only the owned runtime, wait for exit, and verify the owned
 caffeinate process and command port are released.
 
+### Native-run responsiveness limit
+
+The later [fair milestone record](../../data/fair_milestone_native_controls.json)
+includes a DS control timeout during lower-canyon battle results on macOS 27.0.
+A two-second stack sample found the main thread waiting in the AppKit event loop;
+it did not demonstrate a core deadlock. Installed observer disassembly shows that
+fast-forward-OFF on macOS 15+ omits one explicit run-loop wakeup, consistent with
+an event/display wakeup hypothesis. The trigger remains unproven. Targeted
+activation did not recover control, and the final normal save/reload was not
+completed. The earlier slow-counter observation remains a separate unresolved
+incident.
+
+Bound command waits and record missing acknowledgements. If pause or input-clear
+commands cannot be acknowledged, do not claim they succeeded. Preserve the last
+verified normal save and failure evidence, then stop only the owned runtime.
+Successful short frame-step trials do not establish unattended long-run reliability.
+
 ## Snapshot Workflow
 
 A useful runtime snapshot should capture:

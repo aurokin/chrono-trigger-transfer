@@ -1043,7 +1043,7 @@
         "span_sha256": "d7a99e504ad270ff6c9762a97029579ddf1a566d70b59d9898c70152a0437a26",
         "function_start": "0x782",
         "function_end_exclusive": "0x7d1",
-        "meaning": "Girl response whenlocal19>37 sets returnedcat01; initialgirlfunction already01 givesthanks"
+        "meaning": "Girl response when local19 > 37 decimal (0x25) sets returned-cat bit01; initial girl function gives thanks when01 is already set."
       },
       "54&02": {
         "resource": 74,
@@ -1052,9 +1052,9 @@
         "span_sha256": "44b0399c1d8822c4c1ef17ba0f073ce62d1fa6ac34c1241d750f68fc52fd5abd",
         "function_start": "0x782",
         "function_end_exclusive": "0x7d1",
-        "meaning": "Girl cryingtext08 whenlocal19<=37 sets02; this producerdoesnotclear01 andreturnproducerdoesnotclear02. Juryprioritizes02. Do notlabelscaredcat withoutadditionalproof."
+        "meaning": "Girl crying text08 when local19 <= 37 decimal (0x25) sets02; this producer does not clear01 and the return producer does not clear02. Jury prioritizes02. Do not label scared-cat without additional proof."
       },
-      "local19": "Atel74 init0447 opcode21 object1A (cat object13), local19/1A. Independently disassembled21 handler02124398/021243C0: operand/2 selects actor, actor+27 and+29 coordinate bytes copied into local destinations19/1A. Girl tests first coordinate>37.",
+      "local19": "Atel74 init0447 opcode21 object1A (cat object13), local19/1A. Independently disassembled21 handler02124398/021243C0: operand/2 selects actor, actor+27 and+29 coordinate bytes copied into local destinations19/1A. Girl tests first coordinate > 37 decimal (0x25).",
       "54&04": {
         "resource": 74,
         "offset": "0xaf1",

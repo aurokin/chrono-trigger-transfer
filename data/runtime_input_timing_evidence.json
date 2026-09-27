@@ -1,0 +1,70 @@
+{
+  "date": "2026-09-27",
+  "scope": "Process-local native input qualification; no conversion or campaign acceptance.",
+  "report": {
+    "path": "local-data/runtime-probe/fair-milestone-20260927/timing/report.json",
+    "sha256": "6be394662f65f0faf6b75010c4c269fd5386cc98a244c698ba8969019311c1f6"
+  },
+  "source_hashes": {
+    "/Users/auro/code/RetroArch/command.c": "f32deea6017ff482e9d0a200fc680f5b9a652a8a5640b755b297a8a706f0943b",
+    "/Users/auro/code/RetroArch/runloop.c": "382fff5fad65cb62627bba1101dce215070bada42e0a62852fd041c9859ad156",
+    "/Users/auro/code/RetroArch/gfx/video_driver.c": "a240b894619aa719dc0c21cc1b88fff33c5aeb8a667f8c640af28a1249554646",
+    "local-data/tools/retroarch/RetroArch-agent.app/Contents/MacOS/RetroArch": "e0a19338a576bbedbfc175bd7bad41017bcf10d6a89906c10fcde7a1e81a127f",
+    "local-data/tools/retroarch/cores/melondsds_libretro.dylib": "74ba0dcd5f79a8ae9f91f091d53145dc09e72e1dc298721f763ea1df073d43a2",
+    "local-data/runtime-probe/fair-history-next-20260927/ds-runtime/input-native-check-first.sav": "d0f957f802d80ad1f82cac5a6bc34ef9e711dded0a0c30934de4cbe784dc86c4"
+  },
+  "counter_finding": {
+    "default": "GET_STATUS uses video callback count, includes paused cached redraws; not an emulated-frame counter",
+    "paused_observation": {
+      "from": 2212,
+      "to": 2333,
+      "wall_seconds_approx": 2
+    },
+    "installed_assembly": "installed-get-status.asm; source current command.c1457-1539 corroborated by installed branch offsets"
+  },
+  "performance": {
+    "original_settings": "video_vsync=true,fastforward_frameskip=true,audio_enable=false,FF ratio1",
+    "alternate_settings": "video_vsync=false,fastforward_frameskip=false, audio unchanged",
+    "both": "Approximately60 callback counts/sec through ordinary native load/menu/pause-resume",
+    "prior_10fps": "Not reproduced; no verified causal remedy. Original settings currently responsive, so no recommendation to change global or runtime configs solely from this A/B."
+  },
+  "step_hazard": {
+    "verified": "Capped FAST_FORWARD causes sleep path to return before run_frames_and_pause decrement; STEP_FRAME1 and120 remained PLAYING past expected completion",
+    "binary_coordinates": [
+      "command_step_frame stores count at runloop+0x5E64",
+      "runloop0x10001550C loads/decrements count;0x1000154D0 branches to sleep path at0x10001553C; return path bypasses count"
+    ],
+    "installed_assembly": "installed-runloop.asm; installed-step-frame.asm"
+  },
+  "verified_input_recipe": [
+    "Ensure known FAST_FORWARD state is OFF; do not blindly toggle",
+    "SET_PAUSE ON; check PAUSED reply",
+    "SET_INPUT_PORT 0 MASK; check reply",
+    "STEP_FRAME N; check acknowledgement",
+    "Poll GET_STATUS until PAUSED, with timeout; numeric frame field is not used",
+    "CLEAR_INPUT_PORT 0; remain paused for read-only capture"
+  ],
+  "step_evidence": {
+    "60_frame_trials_seconds": [
+      1.066441582981497,
+      1.066784834023565,
+      1.116859625093639
+    ],
+    "120_frame_trials_seconds": [
+      2.000063000014052,
+      2.000232791993767
+    ],
+    "world_movement": "30 right then30 left native controller frames produced visible motion/reversal",
+    "game_clock": "3600 requested frames changed visible menu00:10 to00:11; screenshots155741 and155855. Completion detected by PAUSED polling. Coarse one-minute display corroboration, not cycle-level proof.",
+    "helper": "step_input.py; own-port-only ctl.py",
+    "start_paused": "Not found in installed binary CLI strings; newer local source supports it but do not assume installed support"
+  },
+  "limits": [
+    "No exact emulated-frame counter activated: installed agent-counter selection exists but current native-load flow uses video counter.",
+    "No cheats, savestates, ROM/save/RAM patches, or conversion used.",
+    "RAM candidate timer probe found no live timer in queried72000..73400 region; no new crosswalk claim.",
+    "No new normal save, or producer/control acceptance claim.",
+    "Source checkout is newer than installed binary; only assembly-matched facts attributed to installed build.",
+    "No global settings or another agent process/port touched."
+  ]
+}

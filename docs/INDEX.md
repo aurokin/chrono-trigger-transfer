@@ -40,7 +40,8 @@ validation results do not establish that gameplay has been tested.
 
 - [Runtime mapping corrections](implementation/runtime-mapping-corrections.md):
   current HP/MP/level, accuracy/evasion, and equipment evidence.
-- [Runtime validation](implementation/retroarch-runtime-validation.md)
+- [Runtime validation](implementation/retroarch-runtime-validation.md): isolated
+  control, qualified frame stepping and status-counter limitations.
 - [Reproducible reload checks](implementation/runtime-reload-validation.md):
   common SNES/DS checker for hashed saves, captured regions and exact exceptions.
 - [Reload regression results](../data/runtime_reload_validation.json): five

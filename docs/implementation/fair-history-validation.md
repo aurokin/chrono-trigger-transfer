@@ -152,10 +152,12 @@ certify gameplay or fresh-process provenance on its own.
 Both joined SNES saves match all ten regions. Each joined DS save adds a
 separate capture of the third location tuple; all three meaningful five-byte
 tuples match their traced save fields. Eight character-byte differences remain
-excluded in each DS case. The second DS run slowed to about 10 FPS; longer input
-waits completed the route without configuration changes. The follow-up runs
-also showed slow status-counter advancement; whether that counter measures
-emulated or rendered frames is unverified.
+excluded in each DS case. The second DS run showed slow status-counter advancement; longer input waits
+completed the route without configuration changes. The later
+[timing investigation](retroarch-runtime-validation.md#frame-bounded-native-input)
+established that the default counter includes paused redraws and does not measure
+game FPS. Fast-forward-OFF frame stepping now provides bounded controller input;
+the earlier slowdown was not reproduced.
 
 A DS lunch attempt stopped at a bounded navigation limit without reaching the
 interaction. It produced no new ordinary save or producer observation; compared

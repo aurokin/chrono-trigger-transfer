@@ -25,7 +25,9 @@ RetroArch's network command interface, not OS keyboard input.
 Confirmed commands:
 
 - `PING` replies with command availability.
-- `GET_STATUS` reports play state, core, content basename, CRC32, and frame.
+- `GET_STATUS` reports play state, core, content basename, CRC32, and a counter.
+  The default counter includes paused redraws; it is not an emulated-frame count.
+- `SET_PAUSE ON` pauses explicitly; `STEP_FRAME N` requests a bounded core run.
 - `SET_INPUT_PORT 0 <mask>` and `CLEAR_INPUT_PORT 0` drive RetroPad input.
 - `GET_INPUT_PORT 0` reports the agent input override state.
 - `READ_CORE_MEMORY <offset> <bytes>` reads the exposed core memory window.
@@ -74,6 +76,50 @@ audio_mute_enable = "true"
 audio_mixer_mute_enable = "true"
 audio_volume = "0.000000"
 ```
+
+## Frame-bounded native input
+
+The September 27 investigation verified this protocol with RetroArch agent binary
+SHA-256 `e0a19338a576bbedbfc175bd7bad41017bcf10d6a89906c10fcde7a1e81a127f`
+and melonDS DS core
+`74ba0dcd5f79a8ae9f91f091d53145dc09e72e1dc298721f763ea1df073d43a2`.
+The [timing evidence](../../data/runtime_input_timing_evidence.json) records the
+local report, inputs and limits. Newer source supports options absent from the
+installed binary; do not assume `--start-paused` is available.
+
+Use an owned process, port and ignored directory. Start with fast forward OFF,
+or disable the single activation recorded for that process. Do not guess its
+state by toggling repeatedly. Send commands sequentially:
+
+1. `SET_PAUSE ON`; require the `SET_PAUSE PAUSED` reply.
+2. `SET_INPUT_PORT 0 MASK`; require its acknowledgement.
+3. `STEP_FRAME N`; require its acknowledgement.
+4. Poll `GET_STATUS` until the state is `PAUSED`, with a bounded timeout.
+5. `CLEAR_INPUT_PORT 0`; require its acknowledgement.
+
+The step reply acknowledges the request, not completion. Keep input asserted
+until PAUSED. Mask `0` advances without input; right is `128`, left `64`, A `256`,
+B `1`, and X `512`. For example, mask `128` with `STEP_FRAME 30` holds right for
+30 requested core frames. Use short steps near interactions. On a timeout or
+command failure, explicitly pause and clear input before investigating.
+
+With capped fast forward active, the installed runloop can return through its
+frame-limit sleep path before decrementing the step countdown. Stepping can
+therefore exceed the requested interval. Installed disassembly confirms this
+ordering. With fast forward OFF, repeated 60/120-frame trials completed in about
+1.07/2.00 seconds, opposite 30-frame inputs produced visible movement, and 3,600
+requested frames advanced the visible menu clock from 00:10 to 00:11. This is
+coarse gameplay corroboration, not a cycle-level timing proof.
+
+The prior slow status-counter behavior was not reproduced with either tested
+configuration. No causal vsync or frameskip remedy was established. These
+observations supersede interpreting the default status counter as game FPS.
+They do not establish converted-save correctness.
+
+Require fresh screenshot artifacts for visual claims. Preserve normal saves and
+fresh-process reload evidence separately from navigation attempts. At completion,
+clear input, stop only the owned runtime, wait for exit, and verify the owned
+caffeinate process and command port are released.
 
 ## Snapshot Workflow
 

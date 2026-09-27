@@ -548,35 +548,7 @@ def _normalize_template_compatibility(
     return cast(TemplateCompatibilityPayload, payload)
 
 
-def _normalize_template_selection(
-    template_selection: object | None,
-) -> TemplateSelectionPayload | None:
-    if template_selection is None:
-        return None
-    payload = template_selection
-    if not isinstance(payload, dict):
-        to_dict = getattr(payload, "to_dict", None)
-        if not callable(to_dict):
-            return None
-        payload = to_dict()
-    if not isinstance(payload, dict):
-        return None
-    mapping = cast(dict[str, object], payload)
-    template_id = mapping.get("template_id")
-    fixture_id = mapping.get("fixture_id")
-    family_id = mapping.get("family_id")
-    spawn_profile_id = mapping.get("spawn_profile_id")
-    path = mapping.get("path")
-    slot_number = mapping.get("slot_number")
-    active_party = mapping.get("active_party")
-    selection_role = mapping.get("selection_role")
-    support_level = mapping.get("support_level")
-    rank = mapping.get("rank")
-    auto_selected = mapping.get("auto_selected")
-    selection_policy = mapping.get("selection_policy")
-    party_match = mapping.get("party_match")
-    spawn_safety = mapping.get("spawn_safety")
-    override_used = mapping.get("override_used")
+def _valid_selection_policy(selection_policy: object) -> bool:
     valid_selection_policy = False
     if isinstance(selection_policy, dict):
         policy_mapping = cast(dict[str, object], selection_policy)
@@ -589,6 +561,10 @@ def _normalize_template_selection(
             and isinstance(reasons, list)
             and not any(not isinstance(item, str) for item in cast(list[object], reasons))
         )
+    return valid_selection_policy
+
+
+def _valid_party_match(party_match: object, active_party: object) -> bool:
     valid_party_match = False
     if isinstance(party_match, dict):
         party_match_mapping = cast(dict[str, object], party_match)
@@ -605,6 +581,23 @@ def _normalize_template_selection(
             and (reason is None or isinstance(reason, str))
             and candidate_party == active_party
         )
+    return valid_party_match
+
+
+def _valid_spawn_level(level: object, support_level: object, profile_level: object) -> bool:
+    return (support_level != "supporting_only" or level == "supporting_only") and (
+        level == profile_level
+        or (
+            support_level == "supporting_only"
+            and level == "supporting_only"
+            and profile_level in {"trusted_anchor", "conditional_anchor", "supporting_only"}
+        )
+    )
+
+
+def _valid_spawn_safety(
+    spawn_safety: object, spawn_profile_id: object, support_level: object
+) -> bool:
     valid_spawn_safety = False
     spawn_profile_band_id: object = None
     spawn_profile_level: object = None
@@ -636,36 +629,57 @@ def _normalize_template_selection(
             and profile is not None
             and profile_id == spawn_profile_id
             and band_id == spawn_profile_band_id
-            and (support_level != "supporting_only" or level == "supporting_only")
-            and (
-                level == spawn_profile_level
-                or (
-                    support_level == "supporting_only"
-                    and level == "supporting_only"
-                    and spawn_profile_level
-                    in {"trusted_anchor", "conditional_anchor", "supporting_only"}
-                )
-            )
+            and _valid_spawn_level(level, support_level, spawn_profile_level)
         )
+    return valid_spawn_safety
+
+
+def _valid_selection_identity(mapping: dict[str, object]) -> bool:
+    slot_number = mapping.get("slot_number")
+    rank = mapping.get("rank")
+    active_party = mapping.get("active_party")
+    return (
+        all(
+            isinstance(mapping.get(key), str)
+            for key in ("template_id", "fixture_id", "family_id", "spawn_profile_id", "path")
+        )
+        and type(slot_number) is int
+        and slot_number >= 1
+        and isinstance(active_party, list)
+        and all(isinstance(item, str) for item in cast(list[object], active_party))
+        and mapping.get("selection_role") in {"primary", "alternate", "supporting_only"}
+        and mapping.get("support_level") in {"trusted", "supporting_only"}
+        and type(rank) is int
+        and rank >= 1
+        and type(mapping.get("auto_selected")) is bool
+        and type(mapping.get("override_used")) is bool
+    )
+
+
+def _normalize_template_selection(
+    template_selection: object | None,
+) -> TemplateSelectionPayload | None:
+    if template_selection is None:
+        return None
+    payload = template_selection
+    if not isinstance(payload, dict):
+        to_dict = getattr(payload, "to_dict", None)
+        if not callable(to_dict):
+            return None
+        payload = to_dict()
+    if not isinstance(payload, dict):
+        return None
+    mapping = cast(dict[str, object], payload)
+    valid_policy = _valid_selection_policy(mapping.get("selection_policy"))
+    valid_party = _valid_party_match(mapping.get("party_match"), mapping.get("active_party"))
+    valid_spawn = _valid_spawn_safety(
+        mapping.get("spawn_safety"), mapping.get("spawn_profile_id"), mapping.get("support_level")
+    )
     if (
-        not isinstance(template_id, str)
-        or not isinstance(fixture_id, str)
-        or not isinstance(family_id, str)
-        or not isinstance(spawn_profile_id, str)
-        or not isinstance(path, str)
-        or type(slot_number) is not int
-        or slot_number < 1
-        or not isinstance(active_party, list)
-        or any(not isinstance(item, str) for item in cast(list[object], active_party))
-        or selection_role not in {"primary", "alternate", "supporting_only"}
-        or support_level not in {"trusted", "supporting_only"}
-        or type(rank) is not int
-        or rank < 1
-        or type(auto_selected) is not bool
-        or not valid_selection_policy
-        or not valid_party_match
-        or not valid_spawn_safety
-        or type(override_used) is not bool
+        not _valid_selection_identity(mapping)
+        or not valid_policy
+        or not valid_party
+        or not valid_spawn
     ):
         return None
     return cast(TemplateSelectionPayload, payload)

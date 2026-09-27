@@ -23,6 +23,7 @@ progress:
     - CT-018
     - CT-019
     - CT-020
+    - CT-025
   partial:
     - CT-011
     - CT-012
@@ -31,7 +32,6 @@ progress:
     - CT-021
     - CT-022
     - CT-023
-    - CT-025
     - CT-024
   deferred:
     - CT-015
@@ -474,10 +474,11 @@ tasks:
       - Refactors preserve conversion decisions, reports and byte-ownership contracts
       - Relevant behavior tests plus the full repository checks pass
     notes:
-      - The September 27 baseline reports 18 unchanged files, including adapter extraction, plan merging/reporting, checkpoint/tech/party planners and broad tests.
-      - New runtime-validation code and tests pass the same gate; this is existing debt, not a new harness failure.
-      - Refactor one reported module at a time; avoid weakening checks or adding abstractions merely to lower a metric.
-      - The ignored baseline log is local-data/runtime-probe/campaign-validation-20260927/complexity.log.
+      - Completed September 27; the configured absolute C, module B and average A gate now passes and is enforced in CI.
+      - Split report validation, adapter extraction and checkpoint guards by responsibility; share guarded party-write construction and preserve plan ordering.
+      - Broad tests retain their assertions in focused helpers and field cases. Full suite passes with 100 percent statement and branch coverage.
+      - Independent semantic review found no regressions; 5000 seeded report-normalization mutations matched the previous implementation, including exception behavior.
+      - Native gameplay acceptance remains separate; this refactor does not expand write ownership or certify campaign transport.
     sources: []
 
 release_gates:

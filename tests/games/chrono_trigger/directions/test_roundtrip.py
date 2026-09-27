@@ -36,38 +36,8 @@ from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
 
 @pytest.mark.parametrize("return_slot", [0, 1, 2])
 def test_shared_fields_roundtrip_preserves_unowned_return_template_bytes(return_slot: int) -> None:
-    source = bytearray(0x2000)
-    for index in range(8):
-        start = 0x5B0 + index * 6
-        source[start : start + 6] = bytes((0xA0 + index, 0xFF, 0, 0, 0, 0))
-    source[0x580:0x583] = bytes.fromhex("80 02 00")
-    source[0x59C] = 37
-    source[0x5E0:0x5E3] = (54321).to_bytes(3, "little")
-    source[0x5E3:0x5EA] = bytes.fromhex("00 05 04 00 03 00 00")
-    source[0x203:0x20B] = bytes.fromhex("64 00 78 00 0A 00 14 00")
-    source[0x212] = 6
-    source[0x213:0x216] = (440).to_bytes(3, "little")
-    source[0x22D:0x22F] = (12).to_bytes(2, "little")
-    source[0x43E] = 0xE0
-    source[0x44D] = 0x80
-    source[0x7E3] = 1
-    source[0x216:0x219] = (152).to_bytes(3, "little")
-    source[0x430] = 2
-    source[0x437] = 0xC0
-    source[0x227:0x22B] = bytes.fromhex("7D 5C 02 A0")
-    source[0x22B:0x22D] = (180).to_bytes(2, "little")
-    source[0x22F:0x236] = bytes.fromhex("05 08 00 08 08 05 02")
-    source[0x23C:0x241] = bytes.fromhex("0A 17 22 96 00")
-    source_bytes = write_snes_checksums(bytes(source))
-
-    ds_template = bytearray(MIN_FILE_SIZE)
-    ds_template[4 : 4 + len(FILE_HEADER_MARKER_BYTES)] = FILE_HEADER_MARKER_BYTES
-    for slot in range(3):
-        start = 0x28 + slot * 0x2800 + 0xD38
-        ds_template[start : start + 3] = bytes((0, 2, 0x80))
-    ds_bytes = bytes(ds_template)
-    for slot in range(3):
-        ds_bytes = write_ds_slot_checksum(ds_bytes, slot)
+    source_bytes = _roundtrip_source()
+    ds_bytes = _roundtrip_ds_template()
     forward = SnesToDsDirection().execute_conversion(
         source_bytes=source_bytes,
         source_slot=0,
@@ -112,13 +82,63 @@ def test_shared_fields_roundtrip_preserves_unowned_return_template_bytes(return_
     assert result["characters"]["Crono"].get("base_max_hp") == 120
     assert result["characters"]["Crono"].get("max_hp") == 150
     assert result["inventory"]["native_items"] == []
-    base = return_slot * 0xA00
-    assert reverse.output_bytes[base + 0x430] == 2
-    assert reverse.output_bytes[base + 0x437] == 0xC0
-    assert reverse.output_bytes[base + 0x43E] == 0xE5
-    assert reverse.output_bytes[base + 0x44D] == 0xA5
-    assert reverse.output_bytes[base + 0x7E3] == 0x81
+    _assert_roundtrip_tech_bytes(reverse.output_bytes, return_slot)
 
+    _assert_roundtrip_preserves_unowned_bytes(return_template, reverse.output_bytes, return_slot)
+    assert not reverse.plan.blocked_field_groups
+
+
+def _assert_roundtrip_tech_bytes(output: bytes, return_slot: int) -> None:
+    base = return_slot * 0xA00
+    assert output[base + 0x430] == 2
+    assert output[base + 0x437] == 0xC0
+    assert output[base + 0x43E] == 0xE5
+    assert output[base + 0x44D] == 0xA5
+    assert output[base + 0x7E3] == 0x81
+
+
+def _roundtrip_source() -> bytes:
+    source = bytearray(0x2000)
+    for index in range(8):
+        start = 0x5B0 + index * 6
+        source[start : start + 6] = bytes((0xA0 + index, 0xFF, 0, 0, 0, 0))
+    source[0x580:0x583] = bytes.fromhex("80 02 00")
+    source[0x59C] = 37
+    source[0x5E0:0x5E3] = (54321).to_bytes(3, "little")
+    source[0x5E3:0x5EA] = bytes.fromhex("00 05 04 00 03 00 00")
+    source[0x203:0x20B] = bytes.fromhex("64 00 78 00 0A 00 14 00")
+    source[0x212] = 6
+    source[0x213:0x216] = (440).to_bytes(3, "little")
+    source[0x22D:0x22F] = (12).to_bytes(2, "little")
+    source[0x43E] = 0xE0
+    source[0x44D] = 0x80
+    source[0x7E3] = 1
+    source[0x216:0x219] = (152).to_bytes(3, "little")
+    source[0x430] = 2
+    source[0x437] = 0xC0
+    source[0x227:0x22B] = bytes.fromhex("7D 5C 02 A0")
+    source[0x22B:0x22D] = (180).to_bytes(2, "little")
+    source[0x22F:0x236] = bytes.fromhex("05 08 00 08 08 05 02")
+    source[0x23C:0x241] = bytes.fromhex("0A 17 22 96 00")
+    return write_snes_checksums(bytes(source))
+
+
+def _roundtrip_ds_template() -> bytes:
+    ds_template = bytearray(MIN_FILE_SIZE)
+    ds_template[4 : 4 + len(FILE_HEADER_MARKER_BYTES)] = FILE_HEADER_MARKER_BYTES
+    for slot in range(3):
+        start = 0x28 + slot * 0x2800 + 0xD38
+        ds_template[start : start + 3] = bytes((0, 2, 0x80))
+    ds_bytes = bytes(ds_template)
+    for slot in range(3):
+        ds_bytes = write_ds_slot_checksum(ds_bytes, slot)
+    return ds_bytes
+
+
+def _assert_roundtrip_preserves_unowned_bytes(
+    template: bytes, output: bytes, return_slot: int
+) -> None:
+    base = return_slot * 0xA00
     allowed = set(range(0x1FF0 + return_slot * 2, 0x1FF2 + return_slot * 2))
     for start, length in ((0, 0x200), (0x580, 3), (0x59C, 1), (0x5B0, 48), (0x5E0, 3), (0x5E3, 7)):
         allowed.update(range(return_slot * 0xA00 + start, return_slot * 0xA00 + start + length))
@@ -131,12 +151,9 @@ def test_shared_fields_roundtrip_preserves_unowned_return_template_bytes(return_
             allowed.update(range(base, base + length))
     assert all(
         before == after
-        for offset, (before, after) in enumerate(
-            zip(return_template, reverse.output_bytes, strict=True)
-        )
+        for offset, (before, after) in enumerate(zip(template, output, strict=True))
         if offset not in allowed
     )
-    assert not reverse.plan.blocked_field_groups
 
 
 def _inventory_fixture(counts: dict[int, int], *, ds_format: bool) -> bytes:

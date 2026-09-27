@@ -413,7 +413,6 @@ def test_adapter_extracts_core_ir_fields() -> None:
     characters = cast(dict[str, Any], canonical["characters"])
     progress = cast(dict[str, Any], canonical["progress"])
     crono = cast(dict[str, Any], characters["Crono"])
-    confidence = cast(dict[str, Any], ir["confidence"])
 
     assert meta["game"] == "chrono-trigger"
     assert source["format"] == "ds-raw"
@@ -482,6 +481,12 @@ def test_adapter_extracts_core_ir_fields() -> None:
             "accessory": 0x400,
         },
     }
+
+
+def test_adapter_assigns_core_field_confidence() -> None:
+    ir = _extract_ir()
+    confidence = cast(dict[str, Any], ir["confidence"])
+
     assert confidence["canonical.names"] == "confirmed"
     assert confidence["canonical.party.active"] == "confirmed"
     assert confidence["canonical.characters"] == "provisional"

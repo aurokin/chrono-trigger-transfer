@@ -1242,7 +1242,17 @@ def test_v2_profiled_plan_owns_all_field_groups() -> None:
     assert plan.blocked_field_groups == ()
 
 
-def test_v2_characters_planner_emits_stat_writes() -> None:
+@pytest.mark.parametrize(
+    "field, value, encoding",
+    [
+        ("stats.base_power", 25, "u8"),
+        ("equipment.weapon", 0x0F, "u16le"),
+        ("equipment.helmet", 0x2001, "u16le"),
+        ("equipment.armor", 0x1001, "u16le"),
+        ("exp", 6882, "u32le"),
+    ],
+)
+def test_v2_characters_planner_emits_stat_writes(field: str, value: int, encoding: str) -> None:
     source = _make_v2_source_ir()
     plan = CharactersPlanner().build_plan(
         source=source,
@@ -1254,27 +1264,12 @@ def test_v2_characters_planner_emits_stat_writes() -> None:
     )
 
     assert plan.owned_field_groups == ("characters",)
-    stat_writes = [w for w in plan.writes if "Crono" in w.field and "base_power" in w.field]
-    assert len(stat_writes) == 1
-    assert stat_writes[0].value_preview == 25
-    assert stat_writes[0].encoding == "u8"
-
-    equip_writes = [w for w in plan.writes if "Crono" in w.field and "equipment.weapon" in w.field]
-    assert len(equip_writes) == 1
-    assert equip_writes[0].value_preview == 0x0F
-    assert equip_writes[0].encoding == "u16le"
-
-    helmet_writes = [w for w in plan.writes if "Crono" in w.field and "equipment.helmet" in w.field]
-    assert len(helmet_writes) == 1
-    assert helmet_writes[0].value_preview == 0x2001
-
-    armor_writes = [w for w in plan.writes if "Crono" in w.field and "equipment.armor" in w.field]
-    assert len(armor_writes) == 1
-    assert armor_writes[0].value_preview == 0x1001
-    assert any(
-        write.field == "canonical.characters.Crono.exp" and write.value_preview == 6882
-        for write in plan.writes
-    )
+    writes = [
+        write for write in plan.writes if write.field == f"canonical.characters.Crono.{field}"
+    ]
+    assert len(writes) == 1
+    assert writes[0].value_preview == value
+    assert writes[0].encoding == encoding
 
 
 def test_v2_inventory_planner_still_blocks_without_target_template() -> None:

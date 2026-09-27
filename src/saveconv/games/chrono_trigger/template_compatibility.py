@@ -10,7 +10,7 @@ from __future__ import annotations
 import json
 from dataclasses import asdict, dataclass
 from pathlib import Path
-from typing import Literal, TypedDict, cast
+from typing import Literal, TypedDict, TypeGuard, cast
 
 from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
 from saveconv.games.chrono_trigger.progression_bands import (
@@ -951,6 +951,16 @@ def _parse_template_candidate_position(payload: object) -> dict[str, int] | None
     return None
 
 
+def _is_string_list(value: object) -> TypeGuard[list[str]]:
+    return isinstance(value, list) and all(
+        isinstance(item, str) for item in cast(list[object], value)
+    )
+
+
+def _is_candidate_party(value: object) -> TypeGuard[list[str]]:
+    return _is_string_list(value) and all(name in _CHARACTER_NAMES for name in value)
+
+
 def parse_template_candidate(payload: object) -> TemplateCandidate | None:
     """Parse a machine-readable curated DS template candidate conservatively."""
 
@@ -981,17 +991,12 @@ def parse_template_candidate(payload: object) -> TemplateCandidate | None:
         or type(slot_number) is not int
         or slot_number < 1
         or band_id not in _TARGET_BAND_IDS
-        or not isinstance(active_party, list)
-        or any(
-            not isinstance(item, str) or item not in _CHARACTER_NAMES
-            for item in cast(list[object], active_party)
-        )
+        or not _is_candidate_party(active_party)
         or support_level not in {"trusted", "supporting_only"}
         or selection_role not in _TEMPLATE_SELECTION_ROLES
         or type(map_id) is not int
         or position is None
-        or not isinstance(notes, list)
-        or any(not isinstance(item, str) for item in cast(list[object], notes))
+        or not _is_string_list(notes)
     ):
         return None
     try:
@@ -1008,12 +1013,12 @@ def parse_template_candidate(payload: object) -> TemplateCandidate | None:
         path=path,
         slot_number=slot_number,
         band_id=cast(TargetBandId, band_id),
-        active_party=tuple(cast(list[str], active_party)),
+        active_party=tuple(active_party),
         support_level=cast(Literal["trusted", "supporting_only"], support_level),
         selection_role=cast(TemplateSelectionRole, selection_role),
         map_id=map_id,
         position=position,
-        notes=tuple(cast(list[str], notes)),
+        notes=tuple(notes),
     )
 
 

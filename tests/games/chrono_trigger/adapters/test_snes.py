@@ -379,7 +379,6 @@ def test_adapter_extracts_core_ir_fields() -> None:
     name_characters = cast(dict[str, Any], names["characters"])
     progress = cast(dict[str, Any], canonical["progress"])
     inventory = cast(dict[str, Any], canonical["inventory"])
-    confidence = cast(dict[str, Any], ir["confidence"])
 
     assert meta["game"] == "chrono-trigger"
     assert source["slot"] == 0
@@ -395,6 +394,12 @@ def test_adapter_extracts_core_ir_fields() -> None:
     assert progress["position"] == {"x": 0x56, "y": 0x78}
     assert inventory["native_items"] == []
     assert inventory["mapping_ready"] is True
+
+
+def test_adapter_assigns_core_field_confidence() -> None:
+    ir = _extract_ir()
+    confidence = cast(dict[str, Any], ir["confidence"])
+
     assert confidence["canonical.characters"] == "provisional"
     assert confidence["canonical.characters.stats"] == "confirmed"
     assert confidence["canonical.characters.equipment"] == "confirmed"

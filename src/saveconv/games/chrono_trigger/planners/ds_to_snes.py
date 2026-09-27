@@ -36,8 +36,8 @@ from saveconv.games.chrono_trigger.planners.common import (
     planner_meta,
 )
 from saveconv.games.chrono_trigger.planners.party_state import (
+    active_party_writes,
     guard_party_reordering,
-    target_active_party_indices,
 )
 from saveconv.games.chrono_trigger.planners.reverse_characters import ReverseCharactersPlanner
 from saveconv.games.chrono_trigger.planners.reverse_inventory import ReverseInventoryPlanner
@@ -109,21 +109,13 @@ class ReverseNamesPlanner:
                 encode_snes_name(normalized)
             except SnesAdapterError as exc:
                 reason = f"name cannot be represented in SNES: {exc}; preserving target name"
-                target_name = None
-                if isinstance(target, ChronoTriggerIr):
-                    target_names = target.canonical["names"]
-                    target_name = (
-                        target_names["epoch"]
-                        if index == len(CHARACTER_NAMES)
-                        else cast(str | None, target_names["characters"][CHARACTER_NAMES[index]])
-                    )
                 losses.append(
                     PlanLoss(
                         field=field,
                         class_="lossy",
                         reason=reason,
                         source_value=original,
-                        written_value=target_name,
+                        written_value=_retained_name(target, index),
                     )
                 )
                 issues.append(
@@ -174,6 +166,15 @@ class ReverseNamesPlanner:
             preserved_target_features=tuple(preserved),
             assumptions=tuple(assumptions),
         )
+
+
+def _retained_name(target: object, index: int) -> str | None:
+    if not isinstance(target, ChronoTriggerIr):
+        return None
+    names = target.canonical["names"]
+    if index == len(CHARACTER_NAMES):
+        return names["epoch"]
+    return cast(str | None, names["characters"][CHARACTER_NAMES[index]])
 
 
 def _normalize_full_width_name(text: str) -> str:
@@ -376,20 +377,8 @@ class ReversePartyPlanner:
         preserved = guard_party_reordering(source, target, meta)
         if preserved is not None:
             return preserved
-        assert isinstance(target, ChronoTriggerIr)
-        indices = target_active_party_indices(target)
-        assert indices is not None
-        writes = tuple(
-            PatchWrite(
-                space="slot",
-                field=f"canonical.party.active[{index}]",
-                offset=PARTY_OFFSET + index,
-                length=1,
-                encoding="u8",
-                planner=self.field_group,
-                value_preview=value,
-            )
-            for index, value in zip(indices, encoded_party, strict=True)
+        writes = active_party_writes(
+            target, encoded_party, offset=PARTY_OFFSET, planner=self.field_group
         )
         return exact_write_plan(meta, field_group=self.field_group, writes=writes)
 

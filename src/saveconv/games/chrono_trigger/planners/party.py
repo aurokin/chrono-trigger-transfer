@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-from saveconv.core.plans.conversion_plan import PatchWrite
 from saveconv.core.policies.capability_profiles import CapabilityProfile
 from saveconv.core.policies.mismatch_policy import ConversionPolicy
 from saveconv.games.chrono_trigger.adapters.ds import PARTY_OFFSET
@@ -14,8 +13,8 @@ from saveconv.games.chrono_trigger.planners.common import (
     preserve_target_plan,
 )
 from saveconv.games.chrono_trigger.planners.party_state import (
+    active_party_writes,
     guard_party_reordering,
-    target_active_party_indices,
 )
 from saveconv.games.chrono_trigger.verified_party import PARTY_NAME_TO_ID
 
@@ -84,19 +83,7 @@ class PartyPlanner:
         preserved = guard_party_reordering(source_ir, target, meta)
         if preserved is not None:
             return preserved
-        assert isinstance(target, ChronoTriggerIr)
-        indices = target_active_party_indices(target)
-        assert indices is not None
-        writes = tuple(
-            PatchWrite(
-                space="slot",
-                field=f"canonical.party.active[{index}]",
-                offset=PARTY_OFFSET + index,
-                length=1,
-                encoding="u8",
-                planner=self.field_group,
-                value_preview=value,
-            )
-            for index, value in zip(indices, encoded_party, strict=True)
+        writes = active_party_writes(
+            target, encoded_party, offset=PARTY_OFFSET, planner=self.field_group
         )
         return exact_write_plan(meta, field_group=self.field_group, writes=writes)

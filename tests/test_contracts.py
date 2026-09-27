@@ -552,10 +552,6 @@ def test_conversion_report_serializes_schema_shape() -> None:
     unresolved_decision_requests = cast(
         list[dict[str, Any]], payload["unresolved_decision_requests"]
     )
-    template_compatibility = cast(dict[str, Any], payload["template_compatibility"])
-    template_selection = cast(dict[str, Any], payload["template_selection"])
-    template_band_validation = cast(dict[str, Any], payload["template_band_validation"])
-    sidecar_recommendation = cast(dict[str, Any], payload["sidecar_recommendation"])
 
     assert payload["status"] == "warning"
     assert list(payload.keys())[:3] == ["status", "meta", "outcome_summary"]
@@ -565,13 +561,6 @@ def test_conversion_report_serializes_schema_shape() -> None:
     assert preserved_target_features[0]["class"] == "preserve_target"
     assert unresolved_decision_requests[0]["decision_id"] == "inventory.policy"
     assert payload["preserved_regions"] == ["header", "slot0"]
-    assert template_compatibility["classification"] == "compatible"
-    assert template_compatibility["score"] == 100
-    assert template_compatibility["source_band"]["band_id"] == "early_present"
-    assert template_compatibility["target_band"]["band_id"] == "early_present"
-    assert template_selection["template_id"] == "gbatemp_jp_slot1"
-    assert template_selection["family_id"] == "gbatemp_jp"
-    assert template_selection["slot_number"] == 1
     assert payload["outcome_summary"] == {
         "transferred": ["names", "resources", "party"],
         "preserved": ["extras"],
@@ -585,6 +574,21 @@ def test_conversion_report_serializes_schema_shape() -> None:
         "resolution_status": "needs_decision",
         "continuation_status": "risky",
     }
+    _assert_report_template_metadata(payload)
+
+
+def _assert_report_template_metadata(payload: dict[str, Any]) -> None:
+    template_compatibility = cast(dict[str, Any], payload["template_compatibility"])
+    template_selection = cast(dict[str, Any], payload["template_selection"])
+    template_band_validation = cast(dict[str, Any], payload["template_band_validation"])
+    sidecar_recommendation = cast(dict[str, Any], payload["sidecar_recommendation"])
+    assert template_compatibility["classification"] == "compatible"
+    assert template_compatibility["score"] == 100
+    assert template_compatibility["source_band"]["band_id"] == "early_present"
+    assert template_compatibility["target_band"]["band_id"] == "early_present"
+    assert template_selection["template_id"] == "gbatemp_jp_slot1"
+    assert template_selection["family_id"] == "gbatemp_jp"
+    assert template_selection["slot_number"] == 1
     assert template_selection["active_party"] == ["Crono"]
     assert template_selection["auto_selected"] is True
     assert template_selection["selection_policy"]["action"] == "allow"

@@ -367,6 +367,13 @@ def test_checkpoint_complete_plans_write_only_declared_bytes(
         feature.field == "canonical.progress.story_state.other_flags"
         for feature in plan.preserved_target_features
     )
+    _assert_checkpoint_output(template, plan, fmt, expected)
+
+
+def _assert_checkpoint_output(
+    template: bytes, plan: ConversionPlan, fmt: str, expected: dict[int, int]
+) -> None:
+    layout = CATHEDRAL_CHECKPOINT_LAYOUTS[fmt]
     base = (0x28 if fmt == "ds-raw" else 0) + 2 * layout.size
     if fmt == "ds-raw":
         output = DsSlotWriter().apply_plan(template, plan)

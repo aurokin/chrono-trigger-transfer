@@ -6,6 +6,7 @@ from typing import cast
 
 from saveconv.core.plans.conversion_plan import (
     ConversionPlan,
+    PatchWrite,
     PlanIssue,
     PlanLoss,
     PlanMeta,
@@ -15,13 +16,7 @@ from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
 from saveconv.games.chrono_trigger.verified_party import PARTY_ID_TO_NAME, PARTY_INACTIVE_IDS
 
 
-def target_active_party_indices(target: ChronoTriggerIr) -> tuple[int, ...] | None:
-    """Retain native inactive identities and holes; sparse parties need raw positions."""
-
-    active = target.canonical["party"]["active"]
-    raw = target.native["source"]["format_specific"].get("party_ids")
-    if raw is None:
-        return (0, 1, 2) if len(active) == 3 else None
+def _native_party_ids(raw: object) -> list[int] | None:
     if not isinstance(raw, list):
         return None
     values = cast(list[object], raw)
@@ -32,10 +27,45 @@ def target_active_party_indices(target: ChronoTriggerIr) -> tuple[int, ...] | No
         if type(value) is not int or value not in PARTY_ID_TO_NAME.keys() | PARTY_INACTIVE_IDS:
             return None
         ids.append(value)
+    return ids
+
+
+def target_active_party_indices(target: ChronoTriggerIr) -> tuple[int, ...] | None:
+    """Retain native inactive identities and holes; sparse parties need raw positions."""
+
+    active = target.canonical["party"]["active"]
+    raw = target.native["source"]["format_specific"].get("party_ids")
+    if raw is None:
+        return (0, 1, 2) if len(active) == 3 else None
+    ids = _native_party_ids(raw)
+    if ids is None:
+        return None
     indices = tuple(index for index, value in enumerate(ids) if value in PARTY_ID_TO_NAME)
     if [PARTY_ID_TO_NAME[ids[index]] for index in indices] != active:
         return None
     return indices
+
+
+def active_party_writes(
+    target: object, encoded_party: tuple[int, ...], *, offset: int, planner: str
+) -> tuple[PatchWrite, ...]:
+    """Place an already guarded reorder into the template's active positions."""
+
+    assert isinstance(target, ChronoTriggerIr)
+    indices = target_active_party_indices(target)
+    assert indices is not None
+    return tuple(
+        PatchWrite(
+            space="slot",
+            field=f"canonical.party.active[{index}]",
+            offset=offset + index,
+            length=1,
+            encoding="u8",
+            planner=planner,
+            value_preview=value,
+        )
+        for index, value in zip(indices, encoded_party, strict=True)
+    )
 
 
 def guard_party_reordering(

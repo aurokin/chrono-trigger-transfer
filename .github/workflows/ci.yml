@@ -31,5 +31,8 @@ jobs:
       - name: Type check
         run: uv run basedpyright
 
+      - name: Complexity
+        run: uv run xenon --max-absolute C --max-modules B --max-average A src tests
+
       - name: Test
         run: uv run pytest -q

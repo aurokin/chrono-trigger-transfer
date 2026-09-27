@@ -1037,7 +1037,6 @@ def test_v2_end_to_end_writes_confirmed_fields_and_preserves_blocked_ones() -> N
         CHAR_LEVEL_OFFSET,
         CHAR_WEAPON_OFFSET,
         CONSUMABLES_OFFSET,
-        KEY_ITEMS_OFFSET,
         MAP_ID_OFFSET,
         STATUS_BLOCK_OFFSET,
         TIMER_MIRROR_OFFSET,
@@ -1205,6 +1204,24 @@ def test_v2_end_to_end_writes_confirmed_fields_and_preserves_blocked_ones() -> N
     map_abs = ds_abs(1, MAP_ID_OFFSET)
     assert out[map_abs : map_abs + 2] == raw[map_abs : map_abs + 2]
 
+    _assert_v2_merged_inventory(out)
+
+    # Untouched slots preserved
+    assert (
+        out[ds_abs(0, 0) : ds_abs(0, 0) + SLOT_SIZE] == raw[ds_abs(0, 0) : ds_abs(0, 0) + SLOT_SIZE]
+    )
+    assert (
+        out[ds_abs(2, 0) : ds_abs(2, 0) + SLOT_SIZE] == raw[ds_abs(2, 0) : ds_abs(2, 0) + SLOT_SIZE]
+    )
+
+
+def _assert_v2_merged_inventory(out: bytes) -> None:
+    from saveconv.games.chrono_trigger.adapters.ds import (
+        CONSUMABLES_OFFSET,
+        KEY_ITEMS_OFFSET,
+        WEAPONS_OFFSET,
+    )
+
     # Inventory merged
     cons_abs = ds_abs(1, CONSUMABLES_OFFSET)
     weap_abs = ds_abs(1, WEAPONS_OFFSET)
@@ -1224,11 +1241,3 @@ def test_v2_end_to_end_writes_confirmed_fields_and_preserves_blocked_ones() -> N
     assert out[cons_abs + 8 : cons_abs + 12] == b"\x00\x00\x00\x00"
     assert out[key_abs : key_abs + 4] == b"\x00\x00\x00\x00"
     assert out[key_abs + 4 : key_abs + 8] == b"\x00\x00\x00\x00"
-
-    # Untouched slots preserved
-    assert (
-        out[ds_abs(0, 0) : ds_abs(0, 0) + SLOT_SIZE] == raw[ds_abs(0, 0) : ds_abs(0, 0) + SLOT_SIZE]
-    )
-    assert (
-        out[ds_abs(2, 0) : ds_abs(2, 0) + SLOT_SIZE] == raw[ds_abs(2, 0) : ds_abs(2, 0) + SLOT_SIZE]
-    )

@@ -15,6 +15,7 @@ from saveconv.games.chrono_trigger.ir import (
     ChronoTriggerIr,
     FormatSpecificDict,
     MetaDict,
+    NamesCanonicalDict,
     NamesCharactersDict,
     NativeDict,
     OpaqueDict,
@@ -217,27 +218,6 @@ class SnesSaveAdapter:
         gold = read_u24le(slot.data, GOLD_OFFSET)
         position = None if empty_slot else build_position(slot.data)
         active_party = [] if empty_slot else list(party.active)
-        names_confidence = (
-            "unknown"
-            if empty_slot
-            else ("provisional" if names_have_unknown_bytes(names) else "confirmed")
-        )
-        resource_confidence = "unknown" if empty_slot else "confirmed"
-        party_confidence = (
-            "unknown" if empty_slot else ("confirmed" if not party.unknown_ids else "provisional")
-        )
-        character_confidence = "unknown" if empty_slot else "provisional"
-        character_field_confidence = "unknown" if empty_slot else "confirmed"
-        progress_position_confidence = "unknown" if empty_slot else "confirmed"
-        name_characters: NamesCharactersDict = {
-            "Crono": None if empty_slot else names[0],
-            "Marle": None if empty_slot else names[1],
-            "Lucca": None if empty_slot else names[2],
-            "Robo": None if empty_slot else names[3],
-            "Frog": None if empty_slot else names[4],
-            "Ayla": None if empty_slot else names[5],
-            "Magus": None if empty_slot else names[6],
-        }
         canonical_characters: CharactersCanonicalDict = {
             "Crono": characters["Crono"].to_dict(),
             "Marle": characters["Marle"].to_dict(),
@@ -270,10 +250,7 @@ class SnesSaveAdapter:
             "warnings": warnings,
         }
         canonical: CanonicalDict = {
-            "names": {
-                "characters": name_characters,
-                "epoch": None if empty_slot else names[7],
-            },
+            "names": _canonical_names(names, empty_slot),
             "resources": {
                 "gold": None if empty_slot else gold,
                 # Native save count wraps at 0xFF; preserve the raw byte value.
@@ -352,35 +329,66 @@ class SnesSaveAdapter:
             meta=meta,
             canonical=canonical,
             native=native,
-            confidence={
-                "canonical.names": names_confidence,
-                "canonical.resources.gold": resource_confidence,
-                "canonical.resources.save_count": resource_confidence,
-                "canonical.resources.silver_points": resource_confidence,
-                "canonical.resources.cat_food": resource_confidence,
-                "canonical.party.active": party_confidence,
-                "canonical.characters": character_confidence,
-                "canonical.characters.level": character_field_confidence,
-                "canonical.characters.exp": character_field_confidence,
-                "canonical.characters.next_level_exp": character_field_confidence,
-                "canonical.characters.total_tp": character_field_confidence,
-                "canonical.characters.next_tech_tp": character_field_confidence,
-                "canonical.techs": character_field_confidence,
-                "canonical.characters.current_hp": character_field_confidence,
-                "canonical.characters.max_hp": character_field_confidence,
-                "canonical.characters.base_max_hp": character_field_confidence,
-                "canonical.characters.current_mp": character_field_confidence,
-                "canonical.characters.max_mp": character_field_confidence,
-                "canonical.characters.stats": character_field_confidence,
-                "canonical.characters.equipment": character_field_confidence,
-                "canonical.inventory": "unknown" if empty_slot else "confirmed",
-                "canonical.progress.timer": "unknown" if empty_slot else "derived",
-                "canonical.progress.world": "unknown" if empty_slot else "provisional",
-                "canonical.progress.position": progress_position_confidence,
-                "canonical.progress.story_state": "unknown",
-            },
+            confidence=_slot_confidence(empty_slot, names, party),
             opaque=opaque,
         )
+
+
+def _canonical_names(names: tuple[str, ...], empty_slot: bool) -> NamesCanonicalDict:
+    name_characters: NamesCharactersDict = {
+        "Crono": None if empty_slot else names[0],
+        "Marle": None if empty_slot else names[1],
+        "Lucca": None if empty_slot else names[2],
+        "Robo": None if empty_slot else names[3],
+        "Frog": None if empty_slot else names[4],
+        "Ayla": None if empty_slot else names[5],
+        "Magus": None if empty_slot else names[6],
+    }
+    return {"characters": name_characters, "epoch": None if empty_slot else names[7]}
+
+
+def _slot_confidence(
+    empty_slot: bool, names: tuple[str, ...], party: DecodedParty
+) -> dict[str, str]:
+    names_confidence = (
+        "unknown"
+        if empty_slot
+        else ("provisional" if names_have_unknown_bytes(names) else "confirmed")
+    )
+    resource_confidence = "unknown" if empty_slot else "confirmed"
+    party_confidence = (
+        "unknown" if empty_slot else ("confirmed" if not party.unknown_ids else "provisional")
+    )
+    character_confidence = "unknown" if empty_slot else "provisional"
+    character_field_confidence = "unknown" if empty_slot else "confirmed"
+    progress_position_confidence = "unknown" if empty_slot else "confirmed"
+    return {
+        "canonical.names": names_confidence,
+        "canonical.resources.gold": resource_confidence,
+        "canonical.resources.save_count": resource_confidence,
+        "canonical.resources.silver_points": resource_confidence,
+        "canonical.resources.cat_food": resource_confidence,
+        "canonical.party.active": party_confidence,
+        "canonical.characters": character_confidence,
+        "canonical.characters.level": character_field_confidence,
+        "canonical.characters.exp": character_field_confidence,
+        "canonical.characters.next_level_exp": character_field_confidence,
+        "canonical.characters.total_tp": character_field_confidence,
+        "canonical.characters.next_tech_tp": character_field_confidence,
+        "canonical.techs": character_field_confidence,
+        "canonical.characters.current_hp": character_field_confidence,
+        "canonical.characters.max_hp": character_field_confidence,
+        "canonical.characters.base_max_hp": character_field_confidence,
+        "canonical.characters.current_mp": character_field_confidence,
+        "canonical.characters.max_mp": character_field_confidence,
+        "canonical.characters.stats": character_field_confidence,
+        "canonical.characters.equipment": character_field_confidence,
+        "canonical.inventory": "unknown" if empty_slot else "confirmed",
+        "canonical.progress.timer": "unknown" if empty_slot else "derived",
+        "canonical.progress.world": "unknown" if empty_slot else "provisional",
+        "canonical.progress.position": progress_position_confidence,
+        "canonical.progress.story_state": "unknown",
+    }
 
 
 def validate_file_size(raw_bytes: bytes) -> None:

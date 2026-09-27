@@ -158,20 +158,6 @@ def apply_cathedral_checkpoint(
 
 def _matches_reference(ir: ChronoTriggerIr, format_id: str, stage: _Stage) -> bool:
     state = ir.native["source"]["format_specific"].get("cathedral_checkpoint")
-    names = {
-        "pre": ("pre",),
-        "post": ("post",),
-        "post_organ": (
-            ("post_organ", "post_organ_return")
-            if format_id == "snes-raw"
-            else ("post_organ", "post_organ_treasure_return")
-        ),
-        "post_rescue": (
-            ("post_rescue", "post_rescue_return")
-            if format_id == "ds-raw"
-            else ("post_rescue",)
-        ),
-    }[stage]
     return (
         ir.meta["source"]["format"] == format_id
         and ir.meta["checksum_valid"] is True
@@ -183,12 +169,28 @@ def _matches_reference(ir: ChronoTriggerIr, format_id: str, stage: _Stage) -> bo
         )
         and isinstance(cast(dict[str, object], state).get("hall_encounters_suppressed"), bool)
         and cast(dict[str, object], state).get("fingerprint_sha256")
-        in {
-            value
-            for name, value in CATHEDRAL_CHECKPOINT_FINGERPRINTS[format_id].items()
-            if name in names
-        }
+        in _reference_fingerprints(format_id, stage)
     )
+
+
+def _reference_fingerprints(format_id: str, stage: _Stage) -> set[str]:
+    names = {
+        "pre": ("pre",),
+        "post": ("post",),
+        "post_organ": (
+            ("post_organ", "post_organ_return")
+            if format_id == "snes-raw"
+            else ("post_organ", "post_organ_treasure_return")
+        ),
+        "post_rescue": (
+            ("post_rescue", "post_rescue_return") if format_id == "ds-raw" else ("post_rescue",)
+        ),
+    }[stage]
+    return {
+        value
+        for name, value in CATHEDRAL_CHECKPOINT_FINGERPRINTS[format_id].items()
+        if name in names
+    }
 
 
 def _guard_failure(
@@ -217,6 +219,10 @@ def _guard_failure(
     if inventory_failure is not None:
         return inventory_failure
 
+    return _coupled_state_guard_failure(plan)
+
+
+def _coupled_state_guard_failure(plan: ConversionPlan) -> str | None:
     fields = {write.field for write in plan.writes}
     if not _required_coupled_fields().issubset(fields):
         return (
@@ -340,7 +346,19 @@ def _inventory_guard_failure(
     if any(block.group == "inventory" for block in plan.blocked_field_groups):
         return "Checkpoint inventory validation failed"
     inventory_fields = {write.field for write in plan.writes if write.planner == "inventory"}
-    if profile.target_format == "ds-raw":
+    required = _required_inventory_fields(target, profile.target_format)
+    if not required.issubset(inventory_fields):
+        return "Checkpoint requires complete ordinary inventory writes"
+    for item in (*plan.losses, *plan.preserved_target_features):
+        if item.field.startswith("canonical.inventory") and not item.field.startswith(
+            "canonical.inventory.key_item"
+        ):
+            return "Checkpoint cannot preserve or lose ordinary source inventory"
+    return None
+
+
+def _required_inventory_fields(target: ChronoTriggerIr, target_format: str) -> set[str]:
+    if target_format == "ds-raw":
         required = {
             f"canonical.inventory.{category}[{index}].{field}"
             for category, _, capacity in INVENTORY_LAYOUT
@@ -359,11 +377,4 @@ def _inventory_guard_failure(
             if index not in keys
             for field in ("snes_id", "count")
         }
-    if not required.issubset(inventory_fields):
-        return "Checkpoint requires complete ordinary inventory writes"
-    for item in (*plan.losses, *plan.preserved_target_features):
-        if item.field.startswith("canonical.inventory") and not item.field.startswith(
-            "canonical.inventory.key_item"
-        ):
-            return "Checkpoint cannot preserve or lose ordinary source inventory"
-    return None
+    return required

@@ -118,6 +118,26 @@ def _preservation_losses(
 
     source_techs = source.canonical.get("techs")
     target_techs = target.canonical.get("techs") if isinstance(target, ChronoTriggerIr) else None
+    entries = _learned_tech_differences(source_techs, target_techs)
+    entries.extend(_tp_differences(source, target))
+    reported = {loss.field for loss in losses}
+    losses.extend(
+        PlanLoss(
+            field=field,
+            class_="lossy",
+            reason=reason,
+            source_value=value,
+            written_value=retained,
+            severity="warning",
+        )
+        for field, value, retained in entries
+        if field not in reported
+    )
+
+
+def _learned_tech_differences(
+    source_techs: TechsCanonicalDict | None, target_techs: TechsCanonicalDict | None
+) -> list[tuple[str, object, object]]:
     entries: list[tuple[str, object, object]] = []
     if source_techs is not None:
         arrays: tuple[tuple[_ArrayKey, int], ...] = (
@@ -139,6 +159,11 @@ def _preservation_losses(
         if retained_access is None or access & 0x7F != retained_access & 0x7F:
             entries.append(("canonical.techs.magic_access_mask", access, retained_access))
 
+    return entries
+
+
+def _tp_differences(source: ChronoTriggerIr, target: object) -> list[tuple[str, object, object]]:
+    entries: list[tuple[str, object, object]] = []
     for name in snes.CHARACTER_NAMES:
         character = cast(CharacterCanonicalDict, source.canonical["characters"][name])
         target_character: CharacterCanonicalDict = (
@@ -152,19 +177,7 @@ def _preservation_losses(
             retained = target_character.get(field)
             if value is not None and value != retained:
                 entries.append((f"canonical.characters.{name}.{field}", value, retained))
-    reported = {loss.field for loss in losses}
-    losses.extend(
-        PlanLoss(
-            field=field,
-            class_="lossy",
-            reason=reason,
-            source_value=value,
-            written_value=retained,
-            severity="warning",
-        )
-        for field, value, retained in entries
-        if field not in reported
-    )
+    return entries
 
 
 def _preservation_reason(

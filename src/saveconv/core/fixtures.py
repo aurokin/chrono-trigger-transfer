@@ -182,9 +182,7 @@ def _require_string_list(
     out: list[str] = []
     for index, item in enumerate(value):
         if not isinstance(item, str) or item == "":
-            raise FixtureManifestError(
-                f"{context}.{key}[{index}] must be a non-empty string"
-            )
+            raise FixtureManifestError(f"{context}.{key}[{index}] must be a non-empty string")
         out.append(item)
     if len(out) < minimum_length:
         raise FixtureManifestError(
@@ -396,9 +394,7 @@ def _require_int_list(
     out: list[int] = []
     for index, item in enumerate(value):
         if not isinstance(item, int) or isinstance(item, bool) or item < minimum:
-            raise FixtureManifestError(
-                f"{context}.{key}[{index}] must be an integer >= {minimum}"
-            )
+            raise FixtureManifestError(f"{context}.{key}[{index}] must be an integer >= {minimum}")
         out.append(item)
     return out
 
@@ -762,15 +758,17 @@ def _derive_ds_slot_summary(raw_bytes: bytes) -> dict[str, object]:
     adapter = DsSaveAdapter()
     save_file = adapter.parse(raw_bytes)
     occupied_slots = [
-        slot.index + 1
-        for slot in save_file.slots
-        if _is_meaningful_ds_slot_payload(slot.data)
+        slot.index + 1 for slot in save_file.slots if _is_meaningful_ds_slot_payload(slot.data)
     ]
     derived: dict[str, object] = {
         "slot_count": DS_SLOT_COUNT,
         "occupied_slots": occupied_slots,
     }
     return derived
+
+
+def _is_replacement_text(text: str) -> bool:
+    return bool(text) and all(character == "\ufffd" for character in text)
 
 
 def _is_meaningful_ds_slot_payload(slot_bytes: bytes) -> bool:
@@ -804,15 +802,8 @@ def _is_meaningful_ds_slot_payload(slot_bytes: bytes) -> bool:
             "cat_food": 0xFF,
         }
         and party_ids == [0xFF, 0xFF, 0xFF]
-        and epoch_name != ""
-        and all(character == "\ufffd" for character in epoch_name)
-        and all(name != "" and all(character == "\ufffd" for character in name) for name in names)
+        and _is_replacement_text(epoch_name)
+        and all(_is_replacement_text(name) for name in names)
     ):
         return False
-    if any(value != 0 for value in resources.values()):
-        return True
-    if epoch_name != "":
-        return True
-    if any(name != "" for name in names):
-        return True
-    return any(value != 0 for value in party_ids)
+    return any(resources.values()) or bool(epoch_name) or any(names) or any(party_ids)

@@ -90,28 +90,10 @@ class ReverseInventoryPlanner:
                 reason="shared and preserved template items exceed SNES capacity",
             )
 
-        writes: list[PatchWrite] = []
-        for index in range(INVENTORY_SIZE):
-            snes_id, count = entries[index] if index < len(entries) else (0, 0)
-            for name, base, value in (
-                ("snes_id", ITEM_TYPE_OFFSET, snes_id),
-                ("count", ITEM_COUNT_OFFSET, count),
-            ):
-                writes.append(
-                    PatchWrite(
-                        space="slot",
-                        field=f"canonical.inventory.native_items[{index}].{name}",
-                        offset=base + index,
-                        length=1,
-                        encoding="u8",
-                        planner=self.field_group,
-                        value_preview=value,
-                    )
-                )
         return ConversionPlan(
             meta=meta,
             owned_field_groups=(self.field_group,),
-            writes=tuple(writes),
+            writes=_inventory_writes(entries, planner=self.field_group),
             losses=tuple(losses),
             issues=tuple(
                 PlanIssue(
@@ -133,6 +115,30 @@ class ReverseInventoryPlanner:
                 ),
             ),
         )
+
+
+def _inventory_writes(entries: list[tuple[int, int]], *, planner: str) -> tuple[PatchWrite, ...]:
+    """Replace both fixed-size arrays, clearing the unused tail of the bag."""
+
+    writes: list[PatchWrite] = []
+    for index in range(INVENTORY_SIZE):
+        snes_id, count = entries[index] if index < len(entries) else (0, 0)
+        for name, base, value in (
+            ("snes_id", ITEM_TYPE_OFFSET, snes_id),
+            ("count", ITEM_COUNT_OFFSET, count),
+        ):
+            writes.append(
+                PatchWrite(
+                    space="slot",
+                    field=f"canonical.inventory.native_items[{index}].{name}",
+                    offset=base + index,
+                    length=1,
+                    encoding="u8",
+                    planner=planner,
+                    value_preview=value,
+                )
+            )
+    return tuple(writes)
 
 
 def _read_items(

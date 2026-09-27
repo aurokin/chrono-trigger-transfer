@@ -72,8 +72,9 @@ records and gameplay observations remain separate evidence. A future route
 runner should grow from repeated stable routes; arbitrary frame delays are not
 a portable gameplay test.
 
-The repository-wide Xenon gate has existing complexity debt tracked in CT-025;
-keep that separate from the fair-history behavior change.
+CT-025 is complete: the repository-wide Xenon absolute C, module B and average A
+gate passes and runs in CI. The refactor preserves conversion decisions, reports
+and byte ownership; native gameplay acceptance remains a separate gate.
 
 ## Gate for every new progression family
 

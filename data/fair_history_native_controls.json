@@ -1,6 +1,6 @@
 {
   "date": "2026-09-27",
-  "scope": "Native fair-history producer controls: both Pendant orders on DS and Pendant-first on SNES. No conversion, full cross-platform branch matrix or trial continuation acceptance.",
+  "scope": "Native fair-history producer controls: both Pendant orders on SNES and DS. No conversion or trial continuation acceptance.",
   "method": "Isolated emulator instances, native New Game and ordinary controller input. No RAM/save patch, savestate or cheat. Captures are read-only. Frozen pre-fair saves were loaded in new emulator processes.",
   "baselines": {
     "snes": {
@@ -101,7 +101,7 @@
         "after": 4
       }
     ],
-    "interpretation": "Matches independently traced order-dependent producers. The separate same-platform DS branch corroborates both orders; SNES check-first is not yet exercised."
+    "interpretation": "Matches independently traced order-dependent producers. Both orders are now exercised on each platform; paired pickup and joined event buffers agree across SNES and DS. See snes_check_first_pickup and pendant_order_matrix."
   },
   "reload_checks": {
     "manifest": "data/fair_history_reload_cases.json",
@@ -242,8 +242,8 @@
     }
   },
   "remaining": [
-    "SNES check-first control; remaining lunch/cat, candy, refusal/sale, currency and Telepod controls.",
-    "Full trial/flashback/downstream consequences and converted continuation remain unverified."
+    "Lunch/cat, candy, refusal/sale, currency and Telepod native controls.",
+    "Native trial/flashback/prison observations and converted continuation remain unverified; bounded static audit is data/trial_prison_evidence.json."
   ],
   "joined_saves": {
     "snes": {
@@ -327,13 +327,6 @@
       "names_limit": "Default character names retained.",
       "limits": "Eight character-byte differences excluded. Lunch, currency gameplay, Telepod and trial not exercised; pending candy bit08 remains set."
     },
-    "snes_to_ds_check_first_event_differences": [
-      {
-        "event_offset": 85,
-        "before": 26,
-        "after": 12
-      }
-    ],
     "ds_pendant_first": {
       "save": {
         "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/pendant-first-game-saved.sav",
@@ -381,7 +374,55 @@
         "before": 12,
         "after": 26
       }
-    ]
+    ],
+    "snes_pendant_first_to_ds_check_first_event_differences": [
+      {
+        "event_offset": 85,
+        "before": 26,
+        "after": 12
+      }
+    ],
+    "snes_check_first": {
+      "save": {
+        "path": "local-data/runtime-probe/fair-history-next-20260927/snes-runtime/check-first.srm",
+        "sha256": "dae89b636c30591c3795270e53eaf4c0ab6c7fbfc0139b9ac1cfe1d1d1fa5ad1",
+        "slot": 1
+      },
+      "reload_case": "fair-native-snes-check-first-joined",
+      "story_counter": 8,
+      "event54": 0,
+      "event55": 12,
+      "world": 496,
+      "xy": [
+        53,
+        29
+      ],
+      "gold": 400,
+      "save_count": 2,
+      "roster_hex": "000180808080808080",
+      "joined_mask": 192,
+      "event_differences_from_pendant_pickup": [
+        {
+          "event_offset": 0,
+          "before": 6,
+          "after": 8
+        },
+        {
+          "event_offset": 84,
+          "before": 96,
+          "after": 0
+        },
+        {
+          "event_offset": 85,
+          "before": 4,
+          "after": 12
+        }
+      ],
+      "event_differences_on_fresh_reload": [],
+      "names_limit": "Original blank Crono and leading-space Lucca names persist; default Marle retained. Earlier Pendant-first SNES branch renamed Marle through normal UI.",
+      "limits": "No lunch, currency, Telepod or trial; pending candy08 remains set."
+    },
+    "snes_check_first_to_ds_check_first_event_differences": []
   },
   "ds_same_platform_contrast": {
     "baseline": {
@@ -430,5 +471,75 @@
     "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/runtime-report.json",
     "sha256": "7f2cf589fa11d6c7da020b6b3b9109a4f6d7606e538217fa2b45a2e3267991e5"
   },
-  "all_owned_runtime_processes_stopped": true
+  "all_owned_runtime_processes_stopped": true,
+  "isolated_snes_check_marle": {
+    "before": {
+      "path": "local-data/runtime-probe/fair-history-next-20260927/snes-runtime/before-marle-check-events.bin",
+      "sha256": "94bf86f2785913bfa27548993ecf70e338a2a681e276ad10cef86e7d51e8d403"
+    },
+    "after": {
+      "path": "local-data/runtime-probe/fair-history-next-20260927/snes-runtime/checked-marle-events.bin",
+      "sha256": "1244f243891efd18090b6db1bb4e864322ab905065268e5a2b97c3287cde9773"
+    },
+    "event_differences": [
+      {
+        "event_offset": 85,
+        "before": 0,
+        "after": 4
+      }
+    ],
+    "observation": "Checking Marle before pickup changes only55 from00 to04. Pendant remains absent."
+  },
+  "snes_check_first_pickup": {
+    "events": {
+      "path": "local-data/runtime-probe/fair-history-next-20260927/snes-runtime/checked-pendant-events.bin",
+      "sha256": "e56b83c6934d536c1cd918d1dc238ed69ba3e65c307e40a5bf3188f4cd7b1a86"
+    },
+    "inventory": {
+      "path": "local-data/runtime-probe/fair-history-next-20260927/snes-runtime/checked-pendant-inventory.bin",
+      "sha256": "8166e6d794f6f17be3357050f399030e55046d3bcc081c3f39320c872122ec39"
+    },
+    "pendant_id": 214,
+    "pendant_quantity": 1,
+    "event_differences_from_check": [
+      {
+        "event_offset": 84,
+        "before": 80,
+        "after": 96
+      }
+    ],
+    "all_event_differences_to_ds_check_first": []
+  },
+  "pendant_order_matrix": {
+    "event_region_length": 512,
+    "paired_pickup_buffers_equal": {
+      "check_first": true,
+      "pendant_first": true
+    },
+    "paired_joined_buffers_equal": {
+      "check_first": true,
+      "pendant_first": true
+    },
+    "joined_check_first_to_pendant_first_differences": [
+      {
+        "event_offset": 85,
+        "before": 12,
+        "after": 26
+      }
+    ],
+    "limit": "Whole event buffers agree for each paired route; names, location and whole saves are not claimed equal. Trial consequences remain untested."
+  },
+  "snes_check_first_runtime_provenance": {
+    "path": "local-data/runtime-probe/fair-history-next-20260927/snes-runtime/native-control-report.json",
+    "sha256": "e5b707e2fe6e4f2c373e69e3301012b030056d2554cd6437f4ce84181b431c8e"
+  },
+  "deferred_ds_lunch_control": {
+    "report": {
+      "path": "local-data/runtime-probe/fair-history-next-20260927/ds-runtime/runtime-report.json",
+      "sha256": "49fa1e2f974a84ec4ecd4f912caf19a8e240ab78c75d7d75c4766cb58fa29005"
+    },
+    "result": "Navigation limit reached without lunch interaction, currency change or new save. Final compared events/inventory/keys/gold/roster/characters/names unchanged from the verified input reload. Existing-input reload is not counted as a new control case.",
+    "remaining": "Lunch producer and downstream behavior remain unverified.",
+    "performance_limit": "Status frame counter advanced about10 per second; its relationship to emulated frames is unverified. Foreground activation did not improve this observation."
+  }
 }

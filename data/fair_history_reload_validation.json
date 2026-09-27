@@ -4,15 +4,15 @@
   "scope": "offline captured-byte comparisons; no emulator operation or gameplay validation",
   "manifest": {
     "path": "data/fair_history_reload_cases.json",
-    "sha256": "f705cd53732c22ef8cc04ca7ce3b88198e9d53941ce2c024680ce8c5af7fc8d4"
+    "sha256": "d5857a3b3c7b2309fa5227c498848d123f27cd1d2a8e13dae35cdd40f0d61a94"
   },
   "report": {
-    "path": "local-data/runtime-probe/fair-history-20260927/native-fair-final-reload-report.json",
-    "sha256": "ad939cdf3d11621cb375720dc1f60e17abca212802cb2630062ff1a50a13e44e"
+    "path": "local-data/runtime-probe/fair-history-next-20260927/native-fair-final-reload-report.json",
+    "sha256": "e17f2faa8c6c8d9f2ffa9d8c81d5365b78c340bdae3e9f63a2ba88dbb1ad622e"
   },
   "passed": true,
-  "case_count": 5,
-  "region_count": 43,
+  "case_count": 6,
+  "region_count": 53,
   "cases": [
     {
       "id": "fair-native-snes-pre-fair",
@@ -94,6 +94,24 @@
         "location_primary",
         "location_secondary",
         "location_tertiary"
+      ],
+      "observed_differences": {}
+    },
+    {
+      "id": "fair-native-snes-check-first-joined",
+      "selected_checksum_valid": true,
+      "passed": true,
+      "exact_regions": [
+        "location",
+        "inventory",
+        "characters",
+        "roster",
+        "joined",
+        "events",
+        "gold",
+        "names",
+        "techs",
+        "save_count"
       ],
       "observed_differences": {}
     }

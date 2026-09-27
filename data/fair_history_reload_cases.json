@@ -591,6 +591,133 @@
         "capture": "local-data/runtime-probe/fair-history-20260927/ds-runtime/pendant-first-fresh-reload.json",
         "limits": "Eight observed character-byte differences are excluded from exact checks. Location tuples use traced mapping; padding is unclaimed. Inventory includes keys. No trial or conversion acceptance."
       }
+    },
+    {
+      "id": "fair-native-snes-check-first-joined",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/fair-history-next-20260927/snes-runtime/check-first.srm",
+        "sha256": "dae89b636c30591c3795270e53eaf4c0ab6c7fbfc0139b9ac1cfe1d1d1fa5ad1",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-history-next-20260927/snes-runtime/check-first-reload-location.bin",
+            "sha256": "fbfbbe057001ff59ffc3428e19749dfd7884617430f1a876edd3bb2446184658"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-history-next-20260927/snes-runtime/check-first-reload-inventory.bin",
+            "sha256": "8166e6d794f6f17be3357050f399030e55046d3bcc081c3f39320c872122ec39"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-history-next-20260927/snes-runtime/check-first-reload-characters.bin",
+            "sha256": "33fdfc43753287176cbbac9bff8fe8c0c7325c84f3606895a990c949994303f8"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-history-next-20260927/snes-runtime/check-first-reload-roster.bin",
+            "sha256": "401b2229d3c5b2975746298494bcf7b4f288675ad509e439b70d7344bc05bb8e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-history-next-20260927/snes-runtime/check-first-reload-joined.bin",
+            "sha256": "e4ff5e7d7a7f08e9800a3e25cb774533cb20040df30b6ba10f956f9acd0eb3f7"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-history-next-20260927/snes-runtime/check-first-reload-events.bin",
+            "sha256": "e1378fe411ed5d6c3fb1a94954e21e63a1d2c99d0bc5e13520caceb8fcb2cc15"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-history-next-20260927/snes-runtime/check-first-reload-gold.bin",
+            "sha256": "6b8929a7db4992fee8d4d1d0dcb651a02c90b0fb24f1eecf54d399bfb00f7382"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-history-next-20260927/snes-runtime/check-first-reload-names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-history-next-20260927/snes-runtime/check-first-reload-techs.bin",
+            "sha256": "371a700d38456ee0098be85f07e98c92be3cc405ef71f35a64fba50fb4dfcff7"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-history-next-20260927/snes-runtime/check-first-reload-save_count.bin",
+            "sha256": "dbc1b4c900ffe48d575b5da5c638040125f65db0fe3e24494b76ea986457d986"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "method": "Native ordinary-controller check-first route from frozen baseline; ordinary slot1 save, new process, normal gameplay reload; read-only captures.",
+        "process_record": "local-data/runtime-probe/fair-history-next-20260927/snes-runtime/check-first-reload-process.json",
+        "limit": "No conversion or trial continuation; baseline Crono/Lucca naming differences persist, Marle default retained.",
+        "runtime_provenance": "local-data/runtime-probe/fair-history-next-20260927/snes-runtime/native-control-report.json"
+      }
     }
   ]
 }

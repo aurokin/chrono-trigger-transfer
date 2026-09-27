@@ -118,25 +118,28 @@ saves or default-name validation fixtures.
 
 The [native-control record](../../data/fair_history_native_controls.json) links
 immutable saves and captures. Checking Marle before pickup on DS changed only
-event `55` from `00` to `04`. At chapter `06`, both games had one Pendant and
-event `54=60`; their entire event buffers differed only at `55`:
+event `55` from `00` to `04`. At chapter `06`, all four routes had one Pendant and
+event `54=60`. Comparing the two orders, their event buffers differ only at `55`:
 
 | Native route | After Pendant pickup | After Marle joins and normal save/reload |
 |---|---|---|
 | SNES: Pendant first | `55=12` | `55=1A` |
+| SNES: check Marle first, replayed from the same native baseline | `55=04` | `55=0C` |
 | DS: check Marle first | `55=04` | `55=0C` |
 | DS: Pendant first, replayed from the same native baseline | `55=12` | `55=1A` |
 
-The join sets pending candy bit `08`; all three ordinary saves are chapter `08`
+The join sets pending candy bit `08`; all four ordinary saves are chapter `08`
 at world `1F0`, `(53,29)`, with 400G and save count 2. The two DS branches differ
-only at `55` across all 512 event bytes, and the SNES/DS Pendant-first event
-buffers are identical. No lunch, currency, Telepod or trial gameplay was exercised.
-SNES naming input additionally changed Marle to `Aarle`; the captured names
-reload exactly but are not default-name fixtures.
+only at `55` across all 512 event bytes. Both SNES/DS route pairs have identical
+event buffers at pickup and after joining. The SNES check-first interaction
+also isolates `55:00→04`; pickup then changes only `54:50→60`.
+SNES Pendant-first naming input changed Marle to `Aarle`; the new check-first
+branch retains Marle's default name. The original Crono/Lucca naming differences
+persist, so these are not whole-save equivalence fixtures.
 
 The [native reload manifest](../../data/fair_history_reload_cases.json) and
 [results](../../data/fair_history_reload_validation.json) use the common offline
-checker: five cases and 43 exact, nonoverlapping regions within those cases.
+checker: six cases and 53 exact, nonoverlapping regions within those cases.
 SNES baseline reload matches all ten captured regions. DS baseline
 reload matches events, inventory including keys, roster/joined state, gold,
 character names, and the mapped primary/secondary location tuples. Its eight
@@ -146,19 +149,27 @@ layouts; these are not evidence of changed location state. The baseline capture
 does not reach the third tuple, and padding is unclaimed. The runner does not
 certify gameplay or fresh-process provenance on its own.
 
-The joined SNES save also matches all ten regions. Each joined DS save adds a
+Both joined SNES saves match all ten regions. Each joined DS save adds a
 separate capture of the third location tuple; all three meaningful five-byte
 tuples match their traced save fields. Eight character-byte differences remain
 excluded in each DS case. The second DS run slowed to about 10 FPS; longer input
-waits completed the route without configuration changes. All task-owned emulator
-and caffeinate processes were stopped afterward.
+waits completed the route without configuration changes. The follow-up runs
+also showed slow status-counter advancement; whether that counter measures
+emulated or rendered frames is unverified.
+
+A DS lunch attempt stopped at a bounded navigation limit without reaching the
+interaction. It produced no new ordinary save or producer observation; compared
+events, inventory, keys, gold, roster, characters and names remained unchanged
+from its verified input reload. Its route and performance observations are linked
+from the native-control record. Lunch, currency, Telepod and trial gameplay remain
+unverified. All task-owned emulator and caffeinate processes were stopped.
 
 ## Remaining acceptance
 
-Add the SNES check-first control, then expand to the remaining fair choices,
-currency and Telepod dependencies. Actual trial observations and
-the external/downstream dependency audit are still required before proposing
-transfer ownership. Any proposed coupled write needs independent boundary
+Expand the native controls to the remaining fair choices, currency and Telepod
+dependencies. Actual trial observations and closure of the remaining indirect
+dependencies are still required before proposing transfer ownership. Any proposed
+coupled write needs independent boundary
 review and converted continuation in both directions.
 
 This work adds read mappings and corrects reports; it does not admit a new

@@ -157,9 +157,11 @@ The [runtime record](../../data/rescue_transport_validation.json) identifies
 production outputs, immutable normal saves, hashes, and separate branch reports.
 Both directions first saved and fresh-reloaded on the overworld before moving.
 The SNES reload matches all six captured regions. The DS reload matches all 512
-event bytes, inventory, keys, roster/joined, gold, names and primary location;
-its eight opaque character bytes and thirteen secondary-cache bytes change on
-load and are recorded explicitly rather than described as raw equality.
+event bytes, inventory, keys, roster/joined, gold, names and the mapped primary
+and secondary location tuples. Eight opaque character-byte differences remain
+recorded explicitly. The earlier thirteen location-cache differences came from
+comparing unlike save/RAM layouts; the [corrected reload checks](runtime-reload-validation.md)
+use the serializer's field mapping. The third tuple and padding were not checked.
 
 Separate copies re-entered and exited the castle without replaying the farewell,
 recovered Marle once (`1C→21`), completed an ordinary forest battle, saved and

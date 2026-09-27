@@ -1,0 +1,596 @@
+{
+  "version": 1,
+  "scope": "Exact frozen-save/runtime comparisons for native fair-history controls. Not a converted gameplay or whole-state equality claim.",
+  "path_base": "repository working directory",
+  "cases": [
+    {
+      "id": "fair-native-snes-pre-fair",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/fair-history-20260927/snes-runtime/baseline.srm",
+        "sha256": "51031c4553551c0536d20b2bdbbf63cd2ff1fe1405f99f54a007db6ffa11355f",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-history-20260927/snes-runtime/baseline-reload-location.bin",
+            "sha256": "28ed36738f4007fa9f2dbabdea9bbf7d569600f714c811e7569354b2f4f6b371"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-history-20260927/snes-runtime/baseline-reload-inventory.bin",
+            "sha256": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-history-20260927/snes-runtime/baseline-reload-characters.bin",
+            "sha256": "33fdfc43753287176cbbac9bff8fe8c0c7325c84f3606895a990c949994303f8"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-history-20260927/snes-runtime/baseline-reload-roster.bin",
+            "sha256": "0588395922f241fccbadf260976ba57cc0903cbcb7773fd84a871ae764afb2f1"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-history-20260927/snes-runtime/baseline-reload-joined.bin",
+            "sha256": "76be8b528d0075f7aae98d6fa57a6d3c83ae480a8469e668d7b0af968995ac71"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-history-20260927/snes-runtime/baseline-reload-events.bin",
+            "sha256": "02c8084f06520a55349ab934f85c49c4f7e3ff5e336c2e733c758314e1603de9"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-history-20260927/snes-runtime/baseline-reload-gold.bin",
+            "sha256": "6b8929a7db4992fee8d4d1d0dcb651a02c90b0fb24f1eecf54d399bfb00f7382"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-history-20260927/snes-runtime/baseline-reload-names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-history-20260927/snes-runtime/baseline-reload-techs.bin",
+            "sha256": "371a700d38456ee0098be85f07e98c92be3cc405ef71f35a64fba50fb4dfcff7"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-history-20260927/snes-runtime/baseline-reload-save_count.bin",
+            "sha256": "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "ancestry": "Native New Game; ordinary first slot1 save; fresh process reload before any fair choice.",
+        "process_record": {
+          "path": "local-data/runtime-probe/fair-history-20260927/snes-runtime/baseline-reload-process.json",
+          "sha256": "6a165242e38981db1007d964efb117d261337dd5d4a50c85f7c4fa28fdd980f6"
+        },
+        "limits": "Native control only. Normal naming-menu input left Crono blank and Lucca with leading spaces plus ca. No conversion or trial acceptance."
+      }
+    },
+    {
+      "id": "fair-native-ds-pre-fair",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+        "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/baseline-fresh-reload-events.bin",
+            "sha256": "02c8084f06520a55349ab934f85c49c4f7e3ff5e336c2e733c758314e1603de9"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/baseline-fresh-reload-inventory.bin",
+            "sha256": "590de671f8b144c3ec28a4e953a91685bb6c2a97c7c25c08d44003445bc2fe3e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/baseline-fresh-reload-roster_joined.bin",
+            "sha256": "a98e77cf2588540f9725483c3d78783df7cf80471809808da4e4d8255d383505"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/baseline-fresh-reload-gold.bin",
+            "sha256": "67f3b78be1abcf789ba8e3b174a41e54b417c8b3c1041dadd5e3db19d01730fb"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/baseline-fresh-reload-names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-history-20260927/curated-runtime/fair-native-ds-pre-fair-location_primary.bin",
+            "sha256": "2b9f5072d3faa482c5023cb891372a51d98fd16bed56096bd270c2c6479a2dd4"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-history-20260927/curated-runtime/fair-native-ds-pre-fair-location_secondary.bin",
+            "sha256": "80ce3f9c9f6eab4cb69c86fe6e7a87d7cacaf89aba73efc71e328da87b4f7c30"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "ancestry": "Native New Game; ordinary first slot1 save; fresh process68380 reloaded before any fair choice.",
+        "limits": "Native control only. Eight observed character-byte differences remain excluded. Historical 13 location differences came from an invalid contiguous save/RAM comparison, not identified state changes; primary and secondary tuples are checked using traced offsets. Third tuple and save padding unclaimed. Inventory includes keys.",
+        "observed_comparison": {
+          "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/baseline-observed-comparison.json",
+          "sha256": "bf7cd0a569379f5e6d442fb52826c57d0b97dc3c315bfe61b6cac90f9ded50ec"
+        },
+        "derived_captures": [
+          {
+            "artifact": {
+              "path": "local-data/runtime-probe/fair-history-20260927/curated-runtime/fair-native-ds-pre-fair-location_primary.bin",
+              "sha256": "2b9f5072d3faa482c5023cb891372a51d98fd16bed56096bd270c2c6479a2dd4"
+            },
+            "source": {
+              "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/baseline-fresh-reload-location.bin",
+              "sha256": "6436dfe1340890a409d5d21cdeabdc0a9e7243fdd45d4cc5d7e0553a1db38080"
+            },
+            "source_byte_offset": 0,
+            "length": 5
+          },
+          {
+            "artifact": {
+              "path": "local-data/runtime-probe/fair-history-20260927/curated-runtime/fair-native-ds-pre-fair-location_secondary.bin",
+              "sha256": "80ce3f9c9f6eab4cb69c86fe6e7a87d7cacaf89aba73efc71e328da87b4f7c30"
+            },
+            "source": {
+              "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/baseline-fresh-reload-location.bin",
+              "sha256": "6436dfe1340890a409d5d21cdeabdc0a9e7243fdd45d4cc5d7e0553a1db38080"
+            },
+            "source_byte_offset": 18,
+            "length": 5
+          }
+        ],
+        "location_mapping": "data/location_static_evidence.json: slot428\u2192runtimeobject18; slot42E\u2192object2A, five meaningful bytes each. Third tuple object30 was not captured in baseline24-byte window."
+      }
+    },
+    {
+      "id": "fair-native-snes-pendant-first-joined",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/fair-history-20260927/snes-runtime/joined.srm",
+        "sha256": "7c4eeb2d92ef86c3f6d08673493f9c730f5a5912a9ee729e24e3c5877591f88f",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-history-20260927/snes-runtime/joined-reload-location.bin",
+            "sha256": "fbfbbe057001ff59ffc3428e19749dfd7884617430f1a876edd3bb2446184658"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-history-20260927/snes-runtime/joined-reload-inventory.bin",
+            "sha256": "8166e6d794f6f17be3357050f399030e55046d3bcc081c3f39320c872122ec39"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-history-20260927/snes-runtime/joined-reload-characters.bin",
+            "sha256": "33fdfc43753287176cbbac9bff8fe8c0c7325c84f3606895a990c949994303f8"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-history-20260927/snes-runtime/joined-reload-roster.bin",
+            "sha256": "401b2229d3c5b2975746298494bcf7b4f288675ad509e439b70d7344bc05bb8e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-history-20260927/snes-runtime/joined-reload-joined.bin",
+            "sha256": "e4ff5e7d7a7f08e9800a3e25cb774533cb20040df30b6ba10f956f9acd0eb3f7"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-history-20260927/snes-runtime/joined-reload-events.bin",
+            "sha256": "d347ef925b3ebd3ef0c3e616ba01e94716865814a29d47d1770858d546dfef8e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-history-20260927/snes-runtime/joined-reload-gold.bin",
+            "sha256": "6b8929a7db4992fee8d4d1d0dcb651a02c90b0fb24f1eecf54d399bfb00f7382"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-history-20260927/snes-runtime/joined-reload-names.bin",
+            "sha256": "0d2bd79b09eeae336163ad7d9971eae486ac39921504dfe3d2bd5992df28058a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-history-20260927/snes-runtime/joined-reload-techs.bin",
+            "sha256": "371a700d38456ee0098be85f07e98c92be3cc405ef71f35a64fba50fb4dfcff7"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-history-20260927/snes-runtime/joined-reload-save_count.bin",
+            "sha256": "dbc1b4c900ffe48d575b5da5c638040125f65db0fe3e24494b76ea986457d986"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "provenance": "Native New Game on isolated original SNES ROM; normal menu slot1 save then fresh-process load; controller inputs only. No conversions, save patches or savestates.",
+        "screenshot": "local-data/runtime-probe/fair-history-20260927/snes-runtime/screenshots/ct-fair-native-260927-072853.png",
+        "limitations": [
+          "Native naming UI changed Crono toblank,Lucca tothree spaces+ca,Marle toAarle. Names remain exact save/runtime but are not default names.",
+          "Lunch/currency/Telepod/trial not exercised; pending candybit08 remainsnormaljoinedstate."
+        ]
+      }
+    },
+    {
+      "id": "fair-native-ds-check-first-joined",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/check-first-game-saved.sav",
+        "sha256": "d0f957f802d80ad1f82cac5a6bc34ef9e711dded0a0c30934de4cbe784dc86c4",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/check-first-fresh-reload-events.bin",
+            "sha256": "e1378fe411ed5d6c3fb1a94954e21e63a1d2c99d0bc5e13520caceb8fcb2cc15"
+          },
+          "length": 512,
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/check-first-fresh-reload-inventory.bin",
+            "sha256": "7e7ae63c256bd0352013151e21ed0f518cccfcd5e141260ee3bac1ab947ae044"
+          },
+          "length": 1388,
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/check-first-fresh-reload-roster_joined.bin",
+            "sha256": "7581dd8ff804fbe519ec074484a3e9ee0f0a5a0d21c4df2e98f0936fdee94e73"
+          },
+          "length": 10,
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/check-first-fresh-reload-gold.bin",
+            "sha256": "67f3b78be1abcf789ba8e3b174a41e54b417c8b3c1041dadd5e3db19d01730fb"
+          },
+          "length": 4,
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/check-first-fresh-reload-names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "length": 112,
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/check-first-fresh-reload-location_primary.bin",
+            "sha256": "3d2b893409e9a1275c1da4f693c60bfa023f86e1e1eca05430295e42c287442d"
+          },
+          "length": 5,
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/check-first-fresh-reload-location_secondary.bin",
+            "sha256": "b0fae5f517a1725ad11da9f2679bbebccc23f12a734fad7818b5dea0ecdca106"
+          },
+          "length": 5,
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/check-first-fresh-reload-location_tertiary.bin",
+            "sha256": "43be1172926e0f87cef883a18615676d2c1dd7d1435d21605e7d84af046a42bb"
+          },
+          "length": 5,
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "scope": "Native normal save and fresh-process reload; byte comparisons alone do not establish gameplay provenance",
+        "capture": "local-data/runtime-probe/fair-history-20260927/ds-runtime/check-first-fresh-reload.json",
+        "limits": "Eight observed character-byte differences are excluded from exact checks. Location tuples use traced mapping; padding is unclaimed. Inventory includes keys. No trial or conversion acceptance."
+      }
+    },
+    {
+      "id": "fair-native-ds-pendant-first-joined",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/pendant-first-game-saved.sav",
+        "sha256": "239880eb2c1d9e1e030411ba781e0aae6901ddf9aa92c705b8fe724127481231",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/pendant-first-fresh-reload-events.bin",
+            "sha256": "d347ef925b3ebd3ef0c3e616ba01e94716865814a29d47d1770858d546dfef8e"
+          },
+          "length": 512,
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/pendant-first-fresh-reload-inventory.bin",
+            "sha256": "7e7ae63c256bd0352013151e21ed0f518cccfcd5e141260ee3bac1ab947ae044"
+          },
+          "length": 1388,
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/pendant-first-fresh-reload-roster_joined.bin",
+            "sha256": "7581dd8ff804fbe519ec074484a3e9ee0f0a5a0d21c4df2e98f0936fdee94e73"
+          },
+          "length": 10,
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/pendant-first-fresh-reload-gold.bin",
+            "sha256": "67f3b78be1abcf789ba8e3b174a41e54b417c8b3c1041dadd5e3db19d01730fb"
+          },
+          "length": 4,
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/pendant-first-fresh-reload-names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "length": 112,
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/pendant-first-fresh-reload-location_primary.bin",
+            "sha256": "3d2b893409e9a1275c1da4f693c60bfa023f86e1e1eca05430295e42c287442d"
+          },
+          "length": 5,
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/pendant-first-fresh-reload-location_secondary.bin",
+            "sha256": "b0fae5f517a1725ad11da9f2679bbebccc23f12a734fad7818b5dea0ecdca106"
+          },
+          "length": 5,
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/pendant-first-fresh-reload-location_tertiary.bin",
+            "sha256": "43be1172926e0f87cef883a18615676d2c1dd7d1435d21605e7d84af046a42bb"
+          },
+          "length": 5,
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "scope": "Native normal save and fresh-process reload; byte comparisons alone do not establish gameplay provenance",
+        "capture": "local-data/runtime-probe/fair-history-20260927/ds-runtime/pendant-first-fresh-reload.json",
+        "limits": "Eight observed character-byte differences are excluded from exact checks. Location tuples use traced mapping; padding is unclaimed. Inventory includes keys. No trial or conversion acceptance."
+      }
+    }
+  ]
+}

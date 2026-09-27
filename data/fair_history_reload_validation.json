@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "date": "2026-09-27",
+  "scope": "offline captured-byte comparisons; no emulator operation or gameplay validation",
+  "manifest": {
+    "path": "data/fair_history_reload_cases.json",
+    "sha256": "f705cd53732c22ef8cc04ca7ce3b88198e9d53941ce2c024680ce8c5af7fc8d4"
+  },
+  "report": {
+    "path": "local-data/runtime-probe/fair-history-20260927/native-fair-final-reload-report.json",
+    "sha256": "ad939cdf3d11621cb375720dc1f60e17abca212802cb2630062ff1a50a13e44e"
+  },
+  "passed": true,
+  "case_count": 5,
+  "region_count": 43,
+  "cases": [
+    {
+      "id": "fair-native-snes-pre-fair",
+      "selected_checksum_valid": true,
+      "passed": true,
+      "exact_regions": [
+        "location",
+        "inventory",
+        "characters",
+        "roster",
+        "joined",
+        "events",
+        "gold",
+        "names",
+        "techs",
+        "save_count"
+      ],
+      "observed_differences": {}
+    },
+    {
+      "id": "fair-native-ds-pre-fair",
+      "selected_checksum_valid": true,
+      "passed": true,
+      "exact_regions": [
+        "events",
+        "inventory",
+        "roster_joined",
+        "gold",
+        "names",
+        "location_primary",
+        "location_secondary"
+      ],
+      "observed_differences": {}
+    },
+    {
+      "id": "fair-native-snes-pendant-first-joined",
+      "selected_checksum_valid": true,
+      "passed": true,
+      "exact_regions": [
+        "location",
+        "inventory",
+        "characters",
+        "roster",
+        "joined",
+        "events",
+        "gold",
+        "names",
+        "techs",
+        "save_count"
+      ],
+      "observed_differences": {}
+    },
+    {
+      "id": "fair-native-ds-check-first-joined",
+      "selected_checksum_valid": true,
+      "passed": true,
+      "exact_regions": [
+        "events",
+        "inventory",
+        "roster_joined",
+        "gold",
+        "names",
+        "location_primary",
+        "location_secondary",
+        "location_tertiary"
+      ],
+      "observed_differences": {}
+    },
+    {
+      "id": "fair-native-ds-pendant-first-joined",
+      "selected_checksum_valid": true,
+      "passed": true,
+      "exact_regions": [
+        "events",
+        "inventory",
+        "roster_joined",
+        "gold",
+        "names",
+        "location_primary",
+        "location_secondary",
+        "location_tertiary"
+      ],
+      "observed_differences": {}
+    }
+  ],
+  "limits": [
+    "Native controls only; no trial, conversion or full-save equivalence claim.",
+    "Every included region is exact. Eight DS character-byte differences are recorded separately in data/fair_history_native_controls.json and are not accepted exceptions.",
+    "DS baseline captures cover primary/secondary location tuples; joined captures additionally cover the third. Save padding remains unclaimed.",
+    "Capture origin and process freshness depend on the separate runtime records; this offline runner does not certify them."
+  ]
+}

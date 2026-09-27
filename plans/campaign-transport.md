@@ -25,7 +25,7 @@ work groupings, not new runtime classifiers or write permissions.
 ## Current iteration: CT-021
 
 CT-019 and CT-020 are complete. The common offline runner reproduces five
-historical rescue reload cases across 34 regions, and the campaign map records
+historical rescue reload cases across 36 regions, and the campaign map records
 proposed research packages without admitting new checkpoints. The
 [post-Marle audit](../data/post_marle_checkpoint_audit.json) still retains 15
 unresolved DS metadata differences and different location histories.
@@ -37,10 +37,16 @@ incorrectly described as DS-only. The SNES adapter now reads both resources,
 and both planners explicitly preserve their target values because coherent
 fair/household write ownership remains unresolved.
 
+Native controls now cover both Pendant orders on DS and Pendant-first on SNES.
+Five native save/reload cases pass 43 exact regions, with character and location
+coverage limits documented in the [control record](../data/fair_history_native_controls.json).
+The historical DS location comparisons also now use the traced tuple mapping;
+primary/secondary tuples match, while their uncaptured third tuples remain unclaimed.
+
 The next acceptance steps are:
 
-1. Freeze native pre-fair saves and contrasting deliberate fair choices, then
-   verify ordinary save and fresh-process reload with full event/key captures.
+1. Add the SNES check-first control and the remaining fair choices, currency and
+   Telepod controls, keeping normal saves and fresh-process reload checks.
 2. Observe actual trial behavior while accounting for answers made during the
    trial and the random juror. Complete relevant external flashback/downstream
    dependencies; event `55` alone is not a complete trial history.

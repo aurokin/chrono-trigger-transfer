@@ -44,7 +44,7 @@ validation results do not establish that gameplay has been tested.
 - [Reproducible reload checks](implementation/runtime-reload-validation.md):
   common SNES/DS checker for hashed saves, captured regions and exact exceptions.
 - [Reload regression results](../data/runtime_reload_validation.json): five
-  historical cases, 34 regions; offline evidence reproduction only.
+  historical cases, 36 regions; offline evidence reproduction only.
 - [Real-save validation](implementation/real-save-validation.md)
 - [Historical status-block validation](implementation/status-block-validation.md):
   superseded interpretations retained for provenance.
@@ -60,6 +60,8 @@ validation results do not establish that gameplay has been tested.
 - [Fair and trial history](implementation/fair-history-validation.md):
   shared resource read mappings, independently traced jury rules, and remaining
   native-control and transport gates.
+- [Native fair controls](../data/fair_history_native_controls.json): deliberate
+  Pendant-order histories, ordinary saves and bounded exact reload comparisons.
 - [Post-Marle boundary audit](../data/post_marle_checkpoint_audit.json):
   observed counter/party change, retained metadata and trial-history blockers.
 - [Progress validation](implementation/progress-validation.md)

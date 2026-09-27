@@ -72,13 +72,59 @@ the Pendant. It is cleared later in the departure sequence at chapter `0C`.
 Neither is a direct juror input, but both have persistent gameplay consumers.
 They remain preserved and bound along with the relevant scene and key state.
 
+## Native controls
+
+Separate native New Games produced ordinary pre-fair saves on both platforms:
+chapter `03`, world `1F0` at `(55,35)`, 400G, zero Silver Points and zero Cat Food.
+Their complete 512-byte event buffers match. The SNES run used normal naming
+menus but left Crono blank and Lucca with leading spaces plus `ca`; the DS run
+retained default names. These are fair-history controls, not identical whole
+saves or default-name validation fixtures.
+
+The [native-control record](../../data/fair_history_native_controls.json) links
+immutable saves and captures. Checking Marle before pickup on DS changed only
+event `55` from `00` to `04`. At chapter `06`, both games had one Pendant and
+event `54=60`; their entire event buffers differed only at `55`:
+
+| Native route | After Pendant pickup | After Marle joins and normal save/reload |
+|---|---|---|
+| SNES: Pendant first | `55=12` | `55=1A` |
+| DS: check Marle first | `55=04` | `55=0C` |
+| DS: Pendant first, replayed from the same native baseline | `55=12` | `55=1A` |
+
+The join sets pending candy bit `08`; all three ordinary saves are chapter `08`
+at world `1F0`, `(53,29)`, with 400G and save count 2. The two DS branches differ
+only at `55` across all 512 event bytes, and the SNES/DS Pendant-first event
+buffers are identical. No lunch, currency, Telepod or trial gameplay was exercised.
+SNES naming input additionally changed Marle to `Aarle`; the captured names
+reload exactly but are not default-name fixtures.
+
+The [native reload manifest](../../data/fair_history_reload_cases.json) and
+[results](../../data/fair_history_reload_validation.json) use the common offline
+checker: five cases and 43 exact, nonoverlapping regions within those cases.
+SNES baseline reload matches all ten captured regions. DS baseline
+reload matches events, inventory including keys, roster/joined state, gold,
+character names, and the mapped primary/secondary location tuples. Its eight
+character-byte differences remain excluded from exact checks. An earlier linear
+location comparison reported 13 differences because it compared unlike save/RAM
+layouts; these are not evidence of changed location state. The baseline capture
+does not reach the third tuple, and padding is unclaimed. The runner does not
+certify gameplay or fresh-process provenance on its own.
+
+The joined SNES save also matches all ten regions. Each joined DS save adds a
+separate capture of the third location tuple; all three meaningful five-byte
+tuples match their traced save fields. Eight character-byte differences remain
+excluded in each DS case. The second DS run slowed to about 10 FPS; longer input
+waits completed the route without configuration changes. All task-owned emulator
+and caffeinate processes were stopped afterward.
+
 ## Remaining acceptance
 
-Native controls must distinguish deliberate fair choices, record all event/key
-and resource changes, and survive normal save and fresh-process reload. Actual
-trial observations and the external/downstream dependency audit are still
-required before proposing transfer ownership. Any proposed coupled write needs
-independent boundary review and converted continuation in both directions.
+Add the SNES check-first control, then expand to the remaining fair choices,
+currency and Telepod dependencies. Actual trial observations and
+the external/downstream dependency audit are still required before proposing
+transfer ownership. Any proposed coupled write needs independent boundary
+review and converted continuation in both directions.
 
 This work adds read mappings and corrects reports; it does not admit a new
 post-Marle checkpoint, broaden a fingerprint, or claim trial transport works.

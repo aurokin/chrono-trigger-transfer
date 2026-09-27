@@ -385,8 +385,8 @@ tasks:
       - Malformed manifests and output collisions cannot overwrite inputs
       - Recorded rescue comparisons run without per-session comparison scripts
     notes:
-      - Completed offline baseline with five historical cases and 34 captured regions; no new emulator or gameplay claim.
-      - Two DS cases retain exact reviewed character/cache differences; three SNES cases are exact within captured regions.
+      - Completed offline baseline with five historical cases and 36 captured regions; no new emulator or gameplay claim.
+      - Two DS cases retain eight observed character-byte differences each. Corrected location checks require exact primary/secondary tuples; prior linear comparisons were non-isomorphic. Third tuples and padding are unclaimed. Three SNES cases are exact within captured regions.
       - Missing large DS capture payloads are not reconstructed from saves. Process freshness and capture origin remain separate runtime evidence.
       - See docs/implementation/runtime-reload-validation.md and data/runtime_reload_validation.json.
     sources: []
@@ -419,7 +419,8 @@ tasks:
     notes:
       - data/fair_history_evidence.json independently traces both ROMs, all seven direct jury predicates, fair currency and Telepod state. External flashbacks and downstream consequences remain open.
       - Silver Points and Cat Food now have confirmed SNES read mappings; both directions explicitly preserve target values pending coupled ownership. No fingerprint or write permissions changed.
-      - Native New Game controls are being captured for contrasting fair choices; actual trial behavior and converted continuation remain separate gates.
+      - Native New Game controls now cover both Pendant orders on DS and Pendant-first on SNES, with normal save/fresh reload. Five native cases pass 43 exact regions; eight DS character differences remain excluded.
+      - SNES check-first, other fair choices, actual trial behavior and converted continuation remain open; CT-021 is partial.
     sources: []
 
   - id: CT-022

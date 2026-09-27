@@ -4,15 +4,15 @@
   "scope": "offline captured-byte comparisons; no emulator operation or gameplay validation",
   "manifest": {
     "path": "data/runtime_reload_cases.json",
-    "sha256": "55cfbbcd2927654043ab0bfbe116f5db8d5d12159b1498efb44642cb06ec4536"
+    "sha256": "ed101f34b1915b5000b48c9595e2836649747fbb74ebfb401787f733d762f982"
   },
   "report": {
-    "path": "local-data/runtime-probe/campaign-validation-20260927/runtime-reload-report.json",
-    "sha256": "9d8453588bbf10bd88c32444c3e6f71aeffbcaee722e8d5f9c5bebed07f36781"
+    "path": "local-data/runtime-probe/fair-history-20260927/corrected-rescue-reload-report.json",
+    "sha256": "0a6781ebc2c105b48243eb932f29870fcae256173fdb0919373ec1b07260699b"
   },
   "passed": true,
   "case_count": 5,
-  "region_count": 34,
+  "region_count": 36,
   "cases": [
     {
       "id": "rescue-ds-immediate-reload",
@@ -20,6 +20,8 @@
       "passed": true,
       "exact_regions": [
         "events",
+        "location_primary",
+        "location_secondary",
         "roster_joined",
         "inventory",
         "keys",
@@ -27,7 +29,6 @@
         "names"
       ],
       "observed_differences": {
-        "location": 13,
         "characters": 8
       }
     },
@@ -37,6 +38,8 @@
       "passed": true,
       "exact_regions": [
         "events",
+        "location_primary",
+        "location_secondary",
         "roster_joined",
         "inventory",
         "keys",
@@ -44,7 +47,6 @@
         "names"
       ],
       "observed_differences": {
-        "location": 13,
         "characters": 8
       }
     },
@@ -92,8 +94,9 @@
     }
   ],
   "limits": [
-    "No new emulator run or gameplay acceptance is claimed. This rechecks the frozen evidence of earlier rescue runs.",
-    "Declared region coverage is not full-save coverage; see docs/implementation/runtime-reload-validation.md.",
-    "Expected DS differences match previously reviewed per-case triples. They are not generic exceptions for future saves."
+    "No new rescue gameplay acceptance. Rechecks frozen historical evidence using corrected DS location mapping.",
+    "DS primary/secondary tuples compare exactly; third tuple and save padding were not captured. Earlier thirteen location differences were caused by unlike save/RAM layouts.",
+    "Eight character-byte differences remain fixture-specific observations, not generic exceptions for future saves.",
+    "Declared regions are not full-save coverage; process/capture provenance remains separate."
   ]
 }

@@ -12,6 +12,7 @@ including story progression, comes from that template. Keep your original saves.
 | State | SNES → DS (`chrono_trigger.ds.default`) | DS → SNES (`chrono_trigger.snes.default`) |
 |---|---|---|
 | Character/Epoch names, money, save count | Transferred | Transferred |
+| Silver Points, Cat Food | Readable; template values preserved | Same policy |
 | Active party order | Reordered only within the same unique active members | Same guard |
 | Level, EXP, HP/MP, growth baselines, stats, shared equipment | Transferred | Transferred when representable |
 | Inventory | Ordinary items merged; template key items retained | Shared ordinary items replaced; template key items retained |
@@ -36,6 +37,8 @@ and the Pendant; see [inventory evidence](data/inventory_transport_evidence.json
 Runtime checks corrected the earlier HP/MP/level, stat, and equipment mappings;
 see [character fidelity evidence](docs/implementation/character-fidelity-validation.md).
 See the [mapping matrix](docs/overview/mapping-matrix.md) for exact ownership.
+The [fair-history audit](docs/implementation/fair-history-validation.md) records
+shared resource mappings and trial dependencies; trial transport remains unverified.
 
 Checksums, parser roundtrips, and byte-preservation tests verify file operations.
 Template compatibility and the report field `template_band_validation` classify

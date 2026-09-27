@@ -177,7 +177,9 @@
               "saved": 0,
               "ram": 55
             }
-          ]
+          ],
+          "method_status": "superseded_nonisomorphic_comparison",
+          "interpretation": "This historical contiguous comparison paired unlike save/RAM layouts. These differences do not demonstrate location state changes. Corrected primary and secondary tuple comparisons are exact in data/runtime_reload_validation.json; third tuple and padding were not captured."
         }
       }
     },
@@ -301,7 +303,7 @@
         "names",
         "primary_location_5"
       ],
-      "fresh_reload_opaque_differences": "Eight character bytes and thirteen secondary cache bytes differ; details remain in verification report.",
+      "fresh_reload_opaque_differences": "Eight character-byte differences remain observed. The earlier thirteen location differences came from a non-isomorphic linear comparison. Correctly mapped primary and secondary tuples are exact in data/runtime_reload_validation.json; third tuple and padding are unclaimed.",
       "runtime_stopped": true
     }
   },
@@ -451,7 +453,7 @@
     "Only recorded US references and the tested checkpoint; no full-playthrough or arbitrary story transport claim.",
     "The SNES source descends from an earlier conversion. The independent DS native control is separate; it is not substituted for the actual converted return in the reverse leg.",
     "Fair/trial history and secondary location fields remain target-owned.",
-    "DS fresh reload character/cache differences are explicitly recorded; full raw character-block equality is not claimed."
+    "DS fresh reload retains eight observed character-byte differences; full character-block equality is not claimed. Earlier location-cache difference claims are superseded by traced primary/secondary tuple comparisons in data/runtime_reload_validation.json; third tuple and padding remain unclaimed."
   ],
   "offline_validation": {
     "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-eleven-case-validation.json",

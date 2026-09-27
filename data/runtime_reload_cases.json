@@ -24,81 +24,26 @@
           "expected_differences": []
         },
         {
-          "name": "location",
+          "name": "location_primary",
           "slot_offset": 1064,
           "ram_address": 467104,
-          "length": 24,
+          "length": 5,
           "artifact": {
-            "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-forward-revisit-control/immediate-fresh-reload-location.bin",
-            "sha256": "b8aa558e4d1a548196ffa8d79bae2ebab4b55117026a410f252088f35c0aa597"
+            "path": "local-data/runtime-probe/fair-history-20260927/curated-runtime/rescue-ds-immediate-reload-location_primary.bin",
+            "sha256": "6febba3c40b84ac7f88c50384c19a2f2f3eeda5bc8f7bbe3e720173a53cb793c"
           },
-          "expected_differences": [
-            {
-              "offset": 5,
-              "saved": 46,
-              "runtime": 0
-            },
-            {
-              "offset": 6,
-              "saved": 120,
-              "runtime": 0
-            },
-            {
-              "offset": 8,
-              "saved": 32,
-              "runtime": 0
-            },
-            {
-              "offset": 9,
-              "saved": 55,
-              "runtime": 0
-            },
-            {
-              "offset": 11,
-              "saved": 151,
-              "runtime": 0
-            },
-            {
-              "offset": 12,
-              "saved": 120,
-              "runtime": 0
-            },
-            {
-              "offset": 14,
-              "saved": 13,
-              "runtime": 0
-            },
-            {
-              "offset": 15,
-              "saved": 37,
-              "runtime": 0
-            },
-            {
-              "offset": 16,
-              "saved": 11,
-              "runtime": 0
-            },
-            {
-              "offset": 17,
-              "saved": 45,
-              "runtime": 0
-            },
-            {
-              "offset": 18,
-              "saved": 0,
-              "runtime": 120
-            },
-            {
-              "offset": 20,
-              "saved": 0,
-              "runtime": 32
-            },
-            {
-              "offset": 21,
-              "saved": 0,
-              "runtime": 55
-            }
-          ]
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-history-20260927/curated-runtime/rescue-ds-immediate-reload-location_secondary.bin",
+            "sha256": "4e576d2c6e6b48336af9bc2ac692b3fba96e90bed6b2ffdb41a9aeda06deade7"
+          },
+          "expected_differences": []
         },
         {
           "name": "roster_joined",
@@ -218,7 +163,34 @@
           "sha256": "d2508c9578c6b2e22cbcced465a537fd7a740a95740de744de1266a24edc7b55"
         },
         "gameplay_record": "data/rescue_transport_validation.json",
-        "expected_difference_basis": "Exact previously reviewed per-fixture reload differences; no blanket opaque-byte mask."
+        "expected_difference_basis": "Eight observed character-byte differences retained per fixture; no blanket mask. Location tuples now use traced field mappings and require exact equality.",
+        "derived_location_captures": [
+          {
+            "artifact": {
+              "path": "local-data/runtime-probe/fair-history-20260927/curated-runtime/rescue-ds-immediate-reload-location_primary.bin",
+              "sha256": "6febba3c40b84ac7f88c50384c19a2f2f3eeda5bc8f7bbe3e720173a53cb793c"
+            },
+            "source": {
+              "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-forward-revisit-control/immediate-fresh-reload-location.bin",
+              "sha256": "b8aa558e4d1a548196ffa8d79bae2ebab4b55117026a410f252088f35c0aa597"
+            },
+            "source_byte_offset": 0,
+            "length": 5
+          },
+          {
+            "artifact": {
+              "path": "local-data/runtime-probe/fair-history-20260927/curated-runtime/rescue-ds-immediate-reload-location_secondary.bin",
+              "sha256": "4e576d2c6e6b48336af9bc2ac692b3fba96e90bed6b2ffdb41a9aeda06deade7"
+            },
+            "source": {
+              "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-forward-revisit-control/immediate-fresh-reload-location.bin",
+              "sha256": "b8aa558e4d1a548196ffa8d79bae2ebab4b55117026a410f252088f35c0aa597"
+            },
+            "source_byte_offset": 18,
+            "length": 5
+          }
+        ],
+        "location_comparison_correction": "The original linear24-byte comparison was non-isomorphic, not evidence of13 changed location bytes. data/location_static_evidence.json maps slot428\u2192runtimeobject18 and slot42E\u2192object2A. Both meaningful5-byte tuples are exact; third tuple starts beyond this capture and padding is unclaimed."
       }
     },
     {
@@ -242,81 +214,26 @@
           "expected_differences": []
         },
         {
-          "name": "location",
+          "name": "location_primary",
           "slot_offset": 1064,
           "ram_address": 467104,
-          "length": 24,
+          "length": 5,
           "artifact": {
-            "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-forward-revisit-control/revisit-fresh-reload-location.bin",
-            "sha256": "18b7b373a1e69e2443dc6792eacff23f63c5e0945a87d95b6e7936e56d08047b"
+            "path": "local-data/runtime-probe/fair-history-20260927/curated-runtime/rescue-ds-cathedral-revisit-reload-location_primary.bin",
+            "sha256": "a545300c6e18cd82fd4cfaba029e1f99637ed56f41014f31ab003d4cb19b8dbc"
           },
-          "expected_differences": [
-            {
-              "offset": 5,
-              "saved": 46,
-              "runtime": 0
-            },
-            {
-              "offset": 6,
-              "saved": 129,
-              "runtime": 0
-            },
-            {
-              "offset": 8,
-              "saved": 7,
-              "runtime": 0
-            },
-            {
-              "offset": 9,
-              "saved": 30,
-              "runtime": 0
-            },
-            {
-              "offset": 11,
-              "saved": 151,
-              "runtime": 0
-            },
-            {
-              "offset": 12,
-              "saved": 129,
-              "runtime": 0
-            },
-            {
-              "offset": 14,
-              "saved": 13,
-              "runtime": 0
-            },
-            {
-              "offset": 15,
-              "saved": 8,
-              "runtime": 0
-            },
-            {
-              "offset": 16,
-              "saved": 5,
-              "runtime": 0
-            },
-            {
-              "offset": 17,
-              "saved": 45,
-              "runtime": 0
-            },
-            {
-              "offset": 18,
-              "saved": 0,
-              "runtime": 129
-            },
-            {
-              "offset": 20,
-              "saved": 0,
-              "runtime": 7
-            },
-            {
-              "offset": 21,
-              "saved": 0,
-              "runtime": 30
-            }
-          ]
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-history-20260927/curated-runtime/rescue-ds-cathedral-revisit-reload-location_secondary.bin",
+            "sha256": "c9a3bc2c33b5d7715ffe941c98050a199d78860d1c6b661e6df9c8e4314ab1c6"
+          },
+          "expected_differences": []
         },
         {
           "name": "roster_joined",
@@ -436,7 +353,34 @@
           "sha256": "2dd12d084d892b9b1e2ccf735694320b546433313e86f7913b710137e453dfc5"
         },
         "gameplay_record": "data/rescue_transport_validation.json",
-        "expected_difference_basis": "Exact previously reviewed per-fixture reload differences; no blanket opaque-byte mask."
+        "expected_difference_basis": "Eight observed character-byte differences retained per fixture; no blanket mask. Location tuples now use traced field mappings and require exact equality.",
+        "derived_location_captures": [
+          {
+            "artifact": {
+              "path": "local-data/runtime-probe/fair-history-20260927/curated-runtime/rescue-ds-cathedral-revisit-reload-location_primary.bin",
+              "sha256": "a545300c6e18cd82fd4cfaba029e1f99637ed56f41014f31ab003d4cb19b8dbc"
+            },
+            "source": {
+              "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-forward-revisit-control/revisit-fresh-reload-location.bin",
+              "sha256": "18b7b373a1e69e2443dc6792eacff23f63c5e0945a87d95b6e7936e56d08047b"
+            },
+            "source_byte_offset": 0,
+            "length": 5
+          },
+          {
+            "artifact": {
+              "path": "local-data/runtime-probe/fair-history-20260927/curated-runtime/rescue-ds-cathedral-revisit-reload-location_secondary.bin",
+              "sha256": "c9a3bc2c33b5d7715ffe941c98050a199d78860d1c6b661e6df9c8e4314ab1c6"
+            },
+            "source": {
+              "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-forward-revisit-control/revisit-fresh-reload-location.bin",
+              "sha256": "18b7b373a1e69e2443dc6792eacff23f63c5e0945a87d95b6e7936e56d08047b"
+            },
+            "source_byte_offset": 18,
+            "length": 5
+          }
+        ],
+        "location_comparison_correction": "The original linear24-byte comparison was non-isomorphic, not evidence of13 changed location bytes. data/location_static_evidence.json maps slot428\u2192runtimeobject18 and slot42E\u2192object2A. Both meaningful5-byte tuples are exact; third tuple starts beyond this capture and padding is unclaimed."
       }
     },
     {

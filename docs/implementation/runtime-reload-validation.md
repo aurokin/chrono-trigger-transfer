@@ -42,17 +42,23 @@ engine does not infer missing regions or certify a whole save.
 
 ## Initial regression set
 
-Five existing rescue cases supply 34 captured regions:
+Five existing rescue cases supply 36 captured regions:
 
 | Cases | Captured scope | Expected differences |
 |---|---|---|
-| DS immediate reload and Cathedral revisit reload | Events, location cache, roster/joined, inventory, keys, gold, characters and seven names | Each has eight opaque character-byte and thirteen location-cache differences, copied from the previously reviewed per-case comparisons |
+| DS immediate reload and Cathedral revisit reload | Events, primary/secondary location tuples, roster/joined, inventory, keys, gold, characters and seven names | Each retains eight observed opaque character-byte differences; mapped location tuples require exact equality |
 | SNES immediate reload, Marle/battle reload and Cathedral revisit reload | Location, inventory, seven character blocks, roster, joined mask and events | None |
 
 The DS name window excludes Epoch. The SNES captures do not separately cover
-gold, names or all tech bytes. The DS location cache is not a continuously
-updated world-position sensor. No blanket mask authorizes a new value at an
-exception offset. The expected triples belong to their exact save/capture pair.
+gold, names or all tech bytes. DS saved location tuples are not contiguous in
+RAM: save `428..42C` maps to runtime object `18..1C`, and save `42E..432`
+maps to object `2A..2E`. The first manifest incorrectly compared 24 contiguous
+bytes and called 13 resulting differences cache changes. The corrected cases
+use hashed five-byte slices at offsets 0 and 18 from the original captures,
+following [the serializer trace](../../data/location_static_evidence.json).
+The third tuple begins beyond those captures, and padding is unclaimed.
+These locations are not continuously updated position sensors. No blanket mask
+authorizes new values; retained character differences are fixture-specific.
 
 DS castle and native-control reports contain hashes for some large regions
 without their captured bytes. Those reports remain evidence, but are not
@@ -78,3 +84,9 @@ copying the expected save bytes.
 The older `validate-ds-runtime-crosswalk` command is a separate exploratory
 mapping report. Its historical character windows and linear bridge are not a
 whole-slot mapping and should not be substituted for these explicit captures.
+
+Native fair controls use the same runner with
+[`data/fair_history_reload_cases.json`](../../data/fair_history_reload_cases.json).
+Their [results](../../data/fair_history_reload_validation.json) require exact
+equality for every included region; excluded character bytes and uncaptured
+location history are documented in the [fair-history report](fair-history-validation.md).

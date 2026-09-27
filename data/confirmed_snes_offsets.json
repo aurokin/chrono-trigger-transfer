@@ -134,6 +134,18 @@
       "owned_bit_mask": 127,
       "static_evidence": "data/character_runtime_static_evidence.json",
       "notes": "Transport with coupled TP/counts/masks/magic state only when every source loadout can transfer; preserve unrelated flag bits."
+    },
+    "silver_points": {
+      "offset": 1621,
+      "length": 1,
+      "evidence": "data/fair_history_evidence.json",
+      "notes": "Read mapping confirmed; target preserved during conversion. Normal reward paths cap at 200."
+    },
+    "cat_food": {
+      "offset": 1634,
+      "length": 1,
+      "evidence": "data/fair_history_evidence.json",
+      "notes": "Read mapping confirmed; target preserved during conversion. Normal reward paths cap at 200."
     }
   },
   "character_entry": {

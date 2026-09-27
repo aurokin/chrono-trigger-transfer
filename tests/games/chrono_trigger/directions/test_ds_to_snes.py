@@ -128,7 +128,6 @@ def test_build_report_from_bytes_marks_losses_and_blocked_groups(tmp_path: Path)
 
     assert execution.report.status == "warning"
     assert [loss.field for loss in execution.report.losses] == [
-        "canonical.resources.cat_food",
         "canonical.party.active",
     ]
     assert [issue.field for issue in execution.report.issues if issue.field is not None] == [
@@ -140,13 +139,18 @@ def test_build_report_from_bytes_marks_losses_and_blocked_groups(tmp_path: Path)
     ]
     assert execution.report.outcome_summary == {
         "transferred": ["names", "resources", "progress"],
-        "preserved": ["party"],
+        "preserved": ["resources", "party"],
         "blocked": ["characters", "inventory"],
         "preservation_posture": {
             "source_absent": [],
-            "unresolved_mapping": ["canonical.party.active"],
+            "unresolved_mapping": [
+                "canonical.party.active",
+            ],
             "archive_exhausted": [],
-            "blocked_on_new_evidence": [],
+            "blocked_on_new_evidence": [
+                "canonical.resources.cat_food",
+                "canonical.resources.silver_points",
+            ],
         },
         "resolution_status": "resolved",
         "continuation_status": "unknown",
@@ -154,7 +158,7 @@ def test_build_report_from_bytes_marks_losses_and_blocked_groups(tmp_path: Path)
     assert execution.report.sidecar_recommendation == {
         "recommended": True,
         "filename_suffix": ".saveconv.sidecar.json",
-        "payload_keys": ["losses", "issues"],
+        "payload_keys": ["losses"],
     }
 
 
@@ -163,6 +167,10 @@ def test_execute_conversion_writes_one_snes_slot_and_diff_summary(tmp_path: Path
     template_path = tmp_path / "template.srm"
     _write_ds_raw_fixture(raw_path)
     _write_snes_fixture(template_path)
+    target = bytearray(template_path.read_bytes())
+    target[SNES_SLOT_SIZE + 0x655] = 75
+    target[SNES_SLOT_SIZE + 0x662] = 200
+    template_path.write_bytes(write_snes_checksums(bytes(target)))
 
     execution = DsToSnesDirection().execute_conversion(
         source_bytes=raw_path.read_bytes(),
@@ -174,6 +182,13 @@ def test_execute_conversion_writes_one_snes_slot_and_diff_summary(tmp_path: Path
     )
 
     assert execution.output_bytes is not None
+    assert execution.output_bytes[SNES_SLOT_SIZE + 0x655] == 75
+    assert execution.output_bytes[SNES_SLOT_SIZE + 0x662] == 200
+    assert all(
+        not (write.offset <= offset < write.offset + write.length)
+        for write in execution.plan.writes
+        for offset in (0x655, 0x662)
+    )
     assert execution.report.byte_diff_summary is not None
     assert execution.report.byte_diff_summary["comparison_space"] == "raw"
     changed_ranges = execution.report.byte_diff_summary["changed_ranges"]
@@ -188,7 +203,7 @@ def test_execute_conversion_writes_one_snes_slot_and_diff_summary(tmp_path: Path
             "progress",
             "techs",
         ],
-        "preserved": ["inventory"],
+        "preserved": ["resources", "inventory"],
         "blocked": [],
         "preservation_posture": {
             "source_absent": [],
@@ -196,7 +211,10 @@ def test_execute_conversion_writes_one_snes_slot_and_diff_summary(tmp_path: Path
                 "canonical.inventory.key_items_and_unknown_ids",
             ],
             "archive_exhausted": [],
-            "blocked_on_new_evidence": [],
+            "blocked_on_new_evidence": [
+                "canonical.resources.cat_food",
+                "canonical.resources.silver_points",
+            ],
         },
         "resolution_status": "resolved",
         "continuation_status": "unknown",

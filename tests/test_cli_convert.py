@@ -1804,7 +1804,7 @@ def test_main_snes_to_ds_dry_run_prints_plan_json(
     assert not any(write["field"] == "canonical.progress.timer" for write in payload["writes"])
     assert any(write["field"] == "canonical.party.active[2]" for write in payload["writes"])
     assert (
-        "outcome: transferred names, resources, party; preserved none; "
+        "outcome: transferred names, resources, party; preserved resources; "
         "blocked characters, inventory, progress; resolution resolved; continuation" in captured.err
     )
 

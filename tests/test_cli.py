@@ -1281,7 +1281,7 @@ def test_main_ds_to_snes_report_prints_plan_and_writes_report(
     assert report["sidecar_recommendation"] == {
         "recommended": True,
         "filename_suffix": ".saveconv.sidecar.json",
-        "payload_keys": ["losses", "issues"],
+        "payload_keys": ["losses"],
     }
     assert any(
         issue["field_group"] == "characters" and issue["classification"] == "blocked"
@@ -2192,8 +2192,8 @@ def test_main_inspect_snes_raw_prints_json(
     assert report["slots"][0]["resources"] == {
         "gold": 654321,
         "save_count": 9,
-        "silver_points": None,
-        "cat_food": None,
+        "silver_points": 0,
+        "cat_food": 0,
     }
     assert report["slots"][0]["party_ids"] == [0, 1, 2]
     assert report["slots"][0]["party_active"] == ["Crono", "Marle", "Lucca"]

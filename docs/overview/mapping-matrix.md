@@ -28,8 +28,8 @@ with the [DS adapter](../../src/saveconv/games/chrono_trigger/adapters/ds.py) an
 | Party slot 3 | `0x582` | `0x0D3A` | Implemented | Same verified roster ordering as slot 1 |
 | Character names (7) | `0x5B0 + i*6` | `0x0C98 + i*16` | Implemented | Six SNES glyphs / ten Shift_JIS bytes; preserve individual unrepresentable template names with explicit loss |
 | Epoch name | `0x5B0 + 7*6` | `0x0D08` | Implemented | Treat as separate name field on DS |
-| Silver Points | no confirmed SNES mapping in this folder | `0x027A` | Blocked | DS target known; SNES source not confirmed here |
-| Cat Food | no known SNES equivalent | `0x0287` | Blocked | DS-only / preserve |
+| Silver Points | `0x655` (u8) | `0x027A` (u8) | Read mapping confirmed; target preserved | Fair reward/spending state; transfer ownership pending |
+| Cat Food | `0x662` (u8) | `0x0287` (u8) | Read mapping confirmed; target preserved | Exists on both platforms; house/cat-state coupling pending |
 | Character level | `+0x12` (u8) | `+0x19` (u8) | Implemented | No level-copy field; prior interpretation overwrote MP |
 | Character current HP | `+0x03` (u16le) | `+0x0A` (u16le) | Implemented | Current HP only |
 | Character base max HP | `+0x05` (u16le) | `+0x10` (u16le) | Implemented | Growth input before equipment bonuses |

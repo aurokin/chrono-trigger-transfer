@@ -33,6 +33,8 @@ PARTY_OFFSET: Final[int] = 0x580
 PARTY_EMPTY_SENTINEL: Final[int] = 0x80
 SAVE_COUNT_OFFSET: Final[int] = 0x59C
 GOLD_OFFSET: Final[int] = 0x5E0
+SILVER_POINTS_OFFSET: Final[int] = 0x655
+CAT_FOOD_OFFSET: Final[int] = 0x662
 TIME_OFFSET: Final[int] = 0x5E3
 TIME_SIZE: Final[int] = 7
 TIMER_MAX_SECONDS: Final[int] = 99 * 3600 + 59 * 60 + 59
@@ -276,8 +278,8 @@ class SnesSaveAdapter:
                 "gold": None if empty_slot else gold,
                 # Native save count wraps at 0xFF; preserve the raw byte value.
                 "save_count": None if empty_slot else save_count,
-                "silver_points": None,
-                "cat_food": None,
+                "silver_points": None if empty_slot else slot.data[SILVER_POINTS_OFFSET],
+                "cat_food": None if empty_slot else slot.data[CAT_FOOD_OFFSET],
             },
             "party": {
                 "active": active_party,
@@ -318,6 +320,8 @@ class SnesSaveAdapter:
                         slot.offset + PARTY_OFFSET + 2,
                     ],
                     "save_count": [slot.offset + SAVE_COUNT_OFFSET],
+                    "silver_points": [slot.offset + SILVER_POINTS_OFFSET],
+                    "cat_food": [slot.offset + CAT_FOOD_OFFSET],
                     "gold": list(range(slot.offset + GOLD_OFFSET, slot.offset + GOLD_OFFSET + 3)),
                     "timer": list(
                         range(slot.offset + TIME_OFFSET, slot.offset + TIME_OFFSET + TIME_SIZE)
@@ -352,6 +356,8 @@ class SnesSaveAdapter:
                 "canonical.names": names_confidence,
                 "canonical.resources.gold": resource_confidence,
                 "canonical.resources.save_count": resource_confidence,
+                "canonical.resources.silver_points": resource_confidence,
+                "canonical.resources.cat_food": resource_confidence,
                 "canonical.party.active": party_confidence,
                 "canonical.characters": character_confidence,
                 "canonical.characters.level": character_field_confidence,

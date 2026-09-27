@@ -41,6 +41,14 @@ Per Data Crystal, each save slot is `0x0A00` bytes and includes at least the fol
 | `0x5E9` | 1 | Clock overflow flag; nonzero displays `99:59` |
 | `0x5F3` | 2 | World |
 | `0x5F5` | 2 | Player X/Y |
+| `0x655` | 1 | Silver Points (event `0x52`) |
+| `0x662` | 1 | Cat Food (event `0x5F`) |
+
+Silver Points and Cat Food are confirmed by independent SNES/DS script and
+interpreter traces in the [fair-history audit](../implementation/fair-history-validation.md).
+Normal reward paths cap both at 200. The adapters expose their raw byte values;
+both conversion directions preserve these target fields while fair and household
+state ownership remains unresolved. Cat Food is not DS-exclusive.
 
 ## Inventory semantics
 

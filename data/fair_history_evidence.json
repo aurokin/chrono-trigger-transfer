@@ -1,0 +1,1230 @@
+{
+  "date": "2026-09-27",
+  "scope": "CT-021 static fair/trial dependency audit and read-only resource mapping correction. This evidence grants no new write or fingerprint ownership.",
+  "sources": {
+    "snes_rom": {
+      "path": "local-data/roms/chrono-trigger/snes/Chrono Trigger (USA) [SNES].sfc",
+      "sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9"
+    },
+    "ds_rom": {
+      "local_path": "local-data/roms/chrono-trigger/ds/Chrono Trigger (USA) (En,Fr) [NDS].nds",
+      "sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5",
+      "game_code": "YQUE",
+      "size": 134217728
+    },
+    "snes_audit": {
+      "path": "local-data/runtime-probe/fair-history-20260927/snes/report.json",
+      "sha256": "21fc5e012503eb36b5002eedc7fc3330a7fe66b0365df496770206edd85adad8"
+    },
+    "ds_audit": {
+      "path": "local-data/runtime-probe/fair-history-20260927/ds/derived-report.json",
+      "sha256": "557cce07eab8aa9939669e8bb10f2065974feb2f687c5fe5aeaece9cc23f409c"
+    }
+  },
+  "read_mappings": {
+    "silver_points": {
+      "event_offset": 82,
+      "snes_slot_offset": 1621,
+      "ds_slot_offset": 634,
+      "width": 1,
+      "normal_reward_cap": 200,
+      "mechanics": [
+        "Gato victory adds 15.",
+        "Exchange spends 10 for 50 gold."
+      ],
+      "policy": "Expose raw value; preserve target during conversion."
+    },
+    "cat_food": {
+      "event_offset": 95,
+      "snes_slot_offset": 1634,
+      "ds_slot_offset": 647,
+      "width": 1,
+      "normal_reward_cap": 200,
+      "mechanics": [
+        "Bekkler repeat rewards add 2, 10 or 25.",
+        "Fair entry consumes food and updates cat count (event53); complete house/pet coupling is not established."
+      ],
+      "policy": "Exists on both platforms. Expose raw value; preserve target during conversion."
+    }
+  },
+  "snes_producer_coordinates": [
+    {
+      "map": "0x6",
+      "offset": "0x121",
+      "function_start": "0x121",
+      "function_end_exclusive": "0x1bb",
+      "meaning": "Load event52 u8 into local0B."
+    },
+    {
+      "map": "0x6",
+      "offset": "0x19c",
+      "function_start": "0x121",
+      "function_end_exclusive": "0x1bb",
+      "meaning": "Add15 after winning; if new value>200, set200; store event52."
+    },
+    {
+      "map": "0x1b7",
+      "offset": "0x401",
+      "function_start": "0x401",
+      "function_end_exclusive": "0x432",
+      "meaning": "Initialize local21 from event52."
+    },
+    {
+      "map": "0x1b7",
+      "offset": "0xaa0",
+      "function_start": "0xa95",
+      "function_end_exclusive": "0xab9",
+      "meaning": "Exchange requires local21>=10."
+    },
+    {
+      "map": "0x1b7",
+      "offset": "0xaa9",
+      "function_start": "0xa95",
+      "function_end_exclusive": "0xab9",
+      "meaning": "Award50 gold, subtract10 Silver Points, persist event52."
+    },
+    {
+      "map": "0x1b7",
+      "offset": "0xa01",
+      "function_start": "0x952",
+      "function_end_exclusive": "0xa41",
+      "meaning": "Beverage-contest success adds5 points, clamps200 and persists."
+    },
+    {
+      "map": "0x1b2",
+      "offset": "0x329",
+      "function_start": "0x329",
+      "function_end_exclusive": "0x3b4",
+      "meaning": "Game path requires40 points, subtracts40 and persists."
+    },
+    {
+      "map": "0x1b2",
+      "offset": "0x59d",
+      "function_start": "0x59d",
+      "function_end_exclusive": "0x621",
+      "meaning": "Game path requires10 points, subtracts10 and persists."
+    },
+    {
+      "map": "0x1b7",
+      "offset": "0x608",
+      "function_start": "0x59b",
+      "function_end_exclusive": "0x611",
+      "meaning": "Marle interaction records bit04 upstream of pendant-first test."
+    },
+    {
+      "map": "0x1b7",
+      "offset": "0x874",
+      "function_start": "0x874",
+      "function_end_exclusive": "0x88b",
+      "meaning": "Pendant interaction sets bit02 only if prior bit04 absent, then sets bit10."
+    },
+    {
+      "map": "0x1b7",
+      "offset": "0x5b7",
+      "function_start": "0x59b",
+      "function_end_exclusive": "0x611",
+      "meaning": "Refusing pendant-return dialogue sets bit40."
+    },
+    {
+      "map": "0x1b7",
+      "offset": "0x7df",
+      "function_start": "0x7c6",
+      "function_end_exclusive": "0x7f0",
+      "meaning": "Dragging interaction sets bits10 and20."
+    },
+    {
+      "map": "0x5",
+      "offset": "0x816",
+      "function_start": "0x80d",
+      "function_end_exclusive": "0x848",
+      "meaning": "Melchior interaction sets bits10 and01; Courtroom text identifies attempted pendant sale."
+    },
+    {
+      "map": "0x5",
+      "offset": "0x83d",
+      "function_start": "0x80d",
+      "function_end_exclusive": "0x848",
+      "meaning": "Melchior interaction sets bits10 and01; Courtroom text identifies attempted pendant sale."
+    },
+    {
+      "map": "0x1b7",
+      "offset": "0x753",
+      "function_start": "0x717",
+      "function_end_exclusive": "0x760",
+      "meaning": "Cat-return branch sets bit01."
+    },
+    {
+      "map": "0x1b7",
+      "offset": "0x75a",
+      "function_start": "0x717",
+      "function_end_exclusive": "0x760",
+      "meaning": "Girl interaction while cat absent sets bit02."
+    },
+    {
+      "map": "0x1b7",
+      "offset": "0xa42",
+      "function_start": "0xa42",
+      "function_end_exclusive": "0xa49",
+      "meaning": "Food object28 is at tile7,16."
+    },
+    {
+      "map": "0x1b7",
+      "offset": "0xa4b",
+      "function_start": "0xa49",
+      "function_end_exclusive": "0xa6e",
+      "meaning": "Food interaction refreshes party, displays chicken text, sets54bit04 and hides object."
+    },
+    {
+      "map": "0x8",
+      "offset": "0x6ab",
+      "function_start": "0x6ab",
+      "function_end_exclusive": "0x6e6",
+      "meaning": "Demonstration-trigger function executes only with56bit01 set."
+    },
+    {
+      "map": "0x8",
+      "offset": "0x6dd",
+      "function_start": "0x6ab",
+      "function_end_exclusive": "0x6e6",
+      "meaning": "Normal Telepod demonstration completion sets56bit02."
+    },
+    {
+      "map": "0x8",
+      "offset": "0x72a",
+      "function_start": "0x701",
+      "function_end_exclusive": "0x747",
+      "meaning": "Lucca setup removes PendantD6 and sets56bit01."
+    },
+    {
+      "map": "0x8",
+      "offset": "0x899",
+      "function_start": "0x7b1",
+      "function_end_exclusive": "0x89f",
+      "meaning": "Later departure sequence sets counter0C and clears56bit01."
+    },
+    {
+      "map": "0x8",
+      "offset": "0x59b",
+      "function_start": "0x592",
+      "function_end_exclusive": "0x5ae",
+      "meaning": "Taban dialogue chooses successful-demonstration text when56bit02 set."
+    },
+    {
+      "map": "0x8",
+      "offset": "0x736",
+      "function_start": "0x701",
+      "function_end_exclusive": "0x747",
+      "meaning": "Lucca offers a repeat demonstration when56bit02 set."
+    },
+    {
+      "map": "0x1b2",
+      "offset": "0x309",
+      "function_start": "0x301",
+      "function_end_exclusive": "0x328",
+      "meaning": "Load event5F cat-food amount into local1B."
+    },
+    {
+      "map": "0x1b2",
+      "offset": "0x3f9",
+      "function_start": "0x3c4",
+      "function_end_exclusive": "0x450",
+      "meaning": "Cat-food reward adds25, saturating200 when old amount>=175."
+    },
+    {
+      "map": "0x1b2",
+      "offset": "0x69d",
+      "function_start": "0x621",
+      "function_end_exclusive": "0x6af",
+      "meaning": "Cat-food reward adds2, saturating200 when old amount>=198."
+    },
+    {
+      "map": "0x1b2",
+      "offset": "0x736",
+      "function_start": "0x6af",
+      "function_end_exclusive": "0x748",
+      "meaning": "Cat-food reward adds10, saturating200 when old amount>=190."
+    },
+    {
+      "map": "0x5",
+      "offset": "0x3a5",
+      "function_start": "0x3a1",
+      "function_end_exclusive": "0x56e",
+      "meaning": "Fair exterior scene loads cat food into local20."
+    },
+    {
+      "map": "0x5",
+      "offset": "0x46a",
+      "function_start": "0x3a1",
+      "function_end_exclusive": "0x56e",
+      "meaning": "Fair exterior scene persists updated cat-food local20; surrounding random/cat-count logic is retained for follow-up."
+    }
+  ],
+  "snes_resource_hashes": {
+    "0x0": {
+      "event_id": "0x17",
+      "compressed_address": "0xdb0000",
+      "decompressed_sha256": "14e1d054d23a18fe55a5bb9264aa0ad7cce73efd94250dee50859c9812092f14",
+      "size": 243,
+      "object_count": 1
+    },
+    "0x2": {
+      "event_id": "0x144",
+      "compressed_address": "0xfb051b",
+      "decompressed_sha256": "0305b6b739d3d23fd391903d08798f9a73749daee3dde7e51e03966f176de150",
+      "size": 2413,
+      "object_count": 20
+    },
+    "0x5": {
+      "event_id": "0x1b",
+      "compressed_address": "0xdb05de",
+      "decompressed_sha256": "7960bfbc71ce5b288b8943cbaa01d3010a50f2ef546a740900bde7e2f5127f7f",
+      "size": 2570,
+      "object_count": 29
+    },
+    "0x6": {
+      "event_id": "0x6f",
+      "compressed_address": "0xf80000",
+      "decompressed_sha256": "1f7be3b88351c1767963b01fc40a944d17dd5741fd6389590dc87fe209767893",
+      "size": 529,
+      "object_count": 9
+    },
+    "0x8": {
+      "event_id": "0x1c",
+      "compressed_address": "0xdb0c73",
+      "decompressed_sha256": "96b629cfdee29ae80fbfe1c1e3261de820d7f6ae2cc7dcb153ff462d3616eaea",
+      "size": 3145,
+      "object_count": 29
+    },
+    "0xc": {
+      "event_id": "0x145",
+      "compressed_address": "0xfb0ba4",
+      "decompressed_sha256": "6889ee2926966509a7a99027a843c9436fe79cfbe492a9dc17d2da20bcf18c04",
+      "size": 1931,
+      "object_count": 18
+    },
+    "0x74": {
+      "event_id": "0x151",
+      "compressed_address": "0xfb27ff",
+      "decompressed_sha256": "81914b7b8442fe1630b69acb5f324c182802328c22665b29b36db38da458af4c",
+      "size": 1525,
+      "object_count": 20
+    },
+    "0x1b": {
+      "event_id": "0x1f",
+      "compressed_address": "0xdb185b",
+      "decompressed_sha256": "23ea8d20b0e7e62fbf6574d5964cb9dc0eca0e960958c19001ec7e5e27a7a623",
+      "size": 2835,
+      "object_count": 25
+    },
+    "0x1b2": {
+      "event_id": "0x47",
+      "compressed_address": "0xdb6e1f",
+      "decompressed_sha256": "6c3f098ae3982126f69f036f0d92ecd2e5e2db75d786117a590b698eaeed397b",
+      "size": 2909,
+      "object_count": 24
+    },
+    "0x1b6": {
+      "event_id": "0x60",
+      "compressed_address": "0xf6ef74",
+      "decompressed_sha256": "54a2f25be238244cf45ef61152c6d2bf10980ee43509ae402a3967ffad954e2f",
+      "size": 2432,
+      "object_count": 26
+    },
+    "0x1b7": {
+      "event_id": "0x4a",
+      "compressed_address": "0xdb7890",
+      "decompressed_sha256": "af1b377d5cfe997225ffc708df1b798140d38274aa956ba10c131a59b87e7bf0",
+      "size": 2781,
+      "object_count": 32
+    },
+    "0x1b8": {
+      "event_id": "0x61",
+      "compressed_address": "0xf6f565",
+      "decompressed_sha256": "b851aca9c3183ed44fec66606726dddc1f873bd8acedfeddc9b7f2775609ec84",
+      "size": 1860,
+      "object_count": 24
+    },
+    "0x1b9": {
+      "event_id": "0x62",
+      "compressed_address": "0xf6f99c",
+      "decompressed_sha256": "0214682346262bcd61b631eb897dea096af9cea289e02daf628b45f184516bcf",
+      "size": 839,
+      "object_count": 11
+    }
+  },
+  "snes_interpreter_verification": [
+    {
+      "opcode": "0x12",
+      "start": "0xc062de",
+      "end_exclusive": "0xc06313",
+      "sha256": "c2e537419c097cee70fca6f25a8c9886115b1fb287d4fd931e7a688efb398506",
+      "dispatch_entry": "0xc05d92",
+      "dispatch_matches": true,
+      "full_range_verified": true
+    },
+    {
+      "opcode": "0x71",
+      "start": "0xc06c69",
+      "end_exclusive": "0xc06c85",
+      "sha256": "49f48a5a95f197131dc454d0d71e15ceceb5cba021cce7026e07a9ca24397349",
+      "dispatch_entry": "0xc05e50",
+      "dispatch_matches": true,
+      "full_range_verified": true
+    },
+    {
+      "opcode": "0x77",
+      "start": "0xc06cf0",
+      "end_exclusive": "0xc06d09",
+      "sha256": "c87d6d69359b1154e82a36daabe2011a7fb71968740afd360719ba469b0e480c",
+      "dispatch_entry": "0xc05e5c",
+      "dispatch_matches": true,
+      "full_range_verified": true
+    },
+    {
+      "opcode": "0x7f",
+      "start": "0xc06d09",
+      "end_exclusive": "0xc06d2f",
+      "sha256": "15346a122a6407569ca18b2c689b7ef48310d3457678ddaf402a2fb2821ff337",
+      "dispatch_entry": "0xc05e6c",
+      "dispatch_matches": true,
+      "full_range_verified": true
+    },
+    {
+      "opcode": "0xcd",
+      "start": "0xc0385b",
+      "end_exclusive": "0xc03874",
+      "sha256": "e9d99d6a4fa2366a81ac80dec12a9f381345b65d45575fbcd705babd2efd4d6a",
+      "dispatch_entry": "0xc05f08",
+      "dispatch_matches": true,
+      "full_range_verified": true
+    },
+    {
+      "opcode": "0x53",
+      "start": "0xc0693d",
+      "end_exclusive": "0xc06964",
+      "sha256": "2eb4945674723bb912cbbca1818edfd515ca7e8a7479bc639375c20215e05023",
+      "dispatch_entry": "0xc05e14",
+      "dispatch_matches": true,
+      "full_range_verified": true
+    },
+    {
+      "opcode": "0x58",
+      "start": "0xc069c4",
+      "end_exclusive": "0xc069eb",
+      "sha256": "e9475e6a33cdf0a83dc099f67b4d0e620f96ab34d7c40e297ef11a90da856a83",
+      "dispatch_entry": "0xc05e1e",
+      "dispatch_matches": true,
+      "full_range_verified": true
+    },
+    {
+      "opcode": "0x5b",
+      "start": "0xc06a1f",
+      "end_exclusive": "0xc06a45",
+      "sha256": "34c0c113bcbfc9de3c3829bbf32bbefa63804e5aa40d95a2d0c42aa1a2fcefcb",
+      "dispatch_entry": "0xc05e24",
+      "dispatch_matches": true,
+      "full_range_verified": true
+    },
+    {
+      "opcode": "0x5f",
+      "start": "0xc06aa3",
+      "end_exclusive": "0xc06ac9",
+      "sha256": "49bd0c02e422c830370665e606b386f64a55de9ecc5408b5e56a3bc1ad1e2942",
+      "dispatch_entry": "0xc05e2c",
+      "dispatch_matches": true,
+      "full_range_verified": true
+    },
+    {
+      "opcode": "0x16",
+      "start": "0xc063e6",
+      "end_exclusive": "0xc06442",
+      "sha256": "6455534dd8018eb4c445c743ce08af1d12906a9f6acd9341aa2bcfa5000b36e9",
+      "dispatch_entry": "0xc05d9a",
+      "dispatch_matches": true,
+      "full_range_verified": true
+    },
+    {
+      "opcode": "0x65",
+      "start": "0xc06b76",
+      "end_exclusive": "0xc06ba4",
+      "sha256": "1b246d4bd9c575127f9a0f96f1d086a7a76341285d66bdc569205626d5c363e1",
+      "dispatch_entry": "0xc05e38",
+      "dispatch_matches": true,
+      "full_range_verified": true
+    },
+    {
+      "opcode": "0x66",
+      "start": "0xc06ba4",
+      "end_exclusive": "0xc06bd2",
+      "sha256": "a69bb134d45195ce09432d4b6b4e1830558ad64e200ff06199efffaa4fad62f9",
+      "dispatch_entry": "0xc05e3a",
+      "dispatch_matches": true,
+      "full_range_verified": true
+    }
+  ],
+  "courtroom": {
+    "direct_juror_masks": {
+      "0x50": "0x07",
+      "0x54": "0x07",
+      "0x55": "0x63"
+    },
+    "additional_flow": [
+      "event55 bit10 affects testimony flow",
+      "event57 bit04 affects courtroom flow",
+      "event59 is trial phase/resume state"
+    ],
+    "guilty_predicates": {
+      "17": "guilty iff event50&04 OR event55&01",
+      "18": "guilty iff event54&02; otherwise innocent if event54&01; otherwise guilty iff randomByte<=128",
+      "19": "guilty iff event55&20",
+      "20": "guilty iff event50&02 OR event55&02",
+      "21": "guilty iff event50&02 OR event55&40",
+      "22": "guilty iff event54&04",
+      "23": "guilty iff event50&01"
+    },
+    "result": "Local07 counts guilty votes, written to event51. Unsigned count below4 selects not guilty;4..7 selects guilty;7 has additional unanimous handling.",
+    "randomness": "Juror18 uses a random sample when neither event54 bit02 nor bit01 is set; sample<=128 gives guilty. If both bits are set, bit02 wins.",
+    "scope_limit": "Direct Courtroom resource and its internal object calls audited. External flashbacks, prison/rewards and ending consumers are not exhaustively traced."
+  },
+  "fair_choices": {
+    "event54_bit01": "Cat returned.",
+    "event54_bit02": "Girl interacted with while cat absent; the observed return path does not clear this bit.",
+    "event54_bit04": "Lunch/food consumed.",
+    "event55_bit01": "Attempted Pendant sale to Melchior.",
+    "event55_bit02": "Pendant picked up before checking Marle.",
+    "event55_bit04": "Marle checked before Pendant decision; upstream prerequisite, not direct juror input.",
+    "event55_bit08": "Pending candy interaction; not a direct juror input.",
+    "event55_bit10": "Testimony/scene history, also set with several adverse choices.",
+    "event55_bit20": "Dragged Marle during candy wait.",
+    "event55_bit40": "Initially refused Pendant return.",
+    "event55_bit80": "Exhibit access/scene state; not a direct juror input."
+  },
+  "telepod": {
+    "event_offset": 86,
+    "bit01": "Demonstration-enabled gate coupled to Pendant removal; later cleared at chapter0C. It is not a direct test of current Pendant possession.",
+    "bit02": "Successful demonstration completion and repeat dialogue.",
+    "courtroom_direct_input": false,
+    "policy": "Preserve/bind both bits; no scratch classification."
+  },
+  "ownership": {
+    "new_writes": [],
+    "fingerprint_masks_changed": false,
+    "reason": "Confirmed numeric mappings and direct trial formulas are insufficient to transport coupled fair, trial, key and household state.",
+    "next_gates": [
+      "Contrasting native normal-save controls with deliberate choices.",
+      "Fresh reload comparisons and actual trial observations.",
+      "Complete relevant coupling, independent boundary review and converted continuation before enabling writes."
+    ]
+  },
+  "limits": [
+    "Static traces establish mechanics, not converted gameplay acceptance.",
+    "Normal reward domain0..200 does not justify treating malformed byte values as valid.",
+    "Historical reports with null SNES resources predate this read-mapping correction and remain unchanged for provenance."
+  ],
+  "ds_sources": {
+    "rom_path": "local-data/roms/chrono-trigger/ds/Chrono Trigger (USA) (En,Fr) [NDS].nds",
+    "rom_sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5",
+    "arm9_sha256": "4c5b89f97ef65ff14f0da9b3b27412857f875e8b2f9bd4b29233ce2379dddfb5",
+    "overlay4_sha256": "017e0056c8c3165b21283f0d262526d6fe9b9297b696822473d20be7da6e5304",
+    "resources": {
+      "27": {
+        "path": "PS_BIN/Atel/Atel_0027.dat",
+        "file_id": 7798,
+        "rom_start": "0x1ee9c00",
+        "rom_end_exclusive": "0x1eea63b",
+        "sha256": "c8deed2577505778155099084f342ba741d58c2c6788decf96548f2f7503c3aa",
+        "size": 2619,
+        "map_ids": [
+          "0x5"
+        ]
+      },
+      "28": {
+        "path": "PS_BIN/Atel/Atel_0028.dat",
+        "file_id": 7799,
+        "rom_start": "0x1eea800",
+        "rom_end_exclusive": "0x1eeb45c",
+        "sha256": "a6e33412bbe0f62879af5ce2a25e3b050e8c8084224eec3fb71a0c384b92107b",
+        "size": 3164,
+        "map_ids": [
+          "0x8"
+        ]
+      },
+      "31": {
+        "path": "PS_BIN/Atel/Atel_0031.dat",
+        "file_id": 7802,
+        "rom_start": "0x1eebc00",
+        "rom_end_exclusive": "0x1eec73d",
+        "sha256": "37624bee05d51c932838eba80e72c5d9d635ec9da0e6bdb934e656a91d4b9311",
+        "size": 2877,
+        "map_ids": [
+          "0x1b"
+        ]
+      },
+      "71": {
+        "path": "PS_BIN/Atel/Atel_0071.dat",
+        "file_id": 7842,
+        "rom_start": "0x1ef8400",
+        "rom_end_exclusive": "0x1ef8fe7",
+        "sha256": "213a67dd50034fdcaff333f9e0e838f2f03d09c2f1e19ced97324ccbe8bcf014",
+        "size": 3047,
+        "map_ids": [
+          "0x1b2"
+        ]
+      },
+      "72": {
+        "path": "PS_BIN/Atel/Atel_0072.dat",
+        "file_id": 7843,
+        "rom_start": "0x1ef9000",
+        "rom_end": "0x1ef928f",
+        "sha256": "b95959293eb2ca0733e307456ffd9580841ff37b15291ccd2e53831e1fed059c",
+        "size": 655
+      },
+      "73": {
+        "path": "PS_BIN/Atel/Atel_0073.dat",
+        "file_id": 7844,
+        "rom_start": "0x1ef9400",
+        "rom_end": "0x1ef9677",
+        "sha256": "8bbd8770aa03fe82de347c16478c410c621238c840d66f5454a433ddfa8d342c",
+        "size": 631
+      },
+      "74": {
+        "path": "PS_BIN/Atel/Atel_0074.dat",
+        "file_id": 7845,
+        "rom_start": "0x1ef9800",
+        "rom_end_exclusive": "0x1efa3b6",
+        "sha256": "05f7931cc175507ed5f5af466678e80984731c1cf56377db76ef9bc9bf226c64",
+        "size": 2998,
+        "map_ids": [
+          "0x1b7"
+        ]
+      },
+      "111": {
+        "path": "PS_BIN/Atel/Atel_0111.dat",
+        "file_id": 7866,
+        "rom_start": "0x1f01600",
+        "rom_end_exclusive": "0x1f01814",
+        "sha256": "fbba4d720b93211129c6c90258621509014217fe31941eade5c337c7cd31946b",
+        "size": 532,
+        "map_ids": [
+          "0x6"
+        ]
+      },
+      "324": {
+        "path": "PS_BIN/Atel/Atel_0324.dat",
+        "file_id": 8074,
+        "rom_start": "0x1f56c00",
+        "rom_end_exclusive": "0x1f575b8",
+        "sha256": "3de2c54899dbce5d6e6586d6702a831381e3b4511f999633d7c22959cb34482d",
+        "size": 2488,
+        "map_ids": [
+          "0x2"
+        ]
+      }
+    },
+    "dispatch": {
+      "0x12": "0x2123725",
+      "0x16": "0x2123d59",
+      "0x1a": "0x2124251",
+      "0x53": "0x2125ad5",
+      "0x56": "0x2125d11",
+      "0x58": "0x2125dc1",
+      "0x5b": "0x2125fd1",
+      "0x5f": "0x212627d",
+      "0x65": "0x21265b9",
+      "0x66": "0x21266b9",
+      "0x71": "0x2126ad1",
+      "0x75": "0x2126c8d",
+      "0x77": "0x2126da1",
+      "0x7f": "0x2126e29",
+      "0xc0": "0x212d1ad",
+      "0xcd": "0x212dc39"
+    },
+    "overlay0_sha256": "f28b63604ddbc61bd1c781b169d08119a5c9ddc6dec70c1ba52dafdb87166f0a",
+    "msgcmn.fnt": {
+      "path": "msg/big/msgcmn.fnt",
+      "sha256": "ededb72b595fd58127c4c49ed99419a1dd4dd76fec0d621a5564039cd20420cb",
+      "size": 10980
+    },
+    "cmes0.msg": {
+      "path": "msg/big/cmes0.msg",
+      "sha256": "5eee3ae71da34760683e8dce695e70012bb37fd32aa2985c05b661d832f351e5",
+      "size": 46312
+    },
+    "mesk0.msg": {
+      "path": "msg/big/mesk0.msg",
+      "sha256": "fd14eeb96757eb12662971cda2e3db34cf0f544cbc414cd825fc1d8208f67a6d",
+      "size": 36082
+    },
+    "mesk1.msg": {
+      "path": "msg/big/mesk1.msg",
+      "sha256": "9eacabfaccd3a6a7ff7b5226596e13fa72cc9fd9ec1850d35f27ca5bbde3af29",
+      "size": 30657
+    }
+  },
+  "ds_interpreter": {
+    "map_binding": "ARM9 table02059E04 + map*20 +12 stores Atel resource u16.",
+    "function_binding": "First byte object count; 16 u16 offsets per object at1+object*32; stored offset+1 is function entry.",
+    "event_test": "16 offset value operation jump; operation bit80 selects event100 page. Low selectors0=equal,1=not equal,2=unsigned>,3=unsigned<,4=>=,5=<=,6=nonzeroAND,7=nonzeroOR. True falls through; false adds jump to final operand cursor. Handler02123D58; comparison helpers02123F04..0212401C.",
+    "set_clear": "65/66 low nibble selects bit; operand bit7 selects event100 page. OR/AND byte through persistent event pointer. Handlers021265B8/021266B8.",
+    "read_write": "53 loads event u16 offset into local byte;58 writes local byte to event u16 offset. Handlers02125AD4/02125DC0.",
+    "arithmetic": "5B adds immediate to local byte through0202FF7C;5F subtracts through020300DC;71 increments local byte;77 sets local byte zero. Handlers02125FD0/0212627C/02126AD0/02126DA0.",
+    "choice": "1A compares saved object choice byte to literal using equality helper020304FC. C0 packed menu argument provides selectable text-row range to02108060. Displayed choice labels below are decoded text tied to exact branch literals; no controller-choice experiment was performed by this audit.",
+    "messages": "B8 handler0212CDC0 adds1B to bank operand\u2192overlay0 02107A1C/02107A30\u21920203AD24\u219202037144 indexes8-byte table020563F4. Bank0A entry25 at0205651C selects mesk0.msg; bank0B entry26 at02056524 selects mesk1.msg; bank00 entry1B at020564CC selects cmes0.msg. BB handler0212CE0C consumes little-endian u16 message ID. English pointer =16+16*ID+4. msgcmn.fnt u16 at12+2*ASCII provides independently reversible glyph IDs."
+  },
+  "ds_currency_producers": [
+    {
+      "resource": 111,
+      "offset": "0x121",
+      "end_exclusive": "0x125",
+      "span_sha256": "83fbd4556d4686b29c184fc7c492198a50ffb9747cc1092b6df2a9b78d14b68d",
+      "function_start": "0x121",
+      "function_end_exclusive": "0x1bd",
+      "meaning": "Gato map06 loads currency"
+    },
+    {
+      "resource": 111,
+      "offset": "0x19d",
+      "end_exclusive": "0x1a0",
+      "span_sha256": "44791be03bda243ebded40512ea0fd51d56401d54e1021f703ef7fd1eba5125d",
+      "function_start": "0x121",
+      "function_end_exclusive": "0x1bd",
+      "meaning": "Gato victory adds15"
+    },
+    {
+      "resource": 111,
+      "offset": "0x1ab",
+      "end_exclusive": "0x1af",
+      "span_sha256": "2d0de1c0dc66b9685f101a06477d77c3b172fab01abb66e3d869d54843f451fa",
+      "function_start": "0x121",
+      "function_end_exclusive": "0x1bd",
+      "meaning": "Gato stores award after cap logic"
+    },
+    {
+      "resource": 27,
+      "offset": "0x3a1",
+      "end_exclusive": "0x3a5",
+      "span_sha256": "ce26ceea8a1ba0bf587da69019d6b7a07648e72e6f5fbbb32f2087052498a8e1",
+      "function_start": "0x3a1",
+      "function_end_exclusive": "0x56c",
+      "meaning": "Fair map05 loads currency"
+    },
+    {
+      "resource": 27,
+      "offset": "0x56d",
+      "end_exclusive": "0x57d",
+      "span_sha256": "fa1e80fca287f7fb9f32713ef53e7f7cc03fb00c9fe35fa3cdae185854cb6572",
+      "function_start": "0x56d",
+      "function_end_exclusive": "0x57d",
+      "meaning": "Shared reward helper caps local1B at200 then writes event52"
+    },
+    {
+      "resource": 27,
+      "offset": "0x76d",
+      "end_exclusive": "0x770",
+      "span_sha256": "cf6a00a0151796e93d325d3ca2708218fba95146ff9c07347707050df43270d1",
+      "function_start": "0x761",
+      "function_end_exclusive": "0x7db",
+      "meaning": "Race win adds20, message18, calls shared cap/store"
+    },
+    {
+      "resource": 27,
+      "offset": "0x9e7",
+      "end_exclusive": "0x9e9",
+      "span_sha256": "304ace39698721691cb41d3d7a4842ad75b85b1626c194b5d6b0426dd50370d2",
+      "function_start": "0x9b7",
+      "function_end_exclusive": "0x9ef",
+      "meaning": "Bell win adds1, message1A, calls shared cap/store"
+    },
+    {
+      "resource": 74,
+      "offset": "0xa96",
+      "end_exclusive": "0xab0",
+      "span_sha256": "3cd7fc658f37d7170a92f5796e9ef9910b9c87228971cf6bf85b85f021723968",
+      "function_start": "0x9e6",
+      "function_end_exclusive": "0xae1",
+      "meaning": "Drinking contest success adds5, caps200, writes event52"
+    },
+    {
+      "resource": 74,
+      "offset": "0xb39",
+      "end_exclusive": "0xb64",
+      "span_sha256": "0348720120669a15599d3fa12254a563579e1270e000c2860a5d3aa0b4470bc2",
+      "function_start": "0xb39",
+      "function_end_exclusive": "0xb64",
+      "meaning": "Exchange message49: accepted choice literal02, balance>=10, grant50G, subtract10, write52"
+    },
+    {
+      "resource": 71,
+      "offset": "0x346",
+      "end_exclusive": "0x355",
+      "span_sha256": "866b94ebd1fbedcc8547b19c4e1c43b80932d670a9e48355c8fb6ac77359fc27",
+      "function_start": "0x346",
+      "function_end_exclusive": "0x3da",
+      "meaning": "Bekkler40-point game: require>=40, subtract40, write52"
+    },
+    {
+      "resource": 71,
+      "offset": "0x5ab",
+      "end_exclusive": "0x5b7",
+      "span_sha256": "4685102b2bf9a58a797e83d12c5a82448cd235d261772a9e731fd9516aef2b57",
+      "function_start": "0x5ab",
+      "function_end_exclusive": "0x633",
+      "meaning": "Bekkler10-point game: require>=10, subtract10, write52"
+    },
+    {
+      "resource": 71,
+      "offset": "0x907",
+      "end_exclusive": "0x912",
+      "span_sha256": "9ef6b365e5143fd505b6505d55a554d315d4555014bd4e9e9df0fe13aae4c95e",
+      "function_start": "0x871",
+      "function_end_exclusive": "0x980",
+      "meaning": "Bekkler80-point game: require>=80, subtract80, write52"
+    }
+  ],
+  "ds_fair_choice_producers": {
+    "bits": {
+      "01": {
+        "meaning": "Agreement to try selling Marle pendant to Melchior",
+        "producer": {
+          "resource": 27,
+          "offset": "0x81c",
+          "end_exclusive": "0x85c",
+          "span_sha256": "13ec009927031b9bbbfa8895602bc93c2599f679ffa50942ff2621f48f839779",
+          "function_start": "0x81c",
+          "function_end_exclusive": "0x85c",
+          "meaning": "Melchior dialogue1D choice literal02 sets55&10 then55&01; replayed dialogue branch also sets both"
+        },
+        "jury": "juror1 guilty ifthis or50&04"
+      },
+      "02": {
+        "meaning": "Collected pendant before checking Marle",
+        "producer": {
+          "resource": 74,
+          "offset": "0x8f0",
+          "end_exclusive": "0x8fd",
+          "span_sha256": "5a0f94b33c71bd4070ecb255604493ef02fd7bd01dcfe4107e269af2c5a82542",
+          "function_start": "0x8f0",
+          "function_end_exclusive": "0x912",
+          "meaning": "If04 absent, sets02 and10;04present skips both"
+        },
+        "jury": "juror4 guilty ifthis or50&02"
+      },
+      "04": {
+        "meaning": "Checked Marle while pendant still absent; prevents02 onpickup",
+        "producer": {
+          "resource": 74,
+          "offset": "0x66c",
+          "end_exclusive": "0x66f",
+          "span_sha256": "66da9649c54df0c7e064d56462729c0fd4c5dce229a9e88b02edf463b741a915",
+          "function_start": "0x5f7",
+          "function_end_exclusive": "0x675",
+          "meaning": "After message28, remember prior interaction"
+        },
+        "jury": "No direct juror predicate; controls producer of02"
+      },
+      "08": {
+        "meaning": "Pending candy purchase scene afterMarlejoins",
+        "producer": {
+          "resource": 74,
+          "offset": "0x663",
+          "end_exclusive": "0x666",
+          "span_sha256": "696753f032dc54c7b7d9427dc4df3277bdc47149c66504c92ea66e938aea4909",
+          "function_start": "0x5f7",
+          "function_end_exclusive": "0x675",
+          "meaning": "Set onjoin"
+        },
+        "consumer": {
+          "resource": 74,
+          "offset": "0x86b",
+          "end_exclusive": "0x8c3",
+          "span_sha256": "10294b434b142108877958f774a7ef1c33aa4b424b6460e017d620992e7200f8",
+          "function_start": "0x863",
+          "function_end_exclusive": "0x8c3",
+          "meaning": "Candy proximity/exit movement checks; normal completion clears08 at08B1 afterwait thenpurchase/thanks messages"
+        },
+        "jury": "No direct jury predicate"
+      },
+      "10": {
+        "meaning": "Aggregate adverse fair-history witness gate",
+        "producer_sites": [
+          "Atel27:0826,0851 (selling)",
+          "Atel74:08FA (pendantfirst)",
+          "Atel74:0852 (candydeparture)"
+        ],
+        "consumer": {
+          "resource": 31,
+          "offset": "0x7a3",
+          "end_exclusive": "0x7f7",
+          "span_sha256": "c2e6864f535be4d3509d7d3958da1243bdd8dd14f286bdb85493a4f9db7157e2",
+          "function_start": "0x643",
+          "function_end_exclusive": "0x8e3",
+          "meaning": "Checks10 toenter wealth-witness chain; then02/40/01/20 determineindividualflashbacks"
+        },
+        "jury": "No direct jury predicate;55&40producer alone does notset10"
+      },
+      "20": {
+        "meaning": "Repeated attempt to leave during candy selection triggersMarlecomplaint",
+        "producer": {
+          "resource": 74,
+          "offset": "0x852",
+          "end_exclusive": "0x858",
+          "span_sha256": "978d651e0656946b4e244aeda4228056a832e883eb7d9d809922bda92f7872e4",
+          "function_start": "0x837",
+          "function_end_exclusive": "0x863",
+          "meaning": "Sets aggregate10 andcomplaint20 aftermessage41"
+        },
+        "jury": "juror3 guilty iff20"
+      },
+      "40": {
+        "meaning": "Initially refused to return pendant",
+        "producer": {
+          "resource": 74,
+          "offset": "0x614",
+          "end_exclusive": "0x617",
+          "span_sha256": "0705c51ace92eed992d9d48a55794bada7b2cd6c7cf6311346c4d1e375715466",
+          "function_start": "0x5f7",
+          "function_end_exclusive": "0x675",
+          "meaning": "Pendant prompt29 refusal branch sets40"
+        },
+        "jury": "juror5 guilty ifthis or50&02"
+      },
+      "80": {
+        "meaning": "Telepod exhibit preparations announcedready; opensaccess",
+        "producer_sites": [
+          "Atel27:0884 object16fn1",
+          "Atel27:08B1 object17fn1",
+          "Atel27:0960 object22fn1",
+          "Atel27:0994 object24fn1"
+        ],
+        "consumer": {
+          "resource": 74,
+          "offset": "0x922",
+          "end_exclusive": "0x932",
+          "span_sha256": "a702b44d41ff8460a7e0cdf72a914e22827f9be7dadd71e93e777e56ea2575eb",
+          "function_start": "0x922",
+          "function_end_exclusive": "0x932",
+          "meaning": "Object16 checks80 beforehiding entrance blocker; object17 hasmatchingcheck at093F"
+        },
+        "jury": "No direct jury predicate"
+      }
+    },
+    "no_global_mask": "All8bits have a persistent/transient scene role; no bit classified as disposable."
+  },
+  "ds_courtroom": {
+    "resource": 31,
+    "map": "0x1B",
+    "direct_inputs": [
+      "50&01",
+      "50&02",
+      "50&04",
+      "54&01",
+      "54&02",
+      "54&04",
+      "55&01",
+      "55&02",
+      "55&20",
+      "55&40",
+      "oneRNGbyte when54bits01/02bothclear"
+    ],
+    "additional_scene_inputs": [
+      "55&10 witnessflow",
+      "59 trial/replaystage",
+      "57 sceneentrybranch",
+      "story/event00 and party scene control; not claimed exhaustive beyond direct verdict tally"
+    ],
+    "guilty_predicates": [
+      {
+        "object": 17,
+        "function": 3,
+        "range": [
+          "0x8F4",
+          "0x931"
+        ],
+        "predicate": "(event50 & 0x04)!=0 or (event55 &0x01)!=0"
+      },
+      {
+        "object": 18,
+        "function": 3,
+        "range": [
+          "0x944",
+          "0x9B0"
+        ],
+        "predicate": "if54&02:guilty; else if54&01:innocent; else RNGbyte<=128:guilty"
+      },
+      {
+        "object": 19,
+        "function": 3,
+        "range": [
+          "0x9B8",
+          "0x9EE"
+        ],
+        "predicate": "55&20 !=0"
+      },
+      {
+        "object": 20,
+        "function": 3,
+        "range": [
+          "0x9F6",
+          "0xA33"
+        ],
+        "predicate": "(50&02)!=0 or (55&02)!=0"
+      },
+      {
+        "object": 21,
+        "function": 3,
+        "range": [
+          "0xA3B",
+          "0xA78"
+        ],
+        "predicate": "(50&02)!=0 or (55&40)!=0"
+      },
+      {
+        "object": 22,
+        "function": 3,
+        "range": [
+          "0xA80",
+          "0xAB6"
+        ],
+        "predicate": "54&04 !=0"
+      },
+      {
+        "object": 23,
+        "function": 3,
+        "range": [
+          "0xABE",
+          "0xAF4"
+        ],
+        "predicate": "50&01 !=0"
+      }
+    ],
+    "tally": {
+      "resource": 31,
+      "offset": "0x86b",
+      "end_exclusive": "0x885",
+      "span_sha256": "26cd232e1533e806412840582d47ec975e3ddde6c23010700caa9c7e61cacee0",
+      "function_start": "0x643",
+      "function_end_exclusive": "0x8e3",
+      "meaning": "77 clearslocal07; callssevenjurors17..23; eachguilty branch printsmessageB4 andincrementslocal07; innocentprintsB5. Storescount\u2192event51 at0882."
+    },
+    "verdict": {
+      "resource": 31,
+      "offset": "0x509",
+      "end_exclusive": "0x551",
+      "span_sha256": "91961c87b78ec0fe61a72fc056f7f73caa2449448c835dc32664492a25aa2eab",
+      "function_start": "0x509",
+      "function_end_exclusive": "0x551",
+      "meaning": "Judge object12fn3: count<4 printsBA notguilty; count>=4 printsB9guilty; count==7 additionallyB8unanimous. Bothoutcomes leadconfinement; sentence wordingdiffers."
+    },
+    "rng": {
+      "opcode": "7F06 atAtel31:097F",
+      "handler": "02126E28 increments savedRNGindex atglobalobject+80C then calls0202E778; storesbyteinlocal06",
+      "table_address": "0x020556D4",
+      "table_sha256": "87263fd92818551fe2fbdb3fd8d59b50c3db8ebddd9f9356ec21ab2a96cf0ccf",
+      "table_property": "256-byte permutation of0..255; no claim independent/uniform random across actualplay",
+      "threshold": "Comparison12 06 80 02 checksRNG>128; trueprintsNotguilty, falseGuilty"
+    },
+    "answer_producers": {
+      "50&01": [
+        "Atel31:06E4 contactquestion8D choice literal03 (Marleinitiated)",
+        "Atel31:0749 theftquestion9F choice literal02 denial, onlyaskedwhen54&04"
+      ],
+      "50&02": [
+        "Atel31:079D wealthquestionA5 choice literal03 (Yes)"
+      ],
+      "50&04": [
+        "Atel31:07BC followupA8 choice literal03 (Justabit)"
+      ]
+    },
+    "cat_and_lunch": {
+      "54&01": {
+        "resource": 74,
+        "offset": "0x7a8",
+        "end_exclusive": "0x7c6",
+        "span_sha256": "d7a99e504ad270ff6c9762a97029579ddf1a566d70b59d9898c70152a0437a26",
+        "function_start": "0x782",
+        "function_end_exclusive": "0x7d1",
+        "meaning": "Girl response whenlocal19>37 sets returnedcat01; initialgirlfunction already01 givesthanks"
+      },
+      "54&02": {
+        "resource": 74,
+        "offset": "0x7c7",
+        "end_exclusive": "0x7d1",
+        "span_sha256": "44b0399c1d8822c4c1ef17ba0f073ce62d1fa6ac34c1241d750f68fc52fd5abd",
+        "function_start": "0x782",
+        "function_end_exclusive": "0x7d1",
+        "meaning": "Girl cryingtext08 whenlocal19<=37 sets02; this producerdoesnotclear01 andreturnproducerdoesnotclear02. Juryprioritizes02. Do notlabelscaredcat withoutadditionalproof."
+      },
+      "local19": "Atel74 init0447 opcode21 object1A (cat object13), local19/1A. Independently disassembled21 handler02124398/021243C0: operand/2 selects actor, actor+27 and+29 coordinate bytes copied into local destinations19/1A. Girl tests first coordinate>37.",
+      "54&04": {
+        "resource": 74,
+        "offset": "0xaf1",
+        "end_exclusive": "0xaf4",
+        "span_sha256": "bfe078ef362bfeb54da034ca8c263411956fb7043ea33a51edbc3b02cc805b5b",
+        "function_start": "0xae9",
+        "function_end_exclusive": "0xb10",
+        "meaning": "Lunch object28 at7,16: setbit after message0B, then restorespartyHP. Laterjuror22 testsbit."
+      }
+    }
+  },
+  "ds_telepod": {
+    "01": {
+      "meaning": "Crono demonstration machinery enabled afterinitialLuccainteraction",
+      "set": {
+        "resource": 28,
+        "offset": "0x74b",
+        "end_exclusive": "0x74e",
+        "span_sha256": "b6254c360a59ca1e984841689a0c61b664ea19ff0b9cd248d31d2830fbdc58ff",
+        "function_start": "0x71c",
+        "function_end_exclusive": "0x769",
+        "meaning": "AfterLuccainvitation/leftpodinstruction, sets01"
+      },
+      "consumer": {
+        "resource": 28,
+        "offset": "0x6c7",
+        "end_exclusive": "0x701",
+        "span_sha256": "da2f5209d0d8556f811218052cd19994cd214f40f4f433fca119e8e8d7210865",
+        "function_start": "0x6c7",
+        "function_end_exclusive": "0x701",
+        "meaning": "MachinefunctiononlyexecutesCronoteleportwhen01 set; resultinganimationsets02"
+      },
+      "clear": {
+        "resource": 28,
+        "offset": "0x8cf",
+        "end_exclusive": "0x8d2",
+        "span_sha256": "2f229cbf300357ee8fd109d31e9d527849930e75e4163f5dac6bad0fdf8b5809",
+        "function_start": "0x7da",
+        "function_end_exclusive": "0x8d3",
+        "meaning": "Marle demonstration sequenceclears01"
+      },
+      "item_coupling": {
+        "resource": 28,
+        "offset": "0x748",
+        "item_id": "0x5007",
+        "meaning": "Removes Pendant immediately before setting event56 bit01 at0x74B."
+      }
+    },
+    "02": {
+      "meaning": "Crono successfuldemonstration alreadycompleted; repeat/commenthistory",
+      "set": {
+        "resource": 28,
+        "offset": "0x6f9",
+        "end_exclusive": "0x6fc",
+        "span_sha256": "d0c42291c1a0da4fb2385f3a2aea12c658370bc2d0d4f1eda08ecc2cc46b42b6",
+        "function_start": "0x6c7",
+        "function_end_exclusive": "0x701",
+        "meaning": "Set afterCronoteleportanimation"
+      },
+      "consumers": [
+        {
+          "resource": 28,
+          "offset": "0x5a2",
+          "end_exclusive": "0x5aa",
+          "span_sha256": "b40dd9dd0246d10269e38a7d1c1dc3166eaddfdecd05f6d05455ec82ec24346d",
+          "function_start": "0x598",
+          "function_end_exclusive": "0x5b8",
+          "meaning": "Taban reacts tosuccessfuldemonstration if02"
+        },
+        {
+          "resource": 28,
+          "offset": "0x755",
+          "end_exclusive": "0x761",
+          "span_sha256": "a7d8e666487abb334d8e9031b3b661e135a30e3adab2832a1105288386ac1173",
+          "function_start": "0x71c",
+          "function_end_exclusive": "0x769",
+          "meaning": "Lucca selects repeatmessage58 if02, firstinstruction57 otherwise"
+        },
+        {
+          "resource": 28,
+          "offset": "0xadf",
+          "end_exclusive": "0xaec",
+          "span_sha256": "18b87d73e8b7c971f05f6f6749d99acd0283142286b96ab0621c189d2addabf2",
+          "function_start": "0xadf",
+          "function_end_exclusive": "0xaec",
+          "meaning": "NPCcomment conditional02"
+        },
+        {
+          "resource": 28,
+          "offset": "0xb3c",
+          "end_exclusive": "0xb49",
+          "span_sha256": "273a51b746c2e080f6ca1221ecc4b7a2829bff51ba8b7d15f187027381f4f292",
+          "function_start": "0xb3c",
+          "function_end_exclusive": "0xb49",
+          "meaning": "NPCcomment conditional02"
+        }
+      ]
+    },
+    "limit": "Onlybits01/02 traced; no claim higherbits areunused. No courtroom directverdict read of56 inreviewedfunction."
+  },
+  "ds_cat_food": {
+    "name": "Cat food",
+    "range": [
+      0,
+      200
+    ],
+    "prize_resource": 71,
+    "prize_map": "0x1B2",
+    "commands": [
+      {
+        "resource": 71,
+        "offset": "0x327",
+        "end_exclusive": "0x32b",
+        "span_sha256": "512ca8b744b79df7ffb5c9e3030ae61d9da73b164214bb7174a0597e2bb027e1",
+        "function_start": "0x321",
+        "function_end_exclusive": "0x345",
+        "meaning": "Loadcatfood"
+      },
+      {
+        "resource": 71,
+        "offset": "0x6ae",
+        "end_exclusive": "0x6c4",
+        "span_sha256": "8937a976e42983345e00c7fa23121f0f04e89740e7d6275904a54979c23d2e7a",
+        "function_start": "0x633",
+        "function_end_exclusive": "0x6c4",
+        "meaning": "Repeat10-pointgameprize: iffood>=198 set200 elseadd2; store5F"
+      },
+      {
+        "resource": 71,
+        "offset": "0x748",
+        "end_exclusive": "0x760",
+        "span_sha256": "f818b239985737fa2a5c339592df023ae57d7cf19a50071c7d3c0684d01cb16b",
+        "function_start": "0x6c4",
+        "function_end_exclusive": "0x760",
+        "meaning": "Repeat40-pointgameprize: iffood>=190 set200 elseadd10; store5F"
+      },
+      {
+        "resource": 71,
+        "offset": "0x419",
+        "end_exclusive": "0x431",
+        "span_sha256": "015d2a1c78f469df2da21c32bcd206080b8f98225f74f0aa8069120a71fa49b2",
+        "function_start": "0x3ea",
+        "function_end_exclusive": "0x45d",
+        "meaning": "Repeat80-pointgameprize: iffood>=175 set200 elseadd25; store5F"
+      },
+      "mesk1 message43 namescatfood anddeliverytoCronohouse; firstprizes update5D/5E decorations/cat flagsinstead"
+    ],
+    "house_display": {
+      "resource": 324,
+      "offset": "0x8db",
+      "end_exclusive": "0x8eb",
+      "span_sha256": "3f16a3fd226b3859cdeba601db474734a5c86e4d1fa430831ee670cea05fd9a2",
+      "function_start": "0x8db",
+      "function_end_exclusive": "0x8eb",
+      "meaning": "Cronohouse map02 object17fn1 reads5F,formatsnumericbuffer,andshowscmes0 message43: grams of cat food"
+    },
+    "house_coupling": {
+      "resource": 27,
+      "offset": "0x3a5",
+      "end_exclusive": "0x46e",
+      "span_sha256": "0bdc815533b8a9f2ecd8aa2f35a1d0c195fc5e90117deba965b525d9a40352bb",
+      "function_start": "0x3a1",
+      "function_end_exclusive": "0x56c",
+      "meaning": "Fairmap05 entry readsfood5F andcatcount53; conditional5D&80 gates RNG/food-dependent catcount andfoodupdates; stores53 at0466 and5F at046A."
+    },
+    "limit": "Bounded readmapping/name/cap proof only. Full pet simulation semantics andall cat/house-dependent flags are notexhaustivelytraced. No independent runtimecatfoodproducer/control inthisstatic audit; do not inferpermission towrite5F alone."
+  },
+  "snes_static_validation": {
+    "courtroom_commands": 820,
+    "jury_input_combinations_walked": 65536,
+    "result": "All decoded command boundaries and relative targets checked; branch walks agree with seven guilty-vote formulas. This is static evaluation, not 65536 gameplay tests."
+  }
+}

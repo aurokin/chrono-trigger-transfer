@@ -34,12 +34,12 @@ The DS save editor source (`SaveData.cs`) is the most useful public source found
 
 - a 30-byte Shift_JIS string check at absolute file offset `0x04`,
 - expected text value: `フォーマット済みファイルデータ`,
-- visible slot-local addressing rule  
+- visible slot-local addressing rule
   `absolute = 0x28 + slot_index * 0x2800 + local_offset`. [SRC-07]
 
 ### Engineering interpretation
 
-From that addressing rule, the visible adventure-slot region begins at absolute `0x28`.  
+From that addressing rule, the visible adventure-slot region begins at absolute `0x28`.
 Anything before `0x28` is **header / non-slot data** and should be preserved from the input/template save.
 
 ### Visible slot count
@@ -103,6 +103,10 @@ entry. `0x87..0xFF` remain unknown. Ordinary conversion writes only the template
 active positions, preserving inactive holes and retained identities. Native
 departure save/reload validation remains pending; a full rescue checkpoint is
 not established by this encoding evidence alone.
+
+Silver Points and Cat Food also exist on SNES at slot `0x655` and `0x662`.
+Both remain target-preserved during conversion; the [fair-history audit](../implementation/fair-history-validation.md)
+records the shared mechanics and unresolved state coupling.
 
 ## Confirmed character-name and inventory ranges
 

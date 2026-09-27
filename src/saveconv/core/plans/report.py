@@ -390,7 +390,12 @@ def _preservation_posture_key(
         return "source_absent"
     if field == "canonical.characters.current_mp" or field.endswith(".exp"):
         return "archive_exhausted"
-    if field in {"canonical.progress.world", "canonical.progress.story_state"}:
+    if field in {
+        "canonical.progress.world",
+        "canonical.progress.story_state",
+        "canonical.resources.silver_points",
+        "canonical.resources.cat_food",
+    }:
         return "blocked_on_new_evidence"
     return "unresolved_mapping"
 

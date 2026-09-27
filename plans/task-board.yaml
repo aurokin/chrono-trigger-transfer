@@ -26,6 +26,7 @@ progress:
   partial:
     - CT-011
     - CT-012
+    - CT-021
   next_up:
     - CT-021
     - CT-022
@@ -416,8 +417,9 @@ tasks:
       - All relevant differences have explicit ownership or rejection rules with keys and resources coupled
       - Any implemented writes pass independent boundary review and both converted continuation and save/reload checks
     notes:
-      - Existing retained_event_evidence.json proves these bytes are persistent; exact choice meanings and complete jury consequences are not yet established.
-      - First inventory the missing producer/consumer paths, then capture contrasting choices; do not wildcard history to admit a save.
+      - data/fair_history_evidence.json independently traces both ROMs, all seven direct jury predicates, fair currency and Telepod state. External flashbacks and downstream consequences remain open.
+      - Silver Points and Cat Food now have confirmed SNES read mappings; both directions explicitly preserve target values pending coupled ownership. No fingerprint or write permissions changed.
+      - Native New Game controls are being captured for contrasting fair choices; actual trial behavior and converted continuation remain separate gates.
     sources: []
 
   - id: CT-022

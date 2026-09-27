@@ -835,6 +835,30 @@ def test_build_conversion_report_classifies_preservation_posture_for_ct_boundari
     )
 
 
+def test_confirmed_fair_resources_wait_for_coupling_evidence_in_report() -> None:
+    fields = ("canonical.resources.cat_food", "canonical.resources.silver_points")
+    report = build_conversion_report(
+        _make_plan(
+            preserved_target_features=tuple(
+                PreservedTargetFeature(
+                    field=field,
+                    class_="preserve_target",
+                    reason=(
+                        "mapped in both formats; coupled fair or household state is not write-owned"
+                    ),
+                )
+                for field in fields
+            ),
+            blocked_field_groups=(),
+        )
+    )
+
+    assert report.outcome_summary is not None
+    posture = report.outcome_summary["preservation_posture"]
+    assert posture["blocked_on_new_evidence"] == list(fields)
+    assert posture["unresolved_mapping"] == []
+
+
 def test_build_conversion_report_raises_warning_for_risky_template_compatibility() -> None:
     report = build_conversion_report(
         _make_plan(),

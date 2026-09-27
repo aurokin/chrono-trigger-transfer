@@ -185,14 +185,18 @@ def test_reverse_resources_planner_handles_blocked_empty_and_lossy_values() -> N
         "canonical.resources.cat_food",
     ]
     assert [issue.default_action for issue in plan.issues] == [
-        "blocked",
-        "sidecar_when_available",
+        "preserve_target",
+        "preserve_target",
     ]
-    assert plan.issues[1].sidecar_key == "resources.cat_food"
+    assert all(issue.sidecar_key is None for issue in plan.issues)
+    assert all("mapped in both formats" in issue.message for issue in plan.issues)
+    assert [feature.field for feature in plan.preserved_target_features] == [
+        "canonical.resources.silver_points",
+        "canonical.resources.cat_food",
+    ]
     assert [loss.field for loss in plan.losses] == [
         "canonical.resources.gold",
         "canonical.resources.save_count",
-        "canonical.resources.cat_food",
     ]
 
 

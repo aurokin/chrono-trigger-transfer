@@ -9,6 +9,7 @@ and the [mapping matrix](../overview/mapping-matrix.md).
 |---|---|
 | Names/Epoch name | Encode in SNES text; report truncation or unsupported text |
 | Money/save count | Transfer within destination range; report loss when clamped |
+| Silver Points/Cat Food | Shared read mappings; preserve target pending fair/household coupling evidence |
 | Active party | Reorder only the same unique active members; otherwise preserve and report loss |
 | Level, EXP/next-level distance, HP/MP | Transfer confirmed fields; base and effective max HP remain distinct |
 | Growth baselines, base/current stats, combat caches | Transfer confirmed fields |

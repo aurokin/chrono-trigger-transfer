@@ -505,9 +505,10 @@ Exit criteria:
 - DS Enhanced edition writes additional DS-only bookkeeping before or after
   the SNES-equivalent fields. Treat any newly found fields as DS-exclusive
   until cross-reference with Stream 2 proves they map back to SNES.
-- Some fields (cat food, arena, dimensional vortex, lost sanctum) have no
-  SNES analogue. They should still be recorded but stay in the
-  representability table as `lossy` or `blocked` for reverse mode.
+- Arena, Dimensional Vortex and Lost Sanctum state have no SNES analogue.
+  Cat Food does have an SNES counterpart at slot `0x662`; the earlier DS-only
+  claim is superseded by the [fair-history audit](../implementation/fair-history-validation.md).
+  Its target value remains preserved until household-state coupling is established.
 - DS Enhanced may use an in-memory compressed or encrypted intermediate
   form. If so, the serialize routine will not be a clean memcpy and Phase 3
   will need to decode the transform before field offsets are meaningful.

@@ -22,55 +22,44 @@ not automatically complete either umbrella. The campaign map in
 is the source of truth for later research packages. Its arc labels are proposed
 work groupings, not new runtime classifiers or write permissions.
 
-## Current iteration
+## Current iteration: CT-021
 
-1. Build the common save-to-runtime comparison runner and migrate recorded
-   rescue reload checks into a hashed fixture manifest. Keep explicit byte
-   differences distinct from exact equality; do not mask DS cache differences.
-2. Publish the campaign map and audit the already recorded post-Marle saves.
-   Reuse the unchanged checkpoint fingerprints. Record their ancestry and
-   unmatched location/history bytes before considering broader admission.
-3. Use that audit to choose the next experiment. A separate profile for another
-   nearby save position is worthwhile only if it enables useful continuation;
-   avoid accumulating aliases that bypass an unresolved time-travel boundary.
+CT-019 and CT-020 are complete. The common offline runner reproduces five
+historical rescue reload cases across 34 regions, and the campaign map records
+proposed research packages without admitting new checkpoints. The
+[post-Marle audit](../data/post_marle_checkpoint_audit.json) still retains 15
+unresolved DS metadata differences and different location histories.
 
-The first two deliverables are complete. The
-[reload regression result](../data/runtime_reload_validation.json) reproduces
-five cases and 34 regions. The
-[post-Marle audit](../data/post_marle_checkpoint_audit.json) confirms the counter
-and roster transition but retains 15 unresolved DS metadata differences and
-different location histories. The fair/trial gap survives that transition, so
-CT-021 is next; this iteration adds no new checkpoint admission.
+The [fair-history audit](../docs/implementation/fair-history-validation.md) now
+independently identifies both platforms' Silver Points and Cat Food counters,
+all seven direct juror predicates, and the Telepod state. Cat Food was
+incorrectly described as DS-only. The SNES adapter now reads both resources,
+and both planners explicitly preserve their target values because coherent
+fair/household write ownership remains unresolved.
 
-Software validation passes 1,206 tests with full statement/branch coverage, Ruff
-and basedpyright. The repository-wide Xenon gate still fails on 18 pre-existing,
-unchanged files; the two new files pass it. CT-025 records that debt separately.
+The next acceptance steps are:
 
-The first runner rechecks captured bytes offline. It does not drive gameplay,
-prove a process was fresh, or authenticate a capture's claimed origin. Existing
-process records and gameplay observations remain separate evidence. A future
-capture/route runner should grow from this contract after repeated routes are
-stable; arbitrary frame delays are not a portable gameplay test.
+1. Freeze native pre-fair saves and contrasting deliberate fair choices, then
+   verify ordinary save and fresh-process reload with full event/key captures.
+2. Observe actual trial behavior while accounting for answers made during the
+   trial and the random juror. Complete relevant external flashback/downstream
+   dependencies; event `55` alone is not a complete trial history.
+3. Propose the smallest coherent ownership change, get independent boundary
+   review, and verify converted continuation plus immediate save/reload in both
+   directions before implementing or advertising trial transport.
 
-## CT-021: first progression experiment
+Confirmed resource reads do not change checkpoint fingerprints or write masks.
+Post-Marle counter `21` remains a research boundary: the existing later saves
+have converted ancestry, and native return travel is a separate requirement.
 
-The existing retained-event audit identifies event `52` as a fair accumulator,
-event `55` bits `02/04/20` as durable choices read by the Courtroom, and event
-`56` as Telepod interaction history. These are not scratch bytes. Before adding
-trial transport:
+The first reload runner checks captured bytes offline. It does not drive
+gameplay, prove a process was fresh, or authenticate capture origin. Process
+records and gameplay observations remain separate evidence. A future route
+runner should grow from repeated stable routes; arbitrary frame delays are not
+a portable gameplay test.
 
-1. Trace each differing bit's producer and downstream reader in both ROMs;
-   distinguish verified mechanics from inferred dialogue meanings.
-2. Capture contrasting normal-save histories with controlled choices. Track
-   currency spending, Pendant/key state, and all 512 event bytes.
-3. Observe which trial outcomes change and which history must travel with the
-   source. Do not infer equivalence from an equal chapter counter.
-4. Propose the smallest coherent ownership change, get one independent review,
-   and only then implement guarded writes and test the full continuation.
-
-Post-Marle counter `21` is the nearest observed stage, but current saves are
-converted descendants. Native controls and actual return travel remain separate
-requirements. The new audit does not register another profile by itself.
+The repository-wide Xenon gate has existing complexity debt tracked in CT-025;
+keep that separate from the fair-history behavior change.
 
 ## Gate for every new progression family
 

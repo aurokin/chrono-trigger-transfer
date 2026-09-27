@@ -1268,3 +1268,36 @@ def test_rank_templates_returns_late_open_source_band_and_honors_top() -> None:
     assert ranking.ranked_candidates[0].rank == 1
     assert ranking.ranked_candidates[1].rank == 2
     assert ranking.ranked_candidates[0].candidate.band_id == "late_open_hub"
+
+
+def test_conversion_preserves_target_fair_resources_with_confirmed_source_values() -> None:
+    source = bytearray(_make_snes_raw_file())
+    source[0x655] = 15
+    source[0x662] = 200
+    target = bytearray(_make_ds_raw_file())
+    target[ds_abs(1, 0x27A)] = 75
+    target[ds_abs(1, 0x287)] = 2
+    execution = SnesToDsDirection().execute_conversion(
+        source_bytes=write_snes_checksums(bytes(source)),
+        source_slot=0,
+        target_bytes=write_ds_slot_checksum(bytes(target), 1),
+        target_slot=1,
+        profile=CHRONO_TRIGGER_DS_SAFE_V1,
+        policy=compatible_policy(),
+    )
+
+    assert execution.output_bytes is not None
+    assert execution.output_bytes[ds_abs(1, 0x27A)] == 75
+    assert execution.output_bytes[ds_abs(1, 0x287)] == 2
+    assert all(
+        not (write.offset <= offset < write.offset + write.length)
+        for write in execution.plan.writes
+        for offset in (0x27A, 0x287)
+    )
+    issues = [issue for issue in execution.plan.issues if issue.field_group == "resources"]
+    assert {issue.field for issue in issues} == {
+        "canonical.resources.silver_points",
+        "canonical.resources.cat_food",
+    }
+    assert all(issue.default_action == "preserve_target" for issue in issues)
+    assert all("not write-owned" in issue.message for issue in issues)

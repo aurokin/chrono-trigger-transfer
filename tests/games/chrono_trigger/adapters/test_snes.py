@@ -5,6 +5,7 @@ from typing import Any, cast
 import pytest
 
 from saveconv.games.chrono_trigger.adapters.snes import (
+    CAT_FOOD_OFFSET,
     CHARACTER_BLOCK_OFFSET,
     CHARACTER_BLOCK_SIZE,
     CHECKSUM_BASE,
@@ -14,6 +15,7 @@ from saveconv.games.chrono_trigger.adapters.snes import (
     NAME_ENTRY_SIZE,
     PARTY_OFFSET,
     SAVE_COUNT_OFFSET,
+    SILVER_POINTS_OFFSET,
     SLOT_SIZE,
     TIME_OFFSET,
     WORLD_OFFSET,
@@ -342,6 +344,8 @@ def test_adapter_handles_empty_slot_without_inventing_values() -> None:
     assert names["epoch"] is None
     assert resources["gold"] is None
     assert resources["save_count"] is None
+    assert resources["silver_points"] is None
+    assert resources["cat_food"] is None
     assert party["active"] == []
     assert cast(dict[str, Any], characters["Crono"]) == {}
     confidence = cast(dict[str, Any], ir["confidence"])
@@ -349,6 +353,8 @@ def test_adapter_handles_empty_slot_without_inventing_values() -> None:
     assert confidence["canonical.names"] == "unknown"
     assert confidence["canonical.resources.gold"] == "unknown"
     assert confidence["canonical.resources.save_count"] == "unknown"
+    assert confidence["canonical.resources.silver_points"] == "unknown"
+    assert confidence["canonical.resources.cat_food"] == "unknown"
     assert confidence["canonical.party.active"] == "unknown"
     assert confidence["canonical.characters"] == "unknown"
     assert progress["position"] is None
@@ -688,3 +694,18 @@ def test_character_reads_current_base_and_effective_hp_separately() -> None:
     assert character.current_hp == 100
     assert character.base_max_hp == 120
     assert character.max_hp == 150
+
+
+def test_adapter_reads_confirmed_fair_resources_as_single_bytes() -> None:
+    raw = bytearray(_make_raw_file())
+    for offset, value in ((SILVER_POINTS_OFFSET, 15), (CAT_FOOD_OFFSET, 200)):
+        raw[SLOT_SIZE + offset] = value
+        raw[SLOT_SIZE + offset + 1] = 0xA5
+    adapter = SnesSaveAdapter()
+    ir = adapter.extract_ir(adapter.parse(write_snes_checksums(bytes(raw))), 1)
+
+    assert ir.canonical["resources"]["silver_points"] == 15
+    assert ir.canonical["resources"]["cat_food"] == 200
+    for field, offset in (("silver_points", SILVER_POINTS_OFFSET), ("cat_food", CAT_FOOD_OFFSET)):
+        assert ir.native["source"]["offsets"][field] == [SLOT_SIZE + offset]
+        assert ir.confidence[f"canonical.resources.{field}"] == "confirmed"

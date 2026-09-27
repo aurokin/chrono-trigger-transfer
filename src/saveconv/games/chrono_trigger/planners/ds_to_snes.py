@@ -113,37 +113,66 @@ class ReverseNamesPlanner:
                 if isinstance(target, ChronoTriggerIr):
                     target_names = target.canonical["names"]
                     target_name = (
-                        target_names["epoch"] if index == len(CHARACTER_NAMES)
+                        target_names["epoch"]
+                        if index == len(CHARACTER_NAMES)
                         else cast(str | None, target_names["characters"][CHARACTER_NAMES[index]])
                     )
-                losses.append(PlanLoss(
-                    field=field, class_="lossy", reason=reason,
-                    source_value=original, written_value=target_name,
-                ))
-                issues.append(PlanIssue(
-                    field_group=self.field_group, field=field, classification="lossy",
-                    severity="warning", message=reason, default_action="preserve_target",
-                ))
-                preserved.append(PreservedTargetFeature(
-                    field=field, class_="preserve_target", reason=reason,
-                ))
+                losses.append(
+                    PlanLoss(
+                        field=field,
+                        class_="lossy",
+                        reason=reason,
+                        source_value=original,
+                        written_value=target_name,
+                    )
+                )
+                issues.append(
+                    PlanIssue(
+                        field_group=self.field_group,
+                        field=field,
+                        classification="lossy",
+                        severity="warning",
+                        message=reason,
+                        default_action="preserve_target",
+                    )
+                )
+                preserved.append(
+                    PreservedTargetFeature(
+                        field=field,
+                        class_="preserve_target",
+                        reason=reason,
+                    )
+                )
                 continue
             if normalized != original:
-                assumptions.append(PlanAssumption(
-                    field=field, class_="derived",
-                    reason="full-width ASCII and ideographic spaces mapped to SNES-width text",
-                    source_value=original, chosen_value=normalized,
-                ))
-            writes.append(PatchWrite(
-                space="slot", field=field,
-                offset=NAME_AREA_OFFSET + index * NAME_ENTRY_SIZE,
-                length=NAME_ENTRY_SIZE, encoding="snes_text",
-                planner=self.field_group, value_preview=normalized,
-            ))
+                assumptions.append(
+                    PlanAssumption(
+                        field=field,
+                        class_="derived",
+                        reason="full-width ASCII and ideographic spaces mapped to SNES-width text",
+                        source_value=original,
+                        chosen_value=normalized,
+                    )
+                )
+            writes.append(
+                PatchWrite(
+                    space="slot",
+                    field=field,
+                    offset=NAME_AREA_OFFSET + index * NAME_ENTRY_SIZE,
+                    length=NAME_ENTRY_SIZE,
+                    encoding="snes_text",
+                    planner=self.field_group,
+                    value_preview=normalized,
+                )
+            )
         return ConversionPlan(
-            meta=meta, owned_field_groups=((self.field_group,) if writes else ()),
-            writes=tuple(writes), losses=tuple(losses), issues=tuple(issues),
-            preserved_target_features=tuple(preserved), assumptions=tuple(assumptions),
+            meta=meta,
+            owned_field_groups=((self.field_group,) if writes else ()),
+            writes=tuple(writes),
+            losses=tuple(losses),
+            issues=tuple(issues),
+            preserved_target_features=tuple(preserved),
+            assumptions=tuple(assumptions),
         )
 
 
@@ -151,8 +180,11 @@ def _normalize_full_width_name(text: str) -> str:
     """Narrow only the Unicode full-width ASCII range and ideographic space."""
 
     return "".join(
-        chr(ord(char) - 0xFEE0) if 0xFF01 <= ord(char) <= 0xFF5E
-        else " " if char == "\u3000" else char
+        chr(ord(char) - 0xFEE0)
+        if 0xFF01 <= ord(char) <= 0xFF5E
+        else " "
+        if char == "\u3000"
+        else char
         for char in text
     )
 
@@ -245,37 +277,30 @@ class ReverseResourcesPlanner:
                     )
                 )
 
-        if resources["silver_points"] is not None:
+        preserved_target_features: list[PreservedTargetFeature] = []
+        for field_name in ("silver_points", "cat_food"):
+            if resources[field_name] is None:
+                continue
+            field_path = f"canonical.resources.{field_name}"
+            reason = (
+                f"{field_name.replace('_', ' ')} is mapped in both formats, but its "
+                "coupled fair or household state is not write-owned; preserve target/template value"
+            )
             issues.append(
                 PlanIssue(
                     field_group=self.field_group,
-                    field="canonical.resources.silver_points",
-                    classification="blocked",
-                    severity="warning",
-                    message="silver points SNES mapping is not confirmed for reverse planning",
-                    default_action="blocked",
+                    field=field_path,
+                    classification="preserve_target",
+                    severity="info",
+                    message=reason,
+                    default_action="preserve_target",
                 )
             )
-        if resources["cat_food"] is not None:
-            issues.append(
-                PlanIssue(
-                    field_group=self.field_group,
-                    field="canonical.resources.cat_food",
-                    classification="lossy",
-                    severity="warning",
-                    message="cat food is DS-only and will be dropped by reverse SNES output",
-                    default_action="sidecar_when_available",
-                    sidecar_key="resources.cat_food",
-                )
-            )
-            losses.append(
-                PlanLoss(
-                    field="canonical.resources.cat_food",
-                    class_="lossy",
-                    reason="cat food is DS-only and has no SNES equivalent",
-                    source_value=resources["cat_food"],
-                    written_value=None,
-                    severity="warning",
+            preserved_target_features.append(
+                PreservedTargetFeature(
+                    field=field_path,
+                    class_="preserve_target",
+                    reason=reason,
                 )
             )
 
@@ -292,6 +317,7 @@ class ReverseResourcesPlanner:
             writes=tuple(writes),
             issues=tuple(issues),
             losses=tuple(losses),
+            preserved_target_features=tuple(preserved_target_features),
         )
 
 
@@ -524,8 +550,11 @@ def build_ds_to_snes_plan(
         ReversePartyPlanner(),
         ReverseProgressPlanner(),
         ReverseCharactersPlanner(),
-        (SourceInventoryPlanner() if profile.inventory_policy == "source_shared"
-         else ReverseInventoryPlanner()),
+        (
+            SourceInventoryPlanner()
+            if profile.inventory_policy == "source_shared"
+            else ReverseInventoryPlanner()
+        ),
     )
     plans = tuple(
         planner.build_plan(
@@ -540,5 +569,8 @@ def build_ds_to_snes_plan(
     )
     meta = plans[0].meta
     return apply_cathedral_checkpoint(
-        merge_plans(meta, *plans), source=source, target=target, profile=profile,
+        merge_plans(meta, *plans),
+        source=source,
+        target=target,
+        profile=profile,
     )

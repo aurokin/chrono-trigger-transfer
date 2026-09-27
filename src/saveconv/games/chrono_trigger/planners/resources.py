@@ -60,8 +60,8 @@ class ResourcesPlanner:
                 continue
             field_path = f"canonical.resources.{field_name}"
             reason = (
-                f"{field_name.replace('_', ' ')} mapping remains blocked; "
-                "preserve target/template values"
+                f"{field_name.replace('_', ' ')} is mapped in both formats, but its "
+                "coupled fair or household state is not write-owned; preserve target/template value"
             )
             issues.append(
                 PlanIssue(
@@ -116,7 +116,7 @@ class ResourcesPlanner:
             meta,
             field_group=self.field_group,
             field="canonical.resources",
-            reason="source resources are absent; preserve target/template values",
+            reason="source gold and save count are absent; preserve target/template values",
         )
         return ConversionPlan(
             meta=base_plan.meta,

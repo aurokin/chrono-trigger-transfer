@@ -57,6 +57,9 @@ validation results do not establish that gameplay has been tested.
 - [Rescue transport validation](../data/rescue_transport_validation.json):
   11 offline cases, immediate save/reload and castle/Marle/battle acceptance in both
   directions, including completed converted Cathedral revisits.
+- [Fair and trial history](implementation/fair-history-validation.md):
+  shared resource read mappings, independently traced jury rules, and remaining
+  native-control and transport gates.
 - [Post-Marle boundary audit](../data/post_marle_checkpoint_audit.json):
   observed counter/party change, retained metadata and trial-history blockers.
 - [Progress validation](implementation/progress-validation.md)

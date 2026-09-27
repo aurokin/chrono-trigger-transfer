@@ -684,7 +684,10 @@ and cannot fit the DS field. See [partial round-trip invariants](roundtrip-invar
 
 The opt-in Cathedral exception is described above. Reverse
 default JSON reports describe each unsupported field and DS-only loss:
-- DS-only/unmapped items and resources such as cat food are reported as losses.
+- DS-only/unmapped items are reported as losses.
+- Silver Points and Cat Food exist on both platforms. Their target values are
+  preserved and reported explicitly because fair and household state do not yet
+  have coherent transfer ownership; see the [fair-history audit](fair-history-validation.md).
 - Inventory counts clamp to 99 with loss; over-capacity or malformed inventories
   block bag writes. Source key-item differences are reported while template key
   items are retained.

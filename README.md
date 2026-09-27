@@ -95,6 +95,7 @@ recorded SNES/DS save-to-runtime comparisons without operating an emulator.
 ```sh
 uv run ruff check src tests docs
 uv run basedpyright
+uv run xenon --max-absolute C --max-modules B --max-average A src tests
 uv run pytest -q
 ```
 

@@ -1,249 +1,92 @@
-# Test Plan
+# Test plan
 
-The converter needs **format tests**, **contract tests**, **byte-preservation tests**, and **future-direction safety tests**.
+Both directions implement partial transport into a selected target slot. Tests
+must prove their declared writes and preservation boundaries. Passing unit tests,
+coverage and static checks does not establish successful gameplay continuation.
+The [mapping matrix](../overview/mapping-matrix.md) defines current ownership;
+[campaign acceptance](../../plans/campaign-transport.md) tracks the missing proof.
 
-## Test layers
+## Repository checks
 
-## 1. Core unit tests
+Run the same checks as CI from the repository root:
 
-### Checksum / wrapper / diff units
-- SNES checksum recomputes correctly
-- DS slot checksum recomputes correctly
-- `.dsv` unwrap/rewrap is lossless on raw payload
-- byte-diff helper reports exact changed regions
-- report builder serializes stable structured output
-
-These tests should live under `tests/core/` and have no game-direction knowledge.
-
-## 2. Adapter unit tests
-
-### SNES adapter tests
-- parses 0x2000-byte file
-- extracts all 3 slots at correct offsets
-- validates checksum table
-- rewrites checksum table correctly
-- decodes names from 6-byte fields
-- parses gold/save count/party
-- emits direction-neutral Chrono Trigger IR
-
-### DS raw adapter tests
-- rejects invalid header marker
-- computes slot-local absolute addresses correctly
-- reads money/save count/party/name fields correctly
-- recomputes the slot checksum correctly
-- emits Chrono Trigger IR for confirmed fields
-
-### `.dsv` adapter tests
-- detects footer cookie
-- unwraps raw save bytes
-- re-wraps while preserving the expected raw prefix
-
-## 3. Field-planner contract tests
-
-Each planner should have isolated tests.
-
-### Names planner
-- emits writes when source names are present and target profile allows names
-- emits preserve/warning when names are blocked
-
-### Resources planner
-- gold/save_count mapping can be enabled independently
-- unknown DS-only resources do not invent source defaults
-
-### Party planner
-- planner refuses to emit writes until roster mapping is verified
-- planner emits explicit warning when disabled by profile
-
-### Inventory / characters / progress planners
-- planners return blocked/preserve until mappings are confirmed
-- planners never emit writes from unknown/provisional data in strict mode
-
-## 4. Golden-fixture tests
-
-Keep a small fixture set in version control, ideally stripped to the smallest lawful samples you can share.
-
-### Suggested fixtures
-- `ct_snes_valid.srm`
-- `ct_snes_bad_checksum.srm`
-- `ct_ds_template_valid.sav`
-- `ct_ds_template_valid.dsv`
-- `ct_ds_single_field_gold_before_after/`
-- `ct_ds_single_field_name_before_after/`
-
-### Golden expectations
-For each fixture, check:
-- checksum pass/fail
-- parsed slot count
-- known fields
-- wrapper normalization
-- generated conversion plan shape
-
-## 5. Byte-diff tests
-
-These are essential.
-
-### Required invariant
-After a default migration conversion:
-- only owned bytes may differ,
-- plus the target slot checksum bytes,
-- plus `.dsv` wrapper bytes if the output is wrapped.
-
-### Required byte-diff assertions
-- DS header bytes preserved
-- non-target slot bytes preserved
-- unknown target-slot bytes preserved
-- unknown tail bytes preserved
-- no writes exist outside the generated conversion plan
-
-## 6. Direction orchestration tests
-
-### SNES → DS pipeline tests
-- parse source
-- generate plan
-- apply plan
-- re-parse target
-- confirm names/resources/party according to enabled profile
-
-### Reverse-readiness tests
-Even before DS → SNES ships, add tests that confirm the architecture is ready:
-- direction module can be swapped without changing planner signatures
-- target writer contracts are the same across DS and SNES writers
-- capability profiles can block or allow field groups consistently
-
-## 7. Roundtrip and invariant tests
-
-### Parser roundtrip
-- parse SNES -> reserialize checksum -> parse again
-- parse DS raw -> patch no-op -> parse again
-- unwrap `.dsv` -> wrap `.dsv` -> unwrap again
-
-### Semantic partial roundtrip
-Once reverse work begins, add invariants such as:
-- SNES → DS → SNES preserves names/resources for owned fields
-- DS → SNES → DS preserves names/resources for owned fields
-- disabled field groups remain unchanged in target templates
-
-## 8. Emulator smoke tests
-
-Automated unit tests are not enough.
-
-### Required manual/emulator checks
-Open output in at least one emulator and verify:
-- file opens,
-- slot is visible,
-- target slot loads,
-- gold is correct,
-- party is correct,
-- names are correct,
-- other slots still load.
-
-### Recommended emulator coverage
-- DeSmuME for `.dsv`
-- melonDS for raw `.sav`
-
-## 9. Debuggability requirements
-
-Every failed test should help answer one of these quickly:
-- Was the parse wrong?
-- Was the field planner too aggressive?
-- Was the target writer given the wrong offsets?
-- Did checksum maintenance touch an unexpected region?
-
-To support that, test helpers should be able to dump:
-- parsed canonical IR,
-- native/source metadata,
-- conversion plan,
-- changed byte ranges,
-- post-write reparse summary.
-
-## Test report shape
-
-Recommended structured report per run:
-
-```json
-{
-  "status": "ok",
-  "meta": {
-    "game": "chrono-trigger",
-    "source_format": "snes",
-    "source_slot": 1,
-    "target_format": "ds-sav",
-    "target_slot": 2,
-    "target_profile": "chrono_trigger.ds.default"
-  },
-  "outcome_summary": {
-    "transferred": ["names", "resources", "party"],
-    "preserved": [],
-    "blocked": ["inventory", "progress"],
-    "resolution_status": "resolved",
-    "continuation_status": "unknown"
-  },
-  "mapped_fields": ["names", "epoch_name", "gold", "save_count"],
-  "issues": [],
-  "assumptions": [],
-  "losses": [],
-  "unresolved_decision_requests": [],
-  "applied_decisions": [],
-  "preserved_target_features": [],
-  "blocked_field_groups": [
-    {"group": "inventory", "reason": "crosswalk not verified"},
-    {"group": "progress", "reason": "mapping not verified"}
-  ],
-  "preserved_regions": ["header", "slot0", "slot1", "tail"],
-  "warnings": [],
-  "byte_diff_summary": {
-    "changed_ranges": []
-  }
-}
+```sh
+uv run ruff check src tests docs
+uv run basedpyright
+uv run xenon --max-absolute C --max-modules B --max-average A src tests
+uv run pytest -q
 ```
 
-## Red flags that should fail CI immediately
+The suite requires 100% statement and branch coverage. Add tests for meaningful
+behavior and plausible regressions, rather than to inflate counts. Broad pipeline
+tests can use focused assertion helpers, but must retain their end-to-end call
+paths and checks on bytes outside the owned regions.
 
-- checksum algorithm mismatch
-- slot-addressing off by one slot
-- name write exceeding field length
-- `.dsv` wrapper bytes being treated as raw save bytes
-- target-slot patch causing non-target bytes to change
-- parser silently ignoring malformed inputs
-- field planner emitting writes not allowed by the active capability profile
-- target writer mutating bytes not named in the conversion plan
+## Contracts to preserve
 
+| Layer | Required behavior | Tests |
+|---|---|---|
+| Adapters | Validate formats/checksums and selected slots; extract confirmed fields with confidence; retain opaque state | `tests/games/chrono_trigger/adapters/` |
+| Core plans and reports | Preserve plan order, stable decisions, mismatch classifications and schema-compatible report output | `tests/core/`, `tests/test_contracts.py` |
+| Planners | Emit explicit writes only when the profile, source confidence and coupled-state guards permit them | `tests/games/chrono_trigger/planners/` |
+| Writers | Apply only planned writes and required checksum changes to the selected slot | `tests/games/chrono_trigger/writers/` |
+| Directions | Exercise both complete pipelines, rejection paths, partial round trips and repeated transport | `tests/games/chrono_trigger/directions/` |
+| CLI | Validate files/options, preserve inputs, report decisions, and handle output/sidecar failures | `tests/test_cli*.py` |
 
-## 10. Mismatch-policy tests
+In particular:
 
-Add contract tests around the mismatch layer itself.
+- Default party writes only reorder the same active members, retaining inactive
+  positions and opaque bytes. Membership changes require explicit checkpoint
+  ownership and the associated guards.
+- Default progression preserves story, map and position. Experimental checkpoints
+  reject changed fingerprint-bound state or incomplete coupled character,
+  inventory, equipment, name, resource and tech writes.
+- Inventory expectations distinguish default template merging from opt-in
+  source-exact ordinary inventory. Repeated transport must not resurrect consumed
+  items. Template keys remain preserved.
+- Tech masks, TP, magic access and loadout guards stay coupled. Unknown fields
+  must not gain writes merely because adjacent fields are understood.
+- Reverse names preserve the target on unrepresentable text and report the loss;
+  they are not silently truncated. Supported width normalization is reported.
+  Numeric saturation reports original and written values.
+- Disabled or blocked field groups retain template bytes. Error-level rejection
+  produces no partial output. Strict/loss policies reject before writer mutation.
+- DS headers, unselected slots, unknown selected-slot bytes, tails and `.dsv`
+  wrapper content remain preserved. Round trips check semantic values as well
+  as bytes outside the independently declared allowed ranges.
 
-### Required cases
-- exact mapping produces writes and no decision requests
-- defaulted target-only field produces a report entry but no fake source provenance
-- lossy mapping emits a warning and can produce sidecar payload
-- ambiguous mapping produces a `decision_requests` entry and an interactive prompt bundle can be derived from it
-- unattended `default` mode resolves ambiguity according to policy and records the answer source
-- strict mode fails on unresolved ambiguity
-- `on_lossy=fail` rejects lossy conversion before writes occur
-- blocked mapping never emits writes even when a default exists elsewhere
+Use the actual [report schema](../../schemas/conversion-report.schema.json) and
+contract fixtures instead of copying a simplified report example into this plan.
+Failures should identify the relevant input, plan field, offset, expected value
+and observed value so parser, planner and writer errors can be distinguished.
 
-### DS -> SNES future fixtures
-When reverse work starts, add fixtures specifically for:
-- DS-only content present -> SNES output + sidecar
-- long DS names -> SNES shortened name with recorded warning or explicit user choice
-- unresolved progress ambiguity -> preflight question or strict failure
+## Fixtures and evidence
 
-### Policy contract tests
-- strict mode rejects any plan containing lossy writes, dropped source fields, or unresolved decision requests
-- compatible mode preserves target-only fields and reports them
-- compatible mode allows documented assumptions but reports them
-- permissive mode allows documented downgrades and reports original vs written values
+Construct synthetic fixtures in test code. Raw saves, ROMs, emulator states,
+extracted binaries, screenshots and capture payloads remain under ignored
+`local-data/`; never stage them as golden fixtures. Commit only curated hashes,
+provenance, schemas and derived expectations. Keep original evidence immutable
+and write new reports to separate paths.
 
-### Decision tests
-- ambiguous planners emit stable `decision_id` values
-- decisions-file overrides are applied deterministically
-- unresolved required choices fail in non-interactive strict mode
-- interactive mode can resolve a planner request without changing planner logic
+The [offline reload checker](runtime-reload-validation.md) validates hashed saves
+against captured runtime regions. The transport checker validates conversion
+results against recorded fixture expectations. Neither operates an emulator or
+proves capture origin, process freshness or gameplay success. Missing capture
+bytes must not be reconstructed from a save.
 
-### Loss-reporting tests
-- clamped numeric values appear in `losses`
-- truncated names appear in `losses`
-- DS-only features preserved during SNES → DS appear in `outcome_summary.preserved`
-- detailed preserved-item diagnostics still appear in `preserved_target_features`
-- DS-only features dropped during DS → SNES appear in `losses`
+## Gameplay acceptance
+
+Follow the [isolated runtime protocol](retroarch-runtime-validation.md). For each
+new supported checkpoint, record the native controls, conversion, independent
+byte-boundary review, target gameplay action, normal game save and fresh-process
+reload. Record both directions and the exact game/core/input versions.
+
+A visible slot or successful load alone is insufficient. Exercise the relevant
+party, inventory, combat, story or reward behavior; compare all captured bytes
+and investigate differences. Keep fixture-specific observed differences separate
+from exact equality, and do not promote them into blanket acceptance masks.
+
+Current bounded results are linked from the [documentation index](../INDEX.md).
+Further fair/trial history, return-through-time and character-fidelity acceptance
+remain on the [task board](../../plans/task-board.yaml). No unit-test or emulator
+result establishes arbitrary campaign transport.

@@ -62,6 +62,9 @@ validation results do not establish that gameplay has been tested.
   native-control and transport gates.
 - [Native fair controls](../data/fair_history_native_controls.json): deliberate
   Pendant-order histories, ordinary saves and bounded exact reload comparisons.
+- [Trial and prison dependency audit](../data/trial_prison_evidence.json):
+  cross-map replay phases, household side effects and jury-dependent rewards;
+  static evidence, with native acceptance still open.
 - [Post-Marle boundary audit](../data/post_marle_checkpoint_audit.json):
   observed counter/party change, retained metadata and trial-history blockers.
 - [Progress validation](implementation/progress-validation.md)

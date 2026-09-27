@@ -58,11 +58,46 @@ path does not clear `02`; when both cat bits are set, the guilty branch wins.
 the Pendant (`40`), and exhibit access (`80`). Some are upstream scene state
 rather than direct juror inputs; none is justified as disposable scratch.
 
-The Courtroom additionally reads `55&10`, `57&04`, and phase byte `59` for scene
-flow. Trial answers in `50`, the random vote, external flashbacks and downstream
-consequences prevent treating the fair choice byte as the whole trial contract.
+The Courtroom additionally reads `55&10` and phase byte `59` for scene flow.
+`57&04` selects a special multi-scene route; its clear branch runs the ordinary
+trial. It should not be described as the ordinary trial-entry flag. Trial answers
+in `50`, the random vote, external flashbacks and downstream consequences prevent
+treating the fair choice byte as the whole trial contract.
 The static walk checked 65,536 input combinations against the SNES predicates;
 that is a script evaluation, not a gameplay test.
+
+## Flashbacks and prison rewards
+
+The [downstream audit](../../data/trial_prison_evidence.json) independently follows
+the shared trial phases and first prison reward rules. Phase `59` carries replay
+state between the Courtroom and fair maps. The Pendant replay sets and then
+clears `54&10`, separately from the low three jury facts. The attempted-sale
+replay enters map `05`, whose ordinary initialization can update cat count `53`
+and Cat Food `5F` and consume random values under `5D&80`. That initialization
+has no trial-phase exemption. The exact scheduling and random-state effects
+remain unverified in gameplay.
+
+Ordinary trial completion sets `59=10`, chapter `2D`, and proceeds through the
+prison office to the cell. The guilty tally in `51` affects prison dialogue and
+an Ether parcel:
+
+| Guilty votes | Scripted Ether award attempts |
+|---|---|
+| 0 | 6 |
+| 1 | 3 |
+| 2 | 2 |
+| 3 | 1 |
+| 4–7 | Parcel hidden |
+
+The parcel has its own collected flag, `19B&80`, and additional interaction
+guards (`local08==2` and routing through `190&04`). Collection sets the flag
+before calling the normal inventory routine; static command walks do not prove
+the bag delta when inventory is full. The five Mid Tonic/DS Mid-Potion attempts
+from guard loot use a separate flag, `198&02`, and are not the jury parcel.
+
+These findings identify dependencies rather than grant write ownership. Native
+trial, parcel interaction, capacity and repeat/reload behavior remain open, as do
+other campaign consumers and special sequences.
 
 ## Telepod state
 

@@ -417,7 +417,8 @@ tasks:
       - All relevant differences have explicit ownership or rejection rules with keys and resources coupled
       - Any implemented writes pass independent boundary review and both converted continuation and save/reload checks
     notes:
-      - data/fair_history_evidence.json independently traces both ROMs, all seven direct jury predicates, fair currency and Telepod state. External flashbacks and downstream consequences remain open.
+      - data/fair_history_evidence.json independently traces both ROMs, all seven direct jury predicates, fair currency and Telepod state.
+      - data/trial_prison_evidence.json traces replay phases and first prison rewards on both platforms. The attempted-sale replay can update household state and RNG; jury parcel collection has separate persistent and interaction guards. Native trial and complete dependency closure remain open.
       - Silver Points and Cat Food now have confirmed SNES read mappings; both directions explicitly preserve target values pending coupled ownership. No fingerprint or write permissions changed.
       - Native New Game controls now cover both Pendant orders on DS and Pendant-first on SNES, with normal save/fresh reload. Five native cases pass 43 exact regions; eight DS character differences remain excluded.
       - SNES check-first, other fair choices, actual trial behavior and converted continuation remain open; CT-021 is partial.

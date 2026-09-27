@@ -1226,5 +1226,9 @@
     "courtroom_commands": 820,
     "jury_input_combinations_walked": 65536,
     "result": "All decoded command boundaries and relative targets checked; branch walks agree with seven guilty-vote formulas. This is static evaluation, not 65536 gameplay tests."
+  },
+  "followup_audit": {
+    "path": "data/trial_prison_evidence.json",
+    "scope": "Bounded external flashback and first prison audit, including57&04 correction and pet/RNG coupling; not full dependency closure."
   }
 }

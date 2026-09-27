@@ -43,13 +43,21 @@ coverage limits documented in the [control record](../data/fair_history_native_c
 The historical DS location comparisons also now use the traced tuple mapping;
 primary/secondary tuples match, while their uncaptured third tuples remain unclaimed.
 
+The [trial/prison audit](../data/trial_prison_evidence.json) now traces replay
+phases, the ordinary prison transition and jury-dependent Ether attempts on
+both platforms. It corrects `57&04` to a special-sequence selector and identifies
+household/RNG side effects during the attempted-sale replay. Parcel collection
+also depends on `19B&80` and interaction routing. Native trial observations and
+remaining indirect dependencies are still required.
+
 The next acceptance steps are:
 
 1. Add the SNES check-first control and the remaining fair choices, currency and
    Telepod controls, keeping normal saves and fresh-process reload checks.
 2. Observe actual trial behavior while accounting for answers made during the
-   trial and the random juror. Complete relevant external flashback/downstream
-   dependencies; event `55` alone is not a complete trial history.
+   trial and the random juror. Validate the traced flashback side effects and
+   prison reward guards, then close remaining indirect dependencies; event `55`
+   alone is not a complete trial history.
 3. Propose the smallest coherent ownership change, get independent boundary
    review, and verify converted continuation plus immediate save/reload in both
    directions before implementing or advertising trial transport.

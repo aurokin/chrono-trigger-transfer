@@ -1,0 +1,1002 @@
+{
+  "version": 1,
+  "date": "2026-09-27",
+  "scope": "Independent SNES/DS static tracing of trial flashbacks and the first prison reward dependencies. Evidence only; no expanded transport ownership.",
+  "local_reports": {
+    "snes": {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/fair-history-next-20260927/snes-audit/report.json",
+      "sha256": "6faf8de345f942c1ea35b0a14c5f32b76c9ee211f0a2918b57de6a28524c412c"
+    },
+    "ds": {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/fair-history-next-20260927/ds-audit/report.json",
+      "sha256": "b8a862fc508a61842f208548e6a376fdfb0b0c488f83e3a53c51fa2338605b49"
+    }
+  },
+  "findings": [
+    "Event59 carries trial replay phases across maps; event50 accumulates answer flags and event51 stores guilty votes.",
+    "Event57&04 selects a special multi-scene route, not ordinary trial entry.",
+    "The phase6 attempted-sale flashback enters map05 and can run the ordinary cat/food/RNG initialization under5D&80.",
+    "Prison dialogue reads51<4. The Ether parcel uses51 and the separate collected flag19B&80; its interaction has further local08 and190&04 routing guards.",
+    "The five-item guard loot uses198&02 independently of the jury parcel. Scripted award counts do not prove bag deltas at capacity."
+  ],
+  "snes": {
+    "rom": {
+      "path": "local-data/roms/chrono-trigger/snes/Chrono Trigger (USA) [SNES].sfc",
+      "sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9"
+    },
+    "method": {
+      "extraction": "Asserted ROM hash, F60000+map*14+8 event IDs, FCF9F0+event*3 compressed pointers, existing local decompressor. Freshly extracted scripts stay ignored.",
+      "decode": "Expanded bounded opcode-length decoder. Every unique function-table interval decodes to exact end. Conditional/goto checks implemented in extract.py all land on decoded boundaries. Not a full engine or whole-campaign CFG; unused opcode modes are not generalized.",
+      "handler_proof": "handler-proof.json independently matches actual ROM annotations. All13 key interpreter spans fully contiguous; additional block-copy4E span explicitly marks incomplete annotation coverage. No semantic conclusion depends on unverified4E instructions.",
+      "census": "candidates.json only locates targets. Raw matches never count as consumer/producer evidence without a decoded command boundary.",
+      "reward_check": "proof.py walks actual reward command bytes for guilty counts0..3 and checks attempt count6/3/2/1; visibility guard separately rejects>=4."
+    },
+    "resources": {
+      "0x5": {
+        "event_id": "0x1b",
+        "compressed_address": "0xdb05de",
+        "decompressed_sha256": "7960bfbc71ce5b288b8943cbaa01d3010a50f2ef546a740900bde7e2f5127f7f",
+        "size": 2570,
+        "object_count": 29,
+        "decoded_commands": 675
+      },
+      "0x1b": {
+        "event_id": "0x1f",
+        "compressed_address": "0xdb185b",
+        "decompressed_sha256": "23ea8d20b0e7e62fbf6574d5964cb9dc0eca0e960958c19001ec7e5e27a7a623",
+        "size": 2835,
+        "object_count": 25,
+        "decoded_commands": 820
+      },
+      "0x1b7": {
+        "event_id": "0x4a",
+        "compressed_address": "0xdb7890",
+        "decompressed_sha256": "af1b377d5cfe997225ffc708df1b798140d38274aa956ba10c131a59b87e7bf0",
+        "size": 2781,
+        "object_count": 32,
+        "decoded_commands": 772
+      },
+      "0x1c": {
+        "event_id": "0x199",
+        "compressed_address": "0xfc0000",
+        "decompressed_sha256": "60ad80e1e45bfc5d7b625513d7a38769294cbeba76678d5690cdcb822cebb0a8",
+        "size": 2396,
+        "object_count": 22,
+        "decoded_commands": 729
+      },
+      "0x1d": {
+        "event_id": "0x19a",
+        "compressed_address": "0xfc063d",
+        "decompressed_sha256": "80cf3d66129a561fc19857093adc0da2ded1486bb21218a2e6546ab551e42e60",
+        "size": 1326,
+        "object_count": 13,
+        "decoded_commands": 413
+      },
+      "0xad": {
+        "event_id": "0xfe",
+        "compressed_address": "0xfa488b",
+        "decompressed_sha256": "33416b8f1f9b0377ddf566a5399c636043542445df12bd8e7308a0d3225e4a53",
+        "size": 1455,
+        "object_count": 14,
+        "decoded_commands": 391
+      },
+      "0x47": {
+        "event_id": "0x1bc",
+        "compressed_address": "0xfc4953",
+        "decompressed_sha256": "d85f024a0c92b1378a91aec1665f123585a3928ae70f2e0a469bdb7e7374c898",
+        "size": 4651,
+        "object_count": 37,
+        "decoded_commands": 1325
+      },
+      "0x1af": {
+        "event_id": "0x45",
+        "compressed_address": "0xdb6cf9",
+        "decompressed_sha256": "34120f70d98092dcff740293b4ad89051f448a5f2e21dd765b7ff63db88969b2",
+        "size": 337,
+        "object_count": 2,
+        "decoded_commands": 78
+      }
+    },
+    "sites": [
+      {
+        "map": "0x1b",
+        "event_resource": "0x1f",
+        "offset": "0x65d",
+        "object_function": [
+          16,
+          0
+        ],
+        "function_range": [
+          "0x655",
+          "0x8cc"
+        ],
+        "meaning": "If event57 bit04 is clear, skip alternate branch to68F (normal phase dispatcher)."
+      },
+      {
+        "map": "0x1b",
+        "event_resource": "0x1f",
+        "offset": "0x68a",
+        "object_function": [
+          16,
+          0
+        ],
+        "function_range": [
+          "0x655",
+          "0x8cc"
+        ],
+        "meaning": "Alternate branch has added Marle and Frog and changes location toAD. This is not the ordinary trial entry path."
+      },
+      {
+        "map": "0x1af",
+        "event_resource": "0x45",
+        "offset": "0x137",
+        "object_function": [
+          1,
+          3
+        ],
+        "function_range": [
+          "0x11c",
+          "0x151"
+        ],
+        "meaning": "Special multi-scene resource object1 function3 sets event57 bit04."
+      },
+      {
+        "map": "0x1af",
+        "event_resource": "0x45",
+        "offset": "0x13c",
+        "object_function": [
+          1,
+          3
+        ],
+        "function_range": [
+          "0x11c",
+          "0x151"
+        ],
+        "meaning": "Same function sets montage/sequence byte62 to2C, later warps1F5; exact player-facing mode name remains unclaimed."
+      },
+      {
+        "map": "0x1af",
+        "event_resource": "0x45",
+        "offset": "0xf6",
+        "object_function": [
+          0,
+          0
+        ],
+        "function_range": [
+          "0x41",
+          "0x118"
+        ],
+        "meaning": "Multi-scene resource clears whole event57 on its exit path; this does not establish a normal trial reset."
+      },
+      {
+        "map": "0x1b",
+        "event_resource": "0x1f",
+        "offset": "0x6f0",
+        "object_function": [
+          16,
+          0
+        ],
+        "function_range": [
+          "0x655",
+          "0x8cc"
+        ],
+        "meaning": "Sets answer bit01 after second Who-started-it response (text8D names Marle)."
+      },
+      {
+        "map": "0x1b",
+        "event_resource": "0x1f",
+        "offset": "0x74b",
+        "object_function": [
+          16,
+          0
+        ],
+        "function_range": [
+          "0x655",
+          "0x8cc"
+        ],
+        "meaning": "Also sets answer bit01 after second theft response (text9F denies stealing); only reached when event54&04 provides food accusation."
+      },
+      {
+        "map": "0x1b",
+        "event_resource": "0x1f",
+        "offset": "0x799",
+        "object_function": [
+          16,
+          0
+        ],
+        "function_range": [
+          "0x655",
+          "0x8cc"
+        ],
+        "meaning": "Sets answer bit02 on ransom/fortune temptation response and jumps to verdict phase."
+      },
+      {
+        "map": "0x1b",
+        "event_resource": "0x1f",
+        "offset": "0x7b6",
+        "object_function": [
+          16,
+          0
+        ],
+        "function_range": [
+          "0x655",
+          "0x8cc"
+        ],
+        "meaning": "Sets answer bit04 on follow-up temptation response and jumps to verdict phase."
+      },
+      {
+        "map": "0x1b",
+        "event_resource": "0x1f",
+        "offset": "0x7de",
+        "object_function": [
+          16,
+          0
+        ],
+        "function_range": [
+          "0x655",
+          "0x8cc"
+        ],
+        "meaning": "Sets event54 bit10 for pendant-taking replay."
+      },
+      {
+        "map": "0x1b",
+        "event_resource": "0x1f",
+        "offset": "0x7f3",
+        "object_function": [
+          16,
+          0
+        ],
+        "function_range": [
+          "0x655",
+          "0x8cc"
+        ],
+        "meaning": "Clears event54 bit10 when returning from phase4 replay."
+      },
+      {
+        "map": "0x1b",
+        "event_resource": "0x1f",
+        "offset": "0x870",
+        "object_function": [
+          16,
+          0
+        ],
+        "function_range": [
+          "0x655",
+          "0x8cc"
+        ],
+        "meaning": "Stores computed guilty-vote total local07 in persistent event51."
+      },
+      {
+        "map": "0x1b",
+        "event_resource": "0x1f",
+        "offset": "0x8c0",
+        "object_function": [
+          16,
+          0
+        ],
+        "function_range": [
+          "0x655",
+          "0x8cc"
+        ],
+        "meaning": "Marks trial phase10 after verdict dialogue."
+      },
+      {
+        "map": "0x1b",
+        "event_resource": "0x1f",
+        "offset": "0x8c4",
+        "object_function": [
+          16,
+          0
+        ],
+        "function_range": [
+          "0x655",
+          "0x8cc"
+        ],
+        "meaning": "Sets chapter2D."
+      },
+      {
+        "map": "0x1b",
+        "event_resource": "0x1f",
+        "offset": "0x8c6",
+        "object_function": [
+          16,
+          0
+        ],
+        "function_range": [
+          "0x655",
+          "0x8cc"
+        ],
+        "meaning": "Ordinary trial completion changes location to1C, coordinates8,9."
+      },
+      {
+        "map": "0x1c",
+        "event_resource": "0x199",
+        "offset": "0x460",
+        "object_function": [
+          3,
+          0
+        ],
+        "function_range": [
+          "0x3df",
+          "0x466"
+        ],
+        "meaning": "Ordinary prison-office startup proceeds to cell1D, coordinates9,8; gated by event190&01 clear."
+      },
+      {
+        "map": "0x1d",
+        "event_resource": "0x19a",
+        "offset": "0x3ea",
+        "object_function": [
+          9,
+          4
+        ],
+        "function_range": [
+          "0x3e5",
+          "0x419"
+        ],
+        "meaning": "Unsigned guilty-vote count<4 chooses supervisor surprise-at-execution dialogue07; other branch dialogue06 acknowledges order."
+      },
+      {
+        "map": "0x1d",
+        "event_resource": "0x19a",
+        "offset": "0x3b9",
+        "object_function": [
+          9,
+          1
+        ],
+        "function_range": [
+          "0x3ad",
+          "0x3e0"
+        ],
+        "meaning": "Guard-loot interaction sets event198&02 before five itemBE add attempts; independent from jury total in this function."
+      },
+      {
+        "map": "0x1d",
+        "event_resource": "0x19a",
+        "offset": "0x3c0",
+        "object_function": [
+          9,
+          1
+        ],
+        "function_range": [
+          "0x3ad",
+          "0x3e0"
+        ],
+        "meaning": "First of five Mid Tonic add attempts at3C0,3C6,3CC,3D2,3D8; text15 says guard passed out,16 names Mid Tonic,17 reports five."
+      },
+      {
+        "map": "0x1d",
+        "event_resource": "0x19a",
+        "offset": "0x2f7",
+        "object_function": [
+          6,
+          3
+        ],
+        "function_range": [
+          "0x2d4",
+          "0x303"
+        ],
+        "meaning": "Lucca rescue function sets chapter2E."
+      },
+      {
+        "map": "0x1d",
+        "event_resource": "0x19a",
+        "offset": "0x2fb",
+        "object_function": [
+          6,
+          3
+        ],
+        "function_range": [
+          "0x2d4",
+          "0x303"
+        ],
+        "meaning": "Same rescue function adds Lucca to party."
+      },
+      {
+        "map": "0x1d",
+        "event_resource": "0x19a",
+        "offset": "0x2ab",
+        "object_function": [
+          5,
+          5
+        ],
+        "function_range": [
+          "0x296",
+          "0x2b1"
+        ],
+        "meaning": "Cell transition enters prison map47 at20,31 after clearing event1ED."
+      },
+      {
+        "map": "0x47",
+        "event_resource": "0x1bc",
+        "offset": "0x11fd",
+        "object_function": [
+          36,
+          0
+        ],
+        "function_range": [
+          "0x11fd",
+          "0x1218"
+        ],
+        "meaning": "Parcel object36 init checks event19B&80 collection flag; set hides object."
+      },
+      {
+        "map": "0x47",
+        "event_resource": "0x1bc",
+        "offset": "0x1206",
+        "object_function": [
+          36,
+          0
+        ],
+        "function_range": [
+          "0x11fd",
+          "0x1218"
+        ],
+        "meaning": "Uncollected parcel is shown only if event51<4."
+      },
+      {
+        "map": "0x47",
+        "event_resource": "0x1bc",
+        "offset": "0x1218",
+        "object_function": [
+          36,
+          1
+        ],
+        "function_range": [
+          "0x1218",
+          "0x122a"
+        ],
+        "meaning": "Parcel interaction additionally requires local08==2."
+      },
+      {
+        "map": "0x47",
+        "event_resource": "0x1bc",
+        "offset": "0x121d",
+        "object_function": [
+          36,
+          1
+        ],
+        "function_range": [
+          "0x1218",
+          "0x122a"
+        ],
+        "meaning": "Interaction routes event190&04 set to object0 function3 reward; otherwise calls object23 function6. Exact normal entry timing remains runtime work."
+      },
+      {
+        "map": "0x47",
+        "event_resource": "0x1bc",
+        "offset": "0x5e3",
+        "object_function": [
+          0,
+          3
+        ],
+        "function_range": [
+          "0x5e1",
+          "0x61c"
+        ],
+        "meaning": "Reward function sets event19B&80 before attempting any grants."
+      },
+      {
+        "map": "0x47",
+        "event_resource": "0x1bc",
+        "offset": "0x60b",
+        "object_function": [
+          0,
+          3
+        ],
+        "function_range": [
+          "0x5e1",
+          "0x61c"
+        ],
+        "meaning": "Reward loop attempts adding one Ether per iteration; itemC0 mapping supported by existing inventory/treasure evidence and local text0E."
+      },
+      {
+        "map": "0x5",
+        "event_resource": "0x1b",
+        "offset": "0x3ad",
+        "object_function": [
+          0,
+          0
+        ],
+        "function_range": [
+          "0x3a1",
+          "0x56e"
+        ],
+        "meaning": "Fair map object0 init gates cat/food update only on event5D&80; no event59 exemption in init3A1..46E."
+      },
+      {
+        "map": "0x5",
+        "event_resource": "0x1b",
+        "offset": "0x466",
+        "object_function": [
+          0,
+          0
+        ],
+        "function_range": [
+          "0x3a1",
+          "0x56e"
+        ],
+        "meaning": "Writes possibly changed cat-count local21 back to event53."
+      },
+      {
+        "map": "0x5",
+        "event_resource": "0x1b",
+        "offset": "0x46a",
+        "object_function": [
+          0,
+          0
+        ],
+        "function_range": [
+          "0x3a1",
+          "0x56e"
+        ],
+        "meaning": "Writes cat-food local20 back to event5F; gate-clear branch lands here with unchanged food."
+      },
+      {
+        "map": "0x1b",
+        "event_resource": "0x1f",
+        "offset": "0x818",
+        "object_function": [
+          16,
+          0
+        ],
+        "function_range": [
+          "0x655",
+          "0x8cc"
+        ],
+        "meaning": "Trial phase6 attempted-sale testimony enters fair map05, invoking its ordinary initialization."
+      },
+      {
+        "map": "0x5",
+        "event_resource": "0x1b",
+        "offset": "0x580",
+        "object_function": [
+          1,
+          0
+        ],
+        "function_range": [
+          "0x57e",
+          "0x596"
+        ],
+        "meaning": "Fair object1 identifies trial phase6, plays replay, and returns Courtroom at590."
+      }
+    ],
+    "flashback_graph": [
+      {
+        "phase": "01",
+        "outbound": "Courtroom6F7 sets59=1;6FB warp1B7",
+        "external": "1B7 object1 at441 calls object3 fn3 andfn4 (654..670); object0 at416 removes replay actor then424 returnsCourtroom. Direct callees are staging/dialogue."
+      },
+      {
+        "phase": "02",
+        "outbound": "Courtroom760 sets59=2;764 warp1B7 if food accusation54&04",
+        "external": "1B7 object1 at453 stages eating animation, returns478. Courtroom780 advances59=3."
+      },
+      {
+        "phase": "04",
+        "outbound": "Courtroom7D3 sets59=4, conditional55&02 sets54&10 thenwarp7E1",
+        "external": "1B7 object1 at47F calls pendant object15 fn4 (88E show), returns49B. Courtroom7F3 clears54&10. Replay calls fn4, not pickup fn1 at874 (which would set55 flags and award Pendant)."
+      },
+      {
+        "phase": "05",
+        "outbound": "Courtroom7F6 sets59=5,55&40 causeswarp801",
+        "external": "1B7 object1 at4A2 dialogue2A thenreturns4B4."
+      },
+      {
+        "phase": "06",
+        "outbound": "Courtroom80D sets59=6,55&01 causeswarp818 to05",
+        "external": "05 object0 ordinary init3A1..46E may update pet state and consume RNG; object1 at580 return590."
+      },
+      {
+        "phase": "07",
+        "outbound": "Courtroom824 sets59=7,55&20 causeswarp835",
+        "external": "1B7 object1 at4B9 calls object3 fn9 (69E..6A3), thenreturns4CF."
+      }
+    ],
+    "dependency_inventory": {
+      "event50": "Low bits01/02/04 are accumulated answer flags, not a fresh synthesized verdict. Verified Courtroom resource sets them and reads them; no clear command for these bits is present in that decoded resource. This bounded observation does not prove no external reset. High50 bits are outside jury inputs and have unrelated candidate consumers.",
+      "event51": "Guilty-vote byte from local07; affects verdict, prison supervisor dialogue and Ether parcel amount/availability. Treating it as decorative trial history would lose a reward dependency.",
+      "event54": "Jury bits01/02/04 and replay bit10 are distinct; map1B7 normal-init additionally reads40/80 and scene uses20. Courtroom-owned replay explicitly sets/clears10; no whole-byte interpretation.",
+      "event55": "Jury bits01/02/20/40, wealth testimony10, upstream pendant-order04. Normal fair pickups/choices have additional producers; replay direct calls avoid pendant pickup function.",
+      "event57_bit04": "Special multi-scene branch, not ordinary trial-start. Verified producer map1AF object1fn3, exits clear57; map1B1 uses distinct event46 with identical decompressed content to map1AF event45. Exact ending/mode label remains unclaimed.",
+      "event59": "Persistent replay phase controls cross-map reentry1,2,4,5,6,7 and final10; values0,3,0F govern Courtroom internal phases.",
+      "pet_side_effects": "Phase6 can read5D&80,53 cat count and5F food; two RNG samples before first return and later periodic RNG. Initial block has no59 exemption. Exact pet arithmetic and concurrency/RNG schedule not fully proven here.",
+      "first_prison_flags": "Decoded office/cell/prison code also references event190,191,192,197,198,199,19B,1CF and1ED. Guard loot198&02 and parcel19B&80 are independently persistent. This is a bounded dependency inventory, not a write-ownership proposal."
+    },
+    "reward_evaluation": {
+      "cases": [
+        {
+          "guilty_votes": 0,
+          "item": "0xC0",
+          "scripted_add_attempts": 6,
+          "event19B_mask_set": "0x80"
+        },
+        {
+          "guilty_votes": 1,
+          "item": "0xC0",
+          "scripted_add_attempts": 3,
+          "event19B_mask_set": "0x80"
+        },
+        {
+          "guilty_votes": 2,
+          "item": "0xC0",
+          "scripted_add_attempts": 2,
+          "event19B_mask_set": "0x80"
+        },
+        {
+          "guilty_votes": 3,
+          "item": "0xC0",
+          "scripted_add_attempts": 1,
+          "event19B_mask_set": "0x80"
+        }
+      ],
+      "limit": "Script branch walk counts CA calls only; no native runtime or inventory capacity behavior tested."
+    }
+  },
+  "ds": {
+    "rom_sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5",
+    "arm9_sha256": "4c5b89f97ef65ff14f0da9b3b27412857f875e8b2f9bd4b29233ce2379dddfb5",
+    "map_bindings": {
+      "0x5": 27,
+      "0x1b": 31,
+      "0x1c": 409,
+      "0x1d": 410,
+      "0x47": 444,
+      "0xad": 254,
+      "0x1af": 69,
+      "0x1b1": 70,
+      "0x1b7": 74
+    },
+    "resources": {
+      "27": {
+        "path": "PS_BIN/Atel/Atel_0027.dat",
+        "file_id": 7798,
+        "rom_start": "0x1ee9c00",
+        "rom_end": "0x1eea63b",
+        "sha256": "c8deed2577505778155099084f342ba741d58c2c6788decf96548f2f7503c3aa",
+        "size": 2619
+      },
+      "31": {
+        "path": "PS_BIN/Atel/Atel_0031.dat",
+        "file_id": 7802,
+        "rom_start": "0x1eebc00",
+        "rom_end": "0x1eec73d",
+        "sha256": "37624bee05d51c932838eba80e72c5d9d635ec9da0e6bdb934e656a91d4b9311",
+        "size": 2877
+      },
+      "74": {
+        "path": "PS_BIN/Atel/Atel_0074.dat",
+        "file_id": 7845,
+        "rom_start": "0x1ef9800",
+        "rom_end": "0x1efa3b6",
+        "sha256": "05f7931cc175507ed5f5af466678e80984731c1cf56377db76ef9bc9bf226c64",
+        "size": 2998
+      },
+      "69": {
+        "path": "PS_BIN/Atel/Atel_0069.dat",
+        "file_id": 7840,
+        "rom_start": "0x1ef8000",
+        "rom_end": "0x1ef8153",
+        "sha256": "16f62fe89855f82d90fe5f65bc1038e82ac210603a4bda31138050b959d8c530",
+        "size": 339
+      },
+      "70": {
+        "path": "PS_BIN/Atel/Atel_0070.dat",
+        "file_id": 7841,
+        "rom_start": "0x1ef8200",
+        "rom_end": "0x1ef8353",
+        "sha256": "16f62fe89855f82d90fe5f65bc1038e82ac210603a4bda31138050b959d8c530",
+        "size": 339
+      },
+      "254": {
+        "path": "PS_BIN/Atel/Atel_0254.dat",
+        "file_id": 8004,
+        "rom_start": "0x1f3d200",
+        "rom_end": "0x1f3d7c9",
+        "sha256": "dd5fa89abfec560edc22f3a94265432ef15c626c99ce04c3d37788e913b23d06",
+        "size": 1481
+      },
+      "409": {
+        "path": "PS_BIN/Atel/Atel_0409.dat",
+        "file_id": 8159,
+        "rom_start": "0x1f77a00",
+        "rom_end": "0x1f78384",
+        "sha256": "f24eb33f9ac408853e8be7bb74f1ae3e4c0ef338a412aeccddc4e48f8f40040a",
+        "size": 2436
+      },
+      "410": {
+        "path": "PS_BIN/Atel/Atel_0410.dat",
+        "file_id": 8160,
+        "rom_start": "0x1f78400",
+        "rom_end": "0x1f78949",
+        "sha256": "b1782af04bb66632e256c26441be14b4f150cd3490219c105b50493ccbed1e02",
+        "size": 1353
+      },
+      "444": {
+        "path": "PS_BIN/Atel/Atel_0444.dat",
+        "file_id": 8194,
+        "rom_start": "0x1f81a00",
+        "rom_end": "0x1f82c77",
+        "sha256": "64bb8beaf43180815f30ee7faa7b64ca378df7239c08ab58f1350a1064dd4833",
+        "size": 4727
+      }
+    },
+    "interpreter": {
+      "overlay4_base": "0x021216E0",
+      "overlay4_sha256": "017e0056c8c3165b21283f0d262526d6fe9b9297b696822473d20be7da6e5304",
+      "dispatch_table": "0x0213EE30",
+      "map_binding_table": "0x02059E04; stride20; Atel id u16+12",
+      "event_test": "0x16 uses persistent offset byte; op bit80 selects second256-byte page, low selector0 equality/3 unsigned less-than/6 bit test.",
+      "write_byte": "0x56: immediate u8, persistent offset u16; handler0x02125D10",
+      "warp": "0xE0 handler0x0212E664: u16 map masked03FF, direction byte, x/y bytes; six-byte script command.",
+      "reward": "0xCA handler0x0212D870 reads u16 item id, calls0x0212D8C0 and inventory helper0x020FD848 with quantity1.",
+      "local_count": "4F immediate/local byte,73 decrement,19 copy local word into choice comparison register. Their handlers are0x02125884/0x02126BFC/0x02124164."
+    },
+    "boundary_checks": {
+      "decoded_commands": 449,
+      "relative_branches": 79,
+      "windows": [
+        {
+          "resource": 31,
+          "start": "0x643",
+          "end_exclusive": "0x8e3",
+          "commands": 212
+        },
+        {
+          "resource": 27,
+          "start": "0x57d",
+          "end_exclusive": "0x597",
+          "commands": 10
+        },
+        {
+          "resource": 74,
+          "start": "0x421",
+          "end_exclusive": "0x451",
+          "commands": 14
+        },
+        {
+          "resource": 74,
+          "start": "0x478",
+          "end_exclusive": "0x51e",
+          "commands": 62
+        },
+        {
+          "resource": 444,
+          "start": "0x5df",
+          "end_exclusive": "0x63b",
+          "commands": 32
+        },
+        {
+          "resource": 444,
+          "start": "0x1249",
+          "end_exclusive": "0x1264",
+          "commands": 10
+        },
+        {
+          "resource": 444,
+          "start": "0x1264",
+          "end_exclusive": "0x1277",
+          "commands": 6
+        },
+        {
+          "resource": 410,
+          "start": "0x3f4",
+          "end_exclusive": "0x42e",
+          "commands": 21
+        },
+        {
+          "resource": 409,
+          "start": "0x3f2",
+          "end_exclusive": "0x479",
+          "commands": 58
+        },
+        {
+          "resource": 410,
+          "start": "0x3b4",
+          "end_exclusive": "0x3f0",
+          "commands": 24
+        }
+      ],
+      "all_relative_branch_targets_are_command_starts": true,
+      "limit": "Focused windows, not a complete all-resource interpreter audit. Atel410 window3B4..3F0 and Atel444 window1264..1277 include their shared adjacent00 terminators."
+    },
+    "phase_flow": [
+      {
+        "phase": "00\u219201",
+        "courtroom_store": {
+          "resource": 31,
+          "offset": "0x6ec",
+          "bytes": "56 01 59 00"
+        },
+        "destination_map": "0x1B7",
+        "return": "Atel74 object0:54&40 gates object3 fn5 independently;59=1 removes actor29, waits, then returns Courtroom at043D."
+      },
+      {
+        "phase": "01\u219202 when54&04, otherwise03",
+        "courtroom_store": {
+          "resource": 31,
+          "offset": "0x75f",
+          "bytes": "56 02 59 00"
+        },
+        "destination_map": "0x1B7",
+        "return": "Atel74 object1 phase2 replays lunch and returns Courtroom at04B9."
+      },
+      {
+        "phase": "03\u219204 when55&10, otherwise0F; phase4 replay only55&02",
+        "destination_map": "0x1B7",
+        "coupling": "Courtroom sets54&10 at07E6 before pickup flashback, clears it at07FC on return;54 is not only low-three trial facts."
+      },
+      {
+        "phase": "04\u219205; flashback only55&40",
+        "destination_map": "0x1B7",
+        "return": "Atel74 object1 phase5 returns Courtroom at04F8."
+      },
+      {
+        "phase": "05\u219206; flashback only55&01",
+        "destination_map": "0x05",
+        "courtroom_warp": {
+          "resource": 31,
+          "offset": "0x824",
+          "bytes": "e0 05 00 00 1b 20"
+        },
+        "return": "Atel27 object1 phase6 returns Courtroom at0590. Map entry can run household RNG/cat/food update."
+      },
+      {
+        "phase": "06\u219207; flashback only55&20",
+        "destination_map": "0x1B7",
+        "return": "Atel74 object1 phase7 returns Courtroom at0515."
+      },
+      {
+        "phase": "07\u21920F\u219210",
+        "tally_store": {
+          "resource": 31,
+          "offset": "0x882",
+          "bytes": "58 07 51 00"
+        },
+        "finish": {
+          "resource": 31,
+          "offset": "0x8d6",
+          "bytes": "56 10 59 00 5a 2d e0 1c 00 03 08 09"
+        },
+        "result": "Store guilty tally in51; verdict dialogue; phase59=10, chapter2D, warp1C. Atel409 object3 normal entry then warps1D at0472."
+      }
+    ],
+    "special_route": {
+      "test": {
+        "resource": 31,
+        "offset": "0x64b",
+        "bytes": "16 57 04 06 2d"
+      },
+      "true_branch_warp": {
+        "resource": 31,
+        "offset": "0x676",
+        "bytes": "df ad 00 00 07 18"
+      },
+      "producer": {
+        "resource": 70,
+        "offset": "0x138",
+        "bytes": "65 02 57"
+      },
+      "limit": "57&04 selects a special route through mapAD instead of normal trial phases. Do not label it the ordinary trial-entry flag; ending routing beyond this branch is not fully traced."
+    },
+    "household_flashback_coupling": {
+      "map": "0x05",
+      "resource": 27,
+      "init_window": [
+        "0x03A1",
+        "0x046E"
+      ],
+      "gate": {
+        "resource": 27,
+        "offset": "0x3ad",
+        "bytes": "16 5d 80 06 b9"
+      },
+      "stores": [
+        {
+          "resource": 27,
+          "offset": "0x466",
+          "bytes": "58 21 53 00"
+        },
+        {
+          "resource": 27,
+          "offset": "0x46a",
+          "bytes": "58 20 5f 00"
+        }
+      ],
+      "finding": "The init updates cat count53/food5F under5D&80 without a59 phase exemption. Phase6 attempted-sale flashback enters this map; a fair-byte-only trial model omits these possible persistent changes and RNG consumption. Periodic scene RNG after046E also remains outside complete scheduling analysis."
+    },
+    "prison": {
+      "dialogue": {
+        "resource": 410,
+        "offset": "0x03FA",
+        "predicate": "51<4",
+        "finding": "Selects one of two dialogue branches; both continue through the same detention scene."
+      },
+      "parcel": {
+        "visibility": {
+          "resource": 444,
+          "offset": "0x1249",
+          "bytes": "16 9b 80 86 05 0a 48 10 11 16 51 04 03 0a"
+        },
+        "collected_event": "0x19B",
+        "mask": "0x80",
+        "collection_set": {
+          "resource": 444,
+          "offset": "0x5e1",
+          "bytes": "65 87 9b"
+        },
+        "scripted_awards": {
+          "0": 6,
+          "1": 3,
+          "2": 2,
+          "3": 1,
+          "4..7": 0
+        },
+        "item": "Ether",
+        "native_item_id": "0x4004",
+        "item_name_evidence": "data/inventory_transport_evidence.json, SNES192/DS16388 row",
+        "award": {
+          "resource": 444,
+          "offset": "0x60b",
+          "bytes": "ca 04 40"
+        },
+        "loop": "Local16 quantity,73 decrements,11 loops; parcel is hidden after19B&80 or51>=4.",
+        "interaction": {
+          "resource": 444,
+          "window": [
+            "0x1264",
+            "0x1277"
+          ],
+          "guards": "local08==2; event190&04 selects object0 fn3, otherwise object23 fn6. Timing/reachability not runtime-validated."
+        },
+        "limit": "Counts are scripted quantity-one award attempts. Inventory capacity and gameplay effect are not validated."
+      },
+      "guard_loot": {
+        "resource": 410,
+        "window": [
+          "0x03B4",
+          "0x03F0"
+        ],
+        "gate": "198&02",
+        "set": {
+          "resource": 410,
+          "offset": "0x3c0",
+          "bytes": "65 81 98"
+        },
+        "award_item": "0x4002",
+        "scripted_awards": 5,
+        "finding": "Separate once-only guard loot; inspected function does not read51. Do not conflate this with the jury parcel."
+      }
+    }
+  },
+  "shared_parcel_contract": {
+    "event_byte": "0x51",
+    "collected_event": "0x19B",
+    "collected_mask": "0x80",
+    "scripted_ether_award_attempts_by_guilty_votes": {
+      "0": 6,
+      "1": 3,
+      "2": 2,
+      "3": 1,
+      "4..7": 0
+    },
+    "snes_item": "0xC0",
+    "ds_item": "0x4004",
+    "name_evidence": "data/inventory_transport_evidence.json",
+    "visibility": "Uncollected and51<4. Visibility alone does not establish successful interaction.",
+    "interaction": "local08==2;190&04 chooses reward function directly or another actor function. Native timing is still unverified.",
+    "inventory_limit": "Collection flag is set before quantity-one item calls. Neither static walk executes the inventory routine or proves capacity behavior."
+  },
+  "limits": [
+    "Previous shorthand entry flag for57&04 is misleading: normal trial uses its clear branch; set selects a special scripted sequence.",
+    "A candidate at cell1D3E9 resembling65 16 51 is inside preceding call bytes; real instruction3EA is conditional16. Raw census cannot establish writes.",
+    "Initial cell five-Mid-Tonic guard loot is separate from jury reward; do not describe it as innocent-verdict award.",
+    "Ether function issues CA add-item attempts without a success check. Inventory capacity can prevent the expected bag delta; collection flag is already set. Native capacity and repeat/reload behavior remain untested.",
+    "Parcel interaction has local08 and event190&04 routing guards beyond visibility; this audit has not proven when every runtime path satisfies them.",
+    "No native trial, prison dialogue, parcel interaction, branch reload or carried-slot acceptance was performed.",
+    "External replays can invoke ordinary map initialization, including pet state mutation. This rules out claiming the dependency audit fully closed after tracing only courtroom54/55 reads.",
+    "No global absence claim: other campaign consumers, alternate endings, service side effects and scheduler/RNG equivalence remain outside scope.",
+    "DS focused decode covers449 commands and79 relative branches; SNES interval decode is broader. Neither is a whole-engine or scheduler proof.",
+    "No new save field ownership, checkpoint, profile or fingerprint exception follows from these findings."
+  ]
+}

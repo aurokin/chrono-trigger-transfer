@@ -84,6 +84,11 @@ See the [operator guide](docs/implementation/operator-guide.md) and
 
 ## Development
 
+The remaining work is split into acceptance-sized blocks in the
+[campaign work plan](plans/campaign-transport.md). The
+[reload checker](docs/implementation/runtime-reload-validation.md) reproduces
+recorded SNES/DS save-to-runtime comparisons without operating an emulator.
+
 ```sh
 uv run ruff check src tests docs
 uv run basedpyright

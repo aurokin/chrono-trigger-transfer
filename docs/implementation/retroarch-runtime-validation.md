@@ -4,6 +4,10 @@ This document records the reusable emulator-control contract derived from local
 RetroArch probing. It intentionally does not include ROMs, saves, cores,
 binaries, screenshots, memory dumps, or generated traces.
 
+For offline reproduction of frozen SNES and DS reload comparisons, use the
+[common reload checker](runtime-reload-validation.md). Keep controller/process
+observations separate from its byte-comparison results.
+
 ## Boundary
 
 - Keep runtime payloads under ignored `local-data/` paths.
@@ -57,8 +61,11 @@ local-data/runtime-probe/retroarch/saves/melonDS DS/chrono-trigger.srm
 Copying the same valid 64 KiB raw DS save into the generic save root is not
 enough; the core-specific file must also have valid slot checksums.
 
-RetroArch should be frontmost before scripted input. The local wrapper focuses
-the app before `press`, `hold`, and `release`.
+The original local wrapper focused RetroArch before input. Later isolated rescue
+sessions used dedicated command ports and a normal-speed FASTMOTION wakeup
+workaround; see [the recorded runtime qualification](rescue-progression-evidence.md#runtime-control-qualification).
+Neither focus nor `caffeinate` alone guarantees progress. Observe game frames
+and state rather than treating elapsed input delays as proof of movement.
 
 The managed runtime should start muted:
 

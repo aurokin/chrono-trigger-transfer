@@ -1,0 +1,431 @@
+{
+  "version": 1,
+  "date": "2026-09-27",
+  "scope": "Read-only converted post-Marle versus immediate pre-Marle saves. Existing production fingerprint algorithm/masks unchanged; no new admission or writes.",
+  "method": "Exact selected-slot parsing; reconstruct current normalization with production inventory/layout functions and assert digest equality with build_cathedral_checkpoint_state.",
+  "source_report": {
+    "path": "local-data/runtime-probe/campaign-validation-20260927/post-marle-audit.json",
+    "sha256": "cc057b156356606f3b12f6464b95727f61331d7d9d3b6a56951f0d2fc843c7bd"
+  },
+  "ancestry": "Both later files descend from the tested rescue conversions and subsequent normal Marle/battle gameplay; neither is an untouched native control. Different routes and battles prevent attributing every changed byte to Marle recovery.",
+  "cases": [
+    {
+      "format": "ds-raw",
+      "before": {
+        "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-forward-revisit-control/immediate-game-saved.sav",
+        "sha256": "6b85cc40777dbd908d5cd92a1c91f290584a6accfba51c6711b861d63e0b69b1",
+        "slot": 1,
+        "selected_checksum_valid": true,
+        "checkpoint": {
+          "fingerprint_sha256": "45fa688688aa477d11d7a3f51c28afa9c3e133a3c65d0e66c3017803f1263995",
+          "story_counter": 28,
+          "map_id": 497,
+          "x": 35,
+          "y": 26,
+          "roster": [
+            0,
+            2,
+            132,
+            132,
+            1,
+            128,
+            128,
+            128,
+            128
+          ],
+          "joined_mask": 232,
+          "queen_chamber_chest_open": true,
+          "queen_tower_chest_open": true,
+          "guardia_forest_power_tab_collected": true,
+          "hall_encounters_suppressed": true
+        },
+        "admitted_reference_names": [
+          "post_rescue_return"
+        ],
+        "location_tuples": {
+          "primary": {
+            "map": "0x1f1",
+            "x": 35,
+            "y": 26,
+            "facing_or_candidate": 1
+          },
+          "secondary": {
+            "map": "0x78",
+            "x": 32,
+            "y": 55,
+            "facing_or_candidate": 0
+          },
+          "third": {
+            "map": "0x78",
+            "x": 13,
+            "y": 37,
+            "facing_or_candidate": 11
+          }
+        }
+      },
+      "after": {
+        "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-forward-castle-control/post-marle-battle.sav",
+        "sha256": "bfd52ebf9b5092ad2857e85193ece0eed58627f63460fccf20df7ee3f4dec6e7",
+        "slot": 1,
+        "selected_checksum_valid": true,
+        "checkpoint": {
+          "fingerprint_sha256": "f11065d6fcd32309c07c06f1180ca933d78f482bdd41d65d72ba8414314e44bc",
+          "story_counter": 33,
+          "map_id": 497,
+          "x": 35,
+          "y": 35,
+          "roster": [
+            0,
+            2,
+            1,
+            132,
+            129,
+            128,
+            128,
+            128,
+            128
+          ],
+          "joined_mask": 232,
+          "queen_chamber_chest_open": true,
+          "queen_tower_chest_open": true,
+          "guardia_forest_power_tab_collected": true,
+          "hall_encounters_suppressed": true
+        },
+        "admitted_reference_names": [],
+        "location_tuples": {
+          "primary": {
+            "map": "0x1f1",
+            "x": 35,
+            "y": 35,
+            "facing_or_candidate": 1
+          },
+          "secondary": {
+            "map": "0x77",
+            "x": 20,
+            "y": 47,
+            "facing_or_candidate": 0
+          },
+          "third": {
+            "map": "0x77",
+            "x": 18,
+            "y": 3,
+            "facing_or_candidate": 1
+          }
+        }
+      },
+      "full_512_event_differences": [
+        {
+          "offset": "0x0",
+          "before": "0x1c",
+          "after": "0x21"
+        }
+      ],
+      "keys_equal_including_positions": true,
+      "retained_class_counts": {
+        "event": 1,
+        "location": 8,
+        "other_bound_byte": 15,
+        "roster": 2
+      },
+      "bound_metadata_classification": {
+        "unresolved_offsets": [
+          "0x36",
+          "0x38",
+          "0x3a",
+          "0x3c",
+          "0x42",
+          "0x44",
+          "0x226",
+          "0xd57",
+          "0xd58",
+          "0xfd0",
+          "0xfd1",
+          "0x2054",
+          "0x2055",
+          "0x20b6",
+          "0x20fa"
+        ],
+        "qualification": "These bytes remain unknown/unowned in this bounded audit. Prior exact reference histories include some of the same offsets, which is not semantic proof or permission to normalize them."
+      },
+      "bound_metadata_differences": [
+        {
+          "offset": "0x36",
+          "before": "0x0",
+          "after": "0x14",
+          "classification": "other_bound_byte"
+        },
+        {
+          "offset": "0x38",
+          "before": "0x1",
+          "after": "0x2e",
+          "classification": "other_bound_byte"
+        },
+        {
+          "offset": "0x3a",
+          "before": "0x20",
+          "after": "0x0",
+          "classification": "other_bound_byte"
+        },
+        {
+          "offset": "0x3c",
+          "before": "0x36",
+          "after": "0x1",
+          "classification": "other_bound_byte"
+        },
+        {
+          "offset": "0x42",
+          "before": "0x2",
+          "after": "0x0",
+          "classification": "other_bound_byte"
+        },
+        {
+          "offset": "0x44",
+          "before": "0x80",
+          "after": "0x0",
+          "classification": "other_bound_byte"
+        },
+        {
+          "offset": "0x226",
+          "before": "0x0",
+          "after": "0x3",
+          "classification": "other_bound_byte"
+        },
+        {
+          "offset": "0xd57",
+          "before": "0x94",
+          "after": "0xca",
+          "classification": "other_bound_byte"
+        },
+        {
+          "offset": "0xd58",
+          "before": "0xc",
+          "after": "0x8",
+          "classification": "other_bound_byte"
+        },
+        {
+          "offset": "0xfd0",
+          "before": "0x0",
+          "after": "0x38",
+          "classification": "other_bound_byte"
+        },
+        {
+          "offset": "0xfd1",
+          "before": "0x0",
+          "after": "0x18",
+          "classification": "other_bound_byte"
+        },
+        {
+          "offset": "0x2054",
+          "before": "0xd0",
+          "after": "0x18",
+          "classification": "other_bound_byte"
+        },
+        {
+          "offset": "0x2055",
+          "before": "0x0",
+          "after": "0x1",
+          "classification": "other_bound_byte"
+        },
+        {
+          "offset": "0x20b6",
+          "before": "0x0",
+          "after": "0x4",
+          "classification": "other_bound_byte"
+        },
+        {
+          "offset": "0x20fa",
+          "before": "0x10",
+          "after": "0x30",
+          "classification": "other_bound_byte"
+        }
+      ],
+      "unknown_character_byte_changes": []
+    },
+    {
+      "format": "snes-raw",
+      "before": {
+        "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-reverse-control/immediate-saved.srm",
+        "sha256": "892b8100e06e0c2e76e29279284c220fc3cac8b4c857bcc11859736116e9c5fa",
+        "slot": 2,
+        "selected_checksum_valid": true,
+        "checkpoint": {
+          "fingerprint_sha256": "86d4bd570437471688f30cb3fec50d749727080fdbda141f3b3d0dff26a4e020",
+          "story_counter": 28,
+          "map_id": 497,
+          "x": 35,
+          "y": 26,
+          "roster": [
+            0,
+            2,
+            132,
+            132,
+            1,
+            128,
+            128,
+            128,
+            128
+          ],
+          "joined_mask": 232,
+          "queen_chamber_chest_open": true,
+          "queen_tower_chest_open": true,
+          "guardia_forest_power_tab_collected": true,
+          "hall_encounters_suppressed": true
+        },
+        "admitted_reference_names": [],
+        "location_tuples": {
+          "primary": {
+            "map": "0x1f1",
+            "x": 35,
+            "y": 26,
+            "facing_or_candidate": 2
+          },
+          "secondary": {
+            "map": "0x74",
+            "x": 14,
+            "y": 30,
+            "facing_or_candidate": 0
+          },
+          "third": {
+            "map": "0x74",
+            "x": 5,
+            "y": 23,
+            "facing_or_candidate": 10
+          }
+        }
+      },
+      "after": {
+        "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-reverse-control/post-marle-battle-saved.srm",
+        "sha256": "ad238360cf17cf4a2eee5c19db97e52130a90286c496d821f093965101f32745",
+        "slot": 2,
+        "selected_checksum_valid": true,
+        "checkpoint": {
+          "fingerprint_sha256": "836229e58efdec32d8e7738e20cc37531eed79691ac1a44ca9941700c27272f2",
+          "story_counter": 33,
+          "map_id": 497,
+          "x": 35,
+          "y": 30,
+          "roster": [
+            0,
+            2,
+            1,
+            132,
+            129,
+            128,
+            128,
+            128,
+            128
+          ],
+          "joined_mask": 232,
+          "queen_chamber_chest_open": true,
+          "queen_tower_chest_open": true,
+          "guardia_forest_power_tab_collected": true,
+          "hall_encounters_suppressed": true
+        },
+        "admitted_reference_names": [],
+        "location_tuples": {
+          "primary": {
+            "map": "0x1f1",
+            "x": 35,
+            "y": 30,
+            "facing_or_candidate": 0
+          },
+          "secondary": {
+            "map": "0x77",
+            "x": 18,
+            "y": 1,
+            "facing_or_candidate": 1
+          },
+          "third": {
+            "map": "0x77",
+            "x": 18,
+            "y": 3,
+            "facing_or_candidate": 1
+          }
+        }
+      },
+      "full_512_event_differences": [
+        {
+          "offset": "0x0",
+          "before": "0x1c",
+          "after": "0x21"
+        }
+      ],
+      "keys_equal_including_positions": true,
+      "retained_class_counts": {
+        "event": 1,
+        "location": 10,
+        "other_bound_byte": 2,
+        "roster": 2
+      },
+      "bound_metadata_classification": {
+        "0x589": "Battle settings, previously independently traced; remains fingerprint-bound.",
+        "0x5ae": "Current song, previously independently traced; remains fingerprint-bound."
+      },
+      "bound_metadata_differences": [
+        {
+          "offset": "0x589",
+          "before": "0x0",
+          "after": "0x2",
+          "classification": "other_bound_byte"
+        },
+        {
+          "offset": "0x5ae",
+          "before": "0x2",
+          "after": "0x8",
+          "classification": "other_bound_byte"
+        }
+      ],
+      "unknown_character_byte_changes": []
+    }
+  ],
+  "cross_platform_post_marle_events": [
+    {
+      "event_offset": "0x52",
+      "ds": "0xf",
+      "snes": "0x0"
+    },
+    {
+      "event_offset": "0x55",
+      "ds": "0xb3",
+      "snes": "0x95"
+    },
+    {
+      "event_offset": "0x56",
+      "ds": "0x2",
+      "snes": "0x0"
+    },
+    {
+      "event_offset": "0x144",
+      "ds": "0x28",
+      "snes": "0x0"
+    }
+  ],
+  "findings": [
+    "Both exact 512-byte within-format event diffs contain only counter 1C\u219221. A1 remains 23; bit 04 was already clear, so these fixtures do not exercise its clear from a set state.",
+    "Both rosters change 000284840180808080\u2192000201848180808080; joined remains E8.",
+    "Both inventories validate and keys including native positions are unchanged. No opaque character byte changes remain after current normalization.",
+    "The DS post-Marle file differs at 15 other bound offsets outside event/location/roster; these are not justified as new normalized fields. SNES retains two independently classified battle-settings/current-song differences.",
+    "Final saves are different Forest exits: DS world (35,35) versus SNES35,30. Secondary/third location tuples are route-dependent and must not be treated as mirrors.",
+    "Neither post-Marle fingerprint is currently admitted. Even the immediate reverse SNES game-written 1C save is not the original admitted SNES post_rescue fingerprint.",
+    "Static Marle semantics and observed continuation support a prospective exact stage, but they do not establish arbitrary post-21 transfers or a safe general location policy."
+  ],
+  "next_admission_blockers": [
+    "Choose the bounded source and target families and intended same-map spawn before designing writes; current final X/Y differ.",
+    "Add explicit stage semantics and regression guards, not only fingerprint aliases: counter 21 and exact Marle-active roster must transfer coherently.",
+    "Independently validate both newly converted outputs immediately before transition and through subsequent travel; playing forward from rescue does not test producing a post-21 conversion.",
+    "Retain all unexplained metadata/history bytes in exact references. Do not expand masks merely to admit observed battle descendants.",
+    "Resolve durable fair/trial history before claiming faithful next-chapter transport; original templates still disagree on these fields."
+  ],
+  "decision": {
+    "add_profile_or_alias": false,
+    "reason": "The nearest stage is observed, but new metadata and return-location differences remain bound. Retained fair history already has downstream Courtroom consumers; resolving it is more useful than accepting another frozen pre-travel family.",
+    "next_task": "CT-021 retained fair history, followed by CT-022 actual return travel.",
+    "fingerprint_masks_changed": false
+  },
+  "limits": [
+    "A1&04 was already clear in both before saves; these byte pairs do not exercise clearing that bit.",
+    "Selected checksums pass. Unrelated DS slots retain their existing checksum failures and are not part of this comparison.",
+    "Current normalization removes owned character fields; an empty unknown-character difference list does not prove every character behavior.",
+    "This comparison adds no conversion or gameplay acceptance beyond the existing rescue branch evidence."
+  ]
+}

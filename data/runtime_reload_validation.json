@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "date": "2026-09-27",
+  "scope": "offline captured-byte comparisons; no emulator operation or gameplay validation",
+  "manifest": {
+    "path": "data/runtime_reload_cases.json",
+    "sha256": "55cfbbcd2927654043ab0bfbe116f5db8d5d12159b1498efb44642cb06ec4536"
+  },
+  "report": {
+    "path": "local-data/runtime-probe/campaign-validation-20260927/runtime-reload-report.json",
+    "sha256": "9d8453588bbf10bd88c32444c3e6f71aeffbcaee722e8d5f9c5bebed07f36781"
+  },
+  "passed": true,
+  "case_count": 5,
+  "region_count": 34,
+  "cases": [
+    {
+      "id": "rescue-ds-immediate-reload",
+      "selected_checksum_valid": true,
+      "passed": true,
+      "exact_regions": [
+        "events",
+        "roster_joined",
+        "inventory",
+        "keys",
+        "gold",
+        "names"
+      ],
+      "observed_differences": {
+        "location": 13,
+        "characters": 8
+      }
+    },
+    {
+      "id": "rescue-ds-cathedral-revisit-reload",
+      "selected_checksum_valid": true,
+      "passed": true,
+      "exact_regions": [
+        "events",
+        "roster_joined",
+        "inventory",
+        "keys",
+        "gold",
+        "names"
+      ],
+      "observed_differences": {
+        "location": 13,
+        "characters": 8
+      }
+    },
+    {
+      "id": "rescue-snes-immediate-reload",
+      "selected_checksum_valid": true,
+      "passed": true,
+      "exact_regions": [
+        "location",
+        "inventory",
+        "characters",
+        "roster",
+        "joined",
+        "events"
+      ],
+      "observed_differences": {}
+    },
+    {
+      "id": "rescue-snes-marle-battle-reload",
+      "selected_checksum_valid": true,
+      "passed": true,
+      "exact_regions": [
+        "location",
+        "inventory",
+        "characters",
+        "roster",
+        "joined",
+        "events"
+      ],
+      "observed_differences": {}
+    },
+    {
+      "id": "rescue-snes-cathedral-revisit-reload",
+      "selected_checksum_valid": true,
+      "passed": true,
+      "exact_regions": [
+        "location",
+        "inventory",
+        "characters",
+        "roster",
+        "joined",
+        "events"
+      ],
+      "observed_differences": {}
+    }
+  ],
+  "limits": [
+    "No new emulator run or gameplay acceptance is claimed. This rechecks the frozen evidence of earlier rescue runs.",
+    "Declared region coverage is not full-save coverage; see docs/implementation/runtime-reload-validation.md.",
+    "Expected DS differences match previously reviewed per-case triples. They are not generic exceptions for future saves."
+  ]
+}

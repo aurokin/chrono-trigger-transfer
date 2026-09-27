@@ -6,6 +6,10 @@
 - [Implementation plan](implementation/implementation-plan.md): active round-trip
   acceptance target and architectural boundaries.
 - [Task board](../plans/task-board.yaml): completed work and remaining gates.
+- [Campaign work plan](../plans/campaign-transport.md): achievable next blocks,
+  per-transition acceptance and completion boundaries.
+- [Campaign evidence map](../data/campaign_progression_map.json): supported
+  families, archive hints and proposed later experiments; not write permission.
 - [Mapping matrix](overview/mapping-matrix.md): current field ownership and unknowns.
 - [Conversion strategy](overview/conversion-strategy.md): template patching and
   mapping policy; use the mapping matrix for the current implementation boundary.
@@ -37,6 +41,10 @@ validation results do not establish that gameplay has been tested.
 - [Runtime mapping corrections](implementation/runtime-mapping-corrections.md):
   current HP/MP/level, accuracy/evasion, and equipment evidence.
 - [Runtime validation](implementation/retroarch-runtime-validation.md)
+- [Reproducible reload checks](implementation/runtime-reload-validation.md):
+  common SNES/DS checker for hashed saves, captured regions and exact exceptions.
+- [Reload regression results](../data/runtime_reload_validation.json): five
+  historical cases, 34 regions; offline evidence reproduction only.
 - [Real-save validation](implementation/real-save-validation.md)
 - [Historical status-block validation](implementation/status-block-validation.md):
   superseded interpretations retained for provenance.
@@ -48,7 +56,9 @@ validation results do not establish that gameplay has been tested.
   opt-in post-farewell rescue profiles, independent DS control, and bounded ownership.
 - [Rescue transport validation](../data/rescue_transport_validation.json):
   11 offline cases, immediate save/reload and castle/Marle/battle acceptance in both
-  directions; current converted Cathedral revisit status.
+  directions, including completed converted Cathedral revisits.
+- [Post-Marle boundary audit](../data/post_marle_checkpoint_audit.json):
+  observed counter/party change, retained metadata and trial-history blockers.
 - [Progress validation](implementation/progress-validation.md)
 - [Archive corpus summary](implementation/archive-corpus-summary.md)
 - [Historical MP archive pass](implementation/status-mp-archive-pass.md)

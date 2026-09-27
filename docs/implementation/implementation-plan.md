@@ -16,6 +16,22 @@ The [mapping matrix](../overview/mapping-matrix.md) records current ownership.
 The [task board](../../plans/task-board.yaml) tracks unfinished work. Earlier
 research notes retain historical evidence; they do not define parallel roadmaps.
 
+## Next achievable blocks
+
+The [campaign work plan](../../plans/campaign-transport.md) breaks the remaining
+work into reusable reload checks, a campaign evidence map, retained fair history,
+the first return through time, broader character behavior and independent release
+acceptance. The [campaign map](../../data/campaign_progression_map.json) records
+later work packages separately from the location-based template bands.
+
+CT-019 and CT-020 establish the first baseline: five historical save/reload cases
+are reproducible through one checker, and the post-Marle pair has been audited
+without changing admission. Its counter/roster changes are understood, but DS
+metadata and location histories remain bound. Fair/trial history still differs
+between platforms. The next concrete task is CT-021: establish the history the
+Courtroom consumes before CT-022 attempts actual return travel. See the
+[post-Marle audit](../../data/post_marle_checkpoint_audit.json).
+
 ## Established baseline and next acceptance target
 
 The [runtime experiment](runtime-mapping-corrections.md) demonstrated forward

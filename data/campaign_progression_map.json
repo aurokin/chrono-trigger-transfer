@@ -1,0 +1,249 @@
+{
+  "version": 1,
+  "date": "2026-09-27",
+  "purpose": "Research coverage and work-package map only; not runtime recognition, chapter equivalence, or write authorization.",
+  "scope": "Inspected US SNES and DS versions; shared campaign first.",
+  "source_of_truth": "plans/task-board.yaml tracks task status; shipped profiles and data/cathedral_checkpoint_model.json define current checkpoint admission.",
+  "counter_backbone": {
+    "status": "confirmed_read_mapping_only",
+    "evidence": "data/character_runtime_static_evidence.json#/story_counter",
+    "snes_slot_offset": 1539,
+    "ds_slot_offset": 552,
+    "shared_chapter_threshold_count": 26,
+    "limits": "Identical menu thresholds establish counter scale only, not event, key, party or location equivalence."
+  },
+  "planning_order_limit": "Dependencies below order investigation packages; they do not encode a complete game route or prove prerequisites. End of Time and other map anchors can occur in multiple chapters.",
+  "common_acceptance_gate": "plans/campaign-transport.md#gate-for-every-new-progression-family",
+  "packages": [
+    {
+      "id": "opening_rescue",
+      "label": "Opening history, Cathedral and rescue",
+      "status": "bounded_transport_observed",
+      "investigate_after": [],
+      "evidence": [
+        "data/cathedral_checkpoint_model.json",
+        "data/rescue_transport_validation.json",
+        "data/retained_event_evidence.json"
+      ],
+      "confirmed_boundary": [
+        "Recorded recruitment/organ and post-farewell families have guarded writes and bidirectional gameplay evidence.",
+        "Fair history is retained from the target and is not certified equivalent to the source."
+      ],
+      "missing_proof": [
+        "Classify fair currency and every differing fair-choice bit before Courtroom continuation.",
+        "Keep arbitrary saves and non-US versions outside the current claim."
+      ],
+      "split_into_experiments": [
+        "Fair reward/spend history",
+        "Contrasting fair choices",
+        "Existing checkpoint regressions"
+      ]
+    },
+    {
+      "id": "marle_trial",
+      "label": "Marle recovery, return to present, trial and escape",
+      "status": "next_research_boundary",
+      "investigate_after": [
+        "opening_rescue"
+      ],
+      "evidence": [
+        "data/snes_rescue_scene_evidence.json",
+        "data/ds_rescue_scene_evidence.json",
+        "data/rescue_transport_validation.json",
+        "data/retained_event_evidence.json",
+        "data/location_static_evidence.json"
+      ],
+      "confirmed_boundary": [
+        "Post-Marle counter21 normal saves and reloads exist in both converted continuation branches.",
+        "Independent scene traces identify Marle joining and the counter transition; counter21 is not admitted by a shipped checkpoint profile.",
+        "Courtroom consumes durable fair-choice bits, so matching counters alone cannot establish equivalent history."
+      ],
+      "missing_proof": [
+        "Compare post-Marle descendants without relaxing fingerprints.",
+        "Establish native controls and coupled party/key/location state around actual return travel.",
+        "Test trial outcomes against contrasting fair histories before transporting prison state."
+      ],
+      "split_into_experiments": [
+        "Post-Marle save comparison",
+        "Return through the gate",
+        "Trial history and verdict",
+        "Prison/escape stopping point"
+      ]
+    },
+    {
+      "id": "future_hub",
+      "label": "Future exploration and first End of Time access",
+      "status": "proposed",
+      "investigate_after": [
+        "marle_trial"
+      ],
+      "evidence": [
+        "data/progression_band_model.json",
+        "data/ds_template_catalog.json",
+        "data/story_roster_static_evidence.json"
+      ],
+      "confirmed_boundary": [
+        "The corpus contains End of Time map anchors; their template labels do not establish first arrival or a unique chapter."
+      ],
+      "missing_proof": [
+        "Matched first-arrival references and event consumers are absent from current acceptance.",
+        "Recruitment, keys, party selection and magic unlock must be coupled to the actual route."
+      ],
+      "split_into_experiments": [
+        "One future recruitment boundary",
+        "One route/key prerequisite",
+        "First hub arrival",
+        "Party selection and magic access"
+      ]
+    },
+    {
+      "id": "masamune_magus",
+      "label": "Masamune, prehistoric visit and Magus work package",
+      "status": "proposed",
+      "investigate_after": [
+        "future_hub"
+      ],
+      "evidence": [
+        "data/progression_band_model.json",
+        "docs/implementation/archive-corpus-summary.md"
+      ],
+      "confirmed_boundary": [
+        "SNES prehistoric map anchors exist; this grouping is a research proposal, not verified cross-platform progression metadata."
+      ],
+      "missing_proof": [
+        "Matched DS controls, key transitions and recruitment dependencies remain unverified.",
+        "Ordering and branch dependencies require scene evidence before implementation."
+      ],
+      "split_into_experiments": [
+        "One quest-item acquisition/use pair",
+        "One recruitment/rejoin boundary",
+        "Prehistoric travel and barter inventory",
+        "Magus-arc continuation stop"
+      ]
+    },
+    {
+      "id": "zeal_ocean_palace",
+      "label": "Tyrano, Zeal and Ocean Palace work package",
+      "status": "proposed",
+      "investigate_after": [
+        "masamune_magus"
+      ],
+      "evidence": [
+        "data/progression_band_model.json",
+        "docs/implementation/archive-corpus-summary.md",
+        "data/location_static_evidence.json"
+      ],
+      "confirmed_boundary": [
+        "SNES Ocean Palace archive anchors exist at maps404,410,413; they are not conversion acceptance."
+      ],
+      "missing_proof": [
+        "Matched DS transitions, temporary party changes and relevant key/vehicle state remain unverified."
+      ],
+      "split_into_experiments": [
+        "One prehistoric-to-next-era boundary",
+        "One Zeal access/key boundary",
+        "One vehicle acquisition boundary",
+        "Pre/post Ocean Palace normal saves"
+      ]
+    },
+    {
+      "id": "aftermath_travel",
+      "label": "Ocean Palace aftermath and restored travel",
+      "status": "proposed",
+      "investigate_after": [
+        "zeal_ocean_palace"
+      ],
+      "evidence": [
+        "data/progression_band_model.json",
+        "data/location_static_evidence.json",
+        "docs/implementation/archive-corpus-summary.md"
+      ],
+      "confirmed_boundary": [
+        "Broad archive snapshots bracket this area; no clean native transition pair establishes its write contract."
+      ],
+      "missing_proof": [
+        "Party availability, vehicle state and return-location histories require separate ownership evidence."
+      ],
+      "split_into_experiments": [
+        "One party-loss/recovery boundary",
+        "One travel-restoration boundary",
+        "Immediate reload before changing maps"
+      ]
+    },
+    {
+      "id": "optional_late_game",
+      "label": "Open late game, optional quests and Black Omen",
+      "status": "proposed",
+      "investigate_after": [
+        "aftermath_travel"
+      ],
+      "evidence": [
+        "data/progression_band_model.json",
+        "data/ds_template_catalog.json",
+        "docs/implementation/archive-corpus-summary.md"
+      ],
+      "confirmed_boundary": [
+        "Late-endgame SNES anchors and DS hub references provide research inputs only."
+      ],
+      "missing_proof": [
+        "Optional quest, treasure and recruitment histories can differ at the same map and counter.",
+        "Each relevant branch needs contrasting controls, not one representative late-game save."
+      ],
+      "split_into_experiments": [
+        "One optional quest at a time",
+        "Cross-era treasure availability",
+        "Optional recruitment choice",
+        "One Black Omen entry/completion boundary"
+      ]
+    },
+    {
+      "id": "finale",
+      "label": "Final approach and shared-campaign completion",
+      "status": "proposed",
+      "investigate_after": [
+        "optional_late_game"
+      ],
+      "evidence": [
+        "data/progression_band_model.json",
+        "data/ds_template_catalog.json",
+        "docs/implementation/archive-corpus-summary.md"
+      ],
+      "confirmed_boundary": [
+        "SNES and DS final-approach anchors at map474 exist; boss-phase and completion equivalence are not verified."
+      ],
+      "missing_proof": [
+        "Repeat platform switches throughout a shared-campaign trajectory ending in ordinary completion.",
+        "Establish final boss/ending persistence and explicit completion-state ownership."
+      ],
+      "split_into_experiments": [
+        "Final approach normal-save boundary",
+        "One ending trajectory",
+        "Independent repeated-switch campaign replay"
+      ]
+    }
+  ],
+  "separate_gates": [
+    {
+      "id": "character_fidelity",
+      "status": "partial",
+      "evidence": "docs/implementation/character-fidelity-validation.md",
+      "requirement": "Verify later equipment effects, growth, techniques and unresolved character state across the party."
+    },
+    {
+      "id": "new_game_plus_and_alternative_endings",
+      "status": "unverified",
+      "requirement": "Separate reset/preservation and ending-state contract; not implied by ordinary completion."
+    },
+    {
+      "id": "ds_exclusive_state",
+      "status": "unverified",
+      "requirement": "Explicit loss/preservation/restoration policy for data SNES cannot represent; sidecar suggestions do not establish restoration."
+    },
+    {
+      "id": "independent_release_acceptance",
+      "status": "pending",
+      "requirement": "Advertised scenarios reproduced with independent saves and declared version/emulator coverage."
+    }
+  ],
+  "next_experiment": "CT-021 retained fair history, informed by the post-Marle comparison; then CT-022 actual return travel."
+}

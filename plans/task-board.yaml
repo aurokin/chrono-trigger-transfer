@@ -21,16 +21,22 @@ progress:
     - CT-016
     - CT-017
     - CT-018
+    - CT-019
+    - CT-020
   partial:
     - CT-011
     - CT-012
   next_up:
-    - CT-011
-    - CT-012
+    - CT-021
+    - CT-022
+    - CT-023
+    - CT-025
+    - CT-024
   deferred:
     - CT-015
   notes:
-    - Active work order and runtime acceptance are in docs/implementation/implementation-plan.md.
+    - Concrete work blocks and common acceptance gates are in plans/campaign-transport.md; data/campaign_progression_map.json separates supported checkpoints from proposed later experiments.
+    - CT-011 and CT-012 remain umbrella fidelity tasks, not two small remaining fixes. CT-019 through CT-025 split the next work into reviewable deliverables.
     - Both directions have real template writers, confirmed character mapping, and direction-specific inventory policies.
     - Template selection and parser output validation are implemented, but do not establish gameplay fidelity.
     - Default forward inventory merging retains destination-only items; opt-in source_inventory and Cathedral profiles require exact shared ordinary source counts. Template keys remain preserved.
@@ -368,7 +374,118 @@ tasks:
       - CT-018 bounded acceptance is complete: eleven offline fixture cases and both converted immediate reload, castle/Marle/battle and Cathedral revisit branches pass, including normal save/fresh reload. See plans/rescue-transport.md and docs/implementation/rescue-progression-evidence.md.
     sources: []
 
+  - id: CT-019
+    title: Reproduce saved-to-runtime comparisons through one offline checker
+    priority: P0
+    depends_on: [CT-018]
+    done_when:
+      - Both formats verify selected-slot checksums and hashed capture artifacts
+      - Full declared regions match exact expectations, including disappearance of a previously observed difference
+      - Malformed manifests and output collisions cannot overwrite inputs
+      - Recorded rescue comparisons run without per-session comparison scripts
+    notes:
+      - Completed offline baseline with five historical cases and 34 captured regions; no new emulator or gameplay claim.
+      - Two DS cases retain exact reviewed character/cache differences; three SNES cases are exact within captured regions.
+      - Missing large DS capture payloads are not reconstructed from saves. Process freshness and capture origin remain separate runtime evidence.
+      - See docs/implementation/runtime-reload-validation.md and data/runtime_reload_validation.json.
+    sources: []
+
+  - id: CT-020
+    title: Map campaign evidence and audit the next observed progression boundary
+    priority: P0
+    depends_on: [CT-018]
+    done_when:
+      - Supported families, archive hints and proposed research packages are clearly separated
+      - Each proposed package identifies evidence, missing proof and small transition experiments
+      - Post-Marle saves are compared under unchanged fingerprints before extending admission
+    notes:
+      - Completed the initial map in data/campaign_progression_map.json; it is a research plan, not a progression classifier.
+      - Post-Marle pairs change only the story counter within their 512-byte event buffers; party changes agree and keys are unchanged.
+      - DS retains 15 unresolved metadata-byte differences; both formats retain different return-location histories. Fair/trial differences survive across platforms.
+      - No post-Marle profile or fingerprint alias was added. The next useful experiment is retained history before trial support.
+      - See data/post_marle_checkpoint_audit.json; both later saves have converted ancestry, not independent native control provenance.
+    sources: []
+
+  - id: CT-021
+    title: Establish retained fair-history ownership before trial transport
+    priority: P0
+    depends_on: [CT-019, CT-020]
+    done_when:
+      - Independent SNES and DS traces classify relevant event52 currency, event55 choice and event56 Telepod producers and readers
+      - Contrasting normal-save controls establish which fair histories change the trial behavior
+      - All relevant differences have explicit ownership or rejection rules with keys and resources coupled
+      - Any implemented writes pass independent boundary review and both converted continuation and save/reload checks
+    notes:
+      - Existing retained_event_evidence.json proves these bytes are persistent; exact choice meanings and complete jury consequences are not yet established.
+      - First inventory the missing producer/consumer paths, then capture contrasting choices; do not wildcard history to admit a save.
+    sources: []
+
+  - id: CT-022
+    title: Validate the first post-rescue return through time
+    priority: P1
+    depends_on: [CT-021]
+    done_when:
+      - Native pre/post travel references establish party, key and complete location-history dependencies
+      - A coherent post-Marle and return-to-present stopping point is selected with exact ownership
+      - Immediate pre-transition reload and actual return travel pass in both converted directions
+      - Trial and prison continuation are either separately verified or explicitly rejected outside the admitted boundary
+    notes:
+      - Post-Marle counter21 gameplay exists, but no profile admits it. Nearby frozen checkpoint aliases do not solve time-travel state.
+      - Use plans/campaign-transport.md acceptance gates for each separate travel/trial/prison experiment.
+    sources: []
+
+  - id: CT-023
+    title: Broaden character fidelity through equipment, growth and technique experiments
+    priority: P1
+    depends_on: [CT-019]
+    done_when:
+      - A behavior matrix names remaining meaningful equipment effects, later growth and technique boundaries across the party
+      - Each supported behavior agrees between native and converted controls through subsequent normal save/reload
+      - Unknown character flags have proven preservation boundaries or explicit mappings
+    notes:
+      - Advance one effect or technique family per experiment; static descriptor equality alone does not certify later gameplay.
+      - This block feeds CT-011 and can run alongside progression research when controls are independent.
+    sources: []
+
+  - id: CT-024
+    title: Qualify an independently reproducible limited release
+    priority: P2
+    depends_on: [CT-018, CT-019, CT-020, CT-025]
+    done_when:
+      - Advertised scenarios reproduce on independent saves with explicit game-version and emulator coverage
+      - Reports expose template-owned progression, unsupported inputs and actual DS-only losses
+      - Installation and documented commands reproduce in a clean environment
+      - Release claims exclude all untested campaign, NG+ and DS-exclusive boundaries
+    notes:
+      - A limited release does not satisfy the faithful_roundtrip gate or imply the whole campaign is supported.
+      - Later campaign experiments are split in data/campaign_progression_map.json before promotion into implementation tasks.
+    sources: []
+
+  - id: CT-025
+    title: Close the existing configured complexity-gate failures
+    priority: P2
+    depends_on: [CT-019]
+    done_when:
+      - The configured Xenon absolute C, module B and average A gate passes
+      - Refactors preserve conversion decisions, reports and byte-ownership contracts
+      - Relevant behavior tests plus the full repository checks pass
+    notes:
+      - The September 27 baseline reports 18 unchanged files, including adapter extraction, plan merging/reporting, checkpoint/tech/party planners and broad tests.
+      - New runtime-validation code and tests pass the same gate; this is existing debt, not a new harness failure.
+      - Refactor one reported module at a time; avoid weakening checks or adding abstractions merely to lower a metric.
+      - The ignored baseline log is local-data/runtime-probe/campaign-validation-20260927/complexity.log.
+    sources: []
+
 release_gates:
+  supported_checkpoint_release:
+    requires: [CT-018, CT-019, CT-020, CT-024]
+    permits:
+      - independently_reproduced_advertised_checkpoint_scenarios
+    forbids:
+      - arbitrary_campaign_transport_claim
+      - treating_offline_byte_equality_as_gameplay_certification
+    notes:
+      - Not satisfied until independent release acceptance CT-024 is complete.
   default_migration:
     requires: [CT-000, CT-001, CT-002, CT-003, CT-004, CT-005, CT-005A, CT-006, CT-007, CT-008, CT-010]
     permits:
@@ -433,6 +550,7 @@ release_gates:
   faithful_roundtrip:
     requires: [CT-011, CT-012, CT-014, CT-016, CT-017]
     additional_requirements:
+      - Repeated actual platform switches across the shared campaign through an ending, with contrasting optional histories
       - Runtime-verified source-exact ordinary inventory and explicit key/event fidelity boundaries
       - Verified reverse inventory/equipment mappings
       - Verified MP, EXP, and learned-tech mappings in both directions

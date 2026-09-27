@@ -1,0 +1,716 @@
+{
+  "version": 1,
+  "scope": "Offline reproduction of recorded rescue save-to-runtime comparisons; no new gameplay, capture-origin or process-freshness certification.",
+  "path_base": "repository working directory",
+  "cases": [
+    {
+      "id": "rescue-ds-immediate-reload",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-forward-revisit-control/immediate-game-saved.sav",
+        "sha256": "6b85cc40777dbd908d5cd92a1c91f290584a6accfba51c6711b861d63e0b69b1",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-forward-revisit-control/immediate-fresh-reload-events.bin",
+            "sha256": "a189fb42d0b6487fbe3dc374605d55c2079bd78ec5a6cfe79fbbcda83b010093"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 24,
+          "artifact": {
+            "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-forward-revisit-control/immediate-fresh-reload-location.bin",
+            "sha256": "b8aa558e4d1a548196ffa8d79bae2ebab4b55117026a410f252088f35c0aa597"
+          },
+          "expected_differences": [
+            {
+              "offset": 5,
+              "saved": 46,
+              "runtime": 0
+            },
+            {
+              "offset": 6,
+              "saved": 120,
+              "runtime": 0
+            },
+            {
+              "offset": 8,
+              "saved": 32,
+              "runtime": 0
+            },
+            {
+              "offset": 9,
+              "saved": 55,
+              "runtime": 0
+            },
+            {
+              "offset": 11,
+              "saved": 151,
+              "runtime": 0
+            },
+            {
+              "offset": 12,
+              "saved": 120,
+              "runtime": 0
+            },
+            {
+              "offset": 14,
+              "saved": 13,
+              "runtime": 0
+            },
+            {
+              "offset": 15,
+              "saved": 37,
+              "runtime": 0
+            },
+            {
+              "offset": 16,
+              "saved": 11,
+              "runtime": 0
+            },
+            {
+              "offset": 17,
+              "saved": 45,
+              "runtime": 0
+            },
+            {
+              "offset": 18,
+              "saved": 0,
+              "runtime": 120
+            },
+            {
+              "offset": 20,
+              "saved": 0,
+              "runtime": 32
+            },
+            {
+              "offset": 21,
+              "saved": 0,
+              "runtime": 55
+            }
+          ]
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-forward-revisit-control/immediate-fresh-reload-roster_joined.bin",
+            "sha256": "51a05b5d27444600698a89937796874608ebb0e1ea135a5234595cd30dce3423"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-forward-revisit-control/immediate-fresh-reload-inventory.bin",
+            "sha256": "8b8baef41c7af09f49422289e6a40362462ef40bc8eb70519ccdc430676e44a5"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "keys",
+          "slot_offset": 2996,
+          "ram_address": 471148,
+          "length": 180,
+          "artifact": {
+            "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-forward-revisit-control/immediate-fresh-reload-keys.bin",
+            "sha256": "e6d59df596c982462ab80f31456ec121576bd53fb2c6ff301df131186316eea5"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-forward-revisit-control/immediate-fresh-reload-gold.bin",
+            "sha256": "50321de88bc8ae22ca0f47c5b5821be91a26c2a5c5cce34d09cbd097fd1de770"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-forward-revisit-control/immediate-fresh-reload-characters.bin",
+            "sha256": "12da04ee12765719d2dab3add1d7815ea25ac3c62566ecc1d7f614c491e8ae0d"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-forward-revisit-control/immediate-fresh-reload-names.bin",
+            "sha256": "f877d0a13b9894306d3c35960a8f29c9c6d8635ccfdcf99123503fb00cb0cacc"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "capture": {
+          "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-forward-revisit-control/immediate-fresh-reload.json",
+          "sha256": "32534f4cd0a59a202179ab86899b619826edf5fceda9bceb31885b3731d49b75"
+        },
+        "prior_verification": {
+          "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-forward-revisit-control/immediate-verification.json",
+          "sha256": "d2508c9578c6b2e22cbcced465a537fd7a740a95740de744de1266a24edc7b55"
+        },
+        "gameplay_record": "data/rescue_transport_validation.json",
+        "expected_difference_basis": "Exact previously reviewed per-fixture reload differences; no blanket opaque-byte mask."
+      }
+    },
+    {
+      "id": "rescue-ds-cathedral-revisit-reload",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-forward-revisit-control/revisit-game-saved.sav",
+        "sha256": "f200331f39647b16d0241e3a5ac46151bacf0af61a17dcbff17bda8bb1341e3f",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-forward-revisit-control/revisit-fresh-reload-events.bin",
+            "sha256": "26f2605b608be41447c232aa3aca6f88955835fbd6331bf3f773bfd787d1f07f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 24,
+          "artifact": {
+            "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-forward-revisit-control/revisit-fresh-reload-location.bin",
+            "sha256": "18b7b373a1e69e2443dc6792eacff23f63c5e0945a87d95b6e7936e56d08047b"
+          },
+          "expected_differences": [
+            {
+              "offset": 5,
+              "saved": 46,
+              "runtime": 0
+            },
+            {
+              "offset": 6,
+              "saved": 129,
+              "runtime": 0
+            },
+            {
+              "offset": 8,
+              "saved": 7,
+              "runtime": 0
+            },
+            {
+              "offset": 9,
+              "saved": 30,
+              "runtime": 0
+            },
+            {
+              "offset": 11,
+              "saved": 151,
+              "runtime": 0
+            },
+            {
+              "offset": 12,
+              "saved": 129,
+              "runtime": 0
+            },
+            {
+              "offset": 14,
+              "saved": 13,
+              "runtime": 0
+            },
+            {
+              "offset": 15,
+              "saved": 8,
+              "runtime": 0
+            },
+            {
+              "offset": 16,
+              "saved": 5,
+              "runtime": 0
+            },
+            {
+              "offset": 17,
+              "saved": 45,
+              "runtime": 0
+            },
+            {
+              "offset": 18,
+              "saved": 0,
+              "runtime": 129
+            },
+            {
+              "offset": 20,
+              "saved": 0,
+              "runtime": 7
+            },
+            {
+              "offset": 21,
+              "saved": 0,
+              "runtime": 30
+            }
+          ]
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-forward-revisit-control/revisit-fresh-reload-roster_joined.bin",
+            "sha256": "51a05b5d27444600698a89937796874608ebb0e1ea135a5234595cd30dce3423"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-forward-revisit-control/revisit-fresh-reload-inventory.bin",
+            "sha256": "0609a359b7e5874f56e7ae4923bfe13f22352219f7f74043488635327d89dbe9"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "keys",
+          "slot_offset": 2996,
+          "ram_address": 471148,
+          "length": 180,
+          "artifact": {
+            "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-forward-revisit-control/revisit-fresh-reload-keys.bin",
+            "sha256": "e6d59df596c982462ab80f31456ec121576bd53fb2c6ff301df131186316eea5"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-forward-revisit-control/revisit-fresh-reload-gold.bin",
+            "sha256": "e5f937f3f7c5e26fccb7d7310d4a62818f4689b0cddfc30d2602d8f4b8f23b83"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-forward-revisit-control/revisit-fresh-reload-characters.bin",
+            "sha256": "737ffb8b08054f07f44fddeaea5d8bc2b1f110d1002020eeb883ed7d2c3b9552"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-forward-revisit-control/revisit-fresh-reload-names.bin",
+            "sha256": "f877d0a13b9894306d3c35960a8f29c9c6d8635ccfdcf99123503fb00cb0cacc"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "capture": {
+          "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-forward-revisit-control/revisit-fresh-reload.json",
+          "sha256": "1ead3be0f3fe489714ea2857cbb4cf6fc79baf9b5dd5436f5026ac4817efa309"
+        },
+        "prior_verification": {
+          "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-forward-revisit-control/revisit-verification.json",
+          "sha256": "2dd12d084d892b9b1e2ccf735694320b546433313e86f7913b710137e453dfc5"
+        },
+        "gameplay_record": "data/rescue_transport_validation.json",
+        "expected_difference_basis": "Exact previously reviewed per-fixture reload differences; no blanket opaque-byte mask."
+      }
+    },
+    {
+      "id": "rescue-snes-immediate-reload",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-reverse-control/immediate-saved.srm",
+        "sha256": "892b8100e06e0c2e76e29279284c220fc3cac8b4c857bcc11859736116e9c5fa",
+        "slot": 2
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-reverse-control/immediate-fresh-reload-location.bin",
+            "sha256": "92e9524c5d7fb6b242ecc53436e5713e5c42382bdae19d435dceb99c78bc7acc"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-reverse-control/immediate-fresh-reload-inventory.bin",
+            "sha256": "400fc7cedffbf39ec3a8ddfbde10fb55782fbc488b90fd4f5db2709a34a01eb9"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-reverse-control/immediate-fresh-reload-characters.bin",
+            "sha256": "3b4b80d46c15f5d0d409145772ac8631abcb8dc1ac068c33a642b7e61314867c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-reverse-control/immediate-fresh-reload-roster.bin",
+            "sha256": "70031e9d197afa8ded8116485407ff73ce0773b9994d120947103fdbf12e8f5b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-reverse-control/immediate-fresh-reload-joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-reverse-control/immediate-fresh-reload-events.bin",
+            "sha256": "1c775712bdfab5c4fa0bb336986efb6071a5a1c1508a49daac05cadc8b4af7a5"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "capture": {
+          "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-reverse-control/immediate-fresh-reload-ram.json",
+          "sha256": "95994c0051fa45fba4e4965c6ac04e1a470e23df04ae0aafdd5e9dd92b465771"
+        },
+        "prior_verification": {
+          "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-reverse-control/immediate-reload-comparison.json",
+          "sha256": "dfd3a66bd4f35bab817ee9bad13cdcea141679ea58fc52fcb563438012e0ea16"
+        },
+        "gameplay_record": "data/rescue_transport_validation.json",
+        "expected_difference_basis": "Previously reviewed exact full-region reload equality."
+      }
+    },
+    {
+      "id": "rescue-snes-marle-battle-reload",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-reverse-control/post-marle-battle-saved.srm",
+        "sha256": "ad238360cf17cf4a2eee5c19db97e52130a90286c496d821f093965101f32745",
+        "slot": 2
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-reverse-control/final-fresh-reload-location.bin",
+            "sha256": "d41d4e8d6d1a94dac30c927c5b21d7c7e29328045f76976f3bf60c81cc873d6f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-reverse-control/final-fresh-reload-inventory.bin",
+            "sha256": "aab451a9882858ac9c987fbed31266f87f62832facc48819188341c2a4157314"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-reverse-control/final-fresh-reload-characters.bin",
+            "sha256": "9bf6770b7d13a3c5acc36766709d66424fb69f635d34f59da967788630bf7d6b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-reverse-control/final-fresh-reload-roster.bin",
+            "sha256": "b259768124fda2cc817655d95cd82c4179c00807332f9740d39dbe5e2be12d76"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-reverse-control/final-fresh-reload-joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-reverse-control/final-fresh-reload-events.bin",
+            "sha256": "6b335f81921e7b9759c130e4033fd548b1fa79af074c66e30cf931c902229066"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "capture": {
+          "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-reverse-control/final-fresh-reload-ram.json",
+          "sha256": "3e56211f00ed632cb3c1bf7ee818cedaf04008bcbda866bb9b4be4bf08900ea3"
+        },
+        "prior_verification": {
+          "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-reverse-control/final-reload-comparison.json",
+          "sha256": "dfd3a66bd4f35bab817ee9bad13cdcea141679ea58fc52fcb563438012e0ea16"
+        },
+        "gameplay_record": "data/rescue_transport_validation.json",
+        "expected_difference_basis": "Previously reviewed exact full-region reload equality."
+      }
+    },
+    {
+      "id": "rescue-snes-cathedral-revisit-reload",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-reverse-revisit-control/revisit-game-saved.srm",
+        "sha256": "153ba75f7a07d9d54eef0d5ee5ac29770409f01f69634eef6c4ba473752b7d51",
+        "slot": 2
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-reverse-revisit-control/final-fresh-reload-location.bin",
+            "sha256": "0f9abbe845e25b45c817cf85f08ead0f4edbb97278ec8ba8b89abfce85b0c0e8"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-reverse-revisit-control/final-fresh-reload-inventory.bin",
+            "sha256": "eb9ec5299b583f525992940b852011a608e9bd2c4e438cb141f6a522586f5e10"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-reverse-revisit-control/final-fresh-reload-characters.bin",
+            "sha256": "f435a84b82a7ec6f698e5b3b2c08fe198a4d7908cc35dacade4cdd9e974bce23"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-reverse-revisit-control/final-fresh-reload-roster.bin",
+            "sha256": "70031e9d197afa8ded8116485407ff73ce0773b9994d120947103fdbf12e8f5b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-reverse-revisit-control/final-fresh-reload-joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-reverse-revisit-control/final-fresh-reload-events.bin",
+            "sha256": "af89500aee7f104e0e3e53e379e9d959230dbd459699fa1f4d5f084f2ffbb1b6"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "capture": {
+          "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-reverse-revisit-control/final-fresh-reload-ram.json",
+          "sha256": "9506767196101ee105ee74003c46ce3d4be16e80818c2fa0eabff42dc34a49e4"
+        },
+        "prior_verification": {
+          "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-reverse-revisit-control/final-reload-comparison.json",
+          "sha256": "dfd3a66bd4f35bab817ee9bad13cdcea141679ea58fc52fcb563438012e0ea16"
+        },
+        "gameplay_record": "data/rescue_transport_validation.json",
+        "expected_difference_basis": "Previously reviewed exact full-region reload equality."
+      }
+    }
+  ],
+  "limits": [
+    "Only existing raw capture bytes are checked. DS castle and native-control large-region comparison hashes alone cannot recreate missing captures.",
+    "RAM addresses are provenance, not commands to an emulator. DS event buffer address was read from the live pointer in each original capture.",
+    "Each observed DS character/cache exception belongs to its exact hashed save and capture; changed or stale differences fail.",
+    "Regions reflect what each historical session captured; SNES cases do not include separate gold, names or complete tech windows. Passing is not full-save or full-game equality."
+  ]
+}

@@ -443,7 +443,7 @@ uv run ct-convert auto-snes-to-ds ... --dry-run
 ```
 
 `auto-snes-to-ds` currently uses the curated catalog in
-[ds_template_catalog.json](../../data/ds_template_catalog.json).
+[ds_template_catalog.json](../../src/saveconv/data/ds_template_catalog.json).
 It blocks a best-ranked template when the selection policy marks it
 `incompatible`. For real writes, a best-ranked template that is only `risky`,
 `unknown`, `supporting_only`, or only conditionally spawn-safe now requires

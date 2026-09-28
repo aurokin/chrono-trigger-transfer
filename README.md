@@ -50,6 +50,10 @@ the story, and save again. Runtime evidence and its limits belong in the
 
 Requires Python 3.13+ and `uv`. CLI slot numbers are **1–3**.
 
+For an isolated installation from this checkout, run `uv tool install .`, then
+use `ct-convert` directly. The package includes its runtime mappings and catalog
+metadata; local save templates remain separate inputs.
+
 ```sh
 uv sync
 uv run ct-convert --help
@@ -131,6 +135,7 @@ work and evidence needed; the [task board](plans/task-board.yaml) tracks it.
 - `src/saveconv/core/`: plans, policies, byte utilities, and reports.
 - `src/saveconv/games/chrono_trigger/`: adapters, planners, writers, and directions.
 - `data/` and `schemas/`: machine-readable mappings and contracts.
+- `src/saveconv/data/`: runtime JSON resources included in built distributions.
 - `local-data/`: ignored saves, ROMs, emulator states, tools, and reference repos.
 
 Preserve opaque bytes and apply only explicit plan writes. Commit curated

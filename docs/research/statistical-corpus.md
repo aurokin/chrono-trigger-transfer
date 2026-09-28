@@ -116,7 +116,7 @@ Method:
 1. Reduce dimensionality (PCA) to a manageable space.
 2. Apply k-means or hierarchical clustering.
 3. Compare derived clusters against the known progression-band model in
-   [data/progression_band_model.json](/home/auro/code/chrono_trigger_transfer/data/progression_band_model.json).
+   [src/saveconv/data/progression_band_model.json](../../src/saveconv/data/progression_band_model.json).
 4. Extract the bytes with highest between-cluster variance relative to
    within-cluster variance — those are candidate story/progression flags.
 

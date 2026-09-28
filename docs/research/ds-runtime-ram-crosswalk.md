@@ -111,4 +111,4 @@ It should remain a research target, not a write-owned save surface.
   to promote.
 
 The machine-readable derived table is tracked in
-`data/ds_runtime_ram_crosswalk.json`.
+`src/saveconv/data/ds_runtime_ram_crosswalk.json`.

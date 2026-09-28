@@ -3,12 +3,12 @@
 from __future__ import annotations
 
 import json
-from pathlib import Path
+from importlib.resources import files
 from typing import Final, cast
 
 
 def _load_verified_party_payload() -> dict[str, object]:
-    data_path = Path(__file__).resolve().parents[4] / "data" / "verified_party_ids.json"
+    data_path = files("saveconv.data").joinpath("verified_party_ids.json")
     return json.loads(data_path.read_text(encoding="utf-8"))
 
 

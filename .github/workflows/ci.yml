@@ -23,16 +23,25 @@ jobs:
         uses: astral-sh/setup-uv@v5
 
       - name: Sync development environment
-        run: uv sync --dev
+        run: uv sync --dev --no-install-project
+
+      - name: Build and install the distribution
+        run: |
+          uv build --out-dir "$RUNNER_TEMP/saveconv-dist"
+          uv pip install --python .venv/bin/python "$RUNNER_TEMP/saveconv-dist/"*.whl
+
+      - name: Check installed CLI outside the checkout
+        working-directory: ${{ runner.temp }}
+        run: '"$GITHUB_WORKSPACE/.venv/bin/ct-convert" --help'
 
       - name: Lint
-        run: uv run ruff check src tests docs
+        run: uv run --no-sync ruff check src tests docs
 
       - name: Type check
-        run: uv run basedpyright
+        run: uv run --no-sync basedpyright
 
       - name: Complexity
-        run: uv run xenon --max-absolute C --max-modules B --max-average A src tests
+        run: uv run --no-sync xenon --max-absolute C --max-modules B --max-average A src tests
 
       - name: Test
-        run: uv run pytest -q
+        run: uv run --no-sync pytest -q

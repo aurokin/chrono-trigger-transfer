@@ -199,7 +199,7 @@ tasks:
       - Empty padding-marker behavior documented and tested
       - Mapping documented and tested
     notes:
-      - Completed with a broader public/local DS raw-save corpus plus the machine-readable `data/verified_party_ids.json` source of truth.
+      - Completed with a broader public/local DS raw-save corpus plus the machine-readable `src/saveconv/data/verified_party_ids.json` source of truth.
       - Default active-party writes only reorder the same unique members; membership changes preserve the target and report loss.
       - Default profiles preserve joined/reserve state; the opt-in Cathedral exception requires full native fingerprints, not equal story counters alone.
     sources: [SRC-08, SRC-10, SRC-11]
@@ -468,6 +468,7 @@ tasks:
     notes:
       - A limited release does not satisfy the faithful_roundtrip gate or imply the whole campaign is supported.
       - Later campaign experiments are split in data/campaign_progression_map.json before promotion into implementation tasks.
+      - Clean-wheel testing exposed missing runtime JSON resources. These now ship in saveconv.data and load through package resources; CI builds from the source distribution and tests the installed wheel, including CLI startup outside the checkout. This closes packaging reproducibility, not independent gameplay release acceptance.
     sources: []
 
   - id: CT-025

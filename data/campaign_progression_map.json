@@ -78,8 +78,8 @@
         "marle_trial"
       ],
       "evidence": [
-        "data/progression_band_model.json",
-        "data/ds_template_catalog.json",
+        "src/saveconv/data/progression_band_model.json",
+        "src/saveconv/data/ds_template_catalog.json",
         "data/story_roster_static_evidence.json"
       ],
       "confirmed_boundary": [
@@ -104,7 +104,7 @@
         "future_hub"
       ],
       "evidence": [
-        "data/progression_band_model.json",
+        "src/saveconv/data/progression_band_model.json",
         "docs/implementation/archive-corpus-summary.md"
       ],
       "confirmed_boundary": [
@@ -129,7 +129,7 @@
         "masamune_magus"
       ],
       "evidence": [
-        "data/progression_band_model.json",
+        "src/saveconv/data/progression_band_model.json",
         "docs/implementation/archive-corpus-summary.md",
         "data/location_static_evidence.json"
       ],
@@ -154,7 +154,7 @@
         "zeal_ocean_palace"
       ],
       "evidence": [
-        "data/progression_band_model.json",
+        "src/saveconv/data/progression_band_model.json",
         "data/location_static_evidence.json",
         "docs/implementation/archive-corpus-summary.md"
       ],
@@ -178,8 +178,8 @@
         "aftermath_travel"
       ],
       "evidence": [
-        "data/progression_band_model.json",
-        "data/ds_template_catalog.json",
+        "src/saveconv/data/progression_band_model.json",
+        "src/saveconv/data/ds_template_catalog.json",
         "docs/implementation/archive-corpus-summary.md"
       ],
       "confirmed_boundary": [
@@ -204,8 +204,8 @@
         "optional_late_game"
       ],
       "evidence": [
-        "data/progression_band_model.json",
-        "data/ds_template_catalog.json",
+        "src/saveconv/data/progression_band_model.json",
+        "src/saveconv/data/ds_template_catalog.json",
         "docs/implementation/archive-corpus-summary.md"
       ],
       "confirmed_boundary": [

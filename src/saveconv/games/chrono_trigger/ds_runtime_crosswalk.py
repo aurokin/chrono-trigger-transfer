@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 from dataclasses import dataclass
+from importlib.resources import files
 from pathlib import Path
 from typing import Any, Literal, cast
 
@@ -44,10 +45,6 @@ class RuntimeCrosswalkRegion:
     encoding: str | None = None
 
 
-def _repo_data_path(filename: str) -> Path:
-    return Path(__file__).resolve().parents[4] / "data" / filename
-
-
 def _parse_hex_int(value: object, *, field_name: str) -> int:
     if isinstance(value, int):
         return value
@@ -57,7 +54,7 @@ def _parse_hex_int(value: object, *, field_name: str) -> int:
 
 
 def _load_crosswalk_payload() -> dict[str, Any]:
-    data_path = _repo_data_path("ds_runtime_ram_crosswalk.json")
+    data_path = files("saveconv.data").joinpath("ds_runtime_ram_crosswalk.json")
     return cast(dict[str, Any], json.loads(data_path.read_text(encoding="utf-8")))
 
 

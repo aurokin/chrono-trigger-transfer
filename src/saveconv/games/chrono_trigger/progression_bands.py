@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 from dataclasses import asdict, dataclass
-from pathlib import Path
+from importlib.resources import files
 from typing import Literal, TypedDict, cast
 
 from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
@@ -34,7 +34,7 @@ _FORMAT_FAMILIES = frozenset({"snes", "ds"})
 
 
 def _load_progression_band_model() -> dict[str, object]:
-    data_path = Path(__file__).resolve().parents[4] / "data" / "progression_band_model.json"
+    data_path = files("saveconv.data").joinpath("progression_band_model.json")
     return cast(dict[str, object], json.loads(data_path.read_text(encoding="utf-8")))
 
 

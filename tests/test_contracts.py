@@ -604,7 +604,9 @@ def _assert_report_template_metadata(payload: dict[str, Any]) -> None:
 
 
 def test_verified_party_ids_data_matches_ds_adapter_mapping() -> None:
-    payload = json.loads(Path("data/verified_party_ids.json").read_text(encoding="utf-8"))
+    payload = json.loads(
+        Path("src/saveconv/data/verified_party_ids.json").read_text(encoding="utf-8")
+    )
 
     assert payload["field"] == "canonical.party.active"
     assert payload["confidence"] == "confirmed"
@@ -615,7 +617,9 @@ def test_verified_party_ids_data_matches_ds_adapter_mapping() -> None:
 
 
 def test_verified_party_ids_data_matches_planner_mapping() -> None:
-    payload = json.loads(Path("data/verified_party_ids.json").read_text(encoding="utf-8"))
+    payload = json.loads(
+        Path("src/saveconv/data/verified_party_ids.json").read_text(encoding="utf-8")
+    )
 
     verified_names = {
         value: int(key)
@@ -627,7 +631,9 @@ def test_verified_party_ids_data_matches_planner_mapping() -> None:
 
 
 def test_progression_band_model_contains_expected_source_side_bands() -> None:
-    payload = json.loads(Path("data/progression_band_model.json").read_text(encoding="utf-8"))
+    payload = json.loads(
+        Path("src/saveconv/data/progression_band_model.json").read_text(encoding="utf-8")
+    )
 
     bands = cast(dict[str, Any], payload["bands"])
     assert set(bands) == {
@@ -643,7 +649,9 @@ def test_progression_band_model_contains_expected_source_side_bands() -> None:
 
 
 def test_template_selection_policy_data_matches_expected_defaults() -> None:
-    payload = json.loads(Path("data/template_selection_policy.json").read_text(encoding="utf-8"))
+    payload = json.loads(
+        Path("src/saveconv/data/template_selection_policy.json").read_text(encoding="utf-8")
+    )
 
     assert payload["version"] == 1
     assert payload["override_flag"] == "--allow-untrusted-template"
@@ -665,7 +673,9 @@ def test_template_selection_policy_data_matches_expected_defaults() -> None:
 
 
 def test_safe_spawn_model_contains_expected_profiles() -> None:
-    payload = json.loads(Path("data/safe_spawn_model.json").read_text(encoding="utf-8"))
+    payload = json.loads(
+        Path("src/saveconv/data/safe_spawn_model.json").read_text(encoding="utf-8")
+    )
 
     profiles = cast(dict[str, Any], payload["profiles"])
     assert set(profiles) == {
@@ -700,7 +710,9 @@ def test_ds_template_catalog_parses_end_to_end() -> None:
 
 
 def test_ds_template_catalog_contains_family_metadata_for_late_open_cues() -> None:
-    payload = json.loads(Path("data/ds_template_catalog.json").read_text(encoding="utf-8"))
+    payload = json.loads(
+        Path("src/saveconv/data/ds_template_catalog.json").read_text(encoding="utf-8")
+    )
 
     families = {item["family_id"]: item for item in payload["families"]}
 

@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import json
 from dataclasses import asdict, dataclass
-from pathlib import Path
+from importlib.resources import files
 from typing import Literal, TypedDict, TypeGuard, cast
 
 from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
@@ -53,17 +53,17 @@ _PARTY_MATCH_LEVELS = frozenset({"exact", "near", "partial", "none", "unknown"})
 
 
 def _load_ds_template_catalog() -> dict[str, object]:
-    data_path = Path(__file__).resolve().parents[4] / "data" / "ds_template_catalog.json"
+    data_path = files("saveconv.data").joinpath("ds_template_catalog.json")
     return cast(dict[str, object], json.loads(data_path.read_text(encoding="utf-8")))
 
 
 def _load_template_selection_policy() -> dict[str, object]:
-    data_path = Path(__file__).resolve().parents[4] / "data" / "template_selection_policy.json"
+    data_path = files("saveconv.data").joinpath("template_selection_policy.json")
     return cast(dict[str, object], json.loads(data_path.read_text(encoding="utf-8")))
 
 
 def _load_safe_spawn_model() -> dict[str, object]:
-    data_path = Path(__file__).resolve().parents[4] / "data" / "safe_spawn_model.json"
+    data_path = files("saveconv.data").joinpath("safe_spawn_model.json")
     return cast(dict[str, object], json.loads(data_path.read_text(encoding="utf-8")))
 
 

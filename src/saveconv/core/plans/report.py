@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 from dataclasses import asdict, dataclass
-from pathlib import Path
+from importlib.resources import files
 from typing import Literal, TypedDict, cast
 
 from saveconv.core.plans.conversion_plan import (
@@ -58,7 +58,7 @@ PreservationPostureKey = Literal[
 
 
 def _load_safe_spawn_profiles() -> dict[str, dict[str, object]]:
-    data_path = Path(__file__).resolve().parents[4] / "data" / "safe_spawn_model.json"
+    data_path = files("saveconv.data").joinpath("safe_spawn_model.json")
     payload = cast(dict[str, object], json.loads(data_path.read_text(encoding="utf-8")))
     profiles = payload.get("profiles", {})
     if not isinstance(profiles, dict):

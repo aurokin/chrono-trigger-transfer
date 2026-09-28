@@ -8,11 +8,11 @@ template ranking and selection are allowed to treat as real migration anchors.
 
 Machine-readable source of truth:
 
-- [ds_template_catalog.json](/home/auro/code/chrono_trigger_transfer/data/ds_template_catalog.json)
+- [ds_template_catalog.json](../../src/saveconv/data/ds_template_catalog.json)
 
 Supporting evidence:
 
-- [progression_band_model.json](/home/auro/code/chrono_trigger_transfer/data/progression_band_model.json)
+- [progression_band_model.json](../../src/saveconv/data/progression_band_model.json)
 - [real-save-validation.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/real-save-validation.md)
 - `local-data/agent-ingest/claude-findings/ct-012-progression-bands.md`
 - `local-data/agent-ingest/claude-findings/saves/fixtures.ds.manifest.json`
@@ -56,7 +56,7 @@ Supporting evidence:
 
 Machine-readable source of truth:
 
-- [safe_spawn_model.json](/home/auro/code/chrono_trigger_transfer/data/safe_spawn_model.json)
+- [safe_spawn_model.json](../../src/saveconv/data/safe_spawn_model.json)
 
 Current profiles:
 

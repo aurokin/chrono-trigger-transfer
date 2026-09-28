@@ -153,9 +153,25 @@ saves each match ten regions after fresh reload; DS separately retains its
 eight known character-byte differences. The two participants' decoded fields
 and mapped equipment agree across native platforms at both saved boundaries.
 
-[Four file-only conversions](../../data/early_party_learning_transport_validation.json)
-retain the coupled learned/TP state and all target event bytes. Actual use and
-converted learning remain open.
+[Eight file-only conversions](../../data/early_party_learning_transport_validation.json)
+retain the coupled learned/TP state and all target event bytes. Bounded native
+Cyclone uses on both platforms show the menu, action and two-MP deduction
+through battle settlement; the SNES use branch has a naturally acquired Iron
+Blade. Native DS Marle then learns Aura and Aura Whirl in the same battle;
+the coupled single/dual state survives healed normal-save reloads. An ordinary
+Aura Whirl selection spends Crono two MP and Marle one MP through settlement,
+healing Crono `87 → 96` while Marle remains at full `87` HP. Healing preceded the later checkpoint, so an unhealed spent-MP
+reload is not claimed. Converted learning and use remain open.
+
+A [native equipment control](../../data/early_party_equipment_controls.json)
+records buying one Iron Blade for 350G, equipping it and returning the Wood
+Sword to the bag. The attack field changes `9 → 11`; equip changes no events or
+gold. The preceding merchant dialogue separately changes trial event `55` from
+`84 → 95`. This has no isolated immediate equipment reload or converted-use
+acceptance. Later healed learning checkpoints retain the equipped Iron Blade
+and spare Wood Sword through fresh reload. Their two SNES-to-DS file checks
+also preserve mapped gear, complete decoded participant fields, tech state and
+bag counts without changing target events.
 
 Naturally obtained stat items and earrings then test retained boosts, HP
 recomputation and unequip behavior. Silver/Gold Studs provide an explicit
@@ -163,8 +179,9 @@ rounding case: the inspected SNES helpers reduce Napalm's three MP to two or
 one. The bounded [DS use audit](../../data/aura_whirl_use_evidence.json) traces
 rounding up for half/quarter discounts and ordinary Aura Whirl deductions of
 two MP from Crono and one from Marle. It also binds current-battle menu
-membership and MP validation. Actual use, complete readiness/status handling
-and discounted battle behavior remain unverified.
+membership and MP validation. Complete readiness/status handling and discounted
+battle behavior remain unverified; the bounded native ordinary-cost action above
+does not establish either.
 
 Later campaign controls must establish magic access, rock-tech prerequisites
 and the remaining characters. The inspected magic-learning predicate marks

@@ -2,7 +2,7 @@
   "version": 1,
   "date": "2026-09-28",
   "scope": "Independent native first/repeat Bekkler prizes, household consumers and food capacity. This record does not grant household transport writes.",
-  "status": "First/repeat10 and40 complete;80 branch and deterministic food capacity in progress.",
+  "status": "First/repeat10 and40 complete on both platforms; SNES first/repeat80 and household reload complete. DS80 and deterministic food capacity remain in progress.",
   "protocol": [
     "Only ordinary controller input and normal saves; read-only captures. No cheats, savestates, edited saves or fast forward.",
     "Household controls have independent native ancestry, separate from all converted currency routes.",
@@ -605,9 +605,242 @@
         }
       ],
       "outcome": "Poyozo and clone visible upstairs; bowl displays12 ounces. Cat gate5D80 clear, additional count53=0. No clone exchange performed."
+    },
+    {
+      "platform": "snes",
+      "phase": "after first/repeat cat prize",
+      "report": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-household-report.json",
+        "sha256": "d1e6ee6faf02ba6089e55ab9a1ac53a8ab418d4e607445f4428b58aa4fdf9d2e"
+      },
+      "observations": [
+        {
+          "label": "native-house-won-cat-downstairs",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-house-won-cat-downstairs-ram.json",
+            "sha256": "16d6f04906835cbe78a1abcf1df14f96f69632b2922752f9a946d69af5e95fe4"
+          },
+          "points": 5,
+          "household": {
+            "0x53": 0,
+            "0x5d": 129,
+            "0x5e": 1,
+            "0x5f": 32
+          },
+          "gold": 500
+        },
+        {
+          "label": "native-house-bowl-food32",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-house-bowl-food32-ram.json",
+            "sha256": "d795c9a421c9ad15ff67f98388408caf6ea84f069c74d301df373df031889da1"
+          },
+          "points": 5,
+          "household": {
+            "0x53": 0,
+            "0x5d": 129,
+            "0x5e": 1,
+            "0x5f": 32
+          },
+          "gold": 500
+        }
+      ],
+      "outcome": "Won-cat consumer visible downstairs and ordinary bowl dialogue displays32 ounces. Additional count53 remains0; no positive population transition or clone exchange accepted."
     }
   ],
-  "cat_prize_branches": [],
+  "cat_prize_branches": [
+    {
+      "platform": "snes",
+      "report": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-household-report.json",
+        "sha256": "d1e6ee6faf02ba6089e55ab9a1ac53a8ab418d4e607445f4428b58aa4fdf9d2e"
+      },
+      "baseline": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-post-cyclone.srm",
+        "sha256": "32ac66605ab284f1e0906b8ec74970e5a4036cf305064c267bcfe9aedf1388dc"
+      },
+      "root_native_branch": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-pre80.srm",
+        "sha256": "251ea5d32b9533fa723fc12396ef3567253dfdad23c27a240eacfe38e2222748"
+      },
+      "prior_ancestry_report": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-cyclone-report.json",
+        "sha256": "078c4437366c60cb31c0cafd12ee9f370d8761a65c12abea68490ac9d1f719fa"
+      },
+      "observations": [
+        {
+          "label": "native80-first-before",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native80-first-before-ram.json",
+            "sha256": "88fc3b0931eed0f6735ffb9ce0ee2a1c78eff29ed9f607c37ebe45753f545bdf"
+          },
+          "points": 165,
+          "household": {
+            "0x53": 0,
+            "0x5d": 1,
+            "0x5e": 1,
+            "0x5f": 12
+          },
+          "gold": 500
+        },
+        {
+          "label": "native80-first-awarded-before-exterior",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native80-first-awarded-before-exterior-ram.json",
+            "sha256": "dcaee2fb9d3cc224a2df63c3773d23a0997a4f9baa18460bafdb49121449c9e9"
+          },
+          "points": 85,
+          "household": {
+            "0x53": 0,
+            "0x5d": 129,
+            "0x5e": 1,
+            "0x5f": 12
+          },
+          "gold": 500
+        },
+        {
+          "label": "native80-first-exterior-settled",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native80-first-exterior-settled-ram.json",
+            "sha256": "83aa34b6282e0e1e5743729eac22c33743cc57c8c84505d13a5f4927d63c72b0"
+          },
+          "points": 85,
+          "household": {
+            "0x53": 0,
+            "0x5d": 129,
+            "0x5e": 1,
+            "0x5f": 10
+          },
+          "gold": 500
+        },
+        {
+          "label": "native80-repeat-fee-paid",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native80-repeat-fee-paid-ram.json",
+            "sha256": "b86e1b02e6485265102130da37161618426921809eb1181a3f51a90177f30d6e"
+          },
+          "points": 5,
+          "household": {
+            "0x53": 0,
+            "0x5d": 129,
+            "0x5e": 1,
+            "0x5f": 10
+          },
+          "gold": 500
+        },
+        {
+          "label": "native80-repeat-awarded-before-exterior",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native80-repeat-awarded-before-exterior-ram.json",
+            "sha256": "4288b4c0bc89526b3eaa702b0d8e05fb1210e232374b889f5aea713e9f792ff2"
+          },
+          "points": 5,
+          "household": {
+            "0x53": 0,
+            "0x5d": 129,
+            "0x5e": 1,
+            "0x5f": 35
+          },
+          "gold": 500
+        },
+        {
+          "label": "native80-repeat-exterior-change-073",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native80-repeat-exterior-change-073-ram.json",
+            "sha256": "6389172fe9f615f8d9069ca8ebf26e0b1e2b03622cbb9cde1befc7dcfa4491f7"
+          },
+          "points": 5,
+          "household": {
+            "0x53": 0,
+            "0x5d": 129,
+            "0x5e": 1,
+            "0x5f": 32
+          },
+          "gold": 500
+        },
+        {
+          "label": "native-won-cat-normal-save",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-won-cat-normal-save-ram.json",
+            "sha256": "3c1239f2911e6ef7c6be3d44d62803aab4bb51d916ca5c4deef33cc998a271ee"
+          },
+          "points": 5,
+          "household": {
+            "0x53": 0,
+            "0x5d": 129,
+            "0x5e": 1,
+            "0x5f": 32
+          },
+          "gold": 500
+        },
+        {
+          "label": "native-won-cat-fresh-reload",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-won-cat-fresh-reload-ram.json",
+            "sha256": "932ca6bad9c1b6de0420e7224296da71dcc2bafadfb6a53a29e0f30b6c227590"
+          },
+          "points": 5,
+          "household": {
+            "0x53": 0,
+            "0x5d": 129,
+            "0x5e": 1,
+            "0x5f": 32
+          },
+          "gold": 500
+        }
+      ],
+      "save": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-won-cat.srm",
+        "sha256": "ab2b720bde9ec9ce96136af056019b945860bf6cef2220ea354ddb0dde67b02b"
+      },
+      "save_parse": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-won-cat-save.json",
+        "sha256": "97ebd67c4cb50b56676b77907c186dd95701e0c4a818a6c6ea95afa5c96d4055"
+      },
+      "reload_comparison": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-won-cat-reload-candidate.json",
+        "sha256": "979ed0b0a47df8c82af8965b7510c21f32eac43f9b865297de902c0e941bdd40"
+      },
+      "all_slot_checksums_valid": true,
+      "full512_event_delta_from_post_cyclone": [
+        {
+          "offset": "0x52",
+          "before": 150,
+          "after": 5
+        },
+        {
+          "offset": "0x5d",
+          "before": 1,
+          "after": 129
+        },
+        {
+          "offset": "0x5f",
+          "before": 12,
+          "after": 32
+        }
+      ],
+      "controller_audit": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/bekkler-80-push-priority-addendum.json",
+        "sha256": "814f4fe6c1b0e021e40e7fe735d9d732223944fabf90500844a6cbd4c863c280"
+      },
+      "settlement_audit": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/household-repeat80-settlement-addendum.json",
+        "sha256": "27f903a0958398ee7d277461b3e2909fd4e45256052a9fc85f8773e83f353bc8"
+      },
+      "notes": [
+        "Native post-Cyclone lineage only. One additional normal Gato reward150\u2192165; both level2\u21923; repeated lunch restored96/87 HP. No new tech was learned in this fight.",
+        "First80 costs165\u219285, wins mask 7, dialogue precedes first-cat flag5D01\u219281. Food 12 and additional count 0 unchanged by first prize. Exterior then consumes12\u219210, count 0.",
+        "Repeat80 costs85\u21925. Prize dialogue precedes food10\u219235 (+25), with flag81 unchanged. Exterior then consumes35\u219232, count 0.",
+        "The first controller eventually won. Repeat v3 reachedtwo successes but remained in a stable right-skull loop through its 600-decision bound; v4 changed blue trigger178\u2192230 and bounded 200 decisions still did not win. v5 added pack priority >=2 / skull priority 4 readiness and won in 51 decisions / 364 frames. Same ordinary attempt continued throughout; no reset or loss.",
+        "Read-only per-frame trace captures actual repeat exterior food write at+73 frames. Local15=185/local 22=187 is consistent with R1=185 and T=2, not direct draw proof; raw R0 was not captured. Consumption3 is directly observed.",
+        "No additional-cat growth or loss was observed: event53 remained0. This record does not claim a positive count transition or Cat Food 200 cap.",
+        "Fresh downstairs screenshot shows won-cat consumer; upstairs ordinary bowl dialogue displays32 ounces. Existing Poyozo and clone remain set.",
+        "Baseline ordinary naming UI produced blank Crono and Lucca three-leading-space ca; all 48 name bytes remain unchanged through this branch. These are inherited native naming choices, not corruption introduced here.",
+        "All 10 mapped regions match the accepted fresh-process slot1 reload. Transient locals are not serialized. All three slot checksums valid.",
+        "Only normal controller input, ordinary game saves and explicit SAVE_FILES; no FF, savestates, cheats, RAM/save patches. All owned processes stopped at report."
+      ]
+    }
+  ],
   "food_cap_branches": [],
   "reload_cases": "data/fair_household_reload_cases.json",
   "static_contract": "data/fair_resources_contract.json",

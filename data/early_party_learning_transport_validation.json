@@ -1,15 +1,22 @@
 {
   "version": 1,
   "date": "2026-09-28",
-  "scope": "Four public-CLI file conversions of native pre/post Cyclone checkpoints. No converted learning, battle use or fresh-runtime acceptance is claimed.",
+  "scope": "Public-CLI file conversions of native learning checkpoints. No converted learning, battle use or fresh-runtime acceptance is claimed.",
+  "case_count": 8,
   "cases_manifest": {
     "path": "data/early_party_learning_transport_cases.json",
-    "sha256": "b1ef3812bdc35f4e249847c8a5d5e36cdd8a7da8dbd0fd28596748bb2b3da941"
+    "sha256": "2fb6aa98b6091e3b9744e1b83a99221d9598451de62a6b621a91ab23ae06ffb7"
   },
-  "method": {
-    "path": "local-data/runtime-probe/fair-resources-20260928/learning-file-checks/run_case.py",
-    "sha256": "a4202dc63dcc84ee42a661713f80bbd8d090006e25974aec5726728c2ad12e3b"
-  },
+  "methods": [
+    {
+      "path": "local-data/runtime-probe/fair-resources-20260928/learning-file-checks/run_case.py",
+      "sha256": "a4202dc63dcc84ee42a661713f80bbd8d090006e25974aec5726728c2ad12e3b"
+    },
+    {
+      "path": "local-data/runtime-probe/fair-resources-20260928/learning-file-checks/run_case_v2.py",
+      "sha256": "6334eb3afd4da5823abc3d1fb45827dc770346c5e0074df6ba9e4b785eb1d602"
+    }
+  ],
   "cases": [
     {
       "id": "native-snes-pre-cyclone-to-ds",
@@ -116,6 +123,122 @@
       "output": {
         "path": "local-data/runtime-probe/fair-resources-20260928/learning-file-checks/ds-post-cyclone/output.srm",
         "sha256": "62c44693680389db648798e2cf59ca80c14ce9448fff9d3b9681a5a2bdbe28cc"
+      },
+      "result": {
+        "loss_free": true,
+        "all_changes_declared": true,
+        "selected_checksum_valid": true,
+        "all512_target_event_bytes_retained": true,
+        "shared_counts_masks_magic_and_tp_equal_source": true,
+        "other_slots_and_unowned_bytes_unchanged": true,
+        "source_and_template_unchanged": true
+      }
+    },
+    {
+      "id": "native-ds-pre-aura-to-snes",
+      "direction": "ds-to-snes",
+      "verification": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/learning-file-checks/ds-pre-aura/verification.json",
+        "sha256": "f85a151272947087008e105968e681aff44fa3720ed446fab339b1698832357f"
+      },
+      "source": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-pre-aura-game-saved.sav",
+        "sha256": "ec0d53d4bdbccbc320ff76cf488c3f36e80e2aa06e2b6b59c43250fe06404600"
+      },
+      "template": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-pre80.srm",
+        "sha256": "251ea5d32b9533fa723fc12396ef3567253dfdad23c27a240eacfe38e2222748"
+      },
+      "output": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/learning-file-checks/ds-pre-aura/output.srm",
+        "sha256": "358cb9d4553bb07bab666cf128879d95aa9083b06e13987f8d1c9c7b0167bd4d"
+      },
+      "result": {
+        "loss_free": true,
+        "all_changes_declared": true,
+        "selected_checksum_valid": true,
+        "all512_target_event_bytes_retained": true,
+        "shared_counts_masks_magic_and_tp_equal_source": true,
+        "other_slots_and_unowned_bytes_unchanged": true,
+        "source_and_template_unchanged": true
+      }
+    },
+    {
+      "id": "native-ds-post-aura-to-snes",
+      "direction": "ds-to-snes",
+      "verification": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/learning-file-checks/ds-post-aura/verification.json",
+        "sha256": "44d64f3661d201e5eda90054ee883e3b630afca736cf9cede06561224a02d4e9"
+      },
+      "source": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-post-aura-game-saved.sav",
+        "sha256": "dc1995b78516261dc5ff5ff3aca3fb185e264e8a2683ff913b18eb71ee6d2dd2"
+      },
+      "template": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-pre80.srm",
+        "sha256": "251ea5d32b9533fa723fc12396ef3567253dfdad23c27a240eacfe38e2222748"
+      },
+      "output": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/learning-file-checks/ds-post-aura/output.srm",
+        "sha256": "5b1b5a4ed3b2c8018b25fbdf9bfd93750e33e7bca58b5a293c363de1b38097f0"
+      },
+      "result": {
+        "loss_free": true,
+        "all_changes_declared": true,
+        "selected_checksum_valid": true,
+        "all512_target_event_bytes_retained": true,
+        "shared_counts_masks_magic_and_tp_equal_source": true,
+        "other_slots_and_unowned_bytes_unchanged": true,
+        "source_and_template_unchanged": true
+      }
+    },
+    {
+      "id": "native-snes-equipped-pre-cyclone-to-ds",
+      "direction": "snes-to-ds",
+      "verification": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/learning-file-checks/snes-equipped-pre-cyclone/verification.json",
+        "sha256": "2679a851a4d326ccadb55fbb64d3d3dc6a412976ac38cdbe94f745ad0a3965d0"
+      },
+      "source": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-foodcap-pre-cyclone.srm",
+        "sha256": "b75b4b0a6ff415f134c3612cdf42fb353f71f0e5cf109671ac64f694fbcbdd01"
+      },
+      "template": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/household-precat-game-saved.sav",
+        "sha256": "cebe7d89abb7bfe176f30c2347cb5db3a15aeea497944c779b434cdb0793a078"
+      },
+      "output": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/learning-file-checks/snes-equipped-pre-cyclone/output.sav",
+        "sha256": "5b3879dabaa48ace39cecf3e488dd0ab1ec5c8b9e0e88c94116f7659e6c0128c"
+      },
+      "result": {
+        "loss_free": true,
+        "all_changes_declared": true,
+        "selected_checksum_valid": true,
+        "all512_target_event_bytes_retained": true,
+        "shared_counts_masks_magic_and_tp_equal_source": true,
+        "other_slots_and_unowned_bytes_unchanged": true,
+        "source_and_template_unchanged": true
+      }
+    },
+    {
+      "id": "native-snes-equipped-post-cyclone-to-ds",
+      "direction": "snes-to-ds",
+      "verification": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/learning-file-checks/snes-equipped-post-cyclone/verification.json",
+        "sha256": "28233a7408080a5c69bf8718027a41938306ffac2ba4653f5ff35e2e39fc2dbf"
+      },
+      "source": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-foodcap-post-cyclone.srm",
+        "sha256": "246f5c68dec2362815c55f53d2ac300c576f75ef19ac7a1569ddd8381ecb8acc"
+      },
+      "template": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/household-precat-game-saved.sav",
+        "sha256": "cebe7d89abb7bfe176f30c2347cb5db3a15aeea497944c779b434cdb0793a078"
+      },
+      "output": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/learning-file-checks/snes-equipped-post-cyclone/output.sav",
+        "sha256": "80f66f5879ab88380a1ef2e3777f08708f1584f1de1bb0d7ade6dff85870a004"
       },
       "result": {
         "loss_free": true,

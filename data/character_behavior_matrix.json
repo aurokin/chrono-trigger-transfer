@@ -97,7 +97,8 @@
       "behavior": "Equipping and removing shared gear exchanges exactly one item with the bag.",
       "existing_evidence": [
         "SNES equipment and save-copy code establishes that bag counts exclude equipped items.",
-        "Source-exact ordinary inventory and representable loadouts are implemented; this alone does not prove every runtime equip/remove path."
+        "Source-exact ordinary inventory and representable loadouts are implemented; this alone does not prove every runtime equip/remove path.",
+        "Native SNES purchase/equip of one Iron Blade conserves bag-plus-equipped quantities: purchased02 enters bag then equips, and old01 returns to bag. Attack cache9\u219211; the settled merchant interaction separately changes trial55:84\u219295. No isolated equip reload or converted comparison is claimed."
       ],
       "next_experiment": "With a spare copy and two compatible characters, equip/remove/swap one shared item before and after conversion.",
       "acceptance": [
@@ -108,7 +109,8 @@
         "Naturally acquired shared equipment and spare copy",
         "Native menu actions on both platforms"
       ],
-      "status": "open"
+      "status": "open",
+      "native_controls": "data/early_party_equipment_controls.json"
     },
     {
       "id": "single-tech-learning",
@@ -117,7 +119,10 @@
       "existing_evidence": [
         "Shared descriptors, masks and widths are mapped.",
         "Lucca count1\u21922 and mask80\u2192C0 were observed on a converted DS position fixture; Crono Cyclone combat use was observed earlier in that route.",
-        "Independent native SNES and DS funding branches learn Crono Cyclone (count0\u21921, mask00\u219280) from one remaining TP. Healed ordinary pre/post saves freshly reload, retaining the eight known DS character differences. Four file-only checkpoint conversions pass; actual use and converted learning remain open."
+        "Independent native SNES and DS funding branches learn Crono Cyclone (count0\u21921, mask00\u219280) from one remaining TP. Healed ordinary pre/post saves freshly reload, retaining the eight known DS character differences. File-only checkpoint conversions pass; converted learning remains open.",
+        "One native DS Cyclone menu/action deducts exactly2MP from Crono, leaves Marle MP unchanged and retains the deduction through battle settlement. Subsequent healing means no unhealed spent-MP disk reload is claimed.",
+        "Native DS Marle learns Aura at totalTP10, followed by Aura Whirl in the same battle; pre/post normal saves freshly reload. Single count0\u21921, single mask00\u219280 and dual group0 mask00\u219280 are recorded separately from action selection.",
+        "A separate native SNES branch buys and equips Iron Blade, learns Cyclone, then selects it normally: Crono MP10\u21928 persists through battle settlement while Marle14 stays unchanged. A later healed checkpoint freshly reloads; this does not establish unhealed spent-MP disk retention."
       ],
       "next_experiment": "Cross the next naturally reachable single-tech threshold on an uninterrupted native and converted route, then actually use the learned tech.",
       "acceptance": [
@@ -138,7 +143,8 @@
       "existing_evidence": [
         "The first eleven bytes of all116 shared tech descriptors match.",
         "Fire Whirl menu visibility exists; it is not proof of dual-tech combat use or later learning.",
-        "A bounded DS caller audit binds current-battle menu membership and separate MP deductions: Aura Whirl costs Crono2 and Marle1 without discounts. Complete readiness/status paths and actual use remain open."
+        "A bounded DS caller audit binds current-battle menu membership and separate MP deductions: Aura Whirl costs Crono2 and Marle1 without discounts. Complete readiness/status paths remain open.",
+        "Native DS Aura/Aura Whirl learning persists through a normal save and fresh reload. One ordinary Aura Whirl selection uses tech39 with Marle/Crono participants, deducts Crono2/Marle1MP through settlement, and heals Crono87\u219296HP; Marle remains full87HP. No unhealed spent-MP disk reload or converted-use claim."
       ],
       "next_experiment": "Learn the first available shared dual technique through normal participant learning, use it in battle, then remove and restore one participant.",
       "acceptance": [
@@ -164,7 +170,7 @@
           "bit": "0x80"
         },
         "snes_caller": "Post-battle scan uses the three battle participant identities, ignoring FF; this is not an all-recruited-character test.",
-        "ds_qualification": "The traced post-battle caller scans current battle participant identities after single-tech learning, checks both learned counts >=1, and sets the first dual-group bit once. A positive zero-HP path invalidates a participant identity; other death/revive paths and actual use remain unverified.",
+        "ds_qualification": "The traced post-battle caller scans current battle participant identities after single-tech learning, checks both learned counts >=1, and sets the first dual-group bit once. A positive zero-HP path invalidates a participant identity; other death/revive paths remain unverified. Bounded native learning and use are recorded separately.",
         "source_sections": [
           "first_dual.group_record",
           "first_dual.requirements",
@@ -172,7 +178,8 @@
         ],
         "caller_evidence": "data/aura_whirl_learning_evidence.json",
         "use_evidence": "data/aura_whirl_use_evidence.json"
-      }
+      },
+      "native_controls": "data/early_party_learning_controls.json"
     },
     {
       "id": "magic-access-boundary",
@@ -283,7 +290,7 @@
         },
         "snes_rule": "Round up after dividing by two or four; compare menu cost and actual per-participant battle deduction.",
         "second_case": "Use different accessories on two dual-tech participants and measure each MP deduction.",
-        "ds_qualification": "Item ID mapping is existing shared crosswalk. No independently traced DS discount helper or new DS runtime evidence in this pass.",
+        "ds_qualification": "The bounded DS audit in data/aura_whirl_use_evidence.json independently traces round-up half/quarter discount helpers. Actual discounted battle behavior and native acquisition remain unverified.",
         "source_sections": [
           "mp_discount.menu_helper",
           "mp_discount.combat_helper",

@@ -1,0 +1,161 @@
+{
+  "version": 1,
+  "date": "2026-09-28",
+  "scope": "Bounded ordinary native purchase/equip accounting. No converted equipment behavior or isolated immediate equipment reload is established.",
+  "cases": [
+    {
+      "id": "native-snes-iron-blade-purchase-equip",
+      "platform": "snes",
+      "report": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-equipment-report.json",
+        "sha256": "a9fd83b219b4ad0695b043d53e66eefe48681772497cdfb378b7ba3939abe5f5"
+      },
+      "baseline": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-pre80.srm",
+        "sha256": "251ea5d32b9533fa723fc12396ef3567253dfdad23c27a240eacfe38e2222748"
+      },
+      "restore": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-foodcap-restore-provenance.json",
+        "sha256": "b290a03b8495d6455e8ff5837158389cec681f105ec8f14f71ab92036c493645"
+      },
+      "purchase": {
+        "visible_name": "Iron Blade",
+        "quantity": 1,
+        "visible_price_gold": 350,
+        "gold_before": 500,
+        "gold_after": 150,
+        "bag_item_id": 2,
+        "bag_count_before": 0,
+        "bag_count_after": 1,
+        "inventory_delta": [
+          {
+            "offset": "0x1",
+            "before": 0,
+            "after": 2
+          },
+          {
+            "offset": "0x101",
+            "before": 0,
+            "after": 1
+          }
+        ]
+      },
+      "incidental_dialogue": {
+        "choice": "I'll try",
+        "settled_full512_event_delta": [
+          {
+            "offset": "0x55",
+            "before": 132,
+            "after": 149
+          }
+        ],
+        "qualification": "The initially named pendant-accepted capture is intermediate and has no persistent delta yet. Later normal dialogue completion changes event55 from84 to95. No pendant or other item was transferred; the native branch retains these actual flags."
+      },
+      "equip": {
+        "old_weapon_id": 1,
+        "new_weapon_id": 2,
+        "old_weapon_bag_count_before": 0,
+        "old_weapon_bag_count_after": 1,
+        "new_weapon_bag_count_before": 1,
+        "new_weapon_bag_count_after": 0,
+        "attack_before": 9,
+        "attack_after": 11,
+        "inventory_delta": [
+          {
+            "offset": "0x1",
+            "before": 2,
+            "after": 0
+          },
+          {
+            "offset": "0x2",
+            "before": 0,
+            "after": 1
+          },
+          {
+            "offset": "0x101",
+            "before": 1,
+            "after": 0
+          },
+          {
+            "offset": "0x102",
+            "before": 0,
+            "after": 1
+          }
+        ],
+        "character_delta": [
+          {
+            "offset": "0x29",
+            "before": 1,
+            "after": 2
+          },
+          {
+            "offset": "0x3d",
+            "before": 9,
+            "after": 11
+          }
+        ],
+        "event_delta": [],
+        "gold_delta": []
+      },
+      "limits": [
+        "The pendant-accepted capture is intermediate; only the settled dialogue event55 change is accepted.",
+        "Later pre/post Cyclone learning saves establish retention, but this action has no isolated immediate post-equip reload.",
+        "No source equipment write ownership or broader equipment-effect equivalence follows from this native control."
+      ],
+      "later_retention_checkpoints": [
+        {
+          "phase": "After two ordinary funding battles, before Cyclone learning",
+          "save": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-foodcap-pre-cyclone.srm",
+            "sha256": "b75b4b0a6ff415f134c3612cdf42fb353f71f0e5cf109671ac64f694fbcbdd01",
+            "slot": 1
+          },
+          "reload_candidate": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-foodcap-pre-cyclone-reload-candidate.json",
+            "sha256": "e0db88e97b48e656bf957a282dcbc88d82bfc0a1783d01c7562d018dcfb25113"
+          },
+          "outcome": "Equipped02 and spare01 persist; fresh reload matches all ten mapped regions. This is later retention, not an isolated immediate equip reload."
+        },
+        {
+          "phase": "After ordinary Cyclone learning",
+          "save": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-foodcap-post-cyclone.srm",
+            "sha256": "246f5c68dec2362815c55f53d2ac300c576f75ef19ac7a1569ddd8381ecb8acc",
+            "slot": 1
+          },
+          "reload_candidate": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-foodcap-post-cyclone-reload-candidate.json",
+            "sha256": "ff414da10ffd78d00920b07e8fd330d5c137a071a42ea9aa211b87b89ea319dc"
+          },
+          "outcome": "Equipped02 and spare01 persist; fresh reload matches all ten mapped regions. This is later retention, not an isolated immediate equip reload."
+        }
+      ]
+    }
+  ],
+  "file_checks": [
+    {
+      "phase": "pre-Cyclone",
+      "verification": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/learning-file-checks/snes-equipped-pre-cyclone/verification.json",
+        "sha256": "2679a851a4d326ccadb55fbb64d3d3dc6a412976ac38cdbe94f745ad0a3965d0"
+      },
+      "player_parity": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/learning-file-checks/snes-equipped-pre-cyclone/player-parity.json",
+        "sha256": "6aaacaa3d53cc4b76e43f2cd826afcdd706484cbfacdf6e1474b51c42b28c317"
+      },
+      "outcome": "Selected participants, mapped equipment and tech state match source; one spare Wood Sword is retained, with complete target events and unowned bytes preserved. No converted gameplay acceptance."
+    },
+    {
+      "phase": "post-Cyclone",
+      "verification": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/learning-file-checks/snes-equipped-post-cyclone/verification.json",
+        "sha256": "28233a7408080a5c69bf8718027a41938306ffac2ba4653f5ff35e2e39fc2dbf"
+      },
+      "player_parity": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/learning-file-checks/snes-equipped-post-cyclone/player-parity.json",
+        "sha256": "a001d99b5bd2dfacc455ad3e1bac5018c972027e59521b249c8cc631523b1e58"
+      },
+      "outcome": "Selected participants, mapped equipment and tech state match source; one spare Wood Sword is retained, with complete target events and unowned bytes preserved. No converted gameplay acceptance."
+    }
+  ]
+}

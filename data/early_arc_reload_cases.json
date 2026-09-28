@@ -2308,6 +2308,282 @@
         "lineage": "Native return-first slot1 -> one Gato victory and settled15SP award -> armor shop exit readiness announcement, no purchase -> ordinary Inn10G heal -> ordinary world slot1 save -> fresh-process reload. Points uppercap not reached.",
         "limits": "Exact-region and fixture-specific observed-byte comparisons only; no normalized bytes, masks, conversion, or transport acceptance."
       }
+    },
+    {
+      "id": "early-arc-native-snes-rescue-world",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/rescue-world.srm",
+        "sha256": "6819eb7f22e9bfb87858fb3ad544aacbcb76e75ef918772240f00af8f675f73d",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/rescue-world-reloaded-location.bin",
+            "sha256": "5b70772dd64ed3e128eb06b57e8edbfb703e8bba018755ce64ad1627e1a310bd"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/rescue-world-reloaded-inventory.bin",
+            "sha256": "187641964be25ed42edd3dede923a959738d045d7dde0bf43a80ecf5ca4df7b3"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/rescue-world-reloaded-characters.bin",
+            "sha256": "1727d0ec44d2b7e6daa842c8762e57a5bc3505d8cfdf9cbdb40121d37fa80991"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/rescue-world-reloaded-roster.bin",
+            "sha256": "70031e9d197afa8ded8116485407ff73ce0773b9994d120947103fdbf12e8f5b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/rescue-world-reloaded-joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/rescue-world-reloaded-events.bin",
+            "sha256": "a1156bba1fee0c7e753038fa3b97c304a67449b781d4380df924d55d080b5995"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/rescue-world-reloaded-gold.bin",
+            "sha256": "ce04370e76c59b5b1d4a0f75c02cb0278f4d2405e6bfcdd82371d5a5de7af97e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/rescue-world-reloaded-names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/rescue-world-reloaded-techs.bin",
+            "sha256": "89c4c55dbfc0f822fbe74f204975a01b9605305219d396191951801ad516fc64"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/rescue-world-reloaded-save_count.bin",
+            "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "native ordinary-save fresh-process reload",
+        "save_process": {
+          "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/hq-arrival-reload-process.json",
+          "sha256": "dbf69c7cb8a7224ed7643583923d0446a82edcddacc00c9beee7a2d45fa9d5d4"
+        },
+        "reload_process": {
+          "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/rescue-world-reload-process.json",
+          "sha256": "2ccc39a3fad0e337f61412e2c8439de33818eb4dd5a6da08265a20e0c4328a1c"
+        },
+        "save_metadata": {
+          "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/rescue-world-save.json",
+          "sha256": "c823790045888b4b37a416237ace1848b3d305a17016a7ebb0d68f281dbac074"
+        },
+        "lineage": "Ordinary native story progression, menus and saves. No cheats, savestates or save/RAM edits. World35,26 stopping point.",
+        "limits": "No new conversion or checkpoint admission."
+      }
+    },
+    {
+      "id": "early-arc-native-snes-marle-world",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/marle-world.srm",
+        "sha256": "677a2b39471ebf35b2b3bbd162c4504baa8ad1f9ce82e13393be7b838e78448f",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/marle-world-reloaded-location.bin",
+            "sha256": "961be9140656ebe75a5fe2d5a7e646f854f1856d39cf120cab1b42ea1744ec1e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/marle-world-reloaded-inventory.bin",
+            "sha256": "187641964be25ed42edd3dede923a959738d045d7dde0bf43a80ecf5ca4df7b3"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/marle-world-reloaded-characters.bin",
+            "sha256": "1727d0ec44d2b7e6daa842c8762e57a5bc3505d8cfdf9cbdb40121d37fa80991"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/marle-world-reloaded-roster.bin",
+            "sha256": "b259768124fda2cc817655d95cd82c4179c00807332f9740d39dbe5e2be12d76"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/marle-world-reloaded-joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/marle-world-reloaded-events.bin",
+            "sha256": "f5d1085dcf944851c547c48f5fbb92543a8b61afdb2ac739d64e166bf8d41ab4"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/marle-world-reloaded-gold.bin",
+            "sha256": "ce04370e76c59b5b1d4a0f75c02cb0278f4d2405e6bfcdd82371d5a5de7af97e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/marle-world-reloaded-names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/marle-world-reloaded-techs.bin",
+            "sha256": "89c4c55dbfc0f822fbe74f204975a01b9605305219d396191951801ad516fc64"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/marle-world-reloaded-save_count.bin",
+            "sha256": "e7cf46a078fed4fafd0b5e3aff144802b853f8ae459a4f0c14add3314b7cc3a6"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "native ordinary-save fresh-process reload",
+        "save_process": {
+          "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/rescue-world-reload-process.json",
+          "sha256": "2ccc39a3fad0e337f61412e2c8439de33818eb4dd5a6da08265a20e0c4328a1c"
+        },
+        "reload_process": {
+          "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/marle-world-reload-process.json",
+          "sha256": "533bfb59550436a02390d5356396d049c9a8958ad3a3a785b1394ef4ffe1692a"
+        },
+        "save_metadata": {
+          "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/marle-world-save.json",
+          "sha256": "d2b4e8d224881579bea3873ea52c0f7ea758bac3c5dad85a3e90682bf7d038bc"
+        },
+        "lineage": "Ordinary native story progression, menus and saves. No cheats, savestates or save/RAM edits. World35,26 stopping point.",
+        "limits": "Marle reload initial command reached a not-yet-bound UDP socket; no input executed before read-only PAUSED frame0 readiness check and normal boot. Runtime freshness corroborated separately from byte equality."
+      }
     }
   ]
 }

@@ -157,7 +157,7 @@ The current [checkpoint set](../data/early_arc_native_controls.json) includes th
 recovered DS 600 AD and Lucca-recruited world save/reloads, plus SNES Headquarters
 arrival after completing the church organ. Separate branches
 on both platforms verify initial Pendant refusal followed by attempted sale.
-Fourteen cases pass 132 exact regions and nine explicitly recorded difference regions:
+Sixteen cases pass 152 exact regions and nine explicitly recorded difference regions:
 seven DS character regions plus the native SNES Headquarters event and third-location
 cache changes. The full DS local
 buffer also matches exactly; individual metadata meanings remain unresolved.
@@ -193,3 +193,12 @@ transport profile requires an explicit coherent write contract, independent
 review, both converted continuations, and normal save/fresh reload. Unknown
 differences remain bound or rejected. If the evidence does not support that
 contract, record the exact remaining blockers instead of widening fingerprints.
+
+The independent native SNES run has now defeated Yakra, completed Frog's
+farewell and recovered Marle, with normal saves and fresh reloads immediately
+outside the castle at world `(35,26)` on both sides of recovery. The
+[native comparison](../data/native_marle_checkpoint_audit.json) retains exactly
+six fingerprint differences: two party entries, three third-location-history
+bytes and the story counter. The full event buffer changes only `1C→21` at
+its counter byte; keys stay unchanged. The corresponding DS pair and actual
+return/trial observations remain in progress. No checkpoint admission follows.

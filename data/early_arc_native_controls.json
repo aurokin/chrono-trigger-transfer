@@ -221,6 +221,46 @@
         "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-organ-reload-process.json",
         "sha256": "5e70545c025e6b565896b773f07d624328e4aae00484d6345f387584e936d52a"
       }
+    },
+    {
+      "platform": "snes",
+      "stage": "Yakra defeated, Queen rescued, Frog farewell, before Marle",
+      "chapter": 28,
+      "save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/rescue-world.srm",
+        "sha256": "6819eb7f22e9bfb87858fb3ad544aacbcb76e75ef918772240f00af8f675f73d"
+      },
+      "reload": "early-arc-native-snes-rescue-world",
+      "position": [
+        35,
+        26
+      ],
+      "gold": 3715,
+      "observed": "Ten full regions exact on fresh-process reload. Optional Cathedral/castle/forest chests remain unopened; fair54=0D55=84 retained.",
+      "process": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/rescue-world-reload-process.json",
+        "sha256": "2ccc39a3fad0e337f61412e2c8439de33818eb4dd5a6da08265a20e0c4328a1c"
+      }
+    },
+    {
+      "platform": "snes",
+      "stage": "Marle recovered, immediate castle exit before forest travel",
+      "chapter": 33,
+      "save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/marle-world.srm",
+        "sha256": "677a2b39471ebf35b2b3bbd162c4504baa8ad1f9ce82e13393be7b838e78448f"
+      },
+      "reload": "early-arc-native-snes-marle-world",
+      "position": [
+        35,
+        26
+      ],
+      "gold": 3715,
+      "observed": "Ten full regions exact on fresh-process reload. Optional Cathedral/castle/forest chests remain unopened; fair54=0D55=84 retained.",
+      "process": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/marle-world-reload-process.json",
+        "sha256": "533bfb59550436a02390d5356396d049c9a8958ad3a3a785b1394ef4ffe1692a"
+      }
     }
   ],
   "remaining": "Native rescue, return, trial votes and prison award observations are in progress. Further checkpoints will extend this record. No equivalent-history claim: source fair choices and incidental route history deliberately differ.",

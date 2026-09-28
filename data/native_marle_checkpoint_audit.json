@@ -1,0 +1,202 @@
+{
+  "version": 1,
+  "scope": "Independent native before/after Marle controls at matched world35,26, before later travel. No production masks or checkpoint admission changed.",
+  "cases": [
+    {
+      "source_report": {
+        "path": "local-data/runtime-probe/early-arc-20260928/native-marle-audit/snes.json",
+        "sha256": "05595009e6b3733bfa722dfe4b126691ce978dd8c544e94c50f9d3382e3effde"
+      },
+      "scope": "Read-only native post-rescue to post-Marle comparison at matched world35,26 stopping points; existing production normalization unchanged. No new fingerprint admission or ownership.",
+      "format": "snes-raw",
+      "method": {
+        "path": "local-data/runtime-probe/early-arc-20260928/native-marle-audit/compare.py",
+        "sha256": "c524cf11c5274d16f3d5efe9f0b138eebf2b45f4c700eec7b7ddc289629c1afb"
+      },
+      "production_fingerprint_source": {
+        "path": "src/saveconv/games/chrono_trigger/checkpoint_state.py",
+        "sha256": "1a86cd14e342c4cd867b16821af09fa9f4bb01eb129626752fb4c5444c22f2e8"
+      },
+      "before": {
+        "artifact": {
+          "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/rescue-world.srm",
+          "sha256": "6819eb7f22e9bfb87858fb3ad544aacbcb76e75ef918772240f00af8f675f73d"
+        },
+        "slot": 1,
+        "slot_sha256": "4221ed7ae300c3b360f7ab10a90d108595d1f63d3d1b1f12f3b111ce0496ca8a",
+        "checksum_valid": true,
+        "checkpoint": {
+          "fingerprint_sha256": "babba8e72c40bf4276eb4ec0c68ffc079003687258f100b9216c85719c7e5455",
+          "story_counter": 28,
+          "map_id": 497,
+          "x": 35,
+          "y": 26,
+          "roster": [
+            0,
+            2,
+            132,
+            132,
+            1,
+            128,
+            128,
+            128,
+            128
+          ],
+          "joined_mask": 232,
+          "queen_chamber_chest_open": false,
+          "queen_tower_chest_open": false,
+          "guardia_forest_power_tab_collected": false,
+          "hall_encounters_suppressed": false
+        },
+        "admitted_reference_names": [],
+        "inventory_errors": [],
+        "keys": [
+          {
+            "item_id": 214,
+            "count": 1,
+            "index": 0
+          }
+        ],
+        "ordinary": [
+          {
+            "item_id": 189,
+            "count": 1,
+            "index": 1
+          },
+          {
+            "item_id": 200,
+            "count": 1,
+            "index": 2
+          },
+          {
+            "item_id": 1,
+            "count": 1,
+            "index": 3
+          },
+          {
+            "item_id": 199,
+            "count": 3,
+            "index": 4
+          }
+        ],
+        "location_hex": "f101231a0178001f370078001f1e0000"
+      },
+      "after": {
+        "artifact": {
+          "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/marle-world.srm",
+          "sha256": "677a2b39471ebf35b2b3bbd162c4504baa8ad1f9ce82e13393be7b838e78448f"
+        },
+        "slot": 1,
+        "slot_sha256": "4cd50a858de92566a4eab4db437a3244d8e5ba25912210adfb33a20bf75c6c95",
+        "checksum_valid": true,
+        "checkpoint": {
+          "fingerprint_sha256": "bbdf08f6aca42dcceab07fb65421773d482824b5021d5aaa7177ac39e041c423",
+          "story_counter": 33,
+          "map_id": 497,
+          "x": 35,
+          "y": 26,
+          "roster": [
+            0,
+            2,
+            1,
+            132,
+            129,
+            128,
+            128,
+            128,
+            128
+          ],
+          "joined_mask": 232,
+          "queen_chamber_chest_open": false,
+          "queen_tower_chest_open": false,
+          "guardia_forest_power_tab_collected": false,
+          "hall_encounters_suppressed": false
+        },
+        "admitted_reference_names": [],
+        "inventory_errors": [],
+        "keys": [
+          {
+            "item_id": 214,
+            "count": 1,
+            "index": 0
+          }
+        ],
+        "ordinary": [
+          {
+            "item_id": 189,
+            "count": 1,
+            "index": 1
+          },
+          {
+            "item_id": 200,
+            "count": 1,
+            "index": 2
+          },
+          {
+            "item_id": 1,
+            "count": 1,
+            "index": 3
+          },
+          {
+            "item_id": 199,
+            "count": 3,
+            "index": 4
+          }
+        ],
+        "location_hex": "f101231a0178001f3700780025090a00"
+      },
+      "raw_changed_byte_count": 11,
+      "fingerprint_retained_differences": [
+        {
+          "offset": 1410,
+          "before": 132,
+          "after": 1,
+          "classification": "roster"
+        },
+        {
+          "offset": 1412,
+          "before": 1,
+          "after": 129,
+          "classification": "roster"
+        },
+        {
+          "offset": 1535,
+          "before": 31,
+          "after": 37,
+          "classification": "location"
+        },
+        {
+          "offset": 1536,
+          "before": 30,
+          "after": 9,
+          "classification": "location"
+        },
+        {
+          "offset": 1537,
+          "before": 0,
+          "after": 10,
+          "classification": "location"
+        },
+        {
+          "offset": 1539,
+          "before": 28,
+          "after": 33,
+          "classification": "event"
+        }
+      ],
+      "full512_event_differences": [
+        {
+          "offset": 0,
+          "before": 28,
+          "after": 33
+        }
+      ],
+      "keys_equal_including_positions": true
+    }
+  ],
+  "limits": [
+    "SNES complete; matching native DS pair still in progress.",
+    "Exact map coordinates do not imply equal third-location history.",
+    "This research comparison is not converted-continuation acceptance."
+  ]
+}

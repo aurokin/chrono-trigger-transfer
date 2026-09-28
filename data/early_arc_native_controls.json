@@ -160,6 +160,28 @@
       },
       "reload": "native-snes-early-arc-cathedral-prepared",
       "observed": "Normal forest encounter, eleven Tonics and one Shelter purchased; Shelter consumed. 30G and13 Tonics, Crono/Lucca fully healed. Fresh corrected-runtime reload matches all10regions."
+    },
+    {
+      "platform": "ds",
+      "stage": "Lucca recruited, 600 AD world",
+      "chapter": 18,
+      "save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-lucca-game-saved.sav",
+        "sha256": "ff8b029a6730a7b7f26e90fdf741d5389cb5fb3fbb805aa992002fd46cd2a7ea"
+      },
+      "reload": "ds-native-early-arc-post-lucca",
+      "observed": "Native castle visit after forest victories and an escaped rider encounter. 459G; Crono57/83HP and0MP, Lucca75/75HP and14MP. Full local buffer exact; character differences explicitly retained."
+    },
+    {
+      "platform": "snes",
+      "stage": "Frog recruited and Cathedral church organ activated, 600 AD world",
+      "chapter": 21,
+      "save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/post-organ.srm",
+        "sha256": "c78a664287a3bc64958dc5628f44307325f326b5c9058533f415354e6e093250"
+      },
+      "reload": "native-snes-early-arc-post-organ",
+      "observed": "Nagaettes defeated with IronBlade physical attacks, one Cyclone and one Tonic; no KOs or failed-attempt reload. Frog default name restored through native naming input. Completed organ animation setsFF=10. 350G, save count8; full10-region reload exact."
     }
   ],
   "remaining": "Native rescue, return, trial votes and prison award observations are in progress. Further checkpoints will extend this record. No equivalent-history claim: source fair choices and incidental route history deliberately differ.",
@@ -249,5 +271,148 @@
       "No trial continuation in this branch.",
       "Ten nonoverlapping reload regions: nine exact, one with eight explicit character-byte differences. Separate key capture is included in the full inventory region, not counted twice."
     ]
+  },
+  "snes_absent_then_returned_cat": {
+    "ancestry": {
+      "path": "local-data/runtime-probe/early-arc-20260928/fair-branches/refusal-sale-game-saved.srm",
+      "sha256": "f4d864f040931acb3f6cc42014faaf7891a367c56169394893286a649621d168"
+    },
+    "report": {
+      "path": "local-data/runtime-probe/early-arc-20260928/snes-cat-order/native-control-report.json",
+      "sha256": "fee1e477e387b93655e0d32c3d13aaafa2d78c5d41af8c50d99f0eb84ee29705"
+    },
+    "normal_save": {
+      "path": "local-data/runtime-probe/early-arc-20260928/snes-cat-order/absent-returned-game-saved.srm",
+      "sha256": "2e0ced707cc68923d56ea7659006ad879bedd4b327872aae8dc1fa6ec2d6928b"
+    },
+    "reload": "native-snes-absent-then-returned-cat",
+    "observations": [
+      {
+        "label": "loaded",
+        "capture": {
+          "path": "local-data/runtime-probe/early-arc-20260928/snes-cat-order/loaded-ram.json",
+          "sha256": "664aa4b9ecdda1b030658b53d95f998ad4945e67ded3e25110ee0155bcff38e3"
+        },
+        "events": {
+          "path": "local-data/runtime-probe/early-arc-20260928/snes-cat-order/loaded-events.bin",
+          "sha256": "980356faa03e0e9de8788bcb839461aaec0a3ad7f8aa6bb8b6dbf96c0725ae30"
+        },
+        "story": 8,
+        "event54": 0,
+        "event55": 93,
+        "gold": 400
+      },
+      {
+        "label": "absent-cat-settled",
+        "capture": {
+          "path": "local-data/runtime-probe/early-arc-20260928/snes-cat-order/absent-cat-settled-ram.json",
+          "sha256": "327d64cad791cf717caf6f8cdc90b4592efd91eabc69778a9e9a50a0c70f6cbe"
+        },
+        "events": {
+          "path": "local-data/runtime-probe/early-arc-20260928/snes-cat-order/absent-cat-settled-events.bin",
+          "sha256": "63d0b1cfb64a5bf05795a7be388f22c45400918c1b523360a9e58ac07d3b1df7"
+        },
+        "story": 8,
+        "event54": 2,
+        "event55": 93,
+        "gold": 400
+      },
+      {
+        "label": "before-returned-cat",
+        "capture": {
+          "path": "local-data/runtime-probe/early-arc-20260928/snes-cat-order/before-returned-cat-ram.json",
+          "sha256": "b66965648ea30a7ea245cb28ed429ea505be4a7ff600559dad9fdec3d0c582c9"
+        },
+        "events": {
+          "path": "local-data/runtime-probe/early-arc-20260928/snes-cat-order/before-returned-cat-events.bin",
+          "sha256": "63d0b1cfb64a5bf05795a7be388f22c45400918c1b523360a9e58ac07d3b1df7"
+        },
+        "story": 8,
+        "event54": 2,
+        "event55": 93,
+        "gold": 400
+      },
+      {
+        "label": "returned-cat-accepted",
+        "capture": {
+          "path": "local-data/runtime-probe/early-arc-20260928/snes-cat-order/returned-cat-accepted-ram.json",
+          "sha256": "5f8bdfbdc194e29b08d249d7d36d25887208325053f62a0ce8444ad6d0beb03d"
+        },
+        "events": {
+          "path": "local-data/runtime-probe/early-arc-20260928/snes-cat-order/returned-cat-accepted-events.bin",
+          "sha256": "b76d575903791c8d2a4b6fb23c15da9261d8d4eed5be49082eedb8d4732d32d1"
+        },
+        "story": 8,
+        "event54": 3,
+        "event55": 93,
+        "gold": 400
+      },
+      {
+        "label": "normal-save-complete",
+        "capture": {
+          "path": "local-data/runtime-probe/early-arc-20260928/snes-cat-order/normal-save-complete-ram.json",
+          "sha256": "c8af328449ed0afebb45487e6a2eba9083d4d71d65141336c1e4835976e2bb02"
+        },
+        "events": {
+          "path": "local-data/runtime-probe/early-arc-20260928/snes-cat-order/normal-save-complete-events.bin",
+          "sha256": "b76d575903791c8d2a4b6fb23c15da9261d8d4eed5be49082eedb8d4732d32d1"
+        },
+        "story": 8,
+        "event54": 3,
+        "event55": 93,
+        "gold": 400
+      },
+      {
+        "label": "absent-returned-fresh-reload",
+        "capture": {
+          "path": "local-data/runtime-probe/early-arc-20260928/snes-cat-order/absent-returned-fresh-reload-ram.json",
+          "sha256": "3173d136a675d5d0d85c6c977bf9aeda2a1da1a4f3ecf56fb8490152c898bed1"
+        },
+        "events": {
+          "path": "local-data/runtime-probe/early-arc-20260928/snes-cat-order/absent-returned-fresh-reload-events.bin",
+          "sha256": "b76d575903791c8d2a4b6fb23c15da9261d8d4eed5be49082eedb8d4732d32d1"
+        },
+        "story": 8,
+        "event54": 3,
+        "event55": 93,
+        "gold": 400
+      }
+    ],
+    "full_event_delta_absent_to_returned": [
+      {
+        "offset": 84,
+        "before": 2,
+        "after": 3
+      }
+    ],
+    "limits": [
+      "The cat follow-cancellation/re-entry route is part of this native lineage.",
+      "Earlier returned-cat-settled and returned-cat-final labels are premature dialogue captures.",
+      "No claim about trial verdict, household population or transport write ownership."
+    ]
+  },
+  "paired_lucca_checkpoint_events": {
+    "snes": {
+      "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/lucca-world-reloaded-events.bin",
+      "sha256": "3141a9e9140c073868974b904dc006a9421c6da475bde0712fe7690ebb404622"
+    },
+    "ds": {
+      "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-lucca-fresh-reload-events.bin",
+      "sha256": "744d2da57dae43d3496986249de0202bd8312eb973ba8e662b978876734cf361"
+    },
+    "compared_length": 512,
+    "differences": [
+      {
+        "offset": 84,
+        "snes": 13,
+        "ds": 14
+      },
+      {
+        "offset": 85,
+        "snes": 132,
+        "ds": 180
+      }
+    ],
+    "meaning": "Only intended cat/candy history differences remain in this event-buffer comparison. It does not establish equality of other save regions or checkpoint transport acceptance."
   }
 }

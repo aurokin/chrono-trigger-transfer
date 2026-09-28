@@ -94,7 +94,7 @@ location history are documented in the [fair-history report](fair-history-valida
 The [early campaign cases](../../data/early_arc_reload_cases.json) extend this
 method to native campaign checkpoints and separate refusal/sale controls.
 The [comparison result](../../data/early_arc_reload_validation.json)
-contains five cases: 48 exact regions and two DS character regions, each with eight
+contains eight cases: 77 exact regions and three DS character regions, each with eight
 explicitly retained opaque differences. The DS 600 AD case also compares the
 entire 512-byte persisted local-variable buffer using its captured live pointer.
 Exact reload equality validates persistence at this checkpoint; it does not

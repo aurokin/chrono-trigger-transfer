@@ -117,8 +117,12 @@ are **16-bit operations**, although the persistent food/count fields are bytes.
 A bounded bytecode walk agrees with the arithmetic formula across 3,293,184
 modeled combinations with zero upper local bytes. These are static checks, not
 gameplay runs. The inspected SNES map initializer clears its local buffer before
-running scene initialization; the equivalent DS map-entry path is not yet
-established. Count 16 and larger also lack a threshold assignment in this table.
+running scene initialization. A subsequent DS trace also confirms a 512-byte
+clear before object dispatch on the ordinary map-entry path. Intervening DS
+callbacks are not exhaustively audited, so the trace alone does not prove every
+byte remains zero until the first opcode. Two native fair-map captures corroborate
+zero upper bytes in the four participating words, with the household gate disabled.
+Count 16 and larger also lack a threshold assignment in this table.
 Do not generalize the simplified formula to arbitrary interrupted or reloaded
 scene state. Native prizes, feeding, population changes and flashback scheduling
 remain acceptance work; this audit grants no new write ownership.
@@ -250,6 +254,17 @@ Both retain 400G and the Pendant. The sale flags change only after the final
 dialogue is dismissed. SNES reload is exact across ten regions; DS has nine
 exact regions and eight explicit character-byte differences in its tenth region.
 The earlier failed run remains qualified above; its captures are not replaced.
+
+A separate SNES control speaks to the girl without the cat, then returns it.
+The only event-buffer change at the completed return is `54:02→03`: returning
+the cat preserves the earlier absent-cat flag. All ten regions match after an
+ordinary save and fresh-process reload. The traced juror predicate gives the
+absent-cat bit priority, but this branch has not reached the trial.
+
+Both campaign runs have reached Lucca's recruitment. Their complete event
+buffers differ only at the deliberate cat/candy bytes `54/55`; their other save
+regions are not asserted equivalent. SNES has additionally recruited Frog,
+completed the church-organ animation, and saved/reloaded that native checkpoint.
 
 ## Remaining acceptance
 

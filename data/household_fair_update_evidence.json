@@ -70,7 +70,7 @@
   },
   "initialization": {
     "snes": "Field initializerC056C5 callsC05709 before running initialization scripts atC056C8. C05709 supplies512bytes at7F0200 to the zero-fill routineC02DF1. This supports zero local words on that inspected map-entry path.",
-    "ds": "Byte writes preserve local upper bytes; the DS save/loader persists all512 local bytes. The equivalent map-entry reset path is not established here. Broad ARM candidates that also clear persistent events are not accepted as ordinary map-entry proof.",
+    "ds": "Byte writes preserve local upper bytes; the DS save/loader persists all512 local bytes. The follow-up below confirms a512-byte clear before object dispatch on the inspected ordinary map-entry path, with intervening-callback and resume-path qualifications. Broad ARM candidates that also clear persistent events remain excluded from this proof.",
     "counterexample": {
       "input": {
         "food": 200,
@@ -108,5 +108,22 @@
   "independent_review": {
     "path": "local-data/runtime-probe/early-arc-20260928/ds-fair-branches/household-review.json",
     "sha256": "232ea91fd3d1fb0c04e59e7a3473a83c618783f2f4ac30a215985c74710a1fc3"
+  },
+  "ds_map_initialization_followup": {
+    "proof": {
+      "path": "local-data/runtime-probe/early-arc-20260928/ds-map-initialization/proof.json",
+      "sha256": "bfa9db5a5234d843daf9616c64f5aa57cb5a2015435290ab6bf1f81f36a42ff3"
+    },
+    "independent_review": {
+      "path": "local-data/runtime-probe/early-arc-20260928/snes-cat-order/map-init-review.json",
+      "sha256": "9ae931d42734e25ea38a9f7afb7a42bc046666f6970de2d8996237f5fd7c7e6b"
+    },
+    "confirmed": "The inspected ordinary map-entry path loads the scene, then calls overlay4 entry021216E0. Its0212183C initializer clears512bytes at *(*020708D4+4) before object initialization and ascending-object opcode dispatch. The same pointer binds the serialized local buffer.",
+    "native_corroboration": "Two frozen DS map05 captures from the refusal/sale control have zero upper bytes in locals15,20,21,22. Household gate5D&80 is clear in both.",
+    "limits": [
+      "The clear precedes an indirect callback and initialization helpers that are not exhaustively audited; do not claim all bytes necessarily remain zero until the first opcode.",
+      "No universal fresh-load/resume/special-map rule or enabled-household gameplay acceptance.",
+      "Persisted local bytes remain fingerprint-bound and preserved; this proof grants no normalization or write ownership."
+    ]
   }
 }

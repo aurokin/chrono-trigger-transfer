@@ -159,15 +159,16 @@ pickups separate from settled checkpoints. Do not replace or mutate historical
 evidence. Raw payloads remain under `local-data/runtime-probe/early-arc-20260928/`.
 
 The current [checkpoint set](../data/early_arc_native_controls.json) is complete:
-DS now has its missing native 600 AD world save/reload, SNES has a native
-Lucca-recruited and Cathedral-prepared world save/reload, and separate branches
+DS now has its missing native 600 AD and Lucca-recruited world save/reloads;
+SNES has reached the completed church-organ checkpoint. Separate branches
 on both platforms verify initial Pendant refusal followed by attempted sale.
-Five cases pass 48 exact regions and two explicitly recorded DS character-difference
+Eight cases pass 77 exact regions and three explicitly recorded DS character-difference
 regions. The full DS local
 buffer also matches exactly; individual metadata meanings remain unresolved.
-Main campaign runs and alternate cat-order controls continue. The bounded
-household audit verifies shared arithmetic and SNES local-buffer clearing;
-DS map-entry initialization remains open.
+SNES also verifies absent-cat then returned-cat order, retaining both flags;
+the paired DS control and main campaign runs continue. The bounded household
+audit verifies shared arithmetic and map-entry local-buffer clearing, with
+explicit qualifications for DS callbacks and resume paths.
 
 The shared Python control client is implemented and tested. The isolated
 [frontend qualification](../data/runtime_control_reliability_evidence.json)

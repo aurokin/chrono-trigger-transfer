@@ -125,5 +125,108 @@
       "No universal fresh-load/resume/special-map rule or enabled-household gameplay acceptance.",
       "Persisted local bytes remain fingerprint-bound and preserved; this proof grants no normalization or write ownership."
     ]
+  },
+  "prize_reward_arithmetic": {
+    "scope": "Bounded projection onto event5D/5E/5F for selected Bekkler reward script branches. No whole-function equivalence, caller eligibility or native gameplay claim.",
+    "sources": {
+      "snes": {
+        "path": "local-data/runtime-probe/early-arc-20260928/household-dependencies/event-1b2.bin",
+        "sha256": "6c3f098ae3982126f69f036f0d92ecd2e5e2db75d786117a590b698eaeed397b",
+        "functions": [
+          {
+            "start": "0x621",
+            "end_exclusive": "0x6af",
+            "sha256": "67767bb2328d0a5fe202d11390f7a4cd5ca38628f07698a711d1b0349219d8f1",
+            "commands": 51
+          },
+          {
+            "start": "0x6af",
+            "end_exclusive": "0x748",
+            "sha256": "dcdcb6be448e5cc84000530732edfa831c4aecb889313f35c2ee802f72f2260a",
+            "commands": 53
+          },
+          {
+            "start": "0x3f2",
+            "end_exclusive": "0x417",
+            "sha256": "e37078a19ac58a941c9ba5a1ced98f01de3e1155d5e105fe909fe319b84d3dd6",
+            "commands": 13,
+            "stop": "join before shared animation continuation"
+          }
+        ]
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/early-arc-20260928/household-dependencies/Atel_0071.dat",
+        "sha256": "213a67dd50034fdcaff333f9e0e838f2f03d09c2f1e19ced97324ccbe8bcf014",
+        "functions": [
+          {
+            "start": "0x633",
+            "end_exclusive": "0x6c4",
+            "sha256": "fa8c106ecb7a6d6e4a0ae83ee401054b119895c23a0f37e3638bc2e168b7a956",
+            "commands": 51
+          },
+          {
+            "start": "0x6c4",
+            "end_exclusive": "0x760",
+            "sha256": "bb7d273d1eea3adc09d8e10eadc345482f5e9b37a17974d200faf5a52572162d",
+            "commands": 53
+          },
+          {
+            "start": "0x418",
+            "end_exclusive": "0x43f",
+            "sha256": "19798dcf8204eb84362a64fe484bbf1f960bccc6af2658b73e7a31fbdc332c98",
+            "commands": 13,
+            "stop": "join before shared animation continuation"
+          }
+        ]
+      }
+    },
+    "source_binding": "SNES map1B2 resolves event47 at compressedDB6E1F. DS PS_BIN/Atel/Atel_0071.dat. Independent review re-extracted both ROM resources and verified function-table boundaries.",
+    "preconditions": [
+      "Local1B is supplied equal to initial event5F (food).",
+      "Local0F is supplied as character ID0..6 for the second reward; the first reward reads party slot0 itself. The modeled precondition does not prove caller setup or eligibility.",
+      "Local1C is supplied as0or1 for the second reward special branch.",
+      "The omitted dialogue, sound, delay and object-drawing commands are treated as inert for this projection; indirect effects are not exhaustively audited."
+    ],
+    "rules": [
+      "First reward: if event5D already has the selected character low7 bit, food becomes min(200,food+2); otherwise set that bit and preserve food.",
+      "Second reward, local1C=0: same per-character rule on event5E, with repeat food increment10 and cap200.",
+      "Second reward, local1C=1: set event5E bit01 and preserve food, independent of selected character or prior bit.",
+      "Third selected branch: if event5D&80 is already set, food becomes min(200,food+25); otherwise set80 and preserve food.",
+      "Caps compare before byte addition at198,190,175, avoiding wraparound on the repeat-reward paths. First rewards do not normalize out-of-domain food."
+    ],
+    "evaluated_projection_comparisons": 1441792,
+    "input_domain": {
+      "food": "0..255 including out-of-domain cap probes",
+      "leader": "0..6",
+      "selected_flag_byte": "0..255",
+      "other_flag_byte": "fixed A5 preserved",
+      "special_40_point_branch": [
+        false,
+        true
+      ],
+      "third_branch": "all256 food bytes timesall256 event5D bytes, event5E fixedA5"
+    },
+    "model": {
+      "path": "local-data/runtime-probe/early-arc-20260928/household-dependencies/prize_walk.py",
+      "sha256": "4eabe839eb6054445d0fec622a2344bccfa9038ae737fafe3f0be94c711f76f5"
+    },
+    "local_results": {
+      "path": "local-data/runtime-probe/early-arc-20260928/household-dependencies/prize-walk-results.json",
+      "sha256": "11dac5cfc83b42b7491539eeeb3dab964d4d89b6d5a7f65686f8cf432acb5331"
+    },
+    "additional_handler_evidence": {
+      "path": "local-data/runtime-probe/early-arc-20260928/household-dependencies/additional-handlers.json",
+      "sha256": "57b67f700828956f7345837f90ca48ab6beff8259a4db8cbc84f3b9aab61d067"
+    },
+    "independent_review": {
+      "path": "local-data/runtime-probe/early-arc-20260928/household-dependencies/review.json",
+      "sha256": "7249f765f4293f057510142e59cc29e9e678d2bfe0b266a8be2e5ef1ef405c9b"
+    },
+    "independent_review_result": "No arithmetic or branch-boundary findings in7620 independent boundary comparisons; required precondition, projection and omitted-effect qualifications are applied here.",
+    "limits": [
+      "All256 food inputs include out-of-domain probes; evaluation does not establish their native reachability.",
+      "This adds no native reward/cap observation or complete prize/household/ending dependency closure.",
+      "No resource, event, local-buffer or checkpoint write permission changes."
+    ]
   }
 }

@@ -28,6 +28,16 @@ cat count (`53`), prize/house flags (`5D/5E`) and random updates on fair entry.
 Confirming a counter is not sufficient to transfer that history coherently.
 Neither field is newly writable or removed from checkpoint fingerprints.
 
+The [bounded prize analysis](../../data/household_fair_update_evidence.json)
+checks three reward branches against both interpreters. For supplied food and
+character locals, first rewards set the relevant prize flag; repeats add 2, 10
+or 25 food, comparing before addition to cap at 200. A special second-reward
+branch instead sets `5E&01` without adding food. The 1,441,792 paired evaluations
+compare only `5D/5E/5F`; an independent review checked 7,620 boundary cases.
+Caller setup, omitted dialogue/animation effects and native reward execution
+remain separate proof obligations. These are arithmetic results, not native
+capacity controls or a complete household transfer contract.
+
 ## Direct trial dependencies
 
 All seven juror predicates agree between the independently inspected scripts.

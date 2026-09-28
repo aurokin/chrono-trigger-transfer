@@ -70,7 +70,7 @@ validation results do not establish that gameplay has been tested.
   native campaign checkpoints and contrasting fair choices, with normal saves
   and fresh-process reload comparisons.
 - [Household update audit](../data/household_fair_update_evidence.json):
-  shared fair-map arithmetic, interpreter widths and bounded modeled inputs;
+  shared fair-map and prize-reward arithmetic, interpreter widths and bounded inputs;
   qualified map-entry clearing and remaining native household acceptance.
 - [Isolated runtime build qualification](../data/runtime_control_reliability_evidence.json):
   rejected pacing experiments and the corrected fast-forward-OFF frontend;

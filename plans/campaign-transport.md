@@ -138,3 +138,35 @@ sidecar recommendation is not proof that a later return restores it.
 The largest uncertainty is whether story dependencies can share a small set of
 verified rules or require many scene-specific cases. The map and experiments
 should answer that before committing to a completion date.
+
+## Active block: early campaign through prison
+
+September 28, 2026. Continue the independent native histories rather than starting
+another isolated fair experiment. Work is split into three concurrent tracks:
+
+1. SNES: the verified 600 AD arrival save through rescue, Marle recovery, return
+   to 1000 AD, trial and first prison parcel interaction.
+2. DS: recover departure from the verified fair save, establish the missing
+   600 AD save/reload, then follow the same arc with its contrasting fair choices.
+3. Runtime reliability: reject stale control acknowledgements in the shared
+   Python client; evaluate an isolated, command-enabled Cocoa wake-up change
+   against an unmodified build before adopting it at a normal-save boundary.
+
+Use ordinary gameplay for purchases, equipment, healing and all story progress.
+Freeze normal saves and fresh-process reload evidence at the available major
+boundaries. Keep failed attempts, interim dialogue captures and incidental
+pickups separate from settled checkpoints. Do not replace or mutate historical
+evidence. Raw payloads remain under `local-data/runtime-probe/early-arc-20260928/`.
+
+For the first trial controls, select answers that leave event `50=00`, then
+observe whether the seven votes match the independently traced predicates.
+The current fair histories predict one guilty vote on SNES and three on DS,
+with three versus one Ether award attempts. These are predictions until the
+trial and inventory outcomes are captured; both predicted verdicts are the same.
+
+After those observations, compare full event buffers, key inventory, party,
+location histories and retained metadata. A new same-stage or progression
+transport profile requires an explicit coherent write contract, independent
+review, both converted continuations, and normal save/fresh reload. Unknown
+differences remain bound or rejected. If the evidence does not support that
+contract, record the exact remaining blockers instead of widening fingerprints.

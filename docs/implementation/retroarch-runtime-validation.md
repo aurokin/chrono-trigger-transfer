@@ -103,6 +103,33 @@ B `1`, and X `512`. For example, mask `128` with `STEP_FRAME 30` holds right for
 30 requested core frames. Use short steps near interactions. On a timeout or
 command failure, explicitly pause and clear input before investigating.
 
+The shared [Python client](../../src/saveconv/core/retroarch.py) implements that
+sequence for port zero. Use it only against a task-owned local process with fast
+forward already OFF:
+
+```python
+from saveconv.core.retroarch import RetroArchClient
+
+client = RetroArchClient(port=55375)  # Select the port owned by this runtime task.
+result = client.step(mask=128, frames=30, timeout=10)
+```
+
+The client requires exact command acknowledgements, then a fresh
+`GET_STATUS PAUSED ...` reply before clearing input and returning success.
+`SET_PAUSE PAUSED` is not a status reply. It uses a separate connected UDP socket
+for each exchange, bounds requests and completion polling, and never retries a
+frame request whose execution is uncertain. Failure triggers independent bounded
+pause/clear attempts and reports any unacknowledged cleanup. The completion
+timeout starts after the step acknowledgement; setup and cleanup have their own
+command timeouts.
+
+The protocol has no request IDs or fast-forward query. Keep one runtime owner,
+record its fast-forward state, and do not share the command port with other
+clients concurrently. The returned status counter is preserved as diagnostic
+text; the client does not interpret it as elapsed core frames or prove that the
+intended cartridge save was loaded. Capture gameplay and normal reload evidence
+separately.
+
 With capped fast forward active, the installed runloop can return through its
 frame-limit sleep path before decrementing the step countdown. Stepping can
 therefore exceed the requested interval. Installed disassembly confirms this

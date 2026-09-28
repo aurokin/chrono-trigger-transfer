@@ -261,6 +261,47 @@
         "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/marle-world-reload-process.json",
         "sha256": "533bfb59550436a02390d5356396d049c9a8958ad3a3a785b1394ef4ffe1692a"
       }
+    },
+    {
+      "platform": "snes",
+      "stage": "Returned to 1000 AD; world save before castle/trial",
+      "chapter": 39,
+      "save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/return-1000-world.srm",
+        "sha256": "99d8913c1902159bf35a45bcd4cebade86da4dd18dbf9a1379de4cc245019e57"
+      },
+      "reload": "early-arc-native-snes-return-1000-world",
+      "position": [
+        53,
+        29
+      ],
+      "gold": 3969,
+      "observed": "Ten regions exact on fresh-process reload. Fair54=0D55=84 retained; Gate Key gained, Lucca leaves active party.",
+      "process": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/return-1000-world-reload-process.json",
+        "sha256": "712c797f470188d3685eb6cee469ca5d2c91fbbcf8ffaeb28d68389dedc4fc35"
+      }
+    },
+    {
+      "platform": "ds",
+      "stage": "Hall save point before Yakra, after native Shelter use",
+      "chapter": 21,
+      "save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/pre-yakra-game-saved.sav",
+        "sha256": "6c44eeb3e692f70f3dcf4318aa5b6dd4a85f441d03d7147d2b0cbe859980aaa1"
+      },
+      "reload": "early-arc-native-ds-pre-yakra",
+      "position": [
+        3,
+        39
+      ],
+      "map_id": 132,
+      "gold": 2614,
+      "observed": "Eight exact regions including techs; recorded tertiary tuple, character and local-variable differences. F3=00; Hall encounters respawn after fresh reload.",
+      "process": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/pre-yakra-reload-process.json",
+        "sha256": "c73706bf6c7f936b7759ba8892e7baf3017ed146817ee48be68e06555eff7db3"
+      }
     }
   ],
   "remaining": "Native rescue, return, trial votes and prison award observations are in progress. Further checkpoints will extend this record. No equivalent-history claim: source fair choices and incidental route history deliberately differ.",
@@ -1409,5 +1450,126 @@
       "Native DS600AD and1000AD observations; no new native SNES Inn branch in this experiment.",
       "No whole-word normalization, opaque-byte mask, checkpoint admission or converter write ownership."
     ]
+  },
+  "return_travel": {
+    "snes": {
+      "report": {
+        "path": "local-data/runtime-probe/early-arc-20260928/native-marle-audit/snes-return.json",
+        "sha256": "9f0640296f878d458cdc5b2e82dec986460ea308d22077dba322e577e882d249"
+      },
+      "scope": "Native SNES Marle world save through ordinary return travel to 1000 AD world save. This interval includes battles and Shelter use before the gate; not every difference belongs to the gate scene.",
+      "method": {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/early-arc-20260928/native-marle-audit/return_snapshot.py",
+        "sha256": "5adf946dc14c48684c735edd08952beb1a8db26ed09e8f51394da37fa0555158"
+      },
+      "format": "snes-raw",
+      "before": {
+        "save": {
+          "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/marle-world.srm",
+          "sha256": "677a2b39471ebf35b2b3bbd162c4504baa8ad1f9ce82e13393be7b838e78448f"
+        },
+        "slot": 1,
+        "checksum_valid": true,
+        "checkpoint": {
+          "fingerprint_sha256": "bbdf08f6aca42dcceab07fb65421773d482824b5021d5aaa7177ac39e041c423",
+          "story_counter": 33,
+          "map_id": 497,
+          "x": 35,
+          "y": 26,
+          "roster": [
+            0,
+            2,
+            1,
+            132,
+            129,
+            128,
+            128,
+            128,
+            128
+          ],
+          "joined_mask": 232,
+          "queen_chamber_chest_open": false,
+          "queen_tower_chest_open": false,
+          "guardia_forest_power_tab_collected": false,
+          "hall_encounters_suppressed": false
+        },
+        "keys": [
+          {
+            "item_id": 214,
+            "count": 1,
+            "index": 0
+          }
+        ],
+        "location_hex": "f101231a0178001f3700780025090a00",
+        "events_sha256": "f5d1085dcf944851c547c48f5fbb92543a8b61afdb2ac739d64e166bf8d41ab4"
+      },
+      "after": {
+        "save": {
+          "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/return-1000-world.srm",
+          "sha256": "99d8913c1902159bf35a45bcd4cebade86da4dd18dbf9a1379de4cc245019e57"
+        },
+        "slot": 1,
+        "checksum_valid": true,
+        "checkpoint": {
+          "fingerprint_sha256": "42042490335168b1e7b0dfb89d97918fa12269c48230943f1d1d7cc8755d1731",
+          "story_counter": 39,
+          "map_id": 496,
+          "x": 53,
+          "y": 29,
+          "roster": [
+            0,
+            1,
+            129,
+            2,
+            129,
+            128,
+            128,
+            128,
+            128
+          ],
+          "joined_mask": 232,
+          "queen_chamber_chest_open": false,
+          "queen_tower_chest_open": false,
+          "guardia_forest_power_tab_collected": false,
+          "hall_encounters_suppressed": false
+        },
+        "keys": [
+          {
+            "item_id": 214,
+            "count": 1,
+            "index": 0
+          },
+          {
+            "item_id": 215,
+            "count": 1,
+            "index": 5
+          }
+        ],
+        "location_hex": "f001351d010500182f00050018160100",
+        "events_sha256": "07f5173f704802a43476cb1c08fda7c5a4efbea725af08d89578293b683a6ff9"
+      },
+      "full512_event_differences": [
+        {
+          "offset": 0,
+          "before": 33,
+          "after": 39
+        },
+        {
+          "offset": 90,
+          "before": 0,
+          "after": 1
+        },
+        {
+          "offset": 494,
+          "before": 1,
+          "after": 33
+        }
+      ],
+      "limits": [
+        "Native control only; no converted return or trial acceptance.",
+        "Story21\u219227, event5A, Gate Key and active-party changes are observed together; event1EE also changes during the battle-containing interval. No standalone write ownership follows.",
+        "Location histories remain bound."
+      ]
+    }
   }
 }

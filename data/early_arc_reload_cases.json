@@ -2584,6 +2584,367 @@
         "lineage": "Ordinary native story progression, menus and saves. No cheats, savestates or save/RAM edits. World35,26 stopping point.",
         "limits": "Marle reload initial command reached a not-yet-bound UDP socket; no input executed before read-only PAUSED frame0 readiness check and normal boot. Runtime freshness corroborated separately from byte equality."
       }
+    },
+    {
+      "id": "early-arc-native-snes-return-1000-world",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/return-1000-world.srm",
+        "sha256": "99d8913c1902159bf35a45bcd4cebade86da4dd18dbf9a1379de4cc245019e57",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/return-1000-world-reloaded-location.bin",
+            "sha256": "fbfbbe057001ff59ffc3428e19749dfd7884617430f1a876edd3bb2446184658"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/return-1000-world-reloaded-inventory.bin",
+            "sha256": "3b99431582c4392efbe22f4c492fa1d8de40c0fb675a8fe548451e8d8fe14b4c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/return-1000-world-reloaded-characters.bin",
+            "sha256": "d0719b93600dba14a4202b4ebc6ac146ce903d6f6bab35ec1cff4eca32442ea6"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/return-1000-world-reloaded-roster.bin",
+            "sha256": "e9b3f6597e637c831ad2ab1135b569038b1711a04bb552d75884eef8b7cc5f50"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/return-1000-world-reloaded-joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/return-1000-world-reloaded-events.bin",
+            "sha256": "07f5173f704802a43476cb1c08fda7c5a4efbea725af08d89578293b683a6ff9"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/return-1000-world-reloaded-gold.bin",
+            "sha256": "d7f6ecc00ebfa5f468bc8fd7f9ef5d39436a5ee7e3e56ee338e63c2b6f6c6605"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/return-1000-world-reloaded-names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/return-1000-world-reloaded-techs.bin",
+            "sha256": "d03a2f14caa76a9073418e87bcf85c428f96f130e8c4c5abf6c29a6947c11dfb"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/return-1000-world-reloaded-save_count.bin",
+            "sha256": "ef6cbd2161eaea7943ce8693b9824d23d1793ffb1c0fca05b600d3899b44c977"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "Native ordinary-save fresh-process reload",
+        "save_process": {
+          "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/marle-world-reload-process.json",
+          "sha256": "533bfb59550436a02390d5356396d049c9a8958ad3a3a785b1394ef4ffe1692a"
+        },
+        "reload_process": {
+          "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/return-1000-world-reload-process.json",
+          "sha256": "712c797f470188d3685eb6cee469ca5d2c91fbbcf8ffaeb28d68389dedc4fc35"
+        },
+        "save_metadata": {
+          "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/return-1000-world-save.json",
+          "sha256": "b9972972be5a7899ca067d7ebfcf803284bbb64268efe996e8758bcf892f6b32"
+        },
+        "lineage": "Ordinary return from the Marle checkpoint through 600 AD forest/canyon and gate, then 1000 AD world save before castle/trial. No cheats, savestates or save/RAM edits."
+      }
+    },
+    {
+      "id": "early-arc-native-ds-pre-yakra",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/pre-yakra-game-saved.sav",
+        "sha256": "6c44eeb3e692f70f3dcf4318aa5b6dd4a85f441d03d7147d2b0cbe859980aaa1",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/pre-yakra-fresh-reload-events.bin",
+            "sha256": "afd51b69a5b859b673934f2ce3e496474cf82c413d6ef5a30618de7abe613bd3"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/pre-yakra-fresh-reload-inventory.bin",
+            "sha256": "ee9b577a4a2d631d2465587fc5f09c4d7dc69ad3b00662f44eacdaea6f5de325"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/pre-yakra-fresh-reload-roster_joined.bin",
+            "sha256": "83093c385c4e4e1110ec1343f8fd35dba1196a5171389fbd6167e50569d2a98f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/pre-yakra-fresh-reload-gold.bin",
+            "sha256": "a7c281e8e6e7cf317aad0a7b1a6ef7e9410fc6310c45ad8ef759f9e2628d6ccd"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/pre-yakra-fresh-reload-names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/pre-yakra-fresh-reload-location_primary.bin",
+            "sha256": "17423b08478203811bc206c03683669579cd4ebe3bffa1bf476d37e047496d63"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/pre-yakra-fresh-reload-location_secondary.bin",
+            "sha256": "0cfb4396605002d9f4bc72ff7ec90e5d668de09b79f94d7c7460cfad8de77b91"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/pre-yakra-fresh-reload-location_tertiary.bin",
+            "sha256": "17423b08478203811bc206c03683669579cd4ebe3bffa1bf476d37e047496d63"
+          },
+          "expected_differences": [
+            {
+              "offset": 2,
+              "saved": 8,
+              "runtime": 3
+            },
+            {
+              "offset": 3,
+              "saved": 61,
+              "runtime": 39
+            },
+            {
+              "offset": 4,
+              "saved": 4,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/pre-yakra-fresh-reload-techs.bin",
+            "sha256": "89c4c55dbfc0f822fbe74f204975a01b9605305219d396191951801ad516fc64"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/pre-yakra-fresh-reload-characters.bin",
+            "sha256": "8e7f84c3b7840aeb1ecf8614774052cb9692518d175796bcba9c88846c21267d"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/pre-yakra-fresh-reload-locals.bin",
+            "sha256": "e13ad2a63834280bd712307db45f34f1987a28646e7b7bd37f2bf6ebf80e68d5"
+          },
+          "expected_differences": [
+            {
+              "offset": 20,
+              "saved": 1,
+              "runtime": 0
+            },
+            {
+              "offset": 510,
+              "saved": 3,
+              "runtime": 0
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "kind": "Native ordinary-save fresh-process reload",
+        "reload_process": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/pre-yakra-reload-process.json",
+          "sha256": "c73706bf6c7f936b7759ba8892e7baf3017ed146817ee48be68e06555eff7db3"
+        },
+        "save_capture": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/pre-yakra-saved.json",
+          "sha256": "3a2ac582aec39e740a4eac9d60467d0cbd315dfbafffc9621bcd10838df58034"
+        },
+        "reload_capture": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/pre-yakra-fresh-reload.json",
+          "sha256": "b2cd8e21dde835f692c989af9969266a8259499eb2939bf0effe0b27c9276587"
+        },
+        "observed_comparison": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/pre-yakra-reload-comparison.json",
+          "sha256": "82d6afbd32a1298872269e116fc0e0ff4bd13af0d60b225da26393b80055e1ae"
+        },
+        "tech_comparison": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/pre-yakra-techs-comparison.json",
+          "sha256": "2918ec22ba91bc8bb893dc1cfc6b576738629e800cd2f2d78d94c1fce755e4b3"
+        },
+        "limits": "Eight exact regions. Three tertiary tuple differences, eight opaque character differences and two local-variable differences are recorded observations, not normalization rules. F3=00 remains bound; fresh reload can respawn Hall encounters. This save does not establish an encounter-free path to Yakra."
+      }
     }
   ]
 }

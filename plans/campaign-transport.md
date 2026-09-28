@@ -161,10 +161,11 @@ The current [checkpoint set](../data/early_arc_native_controls.json) includes th
 recovered DS 600 AD and Lucca-recruited world save/reloads, plus SNES Headquarters
 arrival after completing the church organ. Separate branches
 on both platforms verify initial Pendant refusal followed by attempted sale.
-Sixteen cases pass 152 exact regions and nine explicitly recorded difference regions:
-seven DS character regions plus the native SNES Headquarters event and third-location
-cache changes. The full DS local
-buffer also matches exactly; its individual variable meanings remain unresolved.
+Eighteen cases pass 170 exact regions and twelve explicitly recorded difference regions:
+eight DS character regions, the native SNES Headquarters event and third-location
+cache changes, and the DS Hall tertiary tuple and locals. The DS world-save local
+buffers match exactly; the Hall save instead records two changed local bytes after
+initialization. Their individual meanings remain unresolved.
 Both platforms verify absent-cat then returned-cat order, retaining both flags;
 their paired full event buffers match. DS also verifies return-first order and
 revisiting the girl without an escort; the cat remains beyond the coordinate
@@ -205,4 +206,36 @@ outside the castle at world `(35,26)` on both sides of recovery. The
 six fingerprint differences: two party entries, three third-location-history
 bytes and the story counter. The full event buffer changes only `1C→21` at
 its counter byte; keys stay unchanged. The corresponding DS pair and actual
-return/trial observations remain in progress. No checkpoint admission follows.
+trial observations remain in progress. SNES has also returned to 1000 AD, with
+all ten regions exact on a fresh world-save reload before the castle. No checkpoint
+admission follows.
+
+### Candidate after native acceptance: cat and candy choices
+
+An independent review recommends a separate, opt-in experiment between the two
+native post-Marle world `(35,26)` families. It would own only event `54&03`
+(both cat-history bits together) and `55&30` (candy complaint and its
+testimony-flow bit together). All other fair bits, trial phases, household state,
+keys, progression and location histories would remain bound and target-owned.
+The existing Cathedral progression planner is not the right contract for this
+same-stage experiment.
+
+Before implementation, freeze the matching DS checkpoint and observe both native
+trials and actual parcel inventory deltas. Recognition must reject accumulated
+answers, trial/replay phases, special-route state, collected parcels, active
+household updates, changed keys and unfamiliar opaque bytes. Do not clear any
+of those fields to make an input eligible. Preserve the existing fingerprint
+normalization; recognize exact reviewed references for this capability only.
+
+Then require immediate normal save/fresh reload in both converted directions
+before travel, followed by all seven votes and the parcel. The expected contrast
+is DS receiving SNES history: one guilty vote and three Ether; SNES receiving DS
+history: three guilty votes and one Ether. Verify capacity, collection/repeat
+behavior, household effects and key changes rather than accepting the shared
+verdict alone. Reports must identify the two event-mask exceptions to target
+story preservation. Ordinary inventory transport still does not establish
+whole-campaign treasure-history equivalence.
+
+The assumption most likely to fail is that the two native families remain on
+the same ordinary trial route after swapping those choices. Converted
+continuations must establish that; this proposal grants no write permission.

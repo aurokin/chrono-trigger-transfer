@@ -182,6 +182,26 @@
       },
       "reload": "native-snes-early-arc-post-organ",
       "observed": "Nagaettes defeated with IronBlade physical attacks, one Cyclone and one Tonic; no KOs or failed-attempt reload. Frog default name restored through native naming input. Completed organ animation setsFF=10. 350G, save count8; full10-region reload exact."
+    },
+    {
+      "platform": "snes",
+      "stage": "Cathedral Headquarters arrival, normal save point",
+      "chapter": 21,
+      "save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/hq-arrival.srm",
+        "sha256": "8412e69fce7150458b2920ea404715c55e3130dcb58977f4ce1867c879fb5e7e"
+      },
+      "reload": "early-arc-native-snes-hq-arrival",
+      "observed": "Normal battle rewards and six Tonics used after the church-organ checkpoint;900G,11 Tonics and one Shelter. Eight regions exact; event1CF changes80\u219200 and third location-cache coordinates/facing change22,44,4\u219217,40,0 during native reload. The exact triples remain fixture-specific observations, not normalization rules.",
+      "comparison": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/hq-arrival-reload-observed.json",
+        "sha256": "2944c3e2401836e0e182307d20eadbce4680370f32abac948f3f91ed414dd69a"
+      },
+      "process": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/hq-arrival-reload-process.json",
+        "sha256": "dbf69c7cb8a7224ed7643583923d0446a82edcddacc00c9beee7a2d45fa9d5d4"
+      },
+      "related_static_evidence": "data/ds_rescue_scene_evidence.json#save_point_latch_1CF_80"
     }
   ],
   "remaining": "Native rescue, return, trial votes and prison award observations are in progress. Further checkpoints will extend this record. No equivalent-history claim: source fair choices and incidental route history deliberately differ.",
@@ -414,5 +434,166 @@
       }
     ],
     "meaning": "Only intended cat/candy history differences remain in this event-buffer comparison. It does not establish equality of other save regions or checkpoint transport acceptance."
+  },
+  "ds_absent_then_returned_cat": {
+    "ancestry": {
+      "path": "local-data/runtime-probe/early-arc-20260928/ds-fair-branches/refusal-sale-game-saved.sav",
+      "sha256": "6d09dd78d2ec553b31b207d5c57d69dce3fe742a89534023fe1fccbbc27a4cbf"
+    },
+    "report": {
+      "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-order/native-control-report.json",
+      "sha256": "29d44c63762643cb853da42126aadb36ca836b7a8047ec075cd047d7c671c22e"
+    },
+    "normal_save": {
+      "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-order/cat-order-game-saved.sav",
+      "sha256": "bbef132f113afa75a99293e9d5576058004543ca38580de53a8d9c07c08ebe19"
+    },
+    "reload": "early-arc-native-ds-absent-returned-cat",
+    "observations": [
+      {
+        "label": "walk-absent-cat",
+        "capture": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-order/walk-absent-cat.json",
+          "sha256": "739659b7d0aa60df0a859b1801710e10c0f273905bb0443ed8046d908b704dca"
+        },
+        "events": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-order/walk-absent-cat-events.bin",
+          "sha256": "63d0b1cfb64a5bf05795a7be388f22c45400918c1b523360a9e58ac07d3b1df7"
+        },
+        "story": 8,
+        "event54": 2,
+        "event55": 93,
+        "gold": 400
+      },
+      {
+        "label": "walk-before-return",
+        "capture": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-order/walk-before-return.json",
+          "sha256": "5ecf484e1756cdeb2b44c4a0032eccb782d5c6fcbdffbcf3199cfbc45a29e578"
+        },
+        "events": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-order/walk-before-return-events.bin",
+          "sha256": "63d0b1cfb64a5bf05795a7be388f22c45400918c1b523360a9e58ac07d3b1df7"
+        },
+        "story": 8,
+        "event54": 2,
+        "event55": 93,
+        "gold": 400
+      },
+      {
+        "label": "walk-returned-cat-accepted",
+        "capture": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-order/walk-returned-cat-accepted.json",
+          "sha256": "3fe2ec3fd8c3c5462975a9756116862f5c832ab5270bee1e5beb4459a2a8a1d5"
+        },
+        "events": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-order/walk-returned-cat-accepted-events.bin",
+          "sha256": "b76d575903791c8d2a4b6fb23c15da9261d8d4eed5be49082eedb8d4732d32d1"
+        },
+        "story": 8,
+        "event54": 3,
+        "event55": 93,
+        "gold": 400
+      },
+      {
+        "label": "south-field-confirmed",
+        "capture": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-order/south-field-confirmed.json",
+          "sha256": "3d41dc8a9d7de531a5416c16c779c94bbb0ae4f4a467f446da4be9aca5e53971"
+        },
+        "events": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-order/south-field-confirmed-events.bin",
+          "sha256": "b76d575903791c8d2a4b6fb23c15da9261d8d4eed5be49082eedb8d4732d32d1"
+        },
+        "story": 8,
+        "event54": 3,
+        "event55": 93,
+        "gold": 400
+      },
+      {
+        "label": "world-confirmed",
+        "capture": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-order/world-confirmed.json",
+          "sha256": "67c1f972513a92c7e39312551f6d9df3941ea2d580f4b2861f053d0841cb15ee"
+        },
+        "events": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-order/world-confirmed-events.bin",
+          "sha256": "b76d575903791c8d2a4b6fb23c15da9261d8d4eed5be49082eedb8d4732d32d1"
+        },
+        "story": 8,
+        "event54": 3,
+        "event55": 93,
+        "gold": 400
+      },
+      {
+        "label": "normal-save-complete",
+        "capture": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-order/normal-save-complete.json",
+          "sha256": "d95472e2b5bb93a5fa1aaf282248077e25e785b53a8bd985b3f1b26071ad4b61"
+        },
+        "events": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-order/normal-save-complete-events.bin",
+          "sha256": "b76d575903791c8d2a4b6fb23c15da9261d8d4eed5be49082eedb8d4732d32d1"
+        },
+        "story": 8,
+        "event54": 3,
+        "event55": 93,
+        "gold": 400
+      },
+      {
+        "label": "cat-order-fresh-reload",
+        "capture": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-order/cat-order-fresh-reload.json",
+          "sha256": "c324fab5635045ef51b211e5664868366459d2eb3341c5d034a0d42c6cfb0796"
+        },
+        "events": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-order/cat-order-fresh-reload-events.bin",
+          "sha256": "b76d575903791c8d2a4b6fb23c15da9261d8d4eed5be49082eedb8d4732d32d1"
+        },
+        "story": 8,
+        "event54": 3,
+        "event55": 93,
+        "gold": 400
+      }
+    ],
+    "paired_full_event_comparisons": [
+      {
+        "ds": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-order/walk-absent-cat-events.bin",
+          "sha256": "63d0b1cfb64a5bf05795a7be388f22c45400918c1b523360a9e58ac07d3b1df7"
+        },
+        "snes": {
+          "path": "local-data/runtime-probe/early-arc-20260928/snes-cat-order/absent-cat-settled-events.bin",
+          "sha256": "63d0b1cfb64a5bf05795a7be388f22c45400918c1b523360a9e58ac07d3b1df7"
+        },
+        "length": 512,
+        "differences": []
+      },
+      {
+        "ds": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-order/walk-returned-cat-accepted-events.bin",
+          "sha256": "b76d575903791c8d2a4b6fb23c15da9261d8d4eed5be49082eedb8d4732d32d1"
+        },
+        "snes": {
+          "path": "local-data/runtime-probe/early-arc-20260928/snes-cat-order/returned-cat-accepted-events.bin",
+          "sha256": "b76d575903791c8d2a4b6fb23c15da9261d8d4eed5be49082eedb8d4732d32d1"
+        },
+        "length": 512,
+        "differences": []
+      }
+    ],
+    "full_event_delta_absent_to_returned": [
+      {
+        "offset": 84,
+        "before": 2,
+        "after": 3
+      }
+    ],
+    "limits": [
+      "First trapped attempt is retained but not part of successful save ancestry.",
+      "walk-returned-cat-accepted has accepted flags during repeated gratitude dialogue; later south-field-confirmed and world-confirmed prove free movement.",
+      "Character differences are exact fixture observations, not equality or masking.",
+      "No trial verdict, enabled household update or transport ownership is established."
+    ]
   }
 }

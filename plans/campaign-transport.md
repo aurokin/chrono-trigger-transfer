@@ -74,15 +74,10 @@ The next acceptance steps are:
    review, and verify converted continuation plus immediate save/reload in both
    directions before implementing or advertising trial transport.
 
-The expanded reload record contains four cases: 38 exact regions and one
-fixture-specific observed-difference region. SNES has a verified 600 AD world
-save; DS stalled on the lower canyon results screen before its final save. Its
-earlier fair-controls save remains the durable starting point.
-
-The next native gameplay block first repeats DS departure from that verified
-fair save and establishes a normal 600 AD world save/reload. Then continue the
-native controls through the rescue, return to 1000 AD, trial and first prison
-parcel interaction.
+The historical expanded reload record contains four cases: 38 exact regions and
+one fixture-specific observed-difference region. Its DS canyon run stalled before
+a final save; the early-campaign block below recovers departure from the prior
+normal fair save and continues through rescue, return, trial and prison.
 Freeze ordinary saves and fresh-process reloads at each available stopping point.
 Record each juror's vote, trial answers, flashback route, tally, parcel visibility
 and actual inventory award; a matching verdict alone is insufficient. Preserve
@@ -158,16 +153,17 @@ boundaries. Keep failed attempts, interim dialogue captures and incidental
 pickups separate from settled checkpoints. Do not replace or mutate historical
 evidence. Raw payloads remain under `local-data/runtime-probe/early-arc-20260928/`.
 
-The current [checkpoint set](../data/early_arc_native_controls.json) is complete:
-DS now has its missing native 600 AD and Lucca-recruited world save/reloads;
-SNES has reached the completed church-organ checkpoint. Separate branches
+The current [checkpoint set](../data/early_arc_native_controls.json) includes the
+recovered DS 600 AD and Lucca-recruited world save/reloads, plus SNES Headquarters
+arrival after completing the church organ. Separate branches
 on both platforms verify initial Pendant refusal followed by attempted sale.
-Eight cases pass 77 exact regions and three explicitly recorded DS character-difference
-regions. The full DS local
+Ten cases pass 94 exact regions and six explicitly recorded difference regions:
+four DS character regions plus the native SNES Headquarters event and third-location
+cache changes. The full DS local
 buffer also matches exactly; individual metadata meanings remain unresolved.
-SNES also verifies absent-cat then returned-cat order, retaining both flags;
-the paired DS control and main campaign runs continue. The bounded household
-audit verifies shared arithmetic and map-entry local-buffer clearing, with
+Both platforms verify absent-cat then returned-cat order, retaining both flags;
+their paired full event buffers match. The main campaign runs continue.
+The bounded household audit verifies shared arithmetic and map-entry local-buffer clearing, with
 explicit qualifications for DS callbacks and resume paths.
 
 The shared Python control client is implemented and tested. The isolated

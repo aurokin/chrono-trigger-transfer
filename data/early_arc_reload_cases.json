@@ -1261,6 +1261,343 @@
         ],
         "scope": "Native absent-cat then returned-cat producer order and ordinary save/fresh reload; no conversion or trial observation."
       }
+    },
+    {
+      "id": "early-arc-native-snes-hq-arrival",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/hq-arrival.srm",
+        "sha256": "8412e69fce7150458b2920ea404715c55e3130dcb58977f4ce1867c879fb5e7e",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/hq-arrival-reloaded-location.bin",
+            "sha256": "23b9b70c2f445994938544b2b7621a30f229130f7509f1ec1b916d3639c71824"
+          },
+          "expected_differences": [
+            {
+              "offset": 12,
+              "saved": 22,
+              "runtime": 17
+            },
+            {
+              "offset": 13,
+              "saved": 44,
+              "runtime": 40
+            },
+            {
+              "offset": 14,
+              "saved": 4,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/hq-arrival-reloaded-inventory.bin",
+            "sha256": "9a5d5e2d556a96378e9832f5d5675916cd237865f9a2c7fa640acf4cca3af6b4"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/hq-arrival-reloaded-characters.bin",
+            "sha256": "cf2c3a3e4632793c9a0680e5515806ef0624554001f4fa978a82a27632c66d6a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/hq-arrival-reloaded-roster.bin",
+            "sha256": "89773a9adc1e4fd450d94dfae55305347a5739fe1e7e564e1a9dab6dc157ad98"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/hq-arrival-reloaded-joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/hq-arrival-reloaded-events.bin",
+            "sha256": "7229810bc5ead0c933a9ded28a12789e477664fdb73f433e2f3dfdc00dde3f09"
+          },
+          "expected_differences": [
+            {
+              "offset": 463,
+              "saved": 128,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/hq-arrival-reloaded-gold.bin",
+            "sha256": "e782033d067e6cfee9431cb63be3f386fdf5d812bb2002d8fe5af5e7026d3f98"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/hq-arrival-reloaded-names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/hq-arrival-reloaded-techs.bin",
+            "sha256": "36e2316c3f75a334e35ce8b23c922b3fff6447b1aed610bf20c03dddfdfc21ef"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/hq-arrival-reloaded-save_count.bin",
+            "sha256": "2b4c342f5433ebe591a1da77e013d1b72475562d48578dca8b84bac6651c3cb9"
+          },
+          "expected_differences": []
+        }
+      ]
+    },
+    {
+      "id": "early-arc-native-ds-absent-returned-cat",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-order/cat-order-game-saved.sav",
+        "sha256": "bbef132f113afa75a99293e9d5576058004543ca38580de53a8d9c07c08ebe19",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-order/cat-order-fresh-reload-events.bin",
+            "sha256": "b76d575903791c8d2a4b6fb23c15da9261d8d4eed5be49082eedb8d4732d32d1"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-order/cat-order-fresh-reload-inventory.bin",
+            "sha256": "7e7ae63c256bd0352013151e21ed0f518cccfcd5e141260ee3bac1ab947ae044"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-order/cat-order-fresh-reload-roster_joined.bin",
+            "sha256": "7581dd8ff804fbe519ec074484a3e9ee0f0a5a0d21c4df2e98f0936fdee94e73"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-order/cat-order-fresh-reload-gold.bin",
+            "sha256": "67f3b78be1abcf789ba8e3b174a41e54b417c8b3c1041dadd5e3db19d01730fb"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-order/cat-order-fresh-reload-names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-order/cat-order-fresh-reload-location_primary.bin",
+            "sha256": "3d2b893409e9a1275c1da4f693c60bfa023f86e1e1eca05430295e42c287442d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-order/cat-order-fresh-reload-location_secondary.bin",
+            "sha256": "7d30b1d63d860453c32f039fbb45579fcd584c2abbfd15433fd0c023d06206f5"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-order/cat-order-fresh-reload-location_tertiary.bin",
+            "sha256": "43be1172926e0f87cef883a18615676d2c1dd7d1435d21605e7d84af046a42bb"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-order/cat-order-fresh-reload-characters.bin",
+            "sha256": "e4ee37cf5c862be68d895ae9ef06c4dd9d6ffff53a9bb0299c3f14d82da48bd0"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-order/cat-order-fresh-reload-locals.bin",
+            "sha256": "24b43bd81b221d1f5671e26873d5755cf46f2b3e59856742b324c404d6b5e40d"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "save_process": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-order/walk-restart-process.json",
+          "sha256": "fd93536ad21973efafedc07d30462baf44ceb4b088031e234d8d0ec81198f88f"
+        },
+        "reload_process": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-order/cat-order-reload-process.json",
+          "sha256": "a0826116e9940889cdaf59fdbf4af0f55d54ce9b5eab9cd38323a3e069d8738c"
+        },
+        "capture_record": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-order/cat-order-fresh-reload.json",
+          "sha256": "c324fab5635045ef51b211e5664868366459d2eb3341c5d034a0d42c6cfb0796"
+        },
+        "save_flush": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-order/normal-save-flush.json",
+          "sha256": "790034212185ccdb9290d8bbf10411178e9bb75047987becbb5195e6a44d7e4d"
+        },
+        "save_cleanup": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-order/walk-restart-cleanup.json",
+          "sha256": "9e7b6ee52e7fb05d143c79a2fb5a3c247bbd0275abd5ed7a6e64d9df4bd84844"
+        },
+        "reload_cleanup": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-order/cat-order-reload-cleanup.json",
+          "sha256": "74514eef9db69a9cb50ea9151903388caf6706b0ebeb540fa92f51452558d378"
+        },
+        "native_input": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-fair-branches/refusal-sale-game-saved.sav",
+          "sha256": "6d09dd78d2ec553b31b207d5c57d69dce3fe742a89534023fe1fccbbc27a4cbf"
+        },
+        "lineage": "Native refusal-sale slot1 -> absent-cat interaction -> walked cat to girl and accepted return -> ordinary world slot1 save; save process stopped, fresh process loaded the same saved bytes and stopped. First unsaved trapped attempt was stopped and source restarted; see restart-decision.json.",
+        "limits": "Exact-region and fixture-specific observed-byte comparisons only; no normalized bytes, masks, conversion, or transport acceptance."
+      }
     }
   ]
 }

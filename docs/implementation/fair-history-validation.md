@@ -255,16 +255,22 @@ dialogue is dismissed. SNES reload is exact across ten regions; DS has nine
 exact regions and eight explicit character-byte differences in its tenth region.
 The earlier failed run remains qualified above; its captures are not replaced.
 
-A separate SNES control speaks to the girl without the cat, then returns it.
+Separate SNES and DS controls speak to the girl without the cat, then return it.
 The only event-buffer change at the completed return is `54:02→03`: returning
-the cat preserves the earlier absent-cat flag. All ten regions match after an
-ordinary save and fresh-process reload. The traced juror predicate gives the
+the cat preserves the earlier absent-cat flag. Both paired 512-byte event buffers
+match at the absent and returned boundaries. SNES reload matches ten regions; DS
+matches nine and retains eight explicit character differences in its tenth region.
+The traced juror predicate gives the
 absent-cat bit priority, but this branch has not reached the trial.
 
 Both campaign runs have reached Lucca's recruitment. Their complete event
 buffers differ only at the deliberate cat/candy bytes `54/55`; their other save
 regions are not asserted equivalent. SNES has additionally recruited Frog,
 completed the church-organ animation, and saved/reloaded that native checkpoint.
+Its later Headquarters save has eight exact regions and two fixture-specific
+observed-difference regions: third-location cache coordinates/facing refresh to
+the loaded position, and the traced save-point occupancy bit clears at the
+loaded off-tile position. These native observations do not widen write ownership.
 
 ## Remaining acceptance
 

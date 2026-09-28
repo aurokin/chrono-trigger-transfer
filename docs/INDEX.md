@@ -136,3 +136,6 @@ Duplicate phase plans and the second architecture task board were removed.
 Their implemented contracts remain in the operator guide, mapping matrix,
 implementation plan, and active task board; unique evidence and experiment
 methods remain in the research notes. Multi-game expansion stays deferred.
+
+- [Native trial and prison controls](../data/native_trial_controls.json): actual
+  choices, individual juror votes, parcel inventory deltas and repeat checks.

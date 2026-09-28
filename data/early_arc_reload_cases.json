@@ -2945,6 +2945,687 @@
         },
         "limits": "Eight exact regions. Three tertiary tuple differences, eight opaque character differences and two local-variable differences are recorded observations, not normalization rules. F3=00 remains bound; fresh reload can respawn Hall encounters. This save does not establish an encounter-free path to Yakra."
       }
+    },
+    {
+      "id": "early-arc-native-snes-prison-before-parcel",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/prison-before-parcel.srm",
+        "sha256": "c158177a8a17141cc4511a5bf9c3fe92f90e92a15151711bc0e332e23bc04dfc",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/prison-before-parcel-reloaded-location.bin",
+            "sha256": "008ebf202f94dcc8ad63d8aa741b4853bd9eb12b93ba67f0c9569feb2eead218"
+          },
+          "expected_differences": [
+            {
+              "offset": 12,
+              "saved": 20,
+              "runtime": 17
+            },
+            {
+              "offset": 13,
+              "saved": 31,
+              "runtime": 32
+            },
+            {
+              "offset": 14,
+              "saved": 1,
+              "runtime": 2
+            }
+          ]
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/prison-before-parcel-reloaded-inventory.bin",
+            "sha256": "3b99431582c4392efbe22f4c492fa1d8de40c0fb675a8fe548451e8d8fe14b4c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/prison-before-parcel-reloaded-characters.bin",
+            "sha256": "32e6f341b5519af09354263cdc13b9d601216f93353fa369f73db7d48758de83"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/prison-before-parcel-reloaded-roster.bin",
+            "sha256": "5989018f4e7df8f08dd75d78e842c5785f4e1214e48b70f9e6702109c4973a26"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/prison-before-parcel-reloaded-joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/prison-before-parcel-reloaded-events.bin",
+            "sha256": "468683c846ae7e05345d695f706d9e3649a9a29517653a1514485d26a9d3b8b9"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/prison-before-parcel-reloaded-gold.bin",
+            "sha256": "814b3f223f0b91e732298e7460d75d6a578645791d41c81f04ccc44bb944533a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/prison-before-parcel-reloaded-names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/prison-before-parcel-reloaded-techs.bin",
+            "sha256": "d03a2f14caa76a9073418e87bcf85c428f96f130e8c4c5abf6c29a6947c11dfb"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/prison-before-parcel-reloaded-save_count.bin",
+            "sha256": "9d1e0e2d9459d06523ad13e28a4093c2316baafe7aec5b25f30eba2e113599c4"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "Native ordinary-save fresh-process reload",
+        "save_process": {
+          "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/return-1000-world-reload-process.json",
+          "sha256": "712c797f470188d3685eb6cee469ca5d2c91fbbcf8ffaeb28d68389dedc4fc35"
+        },
+        "reload_process": {
+          "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/prison-before-parcel-reload-process.json",
+          "sha256": "da87084be4ac404d54adb513a6f2e50669af6a20ca127917f70ec770c8686850"
+        },
+        "save_metadata": {
+          "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/prison-before-parcel-save.json",
+          "sha256": "6cd07f975f3f1d907d7b367399b7b4a04e32f7f0d9d700bb523871e51652f4c1"
+        },
+        "native_report": {
+          "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/native-control-report.json",
+          "sha256": "abdb17ae0c498298d1d7340973861ffaccbdf179a2fabfe5a597de58869ae9fd"
+        },
+        "limits": "Only recorded comparisons. Pre-parcel third tuple changes during initialization; post-parcel all ten regions exact. No new ownership."
+      }
+    },
+    {
+      "id": "early-arc-native-snes-prison-after-parcel",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/prison-after-parcel.srm",
+        "sha256": "451c3d0473896655707dd0ec97d6bbfa97e566ea3d1cacff6a10812ea95356c2",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/prison-after-parcel-reloaded-location.bin",
+            "sha256": "008ebf202f94dcc8ad63d8aa741b4853bd9eb12b93ba67f0c9569feb2eead218"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/prison-after-parcel-reloaded-inventory.bin",
+            "sha256": "fdd0228e61037cb22bb66d7f861c0d5fa89c3a642b914c0cfc0caa7ace8ff1fb"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/prison-after-parcel-reloaded-characters.bin",
+            "sha256": "32e6f341b5519af09354263cdc13b9d601216f93353fa369f73db7d48758de83"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/prison-after-parcel-reloaded-roster.bin",
+            "sha256": "5989018f4e7df8f08dd75d78e842c5785f4e1214e48b70f9e6702109c4973a26"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/prison-after-parcel-reloaded-joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/prison-after-parcel-reloaded-events.bin",
+            "sha256": "4bb1107d8415b92bbc6ec2b613fbb109d882088edd0ef470b11d95e5bf2b4fbd"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/prison-after-parcel-reloaded-gold.bin",
+            "sha256": "814b3f223f0b91e732298e7460d75d6a578645791d41c81f04ccc44bb944533a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/prison-after-parcel-reloaded-names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/prison-after-parcel-reloaded-techs.bin",
+            "sha256": "d03a2f14caa76a9073418e87bcf85c428f96f130e8c4c5abf6c29a6947c11dfb"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/prison-after-parcel-reloaded-save_count.bin",
+            "sha256": "4d7b3ef7300acf70c892d8327db8272f54434adbc61a4e130a563cb59a0d0f47"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "Native ordinary-save fresh-process reload",
+        "save_process": {
+          "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/prison-before-parcel-reload-process.json",
+          "sha256": "da87084be4ac404d54adb513a6f2e50669af6a20ca127917f70ec770c8686850"
+        },
+        "reload_process": {
+          "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/prison-after-parcel-reload-process.json",
+          "sha256": "9057249ec09ff3c29c0e5a7f3b38b77e4466d89cb80dcae020e78aa52ab960fa"
+        },
+        "save_metadata": {
+          "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/prison-after-parcel-save.json",
+          "sha256": "e3f540db91bcdb6fc08b078c56421f1ce91d0b77e477e42edd8687bc87d05ae6"
+        },
+        "native_report": {
+          "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/native-control-report.json",
+          "sha256": "abdb17ae0c498298d1d7340973861ffaccbdf179a2fabfe5a597de58869ae9fd"
+        },
+        "limits": "Only recorded comparisons. Pre-parcel third tuple changes during initialization; post-parcel all ten regions exact. No new ownership."
+      }
+    },
+    {
+      "id": "early-arc-native-ds-rescue-world-aligned",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-rescue-aligned-game-saved.sav",
+        "sha256": "ae252b9d53d82d252eb08187469db6f60c00d8c9e085599806128b75cd472d71",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-rescue-aligned-fresh-reload-events.bin",
+            "sha256": "c48cfbbf6e77d396338e467a3440170244d19549a3caff8056d43038d5ffe47f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-rescue-aligned-fresh-reload-inventory.bin",
+            "sha256": "8d0c9160c5d95e917604b1431f53dba1458c890d79ea7ebdf3cff20d6a86016b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-rescue-aligned-fresh-reload-roster_joined.bin",
+            "sha256": "51a05b5d27444600698a89937796874608ebb0e1ea135a5234595cd30dce3423"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-rescue-aligned-fresh-reload-gold.bin",
+            "sha256": "f5efec3d3c2a170cf76cc2dbe626ff1469735628995b56f54af09eb77a582c94"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-rescue-aligned-fresh-reload-names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-rescue-aligned-fresh-reload-location_primary.bin",
+            "sha256": "6febba3c40b84ac7f88c50384c19a2f2f3eeda5bc8f7bbe3e720173a53cb793c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-rescue-aligned-fresh-reload-location_secondary.bin",
+            "sha256": "566087de31eb0f6e72df1c4b982ece6da9745f96f31b7fcbef6542f1ac1f2da5"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-rescue-aligned-fresh-reload-location_tertiary.bin",
+            "sha256": "2db3caf8611d9395ac7ceb3c98e8c0492a6dfe627655bb259bc4ec9bbf24a504"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-rescue-aligned-fresh-reload-characters.bin",
+            "sha256": "be9a21ee6667955f7167c7a96f965830e5a3e40d3d30d11052684f4c6b8b23f2"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-rescue-aligned-fresh-reload-techs.bin",
+            "sha256": "89c4c55dbfc0f822fbe74f204975a01b9605305219d396191951801ad516fc64"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-rescue-aligned-fresh-reload-locals.bin",
+            "sha256": "b5e7cefd0978439c0ef6692b63d335f5a43847be3cbf692a6e012090bf62e732"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "Native ordinary-save fresh-process reload",
+        "reload_process": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-rescue-aligned-reload-process.json",
+          "sha256": "d89b30940da94ba97db93c00adeff73e242ae8477b0cb4f2352c85a158cc5a04"
+        },
+        "save_capture": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-rescue-aligned-saved.json",
+          "sha256": "bd955fd2311ef62f4c1a5650d3d5f425b729ae65897b73e720f4143994a55a9e"
+        },
+        "comparison": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-rescue-aligned-reload-comparison.json",
+          "sha256": "91ff408ab60b89c8ae600ac31ff186f4a80968bbe494b9f8d44fb2470b02be5d"
+        },
+        "ancestry": "Initial rescue-world save landed at35,29 after exit input continued on world map; it is preserved separately. After fresh reload, three ordinary northward tiles and normal menu/save align this distinct checkpoint at35,26. No resource or story action intervened.",
+        "previous_checkpoint_process": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-rescue-reload-process.json",
+          "sha256": "346724243637e8e4c566179f0ba45991e8c8fd4c0cec28d449a26b68c33bbcb2"
+        },
+        "limits": "Ten exact regions; only eight explicitly recorded opaque character differences. No mask or ownership change."
+      }
+    },
+    {
+      "id": "early-arc-native-ds-marle-world",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-marle-game-saved.sav",
+        "sha256": "09f564d51c75ba6ef4fc0612955a5dc0d21951516e45a49b90711edda78e6eca",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-marle-fresh-reload-events.bin",
+            "sha256": "222503686c631b432bb9e1843a5e5af876dc24938ad7fbcabbd7c5f235065bf6"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-marle-fresh-reload-inventory.bin",
+            "sha256": "8d0c9160c5d95e917604b1431f53dba1458c890d79ea7ebdf3cff20d6a86016b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-marle-fresh-reload-roster_joined.bin",
+            "sha256": "96f5045ac544bec86092dbf4c5a2e755a02b2829097b3f9b8a6b410875de112f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-marle-fresh-reload-gold.bin",
+            "sha256": "f5efec3d3c2a170cf76cc2dbe626ff1469735628995b56f54af09eb77a582c94"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-marle-fresh-reload-names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-marle-fresh-reload-location_primary.bin",
+            "sha256": "6febba3c40b84ac7f88c50384c19a2f2f3eeda5bc8f7bbe3e720173a53cb793c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-marle-fresh-reload-location_secondary.bin",
+            "sha256": "566087de31eb0f6e72df1c4b982ece6da9745f96f31b7fcbef6542f1ac1f2da5"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-marle-fresh-reload-location_tertiary.bin",
+            "sha256": "b9de201ec4eddf7fa8694be8b0086f2d8647563c1ea7454ca9bd3e677f89648e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-marle-fresh-reload-characters.bin",
+            "sha256": "be9a21ee6667955f7167c7a96f965830e5a3e40d3d30d11052684f4c6b8b23f2"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-marle-fresh-reload-techs.bin",
+            "sha256": "89c4c55dbfc0f822fbe74f204975a01b9605305219d396191951801ad516fc64"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-marle-fresh-reload-locals.bin",
+            "sha256": "25056d5c88a903cc3f67fb4d2f03e440418139681d1b3f9b5ff71af8ec974fc9"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "Native ordinary-save fresh-process reload",
+        "reload_process": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-marle-reload-process.json",
+          "sha256": "435ad80c5d47d6c1cfa88f04d18fec26023c1302635a6503fe91e8cfd2398403"
+        },
+        "save_capture": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-marle-saved.json",
+          "sha256": "2da48f17efeb32c735e107f25c46d9b6eda92200877841b1c3d25f1e547024f6"
+        },
+        "comparison": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-marle-reload-comparison.json",
+          "sha256": "ff7a162f75376d8c60b20669c563efe776507002f59d9b148d59c4be51c38c26"
+        },
+        "limits": "Ten exact regions; eight explicit opaque character differences. Immediate world35,26 after Marle rejoins; no intervening battle/resource action."
+      }
     }
   ]
 }

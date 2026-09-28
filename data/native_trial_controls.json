@@ -1,0 +1,328 @@
+{
+  "version": 1,
+  "date": "2026-09-28",
+  "scope": "Independent native trial and first prison-parcel controls. Actual choices, votes, inventory deltas and normal-save reloads; no converted acceptance or new ownership.",
+  "cases": [
+    {
+      "platform": "snes",
+      "source_report": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/native-control-report.json",
+        "sha256": "abdb17ae0c498298d1d7340973861ffaccbdf179a2fabfe5a597de58869ae9fd"
+      },
+      "source_manifest": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/native-control-manifest.json",
+        "sha256": "75e1d432dcd33e45711547abf54b608af6d04203ae1993d3260649040cdc2c1c"
+      },
+      "method": {
+        "port": 55374,
+        "source": {
+          "path": "local-data/runtime-probe/fair-milestone-20260927/snes-runtime/arrival-world.srm",
+          "sha256": "df1d7b5174fd9a21dad7bb0a80f4a10e5822eca231acb8eec472f1f2e68550f8"
+        },
+        "controls": "Ordinary controller inputs through exact-ACK bounded RetroArchClient.step; read-only memory captures; normal selected-slot saves and fresh-process reloads. No cheats, savestates, RAM/save patches or converted native controls.",
+        "fast_forward": "Never toggled in early-arc runtime.",
+        "settings": "Normal Wait battle mode; speed8 for Nagaettes, changed to1 after post-organ checkpoint.",
+        "timing": "Logged step counters/elapsed times are frontend callback observations, not certified emulated FPS.",
+        "runtime_binary_sha256": "31936a0bfc3a2b35343331b6b1567e06af2e6c305a05c2f5dc2d83796dc8bab4"
+      },
+      "trial": {
+        "observations": {
+          "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/trial-observations-frozen.jsonl",
+          "sha256": "2f449afbf1f7a27838cdb26f71edcc873decc54240b2f880725ef6090ff95daa"
+        },
+        "answers": [
+          "I did.",
+          "Well...yes.",
+          "No.",
+          "Not at all."
+        ],
+        "answer_event50": 0,
+        "actual_votes": [
+          {
+            "stage": "juror_vote",
+            "order": 1,
+            "actual": "Not guilty.",
+            "screenshot": {
+              "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/screenshots/ct-fair-native-260927-232419.png",
+              "sha256": "10655098cdaa27bd41418e4c83f380e7808b179eed2ee649884fe2c488cf4f38"
+            },
+            "capture": {
+              "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/trial-vote-1-ram.json",
+              "sha256": "eb2e7fdbb136b474b3e28dc34c93204e72c0b334880ea20fddcdaf974541ce1c"
+            }
+          },
+          {
+            "stage": "juror_vote",
+            "order": 2,
+            "actual": "Not guilty.",
+            "screenshot": {
+              "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/screenshots/ct-fair-native-260927-232452.png",
+              "sha256": "a4f1477e67549dd47c651d33bc90686d2d927a573d2b973f2f741230728d3818"
+            },
+            "capture": {
+              "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/trial-vote-2-ram.json",
+              "sha256": "a0938d6d8a86310643cda043c0d5a69a59a11c64c014c3ef854966bfb66a8382"
+            }
+          },
+          {
+            "stage": "juror_vote",
+            "order": 3,
+            "actual": "Not guilty.",
+            "screenshot": {
+              "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/screenshots/ct-fair-native-260927-232515.png",
+              "sha256": "a5dfc14ff7bd0e7f94920daa21f094d9b321606b16b0ae8e8914fc085330291c"
+            },
+            "capture": {
+              "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/trial-vote-3-ram.json",
+              "sha256": "92670aedf461963507b0589aadfac57f5f098763e78cde2db9a3c19edd305049"
+            }
+          },
+          {
+            "stage": "juror_vote",
+            "order": 4,
+            "actual": "Not guilty.",
+            "screenshot": {
+              "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/screenshots/ct-fair-native-260927-232540.png",
+              "sha256": "b927d1f12b42d07fb5059bdaafb7736cd47b13df0cd26823100b6409fc542fca"
+            },
+            "capture": {
+              "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/trial-vote-4-ram.json",
+              "sha256": "a16fa5fa332f51d22503a646f117dfc92cc6c5dcc6d9e527513ed963d3023922"
+            }
+          },
+          {
+            "stage": "juror_vote",
+            "order": 5,
+            "actual": "Not guilty.",
+            "screenshot": {
+              "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/screenshots/ct-fair-native-260927-232603.png",
+              "sha256": "1b86c90931fb8ae8862e5692632e0cfe97f0fd78ae049f3a757e9648db6ea542"
+            },
+            "capture": {
+              "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/trial-vote-5-ram.json",
+              "sha256": "d1d10998d113d3aff5cc0d28bb29469f544f099d60daebb26b3555b61d5939ec"
+            }
+          },
+          {
+            "stage": "juror_vote",
+            "order": 6,
+            "actual": "Guilty.",
+            "screenshot": {
+              "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/screenshots/ct-fair-native-260927-232637.png",
+              "sha256": "c93df8b7eade8aea96974af34d9e107d427759958dbe96beb9cc28fd8612a966"
+            },
+            "capture": {
+              "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/trial-vote-6-ram.json",
+              "sha256": "226a48175e509563f3d79414ed0e45b50b67349ba640e86501c0ed92988cf4e4"
+            }
+          },
+          {
+            "stage": "juror_vote",
+            "order": 7,
+            "actual": "Not guilty.",
+            "screenshot": {
+              "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/screenshots/ct-fair-native-260927-232658.png",
+              "sha256": "1b86c90931fb8ae8862e5692632e0cfe97f0fd78ae049f3a757e9648db6ea542"
+            },
+            "capture": {
+              "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/trial-vote-7-ram.json",
+              "sha256": "c17d02644afb70d6d7c59b587982d49070e899710de7d9581520008a10056dca"
+            }
+          }
+        ],
+        "actual_guilty_count_event51": 1,
+        "actual_verdict": "The verdict is...not guilty!",
+        "sentence": "3 days solitary confinement",
+        "terminal_event59": 16,
+        "vote_phase_qualification": "During voting event59 remained03; prison arrival and final normal saves show10.",
+        "witnesses": [
+          "Girl: This nice man... He brought me my kitty.",
+          "Lunch owner: Him! He ate my lunch right off the table!"
+        ],
+        "flashbacks": [
+          "trial-contact-flashback",
+          "trial-lunch-flashback"
+        ]
+      },
+      "parcel": {
+        "map": 71,
+        "savepoint_xy": [
+          17,
+          32
+        ],
+        "literal_message": "Got1 Ether!",
+        "canonical_item_id": "C0",
+        "quantity_before": 1,
+        "quantity_after": 4,
+        "actual_grant": 3,
+        "inventory_region_saved_differences": [
+          {
+            "offset": "0x102",
+            "before": 1,
+            "after": 4
+          }
+        ],
+        "full512_event_saved_differences": [
+          {
+            "offset": "0x197",
+            "before": 3,
+            "after": 2
+          },
+          {
+            "offset": "0x19b",
+            "before": 0,
+            "after": 128
+          }
+        ],
+        "guard_loot_198_02": "unchanged; no guard defeat or loot interaction",
+        "interaction": "From19.3125,30.996 facingleft; south approach18,32.5 was blocked/out of interaction range.",
+        "qualification": "197 countdown change is retained as observed incidental progression, not assigned parcel ownership; rewardguard19B80 set. No HP/MP mug interaction."
+      },
+      "battle_lineage": {
+        "yakra": "First attempt won with six X-Strikes, one Slurp Cut and physical attacks. Five battle Tonics. No KO, revive, failed battle, or gameplay retry. Reward600G.",
+        "return_journey": "After frozen Marle checkpoint consumed last Shelter normally. Forest fights+120G,+75G; canyonfight+59G. Net return inventory gained2Tonics and1Ether through ordinary battle drops; no optional pickups/chests. Individual drop attribution not captured. 1000AD forestfight+48G, physical only.",
+        "resources_at_final": "4017G; final activeCrono100HP18MP; full mapped character/inventory/resources retained in captures."
+      },
+      "qualifications": [
+        "starting-reload capture is title-attract data and not a valid source-loaded control; use source-loaded instead.",
+        "organ-complete capture is mid-animation; organ-after-animation establishesFF10.",
+        "frog-recruited capture is mid-dialogue; final post-organ normal save establishes complete recruitment.",
+        "marle-recovery-observed capture is mid-dialogue story1C; marle-recovery-complete and marle-world establish21.",
+        "return-1000ad-arrival capture is portal animation story24; return-1000-world normal save establishes27.",
+        "prison-parcel-opened capture is an unsuccessful approach with no reward; prison-parcel-granted and prison-after-parcel establish actual reward.",
+        "C6 retreat probes stopped at y23.996 despite static exit y25; no pre-Yakra normal save is claimed. Earlier HQ normal save remains recovery boundary.",
+        "Immediate marle-world startup step was connection-refused before UDP ready; read-only PAUSED frame0 then established readiness before bounded startup retry.",
+        "Field reload differences explicitly enumerated in each case, never generic masks. Third location tuple refresh remains an interpretation.",
+        "Inherited names include blankCrono and alteredLucca suffix; no claim all names standard. Frog default was restored through ordinary name entry."
+      ],
+      "frozen_route_notes": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/route-notes-native-milestone.md",
+        "sha256": "0179079211a685b1de3f60da7725a90277e5fdd859f3c14923e2edea965ecb08"
+      },
+      "frozen_input_log": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/bounded-input-results-native-milestone.jsonl",
+        "sha256": "1727c994e537191e9ee1ccfedd499ed313a67e9c711094d2f0f445e59181c1c2"
+      },
+      "process_disposition": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/native-milestone-process-disposition.json",
+        "sha256": "fa582a86202a81d557a7185e2876914630d81d3c7cfd70f4ce4080abd28b19d5"
+      },
+      "before_parcel_save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/prison-before-parcel.srm",
+        "sha256": "c158177a8a17141cc4511a5bf9c3fe92f90e92a15151711bc0e332e23bc04dfc"
+      },
+      "after_parcel_save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/prison-after-parcel.srm",
+        "sha256": "451c3d0473896655707dd0ec97d6bbfa97e566ea3d1cacff6a10812ea95356c2"
+      },
+      "parcel_repeat_check": {
+        "source_report": {
+          "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/parcel-repeat-check.json",
+          "sha256": "cbeff90b17b8ec14797de0daa79d2ab28f0aeb88c3d0a1da95e621f5fac4c97e"
+        },
+        "method": "Same native fresh-reloaded process8762, ordinary controller movement and A interaction only; read-only full captures.",
+        "source_frozen_save": {
+          "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/prison-after-parcel.srm",
+          "sha256": "451c3d0473896655707dd0ec97d6bbfa97e566ea3d1cacff6a10812ea95356c2"
+        },
+        "initial_parcel_visibility": "Absent in screenshot234145, prior reward remained consumed after fresh process reload.",
+        "initial_xy": [
+          17.5,
+          32.99609375
+        ],
+        "interaction_xy": [
+          19.3125,
+          30.99609375
+        ],
+        "facing": "left",
+        "controls": [
+          {
+            "input": "right",
+            "frames": 35
+          },
+          {
+            "input": "up",
+            "frames": 32
+          },
+          {
+            "input": "left",
+            "frames": 6
+          },
+          {
+            "input": "A",
+            "frames": 6
+          },
+          {
+            "input": "neutral",
+            "frames": 120
+          }
+        ],
+        "total_step_frames": 199,
+        "observed_result": "No parcel/dialogue appeared; no second item grant. Inventory C0 Ether remained4. All ten mapped regions byte-exact across actual interaction; only savepoint latch1CF80 cleared during preceding walk.",
+        "deltas": {
+          "parcel-repeat-before to parcel-repeat-at-interaction": {
+            "inventory": [],
+            "events": [
+              {
+                "offset": 463,
+                "before": 128,
+                "after": 0
+              }
+            ],
+            "characters": [],
+            "gold": [],
+            "roster": [],
+            "joined": [],
+            "techs": [],
+            "names": [],
+            "save_count": [],
+            "location": []
+          },
+          "parcel-repeat-at-interaction to parcel-repeat-after": {
+            "inventory": [],
+            "events": [],
+            "characters": [],
+            "gold": [],
+            "roster": [],
+            "joined": [],
+            "techs": [],
+            "names": [],
+            "save_count": [],
+            "location": []
+          }
+        },
+        "captures": [
+          {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/parcel-repeat-before-ram.json",
+            "sha256": "ce3c4920bc1b0a7176902d2512efdc6ddc79cb0e4848eb279a6dbe7783950260"
+          },
+          {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/parcel-repeat-at-interaction-ram.json",
+            "sha256": "13da8a84ae46e9fde1a61747815fd40171c8cc97881180b4d9c80ef805e34568"
+          },
+          {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/parcel-repeat-after-ram.json",
+            "sha256": "ac2733f0c651f152137f737d5edacdc0ed8050220086786b1241b65d569c61ac"
+          }
+        ],
+        "screenshots": [
+          {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/screenshots/ct-fair-native-260927-234145.png",
+            "sha256": "230cf04c5d5d95b619d0dac96eefe92b014442e931fd0978e4289e94446942e0"
+          },
+          {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/screenshots/ct-fair-native-260927-234204.png",
+            "sha256": "581e865a9311372c56e625290eb01cb3d2580424244670c74b77ea4d1118cafc"
+          }
+        ],
+        "final_status": "GET_STATUS PAUSED Snes9x,ct-fair-native,crc32=2d206bf7,frame=877",
+        "frozen_prior_artifacts": "No prior frozen reports, manifests, normal saves or captures changed."
+      }
+    }
+  ],
+  "limits": [
+    "DS native counterpart is in progress.",
+    "Converted cat/candy swap remains a proposed experiment.",
+    "Prison countdown changes are incidental observations, not parcel-owned writes."
+  ]
+}

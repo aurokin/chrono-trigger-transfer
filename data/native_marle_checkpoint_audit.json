@@ -192,10 +192,215 @@
         }
       ],
       "keys_equal_including_positions": true
+    },
+    {
+      "source_report": {
+        "path": "local-data/runtime-probe/early-arc-20260928/native-marle-audit/ds.json",
+        "sha256": "ab02749ac66459edb5aa9dbff8e984497b0ee349a14d7b08ae5779cc18ec2f87"
+      },
+      "scope": "Read-only native post-rescue to post-Marle comparison at matched world35,26 stopping points; existing production normalization unchanged. No new fingerprint admission or ownership.",
+      "format": "ds-raw",
+      "method": {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/early-arc-20260928/native-marle-audit/compare.py",
+        "sha256": "c524cf11c5274d16f3d5efe9f0b138eebf2b45f4c700eec7b7ddc289629c1afb"
+      },
+      "production_fingerprint_source": {
+        "path": "src/saveconv/games/chrono_trigger/checkpoint_state.py",
+        "sha256": "1a86cd14e342c4cd867b16821af09fa9f4bb01eb129626752fb4c5444c22f2e8"
+      },
+      "before": {
+        "artifact": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-rescue-aligned-game-saved.sav",
+          "sha256": "ae252b9d53d82d252eb08187469db6f60c00d8c9e085599806128b75cd472d71"
+        },
+        "slot": 1,
+        "slot_sha256": "074dddb81475c628cd0c7bd335ff2c4cf54171afbe2d20bcf09b73b0e566a21f",
+        "checksum_valid": true,
+        "checkpoint": {
+          "fingerprint_sha256": "bf51c82774ba0177892f5d41b23b0031f5d5c91be38591ee73628421d5a6c83d",
+          "story_counter": 28,
+          "map_id": 497,
+          "x": 35,
+          "y": 26,
+          "roster": [
+            0,
+            2,
+            132,
+            132,
+            1,
+            128,
+            128,
+            128,
+            128
+          ],
+          "joined_mask": 232,
+          "queen_chamber_chest_open": false,
+          "queen_tower_chest_open": false,
+          "guardia_forest_power_tab_collected": false,
+          "hall_encounters_suppressed": false
+        },
+        "admitted_reference_names": [],
+        "inventory_errors": [],
+        "keys": [
+          {
+            "item_id": 20487,
+            "count": 1,
+            "index": 0
+          }
+        ],
+        "ordinary": [
+          {
+            "item_id": 1,
+            "count": 1,
+            "index": 0
+          },
+          {
+            "item_id": 189,
+            "count": 4,
+            "index": 0
+          },
+          {
+            "item_id": 199,
+            "count": 3,
+            "index": 2
+          }
+        ],
+        "location_hex": "f101231a012e78001f37009778001f1e002d000000000242"
+      },
+      "after": {
+        "artifact": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-marle-game-saved.sav",
+          "sha256": "09f564d51c75ba6ef4fc0612955a5dc0d21951516e45a49b90711edda78e6eca"
+        },
+        "slot": 1,
+        "slot_sha256": "5065172015315cb2d806f68faeca6f87c7ca564fd0b649483ad00513e8cac0fb",
+        "checksum_valid": true,
+        "checkpoint": {
+          "fingerprint_sha256": "28519462b253a687925ee47057d15d2b01d773de303104a3038bcfff1dc9d3c8",
+          "story_counter": 33,
+          "map_id": 497,
+          "x": 35,
+          "y": 26,
+          "roster": [
+            0,
+            2,
+            1,
+            132,
+            129,
+            128,
+            128,
+            128,
+            128
+          ],
+          "joined_mask": 232,
+          "queen_chamber_chest_open": false,
+          "queen_tower_chest_open": false,
+          "guardia_forest_power_tab_collected": false,
+          "hall_encounters_suppressed": false
+        },
+        "admitted_reference_names": [],
+        "inventory_errors": [],
+        "keys": [
+          {
+            "item_id": 20487,
+            "count": 1,
+            "index": 0
+          }
+        ],
+        "ordinary": [
+          {
+            "item_id": 1,
+            "count": 1,
+            "index": 0
+          },
+          {
+            "item_id": 189,
+            "count": 4,
+            "index": 0
+          },
+          {
+            "item_id": 199,
+            "count": 3,
+            "index": 2
+          }
+        ],
+        "location_hex": "f101231a012e78001f370097780025090a2d000000000242"
+      },
+      "raw_changed_byte_count": 17,
+      "fingerprint_retained_differences": [
+        {
+          "offset": 62,
+          "before": 3,
+          "after": 0,
+          "classification": "other_bound_byte"
+        },
+        {
+          "offset": 68,
+          "before": 132,
+          "after": 1,
+          "classification": "other_bound_byte"
+        },
+        {
+          "offset": 550,
+          "before": 3,
+          "after": 0,
+          "classification": "other_bound_byte"
+        },
+        {
+          "offset": 552,
+          "before": 28,
+          "after": 33,
+          "classification": "event"
+        },
+        {
+          "offset": 1078,
+          "before": 31,
+          "after": 37,
+          "classification": "location"
+        },
+        {
+          "offset": 1079,
+          "before": 30,
+          "after": 9,
+          "classification": "location"
+        },
+        {
+          "offset": 1080,
+          "before": 0,
+          "after": 10,
+          "classification": "location"
+        },
+        {
+          "offset": 3386,
+          "before": 132,
+          "after": 1,
+          "classification": "roster"
+        },
+        {
+          "offset": 3388,
+          "before": 1,
+          "after": 129,
+          "classification": "roster"
+        },
+        {
+          "offset": 8374,
+          "before": 0,
+          "after": 4,
+          "classification": "other_bound_byte"
+        }
+      ],
+      "full512_event_differences": [
+        {
+          "offset": 0,
+          "before": 28,
+          "after": 33
+        }
+      ],
+      "keys_equal_including_positions": true
     }
   ],
   "limits": [
-    "SNES complete; matching native DS pair still in progress.",
+    "Both native matched-coordinate pairs complete; DS retains three changed script-local bytes and one music-history byte beyond the six shared roster/location/story differences.",
     "Exact map coordinates do not imply equal third-location history.",
     "This research comparison is not converted-continuation acceptance."
   ]

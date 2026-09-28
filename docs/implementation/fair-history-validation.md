@@ -302,8 +302,12 @@ attempts stopped after one victory. The 200-point cap remains unverified.
 ## Remaining acceptance
 
 Expand controls to alternate cat orders, resource caps and native Cat Food/household
-dependencies. Actual trial observations and closure of the remaining indirect
-dependencies are still required before proposing transfer ownership. Any proposed
+dependencies. The [native trial record](../../data/native_trial_controls.json)
+now confirms the seven SNES votes (six innocent, one guilty), a three-Ether
+inventory increase, and no repeat grant after fresh reload. Its pre-parcel reload
+changes three third-location bytes; the post-parcel reload is exact across all
+ten regions. DS native trial and closure of remaining indirect dependencies
+are still required before admitting transfer ownership. Any proposed
 coupled write needs independent boundary
 review and converted continuation in both directions.
 

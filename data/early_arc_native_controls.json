@@ -302,6 +302,88 @@
         "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/pre-yakra-reload-process.json",
         "sha256": "c73706bf6c7f936b7759ba8892e7baf3017ed146817ee48be68e06555eff7db3"
       }
+    },
+    {
+      "platform": "snes",
+      "stage": "prison before parcel",
+      "chapter": 45,
+      "map_id": 71,
+      "position": [
+        17,
+        32
+      ],
+      "gold": 4017,
+      "save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/prison-before-parcel.srm",
+        "sha256": "c158177a8a17141cc4511a5bf9c3fe92f90e92a15151711bc0e332e23bc04dfc"
+      },
+      "reload": "early-arc-native-snes-prison-before-parcel",
+      "process": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/prison-before-parcel-reload-process.json",
+        "sha256": "da87084be4ac404d54adb513a6f2e50669af6a20ca127917f70ec770c8686850"
+      }
+    },
+    {
+      "platform": "snes",
+      "stage": "prison after parcel",
+      "chapter": 45,
+      "map_id": 71,
+      "position": [
+        17,
+        32
+      ],
+      "gold": 4017,
+      "save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/prison-after-parcel.srm",
+        "sha256": "451c3d0473896655707dd0ec97d6bbfa97e566ea3d1cacff6a10812ea95356c2"
+      },
+      "reload": "early-arc-native-snes-prison-after-parcel",
+      "process": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/prison-after-parcel-reload-process.json",
+        "sha256": "9057249ec09ff3c29c0e5a7f3b38b77e4466d89cb80dcae020e78aa52ab960fa"
+      }
+    },
+    {
+      "platform": "ds",
+      "stage": "Rescue and Frog farewell; aligned before-Marle world checkpoint",
+      "chapter": 28,
+      "map_id": 497,
+      "position": [
+        35,
+        26
+      ],
+      "gold": 3214,
+      "save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-rescue-aligned-game-saved.sav",
+        "sha256": "ae252b9d53d82d252eb08187469db6f60c00d8c9e085599806128b75cd472d71",
+        "slot": 1
+      },
+      "reload": "early-arc-native-ds-rescue-world-aligned",
+      "process": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-rescue-aligned-reload-process.json",
+        "sha256": "d89b30940da94ba97db93c00adeff73e242ae8477b0cb4f2352c85a158cc5a04"
+      }
+    },
+    {
+      "platform": "ds",
+      "stage": "Marle recovered; immediate matched world checkpoint",
+      "chapter": 33,
+      "map_id": 497,
+      "position": [
+        35,
+        26
+      ],
+      "gold": 3214,
+      "save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-marle-game-saved.sav",
+        "sha256": "09f564d51c75ba6ef4fc0612955a5dc0d21951516e45a49b90711edda78e6eca",
+        "slot": 1
+      },
+      "reload": "early-arc-native-ds-marle-world",
+      "process": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-marle-reload-process.json",
+        "sha256": "435ad80c5d47d6c1cfa88f04d18fec26023c1302635a6503fe91e8cfd2398403"
+      }
     }
   ],
   "remaining": "Native rescue, return, trial votes and prison award observations are in progress. Further checkpoints will extend this record. No equivalent-history claim: source fair choices and incidental route history deliberately differ.",
@@ -1569,7 +1651,41 @@
         "Native control only; no converted return or trial acceptance.",
         "Story21\u219227, event5A, Gate Key and active-party changes are observed together; event1EE also changes during the battle-containing interval. No standalone write ownership follows.",
         "Location histories remain bound."
-      ]
+      ],
+      "inventory_interval": {
+        "method": "Inspect the two hash-bound selected slots with the production inventory validator; compare item totals separately for ordinary items and keys.",
+        "differences": [
+          {
+            "group": "ordinary",
+            "snes_item_id": 189,
+            "before": 1,
+            "after": 3,
+            "delta": 2
+          },
+          {
+            "group": "ordinary",
+            "snes_item_id": 192,
+            "before": 0,
+            "after": 1,
+            "delta": 1
+          },
+          {
+            "group": "ordinary",
+            "snes_item_id": 200,
+            "before": 1,
+            "after": 0,
+            "delta": -1
+          },
+          {
+            "group": "keys",
+            "snes_item_id": 215,
+            "before": 0,
+            "after": 1,
+            "delta": 1
+          }
+        ],
+        "interpretation": "Shelter consumed; two Tonics and one Ether gained during the battle-containing return interval; Gate Key gained. No optional pickups are claimed. Individual battle-drop attribution was not captured."
+      }
     }
   }
 }

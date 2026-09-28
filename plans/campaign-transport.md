@@ -83,7 +83,7 @@ The next acceptance steps are:
    alone is not a complete trial history.
 3. Propose the smallest coherent ownership change, get independent boundary
    review, and verify converted continuation plus immediate save/reload in both
-   directions before implementing or advertising trial transport.
+   directions before shipping or advertising trial transport.
 
 The historical expanded reload record contains four cases: 38 exact regions and
 one fixture-specific observed-difference region. Its DS canyon run stalled before
@@ -168,9 +168,9 @@ The current [checkpoint set](../data/early_arc_native_controls.json) includes th
 recovered DS 600 AD and Lucca-recruited world save/reloads, plus SNES Headquarters
 arrival after completing the church organ. Separate branches
 on both platforms verify initial Pendant refusal followed by attempted sale.
-Eighteen cases pass 170 exact regions and twelve explicitly recorded difference regions:
-eight DS character regions, the native SNES Headquarters event and third-location
-cache changes, and the DS Hall tertiary tuple and locals. The DS world-save local
+Twenty-two cases pass 209 exact regions and fifteen explicitly recorded difference regions:
+ten DS character regions, the native SNES Headquarters event and third-location
+cache changes, the SNES pre-parcel third tuple, and the DS Hall tertiary tuple and locals. The DS world-save local
 buffers match exactly; the Hall save instead records two changed local bytes after
 initialization. Their individual meanings remain unresolved.
 Both platforms verify absent-cat then returned-cat order, retaining both flags;
@@ -195,9 +195,11 @@ minimized-window operation and fast-forward-ON behavior remain unverified.
 
 For the first trial controls, select answers that leave event `50=00`, then
 observe whether the seven votes match the independently traced predicates.
-The current fair histories predict one guilty vote on SNES and three on DS,
-with three versus one Ether award attempts. These are predictions until the
-trial and inventory outcomes are captured; both predicted verdicts are the same.
+The [native trial record](../data/native_trial_controls.json) confirms all seven
+SNES votes: innocent, innocent, innocent, innocent, innocent, guilty, innocent.
+Its parcel increases Ether from one to four; a fresh-reload repeat interaction
+grants nothing. Three guilty votes and one Ether remain predictions for DS.
+The verdict alone cannot distinguish these histories.
 
 After those observations, compare full event buffers, key inventory, party,
 location histories and retained metadata. A new same-stage or progression
@@ -212,10 +214,11 @@ outside the castle at world `(35,26)` on both sides of recovery. The
 [native comparison](../data/native_marle_checkpoint_audit.json) retains exactly
 six fingerprint differences: two party entries, three third-location-history
 bytes and the story counter. The full event buffer changes only `1C→21` at
-its counter byte; keys stay unchanged. The corresponding DS pair and actual
-trial observations remain in progress. SNES has also returned to 1000 AD, with
-all ten regions exact on a fresh world-save reload before the castle. No checkpoint
-admission follows.
+its counter byte; keys stay unchanged. The matching native DS pair is now frozen too: it retains those six shared
+changes plus three script-local bytes and one music-request-history byte. Its
+full event buffer also changes only the counter; keys remain unchanged. SNES
+has completed its return, trial and first parcel; DS trial remains in progress.
+No checkpoint admission follows.
 
 ### Candidate after native acceptance: cat and candy choices
 
@@ -227,8 +230,9 @@ keys, progression and location histories would remain bound and target-owned.
 The existing Cathedral progression planner is not the right contract for this
 same-stage experiment.
 
-Before implementation, freeze the matching DS checkpoint and observe both native
-trials and actual parcel inventory deltas. Recognition must reject accumulated
+Before admitting or shipping this capability, freeze the matching DS checkpoint
+and observe both native trials and actual parcel inventory deltas. Code and
+rejection tests may be prepared while the native control finishes. Recognition must reject accumulated
 answers, trial/replay phases, special-route state, collected parcels, active
 household updates, changed keys and unfamiliar opaque bytes. Do not clear any
 of those fields to make an input eligible. Preserve the existing fingerprint

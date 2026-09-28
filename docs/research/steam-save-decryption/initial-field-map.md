@@ -17,7 +17,7 @@ decryption or stable repeated offsets belong here.
 - Local game executable:
   [Chrono Trigger.exe](/home/auro/.var/app/com.valvesoftware.Steam/.local/share/Steam/steamapps/common/Chrono%20Trigger/Chrono%20Trigger.exe)
 - Local Steam crypto reference:
-  [ChronoCrypto.cpp](/home/auro/code/chrono_trigger_transfer/local-data/references/ChronoMod/ChronoCrypto.cpp)
+  [ChronoCrypto.cpp](../../../local-data/references/ChronoMod/ChronoCrypto.cpp)
 
 ## Repro Path
 

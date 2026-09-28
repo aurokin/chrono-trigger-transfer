@@ -13,7 +13,7 @@ Machine-readable source of truth:
 Supporting evidence:
 
 - [progression_band_model.json](../../src/saveconv/data/progression_band_model.json)
-- [real-save-validation.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/real-save-validation.md)
+- [real-save-validation.md](real-save-validation.md)
 - `local-data/agent-ingest/claude-findings/ct-012-progression-bands.md`
 - `local-data/agent-ingest/claude-findings/saves/fixtures.ds.manifest.json`
 

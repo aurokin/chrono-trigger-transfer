@@ -7,7 +7,7 @@ It deliberately stops short of semantic claims. The goal here is to capture
 repeatable change bands that are good next mapping targets.
 
 The follow-on note
-[record-table-notes.md](/home/auro/code/chrono_trigger_transfer/docs/research/steam-save-decryption/record-table-notes.md)
+[record-table-notes.md](record-table-notes.md)
 now tightens Candidate Band A into a fixed stepped table and refines the
 post-name region into packed words.
 
@@ -16,7 +16,7 @@ post-name region into packed words.
 - Decrypted archived slot payloads under:
   `local-data/rom-analysis/steam/decrypted/archive/`
 - First-pass field anchors in
-  [initial-field-map.md](/home/auro/code/chrono_trigger_transfer/docs/research/steam-save-decryption/initial-field-map.md)
+  [initial-field-map.md](initial-field-map.md)
 - Local helper for pairwise comparison:
   `local-data/rom-analysis/steam/scripts/compare_decrypted_slots.py`
 

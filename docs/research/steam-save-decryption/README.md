@@ -18,10 +18,10 @@ The goal is twofold:
 - Public community discussion shows recurring save-loss / cloud-sync pain, but
   no widely trusted Chrono Trigger Steam save editor or public save decryptor.
 - A local reference checkout now exists at
-  [local-data/references/ChronoMod](/home/auro/code/chrono_trigger_transfer/local-data/references/ChronoMod),
+  [local-data/references/ChronoMod](../../../local-data/references/ChronoMod),
   and it already contains a binary-derived crypto implementation for Steam
   asset files in
-  [ChronoCrypto.cpp](/home/auro/code/chrono_trigger_transfer/local-data/references/ChronoMod/ChronoCrypto.cpp).
+  [ChronoCrypto.cpp](../../../local-data/references/ChronoMod/ChronoCrypto.cpp).
 
 ## Current Evidence Snapshot
 
@@ -98,21 +98,21 @@ This stream covers:
 ## Relationship To The Rest Of The Repo
 
 This stream is still research, not contract. Findings stay under
-[docs/research/](/home/auro/code/chrono_trigger_transfer/docs/research) until
+[docs/research/](..) until
 they are corroborated and promoted through the existing implementation/data
 gate.
 
 The active work plan for this stream lives in
-[plan.md](/home/auro/code/chrono_trigger_transfer/docs/research/steam-save-decryption/plan.md).
+[plan.md](plan.md).
 
 The first repo-owned post-decrypt findings note now lives in
-[initial-field-map.md](/home/auro/code/chrono_trigger_transfer/docs/research/steam-save-decryption/initial-field-map.md).
+[initial-field-map.md](initial-field-map.md).
 
 The next structural-diff note now lives in
-[candidate-structure-notes.md](/home/auro/code/chrono_trigger_transfer/docs/research/steam-save-decryption/candidate-structure-notes.md).
+[candidate-structure-notes.md](candidate-structure-notes.md).
 
 The current stepped-record follow-on note now lives in
-[record-table-notes.md](/home/auro/code/chrono_trigger_transfer/docs/research/steam-save-decryption/record-table-notes.md).
+[record-table-notes.md](record-table-notes.md).
 
 The current end-of-pass blocker summary now lives in
-[blocker-ledger.md](/home/auro/code/chrono_trigger_transfer/docs/research/steam-save-decryption/blocker-ledger.md).
+[blocker-ledger.md](blocker-ledger.md).

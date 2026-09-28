@@ -35,7 +35,7 @@ hand Stream 1 and future controlled-fixture work a narrower search space.
 
 - Checksum-valid DS slot bytes extracted from the active archive working
   set listed in
-  [reverse-engineering-scoreboard.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/reverse-engineering-scoreboard.md).
+  [reverse-engineering-scoreboard.md](../implementation/reverse-engineering-scoreboard.md).
 - Per-slot known-field values from running
   `uv run ct-convert inspect-ds-raw ...` and parsing the JSON output.
 

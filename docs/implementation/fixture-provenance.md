@@ -36,10 +36,10 @@ uv run ct-convert snapshot-snes-raw local-data/saves/chrono-trigger-snes/example
 ## Manifest Shape
 
 The machine-readable contract is:
-- [fixture-manifest.schema.json](/home/auro/code/chrono_trigger_transfer/schemas/fixture-manifest.schema.json)
+- [fixture-manifest.schema.json](../../schemas/fixture-manifest.schema.json)
 
 An example shape lives at:
-- [fixture_manifest_example.json](/home/auro/code/chrono_trigger_transfer/data/fixture_manifest_example.json)
+- [fixture_manifest_example.json](../../data/fixture_manifest_example.json)
 
 Each fixture entry records:
 - `fixture_id`
@@ -71,8 +71,8 @@ family. Current valid values are:
 3. Add or update a sibling `fixtures.manifest.json`.
 4. Run `validate-fixture-manifest` before relying on the fixture in tests or docs.
 5. Promote the evidence:
-   - update [research-summary.md](/home/auro/code/chrono_trigger_transfer/docs/reference/research-summary.md) if the source changes confidence
-   - update [real-save-validation.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/real-save-validation.md) or [open-questions-and-experiments.md](/home/auro/code/chrono_trigger_transfer/docs/implementation/open-questions-and-experiments.md) when the fixture proves something specific
+   - update [research-summary.md](../reference/research-summary.md) if the source changes confidence
+   - update [real-save-validation.md](real-save-validation.md) or [open-questions-and-experiments.md](open-questions-and-experiments.md) when the fixture proves something specific
    - add regression coverage only for facts the fixture actually confirms
 
 For controlled pairs, also:

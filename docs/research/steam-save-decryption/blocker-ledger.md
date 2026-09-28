@@ -5,7 +5,7 @@ remaining blockers after continuing past the low-risk archive work instead of
 stopping on the first unresolved question.
 
 Blockers are grouped using the categories defined in
-[plan.md](/home/auro/code/chrono_trigger_transfer/docs/research/steam-save-decryption/plan.md).
+[plan.md](plan.md).
 
 ## Archive-Only Blockers
 

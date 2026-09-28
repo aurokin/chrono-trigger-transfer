@@ -171,7 +171,7 @@ Exit criteria:
 - Confirm whether save reads directly reuse the `ChronoMod`-visible crypto path
   or a sibling routine with the same key schedule.
 - Compare the save-path logic against
-  [ChronoCrypto.cpp](/home/auro/code/chrono_trigger_transfer/local-data/references/ChronoMod/ChronoCrypto.cpp)
+  [ChronoCrypto.cpp](../../../local-data/references/ChronoMod/ChronoCrypto.cpp)
   to identify exactly which parts of resource crypto and save crypto are shared
   and which are save-specific.
 
@@ -236,11 +236,11 @@ An autonomous pass should try to finish with:
 - Game install:
   [Chrono Trigger.exe](/home/auro/.var/app/com.valvesoftware.Steam/.local/share/Steam/steamapps/common/Chrono%20Trigger/Chrono%20Trigger.exe)
 - Steam modding reference:
-  [local-data/references/ChronoMod](/home/auro/code/chrono_trigger_transfer/local-data/references/ChronoMod)
+  [local-data/references/ChronoMod](../../../local-data/references/ChronoMod)
 - Existing Chrono Trigger save references:
-  [local-data/references/mcred-chrono-trigger-save-editor](/home/auro/code/chrono_trigger_transfer/local-data/references/mcred-chrono-trigger-save-editor)
+  [local-data/references/mcred-chrono-trigger-save-editor](../../../local-data/references/mcred-chrono-trigger-save-editor)
   and
-  [local-data/references/desukuran-sav3edit](/home/auro/code/chrono_trigger_transfer/local-data/references/desukuran-sav3edit)
+  [local-data/references/desukuran-sav3edit](../../../local-data/references/desukuran-sav3edit)
 
 ## Promotion Rules
 

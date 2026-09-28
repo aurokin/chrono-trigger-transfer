@@ -17,13 +17,13 @@ ownership.
 - Current summary artifact:
   `local-data/rom-analysis/steam/analysis/candidate-record-summary.json`
 - Prior notes:
-  [initial-field-map.md](/home/auro/code/chrono_trigger_transfer/docs/research/steam-save-decryption/initial-field-map.md)
+  [initial-field-map.md](initial-field-map.md)
   and
-  [candidate-structure-notes.md](/home/auro/code/chrono_trigger_transfer/docs/research/steam-save-decryption/candidate-structure-notes.md)
+  [candidate-structure-notes.md](candidate-structure-notes.md)
 - Cross-version reference points:
-  [file-format-ds.md](/home/auro/code/chrono_trigger_transfer/docs/reference/file-format-ds.md)
+  [file-format-ds.md](../../reference/file-format-ds.md)
   and
-  [file-format-snes.md](/home/auro/code/chrono_trigger_transfer/docs/reference/file-format-snes.md)
+  [file-format-snes.md](../../reference/file-format-snes.md)
 
 ## Repro Path
 
@@ -165,7 +165,7 @@ Follow-on DS alignment:
   but does not make either field write-owned
 
 See
-[ds-steam-gate-alignment.md](/home/auro/code/chrono_trigger_transfer/docs/research/ds-steam-gate-alignment.md)
+[ds-steam-gate-alignment.md](../ds-steam-gate-alignment.md)
 for the cross-version note.
 
 ## Localized Outlier Handling

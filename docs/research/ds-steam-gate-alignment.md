@@ -12,8 +12,8 @@ explicitly own a write.
 - DS fixture manifest under `local-data/agent-ingest/claude-findings/saves/`
 - Decrypted Steam archive under `local-data/rom-analysis/steam/decrypted/archive/`
 - Existing DS ROM/static notes:
-  - [nds-rom-analysis.md](/home/auro/code/chrono_trigger_transfer/docs/research/nds-rom-analysis.md)
-  - [action-replay-codes.md](/home/auro/code/chrono_trigger_transfer/docs/research/action-replay-codes.md)
+  - [nds-rom-analysis.md](nds-rom-analysis.md)
+  - [action-replay-codes.md](action-replay-codes.md)
 - Local-only generated reports:
   - `local-data/reports/reverse-engineering/gate-and-late-segments.md`
   - `local-data/reports/reverse-engineering/composite-gate-groups.md`

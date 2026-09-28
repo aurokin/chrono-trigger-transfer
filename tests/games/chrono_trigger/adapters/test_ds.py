@@ -2,6 +2,8 @@ from __future__ import annotations
 
 from typing import Any, cast
 
+import pytest
+
 from saveconv.games.chrono_trigger.adapters.ds import (
     CAT_FOOD_OFFSET,
     CHAR_ACCESSORY_OFFSET,
@@ -60,6 +62,7 @@ from saveconv.games.chrono_trigger.adapters.ds import (
     build_status_block_report,
     compute_slot_checksum,
     decode_character_status_blocks,
+    decode_ds_name,
     decode_ds_text,
     decode_party,
     decode_position,
@@ -324,6 +327,13 @@ def test_decode_slot_names_returns_seven_entries() -> None:
     assert len(names) == 7
     assert names[0] == "Crono"
     assert names[6] == "Magus"
+
+
+@pytest.mark.parametrize("text", ["", " ", "     ", "  ca", "ca  ", " A B "])
+def test_name_decoder_normalizes_only_entirely_ascii_blank_names(text: str) -> None:
+    encoded = _encode_ds_text(text)
+    assert decode_ds_text(encoded) == text
+    assert decode_ds_name(encoded) == (text if text.strip(" ") else "")
 
 
 def test_names_have_replacement_characters_detects_replacement_text() -> None:

@@ -498,10 +498,10 @@ def write_snes_slot_checksum(raw_bytes: bytes, slot_index: int) -> bytes:
 
 
 def decode_snes_name(name_bytes: bytes) -> str:
-    """Decode one 6-byte SNES name field into a Unicode string."""
+    """Decode the five glyph positions in a six-byte SNES name field."""
 
     decoded: list[str] = []
-    for value in name_bytes:
+    for value in name_bytes[: NAME_ENTRY_SIZE - 1]:
         if value == 0x00:
             break
         decoded.append(NAME_DECODE_TABLE.get(value, f"<0x{value:02X}>"))
@@ -511,7 +511,7 @@ def decode_snes_name(name_bytes: bytes) -> str:
 def encode_snes_name(text: str, *, length: int = NAME_ENTRY_SIZE) -> bytes:
     """Encode one Unicode name into the supported SNES save-name byte set."""
 
-    if length <= 0:
+    if length < 2:
         raise SnesAdapterError(f"invalid SNES name field length: {length}")
     encoded: list[int] = []
     index = 0
@@ -525,8 +525,14 @@ def encode_snes_name(text: str, *, length: int = NAME_ENTRY_SIZE) -> bytes:
             raise SnesAdapterError(f"unsupported SNES name character: {text[index]!r}")
         encoded.append(value)
         index += 1
-    if len(encoded) > length:
-        raise SnesAdapterError(f"SNES name exceeds field length: {len(encoded)} > {length}")
+    capacity = min(NAME_ENTRY_SIZE - 1, length - 1)
+    if len(encoded) > capacity:
+        raise SnesAdapterError(f"SNES name exceeds glyph capacity: {len(encoded)} > {capacity}")
+    # Native confirmation rejects zero-length names: dialogue expansion would
+    # decrement a zero byte count and read past the name. Backspace-created FF
+    # blanks are valid glyphs; use that native representation for an empty name.
+    if not encoded:
+        encoded = [0xFF] * capacity
     return bytes(encoded) + b"\x00" * (length - len(encoded))
 
 

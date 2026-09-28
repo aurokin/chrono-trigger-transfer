@@ -26,7 +26,7 @@ with the [DS adapter](../../src/saveconv/games/chrono_trigger/adapters/ds.py) an
 | Party slot 1 | `0x580` | `0x0D38` | Implemented | Active IDs `00..06`; inactive IDs `80..86` retain identity. Only template active positions are reordered. |
 | Party slot 2 | `0x581` | `0x0D39` | Implemented | Same verified roster ordering as slot 1 |
 | Party slot 3 | `0x582` | `0x0D3A` | Implemented | Same verified roster ordering as slot 1 |
-| Character names (7) | `0x5B0 + i*6` | `0x0C98 + i*16` | Implemented | Six SNES glyphs / ten Shift_JIS bytes; preserve individual unrepresentable template names with explicit loss |
+| Character names (7) | `0x5B0 + i*6` | `0x0C98 + i*16` | Implemented | Five SNES glyphs plus a terminator / ten Shift_JIS bytes; preserve individual unrepresentable template names with explicit loss |
 | Epoch name | `0x5B0 + 7*6` | `0x0D08` | Implemented | Treat as separate name field on DS |
 | Silver Points | `0x655` (u8) | `0x027A` (u8) | Read mapping confirmed; target preserved | Fair reward/spending state; transfer ownership pending |
 | Cat Food | `0x662` (u8) | `0x0287` (u8) | Read mapping confirmed; target preserved | Exists on both platforms; house/cat-state coupling pending |
@@ -244,6 +244,31 @@ The reverse input is the actual forward output's game-written DS descendant,
 not the independent DS control. Converted Cathedral revisits are tracked
 separately in [rescue transport validation](../../data/rescue_transport_validation.json);
 these observations do not admit arbitrary `0x1C` or post-Marle saves.
+
+## Bounded cat/candy history
+
+`chrono_trigger.ds.cat_candy_experimental` and
+`chrono_trigger.snes.cat_candy_experimental` exchange only these same-stage bits:
+
+| Meaning | SNES slot offset/mask | DS slot offset/mask |
+|---|---|---|
+| Both cat-history bits | `0x657 & 03` | `0x27C & 03` |
+| Candy complaint and testimony-flow latch | `0x658 & 30` | `0x27D & 30` |
+
+They require one of four exact reviewed post-Marle fingerprints: native and
+normal game-written swapped-history variants on each platform. Both source and
+target roles are bounded. Existing normalization is unchanged; no unknown byte,
+location history, key, household state or other fair flag becomes variable.
+The complete ordinary player-state plan must succeed, including source-exact
+ordinary inventory, with no reported loss and a play-time write. Whole-second
+conversion remains derived. Checkpoint advancement cannot be combined with
+this capability. Story, availability and position stay with the template.
+
+[Validation](../implementation/cat-candy-transport-validation.md) separates native
+controls, direct converted continuations and the actual game-written round trip.
+Both converted directions and the game-written SNES → DS → SNES route pass
+return travel, trial, first parcel and repeat after reload. This is not general
+fair-history transport.
 
 ## DS → SNES boundary
 

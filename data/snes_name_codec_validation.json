@@ -1,0 +1,371 @@
+{
+  "version": 1,
+  "scope": "SNES name-output safety: native blank encoding and five-glyph capacity.",
+  "static_evidence": {
+    "source_report": {
+      "path": "local-data/runtime-probe/early-arc-20260928/name-codec-audit/report.json",
+      "sha256": "7339c890303a267d2f0cc3e96bfb7af88bcaa5c4a1bb0a484f22f0d5be883479"
+    },
+    "method": {
+      "path": "local-data/runtime-probe/early-arc-20260928/name-codec-audit/audit.py",
+      "sha256": "5bd1823d92274ebfabec741b56653d2e1f1c1d62bc1fdfa6b0f180db9ea6827e"
+    },
+    "provenance": {
+      "path": "local-data/runtime-probe/early-arc-20260928/name-codec-audit/provenance.json",
+      "sha256": "050763048421fd4bfd0246a99d8ca67c48137416d5e5af5436a8603aa14216c1"
+    },
+    "version": 1,
+    "scope": "Static pinned SNES US1.0 name-codec diagnosis. No emulator, payload mutations, or dynamic instruction trace.",
+    "rom": {
+      "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/content/ct-fair-native.sfc",
+      "sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9"
+    },
+    "rom_crc32": "2D206BF7",
+    "routines": [
+      {
+        "name": "PC-name expansion",
+        "cpu_start": "0xc25b15",
+        "cpu_end_exclusive": "0xc25b3b",
+        "file_offset": 154389,
+        "length": 38,
+        "sha256": "f986faf29a60250737b329fd95ffb90f2646c70b7579a4eb40194bcac55261b0"
+      },
+      {
+        "name": "Name length, max5",
+        "cpu_start": "0xc25d45",
+        "cpu_end_exclusive": "0xc25d56",
+        "file_offset": 154949,
+        "length": 17,
+        "sha256": "a066feb77f38b2731954b6cf11c77b7220ce16654b4fb4da04b35d866b05e495"
+      },
+      {
+        "name": "Substring playback/count dispatch",
+        "cpu_start": "0xc25bf5",
+        "cpu_end_exclusive": "0xc25c3e",
+        "file_offset": 154613,
+        "length": 73,
+        "sha256": "8ec513d59d5ea29c4be36000984abaf81c99a6d146f65e9b3d41a4fd87cc65db"
+      },
+      {
+        "name": "Glyph addressing/width",
+        "cpu_start": "0xc25dc4",
+        "cpu_end_exclusive": "0xc25e36",
+        "file_offset": 155076,
+        "length": 114,
+        "sha256": "1c5808ae67983f6056c40966d1ff0440d64159e7a3006b76fd299afaf224d6eb"
+      },
+      {
+        "name": "Packed extra glyph row",
+        "cpu_start": "0xc25e89",
+        "cpu_end_exclusive": "0xc25eaf",
+        "file_offset": 155273,
+        "length": 38,
+        "sha256": "335e6d9825fc104da0da382e5c59dc9ca64e102e8194380f1a97c02b6b137d57"
+      },
+      {
+        "name": "Native name commit",
+        "cpu_start": "0xc2e363",
+        "cpu_end_exclusive": "0xc2e390",
+        "file_offset": 189283,
+        "length": 45,
+        "sha256": "75477dab5b2a977ad6e954d26aee5ccb271fdc1ad9a8119dd7f328d7ed95ed07"
+      },
+      {
+        "name": "Native name normalization",
+        "cpu_start": "0xc2e390",
+        "cpu_end_exclusive": "0xc2e3e0",
+        "file_offset": 189328,
+        "length": 80,
+        "sha256": "11c8cafdfbb36cc87ca8ae032f6d64460e0c445a0f0ebca94d6fe3faa06b5ed9"
+      },
+      {
+        "name": "Native backspace",
+        "cpu_start": "0xc2e2f4",
+        "cpu_end_exclusive": "0xc2e310",
+        "file_offset": 189172,
+        "length": 28,
+        "sha256": "a9eb4b72f28a3f4f770f128b41bb2bef10d85188c7da994ac8a9fe2def2d6efb"
+      },
+      {
+        "name": "Native naming keyboard",
+        "cpu_start": "0xffc9ac",
+        "cpu_end_exclusive": "0xffc9fc",
+        "file_offset": 4180396,
+        "length": 80,
+        "sha256": "17ccfdd8c01bcbcc9c028721f191776b316f3f31298e3a3a3a64a800daf42c85"
+      }
+    ],
+    "verified_instruction_sites": [
+      {
+        "file_offset": 154949,
+        "cpu_address": "0xc25d45",
+        "decoded": "LDY immediate zero"
+      },
+      {
+        "file_offset": 154954,
+        "cpu_address": "0xc25d4a",
+        "decoded": "CMP zero; BEQ return length"
+      },
+      {
+        "file_offset": 154959,
+        "cpu_address": "0xc25d4f",
+        "decoded": "CPY five; BCC scan"
+      },
+      {
+        "file_offset": 154415,
+        "cpu_address": "0xc25b2f",
+        "decoded": "JSR measure name; STA023A"
+      },
+      {
+        "file_offset": 154424,
+        "cpu_address": "0xc25b38",
+        "decoded": "Unconditional JMP substring playback"
+      },
+      {
+        "file_offset": 154613,
+        "cpu_address": "0xc25bf5",
+        "decoded": "Load first substring byte before count check"
+      },
+      {
+        "file_offset": 154642,
+        "cpu_address": "0xc25c12",
+        "decoded": "JSR emit glyph"
+      },
+      {
+        "file_offset": 154647,
+        "cpu_address": "0xc25c17",
+        "decoded": "DEC8 substring count; BEQ zero"
+      },
+      {
+        "file_offset": 155172,
+        "cpu_address": "0xc25e24",
+        "decoded": "SBC glyph base A0"
+      },
+      {
+        "file_offset": 155176,
+        "cpu_address": "0xc25e28",
+        "decoded": "Load width table C260E6 indexed"
+      },
+      {
+        "file_offset": 189302,
+        "cpu_address": "0xc2e376",
+        "decoded": "Load normalized first byte; BNE copy"
+      },
+      {
+        "file_offset": 189307,
+        "cpu_address": "0xc2e37b",
+        "decoded": "Return FF for zero candidate"
+      },
+      {
+        "file_offset": 189184,
+        "cpu_address": "0xc2e300",
+        "decoded": "Backspace uses FF"
+      },
+      {
+        "file_offset": 189368,
+        "cpu_address": "0xc2e3b8",
+        "decoded": "Trailing EF normalization compare"
+      },
+      {
+        "file_offset": 189381,
+        "cpu_address": "0xc2e3c5",
+        "decoded": "Leading EF normalization sentinel"
+      }
+    ],
+    "glyphs": [
+      {
+        "code": "0xef",
+        "main_offset": 4142792,
+        "main_length": 24,
+        "packed_extra_offset": 4146056,
+        "packed_extra_length": 24,
+        "selected_nibble": "low",
+        "main_all_zero": true,
+        "used_extra_all_zero": true,
+        "width_index": 79,
+        "width": 4
+      },
+      {
+        "code": "0xff",
+        "main_offset": 4143176,
+        "main_length": 24,
+        "packed_extra_offset": 4146248,
+        "packed_extra_length": 24,
+        "selected_nibble": "low",
+        "main_all_zero": true,
+        "used_extra_all_zero": true,
+        "width_index": 95,
+        "width": 4
+      },
+      {
+        "code": "0x0",
+        "main_offset": 4137056,
+        "main_length": 24,
+        "packed_extra_offset": 4143200,
+        "packed_extra_length": 24,
+        "selected_nibble": "high",
+        "main_all_zero": true,
+        "used_extra_all_zero": true,
+        "width_index": 96,
+        "width": 173
+      }
+    ],
+    "native_keyboard": {
+      "space_code": "EF",
+      "entry_index": 79
+    },
+    "name_comparison": [
+      {
+        "name_slot": "Crono",
+        "native_bytes": "ffffffffff00",
+        "roundtrip_bytes": "000000000000",
+        "native_measured_length": 5,
+        "roundtrip_measured_length": 0
+      },
+      {
+        "name_slot": "Lucca",
+        "native_bytes": "ffffffbcba00",
+        "roundtrip_bytes": "efefefbcba00",
+        "native_measured_length": 5,
+        "roundtrip_measured_length": 5
+      }
+    ],
+    "logical_steps": {
+      "ordinary_spaces": [
+        "The80-entry native naming keyboard offers EF at index79.",
+        "Name normalizer strips leading/trailing EF; internal EF remains after the first non-EF glyph.",
+        "Backspace writes FF. The normalizer does not classify FF as its EF sentinel, so FF can remain in saved names.",
+        "Field-dialogue renderer draws bothEF/FF as blank4-pixel glyphs. Their bitmap/width semantics match in this path; no evidence EF causes the scattered glyphs."
+      ],
+      "nonempty_invariant": [
+        "Native commit tests normalized candidate byte0.",
+        "A zero first byte returnsFF failure instead of copying; a nonzero first byte permits the subsequent6-byte copy.",
+        "Frozen native blank Crono is fiveFF bytes plus00 and measures5; it is visually blank without a zero-length expansion."
+      ],
+      "empty_underflow": [
+        "C25D45 returns0 for a name whose first byte is00.",
+        "C25B2F stores the0 length in023A, then C25B38 unconditionally jumps to substring playback.",
+        "C25BF5 reads the first byte; C25C12 emits it as a glyph before any length-zero check.",
+        "C25C17 decrements8-bit023A:0 becomesFF. Playback therefore continues beyond the name buffer; it is not a safe empty-string operation.",
+        "The zero glyph also uses wrapped width index60, yielding173 in this ROM rather than the4-pixel blank width.",
+        "The renderer may consume additional bytes for extendedglyph01/02; do not simplify the overread to an exact256-byte span without a dynamic trace."
+      ],
+      "five_glyph_cap": [
+        "Name length scan incrementsY and checksY<5; sixthbyte is never part of field-dialogue name expansion.",
+        "Native naming input clamps the insertion position to0..4; the saved entry has6bytes with terminator capacity.",
+        "A six-glyph codec output cannot be represented fully by this path."
+      ]
+    },
+    "minimal_fix_opinion": {
+      "recommendation": "Encode canonical empty as native FF FF FF FF FF 00 and reject outputs needing more than5encoded glyphs; preserve normal EF space encoding.",
+      "basis": "Matches the frozen native blank spelling, avoids zero-length expansion, preserves native dialogue length bounds without broad codec rewrite.",
+      "qualification": "Five encoded glyphs is the evidence-backed limit; byte tokens and Unicode character count are not automatically interchangeable. Existing strict/loss behavior should report unrepresentable names rather than silently truncate.",
+      "remaining_acceptance": "Regenerate the actual roundtrip through production conversion, normal immediate save/freshreload, and visually check dialogue containing the formerly empty name. Static evidence alone does not authenticate the exact screenshot corruption path."
+    },
+    "symptom_screenshot": {
+      "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-runtime/screenshots/ct-roundtrip-260928-010832.png",
+      "sha256": "a546b956b574ea8b28a0162081082902da2ccfaf109521ba9e60f423a22423fd"
+    },
+    "limits": [
+      "No running emulator was inspected or changed.",
+      "Field-dialogue glyph equivalence does not prove all menu/font contexts identical.",
+      "No dynamic CPU trace ties a particular screen artifact to one instruction; zero-length underflow is a concrete static bug and strong explanation.",
+      "Existing docs claimed EFspace; the pinned native keyboard supports that claim. The unrelated allzero-name write violates the native invariant."
+    ]
+  },
+  "implementation": {
+    "empty_name_bytes": "FF FF FF FF FF 00",
+    "max_encoded_glyphs": 5,
+    "space_encoding": "EF remains supported; field-dialogue EF/FF glyphs are both blank and width4.",
+    "unrepresentable_policy": "Preserve target name with explicit loss under ordinary profiles; coupled history profiles reject incomplete/lossy name transfer.",
+    "source_decoding": "Read at most five encoded glyph positions, stopping earlier at00. Old unterminated sixth glyphs are outside the verified native-name/field-dialogue capacity and cannot become visible DS text.",
+    "source_decode_regression": "Full-direction regression converts an old six-nonzero-byte ABCDEF field to canonical/rendered ABCDE; output encoding still rejects new six-glyph names."
+  },
+  "legacy_runtime": {
+    "report": {
+      "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-runtime/interim-report.json",
+      "sha256": "85e09e17defa53573ee1b6f592f3bf3dd33906617a0eb0e0e071d7e63d137a44"
+    },
+    "status": "Initial/immediate/return-world byte comparisons passed, but visible name-display acceptance failed. Trial/parcel not attempted.",
+    "qualification": "Static zero-length underflow is concrete; exact dynamic CPU attribution of screenshot glyphs was not traced."
+  },
+  "corrected_output": {
+    "file": {
+      "path": "local-data/runtime-probe/early-arc-20260928/cat-candy-converted/roundtrip-name-fixed.srm",
+      "sha256": "e6149da383906828810ad9f589bf7c52810c1b245c444287e505430cb8bfc0be"
+    },
+    "report": {
+      "path": "local-data/runtime-probe/early-arc-20260928/cat-candy-converted/roundtrip-name-fixed-report.json",
+      "sha256": "9651a76aa4a7df38894a6a6dd65eca8eec46a1b4fbd1964af966767cf67c7bc8"
+    },
+    "plan": {
+      "path": "local-data/runtime-probe/early-arc-20260928/cat-candy-converted/roundtrip-name-fixed-plan.json",
+      "sha256": "088bd923b359120dcf402c5512fb033a53de36ee1910a734212c3d1cce419292"
+    },
+    "native_comparison": {
+      "path": "local-data/runtime-probe/early-arc-20260928/cat-candy-converted/roundtrip-name-fixed-native-comparison.json",
+      "sha256": "88e2f89dd5fe4c10ab3da71b0361c021931c13861dff192a5baa4d1078d0308e"
+    },
+    "changed_offsets_from_legacy": [
+      1456,
+      1457,
+      1458,
+      1459,
+      1460,
+      8176,
+      8177
+    ],
+    "qualification": "Only Crono blank spelling and selected checksum differ from the retired output. Actual game-written DS source and native SNES template unchanged.",
+    "installed_output": {
+      "path": "local-data/runtime-probe/early-arc-20260928/cat-candy-converted/installed-roundtrip-name-fixed.srm",
+      "sha256": "e6149da383906828810ad9f589bf7c52810c1b245c444287e505430cb8bfc0be"
+    },
+    "installed_output_matches_checkout": true
+  },
+  "runtime_status": "Passed original load, immediate normal save/fresh reload, visually clean gate/escort dialogue and returned-world save/fresh reload. Trial/parcel continuation recorded separately.",
+  "corrected_runtime": {
+    "source_report": {
+      "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-fixed-runtime/name-regression-report.json",
+      "sha256": "c6e7cea2e27df003c6d90d951fee94eb43df9189cefabb8155a017aef544f85d"
+    },
+    "screenshots": [
+      {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-fixed-runtime/screenshots/ct-roundtrip-260928-012943.png",
+        "sha256": "2aeb69b7add75e3b4585f72ebac18f9993f13187f9a7570d328482769154592d"
+      },
+      {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-fixed-runtime/screenshots/ct-roundtrip-260928-012953.png",
+        "sha256": "c77362f10142bca25498db872e0d7d89da388bd6bf0d178a330b526d472e5b18"
+      },
+      {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-fixed-runtime/screenshots/ct-roundtrip-260928-013044.png",
+        "sha256": "08346f000ad68f9761d78b5a5b0a85485284bfa3e180c5b3a9a3488ddd9c61ce"
+      },
+      {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-fixed-runtime/screenshots/ct-roundtrip-260928-013108.png",
+        "sha256": "0fd990c567cb5d7b9be2cd6810d3eeb7acf8752db13258582bff8f500c943037"
+      },
+      {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-fixed-runtime/screenshots/ct-roundtrip-260928-013151.png",
+        "sha256": "0a9497d482d77c1a2d92ed2afc51d1f571e0721c15eee0da7caa16a9d80eadec"
+      },
+      {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-fixed-runtime/screenshots/ct-roundtrip-260928-013210.png",
+        "sha256": "0a9497d482d77c1a2d92ed2afc51d1f571e0721c15eee0da7caa16a9d80eadec"
+      }
+    ],
+    "reload_cases": [
+      "cat-candy-roundtrip-name-fixed-input",
+      "cat-candy-roundtrip-name-fixed-immediate",
+      "cat-candy-roundtrip-name-fixed-return-world"
+    ],
+    "exact_regions": 30,
+    "qualification": "Process originally loaded the earlier corrected SNES output; production reverse from corrected game-written DS later produced identical full-file bytes. This is not a second initial load.",
+    "frozen_report_correction": "Frozen name-regression report says32768 bytes; actual full save is8192 bytes, and all8192 compare equal.",
+    "independent_ancestry_equivalence": {
+      "path": "local-data/runtime-probe/early-arc-20260928/name-codec-audit/equivalence-final-review.json",
+      "sha256": "083700a9a79c2f6a568ac56e6aa7c0287895529143a2bef9877dcfa5e189df78"
+    }
+  },
+  "completed_route_record": "data/cat_candy_transport_validation.json#/converted_roundtrip"
+}

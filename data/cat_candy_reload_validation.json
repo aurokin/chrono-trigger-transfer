@@ -1,0 +1,3794 @@
+{
+  "version": 1,
+  "scope": "offline captured-byte comparisons; no emulator operation or gameplay validation",
+  "passed": true,
+  "cases": [
+    {
+      "id": "cat-candy-snes-converted-input",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-input.srm",
+        "sha256": "5bc7efd1a305662de7c39fc1417668d0efefda12d5dd386de318aa477e00231e",
+        "slot": 1
+      },
+      "evidence": {
+        "kind": "Converted output fresh load",
+        "process": {
+          "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-input-process.json",
+          "sha256": "a73b137beb77c2196ed862019a8762367d47bb0e0d2b87b9b7ca3dcd8ad98008"
+        },
+        "limits": "Ten exact regions. Source slot1 explicitly selected; template menu initially highlighted slot3. No travel, items or resource action before immediate save."
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-input-loaded-location.bin",
+            "sha256": "961be9140656ebe75a5fe2d5a7e646f854f1856d39cf120cab1b42ea1744ec1e"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-input-loaded-inventory.bin",
+            "sha256": "59508d6d690251b685bb59955a3dd69fc15ae659a60a673a3c19c24b6714e508"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-input-loaded-characters.bin",
+            "sha256": "000a90bfd6229f0984c71f5fe17afa33f87e420eaa224ae56f94ce636324234d"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-input-loaded-roster.bin",
+            "sha256": "b259768124fda2cc817655d95cd82c4179c00807332f9740d39dbe5e2be12d76"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-input-loaded-joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-input-loaded-events.bin",
+            "sha256": "114a0b361669d904cdbb86cc70f31fca1a2911dd55dc97c73100f709845c0012"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-input-loaded-gold.bin",
+            "sha256": "579ab2ac3bb9c5235a461e071b2d217774996170246d5156cdd0440f4f04d57a"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-input-loaded-names.bin",
+            "sha256": "c5ee6abae92a2eeda5e5dcd57152a35d1762963f2146a05bcaed47c04fb46663"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-input-loaded-techs.bin",
+            "sha256": "89c4c55dbfc0f822fbe74f204975a01b9605305219d396191951801ad516fc64"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-input-loaded-save_count.bin",
+            "sha256": "e7cf46a078fed4fafd0b5e3aff144802b853f8ae459a4f0c14add3314b7cc3a6"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "cat-candy-snes-converted-immediate",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-immediate.srm",
+        "sha256": "20aecc2e2289001f1ce3dd4430d686d4942f17f4f892229c7f5556f85ffc7030",
+        "slot": 1
+      },
+      "evidence": {
+        "kind": "Immediate normal save and fresh-process reload before map transition",
+        "process": {
+          "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-immediate-reload-process.json",
+          "sha256": "daf59c2f2a588af40159c1ae42a7991c7346a0ccabeb0aaa0857e4fde9776fac"
+        },
+        "limits": "Ten exact regions. Source slot1 explicitly selected; template menu initially highlighted slot3. No travel, items or resource action before immediate save."
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-immediate-reloaded-location.bin",
+            "sha256": "961be9140656ebe75a5fe2d5a7e646f854f1856d39cf120cab1b42ea1744ec1e"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-immediate-reloaded-inventory.bin",
+            "sha256": "59508d6d690251b685bb59955a3dd69fc15ae659a60a673a3c19c24b6714e508"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-immediate-reloaded-characters.bin",
+            "sha256": "000a90bfd6229f0984c71f5fe17afa33f87e420eaa224ae56f94ce636324234d"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-immediate-reloaded-roster.bin",
+            "sha256": "b259768124fda2cc817655d95cd82c4179c00807332f9740d39dbe5e2be12d76"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-immediate-reloaded-joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-immediate-reloaded-events.bin",
+            "sha256": "114a0b361669d904cdbb86cc70f31fca1a2911dd55dc97c73100f709845c0012"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-immediate-reloaded-gold.bin",
+            "sha256": "579ab2ac3bb9c5235a461e071b2d217774996170246d5156cdd0440f4f04d57a"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-immediate-reloaded-names.bin",
+            "sha256": "c5ee6abae92a2eeda5e5dcd57152a35d1762963f2146a05bcaed47c04fb46663"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-immediate-reloaded-techs.bin",
+            "sha256": "89c4c55dbfc0f822fbe74f204975a01b9605305219d396191951801ad516fc64"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-immediate-reloaded-save_count.bin",
+            "sha256": "ef6cbd2161eaea7943ce8693b9824d23d1793ffb1c0fca05b600d3899b44c977"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "cat-candy-ds-immediate-game-written",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-runtime/immediate-game-saved.sav",
+        "sha256": "7d713dc7b3c0a64d3b4407ae31cebf0170f0bbd563f1f74c818cc0f882aa5271",
+        "slot": 1
+      },
+      "evidence": {
+        "kind": "Immediate normal save and fresh-process reload before map transition",
+        "report": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-runtime/immediate-report.json",
+          "sha256": "fab94a6717497494186309e97ac02c565e1f0a6828d7ca9e48bde5cbc8d4a783"
+        },
+        "process": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-runtime/immediate-reload-process.json",
+          "sha256": "c6b8a67bae72f2d703b41be4097739089b4fabefbcac6c7cc9d5bee59b130e35"
+        },
+        "cleanup": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-runtime/immediate-reload-cleanup.json",
+          "sha256": "a3da629a66920e4e16ab6ad1c0c593bf020193c4fd63d827af35a8166c6c9370"
+        },
+        "limits": "Ten exact regions plus eight explicit opaque character differences; all eleven runtime regions identical between original output load and game-written reload. No travel or resources used.",
+        "gameplay_qualification": "Historical diagnostic branch: exact reload does not establish dialogue acceptance; blank-name display failure retired this output."
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-runtime/immediate-fresh-reload-events.bin",
+            "sha256": "5e8bd451ebe647a9aba4eca4b181d2a681b189806f33a68cd70665a47bfd48fb"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-runtime/immediate-fresh-reload-inventory.bin",
+            "sha256": "fb32a9082840915dea6a6f344717152a4e2c5cb663a4a99f55e216a9dc9732e6"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-runtime/immediate-fresh-reload-roster_joined.bin",
+            "sha256": "96f5045ac544bec86092dbf4c5a2e755a02b2829097b3f9b8a6b410875de112f"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-runtime/immediate-fresh-reload-gold.bin",
+            "sha256": "5d85668ec8def92197506bd4b50f3e2172ceaf1ddfc30323bd2e1eb8f9f4c0ab"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-runtime/immediate-fresh-reload-names.bin",
+            "sha256": "422e07d7abe4ef5dc00f42bc1daa5eddf378e05447479f75efcb1febbeb9ea13"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-runtime/immediate-fresh-reload-location_primary.bin",
+            "sha256": "6febba3c40b84ac7f88c50384c19a2f2f3eeda5bc8f7bbe3e720173a53cb793c"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-runtime/immediate-fresh-reload-location_secondary.bin",
+            "sha256": "566087de31eb0f6e72df1c4b982ece6da9745f96f31b7fcbef6542f1ac1f2da5"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-runtime/immediate-fresh-reload-location_tertiary.bin",
+            "sha256": "b9de201ec4eddf7fa8694be8b0086f2d8647563c1ea7454ca9bd3e677f89648e"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-runtime/immediate-fresh-reload-characters.bin",
+            "sha256": "b202de64138c1b2211f9817264da10b8858940670e61d03abbccd890e55e0b54"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ],
+          "passed": true,
+          "status": "observed_differences",
+          "actual_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-runtime/immediate-fresh-reload-techs.bin",
+            "sha256": "89c4c55dbfc0f822fbe74f204975a01b9605305219d396191951801ad516fc64"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-runtime/immediate-fresh-reload-locals.bin",
+            "sha256": "25056d5c88a903cc3f67fb4d2f03e440418139681d1b3f9b5ff71af8ec974fc9"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "cat-candy-snes-return-1000-world",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-return-1000-world.srm",
+        "sha256": "0d2b7e74bb4fd2ee575ad7991f1869e0cf153ae434aa5e3fc0e201f1bc4355ba",
+        "slot": 1
+      },
+      "evidence": {
+        "kind": "Converted return through gate; normal world save and fresh-process reload",
+        "process": {
+          "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-return-1000-world-reload-process.json",
+          "sha256": "5fde79e6f57f51b6528b93475cb2109d687e785b6621e92aa13240ae787d0262"
+        },
+        "save_metadata": {
+          "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-return-1000-world-save.json",
+          "sha256": "c8e316c31bacade2af8a2f7ca08ec37bc6710a40077b5cd4e75da80b4cb74820"
+        },
+        "limits": "Ten exact regions; history54=0E55=B4 retained. Trial/parcel still pending."
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-return-1000-world-reloaded-location.bin",
+            "sha256": "fbfbbe057001ff59ffc3428e19749dfd7884617430f1a876edd3bb2446184658"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-return-1000-world-reloaded-inventory.bin",
+            "sha256": "2fbd1944c2b2a375e6bd85f767d329cb46be4be98806446d01ba91a46ed7ec3e"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-return-1000-world-reloaded-characters.bin",
+            "sha256": "5f41ed9b1f13f9d01187783214cbbf733d78c1e6f58fae410d4f96f3f40568f1"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-return-1000-world-reloaded-roster.bin",
+            "sha256": "e9b3f6597e637c831ad2ab1135b569038b1711a04bb552d75884eef8b7cc5f50"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-return-1000-world-reloaded-joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-return-1000-world-reloaded-events.bin",
+            "sha256": "cd7acbb2052cc76e1cd3c0389d95240b2fb76843ee70f5811fda065d1c6f8ab5"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-return-1000-world-reloaded-gold.bin",
+            "sha256": "b4e2a58650ea68df5e2ba2410ada41ec0a39cff937c07ea99e231a61e231ca23"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-return-1000-world-reloaded-names.bin",
+            "sha256": "c5ee6abae92a2eeda5e5dcd57152a35d1762963f2146a05bcaed47c04fb46663"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-return-1000-world-reloaded-techs.bin",
+            "sha256": "d03a2f14caa76a9073418e87bcf85c428f96f130e8c4c5abf6c29a6947c11dfb"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-return-1000-world-reloaded-save_count.bin",
+            "sha256": "9d1e0e2d9459d06523ad13e28a4093c2316baafe7aec5b25f30eba2e113599c4"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "cat-candy-snes-converted-prison-before-parcel",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-prison-before-parcel.srm",
+        "sha256": "2187db238ceed78ec532cc4e23de0a4d19a41eacda425dd61a2aeeb2fc933d56",
+        "slot": 1
+      },
+      "evidence": {
+        "kind": "Converted normal save and fresh-process reload",
+        "source_report": {
+          "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-control-report.json",
+          "sha256": "b35eda2c66f67f82ebbcaf338508fd97d9c038608f935874d3d57585716d13c1"
+        },
+        "save_metadata": {
+          "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-prison-before-parcel-save.json",
+          "sha256": "be123eb27c99cde11e1f9e8323ebce0ffcd5c551f002f875769bf3d4062c3a93"
+        },
+        "process": {
+          "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-prison-before-parcel-reload-process.json",
+          "sha256": "f47af344431d47ab396328cee324d68d83c5cf2b4b73b7b2122ea1eb63fe3b94"
+        },
+        "qualification": {
+          "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-prison-before-parcel-reload-observed.json",
+          "sha256": "129c7651792bbd788588970005afecbaf2470565af49dcabc65d142584ebcda9"
+        },
+        "limits": "Only explicit native-matching third-location differences before the parcel; all ten regions exact after. No normalization change."
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-prison-before-parcel-reloaded-location.bin",
+            "sha256": "008ebf202f94dcc8ad63d8aa741b4853bd9eb12b93ba67f0c9569feb2eead218"
+          },
+          "expected_differences": [
+            {
+              "offset": 12,
+              "saved": 20,
+              "runtime": 17
+            },
+            {
+              "offset": 13,
+              "saved": 31,
+              "runtime": 32
+            },
+            {
+              "offset": 14,
+              "saved": 1,
+              "runtime": 2
+            }
+          ],
+          "passed": true,
+          "status": "observed_differences",
+          "actual_differences": [
+            {
+              "offset": 12,
+              "saved": 20,
+              "runtime": 17
+            },
+            {
+              "offset": 13,
+              "saved": 31,
+              "runtime": 32
+            },
+            {
+              "offset": 14,
+              "saved": 1,
+              "runtime": 2
+            }
+          ]
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-prison-before-parcel-reloaded-inventory.bin",
+            "sha256": "2fbd1944c2b2a375e6bd85f767d329cb46be4be98806446d01ba91a46ed7ec3e"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-prison-before-parcel-reloaded-characters.bin",
+            "sha256": "8b118239c870646f0def4a8c5818ad89b0082131f3dbdc328a66d919f97b565d"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-prison-before-parcel-reloaded-roster.bin",
+            "sha256": "5989018f4e7df8f08dd75d78e842c5785f4e1214e48b70f9e6702109c4973a26"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-prison-before-parcel-reloaded-joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-prison-before-parcel-reloaded-events.bin",
+            "sha256": "b2f56a0099c7dfcfe0ea36e9d1eccf64d6bc342efe15fb5aa070f8dd5daa7c3f"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-prison-before-parcel-reloaded-gold.bin",
+            "sha256": "aa54e9941092bad68b36dbd23b8369371f7b9df1999f633aec5c88ab6e5c739f"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-prison-before-parcel-reloaded-names.bin",
+            "sha256": "c5ee6abae92a2eeda5e5dcd57152a35d1762963f2146a05bcaed47c04fb46663"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-prison-before-parcel-reloaded-techs.bin",
+            "sha256": "d03a2f14caa76a9073418e87bcf85c428f96f130e8c4c5abf6c29a6947c11dfb"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-prison-before-parcel-reloaded-save_count.bin",
+            "sha256": "4d7b3ef7300acf70c892d8327db8272f54434adbc61a4e130a563cb59a0d0f47"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "cat-candy-snes-converted-prison-after-parcel",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-prison-after-parcel.srm",
+        "sha256": "da92905687f5df6af643380a7b3e66be85f794b6163578094960948346090cea",
+        "slot": 1
+      },
+      "evidence": {
+        "kind": "Converted normal save and fresh-process reload",
+        "source_report": {
+          "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-control-report.json",
+          "sha256": "b35eda2c66f67f82ebbcaf338508fd97d9c038608f935874d3d57585716d13c1"
+        },
+        "save_metadata": {
+          "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-prison-after-parcel-save.json",
+          "sha256": "4314a184aa215a9a8823ba0b976dcd6d64255ef54d3775f63bde6c677e142f92"
+        },
+        "process": {
+          "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-prison-after-parcel-reload-process.json",
+          "sha256": "e2d30a7f0af9f95fccb3b983920ae70f66a464830dc92eb16f3bbcace169f1a0"
+        },
+        "qualification": null,
+        "limits": "Only explicit native-matching third-location differences before the parcel; all ten regions exact after. No normalization change."
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-prison-after-parcel-reloaded-location.bin",
+            "sha256": "008ebf202f94dcc8ad63d8aa741b4853bd9eb12b93ba67f0c9569feb2eead218"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-prison-after-parcel-reloaded-inventory.bin",
+            "sha256": "d91a8db1275dd112f86ccce95a6d18997cb0172c2aa111ed87c57c0fc80e8ffc"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-prison-after-parcel-reloaded-characters.bin",
+            "sha256": "8b118239c870646f0def4a8c5818ad89b0082131f3dbdc328a66d919f97b565d"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-prison-after-parcel-reloaded-roster.bin",
+            "sha256": "5989018f4e7df8f08dd75d78e842c5785f4e1214e48b70f9e6702109c4973a26"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-prison-after-parcel-reloaded-joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-prison-after-parcel-reloaded-events.bin",
+            "sha256": "dbd2cd8532e23c763c41bd144505414f067b6b23e40a6e0a0eac4ad22510da51"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-prison-after-parcel-reloaded-gold.bin",
+            "sha256": "aa54e9941092bad68b36dbd23b8369371f7b9df1999f633aec5c88ab6e5c739f"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-prison-after-parcel-reloaded-names.bin",
+            "sha256": "c5ee6abae92a2eeda5e5dcd57152a35d1762963f2146a05bcaed47c04fb46663"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-prison-after-parcel-reloaded-techs.bin",
+            "sha256": "d03a2f14caa76a9073418e87bcf85c428f96f130e8c4c5abf6c29a6947c11dfb"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-prison-after-parcel-reloaded-save_count.bin",
+            "sha256": "dc0e9c3658a1a3ed1ec94274d8b19925c93e1abb7ddba294923ad9bde30f8cb8"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "cat-candy-snes-actual-roundtrip-immediate",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-runtime/immediate.srm",
+        "sha256": "241533dda2733adb43b12483f8deee07d93979431cd0ff87552b59a31a459c22",
+        "slot": 1
+      },
+      "evidence": {
+        "kind": "Actual forward-game-written reverse result, immediate normal save and fresh process reload",
+        "lineage": {
+          "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-runtime/preparation-lineage.json",
+          "sha256": "7623f3695ac989ba009c7c7b2f4f55db9118eacebc95b54fac73144b1ec78bd9"
+        },
+        "process": {
+          "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-runtime/immediate-reload-process.json",
+          "sha256": "261f9b6ed83cb927ecd9c0b7daf0dd5a2ad2e549c3ceb2b063ce82efb5d57670"
+        },
+        "save_metadata": {
+          "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-runtime/immediate-save.json",
+          "sha256": "35c11ef3cb66d9faa509545f176ff69dd0cd786bfdf52657bd9f65ac113fc057"
+        },
+        "limits": "Explicitly loaded slot1 from the all-slot template. No movement or item use before immediate save. Ten exact regions; later trial acceptance separate. HISTORICAL legacy-name output: byte checks passed but name-display acceptance failed; not accepted gameplay evidence.",
+        "gameplay_qualification": "Historical diagnostic branch: exact reload does not establish dialogue acceptance; blank-name display failure retired this output."
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-runtime/immediate-reloaded-location.bin",
+            "sha256": "961be9140656ebe75a5fe2d5a7e646f854f1856d39cf120cab1b42ea1744ec1e"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-runtime/immediate-reloaded-inventory.bin",
+            "sha256": "0e02994a31ed6471c77570983985d1a02dc1d5a9fd676eb67369453c3c35dcf8"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-runtime/immediate-reloaded-characters.bin",
+            "sha256": "1727d0ec44d2b7e6daa842c8762e57a5bc3505d8cfdf9cbdb40121d37fa80991"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-runtime/immediate-reloaded-roster.bin",
+            "sha256": "b259768124fda2cc817655d95cd82c4179c00807332f9740d39dbe5e2be12d76"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-runtime/immediate-reloaded-joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-runtime/immediate-reloaded-events.bin",
+            "sha256": "f5d1085dcf944851c547c48f5fbb92543a8b61afdb2ac739d64e166bf8d41ab4"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-runtime/immediate-reloaded-gold.bin",
+            "sha256": "ce04370e76c59b5b1d4a0f75c02cb0278f4d2405e6bfcdd82371d5a5de7af97e"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-runtime/immediate-reloaded-names.bin",
+            "sha256": "44f0f6d28f33096f52f62689974751c55b251812b7567b10310b512d2c4eba0b"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-runtime/immediate-reloaded-techs.bin",
+            "sha256": "89c4c55dbfc0f822fbe74f204975a01b9605305219d396191951801ad516fc64"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-runtime/immediate-reloaded-save_count.bin",
+            "sha256": "9d1e0e2d9459d06523ad13e28a4093c2316baafe7aec5b25f30eba2e113599c4"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "cat-candy-snes-actual-roundtrip-input",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/cat-candy-converted/roundtrip.srm",
+        "sha256": "68cc5df5b534d02d0bfc5fa081b8e0895b7de944a70ee985b7789c4d3e79bec6",
+        "slot": 1
+      },
+      "evidence": {
+        "kind": "Actual forward-game-written reverse output initial slot1 load",
+        "process": {
+          "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-runtime/initial-process.json",
+          "sha256": "aed1ef94168663c1aa53fdae83d77558f2ccb14d18eedb1ccda279debb6d43be"
+        },
+        "capture": {
+          "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-runtime/input-loaded-ram.json",
+          "sha256": "ed535a8e27662198cb6c9a1dcb106ba4b869cf5325d7536129806f7fdade3f10"
+        },
+        "limits": "Checks original CLI output against the first loaded slot before any normal save or movement, including save count to distinguish the all-slot template entries. HISTORICAL legacy-name output: byte checks passed but name-display acceptance failed; not accepted gameplay evidence."
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-runtime/input-loaded-location.bin",
+            "sha256": "961be9140656ebe75a5fe2d5a7e646f854f1856d39cf120cab1b42ea1744ec1e"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-runtime/input-loaded-inventory.bin",
+            "sha256": "0e02994a31ed6471c77570983985d1a02dc1d5a9fd676eb67369453c3c35dcf8"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-runtime/input-loaded-characters.bin",
+            "sha256": "1727d0ec44d2b7e6daa842c8762e57a5bc3505d8cfdf9cbdb40121d37fa80991"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-runtime/input-loaded-roster.bin",
+            "sha256": "b259768124fda2cc817655d95cd82c4179c00807332f9740d39dbe5e2be12d76"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-runtime/input-loaded-joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-runtime/input-loaded-events.bin",
+            "sha256": "f5d1085dcf944851c547c48f5fbb92543a8b61afdb2ac739d64e166bf8d41ab4"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-runtime/input-loaded-gold.bin",
+            "sha256": "ce04370e76c59b5b1d4a0f75c02cb0278f4d2405e6bfcdd82371d5a5de7af97e"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-runtime/input-loaded-names.bin",
+            "sha256": "44f0f6d28f33096f52f62689974751c55b251812b7567b10310b512d2c4eba0b"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-runtime/input-loaded-techs.bin",
+            "sha256": "89c4c55dbfc0f822fbe74f204975a01b9605305219d396191951801ad516fc64"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-runtime/input-loaded-save_count.bin",
+            "sha256": "ef6cbd2161eaea7943ce8693b9824d23d1793ffb1c0fca05b600d3899b44c977"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "cat-candy-ds-return-1000-world",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-runtime/return-world-game-saved.sav",
+        "sha256": "b8d8f0c707eccb699bd88ba680ca0ed9bc5726a4c7920cad01a1da415bb93ae3",
+        "slot": 1
+      },
+      "evidence": {
+        "kind": "Converted ordinary return to1000AD, normal world save and fresh-process reload",
+        "process": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-runtime/return-world-reload-process.json",
+          "sha256": "068a620a4b0c3ea340fc267f75db341952f0a2c7a974e5fd2576f85a934c822c"
+        },
+        "comparison": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-runtime/return-world-reload-comparison.json",
+          "sha256": "9cf9a802139cfb6c0fcdcb27a46f66db7e9b031bee726593426b598d4689ee9b"
+        },
+        "save_capture": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-runtime/return-world-saved.json",
+          "sha256": "19328c0fe42916f9a51c52665c349de12e542829b47dea41b932013f504e6c7f"
+        },
+        "limits": "Ten exact regions; eight explicit opaque character differences. Subsequent trial acceptance separate.",
+        "gameplay_qualification": "Historical diagnostic branch: exact reload does not establish dialogue acceptance; blank-name display failure retired this output."
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-runtime/return-world-fresh-reload-events.bin",
+            "sha256": "77a91d3b0681cf973a90068bb3ce653315b2b39b352eddc737aa6332e6540818"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-runtime/return-world-fresh-reload-inventory.bin",
+            "sha256": "00891c3f33a25dca6eae7d1f84eaac12e6a63955d5c6ccd9a20d921674157930"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-runtime/return-world-fresh-reload-roster_joined.bin",
+            "sha256": "ad9cde1c804109d859fda1e604eb39b87a2970859e08114fa0357054716fa529"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-runtime/return-world-fresh-reload-gold.bin",
+            "sha256": "0ec2d9168e5b34939184d79fda6663625ef289014ae35b52db1ac80c63fd2163"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-runtime/return-world-fresh-reload-names.bin",
+            "sha256": "422e07d7abe4ef5dc00f42bc1daa5eddf378e05447479f75efcb1febbeb9ea13"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-runtime/return-world-fresh-reload-location_primary.bin",
+            "sha256": "3d2b893409e9a1275c1da4f693c60bfa023f86e1e1eca05430295e42c287442d"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-runtime/return-world-fresh-reload-location_secondary.bin",
+            "sha256": "b0fae5f517a1725ad11da9f2679bbebccc23f12a734fad7818b5dea0ecdca106"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-runtime/return-world-fresh-reload-location_tertiary.bin",
+            "sha256": "43be1172926e0f87cef883a18615676d2c1dd7d1435d21605e7d84af046a42bb"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-runtime/return-world-fresh-reload-characters.bin",
+            "sha256": "2a0ac35403f98a2ea574058cbfa01e85897a0f9d93366eb34052668ad1f3a6fb"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ],
+          "passed": true,
+          "status": "observed_differences",
+          "actual_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-runtime/return-world-fresh-reload-techs.bin",
+            "sha256": "89c4c55dbfc0f822fbe74f204975a01b9605305219d396191951801ad516fc64"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-runtime/return-world-fresh-reload-locals.bin",
+            "sha256": "299e89e5e1b071077943d99ab50267b74d26074019b796d8805584389f8dd55e"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "cat-candy-snes-legacy-roundtrip-return-world",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-runtime/return-world.srm",
+        "sha256": "ef3e561c0eae3f9fcfa47e90cd5c22ff40e6a63893897982423d7517af6c6070",
+        "slot": 1
+      },
+      "evidence": {
+        "kind": "Historical legacy-name roundtrip return-world reload",
+        "interim_report": {
+          "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-runtime/interim-report.json",
+          "sha256": "85e09e17defa53573ee1b6f592f3bf3dd33906617a0eb0e0e071d7e63d137a44"
+        },
+        "process": {
+          "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-runtime/return-world-reload-process.json",
+          "sha256": "cbee5aacb51af3bc20f670926520f1651e893e160e2d0a097af15880a0f4b9bd"
+        },
+        "limits": "All ten byte regions match, but this output failed visible name-display acceptance. Retained diagnostic evidence only; no trial/parcel acceptance.",
+        "gameplay_qualification": "Historical diagnostic branch: exact reload does not establish dialogue acceptance; blank-name display failure retired this output."
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-runtime/return-world-reloaded-location.bin",
+            "sha256": "fbfbbe057001ff59ffc3428e19749dfd7884617430f1a876edd3bb2446184658"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-runtime/return-world-reloaded-inventory.bin",
+            "sha256": "2fbd1944c2b2a375e6bd85f767d329cb46be4be98806446d01ba91a46ed7ec3e"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-runtime/return-world-reloaded-characters.bin",
+            "sha256": "29884b78c652faa2f97f682c91566d6f3d06612d0565f6a69ce91f85640e09ee"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-runtime/return-world-reloaded-roster.bin",
+            "sha256": "e9b3f6597e637c831ad2ab1135b569038b1711a04bb552d75884eef8b7cc5f50"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-runtime/return-world-reloaded-joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-runtime/return-world-reloaded-events.bin",
+            "sha256": "07f5173f704802a43476cb1c08fda7c5a4efbea725af08d89578293b683a6ff9"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-runtime/return-world-reloaded-gold.bin",
+            "sha256": "1bcbc79fac60778e229e7f23de86928150a2f26eb7f34a6c8d04decb16e5c8be"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-runtime/return-world-reloaded-names.bin",
+            "sha256": "44f0f6d28f33096f52f62689974751c55b251812b7567b10310b512d2c4eba0b"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-runtime/return-world-reloaded-techs.bin",
+            "sha256": "d03a2f14caa76a9073418e87bcf85c428f96f130e8c4c5abf6c29a6947c11dfb"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-runtime/return-world-reloaded-save_count.bin",
+            "sha256": "4d7b3ef7300acf70c892d8327db8272f54434adbc61a4e130a563cb59a0d0f47"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "cat-candy-ds-name-fixed-immediate",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/immediate-game-saved.sav",
+        "sha256": "1aacfd6e42462ec9490a0bdf1d92154bf92a286373f206eab0a92be7035068f7",
+        "slot": 1
+      },
+      "evidence": {
+        "capture": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/immediate-fresh-reload.json",
+        "process": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/immediate-reload-process.json",
+        "comparison": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/immediate-reload-comparison.json",
+        "qualification": "Ten exact regions; eight opaque character-byte differences repeat the explicitly recorded historical DS loader observations. No new normalization or write permission."
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/immediate-fresh-reload-events.bin",
+            "sha256": "5e8bd451ebe647a9aba4eca4b181d2a681b189806f33a68cd70665a47bfd48fb"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/immediate-fresh-reload-inventory.bin",
+            "sha256": "fb32a9082840915dea6a6f344717152a4e2c5cb663a4a99f55e216a9dc9732e6"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/immediate-fresh-reload-roster_joined.bin",
+            "sha256": "96f5045ac544bec86092dbf4c5a2e755a02b2829097b3f9b8a6b410875de112f"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/immediate-fresh-reload-gold.bin",
+            "sha256": "5d85668ec8def92197506bd4b50f3e2172ceaf1ddfc30323bd2e1eb8f9f4c0ab"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/immediate-fresh-reload-names.bin",
+            "sha256": "156144b92611aa364bfcb367107b383fe41192bfa3ebc06f1c2e1be31a0c2198"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/immediate-fresh-reload-location_primary.bin",
+            "sha256": "6febba3c40b84ac7f88c50384c19a2f2f3eeda5bc8f7bbe3e720173a53cb793c"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/immediate-fresh-reload-location_secondary.bin",
+            "sha256": "566087de31eb0f6e72df1c4b982ece6da9745f96f31b7fcbef6542f1ac1f2da5"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/immediate-fresh-reload-location_tertiary.bin",
+            "sha256": "b9de201ec4eddf7fa8694be8b0086f2d8647563c1ea7454ca9bd3e677f89648e"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/immediate-fresh-reload-characters.bin",
+            "sha256": "b202de64138c1b2211f9817264da10b8858940670e61d03abbccd890e55e0b54"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ],
+          "passed": true,
+          "status": "observed_differences",
+          "actual_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/immediate-fresh-reload-techs.bin",
+            "sha256": "89c4c55dbfc0f822fbe74f204975a01b9605305219d396191951801ad516fc64"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/immediate-fresh-reload-locals.bin",
+            "sha256": "25056d5c88a903cc3f67fb4d2f03e440418139681d1b3f9b5ff71af8ec974fc9"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "cat-candy-roundtrip-name-fixed-input",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-fixed-runtime/roundtrip-input.srm",
+        "sha256": "e6149da383906828810ad9f589bf7c52810c1b245c444287e505430cb8bfc0be",
+        "slot": 1
+      },
+      "evidence": {},
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-fixed-runtime/input-loaded-location.bin",
+            "sha256": "961be9140656ebe75a5fe2d5a7e646f854f1856d39cf120cab1b42ea1744ec1e"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-fixed-runtime/input-loaded-inventory.bin",
+            "sha256": "0e02994a31ed6471c77570983985d1a02dc1d5a9fd676eb67369453c3c35dcf8"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-fixed-runtime/input-loaded-characters.bin",
+            "sha256": "1727d0ec44d2b7e6daa842c8762e57a5bc3505d8cfdf9cbdb40121d37fa80991"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-fixed-runtime/input-loaded-roster.bin",
+            "sha256": "b259768124fda2cc817655d95cd82c4179c00807332f9740d39dbe5e2be12d76"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-fixed-runtime/input-loaded-joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-fixed-runtime/input-loaded-events.bin",
+            "sha256": "f5d1085dcf944851c547c48f5fbb92543a8b61afdb2ac739d64e166bf8d41ab4"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-fixed-runtime/input-loaded-gold.bin",
+            "sha256": "ce04370e76c59b5b1d4a0f75c02cb0278f4d2405e6bfcdd82371d5a5de7af97e"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-fixed-runtime/input-loaded-names.bin",
+            "sha256": "98a5530c9355aedbf1469dcdcddc45b875c1c3b503669ed4d3c7d4d1ac1a081a"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-fixed-runtime/input-loaded-techs.bin",
+            "sha256": "89c4c55dbfc0f822fbe74f204975a01b9605305219d396191951801ad516fc64"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-fixed-runtime/input-loaded-save_count.bin",
+            "sha256": "ef6cbd2161eaea7943ce8693b9824d23d1793ffb1c0fca05b600d3899b44c977"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "cat-candy-roundtrip-name-fixed-immediate",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-fixed-runtime/immediate.srm",
+        "sha256": "4c503fa223359f5911efa583214ee2efd792c678fd7038fb76b9e784cb21b995",
+        "slot": 1
+      },
+      "evidence": {},
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-fixed-runtime/immediate-reloaded-location.bin",
+            "sha256": "961be9140656ebe75a5fe2d5a7e646f854f1856d39cf120cab1b42ea1744ec1e"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-fixed-runtime/immediate-reloaded-inventory.bin",
+            "sha256": "0e02994a31ed6471c77570983985d1a02dc1d5a9fd676eb67369453c3c35dcf8"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-fixed-runtime/immediate-reloaded-characters.bin",
+            "sha256": "1727d0ec44d2b7e6daa842c8762e57a5bc3505d8cfdf9cbdb40121d37fa80991"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-fixed-runtime/immediate-reloaded-roster.bin",
+            "sha256": "b259768124fda2cc817655d95cd82c4179c00807332f9740d39dbe5e2be12d76"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-fixed-runtime/immediate-reloaded-joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-fixed-runtime/immediate-reloaded-events.bin",
+            "sha256": "f5d1085dcf944851c547c48f5fbb92543a8b61afdb2ac739d64e166bf8d41ab4"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-fixed-runtime/immediate-reloaded-gold.bin",
+            "sha256": "ce04370e76c59b5b1d4a0f75c02cb0278f4d2405e6bfcdd82371d5a5de7af97e"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-fixed-runtime/immediate-reloaded-names.bin",
+            "sha256": "98a5530c9355aedbf1469dcdcddc45b875c1c3b503669ed4d3c7d4d1ac1a081a"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-fixed-runtime/immediate-reloaded-techs.bin",
+            "sha256": "89c4c55dbfc0f822fbe74f204975a01b9605305219d396191951801ad516fc64"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-fixed-runtime/immediate-reloaded-save_count.bin",
+            "sha256": "9d1e0e2d9459d06523ad13e28a4093c2316baafe7aec5b25f30eba2e113599c4"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "cat-candy-roundtrip-name-fixed-return-world",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-fixed-runtime/return-world.srm",
+        "sha256": "ce82e524e831c352c15d3cc1b94a83e73c847fe29f730d8d46cd67c8ca2aa259",
+        "slot": 1
+      },
+      "evidence": {},
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-fixed-runtime/return-world-reloaded-location.bin",
+            "sha256": "fbfbbe057001ff59ffc3428e19749dfd7884617430f1a876edd3bb2446184658"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-fixed-runtime/return-world-reloaded-inventory.bin",
+            "sha256": "90d4eab08785cc187b491b3c903ed5d7cc5301df6edeeb11100c93edf9e90f73"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-fixed-runtime/return-world-reloaded-characters.bin",
+            "sha256": "13eeedb906520396a7161c20e36ee938b0aa792f7b258d595d136346678c50af"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-fixed-runtime/return-world-reloaded-roster.bin",
+            "sha256": "e9b3f6597e637c831ad2ab1135b569038b1711a04bb552d75884eef8b7cc5f50"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-fixed-runtime/return-world-reloaded-joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-fixed-runtime/return-world-reloaded-events.bin",
+            "sha256": "07f5173f704802a43476cb1c08fda7c5a4efbea725af08d89578293b683a6ff9"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-fixed-runtime/return-world-reloaded-gold.bin",
+            "sha256": "f8664acd8be8bffd8a40477f704aef8a1e3a097355e5d76e6bcbb637407e3d65"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-fixed-runtime/return-world-reloaded-names.bin",
+            "sha256": "98a5530c9355aedbf1469dcdcddc45b875c1c3b503669ed4d3c7d4d1ac1a081a"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-fixed-runtime/return-world-reloaded-techs.bin",
+            "sha256": "d03a2f14caa76a9073418e87bcf85c428f96f130e8c4c5abf6c29a6947c11dfb"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-fixed-runtime/return-world-reloaded-save_count.bin",
+            "sha256": "4d7b3ef7300acf70c892d8327db8272f54434adbc61a4e130a563cb59a0d0f47"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "cat-candy-ds-name-fixed-return-world",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/return-world-game-saved.sav",
+        "sha256": "74771aeb07264906b148bb393073b0c5af403d2b63392d6b868980447cda80c0",
+        "slot": 1
+      },
+      "evidence": {
+        "capture": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/return-world-fresh-reload.json",
+        "process": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/return-world-reload-process.json",
+        "comparison": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/return-world-reload-comparison.json",
+        "qualification": "Ten exact regions and the same eight explicitly observed opaque character-byte differences; ordinary world save and fresh process."
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/return-world-fresh-reload-events.bin",
+            "sha256": "77a91d3b0681cf973a90068bb3ce653315b2b39b352eddc737aa6332e6540818"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/return-world-fresh-reload-inventory.bin",
+            "sha256": "15a3e4bb38451ea8d1e8bdb9a399dd16196f37e274eb92413ab18e99b60240db"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/return-world-fresh-reload-roster_joined.bin",
+            "sha256": "ad9cde1c804109d859fda1e604eb39b87a2970859e08114fa0357054716fa529"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/return-world-fresh-reload-gold.bin",
+            "sha256": "0ec2d9168e5b34939184d79fda6663625ef289014ae35b52db1ac80c63fd2163"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/return-world-fresh-reload-names.bin",
+            "sha256": "156144b92611aa364bfcb367107b383fe41192bfa3ebc06f1c2e1be31a0c2198"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/return-world-fresh-reload-location_primary.bin",
+            "sha256": "3d2b893409e9a1275c1da4f693c60bfa023f86e1e1eca05430295e42c287442d"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/return-world-fresh-reload-location_secondary.bin",
+            "sha256": "7d30b1d63d860453c32f039fbb45579fcd584c2abbfd15433fd0c023d06206f5"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/return-world-fresh-reload-location_tertiary.bin",
+            "sha256": "43be1172926e0f87cef883a18615676d2c1dd7d1435d21605e7d84af046a42bb"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/return-world-fresh-reload-characters.bin",
+            "sha256": "59459015a953e96b77e3e729e453d24acafab3d3059e995f60253637970a48d4"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ],
+          "passed": true,
+          "status": "observed_differences",
+          "actual_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/return-world-fresh-reload-techs.bin",
+            "sha256": "89c4c55dbfc0f822fbe74f204975a01b9605305219d396191951801ad516fc64"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/return-world-fresh-reload-locals.bin",
+            "sha256": "9b4edbe606055dee9ee294a7d56fc5784a1e1fa49c8460e0ff15e36cf12f824a"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "cat-candy-roundtrip-name-fixed-before-parcel",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-fixed-runtime/before-parcel.srm",
+        "sha256": "438585ecb8d26371cfd51fbc62ced1c07d56b32b3be1e29ad60148e2df126f8a",
+        "slot": 1
+      },
+      "evidence": {
+        "qualification": "Nine exact regions; three capture-specific tertiary-location cache differences after fresh prison entry, at the same mapped positions as native/direct controls. No extra normalization or write permission."
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-fixed-runtime/before-parcel-reloaded-location.bin",
+            "sha256": "0688622834ccac9d2901db76960ffe01df9fc5f8398f4366cf6d585e39cfb3e0"
+          },
+          "expected_differences": [
+            {
+              "offset": 12,
+              "saved": 20,
+              "runtime": 17
+            },
+            {
+              "offset": 13,
+              "saved": 31,
+              "runtime": 32
+            },
+            {
+              "offset": 14,
+              "saved": 1,
+              "runtime": 0
+            }
+          ],
+          "passed": true,
+          "status": "observed_differences",
+          "actual_differences": [
+            {
+              "offset": 12,
+              "saved": 20,
+              "runtime": 17
+            },
+            {
+              "offset": 13,
+              "saved": 31,
+              "runtime": 32
+            },
+            {
+              "offset": 14,
+              "saved": 1,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-fixed-runtime/before-parcel-reloaded-inventory.bin",
+            "sha256": "90d4eab08785cc187b491b3c903ed5d7cc5301df6edeeb11100c93edf9e90f73"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-fixed-runtime/before-parcel-reloaded-characters.bin",
+            "sha256": "77d1ba666c52b53cfeb36c57529f7260c35d503a52f23575a0a30e9a75795b2c"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-fixed-runtime/before-parcel-reloaded-roster.bin",
+            "sha256": "5989018f4e7df8f08dd75d78e842c5785f4e1214e48b70f9e6702109c4973a26"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-fixed-runtime/before-parcel-reloaded-joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-fixed-runtime/before-parcel-reloaded-events.bin",
+            "sha256": "468683c846ae7e05345d695f706d9e3649a9a29517653a1514485d26a9d3b8b9"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-fixed-runtime/before-parcel-reloaded-gold.bin",
+            "sha256": "285a391c246104849ed2ca62fae2a684ed30cae214c491eb27c4dacf64cf5c5c"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-fixed-runtime/before-parcel-reloaded-names.bin",
+            "sha256": "98a5530c9355aedbf1469dcdcddc45b875c1c3b503669ed4d3c7d4d1ac1a081a"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-fixed-runtime/before-parcel-reloaded-techs.bin",
+            "sha256": "d03a2f14caa76a9073418e87bcf85c428f96f130e8c4c5abf6c29a6947c11dfb"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-fixed-runtime/before-parcel-reloaded-save_count.bin",
+            "sha256": "dc0e9c3658a1a3ed1ec94274d8b19925c93e1abb7ddba294923ad9bde30f8cb8"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "cat-candy-roundtrip-name-fixed-after-parcel",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-fixed-runtime/after-parcel.srm",
+        "sha256": "2cc052f001274daec327d73615261c91ab89707d7a027a14e611eaa80a72266f",
+        "slot": 1
+      },
+      "evidence": {
+        "qualification": "Nine exact regions; one capture-specific third-location-cache byte difference at mapped offset14, saved0 to runtime2, after fresh prison entry. Quantity3 and collected flag persist; no new normalization."
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-fixed-runtime/after-parcel-reloaded-location.bin",
+            "sha256": "008ebf202f94dcc8ad63d8aa741b4853bd9eb12b93ba67f0c9569feb2eead218"
+          },
+          "expected_differences": [
+            {
+              "offset": 14,
+              "saved": 0,
+              "runtime": 2
+            }
+          ],
+          "passed": true,
+          "status": "observed_differences",
+          "actual_differences": [
+            {
+              "offset": 14,
+              "saved": 0,
+              "runtime": 2
+            }
+          ]
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-fixed-runtime/after-parcel-reloaded-inventory.bin",
+            "sha256": "bf0bf443ce9886040923e4cf029187354641c40dfc750ed02c34c95a8ee04c0c"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-fixed-runtime/after-parcel-reloaded-characters.bin",
+            "sha256": "77d1ba666c52b53cfeb36c57529f7260c35d503a52f23575a0a30e9a75795b2c"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-fixed-runtime/after-parcel-reloaded-roster.bin",
+            "sha256": "5989018f4e7df8f08dd75d78e842c5785f4e1214e48b70f9e6702109c4973a26"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-fixed-runtime/after-parcel-reloaded-joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-fixed-runtime/after-parcel-reloaded-events.bin",
+            "sha256": "105b268af0c0025584ba8699fa005931a00348728e604135f32716f5b386e28f"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-fixed-runtime/after-parcel-reloaded-gold.bin",
+            "sha256": "285a391c246104849ed2ca62fae2a684ed30cae214c491eb27c4dacf64cf5c5c"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-fixed-runtime/after-parcel-reloaded-names.bin",
+            "sha256": "98a5530c9355aedbf1469dcdcddc45b875c1c3b503669ed4d3c7d4d1ac1a081a"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-fixed-runtime/after-parcel-reloaded-techs.bin",
+            "sha256": "d03a2f14caa76a9073418e87bcf85c428f96f130e8c4c5abf6c29a6947c11dfb"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-roundtrip-fixed-runtime/after-parcel-reloaded-save_count.bin",
+            "sha256": "c555eab45d08845ae9f10d452a99bfcb06f74a50b988fe7e48dd323789b88ee3"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "cat-candy-ds-name-fixed-before-parcel",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/prison-before-parcel-game-saved.sav",
+        "sha256": "027da286ce42e85f370a701a3cb3575ee8763ed691716c0f2cf0afb1474fba87",
+        "slot": 1
+      },
+      "evidence": {
+        "capture": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/prison-before-parcel-fresh-reload.json",
+        "process": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/prison-before-parcel-reload-process.json",
+        "comparison": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/prison-before-parcel-reload-comparison.json",
+        "qualification": "Eight exact regions. Third-location tuple and two script-local differences match the independently recorded native prison reload triples; characters retain the same eight opaque differences as immediate/world reload. These are exact capture expectations, not normalization or write ownership."
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/prison-before-parcel-fresh-reload-events.bin",
+            "sha256": "27464b8b59ca6945a4c48b4c9a1ad89f5eac07bfbc5eb0b10721dc237ab7600e"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/prison-before-parcel-fresh-reload-inventory.bin",
+            "sha256": "15a3e4bb38451ea8d1e8bdb9a399dd16196f37e274eb92413ab18e99b60240db"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/prison-before-parcel-fresh-reload-roster_joined.bin",
+            "sha256": "01460c9e7853d43973f8670c6419b78267fca18c6c34fd060a88da4c5a70e03c"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/prison-before-parcel-fresh-reload-gold.bin",
+            "sha256": "0ec2d9168e5b34939184d79fda6663625ef289014ae35b52db1ac80c63fd2163"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/prison-before-parcel-fresh-reload-names.bin",
+            "sha256": "156144b92611aa364bfcb367107b383fe41192bfa3ebc06f1c2e1be31a0c2198"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/prison-before-parcel-fresh-reload-location_primary.bin",
+            "sha256": "ba08eed12f2782d0bf2554fa2d76ddb062a7c357a3f7a5ef0ce4182bef1cca36"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/prison-before-parcel-fresh-reload-location_secondary.bin",
+            "sha256": "2a2010a146251dc596640a7d0d34826fa7bf94c8c91ddb6318e51d51f492bff4"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/prison-before-parcel-fresh-reload-location_tertiary.bin",
+            "sha256": "ba08eed12f2782d0bf2554fa2d76ddb062a7c357a3f7a5ef0ce4182bef1cca36"
+          },
+          "expected_differences": [
+            {
+              "offset": 2,
+              "saved": 20,
+              "runtime": 17
+            },
+            {
+              "offset": 3,
+              "saved": 31,
+              "runtime": 32
+            },
+            {
+              "offset": 4,
+              "saved": 1,
+              "runtime": 0
+            }
+          ],
+          "passed": true,
+          "status": "observed_differences",
+          "actual_differences": [
+            {
+              "offset": 2,
+              "saved": 20,
+              "runtime": 17
+            },
+            {
+              "offset": 3,
+              "saved": 31,
+              "runtime": 32
+            },
+            {
+              "offset": 4,
+              "saved": 1,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/prison-before-parcel-fresh-reload-characters.bin",
+            "sha256": "59459015a953e96b77e3e729e453d24acafab3d3059e995f60253637970a48d4"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ],
+          "passed": true,
+          "status": "observed_differences",
+          "actual_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/prison-before-parcel-fresh-reload-techs.bin",
+            "sha256": "89c4c55dbfc0f822fbe74f204975a01b9605305219d396191951801ad516fc64"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/prison-before-parcel-fresh-reload-locals.bin",
+            "sha256": "4b64a49455d376946b6578b4565325194915d85f83a4a4b89dc0cc4c9196a7fb"
+          },
+          "expected_differences": [
+            {
+              "offset": 50,
+              "saved": 4,
+              "runtime": 0
+            },
+            {
+              "offset": 52,
+              "saved": 3,
+              "runtime": 0
+            }
+          ],
+          "passed": true,
+          "status": "observed_differences",
+          "actual_differences": [
+            {
+              "offset": 50,
+              "saved": 4,
+              "runtime": 0
+            },
+            {
+              "offset": 52,
+              "saved": 3,
+              "runtime": 0
+            }
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "cat-candy-ds-name-fixed-after-parcel",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/prison-after-parcel-game-saved.sav",
+        "sha256": "838c8004878c054cd2a26ce8bddb7b4f9b65f3aa1529d4ef4e18333521f917df",
+        "slot": 1
+      },
+      "evidence": {
+        "capture": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/prison-after-parcel-fresh-reload.json",
+        "process": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/prison-after-parcel-reload-process.json",
+        "comparison": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/prison-after-parcel-reload-comparison.json",
+        "qualification": "Ten exact regions, including all three mapped location tuples, locals, inventory and collected parcel flag. Characters retain the same eight opaque differences as immediate/world reload. Exact capture expectations do not grant normalization or write ownership."
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/prison-after-parcel-fresh-reload-events.bin",
+            "sha256": "f83596a2d947e01f783c550f6fb5d53134fb467246d884b66005098a02abf952"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/prison-after-parcel-fresh-reload-inventory.bin",
+            "sha256": "67dc95b7adfdecbe4fbc4a0a477bd641443b1c2f371ff11165f9cf709ac4e5e6"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/prison-after-parcel-fresh-reload-roster_joined.bin",
+            "sha256": "01460c9e7853d43973f8670c6419b78267fca18c6c34fd060a88da4c5a70e03c"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/prison-after-parcel-fresh-reload-gold.bin",
+            "sha256": "0ec2d9168e5b34939184d79fda6663625ef289014ae35b52db1ac80c63fd2163"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/prison-after-parcel-fresh-reload-names.bin",
+            "sha256": "156144b92611aa364bfcb367107b383fe41192bfa3ebc06f1c2e1be31a0c2198"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/prison-after-parcel-fresh-reload-location_primary.bin",
+            "sha256": "ba08eed12f2782d0bf2554fa2d76ddb062a7c357a3f7a5ef0ce4182bef1cca36"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/prison-after-parcel-fresh-reload-location_secondary.bin",
+            "sha256": "2a2010a146251dc596640a7d0d34826fa7bf94c8c91ddb6318e51d51f492bff4"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/prison-after-parcel-fresh-reload-location_tertiary.bin",
+            "sha256": "ba08eed12f2782d0bf2554fa2d76ddb062a7c357a3f7a5ef0ce4182bef1cca36"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/prison-after-parcel-fresh-reload-characters.bin",
+            "sha256": "59459015a953e96b77e3e729e453d24acafab3d3059e995f60253637970a48d4"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ],
+          "passed": true,
+          "status": "observed_differences",
+          "actual_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/prison-after-parcel-fresh-reload-techs.bin",
+            "sha256": "89c4c55dbfc0f822fbe74f204975a01b9605305219d396191951801ad516fc64"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/prison-after-parcel-fresh-reload-locals.bin",
+            "sha256": "4b64a49455d376946b6578b4565325194915d85f83a4a4b89dc0cc4c9196a7fb"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    }
+  ]
+}

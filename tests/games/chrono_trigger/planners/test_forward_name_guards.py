@@ -88,3 +88,21 @@ def test_forward_name_accepts_exact_ten_byte_capacity_without_truncation() -> No
     output = DsSlotWriter().apply_plan(template, plan)
     assert output[0xD30:0xD3A] == b"A........."
     assert not plan.losses
+
+
+def test_forward_blank_names_use_nonempty_spelling_and_preserve_name_padding() -> None:
+    source, template, target = _pair()
+    source.canonical["names"]["characters"]["Crono"] = ""
+    source.canonical["names"]["epoch"] = ""
+    plan = NamesPlanner().build_plan(
+        source=source, source_slot=0, target=target, target_slot=0,
+        profile=CHRONO_TRIGGER_DS_DEFAULT, policy=compatible_policy(),
+    )
+    output = DsSlotWriter().apply_plan(template, plan)
+    adapter = ds.DsSaveAdapter()
+    names = adapter.extract_ir(adapter.parse(output), 0).canonical["names"]
+    assert names == source.canonical["names"]
+    for start in (0x28 + ds.NAME_OFFSET, 0x28 + ds.EPOCH_NAME_OFFSET):
+        assert output[start : start + 10] == b"     " + bytes(5)
+        assert output[start + 10 : start + 16] == template[start + 10 : start + 16]
+    assert not plan.losses

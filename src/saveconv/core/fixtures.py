@@ -21,7 +21,7 @@ from saveconv.games.chrono_trigger.adapters.ds import (
     SAVE_COUNT_OFFSET,
     SILVER_POINTS_OFFSET,
     DsSaveAdapter,
-    decode_ds_text,
+    decode_ds_name,
     decode_slot_names,
     read_u32le,
 )
@@ -788,7 +788,7 @@ def _is_meaningful_ds_slot_payload(slot_bytes: bytes) -> bool:
         "silver_points": slot_bytes[SILVER_POINTS_OFFSET],
         "cat_food": slot_bytes[CAT_FOOD_OFFSET],
     }
-    epoch_name = decode_ds_text(
+    epoch_name = decode_ds_name(
         slot_bytes[EPOCH_NAME_OFFSET : EPOCH_NAME_OFFSET + NAME_TEXT_LENGTH]
     )
     names = decode_slot_names(slot_bytes)

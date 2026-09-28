@@ -213,7 +213,7 @@ class DsSaveAdapter:
         validate_slot_index(slot_index)
         slot = save_file.slots[slot_index]
         names = decode_slot_names(slot.data)
-        epoch_name = decode_ds_text(
+        epoch_name = decode_ds_name(
             slot.data[EPOCH_NAME_OFFSET : EPOCH_NAME_OFFSET + NAME_TEXT_LENGTH]
         )
         party = decode_party(slot.data)
@@ -517,11 +517,18 @@ def decode_ds_text(text_bytes: bytes) -> str:
     return raw_text.decode("shift_jis", errors="replace")
 
 
+def decode_ds_name(name_bytes: bytes) -> str:
+    """Treat a nonempty ASCII blank spelling as the canonical empty name."""
+
+    name = decode_ds_text(name_bytes)
+    return name if name.strip(" ") else ""
+
+
 def decode_slot_names(slot_bytes: bytes) -> tuple[str, ...]:
     """Decode the seven playable-character name fields from a DS slot."""
 
     return tuple(
-        decode_ds_text(
+        decode_ds_name(
             slot_bytes[
                 NAME_OFFSET + index * NAME_STRIDE : NAME_OFFSET
                 + index * NAME_STRIDE

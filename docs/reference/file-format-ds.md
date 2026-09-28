@@ -163,6 +163,13 @@ records the shared mechanics and unresolved state coupling.
 
 `Character.cs` reads each character name as text length `10`. [SRC-16]
 
+Canonical empty names use five ASCII spaces followed by zero padding; all-zero
+name output truncated a converted trial response at its name token. Name
+decoding treats entirely ASCII-space payloads as canonical empty while retaining
+spaces in nonblank names. This is specific to name fields, not generic text.
+See [name-codec validation](../implementation/name-codec-validation.md) for the
+normal-save, reload and corrected dialogue evidence and its limits.
+
 ### Character status fields
 
 US DS cartridge-load observations corrected the earlier archive interpretation;

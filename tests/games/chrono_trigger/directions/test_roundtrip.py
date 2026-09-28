@@ -330,7 +330,21 @@ def _convert_fields(
     return result.output_bytes, result.plan
 
 
-@pytest.mark.parametrize("name", ["ABCDEF", "A...BCDE", "............"])
+def test_forward_legacy_unterminated_snes_name_does_not_expose_sixth_glyph() -> None:
+    source = bytearray(_field_fixture(ds_format=False))
+    source[0x5B0:0x5B6] = bytes(range(0xA0, 0xA6))
+    forward, plan = _convert_fields(
+        write_snes_checksums(bytes(source)),
+        _field_fixture(ds_format=True, name="Keep"),
+        target_ds=True,
+    )
+    names = _decoded_fields(forward, ds_format=True).canonical["names"]
+    assert names["characters"]["Crono"] == "ABCDE"
+    assert names["characters"]["Lucca"] == "Hero"
+    assert not plan.losses
+
+
+@pytest.mark.parametrize("name", ["ABCDE", "A...BCD", "............", ""])
 def test_snes_names_roundtrip_by_encoded_capacity_with_explicit_template_fallback(
     name: str,
 ) -> None:
@@ -342,6 +356,8 @@ def test_snes_names_roundtrip_by_encoded_capacity_with_explicit_template_fallbac
     )
     expected = "Keep" if name == "............" else name
     forward_names = _decoded_fields(forward, ds_format=True).canonical["names"]
+    if name == "":
+        assert forward[0x28 + 0xC98 : 0x28 + 0xCA2] == b"     " + bytes(5)
     assert set(forward_names["characters"].values()) == {expected}
     assert forward_names["epoch"] == expected
     if expected != name:
@@ -359,12 +375,16 @@ def test_snes_names_roundtrip_by_encoded_capacity_with_explicit_template_fallbac
         target_ds=False,
     )
     assert _decoded_fields(returned, ds_format=False).canonical["names"] == forward_names
+    if name == "":
+        assert returned[0x5B0:0x5B6] == b"\xff" * 5 + b"\x00"
 
 
 @pytest.mark.parametrize(
     "name,expected,lossy",
     [
-        ("ABCDEF", "ABCDEF", False),
+        ("ABCDE", "ABCDE", False),
+        ("ABCDEF", "Keep", True),
+        ("", "", False),
         ("\uff21\u3000\uff22\uff01", "A B!", False),
         ("ABCDEFG", "Keep", True),
         ("フロッグ", "Keep", True),
@@ -500,7 +520,7 @@ def test_disabled_field_group_preserves_template_bytes_while_other_groups_transf
     assert after[disabled] == before[disabled]
     assert not any(write.planner == disabled for write in plan.writes)
     if disabled != "names":
-        assert after["names"]["characters"]["Crono"] == "Source"
+        assert after["names"]["characters"]["Crono"] == "Hero"
     if disabled != "resources":
         assert after["resources"]["gold"] == 111
     if disabled != "progress":
@@ -526,7 +546,7 @@ def _disabled_group_fixture(*, ds_format: bool, source: bool) -> bytes:
     raw = bytearray(
         _field_fixture(
             ds_format=ds_format,
-            name="Source" if source else "Target",
+            name="Hero" if source else "Other",
             gold=111 if source else 444,
             save_count=22 if source else 55,
             seconds=333 if source else 666,

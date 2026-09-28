@@ -73,7 +73,7 @@ def test_full_width_ascii_punctuation_and_ideographic_space_are_narrowed() -> No
     assert decode_snes_name(output[0x5DA:0x5E0]) == "Epoch"
 
 
-@pytest.mark.parametrize("name", ["フロッグ", "é", "ABCDEFG"])
+@pytest.mark.parametrize("name", ["フロッグ", "é", "ABCDEF", "ABCDEFG", "A...BCDE"])
 def test_unrepresentable_name_preserves_only_that_target_name_with_explicit_loss(name: str) -> None:
     source = _source()
     source.canonical["names"]["characters"]["Frog"] = name
@@ -120,9 +120,20 @@ def test_unsupported_epoch_reports_actual_preserved_target_name() -> None:
 
 def test_encoding_preflight_uses_snes_glyph_capacity_for_ellipsis() -> None:
     source = _source()
-    source.canonical["names"]["characters"]["Frog"] = "A...BCDE"
+    source.canonical["names"]["characters"]["Frog"] = "A...BCD"
     plan = _plan(source)
     output = SnesSlotWriter().apply_plan(_template(), plan)
 
-    assert decode_snes_name(output[0x5C8:0x5CE]) == "A...BCDE"
+    assert decode_snes_name(output[0x5C8:0x5CE]) == "A...BCD"
+    assert not plan.losses
+
+
+def test_reverse_empty_ds_name_writes_safe_native_blank_name() -> None:
+    source = _source()
+    source.canonical["names"]["characters"]["Crono"] = ""
+    plan = _plan(source)
+    output = SnesSlotWriter().apply_plan(_template(), plan)
+
+    assert output[0x5B0:0x5B6] == bytes.fromhex("FF FF FF FF FF 00")
+    assert decode_snes_name(output[0x5B0:0x5B6]) == ""
     assert not plan.losses

@@ -1,0 +1,208 @@
+{
+  "version": 1,
+  "scope": "DS name-output safety: empty-name dialogue failure, name-specific blank encoding, normal save/reload and corrected dialogue evidence.",
+  "source_report": {
+    "path": "local-data/runtime-probe/early-arc-20260928/name-codec-audit/ds-report.json",
+    "sha256": "68848ffed690a44ceff3c04b1009d62acb9b6e38ece3c0786a3c6d41005762b8"
+  },
+  "method": {
+    "path": "local-data/runtime-probe/early-arc-20260928/name-codec-audit/ds_blank_name_audit.py",
+    "sha256": "6d6634b915b3524028da361bc1efd6e623e3eec146c3b624ad27842fbb311171"
+  },
+  "provenance": {
+    "path": "local-data/runtime-probe/early-arc-20260928/name-codec-audit/ds-provenance.json",
+    "sha256": "d90730450478025025189c3bfd15b396a3411ee7f9fa332b7043d1d0a52fc96c"
+  },
+  "implementation_review": {
+    "path": "local-data/runtime-probe/early-arc-20260928/name-codec-audit/ds-implementation-review.json",
+    "sha256": "d4790976cfd812ec6ecfabe5f7b43c102e6f854a439e58174c5226d23d800910"
+  },
+  "static_evidence": {
+    "rom": {
+      "path": "local-data/roms/chrono-trigger/ds/Chrono Trigger (USA) (En,Fr) [NDS].nds",
+      "sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5"
+    },
+    "text_resources": {
+      "atel0031": {
+        "length": 2877,
+        "sha256": "37624bee05d51c932838eba80e72c5d9d635ec9da0e6bdb934e656a91d4b9311"
+      },
+      "mesk0": {
+        "length": 36082,
+        "sha256": "fd14eeb96757eb12662971cda2e3db34cf0f544cbc414cd825fc1d8208f67a6d"
+      },
+      "font": {
+        "length": 10980,
+        "sha256": "ededb72b595fd58127c4c49ed99419a1dd4dd76fec0d621a5564039cd20420cb"
+      }
+    },
+    "script": {
+      "owner": "object16 function0",
+      "sequence": [
+        {
+          "offset": "0714",
+          "meaning": "BB text0093 Judge prompt"
+        },
+        {
+          "offset": "0717",
+          "meaning": "031835 intervening actor script call"
+        },
+        {
+          "offset": "071A",
+          "meaning": "BB text0094 Chancellor full response"
+        },
+        {
+          "offset": "071D",
+          "meaning": "Cat-history branching follows"
+        }
+      ],
+      "span": {
+        "start": "0714",
+        "end_exclusive": "071D",
+        "length": 9,
+        "sha256": "4c8b8bb309c5a1691e33f1bc68f107ae203c2fc743df520aa3859509515edf93"
+      }
+    },
+    "text_records": [
+      {
+        "text_id": "0x93",
+        "english_table_index": 589,
+        "start": "0x68b6",
+        "end_exclusive": "0x68da",
+        "length": 36,
+        "sha256": "7e8d3a6a52e0a6bde3d8886f17558b26485b91e73b9ac4c4aff7fec32ee15ae1"
+      },
+      {
+        "text_id": "0x94",
+        "english_table_index": 593,
+        "start": "0x690e",
+        "end_exclusive": "0x69c3",
+        "length": 181,
+        "sha256": "d631f1fdcb1b0a78607152d510e29808d08e27e02dd1f10f447249341405a0f5",
+        "prefix_before_name": "Chancellor: ",
+        "name_token": "C5 B7",
+        "name_token_payload_offset": 12,
+        "text_after_token_present": true,
+        "following_pierre_page_present": true,
+        "qualification": "Token associated with Crono by message context; full engine dispatcher mapping not independently traced in this audit."
+      },
+      {
+        "text_id": "0x95",
+        "english_table_index": 597,
+        "start": "0x6a60",
+        "end_exclusive": "0x6ab9",
+        "length": 89,
+        "sha256": "ed8a6af15c1bb0cb43d3abc92cced1303a8279bcc51baa830f79686b6d9ba5ec"
+      }
+    ],
+    "font_space": {
+      "source_ascii": 32,
+      "font_table_offset": 76,
+      "mapped_glyph_id": 1,
+      "used_as_space_in_actual_english_text": true
+    },
+    "capture": {
+      "metadata": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-runtime/trial-chancellor-name-only.json",
+        "sha256": "8fc8ea87a76f924b7e849adb3bf608d7a44a88e20a14e23ea3dd8f76fcae5b1c"
+      },
+      "names": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-runtime/trial-chancellor-name-only-names.bin",
+        "sha256": "422e07d7abe4ef5dc00f42bc1daa5eddf378e05447479f75efcb1febbeb9ea13"
+      },
+      "crono_raw": "00000000000000000000000000000000",
+      "lucca_raw": "20202063610000000000000000000000",
+      "visual_stop": "Both screenshots show Chancellor: only; expected message continues immediately after its Crono-name token.",
+      "screenshots": [
+        {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-runtime/screenshots/ct-converted-260928-011927.png",
+          "sha256": "ed4d30bed60bbf44e17c95cfe3c3155ca93bd1dd93c9e90b3394cbf8b365c047"
+        },
+        {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-runtime/screenshots/ct-converted-260928-011942.png",
+          "sha256": "ed4d30bed60bbf44e17c95cfe3c3155ca93bd1dd93c9e90b3394cbf8b365c047"
+        }
+      ]
+    },
+    "nonblank_space_control": {
+      "names_capture": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-runtime/continuation-return-gate-arrival-names.bin",
+        "sha256": "422e07d7abe4ef5dc00f42bc1daa5eddf378e05447479f75efcb1febbeb9ea13"
+      },
+      "lucca_raw": "20202063610000000000000000000000",
+      "screenshot": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-runtime/screenshots/ct-converted-260928-005852.png",
+        "sha256": "3dcccb85da79819753f6093882904d68ec671428a386baf4ff2dde4e03c39ca1"
+      },
+      "visual_observation": "Marle addresses the leading-space Lucca name, rendered as spaced ca, and the following phrase youre amazing appears completely. ASCIIspaces inside this nonempty name did not truncate the box.",
+      "qualification": "This is a converted observed nonempty-space control, not independent native all-space naming proof."
+    },
+    "naming_ui_research": {
+      "overlay12": {
+        "length": 231168,
+        "sha256": "5aed67a043d5ecce33c384cc4d0b508d756549c95bfb27849bcecd70721098d8"
+      },
+      "name_entry_typeinfo_present": true,
+      "qualification": "cNameEntry asset/typeinfo located, but DS native all-space acceptance and normalization algorithm were not traced. No claim that native DS naming UI accepts a space-only name."
+    },
+    "conclusions": [
+      "Name-only Chancellor box is not intended message content.",
+      "Allzero Crono field and halt exactly at its token strongly implicate empty-name insertion; the DS engine causal instruction path remains untraced.",
+      "ASCIIspaces are supported by pinned font mapping and an observed nonempty leading-space name.",
+      "No nativeDS all-space or convertedall-space runtime result exists in this audit; recommendation must not be described as already validated."
+    ]
+  },
+  "implementation": {
+    "encoding": "ds_name; canonical empty becomes five ASCII spaces plus zero padding to ten bytes. Generic Shift_JIS writes unchanged.",
+    "decoding": "Only entirely ASCII-space names normalize to canonical empty; nonblank spacing preserved.",
+    "name_tail": "Six bytes outside each owned ten-byte field remain target-preserved."
+  },
+  "corrected_forward": {
+    "output": {
+      "path": "local-data/runtime-probe/early-arc-20260928/cat-candy-converted/forward-name-fixed.sav",
+      "sha256": "6884678df28df21d530fc89cc82c8a0775c6e494d6ae31794da3157af5a7998a"
+    },
+    "plan": {
+      "path": "local-data/runtime-probe/early-arc-20260928/cat-candy-converted/forward-name-fixed-plan.json",
+      "sha256": "21c3ae22610351ee0a904f6280c27a97a95ebb9c06a50a6cd94dc4a519ce474a"
+    },
+    "actual_game_written": {
+      "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/immediate-game-saved.sav",
+      "sha256": "1aacfd6e42462ec9490a0bdf1d92154bf92a286373f206eab0a92be7035068f7"
+    },
+    "reload_case": "cat-candy-ds-name-fixed-immediate",
+    "retained_comparison": {
+      "path": "local-data/runtime-probe/early-arc-20260928/cat-candy-converted/ds-fixed-immediate-native-comparison.json",
+      "sha256": "4ba95b96e6361506897e46490020ebfece02d5732ba096fb4b567b7db552fe9a"
+    },
+    "immediate_report": {
+      "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/immediate-report.json",
+      "sha256": "364bcbe824b1a2a3082517b83698f21e5781819123ad2b9ab967a457ef39d3f8"
+    }
+  },
+  "runtime_status": "Passed immediate and returned-world normal saves/fresh reloads, farewell and courtroom94 dialogue after the blank name. Trial/parcel outcome gates recorded separately.",
+  "limits": [
+    "Exact DS empty-name engine instruction path remains untraced.",
+    "Native DS naming UI acceptance of an all-space name was not established.",
+    "No regional equivalence or all-renderer coverage claimed."
+  ],
+  "first_corrected_dialogue": {
+    "screenshot": {
+      "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/screenshots/ct-converted-260928-015050.png",
+      "sha256": "6ac1f658f5955dabec57cc5ae3c933e8841a30dfaf93deba632a61973314b5ab"
+    },
+    "observation": "Lucca farewell displays the complete phrase after the formerly empty Crono token; root visually inspected. The separate corrected_courtroom_dialogue record below confirms message94 too."
+  },
+  "corrected_courtroom_dialogue": {
+    "screenshot": {
+      "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/screenshots/ct-converted-260928-020614.png",
+      "sha256": "a16e3c7477acbf78b59982a8b12b4429c2f52a3ab75b893df57f07e3cbb1c515"
+    },
+    "capture": {
+      "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/trial-chancellor-response.json",
+      "sha256": "033ed7549506a5b196292bf94c2049de0f5f299b9d4be10919714490f6fde8cc"
+    },
+    "observation": "Message94 now renders the full Chancellor response after the formerly empty Crono token; earlier all-zero branch stopped at Chancellor:. Root visually inspected both symptom and corrected output."
+  },
+  "completed_route_record": "data/cat_candy_transport_validation.json#/converted_ds"
+}

@@ -37,6 +37,8 @@ validation results do not establish that gameplay has been tested.
   bounded Cathedral checkpoint experiment, observed stages, and remaining checks.
 - [Character fidelity validation](implementation/character-fidelity-validation.md):
   current EXP, level-growth, base/effective HP, combat stats, and inventory evidence.
+- [Name-codec validation](implementation/name-codec-validation.md): blank-name
+  dialogue failures, platform-specific encoding and corrected runtime gates.
 
 - [Runtime mapping corrections](implementation/runtime-mapping-corrections.md):
   current HP/MP/level, accuracy/evasion, and equipment evidence.
@@ -69,6 +71,10 @@ validation results do not establish that gameplay has been tested.
 - [Early campaign native controls](../data/early_arc_native_controls.json):
   native campaign checkpoints and contrasting fair choices, with normal saves
   and fresh-process reload comparisons.
+- [Native trial and prison controls](../data/native_trial_controls.json): actual
+  choices, individual juror votes, parcel inventory deltas and repeat checks.
+- [Bounded cat/candy transport](implementation/cat-candy-transport-validation.md):
+  exact-reference ownership and completed native/converted trial and parcel routes.
 - [Household update audit](../data/household_fair_update_evidence.json):
   shared fair-map and prize-reward arithmetic, interpreter widths and bounded inputs;
   qualified map-entry clearing and remaining native household acceptance.
@@ -92,7 +98,7 @@ validation results do not establish that gameplay has been tested.
   fingerprint comparisons under unchanged masks.
 - [Trial and prison dependency audit](../data/trial_prison_evidence.json):
   cross-map replay phases, household side effects and jury-dependent rewards;
-  static evidence, with native acceptance still open.
+  static evidence complemented by the separate native trial controls above.
 - [Post-Marle boundary audit](../data/post_marle_checkpoint_audit.json):
   observed counter/party change, retained metadata and trial-history blockers.
 - [Progress validation](implementation/progress-validation.md)
@@ -136,6 +142,3 @@ Duplicate phase plans and the second architecture task board were removed.
 Their implemented contracts remain in the operator guide, mapping matrix,
 implementation plan, and active task board; unique evidence and experiment
 methods remain in the research notes. Multi-game expansion stays deferred.
-
-- [Native trial and prison controls](../data/native_trial_controls.json): actual
-  choices, individual juror votes, parcel inventory deltas and repeat checks.

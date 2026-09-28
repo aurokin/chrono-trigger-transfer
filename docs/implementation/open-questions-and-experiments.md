@@ -120,6 +120,7 @@ What we know:
 - the visible character-name buffers start at `0x0C98 + i*16`
 - the Epoch-name buffer starts at `0x0D08`
 - currently trusted sources support writing at most 10 bytes of Shift_JIS payload
+- an all-zero converted name truncates trial dialogue; name-specific nonzero blank encoding and its runtime gates are recorded in [name-codec validation](name-codec-validation.md)
 What we do not know:
 - whether the 10-byte visible payload is null-terminated, length-prefixed, or fixed-width only
 - whether the remaining 6 bytes of the 16-byte stride are always padding

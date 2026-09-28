@@ -38,7 +38,16 @@ Runtime checks corrected the earlier HP/MP/level, stat, and equipment mappings;
 see [character fidelity evidence](docs/implementation/character-fidelity-validation.md).
 See the [mapping matrix](docs/overview/mapping-matrix.md) for exact ownership.
 The [fair-history audit](docs/implementation/fair-history-validation.md) records
-shared resource mappings and trial dependencies; trial transport remains unverified.
+shared resource mappings and trial dependencies. Opt-in
+`chrono_trigger.ds.cat_candy_experimental` and
+`chrono_trigger.snes.cat_candy_experimental` transport two coupled cat/candy
+choices between four exact reviewed post-Marle save families. Both converted
+directions and an actual game-written SNES → DS → SNES round trip pass return
+travel, all seven trial votes, prison rewards, normal saves, fresh reloads and
+no second parcel grant. See the [bounded acceptance record](docs/implementation/cat-candy-transport-validation.md).
+This does not admit arbitrary post-Marle saves or general fair/story transport.
+Gameplay also exposed and resolved [blank-name dialogue bugs](docs/implementation/name-codec-validation.md)
+on both platforms.
 
 Checksums, parser roundtrips, and byte-preservation tests verify file operations.
 Template compatibility and the report field `template_band_validation` classify

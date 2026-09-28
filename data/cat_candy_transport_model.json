@@ -1,0 +1,598 @@
+{
+  "source_report": {
+    "path": "local-data/runtime-probe/early-arc-20260928/cat-candy-model-review/report.json",
+    "sha256": "60a7f79c7d32c425ba5717393c221ee4cdd8fc3a5e4daac3e64fa421885d02da"
+  },
+  "version": 1,
+  "date_utc": "2026-09-28",
+  "method": {
+    "path": "local-data/runtime-probe/early-arc-20260928/cat-candy-model-review/audit.py",
+    "sha256": "a8e02a6dbe14e216add9e9d47d485d41758d5583284007498457ef44f3498047"
+  },
+  "scope": "Read-only reference eligibility and two-mask ownership audit; no emulation or save modification.",
+  "native_references": {
+    "snes-raw": {
+      "save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/marle-world.srm",
+        "sha256": "677a2b39471ebf35b2b3bbd162c4504baa8ad1f9ce82e13393be7b838e78448f"
+      },
+      "selected_slot_one_based": 1,
+      "selected_slot_sha256": "4cd50a858de92566a4eab4db437a3244d8e5ba25912210adfb33a20bf75c6c95",
+      "selected_checksum_valid": true,
+      "all_slot_checksums": {
+        "expected": [
+          50248,
+          24672,
+          24672
+        ],
+        "actual": [
+          50248,
+          57825,
+          57825
+        ]
+      },
+      "checkpoint": {
+        "fingerprint_sha256": "bbdf08f6aca42dcceab07fb65421773d482824b5021d5aaa7177ac39e041c423",
+        "story_counter": 33,
+        "map_id": 497,
+        "x": 35,
+        "y": 26,
+        "roster": [
+          0,
+          2,
+          1,
+          132,
+          129,
+          128,
+          128,
+          128,
+          128
+        ],
+        "joined_mask": 232,
+        "queen_chamber_chest_open": false,
+        "queen_tower_chest_open": false,
+        "guardia_forest_power_tab_collected": false,
+        "hall_encounters_suppressed": false
+      },
+      "full_event54_55": [
+        13,
+        132
+      ],
+      "event_buffer_sha256": "f5d1085dcf944851c547c48f5fbb92543a8b61afdb2ac739d64e166bf8d41ab4",
+      "ordered_native_keys": [
+        {
+          "item_id": 214,
+          "count": 1,
+          "index": 0
+        }
+      ],
+      "trial_guards": {
+        "0x050": 0,
+        "0x051": 0,
+        "0x057": 0,
+        "0x059": 0,
+        "0x19B": 0
+      },
+      "household": {
+        "0x053": 0,
+        "0x05D": 0,
+        "0x05E": 0,
+        "0x05F": 0
+      },
+      "registered_reference_matches_full_bytes": true
+    },
+    "ds-raw": {
+      "save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-marle-game-saved.sav",
+        "sha256": "09f564d51c75ba6ef4fc0612955a5dc0d21951516e45a49b90711edda78e6eca"
+      },
+      "selected_slot_one_based": 1,
+      "selected_slot_sha256": "5065172015315cb2d806f68faeca6f87c7ca564fd0b649483ad00513e8cac0fb",
+      "selected_checksum_valid": true,
+      "all_slot_checksums": {
+        "expected": [
+          425414,
+          4275878552,
+          4275878552
+        ],
+        "actual": [
+          425414,
+          3918,
+          3918
+        ]
+      },
+      "checkpoint": {
+        "fingerprint_sha256": "28519462b253a687925ee47057d15d2b01d773de303104a3038bcfff1dc9d3c8",
+        "story_counter": 33,
+        "map_id": 497,
+        "x": 35,
+        "y": 26,
+        "roster": [
+          0,
+          2,
+          1,
+          132,
+          129,
+          128,
+          128,
+          128,
+          128
+        ],
+        "joined_mask": 232,
+        "queen_chamber_chest_open": false,
+        "queen_tower_chest_open": false,
+        "guardia_forest_power_tab_collected": false,
+        "hall_encounters_suppressed": false
+      },
+      "full_event54_55": [
+        14,
+        180
+      ],
+      "event_buffer_sha256": "222503686c631b432bb9e1843a5e5af876dc24938ad7fbcabbd7c5f235065bf6",
+      "ordered_native_keys": [
+        {
+          "item_id": 20487,
+          "count": 1,
+          "index": 0
+        }
+      ],
+      "trial_guards": {
+        "0x050": 0,
+        "0x051": 0,
+        "0x057": 0,
+        "0x059": 0,
+        "0x19B": 0
+      },
+      "household": {
+        "0x053": 0,
+        "0x05D": 0,
+        "0x05E": 0,
+        "0x05F": 0
+      },
+      "registered_reference_matches_full_bytes": true
+    }
+  },
+  "whole_512_event_pair_differences": [
+    {
+      "event_relative_offset": "0x054",
+      "snes": 13,
+      "ds": 14
+    },
+    {
+      "event_relative_offset": "0x055",
+      "snes": 132,
+      "ds": 180
+    },
+    {
+      "event_relative_offset": "0x166",
+      "snes": 0,
+      "ds": 117
+    },
+    {
+      "event_relative_offset": "0x168",
+      "snes": 0,
+      "ds": 39
+    },
+    {
+      "event_relative_offset": "0x16A",
+      "snes": 0,
+      "ds": 12
+    },
+    {
+      "event_relative_offset": "0x16C",
+      "snes": 0,
+      "ds": 1
+    }
+  ],
+  "both_plans": {
+    "snes_to_ds": {
+      "profile": "chrono_trigger.ds.cat_candy_experimental",
+      "qualifies": true,
+      "losses": [],
+      "errors": [],
+      "fair_history_writes": [
+        {
+          "space": "slot",
+          "field": "canonical.progress.story_state.cat_history",
+          "offset": 636,
+          "length": 1,
+          "encoding": "u8",
+          "planner": "fair_history",
+          "value_preview": 13
+        },
+        {
+          "space": "slot",
+          "field": "canonical.progress.story_state.candy_history",
+          "offset": 637,
+          "length": 1,
+          "encoding": "u8",
+          "planner": "fair_history",
+          "value_preview": 132
+        }
+      ]
+    },
+    "ds_to_snes": {
+      "profile": "chrono_trigger.snes.cat_candy_experimental",
+      "qualifies": true,
+      "losses": [],
+      "errors": [],
+      "fair_history_writes": [
+        {
+          "space": "slot",
+          "field": "canonical.progress.story_state.cat_history",
+          "offset": 1623,
+          "length": 1,
+          "encoding": "u8",
+          "planner": "fair_history",
+          "value_preview": 14
+        },
+        {
+          "space": "slot",
+          "field": "canonical.progress.story_state.candy_history",
+          "offset": 1624,
+          "length": 1,
+          "encoding": "u8",
+          "planner": "fair_history",
+          "value_preview": 180
+        }
+      ]
+    }
+  },
+  "ownership": {
+    "cat": {
+      "event_offset": "0x054",
+      "mask": "0x03"
+    },
+    "candy": {
+      "event_offset": "0x055",
+      "mask": "0x30"
+    },
+    "rule": "Each complete mask moves together; target bits outside its mask are preserved. No single candy-bit merge or whole-byte ownership.",
+    "preserved": "Target story/chapter, all location history, roster availability, household, trial phases, parcel, key items and opaque metadata remain target-owned."
+  },
+  "normalization": {
+    "unchanged_from_current_HEAD": true,
+    "head": "5186f874501d61b7ad9db33d25141d3ff9022a77",
+    "source": {
+      "path": "src/saveconv/games/chrono_trigger/checkpoint_state.py",
+      "sha256": "1a86cd14e342c4cd867b16821af09fa9f4bb01eb129626752fb4c5444c22f2e8"
+    },
+    "layouts": {
+      "snes-raw": {
+        "size": 2560,
+        "story": 1539,
+        "map_id": 1523,
+        "roster": 1408,
+        "joined": 1455,
+        "character_base": 512,
+        "character_stride": 80,
+        "character_ranges": [
+          [
+            3,
+            25
+          ],
+          [
+            39,
+            49
+          ],
+          [
+            50,
+            65
+          ]
+        ],
+        "variable_ranges": [
+          [
+            1072,
+            1086
+          ],
+          [
+            1436,
+            1437
+          ],
+          [
+            1453,
+            1454
+          ],
+          [
+            1456,
+            1514
+          ],
+          [
+            2033,
+            2034
+          ]
+        ],
+        "masked_ranges": [
+          [
+            1086,
+            1101,
+            224
+          ],
+          [
+            1101,
+            1116,
+            128
+          ],
+          [
+            2019,
+            2020,
+            127
+          ]
+        ]
+      },
+      "ds-raw": {
+        "size": 10240,
+        "story": 552,
+        "map_id": 1064,
+        "roster": 3384,
+        "joined": 3393,
+        "character_base": 1116,
+        "character_stride": 96,
+        "character_ranges": [
+          [
+            8,
+            26
+          ],
+          [
+            28,
+            36
+          ],
+          [
+            50,
+            77
+          ]
+        ],
+        "variable_ranges": [
+          [
+            0,
+            4
+          ],
+          [
+            1046,
+            1047
+          ],
+          [
+            3176,
+            3190
+          ],
+          [
+            3224,
+            3234
+          ],
+          [
+            3240,
+            3250
+          ],
+          [
+            3256,
+            3266
+          ],
+          [
+            3272,
+            3282
+          ],
+          [
+            3288,
+            3298
+          ],
+          [
+            3304,
+            3314
+          ],
+          [
+            3320,
+            3330
+          ],
+          [
+            3336,
+            3346
+          ],
+          [
+            3396,
+            3408
+          ],
+          [
+            8680,
+            8684
+          ]
+        ],
+        "masked_ranges": [
+          [
+            3190,
+            3205,
+            224
+          ],
+          [
+            3205,
+            3220,
+            128
+          ],
+          [
+            1032,
+            1033,
+            127
+          ]
+        ]
+      }
+    },
+    "inventory_mask_source": {
+      "path": "src/saveconv/games/chrono_trigger/inventory_state.py",
+      "sha256": "b32ac37ac2504849e86994c10ebc093847a1078c4c03064e601198f5e508847d"
+    },
+    "inventory_mask_unchanged_from_current_HEAD": true,
+    "qualification": "Existing conservative fingerprint only. No additional normalization of metadata, events, keys, roster or location."
+  },
+  "snes_all_slot_template": {
+    "save": {
+      "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/post-marle-allslots-template.srm",
+      "sha256": "0e4078a7d1cb9dcb51eefbbd2199a2e8f370a590906a1a6098e91eba55ebb3b0"
+    },
+    "slot1_matches_native_reference_byte_for_byte": true,
+    "all_three_checksums_valid": true,
+    "checksums": {
+      "expected": [
+        50248,
+        41807,
+        55634
+      ],
+      "actual": [
+        50248,
+        41807,
+        55634
+      ]
+    },
+    "slot_sha256": [
+      "4cd50a858de92566a4eab4db437a3244d8e5ba25912210adfb33a20bf75c6c95",
+      "5fffee1f1bbd2046e5324c7eb85fa22e78531bdb1541c818bafb37ff4fd3d38c",
+      "f52b9f1e6bc147a16a9000895a880abbb8777bf9ae79d662946471b5a41391ed"
+    ],
+    "qualification": "Byte/checksum comparison independently verified; ordinary-menu creation procedure remains native operator evidence."
+  },
+  "prior_static_evidence": [
+    {
+      "path": "data/fair_history_evidence.json",
+      "sha256": "31b87b292239ca6f049f9db8005debb16e687530b20f7f4e96fa8862cf136236"
+    },
+    {
+      "path": "data/trial_prison_evidence.json",
+      "sha256": "e0d5e11d00b21122eb0e6f5ade6184111399ac3bac48630eed6cf607079258e3"
+    }
+  ],
+  "reviewed_implementation_snapshots": [
+    {
+      "original_path": "src/saveconv/games/chrono_trigger/planners/cat_candy.py",
+      "frozen_copy": {
+        "path": "local-data/runtime-probe/early-arc-20260928/cat-candy-model-review/cat_candy-source.py",
+        "sha256": "c9872c58acf4af69beec61956703906b12d24eec18fe9f388497b91b99037412"
+      }
+    },
+    {
+      "original_path": "src/saveconv/games/chrono_trigger/planners/player_state_guard.py",
+      "frozen_copy": {
+        "path": "local-data/runtime-probe/early-arc-20260928/cat-candy-model-review/player_state_guard-source.py",
+        "sha256": "20a7b27a76636166da7a9734ba5b0ed2f0ecd448438eb15ac252c372ce239b76"
+      }
+    },
+    {
+      "original_path": "src/saveconv/core/policies/capability_profiles.py",
+      "frozen_copy": {
+        "path": "local-data/runtime-probe/early-arc-20260928/cat-candy-model-review/capability_profiles-source.py",
+        "sha256": "4da1279994bb6645ab8cbbb658987cff26eaf7de41f750d970bff3dba8a6a305"
+      }
+    }
+  ],
+  "limits": [
+    "Exact reviewed native and game-written families only; not general fair-history or progression transport.",
+    "Whole512 event comparison includes differences outside owned masks; those target bytes must remain preserved.",
+    "No claim of lossless DS-specific metadata transfer or general whole-save equivalence.",
+    "The proof does not operate a runtime, exercise a converted trial or independently repeat prior native observations."
+  ],
+  "status": "Bounded acceptance complete: native controls, both direct converted directions and the actual game-written SNES\u2192DS\u2192SNES route pass return travel, trial, first parcel, normal saves/fresh reloads and no repeat grant. Only four reviewed post-Marle families are admitted; earlier blank-name failure branches remain diagnostic.",
+  "native_trial_status_at_model_review": {
+    "snes": {
+      "source_report": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/native-control-report.json",
+        "sha256": "abdb17ae0c498298d1d7340973861ffaccbdf179a2fabfe5a597de58869ae9fd"
+      },
+      "observations": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/trial-observations-frozen.jsonl",
+        "sha256": "2f449afbf1f7a27838cdb26f71edcc873decc54240b2f880725ef6090ff95daa"
+      },
+      "answers": [
+        "I did.",
+        "Well...yes.",
+        "No.",
+        "Not at all."
+      ],
+      "guilty_count": 1,
+      "parcel_actual_ether_grant": 3
+    },
+    "ds": {
+      "status": "pending at audit freeze; no native trial/parcel success assumed"
+    },
+    "converted": "Both directions pending native gameplay acceptance; planner eligibility is not trial acceptance."
+  },
+  "game_written_references": {
+    "snes-raw": {
+      "save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-immediate.srm",
+        "sha256": "20aecc2e2289001f1ce3dd4430d686d4942f17f4f892229c7f5556f85ffc7030"
+      },
+      "fingerprint_sha256": "d2d9bfe04d82298c0d7397b5c1142a1f0d7a211d7789145ecdc0059b562c556b",
+      "event54_55": [
+        14,
+        180
+      ],
+      "allowed_roles": [
+        "source",
+        "target"
+      ],
+      "retained_changes_from_native": [
+        {
+          "offset": 1623,
+          "before": 13,
+          "after": 14
+        },
+        {
+          "offset": 1624,
+          "before": 132,
+          "after": 180
+        }
+      ],
+      "comparison": {
+        "path": "local-data/runtime-probe/early-arc-20260928/cat-candy-converted/snes-return-reference.json",
+        "sha256": "957b9e08acade1a953c20dacc4f68a023dba2e25968e5b4058e5175b85feb10e"
+      },
+      "status": "Immediate save/reload and subsequent trial/parcel continuation passed. Source/target conversion roles pass offline checks; a separate DS\u2192SNES\u2192DS gameplay loop is not recorded."
+    },
+    "ds-raw": {
+      "save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/immediate-game-saved.sav",
+        "sha256": "1aacfd6e42462ec9490a0bdf1d92154bf92a286373f206eab0a92be7035068f7"
+      },
+      "fingerprint_sha256": "4678d44b4e9220614f2eea9aa0bc86a193f952905c4e793800833fee91986f56",
+      "event54_55": [
+        13,
+        132
+      ],
+      "allowed_roles": [
+        "source",
+        "target"
+      ],
+      "retained_changes_from_native": [
+        {
+          "offset": 636,
+          "before": 14,
+          "after": 13
+        },
+        {
+          "offset": 637,
+          "before": 180,
+          "after": 132
+        }
+      ],
+      "comparison": {
+        "path": "local-data/runtime-probe/early-arc-20260928/cat-candy-converted/ds-fixed-immediate-native-comparison.json",
+        "sha256": "4ba95b96e6361506897e46490020ebfece02d5732ba096fb4b567b7db552fe9a"
+      },
+      "status": "Corrected output saved normally and reloaded; retained fingerprint unchanged. Forward DS continuation and actual game-written reverse SNES trial/parcel gates complete, with explicit full-output byte-equivalence ancestry qualification.",
+      "historical_pre_name_fix_save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-runtime/immediate-game-saved.sav",
+        "sha256": "7d713dc7b3c0a64d3b4407ae31cebf0170f0bbd563f1f74c818cc0f882aa5271"
+      },
+      "historical_pre_name_fix_comparison": {
+        "path": "local-data/runtime-probe/early-arc-20260928/cat-candy-converted/ds-return-reference.json",
+        "sha256": "301beed814ab65c440ed85c7f42e1ed2994a09d2112c6d901931ff88b46c7786"
+      }
+    }
+  },
+  "alias_review": {
+    "path": "local-data/runtime-probe/early-arc-20260928/cat-candy-model-review/roundtrip-alias-review.json",
+    "sha256": "3ba9dea856164adb8b057deea56aceb4880019fbba69961197edaa4290d91c15"
+  },
+  "role_combinations_review": {
+    "path": "local-data/runtime-probe/early-arc-20260928/cat-candy-model-review/ds-alias-followup.json",
+    "sha256": "7312914ce9dcbdd1885998e0ec1f61d9b225fd686241b9e560763866813bb297"
+  },
+  "acceptance_record": "data/cat_candy_transport_validation.json"
+}

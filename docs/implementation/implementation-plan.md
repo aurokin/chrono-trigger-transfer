@@ -24,13 +24,17 @@ the first return through time, broader character behavior and independent releas
 acceptance. The [campaign map](../../data/campaign_progression_map.json) records
 later work packages separately from the location-based template bands.
 
-CT-019 and CT-020 establish the first baseline: five historical save/reload cases
-are reproducible through one checker, and the post-Marle pair has been audited
-without changing admission. Its counter/roster changes are understood, but DS
-metadata and location histories remain bound. Fair/trial history still differs
-between platforms. The next concrete task is CT-021: establish the history the
-Courtroom consumes before CT-022 attempts actual return travel. See the
-[post-Marle audit](../../data/post_marle_checkpoint_audit.json).
+CT-019 and CT-020 established the reload runner and campaign evidence map.
+Independent native controls now cover rescue, Marle recovery, return to 1000 AD,
+all seven trial votes and the first prison parcel, including repeat denial after
+reload. CT-022 now completes the bounded first-return acceptance block. Opt-in
+cat/candy transport exchanges only those choices between exact post-Marle
+references; it does not advance progression. Both converted directions and an
+actual game-written SNES → DS → SNES round trip pass through the first parcel
+and repeat checks. Gameplay exposed and resolved blank-name dialogue bugs.
+See the [current acceptance record](cat-candy-transport-validation.md) and
+[name-codec evidence](name-codec-validation.md). Broader fair resources,
+household behavior and arbitrary campaign transport remain open.
 
 ## Established baseline and next acceptance target
 

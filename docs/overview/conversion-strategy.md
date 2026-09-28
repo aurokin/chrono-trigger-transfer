@@ -141,6 +141,7 @@ Map the 7 playable character names from SNES name storage into the 7 DS characte
 ### Implemented rule
 - decode SNES 6-byte custom names to Unicode
 - encode to Shift_JIS
+- encode canonical empty as five ASCII spaces; DS name decoding normalizes only entirely ASCII-space names back to empty
 - preserve the individual target name with an explicit loss if Shift_JIS encoding fails or exceeds 10 bytes; other representable names may still transfer
 - zero-pad remaining bytes in the 10-byte field
 - leave the unused bytes in the 16-byte name stride alone unless a stronger source later says they are safe to zero
@@ -149,10 +150,10 @@ Map the 7 playable character names from SNES name storage into the 7 DS characte
 Map the 8th SNES name slot to DS local offset `0x0D08`, text length 10.
 It uses the same per-name preservation rule. Reverse conversion maps only
 fullwidth ASCII and ideographic spaces to their narrow forms, records that as a
-derived assumption, and writes at most six supported SNES glyphs. Encoding or
+derived assumption, and writes at most five supported SNES glyphs. Encoding or
 length failure preserves that individual target name with explicit loss.
-Incomplete or unconfirmed source names do not produce name writes. Cathedral
-profiles require all names, so a preserved name blocks the checkpoint output.
+Incomplete or unconfirmed source names do not produce name writes. Experimental
+history profiles require all names, so a preserved name blocks their output.
 
 ## 6. Inventory and characters
 
@@ -162,7 +163,7 @@ ordinary inventory replaces shared counts while preserving template keys and
 opaque IDs. Both formats already exclude equipped copies from the bag, so
 equipment is transferred separately without subtracting it from bag counts.
 
-Opt-in `source_inventory` profiles and Cathedral profiles require exact shared
+Opt-in `source_inventory` and experimental history profiles require exact shared
 source ordinary counts, remove items absent from the source, and reject uncertain
 raw inventory. Key-item bytes remain from the template, with source differences
 reported. See the [inventory contract](../implementation/inventory-merge-design.md)
@@ -210,14 +211,18 @@ If a field is materially ambiguous and there is no documented low-risk default, 
 These exclusions now describe the remaining blocked surface for the shipped
 default migration path. Confirmed character-status fields, timer mirroring, and
 template-aware inventory writes are already part of the default DS migration
-profile. Default location/story writes remain blocked; the opt-in Cathedral
-profiles own only the fingerprint-bound counter, organ state, three independently
-matched pickups (two castle chests and the Guardia Forest stat capsule), coherent roster/joined state, and tested same-map
-coordinates. General location/story compatibility remains unresolved.
+profile. Default location/story writes remain blocked. Opt-in
+[Cathedral](../implementation/cathedral-checkpoint-validation.md) and
+[rescue](../implementation/rescue-progression-evidence.md) profiles own only
+their fingerprint-bound transitions, matched pickups, coherent roster/joined
+state and tested coordinates. The separate
+[cat/candy experiment](../implementation/cat-candy-transport-validation.md)
+owns two same-stage event masks and does not advance the checkpoint. General
+location/story compatibility remains unresolved.
 
 ### Default location and broader progression remain preserved
 DS map and packed position can be read, but cross-version story/era consistency
-outside the exact Cathedral family remains unresolved. The experimental exception
+outside the exact reviewed families remains unresolved. The experimental exceptions
 does not authorize arbitrary coordinates, maps, rosters, or whole event buffers.
 
 ### Do not map unresolved character fields yet

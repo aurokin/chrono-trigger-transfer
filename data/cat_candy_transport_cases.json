@@ -1,0 +1,169 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "cat-candy-snes-to-ds-native-source",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/marle-world.srm",
+        "sha256": "677a2b39471ebf35b2b3bbd162c4504baa8ad1f9ce82e13393be7b838e78448f",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-marle-game-saved.sav",
+        "sha256": "09f564d51c75ba6ef4fc0612955a5dc0d21951516e45a49b90711edda78e6eca",
+        "slot": 1
+      },
+      "profile": "chrono_trigger.ds.cat_candy_experimental",
+      "expected_ordinary_counts": {
+        "189": 1,
+        "200": 1,
+        "1": 1,
+        "199": 3
+      }
+    },
+    {
+      "id": "cat-candy-ds-to-snes-native-source",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-marle-game-saved.sav",
+        "sha256": "09f564d51c75ba6ef4fc0612955a5dc0d21951516e45a49b90711edda78e6eca",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/post-marle-allslots-template.srm",
+        "sha256": "0e4078a7d1cb9dcb51eefbbd2199a2e8f370a590906a1a6098e91eba55ebb3b0",
+        "slot": 1
+      },
+      "profile": "chrono_trigger.snes.cat_candy_experimental",
+      "expected_ordinary_counts": {
+        "1": 1,
+        "189": 4,
+        "199": 3
+      }
+    },
+    {
+      "id": "cat-candy-ds-to-snes-game-written-forward-source",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/immediate-game-saved.sav",
+        "sha256": "1aacfd6e42462ec9490a0bdf1d92154bf92a286373f206eab0a92be7035068f7",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/post-marle-allslots-template.srm",
+        "sha256": "0e4078a7d1cb9dcb51eefbbd2199a2e8f370a590906a1a6098e91eba55ebb3b0",
+        "slot": 1
+      },
+      "profile": "chrono_trigger.snes.cat_candy_experimental",
+      "expected_ordinary_counts": {
+        "189": 1,
+        "200": 1,
+        "1": 1,
+        "199": 3
+      }
+    },
+    {
+      "id": "cat-candy-snes-to-ds-native-source-game-written-template",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/marle-world.srm",
+        "sha256": "677a2b39471ebf35b2b3bbd162c4504baa8ad1f9ce82e13393be7b838e78448f",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/immediate-game-saved.sav",
+        "sha256": "1aacfd6e42462ec9490a0bdf1d92154bf92a286373f206eab0a92be7035068f7",
+        "slot": 1
+      },
+      "profile": "chrono_trigger.ds.cat_candy_experimental",
+      "expected_ordinary_counts": {
+        "189": 1,
+        "200": 1,
+        "1": 1,
+        "199": 3
+      }
+    },
+    {
+      "id": "cat-candy-snes-to-ds-game-written-source-native-template",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-immediate.srm",
+        "sha256": "20aecc2e2289001f1ce3dd4430d686d4942f17f4f892229c7f5556f85ffc7030",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-marle-game-saved.sav",
+        "sha256": "09f564d51c75ba6ef4fc0612955a5dc0d21951516e45a49b90711edda78e6eca",
+        "slot": 1
+      },
+      "profile": "chrono_trigger.ds.cat_candy_experimental",
+      "expected_ordinary_counts": {
+        "1": 1,
+        "189": 4,
+        "199": 3
+      }
+    },
+    {
+      "id": "cat-candy-snes-to-ds-game-written-source-game-written-template",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-immediate.srm",
+        "sha256": "20aecc2e2289001f1ce3dd4430d686d4942f17f4f892229c7f5556f85ffc7030",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/immediate-game-saved.sav",
+        "sha256": "1aacfd6e42462ec9490a0bdf1d92154bf92a286373f206eab0a92be7035068f7",
+        "slot": 1
+      },
+      "profile": "chrono_trigger.ds.cat_candy_experimental",
+      "expected_ordinary_counts": {
+        "1": 1,
+        "189": 4,
+        "199": 3
+      }
+    },
+    {
+      "id": "cat-candy-ds-to-snes-native-source-game-written-template",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-marle-game-saved.sav",
+        "sha256": "09f564d51c75ba6ef4fc0612955a5dc0d21951516e45a49b90711edda78e6eca",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-immediate.srm",
+        "sha256": "20aecc2e2289001f1ce3dd4430d686d4942f17f4f892229c7f5556f85ffc7030",
+        "slot": 1
+      },
+      "profile": "chrono_trigger.snes.cat_candy_experimental",
+      "expected_ordinary_counts": {
+        "1": 1,
+        "189": 4,
+        "199": 3
+      }
+    },
+    {
+      "id": "cat-candy-ds-to-snes-game-written-source-game-written-template",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-converted-fixed-runtime/immediate-game-saved.sav",
+        "sha256": "1aacfd6e42462ec9490a0bdf1d92154bf92a286373f206eab0a92be7035068f7",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-immediate.srm",
+        "sha256": "20aecc2e2289001f1ce3dd4430d686d4942f17f4f892229c7f5556f85ffc7030",
+        "slot": 1
+      },
+      "profile": "chrono_trigger.snes.cat_candy_experimental",
+      "expected_ordinary_counts": {
+        "189": 1,
+        "200": 1,
+        "1": 1,
+        "199": 3
+      }
+    }
+  ]
+}

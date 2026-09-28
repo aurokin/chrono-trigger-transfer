@@ -12,7 +12,7 @@ Data Crystal documents:
 - punctuation,
 - several tokenized name strings. [SRC-04] [SRC-05]
 
-## Recommended support set for v1
+## Supported save-name mappings
 
 ### Basic single-byte glyphs
 - `A`–`Z` → `0xA0`–`0xB9`
@@ -44,7 +44,7 @@ Data Crystal documents:
 
 ### Decode
 For SNES→Unicode decoding:
-1. stop at `0x00` if encountered as C-string terminator,
+1. read at most five glyph positions, stopping earlier at `0x00`,
 2. map known bytes through the table,
 3. map unknown bytes to replacement text or debug escape,
 4. trim trailing nulls/spaces for display.
@@ -52,24 +52,33 @@ For SNES→Unicode decoding:
 ### Encode
 For Unicode→SNES encoding:
 1. prefer direct single-byte mappings,
-2. optionally support built-in special tokens only if explicitly requested,
-3. reject unsupported characters in strict mode,
-4. otherwise replace unsupported characters with `?`,
-5. null-pad to 6 bytes.
+2. encode `...` as one ellipsis glyph,
+3. reject unsupported characters or more than five encoded glyphs,
+4. encode canonical empty as five `FF` blank glyphs,
+5. null-pad the six-byte field, retaining terminator capacity.
+
+The planner preserves an unrepresentable destination name and reports explicit
+loss; it does not silently replace characters with `?` or truncate. Coupled
+history profiles reject a lossy player-state plan. Built-in script/name tokens
+are decoded but are not emitted as a shortcut by the encoder.
+
+The [name-codec validation](../implementation/name-codec-validation.md) records
+why an all-zero name is unsafe and why the runtime limit is five glyphs despite
+the six-byte storage field. `FF` and `EF` are both blank in the audited dialogue
+font; ordinary spaces still encode as `EF`.
 
 ## Why not implement the whole script codec now?
 
 The full text table includes many tokenized syllables and script conveniences that are useful for ROM text but not necessary for save-name handling. A smaller, safer encoder is less error-prone for this converter.
 
-## Suggested minimal test cases
+## Useful boundary cases
 
 - `Crono`
 - `Marle`
 - `Ayla`
-- `R-66Y` (should fail or normalize depending on policy)
-- `Lucca!`
+- `R-66Y` (unsupported hyphen is an explicit loss)
+- `Lucca!` (six glyphs is an explicit loss)
 - `Robo?`
-- empty name
-- 6-character custom name
+- empty name (nonzero native blank spelling)
+- five-glyph custom name, including a single-glyph ellipsis token
 - name with unsupported Unicode
-

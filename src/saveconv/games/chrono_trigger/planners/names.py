@@ -77,7 +77,7 @@ class NamesPlanner:
                 field=f"canonical.names.characters.{name}",
                 offset=NAME_OFFSET + index * NAME_STRIDE,
                 length=10,
-                encoding="shift_jis",
+                encoding="ds_name",
                 planner=self.field_group,
                 value_preview=character_names[name],
             )
@@ -89,7 +89,7 @@ class NamesPlanner:
                 field="canonical.names.epoch",
                 offset=EPOCH_NAME_OFFSET,
                 length=10,
-                encoding="shift_jis",
+                encoding="ds_name",
                 planner=self.field_group,
                 value_preview=names["epoch"],
             )

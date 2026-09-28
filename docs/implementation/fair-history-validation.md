@@ -105,9 +105,10 @@ before calling the normal inventory routine; static command walks do not prove
 the bag delta when inventory is full. The five Mid Tonic/DS Mid-Potion attempts
 from guard loot use a separate flag, `198&02`, and are not the jury parcel.
 
-These findings identify dependencies rather than grant write ownership. Native
-trial, parcel interaction, capacity and repeat/reload behavior remain open, as do
-other campaign consumers and special sequences.
+These static findings identify dependencies rather than grant write ownership.
+The native trial and first-parcel controls below now cover ordinary awards and
+repeat behavior after reload. Capacity, other campaign consumers and special
+sequences remain open.
 
 ### Bounded household update
 
@@ -301,15 +302,20 @@ attempts stopped after one victory. The 200-point cap remains unverified.
 
 ## Remaining acceptance
 
-Expand controls to alternate cat orders, resource caps and native Cat Food/household
-dependencies. The [native trial record](../../data/native_trial_controls.json)
-now confirms the seven SNES votes (six innocent, one guilty), a three-Ether
-inventory increase, and no repeat grant after fresh reload. Its pre-parcel reload
-changes three third-location bytes; the post-parcel reload is exact across all
-ten regions. DS native trial and closure of remaining indirect dependencies
-are still required before admitting transfer ownership. Any proposed
-coupled write needs independent boundary
-review and converted continuation in both directions.
+Expand resource-cap and native Cat Food/household controls. The
+[native trial record](../../data/native_trial_controls.json) now confirms all
+seven votes on both platforms: SNES has one guilty vote and gains three Ether;
+DS has three guilty votes and gains one Ether. Both deny a repeated parcel grant
+after a normal save and fresh reload. DS theft selection is supported by its
+measured flags and script path but was not captured visually.
 
-This work adds read mappings and corrects reports; it does not admit a new
-post-Marle checkpoint, broaden a fingerprint, or claim trial transport works.
+Pre-parcel reloads retain explicit location-cache differences; DS also changes
+two script locals. Post-parcel standard regions match, with DS's eight opaque
+character differences still recorded. None of these observations adds a generic
+normalization mask.
+
+The separate [cat/candy profiles](cat-candy-transport-validation.md) transport two
+coupled masks between exact post-Marle references. Both converted continuations
+and actual game-written reverse acceptance pass through the trial, first parcel
+and repeat after reload. Broader fair history, resource capacity, household
+effects and arbitrary post-Marle saves remain outside this ownership.

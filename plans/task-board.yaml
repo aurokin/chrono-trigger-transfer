@@ -23,15 +23,14 @@ progress:
     - CT-018
     - CT-019
     - CT-020
+    - CT-022
     - CT-025
   partial:
     - CT-011
     - CT-012
     - CT-021
-    - CT-022
   next_up:
     - CT-021
-    - CT-022
     - CT-023
     - CT-024
   deferred:
@@ -406,7 +405,7 @@ tasks:
       - DS retains 15 metadata-byte differences; a follow-up serializer/loader audit binds all 15 to storage, including seven in the saved local-variable buffer. Both formats retain different return-location histories. Fair/trial differences survive across platforms.
       - Structural bindings and source spans are in data/post_marle_metadata_bindings.json; they grant no normalization or write ownership.
       - data/post_marle_metadata_semantics.json follows D57 through battle RNG-table lookup and conditional byte increment, and D58 through music requests. Linked audits bind FD0/FD1 to separate forest discovery column masks, 2054/2055 to a world-Y working copy, and20B6/20FA to music-request history and battle-produced encyclopedia registration. The historical interval includes later forest travel. Seven changed script-local bytes remain individually unresolved; adjacent D59 remains opaque. These meanings establish neither normalization nor transport equivalence.
-      - No post-Marle profile or fingerprint alias was added. The next useful experiment is retained history before trial support.
+      - The initial audit added no post-Marle admission. Follow-up cat/candy ownership and converted acceptance are tracked separately under CT-021/CT-022; they do not advance progression.
       - See data/post_marle_checkpoint_audit.json; both later saves have converted ancestry, not independent native control provenance.
     sources: []
 
@@ -421,14 +420,14 @@ tasks:
       - Any implemented writes pass independent boundary review and both converted continuation and save/reload checks
     notes:
       - data/fair_history_evidence.json independently traces both ROMs, all seven direct jury predicates, fair currency and Telepod state.
-      - data/trial_prison_evidence.json traces replay phases and first prison rewards on both platforms. The attempted-sale replay can update household state and RNG; jury parcel collection has separate persistent and interaction guards. Native trial and complete dependency closure remain open.
+      - data/trial_prison_evidence.json traces replay phases and first prison rewards on both platforms. The attempted-sale replay can update household state and RNG; jury parcel collection has separate persistent and interaction guards. Both contrasting native trials and first-parcel repeats are complete; broader indirect dependency closure remains open.
       - Silver Points and Cat Food now have confirmed SNES read mappings; both directions explicitly preserve target values pending coupled ownership. No fingerprint or write permissions changed.
       - Native New Game controls now cover both Pendant orders on SNES and DS, with normal save/fresh reload. Six native cases pass 53 exact regions; eight DS character differences remain excluded. Each paired route has identical 512-byte event buffers at pickup and after joining.
       - Expanded native controls now exercise lunch, Gato and exchange on both platforms, positive versus absent cat interactions, clean versus adverse candy waits, and Telepod departure into 600 AD. data/fair_milestone_native_controls.json records exact capture boundaries and incidental changes.
       - Historical expanded reload validation passes four cases, 38 exact regions and one explicitly recorded DS character difference region. The later early-arc run recovered the missing DS600AD normal save and fresh reload; the earlier stalled run remains qualified separately.
-      - data/early_arc_native_controls.json adds paired native refusal/attempted-sale controls, paired absent-then-returned cat order and native campaign checkpoints. Twenty-two reload cases pass 209 exact regions and fifteen explicit observed-difference regions (ten DS character regions; SNES Headquarters events and third location cache; SNES pre-parcel third tuple; DS Hall tertiary tuple and locals). DS world-save locals match exactly; Hall reload instead changes two local bytes and respawns an encounter despite an exact event buffer. No normalization follows.
+      - data/early_arc_native_controls.json adds paired native refusal/attempted-sale controls, paired absent-then-returned cat order and native campaign checkpoints. data/early_arc_reload_validation.json records exact regions and explicit observed differences in DS character bytes, SNES Headquarters events/location, prison location caches and DS Hall locals. DS world-save locals match exactly; Hall reload instead changes two local bytes and respawns an encounter despite an exact event buffer. No normalization follows.
       - data/household_fair_update_evidence.json verifies the shared206-byte update block and interpreter widths with bounded modeled inputs and independent review. Both inspected map-entry paths clear locals; DS intervening callbacks and resume paths remain qualified. Three prize branches also agree on their5D/5E/5F arithmetic projection across1441792 modeled inputs, with explicit caller-local and omitted-effect assumptions; native capacity acceptance remains open.
-      - Native SNES trial confirms all seven votes, one guilty, and three actual Ether with no repeat grant after fresh reload. DS trial, resource caps, native Cat Food/household state and converted continuation remain open; CT-021 is partial.
+      - Both native trials confirm all seven votes and actual awards (SNES one guilty/+3 Ether; DS three guilty/+1 Ether), with no repeat after fresh reload. DS theft selection remains derived, not visually captured. Converted cat/candy acceptance is complete in both directions and an actual game-written round trip. Resource caps and native household state remain open; CT-021 is partial.
     sources: []
 
   - id: CT-022
@@ -441,8 +440,9 @@ tasks:
       - Immediate pre-transition reload and actual return travel pass in both converted directions
       - Trial and prison continuation are either separately verified or explicitly rejected outside the admitted boundary
     notes:
-      - Post-Marle counter21 gameplay exists, but no profile admits it. Nearby frozen checkpoint aliases do not solve time-travel state.
-      - Independent native SNES rescue/farewell and Marle saves now match world35,26 and each pass ten full reload regions. data/native_marle_checkpoint_audit.json records only counter, party and third-location-history differences under unchanged fingerprints. SNES has returned to1000AD and passed ten reload regions before castle/trial; paired DS rescue/recovery and return remain in progress.
+      - Completed for the exact reviewed post-Marle families. Separate two-mask cat/candy profiles pass both converted continuations and an actual game-written SNES→DS→SNES round trip; they do not advance the checkpoint.
+      - Both independent native rescue/farewell and Marle pairs match world35,26. SNES has ten exact reload regions; DS has ten exact plus eight enumerated character differences. data/native_marle_checkpoint_audit.json retains six shared counter/party/location changes and four additional DS local/music-history changes without normalization. Native and converted return/trial/parcel controls are complete, including fresh reload and no repeat grant. Blank-name dialogue defects on both platforms were fixed and the affected scenes replayed; earlier failed branches remain excluded.
+      - data/cat_candy_transport_validation.json records the corrected ancestry, seven votes, actual awards, incidental resource changes and capture-specific reload differences. Eight reference combinations pass offline checks; the opposite game-written DS→SNES→DS gameplay loop remains unplayed.
       - Use plans/campaign-transport.md acceptance gates for each separate travel/trial/prison experiment.
     sources: []
 

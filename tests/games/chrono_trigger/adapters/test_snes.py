@@ -226,7 +226,7 @@ def test_name_decoder_handles_known_tokens_and_unknown_bytes() -> None:
     assert decode_snes_name(b"\xa0\xba\xd4\xef\xde\x00") == "Aa0 !"
     assert decode_snes_name(b"\xfe\x00\x00\x00\x00\x00") == "<0xFE>"
     assert decode_snes_name(b"\xef\x00\x00\x00\x00\x00") == ""
-    assert decode_snes_name(b"\xa0\xa1\xa2\xa3\xa4\xa5") == "ABCDEF"
+    assert decode_snes_name(b"\xa0\xa1\xa2\xa3\xa4\xa5") == "ABCDE"
 
 
 def test_decode_slot_names_returns_eight_entries() -> None:
@@ -498,10 +498,31 @@ def test_encode_snes_name_supports_basic_glyphs_and_ellipsis() -> None:
     assert encode_snes_name("...") == b"\xf1\x00\x00\x00\x00\x00"
 
 
+def test_empty_name_uses_native_blanks_instead_of_zero_length_dialogue_input() -> None:
+    encoded = encode_snes_name("")
+
+    assert encoded == bytes.fromhex("FF FF FF FF FF 00")
+    assert decode_snes_name(encoded) == ""
+
+
+@pytest.mark.parametrize("name", ["ABCDEF", "A...BCDE"])
+def test_name_encoder_rejects_a_sixth_glyph_ignored_by_dialogue(name: str) -> None:
+    with pytest.raises(SnesAdapterError, match="glyph capacity"):
+        encode_snes_name(name)
+
+
+def test_name_encoder_reserves_terminator_in_shorter_fields() -> None:
+    assert encode_snes_name("A", length=2) == bytes.fromhex("A0 00")
+    with pytest.raises(SnesAdapterError, match="glyph capacity"):
+        encode_snes_name("AB", length=2)
+    with pytest.raises(SnesAdapterError, match="invalid SNES name field length"):
+        encode_snes_name("", length=1)
+
+
 def test_encode_snes_name_rejects_unsupported_or_long_values() -> None:
     with pytest.raises(SnesAdapterError, match="unsupported SNES name character"):
         encode_snes_name("-")
-    with pytest.raises(SnesAdapterError, match="SNES name exceeds field length"):
+    with pytest.raises(SnesAdapterError, match="SNES name exceeds glyph capacity"):
         encode_snes_name("TooLong7")
     with pytest.raises(SnesAdapterError, match="invalid SNES name field length"):
         encode_snes_name("Crono", length=0)

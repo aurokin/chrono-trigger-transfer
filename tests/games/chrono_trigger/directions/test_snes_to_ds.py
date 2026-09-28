@@ -343,6 +343,7 @@ def test_available_target_profiles_excludes_non_ds_targets() -> None:
         "chrono_trigger.ds.source_inventory",
         "chrono_trigger.ds.cathedral_experimental",
         "chrono_trigger.ds.rescue_experimental",
+        "chrono_trigger.ds.cat_candy_experimental",
     ]
 
 

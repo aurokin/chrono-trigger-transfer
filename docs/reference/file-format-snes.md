@@ -150,6 +150,16 @@ See `../appendices/pseudocode.md` for implementation pseudocode.
 
 The SNES save stores names as **8 C-style strings of 6 bytes each**. [SRC-04]
 
+The pinned US dialogue renderer expands at most five encoded glyphs; the sixth
+byte is terminator capacity. Empty names need a nonzero blank spelling:
+`FF FF FF FF FF 00`, observed in a native save. A first-byte `00` violates the
+native naming invariant and underflows the dialogue substring counter. The
+encoder therefore rejects more than five glyphs and uses the native spelling
+for canonical empty names. Ordinary spaces remain `EF`; both `EF` and `FF` draw
+blank glyphs in the audited dialogue path. See the
+[name-codec evidence](../../data/snes_name_codec_validation.json) for the pinned
+routine hashes, failed runtime, and corrected-output checks.
+
 Data Crystal’s Chrono Trigger text table is the best practical source found for decoding those bytes. It documents:
 - space as `0xEF`,
 - printable A–Z / a–z / 0–9 mappings,

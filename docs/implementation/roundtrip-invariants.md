@@ -13,7 +13,7 @@ and
 
 | Field | SNES → DS → SNES | DS → SNES → DS |
 | --- | --- | --- |
-| Names | Supported names fitting both encodings retain decoded text. Capacity is six SNES glyphs and ten Shift_JIS bytes; these are not interchangeable limits. | Supported text retains decoded text. Full-width ASCII and ideographic spaces become their narrow equivalents, with an explicit assumption. |
+| Names | Supported names fitting both encodings retain decoded text. Capacity is five SNES glyphs plus a terminator and ten Shift_JIS bytes; these are not interchangeable limits. | Supported text retains decoded text. Full-width ASCII and ideographic spaces become their narrow equivalents, with an explicit assumption. |
 | Unrepresentable names | Preserve the individual DS template name and report source and retained text as a loss. The return trip therefore carries the retained name. | Preserve the individual SNES template name with an explicit loss. No truncation or transliteration of unsupported glyphs is attempted. |
 | Gold | Values through `0xFFFFFF` survive unchanged. | Values above `0xFFFFFF` saturate at that storage limit, with an explicit loss; the return trip retains the saturated value. |
 | Save count | Values through 255 survive unchanged. | Values above 255 saturate at 255, with an explicit loss. |

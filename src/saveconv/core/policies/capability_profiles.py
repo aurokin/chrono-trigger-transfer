@@ -190,6 +190,27 @@ CHRONO_TRIGGER_SNES_RESCUE_EXPERIMENTAL = replace(
 )
 
 
+CHRONO_TRIGGER_DS_CAT_CANDY_EXPERIMENTAL = replace(
+    CHRONO_TRIGGER_DS_SOURCE_INVENTORY,
+    profile_id="chrono_trigger.ds.cat_candy_experimental",
+    write_enabled_field_groups=CHRONO_TRIGGER_DS_DEFAULT.write_enabled_field_groups
+    | {"fair_history"},
+    description=(
+        "Experimental cat and candy trial-history transfer between exact reviewed post-Marle "
+        "save families. Owns only event54&03 and event55&30; requires complete player state "
+        "and source-exact ordinary inventory. Other story and location state remain target-owned."
+    ),
+)
+
+CHRONO_TRIGGER_SNES_CAT_CANDY_EXPERIMENTAL = replace(
+    CHRONO_TRIGGER_SNES_SOURCE_INVENTORY,
+    profile_id="chrono_trigger.snes.cat_candy_experimental",
+    write_enabled_field_groups=CHRONO_TRIGGER_SNES_DEFAULT.write_enabled_field_groups
+    | {"fair_history"},
+    description=CHRONO_TRIGGER_DS_CAT_CANDY_EXPERIMENTAL.description,
+)
+
+
 def default_profiles() -> tuple[CapabilityProfile, ...]:
     """Return the built-in capability profiles shipped by the package."""
 
@@ -200,10 +221,12 @@ def default_profiles() -> tuple[CapabilityProfile, ...]:
         CHRONO_TRIGGER_DS_SOURCE_INVENTORY,
         CHRONO_TRIGGER_DS_CATHEDRAL_EXPERIMENTAL,
         CHRONO_TRIGGER_DS_RESCUE_EXPERIMENTAL,
+        CHRONO_TRIGGER_DS_CAT_CANDY_EXPERIMENTAL,
         CHRONO_TRIGGER_SNES_DEFAULT,
         CHRONO_TRIGGER_SNES_SAFE_V1,
         CHRONO_TRIGGER_SNES_SOURCE_INVENTORY,
         CHRONO_TRIGGER_SNES_CATHEDRAL_EXPERIMENTAL,
         CHRONO_TRIGGER_SNES_RESCUE_EXPERIMENTAL,
+        CHRONO_TRIGGER_SNES_CAT_CANDY_EXPERIMENTAL,
         CHRONO_TRIGGER_SNES_REPORT_V1,
     )

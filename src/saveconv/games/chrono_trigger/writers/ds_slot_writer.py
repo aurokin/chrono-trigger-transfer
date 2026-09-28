@@ -102,11 +102,11 @@ class DsSlotWriter:
             raise DsSlotWriterError(
                 "conversion plans must not write the DS checksum field directly"
             )
-        if write.encoding not in {"shift_jis", "u8", "u16le", "u32le"}:
+        if write.encoding not in {"shift_jis", "ds_name", "u8", "u16le", "u32le"}:
             raise DsSlotWriterError(f"unsupported DS slot write encoding: {write.encoding!r}")
 
     def _encode_write(self, write: PatchWrite) -> bytes:
-        if write.encoding == "shift_jis":
+        if write.encoding in {"shift_jis", "ds_name"}:
             return self._encode_shift_jis_write(write)
         if write.encoding == "u8":
             return self._encode_u8_write(write)
@@ -119,6 +119,10 @@ class DsSlotWriter:
         value = write.value_preview
         if not isinstance(value, str):
             raise DsSlotWriterError(f"DS shift_jis write requires string value for {write.field!r}")
+        # A zero-length name truncates dialogue at its expansion token. Keep
+        # canonical empty names visually blank without writing an empty string.
+        if write.encoding == "ds_name" and not value:
+            value = "     "
         encoded = value.encode("shift_jis")
         if len(encoded) > write.length:
             raise DsSlotWriterError(

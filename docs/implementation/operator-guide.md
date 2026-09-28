@@ -187,6 +187,25 @@ recorded successful immediate reload, castle/Marle/battle and Cathedral revisit
 checks in both directions, with their exact limitations. These results apply to
 the recorded references, not arbitrary post-rescue saves.
 
+## Experimental cat and candy history
+
+The opt-in profiles `chrono_trigger.ds.cat_candy_experimental` and
+`chrono_trigger.snes.cat_candy_experimental` exchange cat and candy choices
+between four exact reviewed post-Marle save families at world `(35,26)`.
+Use the explicit-template commands with the appropriate destination profile;
+check the dry-run report before writing. Unknown references reject the entire
+conversion, including nearby saves with changed trial, household, key or opaque
+state. A matching location or story counter is insufficient.
+
+These profiles transfer source-exact ordinary inventory and complete confirmed
+player state, and reject reported losses or missing play-time writes. They own
+only the two cat-history bits and the coupled candy complaint/testimony bits.
+Other fair choices, Silver Points, Cat Food, keys, story progression and position
+remain target-owned. They cannot be combined with checkpoint advancement.
+The [validation record](cat-candy-transport-validation.md) identifies exact
+references, completed trial/parcel routes and their limits; this is not general fair-history or
+whole-campaign transport.
+
 ## Quality Gate
 
 Before trusting a local change, the repo standard is:
@@ -194,6 +213,7 @@ Before trusting a local change, the repo standard is:
 ```bash
 uv run ruff check src tests docs
 uv run basedpyright
+uv run xenon --max-absolute C --max-modules B --max-average A src tests
 uv run pytest -q
 ```
 
@@ -694,7 +714,7 @@ native positions prevent sparse-party reordering. This follows the static
 save/reload validation is still pending.
 
 Names that cannot fit the destination encoding preserve that individual template
-name and report the lost source text. SNES has six encoded glyphs; DS has ten
+name and report the lost source text. SNES has five encoded glyphs plus a terminator; DS has ten
 Shift_JIS bytes. For example, four SNES ellipsis glyphs expand to twelve periods
 and cannot fit the DS field. See [partial round-trip invariants](roundtrip-invariants.md).
 

@@ -1,0 +1,456 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "native-snes-refusal-attempted-sale",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/fair-branches/refusal-sale-game-saved.srm",
+        "sha256": "f4d864f040931acb3f6cc42014faaf7891a367c56169394893286a649621d168",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/fair-branches/refusal-sale-reload-location.bin",
+            "sha256": "fbfbbe057001ff59ffc3428e19749dfd7884617430f1a876edd3bb2446184658"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/fair-branches/refusal-sale-reload-inventory.bin",
+            "sha256": "8166e6d794f6f17be3357050f399030e55046d3bcc081c3f39320c872122ec39"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/fair-branches/refusal-sale-reload-characters.bin",
+            "sha256": "33fdfc43753287176cbbac9bff8fe8c0c7325c84f3606895a990c949994303f8"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/fair-branches/refusal-sale-reload-roster.bin",
+            "sha256": "401b2229d3c5b2975746298494bcf7b4f288675ad509e439b70d7344bc05bb8e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/fair-branches/refusal-sale-reload-joined.bin",
+            "sha256": "e4ff5e7d7a7f08e9800a3e25cb774533cb20040df30b6ba10f956f9acd0eb3f7"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/fair-branches/refusal-sale-reload-events.bin",
+            "sha256": "980356faa03e0e9de8788bcb839461aaec0a3ad7f8aa6bb8b6dbf96c0725ae30"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/fair-branches/refusal-sale-reload-gold.bin",
+            "sha256": "6b8929a7db4992fee8d4d1d0dcb651a02c90b0fb24f1eecf54d399bfb00f7382"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/fair-branches/refusal-sale-reload-names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/fair-branches/refusal-sale-reload-techs.bin",
+            "sha256": "371a700d38456ee0098be85f07e98c92be3cc405ef71f35a64fba50fb4dfcff7"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/fair-branches/refusal-sale-reload-save_count.bin",
+            "sha256": "dbc1b4c900ffe48d575b5da5c638040125f65db0fe3e24494b76ea986457d986"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "native ordinary-save fresh-process reload",
+        "save_process": {
+          "path": "local-data/runtime-probe/early-arc-20260928/fair-branches/initial-process.json",
+          "sha256": "59a3db2b0bf282c772053d75ceccd957ead1a82e4214e8d6be15b38858340185"
+        },
+        "reload_process": {
+          "path": "local-data/runtime-probe/early-arc-20260928/fair-branches/refusal-sale-reload-process.json",
+          "sha256": "db7afd0ec92fdac57456bd0379f07c968d3714880febf15a537240e38a3da5bf"
+        },
+        "route_notes": {
+          "path": "local-data/runtime-probe/early-arc-20260928/fair-branches/route-notes.md",
+          "sha256": "1f7cd0148afaec3507685419a44ab73d0eb312346583f88f0eb828f6bc352ba5"
+        }
+      }
+    },
+    {
+      "id": "native-snes-early-arc-lucca-world",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/lucca-world.srm",
+        "sha256": "39b69a2f8c77b141e1a28c27ffe3ce1bffa83e3ca74ba6b76965c7e72abfb5f9",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/lucca-world-reloaded-location.bin",
+            "sha256": "55f698af01cac5551712073cd9ce8e9791e50efc771f64921f851fff97700e1e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/lucca-world-reloaded-inventory.bin",
+            "sha256": "ce69b138fa6ee4036f3a9f1ddc0466c564060700f4a44a50e11a3db50d8234a5"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/lucca-world-reloaded-characters.bin",
+            "sha256": "29aeaf7f0f7cbe8f9c1fe70897b3bb7232ace3cfc2116c7ac1264828c1a9d7fa"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/lucca-world-reloaded-roster.bin",
+            "sha256": "464e38cd15257c19d666c034cea495f3c0b46cca8324283334414ca372782f66"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/lucca-world-reloaded-joined.bin",
+            "sha256": "7d8c5da7fd418379048e430b33dc8ffcda739e44326b8a5d647dc0ad81ed2157"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/lucca-world-reloaded-events.bin",
+            "sha256": "3141a9e9140c073868974b904dc006a9421c6da475bde0712fe7690ebb404622"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/lucca-world-reloaded-gold.bin",
+            "sha256": "1b96d08fae05329b55a68eddf7a31228c12e2f909754b0c328a58087648933e0"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/lucca-world-reloaded-names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/lucca-world-reloaded-techs.bin",
+            "sha256": "ab8d43af037d4f90db62e36b7c8a0acf46b225764dbf9998d76f010c827c6c41"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/lucca-world-reloaded-save_count.bin",
+            "sha256": "67586e98fad27da0b9968bc039a1ef34c939b9b8e523a8bef89d478608c5ecf6"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "native ordinary-save fresh-process reload",
+        "save_process": {
+          "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/initial-process.json",
+          "sha256": "525ddea9dd15e4c5a3ab7bd79120decedff3f087f2090a52f2acfd94554bdfdc"
+        },
+        "reload_process": {
+          "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/lucca-world-reload-process.json",
+          "sha256": "1dcbbdfff73f40f67e87f1313a8de0f99d1692e699c3b5bcb8a4a732ccb75906"
+        }
+      }
+    },
+    {
+      "id": "ds-native-early-arc-world-600ad",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/world-600ad-game-saved.sav",
+        "sha256": "d058f1833c8479b2fec84ce35d7391879ef3d4c71c032696e315489cdf6faa7b",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/world-600ad-fresh-reload-events.bin",
+            "sha256": "1ba6e1513047e450ce7d663bc0808bcb98b3e7fa3ab7c19a2a2afbd28780f884"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/world-600ad-fresh-reload-inventory.bin",
+            "sha256": "701f6ea4efd3fc300694dabb28539e83aaf96020b5ab513a931cb1367135646a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/world-600ad-fresh-reload-roster_joined.bin",
+            "sha256": "05216bba4487e045a6a87788e37f52beefa3dd16ec64834086dfd7c2396f291d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/world-600ad-fresh-reload-gold.bin",
+            "sha256": "f086559c8e29ff810f6eac1c7b62a1dd3674ee16e98a0ea5f956dd092ad2a2e9"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/world-600ad-fresh-reload-names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/world-600ad-fresh-reload-location_primary.bin",
+            "sha256": "c9e20c1325a20c37d7960d8a158b1ca51981386dd075c5121c731b621efd5f44"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/world-600ad-fresh-reload-location_secondary.bin",
+            "sha256": "25add798811fe24fbed3aa24ab13ec597ff08471820b26f3e04df59781a4271e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/world-600ad-fresh-reload-location_tertiary.bin",
+            "sha256": "e31f2d1b1dd6eea6f6412c2e7b55d40905aba6018bf2db0a0ffd01509adf4c79"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/world-600ad-fresh-reload-characters.bin",
+            "sha256": "2de05364b9e1a1226ec555906db5f87713b067523dca70cfe3b370c464346554"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/world-600ad-fresh-reload-locals.bin",
+            "sha256": "288d583bb765dec4fe8bee3c5544d9f08464be450254f8208557d2225f423c5c"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "native ordinary-save fresh-process reload",
+        "save_process": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/owned-process.json",
+          "sha256": "3afda9b61a10be6f6ff1cded0a68d588b5825108e7ba05c78a2c9aeaa145da92"
+        },
+        "reload_process": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/world-reload-v2-paused-process.json",
+          "sha256": "3afda9b61a10be6f6ff1cded0a68d588b5825108e7ba05c78a2c9aeaa145da92"
+        },
+        "local_buffer_capture": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/world-600ad-fresh-reload-locals.json",
+          "sha256": "ba71533af2107331585da4020e6f1d48b43e421e6198f03e9f72f33cd4794d99"
+        },
+        "comparison": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/world-600ad-reload-comparison.json",
+          "sha256": "ff069e530b762a4a31a19949e1bf92bf843b30963c3db7c77ac3e865f512537f"
+        },
+        "character_scope": "Eight exact opaque triples match the preceding fair checkpoint; retained only for this frozen case.",
+        "local_buffer_scope": "Full persisted buffer comparison corroborates serializer binding; no semantic ownership or normalization."
+      }
+    }
+  ]
+}

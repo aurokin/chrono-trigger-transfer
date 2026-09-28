@@ -423,8 +423,9 @@ tasks:
       - Silver Points and Cat Food now have confirmed SNES read mappings; both directions explicitly preserve target values pending coupled ownership. No fingerprint or write permissions changed.
       - Native New Game controls now cover both Pendant orders on SNES and DS, with normal save/fresh reload. Six native cases pass 53 exact regions; eight DS character differences remain excluded. Each paired route has identical 512-byte event buffers at pickup and after joining.
       - Expanded native controls now exercise lunch, Gato and exchange on both platforms, positive versus absent cat interactions, clean versus adverse candy waits, and Telepod departure into 600 AD. data/fair_milestone_native_controls.json records exact capture boundaries and incidental changes.
-      - Expanded reload validation passes four cases, 38 exact regions and one explicitly recorded DS character difference region. SNES600AD world save/reload is complete; DS frontend stalled before final world save, so restart its departure from the verified fair save. Later DS captures do not establish persistence.
-      - Initial Pendant refusal, attempted sale, alternate cat orders, resource caps, Cat Food/household state, actual trial behavior and converted continuation remain open; CT-021 is partial.
+      - Historical expanded reload validation passes four cases, 38 exact regions and one explicitly recorded DS character difference region. The later early-arc run recovered the missing DS600AD normal save and fresh reload; the earlier stalled run remains qualified separately.
+      - data/early_arc_native_controls.json adds native SNES refusal then attempted sale, SNES Lucca recruitment and DS600AD recovery. Three reload cases pass 29 exact regions and one explicit DS character-difference region; the DS full512 local buffer matches exactly without gaining semantic ownership.
+      - Matching DS refusal/sale control, alternate cat orders, resource caps, Cat Food/household state, actual trial behavior and converted continuation remain open; CT-021 is partial.
     sources: []
 
   - id: CT-022

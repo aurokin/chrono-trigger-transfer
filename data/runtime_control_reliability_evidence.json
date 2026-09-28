@@ -1,0 +1,97 @@
+{
+  "date": "2026-09-28",
+  "scope": "Isolated native-control qualification, not conversion acceptance or proof of historical stall prevention.",
+  "source_commit": "159dac03a846d3b119402fe021c2f91e4b24e2d7",
+  "reports": {
+    "report.json": {
+      "path": "local-data/runtime-probe/early-arc-20260928/runtime-reliability/report.json",
+      "sha256": "c1a5d7a0f5778ae14e2ff881a88604f391a921e390eb9c9d7317763336e16953"
+    },
+    "validation-report.json": {
+      "path": "local-data/runtime-probe/early-arc-20260928/runtime-reliability/validation-report.json",
+      "sha256": "29bc05378c13e5761eae35f0eca9ae31701fa687ddb1afc603e896e9a634ac77"
+    },
+    "validation-v2-report.json": {
+      "path": "local-data/runtime-probe/early-arc-20260928/runtime-reliability/validation-v2-report.json",
+      "sha256": "8d1ec580ce9b51be781223183ba7bc3db8cb90eb39ae758895ce618fec562e08"
+    },
+    "metadata-family-review.json": {
+      "path": "local-data/runtime-probe/early-arc-20260928/runtime-reliability/metadata-family-review.json",
+      "sha256": "b87e902ffae60ba933965e8d3d721a0c5fb2a83394493f455a75da0240385b87"
+    }
+  },
+  "baseline": "Unmodified fixed source archive; same compiler/configure options as candidates. Original source worktree and installed bundle unchanged.",
+  "rejected_candidate": {
+    "changes": "Command-enabled Cocoa run-loop self-wake only.",
+    "without_vrr": "600 requested frames completed in about 5.1 seconds; free-running about 120 fps. Rejected for accelerated pacing.",
+    "with_vrr": "Restored pacing but limiter returned before decrementing requested-frame countdown. STEP60 timed out after 600 actual frames; STEP600 timed out after 719. Cleanup paused and cleared input. Rejected."
+  },
+  "qualified_candidate": {
+    "binary": {
+      "path": "local-data/runtime-probe/early-arc-20260928/runtime-reliability/candidate-v2/RetroArch-reliability.app/Contents/MacOS/RetroArch",
+      "sha256": "31936a0bfc3a2b35343331b6b1567e06af2e6c305a05c2f5dc2d83796dc8bab4"
+    },
+    "changes": [
+      "Same five-line command-enabled Cocoa self-wake as rejectedv1",
+      "Move unchanged ran_core_frame/run_frames_and_pause countdown block before frame-limiter early-return block",
+      "Explicit vrr_runloop_enable=true in isolated config; FAST_FORWARD off"
+    ],
+    "build_recipe": [
+      "Extract fixed HEAD archive into new ignored directory; never build original user worktree",
+      "Apply cocoa-wake.patch and countdown-v2.patch",
+      "LDFLAGS='-framework AudioToolbox -framework AVFoundation' ./configure --disable-qt --disable-metal --enable-networking --enable-command --disable-builtinzlib --enable-zlib --disable-microphone",
+      "make -j4",
+      "Copy binary into independently identified local bundle and ad-hoc sign only copied bundle",
+      "Launch with --start-paused, explicit private config/core/ROM/save dirs and own freeport; VRR=true, video_vsync=true, video_threaded=false, audio_enable=false, fastforward_ratio=1.0; do not toggle FAST_FORWARD."
+    ],
+    "required_launch": "--start-paused activates the core-frame counter. Without it, GET_STATUS falls back to video callbacks, including paused redraws.",
+    "required_config": "Exactly one vrr_runloop_enable=true entry. Appending true after existing false did not activate pacing in the native DS launch. Keep FAST_FORWARD off.",
+    "exact_steps": [
+      {
+        "requested": 1,
+        "cumulative": 1,
+        "seconds": 0.0735414
+      },
+      {
+        "requested": 60,
+        "cumulative": 61,
+        "seconds": 1.0866933
+      },
+      {
+        "requested": 120,
+        "cumulative": 181,
+        "seconds": 2.0901234
+      },
+      {
+        "requested": 600,
+        "cumulative": 781,
+        "seconds": 10.1127175
+      }
+    ],
+    "paused_idle": "2107\u21922107 over10.02549s; processCPU0.47s (~4.7%onecore)",
+    "free_running_gameplay": "2107\u21922697 over10.03616s (~58.79fps); processCPU1.35s (~13.45%onecore)",
+    "failure_cleanup": "STEP600 with0.1s deadline raised completionerror; explicit pause/inputclear acknowledged; afterframe2704, inputdisabledmask0; subsequent exactsteps succeeded",
+    "snes_confirmation": {
+      "frames": 600,
+      "core_counter_before": 0,
+      "core_counter_after": 600,
+      "seconds": 10.068143917014822,
+      "process": {
+        "path": "local-data/runtime-probe/early-arc-20260928/fair-branches/refusal-sale-reload-process.json",
+        "sha256": "db7afd0ec92fdac57456bd0379f07c968d3714880febf15a537240e38a3da5bf"
+      },
+      "observation": "Native refusal/sale save loaded normally; all ten mapped save/RAM regions exact before any post-load menu or map transition."
+    }
+  },
+  "limits": [
+    "Original event-loop stall never reproduced, so prevention not established.",
+    "Minimized/fullyoccluded state not independently established; no hidden-window guarantee.",
+    "No in-game timer comparison; ordinary rendered movement, true coreframecounter and wallclock used.",
+    "One DS core and isolated config tested; normal native save/reload acceptance remains nativeowners task.",
+    "FF-on unverified. No daily-driver/shared install adoption.",
+    "SNES follow-up extends the initial one-core test; native campaign runs and their normal-save reloads are recorded separately.",
+    "Fast-forward commands sent while paused did not enable fast forward. Those step results are additional FF-off coverage, not FF-on validation.",
+    "No new checkpoint fingerprints, event masks, metadata normalization or conversion permissions."
+  ],
+  "payload_boundary": "Reports, patches, builds, saves and captures remain ignored under local-data. This file records only derived findings and provenance."
+}

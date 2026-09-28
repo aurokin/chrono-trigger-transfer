@@ -158,6 +158,21 @@ boundaries. Keep failed attempts, interim dialogue captures and incidental
 pickups separate from settled checkpoints. Do not replace or mutate historical
 evidence. Raw payloads remain under `local-data/runtime-probe/early-arc-20260928/`.
 
+The first [checkpoint set](../data/early_arc_native_controls.json) is complete:
+DS now has its missing native 600 AD world save/reload, SNES has a native
+Lucca-recruited world save/reload, and a separate SNES branch verifies initial
+Pendant refusal followed by attempted sale. Three cases pass 29 exact regions
+and one explicitly recorded DS character-difference region. The full DS local
+buffer also matches exactly; individual metadata meanings remain unresolved.
+Main campaign runs continue, with a matching DS refusal/sale branch in parallel.
+
+The shared Python control client is implemented and tested. The isolated
+[frontend qualification](../data/runtime_control_reliability_evidence.json)
+rejects self-wake alone and qualifies self-wake plus corrected countdown ordering
+with explicit VRR pacing and `--start-paused`. Native DS and SNES fresh reloads
+now corroborate this fast-forward-OFF setup. Historical stall prevention,
+minimized-window operation and fast-forward-ON behavior remain unverified.
+
 For the first trial controls, select answers that leave event `50=00`, then
 observe whether the seven votes match the independently traced predicates.
 The current fair histories predict one guilty vote on SNES and three on DS,

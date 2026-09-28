@@ -66,6 +66,12 @@ validation results do not establish that gameplay has been tested.
 - [Expanded native fair controls](../data/fair_milestone_native_controls.json):
   fair choices, currency and Telepod departure into 600 AD, with qualified
   controller input and separate save/reload comparisons.
+- [Early campaign native controls](../data/early_arc_native_controls.json):
+  recovered DS 600 AD save, SNES Lucca recruitment, and the separate native
+  Pendant refusal/attempted-sale branch, with fresh-process reload comparisons.
+- [Isolated runtime build qualification](../data/runtime_control_reliability_evidence.json):
+  rejected pacing experiments and the corrected fast-forward-OFF frontend;
+  original intermittent-stall prevention remains unverified.
 - [Post-Marle metadata bindings](../data/post_marle_metadata_bindings.json):
   serializer/loader bindings for all fifteen retained DS differences; individual
   gameplay meanings and ownership remain unresolved.

@@ -1,0 +1,159 @@
+{
+  "date": "2026-09-28",
+  "scope": "Independent native campaign and fair-history controls. No converted continuation or new write ownership.",
+  "reload_manifest": "data/early_arc_reload_cases.json",
+  "reload_result": "data/early_arc_reload_validation.json",
+  "runtime": "data/runtime_control_reliability_evidence.json",
+  "snes_refusal_sale": {
+    "ancestry": {
+      "path": "local-data/runtime-probe/fair-history-20260927/snes-runtime/baseline.srm",
+      "sha256": "51031c4553551c0536d20b2bdbbf63cd2ff1fe1405f99f54a007db6ffa11355f"
+    },
+    "method": "Ordinary controller input, normal save, fresh-process reload; no cheats, savestates or RAM/save edits.",
+    "sequence": [
+      {
+        "capture": "marle-first-confirmed",
+        "chapter": 6,
+        "event54": 80,
+        "event55": 4,
+        "metadata": {
+          "path": "local-data/runtime-probe/early-arc-20260928/fair-branches/marle-first-confirmed-ram.json",
+          "sha256": "caae45acf7ed0bb2ad09dc641d55c139425f99a39a5f4b22b9f38b4551ecbeec"
+        }
+      },
+      {
+        "capture": "pendant-picked",
+        "chapter": 6,
+        "event54": 96,
+        "event55": 4,
+        "metadata": {
+          "path": "local-data/runtime-probe/early-arc-20260928/fair-branches/pendant-picked-ram.json",
+          "sha256": "488a00e13dee775d673c22d900c594a52650d2300ce4c8fe15425aa3c39d73b1"
+        }
+      },
+      {
+        "capture": "pendant-refused",
+        "chapter": 6,
+        "event54": 96,
+        "event55": 68,
+        "metadata": {
+          "path": "local-data/runtime-probe/early-arc-20260928/fair-branches/pendant-refused-ram.json",
+          "sha256": "7a8b31012b87e07af59559d26615626f486d1deb337ceb0c77e5af145d53141a"
+        }
+      },
+      {
+        "capture": "joined-settled",
+        "chapter": 8,
+        "event54": 0,
+        "event55": 76,
+        "metadata": {
+          "path": "local-data/runtime-probe/early-arc-20260928/fair-branches/joined-settled-ram.json",
+          "sha256": "d8f66f177e35f52185ae40b33156321e87a80aabbe27356a6f1e22a2a573004d"
+        }
+      },
+      {
+        "capture": "attempted-sale-complete",
+        "chapter": 8,
+        "event54": 0,
+        "event55": 93,
+        "metadata": {
+          "path": "local-data/runtime-probe/early-arc-20260928/fair-branches/attempted-sale-complete-ram.json",
+          "sha256": "9243663fc432488efc08c3a909d0bfe7acbf0b77aba7bb136d7a8f0579848e22"
+        }
+      },
+      {
+        "capture": "refusal-sale-reload",
+        "chapter": 8,
+        "event54": 0,
+        "event55": 93,
+        "metadata": {
+          "path": "local-data/runtime-probe/early-arc-20260928/fair-branches/refusal-sale-reload-ram.json",
+          "sha256": "4dd7798872c83e96a2dfd0cac28de65d6e53120429c479814ad8961d1f89d1e0"
+        }
+      }
+    ],
+    "refusal": {
+      "before": {
+        "path": "local-data/runtime-probe/early-arc-20260928/fair-branches/pendant-picked-events.bin",
+        "sha256": "e56b83c6934d536c1cd918d1dc238ed69ba3e65c307e40a5bf3188f4cd7b1a86"
+      },
+      "after": {
+        "path": "local-data/runtime-probe/early-arc-20260928/fair-branches/pendant-refused-events.bin",
+        "sha256": "eb9f5a321afb3a461eb9083be41b2f61aeebb8327d00a31f47451b71cc228898"
+      },
+      "compared_length": 512,
+      "differences": [
+        {
+          "event_offset": 85,
+          "before": 4,
+          "after": 68
+        }
+      ]
+    },
+    "attempted_sale": {
+      "before": {
+        "path": "local-data/runtime-probe/early-arc-20260928/fair-branches/joined-settled-events.bin",
+        "sha256": "ede13b363c14a7b67413754eb2079b714b660fd3091911366c13f816b2ee4b57"
+      },
+      "after": {
+        "path": "local-data/runtime-probe/early-arc-20260928/fair-branches/attempted-sale-complete-events.bin",
+        "sha256": "980356faa03e0e9de8788bcb839461aaec0a3ad7f8aa6bb8b6dbf96c0725ae30"
+      },
+      "compared_length": 512,
+      "differences": [
+        {
+          "event_offset": 85,
+          "before": 76,
+          "after": 93
+        }
+      ]
+    },
+    "normal_save": {
+      "path": "local-data/runtime-probe/early-arc-20260928/fair-branches/refusal-sale-game-saved.srm",
+      "sha256": "f4d864f040931acb3f6cc42014faaf7891a367c56169394893286a649621d168"
+    },
+    "reload": "native-snes-refusal-attempted-sale",
+    "notes": {
+      "path": "local-data/runtime-probe/early-arc-20260928/fair-branches/route-notes.md",
+      "sha256": "1f7cd0148afaec3507685419a44ab73d0eb312346583f88f0eb828f6bc352ba5"
+    },
+    "limits": [
+      "Inherited blank Crono and unusual Lucca names; Marle default name confirmed through native naming screen.",
+      "No trial consumption or reward test in this branch.",
+      "Prematurely named checked-marle, refusal-joined, attempted-sale-dialogue and attempted-sale-settled are not completed transitions."
+    ]
+  },
+  "campaign_checkpoints": [
+    {
+      "platform": "snes",
+      "stage": "Lucca recruited, 600 AD world",
+      "chapter": 18,
+      "save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/lucca-world.srm",
+        "sha256": "39b69a2f8c77b141e1a28c27ffe3ce1bffa83e3ca74ba6b76965c7e72abfb5f9"
+      },
+      "reload": "native-snes-early-arc-lucca-world",
+      "observed": "Native castle visit, Marle disappearance and Lucca recruitment. Normal world save retains deliberate prior fair choices."
+    },
+    {
+      "platform": "ds",
+      "stage": "600 AD world after Telepod and canyon battles",
+      "chapter": 12,
+      "save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/world-600ad-game-saved.sav",
+        "sha256": "d058f1833c8479b2fec84ce35d7391879ef3d4c71c032696e315489cdf6faa7b"
+      },
+      "reload": "ds-native-early-arc-world-600ad",
+      "observed": "Twenty Potions purchased for 200G before departure; two used. Arrival and bridge fights completed. 310G,18 Potions,5 Silver Points at normal save. No lower optional fight or chest claimed.",
+      "local_buffer_capture": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/world-600ad-fresh-reload-locals.json",
+        "sha256": "ba71533af2107331585da4020e6f1d48b43e421e6198f03e9f72f33cd4794d99"
+      }
+    }
+  ],
+  "remaining": "Native rescue, return, trial votes and prison award observations are in progress. Further checkpoints will extend this record. No equivalent-history claim: source fair choices and incidental route history deliberately differ.",
+  "metadata_review": {
+    "path": "local-data/runtime-probe/early-arc-20260928/runtime-reliability/metadata-family-review.json",
+    "sha256": "b87e902ffae60ba933965e8d3d721a0c5fb2a83394493f455a75da0240385b87"
+  }
+}

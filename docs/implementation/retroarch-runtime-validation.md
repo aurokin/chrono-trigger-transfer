@@ -165,6 +165,40 @@ commands cannot be acknowledged, do not claim they succeeded. Preserve the last
 verified normal save and failure evidence, then stop only the owned runtime.
 Successful short frame-step trials do not establish unattended long-run reliability.
 
+### Isolated corrected frontend
+
+The September 28 [build comparison](../../data/runtime_control_reliability_evidence.json)
+qualifies a separate local frontend for fast-forward-OFF native runs. It does not
+replace the shared installation or establish prevention of the historical stall.
+Both baseline and candidates were built from source commit
+`159dac03a846d3b119402fe021c2f91e4b24e2d7` in ignored directories.
+
+Command-enabled Cocoa self-wake alone doubled observed speed to about 120 fps.
+Enabling the existing VRR limiter restored pacing but exposed the countdown
+early-return bug described above. The qualified candidate combines that wakeup
+with moving the unchanged frame countdown before the limiter's possible return.
+Its binary SHA-256 is
+`31936a0bfc3a2b35343331b6b1567e06af2e6c305a05c2f5dc2d83796dc8bab4`.
+
+This build requires `--start-paused` to activate the core-frame counter and
+**exactly one** `vrr_runloop_enable = "true"` entry in the private config. Appending
+that entry after an existing false value did not activate pacing. Without the
+launch flag, the status counter still reports video callbacks. Record the actual
+executable hash, command line and effective config for each process.
+
+With these settings, DS requests of 1, 60, 120 and 600 frames advanced exactly
+those counts; 600 took about 10.1 seconds. A ten-second pause advanced no frames.
+A deliberately short completion deadline triggered acknowledged pause and input
+clear, and later steps succeeded. Ordinary DS save loading and movement were
+observed. A separate SNES fresh reload also completed exactly 600 frames in
+10.07 seconds and matched all ten captured save/RAM regions.
+
+Keep fast forward OFF. Commands sent while paused did not actually enable it,
+so the attempted fast-forward test supplies no FF-on qualification. Minimized
+window behavior and prevention of the original intermittent stall remain
+unverified. Adopt only in owned isolated runs at an ordinary-save restart;
+continue collecting gameplay and fresh-process reload evidence separately.
+
 ## Snapshot Workflow
 
 A useful runtime snapshot should capture:

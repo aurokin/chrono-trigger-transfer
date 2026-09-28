@@ -469,6 +469,7 @@ tasks:
       - A limited release does not satisfy the faithful_roundtrip gate or imply the whole campaign is supported.
       - Later campaign experiments are split in data/campaign_progression_map.json before promotion into implementation tasks.
       - Clean-wheel testing exposed missing runtime JSON resources. These now ship in saveconv.data and load through package resources; CI builds from the source distribution and tests the installed wheel, including CLI startup outside the checkout. This closes packaging reproducibility, not independent gameplay release acceptance.
+      - Output-safety audit reproduced five local data-loss paths. Shared alias guards now protect absent case/Unicode sibling outputs, manifest fixtures and catalog templates, reverse decisions files and hard-linked transport inputs; interrupted staged commits restore originals or retain recovery backups. Focused synthetic regression tests cover each failure. This does not establish crash-atomic multi-file writes.
     sources: []
 
   - id: CT-025

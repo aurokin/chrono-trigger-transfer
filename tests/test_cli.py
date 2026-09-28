@@ -12,12 +12,12 @@ import saveconv.games.chrono_trigger.template_compatibility as tc
 from saveconv import __version__
 from saveconv.cli import (
     _finalize_execution_output,
-    _raise_for_existing_alias,
     _report_outcome_summary,
     build_parser,
     main,
 )
 from saveconv.core.errors import SaveconvError
+from saveconv.core.paths import _raise_for_existing_alias
 from saveconv.core.plans.conversion_plan import ConversionPlan, PlanMeta
 from saveconv.core.plans.report import ConversionReport
 from saveconv.games.chrono_trigger.adapters.ds import (

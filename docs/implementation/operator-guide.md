@@ -20,6 +20,22 @@ or invalid slots stay byte-identical; the writer does not repair them.
 `template_band_validation` is parser/classification evidence, not proof of
 battling, event advancement, or an in-game save/reload round trip.
 
+## Output file protection
+
+Save outputs and reports must use distinct paths from their inputs and from
+each other. The CLI rejects existing hard-link aliases and conservatively treats
+case-only or Unicode-normalization differences as the same path, including when
+neither output exists. This naming restriction also applies on case-sensitive
+filesystems.
+
+Conversion and batch report writes are staged beside their destinations. Handled
+write failures and interruptions restore previous files; if recovery fails,
+backup files are retained for recovery. This does not make a multi-file commit
+atomic across a process kill or power loss. Batch reports protect every manifest
+fixture and eligible catalog template, including fixtures that produce no SNES
+planning entry. Reverse reports also protect their decisions file. Offline
+transport validation rejects reports that alias its manifest or input saves.
+
 ## Source-exact ordinary inventory profiles
 
 Use `chrono_trigger.ds.source_inventory` or

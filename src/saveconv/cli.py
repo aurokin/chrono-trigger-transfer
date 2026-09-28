@@ -21,6 +21,7 @@ from saveconv.core.fixtures import (
     probe_fixture_file,
     validate_fixture_manifest,
 )
+from saveconv.core.paths import validate_distinct_paths as _validate_distinct_paths
 from saveconv.core.plans.conversion_plan import AppliedDecision, ConversionPlan
 from saveconv.core.plans.report import ConversionReport, TemplateSelectionPayload
 from saveconv.core.policies.decisions import (
@@ -177,58 +178,6 @@ class _PendingFileWrite:
     temp_path: Path
 
 
-def _normalized_path(path: Path) -> Path:
-    """Return one normalized path for collision detection."""
-
-    return path.expanduser().resolve(strict=False)
-
-
-def _validate_distinct_paths(paths: Sequence[tuple[str, Path]]) -> None:
-    """Reject CLI path reuse that would overwrite inputs or sibling outputs."""
-
-    seen: dict[Path, str] = {}
-    for label, path in paths:
-        normalized = _normalized_path(path)
-        previous = seen.get(normalized)
-        if previous is not None:
-            raise SaveconvError(f"{label} must not reuse the same path as {previous}")
-        seen[normalized] = label
-    for index, (left_label, left_path) in enumerate(paths):
-        if not left_path.exists():
-            continue
-        for right_label, right_path in paths[index + 1 :]:
-            if not right_path.exists():
-                continue
-            _raise_for_existing_alias(
-                left_label=left_label,
-                left_path=left_path,
-                right_label=right_label,
-                right_path=right_path,
-            )
-
-
-def _raise_for_existing_alias(
-    *,
-    left_label: str,
-    left_path: Path,
-    right_label: str,
-    right_path: Path,
-) -> None:
-    """Reject existing paths that resolve to the same file identity."""
-
-    try:
-        if left_path.samefile(right_path):
-            raise SaveconvError(f"{right_label} must not reuse the same path as {left_label}")
-    except OSError:
-        try:
-            if os.path.samestat(left_path.stat(), right_path.stat()):
-                raise SaveconvError(f"{right_label} must not reuse the same path as {left_label}")
-        except OSError as exc:
-            raise SaveconvError(
-                f"could not verify whether {right_label} reuses the same path as {left_label}"
-            ) from exc
-
-
 def _stage_file_write(path: Path, payload: bytes) -> _PendingFileWrite:
     """Write payload bytes to one temporary file beside the final path."""
 
@@ -240,7 +189,7 @@ def _stage_file_write(path: Path, payload: bytes) -> _PendingFileWrite:
     try:
         with os.fdopen(file_descriptor, "wb") as handle:
             handle.write(payload)
-    except Exception:
+    except BaseException:
         with suppress(OSError):
             Path(temp_name).unlink()
         raise
@@ -260,7 +209,7 @@ def _stage_pending_writes(items: Sequence[tuple[Path, bytes]]) -> tuple[_Pending
     try:
         for path, payload in items:
             pending_writes.append(_stage_file_write(path, payload))
-    except OSError:
+    except BaseException:
         _cleanup_staged_paths(pending_writes, ())
         raise
     return tuple(pending_writes)
@@ -302,34 +251,34 @@ def _backup_existing_targets(
     """Move pre-existing targets aside so staged writes can roll back cleanly."""
 
     backup_paths: list[tuple[Path, Path | None]] = []
+    keep_backups = True
     try:
         for pending in pending_writes:
             backup_path: Path | None = None
-            try:
-                if pending.final_path.exists():
-                    file_descriptor, backup_name = tempfile.mkstemp(
-                        prefix=f".{pending.final_path.name}.",
-                        suffix=".bak",
-                        dir=pending.final_path.parent,
-                    )
-                    os.close(file_descriptor)
-                    backup_path = Path(backup_name)
-                    os.replace(pending.final_path, backup_path)
-            except OSError:
-                if backup_path is not None:
-                    with suppress(OSError):
-                        backup_path.unlink()
-                raise
+            if pending.final_path.exists():
+                file_descriptor, backup_name = tempfile.mkstemp(
+                    prefix=f".{pending.final_path.name}.",
+                    suffix=".bak",
+                    dir=pending.final_path.parent,
+                )
+                os.close(file_descriptor)
+                backup_path = Path(backup_name)
+                backup_path.unlink()
+            # Record the recovery path before a rename can be interrupted.
             backup_paths.append((pending.final_path, backup_path))
-    except OSError as exc:
+            if backup_path is not None:
+                os.replace(pending.final_path, backup_path)
+    except BaseException as exc:
         restore_failures = _restore_backups(backup_paths, ())
-        _cleanup_staged_paths((), backup_paths, keep_backups=bool(restore_failures))
+        keep_backups = bool(restore_failures)
         if restore_failures:
             preserved = ", ".join(str(path) for path in restore_failures)
             raise SaveconvError(
                 f"staged write rollback failed; backup files preserved at: {preserved}"
             ) from exc
         raise
+    finally:
+        _cleanup_staged_paths((), backup_paths, keep_backups=keep_backups)
     return backup_paths
 
 
@@ -355,7 +304,7 @@ def _restore_backups(
         if committed in backups_by_final:
             continue
         try:
-            committed.unlink()
+            committed.unlink(missing_ok=True)
         except OSError:
             restore_failures.append(committed)
     return tuple(restore_failures)
@@ -385,25 +334,28 @@ def _commit_staged_writes(pending_writes: Sequence[_PendingFileWrite]) -> None:
 
     backup_paths: list[tuple[Path, Path | None]] = []
     committed_paths: list[Path] = []
-    restore_failures: tuple[Path, ...] = ()
+    keep_backups = True
     try:
         backup_paths = _backup_existing_targets(pending_writes)
         for pending in pending_writes:
-            os.replace(pending.temp_path, pending.final_path)
             committed_paths.append(pending.final_path)
-    except OSError as exc:
+            os.replace(pending.temp_path, pending.final_path)
+    except BaseException as exc:
         restore_failures = _restore_backups(backup_paths, committed_paths)
+        keep_backups = bool(restore_failures)
         if restore_failures:
             preserved = ", ".join(str(path) for path in restore_failures)
             raise SaveconvError(
                 f"staged write rollback failed; backup files preserved at: {preserved}"
             ) from exc
         raise
+    else:
+        keep_backups = False
     finally:
         _cleanup_staged_paths(
             pending_writes,
             backup_paths,
-            keep_backups=bool(restore_failures),
+            keep_backups=keep_backups,
         )
 
 
@@ -614,10 +566,10 @@ def run_batch_auto_snes_to_ds(args: argparse.Namespace) -> int:
             include_supporting_only=not args.exclude_supporting_only,
             template_root=Path(args.template_root),
         )
-        report_path.write_text(
-            json.dumps(report.to_dict(), ensure_ascii=False, indent=2) + "\n",
-            encoding="utf-8",
-        )
+        for input_path in report.input_paths:
+            _validate_distinct_paths((("batch input", input_path), ("--out-report", report_path)))
+        pending_writes = _stage_pending_writes(((report_path, _json_bytes(report.to_dict())),))
+        _commit_staged_writes(pending_writes)
     except (OSError, ValueError, SaveconvError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
@@ -871,8 +823,13 @@ def run_ds_to_snes_report(args: argparse.Namespace) -> int:
     input_path = Path(args.ds)
     report_path = Path(args.json_report) if args.json_report is not None else None
     try:
+        collision_paths = [("input", input_path)]
+        decisions_file = getattr(args, "decisions_file", None)
+        if decisions_file is not None:
+            collision_paths.append(("--decisions-file", Path(decisions_file)))
         if report_path is not None:
-            _validate_distinct_paths((("input", input_path), ("--json-report", report_path)))
+            collision_paths.append(("--json-report", report_path))
+        _validate_distinct_paths(collision_paths)
         profile = get_reverse_target_profile(getattr(args, "target_profile", None))
         policy = build_policy_from_args(args)
         file_decisions, cli_decisions = load_decision_inputs_from_args(args)

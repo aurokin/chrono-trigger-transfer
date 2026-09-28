@@ -17,6 +17,7 @@ from saveconv.games.chrono_trigger.directions.snes_to_ds import SnesToDsDirectio
 from saveconv.games.chrono_trigger.template_compatibility import (
     RankedTemplateCandidate,
     assess_template_selection_policy,
+    catalog_template_candidates,
 )
 
 BatchEntryStatus = Literal["ok", "error"]
@@ -59,6 +60,8 @@ class BatchAutoReport:
     dry_run: bool
     totals: dict[str, int]
     entries: tuple[BatchAutoEntry, ...]
+    # Includes validated fixtures that have no SNES planning entries.
+    input_paths: tuple[Path, ...] = ()
 
     def to_dict(self) -> dict[str, object]:
         return {
@@ -369,4 +372,14 @@ def build_batch_auto_snes_to_ds_report(
             "errors": error_count,
         },
         entries=tuple(entries),
+        input_paths=tuple(
+            Path(cast(str, fixture["path"]))
+            for fixture in cast(list[dict[str, object]], manifest["fixtures"])
+        )
+        + tuple(
+            template_root / candidate.path
+            for candidate in catalog_template_candidates(
+                include_supporting_only=include_supporting_only
+            )
+        ),
     )

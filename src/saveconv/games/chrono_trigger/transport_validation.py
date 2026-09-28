@@ -17,6 +17,7 @@ from pathlib import Path
 from typing import Literal, cast
 
 from saveconv.core.errors import SaveconvError
+from saveconv.core.paths import validate_distinct_paths
 from saveconv.core.plans.conversion_plan import ConversionPlan
 from saveconv.core.policies.mismatch_policy import compatible_policy
 from saveconv.games.chrono_trigger.adapters import ds, snes
@@ -235,23 +236,23 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args(argv)
     output = cast(Path, args.output)
-    if output.resolve() == cast(Path, args.cases).resolve():
-        print("report output must not overwrite a manifest or input fixture")
-        return 1
     report: dict[str, object] = {
         "version": 1,
         "scope": "offline conversion; no gameplay validation",
     }
     try:
+        validate_distinct_paths((("manifest", args.cases), ("report output", output)))
         cases = load_cases(args.cases)
-        protected_paths = {
-            fixture.path.resolve() for case in cases for fixture in (case.source, case.template)
-        }
-        if output.resolve() in protected_paths:
-            print("report output must not overwrite a manifest or input fixture")
-            return 1
+        for case in cases:
+            for fixture in (case.source, case.template):
+                validate_distinct_paths(
+                    (("input fixture", fixture.path), ("report output", output))
+                )
         results = [run_case(case) for case in cases]
         report.update(cases=results, passed=all(result["passed"] for result in results))
+    except SaveconvError as exc:
+        print(f"report output must not overwrite a manifest or input fixture: {exc}")
+        return 1
     except (OSError, ValueError) as exc:
         report.update(passed=False, error=str(exc))
     try:

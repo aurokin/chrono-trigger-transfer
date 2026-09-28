@@ -202,6 +202,25 @@
         "sha256": "dbf69c7cb8a7224ed7643583923d0446a82edcddacc00c9beee7a2d45fa9d5d4"
       },
       "related_static_evidence": "data/ds_rescue_scene_evidence.json#save_point_latch_1CF_80"
+    },
+    {
+      "platform": "ds",
+      "stage": "Cathedral organ opened, world normal save",
+      "chapter": 21,
+      "save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-organ-game-saved.sav",
+        "sha256": "723e04e62d862559b8591d9aa6d0338bc9364f62ad9a55a071912a45a9be6650"
+      },
+      "reload": "ds-native-early-arc-post-organ",
+      "observed": "Settled organ event FF=10. Crono level3, HP50/96 MP4/12; Lucca HP40/75; Frog HP128/128 MP17/17;419G. Native Truce Inn rest and Bronze Blade purchase precede Nagaette battle. Nine regions exact including full512 persisted locals; character region retains eight explicit fixture-specific differences.",
+      "comparison": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-organ-reload-comparison.json",
+        "sha256": "ce542c6047d01ece37c4f683897708048545b16c1c882daa0f170b58cc5994a5"
+      },
+      "process": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-organ-reload-process.json",
+        "sha256": "5e70545c025e6b565896b773f07d624328e4aae00484d6345f387584e936d52a"
+      }
     }
   ],
   "remaining": "Native rescue, return, trial votes and prison award observations are in progress. Further checkpoints will extend this record. No equivalent-history claim: source fair choices and incidental route history deliberately differ.",
@@ -595,5 +614,225 @@
       "Character differences are exact fixture observations, not equality or masking.",
       "No trial verdict, enabled household update or transport ownership is established."
     ]
+  },
+  "ds_returned_cat_before_absent": {
+    "report": {
+      "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-return-first/native-control-report.json",
+      "sha256": "fae64bf33845d18548c29c9fd49ab4f8dfe4638b34f7bc93f8fe2a86f7b2d036"
+    },
+    "normal_save": {
+      "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-return-first/return-first-game-saved.sav",
+      "sha256": "259cff3ed5ae341bf84707cb8e4af4490d8cac268478ff52da05944336f2b93c"
+    },
+    "reload": "early-arc-native-ds-returned-cat-before-absent",
+    "observations": [
+      {
+        "label": "north-loaded",
+        "capture": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-return-first/north-loaded.json",
+          "sha256": "7c112df4bce9662721afb7e1414a32d9871ee3e95d3a059babdd94be45631406"
+        },
+        "events": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-return-first/north-loaded-events.bin",
+          "sha256": "980356faa03e0e9de8788bcb839461aaec0a3ad7f8aa6bb8b6dbf96c0725ae30"
+        },
+        "story": 8,
+        "event54": 0,
+        "event55": 93,
+        "gold": 400
+      },
+      {
+        "label": "before-return",
+        "capture": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-return-first/before-return.json",
+          "sha256": "6fe720eb25b2f97cf99b4ab3f6f19d4cdc882dcd6c4b98fe91a63795ed45e715"
+        },
+        "events": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-return-first/before-return-events.bin",
+          "sha256": "980356faa03e0e9de8788bcb839461aaec0a3ad7f8aa6bb8b6dbf96c0725ae30"
+        },
+        "story": 8,
+        "event54": 0,
+        "event55": 93,
+        "gold": 400
+      },
+      {
+        "label": "return-accepted",
+        "capture": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-return-first/return-accepted.json",
+          "sha256": "afe4835d5690ada06a8e76f59ee9a03f9f0ec289e1d506039910675ae2dd0fc3"
+        },
+        "events": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-return-first/return-accepted-events.bin",
+          "sha256": "5a4738c9b89b22b8fdc12cde239fc24acd5ce52c05896b61a8b71f356c7bf19a"
+        },
+        "story": 8,
+        "event54": 1,
+        "event55": 93,
+        "gold": 400
+      },
+      {
+        "label": "south-after-return",
+        "capture": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-return-first/south-after-return.json",
+          "sha256": "7d64862724ec405e183b57cdfd916f52f13645c74982ffe1ef07ab1f3cbc68a8"
+        },
+        "events": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-return-first/south-after-return-events.bin",
+          "sha256": "5a4738c9b89b22b8fdc12cde239fc24acd5ce52c05896b61a8b71f356c7bf19a"
+        },
+        "story": 8,
+        "event54": 1,
+        "event55": 93,
+        "gold": 400
+      },
+      {
+        "label": "reentered",
+        "capture": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-return-first/reentered.json",
+          "sha256": "e0d1c48ca0728a43cb29d801cc08b87dab7d1d487617ddbd34271a3364c606d3"
+        },
+        "events": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-return-first/reentered-events.bin",
+          "sha256": "5a4738c9b89b22b8fdc12cde239fc24acd5ce52c05896b61a8b71f356c7bf19a"
+        },
+        "story": 8,
+        "event54": 1,
+        "event55": 93,
+        "gold": 400
+      },
+      {
+        "label": "before-no-escort-talk",
+        "capture": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-return-first/before-no-escort-talk.json",
+          "sha256": "2cf38ef9dd4966e8c25d76dfd49cc1c473e3e8d9ed203f039d390de49215569d"
+        },
+        "events": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-return-first/before-no-escort-talk-events.bin",
+          "sha256": "5a4738c9b89b22b8fdc12cde239fc24acd5ce52c05896b61a8b71f356c7bf19a"
+        },
+        "story": 8,
+        "event54": 1,
+        "event55": 93,
+        "gold": 400
+      },
+      {
+        "label": "no-escort-talk-settled",
+        "capture": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-return-first/no-escort-talk-settled.json",
+          "sha256": "5926a99511a4d1a0fb3ad9191c11d856e432d4818a5c8a574401d68e6b883925"
+        },
+        "events": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-return-first/no-escort-talk-settled-events.bin",
+          "sha256": "5a4738c9b89b22b8fdc12cde239fc24acd5ce52c05896b61a8b71f356c7bf19a"
+        },
+        "story": 8,
+        "event54": 1,
+        "event55": 93,
+        "gold": 400
+      },
+      {
+        "label": "south-departure",
+        "capture": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-return-first/south-departure.json",
+          "sha256": "d23d285a47e0cf2bcaf21d3ff5e6caa970020a9642f4bd36358a645e75366fa6"
+        },
+        "events": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-return-first/south-departure-events.bin",
+          "sha256": "5a4738c9b89b22b8fdc12cde239fc24acd5ce52c05896b61a8b71f356c7bf19a"
+        },
+        "story": 8,
+        "event54": 1,
+        "event55": 93,
+        "gold": 400
+      },
+      {
+        "label": "normal-save-complete",
+        "capture": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-return-first/normal-save-complete.json",
+          "sha256": "15549995cdc452e6fe8f0346e4aa963d88f551dbaacaa29ef021d70e41b34a83"
+        },
+        "events": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-return-first/normal-save-complete-events.bin",
+          "sha256": "5a4738c9b89b22b8fdc12cde239fc24acd5ce52c05896b61a8b71f356c7bf19a"
+        },
+        "story": 8,
+        "event54": 1,
+        "event55": 93,
+        "gold": 400
+      },
+      {
+        "label": "return-first-fresh-reload",
+        "capture": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-return-first/return-first-fresh-reload.json",
+          "sha256": "f83befd1e062792a088e24c7baa4089e1e806f61839ee9c9718842b83491e58c"
+        },
+        "events": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-return-first/return-first-fresh-reload-events.bin",
+          "sha256": "5a4738c9b89b22b8fdc12cde239fc24acd5ce52c05896b61a8b71f356c7bf19a"
+        },
+        "story": 8,
+        "event54": 1,
+        "event55": 93,
+        "gold": 400
+      }
+    ],
+    "return_event_differences": [
+      {
+        "offset": 84,
+        "before": 0,
+        "after": 1
+      }
+    ],
+    "later_no_escort_event_differences": [],
+    "limits": [
+      "Cat remained beyond static X threshold37 after return; native result alone does not distinguish existing-bit priority from coordinate threshold.",
+      "Fixture-specific character differences recorded explicitly; no masks or transport acceptance.",
+      "No conversion or trial outcome tested."
+    ]
+  },
+  "paired_post_organ_events": {
+    "snes": {
+      "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/post-organ-reloaded-events.bin",
+      "sha256": "02b8d0587bbb48a4e44e88ce145260eceead0b117ba0ea7bf4f2184d926fb1cc"
+    },
+    "ds": {
+      "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-organ-fresh-reload-events.bin",
+      "sha256": "df05f2f3d3833e4a0879b10378fab3720272f1a09424319faccf96a127546a7f"
+    },
+    "length": 512,
+    "differences": [
+      {
+        "offset": 84,
+        "snes": 13,
+        "ds": 14
+      },
+      {
+        "offset": 85,
+        "snes": 132,
+        "ds": 180
+      },
+      {
+        "offset": 358,
+        "snes": 0,
+        "ds": 117
+      },
+      {
+        "offset": 360,
+        "snes": 0,
+        "ds": 39
+      },
+      {
+        "offset": 362,
+        "snes": 0,
+        "ds": 12
+      },
+      {
+        "offset": 364,
+        "snes": 0,
+        "ds": 1
+      }
+    ],
+    "interpretation": "Offsets54 and55 retain deliberate fair choices. Additional166/168/16A/16C differences first appear after the DS native inn rest and persist through the organ checkpoint; their relationship to inn return state is under static review. No event normalization or write ownership follows."
   }
 }

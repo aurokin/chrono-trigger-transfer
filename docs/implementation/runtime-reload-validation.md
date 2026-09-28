@@ -94,7 +94,7 @@ location history are documented in the [fair-history report](fair-history-valida
 The [early campaign cases](../../data/early_arc_reload_cases.json) extend this
 method to native campaign checkpoints and separate refusal/sale controls.
 The [comparison result](../../data/early_arc_reload_validation.json)
-contains ten cases: 94 exact regions and six observed-difference regions. Four DS
+contains twelve cases: 112 exact regions and eight observed-difference regions. Six DS
 character regions each retain eight explicit opaque differences. The native SNES
 Headquarters save adds exact event and third-location-cache difference triples;
 these observations are specific to that save and do not authorize normalization.

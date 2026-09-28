@@ -1598,6 +1598,304 @@
         "lineage": "Native refusal-sale slot1 -> absent-cat interaction -> walked cat to girl and accepted return -> ordinary world slot1 save; save process stopped, fresh process loaded the same saved bytes and stopped. First unsaved trapped attempt was stopped and source restarted; see restart-decision.json.",
         "limits": "Exact-region and fixture-specific observed-byte comparisons only; no normalized bytes, masks, conversion, or transport acceptance."
       }
+    },
+    {
+      "id": "early-arc-native-ds-returned-cat-before-absent",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-return-first/return-first-game-saved.sav",
+        "sha256": "259cff3ed5ae341bf84707cb8e4af4490d8cac268478ff52da05944336f2b93c",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-return-first/return-first-fresh-reload-events.bin",
+            "sha256": "5a4738c9b89b22b8fdc12cde239fc24acd5ce52c05896b61a8b71f356c7bf19a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-return-first/return-first-fresh-reload-inventory.bin",
+            "sha256": "7e7ae63c256bd0352013151e21ed0f518cccfcd5e141260ee3bac1ab947ae044"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-return-first/return-first-fresh-reload-roster_joined.bin",
+            "sha256": "7581dd8ff804fbe519ec074484a3e9ee0f0a5a0d21c4df2e98f0936fdee94e73"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-return-first/return-first-fresh-reload-gold.bin",
+            "sha256": "67f3b78be1abcf789ba8e3b174a41e54b417c8b3c1041dadd5e3db19d01730fb"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-return-first/return-first-fresh-reload-names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-return-first/return-first-fresh-reload-location_primary.bin",
+            "sha256": "3d2b893409e9a1275c1da4f693c60bfa023f86e1e1eca05430295e42c287442d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-return-first/return-first-fresh-reload-location_secondary.bin",
+            "sha256": "7d30b1d63d860453c32f039fbb45579fcd584c2abbfd15433fd0c023d06206f5"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-return-first/return-first-fresh-reload-location_tertiary.bin",
+            "sha256": "43be1172926e0f87cef883a18615676d2c1dd7d1435d21605e7d84af046a42bb"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-return-first/return-first-fresh-reload-characters.bin",
+            "sha256": "e4ee37cf5c862be68d895ae9ef06c4dd9d6ffff53a9bb0299c3f14d82da48bd0"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-return-first/return-first-fresh-reload-locals.bin",
+            "sha256": "d7bb4ced98f8cbcb7e5be60fdb71199b1435947a157f8d3eecedcf8db3a86a4e"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "save_process": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-return-first/initial-process.json",
+          "sha256": "fba3d5d534a286fbec98b43cfa2eae7f106c0158f82ecb6f8fad3c00492ab60d"
+        },
+        "reload_process": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-return-first/return-first-reload-process.json",
+          "sha256": "fdb8dd05a6ddb2533d5dcffd877135d316e0876a5e8b62890fb7ec4e81e0dc53"
+        },
+        "capture_record": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-return-first/return-first-fresh-reload.json",
+          "sha256": "f83befd1e062792a088e24c7baa4089e1e806f61839ee9c9718842b83491e58c"
+        },
+        "save_flush": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-return-first/normal-save-flush.json",
+          "sha256": "ad0dd9f9fda67c81b89341ccb598607bc3ce988048d26cc9ac9788e19952dfc6"
+        },
+        "save_cleanup": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-return-first/initial-cleanup.json",
+          "sha256": "dc8bb85ebd0f5aeaba990f18fc9a8dc73e3a868a85102c2a152ef146f262ce1c"
+        },
+        "reload_cleanup": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-return-first/return-first-reload-cleanup.json",
+          "sha256": "3af4b8b4bb714d6dda40520211ef942d863630a2d8a7aac30676452e1c292710"
+        },
+        "native_input": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-fair-branches/refusal-sale-game-saved.sav",
+          "sha256": "6d09dd78d2ec553b31b207d5c57d69dce3fe742a89534023fe1fccbbc27a4cbf"
+        },
+        "lineage": "Native refusal-sale slot1 -> returned cat without previous absent-cat talk -> left and reentered map -> talked to girl without an escort -> ordinary world slot1 save, stopped save process, fresh-process reload.",
+        "limits": "Exact-region and fixture-specific observed-byte comparisons only; no normalized bytes, masks, conversion, or transport acceptance."
+      }
+    },
+    {
+      "id": "ds-native-early-arc-post-organ",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-organ-game-saved.sav",
+        "sha256": "723e04e62d862559b8591d9aa6d0338bc9364f62ad9a55a071912a45a9be6650",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-organ-fresh-reload-events.bin",
+            "sha256": "df05f2f3d3833e4a0879b10378fab3720272f1a09424319faccf96a127546a7f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-organ-fresh-reload-inventory.bin",
+            "sha256": "8b69ffdf62dd4dce6751b57504f80f409a889a84a602396ef9eb71108f2d9cb5"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-organ-fresh-reload-roster_joined.bin",
+            "sha256": "83093c385c4e4e1110ec1343f8fd35dba1196a5171389fbd6167e50569d2a98f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-organ-fresh-reload-gold.bin",
+            "sha256": "639c76a3317f81cd6137d8078d0711b0f3f8f45447b0f8c40c817a033e96bd4e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-organ-fresh-reload-names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-organ-fresh-reload-location_primary.bin",
+            "sha256": "a545300c6e18cd82fd4cfaba029e1f99637ed56f41014f31ab003d4cb19b8dbc"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-organ-fresh-reload-location_secondary.bin",
+            "sha256": "d79b9e70cbb256cd2f1d760dc58078ceae17adb760e181849a1577ae197fe2a2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-organ-fresh-reload-location_tertiary.bin",
+            "sha256": "64adc4af874f359f2f1cae26d5599e2159138b21a7096403c819c25c844a31ec"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "scope": "Native Nagaette victory, Frog recruitment and organ opening; normal world save and fresh process reload",
+        "capture": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-organ-fresh-reload.json",
+        "process": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-organ-reload-process.json"
+      }
     }
   ]
 }

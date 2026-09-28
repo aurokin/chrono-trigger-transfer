@@ -206,6 +206,25 @@ The [validation record](cat-candy-transport-validation.md) identifies exact
 references, completed trial/parcel routes and their limits; this is not general fair-history or
 whole-campaign transport.
 
+## Experimental Silver Points
+
+Use `chrono_trigger.ds.silver_points_experimental` or
+`chrono_trigger.snes.silver_points_experimental` with an explicit template to
+exchange the fair balance between the reviewed story `08`, world `1F0` save
+families. Inspect `--dry-run` first. A matching chapter and position alone is
+insufficient: unknown retained state rejects output.
+
+The profile accepts balances from 0 through 200, requires matching household
+state and complete loss-free player transfer, and adds only the Silver Points
+byte to the source-exact inventory profile. The report shows source and template
+trial-history bytes `54/55`; the template's choices remain in the output.
+Cat Food, cat population, prizes, keys, story and location also remain with the
+template. This profile cannot be combined with cat/candy or checkpoint writes.
+
+The [currency validation record](silver-points-transport-validation.md) identifies
+accepted references and actual save/reload and spending checks. Arbitrary fair
+saves, suspended scenes and later campaign states remain outside this contract.
+
 ## Quality Gate
 
 Before trusting a local change, the repo standard is:

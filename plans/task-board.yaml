@@ -421,13 +421,14 @@ tasks:
     notes:
       - data/fair_history_evidence.json independently traces both ROMs, all seven direct jury predicates, fair currency and Telepod state.
       - data/trial_prison_evidence.json traces replay phases and first prison rewards on both platforms. The attempted-sale replay can update household state and RNG; jury parcel collection has separate persistent and interaction guards. Both contrasting native trials and first-parcel repeats are complete; broader indirect dependency closure remains open.
-      - Silver Points and Cat Food now have confirmed SNES read mappings; both directions explicitly preserve target values pending coupled ownership. No fingerprint or write permissions changed.
+      - Silver Points and Cat Food have confirmed read mappings. Default profiles preserve both. Separate silver_points_experimental profiles now own event52 between reviewed early-fair world-save families, with matching household state, complete loss-free player transfer and template trial choices preserved; existing checkpoint/cat-candy fingerprints are unchanged.
       - Native New Game controls now cover both Pendant orders on SNES and DS, with normal save/fresh reload. Six native cases pass 53 exact regions; eight DS character differences remain excluded. Each paired route has identical 512-byte event buffers at pickup and after joining.
       - Expanded native controls now exercise lunch, Gato and exchange on both platforms, positive versus absent cat interactions, clean versus adverse candy waits, and Telepod departure into 600 AD. data/fair_milestone_native_controls.json records exact capture boundaries and incidental changes.
       - Historical expanded reload validation passes four cases, 38 exact regions and one explicitly recorded DS character difference region. The later early-arc run recovered the missing DS600AD normal save and fresh reload; the earlier stalled run remains qualified separately.
       - data/early_arc_native_controls.json adds paired native refusal/attempted-sale controls, paired absent-then-returned cat order and native campaign checkpoints. data/early_arc_reload_validation.json records exact regions and explicit observed differences in DS character bytes, SNES Headquarters events/location, prison location caches and DS Hall locals. DS world-save locals match exactly; Hall reload instead changes two local bytes and respawns an encounter despite an exact event buffer. No normalization follows.
       - data/household_fair_update_evidence.json verifies the shared206-byte update block and interpreter widths with bounded modeled inputs and independent review. Both inspected map-entry paths clear locals; DS intervening callbacks and resume paths remain qualified. Three prize branches also agree on their5D/5E/5F arithmetic projection across1441792 modeled inputs, with explicit caller-local and omitted-effect assumptions; native capacity acceptance remains open.
-      - Both native trials confirm all seven votes and actual awards (SNES one guilty/+3 Ether; DS three guilty/+1 Ether), with no repeat after fresh reload. DS theft selection remains derived, not visually captured. Converted cat/candy acceptance is complete in both directions and an actual game-written round trip. Resource caps and native household state remain open; CT-021 is partial.
+      - Both native trials confirm all seven votes and actual awards (SNES one guilty/+3 Ether; DS three guilty/+1 Ether), with no repeat after fresh reload. DS theft selection remains derived, not visually captured. Converted cat/candy acceptance is complete in both directions and an actual game-written round trip.
+      - data/fair_resources_native_controls.json records native200-point capacity, extra successful capped awards,200→190 exchange and fresh reload on both platforms. data/silver_points_transport_validation.json records both direct converted continuations and actual game-written returns in both platform orders. Native household capacity and indirect story dependencies remain separate gates; CT-021 is partial.
     sources: []
 
   - id: CT-022
@@ -457,6 +458,7 @@ tasks:
     notes:
       - Advance one effect or technique family per experiment; static descriptor equality alone does not certify later gameplay.
       - This block feeds CT-011 and can run alongside progression research when controls are independent.
+      - data/character_behavior_matrix.json now defines eleven concrete behavior families, existing evidence, prerequisites and measured acceptance. Early growth, stat boosts, HP accessories, gear accounting and single/dual learning are first; magic access, rock techniques, other effects, later characters and opaque state follow. All families remain open pending their complete native/converted controls.
     sources: []
 
   - id: CT-024

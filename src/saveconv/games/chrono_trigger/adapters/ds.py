@@ -64,6 +64,7 @@ from saveconv.games.chrono_trigger.ir import (
     PositionDict,
     ProgressCanonicalDict,
 )
+from saveconv.games.chrono_trigger.silver_points_state import build_silver_points_state
 from saveconv.games.chrono_trigger.verified_party import (
     PARTY_EMPTY_SENTINEL as PARTY_EMPTY_SENTINEL,
 )
@@ -277,6 +278,7 @@ class DsSaveAdapter:
             "character_status_blocks": build_status_block_report(slot.data),
             "progress_candidates": build_progress_candidate_report(slot.data),
             "cathedral_checkpoint": build_cathedral_checkpoint_state(slot.data, self.format_id),
+            "silver_points_checkpoint": build_silver_points_state(slot.data, self.format_id),
             "inventory_validation": inspect_inventory(slot.data, self.format_id),
         }
         meta: MetaDict = {

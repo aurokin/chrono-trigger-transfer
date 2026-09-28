@@ -1,0 +1,805 @@
+{
+  "version": 1,
+  "date": "2026-09-28",
+  "status": "Accepted for both recorded direct continuations and actual game-written returns in both platform orders.",
+  "scope": "Same-stage Silver Points exchange at ordinary early-fair world saves; no story advancement or household ownership.",
+  "profiles": [
+    "chrono_trigger.ds.silver_points_experimental",
+    "chrono_trigger.snes.silver_points_experimental"
+  ],
+  "owned_event_byte": {
+    "offset": "0x52",
+    "snes_slot_offset": "0x655",
+    "ds_slot_offset": "0x27A",
+    "minimum": 0,
+    "maximum": 200
+  },
+  "normalization": "Remove event52 only in addition to the unchanged checkpoint normalization. Existing checkpoint and cat/candy fingerprints remain unchanged. DS saved locals and retained opaque bytes stay bound; SNES normal saves do not serialize the scene-local buffer.",
+  "requirements": [
+    "Known source and target family fingerprints, valid selected checksums, story08 and map1F0.",
+    "Matching household53/5D/5E/5F. These currently reviewed references have all four fields zero.",
+    "Complete loss-free confirmed character, equipment, names, techniques, source-exact ordinary inventory, gold, save count and timer writes.",
+    "No checkpoint or cat/candy capability composition; preserve template trial choices and report both54/55 values."
+  ],
+  "references": [
+    {
+      "id": "ds_cap",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/silver-cap-game-saved.sav",
+        "sha256": "250197956b149d9909a6b14f6ebb19f52ed9f932af882841efbb0f79829a2ce9"
+      },
+      "slot": 1,
+      "selected_slot_sha256": "6f32a530cc25b349ae95c29b5a04fe24f2abace5a197058416c7431f3ddc61c6",
+      "selected_checksum_valid": true,
+      "fingerprint_sha256": "2323175762650509a044074efb826050a77036572e4c1c555d84486dae1625c9",
+      "original_fingerprint_sha256": "e9b5755c99b647e1776c6405a61a74d92d25fc42da9c13d58af4e1be06ed0771",
+      "story_counter": 8,
+      "map_id": 496,
+      "coordinates": [
+        53,
+        29
+      ],
+      "roster": [
+        0,
+        1,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128
+      ],
+      "joined_mask": 192,
+      "ordered_keys": [
+        {
+          "item_id": 20487,
+          "count": 1,
+          "index": 0,
+          "common_snes_id": 214
+        }
+      ],
+      "silver_points": 200,
+      "gold": 380,
+      "household": {
+        "53": 0,
+        "5D": 0,
+        "5E": 0,
+        "5F": 0
+      },
+      "fair_history": {
+        "54": 1,
+        "55": 221
+      },
+      "serialized_local_buffer": {
+        "slot_start": "0x28",
+        "slot_end_exclusive": "0x228",
+        "sha256": "46c339556a06e4af0c76b7bddd5d2e7b22d859239f937c8ba4a40fd56ee927cc"
+      },
+      "provenance": "Independent native DS gameplay: Gato, paid inn, soda capacity controls and ordinary exchange, with normal saves and fresh-process reloads.",
+      "target_qualification": "The selected DS slot checksum is valid."
+    },
+    {
+      "id": "ds_spent",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/silver-spent-game-saved.sav",
+        "sha256": "159e6060515dbccd5820b4955d019de8ff48d3add22ef83ac4e115196d41f64c"
+      },
+      "slot": 1,
+      "selected_slot_sha256": "341112b20ce7da7ed4cd1ae212a2fb83c0567ec1f08955bce582f7633ce0c62a",
+      "selected_checksum_valid": true,
+      "fingerprint_sha256": "841bfb9e419a637656798ac4386b86578b08276b3a4ea769984027985a17dde6",
+      "original_fingerprint_sha256": "4f852057c94cc2b556d9a0c4f0592f41ffe42c0adfc4cd234c2bd83d5c0d3a37",
+      "story_counter": 8,
+      "map_id": 496,
+      "coordinates": [
+        53,
+        29
+      ],
+      "roster": [
+        0,
+        1,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128
+      ],
+      "joined_mask": 192,
+      "ordered_keys": [
+        {
+          "item_id": 20487,
+          "count": 1,
+          "index": 0,
+          "common_snes_id": 214
+        }
+      ],
+      "silver_points": 190,
+      "gold": 430,
+      "household": {
+        "53": 0,
+        "5D": 0,
+        "5E": 0,
+        "5F": 0
+      },
+      "fair_history": {
+        "54": 1,
+        "55": 221
+      },
+      "serialized_local_buffer": {
+        "slot_start": "0x28",
+        "slot_end_exclusive": "0x228",
+        "sha256": "aa28d69bafc2bd4250af869bcc9047027d64abe5770a07823f096c332c291171"
+      },
+      "provenance": "Independent native DS gameplay: Gato, paid inn, soda capacity controls and ordinary exchange, with normal saves and fresh-process reloads.",
+      "target_qualification": "The selected DS slot checksum is valid."
+    },
+    {
+      "id": "snes_cap",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/silver-cap-game-saved.srm",
+        "sha256": "4b183dea45a5d184c0a621d61d45dc80de3d896ee336aa192a1d279d1fe712eb"
+      },
+      "slot": 1,
+      "selected_slot_sha256": "0632432c87a3b9386bd1f252febf8dc3c9fc6dcfffb094a2b377603235224247",
+      "selected_checksum_valid": true,
+      "fingerprint_sha256": "caca7dd480f037c6afed5de204956e1bfa6ca45f18e2f8fa614e281673ea4566",
+      "original_fingerprint_sha256": "96c55b2bffb9b4552de5d1b073b3bfbbf480f890c1c2f92daeacfc4ce2dff141",
+      "story_counter": 8,
+      "map_id": 496,
+      "coordinates": [
+        53,
+        29
+      ],
+      "roster": [
+        0,
+        1,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128
+      ],
+      "joined_mask": 192,
+      "ordered_keys": [
+        {
+          "item_id": 214,
+          "count": 1,
+          "index": 0,
+          "common_snes_id": 214
+        }
+      ],
+      "silver_points": 200,
+      "gold": 450,
+      "household": {
+        "53": 0,
+        "5D": 0,
+        "5E": 0,
+        "5F": 0
+      },
+      "fair_history": {
+        "54": 5,
+        "55": 132
+      },
+      "serialized_local_buffer": null,
+      "provenance": "Independent native SNES soda capacity controls, ordinary slot1 save and fresh-process reload. Unused slots remain invalid and this file is source-only.",
+      "target_qualification": "SNES target writing additionally requires all three slot checksums valid; use the allslots variant."
+    },
+    {
+      "id": "snes_allslots",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/silver-cap-allslots.srm",
+        "sha256": "cee40e39b3f7632b05a1cd986dc3f2486ecf899fc8696dd013f31b7cfc6a5a96"
+      },
+      "slot": 1,
+      "selected_slot_sha256": "0632432c87a3b9386bd1f252febf8dc3c9fc6dcfffb094a2b377603235224247",
+      "selected_checksum_valid": true,
+      "fingerprint_sha256": "caca7dd480f037c6afed5de204956e1bfa6ca45f18e2f8fa614e281673ea4566",
+      "original_fingerprint_sha256": "96c55b2bffb9b4552de5d1b073b3bfbbf480f890c1c2f92daeacfc4ce2dff141",
+      "story_counter": 8,
+      "map_id": 496,
+      "coordinates": [
+        53,
+        29
+      ],
+      "roster": [
+        0,
+        1,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128
+      ],
+      "joined_mask": 192,
+      "ordered_keys": [
+        {
+          "item_id": 214,
+          "count": 1,
+          "index": 0,
+          "common_snes_id": 214
+        }
+      ],
+      "silver_points": 200,
+      "gold": 450,
+      "household": {
+        "53": 0,
+        "5D": 0,
+        "5E": 0,
+        "5F": 0
+      },
+      "fair_history": {
+        "54": 5,
+        "55": 132
+      },
+      "serialized_local_buffer": null,
+      "provenance": "Ordinary saves fill slots2/3 after the native cap; slot1 remains byte-identical to snes_cap. Accepted reload explicitly selects slot1.",
+      "target_qualification": "SNES target writing additionally requires all three slot checksums valid; use the allslots variant."
+    },
+    {
+      "id": "snes_spent_confirmed",
+      "format": "snes-raw",
+      "selected_checksum_valid": true,
+      "original_fingerprint_sha256": "3ca01ad124313463a21717ae0c0074f8f0f8b8ea7688696e3c29603e53ff925b",
+      "story_counter": 8,
+      "map_id": 496,
+      "coordinates": [
+        53,
+        29
+      ],
+      "roster": [
+        0,
+        1,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128
+      ],
+      "joined_mask": 192,
+      "ordered_keys": [
+        {
+          "item_id": 214,
+          "count": 1,
+          "index": 0,
+          "common_snes_id": 214
+        }
+      ],
+      "silver_points": 190,
+      "gold": 500,
+      "household": {
+        "53": 0,
+        "5D": 0,
+        "5E": 0,
+        "5F": 0
+      },
+      "serialized_local_buffer": null,
+      "save": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/silver-spent-confirmed.srm",
+        "sha256": "b53b138a48bae78437a4542f0f5ebac919ba7ee2040577d5a3082abebd2042ee"
+      },
+      "slot": 1,
+      "selected_slot_sha256": "7a6a207e4c9266f161129ba7d3d468efbeb71772d48d0fac0bdb3de30a278ca0",
+      "fingerprint_sha256": "caca7dd480f037c6afed5de204956e1bfa6ca45f18e2f8fa614e281673ea4566",
+      "fair_history": {
+        "54": 5,
+        "55": 132
+      },
+      "provenance": "Native ordinary merchant exchange200 to190, normal SAVE_FILES confirmed save and correct slot1 fresh reload. Stale differently named silver-spent-game-saved.srm is excluded.",
+      "target_qualification": "Retained family matches existing registry; runtime acceptance is bounded to linked native/converted reports, not inferred from fingerprint alone."
+    },
+    {
+      "id": "ds_forward_immediate",
+      "format": "ds-raw",
+      "selected_checksum_valid": true,
+      "original_fingerprint_sha256": "cc4e56f876c417acf5599abcf929242a322594788a85d76a5f6c3020defb1372",
+      "story_counter": 8,
+      "map_id": 496,
+      "coordinates": [
+        53,
+        29
+      ],
+      "roster": [
+        0,
+        1,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128
+      ],
+      "joined_mask": 192,
+      "ordered_keys": [
+        {
+          "item_id": 20487,
+          "count": 1,
+          "index": 0,
+          "common_snes_id": 214
+        }
+      ],
+      "silver_points": 200,
+      "gold": 450,
+      "household": {
+        "53": 0,
+        "5D": 0,
+        "5E": 0,
+        "5F": 0
+      },
+      "serialized_local_buffer": {
+        "slot_start": "0x28",
+        "slot_end_exclusive": "0x228",
+        "sha256": "aa28d69bafc2bd4250af869bcc9047027d64abe5770a07823f096c332c291171"
+      },
+      "save": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/converted-forward-immediate-game-saved.sav",
+        "sha256": "c756ada53956addb523726dc07a13f59a0c0da9bb878cab7de31bc64b8f2648a"
+      },
+      "slot": 1,
+      "selected_slot_sha256": "3c0586878db71b9c7e94e6f724183bd90af31618476b88b58680f83a55ec2d6b",
+      "fingerprint_sha256": "841bfb9e419a637656798ac4386b86578b08276b3a4ea769984027985a17dde6",
+      "fair_history": {
+        "54": 1,
+        "55": 221
+      },
+      "provenance": "Actual public CLI forward output loaded, immediate ordinary world save, fresh reload; genuine converted ancestry, not a native control.",
+      "target_qualification": "Retained family matches existing registry; runtime acceptance is bounded to linked native/converted reports, not inferred from fingerprint alone."
+    },
+    {
+      "id": "ds_forward_spent",
+      "format": "ds-raw",
+      "selected_checksum_valid": true,
+      "original_fingerprint_sha256": "4f852057c94cc2b556d9a0c4f0592f41ffe42c0adfc4cd234c2bd83d5c0d3a37",
+      "story_counter": 8,
+      "map_id": 496,
+      "coordinates": [
+        53,
+        29
+      ],
+      "roster": [
+        0,
+        1,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128
+      ],
+      "joined_mask": 192,
+      "ordered_keys": [
+        {
+          "item_id": 20487,
+          "count": 1,
+          "index": 0,
+          "common_snes_id": 214
+        }
+      ],
+      "silver_points": 190,
+      "gold": 500,
+      "household": {
+        "53": 0,
+        "5D": 0,
+        "5E": 0,
+        "5F": 0
+      },
+      "serialized_local_buffer": {
+        "slot_start": "0x28",
+        "slot_end_exclusive": "0x228",
+        "sha256": "aa28d69bafc2bd4250af869bcc9047027d64abe5770a07823f096c332c291171"
+      },
+      "save": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/converted-forward-spent-game-saved.sav",
+        "sha256": "a97cf281fb16dae2e1ae594f92e6c6710e2f0b8f4cca7a7acc4c08ebb769ef18"
+      },
+      "slot": 1,
+      "selected_slot_sha256": "665e8f334aba0cc92a52dd95e34a97c70fa48693e0b9618ad32535109c74dae5",
+      "fingerprint_sha256": "841bfb9e419a637656798ac4386b86578b08276b3a4ea769984027985a17dde6",
+      "fair_history": {
+        "54": 1,
+        "55": 221
+      },
+      "provenance": "Actual forward game-written200-point state spent10 at merchant, ordinary world save/fresh reload; genuine converted ancestry and exact reverse roundtrip source.",
+      "target_qualification": "Retained family matches existing registry; runtime acceptance is bounded to linked native/converted reports, not inferred from fingerprint alone."
+    },
+    {
+      "id": "direct-reverse-immediate",
+      "format": "snes-raw",
+      "selected_checksum_valid": true,
+      "original_fingerprint_sha256": "96c55b2bffb9b4552de5d1b073b3bfbbf480f890c1c2f92daeacfc4ce2dff141",
+      "story_counter": 8,
+      "map_id": 496,
+      "coordinates": [
+        53,
+        29
+      ],
+      "roster": [
+        0,
+        1,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128
+      ],
+      "joined_mask": 192,
+      "ordered_keys": [
+        {
+          "item_id": 214,
+          "count": 1,
+          "index": 0,
+          "common_snes_id": 214
+        }
+      ],
+      "silver_points": 200,
+      "gold": 380,
+      "household": {
+        "53": 0,
+        "5D": 0,
+        "5E": 0,
+        "5F": 0
+      },
+      "serialized_local_buffer": null,
+      "save": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/direct-reverse-immediate.srm",
+        "sha256": "ff2cedfbb9187e1acbaf2721f569e5a01bd087f4e2cb41f6e286af74be73f1f5"
+      },
+      "slot": 1,
+      "selected_slot_sha256": "a17548e3889c23ad46914573b7c4e3eb5940fd5beacc92f837c7570b1355bf27",
+      "fingerprint_sha256": "caca7dd480f037c6afed5de204956e1bfa6ca45f18e2f8fa614e281673ea4566",
+      "fair_history": {
+        "54": 5,
+        "55": 132
+      },
+      "provenance": "Game-written converted ancestry; see SNES converted-report and independently verified ten-region fresh reload. Not an independent native source.",
+      "target_qualification": "All retained bytes bound to this exact enumerated family. No location-history normalization or ownership expansion."
+    },
+    {
+      "id": "direct-reverse-spent",
+      "format": "snes-raw",
+      "selected_checksum_valid": true,
+      "original_fingerprint_sha256": "7438038c0de84eb32b4c7c17aa2ba66a9795e4da509c9195222bdf8adfeeae58",
+      "story_counter": 8,
+      "map_id": 496,
+      "coordinates": [
+        53,
+        29
+      ],
+      "roster": [
+        0,
+        1,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128
+      ],
+      "joined_mask": 192,
+      "ordered_keys": [
+        {
+          "item_id": 214,
+          "count": 1,
+          "index": 0,
+          "common_snes_id": 214
+        }
+      ],
+      "silver_points": 190,
+      "gold": 430,
+      "household": {
+        "53": 0,
+        "5D": 0,
+        "5E": 0,
+        "5F": 0
+      },
+      "serialized_local_buffer": null,
+      "save": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/direct-reverse-spent.srm",
+        "sha256": "1e32f4d959b2b0f1e6f34c59012011d27c6f467dd6a5d994a013109610fed1cc"
+      },
+      "slot": 1,
+      "selected_slot_sha256": "9abbc3fb1d15a563f422c9a5df3711d39d190dd0d8555088473674ab4101b1d5",
+      "fingerprint_sha256": "b28228067147ae048c0beadf4de87e6f27917795fdd64fdc8bf7bf7c8fa197bb",
+      "fair_history": {
+        "54": 5,
+        "55": 132
+      },
+      "provenance": "Game-written converted ancestry; see SNES converted-report and independently verified ten-region fresh reload. Not an independent native source.",
+      "target_qualification": "All retained bytes bound to this exact enumerated family. No location-history normalization or ownership expansion."
+    },
+    {
+      "id": "roundtrip-reverse-immediate",
+      "format": "snes-raw",
+      "selected_checksum_valid": true,
+      "original_fingerprint_sha256": "3ca01ad124313463a21717ae0c0074f8f0f8b8ea7688696e3c29603e53ff925b",
+      "story_counter": 8,
+      "map_id": 496,
+      "coordinates": [
+        53,
+        29
+      ],
+      "roster": [
+        0,
+        1,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128
+      ],
+      "joined_mask": 192,
+      "ordered_keys": [
+        {
+          "item_id": 214,
+          "count": 1,
+          "index": 0,
+          "common_snes_id": 214
+        }
+      ],
+      "silver_points": 190,
+      "gold": 500,
+      "household": {
+        "53": 0,
+        "5D": 0,
+        "5E": 0,
+        "5F": 0
+      },
+      "serialized_local_buffer": null,
+      "save": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/roundtrip-reverse-immediate.srm",
+        "sha256": "7ca55a2e3e9f01a3cf79ee55c6b975a3a3ff7e6ddf56276c5e1bcc7166d00c0e"
+      },
+      "slot": 1,
+      "selected_slot_sha256": "a58b2d08180de6b8dc7f8467ac7c7ed612429cb433b6f6a123d614d87eb059c6",
+      "fingerprint_sha256": "caca7dd480f037c6afed5de204956e1bfa6ca45f18e2f8fa614e281673ea4566",
+      "fair_history": {
+        "54": 5,
+        "55": 132
+      },
+      "provenance": "Game-written converted ancestry; see SNES converted-report and independently verified ten-region fresh reload. Not an independent native source.",
+      "target_qualification": "All retained bytes bound to this exact enumerated family. No location-history normalization or ownership expansion."
+    },
+    {
+      "id": "roundtrip-reverse-spent",
+      "format": "snes-raw",
+      "selected_checksum_valid": true,
+      "original_fingerprint_sha256": "4435b3391b10518aeadc169b0486f9aa464ed74d446e73193f39305443e1cf9a",
+      "story_counter": 8,
+      "map_id": 496,
+      "coordinates": [
+        53,
+        29
+      ],
+      "roster": [
+        0,
+        1,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128
+      ],
+      "joined_mask": 192,
+      "ordered_keys": [
+        {
+          "item_id": 214,
+          "count": 1,
+          "index": 0,
+          "common_snes_id": 214
+        }
+      ],
+      "silver_points": 180,
+      "gold": 550,
+      "household": {
+        "53": 0,
+        "5D": 0,
+        "5E": 0,
+        "5F": 0
+      },
+      "serialized_local_buffer": null,
+      "save": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/roundtrip-reverse-spent.srm",
+        "sha256": "e7aae9ed7922398ae4fe6bdad902999a67cf5cfd73fae2741ca90f8f93056de9"
+      },
+      "slot": 1,
+      "selected_slot_sha256": "f619de696775cf14f257ce2936da55a8ed4fed9f71989151db1c1a96d6cb2080",
+      "fingerprint_sha256": "b28228067147ae048c0beadf4de87e6f27917795fdd64fdc8bf7bf7c8fa197bb",
+      "fair_history": {
+        "54": 5,
+        "55": 132
+      },
+      "provenance": "Game-written converted ancestry; see SNES converted-report and independently verified ten-region fresh reload. Not an independent native source.",
+      "target_qualification": "All retained bytes bound to this exact enumerated family. No location-history normalization or ownership expansion."
+    },
+    {
+      "id": "converted-opposite-return-immediate",
+      "format": "ds-raw",
+      "selected_checksum_valid": true,
+      "original_fingerprint_sha256": "9f1f2ee0deb62bb5e900d231fcc1490eb252485079487bdddcd1ac483c17eda2",
+      "story_counter": 8,
+      "map_id": 496,
+      "coordinates": [
+        53,
+        29
+      ],
+      "roster": [
+        0,
+        1,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128
+      ],
+      "joined_mask": 192,
+      "ordered_keys": [
+        {
+          "item_id": 20487,
+          "count": 1,
+          "index": 0,
+          "common_snes_id": 214
+        }
+      ],
+      "silver_points": 190,
+      "gold": 430,
+      "household": {
+        "53": 0,
+        "5D": 0,
+        "5E": 0,
+        "5F": 0
+      },
+      "serialized_local_buffer": {
+        "slot_start": "0x28",
+        "slot_end_exclusive": "0x228",
+        "sha256": "46c339556a06e4af0c76b7bddd5d2e7b22d859239f937c8ba4a40fd56ee927cc"
+      },
+      "save": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/converted-opposite-return-immediate-game-saved.sav",
+        "sha256": "dc44858fd685e7e21a358c0a36e19140add0e47df79de98d25220cfeff9838da"
+      },
+      "slot": 1,
+      "selected_slot_sha256": "16204389688cef4407c2a932ffbeb238a76df0a328f2414c82d2210b07871f22",
+      "fingerprint_sha256": "2323175762650509a044074efb826050a77036572e4c1c555d84486dae1625c9",
+      "fair_history": {
+        "54": 1,
+        "55": 221
+      },
+      "provenance": "Actual DS to SNES to DS converted ancestry; ordinary immediate save/reload precedes fresh fair entry and190 to180 exchange. Not an independent native source.",
+      "target_qualification": "Exact retained family only; DS locals remain bound with no normalization expansion."
+    },
+    {
+      "id": "converted-opposite-return-spent",
+      "format": "ds-raw",
+      "selected_checksum_valid": true,
+      "original_fingerprint_sha256": "d1782e62b5b0fac44a41f06b9d944e215661ee858941b4fba4fffa7a2d2b55a4",
+      "story_counter": 8,
+      "map_id": 496,
+      "coordinates": [
+        53,
+        29
+      ],
+      "roster": [
+        0,
+        1,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128
+      ],
+      "joined_mask": 192,
+      "ordered_keys": [
+        {
+          "item_id": 20487,
+          "count": 1,
+          "index": 0,
+          "common_snes_id": 214
+        }
+      ],
+      "silver_points": 180,
+      "gold": 480,
+      "household": {
+        "53": 0,
+        "5D": 0,
+        "5E": 0,
+        "5F": 0
+      },
+      "serialized_local_buffer": {
+        "slot_start": "0x28",
+        "slot_end_exclusive": "0x228",
+        "sha256": "45deebe02cda5fe9f1fe0325caa0c5f01d107e2dc517351f8cde2bd502126466"
+      },
+      "save": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/converted-opposite-return-spent-game-saved.sav",
+        "sha256": "e6f03ae418da8bffccb84a31bcb074dcd9188ccfb600ef1f0ee6e6d12c2214eb"
+      },
+      "slot": 1,
+      "selected_slot_sha256": "b1bf461d3ee3840fed5467acde2ae45add6a7cd28c5472da1e9cb73e7250198f",
+      "fingerprint_sha256": "3b2c220caff2cdbf60c34cf59e2c4e2ba2bb20e34651e7de9e7b18b300295376",
+      "fair_history": {
+        "54": 1,
+        "55": 221
+      },
+      "provenance": "Actual DS to SNES to DS converted ancestry; ordinary immediate save/reload precedes fresh fair entry and190 to180 exchange. Not an independent native source.",
+      "target_qualification": "Exact retained family only; DS locals remain bound with no normalization expansion."
+    }
+  ],
+  "independent_audits": [
+    {
+      "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/snes-cap-audit.json",
+      "sha256": "c513d044e95945cf68ac26eec40c282f354a4547085ea9ebbac5277af69b00f0"
+    },
+    {
+      "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/ds-cap-audit.json",
+      "sha256": "0032bc59ca7f93fa26382e02ca9b1a552a902b972198c3ef4ddf6cca5b53972b"
+    },
+    {
+      "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/native-spent-allslots-audit.json",
+      "sha256": "f2b8a23ddb0afbc68aae18993d57211b127ba6fcf40d91e0d166e35aeaf91bd8"
+    },
+    {
+      "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/native-currency-coupling-audit.json",
+      "sha256": "1f5382f46e195428230bfa6bfcdda8e075cbb6b5f7bdeff9e5e0af835f84946e"
+    },
+    {
+      "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/followup-spent-immediate-audit.json",
+      "sha256": "df0ca21b4356da9598b72a2ea903bb42cd7bd0e1298b8bb164b4d20d13785705"
+    },
+    {
+      "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/actual-roundtrip-source-audit.json",
+      "sha256": "07ab50fc5536a5f80a17e4595ad201ed36e5a068d55271d1e0ac5620e0eb8f78"
+    },
+    {
+      "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/actual-roundtrip-plan-audit.json",
+      "sha256": "3e40933f747998b09c1db8b11e78edb2efbe5fc0d8e970c4495dd9e91315f20a"
+    },
+    {
+      "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/final-currency-provenance-audit-v2.json",
+      "sha256": "c534868eacced4ecfdea422b88c87d3778c95f354699c4d05dfbb8144b4b9ec7"
+    },
+    {
+      "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/snes-gamewritten-admission-review.json",
+      "sha256": "07c37a6babc7db1ad3aa1446b2bcbf431d0b070f37fcbeb6045a3b358e9cc9c8"
+    },
+    {
+      "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/opposite-return-admission-review.json",
+      "sha256": "88ebf84d86f8a0553b8552aa6b124c4ea7f4b9cc2791311778bd739c057e5f8e"
+    }
+  ],
+  "static_contract": "data/fair_resources_contract.json",
+  "reload_cases": "data/fair_resources_reload_cases.json",
+  "file_cases": "data/silver_points_transport_cases.json",
+  "limits": [
+    "A matching fingerprint is a bounded classifier, not authentication of a save origin or proof of gameplay.",
+    "Range normalization is supported by producer/consumer traces and native boundary checks; every value in0..200 has not been separately played.",
+    "Household prizes/food/count, arbitrary early-fair saves, later campaign phases, other game versions and interrupted scenes are outside this acceptance."
+  ],
+  "gameplay_validation": "data/silver_points_transport_validation.json",
+  "location_history_variant": "Converted SNES spent saves retain secondary location X25 instead of24 decimal (hex19 instead of18) at slot0x5FA. Both exact fingerprints are enumerated after serializer/producer review and fresh reload; this byte remains bound, never normalized or written.",
+  "saved_cache_variant": "The final DS180-point save differs from reviewed DS190-point saves only at slot0x5E, the low byte of saved local0x1B (exterior Silver Points cache). Exact retained families are enumerated; the entire512-byte saved-local buffer remains bound. No future cache value is automatically admitted."
+}

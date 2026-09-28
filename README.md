@@ -46,6 +46,14 @@ directions and an actual game-written SNES → DS → SNES round trip pass retur
 travel, all seven trial votes, prison rewards, normal saves, fresh reloads and
 no second parcel grant. See the [bounded acceptance record](docs/implementation/cat-candy-transport-validation.md).
 This does not admit arbitrary post-Marle saves or general fair/story transport.
+Separate `chrono_trigger.ds.silver_points_experimental` and
+`chrono_trigger.snes.silver_points_experimental` profiles transfer Silver Points
+between reviewed early-fair world-save families. They require a complete,
+loss-free player transfer and preserve template trial choices, prizes, Cat Food
+and cat population. Native controls reach the 200-point cap on both platforms;
+both converted directions pass fresh fair entry, spending and normal save/reload.
+Actual game-written returns pass in both platform orders.
+See the [currency boundary and acceptance record](docs/implementation/silver-points-transport-validation.md).
 Gameplay also exposed and resolved [blank-name dialogue bugs](docs/implementation/name-codec-validation.md)
 on both platforms.
 

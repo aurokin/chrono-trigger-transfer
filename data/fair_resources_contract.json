@@ -1,0 +1,1091 @@
+{
+  "version": 1,
+  "date": "2026-09-28",
+  "scope": "Static caller and consumer evidence for fair currency and household dependencies. This record alone does not establish native or converted gameplay acceptance.",
+  "sources": {
+    "snes_rom": {
+      "path": "local-data/roms/chrono-trigger/snes/Chrono Trigger (USA) [SNES].sfc",
+      "sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9"
+    },
+    "ds_rom": {
+      "path": "local-data/roms/chrono-trigger/ds/Chrono Trigger (USA) (En,Fr) [NDS].nds",
+      "sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5"
+    }
+  },
+  "audit": {
+    "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/report-v2.json",
+    "sha256": "a85a45fa848aaaaa03831bf9eae5f872ff496831b7c1419a378b880a981e785b"
+  },
+  "artifact_manifest": {
+    "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/manifest.json",
+    "sha256": "db1dcb22438e1da1124e3ea78cbceb9f1d700621c9ca86d3094f9ab255786eeb"
+  },
+  "caller_decoder": {
+    "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/caller-commands.json",
+    "sha256": "b070ca55fd76c5d6b6739ba4bff4406ac6c0fb400f825cc625abf118231d430b",
+    "commands": 508,
+    "all_selected_relative_targets_are_decoded_boundaries": true,
+    "scope": "Six Bekkler caller/setup/input functions on each platform; not a complete interpreter or whole-game control-flow graph."
+  },
+  "positive_spans": [
+    {
+      "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/snes-event-047.bin",
+      "sha256": "6c3f098ae3982126f69f036f0d92ecd2e5e2db75d786117a590b698eaeed397b",
+      "start": "0x305",
+      "end_exclusive": "0x30d",
+      "span_sha256": "a7676013ee90a294dd21f3052516c22ca33e039c68b10b68abb0946cb3fbf22d",
+      "function_start": "0x301",
+      "function_end_exclusive": "0x328",
+      "objects": [
+        [
+          0,
+          0
+        ]
+      ],
+      "meaning": "Bekkler initializer loads Silver Points52 into local0D and Cat Food5F into local1B."
+    },
+    {
+      "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/ds-atel-0071.bin",
+      "sha256": "213a67dd50034fdcaff333f9e0e838f2f03d09c2f1e19ced97324ccbe8bcf014",
+      "start": "0x323",
+      "end_exclusive": "0x32b",
+      "span_sha256": "a7676013ee90a294dd21f3052516c22ca33e039c68b10b68abb0946cb3fbf22d",
+      "function_start": "0x321",
+      "function_end_exclusive": "0x345",
+      "objects": [
+        [
+          0,
+          0
+        ]
+      ],
+      "meaning": "Same Bekkler cache loads in DS."
+    },
+    {
+      "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/snes-event-047.bin",
+      "sha256": "6c3f098ae3982126f69f036f0d92ecd2e5e2db75d786117a590b698eaeed397b",
+      "start": "0x4cb",
+      "end_exclusive": "0x51f",
+      "span_sha256": "347287f248c350348a57c77761c6c63861eee4f40307f22ad18c9c32d851ad4c",
+      "function_start": "0x4cb",
+      "function_end_exclusive": "0x51f",
+      "objects": [
+        [
+          9,
+          0
+        ]
+      ],
+      "meaning": "Object9 initialization supplies leader ID local0F, selects appearance, and sets special local1C only for7C&01, absent keyE2, absent5E&01."
+    },
+    {
+      "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/ds-atel-0071.bin",
+      "sha256": "213a67dd50034fdcaff333f9e0e838f2f03d09c2f1e19ced97324ccbe8bcf014",
+      "start": "0x4d8",
+      "end_exclusive": "0x52d",
+      "span_sha256": "3a0cf25cf982e3d159b6a79e6393af2a54dd196d2c623174c7cbe12f3e7106c2",
+      "function_start": "0x4d8",
+      "function_end_exclusive": "0x52d",
+      "objects": [
+        [
+          9,
+          0
+        ]
+      ],
+      "meaning": "DS counterpart uses key5013; same leader/special branch."
+    },
+    {
+      "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/snes-event-047.bin",
+      "sha256": "6c3f098ae3982126f69f036f0d92ecd2e5e2db75d786117a590b698eaeed397b",
+      "start": "0x329",
+      "end_exclusive": "0x3b4",
+      "span_sha256": "a674bd0bb5a78a2879c38fe6880d46aa554edc2282d63fc230f10f99423a9391",
+      "function_start": "0x329",
+      "function_end_exclusive": "0x3b4",
+      "objects": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          0,
+          11
+        ],
+        [
+          0,
+          12
+        ],
+        [
+          0,
+          13
+        ],
+        [
+          0,
+          14
+        ],
+        [
+          0,
+          15
+        ]
+      ],
+      "meaning": "40-point game checks funds and subtracts40 immediately, runs22 randomized mimic prompts; success calls object10fn5 and exits to map05(43,30). Failure exits except special local1C route."
+    },
+    {
+      "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/ds-atel-0071.bin",
+      "sha256": "213a67dd50034fdcaff333f9e0e838f2f03d09c2f1e19ced97324ccbe8bcf014",
+      "start": "0x346",
+      "end_exclusive": "0x3da",
+      "span_sha256": "dac44b9d89b27d355db19ba9c5632cef6203453ba2d8875f112a7542c720937d",
+      "function_start": "0x346",
+      "function_end_exclusive": "0x3da",
+      "objects": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          0,
+          11
+        ],
+        [
+          0,
+          12
+        ],
+        [
+          0,
+          13
+        ],
+        [
+          0,
+          14
+        ],
+        [
+          0,
+          15
+        ]
+      ],
+      "meaning": "DS 40-point caller has same balance eligibility, input locals, reward call, and exterior exit."
+    },
+    {
+      "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/snes-event-047.bin",
+      "sha256": "6c3f098ae3982126f69f036f0d92ecd2e5e2db75d786117a590b698eaeed397b",
+      "start": "0x59d",
+      "end_exclusive": "0x621",
+      "span_sha256": "41b43d71fcc96a69ada986fdea6811caa3a33afd87c984e284e99c7674489de1",
+      "function_start": "0x59d",
+      "function_end_exclusive": "0x621",
+      "objects": [
+        [
+          10,
+          3
+        ]
+      ],
+      "meaning": "10-point game checks/subtracts10, shuffles objects20..22, asks target local0C. Correct target calls object10fn4; wrong target exits without prize."
+    },
+    {
+      "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/ds-atel-0071.bin",
+      "sha256": "213a67dd50034fdcaff333f9e0e838f2f03d09c2f1e19ced97324ccbe8bcf014",
+      "start": "0x5ab",
+      "end_exclusive": "0x633",
+      "span_sha256": "cc58cf0e59298153388e3da51d142db4b888ba176615cb6d780671806a65e3e5",
+      "function_start": "0x5ab",
+      "function_end_exclusive": "0x633",
+      "objects": [
+        [
+          10,
+          3
+        ]
+      ],
+      "meaning": "DS 10-point setup counterpart."
+    },
+    {
+      "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/snes-event-047.bin",
+      "sha256": "6c3f098ae3982126f69f036f0d92ecd2e5e2db75d786117a590b698eaeed397b",
+      "start": "0x847",
+      "end_exclusive": "0x92f",
+      "span_sha256": "e0ab0cb4ae0622c95c8ca07f2b629d4159667f7f4945f49df07822bfb68a9825",
+      "function_start": "0x847",
+      "function_end_exclusive": "0x92f",
+      "objects": [
+        [
+          11,
+          1
+        ]
+      ],
+      "meaning": "Bekkler menu routes10/40 directly.80 checks active IDs1..6; at least one needed; then checks/subtracts80 before game."
+    },
+    {
+      "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/ds-atel-0071.bin",
+      "sha256": "213a67dd50034fdcaff333f9e0e838f2f03d09c2f1e19ced97324ccbe8bcf014",
+      "start": "0x871",
+      "end_exclusive": "0x980",
+      "span_sha256": "a5c60ab6ac70d87dc87a0ae42ba59ef5f7da499aeae073f8625a55f58462db51",
+      "function_start": "0x871",
+      "function_end_exclusive": "0x980",
+      "objects": [
+        [
+          11,
+          1
+        ]
+      ],
+      "meaning": "DS menu and80 eligibility counterpart."
+    },
+    {
+      "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/snes-event-047.bin",
+      "sha256": "6c3f098ae3982126f69f036f0d92ecd2e5e2db75d786117a590b698eaeed397b",
+      "start": "0x621",
+      "end_exclusive": "0x6af",
+      "span_sha256": "67767bb2328d0a5fe202d11390f7a4cd5ca38628f07698a711d1b0349219d8f1",
+      "function_start": "0x621",
+      "function_end_exclusive": "0x6af",
+      "objects": [
+        [
+          10,
+          4
+        ]
+      ],
+      "meaning": "First10 prize sets leader bit of5D; repeats +2 food capped200."
+    },
+    {
+      "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/ds-atel-0071.bin",
+      "sha256": "213a67dd50034fdcaff333f9e0e838f2f03d09c2f1e19ced97324ccbe8bcf014",
+      "start": "0x633",
+      "end_exclusive": "0x6c4",
+      "span_sha256": "fa8c106ecb7a6d6e4a0ae83ee401054b119895c23a0f37e3638bc2e168b7a956",
+      "function_start": "0x633",
+      "function_end_exclusive": "0x6c4",
+      "objects": [
+        [
+          10,
+          4
+        ]
+      ],
+      "meaning": "DS first10/repeat arithmetic counterpart."
+    },
+    {
+      "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/snes-event-047.bin",
+      "sha256": "6c3f098ae3982126f69f036f0d92ecd2e5e2db75d786117a590b698eaeed397b",
+      "start": "0x6af",
+      "end_exclusive": "0x748",
+      "span_sha256": "dcdcb6be448e5cc84000530732edfa831c4aecb889313f35c2ee802f72f2260a",
+      "function_start": "0x6af",
+      "function_end_exclusive": "0x748",
+      "objects": [
+        [
+          10,
+          5
+        ]
+      ],
+      "meaning": "First40 prize sets supplied leader bit of5E; repeat +10 food capped200; special local1C=1 sets bit0 with no food."
+    },
+    {
+      "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/ds-atel-0071.bin",
+      "sha256": "213a67dd50034fdcaff333f9e0e838f2f03d09c2f1e19ced97324ccbe8bcf014",
+      "start": "0x6c4",
+      "end_exclusive": "0x760",
+      "span_sha256": "bb7d273d1eea3adc09d8e10eadc345482f5e9b37a17974d200faf5a52572162d",
+      "function_start": "0x6c4",
+      "function_end_exclusive": "0x760",
+      "objects": [
+        [
+          10,
+          5
+        ]
+      ],
+      "meaning": "DS40 prize counterpart."
+    },
+    {
+      "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/snes-event-047.bin",
+      "sha256": "6c3f098ae3982126f69f036f0d92ecd2e5e2db75d786117a590b698eaeed397b",
+      "start": "0x3f2",
+      "end_exclusive": "0x417",
+      "span_sha256": "e37078a19ac58a941c9ba5a1ced98f01de3e1155d5e105fe909fe319b84d3dd6",
+      "function_start": "0x3c4",
+      "function_end_exclusive": "0x450",
+      "objects": [
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          7
+        ]
+      ],
+      "meaning": "80 prize sets5D&80 first; repeat +25 food capped200. No count53 write in this reward span."
+    },
+    {
+      "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/ds-atel-0071.bin",
+      "sha256": "213a67dd50034fdcaff333f9e0e838f2f03d09c2f1e19ced97324ccbe8bcf014",
+      "start": "0x418",
+      "end_exclusive": "0x43f",
+      "span_sha256": "19798dcf8204eb84362a64fe484bbf1f960bccc6af2658b73e7a31fbdc332c98",
+      "function_start": "0x3ea",
+      "function_end_exclusive": "0x45d",
+      "objects": [
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          7
+        ]
+      ],
+      "meaning": "DS80 reward counterpart."
+    },
+    {
+      "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/snes-event-01b.bin",
+      "sha256": "7960bfbc71ce5b288b8943cbaa01d3010a50f2ef546a740900bde7e2f5127f7f",
+      "start": "0x3a1",
+      "end_exclusive": "0x46f",
+      "span_sha256": "5389846881fa05fca0b1d61d50f1cacca834d74e85347740ec87fe5743254153",
+      "function_start": "0x3a1",
+      "function_end_exclusive": "0x56e",
+      "objects": [
+        [
+          0,
+          0
+        ]
+      ],
+      "meaning": "Fair exterior caches52 in local1B; shared household block gated5D&80 reads/writes53,5F and two random bytes; no59 trial phase exemption."
+    },
+    {
+      "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/ds-atel-0027.bin",
+      "sha256": "c8deed2577505778155099084f342ba741d58c2c6788decf96548f2f7503c3aa",
+      "start": "0x3a1",
+      "end_exclusive": "0x46f",
+      "span_sha256": "5389846881fa05fca0b1d61d50f1cacca834d74e85347740ec87fe5743254153",
+      "function_start": "0x3a1",
+      "function_end_exclusive": "0x56c",
+      "objects": [
+        [
+          0,
+          0
+        ]
+      ],
+      "meaning": "Identical206-byte household/exterior initialization."
+    },
+    {
+      "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/snes-event-06f.bin",
+      "sha256": "1f7be3b88351c1767963b01fc40a944d17dd5741fd6389590dc87fe209767893",
+      "start": "0x121",
+      "end_exclusive": "0x1bb",
+      "span_sha256": "a1564b26d68fa7bfaa9c836426463a6e43232960305f09802f755998a698ac31",
+      "function_start": "0x121",
+      "function_end_exclusive": "0x1bb",
+      "objects": [
+        [
+          0,
+          0
+        ]
+      ],
+      "meaning": "Gato caches52 in local0B before battle; winning adds15, caps200 and persists cached balance."
+    },
+    {
+      "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/ds-atel-0111.bin",
+      "sha256": "fbba4d720b93211129c6c90258621509014217fe31941eade5c337c7cd31946b",
+      "start": "0x121",
+      "end_exclusive": "0x1bd",
+      "span_sha256": "3026a86ef11556a7c71a5be52abba6c630bae91011076db23de405953350586c",
+      "function_start": "0x121",
+      "function_end_exclusive": "0x1bd",
+      "objects": [
+        [
+          0,
+          0
+        ]
+      ],
+      "meaning": "DS Gato counterpart."
+    },
+    {
+      "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/snes-event-01b.bin",
+      "sha256": "7960bfbc71ce5b288b8943cbaa01d3010a50f2ef546a740900bde7e2f5127f7f",
+      "start": "0x56f",
+      "end_exclusive": "0x57e",
+      "span_sha256": "4cc20d7af961a3a6ba606269a72d28bade63e2b67b017e74ed315519958610d0",
+      "function_start": "0x56f",
+      "function_end_exclusive": "0x57e",
+      "objects": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          0,
+          11
+        ],
+        [
+          0,
+          12
+        ],
+        [
+          0,
+          13
+        ],
+        [
+          0,
+          14
+        ],
+        [
+          0,
+          15
+        ]
+      ],
+      "meaning": "Race/bell shared cap/store helper; local1B capped200 and stored52."
+    },
+    {
+      "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/ds-atel-0027.bin",
+      "sha256": "c8deed2577505778155099084f342ba741d58c2c6788decf96548f2f7503c3aa",
+      "start": "0x56d",
+      "end_exclusive": "0x57d",
+      "span_sha256": "fa1e80fca287f7fb9f32713ef53e7f7cc03fb00c9fe35fa3cdae185854cb6572",
+      "function_start": "0x56d",
+      "function_end_exclusive": "0x57d",
+      "objects": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          0,
+          11
+        ],
+        [
+          0,
+          12
+        ],
+        [
+          0,
+          13
+        ],
+        [
+          0,
+          14
+        ],
+        [
+          0,
+          15
+        ]
+      ],
+      "meaning": "DS shared helper counterpart."
+    },
+    {
+      "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/snes-event-04a.bin",
+      "sha256": "af1b377d5cfe997225ffc708df1b798140d38274aa956ba10c131a59b87e7bf0",
+      "start": "0x401",
+      "end_exclusive": "0x409",
+      "span_sha256": "0746c62ba949cc217897210a2bfa0c38b7c6b6a4f69ce8db8fcbbe61bdb0e00d",
+      "function_start": "0x401",
+      "function_end_exclusive": "0x432",
+      "objects": [
+        [
+          0,
+          0
+        ]
+      ],
+      "meaning": "Fair north loads52 into local21 and food5F into local22."
+    },
+    {
+      "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/ds-atel-0074.bin",
+      "sha256": "05f7931cc175507ed5f5af466678e80984731c1cf56377db76ef9bc9bf226c64",
+      "start": "0x421",
+      "end_exclusive": "0x429",
+      "span_sha256": "0746c62ba949cc217897210a2bfa0c38b7c6b6a4f69ce8db8fcbbe61bdb0e00d",
+      "function_start": "0x421",
+      "function_end_exclusive": "0x451",
+      "objects": [
+        [
+          0,
+          0
+        ]
+      ],
+      "meaning": "DS north initialization counterpart."
+    },
+    {
+      "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/snes-event-04a.bin",
+      "sha256": "af1b377d5cfe997225ffc708df1b798140d38274aa956ba10c131a59b87e7bf0",
+      "start": "0xa95",
+      "end_exclusive": "0xab9",
+      "span_sha256": "1c42ae8b0d34be1a14770b9871883276c2da83ed763eb32e4000ebb34fce395c",
+      "function_start": "0xa95",
+      "function_end_exclusive": "0xab9",
+      "objects": [
+        [
+          30,
+          1
+        ]
+      ],
+      "meaning": "Exchange accepted option and cached balance>=10 grants50G, subtracts10 and stores52."
+    },
+    {
+      "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/ds-atel-0074.bin",
+      "sha256": "05f7931cc175507ed5f5af466678e80984731c1cf56377db76ef9bc9bf226c64",
+      "start": "0xb39",
+      "end_exclusive": "0xb64",
+      "span_sha256": "0348720120669a15599d3fa12254a563579e1270e000c2860a5d3aa0b4470bc2",
+      "function_start": "0xb39",
+      "function_end_exclusive": "0xb64",
+      "objects": [
+        [
+          30,
+          1
+        ]
+      ],
+      "meaning": "DS exchange counterpart."
+    },
+    {
+      "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/snes-event-04a.bin",
+      "sha256": "af1b377d5cfe997225ffc708df1b798140d38274aa956ba10c131a59b87e7bf0",
+      "start": "0x952",
+      "end_exclusive": "0xa41",
+      "span_sha256": "5e1190d64fc5472895acc442243bafb848289d83160750ce46cce12fb4a92f8f",
+      "function_start": "0x952",
+      "function_end_exclusive": "0xa41",
+      "objects": [
+        [
+          27,
+          1
+        ]
+      ],
+      "meaning": "Drinking contest counts pressed-A latches, requires8 drinks after count>>3, awards5/caps200 from cachedlocal21."
+    },
+    {
+      "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/ds-atel-0074.bin",
+      "sha256": "05f7931cc175507ed5f5af466678e80984731c1cf56377db76ef9bc9bf226c64",
+      "start": "0x9e6",
+      "end_exclusive": "0xae1",
+      "span_sha256": "6a320c835a134579f4a6efdf3394d4043b54a8cfa679cdb2c398eec9ab104cd3",
+      "function_start": "0x9e6",
+      "function_end_exclusive": "0xae1",
+      "objects": [
+        [
+          27,
+          1
+        ]
+      ],
+      "meaning": "DS drinking counterpart."
+    },
+    {
+      "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/snes-event-144.bin",
+      "sha256": "0305b6b739d3d23fd391903d08798f9a73749daee3dde7e51e03966f176de150",
+      "start": "0x874",
+      "end_exclusive": "0x8a0",
+      "span_sha256": "dc5dc5cd4d8a741499556d0cde7bae2ff01f71c74190b2953fca41a9309199ab",
+      "function_start": "0x874",
+      "function_end_exclusive": "0x8a0",
+      "objects": [
+        [
+          17,
+          0
+        ]
+      ],
+      "meaning": "Upstairs house cat-object visibility depends on count53 thresholds0..4."
+    },
+    {
+      "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/ds-atel-0324.bin",
+      "sha256": "3de2c54899dbce5d6e6586d6702a831381e3b4511f999633d7c22959cb34482d",
+      "start": "0x8af",
+      "end_exclusive": "0x8db",
+      "span_sha256": "dc5dc5cd4d8a741499556d0cde7bae2ff01f71c74190b2953fca41a9309199ab",
+      "function_start": "0x8af",
+      "function_end_exclusive": "0x8db",
+      "objects": [
+        [
+          17,
+          0
+        ]
+      ],
+      "meaning": "DS upstairs count visibility counterpart."
+    },
+    {
+      "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/snes-event-144.bin",
+      "sha256": "0305b6b739d3d23fd391903d08798f9a73749daee3dde7e51e03966f176de150",
+      "start": "0x8a0",
+      "end_exclusive": "0x8ab",
+      "span_sha256": "74d759179d1cb383324458b32f70bace2c0b458d8f1bbe431b2ec38e182922bd",
+      "function_start": "0x8a0",
+      "function_end_exclusive": "0x8ab",
+      "objects": [
+        [
+          17,
+          1
+        ]
+      ],
+      "meaning": "House bowl loadsfood5F and displays numeric text."
+    },
+    {
+      "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/ds-atel-0324.bin",
+      "sha256": "3de2c54899dbce5d6e6586d6702a831381e3b4511f999633d7c22959cb34482d",
+      "start": "0x8db",
+      "end_exclusive": "0x8eb",
+      "span_sha256": "3f16a3fd226b3859cdeba601db474734a5c86e4d1fa430831ee670cea05fd9a2",
+      "function_start": "0x8db",
+      "function_end_exclusive": "0x8eb",
+      "objects": [
+        [
+          17,
+          1
+        ]
+      ],
+      "meaning": "DS bowl counterpart."
+    },
+    {
+      "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/snes-event-144.bin",
+      "sha256": "0305b6b739d3d23fd391903d08798f9a73749daee3dde7e51e03966f176de150",
+      "start": "0x8fe",
+      "end_exclusive": "0x911",
+      "span_sha256": "992f070e7ba920134de8f7bd65f5157ffa2d7523c6c6f3a759c80b21168d87ec",
+      "function_start": "0x8fe",
+      "function_end_exclusive": "0x911",
+      "objects": [
+        [
+          18,
+          0
+        ]
+      ],
+      "meaning": "Crono Poyozo visibility depends5D&01."
+    },
+    {
+      "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/ds-atel-0324.bin",
+      "sha256": "3de2c54899dbce5d6e6586d6702a831381e3b4511f999633d7c22959cb34482d",
+      "start": "0x93e",
+      "end_exclusive": "0x951",
+      "span_sha256": "992f070e7ba920134de8f7bd65f5157ffa2d7523c6c6f3a759c80b21168d87ec",
+      "function_start": "0x93e",
+      "function_end_exclusive": "0x951",
+      "objects": [
+        [
+          18,
+          0
+        ]
+      ],
+      "meaning": "DS Poyozo counterpart."
+    },
+    {
+      "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/snes-event-144.bin",
+      "sha256": "0305b6b739d3d23fd391903d08798f9a73749daee3dde7e51e03966f176de150",
+      "start": "0x914",
+      "end_exclusive": "0x923",
+      "span_sha256": "5c7934404e51eab94404942830664a1606de5103609b232ef2bcb789847bbfff",
+      "function_start": "0x914",
+      "function_end_exclusive": "0x923",
+      "objects": [
+        [
+          19,
+          0
+        ]
+      ],
+      "meaning": "Crono clone object visible with5E&01."
+    },
+    {
+      "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/ds-atel-0324.bin",
+      "sha256": "3de2c54899dbce5d6e6586d6702a831381e3b4511f999633d7c22959cb34482d",
+      "start": "0x954",
+      "end_exclusive": "0x963",
+      "span_sha256": "5c7934404e51eab94404942830664a1606de5103609b232ef2bcb789847bbfff",
+      "function_start": "0x954",
+      "function_end_exclusive": "0x963",
+      "objects": [
+        [
+          19,
+          0
+        ]
+      ],
+      "meaning": "DS clone visibility counterpart."
+    },
+    {
+      "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/snes-event-144.bin",
+      "sha256": "0305b6b739d3d23fd391903d08798f9a73749daee3dde7e51e03966f176de150",
+      "start": "0x923",
+      "end_exclusive": "0x96c",
+      "span_sha256": "32f6711fd742234cb23058d2b43b1c4eeb0eece5b5dded98519629c1a6d88450",
+      "function_start": "0x923",
+      "function_end_exclusive": "0x96c",
+      "objects": [
+        [
+          19,
+          1
+        ]
+      ],
+      "meaning": "Clone interaction tests7C&01 and14F&01; key path clears5E&01 and adds keyitemE2."
+    },
+    {
+      "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/ds-atel-0324.bin",
+      "sha256": "3de2c54899dbce5d6e6586d6702a831381e3b4511f999633d7c22959cb34482d",
+      "start": "0x963",
+      "end_exclusive": "0x9b7",
+      "span_sha256": "17f65df0912f2a0aa41af4ad98ca68844eebd625c4226bd218b4eb903792ca4b",
+      "function_start": "0x963",
+      "function_end_exclusive": "0x9b7",
+      "objects": [
+        [
+          19,
+          1
+        ]
+      ],
+      "meaning": "DS key path clears5E&01 at984, adds keyitem5013 at987; extra local64 controls actor wait, not a claimed transport field."
+    },
+    {
+      "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/snes-event-057.bin",
+      "sha256": "43e4fdfc8031f192ab369e28f48459f1e241f719f1a8f2b6e1b83755ff64e738",
+      "start": "0x49f",
+      "end_exclusive": "0x548",
+      "span_sha256": "a2e04509eb55bf6ee236317abbe47568e5635ee5506f09854d0097f48ac5a43b",
+      "function_start": "0x49f",
+      "function_end_exclusive": "0x548",
+      "objects": [
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          1,
+          11
+        ],
+        [
+          1,
+          12
+        ],
+        [
+          1,
+          13
+        ],
+        [
+          1,
+          14
+        ],
+        [
+          1,
+          15
+        ]
+      ],
+      "meaning": "Ending route shows originalcat, extra5D&80cat, and additional cats for53 thresholds1..9; surrounding ending flow reads6D/6E/6F."
+    },
+    {
+      "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/ds-atel-0087.bin",
+      "sha256": "0deca52a5acd5b79d048f0dcc2f562adff29854936b880d9ca8c35cda75ee054",
+      "start": "0x4a1",
+      "end_exclusive": "0x54c",
+      "span_sha256": "64d9ebe46f029d2b61ec675b9efbc94c7220960db66c6817a9c0fa91cbaaac3d",
+      "function_start": "0x4a1",
+      "function_end_exclusive": "0x54c",
+      "objects": [
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          1,
+          11
+        ],
+        [
+          1,
+          12
+        ],
+        [
+          1,
+          13
+        ],
+        [
+          1,
+          14
+        ],
+        [
+          1,
+          15
+        ]
+      ],
+      "meaning": "DS ending-cat visibility counterpart."
+    }
+  ],
+  "silver_points_contract": {
+    "candidate_ownership": "Event byte 52 only, values 0 through 200. Existing checkpoint and cat/candy fingerprint masks remain unchanged.",
+    "entry_boundary": "Enumerated ordinary world saves at map 1F0, story 08, active Crono and Marle; retained keys, roster, household and opaque state remain fingerprint-bound. DS serialized locals remain bound; SNES live scene locals are not serialized by its normal-save table.",
+    "coupling": "Require loss-free confirmed player state, inventory, names, tech, resources and timer transfer; source and target household 53/5D/5E/5F must match.",
+    "cached_balance_hazard": {
+      "Bekkler": "0D",
+      "Gato": "0B",
+      "fair_exterior": "1B",
+      "fair_north_exchange": "21"
+    },
+    "counterexample": "A resumed Bekkler scene with cached local0D=40 and event52=200 can spend 40 and overwrite event52 with 0. A balance-only patch in an arbitrary scene is unsafe.",
+    "range_reason": "At ordinary entry and after a completed reward, the cached balance is0..200. The inspected +1/+5/+15/+20 additions cannot wrap an 8-bit value before cap handling. A cap dialogue can suspend soda with transient local21=205 while persistent52 still holds200; completion corrects the cache and stores200. Reject source or target values201..255.",
+    "trial_policy": "Keep target fair choices and report source/target differences. This capability does not transfer trial history.",
+    "most_likely_wrong_assumption": "Every admitted ordinary world load executes fresh map initialization before a cached balance consumer. Gameplay must verify this for admitted families.",
+    "dialogue_boundary": "The SNES extra-win capture initially showed local21=205/event52=200 while the cap dialogue was pending. A separate settled capture shows200/200. DS extra-win capture is already200/200. Interrupted dialogue is not the completed-award boundary.",
+    "required_acceptance": "Native cap, extra award, spending, normal save and fresh reload on both platforms, both converted continuations, and an actual game-written reverse leg.",
+    "acceptance_status": "Complete for recorded native cap/spending controls, both direct converted continuations and actual game-written returns in both platform orders; evidence in data/fair_resources_native_controls.json and data/silver_points_transport_validation.json."
+  },
+  "prize_callers": {
+    "ordinary_entry": "Map initialization clears locals; object0 loads balance and food, object9 loads the active leader before interaction.",
+    "10_points": "First win sets the current leader bit in 5D; repeats add 2 Cat Food, capped at 200.",
+    "40_points": "First win sets the cached leader bit in 5E; repeats add 10 Cat Food, capped at 200. The story-dependent recovery branch is separate.",
+    "80_points": "Requires another active party member among IDs 1..6 in the first three roster slots. First win sets 5D&80; repeats add 25 Cat Food, capped at 200. The first prize does not directly increment count53.",
+    "clone_recovery": "Local1C is set when 7C&01 is set, Clone/Doppel Doll is absent, and Crono clone bit5E&01 is absent.",
+    "input_correction": "Raw handlers bind mimic cues 0=R, 1=L, 2=A, 3=Y. The initial instruction-order inference was corrected before acceptance.",
+    "correction_record": {
+      "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/input-correction.json",
+      "sha256": "272af2f84c374d4a16b2dbdb7cd5c142837330c23339d1684d1d74becf5e53c2"
+    }
+  },
+  "household_decision": {
+    "ownership": "Preserve household state. The bytes 53/5D/5E/5F do not form an independent transport group.",
+    "clone_key_dependency": "Crono house clone interaction tests 7C&01 and 14F&01, clears 5E&01, and adds SNES key E2 or DS key 5013.",
+    "trial_replay": "Attempted-sale replay phase59=06 enters fair map05, whose initializer has no phase59 exemption from the 5D&80-gated household update. Actual scheduling and RNG equivalence remain unverified.",
+    "ending_dependency": "Ending map55 reads count53 and gate5D&80 alongside surrounding story inputs including 6D/6E/6F. This is a consumer trace, not ending acceptance.",
+    "count16": "With zero upper locals, count15, food200 and random bytes 0/0, the modeled update gives count16 and food50. This is arithmetic reachability, not a verified native PRNG sequence. Count16 has no threshold assignment and cannot increment on fresh-zero locals.",
+    "unknown": "The high bit of 5E and complete effects in other character houses remain unconfirmed."
+  },
+  "limits": [
+    "Positive spans and bounded direct-byte searches do not establish absence of every indirect or DS-only consumer.",
+    "Selected caller binding does not establish whole-function equivalence or native prize acceptance.",
+    "The scene-local cache hazard is live runtime evidence; it must not imply that SNES normal saves serialize the 7F0200 local buffer. DS does serialize its local buffer."
+  ],
+  "prior_evidence": [
+    {
+      "path": "data/fair_history_evidence.json",
+      "sha256": "31b87b292239ca6f049f9db8005debb16e687530b20f7f4e96fa8862cf136236"
+    },
+    {
+      "path": "data/household_fair_update_evidence.json",
+      "sha256": "a053539259ef7a199326ab0a9f9d56e90bae055c95d193714220284a96a5fcf3"
+    },
+    {
+      "path": "data/trial_prison_evidence.json",
+      "sha256": "e0d5e11d00b21122eb0e6f5ade6184111399ac3bac48630eed6cf607079258e3"
+    },
+    {
+      "path": "data/inventory_transport_evidence.json",
+      "sha256": "9f7e007964854a2b0b9cc6b56fb857e7b4c4f5bfffabb2375d8e8da4e7b01763"
+    }
+  ],
+  "serializer_addendum": {
+    "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/serializer-addendum.json",
+    "sha256": "89b6dcfd1c54c0256f1f41a36e57713596d77103fab359942c03ac0fc0d17575"
+  },
+  "serialized_scene_locals": {
+    "snes": "The pinned normal-save region table FF:FA7B..FAA2 does not include live7F0200..03FF. Slot834..9FF stays opaque and fingerprint-bound; it is not a scene-local mapping.",
+    "ds": "Normal save/load copies512 bytes through game_object+4 to/from slot028..227; these locals remain fingerprint-bound.",
+    "qualification": "Transient cache hazards do not establish that ordinary saves can be made inside a Bekkler game, or that an interrupted-save path has been demonstrated."
+  },
+  "soda_cache_timing_addendum": {
+    "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/soda-cache-timing-addendum-v2.json",
+    "sha256": "37ac19ed89c039690b8a269048b63104605e6e97502e7d1a8b7cafd67189a000"
+  },
+  "native_capacity_design": {
+    "controller_audit": {
+      "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/bekkler-80-controller-addendum.json",
+      "sha256": "3034d9cef901c092663a570ce6069b871f550627ffba228e2b4590f7be405d8f"
+    },
+    "clean_food_cap": "At food12 with5D&80 clear,19 repeat40 wins reach200; one extra repeat40 proves saturation. Total800 Silver Points. Normal exterior transitions skip household RNG/count updates on this branch.",
+    "household_branch": "Measure first/repeat80 prizes and actual exterior food/population transitions separately, then restore the frozen pre80 normal save while stopped for the capacity branch. Ancestries must remain distinct.",
+    "limitation": "The arithmetic win count is an experiment design, not proof of completed native gameplay. Actual outcomes belong to a separate native report."
+  }
+}

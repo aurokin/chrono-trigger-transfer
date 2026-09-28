@@ -1,0 +1,733 @@
+{
+  "version": 1,
+  "date": "2026-09-28",
+  "scope": "Independent native currency controls. Household controls and converted gameplay are separate evidence.",
+  "method": "Ordinary controller input, normal saves, fresh emulator processes, and read-only runtime captures. No edited state, cheats, savestates or fast forward.",
+  "runtime_binary_sha256": "31936a0bfc3a2b35343331b6b1567e06af2e6c305a05c2f5dc2d83796dc8bab4",
+  "controls": [
+    {
+      "platform": "snes",
+      "report": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-point-report.json",
+        "sha256": "6be83eb0c5fffa4afb356c084fc7840760c6d30da23963b12498e4b3d72f3518"
+      },
+      "observations": [
+        {
+          "label": "baseline-loaded",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/baseline-loaded-ram.json",
+            "sha256": "318e650260202f1d571be74f65d98cd5ced26095cf5eb5aaae6cf8b98939e3f1"
+          },
+          "events": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/baseline-loaded-events.bin",
+            "sha256": "f0a4e49648e04387c1588f18e308599beb7a5e2d66a4fa2bce54d44f9b7e6365"
+          },
+          "story": 8,
+          "silver_points": 20,
+          "additional_cat_count": 0,
+          "house_flags_5d": 0,
+          "house_flags_5e": 0,
+          "cat_food": 0,
+          "gold": 450,
+          "hp": [
+            20,
+            1
+          ],
+          "save_count": 5,
+          "location_hex": "f001351d010500182f00050018160100"
+        },
+        {
+          "label": "soda-first-award",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/soda-first-award-ram.json",
+            "sha256": "69c0db64b5b87d2a8c2f030f14cd54f6299c0e7af089ab9b099a75baf7eb9679"
+          },
+          "events": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/soda-first-award-events.bin",
+            "sha256": "e6359a8057e3564919134cf3c72a38b10da18821af3dfb195a2e2417f52609b1"
+          },
+          "story": 8,
+          "silver_points": 25,
+          "additional_cat_count": 0,
+          "house_flags_5d": 0,
+          "house_flags_5e": 0,
+          "cat_food": 0,
+          "gold": 450,
+          "hp": [
+            20,
+            1
+          ],
+          "save_count": 5,
+          "location_hex": "b7011814000500181401b70118140000"
+        },
+        {
+          "label": "soda-190",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/soda-190-ram.json",
+            "sha256": "bb505803eec3b6bea05cda46bac9c3a09c67a7eabd73938ca093d3f5ca12bdcb"
+          },
+          "events": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/soda-190-events.bin",
+            "sha256": "28b4ca168bfd200de6252bde070591f9f486a2372af75dc97929f9d91be8d285"
+          },
+          "story": 8,
+          "silver_points": 190,
+          "additional_cat_count": 0,
+          "house_flags_5d": 0,
+          "house_flags_5e": 0,
+          "cat_food": 0,
+          "gold": 450,
+          "hp": [
+            20,
+            1
+          ],
+          "save_count": 5,
+          "location_hex": "b7011814000500181401b70118140000",
+          "locals": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/soda-190-locals.bin",
+            "sha256": "d95e13a84c13936507dea70e87087bf324cf9d568535c7abb6c4a8090c00b9cb"
+          },
+          "local21_word": 190
+        },
+        {
+          "label": "soda-195",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/soda-195-ram.json",
+            "sha256": "981f5804a43142815457ecb5a201a2fa65e2b7c9eea26a9e72c96b1407cc4538"
+          },
+          "events": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/soda-195-events.bin",
+            "sha256": "be7997fcd6bc36bf66be419516a019e40d6702bb140d238d9330231576eb2663"
+          },
+          "story": 8,
+          "silver_points": 195,
+          "additional_cat_count": 0,
+          "house_flags_5d": 0,
+          "house_flags_5e": 0,
+          "cat_food": 0,
+          "gold": 450,
+          "hp": [
+            20,
+            1
+          ],
+          "save_count": 5,
+          "location_hex": "b7011814000500181401b70118140000",
+          "locals": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/soda-195-locals.bin",
+            "sha256": "2e20be11c65fc708ee372227202eded2b0ed9c2708a8f853c2e35a0e91bf61ab"
+          },
+          "local21_word": 195
+        },
+        {
+          "label": "soda-200",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/soda-200-ram.json",
+            "sha256": "7477f92cc7c0576e27bafeaa5faefbfdffb227fcce6230cd237637de2719aed3"
+          },
+          "events": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/soda-200-events.bin",
+            "sha256": "c4fbbe556c20513e870f0a83f679979efd94fe04df8dbad0017ab7a76bfa2311"
+          },
+          "story": 8,
+          "silver_points": 200,
+          "additional_cat_count": 0,
+          "house_flags_5d": 0,
+          "house_flags_5e": 0,
+          "cat_food": 0,
+          "gold": 450,
+          "hp": [
+            20,
+            1
+          ],
+          "save_count": 5,
+          "location_hex": "b7011814000500181401b70118140000",
+          "locals": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/soda-200-locals.bin",
+            "sha256": "a6910f3716184ee07de72df2ece6d443d013625fc994f7e45f6ddd759c790b8f"
+          },
+          "local21_word": 200
+        },
+        {
+          "label": "soda-200-saturated",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/soda-200-saturated-ram.json",
+            "sha256": "a27bdd31d036650cc5a4d3bb6ea3db3cb4465c5c0d9b986386078e859eef1488"
+          },
+          "events": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/soda-200-saturated-events.bin",
+            "sha256": "c4fbbe556c20513e870f0a83f679979efd94fe04df8dbad0017ab7a76bfa2311"
+          },
+          "story": 8,
+          "silver_points": 200,
+          "additional_cat_count": 0,
+          "house_flags_5d": 0,
+          "house_flags_5e": 0,
+          "cat_food": 0,
+          "gold": 450,
+          "hp": [
+            20,
+            1
+          ],
+          "save_count": 5,
+          "location_hex": "b7011814000500181401b70118140000",
+          "locals": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/soda-200-saturated-locals.bin",
+            "sha256": "65a95ccd0b96b8ca66dedb79ab6dd7999da39b569f580bb714f80534e760b5b9"
+          },
+          "local21_word": 205
+        },
+        {
+          "label": "silver-cap-settled",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/silver-cap-settled-ram.json",
+            "sha256": "9ee8274a800e9f1988c0437a552140879f4f9c0b56036a9cf1d0aa96bfc318e3"
+          },
+          "events": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/silver-cap-settled-events.bin",
+            "sha256": "c4fbbe556c20513e870f0a83f679979efd94fe04df8dbad0017ab7a76bfa2311"
+          },
+          "story": 8,
+          "silver_points": 200,
+          "additional_cat_count": 0,
+          "house_flags_5d": 0,
+          "house_flags_5e": 0,
+          "cat_food": 0,
+          "gold": 450,
+          "hp": [
+            20,
+            1
+          ],
+          "save_count": 5,
+          "location_hex": "b7011814000500181401b70118140000",
+          "locals": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/silver-cap-settled-locals.bin",
+            "sha256": "295955cdbe903fca0122592b2d0a7cd7d123722afa6842a4163bbf0589366e06"
+          },
+          "local21_word": 200
+        },
+        {
+          "label": "silver-cap-fresh-reload",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/silver-cap-fresh-reload-ram.json",
+            "sha256": "598942f24bf5f4493cccfd5537b4e6975c217bc07e8854d10b0748b831ec7e52"
+          },
+          "events": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/silver-cap-fresh-reload-events.bin",
+            "sha256": "c4fbbe556c20513e870f0a83f679979efd94fe04df8dbad0017ab7a76bfa2311"
+          },
+          "story": 8,
+          "silver_points": 200,
+          "additional_cat_count": 0,
+          "house_flags_5d": 0,
+          "house_flags_5e": 0,
+          "cat_food": 0,
+          "gold": 450,
+          "hp": [
+            20,
+            1
+          ],
+          "save_count": 6,
+          "location_hex": "f001351d010500182f00050018160100",
+          "locals": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/silver-cap-fresh-reload-locals.bin",
+            "sha256": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560"
+          },
+          "local21_word": 0
+        },
+        {
+          "label": "silver-cap-allslots-slot1-reload",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/silver-cap-allslots-slot1-reload-ram.json",
+            "sha256": "57a865a3cf00bc18cf82f0ceeb751f0a34cd81ed12064eceefdbcf22dfca8a4d"
+          },
+          "events": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/silver-cap-allslots-slot1-reload-events.bin",
+            "sha256": "c4fbbe556c20513e870f0a83f679979efd94fe04df8dbad0017ab7a76bfa2311"
+          },
+          "story": 8,
+          "silver_points": 200,
+          "additional_cat_count": 0,
+          "house_flags_5d": 0,
+          "house_flags_5e": 0,
+          "cat_food": 0,
+          "gold": 450,
+          "hp": [
+            20,
+            1
+          ],
+          "save_count": 6,
+          "location_hex": "f001351d010500182f00050018160100",
+          "locals": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/silver-cap-allslots-slot1-reload-locals.bin",
+            "sha256": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560"
+          },
+          "local21_word": 0
+        },
+        {
+          "label": "retry-before-cap-exchange",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/retry-before-cap-exchange-ram.json",
+            "sha256": "b1bd95dad083512bdf71e0f6c53e6c35a0c07d3efca44f867b7989f29d86c3ea"
+          },
+          "events": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/retry-before-cap-exchange-events.bin",
+            "sha256": "c4fbbe556c20513e870f0a83f679979efd94fe04df8dbad0017ab7a76bfa2311"
+          },
+          "story": 8,
+          "silver_points": 200,
+          "additional_cat_count": 0,
+          "house_flags_5d": 0,
+          "house_flags_5e": 0,
+          "cat_food": 0,
+          "gold": 450,
+          "hp": [
+            20,
+            1
+          ],
+          "save_count": 6,
+          "location_hex": "b7011814000500181401b70118140000",
+          "locals": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/retry-before-cap-exchange-locals.bin",
+            "sha256": "6f31c3779abc595308f59db982239c0047414acfb36b3ba0c98746f96189ad2c"
+          },
+          "local21_word": 200
+        },
+        {
+          "label": "retry-after-cap-exchange",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/retry-after-cap-exchange-ram.json",
+            "sha256": "6b3f5bf8c1f435ca4b50f23ecf22e214a7b1d19d1376aaca8f28528a07b05781"
+          },
+          "events": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/retry-after-cap-exchange-events.bin",
+            "sha256": "28b4ca168bfd200de6252bde070591f9f486a2372af75dc97929f9d91be8d285"
+          },
+          "story": 8,
+          "silver_points": 190,
+          "additional_cat_count": 0,
+          "house_flags_5d": 0,
+          "house_flags_5e": 0,
+          "cat_food": 0,
+          "gold": 500,
+          "hp": [
+            20,
+            1
+          ],
+          "save_count": 6,
+          "location_hex": "b7011814000500181401b70118140000",
+          "locals": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/retry-after-cap-exchange-locals.bin",
+            "sha256": "e4f8232b7570ba9d9170a4c517ff94015d419a2418735e770149172557b3a2ac"
+          },
+          "local21_word": 190
+        },
+        {
+          "label": "silver-spent-confirmed-fresh-reload",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/silver-spent-confirmed-fresh-reload-ram.json",
+            "sha256": "d8cc3d8d8b2694bf31f7dec86d986a14f622b3af7d73c2053ee63c6daf5d2fe1"
+          },
+          "events": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/silver-spent-confirmed-fresh-reload-events.bin",
+            "sha256": "28b4ca168bfd200de6252bde070591f9f486a2372af75dc97929f9d91be8d285"
+          },
+          "story": 8,
+          "silver_points": 190,
+          "additional_cat_count": 0,
+          "house_flags_5d": 0,
+          "house_flags_5e": 0,
+          "cat_food": 0,
+          "gold": 500,
+          "hp": [
+            20,
+            1
+          ],
+          "save_count": 7,
+          "location_hex": "f001351d010500182f00050018160100",
+          "locals": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/silver-spent-confirmed-fresh-reload-locals.bin",
+            "sha256": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560"
+          },
+          "local21_word": 0
+        }
+      ],
+      "accepted_saves": [
+        {
+          "label": "silver-cap-game-saved",
+          "save": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/silver-cap-game-saved.srm",
+            "sha256": "4b183dea45a5d184c0a621d61d45dc80de3d896ee336aa192a1d279d1fe712eb"
+          },
+          "slot": 1,
+          "points": 200,
+          "gold": 450,
+          "save_count": 6,
+          "all_checksums_valid": false,
+          "reload_candidate": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/silver-cap-game-saved-reload-candidate.json",
+            "sha256": "8a8178ef452f6119b9d1311a40b80e143fc145a3a124b219920f8a57ca868655"
+          }
+        },
+        {
+          "label": "silver-cap-allslots",
+          "save": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/silver-cap-allslots.srm",
+            "sha256": "cee40e39b3f7632b05a1cd986dc3f2486ecf899fc8696dd013f31b7cfc6a5a96"
+          },
+          "slot": 1,
+          "points": 200,
+          "gold": 450,
+          "save_count": 6,
+          "all_checksums_valid": true,
+          "reload_candidate": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/silver-cap-allslots-reload-candidate.json",
+            "sha256": "78fb119a57064ef1c299b6db290e72d633bfbcfbf64f02609cba38b087560ea9"
+          }
+        },
+        {
+          "label": "silver-spent-confirmed",
+          "save": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/silver-spent-confirmed.srm",
+            "sha256": "b53b138a48bae78437a4542f0f5ebac919ba7ee2040577d5a3082abebd2042ee"
+          },
+          "slot": 1,
+          "points": 190,
+          "gold": 500,
+          "save_count": 7,
+          "all_checksums_valid": true,
+          "reload_candidate": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/silver-spent-confirmed-reload-candidate.json",
+            "sha256": "9e48ff3d14ad7ea10e6e680bfd6cf4367a0869cf7dc2758973d59fc4e91a2823"
+          }
+        }
+      ],
+      "outcome": {
+        "cap": 200,
+        "extra_successful_soda_award": {
+          "before": 200,
+          "after": 200
+        },
+        "exchange": {
+          "points_before": 200,
+          "points_after": 190,
+          "gold_before": 450,
+          "gold_after": 500
+        },
+        "cap_and_spent_fresh_reload": true
+      },
+      "ancestry_note": "SNES accepted cap branch uses soda only from20; DS adds one Gato15-point reward to reach30, pays10G for the inn, then uses soda."
+    },
+    {
+      "platform": "ds",
+      "report": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-silver-report.json",
+        "sha256": "06527dd1697f93243b939b5e08f70ae077d45e793d840009d7ec9c2263ea14ee"
+      },
+      "observations": [
+        {
+          "label": "baseline-world",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/baseline-world.json",
+            "sha256": "4d2c8d7bd241ea4035bd94e7c7cee55a9e134ca3eed66b2056a00633626897f5"
+          },
+          "events": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/baseline-world-events.bin",
+            "sha256": "7215b6793e0540cc922adb42b01036ea53e8586b955c7f8ed1cc58c7996259d7"
+          },
+          "silver_points": 15,
+          "cat_count": 0,
+          "prize_flags": [
+            0,
+            0
+          ],
+          "cat_food": 0,
+          "gold": 390,
+          "local21_word": 0,
+          "event_differences_from_initial": []
+        },
+        {
+          "label": "reward-02-settled",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/reward-02-settled.json",
+            "sha256": "b61e0a37f9cd6cdc347cfe50131cd5d9bb880f1c50088f2f2c88c3684c70fba8"
+          },
+          "events": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/reward-02-settled-events.bin",
+            "sha256": "b12db5dd92b950b886cf7169b7067c4bc10e6334a2c8aefdd69f529d495e5538"
+          },
+          "silver_points": 30,
+          "cat_count": 0,
+          "prize_flags": [
+            0,
+            0
+          ],
+          "cat_food": 0,
+          "gold": 390,
+          "local21_word": 0,
+          "event_differences_from_initial": [
+            {
+              "offset": 82,
+              "before": 15,
+              "after": 30
+            }
+          ]
+        },
+        {
+          "label": "heal-02",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/heal-02.json",
+            "sha256": "20227154f81860fc05e81c8dabcdd927751eabf8014d8b4033c13e642f2371df"
+          },
+          "events": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/heal-02-events.bin",
+            "sha256": "b12db5dd92b950b886cf7169b7067c4bc10e6334a2c8aefdd69f529d495e5538"
+          },
+          "silver_points": 30,
+          "cat_count": 0,
+          "prize_flags": [
+            0,
+            0
+          ],
+          "cat_food": 0,
+          "gold": 380,
+          "local21_word": 0,
+          "event_differences_from_initial": [
+            {
+              "offset": 82,
+              "before": 15,
+              "after": 30
+            }
+          ]
+        },
+        {
+          "label": "soda-round-33-195points",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/soda-round-33-195points.json",
+            "sha256": "a40588072e517cd3e46906fb39e03ca2f6f1437d92b7ccc8745dfc90503da231"
+          },
+          "events": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/soda-round-33-195points-events.bin",
+            "sha256": "2e8449f651233841e8a0980d7e7a5e6a6515365c2fe479c9d2ea7289de5c21cb"
+          },
+          "silver_points": 195,
+          "cat_count": 0,
+          "prize_flags": [
+            0,
+            0
+          ],
+          "cat_food": 0,
+          "gold": 380,
+          "local21_word": 195,
+          "event_differences_from_initial": [
+            {
+              "offset": 82,
+              "before": 15,
+              "after": 195
+            }
+          ]
+        },
+        {
+          "label": "soda-round-34-200points",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/soda-round-34-200points.json",
+            "sha256": "da9f8cb405ab652dbcb65a4c7aecbe4f95518d190df8356a2692067636763e79"
+          },
+          "events": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/soda-round-34-200points-events.bin",
+            "sha256": "178b602919696bf939a1d72b7f55f59e0a02f587e06df88e710ef060a9f6e1d7"
+          },
+          "silver_points": 200,
+          "cat_count": 0,
+          "prize_flags": [
+            0,
+            0
+          ],
+          "cat_food": 0,
+          "gold": 380,
+          "local21_word": 200,
+          "event_differences_from_initial": [
+            {
+              "offset": 82,
+              "before": 15,
+              "after": 200
+            }
+          ]
+        },
+        {
+          "label": "soda-round-35-200points",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/soda-round-35-200points.json",
+            "sha256": "341ec10a4921b308bd70680ee3e757b1f315516dbe3629b6bb97ba4333288f52"
+          },
+          "events": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/soda-round-35-200points-events.bin",
+            "sha256": "178b602919696bf939a1d72b7f55f59e0a02f587e06df88e710ef060a9f6e1d7"
+          },
+          "silver_points": 200,
+          "cat_count": 0,
+          "prize_flags": [
+            0,
+            0
+          ],
+          "cat_food": 0,
+          "gold": 380,
+          "local21_word": 200,
+          "event_differences_from_initial": [
+            {
+              "offset": 82,
+              "before": 15,
+              "after": 200
+            }
+          ]
+        },
+        {
+          "label": "silver-cap-fresh-reload",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/silver-cap-fresh-reload.json",
+            "sha256": "90f59cd6c1a3c9e24f19e735fc8ac7f84d31eec8707a6ed807b0201f861313c4"
+          },
+          "events": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/silver-cap-fresh-reload-events.bin",
+            "sha256": "178b602919696bf939a1d72b7f55f59e0a02f587e06df88e710ef060a9f6e1d7"
+          },
+          "silver_points": 200,
+          "cat_count": 0,
+          "prize_flags": [
+            0,
+            0
+          ],
+          "cat_food": 0,
+          "gold": 380,
+          "local21_word": 0,
+          "event_differences_from_initial": [
+            {
+              "offset": 82,
+              "before": 15,
+              "after": 200
+            }
+          ]
+        },
+        {
+          "label": "silver-cap-fresh-north-entry",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/silver-cap-fresh-north-entry.json",
+            "sha256": "4c8f74033dd8392179f4044ed4657c736978a411e2cc76ecfef2a8d462f24e73"
+          },
+          "events": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/silver-cap-fresh-north-entry-events.bin",
+            "sha256": "178b602919696bf939a1d72b7f55f59e0a02f587e06df88e710ef060a9f6e1d7"
+          },
+          "silver_points": 200,
+          "cat_count": 0,
+          "prize_flags": [
+            0,
+            0
+          ],
+          "cat_food": 0,
+          "gold": 380,
+          "local21_word": 200,
+          "event_differences_from_initial": [
+            {
+              "offset": 82,
+              "before": 15,
+              "after": 200
+            }
+          ]
+        },
+        {
+          "label": "silver-spent-exchange-settled",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/silver-spent-exchange-settled.json",
+            "sha256": "6961e3c98f91fd8409095d39f170f1b014dd2b4b4f027799e69e52c017a95bea"
+          },
+          "events": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/silver-spent-exchange-settled-events.bin",
+            "sha256": "e26cdea08817a70c89e3bb993905504c513d983b95d438c1e50dc7486fbd8382"
+          },
+          "silver_points": 190,
+          "cat_count": 0,
+          "prize_flags": [
+            0,
+            0
+          ],
+          "cat_food": 0,
+          "gold": 430,
+          "local21_word": 190,
+          "event_differences_from_initial": [
+            {
+              "offset": 82,
+              "before": 15,
+              "after": 190
+            }
+          ]
+        },
+        {
+          "label": "silver-spent-fresh-reload",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/silver-spent-fresh-reload.json",
+            "sha256": "c9b867f79a2c78c3aaf29e6cb9013cc8280ee4f39ec25d0b8babbfe258e6d36d"
+          },
+          "events": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/silver-spent-fresh-reload-events.bin",
+            "sha256": "e26cdea08817a70c89e3bb993905504c513d983b95d438c1e50dc7486fbd8382"
+          },
+          "silver_points": 190,
+          "cat_count": 0,
+          "prize_flags": [
+            0,
+            0
+          ],
+          "cat_food": 0,
+          "gold": 430,
+          "local21_word": 0,
+          "event_differences_from_initial": [
+            {
+              "offset": 82,
+              "before": 15,
+              "after": 190
+            }
+          ]
+        }
+      ],
+      "accepted_saves": {
+        "silver-cap": {
+          "path": "local-data/runtime-probe/fair-resources-20260928/ds/silver-cap-game-saved.sav",
+          "sha256": "250197956b149d9909a6b14f6ebb19f52ed9f932af882841efbb0f79829a2ce9"
+        },
+        "silver-spent": {
+          "path": "local-data/runtime-probe/fair-resources-20260928/ds/silver-spent-game-saved.sav",
+          "sha256": "159e6060515dbccd5820b4955d019de8ff48d3add22ef83ac4e115196d41f64c"
+        }
+      },
+      "outcome": {
+        "cap": 200,
+        "extra_successful_soda_award": {
+          "before": 200,
+          "after": 200
+        },
+        "exchange": {
+          "points_before": 200,
+          "points_after": 190,
+          "gold_before": 380,
+          "gold_after": 430
+        },
+        "cap_and_spent_fresh_reload": true
+      },
+      "ancestry_note": "SNES accepted cap branch uses soda only from20; DS adds one Gato15-point reward to reach30, pays10G for the inn, then uses soda."
+    }
+  ],
+  "reload_cases": "data/fair_resources_reload_cases.json",
+  "static_contract": "data/fair_resources_contract.json",
+  "exclusions": [
+    "The SNES healed-inn/navigation attempt was abandoned by a fresh reload of the unchanged native baseline. Accepted cap ancestry retains450G and20/1HP.",
+    "SNES soda-200-saturated is a pending cap dialogue: cached205 is not the settled balance. silver-cap-settled confirms persistent/cache200.",
+    "The first SNES allslots reload selected slot3. It failed the save-count comparison and is excluded; explicit slot1 reload is accepted.",
+    "SNES silver-spent-game-saved.srm contains stale200-point disk state despite190-point runtime observations. It is excluded. silver-spent-confirmed.srm was explicitly flushed, parsed as190 and freshly reloaded.",
+    "DS failed bell/navigation attempts and startup command-bind delays remain in the raw report. The accepted path includes a second Gato reward and paid inn; neither is a conversion effect."
+  ],
+  "limits": [
+    "Native capacity/spending does not independently establish conversion safety.",
+    "Only the settled200-point boundary and the recorded award/spending paths were played; not every possible balance or attraction.",
+    "Cat Food, population and prizes remain template-owned."
+  ]
+}

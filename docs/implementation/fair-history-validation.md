@@ -19,14 +19,17 @@ correction; their historical snapshots remain unchanged.
 
 Offsets are hexadecimal. These are single-byte values; normal reward paths
 cap them at 200. Adapters expose raw bytes; this read mapping does not validate
-values above 200. Both conversion directions preserve target
+values above 200. Default profiles in both conversion directions preserve target
 values and say why. Cat Food is not DS-exclusive and no longer receives a
 false DS-only loss/sidecar recommendation.
 
 Silver Points belong to fair reward/spending history. Cat Food interacts with
 cat count (`53`), prize/house flags (`5D/5E`) and random updates on fair entry.
 Confirming a counter is not sufficient to transfer that history coherently.
-Neither field is newly writable or removed from checkpoint fingerprints.
+The separate [Silver Points profile](silver-points-transport-validation.md)
+now owns only `52` between reviewed early-fair world-save families. Its separate
+balance fingerprint does not change existing checkpoint or cat/candy masks.
+Cat Food remains preserved.
 
 The [bounded prize analysis](../../data/household_fair_update_evidence.json)
 checks three reward branches against both interpreters. For supplied food and
@@ -208,8 +211,8 @@ points changes `52:0F→05` and gold from 400 to 450.
 
 The SNES run returned the cat, setting `54:04→05` without the absent-cat bit.
 The DS run instead spoke to the girl without the cat, setting `54:04→06`.
-These are producer controls; their eventual trial consequences have not yet
-been observed. The cat-return condition uses the cat's own x coordinate greater
+These producer histories were subsequently continued through the native trials
+and first prison parcels recorded below. The cat-return condition uses the cat's own x coordinate greater
 than 37 decimal (`25` hex). A second cat interaction clears follow state, and DS
 also clears it when candy starts; the corresponding SNES candy function lacks
 that call. These script details guide navigation and do not grant write ownership.
@@ -298,11 +301,14 @@ complete audit of all users or permission to clear neighboring bytes.
 
 Separate Gato controls confirm another ordinary 15-point award and normal
 save/fresh reload on each platform; DS also completes a paid inn rest. These
-attempts stopped after one victory. The 200-point cap remains unverified.
+attempts stopped after one victory. The later
+[native currency controls](../../data/fair_resources_native_controls.json)
+reach 200 on both platforms, complete an extra successful soda award at the cap,
+spend 10 for 50G, and verify both saved balances in fresh processes.
 
 ## Remaining acceptance
 
-Expand resource-cap and native Cat Food/household controls. The
+Complete native Cat Food/household controls and their indirect dependencies. The
 [native trial record](../../data/native_trial_controls.json) now confirms all
 seven votes on both platforms: SNES has one guilty vote and gains three Ether;
 DS has three guilty votes and gains one Ether. Both deny a repeated parcel grant
@@ -317,5 +323,6 @@ normalization mask.
 The separate [cat/candy profiles](cat-candy-transport-validation.md) transport two
 coupled masks between exact post-Marle references. Both converted continuations
 and actual game-written reverse acceptance pass through the trial, first parcel
-and repeat after reload. Broader fair history, resource capacity, household
-effects and arbitrary post-Marle saves remain outside this ownership.
+and repeat after reload. The separate Silver Points contract has its own
+currency guards and acceptance evidence. Broader fair history, household
+effects and arbitrary post-Marle saves remain outside these capabilities.

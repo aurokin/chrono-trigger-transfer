@@ -1,0 +1,703 @@
+{
+  "version": 1,
+  "date": "2026-09-28",
+  "status": "passed for the recorded routes",
+  "scope": "Bounded early-fair Silver Points transport; no household or trial-choice ownership.",
+  "routes": [
+    {
+      "id": "silver-points-snes200-to-ds190",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/silver-cap-game-saved.srm",
+        "sha256": "4b183dea45a5d184c0a621d61d45dc80de3d896ee336aa192a1d279d1fe712eb"
+      },
+      "template": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/silver-spent-game-saved.sav",
+        "sha256": "159e6060515dbccd5820b4955d019de8ff48d3add22ef83ac4e115196d41f64c"
+      },
+      "output": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/converted/forward/output.sav",
+        "sha256": "4ddf54b77f00c83e2148d06296d71b4fb8c1f1ada2cd2145594ebeb79044af59"
+      },
+      "file_verification": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/converted/forward/verification-amended.json",
+        "sha256": "55dbfb3fde685b72dabdd53dfb03486ec3be7a3a1dd42d7e2099eda45dfd3136"
+      },
+      "gameplay_report": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/converted-forward-report.json",
+        "sha256": "105cf6cce988ddc9267f91aea92a109de7785277b947d32a7891c7fa2ac9f0f4"
+      },
+      "immediate_normal_save_and_fresh_reload_before_fair_entry": true,
+      "fresh_fair_entry_and_exchange": true,
+      "post_exchange_normal_save_and_fresh_reload": true,
+      "file_event_delta": [
+        {
+          "offset": 82,
+          "before": 190,
+          "after": 200
+        }
+      ],
+      "all_file_changes_declared": true,
+      "other_slots_and_unowned_bytes_preserved": true,
+      "source_and_template_unchanged": true,
+      "losses": [],
+      "observations": [
+        {
+          "label": "converted-forward-immediate-fresh-reload",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/converted-forward-immediate-fresh-reload.json",
+            "sha256": "7cc21c7c0947c27d2fc7b6462b521636dd23c110a92c885b7b9450a70206eec6"
+          },
+          "silver_points": 200,
+          "cat_count": 0,
+          "prize_flags": [
+            0,
+            0
+          ],
+          "cat_food": 0,
+          "gold": 450,
+          "local21_word": 0,
+          "event_differences_from_initial": []
+        },
+        {
+          "label": "converted-forward-fresh-north-entry",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/converted-forward-fresh-north-entry.json",
+            "sha256": "a32054b8d4fb8269ca3578f54d376ed7677fe0a9b0e04464a2bdcd04d285fb80"
+          },
+          "silver_points": 200,
+          "cat_count": 0,
+          "prize_flags": [
+            0,
+            0
+          ],
+          "cat_food": 0,
+          "gold": 450,
+          "local21_word": 200,
+          "event_differences_from_initial": []
+        },
+        {
+          "label": "converted-forward-exchange-settled",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/converted-forward-exchange-settled.json",
+            "sha256": "c6f2cc796c13e4ba0a88cd639cafa1e642c03e11622ffcac60dffa179e0ad630"
+          },
+          "silver_points": 190,
+          "cat_count": 0,
+          "prize_flags": [
+            0,
+            0
+          ],
+          "cat_food": 0,
+          "gold": 500,
+          "local21_word": 190,
+          "event_differences_from_initial": [
+            {
+              "offset": 82,
+              "before": 200,
+              "after": 190
+            }
+          ]
+        },
+        {
+          "label": "converted-forward-spent-fresh-reload",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/converted-forward-spent-fresh-reload.json",
+            "sha256": "5b09224b1cfd722cac2265f4b8e8a4d7e0637b1906c0c174d96a318d279d9dbc"
+          },
+          "silver_points": 190,
+          "cat_count": 0,
+          "prize_flags": [
+            0,
+            0
+          ],
+          "cat_food": 0,
+          "gold": 500,
+          "local21_word": 0,
+          "event_differences_from_initial": [
+            {
+              "offset": 82,
+              "before": 200,
+              "after": 190
+            }
+          ]
+        }
+      ],
+      "game_written_saves": {
+        "converted-forward-immediate": {
+          "path": "local-data/runtime-probe/fair-resources-20260928/ds/converted-forward-immediate-game-saved.sav",
+          "sha256": "c756ada53956addb523726dc07a13f59a0c0da9bb878cab7de31bc64b8f2648a"
+        },
+        "converted-forward-spent": {
+          "path": "local-data/runtime-probe/fair-resources-20260928/ds/converted-forward-spent-game-saved.sav",
+          "sha256": "a97cf281fb16dae2e1ae594f92e6c6710e2f0b8f4cca7a7acc4c08ebb769ef18"
+        }
+      },
+      "exchange": {
+        "points": [
+          200,
+          190
+        ],
+        "gold": [
+          450,
+          500
+        ]
+      }
+    },
+    {
+      "id": "silver-points-ds200-to-snes190",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/silver-cap-game-saved.sav",
+        "sha256": "250197956b149d9909a6b14f6ebb19f52ed9f932af882841efbb0f79829a2ce9"
+      },
+      "template": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/silver-spent-confirmed.srm",
+        "sha256": "b53b138a48bae78437a4542f0f5ebac919ba7ee2040577d5a3082abebd2042ee"
+      },
+      "output": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/converted/reverse/output.srm",
+        "sha256": "95fa7fceaecf0458eeb52909b0e2f961fe2a07f30115b3d87ce7d0590cf4aeb2"
+      },
+      "file_verification": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/converted/reverse/verification-amended.json",
+        "sha256": "09935e07f2dc6542fd23aa7363781c050ba8bd81fa0c846326eb47b8da296ef4"
+      },
+      "gameplay_report": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/converted-report.json",
+        "sha256": "b3128c5b40438cdc1ef549433533bd821045a7251522dd6769bad187fcb40b60"
+      },
+      "immediate_normal_save_and_fresh_reload_before_fair_entry": true,
+      "fresh_fair_entry_and_exchange": true,
+      "post_exchange_normal_save_and_fresh_reload": true,
+      "file_event_delta": [
+        {
+          "offset": 82,
+          "before": 190,
+          "after": 200
+        }
+      ],
+      "all_file_changes_declared": true,
+      "other_slots_and_unowned_bytes_preserved": true,
+      "source_and_template_unchanged": true,
+      "losses": [],
+      "game_written_saves": [
+        {
+          "save": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/direct-reverse-immediate.srm",
+            "sha256": "ff2cedfbb9187e1acbaf2721f569e5a01bd087f4e2cb41f6e286af74be73f1f5"
+          },
+          "slot": 1,
+          "points": 200,
+          "gold": 380,
+          "save_count": 6,
+          "all_checksums_valid": true,
+          "reload_comparison": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/direct-reverse-immediate-reload-candidate.json",
+            "sha256": "a8b1c98570371ccd28416de9fce1ccfda81ea4c9d0fa43d7f69f581a97e4ade4"
+          }
+        },
+        {
+          "save": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/direct-reverse-spent.srm",
+            "sha256": "1e32f4d959b2b0f1e6f34c59012011d27c6f467dd6a5d994a013109610fed1cc"
+          },
+          "slot": 1,
+          "points": 190,
+          "gold": 430,
+          "save_count": 7,
+          "all_checksums_valid": true,
+          "reload_comparison": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/direct-reverse-spent-reload-candidate.json",
+            "sha256": "b8868c1132505d357cac53d9cbabb997727f8d27a4d6e8672e6d6a8d620cd9a7"
+          }
+        }
+      ],
+      "observations": [
+        {
+          "label": "direct-reverse-immediate-fresh-reload",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/direct-reverse-immediate-fresh-reload-ram.json",
+            "sha256": "97321ed9e6f466dd3c93faa3c9e443851ed0f9091b3df17d92d85567e3fe81ec"
+          },
+          "events": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/direct-reverse-immediate-fresh-reload-events.bin",
+            "sha256": "c4fbbe556c20513e870f0a83f679979efd94fe04df8dbad0017ab7a76bfa2311"
+          },
+          "points": 200,
+          "gold": 380,
+          "hp": [
+            83,
+            76
+          ],
+          "save_count": 6,
+          "household": {
+            "0x53": 0,
+            "0x5d": 0,
+            "0x5e": 0,
+            "0x5f": 0
+          }
+        },
+        {
+          "label": "direct-reverse-before-exchange",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/direct-reverse-before-exchange-ram.json",
+            "sha256": "b5402f43094f6c000db71a6b4125528ec932395274714315dc28d3b5309d5f03"
+          },
+          "events": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/direct-reverse-before-exchange-events.bin",
+            "sha256": "c4fbbe556c20513e870f0a83f679979efd94fe04df8dbad0017ab7a76bfa2311"
+          },
+          "points": 200,
+          "gold": 380,
+          "hp": [
+            83,
+            76
+          ],
+          "save_count": 6,
+          "household": {
+            "0x53": 0,
+            "0x5d": 0,
+            "0x5e": 0,
+            "0x5f": 0
+          }
+        },
+        {
+          "label": "direct-reverse-after-exchange",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/direct-reverse-after-exchange-ram.json",
+            "sha256": "510f4f7c45634923e0983a9af3709f9b92ee810671fe6d7e0df8ad6f1b21c270"
+          },
+          "events": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/direct-reverse-after-exchange-events.bin",
+            "sha256": "28b4ca168bfd200de6252bde070591f9f486a2372af75dc97929f9d91be8d285"
+          },
+          "points": 190,
+          "gold": 430,
+          "hp": [
+            83,
+            76
+          ],
+          "save_count": 6,
+          "household": {
+            "0x53": 0,
+            "0x5d": 0,
+            "0x5e": 0,
+            "0x5f": 0
+          }
+        },
+        {
+          "label": "direct-reverse-spent-fresh-reload",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/direct-reverse-spent-fresh-reload-ram.json",
+            "sha256": "1b5944bef0f1bc34901786f20cf68ec468ddef6a3a3dab470d6d9b9723f1e82c"
+          },
+          "events": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/direct-reverse-spent-fresh-reload-events.bin",
+            "sha256": "28b4ca168bfd200de6252bde070591f9f486a2372af75dc97929f9d91be8d285"
+          },
+          "points": 190,
+          "gold": 430,
+          "hp": [
+            83,
+            76
+          ],
+          "save_count": 7,
+          "household": {
+            "0x53": 0,
+            "0x5d": 0,
+            "0x5e": 0,
+            "0x5f": 0
+          }
+        }
+      ],
+      "exchange": {
+        "points": [
+          200,
+          190
+        ],
+        "gold": [
+          380,
+          430
+        ]
+      },
+      "exchange_full512_event_delta": [
+        {
+          "offset": 82,
+          "before": 200,
+          "after": 190
+        }
+      ]
+    },
+    {
+      "id": "silver-points-gamewritten-ds190-to-snes200",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/converted-forward-spent-game-saved.sav",
+        "sha256": "a97cf281fb16dae2e1ae594f92e6c6710e2f0b8f4cca7a7acc4c08ebb769ef18"
+      },
+      "template": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/silver-cap-allslots.srm",
+        "sha256": "cee40e39b3f7632b05a1cd986dc3f2486ecf899fc8696dd013f31b7cfc6a5a96"
+      },
+      "output": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/converted/roundtrip/output.srm",
+        "sha256": "890d76c386e1355aa01cd1973e198b80fc708cc2555e7a63751f0efa5d3b0c1b"
+      },
+      "file_verification": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/converted/roundtrip/verification.json",
+        "sha256": "33aa5461f6e17f06624f1b7cfedfc26884f7609f5782b4a084f35aa09b4ed727"
+      },
+      "gameplay_report": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/converted-report.json",
+        "sha256": "b3128c5b40438cdc1ef549433533bd821045a7251522dd6769bad187fcb40b60"
+      },
+      "immediate_normal_save_and_fresh_reload_before_fair_entry": true,
+      "fresh_fair_entry_and_exchange": true,
+      "post_exchange_normal_save_and_fresh_reload": true,
+      "file_event_delta": [
+        {
+          "offset": 82,
+          "before": 200,
+          "after": 190
+        }
+      ],
+      "all_file_changes_declared": true,
+      "other_slots_and_unowned_bytes_preserved": true,
+      "source_and_template_unchanged": true,
+      "losses": [],
+      "game_written_saves": [
+        {
+          "save": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/roundtrip-reverse-immediate.srm",
+            "sha256": "7ca55a2e3e9f01a3cf79ee55c6b975a3a3ff7e6ddf56276c5e1bcc7166d00c0e"
+          },
+          "slot": 1,
+          "points": 190,
+          "gold": 500,
+          "save_count": 9,
+          "all_checksums_valid": true,
+          "reload_comparison": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/roundtrip-reverse-immediate-reload-candidate.json",
+            "sha256": "685e4a60f40222f888cccc6c9d420c0ba5a10670988ce88fd481e5987e1a1217"
+          }
+        },
+        {
+          "save": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/roundtrip-reverse-spent.srm",
+            "sha256": "e7aae9ed7922398ae4fe6bdad902999a67cf5cfd73fae2741ca90f8f93056de9"
+          },
+          "slot": 1,
+          "points": 180,
+          "gold": 550,
+          "save_count": 10,
+          "all_checksums_valid": true,
+          "reload_comparison": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/roundtrip-reverse-spent-reload-candidate.json",
+            "sha256": "086781a5cfd350c078b16d545c1e2fdd96268042b65725368df15038827f47d0"
+          }
+        }
+      ],
+      "observations": [
+        {
+          "label": "roundtrip-reverse-immediate-fresh-reload",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/roundtrip-reverse-immediate-fresh-reload-ram.json",
+            "sha256": "36ecda8256577b4b0852e1a71e03764cc43065fb2a5fd8df2587f4207f08906b"
+          },
+          "events": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/roundtrip-reverse-immediate-fresh-reload-events.bin",
+            "sha256": "28b4ca168bfd200de6252bde070591f9f486a2372af75dc97929f9d91be8d285"
+          },
+          "points": 190,
+          "gold": 500,
+          "hp": [
+            20,
+            1
+          ],
+          "save_count": 9,
+          "household": {
+            "0x53": 0,
+            "0x5d": 0,
+            "0x5e": 0,
+            "0x5f": 0
+          }
+        },
+        {
+          "label": "roundtrip-reverse-before-exchange",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/roundtrip-reverse-before-exchange-ram.json",
+            "sha256": "3a993f7f8a77cd3411f65bacaadccb8d4ab5506ae469eec8fcd12a8e7415f480"
+          },
+          "events": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/roundtrip-reverse-before-exchange-events.bin",
+            "sha256": "28b4ca168bfd200de6252bde070591f9f486a2372af75dc97929f9d91be8d285"
+          },
+          "points": 190,
+          "gold": 500,
+          "hp": [
+            20,
+            1
+          ],
+          "save_count": 9,
+          "household": {
+            "0x53": 0,
+            "0x5d": 0,
+            "0x5e": 0,
+            "0x5f": 0
+          }
+        },
+        {
+          "label": "roundtrip-reverse-after-exchange",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/roundtrip-reverse-after-exchange-ram.json",
+            "sha256": "c2dc3fdb95cebff68be6acfc3472579b53f3a17f9b2bbc6831d751b570f4a47b"
+          },
+          "events": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/roundtrip-reverse-after-exchange-events.bin",
+            "sha256": "8906fb0f9b6e6d6eca3927648f92d7048ef4ba081fa6d9d4bf2a960fbe18521e"
+          },
+          "points": 180,
+          "gold": 550,
+          "hp": [
+            20,
+            1
+          ],
+          "save_count": 9,
+          "household": {
+            "0x53": 0,
+            "0x5d": 0,
+            "0x5e": 0,
+            "0x5f": 0
+          }
+        },
+        {
+          "label": "roundtrip-reverse-spent-fresh-reload",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/roundtrip-reverse-spent-fresh-reload-ram.json",
+            "sha256": "c9c24269aaedbf2f2c63093016a64c6d94770536c0a937abd66d7d1bd9a4b5ae"
+          },
+          "events": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/roundtrip-reverse-spent-fresh-reload-events.bin",
+            "sha256": "8906fb0f9b6e6d6eca3927648f92d7048ef4ba081fa6d9d4bf2a960fbe18521e"
+          },
+          "points": 180,
+          "gold": 550,
+          "hp": [
+            20,
+            1
+          ],
+          "save_count": 10,
+          "household": {
+            "0x53": 0,
+            "0x5d": 0,
+            "0x5e": 0,
+            "0x5f": 0
+          }
+        }
+      ],
+      "exchange": {
+        "points": [
+          190,
+          180
+        ],
+        "gold": [
+          500,
+          550
+        ]
+      },
+      "exchange_full512_event_delta": [
+        {
+          "offset": 82,
+          "before": 190,
+          "after": 180
+        }
+      ]
+    },
+    {
+      "id": "silver-points-gamewritten-snes190-to-ds200",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/direct-reverse-spent.srm",
+        "sha256": "1e32f4d959b2b0f1e6f34c59012011d27c6f467dd6a5d994a013109610fed1cc"
+      },
+      "template": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/silver-cap-game-saved.sav",
+        "sha256": "250197956b149d9909a6b14f6ebb19f52ed9f932af882841efbb0f79829a2ce9"
+      },
+      "output": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/converted/opposite-roundtrip/output.sav",
+        "sha256": "933d2279200f84ba904e93eba12034d60267db7486bf963148b8e46b61896dc6"
+      },
+      "file_verification": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/converted/opposite-roundtrip/verification.json",
+        "sha256": "b4bed790ebf60cbd3a298de12ce2e503099d77e78908942a5dfb3133a6d9cee7"
+      },
+      "gameplay_report": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/converted-opposite-return-report.json",
+        "sha256": "641f4394445eed9e3c3943c6dfd8c602f09902426348e0c403f19c68e1835aa9"
+      },
+      "immediate_normal_save_and_fresh_reload_before_fair_entry": true,
+      "fresh_fair_entry_and_exchange": true,
+      "post_exchange_normal_save_and_fresh_reload": true,
+      "file_event_delta": [
+        {
+          "offset": 82,
+          "before": 200,
+          "after": 190
+        }
+      ],
+      "all_file_changes_declared": true,
+      "other_slots_and_unowned_bytes_preserved": true,
+      "source_and_template_unchanged": true,
+      "losses": [],
+      "observations": [
+        {
+          "label": "converted-opposite-return-immediate-fresh-reload",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/converted-opposite-return-immediate-fresh-reload.json",
+            "sha256": "d56fe575c8f7200fa8a431850b9a6528047833e07e13d970c3a64e26cc889810"
+          },
+          "silver_points": 190,
+          "cat_count": 0,
+          "prize_flags": [
+            0,
+            0
+          ],
+          "cat_food": 0,
+          "gold": 430,
+          "local21_word": 0,
+          "event_differences_from_initial": []
+        },
+        {
+          "label": "converted-opposite-return-fresh-north-entry",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/converted-opposite-return-fresh-north-entry.json",
+            "sha256": "59296bc1965a6f6e1ff7f358c91aa5f6c2e22007b02af61dcdb46e3e612d8254"
+          },
+          "silver_points": 190,
+          "cat_count": 0,
+          "prize_flags": [
+            0,
+            0
+          ],
+          "cat_food": 0,
+          "gold": 430,
+          "local21_word": 190,
+          "event_differences_from_initial": []
+        },
+        {
+          "label": "converted-opposite-return-exchange-settled",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/converted-opposite-return-exchange-settled.json",
+            "sha256": "5dc1c6ee36e87826665f47bc11153e41bc6cc4b9dcfb78ed8b75c7391464b017"
+          },
+          "silver_points": 180,
+          "cat_count": 0,
+          "prize_flags": [
+            0,
+            0
+          ],
+          "cat_food": 0,
+          "gold": 480,
+          "local21_word": 180,
+          "event_differences_from_initial": [
+            {
+              "offset": 82,
+              "before": 190,
+              "after": 180
+            }
+          ]
+        },
+        {
+          "label": "converted-opposite-return-spent-fresh-reload",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/converted-opposite-return-spent-fresh-reload.json",
+            "sha256": "6482f0564fbd1a3a7570bce1a3329c8c6ef53344b33b61640b4c49e3161697a5"
+          },
+          "silver_points": 180,
+          "cat_count": 0,
+          "prize_flags": [
+            0,
+            0
+          ],
+          "cat_food": 0,
+          "gold": 480,
+          "local21_word": 0,
+          "event_differences_from_initial": [
+            {
+              "offset": 82,
+              "before": 190,
+              "after": 180
+            }
+          ]
+        }
+      ],
+      "game_written_saves": {
+        "converted-opposite-return-immediate": {
+          "path": "local-data/runtime-probe/fair-resources-20260928/ds/converted-opposite-return-immediate-game-saved.sav",
+          "sha256": "dc44858fd685e7e21a358c0a36e19140add0e47df79de98d25220cfeff9838da"
+        },
+        "converted-opposite-return-spent": {
+          "path": "local-data/runtime-probe/fair-resources-20260928/ds/converted-opposite-return-spent-game-saved.sav",
+          "sha256": "e6f03ae418da8bffccb84a31bcb074dcd9188ccfb600ef1f0ee6e6d12c2214eb"
+        }
+      },
+      "exchange": {
+        "points": [
+          190,
+          180
+        ],
+        "gold": [
+          430,
+          480
+        ]
+      }
+    }
+  ],
+  "roundtrip_ancestry": "SNES native cap -> public CLI DS output -> actual DS normal save, fresh reload, exchange and normal save -> that exact game-written DS spent save -> public CLI SNES output -> immediate save/reload, exchange and spent save/reload.",
+  "native_controls": "data/fair_resources_native_controls.json",
+  "reference_model": "data/silver_points_transport_model.json",
+  "file_cases": "data/silver_points_transport_cases.json",
+  "reload_cases": "data/fair_resources_reload_cases.json",
+  "offline_file_result": {
+    "path": "local-data/runtime-probe/fair-resources-20260928/transport-file-check-v3.json",
+    "sha256": "bbd8f2ac19fb6337db795a2b4adeb2e891a9c19ab8874b50db7e0ca597836c63"
+  },
+  "installed_wheel_parity": {
+    "path": "local-data/runtime-probe/fair-resources-20260928/package-check-v3/installed-parity.json",
+    "sha256": "4c138e956d5738812938b169b521444912ff5695db80f7611e1b7450e6b0f06c"
+  },
+  "limits": [
+    "Only recorded US game references, five reviewed retained-state fingerprints and the described ordinary world-save paths are accepted.",
+    "Not every balance in0..200 was separately played. The native boundary controls and static reward/cache traces support this bounded range.",
+    "Both game-written SNES\u2192DS\u2192SNES and DS\u2192SNES\u2192DS returns were played for the recorded references. This does not establish arbitrary repeated switching or later campaign equivalence.",
+    "DS reload retains eight explicitly expected opaque character-byte changes; no blanket character equality or new normalization is claimed.",
+    "Household prizes, Cat Food, cat population, later campaign, arbitrary saved locals and unreviewed retained state remain outside this capability."
+  ],
+  "evidence_corrections": [
+    "Original forward/reverse verification reports hashed a then-growing case manifest. Amended records freeze exact historical input manifests and supersede those references without changing the conversion outputs.",
+    "Native SNES stale disk snapshot and mistaken slot3 reload remain excluded; accepted source/template hashes identify the confirmed files."
+  ],
+  "opposite_roundtrip_ancestry": "DS native cap -> public CLI SNES output -> actual SNES normal save, fresh reload, exchange and spent normal save -> that exact game-written SNES spent save -> public CLI DS output -> immediate save/reload, exchange and spent save/reload.",
+  "followon_file_only": {
+    "id": "silver-points-final-ds180-followon-file-only",
+    "verification": {
+      "path": "local-data/runtime-probe/fair-resources-20260928/converted/followon-file-only/verification.json",
+      "sha256": "b8e7e65252a3f4aea2e008167118c3619a875d01a90e9f92a4298fdb65ba78e6"
+    },
+    "scope": "Reconvert final game-written DS180 into native SNES190 template; five total file checks, four played routes. No fifth-route gameplay claim."
+  },
+  "quality_checks": {
+    "tests": 1454,
+    "statement_and_branch_coverage_percent": 100,
+    "test_log": {
+      "path": "local-data/runtime-probe/fair-resources-20260928/final-currency-tests.log",
+      "sha256": "6797802ae79a7007a0ef3791399e5bd7f5c0f1238f310e155bea18e222145f63"
+    },
+    "lint": "passed",
+    "types": "passed",
+    "complexity": "passed",
+    "build": "sdist and wheel; isolated installation outside checkout; five identical outputs"
+  }
+}

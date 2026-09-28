@@ -1,0 +1,357 @@
+{
+  "version": 1,
+  "date": "2026-09-28",
+  "task": "CT-023",
+  "scope": "Experiment matrix for confirmed character fields and remaining behavior coverage. This is a plan, not an expansion of write ownership or a claim of gameplay acceptance.",
+  "evidence_sources": [
+    {
+      "path": "data/character_progression_validation.json",
+      "sha256": "e86dcf101f4ad4e3a9f6dd606aed02044ada60c9716549d2cd61aa1969ad35d9"
+    },
+    {
+      "path": "data/character_runtime_static_evidence.json",
+      "sha256": "bbb6194156718862b781ec3c6f1d54aa01c5ba57fd3fadd4cfe7e3d9cd9e1661"
+    },
+    {
+      "path": "data/converted_gameplay_validation.json",
+      "sha256": "5a0693e2ae0d2b13bc4019e69a5f6e32a7a967e6f49708412926f44f05e8c6f8"
+    },
+    {
+      "path": "data/inventory_transport_evidence.json",
+      "sha256": "9f7e007964854a2b0b9cc6b56fb857e7b4c4f5bfffabb2375d8e8da4e7b01763"
+    },
+    {
+      "path": "data/retained_event_evidence.json",
+      "sha256": "260a593864c38085b1752e2971751f80c92141f153634df3d0fa617e3ef8b46b"
+    }
+  ],
+  "common_protocol": [
+    "Use independent ordinary native saves with recorded game versions, ancestry, active party and naturally obtained loadouts. A manually prepared fixture is labeled separately and cannot substitute for a native control.",
+    "Compare the same action on the native control and each converted direction, accounting for starting stats, equipment, reward or item consumption and known game-version differences.",
+    "Capture full character records, learned counts/masks, magic access, ordinary and key inventory, resources, party, events and location history before and after the action.",
+    "Immediately save normally and reload in a fresh process before the behavior test; repeat save/reload after the measured action.",
+    "For deterministic state transitions compare exact expected deltas. For random damage or proc behavior establish a controlled statistical or trace-based criterion before running; a single success is insufficient.",
+    "Use an actual game-written forward result for a reverse leg. Preserve every unowned byte and keep observed opaque reload differences explicit; do not normalize a difference merely to make a check pass."
+  ],
+  "families": [
+    {
+      "id": "growth-and-thresholds",
+      "priority": 0,
+      "behavior": "Level, total EXP, remaining EXP, HP/MP and growth baselines remain coherent across a later level-up.",
+      "existing_evidence": [
+        "Native DS Crono level2→3 is recorded in character_progression_validation.json.",
+        "Returned SNES Lucca level4→5 is recorded in converted_gameplay_validation.json, with the manually positioned DS ancestry qualification."
+      ],
+      "next_experiment": "Use a naturally played early party near an EXP threshold; win one measured battle, then a second level-up after normal reload.",
+      "acceptance": [
+        "Level and EXP countdown agree with native results; base and effective HP/MP remain distinct.",
+        "No source stat boosts disappear after recomputation, and the next threshold persists through both reloads."
+      ],
+      "requires": [
+        "Ordinary native near-threshold pair",
+        "Both direct conversions and actual game-written reverse ancestry"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "permanent-stat-boosts",
+      "priority": 0,
+      "behavior": "Consumed stat boosts survive equipment changes, level growth and round-trip conversion.",
+      "existing_evidence": [
+        "Six growth-baseline fields have independent mapping evidence.",
+        "Power Tab/Strength Capsule pickup and repeat-denial evidence exists; pickup is not evidence of consuming it or retaining its effect."
+      ],
+      "next_experiment": "Consume one naturally obtained mapped stat item on a native control; convert, change equipment and level up.",
+      "acceptance": [
+        "Exactly one bag item is consumed and only the expected baseline/stat changes occur.",
+        "The boost remains after equipment recomputation, level-up and fresh reload in each direction."
+      ],
+      "requires": [
+        "Naturally obtained item and isolated pre-use save",
+        "Reviewed item-effect baseline and cap behavior"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "hp-accessories",
+      "priority": 0,
+      "behavior": "Base HP, effective HP, current-HP clamp and restoration honor equipment.",
+      "existing_evidence": [
+        "Static evidence identifies Silver/Gold Earring +25%/+50% and effective cap999.",
+        "The DS Silver Earring96→120 probe used a manually inserted bag item; it is a prepared fixture, not natural acquisition or converted acceptance."
+      ],
+      "next_experiment": "Acquire an earring normally; equip, heal, remove it and reload on native and converted controls, including a later near-cap case.",
+      "acceptance": [
+        "Base HP is unchanged by equipment; effective HP and full restoration match the native rule.",
+        "Removing equipment clamps current HP correctly without losing the underlying base or growth baseline."
+      ],
+      "requires": [
+        "Ordinary native earring acquisition",
+        "Separate near-cap native fixture"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "equipment-bag-accounting",
+      "priority": 0,
+      "behavior": "Equipping and removing shared gear exchanges exactly one item with the bag.",
+      "existing_evidence": [
+        "SNES equipment and save-copy code establishes that bag counts exclude equipped items.",
+        "Source-exact ordinary inventory and representable loadouts are implemented; this alone does not prove every runtime equip/remove path."
+      ],
+      "next_experiment": "With a spare copy and two compatible characters, equip/remove/swap one shared item before and after conversion.",
+      "acceptance": [
+        "Total bag-plus-equipped quantity is conserved through each action and reload.",
+        "Displayed and recomputed stats match the native action, with key items and unrelated gear unchanged."
+      ],
+      "requires": [
+        "Naturally acquired shared equipment and spare copy",
+        "Native menu actions on both platforms"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "single-tech-learning",
+      "priority": 0,
+      "behavior": "Single-tech counts, masks, TP totals and countdowns advance together.",
+      "existing_evidence": [
+        "Shared descriptors, masks and widths are mapped.",
+        "Lucca count1→2 and mask80→C0 were observed on a converted DS position fixture; Crono Cyclone combat use was observed earlier in that route."
+      ],
+      "next_experiment": "Cross the next naturally reachable single-tech threshold on an uninterrupted native and converted route, then actually use the learned tech.",
+      "acceptance": [
+        "One expected count/mask change accompanies the exact earned TP.",
+        "The next countdown, menu availability, combat use and MP cost survive a normal save/reload."
+      ],
+      "requires": [
+        "Paired near-threshold saves",
+        "No manual position or inventory fixture"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dual-tech-learning-and-use",
+      "priority": 0,
+      "behavior": "Participant requirements, learned dual mask, combat availability and MP costs agree.",
+      "existing_evidence": [
+        "The first eleven bytes of all116 shared tech descriptors match.",
+        "Fire Whirl menu visibility exists; it is not proof of dual-tech combat use or later learning."
+      ],
+      "next_experiment": "Learn the first available shared dual technique through normal participant learning, use it in battle, then remove and restore one participant.",
+      "acceptance": [
+        "The expected dual bit is learned once and persists.",
+        "Availability follows the native active-party rule; both participants pay the native MP costs."
+      ],
+      "requires": [
+        "Native participant/tech prerequisites",
+        "Controlled party changes allowed by the destination story"
+      ],
+      "status": "open",
+      "selected_candidate": {
+        "name": "Aura Whirl",
+        "shared_tech_id": "0x39",
+        "participant_mask": "0xC0 (Crono80 | Marle40)",
+        "required_learned_counts": [
+          1,
+          1
+        ],
+        "learned_mask": {
+          "snes_slot": "0x043E",
+          "ds_slot": "0x0C76",
+          "bit": "0x80"
+        },
+        "snes_caller": "Post-battle scan uses the three battle participant identities, ignoring FF; this is not an all-recruited-character test.",
+        "ds_qualification": "Shared descriptor and learned layout corroborated. This pass does not independently trace DS first-combo caller eligibility.",
+        "source_sections": [
+          "first_dual.group_record",
+          "first_dual.requirements",
+          "first_dual.caller"
+        ]
+      }
+    },
+    {
+      "id": "magic-access-boundary",
+      "priority": 1,
+      "behavior": "The per-character magic gate governs learning without overwriting neighboring story bits.",
+      "existing_evidence": [
+        "Both-game code and save binding identify the low seven magic-access bits and descriptor gate."
+      ],
+      "next_experiment": "Establish native before/after ordinary magic-unlock controls, then test TP learning on both sides of the gate in each converted direction.",
+      "acceptance": [
+        "A locked character cannot learn a gated technique merely from transferred TP.",
+        "Normal unlock allows the expected learning; unrelated event bits remain unchanged."
+      ],
+      "requires": [
+        "Native story-compatible unlock boundary",
+        "Explicit ownership decision if new progression writes are needed"
+      ],
+      "status": "open",
+      "selected_candidates": {
+        "first_gated_shared_singles": {
+          "Crono": "0x03 Lightning",
+          "Marle": "0x0B Ice",
+          "Lucca": "0x13 Fire",
+          "Frog": "0x23 Water"
+        },
+        "no_bit80_single_descriptors": [
+          "Robo",
+          "Ayla",
+          "Magus"
+        ],
+        "qualification": "Do not expect identical magic-gate behavior for all seven characters. Descriptor and paired handler evidence supports a learning predicate, not complete story equivalence.",
+        "source_section": "magic_gate"
+      }
+    },
+    {
+      "id": "rock-triple-tech",
+      "priority": 1,
+      "behavior": "Accessory, participants and learned state jointly determine a rock-based triple technique.",
+      "existing_evidence": [
+        "Planners require representable loadouts before transferring the coupled tech unit.",
+        "Static mapping identifies triple masks; recorded menu or combat acceptance for this family is absent from the reviewed character fixtures."
+      ],
+      "next_experiment": "Obtain one shared rock accessory naturally; compare equip/use/unequip and participant changes around conversion.",
+      "acceptance": [
+        "Availability and combat behavior match the native accessory/party prerequisites.",
+        "Removing the rock does not invent or erase unrelated learned state; reload preserves the proper state."
+      ],
+      "requires": [
+        "Later native party and naturally obtained rock",
+        "Locally verified item and technique IDs"
+      ],
+      "status": "open",
+      "selected_candidate": {
+        "name": "Black Rock / Dark Eternal",
+        "snes_accessory": "0xAE",
+        "ds_accessory": "0x301A",
+        "shared_tech_id": "0x70",
+        "required_singles": [
+          "0x0E Ice 2",
+          "0x16 Fire 2",
+          "0x38 Dark Matter"
+        ],
+        "snes_menu_scope": "Prerequisite checker scans nine roster entries, skipping negative entries; marker scans all seven equipped accessories. Do not describe this menu path as active-party-only.",
+        "expected_recomputation": "Removing the rock and reopening the menu should clear its associated rock mask while preserving unrelated learned bits.",
+        "ds_qualification": "Shared descriptor IDs/properties corroborated; this pass does not trace DS rock recomputation or roster eligibility.",
+        "source_sections": [
+          "rock_triples.candidates",
+          "rock_triples.marker",
+          "rock_triples.prerequisite_checker"
+        ]
+      }
+    },
+    {
+      "id": "other-equipment-effects",
+      "priority": 1,
+      "behavior": "MP-cost, status, elemental and reactive equipment effects have behavior evidence beyond shared item IDs.",
+      "existing_evidence": [
+        "Current reviewed character records establish HP accessories, not these effect families."
+      ],
+      "next_experiment": "Choose one locally verified shared item per effect family, trace its consumer, then define and run a native/converted battle contrast.",
+      "acceptance": [
+        "Each effect has its own measured trigger and expected result; equip/menu identity alone cannot pass.",
+        "Random effects use a predeclared comparison method and record unsuccessful triggers as well as successes."
+      ],
+      "requires": [
+        "Verified effect descriptors and consumers",
+        "Naturally acquired native loadouts and suitable encounters"
+      ],
+      "status": "open",
+      "selected_candidate": {
+        "items": [
+          {
+            "snes": "0xA2",
+            "ds": "0x300E",
+            "name": "Silver Stud"
+          },
+          {
+            "snes": "0xA3",
+            "ds": "0x300F",
+            "name": "Gold Stud"
+          }
+        ],
+        "single_tech": "0x14 Napalm",
+        "snes_mp_costs": {
+          "ordinary": 3,
+          "silver_stud": 2,
+          "gold_stud": 1
+        },
+        "snes_rule": "Round up after dividing by two or four; compare menu cost and actual per-participant battle deduction.",
+        "second_case": "Use different accessories on two dual-tech participants and measure each MP deduction.",
+        "ds_qualification": "Item ID mapping is existing shared crosswalk. No independently traced DS discount helper or new DS runtime evidence in this pass.",
+        "source_sections": [
+          "mp_discount.menu_helper",
+          "mp_discount.combat_helper",
+          "mp_discount.cost_deduction_context",
+          "mp_discount.odd_cost_candidate"
+        ]
+      }
+    },
+    {
+      "id": "later-party-and-caps",
+      "priority": 1,
+      "behavior": "All seven characters retain their distinct growth and equipment behavior at later thresholds and caps.",
+      "existing_evidence": [
+        "The production mapping covers seven records, but existing isolated growth observations concentrate on Crono and Lucca."
+      ],
+      "next_experiment": "Extend the measured level/tech/equipment sequence to Marle, Frog, Robo, Ayla and Magus; separately test later cap or character-specific behavior identified by static audit.",
+      "acceptance": [
+        "Every character has a native and both-direction converted behavior record, not only a parsed save.",
+        "Cap behavior is measured separately; an early low-level success does not certify it."
+      ],
+      "requires": [
+        "Ordinary native recruitment and suitable campaign checkpoints",
+        "Static audit of each proposed exceptional behavior"
+      ],
+      "status": "open",
+      "selected_candidate": {
+        "character": "Ayla",
+        "snes_battle_weapon_rule": "0x44 + floor(level / 24)",
+        "tier_boundaries": [
+          24,
+          48,
+          72,
+          96
+        ],
+        "first_experiment": "Ordinary level23→24, then battle entry, menu recomputation and normal save/reload.",
+        "qualification": "SNES-only static behavior in this audit; do not assert same DS override or treat descriptor mapping as proof.",
+        "source_sections": [
+          "ayla_growth_exception.entry",
+          "ayla_growth_exception.helper"
+        ]
+      }
+    },
+    {
+      "id": "opaque-character-state",
+      "priority": 1,
+      "behavior": "Unmapped character bytes remain preserved with a bounded explanation of load and recomputation changes.",
+      "existing_evidence": [
+        "DS fresh reloads record eight known opaque character differences as explicit exceptions in runtime evidence.",
+        "No new normalization or field ownership follows from those observations.",
+        "SNES Frog equipment and elemental cache construction/retention has a bounded battle/save/reload record; it does not establish elemental damage mitigation."
+      ],
+      "next_experiment": "Compare one isolated reload, equipment action and battle at a time on native and converted controls, tracing only bytes that change.",
+      "acceptance": [
+        "Each exception is tied to its exact capture and action; unrelated differences fail.",
+        "Any proposed mapping has a verified consumer and cross-platform meaning before a writer changes it."
+      ],
+      "requires": [
+        "Complete raw character captures",
+        "Independent native controls for the same action"
+      ],
+      "status": "open"
+    }
+  ],
+  "execution_order": [
+    "Use the next uninterrupted early-party controls for growth, single/dual learning and gear accounting.",
+    "Use naturally obtained stat items and HP accessories to test recomputation and persistent boosts.",
+    "Advance campaign evidence to magic access, later characters and rock techniques; do not synthesize those prerequisites.",
+    "Close remaining equipment-effect families and later caps, then reproduce the claimed subset on independent saves."
+  ],
+  "completion_rule": "A family remains open until its native controls, both converted directions, normal-save reloads and actual game-written reverse ancestry are recorded. This matrix does not mark CT-023 complete.",
+  "candidate_static_audit": {
+    "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/character-candidates-v2.json",
+    "sha256": "db6ab442aa85369efb11ad4b96e47bf0114a03a1de8c2d843349d5184efcca29",
+    "scope": "Bounded read-only CT-023 candidate review. No runtime operated, no fixture mutation, no new runtime acceptance. Tracked behavior matrix remains root-owned."
+  }
+}

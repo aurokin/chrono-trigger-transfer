@@ -37,6 +37,9 @@ validation results do not establish that gameplay has been tested.
   bounded Cathedral checkpoint experiment, observed stages, and remaining checks.
 - [Character fidelity validation](implementation/character-fidelity-validation.md):
   current EXP, level-growth, base/effective HP, combat stats, and inventory evidence.
+- [Character behavior matrix](../data/character_behavior_matrix.json): eleven
+  planned effect and progression families, qualified existing evidence, native
+  prerequisites and measurable converted acceptance gates.
 - [Name-codec validation](implementation/name-codec-validation.md): blank-name
   dialogue failures, platform-specific encoding and corrected runtime gates.
 
@@ -78,6 +81,11 @@ validation results do not establish that gameplay has been tested.
 - [Household update audit](../data/household_fair_update_evidence.json):
   shared fair-map and prize-reward arithmetic, interpreter widths and bounded inputs;
   qualified map-entry clearing and remaining native household acceptance.
+- [Silver Points and household contract](implementation/silver-points-transport-validation.md):
+  native currency caps, guarded conversion in both directions, a game-written
+  return, scene-cache hazards and story-dependent household exclusions.
+- [Native currency controls](../data/fair_resources_native_controls.json):
+  settled cap, extra award, exchange, ordinary save and fresh-reload evidence.
 - [Isolated runtime build qualification](../data/runtime_control_reliability_evidence.json):
   rejected pacing experiments and the corrected fast-forward-OFF frontend;
   original intermittent-stall prevention remains unverified.

@@ -42,6 +42,7 @@ from saveconv.games.chrono_trigger.planners.party_state import (
 )
 from saveconv.games.chrono_trigger.planners.reverse_characters import ReverseCharactersPlanner
 from saveconv.games.chrono_trigger.planners.reverse_inventory import ReverseInventoryPlanner
+from saveconv.games.chrono_trigger.planners.silver_points import apply_silver_points
 from saveconv.games.chrono_trigger.planners.source_inventory import SourceInventoryPlanner
 from saveconv.games.chrono_trigger.verified_party import PARTY_NAME_TO_ID
 
@@ -565,4 +566,5 @@ def build_ds_to_snes_plan(
         profile=profile,
     )
 
-    return apply_cat_candy_history(plan, source=source, target=target, profile=profile)
+    plan = apply_cat_candy_history(plan, source=source, target=target, profile=profile)
+    return apply_silver_points(plan, source=source, target=target, profile=profile)

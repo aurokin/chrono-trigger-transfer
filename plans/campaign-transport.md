@@ -93,17 +93,47 @@ observations establish separate facts; the runner does not operate an emulator
 or authenticate capture origin. Raw payloads remain ignored under
 `local-data/runtime-probe/early-arc-20260928/`.
 
-## Next acceptance blocks
+## Active block: fair resources and household dependencies
 
-1. Close remaining fair-resource and household dependencies with native cap,
-   consumption, prize and attempted-sale controls. Do not generalize the narrow
-   cat/candy contract to unrelated choices or arbitrary fair histories.
-2. Select the next campaign boundary using the campaign map. Establish native
+Continue CT-021 from the independent native fair saves. The earlier single-Gato
+controls established ordinary awards. The later currency package now reaches
+200 on both platforms, confirms an extra capped award and spending, and passes
+both direct converted continuations plus actual game-written returns in both
+platform orders. The separate Silver Points profile preserves trial choices and
+household state; see the [acceptance record](../docs/implementation/silver-points-transport-validation.md).
+The complete block requires:
+
+1. Native Silver Point accumulation through 200 on both platforms, another
+   award at the limit, spending from the limit, and normal saves/fresh reloads.
+2. First and repeat Bekkler prize observations, Cat Food capacity, and ordinary
+   household transitions with complete event, inventory and resource captures.
+3. Static caller and consumer traces that distinguish prize eligibility,
+   population/feeding updates, and trial-flashback effects from arithmetic alone.
+4. A reviewed ownership decision. Any new profile must reject unproved history
+   combinations, transfer complete player state, and pass both converted
+   continuations plus an actual game-written reverse leg. Native cap observations
+   alone do not authorize writes.
+
+Run each platform in a separate owned runtime using ordinary controller input
+and saves. Keep existing frozen evidence intact; new payloads belong under
+`local-data/runtime-probe/fair-resources-20260928/`. Record failed attempts,
+incidental battles, healing, prize costs and random household changes explicitly.
+
+The main uncertainty is whether a useful resource boundary can stay independent
+of household progression. The reviewed Silver Points boundary does; Cat Food,
+count and prizes remain preserved because clone-key, trial-replay and ending
+dependencies are unresolved. Native food-cap controls use the pre-cat-prize
+branch, where exterior entry skips household updates; first/repeat 80-point
+prizes and actual household updates are measured on a separate saved branch.
+
+## Subsequent acceptance blocks
+
+1. Select the next campaign boundary using the campaign map. Establish native
    party/key/location/event dependencies before proposing progression writes;
    post-Marle same-stage acceptance does not supply that contract.
-3. Broaden character behavior across meaningful equipment effects, later growth
+2. Broaden character behavior across meaningful equipment effects, later growth
    and technique boundaries, with independent native and converted outcomes.
-4. Reproduce the advertised limited-release scenarios on independently obtained
+3. Reproduce the advertised limited-release scenarios on independently obtained
    saves and publish their exact version, ancestry and exclusion requirements.
 
 ## Gate for every new progression family

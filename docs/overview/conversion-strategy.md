@@ -217,13 +217,16 @@ profile. Default location/story writes remain blocked. Opt-in
 their fingerprint-bound transitions, matched pickups, coherent roster/joined
 state and tested coordinates. The separate
 [cat/candy experiment](../implementation/cat-candy-transport-validation.md)
-owns two same-stage event masks and does not advance the checkpoint. General
+owns two same-stage event masks and does not advance the checkpoint. Separate
+[Silver Points profiles](../implementation/silver-points-transport-validation.md)
+own the balance byte between reviewed early-fair world-save families while
+preserving trial choices and household state. General
 location/story compatibility remains unresolved.
 
 ### Default location and broader progression remain preserved
 DS map and packed position can be read, but cross-version story/era consistency
 outside the exact reviewed families remains unresolved. The experimental exceptions
-does not authorize arbitrary coordinates, maps, rosters, or whole event buffers.
+do not authorize arbitrary coordinates, maps, rosters, or whole event buffers.
 
 ### Do not map unresolved character fields yet
 The current default migration profile writes the confirmed subset of DS

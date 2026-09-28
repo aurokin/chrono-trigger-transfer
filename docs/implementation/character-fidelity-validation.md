@@ -54,6 +54,13 @@ restore from base `+0x05`. Relevant instruction bytes were checked against the
 local US ROM. Copying one value into both base and effective maximum loses
 accessory semantics.
 
+The recorded DS Silver Earring probe changed effective HP `96 → 120`, but its
+bag item was inserted into a copy of a normal save before ordinary menu input.
+That prepared fixture supports the field interpretation; it does not establish
+natural acquisition or converted accessory behavior. The
+[character behavior matrix](../../data/character_behavior_matrix.json) separates
+that evidence from the native and converted experiments still required.
+
 ## Stats that survive recomputation
 
 The six level-growth baselines are separate from currently displayed base and
@@ -112,8 +119,9 @@ DS-specific runtime behavior or a complete converted learning trajectory.
 
 ## What remains unproven or preserved
 
-Unknown character bits, joined/reserve party state, key-item/event coupling,
-and coherent cross-platform story/era/location writes remain preserved.
+Default profiles preserve unknown character bits, joined/reserve party state,
+key-item/event coupling, and story/era/location state. Separate experimental
+checkpoint profiles have their own bounded ownership and acceptance records.
 Active-party changes only reorder the same unique members; a different active
 membership is reported as loss and left from the template. Equal story counters
 do not prove checkpoint compatibility.
@@ -122,3 +130,31 @@ Evidence here covers the inspected US versions and bounded fixtures, not all
 regions, all equipment effects, or a complete faithful gameplay round trip.
 The later [converted gameplay experiment](converted-gameplay-validation.md)
 tracks source checkpoints and converted-game observations separately.
+
+## Next behavior experiments
+
+The [behavior matrix](../../data/character_behavior_matrix.json) defines eleven
+open families with prerequisites and measured acceptance. Its first block uses
+ordinary early-party saves for later level growth, gear/bag accounting, single
+learning and actual dual-tech use. Aura Whirl (`39`) is a concrete first-dual
+candidate: its participant mask is `C0`, while its learned bit is `80` in the
+first dual group. Those are different masks. DS caller eligibility still needs
+its own verification beyond shared descriptor bytes.
+
+Naturally obtained stat items and earrings then test retained boosts, HP
+recomputation and unequip behavior. Silver/Gold Studs provide an explicit
+rounding case: the inspected SNES helpers reduce Napalm's three MP to two or
+one. DS discount behavior and actual participant deductions remain unverified.
+
+Later campaign controls must establish magic access, rock-tech prerequisites
+and the remaining characters. The inspected magic-learning predicate marks
+single techniques for Crono, Marle, Lucca and Frog; Robo, Ayla and Magus do not
+have single descriptors with that gate bit. Rock menu prerequisites and battle
+availability are separate consumers. Ayla's inspected SNES battle initialization
+also selects a weapon tier from her level, making a level `23 → 24` transition a
+specific future test; DS equivalence is not yet established.
+
+Each family needs native controls, both converted directions, immediate and
+post-action normal-save reloads, and actual game-written reverse ancestry.
+Menu visibility, static descriptor equality and a prepared fixture each answer
+narrower questions. Completing the matrix is not completing CT-023.

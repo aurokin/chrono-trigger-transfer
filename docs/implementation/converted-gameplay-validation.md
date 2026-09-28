@@ -1,7 +1,13 @@
 # Converted Gameplay Validation — 2026-09-21
 
+This historical experiment retains a manually prepared position fixture and
+its qualified ancestry. Later [Cathedral validation](cathedral-checkpoint-validation.md)
+and [cat/candy validation](cat-candy-transport-validation.md) cover production
+profiles and normally saved routes. The claims below belong to the September 21
+artifacts.
+
 This experiment separates an observed source-game event from gameplay on a
-converted save. The current result establishes a SNES Cathedral battle and
+converted save. Its result establishes a SNES Cathedral battle and
 recruitment checkpoint, plus converted DS forest battles and a normal in-game
 save. Later Cathedral testing uses a **manually prepared position fixture**;
 that branch is distinct from uninterrupted converter-only gameplay. The fixture
@@ -10,8 +16,9 @@ recruitment, saved normally, and reloaded. Reverse conversion and a returned
 SNES load then succeeded after correcting an unsupported fullwidth default name.
 The returned SNES save also won a battle and advanced Lucca to level 5.
 The final SNES normal world save also reloaded successfully in a fresh emulator
-process. All stages of this bounded fixture trajectory are complete; general
-story transport and an uninterrupted converter-only round trip remain unproven.
+process. All stages of this bounded fixture trajectory are complete; this
+trajectory does not prove general story transport or an uninterrupted
+converter-only round trip.
 
 Mapping evidence and implementation guards are documented in
 [character fidelity validation](character-fidelity-validation.md). Acceptance

@@ -21,6 +21,7 @@ from saveconv.games.chrono_trigger.ir import (
     OpaqueDict,
     PositionDict,
 )
+from saveconv.games.chrono_trigger.silver_points_state import build_silver_points_state
 from saveconv.games.chrono_trigger.verified_party import PARTY_INACTIVE_IDS
 
 FILE_SIZE: Final[int] = 0x2000
@@ -236,6 +237,7 @@ class SnesSaveAdapter:
             "timer_bytes": timer_bytes,
             "world_raw": world_raw,
             "cathedral_checkpoint": build_cathedral_checkpoint_state(slot.data, self.format_id),
+            "silver_points_checkpoint": build_silver_points_state(slot.data, self.format_id),
             "inventory_validation": inspect_inventory(slot.data, self.format_id),
         }
         meta: MetaDict = {

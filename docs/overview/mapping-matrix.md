@@ -28,7 +28,7 @@ with the [DS adapter](../../src/saveconv/games/chrono_trigger/adapters/ds.py) an
 | Party slot 3 | `0x582` | `0x0D3A` | Implemented | Same verified roster ordering as slot 1 |
 | Character names (7) | `0x5B0 + i*6` | `0x0C98 + i*16` | Implemented | Five SNES glyphs plus a terminator / ten Shift_JIS bytes; preserve individual unrepresentable template names with explicit loss |
 | Epoch name | `0x5B0 + 7*6` | `0x0D08` | Implemented | Treat as separate name field on DS |
-| Silver Points | `0x655` (u8) | `0x027A` (u8) | Read mapping confirmed; target preserved | Fair reward/spending state; transfer ownership pending |
+| Silver Points | `0x655` (u8) | `0x027A` (u8) | Default preservation; experimental transfer | Separate `silver_points_experimental` profiles own this byte only between reviewed early-fair world-save families, with complete player transfer and matching household state |
 | Cat Food | `0x662` (u8) | `0x0287` (u8) | Read mapping confirmed; target preserved | Exists on both platforms; house/cat-state coupling pending |
 | Character level | `+0x12` (u8) | `+0x19` (u8) | Implemented | No level-copy field; prior interpretation overwrote MP |
 | Character current HP | `+0x03` (u16le) | `+0x0A` (u16le) | Implemented | Current HP only |

@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "date": "2026-09-28",
+  "scope": "offline captured-byte comparisons; no emulator operation or gameplay validation",
+  "passed": true,
+  "cases": 15,
+  "region_counts": {
+    "exact": 150,
+    "observed_differences": 6
+  },
+  "manifest": {
+    "path": "data/fair_resources_reload_cases.json",
+    "sha256": "a6252dfcb3605386fcd42424656ea260f7dd0c3db66695f64bcbd17abfe85c5d"
+  },
+  "result": {
+    "path": "local-data/runtime-probe/fair-resources-20260928/reload-check-15.json",
+    "sha256": "1554b4cedce131ab4c573717f10bc252408f5134d8f32e0222c58b74b66f18da"
+  },
+  "expectations": "SNES regions exact. DS regions exact except the same eight explicit character-byte triples previously established by native controls.",
+  "gameplay": "data/silver_points_transport_validation.json"
+}

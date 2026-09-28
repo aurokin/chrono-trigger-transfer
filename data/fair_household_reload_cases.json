@@ -1769,6 +1769,553 @@
           "expected_differences": []
         }
       ]
+    },
+    {
+      "id": "ds-native-fair-resource-native-repeat80",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-repeat80-game-saved.sav",
+        "sha256": "7c47db84c22ce2f21266e3ae6e04d3db50afc06982d1b904f076b17d7f8f7d9a",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-repeat80-fresh-reload-events.bin",
+            "sha256": "d111bba9ecae914b5616762a74b6a85cf55bb32e3d60d00ceced0c0236027810"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-repeat80-fresh-reload-inventory.bin",
+            "sha256": "7e7ae63c256bd0352013151e21ed0f518cccfcd5e141260ee3bac1ab947ae044"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-repeat80-fresh-reload-roster_joined.bin",
+            "sha256": "7581dd8ff804fbe519ec074484a3e9ee0f0a5a0d21c4df2e98f0936fdee94e73"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-repeat80-fresh-reload-gold.bin",
+            "sha256": "282cc879800037bb30cc524c118741f130c4754cbff1b940100665e232c1b0c1"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-repeat80-fresh-reload-names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-repeat80-fresh-reload-location_primary.bin",
+            "sha256": "3d2b893409e9a1275c1da4f693c60bfa023f86e1e1eca05430295e42c287442d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-repeat80-fresh-reload-location_secondary.bin",
+            "sha256": "80bd9b816620930db12591f5c2f2b2a7472ed5b945e5d9f5b861f7e642eeb879"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-repeat80-fresh-reload-location_tertiary.bin",
+            "sha256": "c6dc6d3c0cf99d117290607d64b298d14c3e1401906603c609d9d27701fcd6db"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-repeat80-fresh-reload-characters.bin",
+            "sha256": "8bd6c6ecc2fc8a0cc4524835f68a317e098866281bae4a6d4bc17a2abc29a420"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-repeat80-fresh-reload-techs.bin",
+            "sha256": "7d1d231cfed59cf3ea9fcf91c61ed4e06212bcbf50c35adc22f38b335b5adfaa"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-repeat80-fresh-reload-locals.bin",
+            "sha256": "4c5906a8741373584006d274a0689630eee3e185caba3e4978aa3e973faf46e2"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "capture": {
+          "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-repeat80-fresh-reload.json",
+          "sha256": "d5814d53f0d8f87410120ce5a413bdcb376492adf85848024433c58be55f9924"
+        },
+        "process": {
+          "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-repeat80-reload-process.json",
+          "sha256": "5c5e6205b181064f978f7581d86beb7ae241fbb16c69629401d0ac96e39392dc"
+        },
+        "comparison": "local-data/runtime-probe/fair-resources-20260928/ds/native-repeat80-reload-comparison.json"
+      }
+    },
+    {
+      "id": "fair-resources-native-snes-native-foodcap-pre-aura",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-foodcap-pre-aura.srm",
+        "sha256": "25c78c2d36d95a2cc6fc487482906c50f7bd627f824155a7b1053e17a946e97b",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-foodcap-pre-aura-fresh-reload-location.bin",
+            "sha256": "fbfbbe057001ff59ffc3428e19749dfd7884617430f1a876edd3bb2446184658"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-foodcap-pre-aura-fresh-reload-inventory.bin",
+            "sha256": "f72fb2126a9ec564ef280b2f2fd8ba3b41efb5ddb9a7e4d8d6be354fedae87e9"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-foodcap-pre-aura-fresh-reload-characters.bin",
+            "sha256": "f49886eb3b256b3e24a0f97127452ca25281619f7941ccf9390e6ab640c17a4c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-foodcap-pre-aura-fresh-reload-roster.bin",
+            "sha256": "401b2229d3c5b2975746298494bcf7b4f288675ad509e439b70d7344bc05bb8e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-foodcap-pre-aura-fresh-reload-joined.bin",
+            "sha256": "e4ff5e7d7a7f08e9800a3e25cb774533cb20040df30b6ba10f956f9acd0eb3f7"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-foodcap-pre-aura-fresh-reload-events.bin",
+            "sha256": "7fa5debfe2dc63bef5c8c334c9cd1db8dd7ac0853e918f8cb00413f30d89d5f1"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-foodcap-pre-aura-fresh-reload-gold.bin",
+            "sha256": "afdfec1f6db2024b7c66c5c4a18cf63131ec9121e6fefb2b46a8046ea2ae0910"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-foodcap-pre-aura-fresh-reload-names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-foodcap-pre-aura-fresh-reload-techs.bin",
+            "sha256": "ab8d43af037d4f90db62e36b7c8a0acf46b225764dbf9998d76f010c827c6c41"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-foodcap-pre-aura-fresh-reload-save_count.bin",
+            "sha256": "ef6cbd2161eaea7943ce8693b9824d23d1793ffb1c0fca05b600d3899b44c977"
+          },
+          "expected_differences": []
+        }
+      ]
+    },
+    {
+      "id": "fair-resources-native-snes-native-foodcap-post-aura",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-foodcap-post-aura.srm",
+        "sha256": "cef6c1e115de287674452af1d06ecd127820d808ed90ff19286fa85971f3253c",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-foodcap-post-aura-fresh-reload-location.bin",
+            "sha256": "3b567f5eabde89ab10c7df74a9d6530cfaf47d8d61962ce1bc856b7b24e937de"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-foodcap-post-aura-fresh-reload-inventory.bin",
+            "sha256": "f72fb2126a9ec564ef280b2f2fd8ba3b41efb5ddb9a7e4d8d6be354fedae87e9"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-foodcap-post-aura-fresh-reload-characters.bin",
+            "sha256": "34aacd5f5eb04b20f52177e1f50e422b24403086d02003fbbb6a082499438b43"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-foodcap-post-aura-fresh-reload-roster.bin",
+            "sha256": "401b2229d3c5b2975746298494bcf7b4f288675ad509e439b70d7344bc05bb8e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-foodcap-post-aura-fresh-reload-joined.bin",
+            "sha256": "e4ff5e7d7a7f08e9800a3e25cb774533cb20040df30b6ba10f956f9acd0eb3f7"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-foodcap-post-aura-fresh-reload-events.bin",
+            "sha256": "f1c5547e74738383da2e642cd35c297a20db4a9e5bb4589a689ad0e5187b0a33"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-foodcap-post-aura-fresh-reload-gold.bin",
+            "sha256": "afdfec1f6db2024b7c66c5c4a18cf63131ec9121e6fefb2b46a8046ea2ae0910"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-foodcap-post-aura-fresh-reload-names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-foodcap-post-aura-fresh-reload-techs.bin",
+            "sha256": "7d1d231cfed59cf3ea9fcf91c61ed4e06212bcbf50c35adc22f38b335b5adfaa"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-foodcap-post-aura-fresh-reload-save_count.bin",
+            "sha256": "9d1e0e2d9459d06523ad13e28a4093c2316baafe7aec5b25f30eba2e113599c4"
+          },
+          "expected_differences": []
+        }
+      ]
+    },
+    {
+      "id": "fair-resources-native-snes-native-aura-whirl-use",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-aura-whirl-use.srm",
+        "sha256": "c01aaae6ab022ea0bee33461ac906638a07ad78b89014afefb871cb48f04ddda",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-aura-whirl-use-fresh-reload-location.bin",
+            "sha256": "3b567f5eabde89ab10c7df74a9d6530cfaf47d8d61962ce1bc856b7b24e937de"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-aura-whirl-use-fresh-reload-inventory.bin",
+            "sha256": "f72fb2126a9ec564ef280b2f2fd8ba3b41efb5ddb9a7e4d8d6be354fedae87e9"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-aura-whirl-use-fresh-reload-characters.bin",
+            "sha256": "bdd740127e40bb9c4fb3fa23f3197d97c7dad5a78f925fffc21c15bf1f08ce35"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-aura-whirl-use-fresh-reload-roster.bin",
+            "sha256": "401b2229d3c5b2975746298494bcf7b4f288675ad509e439b70d7344bc05bb8e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-aura-whirl-use-fresh-reload-joined.bin",
+            "sha256": "e4ff5e7d7a7f08e9800a3e25cb774533cb20040df30b6ba10f956f9acd0eb3f7"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-aura-whirl-use-fresh-reload-events.bin",
+            "sha256": "dbdd88f5eb9aed6b6e52edc8c00c2ae50a3bdd2ed37424b8e612c73f9f949094"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-aura-whirl-use-fresh-reload-gold.bin",
+            "sha256": "afdfec1f6db2024b7c66c5c4a18cf63131ec9121e6fefb2b46a8046ea2ae0910"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-aura-whirl-use-fresh-reload-names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-aura-whirl-use-fresh-reload-techs.bin",
+            "sha256": "7d1d231cfed59cf3ea9fcf91c61ed4e06212bcbf50c35adc22f38b335b5adfaa"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-aura-whirl-use-fresh-reload-save_count.bin",
+            "sha256": "4d7b3ef7300acf70c892d8327db8272f54434adbc61a4e130a563cb59a0d0f47"
+          },
+          "expected_differences": []
+        }
+      ]
     }
   ]
 }

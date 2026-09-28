@@ -2,7 +2,7 @@
   "version": 1,
   "date": "2026-09-28",
   "scope": "Independent native first/repeat Bekkler prizes, household consumers and food capacity. This record does not grant household transport writes.",
-  "status": "First/repeat10 and40 complete on both platforms; SNES first/repeat80 and household reload complete. DS80 and deterministic food capacity remain in progress.",
+  "status": "First/repeat10,40,80 prizes and household consumers recorded on both platforms; native food capacity in progress. Household write ownership remains closed.",
   "protocol": [
     "Only ordinary controller input and normal saves; read-only captures. No cheats, savestates, edited saves or fast forward.",
     "Household controls have independent native ancestry, separate from all converted currency routes.",
@@ -646,6 +646,89 @@
         }
       ],
       "outcome": "Won-cat consumer visible downstairs and ordinary bowl dialogue displays32 ounces. Additional count53 remains0; no positive population transition or clone exchange accepted."
+    },
+    {
+      "platform": "ds",
+      "phase": "after first/repeat cat prize",
+      "report": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/household-repeat80-report.json",
+        "sha256": "c706cf44111ac13da8c52924fb0c04d70ade156c8f242decd6c98044e82f7676"
+      },
+      "observations": [
+        {
+          "label": "native-repeat80-house-downstairs",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-repeat80-house-downstairs.json",
+            "sha256": "895211069aee1998f23e778a28c6991d68147d1cc8e94220fde7ed88792e156f"
+          },
+          "points": 0,
+          "cat_count": 0,
+          "doll_flags": 129,
+          "clone_flags": 1,
+          "food": 23,
+          "full_event_differences": [
+            {
+              "offset": 82,
+              "before": 50,
+              "after": 0
+            },
+            {
+              "offset": 95,
+              "before": 0,
+              "after": 23
+            }
+          ]
+        },
+        {
+          "label": "native-repeat80-house-upstairs",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-repeat80-house-upstairs.json",
+            "sha256": "a889d47822672cfc6f6b83bf9b3fe1e9574b1dcda209eb5c535b04e23766ec4b"
+          },
+          "points": 0,
+          "cat_count": 0,
+          "doll_flags": 129,
+          "clone_flags": 1,
+          "food": 23,
+          "full_event_differences": [
+            {
+              "offset": 82,
+              "before": 50,
+              "after": 0
+            },
+            {
+              "offset": 95,
+              "before": 0,
+              "after": 23
+            }
+          ]
+        },
+        {
+          "label": "native-repeat80-house-bowl",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-repeat80-house-bowl.json",
+            "sha256": "4b9d3b5a52c685072338345911f892d654a3e63556633c5614f3b45138b5c00f"
+          },
+          "points": 0,
+          "cat_count": 0,
+          "doll_flags": 129,
+          "clone_flags": 1,
+          "food": 23,
+          "full_event_differences": [
+            {
+              "offset": 82,
+              "before": 50,
+              "after": 0
+            },
+            {
+              "offset": 95,
+              "before": 0,
+              "after": 23
+            }
+          ]
+        }
+      ],
+      "outcome": "Won-cat object10 active downstairs, Poyozo/clone upstairs, bowl visibly23 grams. Additional count remains0; no positive population transition or clone exchange accepted."
     }
   ],
   "cat_prize_branches": [
@@ -838,6 +921,325 @@
         "Baseline ordinary naming UI produced blank Crono and Lucca three-leading-space ca; all 48 name bytes remain unchanged through this branch. These are inherited native naming choices, not corruption introduced here.",
         "All 10 mapped regions match the accepted fresh-process slot1 reload. Transient locals are not serialized. All three slot checksums valid.",
         "Only normal controller input, ordinary game saves and explicit SAVE_FILES; no FF, savestates, cheats, RAM/save patches. All owned processes stopped at report."
+      ]
+    },
+    {
+      "platform": "ds",
+      "first_report": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/household-first80-report.json",
+        "sha256": "ffe7debfb2dcdcf0f2c7fafa432039deb84ddf6697a5ad4de53d62c26858a9dc"
+      },
+      "repeat_report": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/household-repeat80-report.json",
+        "sha256": "c706cf44111ac13da8c52924fb0c04d70ade156c8f242decd6c98044e82f7676"
+      },
+      "root_native_branch": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/household-precat-game-saved.sav",
+        "sha256": "cebe7d89abb7bfe176f30c2347cb5db3a15aeea497944c779b434cdb0793a078"
+      },
+      "prior_ancestry": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/household80-native-lineage.json",
+        "sha256": "66b9366384dc147011c2e346da02776b6c2eba973f8dd91f05451509079c5650"
+      },
+      "observations": [
+        {
+          "label": "household-precat-fresh-reload",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/household-precat-fresh-reload.json",
+            "sha256": "7ae21cfe20cae41c4018f949238ec8944505634b08d8f3b72336898c97ef5f9a"
+          },
+          "points": 90,
+          "cat_count": 0,
+          "doll_flags": 1,
+          "clone_flags": 1,
+          "food": 12,
+          "full_event_differences": []
+        },
+        {
+          "label": "bekkler80-first-loss-confirmed",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/bekkler80-first-loss-confirmed.json",
+            "sha256": "47314ea14924d6f3c36bd60fe4fd28421f2e67416d837bf711b5cb98f56c3862"
+          },
+          "points": 10,
+          "cat_count": 0,
+          "doll_flags": 1,
+          "clone_flags": 1,
+          "food": 12,
+          "full_event_differences": [
+            {
+              "offset": 82,
+              "before": 90,
+              "after": 10
+            }
+          ]
+        },
+        {
+          "label": "bekkler80-first-award-before-exterior",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/bekkler80-first-award-before-exterior.json",
+            "sha256": "49d66f509344c265a09b3a2a30b071bf8932d95554c99c857dabef348efccfbb"
+          },
+          "points": 5,
+          "cat_count": 0,
+          "doll_flags": 129,
+          "clone_flags": 1,
+          "food": 12,
+          "full_event_differences": [
+            {
+              "offset": 82,
+              "before": 90,
+              "after": 5
+            },
+            {
+              "offset": 84,
+              "before": 1,
+              "after": 5
+            },
+            {
+              "offset": 93,
+              "before": 1,
+              "after": 129
+            }
+          ]
+        },
+        {
+          "label": "bekkler80-first-exterior",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/bekkler80-first-exterior.json",
+            "sha256": "735e88d3c058eb00e35ef7fd312f3d13f884a24b04b20c7bda505f9051637e48"
+          },
+          "points": 5,
+          "cat_count": 0,
+          "doll_flags": 129,
+          "clone_flags": 1,
+          "food": 9,
+          "full_event_differences": [
+            {
+              "offset": 82,
+              "before": 90,
+              "after": 5
+            },
+            {
+              "offset": 84,
+              "before": 1,
+              "after": 5
+            },
+            {
+              "offset": 93,
+              "before": 1,
+              "after": 129
+            },
+            {
+              "offset": 95,
+              "before": 12,
+              "after": 9
+            }
+          ]
+        },
+        {
+          "label": "native-pre-aura-fresh-reload",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-pre-aura-fresh-reload.json",
+            "sha256": "b0f3161cca150be5b7d475745925d68ff1dd8901f1b38d33fc791766a6d43046"
+          },
+          "points": 35,
+          "cat_count": 0,
+          "doll_flags": 129,
+          "clone_flags": 1,
+          "food": 3,
+          "full_event_differences": [
+            {
+              "offset": 82,
+              "before": 90,
+              "after": 35
+            },
+            {
+              "offset": 84,
+              "before": 1,
+              "after": 5
+            },
+            {
+              "offset": 93,
+              "before": 1,
+              "after": 129
+            },
+            {
+              "offset": 95,
+              "before": 12,
+              "after": 3
+            }
+          ]
+        },
+        {
+          "label": "native-repeat80-entry-menu",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-repeat80-entry-menu.json",
+            "sha256": "9df086f17f345ec0cc1354b8d88e443906bbc7538e9300da65df674b4e14768e"
+          },
+          "points": 80,
+          "cat_count": 0,
+          "doll_flags": 129,
+          "clone_flags": 1,
+          "food": 0,
+          "full_event_differences": [
+            {
+              "offset": 82,
+              "before": 50,
+              "after": 80
+            }
+          ]
+        },
+        {
+          "label": "native-repeat80-control-enabled",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-repeat80-control-enabled.json",
+            "sha256": "7ebb72ba841b965944154b9b8dc68e2d8bab1771135233fea9a8413e2c054278"
+          },
+          "points": 0,
+          "cat_count": 0,
+          "doll_flags": 129,
+          "clone_flags": 1,
+          "food": 0,
+          "full_event_differences": [
+            {
+              "offset": 82,
+              "before": 50,
+              "after": 0
+            }
+          ]
+        },
+        {
+          "label": "native-repeat80-award-before-exterior",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-repeat80-award-before-exterior.json",
+            "sha256": "70c42362db95a579e80585ba6831411af7a9eb61e12b116929fbb2b1bbe5350d"
+          },
+          "points": 0,
+          "cat_count": 0,
+          "doll_flags": 129,
+          "clone_flags": 1,
+          "food": 25,
+          "full_event_differences": [
+            {
+              "offset": 82,
+              "before": 50,
+              "after": 0
+            },
+            {
+              "offset": 95,
+              "before": 0,
+              "after": 25
+            }
+          ]
+        },
+        {
+          "label": "native-repeat80-exterior",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-repeat80-exterior.json",
+            "sha256": "5ee85742c15507030ae9dbfc3ffe5cd343d3c8729bb677d622c9de1d49e6eedd"
+          },
+          "points": 0,
+          "cat_count": 0,
+          "doll_flags": 129,
+          "clone_flags": 1,
+          "food": 23,
+          "full_event_differences": [
+            {
+              "offset": 82,
+              "before": 50,
+              "after": 0
+            },
+            {
+              "offset": 95,
+              "before": 0,
+              "after": 23
+            }
+          ]
+        },
+        {
+          "label": "native-repeat80-normal-save",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-repeat80-normal-save.json",
+            "sha256": "6cce0f7186a89fdab266cda15a558d7d61ac895408725397afc66bd47119e833"
+          },
+          "points": 0,
+          "cat_count": 0,
+          "doll_flags": 129,
+          "clone_flags": 1,
+          "food": 23,
+          "full_event_differences": [
+            {
+              "offset": 82,
+              "before": 50,
+              "after": 0
+            },
+            {
+              "offset": 95,
+              "before": 0,
+              "after": 23
+            }
+          ]
+        },
+        {
+          "label": "native-repeat80-fresh-reload",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-repeat80-fresh-reload.json",
+            "sha256": "d5814d53f0d8f87410120ce5a413bdcb376492adf85848024433c58be55f9924"
+          },
+          "points": 0,
+          "cat_count": 0,
+          "doll_flags": 129,
+          "clone_flags": 1,
+          "food": 23,
+          "full_event_differences": [
+            {
+              "offset": 82,
+              "before": 50,
+              "after": 0
+            },
+            {
+              "offset": 95,
+              "before": 0,
+              "after": 23
+            }
+          ]
+        }
+      ],
+      "save": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-repeat80-game-saved.sav",
+        "sha256": "7c47db84c22ce2f21266e3ae6e04d3db50afc06982d1b904f076b17d7f8f7d9a"
+      },
+      "reload_comparison": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-repeat80-reload-comparison.json",
+        "sha256": "1f7b96f793ca11bf15a98cffd275bd0b13c6d95266063674c6796c907c0e4948"
+      },
+      "failed_attempt_excluded": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/bekkler80-first-method-failures.json",
+        "sha256": "7674604bd2119548038f848c5bf9883dd653fa3aa801ed0bd81afdd840cfb8b5"
+      },
+      "controller_audit": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/bekkler-80-push-priority-addendum.json",
+        "sha256": "814f4fe6c1b0e021e40e7fe735d9d732223944fabf90500844a6cbd4c863c280"
+      },
+      "notes": [
+        "First attempt lost ordinarily and is excluded from positive prize acceptance; both startup mistake and partial neutral-step interruption are preserved.",
+        "Corrected retry activated a pack at hostage66 with ghosts near6.18; exact interception during the original failed attempt remains inferred.",
+        "Coordinate-ready controller stalled at mask3 for600 bounded decisions; same game resumed with source-pinned actor+36 priorities, leaving blue threshold178 unchanged, and reached mask7 in332frames.",
+        "Displayed cat prize precedes gate store; full capture after dismissal shows5D01\u219281 with food12/count0; exterior shows onlyfood12\u21929.",
+        "Subsequent ordinary routing/funding changed food9\u21926\u21923, points5\u219220\u219235, characterEXP/TP and HP/MP; later save is not an immediate prize-only snapshot.",
+        "Extra-cat count remains0; no population-growth acceptance yet.",
+        "No raw memory/save writes, cheats, savestates or fast forward.",
+        "Repeat80 started with actual80points/0food and existingcatgate81; cost80points.",
+        "Prize text preceded award; full captures show onlyevent5F0\u219225 before exterior, then only5F25\u219223 at exterior.",
+        "Count53 remains0: no extra-population growth claimed. Woncat object10 was inactive255/255 on pre80 branch and active at9.34375/10.32421875 here; fresh house screenshots retained.",
+        "Bowl visibly reports23 grams; upstairs Poyozo/clone remain visible; house visit and world return retain23food.",
+        "World-save helper v1 rejected stale pre-menu location tuple55/35 before sending input. v2 opens ordinary menu first then verifies refreshed53/29, matching prior validated save helper order; no save/location writes.",
+        "Two ordinary Gato funding fights after postAura save add30points and2TP/20EXP each character; one bounded AuraWhirl action is separately reported, then normal lunch healing.",
+        "No raw memory/save writes, cheats, savestates or fast forward.",
+        "Full event differences in each source report use that report baseline; they are not adjacent-observation deltas.",
+        "First successful80 entry85\u21925 sets5D01\u219281; additional count remains0. Later funding/learning depletes food to0 before repeat prize.",
+        "Fresh reload matches ten exact regions plus the same eight individually recorded DS character differences; no new normalization."
       ]
     }
   ],

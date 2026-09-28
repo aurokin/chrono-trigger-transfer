@@ -153,15 +153,20 @@ saves each match ten regions after fresh reload; DS separately retains its
 eight known character-byte differences. The two participants' decoded fields
 and mapped equipment agree across native platforms at both saved boundaries.
 
-[Eight file-only conversions](../../data/early_party_learning_transport_validation.json)
+[Ten file-only conversions](../../data/early_party_learning_transport_validation.json)
 retain the coupled learned/TP state and all target event bytes. Bounded native
 Cyclone uses on both platforms show the menu, action and two-MP deduction
 through battle settlement; the SNES use branch has a naturally acquired Iron
-Blade. Native DS Marle then learns Aura and Aura Whirl in the same battle;
-the coupled single/dual state survives healed normal-save reloads. An ordinary
-Aura Whirl selection spends Crono two MP and Marle one MP through settlement,
-healing Crono `87 → 96` while Marle remains at full `87` HP. Healing preceded the later checkpoint, so an unhealed spent-MP
-reload is not claimed. Converted learning and use remain open.
+Blade. Native Marle learns Aura and Aura Whirl in the same battle on both
+platforms; the coupled single/dual state survives healed normal-save reloads.
+Ordinary Aura Whirl selections spend Crono two MP and Marle one MP through
+settlement. DS heals Crono `87 → 96`, with Marle already full; SNES heals Marle
+`62 → 87`, with Crono already full. SNES then normally saves before healing:
+fresh reload retains spent MP `10/15` and actual current HP `59/87`. DS healed
+before its later checkpoint, so it has no unhealed spent-MP reload assertion.
+Converted learning and use remain open. The later equipped SNES Aura branch
+has different TP/gear/history from DS; the earlier full-record equality claim
+applies only to the original paired Cyclone boundaries.
 
 A [native equipment control](../../data/early_party_equipment_controls.json)
 records buying one Iron Blade for 350G, equipping it and returning the Wood
@@ -169,9 +174,12 @@ Sword to the bag. The attack field changes `9 → 11`; equip changes no events o
 gold. The preceding merchant dialogue separately changes trial event `55` from
 `84 → 95`. This has no isolated immediate equipment reload or converted-use
 acceptance. Later healed learning checkpoints retain the equipped Iron Blade
-and spare Wood Sword through fresh reload. Their two SNES-to-DS file checks
+and spare Wood Sword through fresh reload. Their four SNES-to-DS file checks
 also preserve mapped gear, complete decoded participant fields, tech state and
-bag counts without changing target events.
+bag counts without changing target events. DS independently purchases the mapped
+Bronze Blade for 350G, equips it, and returns item `01` to the bag with the
+same attack change. Its settled “Sorry” dialogue preserves existing `55=DD`;
+the differing native dialogue choices are not an event-equivalence test.
 
 Naturally obtained stat items and earrings then test retained boosts, HP
 recomputation and unequip behavior. Silver/Gold Studs provide an explicit
@@ -179,7 +187,11 @@ rounding case: the inspected SNES helpers reduce Napalm's three MP to two or
 one. The bounded [DS use audit](../../data/aura_whirl_use_evidence.json) traces
 rounding up for half/quarter discounts and ordinary Aura Whirl deductions of
 two MP from Crono and one from Marle. It also binds current-battle menu
-membership and MP validation. Complete readiness/status handling and discounted
+membership and MP validation. The separate
+[SNES use audit](../../data/aura_whirl_snes_use_evidence.json) binds the normal
+menu, partner-readiness check, queued action and per-participant deductions. It
+keeps the exact-MP validation branch explicit; it does not establish a general
+status exception. Complete readiness/status handling and discounted
 battle behavior remain unverified; the bounded native ordinary-cost action above
 does not establish either.
 

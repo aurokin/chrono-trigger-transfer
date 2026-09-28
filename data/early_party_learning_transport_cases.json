@@ -249,6 +249,72 @@
         }
       ],
       "expected_dual_group0": 0
+    },
+    {
+      "id": "native-snes-equipped-pre-aura-to-ds",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-foodcap-pre-aura.srm",
+        "sha256": "25c78c2d36d95a2cc6fc487482906c50f7bd627f824155a7b1053e17a946e97b",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/household-precat-game-saved.sav",
+        "sha256": "cebe7d89abb7bfe176f30c2347cb5db3a15aeea497944c779b434cdb0793a078",
+        "slot": 1
+      },
+      "profile": "chrono_trigger.ds.source_inventory",
+      "expected_ordinary_counts": {
+        "1": 1
+      },
+      "expected_first_two_characters": [
+        {
+          "learned_count": 1,
+          "single_mask": 128,
+          "total_tp": 10,
+          "next_tech_tp": 84
+        },
+        {
+          "learned_count": 0,
+          "single_mask": 0,
+          "total_tp": 9,
+          "next_tech_tp": 1
+        }
+      ],
+      "expected_dual_group0": 0
+    },
+    {
+      "id": "native-snes-equipped-post-aura-to-ds",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-foodcap-post-aura.srm",
+        "sha256": "cef6c1e115de287674452af1d06ecd127820d808ed90ff19286fa85971f3253c",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/household-precat-game-saved.sav",
+        "sha256": "cebe7d89abb7bfe176f30c2347cb5db3a15aeea497944c779b434cdb0793a078",
+        "slot": 1
+      },
+      "profile": "chrono_trigger.ds.source_inventory",
+      "expected_ordinary_counts": {
+        "1": 1
+      },
+      "expected_first_two_characters": [
+        {
+          "learned_count": 1,
+          "single_mask": 128,
+          "total_tp": 11,
+          "next_tech_tp": 83
+        },
+        {
+          "learned_count": 1,
+          "single_mask": 128,
+          "total_tp": 10,
+          "next_tech_tp": 49
+        }
+      ],
+      "expected_dual_group0": 128
     }
   ]
 }

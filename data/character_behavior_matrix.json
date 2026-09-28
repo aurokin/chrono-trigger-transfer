@@ -98,7 +98,8 @@
       "existing_evidence": [
         "SNES equipment and save-copy code establishes that bag counts exclude equipped items.",
         "Source-exact ordinary inventory and representable loadouts are implemented; this alone does not prove every runtime equip/remove path.",
-        "Native SNES purchase/equip of one Iron Blade conserves bag-plus-equipped quantities: purchased02 enters bag then equips, and old01 returns to bag. Attack cache9\u219211; the settled merchant interaction separately changes trial55:84\u219295. No isolated equip reload or converted comparison is claimed."
+        "Native SNES purchase/equip of one Iron Blade conserves bag-plus-equipped quantities: purchased02 enters bag then equips, and old01 returns to bag. Attack cache9\u219211; the settled merchant interaction separately changes trial55:84\u219295. No isolated equip reload or converted comparison is claimed.",
+        "Native DS Bronze Blade is the shared item02 at350G; purchase/equip conserves bag-plus-equipped quantities and attack9\u219211. The settled Sorry dialogue retains trial55DD and all events. The different SNES choice/history is not compared as equal; immediate isolated reload and converted actions remain open."
       ],
       "next_experiment": "With a spare copy and two compatible characters, equip/remove/swap one shared item before and after conversion.",
       "acceptance": [
@@ -122,7 +123,8 @@
         "Independent native SNES and DS funding branches learn Crono Cyclone (count0\u21921, mask00\u219280) from one remaining TP. Healed ordinary pre/post saves freshly reload, retaining the eight known DS character differences. File-only checkpoint conversions pass; converted learning remains open.",
         "One native DS Cyclone menu/action deducts exactly2MP from Crono, leaves Marle MP unchanged and retains the deduction through battle settlement. Subsequent healing means no unhealed spent-MP disk reload is claimed.",
         "Native DS Marle learns Aura at totalTP10, followed by Aura Whirl in the same battle; pre/post normal saves freshly reload. Single count0\u21921, single mask00\u219280 and dual group0 mask00\u219280 are recorded separately from action selection.",
-        "A separate native SNES branch buys and equips Iron Blade, learns Cyclone, then selects it normally: Crono MP10\u21928 persists through battle settlement while Marle14 stays unchanged. A later healed checkpoint freshly reloads; this does not establish unhealed spent-MP disk retention."
+        "A separate native SNES branch buys and equips Iron Blade, learns Cyclone, then selects it normally: Crono MP10\u21928 persists through battle settlement while Marle14 stays unchanged. A later healed checkpoint freshly reloads; this does not establish unhealed spent-MP disk retention.",
+        "Native SNES Marle independently learns Aura and Aura Whirl in one ordinary battle and retains the coupled state through healed pre/post normal-save reloads. Her TP9\u219210/remaining1\u219249; Crono is already learned and oneTP ahead in this equipped branch."
       ],
       "next_experiment": "Cross the next naturally reachable single-tech threshold on an uninterrupted native and converted route, then actually use the learned tech.",
       "acceptance": [
@@ -144,7 +146,9 @@
         "The first eleven bytes of all116 shared tech descriptors match.",
         "Fire Whirl menu visibility exists; it is not proof of dual-tech combat use or later learning.",
         "A bounded DS caller audit binds current-battle menu membership and separate MP deductions: Aura Whirl costs Crono2 and Marle1 without discounts. Complete readiness/status paths remain open.",
-        "Native DS Aura/Aura Whirl learning persists through a normal save and fresh reload. One ordinary Aura Whirl selection uses tech39 with Marle/Crono participants, deducts Crono2/Marle1MP through settlement, and heals Crono87\u219296HP; Marle remains full87HP. No unhealed spent-MP disk reload or converted-use claim."
+        "Native DS Aura/Aura Whirl learning persists through a normal save and fresh reload. One ordinary Aura Whirl selection uses tech39 with Marle/Crono participants, deducts Crono2/Marle1MP through settlement, and heals Crono87\u219296HP; Marle remains full87HP. No unhealed spent-MP disk reload or converted-use claim.",
+        "The bounded SNES use audit independently binds learned-mask/current-slot menu membership, per-slot MP and partner-readiness checks, queued action validation and separate participant deductions. An exact-MP validation branch is preserved rather than simplified to a universal status predicate. Full lifecycle behavior remains open.",
+        "Native SNES Aura Whirl use selects39, maps action participants[1,0,FF] separately from battle[0,1,FF], charges Crono2/Marle1MP, and heals Marle62\u219287. Normal unhealed save and fresh reload retain actual HP59/87 and MP10/15 in ten exact regions. Paired native controls do not close converted use or participant-removal paths."
       ],
       "next_experiment": "Learn the first available shared dual technique through normal participant learning, use it in battle, then remove and restore one participant.",
       "acceptance": [
@@ -177,7 +181,8 @@
           "first_dual.caller"
         ],
         "caller_evidence": "data/aura_whirl_learning_evidence.json",
-        "use_evidence": "data/aura_whirl_use_evidence.json"
+        "use_evidence": "data/aura_whirl_use_evidence.json",
+        "snes_use_evidence": "data/aura_whirl_snes_use_evidence.json"
       },
       "native_controls": "data/early_party_learning_controls.json"
     },

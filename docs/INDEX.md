@@ -94,6 +94,8 @@ validation results do not establish that gameplay has been tested.
   ordinary purchase/equip accounting and later checkpoint retention.
 - [Aura Whirl learning callers](../data/aura_whirl_learning_evidence.json):
   bounded post-battle participant and learned-bit paths in both games.
+- [Aura Whirl SNES use audit](../data/aura_whirl_snes_use_evidence.json):
+  menu membership, partner checks, queued action and per-participant MP costs.
 - [Aura Whirl DS use audit](../data/aura_whirl_use_evidence.json):
   current-battle menu membership, MP checks and separate participant deductions.
 - [Isolated runtime build qualification](../data/runtime_control_reliability_evidence.json):

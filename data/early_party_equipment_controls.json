@@ -130,6 +130,84 @@
           "outcome": "Equipped02 and spare01 persist; fresh reload matches all ten mapped regions. This is later retention, not an isolated immediate equip reload."
         }
       ]
+    },
+    {
+      "id": "native-ds-bronze-blade-purchase-equip",
+      "platform": "ds",
+      "report": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-foodcap-equipment-report.json",
+        "sha256": "4c05254012535aeb28a84eceded805f8cab474017e9153970fcf5e8c5efae34e"
+      },
+      "baseline": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/household-precat-game-saved.sav",
+        "sha256": "cebe7d89abb7bfe176f30c2347cb5db3a15aeea497944c779b434cdb0793a078"
+      },
+      "restore": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-foodcap-lineage.json",
+        "sha256": "4c5905c9b6f6513d1f6251d2ce83bf0d07209d595483b97fc61d47bf8cd8d166"
+      },
+      "purchase": {
+        "name": "Bronze Blade",
+        "price_gold": 350,
+        "quantity": 1,
+        "gold_before": 430,
+        "gold_after": 80,
+        "shared_item_id": 2,
+        "inventory_delta": [
+          {
+            "offset": 0,
+            "before": 0,
+            "after": 2
+          },
+          {
+            "offset": 2,
+            "before": 0,
+            "after": 1
+          }
+        ]
+      },
+      "equip": {
+        "old_weapon_id": 1,
+        "new_weapon_id": 2,
+        "old_weapon_bag_before": 0,
+        "old_weapon_bag_after": 1,
+        "new_weapon_bag_before": 1,
+        "new_weapon_bag_after": 0,
+        "inventory_delta": [
+          {
+            "offset": 0,
+            "before": 2,
+            "after": 1
+          }
+        ],
+        "full_character_delta": [
+          {
+            "offset": 50,
+            "before": 1,
+            "after": 2
+          },
+          {
+            "offset": 75,
+            "before": 9,
+            "after": 11
+          }
+        ],
+        "visible_attack_before": 9,
+        "visible_attack_after": 11
+      },
+      "incidental_dialogue": {
+        "choice": "Sorry.",
+        "settled_full512_event_delta": [],
+        "retained_trial55": "DD",
+        "qualification": "Different native dialogue choice and trial ancestry from the SNES control; no cross-platform event equality is claimed."
+      },
+      "limits": [
+        "Prematurely named native-foodcap-shop-settled is an INTERMEDIATE By the way dialogue, not settlement; preserved unchanged.",
+        "Normal down/left/down movement was attempted during that blocking dialogue; those acknowledged inputs did not complete exit. Actual visible Sorry choice and final no-dialogue screenshot113134 precede accepted settlement capture.",
+        "Full512 events unchanged only at final native-foodcap-shop-dialogue-settled; preexisting trial55DD retained.",
+        "All bag and equipment changes are game-written via normal Shop/Equip UI. No raw writes, cheats, savestates or fast forward.",
+        "This upgrade is part of clean food-cap funding; no independent equipment save/reload or damage-speed claim yet."
+      ]
     }
   ],
   "file_checks": [
@@ -156,6 +234,30 @@
         "sha256": "a001d99b5bd2dfacc455ad3e1bac5018c972027e59521b249c8cc631523b1e58"
       },
       "outcome": "Selected participants, mapped equipment and tech state match source; one spare Wood Sword is retained, with complete target events and unowned bytes preserved. No converted gameplay acceptance."
+    },
+    {
+      "phase": "pre-Aura",
+      "verification": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/learning-file-checks/snes-equipped-pre-aura/verification.json",
+        "sha256": "4561da81755dff27a19d7a3f6439fd0ed1b018205ab20632b6fca44fd9af192a"
+      },
+      "player_parity": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/learning-file-checks/snes-equipped-pre-aura/player-parity.json",
+        "sha256": "96680c5f8daa7863e82c2553bb420ecd9e3564c66bc0533149a507f19e9e92e9"
+      },
+      "outcome": "Selected participants, mapped equipment and shared tech state match source; one spare Wood Sword is retained, with complete target events and unowned bytes preserved. No converted gameplay acceptance."
+    },
+    {
+      "phase": "post-Aura",
+      "verification": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/learning-file-checks/snes-equipped-post-aura/verification.json",
+        "sha256": "9987be1a1cfea6d8dad4030f41fea3ed79fb4912a901ae122ce41d7ad6851436"
+      },
+      "player_parity": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/learning-file-checks/snes-equipped-post-aura/player-parity.json",
+        "sha256": "b4819d71f5232e4bddabc2f16b8635e87cc8156d2d2ababa486d1810cd7b110f"
+      },
+      "outcome": "Selected participants, mapped equipment and shared tech state match source; one spare Wood Sword is retained, with complete target events and unowned bytes preserved. No converted gameplay acceptance."
     }
   ]
 }

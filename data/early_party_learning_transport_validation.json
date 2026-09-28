@@ -2,10 +2,10 @@
   "version": 1,
   "date": "2026-09-28",
   "scope": "Public-CLI file conversions of native learning checkpoints. No converted learning, battle use or fresh-runtime acceptance is claimed.",
-  "case_count": 8,
+  "case_count": 10,
   "cases_manifest": {
     "path": "data/early_party_learning_transport_cases.json",
-    "sha256": "2fb6aa98b6091e3b9744e1b83a99221d9598451de62a6b621a91ab23ae06ffb7"
+    "sha256": "264a050ef36cddec46b43b31c2c8f8a28477a427b130bb9e5b67436ab85f9e8a"
   },
   "methods": [
     {
@@ -239,6 +239,64 @@
       "output": {
         "path": "local-data/runtime-probe/fair-resources-20260928/learning-file-checks/snes-equipped-post-cyclone/output.sav",
         "sha256": "80f66f5879ab88380a1ef2e3777f08708f1584f1de1bb0d7ade6dff85870a004"
+      },
+      "result": {
+        "loss_free": true,
+        "all_changes_declared": true,
+        "selected_checksum_valid": true,
+        "all512_target_event_bytes_retained": true,
+        "shared_counts_masks_magic_and_tp_equal_source": true,
+        "other_slots_and_unowned_bytes_unchanged": true,
+        "source_and_template_unchanged": true
+      }
+    },
+    {
+      "id": "native-snes-equipped-pre-aura-to-ds",
+      "direction": "snes-to-ds",
+      "verification": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/learning-file-checks/snes-equipped-pre-aura/verification.json",
+        "sha256": "4561da81755dff27a19d7a3f6439fd0ed1b018205ab20632b6fca44fd9af192a"
+      },
+      "source": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-foodcap-pre-aura.srm",
+        "sha256": "25c78c2d36d95a2cc6fc487482906c50f7bd627f824155a7b1053e17a946e97b"
+      },
+      "template": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/household-precat-game-saved.sav",
+        "sha256": "cebe7d89abb7bfe176f30c2347cb5db3a15aeea497944c779b434cdb0793a078"
+      },
+      "output": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/learning-file-checks/snes-equipped-pre-aura/output.sav",
+        "sha256": "11d105325658b4dfea94f466e583651cfc505f7dbc8a687b103e9a10a1e8245d"
+      },
+      "result": {
+        "loss_free": true,
+        "all_changes_declared": true,
+        "selected_checksum_valid": true,
+        "all512_target_event_bytes_retained": true,
+        "shared_counts_masks_magic_and_tp_equal_source": true,
+        "other_slots_and_unowned_bytes_unchanged": true,
+        "source_and_template_unchanged": true
+      }
+    },
+    {
+      "id": "native-snes-equipped-post-aura-to-ds",
+      "direction": "snes-to-ds",
+      "verification": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/learning-file-checks/snes-equipped-post-aura/verification.json",
+        "sha256": "9987be1a1cfea6d8dad4030f41fea3ed79fb4912a901ae122ce41d7ad6851436"
+      },
+      "source": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-foodcap-post-aura.srm",
+        "sha256": "cef6c1e115de287674452af1d06ecd127820d808ed90ff19286fa85971f3253c"
+      },
+      "template": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/household-precat-game-saved.sav",
+        "sha256": "cebe7d89abb7bfe176f30c2347cb5db3a15aeea497944c779b434cdb0793a078"
+      },
+      "output": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/learning-file-checks/snes-equipped-post-aura/output.sav",
+        "sha256": "48d477035afce4753ca2077c93ad43c236b03be05b4e79021869b2e9dd28f813"
       },
       "result": {
         "loss_free": true,

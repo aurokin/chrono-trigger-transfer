@@ -1,0 +1,261 @@
+{
+  "scope": "Bounded static SNES Aura Whirl combat menu and MP-use path. No runtime operated, no save/ROM edits and no new native acceptance.",
+  "source": {
+    "path": "local-data/roms/chrono-trigger/snes/Chrono Trigger (USA) [SNES].sfc",
+    "sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9"
+  },
+  "spans": [
+    {
+      "cpu_start": "0xfdb22e",
+      "end_exclusive": "0xfdb2a3",
+      "rom_offset": "0x3db22e",
+      "sha256": "a96e3ad396adce781fbe1818729a4505c85e2d522c59bd0489567978a4d5837f",
+      "role": "Current battle identity initialization and char-ID-to-slot map",
+      "encoded_annotated_instructions_checked": 56,
+      "encoded_annotated_bytes_checked": 117
+    },
+    {
+      "cpu_start": "0xfdae99",
+      "end_exclusive": "0xfdaec4",
+      "rom_offset": "0x3dae99",
+      "sha256": "07e3b75b3c386836e4d7cfeb5bcf4bd105829469c1e12a3ce7ecbdb0b99d0f35",
+      "role": "Accessory cache copies; labels claiming character IDs are incorrect",
+      "encoded_annotated_instructions_checked": 14,
+      "encoded_annotated_bytes_checked": 34
+    },
+    {
+      "cpu_start": "0xc1fb55",
+      "end_exclusive": "0xc1fb84",
+      "rom_offset": "0x1fb55",
+      "sha256": "0e15b449378537ae0c347ad3c6c5c24064da89ae1063807cba6fd22d7d6840ae",
+      "role": "Battle setup invokes tech builders for all three slots",
+      "encoded_annotated_instructions_checked": 16,
+      "encoded_annotated_bytes_checked": 47
+    },
+    {
+      "cpu_start": "0xc1ca1a",
+      "end_exclusive": "0xc1cb48",
+      "rom_offset": "0x1ca1a",
+      "sha256": "af86b46e5519d73110b242fb41b8efb94e6d461277a881f11a5457a470e95f11",
+      "role": "Dual menu membership and per-slot cost entries",
+      "encoded_annotated_instructions_checked": 146,
+      "encoded_annotated_bytes_checked": 302
+    },
+    {
+      "cpu_start": "0xc1cb48",
+      "end_exclusive": "0xc1cbc3",
+      "rom_offset": "0x1cb48",
+      "sha256": "f066bbf2dc47b27c01a592de4f60bf2b555691ef648b29605e39c6b7c6f76fcd",
+      "role": "Constituent MP getters and participant table loader",
+      "encoded_annotated_instructions_checked": 57,
+      "encoded_annotated_bytes_checked": 123
+    },
+    {
+      "cpu_start": "0xc1cbf6",
+      "end_exclusive": "0xc1cc3e",
+      "rom_offset": "0x1cbf6",
+      "sha256": "de1f84d15e003f9ab1eee9bb1cbff02e0b47554eef7ad74cb6e0343fdc207da2",
+      "role": "Accessory rounding and dual menu per-slot cost storage",
+      "encoded_annotated_instructions_checked": 28,
+      "encoded_annotated_bytes_checked": 60
+    },
+    {
+      "cpu_start": "0xc10d89",
+      "end_exclusive": "0xc10ddc",
+      "rom_offset": "0x10d89",
+      "sha256": "80eb6385a45a340c6a257abd1c8a9bb1ecc6dca70a483b3bf0b2755f9d94d311",
+      "role": "Selected entry copied into menu working fields",
+      "encoded_annotated_instructions_checked": 33,
+      "encoded_annotated_bytes_checked": 83
+    },
+    {
+      "cpu_start": "0xc10f06",
+      "end_exclusive": "0xc1104e",
+      "rom_offset": "0x10f06",
+      "sha256": "6bd219199a3df1cd7b71f9512d1ec70d437f3697db58b2dfd3b518f6a1c07075",
+      "role": "Visible menu MP/readiness checks and unavailable flag",
+      "encoded_annotated_instructions_checked": 141,
+      "encoded_annotated_bytes_checked": 301
+    },
+    {
+      "cpu_start": "0xc11368",
+      "end_exclusive": "0xc1138f",
+      "rom_offset": "0x11368",
+      "sha256": "c35518a7e98e586eb65eea316f3f1cc70c3c267aaa0f700c50de4b5135dcea28",
+      "role": "Confirmation rejects unavailable entry and invalid target",
+      "encoded_annotated_instructions_checked": 12,
+      "encoded_annotated_bytes_checked": 33
+    },
+    {
+      "cpu_start": "0xc1161a",
+      "end_exclusive": "0xc1174e",
+      "rom_offset": "0x1161a",
+      "sha256": "0c8ccd727ae156eda1c59a6829e480911ce411da6788b5cc38e8e10a4f1166d8",
+      "role": "Target confirmation commits queued tech action and consumes partner slots",
+      "encoded_annotated_instructions_checked": 119,
+      "encoded_annotated_bytes_checked": 294
+    },
+    {
+      "cpu_start": "0xc1bb47",
+      "end_exclusive": "0xc1bc21",
+      "rom_offset": "0x1bb47",
+      "sha256": "29448c67cdb2b277655cc936f6f3a1236ea42ff734a82203cec62182c94548a0",
+      "role": "Queued action loads tech, validates and deducts participant MP",
+      "encoded_annotated_instructions_checked": 82,
+      "encoded_annotated_bytes_checked": 203
+    },
+    {
+      "cpu_start": "0xc1bf79",
+      "end_exclusive": "0xc1bf85",
+      "rom_offset": "0x1bf79",
+      "sha256": "74a6ca576492534ba1e03a9aea012549365608a0283589625423d1c5f89366a8",
+      "role": "Player tech preparation dispatch",
+      "encoded_annotated_instructions_checked": 4,
+      "encoded_annotated_bytes_checked": 8
+    },
+    {
+      "cpu_start": "0xc1c1dd",
+      "end_exclusive": "0xc1c238",
+      "rom_offset": "0x1c1dd",
+      "sha256": "8d580f3d70f909f78e660d188ea047f97fe4b9d98dc1d613a2697ccabb51cbd0",
+      "role": "Preliminary acting-slot status/target gates",
+      "encoded_annotated_instructions_checked": 39,
+      "encoded_annotated_bytes_checked": 81
+    },
+    {
+      "cpu_start": "0xc1d523",
+      "end_exclusive": "0xc1d584",
+      "rom_offset": "0x1d523",
+      "sha256": "ae9d9c2c8a0d1357665b898c7883a3c2c720479a213582e5d0e8ee725e86e5bc",
+      "role": "Execution loads participants and invokes MP validator",
+      "encoded_annotated_instructions_checked": 37,
+      "encoded_annotated_bytes_checked": 87
+    },
+    {
+      "cpu_start": "0xc1d74f",
+      "end_exclusive": "0xc1d7c4",
+      "rom_offset": "0x1d74f",
+      "sha256": "ebbd8e1ddfef4c0d8fe56982c50582845e09c01837457675706d98eae89bec44",
+      "role": "Exact participant MP validation, including equal-MP branch",
+      "encoded_annotated_instructions_checked": 51,
+      "encoded_annotated_bytes_checked": 110
+    },
+    {
+      "cpu_start": "0xc1b1cd",
+      "end_exclusive": "0xc1b1ec",
+      "rom_offset": "0x1b1cd",
+      "sha256": "96917caf697bef7e970004b6358494d916e653cccd5606d770ff5b263963be28",
+      "role": "Producer for per-slot inhibition A0D1",
+      "encoded_annotated_instructions_checked": 10,
+      "encoded_annotated_bytes_checked": 24
+    },
+    {
+      "cpu_start": "0xc1cc71",
+      "end_exclusive": "0xc1cccb",
+      "rom_offset": "0x1cc71",
+      "sha256": "a244c0b228a6f66df81db5c4fb32bf3c98d9c0d2c9f7e98193264648ac0d93bc",
+      "role": "Per-participant MP deduction",
+      "encoded_annotated_instructions_checked": 44,
+      "encoded_annotated_bytes_checked": 90
+    },
+    {
+      "cpu_start": "0xcc1e5e",
+      "end_exclusive": "0xcc1e69",
+      "rom_offset": "0xc1e5e",
+      "sha256": "e17465c2c8c67fc22f9f1649932a2decb120e4f8353491a19c9617a07eb820aa",
+      "role": "Tech39 eleven-byte descriptor",
+      "encoded_annotated_instructions_checked": 0,
+      "encoded_annotated_bytes_checked": 0
+    },
+    {
+      "cpu_start": "0xcc250e",
+      "end_exclusive": "0xcc2511",
+      "rom_offset": "0xc250e",
+      "sha256": "b7ae7729555ec6829c579c2602edc6cb94b4ed3d820ddda0a45ac54030f8a53d",
+      "role": "Descriptor participant row25: Marle,Crono,unused",
+      "encoded_annotated_instructions_checked": 0,
+      "encoded_annotated_bytes_checked": 0
+    },
+    {
+      "cpu_start": "0xcc253b",
+      "end_exclusive": "0xcc2545",
+      "rom_offset": "0xc253b",
+      "sha256": "c7a9b595aef580a5d8495356b6b6a9f1a72a874ccc9537b0b758a032257d5aa3",
+      "role": "Base MP cost entries0,1,9",
+      "encoded_annotated_instructions_checked": 0,
+      "encoded_annotated_bytes_checked": 0
+    },
+    {
+      "cpu_start": "0xfda84f",
+      "end_exclusive": "0xfda855",
+      "rom_offset": "0x3da84f",
+      "sha256": "de3d79c50f629dac9419d5a3e3b030987654679a5d4870ac370ad3bfcecc6f9b",
+      "role": "Per-slot tech-entry buffer pointers",
+      "encoded_annotated_instructions_checked": 0,
+      "encoded_annotated_bytes_checked": 0
+    },
+    {
+      "cpu_start": "0xc1da31",
+      "end_exclusive": "0xc1da37",
+      "rom_offset": "0x1da31",
+      "sha256": "b97235108b4c9bf4dbe0a09df8937a168ebae010be9e6a782c0a8357d158a635",
+      "role": "Validator constituent cost getter jump table",
+      "encoded_annotated_instructions_checked": 0,
+      "encoded_annotated_bytes_checked": 0
+    }
+  ],
+  "reused_evidence": [
+    {
+      "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/character-candidates-v2.json",
+      "sha256": "db6ab442aa85369efb11ad4b96e47bf0114a03a1de8c2d843349d5184efcca29"
+    },
+    {
+      "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/aura-whirl-caller-audit.json",
+      "sha256": "f0b5b97a9633fa750843c970df803acb82f02e52da0b91e23e387b348bd43289"
+    },
+    {
+      "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/aura-whirl-use-audit.json",
+      "sha256": "7564d996513b7827d202e17a3ab7ec955e51c3e2a54456171cab4c1d49e72d29"
+    }
+  ],
+  "identity_and_data": {
+    "descriptor": "Tech0x39 is eleven bytes at CC1E5E:25 00 40 00 00 09 81 80 00 00 00. Byte0&7F selects row25 at CC250E, bytes01 00 FF. Those are character IDs Marle,Crono,unused, not current battle slot order.",
+    "costs": "Descriptor bytes5..7 masked7F are09,01,00. CC253B MP table yields1,2,0. Thus ordinary Aura Whirl charges Marle1MP and Crono2MP, independently of party ordering.",
+    "current_participants": "FDB26C..27E initializes byte identities7EAEFF..AF01 from the first three roster entries7E2980..82, skipping negative entries. FDB284..2A1 fills7EB1BE..C4 withFF then writes each valid character ID\u2192battle slot. This establishes initial current-battle mapping, not every later death/revive/removal update.",
+    "accessories": "FDAE99..EC3 copies work accessory bytes7E5E57,5ED7,5F57 to7EB3BA..BC. These are accessories, not character IDs, despite misleading reference labels/comments. Existing character evidence binds the work-record equipment layout."
+  },
+  "menu_path": {
+    "construction": "C1FB55..FB83 refreshes accessory cache, clears tech-entry buffers and invokes single/dual/triple builders for slots0,1,2. C1CA1A..CB47 builds dual entries from learned masks7E283E onward. For Aura39, group0 bit80 must be set; requesting slot identity must not beFF, both descriptor participants must have nonnegative7EB1BE mappings, and requesting slot must match one of them.",
+    "entry_layout": "FDA84F pointers are1A80,1B0C,1B98. Dual entries start at buffer+46, seven bytes each. First Aura entry for slot0 is7E1AC6; slot1 is7E1B52. Entry+0 tech ID,+1 target mode,+2 target flags/unavailable80,+3 slot0 MP,+4 other-partner slot OR F0,+5 slot1 MP,+6 slot2 MP. Unused MP slots areFF. Aura is first retained dual on these early-party controls.",
+    "cost_display": "C1CAC9..CAE1 invokes constituent cost getters and C1CC0B maps each participant character ID to battle slot, chooses that slot accessory and writes its discounted entry cost.",
+    "ui_availability": "C10F06..22 copies all three current MP words. C10F7C..FB0 rejects any nonnegative entry cost exceeding that slot MP. C10FB1..FD4 checks packed other-partner slots through C1103E:7EA6D9[partner] must be nonnegative, and7EA0D1[index obtained there] must be0. C10FD5..FE0 additionally requires acting-slot7EA0D1==0. Pass clears entry+2 bit80; failure sets it. Special tech74 branch is irrelevant to39.",
+    "confirmation": "C10DB2..DC1 copies entry ID to7E9EE3 and availability/target flags to7E9EE5. C1136E..7F rejects high-bit unavailable and requires a valid target. C11656..83 consumes packed partner ready slots and records tech command20 plus selected tech from9EE3. The complete upstream ATB scheduler and all target selection modes are outside this audit."
+  },
+  "action_path": {
+    "queued": "C1BB47..BB88 obtains queued tech at action-record+6 and writes7EB18C, then C1C1DD validates the actor and targets. C1BBD4 callsC1BF79\u2192C1D523, which reloads descriptor participants into7EB2EA..EC and runsC1D74F. C1BBD7..DF requires both7EAF23 and7EB3C8==0 before charges.",
+    "preliminary_status": "For the acting slot, C1C200..C228 rejects work+1D bit80,+1E mask86,+1F mask18,(+21|+26) bit80. Status names, all targeting branches and lifecycle provenance are not assigned by this report.",
+    "participant_validation": "C1D74F..D7C3 skipsFF participant IDs, maps each throughB1BE, rejects nonzeroA0D1[slot], gets that constituent MP cost and applies that slot accessory discount. If cost>current MP it fails; cost==current MP jumps directly to the next participant. Only when cost<MP does this routine additionally test work+1E bit08. C1B1CD..EB producesA0D1 from work+1E bit08 when work+1D bit80 is clear, so do not turn the equality branch into a claimed native status bypass. Failure writesB3C8=FF; success0.",
+    "deduction": "C1BBF7..BC1B calls all three constituent cost getters thenC1CC71 with the matchingB2EA/B/C character ID. FF is skipped; ID maps throughB1BE, slot accessoryB3BA/BB/BC adjusts cost, and the helper subtracts from u16MP5E34/5EB4/5F34. No clamp exists in this subtraction helper; validated caller context matters. Charges precedeC1AC57 action result commit.",
+    "discounts": "C1CBF6..CC0A: accessoryA2 returnsceil(cost/2), A3 returnsceil(cost/4) through two rounded halves, others unchanged. These correspond to Silver/Gold Stud in reused candidate evidence. Unlike the DS helper, this inspected SNES helper has no3029-equivalent third item branch."
+  },
+  "capture_markers": {
+    "party": "Current identity bytes7EAEFF..AF01; ID\u2192slot bytes7EB1BE..C4. Do not infer these from tech participant order.",
+    "learned": "7E283E&80 for first dual group.",
+    "menu": "7E95D5 acting slot;7E9EE3 selected tech39;7E9EE5 bit80 must be clear for confirm. First early-party Aura entry7E1AC6(slot0) or7E1B52(slot1). Partner-ready array7EA6D9..DB and inhibition7EA0D1..D3 are useful diagnostics, not an all-path readiness certificate.",
+    "action": "7EB18C executing tech39;7EB2EA..EC expected01,00,FF;7EB3C8 and7EAF23 expected0 at accepted action.",
+    "work": "Battle work base7E5E2D+80*slot. HP u16+3; MP u16+7; accessory byte+2A, cached at7EB3BA+slot.",
+    "ordinary_test": "Both living Crono and Marle, learned bit80, normal clear status and visibly ready command gauges; noA2/A3; CronoMP>=2, MarleMP>=1. Capture menu availability, selected39, participant order/mappings, HP/MP immediately before and after, visible healing and normal settlement. Save/reload acceptance requires its own actual native control; healed later saves do not prove unhealed MP retention."
+  },
+  "limits": [
+    "No native SNES use success is asserted by this static report.",
+    "All death, revival, mid-battle roster changes, scheduler timing and target exceptions remain untraced.",
+    "Static descriptor/learned/menu membership is not by itself runtime usability.",
+    "No converted-use acceptance or additional planner ownership follows."
+  ],
+  "version": 1,
+  "date": "2026-09-28",
+  "audit": {
+    "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/snes-aura-whirl-use-audit.json",
+    "sha256": "ac103f97000f49e1565f3a60359d9b4de04aab3fea92523068701f6a09572551"
+  }
+}

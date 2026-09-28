@@ -310,8 +310,12 @@ The [household controls](../../data/fair_household_native_controls.json) add
 independent first/repeat 10- and 40-point prizes on both platforms. First wins
 set the Crono prize bits; repeats award two and ten food respectively. Normal
 pre-cat saves retain 90 points, 12 food and both prize bits after fresh reload.
-Native cat-prize and food-cap branches are still in progress; no household
-write capability follows from these observations.
+Both platforms also win the first cat and repeat 80-point prize. First wins
+set `5D:80` with additional count `53` unchanged; repeats add 25 food before
+the separate exterior consumption. Won-cat presence and bowl displays are
+recorded, then normal saves freshly reload at SNES 32 / DS 23 food. Earlier
+failed attempts and controller corrections remain in the evidence. Native
+food-cap branches are still in progress; no household write capability follows.
 
 ## Remaining acceptance
 

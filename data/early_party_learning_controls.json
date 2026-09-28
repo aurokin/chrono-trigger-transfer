@@ -681,6 +681,362 @@
         "This branch acquired Iron Blade normally and has Crono one TP ahead of Marle. Do not reuse the older cross-platform full-record equality claim for this branch.",
         "All mapped reload regions match; unusual native SNES names and incidental merchant trial history remain inherited."
       ]
+    },
+    {
+      "id": "native-snes-equipped-first-aura-and-aura-whirl",
+      "platform": "snes",
+      "status": "Native single/dual learning and pre/post reload complete; actual use recorded separately.",
+      "report": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-aura-report.json",
+        "sha256": "0ab36c21d4e48927e2556b0a0bc2ce5344904d778bf18540ac6d315cd56ac619"
+      },
+      "baseline": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-cyclone-use.srm",
+        "sha256": "663abcd4103fe3294f03b6e7b52d0fa8d253a61a3b4d0d7edb26437cc79f0024"
+      },
+      "prior_ancestry": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-equipped-learning-report.json",
+        "sha256": "c98e2d1713c42c12aff749f679fb342c37d3aded019730ead87219ed413996e9"
+      },
+      "saves": [
+        {
+          "save": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-foodcap-pre-aura.srm",
+            "sha256": "25c78c2d36d95a2cc6fc487482906c50f7bd627f824155a7b1053e17a946e97b"
+          },
+          "parse": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-foodcap-pre-aura-save.json",
+            "sha256": "e1f578fd38baf89a21c97559a5936f62a5042583858ec3a26e294b4bdce24db8"
+          },
+          "reload_comparison": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-foodcap-pre-aura-reload-candidate.json",
+            "sha256": "0dbb4a83de5fab02ba563be0d242d74a038568e14c2d4d239b4e795ff3c4235c"
+          }
+        },
+        {
+          "save": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-foodcap-post-aura.srm",
+            "sha256": "cef6c1e115de287674452af1d06ecd127820d808ed90ff19286fa85971f3253c"
+          },
+          "parse": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-foodcap-post-aura-save.json",
+            "sha256": "054e3b9332a430b5fa579aaa8cfaf3035efe5d7776fde6fe03ddd629fae7222c"
+          },
+          "reload_comparison": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-foodcap-post-aura-reload-candidate.json",
+            "sha256": "5cb796726009bb12b1078f8e0bd2b9175a06f075390987d874362015eaf15980"
+          }
+        }
+      ],
+      "observations": [
+        {
+          "label": "native-foodcap-pre-aura-healed",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-foodcap-pre-aura-healed-ram.json",
+            "sha256": "cbf05506f42b90f18d09f540c328c6e41139c55e0e94f98b7d87dfa551fc22d2"
+          },
+          "points": 170,
+          "household": {
+            "0x53": 0,
+            "0x5d": 1,
+            "0x5e": 1,
+            "0x5f": 22
+          },
+          "gold": 150,
+          "characters": [
+            {
+              "id": 0,
+              "hp": 96,
+              "mp": 12,
+              "level": 3,
+              "total_tp": 10,
+              "next_tech_tp": 84,
+              "learned_count": 1,
+              "single_mask": 128,
+              "weapon": 2
+            },
+            {
+              "id": 1,
+              "hp": 87,
+              "mp": 16,
+              "level": 3,
+              "total_tp": 9,
+              "next_tech_tp": 1,
+              "learned_count": 0,
+              "single_mask": 0,
+              "weapon": 17
+            }
+          ],
+          "dual0": 0,
+          "battle_hp_mp": null,
+          "action_markers": {}
+        },
+        {
+          "label": "native-foodcap-aura-learning-boundary",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-foodcap-aura-learning-boundary-ram.json",
+            "sha256": "1f2e71755bc6b33546e6deec517b45cc13a98e28ae1a211fda4de0a36eac8718"
+          },
+          "points": 170,
+          "household": {
+            "0x53": 0,
+            "0x5d": 1,
+            "0x5e": 1,
+            "0x5f": 22
+          },
+          "gold": 150,
+          "characters": [
+            {
+              "id": 0,
+              "hp": 96,
+              "mp": 12,
+              "level": 3,
+              "total_tp": 10,
+              "next_tech_tp": 84,
+              "learned_count": 1,
+              "single_mask": 128,
+              "weapon": 2
+            },
+            {
+              "id": 1,
+              "hp": 87,
+              "mp": 16,
+              "level": 3,
+              "total_tp": 9,
+              "next_tech_tp": 1,
+              "learned_count": 1,
+              "single_mask": 128,
+              "weapon": 17
+            }
+          ],
+          "dual0": 128,
+          "battle_hp_mp": [
+            [
+              61,
+              12
+            ],
+            [
+              74,
+              16
+            ]
+          ],
+          "action_markers": {
+            "battle_ids": "0001ff",
+            "executing_tech": "76",
+            "tech_participants": "01ffff",
+            "character_battle_slots": "0001ffffffffff",
+            "tech_validation": "00",
+            "action_rejection": "00",
+            "menu_tech": "00",
+            "menu_availability": "00"
+          }
+        },
+        {
+          "label": "native-foodcap-aura-learned-message",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-foodcap-aura-learned-message-ram.json",
+            "sha256": "7e822c041f66543098c79cfaf148e4a1057d1cd5c29e661f812e005f7ccf7145"
+          },
+          "points": 170,
+          "household": {
+            "0x53": 0,
+            "0x5d": 1,
+            "0x5e": 1,
+            "0x5f": 22
+          },
+          "gold": 150,
+          "characters": [
+            {
+              "id": 0,
+              "hp": 96,
+              "mp": 12,
+              "level": 3,
+              "total_tp": 10,
+              "next_tech_tp": 84,
+              "learned_count": 1,
+              "single_mask": 128,
+              "weapon": 2
+            },
+            {
+              "id": 1,
+              "hp": 87,
+              "mp": 16,
+              "level": 3,
+              "total_tp": 9,
+              "next_tech_tp": 1,
+              "learned_count": 1,
+              "single_mask": 128,
+              "weapon": 17
+            }
+          ],
+          "dual0": 128,
+          "battle_hp_mp": [
+            [
+              61,
+              12
+            ],
+            [
+              74,
+              16
+            ]
+          ],
+          "action_markers": {
+            "battle_ids": "0001ff",
+            "executing_tech": "76",
+            "tech_participants": "01ffff",
+            "character_battle_slots": "0001ffffffffff",
+            "tech_validation": "00",
+            "action_rejection": "00",
+            "menu_tech": "00",
+            "menu_availability": "00"
+          }
+        },
+        {
+          "label": "native-foodcap-aura-whirl-learned-message",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-foodcap-aura-whirl-learned-message-ram.json",
+            "sha256": "0d62f0ef2137b314502648880f859a5bae37217ce277e4e5581d4093060f9868"
+          },
+          "points": 170,
+          "household": {
+            "0x53": 0,
+            "0x5d": 1,
+            "0x5e": 1,
+            "0x5f": 22
+          },
+          "gold": 150,
+          "characters": [
+            {
+              "id": 0,
+              "hp": 96,
+              "mp": 12,
+              "level": 3,
+              "total_tp": 10,
+              "next_tech_tp": 84,
+              "learned_count": 1,
+              "single_mask": 128,
+              "weapon": 2
+            },
+            {
+              "id": 1,
+              "hp": 87,
+              "mp": 16,
+              "level": 3,
+              "total_tp": 9,
+              "next_tech_tp": 1,
+              "learned_count": 1,
+              "single_mask": 128,
+              "weapon": 17
+            }
+          ],
+          "dual0": 128,
+          "battle_hp_mp": [
+            [
+              61,
+              12
+            ],
+            [
+              74,
+              16
+            ]
+          ],
+          "action_markers": {
+            "battle_ids": "0001ff",
+            "executing_tech": "76",
+            "tech_participants": "01ffff",
+            "character_battle_slots": "0001ffffffffff",
+            "tech_validation": "00",
+            "action_rejection": "00",
+            "menu_tech": "00",
+            "menu_availability": "00"
+          }
+        },
+        {
+          "label": "native-foodcap-post-aura-healed",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-foodcap-post-aura-healed-ram.json",
+            "sha256": "5349543a8eb2882fea76f29a633fe2290ee1b8f0f337f56403941ae8b7b969d1"
+          },
+          "points": 185,
+          "household": {
+            "0x53": 0,
+            "0x5d": 1,
+            "0x5e": 1,
+            "0x5f": 22
+          },
+          "gold": 150,
+          "characters": [
+            {
+              "id": 0,
+              "hp": 96,
+              "mp": 12,
+              "level": 3,
+              "total_tp": 11,
+              "next_tech_tp": 83,
+              "learned_count": 1,
+              "single_mask": 128,
+              "weapon": 2
+            },
+            {
+              "id": 1,
+              "hp": 87,
+              "mp": 16,
+              "level": 3,
+              "total_tp": 10,
+              "next_tech_tp": 49,
+              "learned_count": 1,
+              "single_mask": 128,
+              "weapon": 17
+            }
+          ],
+          "dual0": 128,
+          "battle_hp_mp": null,
+          "action_markers": {}
+        }
+      ],
+      "outcome": {
+        "crono_total_tp": [
+          10,
+          11
+        ],
+        "crono_remaining_tp": [
+          84,
+          83
+        ],
+        "marle_total_tp": [
+          9,
+          10
+        ],
+        "marle_remaining_tp": [
+          1,
+          49
+        ],
+        "marle_learned_count": [
+          0,
+          1
+        ],
+        "marle_single_mask": [
+          "00",
+          "80"
+        ],
+        "dual_group0_mask": [
+          "00",
+          "80"
+        ],
+        "crono_learned_count_retained": 1,
+        "both_participants_alive_at_learning": true,
+        "victory_ui_hp": [
+          61,
+          74
+        ],
+        "both_learning_messages_visible": true,
+        "normal_pre_post_exact_reload_regions_each": 10
+      },
+      "notes": [
+        "Crono already meets his prerequisite; Marle learns Aura and completes the pair in the same battle.",
+        "This equipped branch has Crono oneTP ahead of Marle and different gear/history from DS. Only the stated transition is paired; no full cross-platform record equality.",
+        "No converted learning, participant-removal or death/revival acceptance."
+      ]
     }
   ],
   "reload_cases": "data/fair_household_reload_cases.json",
@@ -1111,6 +1467,332 @@
         "Ordinary lunch healed before the later normal-save checkpoint; no unhealed spent-MP disk reload claim.",
         "No converted gameplay, discounted cost or general readiness acceptance."
       ]
+    },
+    {
+      "id": "native-snes-aura-whirl-one-use",
+      "platform": "snes",
+      "report": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-aura-report.json",
+        "sha256": "0ab36c21d4e48927e2556b0a0bc2ce5344904d778bf18540ac6d315cd56ac619"
+      },
+      "ancestral_normal_save": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-foodcap-post-aura.srm",
+        "sha256": "cef6c1e115de287674452af1d06ecd127820d808ed90ff19286fa85971f3253c"
+      },
+      "selected_tech": 57,
+      "action_participants": [
+        1,
+        0,
+        255
+      ],
+      "battle_identities": [
+        0,
+        1,
+        255
+      ],
+      "battle_mp_before": [
+        12,
+        16
+      ],
+      "battle_mp_after": [
+        10,
+        15
+      ],
+      "settled_field_mp": [
+        10,
+        15
+      ],
+      "battle_hp_before": [
+        96,
+        62
+      ],
+      "battle_hp_after_healing": [
+        96,
+        87
+      ],
+      "settled_field_hp": [
+        59,
+        87
+      ],
+      "visible_menu_target_and_action": true,
+      "menu_unavailable_flag": 0,
+      "action_rejection_bytes": [
+        0,
+        0
+      ],
+      "observations": [
+        {
+          "label": "native-aura-whirl-use-selected",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-aura-whirl-use-selected-ram.json",
+            "sha256": "1480f0945a995c41e7ae146bf77bd7d3fb499c792a00c869f5188bcd31b62840"
+          },
+          "points": 185,
+          "household": {
+            "0x53": 0,
+            "0x5d": 1,
+            "0x5e": 1,
+            "0x5f": 22
+          },
+          "gold": 150,
+          "characters": [
+            {
+              "id": 0,
+              "hp": 96,
+              "mp": 12,
+              "level": 3,
+              "total_tp": 11,
+              "next_tech_tp": 83,
+              "learned_count": 1,
+              "single_mask": 128,
+              "weapon": 2
+            },
+            {
+              "id": 1,
+              "hp": 87,
+              "mp": 16,
+              "level": 3,
+              "total_tp": 10,
+              "next_tech_tp": 49,
+              "learned_count": 1,
+              "single_mask": 128,
+              "weapon": 17
+            }
+          ],
+          "dual0": 128,
+          "battle_hp_mp": [
+            [
+              96,
+              12
+            ],
+            [
+              62,
+              16
+            ]
+          ],
+          "action_markers": {
+            "battle_ids": "0001ff",
+            "executing_tech": "01",
+            "tech_participants": "00ffff",
+            "character_battle_slots": "0001ffffffffff",
+            "tech_validation": "00",
+            "action_rejection": "00",
+            "menu_tech": "39",
+            "menu_availability": "00"
+          }
+        },
+        {
+          "label": "native-aura-whirl-use-deduction",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-aura-whirl-use-deduction-ram.json",
+            "sha256": "5aa7b36a3689af4540b75a528655d64470a5b009412738dfd600e31933b1d810"
+          },
+          "points": 185,
+          "household": {
+            "0x53": 0,
+            "0x5d": 1,
+            "0x5e": 1,
+            "0x5f": 22
+          },
+          "gold": 150,
+          "characters": [
+            {
+              "id": 0,
+              "hp": 96,
+              "mp": 12,
+              "level": 3,
+              "total_tp": 11,
+              "next_tech_tp": 83,
+              "learned_count": 1,
+              "single_mask": 128,
+              "weapon": 2
+            },
+            {
+              "id": 1,
+              "hp": 87,
+              "mp": 16,
+              "level": 3,
+              "total_tp": 10,
+              "next_tech_tp": 49,
+              "learned_count": 1,
+              "single_mask": 128,
+              "weapon": 17
+            }
+          ],
+          "dual0": 128,
+          "battle_hp_mp": [
+            [
+              96,
+              10
+            ],
+            [
+              62,
+              15
+            ]
+          ],
+          "action_markers": {
+            "battle_ids": "0001ff",
+            "executing_tech": "39",
+            "tech_participants": "0100ff",
+            "character_battle_slots": "0001ffffffffff",
+            "tech_validation": "00",
+            "action_rejection": "00",
+            "menu_tech": "39",
+            "menu_availability": "00"
+          }
+        },
+        {
+          "label": "native-aura-whirl-use-effect",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-aura-whirl-use-effect-ram.json",
+            "sha256": "5b6293590d6e19677318f6d2d38e310b43146d65a6738ba657a3401b230e8f15"
+          },
+          "points": 185,
+          "household": {
+            "0x53": 0,
+            "0x5d": 1,
+            "0x5e": 1,
+            "0x5f": 22
+          },
+          "gold": 150,
+          "characters": [
+            {
+              "id": 0,
+              "hp": 96,
+              "mp": 12,
+              "level": 3,
+              "total_tp": 11,
+              "next_tech_tp": 83,
+              "learned_count": 1,
+              "single_mask": 128,
+              "weapon": 2
+            },
+            {
+              "id": 1,
+              "hp": 87,
+              "mp": 16,
+              "level": 3,
+              "total_tp": 10,
+              "next_tech_tp": 49,
+              "learned_count": 1,
+              "single_mask": 128,
+              "weapon": 17
+            }
+          ],
+          "dual0": 128,
+          "battle_hp_mp": [
+            [
+              96,
+              10
+            ],
+            [
+              87,
+              15
+            ]
+          ],
+          "action_markers": {
+            "battle_ids": "0001ff",
+            "executing_tech": "39",
+            "tech_participants": "0100ff",
+            "character_battle_slots": "0001ffffffffff",
+            "tech_validation": "00",
+            "action_rejection": "00",
+            "menu_tech": "39",
+            "menu_availability": "00"
+          }
+        },
+        {
+          "label": "native-aura-whirl-use-settled",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-aura-whirl-use-settled-ram.json",
+            "sha256": "bc6957f6f4b3c84a060dfde1c363730fec7648646a35b32e4c4670f217bf19dd"
+          },
+          "points": 200,
+          "household": {
+            "0x53": 0,
+            "0x5d": 1,
+            "0x5e": 1,
+            "0x5f": 22
+          },
+          "gold": 150,
+          "characters": [
+            {
+              "id": 0,
+              "hp": 59,
+              "mp": 10,
+              "level": 3,
+              "total_tp": 12,
+              "next_tech_tp": 82,
+              "learned_count": 1,
+              "single_mask": 128,
+              "weapon": 2
+            },
+            {
+              "id": 1,
+              "hp": 87,
+              "mp": 15,
+              "level": 3,
+              "total_tp": 11,
+              "next_tech_tp": 48,
+              "learned_count": 1,
+              "single_mask": 128,
+              "weapon": 17
+            }
+          ],
+          "dual0": 128,
+          "battle_hp_mp": [
+            [
+              59,
+              10
+            ],
+            [
+              87,
+              15
+            ]
+          ],
+          "action_markers": {
+            "battle_ids": "8001ff",
+            "executing_tech": "60",
+            "tech_participants": "282d37",
+            "character_battle_slots": "62515171507161",
+            "tech_validation": "54",
+            "action_rejection": "00",
+            "menu_tech": "80",
+            "menu_availability": "80"
+          }
+        }
+      ],
+      "unhealed_normal_save_and_reload": {
+        "save": {
+          "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-aura-whirl-use.srm",
+          "sha256": "c01aaae6ab022ea0bee33461ac906638a07ad78b89014afefb871cb48f04ddda"
+        },
+        "parse": {
+          "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-aura-whirl-use-save.json",
+          "sha256": "7c0d398a24c9449374ddd96d40502f1e710a824767d6ed6fc36bd30f8fa01c29"
+        },
+        "reload_comparison": {
+          "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-aura-whirl-use-reload-candidate.json",
+          "sha256": "dd79e6f463fb9b306f991e63eb722395ae10e98c98f8580b3e19b564a232d18b"
+        }
+      },
+      "reload_outcome": {
+        "exact_mapped_regions": 10,
+        "spent_mp_retained": [
+          10,
+          15
+        ],
+        "current_hp_retained": [
+          59,
+          87
+        ]
+      },
+      "limits": [
+        "The before-healing normal save and fresh reload retain the actual spent MP; later lunch is separate.",
+        "Post-action ordinary attacks/enemy actions precede settlement and reduce Crono HP96\u219259; that is not negative healing.",
+        "No discounted use, participant-removal, generic readiness or converted behavior is established."
+      ]
     }
-  ]
+  ],
+  "static_snes_dual_use": "data/aura_whirl_snes_use_evidence.json"
 }

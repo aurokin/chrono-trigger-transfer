@@ -384,9 +384,72 @@
         "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-marle-reload-process.json",
         "sha256": "435ad80c5d47d6c1cfa88f04d18fec26023c1302635a6503fe91e8cfd2398403"
       }
+    },
+    {
+      "platform": "ds",
+      "stage": "Return to 1000 AD; world before castle/trial",
+      "chapter": 39,
+      "map_id": 496,
+      "position": [
+        53,
+        29
+      ],
+      "gold": 3214,
+      "save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/return-1000ad-game-saved.sav",
+        "sha256": "7087c9b98cfd0aa058291669f49a1e53aa4b855a375d581a8ba3beaf4fdaf8db",
+        "slot": 1
+      },
+      "reload": "early-arc-native-ds-return-1000ad-world",
+      "process": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/return-1000ad-reload-process.json",
+        "sha256": "69bfbfced62bbb3ff94dd0bac1fa2153c53cc1f2910bf641fb24cfd9fc6d4466"
+      }
+    },
+    {
+      "platform": "ds",
+      "stage": "prison before parcel",
+      "chapter": 45,
+      "map_id": 71,
+      "position": [
+        17,
+        32
+      ],
+      "gold": 3214,
+      "save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/prison-before-parcel-game-saved.sav",
+        "sha256": "c5b376879917d33513be53a73bb409ca7a521a9c5097252fcb94f11a55d95f3c",
+        "slot": 1
+      },
+      "reload": "early-arc-native-ds-prison-before-parcel",
+      "process": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/prison-before-parcel-reload-detached-process.json",
+        "sha256": "d3d8f3f667bf36cba2d74953ffb6e40053870a0a8f0cccf67b79d22e96f42ca1"
+      }
+    },
+    {
+      "platform": "ds",
+      "stage": "prison after parcel",
+      "chapter": 45,
+      "map_id": 71,
+      "position": [
+        17,
+        32
+      ],
+      "gold": 3214,
+      "save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/prison-after-parcel-game-saved.sav",
+        "sha256": "8cc40ddbd9daccc51371ad15cd72bbcd9f74f4dcc7e806948d82183424820af7",
+        "slot": 1
+      },
+      "reload": "early-arc-native-ds-prison-after-parcel",
+      "process": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/prison-after-parcel-reload-process.json",
+        "sha256": "20d75d76eb77a537dde1267d5a63f06dd796db97bd5baddfd9dd2c4604991419"
+      }
     }
   ],
-  "remaining": "Native rescue, return, trial votes and prison award observations are in progress. Further checkpoints will extend this record. No equivalent-history claim: source fair choices and incidental route history deliberately differ.",
+  "remaining": "Native rescue, return, seven trial votes and first prison parcel with repeat checks are complete on both platforms. Resource caps, native household acceptance and broader history remain open. Source fair choices and incidental route history deliberately differ; no equivalent-history claim.",
   "metadata_review": {
     "path": "local-data/runtime-probe/early-arc-20260928/runtime-reliability/metadata-family-review.json",
     "sha256": "b87e902ffae60ba933965e8d3d721a0c5fb2a83394493f455a75da0240385b87"
@@ -1686,6 +1749,160 @@
         ],
         "interpretation": "Shelter consumed; two Tonics and one Ether gained during the battle-containing return interval; Gate Key gained. No optional pickups are claimed. Individual battle-drop attribution was not captured."
       }
+    },
+    "ds": {
+      "report": {
+        "path": "local-data/runtime-probe/early-arc-20260928/native-marle-audit/ds-return.json",
+        "sha256": "eba7c38fe58278bc7d9109fff82cf90f65b6fe14472aece5ce0678f4da27f153"
+      },
+      "method": {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/early-arc-20260928/curate-ds-return.py",
+        "sha256": "40f4276ab5d0cc03bb8f4c4561c8684784e3e624c57cfa34e7b2367c68700f8e"
+      },
+      "scope": "Native DS Marle-world checkpoint through ordinary return to1000AD, including escaped forest/canyon encounters. No progression ownership.",
+      "format": "ds-raw",
+      "before": {
+        "save": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-marle-game-saved.sav",
+          "sha256": "09f564d51c75ba6ef4fc0612955a5dc0d21951516e45a49b90711edda78e6eca"
+        },
+        "slot": 1,
+        "checksum_valid": true,
+        "checkpoint": {
+          "fingerprint_sha256": "28519462b253a687925ee47057d15d2b01d773de303104a3038bcfff1dc9d3c8",
+          "story_counter": 33,
+          "map_id": 497,
+          "x": 35,
+          "y": 26,
+          "roster": [
+            0,
+            2,
+            1,
+            132,
+            129,
+            128,
+            128,
+            128,
+            128
+          ],
+          "joined_mask": 232,
+          "queen_chamber_chest_open": false,
+          "queen_tower_chest_open": false,
+          "guardia_forest_power_tab_collected": false,
+          "hall_encounters_suppressed": false
+        },
+        "keys": [
+          {
+            "item_id": 20487,
+            "count": 1,
+            "index": 0
+          }
+        ],
+        "ordinary": [
+          {
+            "item_id": 1,
+            "count": 1,
+            "index": 0
+          },
+          {
+            "item_id": 189,
+            "count": 4,
+            "index": 0
+          },
+          {
+            "item_id": 199,
+            "count": 3,
+            "index": 2
+          }
+        ],
+        "location_hex": "f101231a012e78001f370097780025090a2d000000000242",
+        "events_sha256": "222503686c631b432bb9e1843a5e5af876dc24938ad7fbcabbd7c5f235065bf6"
+      },
+      "after": {
+        "save": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/return-1000ad-game-saved.sav",
+          "sha256": "7087c9b98cfd0aa058291669f49a1e53aa4b855a375d581a8ba3beaf4fdaf8db"
+        },
+        "slot": 1,
+        "checksum_valid": true,
+        "checkpoint": {
+          "fingerprint_sha256": "1e65120e4f1e25f1d65f0d8f5a330dfde6df76b63871f10efdf678d2a05babc6",
+          "story_counter": 39,
+          "map_id": 496,
+          "x": 53,
+          "y": 29,
+          "roster": [
+            0,
+            1,
+            129,
+            2,
+            129,
+            128,
+            128,
+            128,
+            128
+          ],
+          "joined_mask": 232,
+          "queen_chamber_chest_open": false,
+          "queen_tower_chest_open": false,
+          "guardia_forest_power_tab_collected": false,
+          "hall_encounters_suppressed": false
+        },
+        "keys": [
+          {
+            "item_id": 20487,
+            "count": 1,
+            "index": 0
+          },
+          {
+            "item_id": 20488,
+            "count": 1,
+            "index": 1
+          }
+        ],
+        "ordinary": [
+          {
+            "item_id": 1,
+            "count": 1,
+            "index": 0
+          },
+          {
+            "item_id": 189,
+            "count": 4,
+            "index": 0
+          },
+          {
+            "item_id": 199,
+            "count": 3,
+            "index": 2
+          }
+        ],
+        "location_hex": "f001351d012e0500192f009705001816012d000000000042",
+        "events_sha256": "a6fbdff7587a2f8dfb48eb2331bf4203cc4fef0ee21b4657c36a6d5b16a3da9c"
+      },
+      "full512_event_differences": [
+        {
+          "offset": 0,
+          "before": 33,
+          "after": 39
+        },
+        {
+          "offset": 90,
+          "before": 0,
+          "after": 1
+        },
+        {
+          "offset": 494,
+          "before": 1,
+          "after": 0
+        }
+      ],
+      "ordinary_inventory_equal_including_positions": true,
+      "limits": [
+        "HP changed during ordinary escapes; no items or awards during this interval.",
+        "Native runtime observations and frozen process captures remain separate from this static comparison.",
+        "Counter, key, party and event5A changes are observed together, not admitted as transport rules."
+      ]
     }
   }
 }

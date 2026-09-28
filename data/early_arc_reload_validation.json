@@ -4820,6 +4820,863 @@
         }
       ],
       "passed": true
+    },
+    {
+      "id": "early-arc-native-ds-return-1000ad-world",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/return-1000ad-game-saved.sav",
+        "sha256": "7087c9b98cfd0aa058291669f49a1e53aa4b855a375d581a8ba3beaf4fdaf8db",
+        "slot": 1
+      },
+      "evidence": {
+        "kind": "Native ordinary-save fresh-process reload",
+        "reload_process": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/return-1000ad-reload-process.json",
+          "sha256": "69bfbfced62bbb3ff94dd0bac1fa2153c53cc1f2910bf641fb24cfd9fc6d4466"
+        },
+        "save_capture": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/return-1000ad-saved.json",
+          "sha256": "af518f6121012b21608b2452501809e04b300adf4ba33da6d39f37bcaadc9d25"
+        },
+        "comparison": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/return-1000ad-reload-comparison.json",
+          "sha256": "a2c608353c225f4382c9d5a43338859044b9f8a98668634e713864621e4876c2"
+        },
+        "limits": "Ten exact regions; eight explicit opaque character differences. World53,29 before castle/trial; ordinary escapes during prior travel."
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/return-1000ad-fresh-reload-events.bin",
+            "sha256": "a6fbdff7587a2f8dfb48eb2331bf4203cc4fef0ee21b4657c36a6d5b16a3da9c"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/return-1000ad-fresh-reload-inventory.bin",
+            "sha256": "cba0167f96d5cbd6916e314fdc9ec2af5be9ebd53dea94e10ab9a7c99f447ffd"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/return-1000ad-fresh-reload-roster_joined.bin",
+            "sha256": "ad9cde1c804109d859fda1e604eb39b87a2970859e08114fa0357054716fa529"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/return-1000ad-fresh-reload-gold.bin",
+            "sha256": "f5efec3d3c2a170cf76cc2dbe626ff1469735628995b56f54af09eb77a582c94"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/return-1000ad-fresh-reload-names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/return-1000ad-fresh-reload-location_primary.bin",
+            "sha256": "3d2b893409e9a1275c1da4f693c60bfa023f86e1e1eca05430295e42c287442d"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/return-1000ad-fresh-reload-location_secondary.bin",
+            "sha256": "b0fae5f517a1725ad11da9f2679bbebccc23f12a734fad7818b5dea0ecdca106"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/return-1000ad-fresh-reload-location_tertiary.bin",
+            "sha256": "43be1172926e0f87cef883a18615676d2c1dd7d1435d21605e7d84af046a42bb"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/return-1000ad-fresh-reload-characters.bin",
+            "sha256": "0e3f019b513d4a671ec690b6049e087fba6b261ee6f43307777e4b374ac020fd"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ],
+          "passed": true,
+          "status": "observed_differences",
+          "actual_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/return-1000ad-fresh-reload-techs.bin",
+            "sha256": "89c4c55dbfc0f822fbe74f204975a01b9605305219d396191951801ad516fc64"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/return-1000ad-fresh-reload-locals.bin",
+            "sha256": "081913c45d34406e2394a00576d088d234770263f012beae4e9afc81b5705793"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "early-arc-native-ds-prison-before-parcel",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/prison-before-parcel-game-saved.sav",
+        "sha256": "c5b376879917d33513be53a73bb409ca7a521a9c5097252fcb94f11a55d95f3c",
+        "slot": 1
+      },
+      "evidence": {
+        "capture": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/prison-before-parcel-fresh-reload.json",
+          "sha256": "9f5309f2c25c92ad8f67adc1730af51c1d8ddc3df4b9fabd617e30843c73f648"
+        },
+        "process": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/prison-before-parcel-reload-detached-process.json",
+          "sha256": "d3d8f3f667bf36cba2d74953ffb6e40053870a0a8f0cccf67b79d22e96f42ca1"
+        },
+        "comparison": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/prison-before-parcel-reload-comparison.json",
+          "sha256": "f7e91662465378b61507d3a0bf0c267a0b0831de41c092b1db5f4b991afc47cb"
+        },
+        "kind": "Native ordinary save and fresh-process reload",
+        "source_report": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/native-final-report.json",
+          "sha256": "84eae83b05482e21d7d9d704735234025299daefe5419b1d01326241e626dbf8"
+        },
+        "limits": "Observed differences are explicit fixture triples, not normalization. Before-parcel reload uses the detached process; earlier non-detached launch exited before binding. After-parcel normal save is save-confirmed, not the premature saved capture."
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/prison-before-parcel-fresh-reload-events.bin",
+            "sha256": "f0af54a9b8b492b157958664213415e67e8673154994b8974a617d0f0e1f638c"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/prison-before-parcel-fresh-reload-inventory.bin",
+            "sha256": "cba0167f96d5cbd6916e314fdc9ec2af5be9ebd53dea94e10ab9a7c99f447ffd"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/prison-before-parcel-fresh-reload-roster_joined.bin",
+            "sha256": "01460c9e7853d43973f8670c6419b78267fca18c6c34fd060a88da4c5a70e03c"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/prison-before-parcel-fresh-reload-gold.bin",
+            "sha256": "f5efec3d3c2a170cf76cc2dbe626ff1469735628995b56f54af09eb77a582c94"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/prison-before-parcel-fresh-reload-names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/prison-before-parcel-fresh-reload-location_primary.bin",
+            "sha256": "ba08eed12f2782d0bf2554fa2d76ddb062a7c357a3f7a5ef0ce4182bef1cca36"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/prison-before-parcel-fresh-reload-location_secondary.bin",
+            "sha256": "2a2010a146251dc596640a7d0d34826fa7bf94c8c91ddb6318e51d51f492bff4"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/prison-before-parcel-fresh-reload-location_tertiary.bin",
+            "sha256": "ba08eed12f2782d0bf2554fa2d76ddb062a7c357a3f7a5ef0ce4182bef1cca36"
+          },
+          "expected_differences": [
+            {
+              "offset": 2,
+              "saved": 20,
+              "runtime": 17
+            },
+            {
+              "offset": 3,
+              "saved": 31,
+              "runtime": 32
+            },
+            {
+              "offset": 4,
+              "saved": 1,
+              "runtime": 0
+            }
+          ],
+          "passed": true,
+          "status": "observed_differences",
+          "actual_differences": [
+            {
+              "offset": 2,
+              "saved": 20,
+              "runtime": 17
+            },
+            {
+              "offset": 3,
+              "saved": 31,
+              "runtime": 32
+            },
+            {
+              "offset": 4,
+              "saved": 1,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/prison-before-parcel-fresh-reload-characters.bin",
+            "sha256": "0aa3e3f74c071000f0f8f4719cc8fc0a9c82645c1d7c67e75c7af6eff7f33b61"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ],
+          "passed": true,
+          "status": "observed_differences",
+          "actual_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/prison-before-parcel-fresh-reload-techs.bin",
+            "sha256": "89c4c55dbfc0f822fbe74f204975a01b9605305219d396191951801ad516fc64"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/prison-before-parcel-fresh-reload-locals.bin",
+            "sha256": "4b64a49455d376946b6578b4565325194915d85f83a4a4b89dc0cc4c9196a7fb"
+          },
+          "expected_differences": [
+            {
+              "offset": 50,
+              "saved": 4,
+              "runtime": 0
+            },
+            {
+              "offset": 52,
+              "saved": 3,
+              "runtime": 0
+            }
+          ],
+          "passed": true,
+          "status": "observed_differences",
+          "actual_differences": [
+            {
+              "offset": 50,
+              "saved": 4,
+              "runtime": 0
+            },
+            {
+              "offset": 52,
+              "saved": 3,
+              "runtime": 0
+            }
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "early-arc-native-ds-prison-after-parcel",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/prison-after-parcel-game-saved.sav",
+        "sha256": "8cc40ddbd9daccc51371ad15cd72bbcd9f74f4dcc7e806948d82183424820af7",
+        "slot": 1
+      },
+      "evidence": {
+        "capture": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/prison-after-parcel-fresh-reload.json",
+          "sha256": "27dfefb9b2fd7c77a5b5232fe4591f797642cc702efdea000777086a4462e2fd"
+        },
+        "process": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/prison-after-parcel-reload-process.json",
+          "sha256": "20d75d76eb77a537dde1267d5a63f06dd796db97bd5baddfd9dd2c4604991419"
+        },
+        "comparison": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/prison-after-parcel-reload-comparison.json",
+          "sha256": "59e5eeddcf7578732a7c746b3b7f43c921d1dec0209def524a79f54e1f05b688"
+        },
+        "kind": "Native ordinary save and fresh-process reload",
+        "source_report": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/native-final-report.json",
+          "sha256": "84eae83b05482e21d7d9d704735234025299daefe5419b1d01326241e626dbf8"
+        },
+        "limits": "Observed differences are explicit fixture triples, not normalization. Before-parcel reload uses the detached process; earlier non-detached launch exited before binding. After-parcel normal save is save-confirmed, not the premature saved capture."
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/prison-after-parcel-fresh-reload-events.bin",
+            "sha256": "eb78f1f31a13e9da3d284f1015073c83c2434045fcf2231781f347516451f859"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/prison-after-parcel-fresh-reload-inventory.bin",
+            "sha256": "5d81e6a503594c6c4d3c458807992155419337206adf13d66c03725c39f23dd5"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/prison-after-parcel-fresh-reload-roster_joined.bin",
+            "sha256": "01460c9e7853d43973f8670c6419b78267fca18c6c34fd060a88da4c5a70e03c"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/prison-after-parcel-fresh-reload-gold.bin",
+            "sha256": "f5efec3d3c2a170cf76cc2dbe626ff1469735628995b56f54af09eb77a582c94"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/prison-after-parcel-fresh-reload-names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/prison-after-parcel-fresh-reload-location_primary.bin",
+            "sha256": "ba08eed12f2782d0bf2554fa2d76ddb062a7c357a3f7a5ef0ce4182bef1cca36"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/prison-after-parcel-fresh-reload-location_secondary.bin",
+            "sha256": "2a2010a146251dc596640a7d0d34826fa7bf94c8c91ddb6318e51d51f492bff4"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/prison-after-parcel-fresh-reload-location_tertiary.bin",
+            "sha256": "ba08eed12f2782d0bf2554fa2d76ddb062a7c357a3f7a5ef0ce4182bef1cca36"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/prison-after-parcel-fresh-reload-characters.bin",
+            "sha256": "0aa3e3f74c071000f0f8f4719cc8fc0a9c82645c1d7c67e75c7af6eff7f33b61"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ],
+          "passed": true,
+          "status": "observed_differences",
+          "actual_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/prison-after-parcel-fresh-reload-techs.bin",
+            "sha256": "89c4c55dbfc0f822fbe74f204975a01b9605305219d396191951801ad516fc64"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/prison-after-parcel-fresh-reload-locals.bin",
+            "sha256": "4b64a49455d376946b6578b4565325194915d85f83a4a4b89dc0cc4c9196a7fb"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
     }
   ]
 }

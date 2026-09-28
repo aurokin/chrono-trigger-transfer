@@ -318,11 +318,337 @@
         "final_status": "GET_STATUS PAUSED Snes9x,ct-fair-native,crc32=2d206bf7,frame=877",
         "frozen_prior_artifacts": "No prior frozen reports, manifests, normal saves or captures changed."
       }
+    },
+    {
+      "platform": "ds",
+      "source_report": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/native-final-report.json",
+        "sha256": "84eae83b05482e21d7d9d704735234025299daefe5419b1d01326241e626dbf8"
+      },
+      "lineage": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/lineage.json",
+        "sha256": "2122a9b10f7235dd9303f61077e4bf5268771a7066b59b9634f152b6ea32f407"
+      },
+      "method": {
+        "ordinary_input_only": true,
+        "no_cheats_savestates_or_memory_writes": true,
+        "runtime_binary_sha256": "31936a0bfc3a2b35343331b6b1567e06af2e6c305a05c2f5dc2d83796dc8bab4",
+        "port": 55375,
+        "fast_forward": "Never enabled",
+        "timing": "Frontend step counts are observations, not certified emulated FPS; brief slowdown with a third concurrent frontend has no proven cause."
+      },
+      "trial": {
+        "answers_observed": [
+          "I was.",
+          "No.",
+          "Not at all."
+        ],
+        "theft_menu_observed": false,
+        "theft_effect_inference": "Mandatory theft menu guarded by54&04; second answer sole producer50&01; retained50=00 supports affirmative effect but literal selection was not visually observed. Root static proof separate.",
+        "answer_flags": 0,
+        "votes": [
+          "innocent",
+          "guilty",
+          "guilty",
+          "innocent",
+          "innocent",
+          "guilty",
+          "innocent"
+        ],
+        "tally": 3,
+        "verdict": "not guilty",
+        "vote_captures": [
+          {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/trial-vote-1.json",
+            "sha256": "12455ca082d1ccf0b12463b7e1acca8724a9ba678db8aaf8ef617c4076604749",
+            "screenshot": {
+              "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/screenshots/ct-fair-native-260928-002352.png",
+              "sha256": "dc4a98f56b0ca8150af0ac8586b834503b6034904c730e9741acb916c1cb78c3"
+            }
+          },
+          {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/trial-vote-2.json",
+            "sha256": "57549005ceb9d8c32c5b22cfdb9b69297fe20253ca2eaed0efd3980cb09fe07d",
+            "screenshot": {
+              "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/screenshots/ct-fair-native-260928-002412.png",
+              "sha256": "356101ee4aa4c94b277423f3a81dbc2aadf5cf8593a05a0113c6c09a27bab7a0"
+            }
+          },
+          {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/trial-vote-3.json",
+            "sha256": "d5f49ec4dc38c560093b92a8b616557e354f602a6847df6543e083b787b23734",
+            "screenshot": {
+              "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/screenshots/ct-fair-native-260928-002434.png",
+              "sha256": "0ea4e3b680250d891834b23ce543ea9036120d4b1e6dc0e3897d412df4ed60ec"
+            }
+          },
+          {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/trial-vote-4.json",
+            "sha256": "72c4ec2d91161a0363602ecfe462ad08a098211d5338e07af9005a77a78abf33",
+            "screenshot": {
+              "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/screenshots/ct-fair-native-260928-002453.png",
+              "sha256": "d88644c27dfa84230e13bdcef80b5cf41908c53ed6beec14d6af176ef74b8739"
+            }
+          },
+          {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/trial-vote-5.json",
+            "sha256": "157d3fda4cf184800caa7e4abb3c4009e85845ed996cccbcb5d07c807c24bfab",
+            "screenshot": {
+              "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/screenshots/ct-fair-native-260928-002515.png",
+              "sha256": "2aefe3c7b1b5c69e97d9f293af2d9b7873ecf7c24bbdb541b58fdb992629dd29"
+            }
+          },
+          {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/trial-vote-6.json",
+            "sha256": "963aa45a4c268986f0fd9c0e0bf608d296907b281e5ecdbf956489eb2a359bd2",
+            "screenshot": {
+              "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/screenshots/ct-fair-native-260928-002546.png",
+              "sha256": "7c379bdd24204620a4b0e0718862cc6286ecd5ee34547c9078ff962bf2f7fe12"
+            }
+          },
+          {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/trial-vote-7.json",
+            "sha256": "92d203672b36e96f12237c430a3eaf441b4b49b85435ff738450470af97a9426",
+            "screenshot": {
+              "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/screenshots/ct-fair-native-260928-002604.png",
+              "sha256": "59192bbbb7a3de3a21dc0d1809cff267ec9457b14c920c8b52b431b71bb93991"
+            }
+          }
+        ],
+        "verdict_capture": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/trial-verdict-not-guilty.json",
+          "sha256": "21c01a6de7cb9f88c28810863d095a973d9cddf474808d57a78bb3a977fd1d5a"
+        },
+        "candy_flashback_screenshot_observed": false
+      },
+      "parcel": {
+        "actual_ether_award": 1,
+        "item_id": "0x4004",
+        "inventory_relative_entry": 1040,
+        "before": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/prison-before-parcel-fresh-reload.json",
+          "sha256": "9f5309f2c25c92ad8f67adc1730af51c1d8ddc3df4b9fabd617e30843c73f648"
+        },
+        "award": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/prison-parcel-award.json",
+          "sha256": "fe6e792e929a2fefb73c3171ad3da6a5e4a3a2de602713518d71bc5c0329b97a"
+        },
+        "after_reload": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/prison-after-parcel-fresh-reload.json",
+          "sha256": "27dfefb9b2fd7c77a5b5232fe4591f797642cc702efdea000777086a4462e2fd"
+        },
+        "repeat": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/prison-parcel-repeat-after-reload.json",
+          "sha256": "894f562b57c44ad270bb655019b01b88a9195a6f294a4450bfae214c643e9d28"
+        },
+        "repeat_inventory_unchanged": true,
+        "no_mug_guard_loot_or_escape": true
+      },
+      "saved_byte_comparison": {
+        "source_report": {
+          "path": "local-data/runtime-probe/early-arc-20260928/native-marle-audit/ds-parcel.json",
+          "sha256": "ddf42d6766b4b6e19a5313062ccf4ff97225ee2184c5fb4397e8bbb492f1159e"
+        },
+        "before": {
+          "save": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/prison-before-parcel-game-saved.sav",
+            "sha256": "c5b376879917d33513be53a73bb409ca7a521a9c5097252fcb94f11a55d95f3c"
+          },
+          "selected_checksum_valid": true,
+          "ordinary": [
+            {
+              "item_id": 1,
+              "count": 1,
+              "index": 0
+            },
+            {
+              "item_id": 189,
+              "count": 4,
+              "index": 0
+            },
+            {
+              "item_id": 199,
+              "count": 3,
+              "index": 2
+            }
+          ],
+          "keys": [
+            {
+              "item_id": 20487,
+              "count": 1,
+              "index": 0
+            },
+            {
+              "item_id": 20488,
+              "count": 1,
+              "index": 1
+            }
+          ]
+        },
+        "after": {
+          "save": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/prison-after-parcel-game-saved.sav",
+            "sha256": "8cc40ddbd9daccc51371ad15cd72bbcd9f74f4dcc7e806948d82183424820af7"
+          },
+          "selected_checksum_valid": true,
+          "ordinary": [
+            {
+              "item_id": 1,
+              "count": 1,
+              "index": 0
+            },
+            {
+              "item_id": 189,
+              "count": 4,
+              "index": 0
+            },
+            {
+              "item_id": 192,
+              "count": 1,
+              "index": 1
+            },
+            {
+              "item_id": 199,
+              "count": 3,
+              "index": 2
+            }
+          ],
+          "keys": [
+            {
+              "item_id": 20487,
+              "count": 1,
+              "index": 0
+            },
+            {
+              "item_id": 20488,
+              "count": 1,
+              "index": 1
+            }
+          ]
+        },
+        "full512_event_differences": [
+          {
+            "offset": 411,
+            "before": 0,
+            "after": 128
+          }
+        ],
+        "inventory_region_differences": [
+          {
+            "offset": 1040,
+            "before": 0,
+            "after": 4
+          },
+          {
+            "offset": 1041,
+            "before": 0,
+            "after": 64
+          },
+          {
+            "offset": 1042,
+            "before": 0,
+            "after": 1
+          }
+        ],
+        "canonical_ether_id": 192,
+        "quantity_before": 0,
+        "quantity_after": 1,
+        "actual_grant": 1,
+        "answer50": 0,
+        "guilty_count51": 3,
+        "prison_phase59": 16,
+        "keys_equal": true,
+        "household_and_guard_loot_events_equal": true
+      },
+      "before_parcel_save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/prison-before-parcel-game-saved.sav",
+        "sha256": "c5b376879917d33513be53a73bb409ca7a521a9c5097252fcb94f11a55d95f3c"
+      },
+      "after_parcel_save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/prison-after-parcel-game-saved.sav",
+        "sha256": "8cc40ddbd9daccc51371ad15cd72bbcd9f74f4dcc7e806948d82183424820af7"
+      },
+      "reload_cases": [
+        "early-arc-native-ds-prison-before-parcel",
+        "early-arc-native-ds-prison-after-parcel"
+      ],
+      "frozen_route_notes": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/route-notes.md",
+        "sha256": "2f1dec2cdc2bd8eb1dfa7a854ab02d86a3c7316b8c9915349cd111a2e01902f3"
+      },
+      "frozen_input_logs": [
+        {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/step-actions.jsonl",
+          "sha256": "e3d7863580ac9bed05c5003349941ae3cf09077f471e4579ea5881a76de5f31e"
+        },
+        {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/shared-step-actions.jsonl",
+          "sha256": "f669828e09520969f5527ec8ede0d51816fb5565f39b5dc7c8b15700c9614689"
+        },
+        {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/controller-actions.jsonl",
+          "sha256": "d31081bc57a7a7a0408d2779253b697e56cd5f28ddf38af2cd1d04553603fb02"
+        }
+      ],
+      "process_disposition": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/native-final-cleanup.json",
+        "sha256": "1306e4eb8a2a4a1f0efbc51d6efa4d97e96b912dec1a7b0e7756351d1126e203"
+      },
+      "qualifications": [
+        "Eight historical opaque character differences always explicitly reported; no semantic normalization.",
+        "Pre-Yakra and pre-parcel tertiary/local initialization differences reported, not treated as exact.",
+        "Premature/misnamed intermediate captures identified in route notes.",
+        "Initial pre-parcel reload process exited before binding; effective process is detached metadata referenced by candidate.",
+        "Theft menu and selection were not visually captured; measured50=00 and pinned script support the affirmative effect. See ds_theft_choice_qualification.",
+        "Candy flashback was not independently captured as a screenshot. All seven votes and actual parcel quantities were observed.",
+        "The parcel message says Obtained Ether! without a number; the measured inventory increase is one."
+      ]
     }
   ],
   "limits": [
-    "DS native counterpart is in progress.",
-    "Converted cat/candy swap remains a proposed experiment.",
-    "Prison countdown changes are incidental observations, not parcel-owned writes."
-  ]
+    "Both native controls are complete; converted acceptance is recorded separately.",
+    "Prison countdown changes on SNES are incidental observations, not parcel-owned writes.",
+    "DS theft selection is derived from script and flags; it was not captured visually."
+  ],
+  "ds_theft_choice_qualification": {
+    "source_proof": {
+      "path": "local-data/runtime-probe/early-arc-20260928/cat-candy-model-review/theft-prompt-proof.json",
+      "sha256": "187a8f80cba7593742dac1a42816f600152c7709e19cb41f50474e59a2606d41"
+    },
+    "method": {
+      "path": "local-data/runtime-probe/early-arc-20260928/cat-candy-model-review/theft_prompt_proof.py",
+      "sha256": "52cb841ccd8449e3d7d53784db2eff530085c295a6b7b12e2992b978e3b901cb"
+    },
+    "script": "Pinned DS Atel0031",
+    "text_binding": "B8 0A, adjusted by1B, selects text table37 and msg/big/mesk0.msg.",
+    "sequence": [
+      {
+        "offset": "0x072F",
+        "meaning": "Tests eaten-lunch flag event54&04."
+      },
+      {
+        "offset": "0x0737",
+        "meaning": "Theft menu text009F precedes accusation and replay; choices I have. / No, never!."
+      },
+      {
+        "offset": "0x0749",
+        "meaning": "Denial ORs event50&01; the affirmative path leaves it clear."
+      },
+      {
+        "offset": "0x075C",
+        "meaning": "Lunch accusation text."
+      },
+      {
+        "offset": "0x075F",
+        "meaning": "Sets phase2 before replay at0763."
+      },
+      {
+        "offset": "0x077B",
+        "meaning": "Post-replay condemnation; the theft menu has already passed."
+      }
+    ],
+    "observed_state": "Event50=00,54=0E,55=B4 across captured phases1,2,3.",
+    "conclusion": "The affirmative effect is supported by script/control-state evidence; the theft menu and selection were not visually captured. Event55&10 does not skip this menu.",
+    "acceptance_limit": "Retains numeric state/vote/parcel acceptance with this qualification; does not claim four visually documented DS answers."
+  }
 }

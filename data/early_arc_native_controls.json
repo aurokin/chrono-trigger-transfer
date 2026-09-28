@@ -149,11 +149,105 @@
         "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/world-600ad-fresh-reload-locals.json",
         "sha256": "ba71533af2107331585da4020e6f1d48b43e421e6198f03e9f72f33cd4794d99"
       }
+    },
+    {
+      "platform": "snes",
+      "stage": "600 AD world, prepared for Cathedral",
+      "chapter": 18,
+      "save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/cathedral-prepared.srm",
+        "sha256": "884f63b99b1d0dbc59824184408419a26f4f84eebae4a07663114457ef4e7c35"
+      },
+      "reload": "native-snes-early-arc-cathedral-prepared",
+      "observed": "Normal forest encounter, eleven Tonics and one Shelter purchased; Shelter consumed. 30G and13 Tonics, Crono/Lucca fully healed. Fresh corrected-runtime reload matches all10regions."
     }
   ],
   "remaining": "Native rescue, return, trial votes and prison award observations are in progress. Further checkpoints will extend this record. No equivalent-history claim: source fair choices and incidental route history deliberately differ.",
   "metadata_review": {
     "path": "local-data/runtime-probe/early-arc-20260928/runtime-reliability/metadata-family-review.json",
     "sha256": "b87e902ffae60ba933965e8d3d721a0c5fb2a83394493f455a75da0240385b87"
+  },
+  "ds_refusal_sale": {
+    "ancestry": {
+      "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+      "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576"
+    },
+    "method": "Ordinary controller input, normal save, fresh-process reload; no cheats, savestates or RAM/save edits.",
+    "report": {
+      "path": "local-data/runtime-probe/early-arc-20260928/ds-fair-branches/native-control-report.json",
+      "sha256": "af9b3491675a8906c75bc4053c6e3e3ccc196ca52e1847f9538cae262df011d3"
+    },
+    "normal_save": {
+      "path": "local-data/runtime-probe/early-arc-20260928/ds-fair-branches/refusal-sale-game-saved.sav",
+      "sha256": "6d09dd78d2ec553b31b207d5c57d69dce3fe742a89534023fe1fccbbc27a4cbf"
+    },
+    "reload": "early-arc-native-ds-refusal-attempted-sale",
+    "observed": "First refusal changes55:04\u219244; returning the Pendant and joining leaves4C; dismissing the final attempted-sale line changes4C\u21925D. Chapter08,400G and Pendant retained.",
+    "paired_event_buffers": [
+      {
+        "snes": {
+          "path": "local-data/runtime-probe/early-arc-20260928/fair-branches/marle-first-confirmed-events.bin",
+          "sha256": "1244f243891efd18090b6db1bb4e864322ab905065268e5a2b97c3287cde9773"
+        },
+        "ds": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-fair-branches/marle-check-settled-events.bin",
+          "sha256": "1244f243891efd18090b6db1bb4e864322ab905065268e5a2b97c3287cde9773"
+        },
+        "compared_length": 512,
+        "differences": []
+      },
+      {
+        "snes": {
+          "path": "local-data/runtime-probe/early-arc-20260928/fair-branches/pendant-picked-events.bin",
+          "sha256": "e56b83c6934d536c1cd918d1dc238ed69ba3e65c307e40a5bf3188f4cd7b1a86"
+        },
+        "ds": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-fair-branches/pendant-collected-events.bin",
+          "sha256": "e56b83c6934d536c1cd918d1dc238ed69ba3e65c307e40a5bf3188f4cd7b1a86"
+        },
+        "compared_length": 512,
+        "differences": []
+      },
+      {
+        "snes": {
+          "path": "local-data/runtime-probe/early-arc-20260928/fair-branches/pendant-refused-events.bin",
+          "sha256": "eb9f5a321afb3a461eb9083be41b2f61aeebb8327d00a31f47451b71cc228898"
+        },
+        "ds": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-fair-branches/pendant-refused-events.bin",
+          "sha256": "eb9f5a321afb3a461eb9083be41b2f61aeebb8327d00a31f47451b71cc228898"
+        },
+        "compared_length": 512,
+        "differences": []
+      },
+      {
+        "snes": {
+          "path": "local-data/runtime-probe/early-arc-20260928/fair-branches/joined-settled-events.bin",
+          "sha256": "ede13b363c14a7b67413754eb2079b714b660fd3091911366c13f816b2ee4b57"
+        },
+        "ds": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-fair-branches/refusal-joined-events.bin",
+          "sha256": "ede13b363c14a7b67413754eb2079b714b660fd3091911366c13f816b2ee4b57"
+        },
+        "compared_length": 512,
+        "differences": []
+      },
+      {
+        "snes": {
+          "path": "local-data/runtime-probe/early-arc-20260928/fair-branches/attempted-sale-complete-events.bin",
+          "sha256": "980356faa03e0e9de8788bcb839461aaec0a3ad7f8aa6bb8b6dbf96c0725ae30"
+        },
+        "ds": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-fair-branches/attempted-sale-settled-events.bin",
+          "sha256": "980356faa03e0e9de8788bcb839461aaec0a3ad7f8aa6bb8b6dbf96c0725ae30"
+        },
+        "compared_length": 512,
+        "differences": []
+      }
+    ],
+    "limits": [
+      "No trial continuation in this branch.",
+      "Ten nonoverlapping reload regions: nine exact, one with eight explicit character-byte differences. Separate key capture is included in the full inventory region, not counted twice."
+    ]
   }
 }

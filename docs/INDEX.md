@@ -67,8 +67,11 @@ validation results do not establish that gameplay has been tested.
   fair choices, currency and Telepod departure into 600 AD, with qualified
   controller input and separate save/reload comparisons.
 - [Early campaign native controls](../data/early_arc_native_controls.json):
-  recovered DS 600 AD save, SNES Lucca recruitment, and the separate native
-  Pendant refusal/attempted-sale branch, with fresh-process reload comparisons.
+  recovered DS 600 AD save, SNES Cathedral preparation, and paired native
+  Pendant refusal/attempted-sale branches, with fresh-process reload comparisons.
+- [Household update audit](../data/household_fair_update_evidence.json):
+  shared fair-map arithmetic, interpreter widths and bounded modeled inputs;
+  DS map-entry initialization and native household behavior remain unverified.
 - [Isolated runtime build qualification](../data/runtime_control_reliability_evidence.json):
   rejected pacing experiments and the corrected fast-forward-OFF frontend;
   original intermittent-stall prevention remains unverified.

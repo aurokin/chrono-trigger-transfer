@@ -99,6 +99,30 @@ These findings identify dependencies rather than grant write ownership. Native
 trial, parcel interaction, capacity and repeat/reload behavior remain open, as do
 other campaign consumers and special sequences.
 
+### Bounded household update
+
+The [follow-up household audit](../../data/household_fair_update_evidence.json)
+compares the identical 206-byte initialization block in both games and checks
+the arithmetic against their interpreters. With `5D&80` clear, this block skips
+its two random draws and count update, then stores unchanged food. This does
+not mean the rest of the fair map consumes no random values.
+
+With the flag set, the first random byte supplies a 0–3 consumption amount.
+Food is reduced only if enough remains to cover that amount. A threshold is
+selected from the initial count: 2 for count zero, otherwise ten times counts
+1–15. A second random byte controls count loss when food is zero and contributes
+to the threshold for gaining a cat. The threshold addition and food comparison
+are **16-bit operations**, although the persistent food/count fields are bytes.
+
+A bounded bytecode walk agrees with the arithmetic formula across 3,293,184
+modeled combinations with zero upper local bytes. These are static checks, not
+gameplay runs. The inspected SNES map initializer clears its local buffer before
+running scene initialization; the equivalent DS map-entry path is not yet
+established. Count 16 and larger also lack a threshold assignment in this table.
+Do not generalize the simplified formula to arbitrary interrupted or reloaded
+scene state. Native prizes, feeding, population changes and flashback scheduling
+remain acceptance work; this audit grants no new write ownership.
+
 ## Telepod state
 
 `56&01` enables Crono's demonstration after Lucca's setup, which also removes
@@ -215,10 +239,22 @@ save/reload is **not completed**; the durable DS checkpoint remains the earlier
 fair-controls save. Later DS observations are frozen captures, not proof of
 persistence. The optional local/script-buffer reload comparison was not reached.
 
+The later [early campaign run](../../data/early_arc_native_controls.json) recovers
+the missing DS 600 AD normal save and fresh reload. It avoids the old run's
+optional canyon chests and lower fight, so it is a distinct native continuation.
+Its full local buffer now matches the serialized buffer exactly. Separate
+SNES and DS branches verify initial Pendant refusal (`55:04→44`), later joining
+(`4C`), and attempted sale (`5D`) through normal saves and fresh reloads.
+All five paired, settled event buffers match across their complete 512 bytes.
+Both retain 400G and the Pendant. The sale flags change only after the final
+dialogue is dismissed. SNES reload is exact across ten regions; DS has nine
+exact regions and eight explicit character-byte differences in its tenth region.
+The earlier failed run remains qualified above; its captures are not replaced.
+
 ## Remaining acceptance
 
-Expand controls to initial Pendant refusal, attempted sale, alternate cat orders,
-resource caps and Cat Food/household dependencies. Actual trial observations and closure of the remaining indirect
+Expand controls to alternate cat orders, resource caps and native Cat Food/household
+dependencies. Actual trial observations and closure of the remaining indirect
 dependencies are still required before proposing transfer ownership. Any proposed
 coupled write needs independent boundary
 review and converted continuation in both directions.

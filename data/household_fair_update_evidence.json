@@ -1,0 +1,112 @@
+{
+  "date": "2026-09-28",
+  "scope": "Bounded static household update at fair exterior initialization; no runtime household simulation or write ownership.",
+  "scripts": {
+    "snes": {
+      "path": "local-data/runtime-probe/fair-history-20260927/snes/event-005.bin",
+      "sha256": "7960bfbc71ce5b288b8943cbaa01d3010a50f2ef546a740900bde7e2f5127f7f"
+    },
+    "ds": {
+      "path": "local-data/runtime-probe/fair-history-20260927/ds/Atel_0027.dat",
+      "sha256": "c8deed2577505778155099084f342ba741d58c2c6788decf96548f2f7503c3aa"
+    },
+    "map": "0x05",
+    "ds_resource": 27,
+    "start": "0x3A1",
+    "end_exclusive": "0x46F",
+    "span_sha256": "5389846881fa05fca0b1d61d50f1cacca834d74e85347740ec87fe5743254153",
+    "identical_bytes": 206
+  },
+  "handler_evidence": {
+    "snes_exact_byte_checks": {
+      "path": "local-data/runtime-probe/early-arc-20260928/household-audit/snes-handler-checks.json",
+      "sha256": "65f3bd3c59714609c567f3616f3e7f77db40e94e6f89274ae922616261b0802a"
+    },
+    "snes_width_tracked_disassembly": {
+      "path": "local-data/runtime-probe/early-arc-20260928/household-audit/snes-disassembly.json",
+      "sha256": "173f8fbcd1336e66f8ad0bb8a0f55042dc051b14460c199b02b10de147b42766"
+    },
+    "ds_dispatch_and_disassembly": {
+      "path": "local-data/runtime-probe/early-arc-20260928/household-audit/ds-handlers.json",
+      "sha256": "50ef2a7202d91aea1e2d589716924d2f1b2ef7808e5bdc747258999af61f95f5"
+    },
+    "ds_word_add_helper": {
+      "path": "local-data/runtime-probe/early-arc-20260928/household-audit/arm-202ffb4.txt",
+      "sha256": "053b70b7a645d973719033c1b0217758b4c09fc0fde414cfc09ccc44fce0cd5c"
+    },
+    "ds_byte_subtract_helper": {
+      "path": "local-data/runtime-probe/early-arc-20260928/household-audit/arm-20300dc.txt",
+      "sha256": "2cd4e0e4630d94c6e3956da60e72b61a590ca0d1eb5db98baf40b8e7c244760b"
+    },
+    "ds_word_compare": {
+      "path": "local-data/runtime-probe/early-arc-20260928/household-audit/ds-212408c.txt",
+      "sha256": "0f8adf42a8ae7bc393f93e5729d027fb797729874a3e49bacf9371584df05961"
+    }
+  },
+  "rules": [
+    "Load Silver Points52, food5F and count53 into locals1B,20,21 as bytes.",
+    "If5D&80 is clear, skip household random/update logic, write unchanged local20 back to5F, then return. No count53 store or household RNG draw on that branch.",
+    "If5D&80 is set, draw random byteR0; consumption=R0>>6. Subtract consumption from food only when food>=consumption. Insufficient food remains unchanged.",
+    "Choose thresholdT=2 for initial count0; T=10*count for initial counts1..15. These byte assignments preserve the upper local byte.",
+    "Draw random byteR1. If remaining food==0 and T>R1 and count!=0, decrement count.",
+    "Add local15 to local22 as16-bit words (opcode5E), not an8-bit sum. Compare local20>local22 as unsigned16-bit words (opcode15,operator2). If true and count!=16, increment count and subtract the low threshold-sum byte from food.",
+    "Store count53 and food5F; return. The bounded block does not test trial phase59, so its entry rules are also relevant to the merchant flashback."
+  ],
+  "simplified_formula_preconditions": "Initial count0..15, food0..200, and zero upper bytes in participating local words. Under those conditions, the population threshold is T+R1 without byte wrapping, and new-cat food cost is T+R1.",
+  "static_walk": {
+    "script": {
+      "path": "local-data/runtime-probe/early-arc-20260928/household-audit/walk.py",
+      "sha256": "2deadc7f1450056bd02efd9ddb69c71c017abbab5aa7814b72677b0288abc35c"
+    },
+    "result": {
+      "path": "local-data/runtime-probe/early-arc-20260928/household-audit/walk-results.json",
+      "sha256": "21073c398413ac7c2232a16969e7e1186e368030e72b5d491b6247b3f0f9237d"
+    },
+    "decoded_commands": 70,
+    "all_relative_targets_are_command_boundaries": true,
+    "zero_upper_byte_combinations": 3293184,
+    "disabled_gate_combinations": 65536,
+    "meaning": "A bytecode walk agrees with separately written arithmetic formula. These are modeled inputs, not gameplay runs or proof of PRNG reachability."
+  },
+  "initialization": {
+    "snes": "Field initializerC056C5 callsC05709 before running initialization scripts atC056C8. C05709 supplies512bytes at7F0200 to the zero-fill routineC02DF1. This supports zero local words on that inspected map-entry path.",
+    "ds": "Byte writes preserve local upper bytes; the DS save/loader persists all512 local bytes. The equivalent map-entry reset path is not established here. Broad ARM candidates that also clear persistent events are not accepted as ordinary map-entry proof.",
+    "counterexample": {
+      "input": {
+        "food": 200,
+        "count": 1,
+        "randoms": [
+          0,
+          0
+        ]
+      },
+      "zero_upper_bytes": [
+        190,
+        2,
+        2
+      ],
+      "upper_bytes_one": [
+        200,
+        1,
+        2
+      ],
+      "meaning": "The simplified formula needs initialized upper bytes; this does not prove nonzero values are reachable in native gameplay."
+    },
+    "constraint": "Do not generalize a formula requiring zero upper bytes to arbitrary saved/interrupted scene state, or infer that modeled nonzero high bytes are reachable in ordinary play."
+  },
+  "limits": [
+    "Count16 and larger have no threshold assignment in this bounded table; their entry/local initialization and native reachability remain unverified.",
+    "This does not establish all5D/5E prize/household producers, every later consumer, ending behavior or a complete pet-state transport contract.",
+    "Later fair initialization continues into race/NPC random activity after this return; skipping household RNG does not imply the entire map consumes no RNG.",
+    "No native Cat Food reward, capacity, feeding, population or trial replay scheduling observation in this static audit.",
+    "No new event masks, metadata normalization, checkpoint fingerprints or transport writes."
+  ],
+  "local_report": {
+    "path": "local-data/runtime-probe/early-arc-20260928/household-audit/report.json",
+    "sha256": "4c3eae42d83607a19ae9618380c41cf2d2ae372684956763b47e1d65b2e5f4e6"
+  },
+  "independent_review": {
+    "path": "local-data/runtime-probe/early-arc-20260928/ds-fair-branches/household-review.json",
+    "sha256": "232ea91fd3d1fb0c04e59e7a3473a83c618783f2f4ac30a215985c74710a1fc3"
+  }
+}

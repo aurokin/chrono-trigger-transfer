@@ -63,8 +63,8 @@ remaining indirect dependencies are still required.
 
 The next acceptance steps are:
 
-1. Add initial Pendant refusal, attempted sale, alternate cat orders, resource
-   caps and Cat Food/household controls, keeping normal saves and fresh-process
+1. Add alternate cat orders, resource caps and Cat Food/household controls,
+   keeping normal saves and fresh-process
    reload checks.
 2. Observe actual trial behavior while accounting for answers made during the
    trial and the random juror. Validate the traced flashback side effects and
@@ -158,13 +158,16 @@ boundaries. Keep failed attempts, interim dialogue captures and incidental
 pickups separate from settled checkpoints. Do not replace or mutate historical
 evidence. Raw payloads remain under `local-data/runtime-probe/early-arc-20260928/`.
 
-The first [checkpoint set](../data/early_arc_native_controls.json) is complete:
+The current [checkpoint set](../data/early_arc_native_controls.json) is complete:
 DS now has its missing native 600 AD world save/reload, SNES has a native
-Lucca-recruited world save/reload, and a separate SNES branch verifies initial
-Pendant refusal followed by attempted sale. Three cases pass 29 exact regions
-and one explicitly recorded DS character-difference region. The full DS local
+Lucca-recruited and Cathedral-prepared world save/reload, and separate branches
+on both platforms verify initial Pendant refusal followed by attempted sale.
+Five cases pass 48 exact regions and two explicitly recorded DS character-difference
+regions. The full DS local
 buffer also matches exactly; individual metadata meanings remain unresolved.
-Main campaign runs continue, with a matching DS refusal/sale branch in parallel.
+Main campaign runs and alternate cat-order controls continue. The bounded
+household audit verifies shared arithmetic and SNES local-buffer clearing;
+DS map-entry initialization remains open.
 
 The shared Python control client is implemented and tested. The isolated
 [frontend qualification](../data/runtime_control_reliability_evidence.json)

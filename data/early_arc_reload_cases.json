@@ -451,6 +451,337 @@
         "character_scope": "Eight exact opaque triples match the preceding fair checkpoint; retained only for this frozen case.",
         "local_buffer_scope": "Full persisted buffer comparison corroborates serializer binding; no semantic ownership or normalization."
       }
+    },
+    {
+      "id": "native-snes-early-arc-cathedral-prepared",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/cathedral-prepared.srm",
+        "sha256": "884f63b99b1d0dbc59824184408419a26f4f84eebae4a07663114457ef4e7c35",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/cathedral-prepared-reloaded-location.bin",
+            "sha256": "6f5bd25b21e5ae9da6a61ce59864178f6d715387b21d00d2e3a3d9c47ebb453e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/cathedral-prepared-reloaded-inventory.bin",
+            "sha256": "eb16a4de21b19c41075420d8024a673215289418cc00b397b446accdfbc86038"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/cathedral-prepared-reloaded-characters.bin",
+            "sha256": "9f0936e21187bff6457df552547bf733a807a6d7074a58d2a2bfbcf0081f088e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/cathedral-prepared-reloaded-roster.bin",
+            "sha256": "464e38cd15257c19d666c034cea495f3c0b46cca8324283334414ca372782f66"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/cathedral-prepared-reloaded-joined.bin",
+            "sha256": "7d8c5da7fd418379048e430b33dc8ffcda739e44326b8a5d647dc0ad81ed2157"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/cathedral-prepared-reloaded-events.bin",
+            "sha256": "56340fb6249fa28c1a59f6ed88844ad57abba88e45bee6bdc453d5d19110d118"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/cathedral-prepared-reloaded-gold.bin",
+            "sha256": "41b4f4bbd537e643e17df9d05022226961b67545b566b7ed60bce031b3a0c6a6"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/cathedral-prepared-reloaded-names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/cathedral-prepared-reloaded-techs.bin",
+            "sha256": "ab8d43af037d4f90db62e36b7c8a0acf46b225764dbf9998d76f010c827c6c41"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/cathedral-prepared-reloaded-save_count.bin",
+            "sha256": "ca358758f6d27e6cf45272937977a748fd88391db679ceda7dc7bf1f005ee879"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "native ordinary-save fresh-process reload",
+        "save_process": {
+          "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/lucca-world-reload-process.json",
+          "sha256": "1dcbbdfff73f40f67e87f1313a8de0f99d1692e699c3b5bcb8a4a732ccb75906"
+        },
+        "reload_process": {
+          "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/cathedral-prepared-reload-process.json",
+          "sha256": "afd8e7d903f8ead8f84242ef6ff4f75ea7d9264a72c22128df991c41f904117f"
+        },
+        "native_save_metadata": {
+          "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/cathedral-prepared-save.json",
+          "sha256": "58d5d63cfa62016c0c3e6939be6263f6bbee906a9b7abe7526c06f8a6805957f"
+        },
+        "scope": "Normal purchases and Shelter use; first main SNES checkpoint reloaded with isolated corrected frontend."
+      }
+    },
+    {
+      "id": "early-arc-native-ds-refusal-attempted-sale",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-fair-branches/refusal-sale-game-saved.sav",
+        "sha256": "6d09dd78d2ec553b31b207d5c57d69dce3fe742a89534023fe1fccbbc27a4cbf",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-fair-branches/refusal-sale-fresh-reload-events.bin",
+            "sha256": "980356faa03e0e9de8788bcb839461aaec0a3ad7f8aa6bb8b6dbf96c0725ae30"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-fair-branches/refusal-sale-fresh-reload-inventory.bin",
+            "sha256": "7e7ae63c256bd0352013151e21ed0f518cccfcd5e141260ee3bac1ab947ae044"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-fair-branches/refusal-sale-fresh-reload-roster_joined.bin",
+            "sha256": "7581dd8ff804fbe519ec074484a3e9ee0f0a5a0d21c4df2e98f0936fdee94e73"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-fair-branches/refusal-sale-fresh-reload-gold.bin",
+            "sha256": "67f3b78be1abcf789ba8e3b174a41e54b417c8b3c1041dadd5e3db19d01730fb"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-fair-branches/refusal-sale-fresh-reload-names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-fair-branches/refusal-sale-fresh-reload-location_primary.bin",
+            "sha256": "3d2b893409e9a1275c1da4f693c60bfa023f86e1e1eca05430295e42c287442d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-fair-branches/refusal-sale-fresh-reload-location_secondary.bin",
+            "sha256": "7d30b1d63d860453c32f039fbb45579fcd584c2abbfd15433fd0c023d06206f5"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-fair-branches/refusal-sale-fresh-reload-location_tertiary.bin",
+            "sha256": "43be1172926e0f87cef883a18615676d2c1dd7d1435d21605e7d84af046a42bb"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-fair-branches/refusal-sale-fresh-reload-characters.bin",
+            "sha256": "e4ee37cf5c862be68d895ae9ef06c4dd9d6ffff53a9bb0299c3f14d82da48bd0"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-fair-branches/refusal-sale-fresh-reload-locals.bin",
+            "sha256": "1826a91698539b0d8b05e48d0970151b6de0580e5e58012d1a7aaa15b88a6a43"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "save_process": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-fair-branches/initial-process.json",
+          "sha256": "aaed4be84e068b6ca04ef8ba7c8e31ab95d5862e8154f32c29c3074b38228957"
+        },
+        "reload_process": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-fair-branches/refusal-sale-reload-process.json",
+          "sha256": "69277bee7f0eab26ee44188cf3bece19975350d5b5693371ac8ab21ebf26dcb0"
+        },
+        "capture_record": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-fair-branches/refusal-sale-fresh-reload.json",
+          "sha256": "ebdc195b8809c99d26c6868b3ebf53d7ded01d896c79dc387434373b3aa85a07"
+        },
+        "save_flush": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-fair-branches/normal-save-flush.json",
+          "sha256": "1b4a9b7448a9e8d04f759e5d53ae53f72d80136c3a83c3d29c2cafa42c314160"
+        },
+        "save_cleanup": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-fair-branches/initial-cleanup.json",
+          "sha256": "0d2b76ff65bb2f3da998e694f6ec2ab606813f600eb3d75348e058931014a6a5"
+        },
+        "reload_cleanup": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-fair-branches/refusal-sale-reload-cleanup.json",
+          "sha256": "b813c33de9ed087c66a3fbec8c83e54ced3d0ca256d4df667a907af5c8e2a364"
+        },
+        "native_input": {
+          "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+          "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576"
+        },
+        "lineage": "Native pre-fair slot1 -> Marle checked first -> Pendant refused initially -> returned and joined -> attempted Melchior sale -> ordinary world slot1 save; initial PID45531 stopped, fresh PID54099 loaded the same saved bytes and stopped.",
+        "limits": "Exact-region and fixture-specific observed-byte comparisons only; no normalized bytes, masks, conversion, or transport acceptance."
+      }
     }
   ]
 }

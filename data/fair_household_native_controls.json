@@ -2,7 +2,7 @@
   "version": 1,
   "date": "2026-09-28",
   "scope": "Independent native first/repeat Bekkler prizes, household consumers and food capacity. This record does not grant household transport writes.",
-  "status": "First/repeat10,40,80 prizes and household consumers recorded on both platforms; native food capacity in progress. Household write ownership remains closed.",
+  "status": "First/repeat10,40,80 prizes, household consumers and clean food cap/extra awards pass native controls on both platforms. All four cap/extra saves pass fresh reload. Household write ownership remains closed. Separate bounded DS population control records count0\u21921 and food200\u219297 through fresh reload; the SNES attempt lost its prerequisite minigame and provides no enabled population observation.",
   "protocol": [
     "Only ordinary controller input and normal saves; read-only captures. No cheats, savestates, edited saves or fast forward.",
     "Household controls have independent native ancestry, separate from all converted currency routes.",
@@ -1243,7 +1243,407 @@
       ]
     }
   ],
-  "food_cap_branches": [],
+  "food_cap_branches": [
+    {
+      "platform": "snes",
+      "status": "Native cap and extra award complete; both fresh reloads exact.",
+      "report": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-foodcap-report.json",
+        "sha256": "8c43ec61b873b2b057c40078bf98a71481f65f783d8076aa2d33fe08f3445a60"
+      },
+      "baseline": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-pre80.srm",
+        "sha256": "251ea5d32b9533fa723fc12396ef3567253dfdad23c27a240eacfe38e2222748"
+      },
+      "restore_provenance": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-foodcap-restore-provenance.json",
+        "sha256": "b290a03b8495d6455e8ff5837158389cec681f105ec8f14f71ab92036c493645"
+      },
+      "prior_reports": [
+        {
+          "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-equipment-report.json",
+          "sha256": "a9fd83b219b4ad0695b043d53e66eefe48681772497cdfb378b7ba3939abe5f5"
+        },
+        {
+          "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-equipped-learning-report.json",
+          "sha256": "c98e2d1713c42c12aff749f679fb342c37d3aded019730ead87219ed413996e9"
+        },
+        {
+          "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-aura-report.json",
+          "sha256": "0ab36c21d4e48927e2556b0a0bc2ce5344904d778bf18540ac6d315cd56ac619"
+        },
+        {
+          "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-aura-runtime-provenance.json",
+          "sha256": "7dd3ca04dc237a39defdd02a9bff0561b6e50816e3d1e414fef38ab806423a21"
+        }
+      ],
+      "resource_ledger": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-foodcap-final-ledger.json",
+        "sha256": "030de4e3c2a4de41dea165614b5593df5f3d262c81252051db1e026f3f61edeb"
+      },
+      "funding": {
+        "starting_points": 90,
+        "gato_wins": 48,
+        "points_awarded": 720,
+        "paid40_wins": 20,
+        "points_spent": 800,
+        "final_points": 10,
+        "saturated_funding_rewards": 0
+      },
+      "food_sequence": {
+        "start": 12,
+        "after_repeat18": 192,
+        "repeat19": [
+          192,
+          200
+        ],
+        "repeat20": [
+          200,
+          200
+        ]
+      },
+      "household_retained": {
+        "additional_count_53": 0,
+        "doll_and_cat_flags_5d": 1,
+        "clone_flags_5e": 1
+      },
+      "endpoints": [
+        {
+          "save": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-food200-cap.srm",
+            "sha256": "2bec827b1a09cf6057eddb8cb751b66c2cc859377df03a47b5b2759442a94057"
+          },
+          "parse": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-food200-cap-save.json",
+            "sha256": "ecb89f4e7fd96e6699fc81b2bf03f56e849f823e9e3840d5fc7934cc56c2187f"
+          },
+          "reload_comparison": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-food200-cap-reload-candidate.json",
+            "sha256": "cc8fee7eabaa655d92216d8c9536f026a7122fe801a121ccad1b57d32ffec161"
+          },
+          "points": 50,
+          "food": 200,
+          "all3_checksums_valid": true
+        },
+        {
+          "save": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-food200-extra.srm",
+            "sha256": "49a3f05018c6bd0a29ac1b54f36c289b6c40ef59f52c2cc901e6927724bf22a5"
+          },
+          "parse": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-food200-extra-save.json",
+            "sha256": "8edddfc7e9da2f4a2a06313b217f28efde949b89ca5c7326c729c34ed66b7819"
+          },
+          "reload_comparison": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-food200-extra-reload-candidate.json",
+            "sha256": "efe96ec14559885fdaaa74d0800ca3e284ff6376b0c0205ce405da7549957c56"
+          },
+          "points": 10,
+          "food": 200,
+          "all3_checksums_valid": true
+        }
+      ],
+      "intermediate_normal_saves": [
+        {
+          "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-food112-funded185.srm",
+          "sha256": "f3d936fd643b807bbdcbacabbfe641547399e73ca2d382c6b5742acec317aea2"
+        },
+        {
+          "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-food112.srm",
+          "sha256": "e334dcd1301f0a24674aa255f71559bfe8f2dfcfca43d1056372b1ad1b7dd421"
+        },
+        {
+          "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-food152-funded190.srm",
+          "sha256": "05daff2325d544ca34f88b4f98ed63dc6eac35bea528fdcbc6547edf4f5ca9ea"
+        },
+        {
+          "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-food152.srm",
+          "sha256": "9e803483634410a8c4436510fa3e4e412e8a4ba9e2476f42984a5a2b9f21d818"
+        },
+        {
+          "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-food192-funded90.srm",
+          "sha256": "10f34e429b5473271ac0d81428ec206929e285842f19a0f3475469a3a2cbb31f"
+        },
+        {
+          "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-food192.srm",
+          "sha256": "d2f1f1133252b2a9e010690f19bea86de5ca75966fca1956d05147a67f31617e"
+        },
+        {
+          "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-food72-funded180.srm",
+          "sha256": "f0df957e53f07b89519ef7acb35e6a4a597b3303297a2417efe33e319a64cdfd"
+        },
+        {
+          "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-food72.srm",
+          "sha256": "acb0f06d896729951ecc5d6c80556d9b4ee892771593c04c4352316a14468710"
+        }
+      ],
+      "input_log": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-foodcap-actions.jsonl",
+        "sha256": "92682204b3d114ae816c7cf8764c385ff198871939d82edf7f4af467f357e236"
+      },
+      "notes": [
+        "The native pre80 checkpoint (90SP,12food,5D01/5E01,count0) was restored byte-identically into a separate private branch. The earlier first/repeat80 household branch remains distinct and is not this cap ancestry.",
+        "Across the complete restored clean lineage,48 normal Gato wins award720SP and20 paid40 wins spend800SP:90+720\u2212800=10. No capped Gato reward or failed paid game is hidden in this ledger.",
+        "Food12 increases by10 for repeats1\u201318, reaching192. Repeat19 clamps192\u2192200 (+8 actual), and repeat20 remains200 (+0 actual) while still spending40 points. Full512 event deltas and all unchanged prize regions are checked from complete capture pairs.",
+        "First clone/Poyozo prize flags remain01; the won-cat bit5D80 remains clear and population53 remains0, preventing the exterior household update. Food retention is therefore a clean capacity control, separate from the previously frozen won-cat/consumption branch.",
+        "The cap and extra-award endpoints each undergo ordinary world-menu save, acknowledged SAVE_FILES, on-disk parse/hash/checksum checks, process stop, explicit slot1 fresh-process load and exact comparison of all10 mapped regions. Intermediate normal saves are durable checkpoints; no fresh reload is claimed for them.",
+        "Normal IronBlade purchase/equip, inherited trial05/95, spare WoodSword, native unusual names, character levels/EXP/TP, natural Cyclone/Aura/AuraWhirl learning and one use of each selected technique are retained in the linked prior reports. Later funding uses ordinary attacks and free lunch heals, with before/after/healed captures for every battle.",
+        "The capture named gato10-lunch-observed occurs after repeat40 prizes2\u20136 and the food72 normal save; it is the deferred heal after the spent-MP use reload, not an immediate postbattle heal.",
+        "Complete transient512 local bytes accompany each standard checkpoint; locals are not serialized by the normal SNES save. The relevant40 prize food local is1B at7F0236.",
+        "All captured methods use ordinary controller inputs and read-only memory/screenshots. No savestates, cheats, fast-forward, ROM/RAM/save patches or unowned runtime processes are used. Qualified V2, muted audio, isolated config/save directories and owned process cleanup are recorded.",
+        "No count16/ending or converted food-cap acceptance is claimed. Any later positive household-growth probe must use a separately recorded branch from the untouched first-cap save.",
+        "Extra20 success is supported by all22 recorded response rounds and the ensuing prize-state sequence. No retained Excellent or food-prize-dialogue screenshot independently verifies its text; screenshot refs at the endpoints show normal-save menus."
+      ],
+      "processes": [
+        {
+          "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-aura-whirl-use-reload-process.json",
+          "sha256": "7811f82037a8927a64af993b7af160d0bd0389995ed9598d4e581a9493d55cba"
+        },
+        {
+          "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-food200-cap-reload-process.json",
+          "sha256": "2031fb6f116a02ff547be22696bce6315e21cf0f0ff5dbbc99231ad405d17dee"
+        },
+        {
+          "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-food200-extra-reload-process.json",
+          "sha256": "f2679fb12a8be6836baa645d1d3e2fd1b8f40b16c4812c38257e0e17447dffbd"
+        }
+      ],
+      "cleanups": [
+        {
+          "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-aura-whirl-use-reload-cleanup.json",
+          "sha256": "4fc629406d18c895ab9a0edb0c45d6974a4b2b7b7c123bfff5877c4bbdad17ff"
+        },
+        {
+          "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-food200-cap-reload-cleanup.json",
+          "sha256": "984749ec9e28815636ecfb2b01e60d5143d7c15d75a48d44e84e23ef872fc6f4"
+        },
+        {
+          "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-food200-extra-reload-cleanup.json",
+          "sha256": "c48f7728cadd236fbe02e81a81d06ef11c7c39a5511c4e4853e4bfb21ef65820"
+        }
+      ],
+      "cue_success_verification": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-foodcap-cue-success.json",
+        "sha256": "5594ec6302321f44c29456037abba456cc1447c5a4358b69078f158a4c689360"
+      },
+      "success_path_review": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/snes-foodcap-extra-success-review.json",
+        "sha256": "2e52ed3e81fd96d3dc6d57bcfe570c512cd7a8dffc42f3235132e1ce552459de"
+      },
+      "independent_ledger_review": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/snes-foodcap-ledger-independent-review.json",
+        "sha256": "f9ff62de5f65cccdecf16437e2e0e767de28f51b09571e4faf11038a0b8ac01d"
+      }
+    },
+    {
+      "platform": "ds",
+      "status": "Native cap and extra award complete; both fresh reloads pass with only established DS character differences.",
+      "cap_report": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-foodcap-200-report.json",
+        "sha256": "147beedbb7960a50ade602cc2946cc2f53f755ea6e112e9134ef0391444a3e9f"
+      },
+      "baseline": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/household-precat-game-saved.sav",
+        "sha256": "cebe7d89abb7bfe176f30c2347cb5db3a15aeea497944c779b434cdb0793a078"
+      },
+      "cap_ledger": {
+        "starting_points": 90,
+        "starting_food": 12,
+        "gato_wins": 47,
+        "funding_batches": [
+          12,
+          11,
+          11,
+          13
+        ],
+        "points_earned": 705,
+        "repeat40_wins": 19,
+        "points_spent": 760,
+        "ending_points": 35,
+        "food_sequence": [
+          12,
+          22,
+          32,
+          42,
+          52,
+          62,
+          72,
+          82,
+          92,
+          102,
+          112,
+          122,
+          132,
+          142,
+          152,
+          162,
+          172,
+          182,
+          192,
+          200
+        ],
+        "cap_transition": [
+          192,
+          200
+        ],
+        "gold_before_shop": 430,
+        "gold_after_shop": 80,
+        "item_equipped": 2,
+        "cat_gate_clear": true,
+        "cat_count": 0
+      },
+      "endpoints": [
+        {
+          "save": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-foodcap-200-game-saved.sav",
+            "sha256": "3979d74e04ec2972d14b3b60eefe35d58b798c5998120688be4404783b1bcf3e"
+          },
+          "reload_comparison": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-foodcap-200-reload-candidate.json",
+            "sha256": "15a9d152bdbf4621ce8565a5ea825ca000db3eec3d3be4981e0cf0ec19de95ac"
+          },
+          "points": 35,
+          "food": 200,
+          "reload_outcome": "Ten mapped regions exact; character region has only the eight established native DS differences."
+        },
+        {
+          "save": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-foodcap-extra-game-saved.sav",
+            "sha256": "aaf3a5914f7c2c7400ebd866caa035fec273f0e308b694dd778e645b1304d333"
+          },
+          "reload_comparison": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-foodcap-extra-reload-candidate.json",
+            "sha256": "4c6bb9b8d37a9b93993bc3398a2758c7db24a7203f68b128db85d5ddd659dae1"
+          },
+          "points": 10,
+          "food": 200,
+          "reload_outcome": "Ten mapped regions exact; character region has only the eight established native DS differences."
+        }
+      ],
+      "intermediate_normal_saves": [
+        {
+          "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-foodcap-072-game-saved.sav",
+          "sha256": "fc7b0190ad7b5f4e9fdbcaee816408a4b5aa31881ed32c17648de23a10e17cb6"
+        },
+        {
+          "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-foodcap-112-game-saved.sav",
+          "sha256": "1d97bd103ab6b2d90c307a0a4ffd810c6d8e211d79818b5b4533f5fa0d155da9"
+        },
+        {
+          "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-foodcap-162-game-saved.sav",
+          "sha256": "7466d09f4cf0c19ed487e73d0751dfb8d8ef62a3bd91ce1870e8530458a50e58"
+        }
+      ],
+      "intermediate_reload_claim": false,
+      "notes": [
+        "Only ordinary controller inputs and normal game saves/reloads; no cheats, savestates, memory/save edits or fast forward.",
+        "Cat gate remains clear, preventing exterior consumption or population updates throughout this branch.",
+        "First lunch changes event54 from01 to05; fully settled merchant Sorry choice retains55DD. Equipment and natural character/tech gains are separately captured.",
+        "All20 games have22 accepted cues and a reviewed fresh Excellent screenshot.",
+        "Candidate expected_differences remain empty; actual reload comparison has ten exact regions and eight reported character bytes.",
+        "Complete starting-to-final changes include ordinary shop/equip, lunch, character growth and technique learning; the final report records these separately from each prize comparison.",
+        "The separate bounded population attempt does not alter these frozen cap/extra checkpoints."
+      ],
+      "critical_success_screenshots": [
+        {
+          "award": "cap19",
+          "path": "local-data/runtime-probe/fair-resources-20260928/ds/screenshots/branch-260928-134823.png",
+          "sha256": "27d80a67f47cdbd9b2ccb31a9582d367196085d0d1bd47b193148a2c3842fda5",
+          "observation": "Excellent! success dialogue independently viewed."
+        },
+        {
+          "award": "extra20",
+          "path": "local-data/runtime-probe/fair-resources-20260928/ds/screenshots/branch-260928-135609.png",
+          "sha256": "2689a5d2f680383aa9aff25c96ca1d95335403f2af81f30542ccf9e380b499c9",
+          "observation": "Excellent! success dialogue independently viewed."
+        }
+      ],
+      "report": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-foodcap-final-report.json",
+        "sha256": "196c56fc2579224ef96d111cfe74a6f724348926c6f9700ab12a2b546ba2a18a"
+      },
+      "funding": {
+        "starting_points": 90,
+        "starting_food": 12,
+        "gato_wins": 48,
+        "funding_batches": [
+          12,
+          11,
+          11,
+          13,
+          1
+        ],
+        "earned_points": 720,
+        "repeat40_wins": 20,
+        "fee_per_game": 40,
+        "spent_points": 800,
+        "ending_points": 10,
+        "food_sequence": [
+          12,
+          22,
+          32,
+          42,
+          52,
+          62,
+          72,
+          82,
+          92,
+          102,
+          112,
+          122,
+          132,
+          142,
+          152,
+          162,
+          172,
+          182,
+          192,
+          200,
+          200
+        ],
+        "near_cap": [
+          192,
+          200
+        ],
+        "extra_award": [
+          200,
+          200
+        ],
+        "first_cap_points": 35,
+        "extra_points": 10,
+        "cat_gate_clear": true,
+        "cat_count": 0,
+        "gold_after_normal_shop": 80,
+        "normal_equipped_shared_item": 2
+      },
+      "extra_funding_report": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/foodcap-fund-extra-report.json",
+        "sha256": "e29eee1b783e23e2048dbd7af6f44141d2b653c651e9e6c90a0c30a5233cefb3"
+      },
+      "extra_prize_report": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/foodcap40-r20-prize.json",
+        "sha256": "be9c39a117350d31f2eb88043b38555a799fd2d258d42432c5e89fd3f4c510b5"
+      },
+      "independent_ledger_review": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/ds-foodcap-ledger-independent-review.json",
+        "sha256": "721f965edf6817068f9c350efc51336f58209aac695ae6bf8236db0d2800db6b"
+      },
+      "cleanups": [
+        {
+          "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-foodcap-initial-cleanup.json",
+          "sha256": "2470a9d76fd7980ff9f9cd5125bd632268d5561a356a26876bc629950c356e4f"
+        },
+        {
+          "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-foodcap-200-reload-cleanup.json",
+          "sha256": "b5b52f667656aa20dc53e574e0f01dcebc5d05537390a6132bae864f23762c4d"
+        },
+        {
+          "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-foodcap-extra-reload-cleanup.json",
+          "sha256": "28bbc7216143d72d78277ba716dad37004a2f746dfa5599baf5f45ffb4b4db14"
+        }
+      ]
+    }
+  ],
   "reload_cases": "data/fair_household_reload_cases.json",
   "static_contract": "data/fair_resources_contract.json",
   "limits": [
@@ -1256,6 +1656,265 @@
     "path": "local-data/runtime-probe/fair-resources-20260928/household-rejections/results.json",
     "sha256": "dcf06c2147fec03e5e2d88b7c5576b1834437e0d9068638ca30bb6078fb4f99f"
   },
-  "transport_rejection_summary": "Both public CLI directions reject these native matching positive household states under silver_points_experimental; exit2, no output files. Matching household bytes do not substitute for reviewed retained-family admission.",
-  "funding_learning_controls": "data/early_party_learning_controls.json"
+  "transport_rejection_summary": "Both public CLI directions reject the frozen pre-cat pair native-pre80.srm / household-precat-game-saved.sav under silver_points_experimental: count0, flags5D01/5E01, food12; exit2 and no output files. This control does not exercise the later cap, extra-award or population-branch saves. Matching household bytes do not substitute for reviewed retained-family admission.",
+  "funding_learning_controls": "data/early_party_learning_controls.json",
+  "bounded_growth_attempts": [
+    {
+      "platform": "snes",
+      "status": "Population growth not exercised: the separately funded first80 game lost. No retry.",
+      "report": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-growth-report.json",
+        "sha256": "f2faf6e1824360e18cf08edac053d96c52c233cde0ac56b8dff85f84dee022ab"
+      },
+      "baseline": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-food200-cap.srm",
+        "sha256": "2bec827b1a09cf6057eddb8cb751b66c2cc859377df03a47b5b2759442a94057"
+      },
+      "restore_provenance": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-growth-restore-provenance.json",
+        "sha256": "8cc6d132dd8ea3a9fefeb582c48dfb8a939ef512a302145b0f0cc73c9e347d30"
+      },
+      "funding": {
+        "ordinary_gato_wins": 2,
+        "points": [
+          [
+            50,
+            65
+          ],
+          [
+            65,
+            80
+          ]
+        ],
+        "food_unchanged": 200,
+        "ordinary_lunch_after_each": true,
+        "funded_normal_save": {
+          "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-growth-funded80.srm",
+          "sha256": "0e046176c54fe924f721460e14538c70abf4e2fa69a59c5f8972ac5d3e9969a7"
+        }
+      },
+      "attempt": {
+        "fee": 80,
+        "points": [
+          80,
+          0
+        ],
+        "food": [
+          200,
+          200
+        ],
+        "population53": [
+          0,
+          0
+        ],
+        "prize5d": [
+          1,
+          1
+        ],
+        "clone5e": [
+          1,
+          1
+        ],
+        "full512_delta_only": {
+          "52": [
+            80,
+            0
+          ]
+        },
+        "won_cat_flag_awarded": false,
+        "qualified_household_entries_with_gate_enabled": 0,
+        "controller_initial": "growth80-v6.py: prior priority-guard method, reset per-game kick history, blue230",
+        "controller_correction": "growth80-v7.py: same attempt, blue178, previous actual kick history retained, at most3000additional frames",
+        "continuation_frames": 376,
+        "outcome": "Control disabled with winmask2 and left skullY>=10, visible chase, normal automatic return to fair05. No cat reward, growth claim, retry, reset or additional funding."
+      },
+      "normal_loss_save": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-growth80-loss.srm",
+        "sha256": "904b8bfbbae57a3d8b5e0a5e2ac567efbe9286d8de73d5cb316a05b1b7b4da90"
+      },
+      "all3_checksums_valid": true,
+      "fresh_reload_of_loss_save": false,
+      "cleanup": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-growth-cleanup.json",
+        "sha256": "2142d9a7875d753c657d75107916221fcc46e1951aefe84406bc68ab501dcd8f"
+      },
+      "limits": [
+        "No enabled household-entry test was reached. This failed prerequisite is not a negative result for the population-growth algorithm.",
+        "The first-cap and extra-award saves and their accepted fresh reloads remain unchanged.",
+        "Both controller versions and the acknowledged paused-boundary handoff remain in the report; timing alone is not established as the cause of the loss."
+      ]
+    },
+    {
+      "platform": "ds",
+      "status": "One native positive population transition accepted, followed by normal save and fresh reload.",
+      "report": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-growth-report.json",
+        "sha256": "485013435b6ccb61f1e57971da56894e45ca2a4cb30392b3b9fe330e8bb5b1cf"
+      },
+      "lineage": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-growth-lineage.json",
+        "sha256": "53fe41f44d61682df4000fb77273c1615a9aefd0995212758a98f7412848e4f6"
+      },
+      "source_cap": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-foodcap-200-game-saved.sav",
+        "sha256": "3979d74e04ec2972d14b3b60eefe35d58b798c5998120688be4404783b1bcf3e"
+      },
+      "funding": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-growth-fund-report.json",
+        "sha256": "99fb150137e1e0b07ebd408dbfb8ebc51d40a2d43f4b571dd4b905144dd6e90a"
+      },
+      "ledger": {
+        "gato_wins": 3,
+        "points": [
+          35,
+          80,
+          0
+        ],
+        "food_before_prize": 200,
+        "first80_attempts": 1,
+        "exterior_entries_after_cat_prize": 1,
+        "cat_count": [
+          0,
+          1
+        ],
+        "food": [
+          200,
+          97
+        ],
+        "doll_flags": [
+          1,
+          129
+        ],
+        "gold": 80
+      },
+      "controller": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-growth-priority-80-controller-result.json",
+        "sha256": "2f359ae8c9b084d94f8f883a8b3c2493a9c956155c9a0fed08bdaa62adabee13"
+      },
+      "growth_observation": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-growth-exterior01-growth-observation-result.json",
+        "sha256": "ec33d17285198de003b3432de81f6dad7e841a3b935a01e417c38b8d02370ea0"
+      },
+      "independent_growth_review": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/ds-first-population-growth-review.json",
+        "sha256": "35d1a6af4fb27245790ed043f5db6eb63d9f651bd72952579982a0abeb679a89"
+      },
+      "growth_formula": {
+        "original_food": 200,
+        "original_count": 0,
+        "threshold": 2,
+        "qualified_growth_draw_R1": 99,
+        "local22_threshold_plus_draw": 101,
+        "derived_consumption": 2,
+        "growth_cost": 101,
+        "final_food": 97,
+        "final_count": 1,
+        "object0_pc_at_capture": "0x046e",
+        "raw_R0_captured": false
+      },
+      "save": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-growth-game-saved.sav",
+        "sha256": "9d461dbd61ea977c976a0db5c54d03d32713714cf538092cfa8c89ff458f7aa7"
+      },
+      "reload_candidate": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-growth-reload-candidate.json",
+        "sha256": "a3893287c5533be25b3d5bcd0f6b6913465735cdaf57aaa1163e0ad30be9e63f"
+      },
+      "processes": [
+        {
+          "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-growth-initial-process.json",
+          "sha256": "fe9215b9829162373dc2527973832437382152575de933c902be198ee858c10c"
+        },
+        {
+          "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-growth-reload-process.json",
+          "sha256": "580ebdce1918a9841ddf62dc2dead34ce031ab70fb8db19ecb932d942195faed"
+        }
+      ],
+      "cleanups": [
+        {
+          "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-growth-initial-cleanup.json",
+          "sha256": "140df4f8bcd60f9a9de0e5713fba8d48f3acc3e3ff32d4794b2f345e7d728891"
+        },
+        {
+          "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-growth-reload-cleanup.json",
+          "sha256": "0baaaa599e3b949b561d74c729f9a8e3916327c0e01f326d1a2c6ba24759fe13"
+        }
+      ],
+      "limits": [
+        "One funded80 attempt succeeded with unchanged blue178/priority-guard controller; no retries or extra funding.",
+        "First-cat prize set5D80 without changing food/count. First exterior update changed53 and5F, observed in short4-frame steps and stopped immediately when both stores matched locals.",
+        "First-growth snapshot has local15=99,20=97,21=1,22=101 and object0PC046E before race RNG under either inspected offset convention; exact PC convention was not rederived. Local22 independently confirms R1=99; consumption2 is derived from200\u221297\u2212101. RawR0 was not observed.",
+        "No second exterior entry or further growth/feeding/ending/count16 experiment. Frozen cap and extra files remain untouched.",
+        "Normal world save/fresh reload retained all512events and all10 non-character regions exactly; eight actual character reload bytes are reported, candidate expected_differences remain empty.",
+        "Only ordinary controller input and normal game saves/reloads; no cheats, savestates, RAM/save edits or fast forward. Owned runtime/caffeinate stopped and UDP55381 free."
+      ],
+      "event_transitions": [
+        {
+          "before": "native-growth-prize-dialogue",
+          "after": "native-growth-award-before-exterior",
+          "full512_event_delta": [
+            {
+              "offset": 93,
+              "before": 1,
+              "after": 129
+            }
+          ],
+          "unchanged_regions": [
+            "locals",
+            "location_primary",
+            "location_secondary",
+            "location_tertiary",
+            "roster_joined",
+            "inventory",
+            "keys",
+            "gold",
+            "characters",
+            "names",
+            "techs"
+          ]
+        },
+        {
+          "before": "native-growth-award-before-exterior",
+          "after": "native-growth-exterior01-first-count-increase",
+          "full512_event_delta": [
+            {
+              "offset": 83,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "offset": 95,
+              "before": 200,
+              "after": 97
+            }
+          ],
+          "unchanged_regions": [
+            "roster_joined",
+            "inventory",
+            "keys",
+            "gold",
+            "characters",
+            "names",
+            "techs"
+          ]
+        }
+      ],
+      "reload_outcome": "All ten other mapped regions exact; only the same eight established DS character triples differ. Count1 and food97 persist."
+    }
+  ],
+  "independent_award_validation": {
+    "report": {
+      "path": "local-data/runtime-probe/fair-resources-20260928/foodcap-award-check-05.json",
+      "sha256": "bbfcb89499db1aae7e23b22d279d286954739877a49fa787c509d99c4700c532"
+    },
+    "completed_awards": {
+      "snes": 20,
+      "ds": 20
+    },
+    "scope": "All forty settled prize comparisons: full512 event buffers differ only in the40-point fee and capped food award; inventory, characters, techs, names, party and gold remain exact. DS keys also remain exact. Input legitimacy, successful game completion and fresh reloads are separately evidenced. Location, time and scene-local changes are outside the equality claim."
+  },
+  "reload_validation": {
+    "path": "local-data/runtime-probe/fair-resources-20260928/household-reload-check-21.json",
+    "sha256": "d4558ed46baf052982e0f563073d5cafd4791a389385404ce8e26fee6f726c65"
+  }
 }

@@ -314,12 +314,39 @@ Both platforms also win the first cat and repeat 80-point prize. First wins
 set `5D:80` with additional count `53` unchanged; repeats add 25 food before
 the separate exterior consumption. Won-cat presence and bowl displays are
 recorded, then normal saves freshly reload at SNES 32 / DS 23 food. Earlier
-failed attempts and controller corrections remain in the evidence. Native
-food-cap branches are still in progress; no household write capability follows.
+failed attempts and controller corrections remain in the evidence.
+
+Separate pre-cat branches now establish native food capacity on both platforms.
+Starting at 12 food, 19 repeat 40-point wins reach 200; the last award clamps
+`192 → 200`. A twentieth successful win leaves `200 → 200`. Each platform
+earns 48 ordinary Gato rewards and spends 800 points, with continuous recorded
+balances `90 + 720 - 800 = 10`. The cat gate stays clear, so exterior entries
+retain food and additional population remains zero. Across all 40 prize pairs,
+the full event buffers change only the fee and food. Inventory, characters,
+techs, names, party and gold remain exact; DS keys also remain exact. Location,
+time and scene locals may change normally and are outside this equality claim.
+
+Both first-cap and extra-award saves pass fresh-process reload checks. SNES has
+ten exact mapped regions; DS has ten exact regions and only its eight previously
+established character-byte differences. DS retains visible success dialogue for
+both final wins. SNES final wins are supported by all 22 correct responses and
+the pinned success-path sequence, without a retained success-dialogue screenshot.
+These observations establish native capacity, not household write ownership.
+
+A separate bounded branch from each untouched first-cap save attempted the
+first cat prize before testing population. SNES lost that minigame and stopped
+without retrying; it never reached an enabled population update. DS won and its
+first exterior entry changed additional count `53: 0 → 1` and food `200 → 97`.
+The captured update locals corroborate consumption of two food and a growth
+cost of 101 (`2 + 99`); the original first random byte was not captured. A normal
+save and fresh reload retain count one and 97 food, with only the established
+eight DS character differences. The combined household reload manifest now
+passes 21 cases. This single positive DS transition does not establish paired
+population behavior, population 16, endings or converted household acceptance.
 
 ## Remaining acceptance
 
-Complete native Cat Food/household controls and their indirect dependencies. The
+Complete household growth and indirect story dependencies. The
 [native trial record](../../data/native_trial_controls.json) now confirms all
 seven votes on both platforms: SNES has one guilty vote and gains three Ether;
 DS has three guilty votes and gains one Ether. Both deny a repeated parcel grant

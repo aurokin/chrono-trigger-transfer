@@ -2316,6 +2316,800 @@
           "expected_differences": []
         }
       ]
+    },
+    {
+      "id": "fair-resources-native-snes-native-food200-cap",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-food200-cap.srm",
+        "sha256": "2bec827b1a09cf6057eddb8cb751b66c2cc859377df03a47b5b2759442a94057",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-food200-cap-reloaded-location.bin",
+            "sha256": "8866954e26d77c69a480b7ee2a2bea9a4579dd4a75d4571ff5a88859d6acdffc"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-food200-cap-reloaded-inventory.bin",
+            "sha256": "f72fb2126a9ec564ef280b2f2fd8ba3b41efb5ddb9a7e4d8d6be354fedae87e9"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-food200-cap-reloaded-characters.bin",
+            "sha256": "04cb09b9405a1fdc4d4d2ad7a8062e72548a292bb90c212493ad0ae6624b2c43"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-food200-cap-reloaded-roster.bin",
+            "sha256": "401b2229d3c5b2975746298494bcf7b4f288675ad509e439b70d7344bc05bb8e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-food200-cap-reloaded-joined.bin",
+            "sha256": "e4ff5e7d7a7f08e9800a3e25cb774533cb20040df30b6ba10f956f9acd0eb3f7"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-food200-cap-reloaded-events.bin",
+            "sha256": "fc3d146b5fe7e66a42b5af50690e0c92737eaa49949bf9e0abdc6bbc86ca2c73"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-food200-cap-reloaded-gold.bin",
+            "sha256": "afdfec1f6db2024b7c66c5c4a18cf63131ec9121e6fefb2b46a8046ea2ae0910"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-food200-cap-reloaded-names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-food200-cap-reloaded-techs.bin",
+            "sha256": "7d1d231cfed59cf3ea9fcf91c61ed4e06212bcbf50c35adc22f38b335b5adfaa"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-food200-cap-reloaded-save_count.bin",
+            "sha256": "8f11b05da785e43e713d03774c6bd3405d99cd3024af334ffd68db663aa37034"
+          },
+          "expected_differences": []
+        }
+      ]
+    },
+    {
+      "id": "fair-resources-native-snes-native-food200-extra",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-food200-extra.srm",
+        "sha256": "49a3f05018c6bd0a29ac1b54f36c289b6c40ef59f52c2cc901e6927724bf22a5",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-food200-extra-reloaded-location.bin",
+            "sha256": "8866954e26d77c69a480b7ee2a2bea9a4579dd4a75d4571ff5a88859d6acdffc"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-food200-extra-reloaded-inventory.bin",
+            "sha256": "f72fb2126a9ec564ef280b2f2fd8ba3b41efb5ddb9a7e4d8d6be354fedae87e9"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-food200-extra-reloaded-characters.bin",
+            "sha256": "04cb09b9405a1fdc4d4d2ad7a8062e72548a292bb90c212493ad0ae6624b2c43"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-food200-extra-reloaded-roster.bin",
+            "sha256": "401b2229d3c5b2975746298494bcf7b4f288675ad509e439b70d7344bc05bb8e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-food200-extra-reloaded-joined.bin",
+            "sha256": "e4ff5e7d7a7f08e9800a3e25cb774533cb20040df30b6ba10f956f9acd0eb3f7"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-food200-extra-reloaded-events.bin",
+            "sha256": "8429249f9be14471dace150ec622e0a3cf126ca75c80efc5b4bd18f1e2e8dbd1"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-food200-extra-reloaded-gold.bin",
+            "sha256": "afdfec1f6db2024b7c66c5c4a18cf63131ec9121e6fefb2b46a8046ea2ae0910"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-food200-extra-reloaded-names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-food200-extra-reloaded-techs.bin",
+            "sha256": "7d1d231cfed59cf3ea9fcf91c61ed4e06212bcbf50c35adc22f38b335b5adfaa"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-food200-extra-reloaded-save_count.bin",
+            "sha256": "452ba1ddef80246c48be7690193c76c1d61185906be9401014fe14f1be64b74f"
+          },
+          "expected_differences": []
+        }
+      ]
+    },
+    {
+      "id": "ds-native-fair-resource-native-foodcap-200",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-foodcap-200-game-saved.sav",
+        "sha256": "3979d74e04ec2972d14b3b60eefe35d58b798c5998120688be4404783b1bcf3e",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-foodcap-200-fresh-reload-events.bin",
+            "sha256": "d8b6fad9c6a7f59f1d03408f11fc42f15fb2f4881bfce1029efaf9bef5a19cc4"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-foodcap-200-fresh-reload-inventory.bin",
+            "sha256": "2124f4fe0fe99973129aad78acc9dffb25097147122f41a932fd262ad749353b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-foodcap-200-fresh-reload-roster_joined.bin",
+            "sha256": "7581dd8ff804fbe519ec074484a3e9ee0f0a5a0d21c4df2e98f0936fdee94e73"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-foodcap-200-fresh-reload-gold.bin",
+            "sha256": "29374cfdd45d8433713bb3252954e48841401c4ee254a651cfffd2287f5360de"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-foodcap-200-fresh-reload-names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-foodcap-200-fresh-reload-location_primary.bin",
+            "sha256": "3d2b893409e9a1275c1da4f693c60bfa023f86e1e1eca05430295e42c287442d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-foodcap-200-fresh-reload-location_secondary.bin",
+            "sha256": "7d30b1d63d860453c32f039fbb45579fcd584c2abbfd15433fd0c023d06206f5"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-foodcap-200-fresh-reload-location_tertiary.bin",
+            "sha256": "fb967ea4cbc7a7c7b7efd5363171dfaf461457b5e5dbe060a827d97805056787"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-foodcap-200-fresh-reload-characters.bin",
+            "sha256": "8d268ad4f984c76e7378536f99158f134749acf803308828f2f63f6b19fa9a31"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-foodcap-200-fresh-reload-techs.bin",
+            "sha256": "7d1d231cfed59cf3ea9fcf91c61ed4e06212bcbf50c35adc22f38b335b5adfaa"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-foodcap-200-fresh-reload-locals.bin",
+            "sha256": "6479de4db38adbcb6b02fce06adb443c03ae8b9a9251aa8001d9c383bfdd0a66"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "capture": {
+          "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-foodcap-200-fresh-reload.json",
+          "sha256": "bbbd503fa0ec9eb7b9c319f1b61500d67f4bbe4f8f842e76086872d8396841be"
+        },
+        "process": {
+          "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-foodcap-200-reload-process.json",
+          "sha256": "ea9ffe0982d42c2c3fa0d6ce58f0ff773788de5656af45c08c3891df45525ccc"
+        },
+        "comparison": "local-data/runtime-probe/fair-resources-20260928/ds/native-foodcap-200-reload-comparison.json"
+      }
+    },
+    {
+      "id": "ds-native-fair-resource-native-foodcap-extra",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-foodcap-extra-game-saved.sav",
+        "sha256": "aaf3a5914f7c2c7400ebd866caa035fec273f0e308b694dd778e645b1304d333",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-foodcap-extra-fresh-reload-events.bin",
+            "sha256": "b55b1447054c58043cb619a82498110bba67d6f03e7f30494593564fc8f03545"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-foodcap-extra-fresh-reload-inventory.bin",
+            "sha256": "2124f4fe0fe99973129aad78acc9dffb25097147122f41a932fd262ad749353b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-foodcap-extra-fresh-reload-roster_joined.bin",
+            "sha256": "7581dd8ff804fbe519ec074484a3e9ee0f0a5a0d21c4df2e98f0936fdee94e73"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-foodcap-extra-fresh-reload-gold.bin",
+            "sha256": "29374cfdd45d8433713bb3252954e48841401c4ee254a651cfffd2287f5360de"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-foodcap-extra-fresh-reload-names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-foodcap-extra-fresh-reload-location_primary.bin",
+            "sha256": "3d2b893409e9a1275c1da4f693c60bfa023f86e1e1eca05430295e42c287442d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-foodcap-extra-fresh-reload-location_secondary.bin",
+            "sha256": "7d30b1d63d860453c32f039fbb45579fcd584c2abbfd15433fd0c023d06206f5"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-foodcap-extra-fresh-reload-location_tertiary.bin",
+            "sha256": "fb967ea4cbc7a7c7b7efd5363171dfaf461457b5e5dbe060a827d97805056787"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-foodcap-extra-fresh-reload-characters.bin",
+            "sha256": "73e34dad37ec415371aeac76141b51ccbce8218d3b9b40b34f19285fa2fb9e12"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-foodcap-extra-fresh-reload-techs.bin",
+            "sha256": "7d1d231cfed59cf3ea9fcf91c61ed4e06212bcbf50c35adc22f38b335b5adfaa"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-foodcap-extra-fresh-reload-locals.bin",
+            "sha256": "e62d329cc259f1af9a3cc984689ecfb04d21084745389ab03412ca93a9541b21"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "capture": {
+          "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-foodcap-extra-fresh-reload.json",
+          "sha256": "542b2055c36739f7b60058e1e7f4f2f80b28dd230f17101a17a8761c02b513fd"
+        },
+        "process": {
+          "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-foodcap-extra-reload-process.json",
+          "sha256": "6dc1d5571afaf47de2e4a505cca8711bd28d7c8ad09b02391b46e36cfd055671"
+        },
+        "comparison": "local-data/runtime-probe/fair-resources-20260928/ds/native-foodcap-extra-reload-comparison.json"
+      }
+    },
+    {
+      "id": "ds-native-fair-resource-native-growth",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-growth-game-saved.sav",
+        "sha256": "9d461dbd61ea977c976a0db5c54d03d32713714cf538092cfa8c89ff458f7aa7",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-growth-fresh-reload-events.bin",
+            "sha256": "cc6858a0ddc811a8538be48facdeb474d0f2faf79277a0f170efb7d23e2ddfc4"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-growth-fresh-reload-inventory.bin",
+            "sha256": "2124f4fe0fe99973129aad78acc9dffb25097147122f41a932fd262ad749353b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-growth-fresh-reload-roster_joined.bin",
+            "sha256": "7581dd8ff804fbe519ec074484a3e9ee0f0a5a0d21c4df2e98f0936fdee94e73"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-growth-fresh-reload-gold.bin",
+            "sha256": "29374cfdd45d8433713bb3252954e48841401c4ee254a651cfffd2287f5360de"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-growth-fresh-reload-names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-growth-fresh-reload-location_primary.bin",
+            "sha256": "3d2b893409e9a1275c1da4f693c60bfa023f86e1e1eca05430295e42c287442d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-growth-fresh-reload-location_secondary.bin",
+            "sha256": "7d30b1d63d860453c32f039fbb45579fcd584c2abbfd15433fd0c023d06206f5"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-growth-fresh-reload-location_tertiary.bin",
+            "sha256": "fb967ea4cbc7a7c7b7efd5363171dfaf461457b5e5dbe060a827d97805056787"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-growth-fresh-reload-characters.bin",
+            "sha256": "d293b8f91bf015e569d7a45bfbfe1365af439ca86cce745245496d9696253eef"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-growth-fresh-reload-techs.bin",
+            "sha256": "7d1d231cfed59cf3ea9fcf91c61ed4e06212bcbf50c35adc22f38b335b5adfaa"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-growth-fresh-reload-locals.bin",
+            "sha256": "0467d20eada2f59be20aa37423e341463d19c569d1d50d3fb8a15401860e792a"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "capture": {
+          "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-growth-fresh-reload.json",
+          "sha256": "c246bf6681439aa0550948602818c911a22cb17cc8064dd3f9147a0e79febcc4"
+        },
+        "process": {
+          "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-growth-reload-process.json",
+          "sha256": "580ebdce1918a9841ddf62dc2dead34ce031ab70fb8db19ecb932d942195faed"
+        },
+        "comparison": "local-data/runtime-probe/fair-resources-20260928/ds/native-growth-reload-comparison.json"
+      }
     }
   ]
 }

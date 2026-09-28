@@ -206,7 +206,21 @@
         "Normal down/left/down movement was attempted during that blocking dialogue; those acknowledged inputs did not complete exit. Actual visible Sorry choice and final no-dialogue screenshot113134 precede accepted settlement capture.",
         "Full512 events unchanged only at final native-foodcap-shop-dialogue-settled; preexisting trial55DD retained.",
         "All bag and equipment changes are game-written via normal Shop/Equip UI. No raw writes, cheats, savestates or fast forward.",
-        "This upgrade is part of clean food-cap funding; no independent equipment save/reload or damage-speed claim yet."
+        "Later food-cap save and fresh reload establish retention; no isolated immediate equipment save/reload or damage-speed claim."
+      ],
+      "later_retention_checkpoints": [
+        {
+          "phase": "After47 ordinary funding battles and19 repeat40 prizes, at the first food cap",
+          "save": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-foodcap-200-game-saved.sav",
+            "sha256": "3979d74e04ec2972d14b3b60eefe35d58b798c5998120688be4404783b1bcf3e"
+          },
+          "reload_candidate": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-foodcap-200-reload-candidate.json",
+            "sha256": "15a9d152bdbf4621ce8565a5ea825ca000db3eec3d3be4981e0cf0ec19de95ac"
+          },
+          "outcome": "Equipped02 and one spare01 persist. Ten mapped regions match; the character region has only the eight established native DS differences. This is later retention, not an isolated immediate equip reload."
+        }
       ]
     }
   ],

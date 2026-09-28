@@ -76,7 +76,11 @@ The caller audit confirms that ordinary entry initializes the reward locals and
 leader. The 80-point game requires another **active** party member, not merely a
 recruited reserve. First 10- and 40-point prizes set leader-specific flags;
 repeats add 2 and 10 Cat Food respectively. Repeat 80-point wins add 25. Each
-inspected food award caps at 200, but that does not establish native capacity.
+inspected food award caps at 200. Separate
+[native household controls](../../data/fair_household_native_controls.json)
+now verify `192 → 200`, an extra successful `200 → 200` award, and separate
+normal saves/fresh reloads on both platforms. Those controls keep the cat gate
+clear; they do not establish converted household behavior or story dependencies.
 
 Population 16 is arithmetically reachable from count 15, food 200 and random
 bytes zero/zero under the modeled ordinary update. This is not proof that a

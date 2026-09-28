@@ -125,6 +125,11 @@ count and prizes remain preserved because clone-key, trial-replay and ending
 dependencies are unresolved. Native food-cap controls use the pre-cat-prize
 branch, where exterior entry skips household updates; first/repeat 80-point
 prizes and actual household updates are measured on a separate saved branch.
+Both clean food-cap branches now pass the `192 → 200` award, an extra successful
+award at 200, and separate normal saves/fresh reloads. Their complete funding
+ledgers and unchanged unrelated prize state have independent checks. Remaining
+household acceptance concerns population and indirect story dependencies;
+native capacity alone no longer blocks that assessment.
 
 ## Subsequent acceptance blocks
 

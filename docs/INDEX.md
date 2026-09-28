@@ -87,7 +87,8 @@ validation results do not establish that gameplay has been tested.
 - [Native currency controls](../data/fair_resources_native_controls.json):
   settled cap, extra award, exchange, ordinary save and fresh-reload evidence.
 - [Native household controls](../data/fair_household_native_controls.json):
-  first/repeat prizes, household consumers and separate food-cap acceptance.
+  first/repeat prizes, household consumers, paired food-cap/extra-award reloads
+  and separately bounded population attempts.
 - [Native early-party learning](../data/early_party_learning_controls.json):
   ordinary learning checkpoints with fresh pre/post reloads; converted use remains open.
 - [Native equipment controls](../data/early_party_equipment_controls.json):

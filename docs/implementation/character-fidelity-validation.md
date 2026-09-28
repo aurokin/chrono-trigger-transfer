@@ -180,6 +180,9 @@ bag counts without changing target events. DS independently purchases the mapped
 Bronze Blade for 350G, equips it, and returns item `01` to the bag with the
 same attack change. Its settled “Sorry” dialogue preserves existing `55=DD`;
 the differing native dialogue choices are not an event-equivalence test.
+Its later first-food-cap save also retains the equipped blade and spare item
+through fresh reload. This is retention after ordinary funding and prizes,
+not an isolated immediate equipment-action reload.
 
 Naturally obtained stat items and earrings then test retained boosts, HP
 recomputation and unequip behavior. Silver/Gold Studs provide an explicit

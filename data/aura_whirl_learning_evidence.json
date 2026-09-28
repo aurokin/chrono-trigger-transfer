@@ -1,0 +1,332 @@
+{
+  "scope": "Bounded static Aura Whirl post-battle learning evidence for the pinned US SNES and DS versions. Native learning and converted behavior require separate runtime records.",
+  "sources": {
+    "ds_rom": {
+      "path": "local-data/roms/chrono-trigger/ds/Chrono Trigger (USA) (En,Fr) [NDS].nds",
+      "sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5"
+    },
+    "snes_rom": {
+      "path": "local-data/roms/chrono-trigger/snes/Chrono Trigger (USA) [SNES].sfc",
+      "sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9"
+    },
+    "arm9": {
+      "base": "0x02000000",
+      "decompressed_sha256": "4c5b89f97ef65ff14f0da9b3b27412857f875e8b2f9bd4b29233ce2379dddfb5"
+    },
+    "overlays": [
+      {
+        "id": 0,
+        "file_id": 0,
+        "base": "0x20fd800",
+        "rom_start": "0x44600",
+        "rom_end_exclusive": "0x55660",
+        "raw_sha256": "be4a9bb6ac4b26dd08305039b8c2b1f2b1272bd9169fda554db3017ab91e6400",
+        "decompressed_sha256": "f28b63604ddbc61bd1c781b169d08119a5c9ddc6dec70c1ba52dafdb87166f0a"
+      },
+      {
+        "id": 3,
+        "file_id": 3,
+        "base": "0x21216e0",
+        "rom_start": "0x69400",
+        "rom_end_exclusive": "0xa60c0",
+        "raw_sha256": "bc5dd14c774fb31f6436eee46b1521c5f7c4167a4f0751518342deb307a40741",
+        "decompressed_sha256": "82658380dfe96179f1b2b344a46f770edea263dd64a7116d57482166278721be"
+      }
+    ]
+  },
+  "spans": [
+    {
+      "source": "ov3",
+      "start": "0x2121ac8",
+      "end_exclusive": "0x2121b74",
+      "decompressed_offset": "0x3e8",
+      "sha256": "f157969fd314a4fab0a7ca4ad3421acba8db940fcae8ac3e8dd8c86a809b4406",
+      "role": "Initialize three battle identity wordsB+176+2*i from roster getter fori0..2;FFFF default, skip runtime exclusion byteW+1627+i or roster bit80."
+    },
+    {
+      "source": "arm",
+      "start": "0x202a834",
+      "end_exclusive": "0x202a84c",
+      "decompressed_offset": "0x2a834",
+      "sha256": "6a57e33885300f4513684268821b27dba7e46e20446530febd5a2be9ea9003c8",
+      "role": "Read roster entryi through[020708D0]+4 then+874."
+    },
+    {
+      "source": "ov3",
+      "start": "0x2142c6c",
+      "end_exclusive": "0x2142cf8",
+      "decompressed_offset": "0x2158c",
+      "sha256": "8c0a72fe05af02d3577232c7c147bbe06fea0bceea8406642b41331375622bff",
+      "role": "Positive zero-current-HP path sets work+1D bit80 and current battle identityFFFF. Other invalidation/restoration paths are outside scope."
+    },
+    {
+      "source": "ov3",
+      "start": "0x2132578",
+      "end_exclusive": "0x21325d8",
+      "decompressed_offset": "0x10e98",
+      "sha256": "c2334e215fdd6dbd813eebd75cd634f7611040867a7119c664fe22fbac5ceb08",
+      "role": "Battle reward caller checks runtime[0207B518]+880==0, then calls0213044C after reward merge."
+    },
+    {
+      "source": "ov3",
+      "start": "0x213044c",
+      "end_exclusive": "0x213058c",
+      "decompressed_offset": "0xed6c",
+      "sha256": "739ac3d377c42e78d1eb7f704cdd25323b79dbfa295509d3d09ef2433adafbe9",
+      "role": "Three-participant EXP/level processing, then0212F214 tech processing, then separate reserve EXP routine0213058C."
+    },
+    {
+      "source": "ov3",
+      "start": "0x212f214",
+      "end_exclusive": "0x212f3b4",
+      "decompressed_offset": "0xdb34",
+      "sha256": "dfb350da78471257972fdf0ae6edc713164595c3d82e9e428ae198f451678ac7",
+      "role": "Initialize newly learned lists, loop three current identity words, skipFFFF, process single-tech TP, then invoke mask builder."
+    },
+    {
+      "source": "ov3",
+      "start": "0x212f67c",
+      "end_exclusive": "0x212fa50",
+      "decompressed_offset": "0xdf9c",
+      "sha256": "c41669e5a3ffe19bcd91d11ef454befca1fba88607bc48e7ca52802592342e8e",
+      "role": "Convert each valid battle ID to80>>ID, sort three one-hot masks, construct three pair masks and one triple mask atB+543..546."
+    },
+    {
+      "source": "ov3",
+      "start": "0x212f3b4",
+      "end_exclusive": "0x212f67c",
+      "decompressed_offset": "0xdcd4",
+      "sha256": "feed662a5f9cd2adb6ae1923247faacb66f2bca65cd8ec23740376c72d92e1bf",
+      "role": "Scan four participant masks against group table; supply group index, tech39, count3 and requirements pointer to combo checker."
+    },
+    {
+      "source": "ov0",
+      "start": "0x2110538",
+      "end_exclusive": "0x2110560",
+      "decompressed_offset": "0x12d38",
+      "sha256": "62c2b1916eca6e124984be5bf9a8c10cbb7f0360c9a12162af16b63dbe1eb9ed",
+      "role": "Group getter:02114528+6*g; requirement getter:021145C4+3*i."
+    },
+    {
+      "source": "ov0",
+      "start": "0x2114528",
+      "end_exclusive": "0x211452e",
+      "decompressed_offset": "0x16d28",
+      "sha256": "f38212cdf86cded308c30cf4c1a3b3841790960558cb4380d5c43717e97e75d3",
+      "role": "Aura Whirl group0:C0 39 03 00 00 00 (participantmaskC0, firsttech39, three techniques, requirementoffset0)."
+    },
+    {
+      "source": "ov0",
+      "start": "0x21145c4",
+      "end_exclusive": "0x21145c7",
+      "decompressed_offset": "0x16dc4",
+      "sha256": "ff9b5729d5ed88f97042a190185d50112cecdbd62ff67f57dcde221e63bc95a7",
+      "role": "Aura Whirl requirements01 01 FF."
+    },
+    {
+      "source": "ov3",
+      "start": "0x212fe30",
+      "end_exclusive": "0x212ff98",
+      "decompressed_offset": "0xe750",
+      "sha256": "99101cf4310cbcb05b2a7999e918f59c7710d3667bc8d1d1ce4fa7941756406c",
+      "role": "Extract learned counts in ascending characterID order for bits in participantmask; appendFF; current learned-bit starts80."
+    },
+    {
+      "source": "ov3",
+      "start": "0x212ff98",
+      "end_exclusive": "0x2130224",
+      "decompressed_offset": "0xe8b8",
+      "sha256": "d9256048305f4a89afa11ead80ae9d578e94641d96254a45c240b265c637ef59",
+      "role": "Skip already-learned mask bit, compare each selected count>=requirement, reject descriptorbit80, OR selectedbit into group and call persistent setter0202C738."
+    },
+    {
+      "source": "ov3",
+      "start": "0x2130224",
+      "end_exclusive": "0x21302d0",
+      "decompressed_offset": "0xeb44",
+      "sha256": "ada30e5b49f970dd294b6ab0d322aecd8d2ba7b75bd331ef7a7fb634d9a7d613",
+      "role": "Only after persistent dual setter, append currenttechID to new dual-tech notification listB+573 indexedB+57D and flag announcement."
+    },
+    {
+      "source": "arm",
+      "start": "0x202c728",
+      "end_exclusive": "0x202c750",
+      "decompressed_offset": "0x2c728",
+      "sha256": "d3781db099c20b336b8a376f56cec0718f6929bfd00df9fb45c869c9473eebc9",
+      "role": "Dual getter/setter use object+10A6+group; setter writes complete OR-preserved byte then calls availability update."
+    },
+    {
+      "source": "arm",
+      "start": "0x202c7fc",
+      "end_exclusive": "0x202c84c",
+      "decompressed_offset": "0x2c7fc",
+      "sha256": "9dd399fcc311dbc14ad02c3646055523d3aab72904c66efe66ea04bf93787959",
+      "role": "Reflect three learned dual bits for group into tech availability via0202DE24; no MP/use proof."
+    },
+    {
+      "source": "arm",
+      "start": "0x202cdfc",
+      "end_exclusive": "0x202ce10",
+      "decompressed_offset": "0x2cdfc",
+      "sha256": "fce1e1834e74608986edd0b69134653e50e21b4719ebffd2786ac4c55e02b27a",
+      "role": "Normal serializer passes slot+C68 and object+1098 to tech-copy helper."
+    },
+    {
+      "source": "arm",
+      "start": "0x202d060",
+      "end_exclusive": "0x202d0b8",
+      "decompressed_offset": "0x2d060",
+      "sha256": "6047e2917679a1b189bbcbdab1891c0af554234dd6f0bca8ccbce4c7dd110c6d",
+      "role": "Copies seven counts, seven single masks, fifteen dual masks; dualgroup0 landsC76."
+    },
+    {
+      "source": "ov3",
+      "start": "0x2190d08",
+      "end_exclusive": "0x2190d0a",
+      "decompressed_offset": "0x6f628",
+      "sha256": "2921a11f25dadaa24aa79a548e4e81508c2e5e56af2d833d65e2bcce448ce2f5",
+      "role": "Crono initial next-single TP requirement5."
+    },
+    {
+      "source": "ov3",
+      "start": "0x2190d18",
+      "end_exclusive": "0x2190d1a",
+      "decompressed_offset": "0x6f638",
+      "sha256": "102b51b9765a56a3e899f7cf0ee38e5251f9c503b357b330a49183eb7b155604",
+      "role": "Marle initial next-single TP requirement10."
+    },
+    {
+      "source": "snes",
+      "start": "0xc1f205",
+      "end_exclusive": "0xc1f39a",
+      "decompressed_offset": "0x1f205",
+      "sha256": "fd69fab759fc4d36d854d92210d7619e9bf0266a6a575e3dd58895720e2593be",
+      "role": "Parallel SNES three battleidentity caller, single-tech award pass, pair/triple masks and matchedgroup scan."
+    },
+    {
+      "source": "snes",
+      "start": "0xc1f533",
+      "end_exclusive": "0xc1f5ea",
+      "decompressed_offset": "0x1f533",
+      "sha256": "82abf95dd72a68d1b6218b7be2dbfab562c0cf74f829831ec3dcec962ffba6b3",
+      "role": "SNES count comparisons, already-learned/gated skips, ORmask RAMstore atC1F5C7 before dualnotification appendC1F5D7."
+    },
+    {
+      "source": "snes",
+      "start": "0xcc2778",
+      "end_exclusive": "0xcc277d",
+      "decompressed_offset": "0xc2778",
+      "sha256": "ad6fe028e8927eb1d04a29f9e9fde051cbaac7158e6d651424aeafe0b3e2cb6e",
+      "role": "SNES group0:C0 39 03 FA27."
+    },
+    {
+      "source": "snes",
+      "start": "0xcc27fa",
+      "end_exclusive": "0xcc27fd",
+      "decompressed_offset": "0xc27fa",
+      "sha256": "ff9b5729d5ed88f97042a190185d50112cecdbd62ff67f57dcde221e63bc95a7",
+      "role": "SNES matching requirements01 01 FF."
+    },
+    {
+      "source": "snes",
+      "start": "0xcc26fa",
+      "end_exclusive": "0xcc26fc",
+      "decompressed_offset": "0xc26fa",
+      "sha256": "2921a11f25dadaa24aa79a548e4e81508c2e5e56af2d833d65e2bcce448ce2f5",
+      "role": "Crono initialTP5."
+    },
+    {
+      "source": "snes",
+      "start": "0xcc270a",
+      "end_exclusive": "0xcc270c",
+      "decompressed_offset": "0xc270a",
+      "sha256": "102b51b9765a56a3e899f7cf0ee38e5251f9c503b357b330a49183eb7b155604",
+      "role": "Marle initialTP10."
+    }
+  ],
+  "disassembly": [
+    {
+      "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/aura-whirl-ov3-trace.txt",
+      "sha256": "1dd50a07ccd43d65758090e1a90e7f6dd31ee53f23677d6aa3f8486480b3a7c2"
+    },
+    {
+      "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/aura-whirl-ov0-trace.txt",
+      "sha256": "6afbd66a81f7cf0691d580194190271df76101fd61ddd100b0f093065c2bf9da"
+    },
+    {
+      "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/aura-whirl-arm-trace.txt",
+      "sha256": "123401aba607dd7faf8f5a2fcb52ad8e50aa4eb4fe57a555efbacb3f19e67c65"
+    }
+  ],
+  "method": {
+    "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/dual_trace_disasm.py",
+    "sha256": "bd6d0df89ecc44a7a4ca0beadb5660a308af62da039526ae08cfafb06b71fddf"
+  },
+  "findings": {
+    "identity": "Both platforms build combo participant masks from three current battle identity entries, not all recruited characters or the reserve roster. DS B=read32(02118C10), identities are16-bit B+176/+178/+17A,FFFF invalid; SNES identities7EAEFF..AF01,FF invalid. DS initialization sources firstthree roster entries with an additional runtime exclusion byte. A positive zeroHP branch invalidates the DS identity; not every disable/revive exceptional path was traced.",
+    "aura_whirl": "Group0 participantmaskC0 requires Crono80 andMarle40. The checker selects their learned-count bytes in characterID order and requires>=1 each. Learnedgroup0 startsbit80; tech39 is first ofthree. ParticipantmaskC0 is not the learnedbit. Aura descriptor lacks gatebit80, so this combination has no extra magic-access gate at the examined checker.",
+    "order": "Battle reward path processes active EXP/level outcomes, then single TP/learning for thethree valid battle entries, then combo scan, then separate reserve EXP. Thus counts newly raised to1 in that battle can satisfy AuraWhirl. The combo scan itself does not require that either prerequisite was newly learned in this battle.",
+    "commit": "DS02130220 calls0202C738 with old dualgroup byte OR currentbit80;0202C744 stores toobject02072088+10A6+group before appending39 to newly learned dual listB+573 and incrementingB+57D. SNES C1F5C7 stores oldmask ORbit to7E283E before C1F5D7 appends39. This is persistent live RAM commitment, not a disk save. Normal DS serializer later maps dualgroup0 toslotC76; SNESslot43E maps7E283E.",
+    "learned_again": "Existingbit80 skips requirement/commit/notification path; unrelated bits in the group are OR-preserved.",
+    "thresholds": "Pinned next-single tables startCrono5TP andMarle10TP. These are initial requirements, not remaining countdown in an already-played save.",
+    "important_qualification": "The SNES disassembly comment calling work+2 bit10 a dead flag is not relied on: the same bit is set by maxed-single learning code. Participant eligibility here is proven through the actual identity array and its positive producers; do not re-label every adjacent work flag."
+  },
+  "capture_markers": {
+    "ds": {
+      "learned_counts_live": "02073120 and02073121",
+      "single_masks_live": "02073127 and02073128",
+      "first_dual_live": "0207312E,bit80",
+      "save_offsets": [
+        "C68",
+        "C69",
+        "C6F",
+        "C70",
+        "C76"
+      ],
+      "battle_context_pointer": "read32(02118C10)",
+      "identity_words": [
+        "B+176",
+        "B+178",
+        "B+17A"
+      ],
+      "derived_pair_masks": "B+543..546",
+      "new_dual_notification": "B+573 list, B+57D count; firstnewAuraWhirl entry39"
+    },
+    "snes": {
+      "counts_live": [
+        "7E2830",
+        "7E2831"
+      ],
+      "singles_live": [
+        "7E2837",
+        "7E2838"
+      ],
+      "first_dual_live": "7E283E,bit80",
+      "save_offsets": [
+        "430",
+        "431",
+        "437",
+        "438",
+        "43E"
+      ],
+      "identity_bytes": [
+        "7EAEFF",
+        "7EAF00",
+        "7EAF01"
+      ],
+      "new_dual_notification": "7EB305 list,7EB30F count"
+    },
+    "boundaries": "Read beforebattle, learned-tech notification, settledbattle/fair reward, normal save andfresh reload. Full character/tech snapshots preserve unrelated growth/TP changes. Keep both characters in current battle identities for a positive control."
+  },
+  "limits": [
+    "Static positive caller/commit proof does not establish native or converted AuraWhirl use, target healing, MP deductions, menu availability afterparty removal, or freshreload behavior.",
+    "No universal claim for dead, revived, removed, reserve or scripted specialbattle participants; the exact currently valid identity predicate is the proven condition.",
+    "No new transport ownership or masks follow from this research."
+  ],
+  "version": 1,
+  "date": "2026-09-28",
+  "audit": {
+    "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/aura-whirl-caller-audit.json",
+    "sha256": "f0b5b97a9633fa750843c970df803acb82f02e52da0b91e23e387b348bd43289"
+  }
+}

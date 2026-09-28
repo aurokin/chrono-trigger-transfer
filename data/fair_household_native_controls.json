@@ -1,0 +1,626 @@
+{
+  "version": 1,
+  "date": "2026-09-28",
+  "scope": "Independent native first/repeat Bekkler prizes, household consumers and food capacity. This record does not grant household transport writes.",
+  "status": "First/repeat10 and40 complete;80 branch and deterministic food capacity in progress.",
+  "protocol": [
+    "Only ordinary controller input and normal saves; read-only captures. No cheats, savestates, edited saves or fast forward.",
+    "Household controls have independent native ancestry, separate from all converted currency routes.",
+    "Freeze and freshly reload the pre-cat normal save. Measure first/repeat80 on a separate branch, then restore the frozen pre-cat file while stopped for the gate-clear food-cap branch.",
+    "Keep failed attempts, setup interruptions and native incidental battle/heal/choice changes explicit."
+  ],
+  "prize_model": {
+    "leader": "Crono on both recorded routes; other leaders are not native acceptance cases.",
+    "first10": {
+      "cost": 10,
+      "5D": "00\u219201",
+      "food": [
+        0,
+        0
+      ]
+    },
+    "repeat10": {
+      "cost": 10,
+      "5D": "01\u219201",
+      "food": [
+        0,
+        2
+      ]
+    },
+    "first40": {
+      "cost": 40,
+      "5E": "00\u219201",
+      "food": [
+        2,
+        2
+      ]
+    },
+    "repeat40": {
+      "cost": 40,
+      "5E": "01\u219201",
+      "food": [
+        2,
+        12
+      ]
+    },
+    "cat_gate": "5D&80 remains clear throughout these four games; count53 remains0."
+  },
+  "precat_controls": [
+    {
+      "platform": "snes",
+      "report": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-prizes-report.json",
+        "sha256": "41aec0fbaee696aa7276222858cfc815a7f0935e13541b0b7c0d2923f53a1e2e"
+      },
+      "source": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/silver-spent-confirmed.srm",
+        "sha256": "b53b138a48bae78437a4542f0f5ebac919ba7ee2040577d5a3082abebd2042ee"
+      },
+      "save": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-pre80.srm",
+        "sha256": "251ea5d32b9533fa723fc12396ef3567253dfdad23c27a240eacfe38e2222748"
+      },
+      "observations": [
+        {
+          "label": "native-household-baseline",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-household-baseline-ram.json",
+            "sha256": "3d54fae5b4a6d683301a67f3174ba4237cb23e2546c63d07f35852cd7f01821b"
+          },
+          "events": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-household-baseline-events.bin",
+            "sha256": "28b4ca168bfd200de6252bde070591f9f486a2372af75dc97929f9d91be8d285"
+          },
+          "points": 190,
+          "household": {
+            "0x53": 0,
+            "0x5d": 0,
+            "0x5e": 0,
+            "0x5f": 0
+          },
+          "gold": 500
+        },
+        {
+          "label": "native-bekkler10-first-award",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-bekkler10-first-award-ram.json",
+            "sha256": "6f734e860c12403df05cbacb90d58169025ce1bfb9333757b6529522a9051895"
+          },
+          "events": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-bekkler10-first-award-events.bin",
+            "sha256": "18b1ffc28db4158156122507320343e2dcc8fac26e11bdffdbc49d103499afc1"
+          },
+          "points": 180,
+          "household": {
+            "0x53": 0,
+            "0x5d": 1,
+            "0x5e": 0,
+            "0x5f": 0
+          },
+          "gold": 500
+        },
+        {
+          "label": "native-bekkler10-repeat-award",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-bekkler10-repeat-award-ram.json",
+            "sha256": "b4459d07ec8cb472912e21f065335141909a554502ce3ca02fa7f20f33d8b1f8"
+          },
+          "events": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-bekkler10-repeat-award-events.bin",
+            "sha256": "6622053ef6202ff3c6629f7187008c33740380bd9327d3ffda1af6ebfa2cafa9"
+          },
+          "points": 170,
+          "household": {
+            "0x53": 0,
+            "0x5d": 1,
+            "0x5e": 0,
+            "0x5f": 2
+          },
+          "gold": 500
+        },
+        {
+          "label": "native-bekkler40-first-exterior",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-bekkler40-first-exterior-ram.json",
+            "sha256": "ca19893f971ec87c3528b0936687fab79c025be0459e03816adab601ca7220e7"
+          },
+          "events": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-bekkler40-first-exterior-events.bin",
+            "sha256": "c36c292e925f2d46cd07153c8dcb12f2b8be6cadcf538f42abe951e976a13a35"
+          },
+          "points": 130,
+          "household": {
+            "0x53": 0,
+            "0x5d": 1,
+            "0x5e": 1,
+            "0x5f": 2
+          },
+          "gold": 500
+        },
+        {
+          "label": "native-bekkler40-repeat-award",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-bekkler40-repeat-award-ram.json",
+            "sha256": "d1674c3596215fd9f1bf99004ef33d73899c54709db73251816ae8d4805f614b"
+          },
+          "events": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-bekkler40-repeat-award-events.bin",
+            "sha256": "0a52e3d9a0c9ae4bdd3c1a5784f3522553e6c8f1a673366826a596dda402c814"
+          },
+          "points": 90,
+          "household": {
+            "0x53": 0,
+            "0x5d": 1,
+            "0x5e": 1,
+            "0x5f": 12
+          },
+          "gold": 500
+        },
+        {
+          "label": "native-pre80-fresh-reload",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-pre80-fresh-reload-ram.json",
+            "sha256": "edbd6c1d6c74c0d6efb94ecc27743a84ee7c935fcf4742a6385da2ef182ec2da"
+          },
+          "events": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-pre80-fresh-reload-events.bin",
+            "sha256": "0a52e3d9a0c9ae4bdd3c1a5784f3522553e6c8f1a673366826a596dda402c814"
+          },
+          "points": 90,
+          "household": {
+            "0x53": 0,
+            "0x5d": 1,
+            "0x5e": 1,
+            "0x5f": 12
+          },
+          "gold": 500
+        }
+      ],
+      "event_deltas": [
+        {
+          "before": "native-bekkler-before-prizes",
+          "after": "native-bekkler10-first-target",
+          "full512_delta": [
+            {
+              "offset": 82,
+              "before": 190,
+              "after": 180
+            }
+          ]
+        },
+        {
+          "before": "native-bekkler10-first-target",
+          "after": "native-bekkler10-first-award",
+          "full512_delta": [
+            {
+              "offset": 93,
+              "before": 0,
+              "after": 1
+            }
+          ]
+        },
+        {
+          "before": "native-bekkler10-first-award",
+          "after": "native-bekkler10-repeat-target",
+          "full512_delta": [
+            {
+              "offset": 82,
+              "before": 180,
+              "after": 170
+            }
+          ]
+        },
+        {
+          "before": "native-bekkler10-repeat-target",
+          "after": "native-bekkler10-repeat-award",
+          "full512_delta": [
+            {
+              "offset": 95,
+              "before": 0,
+              "after": 2
+            }
+          ]
+        },
+        {
+          "before": "native-bekkler10-repeat-award",
+          "after": "native-bekkler40-first-entry",
+          "full512_delta": [
+            {
+              "offset": 82,
+              "before": 170,
+              "after": 130
+            }
+          ]
+        },
+        {
+          "before": "native-bekkler40-first-entry",
+          "after": "native-bekkler40-first-award",
+          "full512_delta": [
+            {
+              "offset": 94,
+              "before": 0,
+              "after": 1
+            }
+          ]
+        },
+        {
+          "before": "native-bekkler40-first-exterior",
+          "after": "native-bekkler40-repeat-cue",
+          "full512_delta": [
+            {
+              "offset": 82,
+              "before": 130,
+              "after": 90
+            }
+          ]
+        },
+        {
+          "before": "native-bekkler40-repeat-cue",
+          "after": "native-bekkler40-repeat-award",
+          "full512_delta": [
+            {
+              "offset": 95,
+              "before": 2,
+              "after": 12
+            }
+          ]
+        }
+      ],
+      "outcome": {
+        "points": 90,
+        "food": 12,
+        "gold": 500,
+        "5D": 1,
+        "5E": 1,
+        "additional_cat_count": 0,
+        "normal_save_and_fresh_reload": true
+      }
+    },
+    {
+      "platform": "ds",
+      "report": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/household-precat-report.json",
+        "sha256": "7c19a4e58a9c81553b379a8b5f2f0b2bb3a957d6f5a614117f8151feb7d9d022"
+      },
+      "source": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/silver-spent-game-saved.sav",
+        "sha256": "159e6060515dbccd5820b4955d019de8ff48d3add22ef83ac4e115196d41f64c"
+      },
+      "save": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/household-precat-game-saved.sav",
+        "sha256": "cebe7d89abb7bfe176f30c2347cb5db3a15aeea497944c779b434cdb0793a078"
+      },
+      "observations": [
+        {
+          "label": "household-native-baseline",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/household-native-baseline.json",
+            "sha256": "362acad13404c687876ab980a08d5ee6c64bd97510b308fa6e29f973aea8ba94"
+          },
+          "points": 190,
+          "cat_count": 0,
+          "doll_flags": 0,
+          "clone_flags": 0,
+          "cat_food": 0,
+          "gold": 430,
+          "full_event_differences": []
+        },
+        {
+          "label": "bekkler10-first-exterior",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/bekkler10-first-exterior.json",
+            "sha256": "e57e4325f028ec03fa2377dcd34737135b600e5e2dfff139ea3d71a8cb1f29e7"
+          },
+          "points": 180,
+          "cat_count": 0,
+          "doll_flags": 1,
+          "clone_flags": 0,
+          "cat_food": 0,
+          "gold": 430,
+          "full_event_differences": [
+            {
+              "offset": 82,
+              "before": 190,
+              "after": 180
+            },
+            {
+              "offset": 93,
+              "before": 0,
+              "after": 1
+            }
+          ]
+        },
+        {
+          "label": "bekkler10-repeat-exterior",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/bekkler10-repeat-exterior.json",
+            "sha256": "56024d509d7215ae2fc43ba219a8bc5e235fc5157b7eb2f48866cceb6203fa9b"
+          },
+          "points": 170,
+          "cat_count": 0,
+          "doll_flags": 1,
+          "clone_flags": 0,
+          "cat_food": 2,
+          "gold": 430,
+          "full_event_differences": [
+            {
+              "offset": 82,
+              "before": 190,
+              "after": 170
+            },
+            {
+              "offset": 93,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "offset": 95,
+              "before": 0,
+              "after": 2
+            }
+          ]
+        },
+        {
+          "label": "bekkler40-first-exterior",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/bekkler40-first-exterior.json",
+            "sha256": "c391e29343fc5ca209df0db616d38bf9533b606d526bda9134f9cfe068f8ee31"
+          },
+          "points": 130,
+          "cat_count": 0,
+          "doll_flags": 1,
+          "clone_flags": 1,
+          "cat_food": 2,
+          "gold": 430,
+          "full_event_differences": [
+            {
+              "offset": 82,
+              "before": 190,
+              "after": 130
+            },
+            {
+              "offset": 93,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "offset": 94,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "offset": 95,
+              "before": 0,
+              "after": 2
+            }
+          ]
+        },
+        {
+          "label": "bekkler40-repeat-exterior",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/bekkler40-repeat-exterior.json",
+            "sha256": "8e7ee82feea38a4a5fbeecdd3f4e612e640795626f278943c7c7616610711a18"
+          },
+          "points": 90,
+          "cat_count": 0,
+          "doll_flags": 1,
+          "clone_flags": 1,
+          "cat_food": 12,
+          "gold": 430,
+          "full_event_differences": [
+            {
+              "offset": 82,
+              "before": 190,
+              "after": 90
+            },
+            {
+              "offset": 93,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "offset": 94,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "offset": 95,
+              "before": 0,
+              "after": 12
+            }
+          ]
+        },
+        {
+          "label": "household-precat-fresh-reload",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/household-precat-fresh-reload.json",
+            "sha256": "7ae21cfe20cae41c4018f949238ec8944505634b08d8f3b72336898c97ef5f9a"
+          },
+          "points": 90,
+          "cat_count": 0,
+          "doll_flags": 1,
+          "clone_flags": 1,
+          "cat_food": 12,
+          "gold": 430,
+          "full_event_differences": [
+            {
+              "offset": 82,
+              "before": 190,
+              "after": 90
+            },
+            {
+              "offset": 93,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "offset": 94,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "offset": 95,
+              "before": 0,
+              "after": 12
+            }
+          ]
+        }
+      ],
+      "outcome": {
+        "points": 90,
+        "food": 12,
+        "gold": 430,
+        "5D": 1,
+        "5E": 1,
+        "additional_cat_count": 0,
+        "normal_save_and_fresh_reload": true
+      }
+    }
+  ],
+  "house_consumers": [
+    {
+      "platform": "snes",
+      "phase": "before cat prize",
+      "report": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-cyclone-report.json",
+        "sha256": "078c4437366c60cb31c0cafd12ee9f370d8761a65c12abea68490ac9d1f719fa"
+      },
+      "observations": [
+        {
+          "label": "native-house-before-cat-downstairs",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-house-before-cat-downstairs-ram.json",
+            "sha256": "e813bd0a7e80a73bd904cebdb6314c78173dacf2c24a989b841d8ea87f1978d4"
+          },
+          "points": 90,
+          "household": {
+            "0x53": 0,
+            "0x5d": 1,
+            "0x5e": 1,
+            "0x5f": 12
+          },
+          "gold": 500,
+          "characters": [
+            {
+              "id": 0,
+              "hp": 20,
+              "mp": 8,
+              "level": 2,
+              "total_tp": 2,
+              "next_tech_tp": 3,
+              "learned_count": 0,
+              "single_mask": 0
+            },
+            {
+              "id": 1,
+              "hp": 1,
+              "mp": 12,
+              "level": 1,
+              "total_tp": 1,
+              "next_tech_tp": 9,
+              "learned_count": 0,
+              "single_mask": 0
+            }
+          ],
+          "dual0": 0,
+          "battle_ids": null
+        },
+        {
+          "label": "native-house-prizes-upstairs",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-house-prizes-upstairs-ram.json",
+            "sha256": "6fa5505d2366a2b13783d0fa63d974a863692a8ed205a1c8b2dc9b171c25da95"
+          },
+          "points": 90,
+          "household": {
+            "0x53": 0,
+            "0x5d": 1,
+            "0x5e": 1,
+            "0x5f": 12
+          },
+          "gold": 500,
+          "characters": [
+            {
+              "id": 0,
+              "hp": 20,
+              "mp": 8,
+              "level": 2,
+              "total_tp": 2,
+              "next_tech_tp": 3,
+              "learned_count": 0,
+              "single_mask": 0
+            },
+            {
+              "id": 1,
+              "hp": 1,
+              "mp": 12,
+              "level": 1,
+              "total_tp": 1,
+              "next_tech_tp": 9,
+              "learned_count": 0,
+              "single_mask": 0
+            }
+          ],
+          "dual0": 0,
+          "battle_ids": null
+        },
+        {
+          "label": "native-house-bowl-food12",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-house-bowl-food12-ram.json",
+            "sha256": "53c24a6a299f64dae75a693dcb292de25b7498b3198727793c741b02d56f0976"
+          },
+          "points": 90,
+          "household": {
+            "0x53": 0,
+            "0x5d": 1,
+            "0x5e": 1,
+            "0x5f": 12
+          },
+          "gold": 500,
+          "characters": [
+            {
+              "id": 0,
+              "hp": 20,
+              "mp": 8,
+              "level": 2,
+              "total_tp": 2,
+              "next_tech_tp": 3,
+              "learned_count": 0,
+              "single_mask": 0
+            },
+            {
+              "id": 1,
+              "hp": 1,
+              "mp": 12,
+              "level": 1,
+              "total_tp": 1,
+              "next_tech_tp": 9,
+              "learned_count": 0,
+              "single_mask": 0
+            }
+          ],
+          "dual0": 0,
+          "battle_ids": null
+        }
+      ],
+      "outcome": "Poyozo and clone visible upstairs; bowl displays12 ounces. Cat gate5D80 clear, additional count53=0. No clone exchange performed."
+    }
+  ],
+  "cat_prize_branches": [],
+  "food_cap_branches": [],
+  "reload_cases": "data/fair_household_reload_cases.json",
+  "static_contract": "data/fair_resources_contract.json",
+  "limits": [
+    "Only the early-fair Crono-led party was exercised; other leader prizes and story-dependent clone recovery remain unplayed.",
+    "Native household observations do not prove converted household behavior, trial-replay equivalence, ending effects or population16 reachability.",
+    "No household byte, saved-local buffer or opaque byte is newly write-owned or normalized.",
+    "SNES inherits ordinary naming-menu choices from data/fair_history_native_controls.json: blank Crono and Lucca with three leading spaces plus ca. Names remain byte-exact through the native household/funding branch; this is not a default-name fixture. DS retains default names."
+  ],
+  "transport_rejection_control": {
+    "path": "local-data/runtime-probe/fair-resources-20260928/household-rejections/results.json",
+    "sha256": "dcf06c2147fec03e5e2d88b7c5576b1834437e0d9068638ca30bb6078fb4f99f"
+  },
+  "transport_rejection_summary": "Both public CLI directions reject these native matching positive household states under silver_points_experimental; exit2, no output files. Matching household bytes do not substitute for reviewed retained-family admission.",
+  "funding_learning_controls": "data/early_party_learning_controls.json"
+}

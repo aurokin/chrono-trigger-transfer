@@ -1,0 +1,126 @@
+{
+  "version": 1,
+  "scope": "File-only checks of ordinary native learning checkpoints with player-state profiles. These do not establish converted learning, tech use or story compatibility. All target events are preserved.",
+  "cases": [
+    {
+      "id": "native-snes-pre-cyclone-to-ds",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-pre-cyclone.srm",
+        "sha256": "9b13b96247756807e92f006b00488329e96a66f7f12d59ca5a19a2dc8d3d6bdd",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/household-precat-game-saved.sav",
+        "sha256": "cebe7d89abb7bfe176f30c2347cb5db3a15aeea497944c779b434cdb0793a078",
+        "slot": 1
+      },
+      "profile": "chrono_trigger.ds.source_inventory",
+      "expected_ordinary_counts": {},
+      "expected_first_two_characters": [
+        {
+          "learned_count": 0,
+          "single_mask": 0,
+          "total_tp": 4,
+          "next_tech_tp": 1
+        },
+        {
+          "learned_count": 0,
+          "single_mask": 0,
+          "total_tp": 4,
+          "next_tech_tp": 6
+        }
+      ]
+    },
+    {
+      "id": "native-snes-post-cyclone-to-ds",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-post-cyclone.srm",
+        "sha256": "32ac66605ab284f1e0906b8ec74970e5a4036cf305064c267bcfe9aedf1388dc",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/household-precat-game-saved.sav",
+        "sha256": "cebe7d89abb7bfe176f30c2347cb5db3a15aeea497944c779b434cdb0793a078",
+        "slot": 1
+      },
+      "profile": "chrono_trigger.ds.source_inventory",
+      "expected_ordinary_counts": {},
+      "expected_first_two_characters": [
+        {
+          "learned_count": 1,
+          "single_mask": 128,
+          "total_tp": 5,
+          "next_tech_tp": 89
+        },
+        {
+          "learned_count": 0,
+          "single_mask": 0,
+          "total_tp": 5,
+          "next_tech_tp": 5
+        }
+      ]
+    },
+    {
+      "id": "native-ds-pre-cyclone-to-snes",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-pre-cyclone-game-saved.sav",
+        "sha256": "5fc59168892dce7f7424c6755b3077c9ef2a3520d4136623a92500b5278c5d73",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-pre80.srm",
+        "sha256": "251ea5d32b9533fa723fc12396ef3567253dfdad23c27a240eacfe38e2222748",
+        "slot": 1
+      },
+      "profile": "chrono_trigger.snes.source_inventory",
+      "expected_ordinary_counts": {},
+      "expected_first_two_characters": [
+        {
+          "learned_count": 0,
+          "single_mask": 0,
+          "total_tp": 4,
+          "next_tech_tp": 1
+        },
+        {
+          "learned_count": 0,
+          "single_mask": 0,
+          "total_tp": 4,
+          "next_tech_tp": 6
+        }
+      ]
+    },
+    {
+      "id": "native-ds-post-cyclone-to-snes",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-post-cyclone-game-saved.sav",
+        "sha256": "4a02298db2756a99b9e01bbebe17223721cb3df0e0ed9695e2eb4d20b2c96379",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-pre80.srm",
+        "sha256": "251ea5d32b9533fa723fc12396ef3567253dfdad23c27a240eacfe38e2222748",
+        "slot": 1
+      },
+      "profile": "chrono_trigger.snes.source_inventory",
+      "expected_ordinary_counts": {},
+      "expected_first_two_characters": [
+        {
+          "learned_count": 1,
+          "single_mask": 128,
+          "total_tp": 5,
+          "next_tech_tp": 89
+        },
+        {
+          "learned_count": 0,
+          "single_mask": 0,
+          "total_tp": 5,
+          "next_tech_tp": 5
+        }
+      ]
+    }
+  ]
+}

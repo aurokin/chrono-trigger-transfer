@@ -86,6 +86,14 @@ validation results do not establish that gameplay has been tested.
   return, scene-cache hazards and story-dependent household exclusions.
 - [Native currency controls](../data/fair_resources_native_controls.json):
   settled cap, extra award, exchange, ordinary save and fresh-reload evidence.
+- [Native household controls](../data/fair_household_native_controls.json):
+  first/repeat prizes, household consumers and separate food-cap acceptance.
+- [Native early-party learning](../data/early_party_learning_controls.json):
+  ordinary learning checkpoints with fresh pre/post reloads; converted use remains open.
+- [Aura Whirl learning callers](../data/aura_whirl_learning_evidence.json):
+  bounded post-battle participant and learned-bit paths in both games.
+- [Aura Whirl DS use audit](../data/aura_whirl_use_evidence.json):
+  current-battle menu membership, MP checks and separate participant deductions.
 - [Isolated runtime build qualification](../data/runtime_control_reliability_evidence.json):
   rejected pacing experiments and the corrected fast-forward-OFF frontend;
   original intermittent-stall prevention remains unverified.

@@ -1,0 +1,205 @@
+{
+  "scope": "Bounded static DS Aura Whirl menu availability and execution MP audit. No runtime operation, tracked edit or gameplay acceptance claim.",
+  "rom": {
+    "path": "local-data/roms/chrono-trigger/ds/Chrono Trigger (USA) (En,Fr) [NDS].nds",
+    "sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5"
+  },
+  "decompressed_sources": {
+    "arm": {
+      "base": "0x2000000",
+      "sha256": "4c5b89f97ef65ff14f0da9b3b27412857f875e8b2f9bd4b29233ce2379dddfb5"
+    },
+    "ov0": {
+      "base": "0x20fd800",
+      "sha256": "f28b63604ddbc61bd1c781b169d08119a5c9ddc6dec70c1ba52dafdb87166f0a"
+    },
+    "ov3": {
+      "base": "0x21216e0",
+      "sha256": "82658380dfe96179f1b2b344a46f770edea263dd64a7116d57482166278721be"
+    }
+  },
+  "spans": [
+    {
+      "source": "ov3",
+      "start": "0x21216e0",
+      "end_exclusive": "0x21218c8",
+      "sha256": "ed6e3b166c4d505ed5360e532553db686fdfaeaf74f45561e6d24b7d3b53c920",
+      "role": "Dual menu construction: learned mask, both participant mappings, requesting member and per-slot costs"
+    },
+    {
+      "source": "ov3",
+      "start": "0x21218c8",
+      "end_exclusive": "0x2121944",
+      "sha256": "82bf75ecadf0e03ea2905c2899479c55b071d8124938352fcf1fe79d030ee19e",
+      "role": "Constituent cost getter and participant-table loader"
+    },
+    {
+      "source": "ov3",
+      "start": "0x2121944",
+      "end_exclusive": "0x212197c",
+      "sha256": "2ad09d6d9b98a444e43f0a240f7fb3595e973a95fa9ed4a3a1e89403448a55dd",
+      "role": "Menu per-slot cost assignment using accessory discount"
+    },
+    {
+      "source": "ov3",
+      "start": "0x212197c",
+      "end_exclusive": "0x21219fc",
+      "sha256": "b08d69199a1a7452e8f752987977c9e647a77e1939058786fb7ca0c6b471cc40",
+      "role": "Per-participant MP deduction; FF skip, character-to-slot mapping, u16 MP subtract"
+    },
+    {
+      "source": "ov3",
+      "start": "0x21219fc",
+      "end_exclusive": "0x2121a48",
+      "sha256": "ceaa7cb74b12e91cba5cdfd42f1bf112428ac03e78322d62bec4dfbec17fa241",
+      "role": "Discount helper: 300E or3029 half rounded up;300F quarter rounded up; otherwise unchanged"
+    },
+    {
+      "source": "ov0",
+      "start": "0x21127e0",
+      "end_exclusive": "0x2112840",
+      "sha256": "573ebfbd400eba9086db6b6ce70b74f44ff260e3bca17563dbd199b1ad67940e",
+      "role": "Initialize seven character-to-slot bytes FF then map three current identities"
+    },
+    {
+      "source": "ov0",
+      "start": "0x2111fd0",
+      "end_exclusive": "0x211205c",
+      "sha256": "20cc50c5b1718ff8ce34f44625c2e859a8e4c5e1c35c6f2caa2a3c56c5d6da05",
+      "role": "Copy each active character accessory to battle-context slot cache"
+    },
+    {
+      "source": "ov0",
+      "start": "0x21103bc",
+      "end_exclusive": "0x21103d4",
+      "sha256": "c44f57fb42039f42c57263ba4510a3742651cdcda3a3112eb7247b33087f545c",
+      "role": "Eight-byte menu-entry address getter"
+    },
+    {
+      "source": "ov3",
+      "start": "0x2121b8c",
+      "end_exclusive": "0x2121bb8",
+      "sha256": "2cd928ab7d412eb3748376ad78d668bcb63595cea9e04bfd907d7c3657d5edcb",
+      "role": "Battle initialization builds singles, duals and triples for each of three slots"
+    },
+    {
+      "source": "ov3",
+      "start": "0x21228d4",
+      "end_exclusive": "0x2122910",
+      "sha256": "14dc1b117980f3622f22df6c2832e57fb7d638314e0bb9ab9fab8dc3e1efba9c",
+      "role": "Selected queued technique ID and preliminary validator"
+    },
+    {
+      "source": "ov3",
+      "start": "0x2122a24",
+      "end_exclusive": "0x2122b38",
+      "sha256": "b44fb012fd90486174b25a192fd0e8ace5cf31de552bb5806cb3bda6f7dafe14",
+      "role": "Post-validation gates and three participant MP deduction calls"
+    },
+    {
+      "source": "ov3",
+      "start": "0x21271e8",
+      "end_exclusive": "0x212739c",
+      "sha256": "0caab16258c87414fa3e5b1d9583a566b25852046aef919064dbc1435e46cc5e",
+      "role": "Technique setup invokes participant MP/status validator"
+    },
+    {
+      "source": "ov3",
+      "start": "0x2127d40",
+      "end_exclusive": "0x2127ff4",
+      "sha256": "1fc05e354d5e7a131041402d52a985ed6958e845c89d2454cdb2e81f15983df9",
+      "role": "Participant validator: availability byte, cost versus MP, status mask, result636"
+    },
+    {
+      "source": "ov3",
+      "start": "0x2142954",
+      "end_exclusive": "0x21429a4",
+      "sha256": "f814b586e7c18a565322d5c5db3fea694ff1fc038e2510e348eefc8ff398c66c",
+      "role": "Producer of per-slot W+1675 inhibition byte from work status1E bit08"
+    },
+    {
+      "source": "ov3",
+      "start": "0x2123bac",
+      "end_exclusive": "0x2123d3c",
+      "sha256": "d1c747dcdbc8c9b065b710b505ba424602bf9ddfd5a320b79ca2cb342a66dd7b",
+      "role": "Preliminary action validator status predicates; later body not closed in this audit"
+    },
+    {
+      "source": "arm",
+      "start": "0x2044d5c",
+      "end_exclusive": "0x2044db8",
+      "sha256": "0eacda67406ceb8a102866258e2871b9dd80eca4c6ca7ca3a80e3a69d8115098",
+      "role": "Descriptor, targeting, cost and participant table getters"
+    },
+    {
+      "source": "arm",
+      "start": "0x202c728",
+      "end_exclusive": "0x202c750",
+      "sha256": "d3781db099c20b336b8a376f56cec0718f6929bfd00df9fb45c869c9473eebc9",
+      "role": "Persistent dual learned-mask getter and setter"
+    },
+    {
+      "source": "arm",
+      "start": "0x2030548",
+      "end_exclusive": "0x2030600",
+      "sha256": "95fb7cce2535185d6c9a7ecd79ded75f6c775639f3af89f71b57abcd293a4819",
+      "role": "Compare helpers used by participant MP validator"
+    },
+    {
+      "source": "arm",
+      "start": "0x2061777",
+      "end_exclusive": "0x2061786",
+      "sha256": "b234af2741a2f23dec024943b93fe66b663b16adb853650d192c777ea7fe5378",
+      "role": "Aura Whirl15-byte descriptor"
+    },
+    {
+      "source": "arm",
+      "start": "0x2060fab",
+      "end_exclusive": "0x2060fae",
+      "sha256": "b7ae7729555ec6829c579c2602edc6cb94b4ed3d820ddda0a45ac54030f8a53d",
+      "role": "Participant order for descriptor index25:01 00 FF"
+    },
+    {
+      "source": "arm",
+      "start": "0x2060ef4",
+      "end_exclusive": "0x2060eff",
+      "sha256": "76dd675c1aceb55ba58bcc0f12194e1c6f3f82a21cc8e5024cc82e13c8f3fbf9",
+      "role": "Base MP costs index0=0,index1=2,index9=1"
+    }
+  ],
+  "disassembly": {
+    "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/aura-whirl-use-trace.txt",
+    "sha256": "a3c2f6606041e4db0194876f3f003b7be39d8886b98db0eaa8d77f2a59834678"
+  },
+  "findings": {
+    "data": "Tech39 descriptor at02061777 is25 00 40 00 00 09 81 80 00 00 00 09 01 FF 00. Byte0&7F selects participant row25 at02060FAB:Marle1,Crono0,FF. Constituent bytes5..7 masked7F select cost indices09,01,00; base table02060EF4 gives1,2,0. This maps Marle to1MP and Crono to2MP.",
+    "learned_and_party": "Menu builder021216E0 starts at tech39 and persistent group0 bit80 from0202C728. For a learned dual it loads participants, requires both mapped slots to have bit80 clear, and requires the requesting battle slot to equal one participant slot. The requesting identity wordB+176+2*slot must not beFFFF. Character-to-slot arrayB+41D..423 is initializedFF, then filled from the three current identity words. This is current battle membership, not all recruited characters.",
+    "menu_entry": "Getter021103BC yields02118C40+0xA0*slot+8*entry. Dual entries start index10 (0x0A). Entry+0techID,+3..5per-slot MP costs,+6other participant slot with F0 high nibble,+7participant count2. First Aura entry for Crono slot0 ordinarily begins02118C90; for Marle slot1 begins02118D30, assuming Aura is first retained dual.",
+    "accessory": "Battle cacheB+622+2*slot receives persistent character accessory+38 at02111FD0. Discount helper021219FC returns ceil(cost/2) for300E or3029;ceil(cost/4) for300F; otherwise unchanged.3029 item name and acquisition are not traced here. Native no-discount test must exclude all three IDs.",
+    "execution": "After selected technique is copied toB+41A and preliminary validator runs, execution invokes021238F8 then checksB+1B0==0 andB+636==0. It gets three constituent costs and calls0212197C for participant bytesB+558,+559,+55A. This helper skipsFF, maps character ID throughB+41D, applies that slot accessory, reads u16 atW+0x80*slot+7, subtracts cost and writes u16 back. W=read32(02118C0C),B=read32(02118C10). Deduction precedes subsequent021409E8 call. The helper itself does not clamp underflow; caller validation is essential.",
+    "mp_validation": "02127D40 loops non-FF participants. It rejects a nonzero W+1675+slot inhibition byte, computes each participant discounted cost, requires currentMP>=cost, and checks work status+1E bit08 clear. It writesB+636=FF on failure,0 on success. The inhibition producer02142954..29A4 derives that byte from status+1E bit08 when work+1D bit80 is clear. Status names and all exceptional transitions are not assigned by this report.",
+    "other_gates": "Preliminary action validator checks current actor work+1D bit80, work+1E mask86, work+1F mask18, and combined work+21/+26 bit80 among its early predicates. Its complete later body, scheduler readiness/ATB logic and all target-specific checks are not closed here. Do not infer that learned+MP alone guarantees a selectable action.",
+    "ownership": "This static research adds no save conversion ownership or normalization and does not close native or converted use acceptance."
+  },
+  "capture_markers": {
+    "context": "B=read32(02118C10);W=read32(02118C0C). Resolve afresh within battle; do not reuse addresses after overlay/context lifecycle changes.",
+    "identity": "u16 B+176/+178/+17A; character-to-slot bytesB+41D+ID.",
+    "selected_action": "u16 B+41A, byteB+419 initiating slot, participantsB+558..55A, validation bytesB+1B0 andB+636.",
+    "per_participant": "u16 MP W+0x80*slot+7; HP at+3; accessory u16 B+622+2*slot; status bytes work+1D..26; inhibition W+1675+slot.",
+    "learned": "0207312E bit80; normal DS save slotC76 bit80.",
+    "menu": "Eight-byte entries at02118C40+0xA0*slot+8*index; Aura expected index10 if first learned dual.",
+    "ordinary_test": "Keep Crono and Marle in the current battle, learned Aura Whirl, positive HP and ordinary status, both visibly ready to act, Crono>=2MP/Marle>=1MP, no300E/300F/3029. Choose Aura Whirl through normal menu. Capture menu availability, selected tech39, work MP immediately before and after action, healing outcome, then ordinary settlement/save/fresh reload with full character/tech snapshots. Visible readiness is a test setup recommendation, not a statically closed ATB predicate."
+  },
+  "limits": [
+    "No native or converted use, healing amount, MP deduction, menu gray-state, normal save or reload was operated in this audit.",
+    "ATB/scheduler readiness and every death/revive/party-removal/status path remain outside the bounded closure.",
+    "Discount arithmetic is statically proven; acquisition, equip propagation during an existing battle, and actual discounted use remain untested.",
+    "Most likely wrong assumption in a prospective test is that learned membership plus sufficient MP alone implies immediate availability; collect ordinary readiness and status evidence."
+  ],
+  "version": 1,
+  "date": "2026-09-28",
+  "audit": {
+    "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/aura-whirl-use-audit.json",
+    "sha256": "7564d996513b7827d202e17a3ab7ec955e51c3e2a54456171cab4c1d49e72d29"
+  }
+}

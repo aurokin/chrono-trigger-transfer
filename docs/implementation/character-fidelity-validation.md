@@ -138,13 +138,33 @@ open families with prerequisites and measured acceptance. Its first block uses
 ordinary early-party saves for later level growth, gear/bag accounting, single
 learning and actual dual-tech use. Aura Whirl (`39`) is a concrete first-dual
 candidate: its participant mask is `C0`, while its learned bit is `80` in the
-first dual group. Those are different masks. DS caller eligibility still needs
-its own verification beyond shared descriptor bytes.
+first dual group. Those are different masks. The bounded
+[caller audit](../../data/aura_whirl_learning_evidence.json) now traces the DS
+post-battle path: single-tech learning precedes the current-participant combo
+scan, and both learned counts must reach one. The learned bit prevents duplicate
+notifications. One zero-HP path invalidates a participant identity; this does
+not establish every death/revive path or actual dual-tech use.
+
+The [native learning controls](../../data/early_party_learning_controls.json)
+now include independent SNES and DS Crono learning Cyclone from one remaining
+TP on ordinary Gato funding routes. Count `0 → 1`, mask `00 → 80`, the learning
+message and both living participants were captured. Healed pre/post normal
+saves each match ten regions after fresh reload; DS separately retains its
+eight known character-byte differences. The two participants' decoded fields
+and mapped equipment agree across native platforms at both saved boundaries.
+
+[Four file-only conversions](../../data/early_party_learning_transport_validation.json)
+retain the coupled learned/TP state and all target event bytes. Actual use and
+converted learning remain open.
 
 Naturally obtained stat items and earrings then test retained boosts, HP
 recomputation and unequip behavior. Silver/Gold Studs provide an explicit
 rounding case: the inspected SNES helpers reduce Napalm's three MP to two or
-one. DS discount behavior and actual participant deductions remain unverified.
+one. The bounded [DS use audit](../../data/aura_whirl_use_evidence.json) traces
+rounding up for half/quarter discounts and ordinary Aura Whirl deductions of
+two MP from Crono and one from Marle. It also binds current-battle menu
+membership and MP validation. Actual use, complete readiness/status handling
+and discounted battle behavior remain unverified.
 
 Later campaign controls must establish magic access, rock-tech prerequisites
 and the remaining characters. The inspected magic-learning predicate marks

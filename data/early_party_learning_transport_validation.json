@@ -1,0 +1,136 @@
+{
+  "version": 1,
+  "date": "2026-09-28",
+  "scope": "Four public-CLI file conversions of native pre/post Cyclone checkpoints. No converted learning, battle use or fresh-runtime acceptance is claimed.",
+  "cases_manifest": {
+    "path": "data/early_party_learning_transport_cases.json",
+    "sha256": "b1ef3812bdc35f4e249847c8a5d5e36cdd8a7da8dbd0fd28596748bb2b3da941"
+  },
+  "method": {
+    "path": "local-data/runtime-probe/fair-resources-20260928/learning-file-checks/run_case.py",
+    "sha256": "a4202dc63dcc84ee42a661713f80bbd8d090006e25974aec5726728c2ad12e3b"
+  },
+  "cases": [
+    {
+      "id": "native-snes-pre-cyclone-to-ds",
+      "direction": "snes-to-ds",
+      "verification": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/learning-file-checks/snes-pre-cyclone/verification.json",
+        "sha256": "6e9e5998650f9bae73c159a02eba0859f11e0534ea7bb48428d62256f2504508"
+      },
+      "source": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-pre-cyclone.srm",
+        "sha256": "9b13b96247756807e92f006b00488329e96a66f7f12d59ca5a19a2dc8d3d6bdd"
+      },
+      "template": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/household-precat-game-saved.sav",
+        "sha256": "cebe7d89abb7bfe176f30c2347cb5db3a15aeea497944c779b434cdb0793a078"
+      },
+      "output": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/learning-file-checks/snes-pre-cyclone/output.sav",
+        "sha256": "c2f0961fc5338fc2533fa5f92eba29aefd66a2d8b96df951c8dad7a269a1d536"
+      },
+      "result": {
+        "loss_free": true,
+        "all_changes_declared": true,
+        "selected_checksum_valid": true,
+        "all512_target_event_bytes_retained": true,
+        "shared_counts_masks_magic_and_tp_equal_source": true,
+        "other_slots_and_unowned_bytes_unchanged": true,
+        "source_and_template_unchanged": true
+      }
+    },
+    {
+      "id": "native-snes-post-cyclone-to-ds",
+      "direction": "snes-to-ds",
+      "verification": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/learning-file-checks/snes-post-cyclone/verification.json",
+        "sha256": "0f5018525b7bf5d9d79e9622951df81a310824889e387e4c118f5e7d9af075cf"
+      },
+      "source": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-post-cyclone.srm",
+        "sha256": "32ac66605ab284f1e0906b8ec74970e5a4036cf305064c267bcfe9aedf1388dc"
+      },
+      "template": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/household-precat-game-saved.sav",
+        "sha256": "cebe7d89abb7bfe176f30c2347cb5db3a15aeea497944c779b434cdb0793a078"
+      },
+      "output": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/learning-file-checks/snes-post-cyclone/output.sav",
+        "sha256": "be28fc642668991bbde03b8c2e3e67ece9082b18c913fa20a80970371d3ab29c"
+      },
+      "result": {
+        "loss_free": true,
+        "all_changes_declared": true,
+        "selected_checksum_valid": true,
+        "all512_target_event_bytes_retained": true,
+        "shared_counts_masks_magic_and_tp_equal_source": true,
+        "other_slots_and_unowned_bytes_unchanged": true,
+        "source_and_template_unchanged": true
+      }
+    },
+    {
+      "id": "native-ds-pre-cyclone-to-snes",
+      "direction": "ds-to-snes",
+      "verification": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/learning-file-checks/ds-pre-cyclone/verification.json",
+        "sha256": "acc750dfc6463cdd40daf1960df6b8e5c6518b8fca74e96a7ebefaca7e181137"
+      },
+      "source": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-pre-cyclone-game-saved.sav",
+        "sha256": "5fc59168892dce7f7424c6755b3077c9ef2a3520d4136623a92500b5278c5d73"
+      },
+      "template": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-pre80.srm",
+        "sha256": "251ea5d32b9533fa723fc12396ef3567253dfdad23c27a240eacfe38e2222748"
+      },
+      "output": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/learning-file-checks/ds-pre-cyclone/output.srm",
+        "sha256": "87a24eb6596254576480b00d1a2ce0b26ca6272a6699d0748a38d98a3f4baa78"
+      },
+      "result": {
+        "loss_free": true,
+        "all_changes_declared": true,
+        "selected_checksum_valid": true,
+        "all512_target_event_bytes_retained": true,
+        "shared_counts_masks_magic_and_tp_equal_source": true,
+        "other_slots_and_unowned_bytes_unchanged": true,
+        "source_and_template_unchanged": true
+      }
+    },
+    {
+      "id": "native-ds-post-cyclone-to-snes",
+      "direction": "ds-to-snes",
+      "verification": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/learning-file-checks/ds-post-cyclone/verification.json",
+        "sha256": "72f37f063c7b3a00bc1344d335fad3dc00b772d69558c5f743be6037c15b0896"
+      },
+      "source": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-post-cyclone-game-saved.sav",
+        "sha256": "4a02298db2756a99b9e01bbebe17223721cb3df0e0ed9695e2eb4d20b2c96379"
+      },
+      "template": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-pre80.srm",
+        "sha256": "251ea5d32b9533fa723fc12396ef3567253dfdad23c27a240eacfe38e2222748"
+      },
+      "output": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/learning-file-checks/ds-post-cyclone/output.srm",
+        "sha256": "62c44693680389db648798e2cf59ca80c14ce9448fff9d3b9681a5a2bdbe28cc"
+      },
+      "result": {
+        "loss_free": true,
+        "all_changes_declared": true,
+        "selected_checksum_valid": true,
+        "all512_target_event_bytes_retained": true,
+        "shared_counts_masks_magic_and_tp_equal_source": true,
+        "other_slots_and_unowned_bytes_unchanged": true,
+        "source_and_template_unchanged": true
+      }
+    }
+  ],
+  "limits": [
+    "Native pre/post learning and reload controls are recorded separately in early_party_learning_controls.json.",
+    "These player-state profiles retain every target event byte, including points, food, prize and trial history; they do not advance or reconcile story progression.",
+    "Each CLI run freezes its exact input manifest before output generation. Those snapshots remain immutable as the curated case list grows."
+  ]
+}

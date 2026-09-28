@@ -306,6 +306,13 @@ attempts stopped after one victory. The later
 reach 200 on both platforms, complete an extra successful soda award at the cap,
 spend 10 for 50G, and verify both saved balances in fresh processes.
 
+The [household controls](../../data/fair_household_native_controls.json) add
+independent first/repeat 10- and 40-point prizes on both platforms. First wins
+set the Crono prize bits; repeats award two and ten food respectively. Normal
+pre-cat saves retain 90 points, 12 food and both prize bits after fresh reload.
+Native cat-prize and food-cap branches are still in progress; no household
+write capability follows from these observations.
+
 ## Remaining acceptance
 
 Complete native Cat Food/household controls and their indirect dependencies. The

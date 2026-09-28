@@ -1,0 +1,436 @@
+{
+  "version": 1,
+  "date": "2026-09-28",
+  "scope": "Native early-party single and dual learning controls, recorded separately from converted behavior and actual tech use.",
+  "protocol": [
+    "Ordinary controller input and normal saves only; no save edits, RAM writes, savestates or fast forward.",
+    "Heal through an ordinary game interaction before normal pre/post checkpoint saves; retain the actual combat state separately.",
+    "Fresh-process reload comparisons use previously established expectations, never newly inferred exceptions."
+  ],
+  "cases": [
+    {
+      "id": "native-snes-first-cyclone",
+      "platform": "snes",
+      "status": "native learning and pre/post reload complete; use and converted behavior open",
+      "report": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-cyclone-report.json",
+        "sha256": "078c4437366c60cb31c0cafd12ee9f370d8761a65c12abea68490ac9d1f719fa"
+      },
+      "baseline": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-pre80.srm",
+        "sha256": "251ea5d32b9533fa723fc12396ef3567253dfdad23c27a240eacfe38e2222748"
+      },
+      "restore_provenance": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native80-restore-provenance.json",
+        "sha256": "f1fecd7ecefd478cf00c69f406a0d67b5a3db1788191c0378074814ed1f5e80c"
+      },
+      "saves": [
+        {
+          "save": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-pre-cyclone.srm",
+            "sha256": "9b13b96247756807e92f006b00488329e96a66f7f12d59ca5a19a2dc8d3d6bdd"
+          },
+          "parse": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-pre-cyclone-save.json",
+            "sha256": "e33f61177ba1cb2a388641d8c9b82a7133e1d59688b00f7afa5ebf65f7f1c693"
+          },
+          "slot": 1,
+          "all_checksums_valid": true,
+          "reload_comparison": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-pre-cyclone-reload-candidate.json",
+            "sha256": "e22e99bc7d4a530f0ac6d328ba0c0cb0431360f6b82b4edb562dff00bb50695d"
+          }
+        },
+        {
+          "save": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-post-cyclone.srm",
+            "sha256": "32ac66605ab284f1e0906b8ec74970e5a4036cf305064c267bcfe9aedf1388dc"
+          },
+          "parse": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-post-cyclone-save.json",
+            "sha256": "a6e15f990f6905585af0058bb948e836689c743704dfef48516273013a2bc555"
+          },
+          "slot": 1,
+          "all_checksums_valid": true,
+          "reload_comparison": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-post-cyclone-reload-candidate.json",
+            "sha256": "3359ac2ee868d62ac48cbbbcacb2211468ba81b32cc18fc91ca28888e628ea07"
+          }
+        }
+      ],
+      "observations": [
+        {
+          "label": "native-pre-cyclone-healed",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-pre-cyclone-healed-ram.json",
+            "sha256": "5689b3ceb176f23a492c52522346dbe391341136c4edf25c8e2c8ba54c6345aa"
+          },
+          "points": 135,
+          "household": {
+            "0x53": 0,
+            "0x5d": 1,
+            "0x5e": 1,
+            "0x5f": 12
+          },
+          "gold": 500,
+          "characters": [
+            {
+              "id": 0,
+              "hp": 83,
+              "mp": 10,
+              "level": 2,
+              "total_tp": 4,
+              "next_tech_tp": 1,
+              "learned_count": 0,
+              "single_mask": 0
+            },
+            {
+              "id": 1,
+              "hp": 76,
+              "mp": 14,
+              "level": 2,
+              "total_tp": 4,
+              "next_tech_tp": 6,
+              "learned_count": 0,
+              "single_mask": 0
+            }
+          ],
+          "dual0": 0,
+          "battle_ids": "8001ff"
+        },
+        {
+          "label": "native-cyclone-learning-boundary",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-cyclone-learning-boundary-ram.json",
+            "sha256": "261fb2cb65a4eb0c785ff1e6635b5a9a37e58790d9c4533ab53b832ea95a3818"
+          },
+          "points": 135,
+          "household": {
+            "0x53": 0,
+            "0x5d": 1,
+            "0x5e": 1,
+            "0x5f": 12
+          },
+          "gold": 500,
+          "characters": [
+            {
+              "id": 0,
+              "hp": 83,
+              "mp": 10,
+              "level": 2,
+              "total_tp": 4,
+              "next_tech_tp": 1,
+              "learned_count": 1,
+              "single_mask": 128
+            },
+            {
+              "id": 1,
+              "hp": 76,
+              "mp": 14,
+              "level": 2,
+              "total_tp": 4,
+              "next_tech_tp": 6,
+              "learned_count": 0,
+              "single_mask": 0
+            }
+          ],
+          "dual0": 0,
+          "battle_ids": "0001ff"
+        },
+        {
+          "label": "native-cyclone-learned-message",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-cyclone-learned-message-ram.json",
+            "sha256": "3d1d38c7bb218faae26bd4e53f589acc7659690335ad9d11103e41c7e6e8b2a7"
+          },
+          "points": 135,
+          "household": {
+            "0x53": 0,
+            "0x5d": 1,
+            "0x5e": 1,
+            "0x5f": 12
+          },
+          "gold": 500,
+          "characters": [
+            {
+              "id": 0,
+              "hp": 83,
+              "mp": 10,
+              "level": 2,
+              "total_tp": 4,
+              "next_tech_tp": 1,
+              "learned_count": 1,
+              "single_mask": 128
+            },
+            {
+              "id": 1,
+              "hp": 76,
+              "mp": 14,
+              "level": 2,
+              "total_tp": 4,
+              "next_tech_tp": 6,
+              "learned_count": 0,
+              "single_mask": 0
+            }
+          ],
+          "dual0": 0,
+          "battle_ids": "0001ff"
+        },
+        {
+          "label": "native-post-cyclone-healed",
+          "capture": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-post-cyclone-healed-ram.json",
+            "sha256": "289ffc796a987087251a39c428343153754e2f9e30d16a51f992a981ba79ad30"
+          },
+          "points": 150,
+          "household": {
+            "0x53": 0,
+            "0x5d": 1,
+            "0x5e": 1,
+            "0x5f": 12
+          },
+          "gold": 500,
+          "characters": [
+            {
+              "id": 0,
+              "hp": 83,
+              "mp": 10,
+              "level": 2,
+              "total_tp": 5,
+              "next_tech_tp": 89,
+              "learned_count": 1,
+              "single_mask": 128
+            },
+            {
+              "id": 1,
+              "hp": 76,
+              "mp": 14,
+              "level": 2,
+              "total_tp": 5,
+              "next_tech_tp": 5,
+              "learned_count": 0,
+              "single_mask": 0
+            }
+          ],
+          "dual0": 0,
+          "battle_ids": "8001ff"
+        }
+      ],
+      "outcome": {
+        "character": "Crono",
+        "learned_count": [
+          0,
+          1
+        ],
+        "single_mask": [
+          "00",
+          "80"
+        ],
+        "pre_learning_total_tp": 4,
+        "pre_learning_remaining_tp": 1,
+        "both_participants_alive_at_learning": true,
+        "learning_message_visible": true,
+        "normal_pre_post_reload_regions_each": 10
+      },
+      "limitations": [
+        {
+          "path": "local-data/runtime-probe/fair-resources-20260928/snes/native80-lunch2-rejected-heal.json",
+          "sha256": "e8aaa8381187ed228beb11989ae4d4ef0d5f17dfb1bfdd72f12578b54705abea"
+        },
+        {
+          "path": "local-data/runtime-probe/fair-resources-20260928/snes/native80-gato2-eligibility-limitation.json",
+          "sha256": "e19597f8f0067507c152b27628be256133d97ca6104ee4ec906bdeef1ae3f4d6"
+        }
+      ],
+      "notes": [
+        "The separate second funding fight ended with Crono at1 HP and no TP gain; KO is inferred, not directly observed. A settled identity80 also occurs after surviving battles and does not prove KO.",
+        "No actual Cyclone battle use or converted learning is accepted by this case.",
+        "At the learning-message boundary, persistent character fields still show pre-battle TP and healed HP; battle rewards merge later. The alive-participant assertion uses the active combat identities and victory UI HP46/63, not those stale persistent HP fields. Settled post-save TP is Crono5/next89 and Marle5/next5.",
+        "SNES inherits ordinary naming-menu choices from data/fair_history_native_controls.json: blank Crono and Lucca with three leading spaces plus ca. Names remain byte-exact through the native household/funding branch; this is not a default-name fixture. DS retains default names."
+      ]
+    },
+    {
+      "id": "native-ds-first-cyclone",
+      "platform": "ds",
+      "status": "native learning and pre/post reload complete; use and converted behavior open",
+      "reports": [
+        {
+          "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-pre-cyclone-report.json",
+          "sha256": "3c01fbd9792258ae3f77a473dd459aec0dcbd98950a22f238ca21e402330375f"
+        },
+        {
+          "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-post-cyclone-report.json",
+          "sha256": "f610bc095a4126e961e3e7075788d7c77d15cc72d1a543d04e4f5810000c3385"
+        }
+      ],
+      "baseline_capture": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/household80-native-baseline.json",
+        "sha256": "974b3dfd8322cb38e929cc8ae33751d6e02d3969881088281191ea406acd30b5"
+      },
+      "saves": [
+        {
+          "save": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-pre-cyclone-game-saved.sav",
+            "sha256": "5fc59168892dce7f7424c6755b3077c9ef2a3520d4136623a92500b5278c5d73"
+          },
+          "slot": 1,
+          "reload_comparison": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-pre-cyclone-reload-comparison.json",
+            "sha256": "3ab902488a113cedc519f398c506fa083def03d4b18c92f50bfc0cbb44e244f6"
+          },
+          "characters": [
+            {
+              "id": 0,
+              "level": 2,
+              "hp": 83,
+              "max_hp": 83,
+              "mp": 10,
+              "max_mp": 10,
+              "exp": 40,
+              "total_tp": 4,
+              "next_tech_tp": 1
+            },
+            {
+              "id": 1,
+              "level": 2,
+              "hp": 76,
+              "max_hp": 76,
+              "mp": 14,
+              "max_mp": 14,
+              "exp": 40,
+              "total_tp": 4,
+              "next_tech_tp": 6
+            }
+          ],
+          "resources": {
+            "points": 40,
+            "cat_count": 0,
+            "doll_flags": 1,
+            "clone_flags": 1,
+            "cat_food": 12
+          }
+        },
+        {
+          "save": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-post-cyclone-game-saved.sav",
+            "sha256": "4a02298db2756a99b9e01bbebe17223721cb3df0e0ed9695e2eb4d20b2c96379"
+          },
+          "slot": 1,
+          "reload_comparison": {
+            "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-post-cyclone-reload-comparison.json",
+            "sha256": "2ac3c53cdac6c85d0243b850155fb25af7f40d60aae22b42de210be88b9072f8"
+          },
+          "characters": [
+            {
+              "id": 0,
+              "level": 2,
+              "hp": 83,
+              "max_hp": 83,
+              "mp": 10,
+              "max_mp": 10,
+              "exp": 50,
+              "total_tp": 5,
+              "next_tech_tp": 89
+            },
+            {
+              "id": 1,
+              "level": 2,
+              "hp": 76,
+              "max_hp": 76,
+              "mp": 14,
+              "max_mp": 14,
+              "exp": 50,
+              "total_tp": 5,
+              "next_tech_tp": 5
+            }
+          ],
+          "resources": {
+            "points": 55,
+            "cat_count": 0,
+            "doll_flags": 1,
+            "clone_flags": 1,
+            "cat_food": 12
+          }
+        }
+      ],
+      "captures": [
+        {
+          "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-cyclone-learning-before.json",
+          "sha256": "09120db928d484c9a4185d6adea732ab23045ee906b99d142a09a1477e3af31d"
+        },
+        {
+          "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-cyclone-learning-tech-transition.json",
+          "sha256": "9775928a778e641b0a6c15030a6cc705ee917990b3d9c0672334e076d871e9ef"
+        },
+        {
+          "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-cyclone-learned-message.json",
+          "sha256": "874b2edfa4ac8e7e20a18d0d9621fa80eb3e3a46e5acd452c45c7e1830d40783"
+        },
+        {
+          "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-cyclone-settlement-settled.json",
+          "sha256": "ca2608e8c34a44cd5517e2c3ee9692c3f2674a73c4d61ad73ad00d9f5d706e83"
+        }
+      ],
+      "learning_screenshot": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/screenshots/branch-260928-102934.png",
+        "sha256": "e57f4e0861f3bd16004b638578cf064ca4cdd7feefe54de12cef86a604615652"
+      },
+      "outcome": {
+        "character": "Crono",
+        "learned_count": [
+          0,
+          1
+        ],
+        "single_mask": [
+          "00",
+          "80"
+        ],
+        "pre_learning_total_tp": 4,
+        "pre_learning_remaining_tp": 1,
+        "post_learning_total_tp": 5,
+        "post_learning_remaining_tp": 89,
+        "both_participants_alive_at_learning": true,
+        "victory_ui_hp": [
+          46,
+          62
+        ],
+        "learning_message_visible": true,
+        "normal_pre_post_exact_reload_regions_each": 10,
+        "character_reload_differences": "Same eight individually recorded native triples; no new mask."
+      },
+      "notes": [
+        "Native battle and lunch ancestry includes first80 ordinary failure and documented startup/partial-step errors; no80 reward acceptance.",
+        "First lunch changed trial54 from01 to05; retained as native incidental history.",
+        "No cheats, savestates, RAM writes, save patching, or fast forward.",
+        "Full actual reload differences retained, candidate expected_differences empty.",
+        "Persistent character HP/TP during reward dialogue precede battle writeback; settled and healed post-save values are recorded separately.",
+        "Actual battle damage is not asserted equal between platforms.",
+        "No actual Cyclone battle use or converted learning is accepted by this case."
+      ]
+    }
+  ],
+  "reload_cases": "data/fair_household_reload_cases.json",
+  "static_dual_caller": "data/aura_whirl_learning_evidence.json",
+  "native_pair_comparisons": [
+    {
+      "phase": "pre-Cyclone",
+      "report": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/learning-file-checks/native-pre-cyclone-pair.json",
+        "sha256": "f3f2b3b39cddf5f4c1976c186515e987abbda07c26ec349eaf799ae09bcbea82"
+      },
+      "outcome": "All decoded Crono/Marle fields and stat dictionaries match; equipment IDs map through the crosswalk; complete decoded tech state is equal. Names, resources, events and opaque bytes are outside this comparison."
+    },
+    {
+      "phase": "post-Cyclone",
+      "report": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/learning-file-checks/native-post-cyclone-pair.json",
+        "sha256": "8c1ea83f02afe39465c014e29bf35e42ed919404d262f96f18020f337f87b4fa"
+      },
+      "outcome": "All decoded Crono/Marle fields and stat dictionaries match; equipment IDs map through the crosswalk; complete decoded tech state is equal. Names, resources, events and opaque bytes are outside this comparison."
+    }
+  ],
+  "file_transport_cases": "data/early_party_learning_transport_cases.json",
+  "file_transport_scope": "File-only source_inventory conversions preserve complete target events, shared learned masks, TP totals/countdowns and all unowned bytes. They do not establish converted learning or use.",
+  "static_dual_use": "data/aura_whirl_use_evidence.json",
+  "file_transport_validation": "data/early_party_learning_transport_validation.json"
+}

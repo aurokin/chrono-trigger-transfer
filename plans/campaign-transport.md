@@ -28,10 +28,14 @@ CT-019 and CT-020 are complete. The common offline runner reproduces five
 historical rescue reload cases across 36 regions, and the campaign map records
 proposed research packages without admitting new checkpoints. The
 [post-Marle audit](../data/post_marle_checkpoint_audit.json) still retains 15
-DS metadata differences with unresolved gameplay meanings and different location
+DS metadata differences and different location
 histories. A [follow-up static audit](../data/post_marle_metadata_bindings.json)
 now binds all fifteen to saved/runtime storage; seven belong to the persisted
-local-variable buffer. This does not admit the checkpoint or normalize those bytes.
+local-variable buffer. A [consumer/producer follow-up](../data/post_marle_metadata_semantics.json)
+identifies `D57` as a saved battle RNG-table index and `D58` as a byte participating
+in music requests. Thirteen other changed bytes remain unresolved. The separate
+event RNG state and opaque adjacent `D59` are not conflated with those findings.
+This does not admit the checkpoint or normalize those bytes.
 
 The [fair-history audit](../docs/implementation/fair-history-validation.md) now
 independently identifies both platforms' Silver Points and Cat Food counters,
@@ -160,7 +164,7 @@ on both platforms verify initial Pendant refusal followed by attempted sale.
 Sixteen cases pass 152 exact regions and nine explicitly recorded difference regions:
 seven DS character regions plus the native SNES Headquarters event and third-location
 cache changes. The full DS local
-buffer also matches exactly; individual metadata meanings remain unresolved.
+buffer also matches exactly; its individual variable meanings remain unresolved.
 Both platforms verify absent-cat then returned-cat order, retaining both flags;
 their paired full event buffers match. DS also verifies return-first order and
 revisiting the girl without an escort; the cat remains beyond the coordinate

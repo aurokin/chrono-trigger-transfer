@@ -402,8 +402,9 @@ tasks:
     notes:
       - Completed the initial map in data/campaign_progression_map.json; it is a research plan, not a progression classifier.
       - Post-Marle pairs change only the story counter within their 512-byte event buffers; party changes agree and keys are unchanged.
-      - DS retains 15 metadata-byte differences with unresolved gameplay meanings; a follow-up serializer/loader audit binds all 15 to storage, including seven in the saved local-variable buffer. Both formats retain different return-location histories. Fair/trial differences survive across platforms.
+      - DS retains 15 metadata-byte differences; a follow-up serializer/loader audit binds all 15 to storage, including seven in the saved local-variable buffer. Both formats retain different return-location histories. Fair/trial differences survive across platforms.
       - Structural bindings and source spans are in data/post_marle_metadata_bindings.json; they grant no normalization or write ownership.
+      - data/post_marle_metadata_semantics.json follows D57 through battle RNG-table lookup and conditional byte increment, and D58 through music requests. Thirteen other changed bytes remain unresolved; adjacent D59 remains opaque. Neither shared RNG table bytes nor audio requests establish transport equivalence.
       - No post-Marle profile or fingerprint alias was added. The next useful experiment is retained history before trial support.
       - See data/post_marle_checkpoint_audit.json; both later saves have converted ancestry, not independent native control provenance.
     sources: []

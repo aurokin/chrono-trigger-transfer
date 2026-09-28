@@ -76,8 +76,13 @@ validation results do not establish that gameplay has been tested.
   rejected pacing experiments and the corrected fast-forward-OFF frontend;
   original intermittent-stall prevention remains unverified.
 - [Post-Marle metadata bindings](../data/post_marle_metadata_bindings.json):
-  serializer/loader bindings for all fifteen retained DS differences; individual
-  gameplay meanings and ownership remain unresolved.
+  serializer/loader bindings for all fifteen retained DS differences.
+- [Post-Marle metadata meanings](../data/post_marle_metadata_semantics.json):
+  bounded battle RNG-index and music-request paths; thirteen other changed bytes
+  remain unresolved and no transport ownership follows.
+- [Native Marle checkpoint comparison](../data/native_marle_checkpoint_audit.json):
+  independently played rescue/recovery saves, retained history and exact
+  fingerprint comparisons under unchanged masks.
 - [Trial and prison dependency audit](../data/trial_prison_evidence.json):
   cross-map replay phases, household side effects and jury-dependent rewards;
   static evidence, with native acceptance still open.

@@ -1,0 +1,339 @@
+{
+  "version": 1,
+  "date": "2026-09-28",
+  "scope": "Bounded gameplay meanings for two of the fifteen retained DS post-Marle metadata differences. These are read-only findings, not transport ownership.",
+  "proof": {
+    "path": "local-data/runtime-probe/early-arc-20260928/metadata-review/proof.json",
+    "sha256": "bb245a913fa539d3f4fc36dc6b8d209e63293030403db62cc07f47a16151dad5"
+  },
+  "historical_bindings": "data/post_marle_metadata_bindings.json",
+  "coverage": {
+    "historical_changed_bytes": 15,
+    "changed_bytes_with_bounded_meanings": 2,
+    "other_changed_bytes_with_unresolved_meanings": 13,
+    "adjacent_byte_D59": "Not one of the fifteen observed differences; remains opaque despite joint serialization with D58."
+  },
+  "sources": {
+    "rom": {
+      "path": "local-data/roms/chrono-trigger/ds/Chrono Trigger (USA) (En,Fr) [NDS].nds",
+      "sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5"
+    },
+    "images": {
+      "arm9": {
+        "base": "0x2000000",
+        "size": 416024,
+        "sha256": "4c5b89f97ef65ff14f0da9b3b27412857f875e8b2f9bd4b29233ce2379dddfb5"
+      },
+      "overlay0": {
+        "base": "0x20fd800",
+        "size": 111616,
+        "sha256": "f28b63604ddbc61bd1c781b169d08119a5c9ddc6dec70c1ba52dafdb87166f0a"
+      },
+      "overlay2": {
+        "base": "0x20fd800",
+        "size": 147104,
+        "sha256": "5138071242cb0204061722317209a25486a1c5a695e36fbe0ea58d2bfe01fcae"
+      },
+      "overlay3": {
+        "base": "0x21216e0",
+        "size": 468000,
+        "sha256": "82658380dfe96179f1b2b344a46f770edea263dd64a7116d57482166278721be"
+      },
+      "overlay4": {
+        "base": "0x21216e0",
+        "size": 141600,
+        "sha256": "017e0056c8c3165b21283f0d262526d6fe9b9297b696822473d20be7da6e5304"
+      }
+    },
+    "earlier_binding_proof": {
+      "path": "local-data/runtime-probe/fair-milestone-20260927/metadata-audit/report.json",
+      "sha256": "016ef1a6f1b45ee6ca90128f0af0892a078b5da6580234a4729e8eb012a58f0c"
+    }
+  },
+  "findings": [
+    {
+      "slot_offsets": [
+        "0xD57"
+      ],
+      "classification": "saved battle RNG-table index",
+      "confidence": "confirmed bounded consumer/producer chain",
+      "binding": "secondary = *0x0207B518; slot 0xD57 ↔ game + 0x1187 ↔ secondary + 0x9AD",
+      "meaning": "Persisted index copied into battle working byte 0x26, read as an index into the 256-byte RNG permutation table, conditionally advanced modulo 256, and copied back.",
+      "limits": [
+        "Does not establish every reader/writer, every battle outcome dependency, or menu RNG use.",
+        "The meaning of the initial seeding hardware word at 0x027FFC3C is not inferred.",
+        "Separate event opcode 0x7F uses game + 0x80C; sharing a lookup table does not make these the same state."
+      ]
+    },
+    {
+      "slot_offsets": [
+        "0xD58"
+      ],
+      "classification": "saved byte participating in music requests",
+      "confidence": "confirmed bounded producer/consumer path",
+      "binding": "Low byte of serialized game + 0x1188; secondary + 0x9AE",
+      "meaning": "Opcode 0xEA stores its argument here and submits it in command 0x10; a map path reuses the byte in command 0x11. The command path reaches the subsystem initialized from sound/sound_data.sdat.",
+      "limits": [
+        "Not classified as the currently playing song; guarded dispatch, queue/cache semantics, all set/clear paths and complete callers are not closed.",
+        "No song-name mapping or cross-platform numeric equivalence is claimed."
+      ]
+    },
+    {
+      "slot_offsets": [
+        "0xD59"
+      ],
+      "classification": "opaque copied byte",
+      "confidence": "binding confirmed; gameplay meaning unresolved",
+      "binding": "High byte of serialized game + 0x1188; secondary + 0x9AF",
+      "meaning": "Serializer and loader pack/unpack D58 and D59 together, but this does not establish one semantic u16 value.",
+      "limits": [
+        "No independent gameplay producer or consumer established by this bounded scan.",
+        "Absence of a direct immediate 0x9AF access is not proof of unused storage; indirect, derived-base, bulk-copy and Thumb paths can access it.",
+        "Do not borrow the SNES 0x29AF character-membership meaning without DS executable evidence."
+      ]
+    }
+  ],
+  "method": {
+    "candidate_scan": "Capstone ARM skipdata scan across all 20 images (ARM9 plus 19 overlays), continuing past invalid data; candidates are not executable proofs. Selected ARM and Thumb spans were then followed with literal pools and dispatch pointers.",
+    "limits": [
+      "No exhaustive mixed ARM/Thumb CFG or pointer-alias analysis.",
+      "No fresh native perturbation experiment.",
+      "RNG model checks instruction projection, not game-level equivalence."
+    ]
+  },
+  "verified_spans": [
+    {
+      "image": "arm9",
+      "start": "0x202cd90",
+      "end_exclusive": "0x202cdc8",
+      "bytes_sha256": "5cd374f089067473ec0b963e6387bca056a01f9464c38375bf6d03e2320d0a88",
+      "claim": "Serializer refresh: secondary+9AD to game+1187; packs secondary+9AE/+9AF into game+1188."
+    },
+    {
+      "image": "arm9",
+      "start": "0x202d9bc",
+      "end_exclusive": "0x202d9f4",
+      "bytes_sha256": "3aa5d077bc6d24fbdaab3d82853046c3be747feb8dc332d517278af81da33f4b",
+      "claim": "Loader restores secondary+9AD and unpacks the two separately stored bytes at+9AE/+9AF."
+    },
+    {
+      "image": "arm9",
+      "start": "0x202fbfc",
+      "end_exclusive": "0x202fc30",
+      "bytes_sha256": "944b1546ebbcda1e4f4e6c303806dbb7921df9d2bf86572027e82bd0ad77aa66",
+      "claim": "Existing seed producer reads027FFC3C and uses divisor256 helper before storing remainder to secondary+9AD; source hardware-word meaning not newly audited."
+    },
+    {
+      "image": "overlay3",
+      "start": "0x21317bc",
+      "end_exclusive": "0x213180c",
+      "bytes_sha256": "2888797915eed3e2f2c6d9e06e0d99d008446504687cb1ff9ebe18d928978b53",
+      "claim": "Entry copies secondary+9AD to working buffer *0207B520+26 and overlay object+654."
+    },
+    {
+      "image": "overlay3",
+      "start": "0x2132640",
+      "end_exclusive": "0x2132660",
+      "bytes_sha256": "9f744dc3ccdbe6be2bafebb98a9ad7e2439c04e5e444d6170ea102dbc3b1f03d",
+      "claim": "Exit copies working+26 back to secondary+9AD."
+    },
+    {
+      "image": "overlay3",
+      "start": "0x214198c",
+      "end_exclusive": "0x21419dc",
+      "bytes_sha256": "9622b22cfb0c711c8f2483de82f0c29d8a7b689e9086eb6172d2e6c5f1f709b2",
+      "claim": "Reached branch takes working+26 as table index and calls0202E778."
+    },
+    {
+      "image": "overlay3",
+      "start": "0x21419e0",
+      "end_exclusive": "0x2141a6c",
+      "bytes_sha256": "7a0159483d7cadca932e4cdfa92bb44b481b5aeb8af793e082caba913c6a13ba",
+      "claim": "Alternate reached branch uses same table lookup and increments working+26 with byte store. Other earlier branches may bypass it."
+    },
+    {
+      "image": "arm9",
+      "start": "0x202e778",
+      "end_exclusive": "0x202e790",
+      "bytes_sha256": "9da00ca8dd43671c7a5a0634ca0b2455c7ea6cc0678adc81030b3936a5518d90",
+      "claim": "Byte lookup table helper; adjacent helper returns256."
+    },
+    {
+      "image": "arm9",
+      "start": "0x20556d4",
+      "end_exclusive": "0x20557d4",
+      "bytes_sha256": "87263fd92818551fe2fbdb3fd8d59b50c3db8ebddd9f9356ec21ab2a96cf0ccf",
+      "claim": "256-byte permutation table, independently equal to SNES C0FE00 RandomTable."
+    },
+    {
+      "image": "overlay4",
+      "start": "0x213f1d8",
+      "end_exclusive": "0x213f1dc",
+      "bytes_sha256": "6f6eb5c44f9dee895c13891f9b5a73ec886658ea91bd1a934a647eeaa4ef34d2",
+      "claim": "OpcodeEA dispatch pointer is Thumb0212EB2D."
+    },
+    {
+      "image": "overlay4",
+      "start": "0x212eb2c",
+      "end_exclusive": "0x212ebb6",
+      "bytes_sha256": "2eb4b122721d12746f921abadb0ae80e76ca4500e7d07c4c04f703df53417470",
+      "claim": "OpcodeEA takes script argument, stores it at secondary+9AE, places same byte in command10 argument, and calls02043368."
+    },
+    {
+      "image": "overlay4",
+      "start": "0x212ebb8",
+      "end_exclusive": "0x212ebdc",
+      "bytes_sha256": "89ec95f4ed5fd1d4785604d616b22a7b88b41ed55a40debf55e4d5f2ebc545fc",
+      "claim": "Literal pool binds opcodeEA globals, secondary offset9AE, and command record1E01."
+    },
+    {
+      "image": "overlay0",
+      "start": "0x20feafa",
+      "end_exclusive": "0x20feb10",
+      "bytes_sha256": "f7e7d79f50a5153b1f56c8606582032df31d60f796220d529ab6d3a74aa74374",
+      "claim": "A map path reads secondary+9AE into command11 argument and calls same request packer; not all map entry paths."
+    },
+    {
+      "image": "overlay2",
+      "start": "0x210e574",
+      "end_exclusive": "0x210e5b8",
+      "bytes_sha256": "b16b2b82216b30bbef619fa3845e3ed6cfebd60225a229d3b08eee951ce82cfb",
+      "claim": "Another producer copies working buffer byte0 into secondary+9AE; this audit does not assign its caller semantics."
+    },
+    {
+      "image": "arm9",
+      "start": "0x2043368",
+      "end_exclusive": "0x20433a0",
+      "bytes_sha256": "f454af04d2547d0e882228c66fdfc0be28fa383089e1589f6e9a71d123627a1c",
+      "claim": "Packs four working command bytes1E00..1E03 and calls02044528."
+    },
+    {
+      "image": "arm9",
+      "start": "0x2044528",
+      "end_exclusive": "0x2044558",
+      "bytes_sha256": "b057c95c51cb7cdf233979a20ed3db24e79d954d2c412885dcc6ec3b5b5f167c",
+      "claim": "Unpacks request into020FCDB4+C..F and branches02043A84."
+    },
+    {
+      "image": "arm9",
+      "start": "0x2043a84",
+      "end_exclusive": "0x2043b20",
+      "bytes_sha256": "e92db8d5f93793a2be3c0b39d3c2e1f9ab7e987a310b2901802535b439afa6d9",
+      "claim": "Dispatcher receives command and argument; command10 branches02043C60."
+    },
+    {
+      "image": "arm9",
+      "start": "0x2043c60",
+      "end_exclusive": "0x2043d98",
+      "bytes_sha256": "13f9e907cdbeb83de813330d0466a97c71f66768b30be79661e1ee60716fe0bc",
+      "claim": "Guarded command10/11 path records argument and passes it to020435E8."
+    },
+    {
+      "image": "arm9",
+      "start": "0x20435e8",
+      "end_exclusive": "0x204366c",
+      "bytes_sha256": "471efb2b3f4054bdfa91b5a231414db8db7c04596cabcd582d001c29892a0708",
+      "claim": "Propagates requested argument through02043020 on reached load branch."
+    },
+    {
+      "image": "arm9",
+      "start": "0x2043020",
+      "end_exclusive": "0x20430b4",
+      "bytes_sha256": "73c8cbd10a5e656853de53ab51ac215961e32d293b1d465038bf83a8677a6192",
+      "claim": "Request argument maps via0203D934 and is passed into02042D80 resource-loading path."
+    },
+    {
+      "image": "arm9",
+      "start": "0x2042d80",
+      "end_exclusive": "0x2042dd8",
+      "bytes_sha256": "2ddc93fb580b321d27414b7b097d06c8820adbe3888e3438b71a417bb3d78e69",
+      "claim": "Resource load path invokes0203DAA4; shares initialized audio object."
+    },
+    {
+      "image": "arm9",
+      "start": "0x203d98c",
+      "end_exclusive": "0x203d9e4",
+      "bytes_sha256": "d9eb1d252eeb5adb5bb3672d5b50da9f3be4f165259f0c1de2a46221f2ca26d6",
+      "claim": "Initialization supplies SDAT path literal to resource subsystem."
+    },
+    {
+      "image": "arm9",
+      "start": "0x205faa8",
+      "end_exclusive": "0x205fabf",
+      "bytes_sha256": "87804ddb1111abfe958aa0730086f28ac7233b7ca2ef5632bfc409e19e5201f2",
+      "claim": "NUL-terminated /sound/sound_data.sdat literal."
+    },
+    {
+      "image": "overlay4",
+      "start": "0x213f02c",
+      "end_exclusive": "0x213f030",
+      "bytes_sha256": "dfb19b9aebf755e0c9a117665e2619ed3f26d62834a98300bde1a377f2ed52c2",
+      "claim": "Opcode7F dispatch pointer is Thumb02126E29."
+    },
+    {
+      "image": "overlay4",
+      "start": "0x2126e28",
+      "end_exclusive": "0x2126e80",
+      "bytes_sha256": "3ac17ab4e9048c6dc18bbc776b2eeb22eeaf521e32b9fcdb2abe756420073967",
+      "claim": "Separate event RNG path uses *020708D4+80C, although it shares table helper0202E778. No state equivalence to secondary+9AD follows."
+    }
+  ],
+  "rng_model": {
+    "path": "local-data/runtime-probe/early-arc-20260928/metadata-review/rng-model-results.json",
+    "sha256": "eb1a6577b5c681799f8947973a6e6f3dadd16f1dd3f938fe3938f58ec1d840d8",
+    "result": {
+      "cases": 256,
+      "mismatches": 0,
+      "wrap_case": {
+        "input": 255,
+        "next_index": 0
+      },
+      "unique_table_values": 256,
+      "case_projection_sha256": "18d3b02eadf6a2439f021320d91e5b12c2a4c0f5f07658f12ef0e08752a9d556",
+      "limit": "Models table lookup and the reached increment block only; no claim that every call reaches that block or only one draw occurs per battle."
+    }
+  },
+  "table_comparison": {
+    "path": "local-data/runtime-probe/early-arc-20260928/metadata-review/table-comparison.json",
+    "sha256": "6480d687671136b6bf2b86da9032794dae5ad9fdc214ce95030158bd8df147f7",
+    "result": {
+      "snes": {
+        "path": "local-data/roms/chrono-trigger/snes/Chrono Trigger (USA) [SNES].sfc",
+        "sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9"
+      },
+      "tables": [
+        {
+          "ds_address": "0x20555d4",
+          "size": 256,
+          "sha256": "b83baec6ad56c4acbe18aebfb59bcee902bdf75108c4b6b36de6639de9b10b04",
+          "snes_matches": [
+            "0xc0f700"
+          ],
+          "unique_byte_count": 4
+        },
+        {
+          "ds_address": "0x20556d4",
+          "size": 256,
+          "sha256": "87263fd92818551fe2fbdb3fd8d59b50c3db8ebddd9f9356ec21ab2a96cf0ccf",
+          "snes_matches": [
+            "0xc0fe00",
+            "0xfdba61"
+          ],
+          "unique_byte_count": 256
+        }
+      ]
+    }
+  },
+  "reproduction": {
+    "script": {
+      "path": "local-data/runtime-probe/early-arc-20260928/metadata-review/build_proof.py",
+      "sha256": "6952f06f3cdf1ef4e34216146a5924187635599d82564e497eba49dc533b824f"
+    },
+    "scan_script": {
+      "path": "local-data/runtime-probe/early-arc-20260928/metadata-review/trace.py",
+      "sha256": "94b09547a4b0a0a045f8e68ec707ff65d487874beb5d598273638680abd8a9ae"
+    },
+    "command": "uv run --with capstone python local-data/runtime-probe/early-arc-20260928/metadata-review/build_proof.py"
+  },
+  "boundary": "No fingerprint relaxation, transport writes, or ownership proposal; D57/D58/D59 remain preserved by production conversion."
+}

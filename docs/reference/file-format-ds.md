@@ -69,7 +69,7 @@ that loads normally. Preserve those slots byte-for-byte; do not reject a valid
 selected slot or repair its neighbors merely because their checksums differ.
 See [runtime mapping corrections](../implementation/runtime-mapping-corrections.md).
 
-## Serialized state with unresolved meaning
+## Serialized state and bounded meanings
 
 The US ROM's paired serializer and loader establish the following structural
 bindings. The [metadata audit](../../data/post_marle_metadata_bindings.json)
@@ -81,8 +81,9 @@ argument, not a universal absolute RAM address.
 | Slot offset | Confirmed storage | Remaining limit |
 |---|---|---|
 | `0x28..0x227` | 512-byte local/script-variable buffer pointed to by `game_object+4` | Individual variables depend on scene code; the seven changed bytes are not separately identified header scalars |
-| `0xD57` | Byte at `game_object+0x1187`, mirrored from a secondary buffer | Gameplay meaning unresolved |
-| `0xD58..0xD59` | Explicit little-endian u16 at `game_object+0x1188`, mirrored from the same buffer | Gameplay meaning unresolved |
+| `0xD57` | Byte at `game_object+0x1187`, mirrored from secondary buffer `+0x9AD` | Saved battle RNG-table index; complete consumer coverage and transport equivalence unproven |
+| `0xD58` | Low byte of serialized u16 at `game_object+0x1188`, mirrored from secondary buffer `+0x9AE` | Participates in music requests; not established as the currently playing song |
+| `0xD59` | High byte of the same serialized u16, mirrored from secondary buffer `+0x9AF` | Gameplay meaning unresolved; joint serialization does not establish a semantic u16 field |
 | `0xFD0..0xFD1` | Bytes at `game_object+0x13FC..0x13FD` within a bulk saved region | Field width and meaning unresolved |
 | `0x2054..0x2055` | u16 at US runtime address `0x020FCBE2` | Gameplay meaning unresolved |
 | `0x20B6`, `0x20FA` | Bytes at `game_object+0x2490`, `game_object+0x24D4` within a structured copy | Field widths and meanings unresolved |
@@ -90,6 +91,14 @@ argument, not a universal absolute RAM address.
 Storage bindings do not establish safe normalization, disposal or transport.
 These bytes remain unowned and fingerprint-bound. No post-Marle admission or
 new write mask follows from this static audit.
+
+The [consumer/producer follow-up](../../data/post_marle_metadata_semantics.json)
+binds `D57` to battle working byte `0x26`, its conditional modulo-256 advance,
+and a lookup table identical to SNES `C0FE00`. Event opcode `7F` uses a separate
+RNG state. Opcode `EA` and a map path pass `D58` into the audio request subsystem;
+queue behavior and all set/clear paths remain outside the audit. Two of the
+fifteen observed differences now have bounded meanings; the other thirteen
+remain unresolved. Adjacent `D59` was not one of those fifteen differences.
 
 ## Confirmed general-field offsets
 

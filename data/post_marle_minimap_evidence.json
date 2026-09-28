@@ -1,0 +1,362 @@
+{
+  "schema_version": 1,
+  "scope": "Bounded read-only interpretation of DS slot FD0/FD1, based on pinned executable paths and historical converted saves. No new native experiment or transport ownership.",
+  "sources": {
+    "rom": {
+      "path": "local-data/roms/chrono-trigger/ds/Chrono Trigger (USA) (En,Fr) [NDS].nds",
+      "sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5"
+    },
+    "images": {
+      "arm9": {
+        "base": "0x2000000",
+        "size": 416024,
+        "sha256": "4c5b89f97ef65ff14f0da9b3b27412857f875e8b2f9bd4b29233ce2379dddfb5"
+      },
+      "overlay16": {
+        "base": "0x2198020",
+        "size": 36256,
+        "sha256": "84ed86c1757aa7ecfff7ae1f0c03b4490526613a7e96c7e9a924035bf2817290"
+      }
+    },
+    "earlier_binding_proof": {
+      "path": "local-data/runtime-probe/fair-milestone-20260927/metadata-audit/report.json",
+      "sha256": "016ef1a6f1b45ee6ca90128f0af0892a078b5da6580234a4729e8eb012a58f0c"
+    },
+    "historical_audit": {
+      "path": "data/post_marle_checkpoint_audit.json",
+      "sha256": "53c315dc9ca61e7fe30a0cf169a223a3c617ee17f9465c848bd24061a1fa231a"
+    },
+    "runtime_alias_capture": {
+      "path": "local-data/runtime-probe/early-arc-20260928/ds-fair-branches/attempted-sale-settled.json",
+      "sha256": "d6ae46f9988fdb6080fe840a1bd26d38d2b1bd0eadadb5e3f58dd6ae50b6b835"
+    }
+  },
+  "binding": {
+    "serialized_buffer": "Slot + 0xD8A, length 0x12C0",
+    "runtime_buffer": "game + 0x11B6; observed game 0x02072088 gives 0x0207323E, also hardcoded by minimap methods",
+    "record_stride": 12,
+    "record_index": 48,
+    "record_slot_start": "0xFCA",
+    "map_selection": {
+      "map": "0x77",
+      "map_name": "Guardia Forest, 600 AD",
+      "map_name_qualification": "Existing project map identification; executable proves numerical map 0x77 binding.",
+      "ordinary_subindex": 0,
+      "prefix_record_count": 48,
+      "map_table_record_address": "0x219F36C",
+      "resource_number": 119
+    }
+  },
+  "findings": [
+    {
+      "slot_offset": "0xfd0",
+      "runtime_game_offset": "0x13fc",
+      "record_column_byte": 6,
+      "classification": "saved minimap discovery column bitmask",
+      "width_bits": 8,
+      "meaning": "One byte holds 8 row bits in a 12-column record. A position-derived reached path ORs one bit; the minimap renderer reads those same bits.",
+      "confidence": "Direct byte-width producer and consumer, with ordinary map 0x77 record binding."
+    },
+    {
+      "slot_offset": "0xfd1",
+      "runtime_game_offset": "0x13fd",
+      "record_column_byte": 7,
+      "classification": "saved minimap discovery column bitmask",
+      "width_bits": 8,
+      "meaning": "One byte holds 8 row bits in a 12-column record. A position-derived reached path ORs one bit; the minimap renderer reads those same bits.",
+      "confidence": "Direct byte-width producer and consumer, with ordinary map 0x77 record binding."
+    }
+  ],
+  "resources": [
+    {
+      "address": "0x21a04f4",
+      "path_format": "/menu/bg/minimap_%03d_nsc.bin",
+      "span": {
+        "image": "overlay16",
+        "start": "0x21a04f4",
+        "end_exclusive": "0x21a0512",
+        "bytes_sha256": "c6d7ba96b66e51b8031194dbe6fe1332be34b070ee05442d16ab16040cbf74ad",
+        "claim": "Minimap resource path format, referenced by ordinary map setup."
+      }
+    },
+    {
+      "address": "0x21a0512",
+      "path_format": "/menu/bg/minimap_%03d_ncg.bin",
+      "span": {
+        "image": "overlay16",
+        "start": "0x21a0512",
+        "end_exclusive": "0x21a0530",
+        "bytes_sha256": "44a13048b3bbcc0c359a5d20c984ffe1f15b1cf727c1d134ed1b6c9360fdddd5",
+        "claim": "Minimap resource path format, referenced by ordinary map setup."
+      }
+    }
+  ],
+  "verified_spans": [
+    {
+      "image": "arm9",
+      "start": "0x202cedc",
+      "end_exclusive": "0x202cef8",
+      "bytes_sha256": "0b4053c07d9e6e53b889daef3ffdb46e515b345167eabe548e4462ec534c2652",
+      "claim": "Serializer bulk-copies game+11B6 to slot+D8A for12C0 bytes."
+    },
+    {
+      "image": "arm9",
+      "start": "0x202d968",
+      "end_exclusive": "0x202d984",
+      "bytes_sha256": "10de73e9a394811f83891cd91ace5d2847f73463ccaf2e032f05a0bd46ed1291",
+      "claim": "Loader reverses the same buffer copy."
+    },
+    {
+      "image": "overlay16",
+      "start": "0x2198030",
+      "end_exclusive": "0x2198048",
+      "bytes_sha256": "be1a0ec512959924a86df3e69bf781e3ae29f2703df3dca972fb31ba7f488c0a",
+      "claim": "Constructor installs primary vtable0219E658."
+    },
+    {
+      "image": "overlay16",
+      "start": "0x2198168",
+      "end_exclusive": "0x2198174",
+      "bytes_sha256": "a14d38040be14d217e727c9376346e72703433562b8c62834b4d367412730db7",
+      "claim": "Constructor literal pool supplies primary/secondary vtables."
+    },
+    {
+      "image": "overlay16",
+      "start": "0x219e6bc",
+      "end_exclusive": "0x219e6d4",
+      "bytes_sha256": "17fb81c9c52fdd9705fcf337754e5e5a7b30576b4a35bcaddef116d1baaaab8f",
+      "claim": "Primary vtable+64/+68/+78 resolve map setup/record selection/position update."
+    },
+    {
+      "image": "overlay16",
+      "start": "0x2199600",
+      "end_exclusive": "0x2199634",
+      "bytes_sha256": "1b973e6146318a70c52390934fdfc65fe53d4ee943c59b2f1e072d3fcb926362",
+      "claim": "Current-map caller passes *020708D4+18 to vtable+64 then+68."
+    },
+    {
+      "image": "overlay16",
+      "start": "0x219964c",
+      "end_exclusive": "0x2199668",
+      "bytes_sha256": "f82eb4319fc813afeab321a04b873ff06e9ab9860a1a292f3a12c0016c6bce8e",
+      "claim": "Current-map caller literal pool includes020708D4."
+    },
+    {
+      "image": "overlay16",
+      "start": "0x21990c0",
+      "end_exclusive": "0x21990d8",
+      "bytes_sha256": "aeac0d0ae355fdfc5da547b7595c971d9060a044498cca327730f8ec34859d59",
+      "claim": "A class tick dispatches vtable+78 to position-update method."
+    },
+    {
+      "image": "overlay16",
+      "start": "0x21997f0",
+      "end_exclusive": "0x2199824",
+      "bytes_sha256": "b6460d82d97da1f89b4ad9cf9297e17adb6300bc8778140c02902d6b9ae8c2c2",
+      "claim": "Map setup selects ordinary branch when table byte5 iszero."
+    },
+    {
+      "image": "overlay16",
+      "start": "0x21998ec",
+      "end_exclusive": "0x2199990",
+      "bytes_sha256": "c55b7b8a60f794d02febce89ac72fb42c9527e8b6c2776ada065bbe36f13fa77",
+      "claim": "Ordinary map setup formats minimap resources and initializes subindex0; map77 bypasses special-map cases."
+    },
+    {
+      "image": "overlay16",
+      "start": "0x2199e00",
+      "end_exclusive": "0x2199e20",
+      "bytes_sha256": "0d089990465d081137a880ac38186e65f16bdfa76b11cdd70985ffbe671ac271",
+      "claim": "Map setup literal pool supplies table and minimap path formats."
+    },
+    {
+      "image": "overlay16",
+      "start": "0x2199eec",
+      "end_exclusive": "0x2199ff4",
+      "bytes_sha256": "326c3a911ae5894e5756faa9f748f9a93f858cff38bca9414d838d96131f94fb",
+      "claim": "Saved record selection: gated map metadata, prefix-count, subindex,12-byte stride, fixed buffer0207323E, pointer stored at receiver+3138."
+    },
+    {
+      "image": "overlay16",
+      "start": "0x219a3e8",
+      "end_exclusive": "0x219a424",
+      "bytes_sha256": "5c522f72447a91b3a2db338ea371e5c8a894445ea8987f5f484bc0852993db3f",
+      "claim": "Record-selector literal pool contains map metadata and saved-buffer addresses."
+    },
+    {
+      "image": "overlay16",
+      "start": "0x219efb4",
+      "end_exclusive": "0x219f374",
+      "bytes_sha256": "faaed0d941833e1e7355bb92852d25c18f6199589fda97972b560e0eb7f0daed",
+      "claim": "Map metadata prefix through map77; bounded computation establishes record48 and ordinary subindex0."
+    },
+    {
+      "image": "overlay16",
+      "start": "0x219a160",
+      "end_exclusive": "0x219a284",
+      "bytes_sha256": "769e144b3e92add8bcba55974db234fc37f52f7534b0357ca260366e3ecd6138",
+      "claim": "Renderer treats each of12 bytes as8 row bits; set bits drive bounded minimap tile writes and count increments."
+    },
+    {
+      "image": "overlay16",
+      "start": "0x219aff4",
+      "end_exclusive": "0x219b008",
+      "bytes_sha256": "dca1ee2e681d8e60e8bbfd4c08cee646bfa8a012a47871f31d8317a8cf5e2400",
+      "claim": "Position-update path reads game+B2 selected actor value."
+    },
+    {
+      "image": "overlay16",
+      "start": "0x219b0a0",
+      "end_exclusive": "0x219b0f8",
+      "bytes_sha256": "8b0a9c3f9d2bad5b19c16f43c513be4a8d982a76a350f0135112988ab03c6032",
+      "claim": "Actor-position reads through020745DC with58-byte stride; coordinates feed later discovery-cell calculation."
+    },
+    {
+      "image": "overlay16",
+      "start": "0x219b788",
+      "end_exclusive": "0x219b7a8",
+      "bytes_sha256": "476b806149bc9d95239e4937b13d482a94d1ae0bd9e894c7bea9271e76428f5e",
+      "claim": "Position-update literal pool includes game global and actor array."
+    },
+    {
+      "image": "overlay16",
+      "start": "0x219b4d4",
+      "end_exclusive": "0x219b594",
+      "bytes_sha256": "74b76facdd05ea5af1f8214198f9ee8742d48d5ccfbbbdc5c03d3bcf97f5d4e9",
+      "claim": "Position-derived column/row calculation checks column<12,row<8; reached writer loads onebyte, testsbit, ORsbit, storesonebyte."
+    },
+    {
+      "image": "overlay16",
+      "start": "0x219b594",
+      "end_exclusive": "0x219b690",
+      "bytes_sha256": "13915e2badd517b950751a0bfbcd14cde609f1d6dd0b04e0886b49b2e75cb09f",
+      "claim": "Reached newly-set-bit path also updates minimap tiles and count."
+    }
+  ],
+  "disassembly": {
+    "path": "local-data/runtime-probe/early-arc-20260928/metadata-fd0/verified-spans.txt",
+    "sha256": "7eef51169f800ca634db07c69a93b3e417db43853ff778d99d003bbfcd5db010"
+  },
+  "historical_interval": {
+    "ancestry": "Both later files descend from the tested rescue conversions and subsequent normal Marle/battle gameplay; neither is an untouched native control. Different routes and battles prevent attributing every changed byte to Marle recovery.",
+    "before": {
+      "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-forward-revisit-control/immediate-game-saved.sav",
+      "sha256": "6b85cc40777dbd908d5cd92a1c91f290584a6accfba51c6711b861d63e0b69b1",
+      "visible_slot": 1,
+      "slot_start": "0x28",
+      "selected_checksum_valid": true,
+      "fd0": "0x0",
+      "fd1": "0x0",
+      "story_counter": 28,
+      "location_tuples_from_audit": {
+        "primary": {
+          "map": "0x1f1",
+          "x": 35,
+          "y": 26,
+          "facing_or_candidate": 1
+        },
+        "secondary": {
+          "map": "0x78",
+          "x": 32,
+          "y": 55,
+          "facing_or_candidate": 0
+        },
+        "third": {
+          "map": "0x78",
+          "x": 13,
+          "y": 37,
+          "facing_or_candidate": 11
+        }
+      }
+    },
+    "after": {
+      "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-forward-castle-control/post-marle-battle.sav",
+      "sha256": "bfd52ebf9b5092ad2857e85193ece0eed58627f63460fccf20df7ee3f4dec6e7",
+      "visible_slot": 1,
+      "slot_start": "0x28",
+      "selected_checksum_valid": true,
+      "fd0": "0x38",
+      "fd1": "0x18",
+      "story_counter": 33,
+      "location_tuples_from_audit": {
+        "primary": {
+          "map": "0x1f1",
+          "x": 35,
+          "y": 35,
+          "facing_or_candidate": 1
+        },
+        "secondary": {
+          "map": "0x77",
+          "x": 20,
+          "y": 47,
+          "facing_or_candidate": 0
+        },
+        "third": {
+          "map": "0x77",
+          "x": 18,
+          "y": 3,
+          "facing_or_candidate": 1
+        }
+      }
+    },
+    "changes": [
+      {
+        "slot_offset": "0xFD0",
+        "before": "0x00",
+        "after": "0x38",
+        "new_row_bits": [
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "slot_offset": "0xFD1",
+        "before": "0x00",
+        "after": "0x18",
+        "new_row_bits": [
+          3,
+          4
+        ]
+      }
+    ],
+    "interpretation": "The historical comparison ends after a forest-containing interval: saved secondary and third location tuples name map77. It does not isolate Marle recovery or prove these changes at the immediate native world35,26 checkpoint.",
+    "location_validation": "Locations reproduced from the hash-bound earlier audit; selected checksum and FD0/FD1 rechecked directly in both savefiles."
+  },
+  "local_bit_model": {
+    "cases": 2048,
+    "mismatches": 0,
+    "projection_sha256": "0d77ac29b9d8e7081a9986e34c5bedc5952d8190b9005080d0d8c9caff4a42cf",
+    "qualification": "Exhausts 256 initial bytes times 8 valid row bits for the reached OR/store block only; not native gameplay or complete caller coverage."
+  },
+  "limits": [
+    "FD0/FD1 are separate column-byte masks, not a semantic u16.",
+    "Discovery/exploration interpretation follows incremental position-derived bit setting, named minimap resources, and rendering; exact field-tile-to-cell mapping was not exhaustively decoded.",
+    "Not an exhaustive inventory of all readers/writers, special-map merges, initialization call contexts, or minimap visibility gates.",
+    "No cross-platform equivalence, transport ownership or normalization follows.",
+    "No new native traversal experiment was performed; the historical saves descend from prior conversions."
+  ],
+  "reproduction": {
+    "script": {
+      "path": "local-data/runtime-probe/early-arc-20260928/metadata-fd0/build_proof.py",
+      "sha256": "44d926b841ab09275ac0500920dac00c00a3564456079883c687e6e3a38e9156"
+    },
+    "loader_script": {
+      "path": "local-data/runtime-probe/early-arc-20260928/metadata-fd0/trace.py",
+      "sha256": "9a00808fc27776a78e14bd000058d176400668f563b68f964a748139b7c90737"
+    },
+    "command": "uv run --with capstone python local-data/runtime-probe/early-arc-20260928/metadata-fd0/build_proof.py"
+  },
+  "boundary": "Production preserves these bytes. This curated record contains only hashes, provenance and derived findings; raw payloads remain ignored.",
+  "proof": {
+    "path": "local-data/runtime-probe/early-arc-20260928/metadata-fd0/proof.json",
+    "sha256": "2c4337eee450ec87ccc6057173b6eb2369449fe9dfc5eed053666ed88e213bde"
+  },
+  "date": "2026-09-28",
+  "coverage_followup": {
+    "earlier_findings": "data/post_marle_metadata_semantics.json",
+    "historical_changed_bytes": 15,
+    "changed_bytes_with_bounded_meanings_after_both_audits": 4,
+    "other_changed_bytes_with_unresolved_meanings": 11
+  }
+}

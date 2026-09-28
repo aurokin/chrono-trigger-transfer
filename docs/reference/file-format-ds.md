@@ -84,7 +84,7 @@ argument, not a universal absolute RAM address.
 | `0xD57` | Byte at `game_object+0x1187`, mirrored from secondary buffer `+0x9AD` | Saved battle RNG-table index; complete consumer coverage and transport equivalence unproven |
 | `0xD58` | Low byte of serialized u16 at `game_object+0x1188`, mirrored from secondary buffer `+0x9AE` | Participates in music requests; not established as the currently playing song |
 | `0xD59` | High byte of the same serialized u16, mirrored from secondary buffer `+0x9AF` | Gameplay meaning unresolved; joint serialization does not establish a semantic u16 field |
-| `0xFD0..0xFD1` | Bytes at `game_object+0x13FC..0x13FD` within a bulk saved region | Field width and meaning unresolved |
+| `0xFD0`, `0xFD1` | Separate 8-bit minimap discovery masks at `game_object+0x13FC/+0x13FD`; columns 6/7 of record 48 | Ordinary map `0x77` binding confirmed; exhaustive callers and cross-platform ownership unproven |
 | `0x2054..0x2055` | u16 at US runtime address `0x020FCBE2` | Gameplay meaning unresolved |
 | `0x20B6`, `0x20FA` | Bytes at `game_object+0x2490`, `game_object+0x24D4` within a structured copy | Field widths and meanings unresolved |
 
@@ -96,9 +96,14 @@ The [consumer/producer follow-up](../../data/post_marle_metadata_semantics.json)
 binds `D57` to battle working byte `0x26`, its conditional modulo-256 advance,
 and a lookup table identical to SNES `C0FE00`. Event opcode `7F` uses a separate
 RNG state. Opcode `EA` and a map path pass `D58` into the audio request subsystem;
-queue behavior and all set/clear paths remain outside the audit. Two of the
-fifteen observed differences now have bounded meanings; the other thirteen
-remain unresolved. Adjacent `D59` was not one of those fifteen differences.
+queue behavior and all set/clear paths remain outside the audit.
+
+The [minimap follow-up](../../data/post_marle_minimap_evidence.json) follows
+position-derived bit setting and rendering for `FD0/FD1`. These are separate
+column masks in a 12-column, 8-row record, not a semantic u16. The historical
+comparison includes later forest traversal; it does not isolate Marle recovery.
+Four of the fifteen observed differences now have bounded meanings; the other
+eleven remain unresolved. Adjacent `D59` was not one of those fifteen differences.
 
 ## Confirmed general-field offsets
 

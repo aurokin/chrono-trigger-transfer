@@ -33,7 +33,10 @@ histories. A [follow-up static audit](../data/post_marle_metadata_bindings.json)
 now binds all fifteen to saved/runtime storage; seven belong to the persisted
 local-variable buffer. A [consumer/producer follow-up](../data/post_marle_metadata_semantics.json)
 identifies `D57` as a saved battle RNG-table index and `D58` as a byte participating
-in music requests. Thirteen other changed bytes remain unresolved. The separate
+in music requests. The [minimap audit](../data/post_marle_minimap_evidence.json)
+identifies `FD0/FD1` as separate discovery column masks for the 600 AD forest;
+the historical interval includes later forest travel. Eleven other changed
+bytes remain unresolved. The separate
 event RNG state and opaque adjacent `D59` are not conflated with those findings.
 This does not admit the checkpoint or normalize those bytes.
 

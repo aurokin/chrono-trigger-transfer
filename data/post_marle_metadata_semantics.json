@@ -7,12 +7,6 @@
     "sha256": "bb245a913fa539d3f4fc36dc6b8d209e63293030403db62cc07f47a16151dad5"
   },
   "historical_bindings": "data/post_marle_metadata_bindings.json",
-  "coverage": {
-    "historical_changed_bytes": 15,
-    "changed_bytes_with_bounded_meanings": 2,
-    "other_changed_bytes_with_unresolved_meanings": 13,
-    "adjacent_byte_D59": "Not one of the fifteen observed differences; remains opaque despite joint serialization with D58."
-  },
   "sources": {
     "rom": {
       "path": "local-data/roms/chrono-trigger/ds/Chrono Trigger (USA) (En,Fr) [NDS].nds",
@@ -335,5 +329,16 @@
     },
     "command": "uv run --with capstone python local-data/runtime-probe/early-arc-20260928/metadata-review/build_proof.py"
   },
-  "boundary": "No fingerprint relaxation, transport writes, or ownership proposal; D57/D58/D59 remain preserved by production conversion."
+  "boundary": "No fingerprint relaxation, transport writes, or ownership proposal; D57/D58/D59 remain preserved by production conversion.",
+  "coverage_at_this_audit": {
+    "historical_changed_bytes": 15,
+    "changed_bytes_with_bounded_meanings": 2,
+    "other_changed_bytes_with_unresolved_meanings": 13,
+    "adjacent_byte_D59": "Not one of the fifteen observed differences; remains opaque despite joint serialization with D58."
+  },
+  "followup": {
+    "path": "data/post_marle_minimap_evidence.json",
+    "additional_changed_bytes_with_bounded_meanings": 2,
+    "remaining_unresolved_changed_bytes": 11
+  }
 }

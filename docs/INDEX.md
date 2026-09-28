@@ -78,8 +78,10 @@ validation results do not establish that gameplay has been tested.
 - [Post-Marle metadata bindings](../data/post_marle_metadata_bindings.json):
   serializer/loader bindings for all fifteen retained DS differences.
 - [Post-Marle metadata meanings](../data/post_marle_metadata_semantics.json):
-  bounded battle RNG-index and music-request paths; thirteen other changed bytes
-  remain unresolved and no transport ownership follows.
+  bounded battle RNG-index and music-request paths.
+- [Post-Marle minimap evidence](../data/post_marle_minimap_evidence.json):
+  two retained bytes are forest minimap discovery masks. Eleven other changed
+  bytes remain unresolved; these audits grant no transport ownership.
 - [Native Marle checkpoint comparison](../data/native_marle_checkpoint_audit.json):
   independently played rescue/recovery saves, retained history and exact
   fingerprint comparisons under unchanged masks.

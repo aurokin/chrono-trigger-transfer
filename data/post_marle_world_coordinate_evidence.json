@@ -1,0 +1,261 @@
+{
+  "schema_version": 1,
+  "scope": "Read-only bounded meaning for DS slot2054/2055. No runtime commands, game/save edits, production writes or mask changes.",
+  "sources": {
+    "rom": {
+      "path": "local-data/roms/chrono-trigger/ds/Chrono Trigger (USA) (En,Fr) [NDS].nds",
+      "sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5"
+    },
+    "images": {
+      "arm9": {
+        "base": "0x2000000",
+        "size": 416024,
+        "sha256": "4c5b89f97ef65ff14f0da9b3b27412857f875e8b2f9bd4b29233ce2379dddfb5"
+      },
+      "overlay2": {
+        "base": "0x20fd800",
+        "size": 147104,
+        "sha256": "5138071242cb0204061722317209a25486a1c5a695e36fbe0ea58d2bfe01fcae"
+      }
+    },
+    "earlier_binding_proof": {
+      "path": "local-data/runtime-probe/fair-milestone-20260927/metadata-audit/report.json",
+      "sha256": "016ef1a6f1b45ee6ca90128f0af0892a078b5da6580234a4729e8eb012a58f0c"
+    },
+    "location_evidence": {
+      "path": "data/location_static_evidence.json",
+      "sha256": "9cb3d639974f02e3edecfde153724bccdf857dfcb91f9968f3a958b718488b0c"
+    },
+    "historical_audit": {
+      "path": "data/post_marle_checkpoint_audit.json",
+      "sha256": "53c315dc9ca61e7fe30a0cf169a223a3c617ee17f9465c848bd24061a1fa231a"
+    }
+  },
+  "finding": {
+    "slot_offsets": [
+      "0x2054",
+      "0x2055"
+    ],
+    "width_bits": 16,
+    "encoding": "little-endian",
+    "classification": "saved overworld Y-position working copy",
+    "binding": "Slot 0x2054/0x2055 ↔ static 0x020FCBE2/+1 ↔ working *0x0207B520 + 0x285/+0x286",
+    "bounded_meaning": "A reached DS initialization path derives working + 0x285 from zero-extended saved world Y at working + 0x103 multiplied by 8; static bridges copy both bytes to/from the saved structure. A decoded coordinate consumer divides this working value by 8.",
+    "scale": "Eight working coordinate units per saved world tile in the examined initialization/consumer paths.",
+    "freshness": "Not established as always equal to current primary Y: initialization/bridges have callers and timing, and all update paths were not closed."
+  },
+  "verified_spans": [
+    {
+      "image": "arm9",
+      "start": "0x202ce5c",
+      "end_exclusive": "0x202ce6c",
+      "mode": "arm",
+      "bytes_sha256": "336e69d99550f6ed4d1ece96b8ac52758828c7d185fea9646f32994737951c3d",
+      "claim": "Serializer copies static020FCBD8 structure to slot204A."
+    },
+    {
+      "image": "arm9",
+      "start": "0x202cf38",
+      "end_exclusive": "0x202cf3c",
+      "mode": "data",
+      "bytes_sha256": "fd9ac264fb9640df8b833cd98584b517d6bccc67e9adc7d9f2a38276da613559",
+      "claim": "Serializer static structure literal020FCBD8."
+    },
+    {
+      "image": "arm9",
+      "start": "0x202d8e8",
+      "end_exclusive": "0x202d8f8",
+      "mode": "arm",
+      "bytes_sha256": "34aabac020b4efa77849810fa2231f129bbfcb9790c610286fccb8e0d32c7723",
+      "claim": "Loader restores slot204A structure to static020FCBD8."
+    },
+    {
+      "image": "arm9",
+      "start": "0x202da20",
+      "end_exclusive": "0x202da24",
+      "mode": "data",
+      "bytes_sha256": "fd9ac264fb9640df8b833cd98584b517d6bccc67e9adc7d9f2a38276da613559",
+      "claim": "Loader static structure literal020FCBD8."
+    },
+    {
+      "image": "arm9",
+      "start": "0x202d22c",
+      "end_exclusive": "0x202d28c",
+      "mode": "arm",
+      "bytes_sha256": "a3c04dafe98eaa11e95e9a8d28a06bea3fe51181b2d35a1308833646d56b3ad4",
+      "claim": "Structure-copy helper uses LDRH/STRH at relative+A, establishing saved u16 at2054/2055."
+    },
+    {
+      "image": "overlay2",
+      "start": "0x2101370",
+      "end_exclusive": "0x21013c8",
+      "mode": "thumb",
+      "bytes_sha256": "4bb6298da2564c73b75b66934722eb2a941bae2d2d67c48daff8dc1642dffa5d",
+      "claim": "Working-to-static bridge copies working pointer *0207B520+285/+286 into020FCBE2/+1."
+    },
+    {
+      "image": "overlay2",
+      "start": "0x2101678",
+      "end_exclusive": "0x2101688",
+      "mode": "data",
+      "bytes_sha256": "005b9b09b27468cb4b4abac770c9cd09e32159ff59f6fae0e7ef19e321a01146",
+      "claim": "Bridge literals: working-pointer global and static addresses."
+    },
+    {
+      "image": "overlay2",
+      "start": "0x210173c",
+      "end_exclusive": "0x21017a6",
+      "mode": "thumb",
+      "bytes_sha256": "862137e80a5de650960d58d1610b800b3f06ac222fd04d8e4555304e629c8aa8",
+      "claim": "Reverse bridge copies020FCBE2/+1 back to working+285/+286."
+    },
+    {
+      "image": "overlay2",
+      "start": "0x2101aa0",
+      "end_exclusive": "0x2101ab0",
+      "mode": "data",
+      "bytes_sha256": "1f4445064586447f16e5a095a43254caff5c47037fe20833c848f8bb51dfe588",
+      "claim": "Reverse-bridge literals: static addresses and working-pointer global."
+    },
+    {
+      "image": "overlay2",
+      "start": "0x20fe728",
+      "end_exclusive": "0x20fe7a0",
+      "mode": "thumb",
+      "bytes_sha256": "483a92f56f79c9f272b69de93dd79619f3129aa37696c29f6dfd36ef95f8bfc0",
+      "claim": "Position initialization reads working102/103 as low bytes, shifts each left three times and writes working283/285 as little-endian words."
+    },
+    {
+      "image": "overlay2",
+      "start": "0x20fe7a0",
+      "end_exclusive": "0x20fe7b4",
+      "mode": "data",
+      "bytes_sha256": "fdd226787dac22291aef67ce1c0d300ae88b7aeece0e5472923fcc66082e7193",
+      "claim": "Position-initializer literals bind working-pointer global, source102/103 and destination283/285."
+    },
+    {
+      "image": "arm9",
+      "start": "0x202fe1c",
+      "end_exclusive": "0x202fe30",
+      "mode": "arm",
+      "bytes_sha256": "ee24e455565cae91331119c5faf3d690dd50c616fa5f222ddc9716ab4ab317a8",
+      "claim": "Little-endian two-byte read helper."
+    },
+    {
+      "image": "arm9",
+      "start": "0x202fe80",
+      "end_exclusive": "0x202fe90",
+      "mode": "arm",
+      "bytes_sha256": "7408253b22a73ac0124790fb388b916ef6df52e5c703afb8c9c505f1d3cae574",
+      "claim": "Little-endian two-byte write helper."
+    },
+    {
+      "image": "arm9",
+      "start": "0x2030318",
+      "end_exclusive": "0x2030364",
+      "mode": "arm",
+      "bytes_sha256": "8410c0412b29e6c7738623b19525fc9bb3a80397bf2faed4769dae3873e11543",
+      "claim": "16-bit left-shift helper: doubles stored word modulo65536 and updates separate carry flag."
+    },
+    {
+      "image": "overlay2",
+      "start": "0x20fdcc6",
+      "end_exclusive": "0x20fdcd6",
+      "mode": "thumb",
+      "bytes_sha256": "1198294836180a20303af9da43110756ae1fa20fe6bdafb76849fe3b1b11e0f3",
+      "claim": "Reached caller invokes position initializer020FE728."
+    },
+    {
+      "image": "overlay2",
+      "start": "0x20fded4",
+      "end_exclusive": "0x20fdee0",
+      "mode": "thumb",
+      "bytes_sha256": "aea4428f3eb58d213481c55678b45d5f720085ee6b3b84feadeec5e9b2f17ffa",
+      "claim": "Reached caller brackets a routine with working-to-static and static-to-working bridges."
+    },
+    {
+      "image": "overlay2",
+      "start": "0x20fe160",
+      "end_exclusive": "0x20fe16c",
+      "mode": "thumb",
+      "bytes_sha256": "4ad8af372753fc8070ed85426e7afb1b790450459a61eecb1dfc447a3a75c4cb",
+      "claim": "Second reached caller brackets a routine with the same bridges."
+    },
+    {
+      "image": "overlay2",
+      "start": "0x21202ec",
+      "end_exclusive": "0x2120384",
+      "mode": "arm",
+      "bytes_sha256": "6c7222a68aba1d60b9115bdbb72c28ee52f85faa429d1b198cfd0f200b1bb8ba",
+      "claim": "Coordinate consumer reads working283/285; divides each by8, adds28 and stores a coordinate pair in receiver2DDC/2DDE plus fixed-point pair1BEC/1BF0. Receiver gameplay role not exhaustively decoded."
+    },
+    {
+      "image": "overlay2",
+      "start": "0x212041c",
+      "end_exclusive": "0x2120420",
+      "mode": "data",
+      "bytes_sha256": "e84fa141ba76536123f1fa6d5c365ca06da004587ed9b430499f416456dec537",
+      "claim": "Coordinate consumer working-pointer global literal."
+    }
+  ],
+  "disassembly": {
+    "path": "local-data/runtime-probe/early-arc-20260928/metadata-2054/verified-spans.txt",
+    "sha256": "63653966b8b68da2ff0575be161be57d1853351437d9fe261d120e1c18c9e8d1"
+  },
+  "historical_corroboration": {
+    "ancestry": "Both later files descend from the tested rescue conversions and subsequent normal Marle/battle gameplay; neither is an untouched native control. Different routes and battles prevent attributing every changed byte to Marle recovery.",
+    "before": {
+      "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-forward-revisit-control/immediate-game-saved.sav",
+      "sha256": "6b85cc40777dbd908d5cd92a1c91f290584a6accfba51c6711b861d63e0b69b1",
+      "visible_slot": 1,
+      "selected_checksum_valid": true,
+      "saved_u16": "0xd0",
+      "world_y_from_audit": 26,
+      "eight_times_world_y": 208
+    },
+    "after": {
+      "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-forward-castle-control/post-marle-battle.sav",
+      "sha256": "bfd52ebf9b5092ad2857e85193ece0eed58627f63460fccf20df7ee3f4dec6e7",
+      "visible_slot": 1,
+      "selected_checksum_valid": true,
+      "saved_u16": "0x118",
+      "world_y_from_audit": 35,
+      "eight_times_world_y": 280
+    },
+    "qualification": "Rechecks both exact save hashes, selected checksums and u16 bytes. Values208→280 agree with audited worldY26→35. This is a forest-containing converted-ancestry interval, not an isolated Marle change or fresh native experiment."
+  },
+  "local_projection_model": {
+    "cases": 256,
+    "mismatches": 0,
+    "projection_sha256": "753ea3526c57c1c3d33e64bf99f6c17106f8488ec1fea1c8817522d879bbd420",
+    "qualification": "Models reached low-byte extraction, three 16-bit left shifts and byte serialization for all possible saved Y bytes; does not prove call order or game-level behavior."
+  },
+  "limits": [
+    "No exhaustive writers/readers or call-order proof; no claim the saved copy always tracks current primary position.",
+    "No guarantee that every overlay or special movement mode uses this scale or copy.",
+    "No automatic normalization, write ownership, location transfer or checkpoint admission follows.",
+    "SNES location evidence guided discovery, but the producer, helper, bridge and consumer claims here use DS instructions directly.",
+    "Remaining20B6/20FA were not investigated."
+  ],
+  "reproduction": {
+    "script": {
+      "path": "local-data/runtime-probe/early-arc-20260928/metadata-2054/build_proof.py",
+      "sha256": "57ac699788333b3b427788b2f51a53dc2c70fd78eabc2fbf4ef5b735d46554ad"
+    },
+    "loader_script": {
+      "path": "local-data/runtime-probe/early-arc-20260928/metadata-2054/trace.py",
+      "sha256": "9a00808fc27776a78e14bd000058d176400668f563b68f964a748139b7c90737"
+    },
+    "command": "uv run --with capstone python local-data/runtime-probe/early-arc-20260928/metadata-2054/build_proof.py"
+  },
+  "boundary": "Preserve this field under current production contracts.",
+  "date": "2026-09-28",
+  "proof": {
+    "path": "local-data/runtime-probe/early-arc-20260928/metadata-2054/proof.json",
+    "sha256": "ecb22753e24fc10d559ebe89f186ef24eb3c29b1ab357160bbc7d354e1616950"
+  },
+  "coverage_contribution": {
+    "historical_changed_bytes": 15,
+    "changed_bytes_with_bounded_meanings_in_this_audit": 2
+  }
+}

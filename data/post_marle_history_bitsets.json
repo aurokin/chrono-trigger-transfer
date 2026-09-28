@@ -1,0 +1,333 @@
+{
+  "schema_version": 1,
+  "scope": "Bounded read-only meanings for saved DS 0x20B6 and 0x20FA. Both belong to the game + 0x2486 structured region but separate bitset families. No new native experiment or production ownership.",
+  "sources": {
+    "rom": {
+      "path": "local-data/roms/chrono-trigger/ds/Chrono Trigger (USA) (En,Fr) [NDS].nds",
+      "sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5"
+    },
+    "images": {
+      "arm9": {
+        "base": "0x2000000",
+        "size": 416024,
+        "sha256": "4c5b89f97ef65ff14f0da9b3b27412857f875e8b2f9bd4b29233ce2379dddfb5"
+      },
+      "overlay3": {
+        "base": "0x21216e0",
+        "size": 468000,
+        "sha256": "82658380dfe96179f1b2b344a46f770edea263dd64a7116d57482166278721be"
+      },
+      "overlay9": {
+        "base": "0x21216e0",
+        "size": 217088,
+        "sha256": "36a1669b3935acdad9fa81233e1c9acb84c5e721fad08bfe592b63f57b3cebad"
+      },
+      "overlay18": {
+        "base": "0x2198020",
+        "size": 32896,
+        "sha256": "a967d0a87e4d7424cb45c2419f2bafa9b1b15e33cd610dc43c2920ad34c8a663"
+      }
+    },
+    "earlier_binding_proof": {
+      "path": "local-data/runtime-probe/fair-milestone-20260927/metadata-audit/report.json",
+      "sha256": "016ef1a6f1b45ee6ca90128f0af0892a078b5da6580234a4729e8eb012a58f0c"
+    },
+    "music_request_semantics_proof": {
+      "path": "local-data/runtime-probe/early-arc-20260928/metadata-review/proof.json",
+      "sha256": "bb245a913fa539d3f4fc36dc6b8d209e63293030403db62cc07f47a16151dad5"
+    },
+    "historical_audit": {
+      "path": "data/post_marle_checkpoint_audit.json",
+      "sha256": "53c315dc9ca61e7fe30a0cf169a223a3c617ee17f9465c848bd24061a1fa231a"
+    }
+  },
+  "findings": [
+    {
+      "slot_offset": "0x20B6",
+      "runtime_binding": "game + 0x2490",
+      "classification": "music-request history bitmask byte",
+      "width_bits": 8,
+      "family": "Byte 4 of the 9-byte bitset at game + 0x248C",
+      "historical_added_bit": 2,
+      "history_index": 34,
+      "request_id_at_table_index": 28,
+      "meaning": "The audio-request path maps its requested ID through table 0x020558D4 and sets the corresponding bit. The cOmakeMusic menu has an index-based consumer selecting different presentation paths.",
+      "limits": [
+        "Request history does not prove audible playback succeeded or identify the currently playing song.",
+        "No song title mapping, complete sound-test unlock policy, or cross-platform equivalence is claimed."
+      ]
+    },
+    {
+      "slot_offset": "0x20FA",
+      "runtime_binding": "game + 0x24D4",
+      "classification": "battle-produced monster-encyclopedia registration bitmask byte",
+      "width_bits": 8,
+      "family": "Byte 1 of the bitset at game + 0x24D3; the structured-copy tail allocates 48 bytes",
+      "historical_added_bit": 5,
+      "ordinary_identity_index": 13,
+      "meaning": "A guarded battle loop submits a working identity to registration setter 0x0202E048. Its ordinary path sets the indexed bit; cZukan monster-encyclopedia display code tests it for the selected record identity.",
+      "limits": [
+        "Exact encounter-versus-defeat timing and all callers are unresolved.",
+        "No monster name assigned to identity 13.",
+        "The setter has special identity branches that register multiple or aliased bits; identity 13 follows the ordinary path. Do not extrapolate one-to-one mapping to all IDs.",
+        "The reader alone does not prove safe arbitrary IDs or all visibility/unlock policy."
+      ]
+    }
+  ],
+  "verified_spans": [
+    {
+      "image": "arm9",
+      "start": "0x202ce7c",
+      "end_exclusive": "0x202ce90",
+      "bytes_sha256": "27e0b72fc72d0763ca19e81dcac87014a7c25be5eccd920b2d0074b9358912c7",
+      "claim": "Save copies game+2486 structured region to slot20AC."
+    },
+    {
+      "image": "arm9",
+      "start": "0x202d908",
+      "end_exclusive": "0x202d91c",
+      "bytes_sha256": "7cb27b32116419b36f3a36357df312ddb5562c0fab2fb04c4325e7de8e18bf87",
+      "claim": "Load reverses this structured copy."
+    },
+    {
+      "image": "arm9",
+      "start": "0x202cf70",
+      "end_exclusive": "0x202cf8c",
+      "bytes_sha256": "864a2ec1257248b73018b019898ab3e34c1a307b8471b6e182086ed33b21b0fe",
+      "claim": "Copy bytes06..0E includes20B6."
+    },
+    {
+      "image": "arm9",
+      "start": "0x202cfc8",
+      "end_exclusive": "0x202cffc",
+      "bytes_sha256": "e3dd29f4ce6a51045912be55ab806e6a2244d0fd632959b34941ff8a7daa7168",
+      "claim": "Copy bytes4D..7C includes20FA."
+    },
+    {
+      "image": "arm9",
+      "start": "0x20435e8",
+      "end_exclusive": "0x2043600",
+      "bytes_sha256": "144ad7f532e6543f662593300a4fe4e529c03f71e3a75e56a427041288a05dc0",
+      "claim": "Music-request path passes its argument to0202DD1C before continuing its own guarded loading behavior."
+    },
+    {
+      "image": "arm9",
+      "start": "0x2043728",
+      "end_exclusive": "0x204372c",
+      "bytes_sha256": "241edafaac50f0fa2aee9a6a37fe85a716c46566ac844efdbdf31ad0ee360ad7",
+      "claim": "Music-request path literal02072088 binds game object."
+    },
+    {
+      "image": "arm9",
+      "start": "0x202dd1c",
+      "end_exclusive": "0x202ddd4",
+      "bytes_sha256": "c1182905bde6635dcee755e5e6be3358fd2b92a2fe6129a54aa33d46c56c2055",
+      "claim": "Maps requested ID through a sentinel-terminated table; sets bit for resulting index in9-byte game+248C array, preserving other bits."
+    },
+    {
+      "image": "arm9",
+      "start": "0x20558d4",
+      "end_exclusive": "0x20559ec",
+      "bytes_sha256": "04ef5c0941e1c64accf4b4b5f42e853783340a1c2ac1941e32d52f88e905ddb3",
+      "claim": "69 request IDs plus-1 sentinel; table index34 is request ID28."
+    },
+    {
+      "image": "arm9",
+      "start": "0x202ddd4",
+      "end_exclusive": "0x202de24",
+      "bytes_sha256": "2fc5d7ba5103f45dbf939f6d05a79a85f45ab3a47fa6bf2f8fabea2117c5f9d3",
+      "claim": "Index-based bit reader for the same9-byte array."
+    },
+    {
+      "image": "overlay9",
+      "start": "0x212be84",
+      "end_exclusive": "0x212bf78",
+      "bytes_sha256": "62a473c6dfab5c9d57799b779834a7f7685b913c871a3cd60a27f9a222dbc970",
+      "claim": "Menu method checks the history bit and selects between two presentation calls; does not prove all sound-test unlock behavior."
+    },
+    {
+      "image": "overlay9",
+      "start": "0x214f8f0",
+      "end_exclusive": "0x214f968",
+      "bytes_sha256": "683335c416bcc72bb42485c88853d3d304f509ed88f1842171dcdf80b46c8bf3",
+      "claim": "RTTI/vtable data links cOmakeMusic and method0212BE84."
+    },
+    {
+      "image": "overlay9",
+      "start": "0x214f1e4",
+      "end_exclusive": "0x214f1f2",
+      "bytes_sha256": "4245aeb97c3bd78a39ef6c0d4892d5c9c92a7b8db24ecbaddaf0946ca3400ec0",
+      "claim": "RTTI name11cOmakeMusic."
+    },
+    {
+      "image": "overlay9",
+      "start": "0x212a7c8",
+      "end_exclusive": "0x212a7e0",
+      "bytes_sha256": "92e4bbfc0cef61682ccfae4a910e7c7550ce002e2b0fdb8dcc8df6586da5174a",
+      "claim": "Music module loads named Extra/music resource."
+    },
+    {
+      "image": "overlay9",
+      "start": "0x212a904",
+      "end_exclusive": "0x212a908",
+      "bytes_sha256": "1b46b3989327e049aeaf222ce11799c5fc713533c0672aceb9d0b2800c9889ab",
+      "claim": "Extra/music resource pointer."
+    },
+    {
+      "image": "overlay9",
+      "start": "0x214fa69",
+      "end_exclusive": "0x214fa91",
+      "bytes_sha256": "66496449d9fe7ca114bebc83763c8fef4879bfbd692bddac078c04cf7765d6e3",
+      "claim": "NUL-terminated Extra/music background resource path."
+    },
+    {
+      "image": "arm9",
+      "start": "0x202e048",
+      "end_exclusive": "0x202e07c",
+      "bytes_sha256": "1442ba30b02b6bd1ac616a01516e226686eda9e634f9ebc16c2c7cf25e1d566d",
+      "claim": "Registration setter dispatch: nonnegative ID13 bypasses special alias branches and goes to ordinary bit setter."
+    },
+    {
+      "image": "arm9",
+      "start": "0x202e4d0",
+      "end_exclusive": "0x202e4f8",
+      "bytes_sha256": "f5a5352471450b36ce418180ac8457fb9eee1f900f43a0ec7d1d615663555efc",
+      "claim": "Ordinary registration setter ORs ID%8 into game+24D3+(ID>>3)."
+    },
+    {
+      "image": "arm9",
+      "start": "0x202e4f8",
+      "end_exclusive": "0x202e530",
+      "bytes_sha256": "02cef77b1c4987261ed3e28a6b694dd5fbaf84438eaf76724194ef11b9af1a9d",
+      "claim": "Registration reader extracts indexed bit from game+24D3 array."
+    },
+    {
+      "image": "overlay3",
+      "start": "0x21555dc",
+      "end_exclusive": "0x21556a8",
+      "bytes_sha256": "68c53dfb4d7c3a621a258e96957f69c75949d3682e907d118cb6bc198d54b362",
+      "claim": "Reached battle loop obtains identity from working object+1566+2*index; guarded/deduplicated path stores it at+1592 and calls registration setter. Exact encounter-vs-defeat lifecycle not closed."
+    },
+    {
+      "image": "overlay3",
+      "start": "0x21556a8",
+      "end_exclusive": "0x21556b0",
+      "bytes_sha256": "35c5d5f89aba408ba0b464bf1fcfc1331bcace642fdf7ea0f36a12fdfc811640",
+      "claim": "Battle producer literals:02118C0C working object pointer and02072088 game object."
+    },
+    {
+      "image": "overlay18",
+      "start": "0x219fc04",
+      "end_exclusive": "0x219fc84",
+      "bytes_sha256": "6cc5284ba69b37acbc8f34f2ffd7d2bf8e697ec597dc23ea8c35fc68dc361568",
+      "claim": "RTTI/vtable data links cZukan to method021988E0."
+    },
+    {
+      "image": "overlay18",
+      "start": "0x219f880",
+      "end_exclusive": "0x219f888",
+      "bytes_sha256": "b13e310f63ffe124450c45b5b6c0ad96e12767359b75d6418836b3d0e37ee8fc",
+      "claim": "RTTI name6cZukan."
+    },
+    {
+      "image": "overlay18",
+      "start": "0x21988e0",
+      "end_exclusive": "0x21988ec",
+      "bytes_sha256": "cf28ea2d4b8eb8439ee8cecc58692bd275b30b4a151b3b595f1f506aa309b64b",
+      "claim": "Class method preserves receiver inr5."
+    },
+    {
+      "image": "overlay18",
+      "start": "0x2198a9c",
+      "end_exclusive": "0x2198abc",
+      "bytes_sha256": "8f9bc12dca27eb22a3be21c836d00e920a341e9f9c0d388a474c831bf685228b",
+      "claim": "Class method passes selected20-byte record to0219AB58."
+    },
+    {
+      "image": "overlay18",
+      "start": "0x219ab58",
+      "end_exclusive": "0x219ab7c",
+      "bytes_sha256": "fc9bbf021f9603c1b2079ca5618838ad48e47a4eb0354222e67ae234c67bc69d",
+      "claim": "Consumer takes selected recordu16+4 as identity and gates display path using registration reader0202E4F8."
+    },
+    {
+      "image": "overlay18",
+      "start": "0x219aca8",
+      "end_exclusive": "0x219acac",
+      "bytes_sha256": "241edafaac50f0fa2aee9a6a37fe85a716c46566ac844efdbdf31ad0ee360ad7",
+      "claim": "Registration consumer literal02072088."
+    },
+    {
+      "image": "overlay18",
+      "start": "0x2199f08",
+      "end_exclusive": "0x2199f84",
+      "bytes_sha256": "553c91abba48f031a17ad9b19ce92501ee2f1890f9fb42d1eaa73a20d20a5272",
+      "claim": "Same encyclopedia module resolves selected recordu16+4 and formats monster resources."
+    },
+    {
+      "image": "overlay18",
+      "start": "0x219a10c",
+      "end_exclusive": "0x219a110",
+      "bytes_sha256": "51a6a378085711663a9cd43269d54c98168416dc21cc597afe414158eb5e1d14",
+      "claim": "Monster graphics path pointer."
+    },
+    {
+      "image": "overlay18",
+      "start": "0x219fe8c",
+      "end_exclusive": "0x219fea2",
+      "bytes_sha256": "9ba2117c46ea42f326ee229e60223bddeccd9fb5579b9484f94e87a6dc776e7e",
+      "claim": "NUL-terminated /menu/obj/mon_%d.NCGR resource."
+    }
+  ],
+  "disassembly": {
+    "path": "local-data/runtime-probe/early-arc-20260928/metadata-20b6/verified-spans.txt",
+    "sha256": "2f747b94b50e9bbcb622558fedb9560b4fc6e9dac83b0e83597f0d53bf3c4121"
+  },
+  "historical_corroboration": {
+    "ancestry": "Both later files descend from the tested rescue conversions and subsequent normal Marle/battle gameplay; neither is an untouched native control. Different routes and battles prevent attributing every changed byte to Marle recovery.",
+    "before": {
+      "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-forward-revisit-control/immediate-game-saved.sav",
+      "sha256": "6b85cc40777dbd908d5cd92a1c91f290584a6accfba51c6711b861d63e0b69b1",
+      "visible_slot": 1,
+      "selected_checksum_valid": true,
+      "20B6": "0x0",
+      "20FA": "0x10"
+    },
+    "after": {
+      "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-forward-castle-control/post-marle-battle.sav",
+      "sha256": "bfd52ebf9b5092ad2857e85193ece0eed58627f63460fccf20df7ee3f4dec6e7",
+      "visible_slot": 1,
+      "selected_checksum_valid": true,
+      "20B6": "0x4",
+      "20FA": "0x30"
+    },
+    "qualification": "Exact save hashes/checksums/bytes rechecked. Changes correspond to newly set music table-index34 bit and ordinary registration index13 bit. This does not identify the precise native command/battle in the historical interval that set either bit."
+  },
+  "local_bit_model": {
+    "cases": 512,
+    "mismatches": 0,
+    "projection_sha256": "294ce826e8c741cd821bdf9465e893b2db3975ef448b582c9831afcc8de9b443",
+    "qualification": "Only the reached set/read projection for each observed bit over 256 initial bytes; no game replay or all-ID dispatch model."
+  },
+  "reproduction": {
+    "script": {
+      "path": "local-data/runtime-probe/early-arc-20260928/metadata-20b6/build_proof.py",
+      "sha256": "4f896be7eb230283293608325a63a5806bf266fd801259c10e1641fd06093733"
+    },
+    "loader_script": {
+      "path": "local-data/runtime-probe/early-arc-20260928/metadata-20b6/trace.py",
+      "sha256": "9a00808fc27776a78e14bd000058d176400668f563b68f964a748139b7c90737"
+    },
+    "command": "uv run --with capstone python local-data/runtime-probe/early-arc-20260928/metadata-20b6/build_proof.py"
+  },
+  "boundary": "Preserve both bytes. No normalization, fingerprint admission or transport ownership follows.",
+  "date": "2026-09-28",
+  "proof": {
+    "path": "local-data/runtime-probe/early-arc-20260928/metadata-20b6/proof.json",
+    "sha256": "faf90bd3e68a07df0afa77f95e4aa5f07b608543c18ebd833f366a751ba362f8"
+  },
+  "coverage_contribution": {
+    "historical_changed_bytes": 15,
+    "changed_bytes_with_bounded_meanings_in_this_audit": 2
+  }
+}

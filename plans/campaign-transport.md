@@ -35,8 +35,12 @@ local-variable buffer. A [consumer/producer follow-up](../data/post_marle_metada
 identifies `D57` as a saved battle RNG-table index and `D58` as a byte participating
 in music requests. The [minimap audit](../data/post_marle_minimap_evidence.json)
 identifies `FD0/FD1` as separate discovery column masks for the 600 AD forest;
-the historical interval includes later forest travel. Eleven other changed
-bytes remain unresolved. The separate
+the historical interval includes later forest travel. The
+[world-coordinate audit](../data/post_marle_world_coordinate_evidence.json)
+binds `2054/2055` to a world-Y working copy, with update timing still qualified.
+[History-bitset paths](../data/post_marle_history_bitsets.json) explain `20B6`
+music-request history and `20FA` battle-produced encyclopedia registration.
+Seven changed script-local bytes remain individually unresolved. The separate
 event RNG state and opaque adjacent `D59` are not conflated with those findings.
 This does not admit the checkpoint or normalize those bytes.
 

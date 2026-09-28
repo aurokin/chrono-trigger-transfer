@@ -85,8 +85,9 @@ argument, not a universal absolute RAM address.
 | `0xD58` | Low byte of serialized u16 at `game_object+0x1188`, mirrored from secondary buffer `+0x9AE` | Participates in music requests; not established as the currently playing song |
 | `0xD59` | High byte of the same serialized u16, mirrored from secondary buffer `+0x9AF` | Gameplay meaning unresolved; joint serialization does not establish a semantic u16 field |
 | `0xFD0`, `0xFD1` | Separate 8-bit minimap discovery masks at `game_object+0x13FC/+0x13FD`; columns 6/7 of record 48 | Ordinary map `0x77` binding confirmed; exhaustive callers and cross-platform ownership unproven |
-| `0x2054..0x2055` | u16 at US runtime address `0x020FCBE2` | Gameplay meaning unresolved |
-| `0x20B6`, `0x20FA` | Bytes at `game_object+0x2490`, `game_object+0x24D4` within a structured copy | Field widths and meanings unresolved |
+| `0x2054..0x2055` | Saved overworld Y-position working copy; u16 at US runtime address `0x020FCBE2` | Eight units per tile on decoded paths; not proven always current across all modes |
+| `0x20B6` | Music-request history bitmask byte at `game_object+0x2490` | Request producer and menu consumer traced; full unlock policy and audible playback unproven |
+| `0x20FA` | Battle-produced monster-encyclopedia registration byte at `game_object+0x24D4` | Ordinary identity path and display consumer traced; encounter-versus-defeat timing and special-ID mapping qualified |
 
 Storage bindings do not establish safe normalization, disposal or transport.
 These bytes remain unowned and fingerprint-bound. No post-Marle admission or
@@ -102,8 +103,16 @@ The [minimap follow-up](../../data/post_marle_minimap_evidence.json) follows
 position-derived bit setting and rendering for `FD0/FD1`. These are separate
 column masks in a 12-column, 8-row record, not a semantic u16. The historical
 comparison includes later forest traversal; it does not isolate Marle recovery.
-Four of the fifteen observed differences now have bounded meanings; the other
-eleven remain unresolved. Adjacent `D59` was not one of those fifteen differences.
+The [world-coordinate follow-up](../../data/post_marle_world_coordinate_evidence.json)
+traces `2054/2055` through byte bridges, a world-Y-times-eight producer and a
+divide-by-eight consumer. Historical values agree with the two saved world Y
+coordinates. Complete update timing and special modes remain unproven.
+The [history-bitset audit](../../data/post_marle_history_bitsets.json) follows
+music requests into `20B6` and battle registration into `20FA`, with menu consumers
+for both. It does not establish all unlock rules or the exact historical call
+that set either bit. Eight of the fifteen observed differences now have bounded
+meanings; the other seven are saved script-local bytes whose individual meanings
+remain unresolved. Adjacent `D59` was not one of those fifteen differences.
 
 ## Confirmed general-field offsets
 

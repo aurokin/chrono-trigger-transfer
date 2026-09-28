@@ -80,8 +80,13 @@ validation results do not establish that gameplay has been tested.
 - [Post-Marle metadata meanings](../data/post_marle_metadata_semantics.json):
   bounded battle RNG-index and music-request paths.
 - [Post-Marle minimap evidence](../data/post_marle_minimap_evidence.json):
-  two retained bytes are forest minimap discovery masks. Eleven other changed
-  bytes remain unresolved; these audits grant no transport ownership.
+  two retained bytes are forest minimap discovery masks.
+- [Post-Marle world-coordinate evidence](../data/post_marle_world_coordinate_evidence.json):
+  a saved world-Y working copy with qualified timing.
+- [Post-Marle history bitsets](../data/post_marle_history_bitsets.json):
+  music-request history and battle-produced encyclopedia registration. The seven
+  remaining unexplained differences belong to saved script locals; no transport
+  ownership follows from these audits.
 - [Native Marle checkpoint comparison](../data/native_marle_checkpoint_audit.json):
   independently played rescue/recovery saves, retained history and exact
   fingerprint comparisons under unchanged masks.

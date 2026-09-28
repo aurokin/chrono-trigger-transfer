@@ -353,10 +353,8 @@
     "sha256": "2c4337eee450ec87ccc6057173b6eb2369449fe9dfc5eed053666ed88e213bde"
   },
   "date": "2026-09-28",
-  "coverage_followup": {
-    "earlier_findings": "data/post_marle_metadata_semantics.json",
+  "coverage_contribution": {
     "historical_changed_bytes": 15,
-    "changed_bytes_with_bounded_meanings_after_both_audits": 4,
-    "other_changed_bytes_with_unresolved_meanings": 11
+    "changed_bytes_with_bounded_meanings_in_this_audit": 2
   }
 }

@@ -275,12 +275,29 @@ absent-cat bit priority, but this branch has not reached the trial.
 
 Both campaign runs have reached Lucca's recruitment. Their complete event
 buffers differ only at the deliberate cat/candy bytes `54/55`; their other save
-regions are not asserted equivalent. SNES has additionally recruited Frog,
-completed the church-organ animation, and saved/reloaded that native checkpoint.
+regions are not asserted equivalent. Both platforms have additionally recruited Frog, completed the church-organ
+animation, and saved/reloaded their native checkpoints.
 Its later Headquarters save has eight exact regions and two fixture-specific
 observed-difference regions: third-location cache coordinates/facing refresh to
 the loaded position, and the traced save-point occupancy bit clears at the
 loaded off-tile position. These native observations do not widen write ownership.
+
+DS also verifies returning the cat before any absent-cat interaction, then
+revisiting the girl without an escort. Event `54=01` remains unchanged. The cat
+still stands beyond the coordinate threshold; this observation alone cannot
+distinguish that threshold from the traced existing-flag branch.
+
+The post-organ buffers have four additional differences at `166/168/16A/16C`.
+The [inn evidence](../../data/early_arc_native_controls.json) traces their byte
+stores and return-path reads in both games. Two native DS inn visits produce
+different matching map/X/Y/facing values. The consumer reads the map as a local
+word after a byte-only copy and has a pending-transition gate; those conditions
+remain part of the proof. This is positive producer/consumer evidence, not a
+complete audit of all users or permission to clear neighboring bytes.
+
+Separate Gato controls confirm another ordinary 15-point award and normal
+save/fresh reload on each platform; DS also completes a paid inn rest. These
+attempts stopped after one victory. The 200-point cap remains unverified.
 
 ## Remaining acceptance
 

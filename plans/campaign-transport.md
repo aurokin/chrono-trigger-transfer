@@ -157,8 +157,8 @@ The current [checkpoint set](../data/early_arc_native_controls.json) includes th
 recovered DS 600 AD and Lucca-recruited world save/reloads, plus SNES Headquarters
 arrival after completing the church organ. Separate branches
 on both platforms verify initial Pendant refusal followed by attempted sale.
-Twelve cases pass 112 exact regions and eight explicitly recorded difference regions:
-six DS character regions plus the native SNES Headquarters event and third-location
+Fourteen cases pass 132 exact regions and nine explicitly recorded difference regions:
+seven DS character regions plus the native SNES Headquarters event and third-location
 cache changes. The full DS local
 buffer also matches exactly; individual metadata meanings remain unresolved.
 Both platforms verify absent-cat then returned-cat order, retaining both flags;
@@ -166,8 +166,11 @@ their paired full event buffers match. DS also verifies return-first order and
 revisiting the girl without an escort; the cat remains beyond the coordinate
 threshold, so that observation alone does not prove the existing-flag fast path.
 Both platforms now have a normal post-organ world save and fresh reload. Four
-additional DS event bytes first appear after its inn visit and remain under
-static review. The main campaign runs continue.
+additional DS event bytes are bound to the inn return tuple by paired static
+producer/consumer evidence and two native DS inn destinations. This positive
+trace is not an exhaustive ownership audit. The Gato cap attempts ended after
+one victory and normal save/reload each; upper-cap acceptance remains open.
+The main campaign runs continue.
 The bounded household audit verifies shared arithmetic and map-entry local-buffer clearing, with
 explicit qualifications for DS callbacks and resume paths.
 

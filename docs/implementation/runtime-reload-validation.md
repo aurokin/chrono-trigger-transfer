@@ -94,7 +94,7 @@ location history are documented in the [fair-history report](fair-history-valida
 The [early campaign cases](../../data/early_arc_reload_cases.json) extend this
 method to native campaign checkpoints and separate refusal/sale controls.
 The [comparison result](../../data/early_arc_reload_validation.json)
-contains twelve cases: 112 exact regions and eight observed-difference regions. Six DS
+contains fourteen cases: 132 exact regions and nine observed-difference regions. Seven DS
 character regions each retain eight explicit opaque differences. The native SNES
 Headquarters save adds exact event and third-location-cache difference triples;
 these observations are specific to that save and do not authorize normalization.
@@ -102,3 +102,7 @@ The DS 600 AD case also compares the
 entire 512-byte persisted local-variable buffer using its captured live pointer.
 Exact reload equality validates persistence at this checkpoint; it does not
 assign gameplay meanings or cross-platform write ownership to that buffer.
+
+The bounded Gato controls include normal world saves and fresh reloads; the DS
+case also compares the 44-byte tech region exactly. Both cap attempts stopped
+after one victory, so these cases do not validate the 200-point boundary.

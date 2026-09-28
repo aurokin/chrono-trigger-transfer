@@ -833,6 +833,541 @@
         "ds": 1
       }
     ],
-    "interpretation": "Offsets54 and55 retain deliberate fair choices. Additional166/168/16A/16C differences first appear after the DS native inn rest and persist through the organ checkpoint; their relationship to inn return state is under static review. No event normalization or write ownership follows."
+    "interpretation": "Offsets54 and55 retain deliberate fair choices. Four additional166/168/16A/16C differences arise from the native DS inn return tuple, supported by bounded paired script/interpreter evidence and two independent DS inn destinations. Map high-byte and pending-transition gate qualifications remain explicit. No normalization or write ownership follows."
+  },
+  "bounded_gato_controls": {
+    "snes": {
+      "report": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-points-cap/native-control-report.json",
+        "sha256": "582f3d3f6d53c1a13185b430943ff016956ebab3bf1f914f70a3a52dca4da524"
+      },
+      "observations": [
+        {
+          "label": "baseline-loaded",
+          "capture": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-points-cap/baseline-loaded-ram.json",
+            "sha256": "14f8ebe7f83af65c5df17c947cb2245439e3b9820c639ffc5d23905082951808"
+          },
+          "events": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-points-cap/baseline-loaded-events.bin",
+            "sha256": "9916b19ad0ceb75a66c963ce826ade2e4c3871b2757e21f125068edbbbefe1d1"
+          },
+          "story": 8,
+          "silver_points": 5,
+          "event54": 5,
+          "event55": 132,
+          "gold": 450,
+          "hp": [
+            56,
+            28
+          ]
+        },
+        {
+          "label": "before-gato-cap-run",
+          "capture": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-points-cap/before-gato-cap-run-ram.json",
+            "sha256": "e56989fde53de79c52bd3f359badc5845e77fe0136e5658e0d8bbaeb4de6fa26"
+          },
+          "events": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-points-cap/before-gato-cap-run-events.bin",
+            "sha256": "9916b19ad0ceb75a66c963ce826ade2e4c3871b2757e21f125068edbbbefe1d1"
+          },
+          "story": 8,
+          "silver_points": 5,
+          "event54": 5,
+          "event55": 132,
+          "gold": 450,
+          "hp": [
+            56,
+            28
+          ]
+        },
+        {
+          "label": "first-gato-reward-settled",
+          "capture": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-points-cap/first-gato-reward-settled-ram.json",
+            "sha256": "aaef7ddf30a6825262b8975603e6540ca72546ea23fccfcad46c1697bc60a57e"
+          },
+          "events": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-points-cap/first-gato-reward-settled-events.bin",
+            "sha256": "9916b19ad0ceb75a66c963ce826ade2e4c3871b2757e21f125068edbbbefe1d1"
+          },
+          "story": 8,
+          "silver_points": 5,
+          "event54": 5,
+          "event55": 132,
+          "gold": 450,
+          "hp": [
+            20,
+            1
+          ]
+        },
+        {
+          "label": "gato-exit-confirmed",
+          "capture": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-points-cap/gato-exit-confirmed-ram.json",
+            "sha256": "a2d629ed0016020ab74ac0e4e2f7f481b249b669a04afc9c8e8496c9c4eca61b"
+          },
+          "events": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-points-cap/gato-exit-confirmed-events.bin",
+            "sha256": "f0a4e49648e04387c1588f18e308599beb7a5e2d66a4fa2bce54d44f9b7e6365"
+          },
+          "story": 8,
+          "silver_points": 20,
+          "event54": 5,
+          "event55": 132,
+          "gold": 450,
+          "hp": [
+            20,
+            1
+          ]
+        },
+        {
+          "label": "normal-save-complete",
+          "capture": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-points-cap/normal-save-complete-ram.json",
+            "sha256": "14e408d6d2014808a15f610dc8b8bd66ba8772662bb323db93d828ade130267b"
+          },
+          "events": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-points-cap/normal-save-complete-events.bin",
+            "sha256": "f0a4e49648e04387c1588f18e308599beb7a5e2d66a4fa2bce54d44f9b7e6365"
+          },
+          "story": 8,
+          "silver_points": 20,
+          "event54": 5,
+          "event55": 132,
+          "gold": 450,
+          "hp": [
+            20,
+            1
+          ]
+        },
+        {
+          "label": "gato-fresh-reload",
+          "capture": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-points-cap/gato-fresh-reload-ram.json",
+            "sha256": "bdc7433755192ad97cf74d66c2e886c0c1c041d078051ee6f3f81611435724b8"
+          },
+          "events": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-points-cap/gato-fresh-reload-events.bin",
+            "sha256": "f0a4e49648e04387c1588f18e308599beb7a5e2d66a4fa2bce54d44f9b7e6365"
+          },
+          "story": 8,
+          "silver_points": 20,
+          "event54": 5,
+          "event55": 132,
+          "gold": 450,
+          "hp": [
+            20,
+            1
+          ]
+        }
+      ],
+      "normal_save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-points-cap/gato-game-saved.srm",
+        "sha256": "b51017f669fee04cd4e7c3ec9e200957cc92fc73bca160378a9387de962ba3d1"
+      },
+      "limits": [
+        "first-gato-reward-settled is premature; use gato-exit-confirmed for points reward.",
+        "No normal healing branch, uppercap, trial or transport assertion.",
+        "One battle with Marle KO; survived with Crono20HP and Marle1HP."
+      ]
+    },
+    "ds": {
+      "report": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-points-cap/native-control-report.json",
+        "sha256": "3bd2e79803bbf59a225e88eb3c9a725ddf0e7f7dcfb19a48bd1c7f87c68fcc33"
+      },
+      "observations": [
+        {
+          "label": "baseline-world",
+          "capture": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-points-cap/baseline-world.json",
+            "sha256": "12d0b4917ce32dab2fce7f5bbb9b00783f666e0bc24fe46ade568607cbd54781"
+          },
+          "events": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-points-cap/baseline-world-events.bin",
+            "sha256": "5a4738c9b89b22b8fdc12cde239fc24acd5ce52c05896b61a8b71f356c7bf19a"
+          },
+          "story": 8,
+          "silver_points": 0,
+          "event54": 1,
+          "event55": 93,
+          "gold": 400
+        },
+        {
+          "label": "before-gato-first",
+          "capture": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-points-cap/before-gato-first.json",
+            "sha256": "9d5dc26ba1b026e322f60e6b852b09b4cf379125c4363aa4316085d51540030f"
+          },
+          "events": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-points-cap/before-gato-first-events.bin",
+            "sha256": "5a4738c9b89b22b8fdc12cde239fc24acd5ce52c05896b61a8b71f356c7bf19a"
+          },
+          "story": 8,
+          "silver_points": 0,
+          "event54": 1,
+          "event55": 93,
+          "gold": 400
+        },
+        {
+          "label": "reward-01-settled",
+          "capture": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-points-cap/reward-01-settled.json",
+            "sha256": "f1cadc6e717bfe13cd0b602ddb29bdf0df6deb3bf4894d67a63de241a050bd06"
+          },
+          "events": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-points-cap/reward-01-settled-events.bin",
+            "sha256": "250df73ba4d08857c72ef7877937011c71841feb3775d7a8472701f1c483da81"
+          },
+          "story": 8,
+          "silver_points": 15,
+          "event54": 1,
+          "event55": 93,
+          "gold": 400
+        },
+        {
+          "label": "before-inn-payment",
+          "capture": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-points-cap/before-inn-payment.json",
+            "sha256": "a0e68b1af8071a1b27599974b650f48edd8cf1a7ae012a62115ab53cb3137183"
+          },
+          "events": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-points-cap/before-inn-payment-events.bin",
+            "sha256": "8d7e1b4f79ce794fba3e809a8b6e26001edfbb6737f9c73a4286ab7a6f920c93"
+          },
+          "story": 8,
+          "silver_points": 15,
+          "event54": 1,
+          "event55": 221,
+          "gold": 400
+        },
+        {
+          "label": "after-inn-heal",
+          "capture": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-points-cap/after-inn-heal.json",
+            "sha256": "c549cbfc2a464fa5b41512108f153473bd6137f94ae185c67786214c8a7136c1"
+          },
+          "events": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-points-cap/after-inn-heal-events.bin",
+            "sha256": "7215b6793e0540cc922adb42b01036ea53e8586b955c7f8ed1cc58c7996259d7"
+          },
+          "story": 8,
+          "silver_points": 15,
+          "event54": 1,
+          "event55": 221,
+          "gold": 390
+        },
+        {
+          "label": "normal-save-complete",
+          "capture": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-points-cap/normal-save-complete.json",
+            "sha256": "282a3abb177083d42da314aec5db53f3ed804186df9eade9c9024223597e4ec6"
+          },
+          "events": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-points-cap/normal-save-complete-events.bin",
+            "sha256": "7215b6793e0540cc922adb42b01036ea53e8586b955c7f8ed1cc58c7996259d7"
+          },
+          "story": 8,
+          "silver_points": 15,
+          "event54": 1,
+          "event55": 221,
+          "gold": 390
+        },
+        {
+          "label": "gato-inn-fresh-reload",
+          "capture": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-points-cap/gato-inn-fresh-reload.json",
+            "sha256": "6dfa7ba6d62abfadcbb8177967eb42f76dbb06b52fad2bceaf5e5ebfc6bacf54"
+          },
+          "events": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-points-cap/gato-inn-fresh-reload-events.bin",
+            "sha256": "7215b6793e0540cc922adb42b01036ea53e8586b955c7f8ed1cc58c7996259d7"
+          },
+          "story": 8,
+          "silver_points": 15,
+          "event54": 1,
+          "event55": 221,
+          "gold": 390
+        }
+      ],
+      "normal_save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-points-cap/gato-inn-game-saved.sav",
+        "sha256": "64b0be69f877fc518611e9f2f3ef9b6a88d71cb0807d21ddf5bb56e08ee63884"
+      },
+      "limits": [
+        "No uppercap/exchange-at-cap result.",
+        "Cached field characters stale duringbattle; settledcapture boundaries only.",
+        "Fixture-specific opaquecharacter8triples explicit; no masks or normalizedacceptance.",
+        "No transport or trial outcome tested."
+      ]
+    }
+  },
+  "inn_return_tuple_evidence": {
+    "proof": {
+      "path": "local-data/runtime-probe/early-arc-20260928/inn-return/proof.json",
+      "sha256": "b6aedc961c0ab522b915885b7bc97d459a6c63ad40a5eaa77c4eab3985e335af"
+    },
+    "review": {
+      "path": "local-data/runtime-probe/early-arc-20260928/ds-points-cap/inn-return-review.json",
+      "sha256": "05d3850e951ebd1d25b1a3e69e3aa9ecfdbc47bbc82bb78c116ab9806125b1b6"
+    },
+    "scope": "Positive inn return-tuple producer/consumer evidence; not an exhaustive event ownership audit.",
+    "resources": [
+      {
+        "map": "0x74",
+        "platform": "snes",
+        "event": 337,
+        "path": "local-data/runtime-probe/early-arc-20260928/inn-return/snes-074.bin",
+        "sha256": "81914b7b8442fe1630b69acb5f324c182802328c22665b29b36db38da458af4c"
+      },
+      {
+        "map": "0x74",
+        "platform": "ds",
+        "event": 337,
+        "path": "local-data/runtime-probe/early-arc-20260928/inn-return/ds-074.bin",
+        "sha256": "912938221f504cfbfe6c49b63254214217fc97ffd2226f192e4aabf33412b706"
+      },
+      {
+        "map": "0x75",
+        "platform": "snes",
+        "event": 338,
+        "path": "local-data/runtime-probe/early-arc-20260928/inn-return/snes-075.bin",
+        "sha256": "e24e9f5d70e61982aa443ef3a499aac85ec98b582aab5d321b0636b9345d46d6"
+      },
+      {
+        "map": "0x75",
+        "platform": "ds",
+        "event": 338,
+        "path": "local-data/runtime-probe/early-arc-20260928/inn-return/ds-075.bin",
+        "sha256": "164090b8d4585a924e2fb16af13a618513c6d07438b45441f2797fadb8ab3ad4"
+      },
+      {
+        "map": "0x10f",
+        "platform": "snes",
+        "event": 361,
+        "path": "local-data/runtime-probe/early-arc-20260928/inn-return/snes-10f.bin",
+        "sha256": "9bab137ba8a648a7b33b9a33370b82eae361d6825b00b29cd779a768ebe7c947"
+      },
+      {
+        "map": "0x10f",
+        "platform": "ds",
+        "event": 361,
+        "path": "local-data/runtime-probe/early-arc-20260928/inn-return/ds-10f.bin",
+        "sha256": "244de764b38f85f575f24a10fae8e55deca931812266fb03b944c28763f55e6d"
+      }
+    ],
+    "bounded_sequences": [
+      {
+        "platform": "snes",
+        "map": 116,
+        "object": 10,
+        "function": 1,
+        "start": 807,
+        "end": 868,
+        "bounded_sequences": [
+          {
+            "offset": 835,
+            "bytes": "5675660156276801560c6a0156016c01",
+            "length": 16
+          }
+        ]
+      },
+      {
+        "platform": "snes",
+        "map": 271,
+        "object": 0,
+        "function": 0,
+        "start": 353,
+        "end": 812,
+        "bounded_sequences": [
+          {
+            "offset": 560,
+            "bytes": "5368010a536a010b5366010c536c010de20c0a0b0d",
+            "length": 21
+          }
+        ]
+      },
+      {
+        "platform": "ds",
+        "map": 116,
+        "object": 10,
+        "function": 1,
+        "start": 805,
+        "end": 869,
+        "bounded_sequences": [
+          {
+            "offset": 834,
+            "bytes": "5675660156276801560c6a0156016c01",
+            "length": 16
+          }
+        ]
+      },
+      {
+        "platform": "ds",
+        "map": 271,
+        "object": 0,
+        "function": 0,
+        "start": 353,
+        "end": 817,
+        "bounded_sequences": [
+          {
+            "offset": 547,
+            "bytes": "5368010a536a010b5366010c536c010de20c0a0b0d",
+            "length": 21
+          }
+        ]
+      }
+    ],
+    "snes_handler_verification": [
+      {
+        "opcode": 83,
+        "start": 12609853,
+        "end": 12609892,
+        "sha256": "2eb4945674723bb912cbbca1818edfd515ca7e8a7479bc639375c20215e05023",
+        "verified_disassembly_bytes": 39
+      },
+      {
+        "opcode": 86,
+        "start": 12609958,
+        "end": 12609988,
+        "sha256": "a3465f3904d88599d73703f808db807e00e3a1c7ddf282a6ebdd1d5809961413",
+        "verified_disassembly_bytes": 30
+      },
+      {
+        "opcode": 226,
+        "start": 12598174,
+        "end": 12598277,
+        "sha256": "7003d7b5ad473d3fc5be8db86d775e79bd76706453e4161b7f3cc31e73bc59f9",
+        "verified_disassembly_bytes": 103
+      }
+    ],
+    "ds_handlers": [
+      {
+        "opcode": 83,
+        "address": 34757332,
+        "end": 34757544,
+        "sha256": "8d56ab9153e16454fee59183db135aefd5bd2db6b0d8b8e55007ea6903b790b5",
+        "disassembly": "local-data/runtime-probe/early-arc-20260928/inn-return/ds-handler-53.txt"
+      },
+      {
+        "opcode": 86,
+        "address": 34757904,
+        "end": 34758080,
+        "sha256": "29e4e5cdac7dd1c7e4a4359a2b8ed9965800bb1bf31870511aefde821115ff03",
+        "disassembly": "local-data/runtime-probe/early-arc-20260928/inn-return/ds-handler-56.txt"
+      },
+      {
+        "opcode": 226,
+        "address": 34793848,
+        "end": 34794044,
+        "sha256": "81bcb79539af481fd568bdc599c59394edebc87cacd13e4f8698c9acaceae0c3",
+        "disassembly": "local-data/runtime-probe/early-arc-20260928/inn-return/ds-handler-e2.txt"
+      }
+    ],
+    "method": {
+      "verifier": {
+        "path": "local-data/runtime-probe/early-arc-20260928/inn-return/verify.py",
+        "sha256": "090ab338753ac466ddd22efe69100c1688bd0109b5f2a3d21b165cbfdbbfa7a3"
+      },
+      "verification": {
+        "path": "local-data/runtime-probe/early-arc-20260928/inn-return/verification.json",
+        "sha256": "53a525208a981c168e25810d4c1a8bb885073508b8ee1ee2958063a41363061f"
+      },
+      "ds_extractor": {
+        "path": "local-data/runtime-probe/early-arc-20260928/inn-return/extract_handlers.py",
+        "sha256": "bcd1e735c4a71f016138a8cfa20dc3402c02e47dee79190f01c54b8ed71ea47c"
+      }
+    },
+    "semantics": {
+      "producer": "Map74 object10 fn1 writes byte117 to event166,39 to168,12 to16A,1 to16C before entering map10F. Four byte stores; adjacent high bytes are untouched. Identical16-byte opcode sequence startsSNES343/DS342.",
+      "consumer": "Map10F object0 fn0 loads event168/16A/166/16C into low bytes of local0A/0B/0C/0D, then E2 reads local0C word as destination map and low bytes0A/0B/0D as X/Y/facing. Sequence startsSNES230/DS223.",
+      "snes": "Dispatch53\u2192C0693D,56\u2192C069A6,E2\u2192C03B9E verified in ROM; all172 handler bytes match local disassembly. E2 stages map112,X114,Y115,facing116 and sets117 bit80,119=0F. Existing117 bit80 skips tuple writes.",
+      "ds": "Dispatch53\u219202125AD4,56\u219202125D10,E2\u21920212E978. E2 masks map word03FF, stores runtime object36/38/39/3A, sets3B bit80 and3D=0F. Existing3B bit80 skips tuple writes. Pending fields are not saved secondary-location mirrors.",
+      "map_high_byte": "Opcode53 only writes local low bytes. E2 map word therefore depends on local0C high byte. Ordinary map initialization and the observed return supply corroboration for these native paths, not arbitrary resumed state."
+    },
+    "native_observations": [
+      {
+        "label": "600AD Truce Inn",
+        "before": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/before-truce-inn-rest-events.bin",
+          "sha256": "744d2da57dae43d3496986249de0202bd8312eb973ba8e662b978876734cf361"
+        },
+        "after": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/after-truce-inn-rest-events.bin",
+          "sha256": "9fb143ec89e0eef0594f7e209ff32d26247dbad3384b9a4e81ca2b22853f384c"
+        },
+        "full512_event_differences": [
+          {
+            "offset": 358,
+            "before": 0,
+            "after": 117
+          },
+          {
+            "offset": 360,
+            "before": 0,
+            "after": 39
+          },
+          {
+            "offset": 362,
+            "before": 0,
+            "after": 12
+          },
+          {
+            "offset": 364,
+            "before": 0,
+            "after": 1
+          }
+        ],
+        "after_location": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/after-truce-inn-rest-location_primary.bin",
+          "sha256": "7dae12b728c1a4f9eb058b7d9322b7d56670badd822094e69866405e84bf1d02"
+        }
+      },
+      {
+        "label": "1000AD Truce Inn",
+        "before": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-points-cap/before-inn-payment-events.bin",
+          "sha256": "8d7e1b4f79ce794fba3e809a8b6e26001edfbb6737f9c73a4286ab7a6f920c93"
+        },
+        "after": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-points-cap/after-inn-heal-events.bin",
+          "sha256": "7215b6793e0540cc922adb42b01036ea53e8586b955c7f8ed1cc58c7996259d7"
+        },
+        "full512_event_differences": [
+          {
+            "offset": 358,
+            "before": 0,
+            "after": 12
+          },
+          {
+            "offset": 360,
+            "before": 0,
+            "after": 56
+          },
+          {
+            "offset": 362,
+            "before": 0,
+            "after": 8
+          },
+          {
+            "offset": 364,
+            "before": 0,
+            "after": 1
+          }
+        ],
+        "after_location": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-points-cap/after-inn-heal-location_primary.bin",
+          "sha256": "21e5eeb3468d8ae1936bc6622a21a6c13144c657c421092b5eb2847b0a0c854e"
+        }
+      }
+    ],
+    "limits": [
+      "Only positive producer/consumer paths; not all readers, writers, callers or return contexts audited.",
+      "No complete function equivalence or all-branch control-flow proof. Bounded sequences are located within verified object/function pointer ranges.",
+      "Native DS600AD and1000AD observations; no new native SNES Inn branch in this experiment.",
+      "No whole-word normalization, opaque-byte mask, checkpoint admission or converter write ownership."
+    ]
   }
 }

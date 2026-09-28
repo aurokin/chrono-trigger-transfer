@@ -1896,6 +1896,355 @@
         "capture": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-organ-fresh-reload.json",
         "process": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-organ-reload-process.json"
       }
+    },
+    {
+      "id": "early-arc-native-snes-gato",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-points-cap/gato-game-saved.srm",
+        "sha256": "b51017f669fee04cd4e7c3ec9e200957cc92fc73bca160378a9387de962ba3d1",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-points-cap/gato-fresh-reload-location.bin",
+            "sha256": "fbfbbe057001ff59ffc3428e19749dfd7884617430f1a876edd3bb2446184658"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-points-cap/gato-fresh-reload-inventory.bin",
+            "sha256": "8166e6d794f6f17be3357050f399030e55046d3bcc081c3f39320c872122ec39"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-points-cap/gato-fresh-reload-characters.bin",
+            "sha256": "03a25db5e5e12544a9c7fc7b65854c9178b0e95a95ffc4fb32ba9ee93c6b483d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-points-cap/gato-fresh-reload-roster.bin",
+            "sha256": "401b2229d3c5b2975746298494bcf7b4f288675ad509e439b70d7344bc05bb8e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-points-cap/gato-fresh-reload-joined.bin",
+            "sha256": "e4ff5e7d7a7f08e9800a3e25cb774533cb20040df30b6ba10f956f9acd0eb3f7"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-points-cap/gato-fresh-reload-events.bin",
+            "sha256": "f0a4e49648e04387c1588f18e308599beb7a5e2d66a4fa2bce54d44f9b7e6365"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-points-cap/gato-fresh-reload-gold.bin",
+            "sha256": "905186df98c76d290cec8aa421300fe98170a1d168118c7d3ab52c8e177789d4"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-points-cap/gato-fresh-reload-names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-points-cap/gato-fresh-reload-techs.bin",
+            "sha256": "371a700d38456ee0098be85f07e98c92be3cc405ef71f35a64fba50fb4dfcff7"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/snes-points-cap/gato-fresh-reload-save_count.bin",
+            "sha256": "e77b9a9ae9e30b0dbdb6f510a264ef9de781501d7b6b92ae89eb059c5ab743db"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "native ordinary-save fresh-process reload",
+        "save_process": {
+          "path": "local-data/runtime-probe/early-arc-20260928/snes-points-cap/initial-process.json",
+          "sha256": "c1a3c24769b35c9a3bf4a94f85b3f81b7f44fba3fbf667336e97eb1ce77d32c8"
+        },
+        "save_cleanup": {
+          "path": "local-data/runtime-probe/early-arc-20260928/snes-points-cap/initial-cleanup.json",
+          "sha256": "1a5951b7e2af7da612c6dcf23719ba25cf021b3353b14eb831275fe4d6c2cbd0"
+        },
+        "reload_process": {
+          "path": "local-data/runtime-probe/early-arc-20260928/snes-points-cap/gato-reload-process.json",
+          "sha256": "eac17c8f8bb27f8f446d7d6c6def66fc0d0043a395304da673d6483ef8f8f1f6"
+        },
+        "reload_cleanup": {
+          "path": "local-data/runtime-probe/early-arc-20260928/snes-points-cap/gato-reload-cleanup.json",
+          "sha256": "31f33569a8122a9a1d022d3162a28f5d53e79ed45c0616571810136859bff58c"
+        },
+        "route_notes": {
+          "path": "local-data/runtime-probe/early-arc-20260928/snes-points-cap/route-notes.md",
+          "sha256": "1cf92b663bb846321a97241d0b90c64af4d06c421a35a1d11779d8cf7d23d9eb"
+        }
+      }
+    },
+    {
+      "id": "early-arc-native-ds-gato-inn-bounded-cap-attempt",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-points-cap/gato-inn-game-saved.sav",
+        "sha256": "64b0be69f877fc518611e9f2f3ef9b6a88d71cb0807d21ddf5bb56e08ee63884",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-points-cap/gato-inn-fresh-reload-events.bin",
+            "sha256": "7215b6793e0540cc922adb42b01036ea53e8586b955c7f8ed1cc58c7996259d7"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-points-cap/gato-inn-fresh-reload-inventory.bin",
+            "sha256": "7e7ae63c256bd0352013151e21ed0f518cccfcd5e141260ee3bac1ab947ae044"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-points-cap/gato-inn-fresh-reload-roster_joined.bin",
+            "sha256": "7581dd8ff804fbe519ec074484a3e9ee0f0a5a0d21c4df2e98f0936fdee94e73"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-points-cap/gato-inn-fresh-reload-gold.bin",
+            "sha256": "7b777a855e98994332ec090e91bc1cdea0cac51f50572752f2f816b7640a517c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-points-cap/gato-inn-fresh-reload-names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-points-cap/gato-inn-fresh-reload-location_primary.bin",
+            "sha256": "83a090c5a8486bdaa13dd1f5e0de309cca1bb17fd788750b41fb8a19a51daa1d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-points-cap/gato-inn-fresh-reload-location_secondary.bin",
+            "sha256": "8060c92fdc221d8904b81d773acc9c2fdc0c369334e49625b3f9b0cd8113e338"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-points-cap/gato-inn-fresh-reload-location_tertiary.bin",
+            "sha256": "21e5eeb3468d8ae1936bc6622a21a6c13144c657c421092b5eb2847b0a0c854e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-points-cap/gato-inn-fresh-reload-characters.bin",
+            "sha256": "ebd8fd23bc057e581abf984238a268854cc7338252b87edcfba093fc4e76a5e3"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-points-cap/gato-inn-fresh-reload-locals.bin",
+            "sha256": "3250a68a8e9841882703fc2ff460522523e9b76cd5432cccb193c77c1fef6f3f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/early-arc-20260928/ds-points-cap/gato-inn-fresh-reload-techs.bin",
+            "sha256": "371a700d38456ee0098be85f07e98c92be3cc405ef71f35a64fba50fb4dfcff7"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "save_process": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-points-cap/initial-process.json",
+          "sha256": "1be67ec78f9e066edfb4fe45071a7654af294b1fc9553f4f25c53186193694be"
+        },
+        "reload_process": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-points-cap/gato-inn-reload-process.json",
+          "sha256": "9941c81bb3ecadfc41d6eff3f29d5ee3747fdf25386517f852d21f2fe96824a3"
+        },
+        "capture_record": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-points-cap/gato-inn-fresh-reload.json",
+          "sha256": "6dfa7ba6d62abfadcbb8177967eb42f76dbb06b52fad2bceaf5e5ebfc6bacf54"
+        },
+        "save_flush": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-points-cap/normal-save-flush.json",
+          "sha256": "0e68119a0634cd9fa77299906c46f323c1ad5fd6129d3c107d7c988e536f26fd"
+        },
+        "save_cleanup": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-points-cap/initial-cleanup.json",
+          "sha256": "b0de44e7f305a6e25e18b03cb9cfe4093ca295056640d528f6684c4aec40da87"
+        },
+        "reload_cleanup": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-points-cap/gato-inn-reload-cleanup.json",
+          "sha256": "49ea1322cdae923829f1f12b347d1ade5a834efc51b30a4c8ff4d27ba70e8768"
+        },
+        "native_input": {
+          "path": "local-data/runtime-probe/early-arc-20260928/ds-cat-return-first/return-first-game-saved.sav",
+          "sha256": "259cff3ed5ae341bf84707cb8e4af4490d8cac268478ff52da05944336f2b93c"
+        },
+        "lineage": "Native return-first slot1 -> one Gato victory and settled15SP award -> armor shop exit readiness announcement, no purchase -> ordinary Inn10G heal -> ordinary world slot1 save -> fresh-process reload. Points uppercap not reached.",
+        "limits": "Exact-region and fixture-specific observed-byte comparisons only; no normalized bytes, masks, conversion, or transport acceptance."
+      }
     }
   ]
 }

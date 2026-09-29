@@ -1,7 +1,16 @@
-# DS / Steam Gate Alignment
+# DS / Steam Gate Alignment — Historical Correlation
 
 This note records the first cross-version alignment between the DS late-band
-candidates and the decrypted Steam archive.
+candidates and the decrypted Steam archive. Its coarse-gate interpretation is
+superseded on DS: `0x0D41` upper seven bits are the joined-character mask, with
+bounded ownership in checkpoint profiles. See
+[progress validation](../implementation/progress-validation.md). Steam
+`0x0B18` remains provisional; correlation does not establish matching semantics.
+
+The post-load capture proposed below was subsequently completed in the
+[DS RAM crosswalk](ds-runtime-ram-crosswalk.md). Money, character, inventory
+and name regions had exact-copy evidence; extras/unlock regions did not.
+The retained tables describe the earlier archive, not the active roadmap.
 
 It is research evidence, not a write contract. The current shipping policy is
 unchanged: preserve these bytes unless a planner and capability profile
@@ -67,7 +76,7 @@ Current interpretation:
 - DS `0x0D41` should be treated as a coarse progression/menu/roster gate
   candidate, not a standalone story field
 
-## Why It Is Not A Write-Owned Field
+## Why the archive correlation did not authorize writes
 
 Steam `0x0B18` behaves like a story-order ladder in the named archive, but the
 surrounding Steam region changes more often:
@@ -137,10 +146,9 @@ The bridge is intentionally narrow. Do not extend it yet to neighboring
 `0x02073219` or `0x0207321C`, because existing overlay work shows those bytes
 behaving like mutable menu/control state rather than stable slot payload.
 
-## Next Action
+## Historical follow-up proposal (subsequently performed)
 
-The next evidence-gathering step should be a runtime RAM capture after a real
-slot load:
+The proposed next step was a runtime RAM capture after a real slot load:
 
 - `0x020731F9`
 - `0x0207450E..0x0207458A`
@@ -152,7 +160,7 @@ Those readings should be compared against:
 - `slot+0x2056..0x20D2`
 - `slot+0x2110`
 
-Until that is done, the practical project use is:
+The recommendation at that time was:
 
 - use `0x0D41` and the early `0x2056` segment fingerprints as template
   selection signals only

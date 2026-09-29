@@ -1,5 +1,9 @@
 # DS Runtime RAM Crosswalk
 
+This is a bounded evidence record, not the current capability list. Use the
+[mapping matrix](../overview/mapping-matrix.md) for ownership and the
+[research index](README.md) for related investigations.
+
 This note promotes derived findings from a normal melonDS DS cartridge-save
 load. Raw saves, ROMs, screenshots, and RAM dumps remain ignored under
 `local-data/`.

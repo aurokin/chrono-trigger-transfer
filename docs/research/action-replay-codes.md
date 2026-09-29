@@ -1,4 +1,14 @@
-# Stream 4: Action Replay DS Code Mining
+# Action Replay DS Code Findings — Historical
+
+This completed US-code survey retains its original labels and search seeds.
+Those labels are not field semantics: the old six-character and `0x1F`-byte
+tech descriptions below are incomplete, and the NG+ label does not establish a
+save field. Current character/tech evidence is in
+[character validation](../implementation/character-fidelity-validation.md);
+DS `0x0D41` has joined-mask evidence in
+[progress validation](../implementation/progress-validation.md). “Stream 1”
+below refers to the historical [NDS investigation](nds-rom-analysis.md), not
+an active parallel work queue. The [research index](README.md) provides navigation.
 
 This stream is now past the planning stage. The initial public-code pass is
 complete enough to be useful, and its current value is narrower than the
@@ -243,6 +253,6 @@ Its useful outputs are now:
 - one negative result: public CT DS AR listings are evidence-poor for
   story/event and era semantics
 
-That is enough to keep the stream in the research program, but only as a
-supporting input to NDS ROM analysis rather than as an independent path to
-field promotion.
+These findings remain supporting inputs to specific ROM or runtime questions.
+No further open-ended AR mining is scheduled, and the labels do not independently
+authorize field promotion.

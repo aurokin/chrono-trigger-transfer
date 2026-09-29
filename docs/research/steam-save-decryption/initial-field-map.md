@@ -1,5 +1,11 @@
 # Steam Save Initial Field Map
 
+Historical archive evidence; this stream is deferred. Start with the
+[Steam research summary](README.md) for its current boundary and the
+[restart protocol](plan.md) only if this work is selected again. Local paths,
+“current” observations and proposed next steps below refer to the recorded
+pass, not a fresh check of this machine.
+
 This note records the first repo-owned field anchors recovered from the
 archived Chrono Trigger Steam save corpus after validating the executable-
 derived outer decrypt path.
@@ -15,7 +21,7 @@ decryption or stable repeated offsets belong here.
   `local-data/agent-ingest/claude-findings/saves/steam/meta.bin`
   and `common.bin`
 - Local game executable:
-  [Chrono Trigger.exe](/home/auro/.var/app/com.valvesoftware.Steam/.local/share/Steam/steamapps/common/Chrono%20Trigger/Chrono%20Trigger.exe)
+  `/home/auro/.var/app/com.valvesoftware.Steam/.local/share/Steam/steamapps/common/Chrono Trigger/Chrono Trigger.exe` (historical Linux path)
 - Local Steam crypto reference:
   [ChronoCrypto.cpp](../../../local-data/references/ChronoMod/ChronoCrypto.cpp)
 

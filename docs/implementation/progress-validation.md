@@ -1,7 +1,9 @@
 # Progress Validation
 
-CT-012 has confirmed save layouts and a narrow Cathedral checkpoint experiment,
-and opt-in experimental profiles for its recorded save families. Default
+[Evidence guide](evidence-guide.md) · [Current project status](../overview/project-status.md)
+
+CT-012 has confirmed save layouts and bounded Cathedral and rescue checkpoint
+profiles for recorded save families. Default
 conversion still preserves story, location, and party availability.
 Read-side confidence, bounded runtime evidence, and general write ownership are separate.
 
@@ -18,6 +20,10 @@ Read-side confidence, bounded runtime evidence, and general write ownership are 
   battle-result scratch.
 - [Checkpoint runtime experiment](cathedral-checkpoint-validation.md): guarded
   SNES → DS → SNES continuation using original pre-event templates.
+- [Rescue checkpoint acceptance](rescue-progression-evidence.md): guarded
+  post-farewell transport, Marle recovery and Cathedral revisits.
+- [Fair-history evidence](fair-history-validation.md): separate bounded cat/candy
+  and Silver Points capabilities; household state remains preserved.
 - [Earlier gameplay round trip](converted-gameplay-validation.md): character,
   tech, battle, and save/reload evidence with its separate fixture limitations.
 
@@ -31,7 +37,7 @@ All offsets are slot-local. Confirmed layouts do not authorize arbitrary writes.
 | Current map | `0x5F3`, u16 | `0x428`, u16 | Read; preserve target on conversion |
 | Starting X/Y | `0x5F5/0x5F6`, u8 each | `0x42A/0x42B`, u8 each | Experimental profile writes tested same-map X/Y; defaults preserve |
 | Starting facing | `0x5F7` | `0x42C` candidate | Preserve target |
-| Story counter | `0x603` | `0x228` | Experimental profile writes tested recruitment counter; defaults preserve |
+| Story counter | `0x603` | `0x228` | Cathedral/rescue profiles write their recorded stage; defaults preserve |
 | Full roster | `0x580..0x588` | `0xD38..0xD40` | Defaults reorder the same active members; experimental profile writes recorded nine-entry roster |
 | Joined characters | `0x5AF`, upper seven bits | `0xD41`, upper seven bits | Experimental profile writes recorded mask; defaults preserve |
 | Organ flag | `0x702`, bit `0x10` | `0x327`, bit `0x10` | Experimental profile transports recorded open/closed state; defaults preserve |
@@ -76,13 +82,19 @@ organ-only game save changes exactly this one event byte, matching read-only RAM
 
 Full roster, joined state, character/tech state, and names must remain coherent
 with the counter. An isolated chapter-counter write is not a supported migration.
-Seven unchanged cross-platform event-buffer differences also remain preserved.
+Those early pairs retained seven cross-platform event-buffer differences; later
+pickup audits established the three additional owned flags described below.
 
 ## Experimental checkpoint ownership
 
 The `cathedral_experimental` profiles in both directions own the counter,
-organ bit, nine roster entries, joined mask, and tested same-map X/Y only for
-recognized native checkpoint families. Fingerprints bind the complete selected
+organ bit, three audited source pickup flags, nine roster entries, joined mask,
+and tested same-map X/Y only for recognized checkpoint families. References
+distinguish independently played sources from accepted converted descendants.
+The separate `rescue_experimental` profiles also couple their recorded farewell,
+Hall, conveyor and puzzle state; their exact ownership is in the
+[rescue report](rescue-progression-evidence.md#independent-ds-checkpoint-and-admission).
+Fingerprints bind the complete selected
 slot after masking documented variable player fields, the DS checksum, and battle
 scratch, SNES saved RNG, and validated ordinary bag entries. Ordered SNES key
 state, the DS key array, unowned tech bits, unknown character bytes, secondary location

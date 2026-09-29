@@ -1,5 +1,7 @@
 # Cathedral Rescue Progression Evidence
 
+[Evidence guide](evidence-guide.md) · [Current project status](../overview/project-status.md)
+
 The rescue checkpoint has separate opt-in experimental profiles. Independent
 [SNES scene evidence](../../data/snes_rescue_scene_evidence.json) and
 [DS scene evidence](../../data/ds_rescue_scene_evidence.json) identify matching

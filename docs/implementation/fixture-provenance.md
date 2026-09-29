@@ -1,12 +1,14 @@
 # Fixture Provenance Workflow
 
+[Evidence guide](evidence-guide.md) · [Current project status](../overview/project-status.md)
+
 This workflow is for any local or public save file we want to rely on for:
 - parser regression
 - byte-preservation checks
 - controlled exploration
-- later DS mapping tickets
+- mapping and gameplay-validation work
 
-Do not commit raw save files into the repo by default. Keep them under `local-data/saves/`
+Never commit raw save files. Keep them under ignored `local-data/` directories
 and promote what they prove into docs, tests, and manifests.
 
 ## Stable Commands
@@ -72,7 +74,7 @@ family. Current valid values are:
 4. Run `validate-fixture-manifest` before relying on the fixture in tests or docs.
 5. Promote the evidence:
    - update [research-summary.md](../reference/research-summary.md) if the source changes confidence
-   - update [real-save-validation.md](real-save-validation.md) or [open-questions-and-experiments.md](open-questions-and-experiments.md) when the fixture proves something specific
+   - update the relevant domain report in the [evidence guide](evidence-guide.md) when the fixture proves something specific; preserve earlier reports' historical boundaries
    - add regression coverage only for facts the fixture actually confirms
 
 For controlled pairs, also:
@@ -91,20 +93,23 @@ Use `usage` to separate:
 - `regression`: safe to depend on for stable parser/preservation tests
 - `exploration`: useful for research, but not strong enough to anchor a stable contract
 
-## Current Direction
+## Existing corpus and new experiments
 
-The first high-value use of this workflow is public SNES raw `.srm` intake.
-That work is unblocked now and does not require widening the DS writer/planner ownership boundary.
+Public SNES raw `.srm` intake and DS archive analysis supplied the initial
+regression corpus. New experiments should follow the [roadmap](../overview/roadmap.md)
+and use controlled native actions, normal saves and fresh-process reloads.
+More uncontrolled archive files alone do not establish new write ownership.
 
 The current local seed set lives at:
 - `local-data/saves/chrono-trigger-snes/public-archives/fixtures.manifest.json`
 
-Imported agent-working folders should be mirrored into `local-data/agent-ingest/`
-before the originals are deleted. The Claude-derived corpus is the current example:
+Imported working evidence belongs under ignored `local-data/agent-ingest/`.
+Keep existing originals unless their owner explicitly authorizes removal.
+The earlier imported corpus is indexed at:
 - `local-data/agent-ingest/claude-findings/ingest-audit.md`
 - `local-data/agent-ingest/claude-findings/saves/fixtures.ds.manifest.json`
 - `local-data/agent-ingest/claude-findings/saves/fixtures.snes.manifest.json`
 
-For DS controlled-fixture families, the current preferred experiment ids are:
-- `progress-map-vs-story`
-- `status-mp`
+Use a specific family ID for each new controlled experiment. The earlier
+`progress-map-vs-story` method remains reusable; `status-mp` is a historical
+discovery family, resolved by the later runtime mapping evidence.

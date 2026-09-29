@@ -1,10 +1,17 @@
 # DS Template Catalog
 
-This note defines the first curated DS template pool for playable migration.
+This reference describes the curated DS anchors used by `rank-ds-templates` and
+`auto-snes-to-ds`. Ranking, selection policy and post-write band checks are
+implemented. They compare preserved progression anchors; they do not establish
+gameplay fidelity or transfer source story state.
 
-It is intentionally conservative. The goal is not to catalog every checksum-
-valid DS slot in the archive. The goal is to define the candidate set that
-template ranking and selection are allowed to treat as real migration anchors.
+For commands, start with the [operator guide](operator-guide.md#catalog-assisted-forward-workflow).
+For demonstrated gameplay and remaining work, see [project status](../overview/project-status.md)
+and the [roadmap](../overview/roadmap.md).
+
+Only metadata ships in the repository. The referenced raw save files must exist
+locally under ignored `local-data/` paths. A fresh clone cannot run auto-selection
+without those payloads; manual conversion accepts the user's own destination save.
 
 Machine-readable source of truth:
 
@@ -19,6 +26,11 @@ Supporting evidence:
 
 ## Selection Roles
 
+The words `trusted` and `primary` below are catalog classifications, not claims
+that these archive saves have completed the project's gameplay acceptance gates.
+Selection policy can still require an override for a catalog-trusted anchor,
+notably the conditional final-approach family.
+
 - `primary`: preferred anchor for a band when ranking has an equally plausible
   same-band choice
 - `alternate`: trusted same-band fallback that can still participate in ranking
@@ -29,13 +41,13 @@ Supporting evidence:
 
 - `family_id` groups candidates that come from the same underlying save file or
   fixture family
-- the catalog now also carries top-level family metadata, including family-wide
+- the catalog carries top-level family metadata, including family-wide
   notes and any tracked same-band ranking cues
-- ranking now prefers distinct `family_id` values within the same score tier
+- ranking prefers distinct `family_id` values within the same score tier
   before it surfaces multiple near-duplicate slots from the same file
 - this does not change the best candidate for auto-pick; it makes the ranked
   list more useful when comparing the top few options
-- for `late_open_hub`, family metadata now distinguishes:
+- for `late_open_hub`, family metadata distinguishes:
   - broad corroborated slotsets like `dethguild`
   - clean three-slot corroboration like `18394`
   - cross-region corroboration like `gbatemp_jp`
@@ -45,7 +57,7 @@ Supporting evidence:
 
 - `active_party` records the normalized DS party shape for each curated
   template slot
-- ranking now uses this as one of its strongest same-band tie breakers
+- ranking uses this as one of its strongest same-band tie breakers
 - rank output exposes both `source_party` and per-candidate `party_match`, so
   operators can see when a candidate wins because its active party is an exact
   or near match for the SNES source slot
@@ -68,7 +80,7 @@ Current profiles:
   current mixed-era `18484` before-state outlier
 - `present_secondary_supporting`: supporting-only sparse anchor
 
-These profiles now inform default template-selection policy and report output.
+These profiles inform default template-selection policy and report output.
 They are still not new direct write ownership for map, position, era, or story
 bytes, and they do not yet change compatibility scoring.
 
@@ -133,8 +145,8 @@ Why:
 - `474 @ (11, 60)` is the clearest current final-approach family
 - the recurring era-3 `18485` / `18486` / `18490` family is safer than the
   staged `18484` before-state outlier
-- it is good enough for preserved-template endgame migration, even though era
-  semantics inside that family are still unresolved for writes
+- selection remains conditional; catalog agreement does not establish endgame
+  continuation, and era semantics remain unresolved for writes
 
 ### Present Secondary
 
@@ -166,10 +178,16 @@ Why:
 - source-side SNES progression bands remain planning signals; this catalog does
   not widen DS write ownership for world, era, map, position, or story bytes
 
-## Next Step
+## Validation and future changes
 
-This catalog is the input for the next code-bearing phase:
+Run `uv run ct-convert validate-ds-template-catalog` before relying on local
+payloads. It checks the tracked claims against available save bytes; use
+`--root <path>` when resolving them outside the repository root. This is a
+metadata/parse check, not a game load or save/reload test.
 
-- build a template candidate model
-- rank multiple templates for one SNES source slot
-- validate the emitted output as "playable but template-dependent"
+The current pool contains 25 slots across four progression bands. Expanding it
+requires provenance and corroborated map, position, party and band metadata.
+Promoting an anchor to a gameplay-supported scenario additionally requires the
+normal gameplay and fresh-reload evidence described in the
+[runtime validation contract](runtime-reload-validation.md). The campaign and
+character priorities in the roadmap remain separate from catalog ranking.

@@ -1,7 +1,10 @@
 # Real-Save Validation
 
-This document records what the current Chrono Trigger DS adapter has been validated
-against using real raw `.sav` files from both local captures and public fixture intake.
+[Evidence guide](evidence-guide.md) · [Current project status](../overview/project-status.md)
+
+This historical adapter/corpus report records raw `.sav` acceptance and party
+decoding from local captures and public fixture intake. It is not the current
+field-ownership checklist; use the [mapping matrix](../overview/mapping-matrix.md).
 
 It began as the raw-adapter gate needed to unblock wrapper work. It now also
 records the evidence that closed CT-009 and verified active-party roster ordering.
@@ -64,10 +67,16 @@ These are now classified in the local Stream A disposition note:
 
 ### Slot-Level Behavior
 
-Across all current real fixtures:
-- slot 1 is checksum-valid and warning-free
-- slots 2 and 3 are checksum-invalid, placeholder-like, and safely preserved as non-usable data
-- the adapter keeps unknown/placeholder content explicit instead of silently normalizing it into a usable save
+The initial early and party-order fixtures had:
+
+- a checksum-valid, warning-free slot 1
+- checksum-invalid, placeholder-like slots 2 and 3, safely preserved as non-usable data
+
+The adapter keeps unknown/placeholder content explicit instead of silently
+normalizing it into a usable save.
+
+The expanded public corpus also contains populated later slots, including the
+Japanese slot-2 party listed below. The initial slot pattern is not universal.
 
 ### Confirmed Field Extraction on Real Saves
 
@@ -114,9 +123,9 @@ That pair was not enough by itself, but the later public corpus filled in the re
 
 Result: CT-009 is now closed for active-party decoding and writing. The remaining open work near this region is the meaning of adjacent unknown metadata, not the party-byte roster order.
 
-## Explicit Boundaries
+## Boundaries at the original adapter gate
 
-The following remain unresolved and are intentionally deferred:
+The original gate deferred these semantic questions to later work:
 
 - semantics of the unknown slot-local bytes near the party/resource region
 - semantics of the tail bytes outside the visible slot region
@@ -142,11 +151,11 @@ Completed since the original adapter gate:
 
 Current status after later follow-on work:
 - `CT-010` is integrated for the item crosswalk
-- `CT-011` remains partial: runtime checks corrected HP/MP/level and accuracy/evasion; EXP/next-level distance, growth baselines, and base/effective HP are now mapped; learned-tech/TP gates remain unresolved. See [character validation](character-fidelity-validation.md).
-- `CT-012` is partially integrated; timer, DS map ID, and DS packed position now have read-side extraction on checksum-valid slots, but world/map write splitting, story flags, and era mapping remain unresolved
+- `CT-011` remains partial: HP/MP, level/EXP, growth baselines, supported gear and guarded learned-tech/TP state are implemented. Selected early-party and permanent-strength routes have runtime acceptance; broader behavior remains open. See [character validation](character-fidelity-validation.md).
+- `CT-012` remains partial: timer transport and location reads are implemented, with separate fingerprint-bound Cathedral/rescue profiles. General story/location and era transport remain unresolved. See [progress validation](progress-validation.md).
 
 Dedicated follow-on validation notes now exist for the partially integrated work:
-- [status-block-validation.md](status-block-validation.md)
+- [character-fidelity-validation.md](character-fidelity-validation.md)
 - [progress-validation.md](progress-validation.md)
 
 For the SNES side, the normalized local archive now also carries a shortlist-backed

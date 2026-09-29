@@ -150,8 +150,11 @@ native departure and bounded checkpoint save/reload evidence. This encoding
 contract alone does not authorize broader party or progression transport.
 
 Silver Points and Cat Food also exist on SNES at slot `0x655` and `0x662`.
-Both remain target-preserved during conversion; the [fair-history audit](../implementation/fair-history-validation.md)
-records the shared mechanics and unresolved state coupling.
+Default profiles preserve both. Separate guarded
+[Silver Points profiles](../implementation/silver-points-transport-validation.md)
+transfer only the balance between reviewed early-fair families; Cat Food remains
+target-owned. The [fair-history audit](../implementation/fair-history-validation.md)
+records shared mechanics and unresolved household coupling.
 
 ## Confirmed character-name and inventory ranges
 
@@ -262,11 +265,11 @@ default merge/reverse policy remains as described in the
 - item-category block ranges
 - per-item entry size and count field size
 - corrected status subset above, forward item crosswalk, and timer plus mirror
-- map and packed position on the read side; no progression write ownership
+- map and packed position on the read side; only the recorded checkpoint profiles own bounded progression writes
 
 ### Not confirmed enough for production mapping
 - complete semantics of the status blocks at `0x045C + i*96`
-- DS-native story/event flags
+- general DS-native story/event semantics beyond the recorded checkpoint/history profiles
 - cross-version world/era/story mapping and location write safety
 - exact meaning of all bytes before absolute `0x28`
 - exact meaning of any bytes beyond the 3 visible slot blocks
@@ -282,18 +285,13 @@ When writing DS output:
 5. keep the header and unknown tail byte-identical,
 6. if input is `.dsv`, update only the raw save payload before re-wrapping.
 
-## Adapter API recommendation
+## Implementation
 
-```text
-parse_ds_raw(raw_bytes) -> DsSaveFile
-validate_ds_header(raw_bytes) -> ValidationResult
-extract_ds_slot(raw_bytes, slot_index) -> DsSlotView
-patch_ds_slot(raw_bytes, slot_index, patch_plan) -> raw_bytes
-write_ds_slot_checksum(raw_bytes, slot_index) -> raw_bytes
-
-unwrap_dsv(dsv_bytes) -> raw_save_bytes
-wrap_dsv(raw_save_bytes, previous_dsv_footer_or_policy) -> dsv_bytes
-```
+The [DS adapter](../../src/saveconv/games/chrono_trigger/adapters/ds.py) defines
+native parsing and checksum APIs. The [DSV adapter](../../src/saveconv/games/chrono_trigger/adapters/ds_dsv.py)
+handles wrapper validation and rewrapping separately; the
+[writer](../../src/saveconv/games/chrono_trigger/writers/ds_slot_writer.py)
+applies the explicit plan.
 
 ## Capability-profile ownership
 

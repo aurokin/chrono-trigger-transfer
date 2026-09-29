@@ -1,5 +1,7 @@
 # Archive Corpus Summary
 
+[Evidence guide](evidence-guide.md) · [Current project status](../overview/project-status.md)
+
 This note preserves the **2026-04-13 historical tooling output**, not a live
 capability report. Counts and parser confidence below describe that run.
 [Runtime checks](runtime-mapping-corrections.md) later corrected HP/MP/level,
@@ -21,10 +23,10 @@ This run predates the newer compare-report aggregate fields for
 summary after the next controlled-pair intake if you need corpus-level counts
 for those newer diagnostics.
 
-This is the repo-owned aggregate view for archive-only evidence. Per-family
+This is the preserved aggregate view for that archive-only run. Per-family
 notes like `status-mp-archive-pass.md` and
-`progress-map-vs-story-archive-pass.md` still matter, but they should feed into
-this summary rather than replace it.
+`progress-map-vs-story-archive-pass.md` explain its original conclusions.
+New experiments should have separate records rather than rewriting this snapshot.
 
 ## Corpus Inventory
 
@@ -158,8 +160,9 @@ The original run established the need for controlled fixtures rather than more
 undirected archive mining. Its MP-discovery blocker is closed by runtime
 observations; its EXP analysis must be re-evaluated with the corrected level
 field. Progression, tech state, combat caches, and remaining name/metadata
-semantics still require narrower experiments. The active priorities are in the
-[implementation plan](implementation-plan.md), not this historical snapshot.
+semantics subsequently gained bounded evidence, with broader behavior still
+open. Current progress and active priorities are in the
+[project status](../overview/project-status.md) and [roadmap](../overview/roadmap.md).
 
 ## Preserved local evidence index
 

@@ -1,5 +1,7 @@
 # Repeated Ordinary Inventory Transport Validation
 
+[Evidence guide](evidence-guide.md) · [Current project status](../overview/project-status.md)
+
 The recorded US saves now carry earned and purchased ordinary items through a
 further SNES → DS → SNES cycle. Normal item use reduced Potion/Tonic quantities,
 and a purchased Shelter transferred to SNES, was consumed there, and remained
@@ -42,7 +44,7 @@ Water on DS.
 
 | Stage | Artifact | Potion/Tonic | Revive | Shelter | Observation |
 |---|---|---:|---:|---:|---|
-| Native SNES starting save | `roundtrip-return-game-saved.srm`, slot 2 | 21 | 2 | 0 | Earlier battle-earned state |
+| Game-written SNES starting save | `roundtrip-return-game-saved.srm`, slot 2 | 21 | 2 | 0 | Earlier converted return and battle-earned state |
 | Cathedral forward conversion | `forward.sav`, slot 1 | 21 | 2 | 0 | Loaded in DS |
 | Normal DS Potion use | `ds-potion-used.sav` | 20 | 2 | 0 | Crono HP 44 → 94 |
 | DS market purchase and save | `ds-shelter-purchased.sav` | 20 | 2 | 1 | Gold 1,820 → 1,670 |
@@ -58,7 +60,7 @@ Shelter increased its count from zero to one and reduced gold by 150. A normal
 save produced `ds-shelter-purchased.sav`.
 
 The reverse conversion used that purchased DS save as source and the previous
-native SNES source as a matched post-organ template, with
+game-written SNES source as a matched post-organ template, with
 `chrono_trigger.snes.source_inventory`. The SNES game loaded Tonic 20, Heal 7,
 Revive 2, and Shelter 1, plus Air Gun, Bandana, Power Glove, and the preserved
 Pendant. The template determines the SNES return position; the ordinary

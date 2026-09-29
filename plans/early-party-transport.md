@@ -1,5 +1,10 @@
 # Early-party converted behavior block
 
+**Completed historical protocol.** The
+[result report](../docs/implementation/early-party-runtime-validation.md) records
+actual acceptance and deviations from this protocol. Use the
+[current roadmap](../docs/overview/roadmap.md) for new work.
+
 Completed September 29, 2026, with recorded evidence qualifications. This is a bounded CT-023 acceptance block for the
 inspected US games, using ordinary native saves and the existing
 `source_inventory` profiles. It does not advance story ownership.
@@ -15,7 +20,7 @@ inspected US games, using ordinary native saves and the existing
 
 The source files and previously checked conversions are recorded in
 [the learning conversion cases](../data/early_party_learning_transport_cases.json).
-New executions freeze their own manifests, CLI plans, reports and outputs under
+The execution froze its manifests, CLI plans, reports and outputs under
 ignored `local-data/runtime-probe/early-party-20260929/`.
 
 ## Direct routes
@@ -82,5 +87,5 @@ are complete. The [results and qualifications](../docs/implementation/early-part
 record 34 normal-save/fresh-reload pairs, five supplemental initial-load
 comparisons, independent reviews and the missing direct SNES Cyclone announcement
 image. The behavior matrix retains the broader open families. Owned runtimes
-are stopped; publication and the user check-in conclude this block before any
-new work starts.
+were stopped and the block was published. The subsequent
+[strength block](character-boost-transport.md) has its own acceptance record.

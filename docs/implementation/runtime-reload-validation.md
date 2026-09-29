@@ -1,5 +1,7 @@
 # Reproducible save-to-runtime checks
 
+[Evidence guide](evidence-guide.md) · [Current project status](../overview/project-status.md)
+
 Run from the repository root:
 
 ```sh

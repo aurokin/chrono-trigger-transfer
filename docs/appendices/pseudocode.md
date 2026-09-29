@@ -1,100 +1,83 @@
-# Pseudocode
+# Conversion Flow and Implementation Pointers
 
-## SNES checksum
+This appendix explains the control flow. Executable byte layouts, checksum
+routines and wrapper parsing live in the linked source; they are not duplicated
+here as a second implementation. Start with the
+[operator guide](../implementation/operator-guide.md) to run a conversion, or
+[canonical IR](../reference/canonical-ir.md) for the data contracts.
 
-Based on the open-source SNES editor. [SRC-06]
+## Template-first flow
 
-```python
-def recompute_snes_checksums(raw: bytearray) -> None:
-    SLOT_SIZE = 0x0A00
-    CHECKSUM_BASE = 0x1FF0
-
-    for slot_index in range(3):
-        slot_start = slot_index * SLOT_SIZE
-        slot_end = slot_start + SLOT_SIZE
-
-        checksum = 0
-        # 16-bit little-endian words across the whole slot
-        for pos in range(slot_end - 2, slot_start - 1, -2):
-            word = raw[pos] | (raw[pos + 1] << 8)
-            if checksum > 0xFFFF:
-                checksum -= 0xFFFF
-            checksum += word
-
-        checksum &= 0xFFFF
-        out = CHECKSUM_BASE + slot_index * 2
-        raw[out] = checksum & 0xFF
-        raw[out + 1] = (checksum >> 8) & 0xFF
+```text
+source save + selected slot       destination template + selected slot
+             │                                  │
+             └──── parse and validate inputs ────┘
+                              │
+                source IR + destination IR
+                              │
+          field planners + capability profile + mismatch policy
+                              │
+               merge plan and resolve decisions
+                              │
+          ┌───────────────────┴────────────────────┐
+       dry run                                  real write
+    plan + report                 validate and apply explicit writes
+                                                  │
+                                   refresh selected slot checksum
+                                                  │
+                                preserve/rebuild wrapper if requested
+                                                  │
+                                   output bytes + conversion report
 ```
 
-## DS slot checksum
+The CLI protects input/output paths and stages artifact writes after conversion.
+A planner can decode more than its profile permits it to write. Error-level
+issues or unresolved decisions prevent writer application; a successful write
+still does not prove gameplay continuation. Default story and location remain
+with the destination template.
 
-Based on the DS save editor source. [SRC-07]
+## Source of truth by operation
 
-```python
-def recompute_ds_slot_checksum(raw: bytearray, slot_index: int) -> None:
-    SLOT_BASE = 0x28
-    SLOT_SIZE = 0x2800
+| Operation | Implementation |
+|---|---|
+| Direction-neutral IR | [`ChronoTriggerIr`](../../src/saveconv/games/chrono_trigger/ir.py) |
+| Forward orchestration | [`SnesToDsDirection.execute_conversion`](../../src/saveconv/games/chrono_trigger/directions/snes_to_ds.py) |
+| Reverse orchestration | [`DsToSnesDirection`](../../src/saveconv/games/chrono_trigger/directions/ds_to_snes.py) |
+| Profile ownership | [`CapabilityProfile`](../../src/saveconv/core/policies/capability_profiles.py) |
+| Plan composition | [`merge_plans`](../../src/saveconv/core/plans/merge.py) |
+| Decision resolution | [`resolve_conversion_plan`](../../src/saveconv/core/plans/resolve.py) |
+| DS slot patching | [`DsSlotWriter.apply_plan`](../../src/saveconv/games/chrono_trigger/writers/ds_slot_writer.py) |
+| SNES slot patching | [`SnesSlotWriter.apply_plan`](../../src/saveconv/games/chrono_trigger/writers/snes_slot_writer.py) |
+| CLI path protection and staged output | [`cli.py`](../../src/saveconv/cli.py) |
 
-    start = SLOT_BASE + slot_index * SLOT_SIZE
-    checksum = sum(raw[start + 0x04 : start + SLOT_SIZE])
+## Checksums and addressing
 
-    raw[start + 0x00] = checksum & 0xFF
-    raw[start + 0x01] = (checksum >> 8) & 0xFF
-    raw[start + 0x02] = (checksum >> 16) & 0xFF
-    raw[start + 0x03] = (checksum >> 24) & 0xFF
-```
+[SNES adapter](../../src/saveconv/games/chrono_trigger/adapters/snes.py)
+`compute_slot_checksum` implements the folded 16-bit word checksum. The writer
+uses `write_snes_slot_checksum` for the selected slot; it does not recompute or
+repair the other slots. All SNES template slots must already be checksum-valid.
 
-## DeSmuME `.dsv` unwrap
+[DS adapter](../../src/saveconv/games/chrono_trigger/adapters/ds.py)
+`compute_slot_checksum` sums bytes after the slot's four-byte checksum field.
+`write_ds_slot_checksum` refreshes only the selected slot. `ds_abs` converts a
+validated zero-based slot index and local offset to a file offset. Use the
+[SNES format reference](../reference/file-format-snes.md) and
+[DS format reference](../reference/file-format-ds.md) for layout details.
 
-Based on DeSmuME’s documented footer format. [SRC-13]
+These routines establish container consistency, not semantic equivalence or
+successful game loading.
 
-```python
-DSV_COOKIE = b"|-DESMUME SAVE-|"
+## DeSmuME wrappers
 
-def unwrap_dsv(dsv: bytes) -> bytes:
-    cookie_pos = dsv.rfind(DSV_COOKIE)
-    if cookie_pos < 0:
-        raise ValueError("not a DSV file")
+[`DsDsvAdapter`](../../src/saveconv/games/chrono_trigger/adapters/ds_dsv.py) parses
+the terminal footer and preserves wrapper metadata/extra bytes when rewrapping.
+`classify_dsv_candidate` distinguishes valid wrappers, raw false positives and
+ambiguous candidates; forward direction orchestration handles the explicit
+`--template-raw` / `--template-dsv` hints. A recognizable malformed wrapper must
+not silently become raw data. Searching for a cookie anywhere in a buffer and
+slicing at a guessed offset is insufficient.
 
-    footer_start = cookie_pos - 24  # 6 u32 fields before the 16-byte cookie
-    padded_size = int.from_bytes(dsv[footer_start + 4 : footer_start + 8], "little")
-
-    if padded_size <= 0 or padded_size > len(dsv):
-        raise ValueError("invalid DSV padded_size")
-
-    return dsv[:padded_size]
-```
-
-## DS local-to-absolute address helper
-
-Based on `SaveData.cs`. [SRC-07]
-
-```python
-def ds_abs(slot_index: int, local_offset: int) -> int:
-    return 0x28 + slot_index * 0x2800 + local_offset
-```
-
-## Template-first patch flow
-
-```python
-def convert_snes_slot_to_ds_template(snes_raw, snes_slot, ds_template_raw, ds_slot):
-    snes = parse_snes_file(snes_raw)
-    ds = parse_ds_raw(ds_template_raw)
-
-    ir = extract_snes_slot_ir(snes, snes_slot)
-    plan = build_patch_plan(ir, policy="compatible")
-
-    out = bytearray(ds.raw_bytes)
-
-    apply_name_patch(out, ds_slot, plan)
-    apply_epoch_name_patch(out, ds_slot, plan)
-    apply_money_patch(out, ds_slot, plan)
-    apply_save_count_patch(out, ds_slot, plan)
-
-    if plan.enable_party:
-        apply_party_patch(out, ds_slot, plan)
-
-    recompute_ds_slot_checksum(out, ds_slot)
-    return bytes(out)
-```
+Changing the output container is separate from changing save-slot ownership.
+The raw slot writer works on normalized destination bytes; wrapper handling
+surrounds that step. Runtime acceptance remains a separate
+[save/reload validation](../implementation/runtime-reload-validation.md).

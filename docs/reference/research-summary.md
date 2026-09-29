@@ -1,258 +1,76 @@
 # Research Summary
 
-This document turns the collected research into actionable engineering conclusions.
+The research established a working template-based converter in both directions.
+The remaining problem is proving faithful behavior across more of the shared
+campaign, not finding a first usable save or building a second writer. Start
+with [project status](../overview/project-status.md) for validated progress and
+the [roadmap](../overview/roadmap.md) for priorities.
 
-## Source quality tiers used here
+## What the research established
 
-### Tier A — official / primary
-- Nintendo product page for Chrono Trigger DS. [SRC-01]
-- Square Enix product page. [SRC-02]
-- DeSmuME format documentation for `.dsv`. [SRC-13]
+| Finding | Engineering result | Current authority |
+|---|---|---|
+| Both versions have understood slot containers and checksums | Patch one selected slot in an existing destination save | [SNES format](file-format-snes.md), [DS format](file-format-ds.md) |
+| DeSmuME `.dsv` wraps a raw DS payload | Handle the wrapper separately from game state | [Conversion strategy](../overview/conversion-strategy.md) |
+| Shared names, character fields, tech state and item IDs have corroborated mappings | Both writers transfer their confirmed, representable subsets with guards | [Mapping matrix](../overview/mapping-matrix.md) |
+| Archive correlation alone misidentified HP/MP, level and combat fields | Runtime and ROM evidence supersede the old status interpretation | [Runtime corrections](../implementation/runtime-mapping-corrections.md), [character validation](../implementation/character-fidelity-validation.md) |
+| Controlled native scenes identify bounded story, roster and pickup transitions | Experimental profiles transport only recognized checkpoint families | [Cathedral validation](../implementation/cathedral-checkpoint-validation.md), [rescue evidence](../implementation/rescue-progression-evidence.md) |
+| Fair choices and resources affect later consumers | Validate event history and resource behavior separately, including converted continuations | [Fair-history validation](../implementation/fair-history-validation.md) |
+| Unknown and DS-only state remains | Preserve all bytes outside explicit plan ownership | [Mismatch policy](../implementation/mismatch-policy.md) |
 
-### Tier B — open-source tooling with inspectable code
-- SNES save editor source (`mcred/chrono-trigger-save-editor`). [SRC-06]
-- SNES SRAM editor source (`codergal6502/EpochEditor`). [SRC-17]
-- DS save editor source (`turtle-insect/ChronoTrigger`). [SRC-07] [SRC-08] [SRC-09] [SRC-10] [SRC-11] [SRC-12]
-- `.dsv` conversion script (`j-tai/dsv2sav`). [SRC-18]
+Confirmed offsets, implemented writes and observed gameplay are different kinds
+of evidence. A parser accepting a save does not prove that its story state is
+compatible with another save. A successful bounded continuation does not certify
+the full campaign.
 
-### Tier C — community reverse-engineering and guides
-- Data Crystal SNES technical pages. [SRC-03] [SRC-04] [SRC-05]
-- GameFAQs Arena guide. [SRC-14]
-- Chrono Compendium event-flag note. [SRC-15]
+## How to read the evidence
 
-### Tier D — public fixture archives
-- RetroMaggedon SNES save archive. [SRC-19]
-- FantasyAnime SNES save archive. [SRC-20]
-- Zophar Chrono Trigger save archive. [SRC-21]
-- GameFAQs Chrono Trigger DS save listing. [SRC-22]
-- The Tech Game Chrono Trigger DS save listing. [SRC-23]
-- Deth Guild direct Chrono Trigger DS raw save. [SRC-24]
+Use the [sources register](sources.md) for external source IDs. Official product
+pages establish version context; emulator documentation establishes wrapper
+behavior. Inspectable editor code and community maps supplied early offset
+leads. They are not authoritative where later ROM consumers or controlled
+gameplay contradict them. Public saves supply parser and preservation cases,
+but edited or chapter-labelled archives cannot establish single-variable
+semantics on their own.
 
-## Chrono Trigger DS save sample hunt status
+The [research index](../research/README.md) separates reusable findings,
+historical investigations and deferred work. The
+[field-family scoreboard](../implementation/reverse-engineering-scoreboard.md)
+links current boundaries to their evidence. The
+[question catalog](../implementation/open-questions-and-experiments.md) keeps
+unresolved questions separate from completed discovery tasks.
 
-We checked public GitHub codebases, issue/search surfaces, and archive/download pages for machine-usable Chrono Trigger DS save samples. The outcome so far is:
+## Corpus status and provenance
 
-- no repo-embedded DS save samples were found in the inspected save-editor / converter repositories
-- no usable GitHub issue attachment or release-asset sample surfaced during the hunt
-- multiple public raw DS fixtures now exist and have been validated locally
-- archive/catalog pages are still useful because they may yield more controlled fixture variants
+The earlier public-fixture search found usable raw SNES and DS saves. Local
+ingestion includes FantasyAnime and Zophar SNES archives, a Deth Guild DS raw,
+a shared Google Drive DS raw, and raw payloads extracted from GameFAQs Action
+Replay containers. The source register retains those origins; the
+[archive summary](../implementation/archive-corpus-summary.md) records corpus
+membership, normalization and limitations. These are historical acquisition
+results, not promises that external downloads remain available.
 
-### Candidate DS sample pages
+Controlled native and converted saves now provide the stronger behavior
+evidence. Raw saves, ROMs, emulator states, extracted binaries and reference
+checkouts remain ignored under `local-data/`; their public availability does
+not authorize committing them. Commit curated findings, hashes and provenance.
 
-| URL | Artifact type | Directly downloadable? | Reusable in our repo? | Notes |
-|---|---|---|---|---|
-| http://www.dethguild.com/wp-content/uploads/files/misc_games/saves_DS/CHRONO%20TRIGGER%20SQUARE%20ENIX_01.sav | Raw DS `.sav`, 65,536 bytes | Yes | Yes | Best public DS fixture found so far. Downloaded locally, validated by `probe-fixture`, and currently tracked as an exploration fixture with sibling inspection output. |
-| https://gamefaqs.gamespot.com/ds/950181-chrono-trigger/saves | Action Replay Max DS `.dst` and `.duc` save listings | Yes, once the container files are captured and the 500-byte ARDS header is stripped | Yes | We now have locally extracted raw DS saves from multiple GameFAQs entries, including 18484, 18485, 18486, and 18490 as standard 65,536-byte raw fixtures plus larger padded variants that can be trimmed safely. |
-| https://drive.google.com/file/d/17fUixfyTI9gUn52EmLLXJ0pEaO8Gj0JF/view?usp=sharing | Raw DS `.sav` / DraStic-origin battery save, 65,536 bytes | Yes | Yes | Downloaded locally and validated as `ds-raw`. Useful as a public single-populated-slot fixture with custom names. |
-| https://www.thetechgame.com/Downloads/id%3D67023/chrono-trigger-ds-j-r4-save.html | Archived DS save listing / likely save package | Not directly accessible during crawl; the page redirected without exposing a usable file URL | Possibly, if a mirrored download can be recovered | Useful lead, but currently lower confidence than GameFAQs because the page surface was not reachable and the site indicates a registered-user download gate |
+Steam archive decryption succeeded and produced structural leads. Steam
+conversion remains outside the active product, and its inner layout is not
+semantically complete. See the [deferred Steam record](../research/steam-save-decryption/README.md).
 
-### GitHub codebases checked for embedded samples
+## What no longer directs the work
 
-| Repository | What it contributes | Embedded DS save sample found? | Reusable in our repo? |
-|---|---|---|---|
-| `mcred/chrono-trigger-save-editor` | SNES save-editor source and checksum logic | No | Yes, as a format-reference source |
-| `codergal6502/EpochEditor` | SNES editor source confirming slot size, checksum, and offsets | No | Yes, as an independent SNES corroboration source |
-| `turtle-insect/ChronoTrigger` | DS editor source exposing the raw layout and offsets | No | Yes, as the best current DS raw-layout reference |
-| `j-tai/dsv2sav` | `.dsv` wrapper conversion logic | No | Yes, as wrapper-model corroboration |
+- Repeating broad save hunts or archive sweeps is not a prerequisite for a
+  specific controlled experiment.
+- The old proposal to implement a first planner or reverse skeleton is complete.
+- DS EXP is confirmed; the old EXP-versus-level archive grouping used a
+  misidentified level field.
+- DS `0x0D41` has joined-character-mask evidence. The earlier Steam-derived
+  “coarse story gate” label is historical and cannot replace that mapping.
+- Progression bands can guide template selection, but cannot prove story
+  equivalence or justify arbitrary event copying.
 
-## High-confidence conclusions
-
-### 1) The SNES save format is mature enough to parse confidently
-Public technical sources and an open-source save editor agree on:
-- raw SRAM size of 0x2000 bytes,
-- three slots of 0x0A00 bytes each,
-- checksum storage near the end of the file,
-- stable offsets for inventory, party, names, gold, time, world, coordinates, and character blocks. [SRC-03] [SRC-04] [SRC-06]
-
-External corroboration is now stronger than before: `EpochEditor` independently matches the same slot lengths, checksum storage, active-party offsets, save-count offset, gold offset, and empty-party sentinel behavior. [SRC-17]
-
-**Engineering consequence:** the SNES side can be treated as a solved parser problem for an MVP.
-
-### 2) The DS save format is only partially mapped
-The DS save editor source exposes:
-- a recognizable format marker in the file header,
-- a visible-slot base of `0x28`,
-- a slot stride of `0x2800`,
-- a per-slot checksum stored at local offset `0x0000`,
-- several general-field offsets,
-- character-name storage,
-- grouped inventory block ranges. [SRC-07] [SRC-08] [SRC-09] [SRC-10] [SRC-11] [SRC-12]
-
-But the same public sources do **not** provide a complete, authoritative map for:
-- DS story/event flags,
-- precise location fields,
-- DS timer/play-time storage,
-- full character stat block semantics,
-- an audited SNES↔DS item/equipment ID crosswalk.
-
-**Engineering consequence:** a full destructive rewrite of a DS slot is too risky for v1.
-
-For inventory specifically, the earlier crosswalk-only boundary has now moved:
-the default `chrono_trigger.ds.default` migration profile implements deterministic,
-template-aware writes for the five ordinary DS category arrays when a target
-template inventory decodes cleanly. The key-item array remains byte-identical
-with template story state; differing source key quantities are reported as losses.
-DS-exclusive items and ambiguous template state still stay preserve-target.
-
-### 3) `.dsv` is a wrapper, not the canonical DS payload
-DeSmuME documents its `.dsv` as raw save data plus emulator-specific footer data, and explicitly says game data starts at offset `0x0000`. An independent conversion script (`dsv2sav`) and public converter tooling corroborate the same wrapper model in practice. [SRC-13] [SRC-18]
-
-**Engineering consequence:** normalize `.dsv` to raw `.sav` internally, and re-wrap only on output if needed.
-
-### 4) Chrono Trigger DS has DS-only content that should not be stomped
-Nintendo’s official DS page confirms DS-only additions such as a new dungeon, DS Wireless Play, touch-screen support, and classic mode. [SRC-01] Community material around the Arena also shows extra gameplay state that is treated differently from the normal main-game flow. [SRC-14] Chrono Compendium additionally notes that DS/Steam versions have a separate block for new variables/event flags beyond the original memory space. [SRC-15]
-
-**Engineering consequence:** preserve unknown DS bytes and DS-only state byte-for-byte unless a field is specifically mapped and tested.
-
-### 5) Public fixture archives are now available for SNES-side hardening
-Multiple public raw SNES save archives are usable as regression inputs after local validation. The highest-value candidate fixtures are:
-- RetroMaggedon SNES save zips. [SRC-19]
-- FantasyAnime raw `.srm` save sets. [SRC-20]
-- Zophar raw `.srm` fixtures on the Chrono Trigger save list. [SRC-21]
-
-These archives can strengthen byte-preservation and parser/regression coverage without changing the ship target or requiring manual save generation.
-
-The normalized local archive now has a shortlist-backed SNES working subset:
-- the baseline public seeds remain in `fixtures.snes.manifest.json`
-- the FantasyAnime chapter saves now give clean early, midgame, late, Black Omen,
-  and Lavos progression coverage
-- the Zophar `bester` save adds a useful mixed valid/invalid-slot edge case
-
-**Engineering consequence:** SNES hardening no longer needs blind archive mining
-before it can produce useful regression work.
-
-### 6) Public DS fixtures now exist as a small raw-save corpus, but controlled DS evidence is still thinner
-Public DS save listings and small archive entries exist on GameFAQs and The Tech Game. [SRC-22] [SRC-23]
-More importantly, the research pass now yielded several locally validated public DS raw fixtures:
-- one live direct-download raw Chrono Trigger DS `.sav` from Deth Guild, [SRC-24]
-- one public Reddit/Google Drive binary that validates locally as `ds-raw`, [SRC-25]
-- and multiple raw saves extracted from public GameFAQs Action Replay `.duc` / `.dst` containers. [SRC-22]
-- the current locally preserved Claude-derived mirror now also retains the surrounding Steam corpus,
-  conversion notes, and source inventories under `local-data/agent-ingest/claude-findings/`
-  so the original ad hoc working folder is no longer the only source of that evidence.
-
-**Engineering consequence:** DS work is no longer blocked on the existence of any public raw fixture; it is blocked on getting the right variety of controlled fixtures for specific mapping questions.
-
-The normalized local archive has now been dispositioned more explicitly:
-- the current canonical DS analysis subset is the 64 KB raw corpus tracked by
-  `local-data/agent-ingest/claude-findings/saves/fixtures.ds.manifest.json`
-- that canonical subset now includes the trimmed GameFAQs raws `18311`, `18394`,
-  and `22851` after probe/inspect validation
-- the extracted DeSmuME flash image is preserved as a clean empty template/support
-  artifact, and a final savestate carve pass did not surface any additional usable
-  gameplay save beyond that erased flash blob
-- the Steam `.bin` corpus is now an active research input rather than future
-  inventory only, because executable-derived outer decryption works on the
-  archived slot saves and on `meta.bin`
-- the broader SNES chapter corpus is now explicitly a live regression-hardening
-  input rather than just archival preservation
-- a broader CT-012 compare sweep over the expanded DS corpus did not yield a
-  cleaner story-only hotspot than the original `18484 -> 18485` pair, which
-  suggests the current archive is near-exhausted for story/event narrowing
-  without better controlled fixtures
-
-## Important derived conclusions
-
-These are not direct quotes from any one source; they are engineering inferences from the source set.
-
-### A) Use a DS template save
-Because the DS file contains known slot-local data plus unknown/opaque data, the converter should require a known-good template DS save and modify only one target slot inside it.
-
-### A1) Prefer progression-band-aware templates over blind story-byte guesses
-The current archive is now strong enough to cluster DS saves into a few coarse
-progression/template bands even though story/event ownership remains incomplete.
-
-**Engineering consequence:** the next user-facing bridge should be a
-progression-band-aware template workflow rather than more blind CT-012 byte
-hunting. Preserve unresolved DS story/event bytes from a compatible template,
-then migrate owned player-state fields onto it.
-
-The new missed-value pass sharpened one more conclusion: the SNES chapter corpus
-already carries stable source-side `world_raw` clusters and spawn coordinates
-that should feed the same progression model. The biggest remaining leverage is
-therefore not more DS-only template UX, but a shared SNES↔DS coarse
-progression-band model plus a portability-first matrix for high-value unresolved
-fields.
-
-### B) Current transport boundary
-
-Both conversion directions have template writers. The default SNES → DS profile
-writes names, party, resources, corrected character fields including HP/MP,
-EXP/next-level distance, growth baselines and combat stats, template-aware
-inventory, timer, and guarded coupled tech/TP/magic state. Story/location and
-party availability remain template state. Party writes only reorder the same
-unique active members.
-Reverse conversion now owns shared character and ordinary inventory fields; consult
-the [mapping matrix](../overview/mapping-matrix.md).
-
-Runtime cartridge-load observations disproved the old status map. The former
-level/level-copy pair is max/current MP; level is `u8 +0x19`, HP ordering is
-reversed from the old claim, and accuracy/evasion use different offsets. The
-old EXP-versus-level corpus comparisons must be reassessed. See
-[runtime mapping corrections](../implementation/runtime-mapping-corrections.md).
-The original observations are retained in the superseded status/MP/EXP archive
-notes, but their interpretations cannot justify new writes.
-
-Recent corpus-wide CT-012 tightening adds two practical conclusions:
-- DS map ID and packed position now have enough corroboration to be promoted on
-  the read side for checksum-valid slots.
-- the era candidate at `0x204A` is still useful but not stable enough to
-  promote, because map `474` still appears with both era values `2` and `3`
-  even after expanding the corpus to 25 checksum-valid slots.
-
-### D) Planner and writer work is now better grounded than the remaining DS reverse engineering
-The external research materially reduces source risk for:
-- SNES planner inputs,
-- DS `.dsv` unwrap/rewrap support,
-- safe template-first orchestration.
-
-But it does **not** eliminate the need for local controlled fixtures for:
-- DS party verification,
-- DS item dictionaries,
-- DS status blocks,
-- DS story/location mapping.
-
-### C) Preserve every unowned byte
-The writer should follow a strict ownership model:
-- if the converter did not intentionally map the byte, it must preserve the byte.
-
-## Risk register
-
-### Low risk
-- SNES slot parsing
-- SNES checksum writing
-- DS `.dsv` wrapper strip/add
-- DS slot checksum writing
-- DS field patching for already-confirmed offsets
-
-### Medium risk
-- SNES name decoding edge cases
-- party ID crosswalk confirmation on DS
-- Unicode/Shift_JIS truncation rules
-
-### High risk
-- DS inventory conversion without confirmed DS ID dictionaries
-- DS stat conversion without field map
-- event/story remapping
-- generating a DS save from scratch
-
-## Recommendation to the coding agent
-
-Treat this project as two deliverables:
-
-### Deliverable 1 — safe converter
-Implement the template-first field transplant and testing harness.
-
-### Deliverable 2 — reverse-engineering platform
-Add controlled-diff tooling and fixture generation so that remaining DS offsets can be mapped systematically.
-
-That sequencing keeps the first delivery useful while making later expansion much easier.
-
-## Immediate planning impact
-
-This source pass does not close the remaining DS semantic questions, but it does strengthen the basis for:
-- proceeding with field planners and capability profiles (`CT-005`)
-- keeping `.dsv` handling as a dedicated wrapper layer
-- optionally tightening SNES reference docs and invariants further using `EpochEditor` as an independent cross-check
-- hardening SNES-side regression coverage with public raw save fixtures
-- treating DS save-file hunting as a source of better controlled variants rather than as a blocker on any public DS raw fixture at all
+Further mappings should follow the
+[controlled research methods](../implementation/reverse-engineering-plan.md)
+and answer a concrete fidelity question from the active roadmap.

@@ -2,8 +2,10 @@
 
 Chrono Trigger SNES ↔ DS transport is the active product. Both directions use
 the existing adapter → IR → planner → explicit plan → writer pipeline. Current
-work and ownership belong in the [implementation plan](../implementation/implementation-plan.md)
-and [task board](../../plans/task-board.yaml).
+priorities belong in the [roadmap](../overview/roadmap.md) and
+[task board](../../plans/task-board.yaml); architecture and ownership are in the
+[implementation plan](../implementation/implementation-plan.md) and
+[mapping matrix](../overview/mapping-matrix.md).
 
 Multi-game support, Steam/PlayStation/mobile conversion, savestate conversion,
 and synthesis of a blank destination save are deferred. Research into another
@@ -19,6 +21,7 @@ Template patching and blank-slot synthesis have different ownership requirements
 A future synthesis mode must explicitly define every required byte; it cannot
 inherit permission to zero unknown fields from the current patch writer.
 
-The old reverse skeleton and architecture task lists were removed because their
-useful boundaries are implemented and documented in the active plan. Reverse
-coverage now advances through verified mappings, not another architecture phase.
+The reverse writer and shared pipeline are implemented. Broader character
+behavior, shared-campaign progress and a reproducible limited release are
+current SNES/DS work, not deferred platform extensions. They do not require a
+new generic architecture phase.

@@ -1,6 +1,12 @@
 # Steam Save Blocker Ledger
 
-This ledger closes the current autonomous archive-first pass. It records the
+Historical archive evidence; this stream is deferred. Start with the
+[Steam research summary](README.md) for its current boundary and the
+[restart protocol](plan.md) only if this work is selected again. Local paths,
+“current” observations and proposed next steps below refer to the recorded
+pass, not a fresh check of this machine.
+
+This ledger records the end of the earlier archive-first pass. It records the
 remaining blockers after continuing past the low-risk archive work instead of
 stopping on the first unresolved question.
 
@@ -108,7 +114,7 @@ Current safe posture:
 
 ## Live-Save Blockers
 
-### No live Steam save set exists yet on this machine
+### No live Steam save set was acquired during the recorded pass
 
 What was checked:
 

@@ -1,9 +1,10 @@
 # Controlled Research Methods
 
-The [implementation plan](implementation-plan.md) and
-[task board](../../plans/task-board.yaml) are the sole work-order and status
-trackers. This document preserves reusable experiment methods; it is not a
-second roadmap. Both conversion directions already have real writers.
+Use the [roadmap](../overview/roadmap.md) and
+[task board](../../plans/task-board.yaml) for work order and status, and the
+[implementation plan](implementation-plan.md) for architecture. This document
+preserves reusable experiment methods; it is not a second roadmap. Both
+conversion directions already have real writers.
 
 ## Evidence discipline
 
@@ -38,8 +39,8 @@ archive status interpretation. Remaining work concerns faithful behavior:
    fields. `+0x10` is now identified as base max HP; test accessory-adjusted
    effective maximum separately.
 
-The old EXP analysis grouped by MP instead of level. Re-run any comparisons
-using corrected level `+0x19`. [Character validation](character-fidelity-validation.md)
+The old EXP analysis grouped by MP instead of level. If those comparisons are
+needed again, use corrected level `+0x19`. [Character validation](character-fidelity-validation.md)
 has since established EXP/next-level semantics and combat fields. The earlier
 in-game save did not repair mismatches automatically, so transferred fields
 need explicit mapping and later gameplay checks.
@@ -55,10 +56,11 @@ Use the detailed [map/story fixture design](progress-map-vs-story-controlled-fix
 4. Compare corresponding SNES and DS transitions, including party availability,
    key items, era, position, and spawn validity.
 
-DS `0x204A` remains an era candidate; map `474` appeared with both `2` and `3`
-in the archive. The `0x0D41` gate and late `0x2056..0x20D2` regions are leads,
-not a write contract. A matching progression band does not prove event-state
-compatibility.
+DS `0x204A` remains an unconfirmed one-byte era candidate; map `474` appeared
+with both `2` and `3` in the archive. DS `0x0D41` upper seven bits now have
+joined-character-mask evidence and bounded checkpoint ownership. Late
+`0x2056..0x20D2` region hypotheses remain leads, not a write contract. A
+matching progression band does not prove event-state compatibility.
 
 ## Names and adjacent metadata
 

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "date": "2026-09-27",
+  "date": "2026-09-29",
   "purpose": "Research coverage and work-package map only; not runtime recognition, chapter equivalence, or write authorization.",
   "scope": "Inspected US SNES and DS versions; shared campaign first.",
   "source_of_truth": "plans/task-board.yaml tracks task status; shipped profiles and data/cathedral_checkpoint_model.json define current checkpoint admission.",
@@ -23,26 +23,28 @@
       "evidence": [
         "data/cathedral_checkpoint_model.json",
         "data/rescue_transport_validation.json",
-        "data/retained_event_evidence.json"
+        "data/retained_event_evidence.json",
+        "data/silver_points_transport_validation.json",
+        "data/cat_candy_transport_validation.json"
       ],
       "confirmed_boundary": [
         "Recorded recruitment/organ and post-farewell families have guarded writes and bidirectional gameplay evidence.",
-        "Fair history is retained from the target and is not certified equivalent to the source."
+        "Cathedral/rescue profiles retain target fair history. Separate exact-reference cat/candy and Silver Points profiles have their own bounded converted acceptance."
       ],
       "missing_proof": [
-        "Classify fair currency and every differing fair-choice bit before Courtroom continuation.",
-        "Keep arbitrary saves and non-US versions outside the current claim."
+        "Broader fair-choice combinations, Cat Food/population/prize dependencies and indirect story effects remain unowned.",
+        "Arbitrary saves and non-US versions remain outside the current claim."
       ],
       "split_into_experiments": [
-        "Fair reward/spend history",
-        "Contrasting fair choices",
-        "Existing checkpoint regressions"
+        "Remaining household population/prize dependencies",
+        "Broader contrasting fair histories",
+        "Independent supported-checkpoint reproduction"
       ]
     },
     {
       "id": "marle_trial",
       "label": "Marle recovery, return to present, trial and escape",
-      "status": "next_research_boundary",
+      "status": "bounded_continuation_observed_escape_unverified",
       "investigate_after": [
         "opening_rescue"
       ],
@@ -51,23 +53,25 @@
         "data/ds_rescue_scene_evidence.json",
         "data/rescue_transport_validation.json",
         "data/retained_event_evidence.json",
-        "data/location_static_evidence.json"
+        "data/location_static_evidence.json",
+        "data/native_trial_controls.json",
+        "data/native_marle_checkpoint_audit.json",
+        "data/cat_candy_transport_validation.json"
       ],
       "confirmed_boundary": [
-        "Post-Marle counter21 normal saves and reloads exist in both converted continuation branches.",
-        "Independent scene traces identify Marle joining and the counter transition; counter21 is not admitted by a shipped checkpoint profile.",
-        "Courtroom consumes durable fair-choice bits, so matching counters alone cannot establish equivalent history."
+        "Independent native controls cover Marle recovery, return travel, all seven trial votes and first prison parcel/repeat denial after reload.",
+        "Exact-reference post-Marle cat/candy profiles exchange same-stage history; they do not advance progression or admit arbitrary counter21 saves.",
+        "Both direct converted continuations and an actual game-written SNES-to-DS-to-SNES return pass the recorded trial/parcel boundaries."
       ],
       "missing_proof": [
-        "Compare post-Marle descendants without relaxing fingerprints.",
-        "Establish native controls and coupled party/key/location state around actual return travel.",
-        "Test trial outcomes against contrasting fair histories before transporting prison state."
+        "The opposite actual cat/candy DS-to-SNES-to-DS return order is unplayed.",
+        "General post-Marle progression ownership and differing fair/household histories remain unsupported.",
+        "Prison escape and subsequent future-era transitions are beyond the recorded first-parcel acceptance."
       ],
       "split_into_experiments": [
-        "Post-Marle save comparison",
-        "Return through the gate",
-        "Trial history and verdict",
-        "Prison/escape stopping point"
+        "Opposite-order actual cat/candy return",
+        "Remaining retained-history dependencies",
+        "Prison/escape native controls and next coherent boundary"
       ]
     },
     {
@@ -245,5 +249,5 @@
       "requirement": "Advertised scenarios reproduced with independent saves and declared version/emulator coverage."
     }
   ],
-  "next_experiment": "CT-021 retained fair history, informed by the post-Marle comparison; then CT-022 actual return travel."
+  "next_experiment": "CT-023 broader character behavior: next recommended bounded scenario is naturally acquired HP-affecting accessories; CT-021 household dependencies and CT-024 independent release acceptance follow. See docs/overview/roadmap.md."
 }

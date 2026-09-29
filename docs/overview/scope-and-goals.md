@@ -2,8 +2,9 @@
 
 Transport a Chrono Trigger playthrough between SNES and DS, including the state
 needed to continue playing. The package provides a CLI and Python conversion
-pipeline in both directions. Current support is partial; the
-[mapping matrix](mapping-matrix.md) records the exact boundary.
+pipeline in both directions. [Current support](project-status.md) is partial;
+the [mapping matrix](mapping-matrix.md) records the exact boundary and the
+[roadmap](roadmap.md) defines completion gates.
 
 Patch one selected slot in a destination template, resolve mappings and losses
 explicitly, recompute that slot's checksum, and preserve unrelated bytes.

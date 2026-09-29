@@ -1,5 +1,11 @@
 # Character Fidelity Validation — 2026-09-21
 
+[Evidence guide](evidence-guide.md) · [Current project status](../overview/project-status.md)
+
+The initial mapping findings below date to September 21. The behavior section
+includes the completed September 29 early-party and permanent-strength blocks.
+These are selected scenarios within eleven still-open character behavior families.
+
 Controlled DS battles and ROM code analysis resolve the earlier EXP and HP
 ambiguities and identify state needed for later character growth. This note
 supersedes the preserved-EXP and HP-mirror interpretations in the

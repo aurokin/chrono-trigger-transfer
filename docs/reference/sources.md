@@ -1,6 +1,14 @@
 # Sources
 
-These are the sources this folder was built from.
+This register preserves external source IDs used by the original research and
+format references. Availability and download observations describe acquisition
+at that time; external links were not revalidated in the documentation refresh.
+See the [research summary](research-summary.md) for current conclusions and the
+[research index](../research/README.md) for newer ROM and runtime evidence.
+
+Public availability does not authorize redistribution. Raw saves, cloned
+references and binary inputs remain ignored under `local-data/`. Editor labels
+are corroboration, not authority over later controlled findings.
 
 | ID | Tier | Source | Why it matters | URL |
 |---|---|---|---|---|
@@ -27,5 +35,5 @@ These are the sources this folder was built from.
 | SRC-21 | public-fixture-archive | Zophar — Chrono Trigger Savestates | Public Chrono Trigger download archive with usable raw `.srm` saves on the save list page. Directly downloadable save links are exposed for the list entries. Useful as raw-SNES fixture source and negative cases. | https://www.zophar.net/savestates/snes/chrono-trigger.html |
 | SRC-22 | public-fixture-archive | GameFAQs — Chrono Trigger DS save-game page | Public DS save-game listing that exposes `.dst` and `.duc` save entries. Local ingestion has now yielded extracted raw DS fixtures from several of those Action Replay containers, so this source is confirmed as a reusable public DS corpus rather than only a candidate listing. | https://gamefaqs.gamespot.com/ds/950181-chrono-trigger/saves |
 | SRC-23 | public-fixture-archive | The Tech Game — Chrono Trigger DS (J) R4 Save | Public DS save listing / archived download candidate. The page redirected during crawl, so direct downloadability is unconfirmed. Useful as a candidate DS sample corpus if a mirrored download can be recovered. | https://www.thetechgame.com/Downloads/id%3D67023/chrono-trigger-ds-j-r4-save.html |
-| SRC-24 | public-fixture-archive | Deth Guild — Chrono Trigger DS `.sav` | Live direct-download 65,536-byte Chrono Trigger DS raw `.sav` fixture. Downloaded locally, validated as `ds-raw`, and suitable as a public exploration fixture with provenance. | http://www.dethguild.com/wp-content/uploads/files/misc_games/saves_DS/CHRONO%20TRIGGER%20SQUARE%20ENIX_01.sav |
+| SRC-24 | public-fixture-archive | Deth Guild — Chrono Trigger DS `.sav` | Historically downloaded 65,536-byte Chrono Trigger DS raw `.sav` fixture, validated locally as `ds-raw` and retained as an exploration input with provenance. | http://www.dethguild.com/wp-content/uploads/files/misc_games/saves_DS/CHRONO%20TRIGGER%20SQUARE%20ENIX_01.sav |
 | SRC-25 | public-fixture-archive | Reddit / Google Drive Chrono Trigger save share | Publicly shared 65,536-byte battery save reachable without sign-in. Downloaded locally and validated as `ds-raw`; useful as a public single-populated-slot DS fixture with custom names. | https://drive.google.com/file/d/17fUixfyTI9gUn52EmLLXJ0pEaO8Gj0JF/view?usp=sharing |

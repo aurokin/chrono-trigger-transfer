@@ -1,15 +1,23 @@
 # Reverse Representability
 
-`ds-to-snes` patches one SNES template slot. The default profile transfers the
-supported shared state below; `ds-to-snes-report` remains a separate report-only
-workflow. Mapping evidence is in [character validation](character-fidelity-validation.md)
-and the [mapping matrix](../overview/mapping-matrix.md).
+`ds-to-snes` patches one SNES template slot. This is the contract for
+`chrono_trigger.snes.default`; it does not certify every character or campaign
+state. Start with the [operator guide](operator-guide.md#preview-and-write) for
+commands, [project status](../overview/project-status.md) for demonstrated
+behavior, or the [mapping matrix](../overview/mapping-matrix.md) for both directions.
+
+Use `ds-to-snes --dry-run` with the actual destination template to preview these
+writes. The separate, template-free `ds-to-snes-report` command defaults to the
+narrower `chrono_trigger.snes.report_v1` profile. The SNES writer requires valid
+checksums in all three template slots, including slots it will preserve.
+
+## Default field behavior
 
 | State | Reverse behavior |
 |---|---|
-| Names/Epoch name | Encode in SNES text; report truncation or unsupported text |
+| Names/Epoch name | Encode in SNES text; preserve each unrepresentable template name and report the lost source text |
 | Money/save count | Transfer within destination range; report loss when clamped |
-| Silver Points/Cat Food | Shared read mappings; preserve target pending fair/household coupling evidence |
+| Silver Points/Cat Food | Shared read mappings; preserve target under the default profile |
 | Active party | Reorder only the same unique active members; otherwise preserve and report loss |
 | Level, EXP/next-level distance, HP/MP | Transfer confirmed fields; base and effective max HP remain distinct |
 | Growth baselines, base/current stats, combat caches | Transfer confirmed fields |
@@ -23,13 +31,28 @@ and the [mapping matrix](../overview/mapping-matrix.md).
 | Story/events, map, position, era, party availability | Preserve destination state |
 | DS-only side-content/resources | Report unsupported/lossy state; no invented SNES equivalent |
 
+## Rejection and preservation boundaries
+
 A source character with confirmed EXP outside the shared `0..9,999,999` range
 is preserved as a whole with an explicit loss, as with unrepresentable equipment.
 Absent or unconfirmed individual source fields remain preserved. Inventory
 counts above 99 clamp with loss; malformed inventories or a combined result
 beyond 256 entries block bag writes.
 
-These are capability and policy boundaries, not a claim that every combination
-has been played through. Transferred equipment and stats still coexist with
-template story and party-availability state. The [implementation plan](implementation-plan.md)
-and [task board](../../plans/task-board.yaml) define remaining acceptance work.
+Transferred equipment and stats still coexist with template story and
+party-availability state. Consult [character validation](character-fidelity-validation.md)
+for runtime evidence and the [roadmap](../overview/roadmap.md) for remaining acceptance work.
+
+## Explicit profile exceptions
+
+- `chrono_trigger.snes.source_inventory` rejects uncertain inventories instead
+  of clamping or dropping entries; ordinary counts must match the source exactly.
+- Cathedral and rescue experimental profiles own only their fingerprint-bound
+  checkpoint transitions, including coupled roster and pickup state.
+- Cat/candy experimental profiles own only their admitted fair-history choices.
+- Silver Points experimental profiles transfer balances `0..200` only between
+  reviewed early-fair save families with matching household state.
+
+Experimental profiles require their documented coupled player-state transfer. Cat Food and cat
+population remain template-owned. See the [operator profile contracts](operator-guide.md#source-exact-ordinary-inventory-profiles)
+for exact requirements; no experimental profile provides general story transport.

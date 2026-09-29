@@ -1,0 +1,88 @@
+# Project status
+
+Updated September 29, 2026. [Documentation index](../INDEX.md) · [Next priorities](roadmap.md)
+
+**Working partial transport; complete playthrough fidelity and independent release
+acceptance remain unfinished.** The implementation patches a selected template
+slot in either direction. Most progression still comes from the template.
+
+## Implemented capabilities
+
+These are code ownership boundaries, not claims that every possible value or
+gameplay interaction has been tested. See the [mapping matrix](mapping-matrix.md)
+for offsets and guards, and the [operator guide](../implementation/operator-guide.md)
+for exact profile selection.
+
+| State | Default SNES → DS | Default DS → SNES |
+|---|---|---|
+| Character/Epoch names, money, save count | Transfer with explicit representability/range handling | Same principle; smaller native limits apply |
+| Level, EXP/countdowns, HP/MP, growth inputs, stats and shared gear | Confirmed subset transfers | Transfers when representable |
+| Learned techniques, TP and magic access | Transfer together with valid state and representable loadouts | Same coupling |
+| Ordinary inventory | Merge; destination-only items can remain | Replace shared ordinary counts; preserve target keys/opaque IDs |
+| Active party | Reorder the same unique active members only | Same guard |
+| Time | Transfer whole seconds; sub-second precision lost | Transfer within SNES range |
+| Story, location, keys and party availability | Preserve template | Preserve template |
+| Silver Points / Cat Food | Readable; preserve template | Same default policy |
+
+Both `source_inventory` profiles replace shared ordinary bag counts exactly,
+including removing consumed items, and reject uncertain raw inventory. They do
+not transport key/event history. Experimental profiles add only fingerprint-bound
+Cathedral/rescue checkpoints, same-stage cat/candy choices, or early-fair Silver
+Points. None admits arbitrary saves at the same chapter or map.
+
+## Completed gameplay blocks
+
+“Complete” below means the stated scenario passed on the inspected US games.
+Each evidence report retains source ancestry, versions, native controls, normal
+saves, fresh-process reloads and qualifications. It does not mean the whole
+feature family or campaign is complete.
+
+| Block | Observed result | Detailed evidence |
+|---|---|---|
+| Cathedral and pickups | Guarded recruitment/organ transport; original-template return; corrected collection flags and repeat-denial checks | [Cathedral](../implementation/cathedral-checkpoint-validation.md) |
+| Repeated ordinary inventory | Earn, purchase, consume to zero, return and reload without resurrecting a consumed item | [Inventory cycle](../implementation/repeatable-transport-validation.md) |
+| Rescue and farewell | Both directions pass immediate reload, castle/Marle/battle continuation and Cathedral revisit | [Rescue](../implementation/rescue-progression-evidence.md) |
+| Return through time, trial and parcel | Contrasting native histories, both direct conversions, actual SNES → DS → SNES return; all seven votes, parcel and repeat denial | [Cat/candy](../implementation/cat-candy-transport-validation.md) |
+| Silver Points | Native cap 200, extra capped award and spending; both direct conversions and actual returns in both platform orders | [Currency](../implementation/silver-points-transport-validation.md) |
+| Native Cat Food cap | Both platforms reach 200 and retain a further capped prize through separate saves/reloads | [Fair/household](../implementation/fair-history-validation.md) |
+| Early-party techniques and swords | Cyclone/Aura/Aura Whirl learning/use, native weapon controls, four actual returns, 34 save/reload pairs | [Early party](../implementation/early-party-runtime-validation.md) |
+| Permanent strength and growth | One Crono item, boosted/unboosted native controls, weapon recomputation, levels 3/4, both direct routes and both actual returns, 32 save/reload pairs | [Strength boost](../implementation/character-boost-validation.md) |
+
+The early-party record qualifies a missing direct SNES Cyclone announcement
+image. The boost record covers low-stat Crono only; its unboosted controls
+intentionally retain the item. Native food-cap results do not authorize Cat Food
+writes: only DS has the separately observed bounded population increase, and
+broader household acceptance remains open. The opposite cat/candy actual return
+order, DS → SNES → DS, has not been played.
+
+## What remains
+
+- **Character behavior (CT-023):** all eleven broad families remain open despite
+  completed scenarios. Accessories, other boosts/characters, later growth,
+  participant changes, discounted MP and later technique interactions need proof.
+- **Retained fair history (CT-021):** Cat Food/population, repeat prizes and
+  indirect trial/ending dependencies remain unowned. Currency is separately bounded.
+- **Campaign transport (CT-011/CT-012):** general key/event/location coupling,
+  later recruitment and travel, optional histories and repeated switches through
+  an ending remain unproven. First prison-parcel acceptance is not prison escape
+  or future-era transport.
+- **Independent limited release (CT-024):** advertised scenarios need independent
+  reproduction, explicit version/core coverage and usable loss/recovery guidance.
+  Packaging and output-safety work are implemented; these do not close the gate.
+
+## Engineering baseline and confidence
+
+At commit `374b1a6` (September 29), 1,454 tests passed with 100% statement/branch
+coverage; lint, type and complexity checks and CI passed. CI also builds the
+distribution and runs the installed CLI outside the checkout. This is a dated
+baseline, not a permanently current test count or proof of gameplay correctness.
+
+Evidence has distinct roles: tests check code contracts; static traces support
+field meanings; offline checks reproduce frozen byte comparisons; played native
+and converted routes establish the observed behavior. No one layer substitutes
+for the others. The [evidence guide](../implementation/evidence-guide.md) leads
+to the detailed records and superseded investigations.
+
+The [task board](../../plans/task-board.yaml) is the task-status ledger. The
+[roadmap](roadmap.md) explains priority and completion gates; research proposals
+and historical work protocols do not create new conversion ownership.

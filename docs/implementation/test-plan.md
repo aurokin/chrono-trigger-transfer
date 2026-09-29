@@ -31,7 +31,7 @@ paths and checks on bytes outside the owned regions.
 | Planners | Emit explicit writes only when the profile, source confidence and coupled-state guards permit them | `tests/games/chrono_trigger/planners/` |
 | Writers | Apply only planned writes and required checksum changes to the selected slot | `tests/games/chrono_trigger/writers/` |
 | Directions | Exercise both complete pipelines, rejection paths, partial round trips and repeated transport | `tests/games/chrono_trigger/directions/` |
-| CLI | Validate files/options, preserve inputs, report decisions, and handle output/sidecar failures | `tests/test_cli*.py` |
+| CLI | Validate files/options, preserve inputs, report decisions, reject unsupported sidecar requirements, and recover handled output failures | `tests/test_cli*.py` |
 
 In particular:
 
@@ -86,7 +86,8 @@ party, inventory, combat, story or reward behavior; compare all captured bytes
 and investigate differences. Keep fixture-specific observed differences separate
 from exact equality, and do not promote them into blanket acceptance masks.
 
-Current bounded results are linked from the [documentation index](../INDEX.md).
-Further fair/trial history, return-through-time and character-fidelity acceptance
-remain on the [task board](../../plans/task-board.yaml). No unit-test or emulator
-result establishes arbitrary campaign transport.
+Current bounded results are linked from the [evidence guide](evidence-guide.md).
+The recorded first-return/trial/parcel block is complete; remaining household,
+broader character and later campaign acceptance stay on the
+[task board](../../plans/task-board.yaml). No unit-test or emulator result
+establishes arbitrary campaign transport.

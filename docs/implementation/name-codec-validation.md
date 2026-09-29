@@ -1,5 +1,7 @@
 # Blank names and dialogue safety
 
+[Evidence guide](evidence-guide.md) · [Current project status](../overview/project-status.md)
+
 Normal saves and exact reload comparisons did not catch two dialogue failures.
 A native SNES save contained a visually blank Crono name, encoded as five `FF`
 glyphs followed by `00`. The old forward conversion wrote an empty DS string;

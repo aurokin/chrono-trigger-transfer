@@ -1,5 +1,11 @@
 # Steam Save Candidate Structure Notes
 
+Historical archive evidence; this stream is deferred. Start with the
+[Steam research summary](README.md) for its current boundary and the
+[restart protocol](plan.md) only if this work is selected again. Local paths,
+“current” observations and proposed next steps below refer to the recorded
+pass, not a fresh check of this machine.
+
 This note records the next layer of post-decrypt structure clues from
 chapter-to-chapter diffs across the archived Steam slot corpus.
 

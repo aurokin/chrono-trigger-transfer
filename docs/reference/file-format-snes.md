@@ -47,8 +47,10 @@ Per Data Crystal, each save slot is `0x0A00` bytes and includes at least the fol
 Silver Points and Cat Food are confirmed by independent SNES/DS script and
 interpreter traces in the [fair-history audit](../implementation/fair-history-validation.md).
 Normal reward paths cap both at 200. The adapters expose their raw byte values;
-both conversion directions preserve these target fields while fair and household
-state ownership remains unresolved. Cat Food is not DS-exclusive.
+default profiles preserve both target fields. Separate guarded
+[Silver Points profiles](../implementation/silver-points-transport-validation.md)
+transfer the balance between reviewed early-fair families; Cat Food and broader
+household state remain target-owned. Cat Food is not DS-exclusive.
 
 ## Inventory semantics
 
@@ -134,7 +136,7 @@ with confirmed valid counts/TP and representable character loadouts. See
 
 The open-source SNES save editor loads Chrono Trigger SNES saves as **3 slots of `0x0A00` bytes** and recomputes each checksum into the `0x1FF0` area. `EpochEditor` independently corroborates the same checksum location and slot-local read model. [SRC-06] [SRC-17]
 
-### Implement this checksum algorithm
+### Checksum algorithm
 
 For each slot:
 1. iterate over the slot as little-endian 16-bit words from the last aligned word (`slot_end - 2`) back to the slot start,
@@ -144,7 +146,7 @@ For each slot:
 
 That reverse iteration order is intentional and should match the reference pseudocode and editor behavior.
 
-See `../appendices/pseudocode.md` for implementation pseudocode.
+See the [algorithm/source guide](../appendices/pseudocode.md) for implementation links.
 
 ## Name encoding
 
@@ -209,19 +211,15 @@ Adapters omit valid inactive entries from the active-name list but retain all
 native bytes and positions, including inactive holes and repeated inactive
 identities. `0x87..0xFF` remain unknown. Ordinary conversion reorders only the
 same active members at the template's active positions; it never changes `0x84`
-into `0x80`. Native departure save/reload validation remains pending; these static
-facts do not establish a complete rescue checkpoint.
+into `0x80`. [Rescue evidence](../implementation/rescue-progression-evidence.md)
+records native departure save/reload on both platforms and separate bounded
+converted acceptance. The encoding alone does not authorize membership changes.
 
-## Adapter API recommendation
+## Implementation
 
-```text
-parse_snes_file(raw_bytes) -> SnesSaveFile
-extract_snes_slot(raw_bytes, slot_index) -> SnesSlot
-validate_snes_checksums(raw_bytes) -> ValidationResult
-write_snes_checksums(raw_bytes) -> raw_bytes
-decode_snes_name(name_bytes[6]) -> unicode_string
-encode_snes_name(unicode_string) -> name_bytes[6]
-```
+The [SNES adapter](../../src/saveconv/games/chrono_trigger/adapters/snes.py)
+defines parsing, checksum and name-codec APIs. Conversion uses the selected-slot
+writer; the all-slot checksum helper is not permission to repair other slots.
 
 ## Things the SNES adapter can expose confidently
 

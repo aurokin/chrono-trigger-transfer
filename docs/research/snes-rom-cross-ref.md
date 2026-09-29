@@ -24,8 +24,9 @@ what the converter owns.
 
 These remain research leads, not writable mappings:
 
-- SNES slot `0x5F3` is a two-byte world/map field. Editor labels alone do not
-  establish its complete domain or identity with DS map `0x0428`.
+- SNES slot `0x5F3` and DS `0x0428` have current-map serializer/loader
+  evidence. Defaults still preserve destination map; broader cross-map,
+  vehicle and era transport requires coherent spawn and event-state evidence.
 - DS `0x204A` had archive values `2`, `3`, and `5` and was proposed as an era
   candidate. Neither those values nor similarly labeled SNES locations prove
   that interpretation.
@@ -36,7 +37,7 @@ These remain research leads, not writable mappings:
 Use [progress validation](../implementation/progress-validation.md) and the
 [controlled research methods](../implementation/reverse-engineering-plan.md)
 for the current evidence boundary. Active work belongs to the
-[implementation plan](../implementation/implementation-plan.md), not a second
+[roadmap](../overview/roadmap.md), not a second
 phase plan in this note.
 
 ## Local source material

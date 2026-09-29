@@ -1,8 +1,15 @@
 # Runtime mapping corrections — 2026-09-21
 
+[Evidence guide](evidence-guide.md) · [Current project status](../overview/project-status.md)
+
 > Follow-up [character fidelity validation](character-fidelity-validation.md)
 > supersedes the EXP-preservation and max-HP-mirror interpretations below.
 > This initial experiment remains preserved as failure evidence.
+
+The results and test counts below describe this experiment's revision. Later
+[rescue evidence](rescue-progression-evidence.md) also resolves inactive roster
+IDs `80..86`; they are no longer generally unknown. Follow the character report
+for present field ownership and the evidence guide for subsequent gameplay.
 
 Normal cartridge-save loads exposed incorrect mappings that the synthetic tests
 had reproduced rather than independently checked. This evidence supersedes the

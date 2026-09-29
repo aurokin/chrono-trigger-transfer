@@ -1,5 +1,11 @@
 # Steam Save Record Table Notes
 
+Historical archive evidence; this stream is deferred. Start with the
+[Steam research summary](README.md) for its current boundary and the
+[restart protocol](plan.md) only if this work is selected again. Local paths,
+“current” observations and proposed next steps below refer to the recorded
+pass, not a fresh check of this machine.
+
 This note captures the next stable archive-only result after the first field
 map and the first candidate-band pass: the mid-file hotspot now resolves into a
 regular stepped record table, and the post-name region now has a cleaner word-
@@ -155,7 +161,7 @@ What is stable enough to say:
 This strengthens the earlier interpretation that the region is
 roster/availability-adjacent rather than opaque padding.
 
-Follow-on DS alignment:
+Historical follow-on DS alignment (superseded by DS joined-mask evidence):
 
 - the low byte at `0x0B18` now shares the mask-like values `0xC0`, `0xE8`,
   `0xF8`, `0xFC`, and `0xFE` with DS slot-local `0x0D41`

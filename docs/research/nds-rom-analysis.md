@@ -1,27 +1,29 @@
 # NDS ROM Static Analysis — Historical Investigation
 
-> This note retains earlier search methods, addresses, and dead ends. Its
-> discovery priorities and claims about missing ARM9 bindings are historical.
-> HP/MP, EXP, growth baselines, and battle fields now have newer evidence in
-> [character validation](../implementation/character-fidelity-validation.md).
-> Learned-tech, TP, and magic-gate bindings are recorded in the
-> [static evidence manifest](../../data/character_runtime_static_evidence.json);
-> the old `0x1F`-byte tech description below is not the complete mask layout.
-> Use the [mapping matrix](../overview/mapping-matrix.md) for write ownership and
-> the [implementation plan](../implementation/implementation-plan.md) for active work.
+This retains the earlier overlay investigation, recovered addresses and search
+limits. Its then-open character and story questions have newer evidence in
+[character validation](../implementation/character-fidelity-validation.md),
+[progress validation](../implementation/progress-validation.md) and
+[rescue evidence](../implementation/rescue-progression-evidence.md). Learned
+tech/TP/magic bindings are in the
+[static evidence manifest](../../data/character_runtime_static_evidence.json).
+The old `0x1F`-byte tech label is not the complete mask layout.
 
-This is the highest-leverage non-manual research stream. One careful session
-can resolve MP, EXP, era/world semantics, story/event flags, and several
-still-unexplained byte-pair questions in a single pass.
+Use the [mapping matrix](../overview/mapping-matrix.md) for current ownership
+and the [roadmap](../overview/roadmap.md) for active work. “Current” and
+“next-pass” in the retained observations below describe the investigation at
+that time. Repeated phase plans and completed discovery checklists have been
+removed; reusable methods live in
+[controlled research methods](../implementation/reverse-engineering-plan.md).
 
-## Scope
+## Evidence boundary
 
-Statically reverse-engineer the DS save serialize/deserialize code in the
-ARM9 binary of the NDS ROM this repo already owns, then use that code to
-derive the full DS save layout for every field family currently classified
-as `unknown` or `candidate`.
+The original investigation searched ARM9 and decompressed overlays for serializer,
+loader and consumer bindings. It established useful overlay references and
+bounded RAM mirrors. It did not establish a complete slot layout, full event
+semantics or a uniform RAM-to-save copy.
 
-## Current Status
+## Recorded overlay findings
 
 Stream 1 is now past pure ARM9 anchor hunting.
 
@@ -68,7 +70,7 @@ This changes the next-pass priority:
   GDB stub, but title-screen samples must be treated carefully because they
   can still be pre-slot-load UI state rather than live save-backed data
 
-## New Cross-Check
+## Recorded runtime cross-check
 
 The first runtime-plus-corpus bridge is now usable and partly confirmed by a
 normal post-load melonDS DS cartridge-save sample.
@@ -116,32 +118,21 @@ Important boundary:
 - these candidates are now strong enough to guide further corpus diffs and
   runtime checks, but not yet strong enough for repo-owned field promotion
 
-## Questions Closed By This Stream If Successful
-
-- MP location was resolved by [runtime checks](../implementation/runtime-mapping-corrections.md); investigate consumers only when needed to explain gameplay behavior.
-- EXP `+0x1C` and next-level countdown `+0x3A` are mapped; see [character validation](../implementation/character-fidelity-validation.md).
-- Base/current accuracy, evasion, and combat caches are mapped; validate their behavior after cross-version equipment and level changes.
-- What encoding and bit width does the era/world indicator use?
-- Where do DS story/event flags live and what are their widths?
-- What is the meaning of the adjacent metadata at `0x0D5C` and `0x0D70`?
-- What are the exact DS name-buffer termination and padding rules?
-
 ## Primary Input
 
-- `local-data/roms/Chrono Trigger (USA) (En,Fr) [NDS].nds` (already on disk,
-  gitignored, and the same ROM the DS saves in our corpus were produced
-  against).
+- `local-data/roms/Chrono Trigger (USA) (En,Fr) [NDS].nds` (historical local input;
+  ROM identity must be checked against each evidence manifest).
 
 ## Supporting Inputs
 
 - [data/confirmed_ds_offsets.json](../../data/confirmed_ds_offsets.json)
-  as ground truth for anchoring the disassembly.
+  as the confirmed offset register for anchoring the disassembly.
 - [docs/reference/file-format-ds.md](../reference/file-format-ds.md)
   for the current DS format model.
 - [docs/research/action-replay-codes.md](action-replay-codes.md)
   for named RAM anchors recovered from public US-region AR listings.
 - [docs/implementation/reverse-engineering-scoreboard.md](../implementation/reverse-engineering-scoreboard.md)
-  for the open-question list this stream is trying to shrink.
+  for the current field-family evidence boundary.
 
 ## Required Tooling
 
@@ -169,46 +160,7 @@ All extracted artifacts live under `local-data/rom-analysis/nds/`
 Nothing under this path is committed. Promoted findings flow back to this
 file and eventually to `data/confirmed_ds_offsets.json`.
 
-## Recommended Execution Order
-
-Treat Stream 1 as three short deliverable-oriented passes rather than one long
-open-ended reverse-engineering session.
-
-### Pass A: Reproducible setup and serializer discovery
-
-Objective:
-- get a reproducible unpacked ROM workspace
-- identify the outer save routine and at least one internal serializer helper
-
-Required outputs:
-- `local-data/rom-analysis/nds/notes/setup.md`
-- `local-data/rom-analysis/nds/notes/save-routine-candidates.md`
-- bookmarked Ghidra locations for slot-base math, slot stride, and SRAM writes
-
-Success condition:
-- one candidate save-entry function is identified with strong evidence
-
-### Pass B: Bind known anchors first
-
-Objective:
-- use already-known save semantics and AR anchor addresses to bind concrete
-  slot-local offsets before chasing unknown fields
-
-Required outputs:
-- `local-data/rom-analysis/nds/notes/anchor-bindings.md`
-- one table of `(named effect, RAM source, destination slot-local offset,
-  copy width, Ghidra address)`
-
-Success condition:
-- at least three of these families are concretely bound:
-  - money
-  - character block
-  - one inventory category or inventory super-block
-  - tech flags
-  - bestiary
-  - extra modes
-
-Current foothold:
+## Additional recovered observations
 
 - bestiary / extras-adjacent save-band ranges now have direct recovered
   overlay-9 read/write provenance
@@ -263,7 +215,7 @@ Current foothold:
 - in that same staged sequence, `slot+0x2110` saturates too early to explain
   the late differences, while `slot+0x0D41` behaves like a coarser gate than
   the finer-grained `slot+0x2056` substructure
-- the first DS / Steam cross-corpus pass now strengthens `slot+0x0D41`:
+- the early DS / Steam cross-corpus pass found a correlation at `slot+0x0D41`:
   DS `0x0D41` shares the mask-like values `0xC0`, `0xE8`, `0xF8`, `0xFC`,
   and `0xFE` with Steam `0x0B18`. See
   [ds-steam-gate-alignment.md](ds-steam-gate-alignment.md).
@@ -272,252 +224,25 @@ Current foothold:
   work now shows both bytes behaving like mutable selector/control state rather
   than stable payload mirrored into the late save band
 
-### Pass C: Expand from anchors into unknown families
+## Retained search limits
 
-Objective:
-- walk outward from the bound serializer stores to close the remaining
-  scoreboard questions
+The early ARM9 startup/backup searches (`FUN_02000800`, `FUN_02000BCC`) did not
+then establish a serializer for every anchor. Title-screen RAM was not a
+substitute for a fully loaded slot. Compressed-overlay bytes were not valid
+instruction evidence until decompressed. These constraints explain the move
+to overlay consumers and controlled post-load samples.
 
-Required outputs:
-- `local-data/rom-analysis/nds/notes/derived-ds-layout.md`
-- `local-data/rom-analysis/nds/notes/open-questions-disposition.md`
+The later joined-mask evidence supersedes the coarse gate interpretation of
+DS `0x0D41`. The extras/unlock region still does not follow a uniform verbatim
+RAM mirror. Secondary location state, ending metadata and DS-only systems
+remain outside general write ownership.
 
-Success condition:
-- every current `candidate` or `unknown` family is classified as:
-  - derived strongly enough for promotion work
-  - derived but still requiring controlled-fixture corroboration
-  - not resolvable from static ROM analysis alone
+Cat Food has a shared SNES counterpart; its former DS-only classification was
+wrong. Every current profile preserves it. Separate cat/candy-history and Silver
+Points capabilities have their own [evidence](../implementation/fair-history-validation.md).
+Do not infer household or ending compatibility from the old overlay survey.
 
-## First Session Checklist
-
-If time is tight, this is the minimum viable first pass:
-
-1. Unpack the US ROM and verify ARM9 decompression state.
-2. Load ARM9 at `0x02000000` in Ghidra.
-3. Search for:
-   - `0x2800`
-   - `0x28`
-   - `0x020731FC`
-   - `0x02073127`
-   - `0x0207291C`
-4. Bookmark any function that references both save-slot math and SRAM-write
-   machinery.
-5. Confirm at least one direct path from a known RAM source into a destination
-   buffer derived from slot index and slot stride.
-6. Write down candidate destination offsets even if the surrounding function is
-   not fully understood yet.
-
-If the first session ends without a credible serializer candidate, stop and
-record the dead-end search paths before continuing. The goal is to avoid
-repeating the same blind triage next time.
-
-## Search Priority
-
-Use this order. It favors easiest-to-recognize signatures first.
-
-1. Money at `0x020731FC`
-   Reason: small, named, and likely written as a direct word store.
-2. Tech flags at `0x02073127` for `0x1F` bytes
-   Reason: distinctive bounded memcpy.
-3. Character block at `0x0207291C` with `0x60` stride
-   Reason: can bind the whole status family quickly.
-4. Bestiary at `0x0207455B` for `0x25` bytes
-   Reason: distinctive bounded memcpy in a different region.
-5. Extra modes at `0x0207450E` for `0x72` bytes
-   Reason: another distinctive bounded block near the end of the save-backed band.
-6. Inventory bases starting at `0x02072BC4`
-   Reason: more verbose to untangle, but high value once the save routine is found.
-7. NG+ at `0x02073219`
-   Reason: useful semantic check once the serializer path is already located.
-
-Priority adjustment after the decompressed-overlay pass:
-
-1. `FUN_021232E4` in `overlay_9.bin.decomp`
-   Reason: first recovered function with direct reads and writes inside
-   `0x0207450E..0x0207455C`.
-2. `FUN_02122EAC` and `FUN_021233F4` in `overlay_6.bin.decomp`
-   Reason: both reuse the same `0x7D` block rooted at `0x0207450E` and write
-   `0x02073219` as a literal `1`.
-3. `FUN_0219CFEC` in `overlay_16.bin.decomp`
-   Reason: first recovered function that both reads and writes `0x020745C8`,
-   and the only recovered writer in the full imported overlay set so far.
-4. `FUN_02122C80` and `FUN_02132FEC` in `overlay_9.bin.decomp`
-   Reason: direct reads from `0x02073214` and `0x020731F9`.
-5. `FUN_0214FD18` in `overlay_12.bin.decomp`
-   Reason: direct reads from `0x020731FC` and `0x020745C8`, plus the first
-   recovered consumer-side mapping from `0x020745C8` bits to menu option ids.
-6. ARM9 startup/backup branch (`FUN_02000800`, `FUN_02000BCC`)
-   Reason: still relevant for serializer entry and backup plumbing, but no
-   longer the only productive branch.
-
-## Evidence Capture Format
-
-For every derived field or block, record the same five things:
-
-- Ghidra function name or temporary label
-- instruction address
-- RAM source address or source-struct provenance
-- destination slot-local offset and width
-- confidence note
-
-Example row shape:
-
-| Family | Ghidra addr | Source | Destination | Width | Confidence | Notes |
-|---|---|---|---|---|---|---|
-| Money | `FUN_xxxxxxxx+0xYY` | `0x020731FC` | `slot+0x0D44` | `u32` | high | direct store, matches current parser |
-
-Using one uniform table format matters because Phase 4 promotion will be much
-faster if the evidence is already normalized.
-
-## Promotion Batches
-
-Do not wait for the full layout to be solved before promoting anything.
-
-Recommended promotion order:
-
-1. Corroboration batch
-   - money
-   - save count if derived
-   - currently confirmed status block fields
-   - currently confirmed timer/map/position fields
-   Goal: prove the serializer path and strengthen existing truth.
-2. High-value unknown batch
-   - MP
-   - EXP disposition
-   - stat-adjacent unknown pairs
-   Goal: close CT-011.
-3. Progression batch
-   - era/world field
-   - story/event-heavy regions
-   - adjacent metadata like `0x0D5C` / `0x0D70`
-   Goal: improve CT-012 and template-compatibility reasoning.
-
-This sequencing keeps the first ROM-analysis pass useful even if the
-story/event surface remains messy.
-
-## Phase Plan
-
-### Phase 1: Unpack And Triage
-
-Goal: a decompressed ARM9 binary loaded into Ghidra and a string dump
-suitable for anchor searches.
-
-Steps:
-1. Unpack the ROM with
-   `ndstool -x "<rom>.nds" -9 arm9.bin -7 arm7.bin -y overlays -d filesystem`.
-2. Decompress ARM9 if BLZ-compressed.
-3. Extract strings (`strings -a -n 4` or `ndspy`'s string extractor).
-4. Identify anchors in the binary:
-   - DS save magic bytes `98 ba dc fe`
-   - Shift_JIS format string `フォーマット済みファイルデータ`
-   - numeric constants `0x2800` (slot stride) and `0x28` (visible-slot base)
-   - slot-count constant `3`
-5. Load ARM9 into Ghidra as ARM little-endian at base `0x02000000` for the
-   main code region.
-
-Exit criteria:
-- Ghidra project is reproducible from the unpacked binary.
-- Anchor strings and constants are located and bookmarked.
-
-### Phase 2: Locate The Save Routine
-
-Goal: find the outer function responsible for serializing one save slot into
-the DS SRAM image.
-
-Method:
-1. From the format-string anchor, cross-reference callers of the routine
-   that writes that string. Expect a single "format slot" or "reset slot"
-   helper.
-2. From the slot-stride constant `0x2800` and the base `0x28`, locate
-   functions that compute slot offsets.
-3. Find AUXSPI write call sites. DS SRAM write typically goes through one
-   of:
-   - BIOS SWI 0x3E/0x3F, or
-   - direct writes to card SPI registers at `0x040001A0..0x040001A8`.
-4. Walk back from those call sites to find the outer save-commit routine.
-5. Use the AR anchor set as source-address searches, especially:
-   - `0x02073127` (`0x1F`-byte techs-learned block)
-   - `0x020731FC` (money)
-   - `0x02073219` (NG+ flag)
-   - `0x0207450E` (`0x72`-byte extra-modes block)
-   - `0x0207455B` (`0x25`-byte bestiary block)
-   - `0x0207291C` (`0x60`-stride character block)
-   - `0x02072BC4` and following category bases (inventory)
-
-Exit criteria:
-- One function in the ARM9 binary is identified as the slot-serialize entry
-  point.
-- The function's layout (struct pointer argument, destination buffer, slot
-  stride) is matched against the anchor constants.
-
-### Phase 3: Derive The Field Layout
-
-Goal: a concrete offset map for every field the serialize routine writes,
-annotated with width and semantic group.
-
-Method:
-1. From the save routine, follow every store instruction into the
-   destination buffer in order.
-2. For each store, record:
-   - destination offset (slot-local),
-   - width (byte/half/word),
-   - source register provenance (what struct field or intermediate).
-3. Compare each derived offset against `data/confirmed_ds_offsets.json`.
-   Mismatches are either a bug in the existing offsets or a fresh finding.
-4. For unnamed struct fields, use surrounding context (adjacent fields,
-   names of sibling accessors or debug symbols) to assign a provisional
-   semantic group.
-
-Exit criteria:
-- A complete derived offset map is written to
-  `local-data/rom-analysis/nds/notes/derived-ds-layout.md`.
-- Every currently-confirmed DS offset is corroborated or explicitly flagged
-  as divergent.
-- Every currently-`unknown` field in the scoreboard has either a derived
-  offset or an explicit "not present in the serialize routine" note.
-
-### Phase 4: Promotion
-
-Goal: move corroborated findings into shipping truth through the existing
-promotion gate.
-
-Method:
-1. For each new finding, write a controlled-reproduction test: start from a
-   real DS save, assert our parser extracts the value the ROM would have
-   stored for that offset, and that writing a new value reparses correctly.
-2. Update `data/confirmed_ds_offsets.json`, the relevant validation doc
-   under `docs/implementation/`, and the DS adapter code.
-3. Update the reverse-engineering scoreboard to move the field from
-   `candidate`/`unknown` to `confirmed`.
-
-Exit criteria:
-- Each promoted field has a test, a machine-readable offset entry, and a
-  validation-note update.
-- This research doc lists the ROM-derived evidence, including the Ghidra
-  address of the relevant store instruction, for auditability.
-
-## Risks
-
-- The ARM9 binary may reuse one generic struct-copy routine for multiple
-  save versions, making individual fields hard to isolate without runtime
-  tracing. Mitigation: cross-check derived offsets against our existing
-  checksum-valid corpus before promotion.
-- DS Enhanced edition writes additional DS-only bookkeeping before or after
-  the SNES-equivalent fields. Treat any newly found fields as DS-exclusive
-  until cross-reference with Stream 2 proves they map back to SNES.
-- Arena, Dimensional Vortex and Lost Sanctum state have no SNES analogue.
-  Cat Food does have an SNES counterpart at slot `0x662`; the earlier DS-only
-  claim is superseded by the [fair-history audit](../implementation/fair-history-validation.md).
-  Its target value remains preserved until household-state coupling is established.
-- DS Enhanced may use an in-memory compressed or encrypted intermediate
-  form. If so, the serialize routine will not be a clean memcpy and Phase 3
-  will need to decode the transform before field offsets are meaningful.
-
-## Definition Of Done
-
-This stream is complete when every open question listed above has either:
-
-- a ROM-derived offset plus a passing promotion gate, or
-- an explicit "not resolvable from static ROM analysis alone" note with a
-  follow-up pointer to Stream 2, Stream 3, Stream 4, or to a controlled
-  fixture family.
+For a new trace, record input hashes, exact instruction addresses, RAM source,
+slot-local destination, width and consumer behavior. Confirm semantics with
+independent expected values and the normal promotion gate, rather than merely
+writing bytes and reparsing them with the same adapter.

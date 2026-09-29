@@ -1,5 +1,7 @@
 # Status-MP Archive Pass
 
+[Evidence guide](evidence-guide.md) · [Current project status](../overview/project-status.md)
+
 > **Superseded status interpretation (2026-09-21).** Retained as historical
 > archive evidence. Runtime cartridge-load checks established that `+0x0C` and
 > `+0x0E` are max/current MP, not level/level-copy; level is `u8 +0x19`.
@@ -11,7 +13,9 @@
 > for confirmed EXP/next-level distance, growth baselines, and base/effective HP.
 > Preserved-EXP and mirror claims below are historical, not current policy.
 
-This note is the Phase 1 archive-only output for the DS `current_mp` question.
+The remainder preserves the original Phase 1 archive-only assessment of DS
+`current_mp`. Its discovery blocker and shipping recommendations were superseded
+by runtime evidence; links to live code/maps are not snapshots of that old policy.
 
 Its job is to close the "keep searching the current archive" loop for CT-011.
 It does not claim a DS MP offset. It records why the current archive is

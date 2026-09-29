@@ -1,5 +1,7 @@
 # RetroArch Runtime Validation
 
+[Evidence guide](evidence-guide.md) · [Current project status](../overview/project-status.md)
+
 This document records the reusable emulator-control contract derived from local
 RetroArch probing. It intentionally does not include ROMs, saves, cores,
 binaries, screenshots, memory dumps, or generated traces.
@@ -7,6 +9,12 @@ binaries, screenshots, memory dumps, or generated traces.
 For offline reproduction of frozen SNES and DS reload comparisons, use the
 [common reload checker](runtime-reload-validation.md). Keep controller/process
 observations separate from its byte-comparison results.
+
+For a new local run, start with the [qualified isolated frontend](#isolated-corrected-frontend)
+and its exact launch/configuration requirements, then follow the
+[frame-bounded input protocol](#frame-bounded-native-input). The earlier wrapper
+and baseline-binary findings below remain historical constraints; they do not
+describe every build or an active emulator session.
 
 ## Boundary
 
@@ -16,10 +24,11 @@ observations separate from its byte-comparison results.
 - Commit only derived runtime contracts, command behavior, hashes/provenance
   metadata, and analysis notes that do not contain raw game payloads.
 
-## Current Runtime Contract
+## Shared command contract and original DS setup
 
-The local RetroArch runtime uses an isolated config and launches one managed
-RetroArch app instance with the melonDS DS core. The useful automation surface is
+The original DS probe used an isolated config and one managed
+RetroArch app instance with the melonDS DS core. Later qualified runs use separate
+owned SNES and DS processes. The automation surface is
 RetroArch's network command interface, not OS keyboard input.
 
 Confirmed commands:
@@ -216,9 +225,9 @@ metadata.
 
 ## Linux Runner Direction
 
-The unused Linux server is a good fit for batch validation once a sequence is
-command-driven. It does not need Computer Use if it can run RetroArch or another
-libretro frontend with:
+A future Linux runner could support batch validation once a sequence is
+command-driven. No Linux runner is qualified by this report. Such a runner
+would need RetroArch or another libretro frontend with:
 
 - an isolated ignored runtime tree,
 - muted audio,
@@ -227,8 +236,8 @@ libretro frontend with:
 - save flushing,
 - core memory reads.
 
-The Mac remains useful for visual debugging and discovering sequences. The Linux
-runner should handle repeatable probes, memory/save diffing, and regression
-runs. If the Linux host is headless, run the frontend under a virtual display or
+The Mac remains useful for visual debugging and discovering sequences. A Linux
+runner would need its own control, pacing, save/reload and core qualification
+before running acceptance experiments. If the host is headless, run under a virtual display or
 another graphics setup compatible with the melonDS DS OpenGL requirement, then
 copy back only derived results.

@@ -1,5 +1,7 @@
 # Silver Points and household transport
 
+[Evidence guide](evidence-guide.md) · [Current project status](../overview/project-status.md)
+
 Status: native cap/spending controls, both direct converted continuations and
 actual game-written returns in both platform orders pass for the reviewed references.
 Default profiles preserve both Silver Points and Cat Food.

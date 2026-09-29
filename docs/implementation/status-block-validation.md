@@ -1,5 +1,7 @@
 # Status Block Validation
 
+[Evidence guide](evidence-guide.md) · [Current project status](../overview/project-status.md)
+
 > **Superseded status interpretation (2026-09-21).** Retained as historical
 > archive evidence. Runtime cartridge-load checks established that `+0x0C` and
 > `+0x0E` are max/current MP, not level/level-copy; level is `u8 +0x19`.
@@ -11,7 +13,9 @@
 > for confirmed EXP/next-level distance, growth baselines, and base/effective HP.
 > Preserved-EXP and mirror claims below are historical, not current policy.
 
-This note records the current evidence boundary for `CT-011`.
+The remainder preserves the original, superseded CT-011 assessment. References
+to “current” fields or planners below mean the implementation at that earlier
+time; linked code and maps now contain the corrected implementation.
 
 It does not widen the shipping write surface by itself. Its job is to explain
 which DS character-status fields are corroborated strongly enough to support the

@@ -1,5 +1,10 @@
 # Repeatable early-game transport milestone
 
+**Completed historical protocol — September 25, 2026.** The
+[result report](../docs/implementation/repeatable-transport-validation.md) defines
+the accepted routes and exclusions. Use the [current roadmap](../docs/overview/roadmap.md)
+for new work; the sequence and test counts below belong to this block.
+
 Started September 25, 2026. The acceptance target is repeated SNES ↔ DS
 conversion after normal gameplay changes to shared ordinary inventory, with
 source counts preserved and all unowned bytes accounted for. This is broader
@@ -61,10 +66,10 @@ than the first Cathedral round trip, but is not general story transport.
 - All 1,018 tests pass with 100% statement/branch coverage; Ruff and basedpyright
   pass. Isolated emulator processes are stopped. No raw payload is staged.
 
-## Next block
+## Subsequent work
 
-Establish a second story-transition family with independent before/after saves
-and consumer traces on both platforms, then repeat the original-template runtime
-acceptance. Exercise later growth and tech learning in that trajectory and close
-the remaining CT-014 range/loss invariants. General story transport and key-item
-migration remain unproven; adding more inventory policies is not the next gate.
+The proposed second story-transition family became the completed
+[rescue block](rescue-transport.md), including the remaining CT-014 invariants.
+Later early-party and strength blocks added selected learning and growth
+acceptance. General story transport and key-item migration remain open; their
+current priorities are tracked outside this historical protocol.

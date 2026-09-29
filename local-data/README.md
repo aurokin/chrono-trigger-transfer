@@ -64,36 +64,19 @@ Write a sibling SNES JSON snapshot with:
 
 Keep generated `.inspect.json` files next to the raw saves they describe.
 If you want a saved compare artifact, redirect `compare-ds-raw` output to a sibling `.compare.json` file.
-Treat these three commands as the stable comparison workflow.
-Treat anything under the JSON `exploration` section, including `slot_state`,
-as heuristic triage derived from checksum state, placeholder patterns,
-and warnings, not as confirmed DS semantic fields.
-Also read the paired `confidence` values in the inspection output: some decoded fields outside
-`exploration`, especially DS party names, are still provisional and should not be treated as verified.
-The `references/` folder is for local clones of external codebases we want to study in depth.
-Current key reference mirrors include:
-- `references/EpochEditor`
-- `references/dsv2sav`
-- `references/turtle-insect-ChronoTrigger`
-- `references/mcred-chrono-trigger-save-editor`
-Public DS save sample candidates are tracked in the research docs first:
-- `docs/reference/research-summary.md`
-Current local public SNES archive intake is tracked under:
-- `local-data/saves/chrono-trigger-snes/public-archives/fixtures.manifest.json`
-The copied Claude research corpus is now normalized under:
-- `local-data/agent-ingest/claude-findings/`
-Use that mirror, not the original ad hoc `claude-findings/` folder, as the local source of truth.
-The ingest audit and local manifests there are the prerequisite to safely deleting the original folder.
-The current archive disposition pass lives at:
-- `local-data/agent-ingest/claude-findings/archive-usage-plan.md`
-Use that note to distinguish active validation inputs from supporting-only or archival artifacts.
-The current DS progression-template banding note lives at:
-- `local-data/agent-ingest/claude-findings/ct-012-progression-bands.md`
-Use that note when evaluating whether a DS template is a believable migration
-anchor while story/event bytes remain preserve-target.
-The current SNES regression shortlist inside that archive lives at:
-- `local-data/agent-ingest/claude-findings/snes-regression-shortlist.md`
-- `local-data/agent-ingest/claude-findings/saves/fixtures.snes.manifest.json`
+Treat inspection and comparison as file analysis. The JSON `exploration`
+section is heuristic triage, not confirmed game semantics. Consult per-field
+`confidence` and the current [mapping matrix](../docs/overview/mapping-matrix.md);
+active party identities are now confirmed, while many opaque fields remain unknown.
+
+Historical imported corpora live under `agent-ingest/`; reference clones live
+under `references/`. Their local notes preserve intake history but do not override
+tracked [fixture provenance](../docs/implementation/fixture-provenance.md),
+[template contracts](../docs/implementation/template-catalog.md) or the
+[current roadmap](../docs/overview/roadmap.md). A fresh checkout does not include
+those payloads. Do not delete an original corpus on the strength of an old cleanup
+note; preserve existing evidence and record ancestry for any new copy.
+
 Public save archives and download pages should be treated as provenance sources first:
 - record the origin URL and file hash before relying on a downloaded fixture
 - keep any downloaded save files under `local-data/saves/` with sibling notes or manifests

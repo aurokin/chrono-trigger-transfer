@@ -1,45 +1,54 @@
 # Research Evidence
 
-This directory retains static, statistical, and cross-version investigations.
-The [implementation plan](../implementation/implementation-plan.md) and
-[task board](../../plans/task-board.yaml) define active work; these notes do not
-create a separate execution sequence.
+These notes explain how mappings were investigated. For what works now, start
+with [project status](../overview/project-status.md) and the
+[mapping matrix](../overview/mapping-matrix.md). The [roadmap](../overview/roadmap.md)
+and [task board](../../plans/task-board.yaml) set priorities; this directory
+contains no separate active work queue.
 
-The [runtime experiment](../implementation/runtime-mapping-corrections.md)
-corrected the old HP/MP/level and accuracy/evasion interpretation. DS MP and
-those formerly unexplained byte pairs are no longer discovery questions.
-[Character validation](../implementation/character-fidelity-validation.md) now
-establishes EXP, next-level distance, growth baselines, and combat fields.
-New [static tech evidence](../../data/character_runtime_static_evidence.json)
-binds shared learned-tech masks, TP fields, and the magic-access gate. Consult
-the mapping matrix for current write ownership; coherent story/era/location
-transfer remains unresolved. Historical calculations based on the old level
-field must be re-evaluated.
+## Reusable evidence
 
-## Evidence streams
+| Read when you need… | Record | Boundary |
+|---|---|---|
+| RAM-to-save comparison anchors | [DS runtime RAM crosswalk](ds-runtime-ram-crosswalk.md) | Recorded exact-copy regions after a normal load; not a whole-slot mirror |
+| Source-side corroboration | [SNES ROM cross-reference](snes-rom-cross-ref.md) | Links current inventory, character and location evidence |
+| Named RAM search seeds | [Action Replay code findings](action-replay-codes.md) | Historical US-code labels; ROM/runtime findings take precedence |
+| Early overlay addresses and unsuccessful searches | [NDS ROM investigation](nds-rom-analysis.md) | Historical findings; later character and story evidence supersedes its discovery questions |
+| The origin of an old progression hypothesis | [DS/Steam gate alignment](ds-steam-gate-alignment.md) | Historical correlation; DS `0x0D41` now has joined-mask evidence |
 
-- [DS ROM analysis](nds-rom-analysis.md): ARM9/overlay leads and unresolved consumers.
-- [SNES ROM cross-reference](snes-rom-cross-ref.md): source-side corroboration.
-- [Statistical corpus](statistical-corpus.md): candidate patterns and limitations.
-- [Action Replay codes](action-replay-codes.md): named runtime anchors.
-- [DS runtime RAM crosswalk](ds-runtime-ram-crosswalk.md): RAM-to-save hypotheses.
-- [DS/Steam gate alignment](ds-steam-gate-alignment.md): cross-version progression leads.
-- [Steam save decryption](steam-save-decryption/README.md): recovered archive
-  decryption and remaining inner-layout questions. This does not enable Steam
-  as a shipping format.
+Current character interpretation lives in
+[character validation](../implementation/character-fidelity-validation.md),
+including links to early-party and permanent-strength gameplay. Current
+checkpoint evidence lives in [progress validation](../implementation/progress-validation.md),
+[Cathedral validation](../implementation/cathedral-checkpoint-validation.md)
+and [rescue evidence](../implementation/rescue-progression-evidence.md).
+The old HP/MP/level and accuracy/evasion interpretation is superseded by
+[runtime corrections](../implementation/runtime-mapping-corrections.md).
+Historical calculations using the old level field are not valid mapping evidence.
+
+The [historical non-manual research pass](../implementation/non-manual-research-pass.md)
+records an earlier intake/triage checkpoint and its then-current open questions.
+
+## Deferred investigations
+
+- [Statistical corpus methods](statistical-corpus.md) retain a proposal for
+  ranking unknown regions. There is no completed statistical result claimed
+  here, and an archive-wide sweep is not a prerequisite for controlled fixtures.
+- [Steam archive research](steam-save-decryption/README.md) records successful
+  outer decryption and unresolved inner structures. Steam conversion is outside
+  the active SNES ↔ DS product.
+- [Deferred extensions](../future/phases-and-architecture.md) states the boundary
+  for other platforms, games, savestates and blank-save synthesis.
 
 ## Promotion boundary
 
-Research findings remain hypotheses until reproduced against a controlled
-fixture or verified ROM path. Grant write ownership only with independent
-expected values, focused tests, documented limits, and gameplay checks where
-interpretation affects play. Use the
-[controlled research methods](../implementation/reverse-engineering-plan.md).
+A research lead is not permission to write a field. Promotion requires
+independent semantic evidence, explicit planner/profile ownership, focused
+preservation checks and gameplay validation where interpretation affects play.
+Use the [controlled research methods](../implementation/reverse-engineering-plan.md)
+and [open-question catalog](../implementation/open-questions-and-experiments.md).
 
-Keep scripts, ROMs, extracted binaries, tool binaries, saves, dumps, and cloned
-reference repositories under ignored `local-data/`. Commit curated findings,
-hashes, and provenance. Record dead ends and the assumptions they tested;
-more raw files alone do not demonstrate progress.
-
-Tool setup and version notes belong in each stream. Existing save inspectors,
-comparers, and corpus indexers should be reused when they answer the question.
+Keep raw saves, ROMs, extracted binaries, emulator states, tools, scripts and
+reference checkouts under ignored `local-data/`. Commit curated findings,
+hashes and provenance. Historical local paths describe evidence inputs; they
+are not dependencies available in a clean checkout.

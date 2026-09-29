@@ -1,6 +1,8 @@
 # Mismatch Policy
 
-This document is the normative rule set for feature mismatches, lossiness, defaults, and user decisions.
+This document defines feature mismatch, loss, default and decision handling.
+The [operator guide](operator-guide.md) describes command options; the
+[mapping matrix](../overview/mapping-matrix.md) defines current field ownership.
 
 ## Core Rule
 
@@ -46,7 +48,8 @@ Each field-group planner must end every non-trivial mapping in one explicit outc
 
 - Source meaning cannot be represented exactly in the target.
 - Warn by default.
-- Preserve the source-only meaning in a sidecar when practical.
+- Record losses in the report and recommend a sidecar where appropriate;
+  CLI sidecar emission and restoration are not implemented.
 - Allow `strict` mode to fail instead of continuing.
 
 ### `ambiguous`
@@ -137,13 +140,16 @@ Every conversion report must include:
 `outcome_summary` is the primary user-facing contract. Arrays such as
 `mapped_fields`, `preserved_target_features`, and `blocked_field_groups`
 remain normative machine-readable diagnostics that explain the summary.
-`sidecar_recommendation` is the forward-looking machine-readable hint for when a
-lossy run should eventually produce a sidecar payload even if the active command
-does not write one yet.
+`sidecar_recommendation` is a machine-readable hint derived from the plan.
+It does not mean a sidecar was written; current commands do not emit one.
 
 ## Sidecar Policy
 
-Lossy runs should support an optional sidecar file for source-only meaning that cannot fit in the target save.
+The policy model exposes `auto`, `off` and `required`, and a helper can build a
+plan-derived manifest. Current CLI commands emit only saves and requested reports,
+not sidecar files. A recommendation or `required` setting is not proof of sidecar
+creation; unsupported required-sidecar losses can reject execution. Sidecar
+emission and restoration remain unfinished; keep original saves.
 
 Recommended filename pattern:
 
@@ -152,15 +158,9 @@ result.sav
 result.saveconv.sidecar.json
 ```
 
-Recommended sidecar contents:
-
-- source and target formats
-- source and target slots
-- converter version
-- lossy field-group details
-- raw or structured source-only data when practical
-- applied decisions
-- source/output fingerprints
+The existing, not yet CLI-wired [manifest builder](../../src/saveconv/core/sidecars/manifest.py) records game,
+formats, slots, recommendation, losses, relevant issues, applied decisions and
+preserved target features. Keep original saves for the full source state.
 
 ## Chrono Trigger Rules
 
@@ -168,13 +168,17 @@ Recommended sidecar contents:
 
 - DS-only extra-content state: `preserve_target` or `defaulted` from a clean template, then report it.
 - Names: usually `derived` through encoding conversion.
-- Inventory and equipment before crosswalk completion: `blocked`.
-- Story, map, and most DS stat writes before verified research: `blocked`.
+- Shared ordinary inventory and confirmed equipment/stats: implemented under
+  profile-specific rules, with losses and guards rather than guessed mappings.
+- General story/location: target-preserved; only recorded experimental profiles
+  own their narrow checkpoint/history changes.
 
 ### DS -> SNES
 
-- Lost Sanctum, Arena, Dimensional Vortex, and other DS-only state: `lossy`, with sidecar preservation when practical.
-- Long DS custom names into fixed-width SNES fields: `ambiguous` or `lossy`, depending on active policy.
+- Lost Sanctum, Arena, Dimensional Vortex and other DS-only state: `lossy`;
+  a sidecar does not make it representable or restore it later.
+- Unrepresentable DS names: preserve each individual target name and report the
+  loss. Policy options do not authorize truncation in the name planner.
 - Unverified story/progress mapping: `blocked`.
 
 ## Working Rule For Agents

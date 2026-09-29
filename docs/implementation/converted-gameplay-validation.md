@@ -1,5 +1,7 @@
 # Converted Gameplay Validation — 2026-09-21
 
+[Evidence guide](evidence-guide.md) · [Current project status](../overview/project-status.md)
+
 This historical experiment retains a manually prepared position fixture and
 its qualified ancestry. Later [Cathedral validation](cathedral-checkpoint-validation.md)
 and [cat/candy validation](cat-candy-transport-validation.md) cover production
@@ -259,12 +261,13 @@ independently advanced SNES checkpoint. It does not establish general story
 transfer, general coordinate equivalence, or an uninterrupted converter-only
 playthrough round trip.
 
-## Remaining evidence to record
+## Recordkeeping and scope of this experiment
 
-Record later report/save hashes and screenshots alongside each completed stage. Preserve distinct files for converted input and later
-in-game saves so later writes do not erase the initial checkpoint.
+The machine-readable record retains report/save hashes and screenshots for the
+completed stages. Converted inputs and later in-game saves remain distinct
+artifacts so later writes do not erase the initial checkpoint.
 
-The current converter preserves template story, location, key items, and party
+The default profiles preserve template story, location, key items, and party
 availability. Active-party writes only reorder the same unique members. Equal
 story counters do not establish equivalent checkpoints. A successful source-side
 recruitment is therefore not evidence that Frog or its associated event state

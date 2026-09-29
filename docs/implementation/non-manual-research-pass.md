@@ -1,7 +1,7 @@
 # Historical Non-Manual Research Pass
 
 This note preserves the earlier tooling and reference-source findings. It is
-not an active roadmap. The [implementation plan](implementation-plan.md) and
+not an active roadmap. The [roadmap](../overview/roadmap.md) and
 [task board](../../plans/task-board.yaml) track current work.
 
 ## Reusable tooling produced

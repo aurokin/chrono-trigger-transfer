@@ -1,12 +1,15 @@
 # Progress Map-vs-Story Controlled Fixture
 
-This note defines the controlled fixture method for CT-012.
+[Evidence guide](evidence-guide.md) · [Current project status](../overview/project-status.md)
+
+This note preserves a reusable controlled-fixture method for CT-012; it is not
+the active work queue. Use the [roadmap](../overview/roadmap.md) to choose a new block.
 The [current progress evidence](progress-validation.md) now includes native
 Cathedral pairs and ROM tracing; use that note for the latest ownership boundary.
 
 It exists because the archive-only pass narrowed useful watch regions but did
-not isolate story-only bytes. The next useful step is a small set of
-single-variable DS save pairs captured deliberately for `progress-map-vs-story`.
+not isolate story-only bytes. Small, deliberate DS save pairs remain useful for
+later locations, alongside independent ROM consumer evidence.
 
 Read this together with:
 
@@ -96,8 +99,8 @@ Expected value:
 
 These slot-local windows should be checked first in every compare artifact:
 
-- `0x0428..0x042A`
-  Current read-safe map and packed-position fields
+- `0x0428..0x042C`
+  Map word, X/Y bytes and separately preserved facing candidate
 - `0x0D00..0x0FFF`
   Original hotspot lead; keep watching, but do not treat as the only candidate
 - `0x10AF..0x1163`
@@ -107,7 +110,8 @@ These slot-local windows should be checked first in every compare artifact:
 - `0x1818..0x18AB`
   Recurring staged-pair cluster from the archive-only pass
 - `0x204A..0x2138`
-  Era/timer-mirror neighborhood still worth controlled probing
+  Historical candidate neighborhood; `0x204A` is a byte of unconfirmed meaning,
+  not an established era field
 
 ## Naming Convention
 
@@ -207,7 +211,9 @@ The first successful pass of this family should leave behind:
 
 ## Promotion Rule
 
-No new progress/story field should be promoted from this family alone unless:
+Controlled-pair correlation alone does not authorize writes. A proposed field
+needs independent producer/consumer evidence and a bounded ownership contract,
+in addition to these fixture-quality requirements:
 
 1. the same candidate range moves coherently across at least one clean controlled pair
 2. the movement fits the intended semantic change better than timer, party, or resource contamination

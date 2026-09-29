@@ -1,14 +1,16 @@
 # Character boost and growth validation block
 
-Started September 29, 2026 at 15:14 UTC. Target a four-hour block, reserving the
-last hour for evidence review, corrections, checks, publication and a user
-check-in. This is a bounded CT-023 experiment on the inspected US games.
+**Completed historical protocol.** Use the
+[current roadmap](../docs/overview/roadmap.md) for new work. This bounded CT-023
+experiment on the inspected US games started September 29, 2026 at 15:14 UTC.
+Its four-hour budget reserved the last hour for evidence review, corrections,
+checks and publication.
 
 The planned runtime block and adopted second threshold are complete. Both
 native sibling pairs and all four converted routes passed, with 32 normal-save/
 fresh-reload pairs and eight existing-source loads counted separately. See the
 [results and qualifications](../docs/implementation/character-boost-validation.md).
-The broader character families remain open; check in before another block.
+The broader character families remain open.
 
 ## Target behavior
 
@@ -81,8 +83,8 @@ SNES and DS have separate runtime owners and private directories under ignored
 stop only owned emulator and sleep-prevention processes.
 
 Publish the achieved scope, unresolved findings and limitations after independent
-review. Run relevant repository checks, commit and push the curated evidence,
-then check in. Do not declare the broader behavior families complete or silently
+review. Run relevant repository checks and publish the curated evidence.
+Do not declare the broader behavior families complete or silently
 replace failed acceptance with a weaker claim.
 
 ## Adopted second threshold — 15:40 UTC

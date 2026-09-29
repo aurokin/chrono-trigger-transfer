@@ -1,5 +1,7 @@
 # Cat and candy history transport
 
+[Evidence guide](evidence-guide.md) · [Current project status](../overview/project-status.md)
+
 Status: bounded acceptance complete for both converted directions and the
 actual game-written SNES → DS → SNES round trip. Default profiles preserve fair
 history.

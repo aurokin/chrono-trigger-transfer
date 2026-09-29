@@ -1,0 +1,149 @@
+# Evidence guide
+
+[Current status](../overview/project-status.md) summarizes acceptance;
+[this catalog](#character-behavior-and-learning) leads to the supporting detail.
+Use the [roadmap](../overview/roadmap.md) for future priority, not the next-step
+sections of a dated experiment.
+
+## How to read the records
+
+| Evidence | What it establishes | What it does not establish |
+|---|---|---|
+| Code tests and schemas | Declared software contracts and rejection/preservation behavior | Native game interpretation |
+| ROM/script traces | Bounded producers, consumers and semantics on inspected versions | Successful converted gameplay |
+| Offline conversion/reload checks | Reproducible hashed inputs and byte comparisons | Capture origin, process freshness or actions being played |
+| Native controls | Ordinary game behavior on recorded histories | Converted behavior |
+| Converted continuations and actual returns | Observed behavior and save/reload on the recorded route | Arbitrary saves, versions, characters or campaign coverage |
+
+Reports retain failed attempts and qualifications. Older status/MP/EXP hypotheses
+are superseded by character/runtime evidence; their historical measurements are
+kept for provenance. A saved hash identifies the captured revision or immutable
+local snapshot, not a promise that a linked living Markdown page never changes.
+Raw payloads stay under ignored `local-data/`; machine-readable records in `data/`
+contain the publishable map and expectations.
+
+
+## Character behavior and learning
+
+- [Converted gameplay validation](converted-gameplay-validation.md):
+  historical Cathedral experiment, completed bounded stages and manual-fixture limitations.
+- [Character fidelity validation](character-fidelity-validation.md):
+  current EXP, level-growth, base/effective HP, combat stats, and inventory evidence.
+- [Character behavior matrix](../../data/character_behavior_matrix.json): eleven
+  planned effect and progression families, qualified existing evidence, native
+  prerequisites and measurable converted acceptance gates.
+- [Early-party runtime validation](early-party-runtime-validation.md):
+  converted Cyclone/Aura/Aura Whirl learning and use, native sword controls,
+  saved weapon exchanges and actual game-written return trips.
+- [Permanent strength boost validation](character-boost-validation.md):
+  ordinary item consumption, native sibling controls, weapon recomputation,
+  growth through levels 3/4, both actual return trips and 32 save/reload pairs.
+- [Name-codec validation](name-codec-validation.md): blank-name
+  dialogue failures, platform-specific encoding and corrected runtime gates.
+
+## Runtime methods and foundational checks
+
+- [Runtime mapping corrections](runtime-mapping-corrections.md):
+  current HP/MP/level, accuracy/evasion, and equipment evidence.
+- [Runtime validation](retroarch-runtime-validation.md): isolated
+  control, qualified frame stepping and status-counter limitations.
+- [Reproducible reload checks](runtime-reload-validation.md):
+  common SNES/DS checker for hashed saves, captured regions and exact exceptions.
+- [Reload regression results](../../data/runtime_reload_validation.json): five
+  historical cases, 36 regions; offline evidence reproduction only.
+- [Real-save validation](real-save-validation.md)
+- [Historical status-block validation](status-block-validation.md):
+  superseded interpretations retained for provenance.
+## Checkpoints, inventory and retained history
+
+- [Cathedral checkpoint validation](cathedral-checkpoint-validation.md):
+  guarded profile round trip through original pre-event DS and SNES templates.
+- [Repeated inventory transport validation](repeatable-transport-validation.md):
+  earned/purchased items, normal consumption, and repeat-transfer persistence.
+- [Rescue progression evidence](rescue-progression-evidence.md):
+  opt-in post-farewell rescue profiles, independent DS control, and bounded ownership.
+- [Rescue transport validation](../../data/rescue_transport_validation.json):
+  11 offline cases, immediate save/reload and castle/Marle/battle acceptance in both
+  directions, including completed converted Cathedral revisits.
+- [Fair and trial history](fair-history-validation.md):
+  shared resource read mappings, independently traced jury rules, and remaining
+  native-control and transport gates.
+- [Native fair controls](../../data/fair_history_native_controls.json): deliberate
+  Pendant-order histories, ordinary saves and bounded exact reload comparisons.
+- [Expanded native fair controls](../../data/fair_milestone_native_controls.json):
+  fair choices, currency and Telepod departure into 600 AD, with qualified
+  controller input and separate save/reload comparisons.
+- [Early campaign native controls](../../data/early_arc_native_controls.json):
+  native campaign checkpoints and contrasting fair choices, with normal saves
+  and fresh-process reload comparisons.
+- [Native trial and prison controls](../../data/native_trial_controls.json): actual
+  choices, individual juror votes, parcel inventory deltas and repeat checks.
+- [Bounded cat/candy transport](cat-candy-transport-validation.md):
+  exact-reference ownership and completed native/converted trial and parcel routes.
+- [Household update audit](../../data/household_fair_update_evidence.json):
+  shared fair-map and prize-reward arithmetic, interpreter widths and bounded inputs;
+  qualified map-entry clearing and remaining native household acceptance.
+- [Silver Points and household contract](silver-points-transport-validation.md):
+  native currency caps, guarded conversion and actual game-written
+  returns in both platform orders, scene-cache hazards and story-dependent household exclusions.
+- [Native currency controls](../../data/fair_resources_native_controls.json):
+  settled cap, extra award, exchange, ordinary save and fresh-reload evidence.
+- [Native household controls](../../data/fair_household_native_controls.json):
+  first/repeat prizes, household consumers, paired food-cap/extra-award reloads
+  and separately bounded population attempts.
+- [Native early-party learning](../../data/early_party_learning_controls.json):
+  original ordinary learning/use controls with fresh pre/post reloads.
+- [Native equipment controls](../../data/early_party_equipment_controls.json):
+  ordinary purchase/equip accounting and later checkpoint retention.
+- [Aura Whirl learning callers](../../data/aura_whirl_learning_evidence.json):
+  bounded post-battle participant and learned-bit paths in both games.
+- [Aura Whirl SNES use audit](../../data/aura_whirl_snes_use_evidence.json):
+  menu membership, partner checks, queued action and per-participant MP costs.
+- [Aura Whirl DS use audit](../../data/aura_whirl_use_evidence.json):
+  current-battle menu membership, MP checks and separate participant deductions.
+- [Isolated runtime build qualification](../../data/runtime_control_reliability_evidence.json):
+  rejected pacing experiments and the corrected fast-forward-OFF frontend;
+  original intermittent-stall prevention remains unverified.
+- [Post-Marle metadata bindings](../../data/post_marle_metadata_bindings.json):
+  serializer/loader bindings for all fifteen retained DS differences.
+- [Post-Marle metadata meanings](../../data/post_marle_metadata_semantics.json):
+  bounded battle RNG-index and music-request paths.
+- [Post-Marle minimap evidence](../../data/post_marle_minimap_evidence.json):
+  two retained bytes are forest minimap discovery masks.
+- [Post-Marle world-coordinate evidence](../../data/post_marle_world_coordinate_evidence.json):
+  a saved world-Y working copy with qualified timing.
+- [Post-Marle history bitsets](../../data/post_marle_history_bitsets.json):
+  music-request history and battle-produced encyclopedia registration. The seven
+  remaining unexplained differences belong to saved script locals; no transport
+  ownership follows from these audits.
+- [Native Marle checkpoint comparison](../../data/native_marle_checkpoint_audit.json):
+  independently played rescue/recovery saves, retained history and exact
+  fingerprint comparisons under unchanged masks.
+- [Trial and prison dependency audit](../../data/trial_prison_evidence.json):
+  cross-map replay phases, household side effects and jury-dependent rewards;
+  static evidence complemented by the separate native trial controls above.
+- [Post-Marle boundary audit](../../data/post_marle_checkpoint_audit.json):
+  observed counter/party change, retained metadata and trial-history blockers.
+## Progression and historical archive analysis
+
+- [Progress validation](progress-validation.md)
+- [Archive corpus summary](archive-corpus-summary.md)
+- [Historical MP archive pass](status-mp-archive-pass.md)
+- [Historical EXP archive pass](status-exp-archive-pass.md)
+- [Controlled map/story fixture](progress-map-vs-story-controlled-fixture.md)
+- [Map/story archive pass](progress-map-vs-story-archive-pass.md)
+- [Open questions and experiments](open-questions-and-experiments.md)
+
+## Completed work protocols
+
+These preserve the experiment design and execution history. They are not active
+instructions to repeat the work or launch runtimes.
+
+- [Repeated inventory](../../plans/repeatable-transport.md)
+- [Rescue](../../plans/rescue-transport.md)
+- [Early party](../../plans/early-party-transport.md)
+- [Permanent strength](../../plans/character-boost-transport.md)
+
+The [research guide](../research/README.md) covers ROM/corpus investigations and
+deferred Steam work. [Fixture provenance](fixture-provenance.md) describes local
+inputs; [testing](test-plan.md) describes software and runtime acceptance gates.

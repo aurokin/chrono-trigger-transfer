@@ -1,6 +1,12 @@
 version: 3
 project: chrono-trigger-conversion
 focus: Faithful Chrono Trigger SNES <=> DS playthrough transport
+updated: '2026-09-29'
+navigation:
+  current_status: docs/overview/project-status.md
+  future_priorities: docs/overview/roadmap.md
+  experiment_contract: plans/campaign-transport.md
+  campaign_evidence_map: data/campaign_progression_map.json
 progress:
   completed:
     - CT-000
@@ -36,15 +42,13 @@ progress:
   deferred:
     - CT-015
   notes:
-    - Concrete work blocks and common acceptance gates are in plans/campaign-transport.md; data/campaign_progression_map.json separates supported checkpoints from proposed later experiments.
-    - CT-011 and CT-012 remain umbrella fidelity tasks, not two small remaining fixes. CT-019 through CT-025 split the next work into reviewable deliverables.
-    - Both directions have real template writers, confirmed character mapping, and direction-specific inventory policies.
-    - Template selection and parser output validation are implemented, but do not establish gameplay fidelity.
-    - Default forward inventory merging retains destination-only items; opt-in source_inventory and Cathedral profiles require exact shared ordinary source counts. Template keys remain preserved.
-    - The corrected consumable/key boundary applies to every profile; defaults still preserve story, location, and party availability.
-    - Opt-in Cathedral profiles add the fingerprint-bound counter, organ state, three matched pickup flags, full roster/joined state, and same-map coordinates; general progression remains unsupported.
-    - Archive evidence and failed hypotheses remain in docs/research and the field-specific validation notes.
-    - Runtime payloads remain ignored under local-data; commit only derived findings and provenance.
+    - This board is the durable task and release-gate ledger. Read the linked project status for progress and roadmap for the next work; completed tasks retain their original bounded acceptance criteria.
+    - CT-023 is active, followed by CT-021 and CT-024. CT-011 and CT-012 are umbrella fidelity tasks, not two small remaining fixes.
+    - Both directions implement partial template-based player-state transfer. Default profiles preserve story, location and party availability; parser/template agreement does not establish gameplay fidelity.
+    - September 29 early-party and permanent-strength blocks are complete within their recorded scope; all eleven broad character behavior families remain open. Naturally acquired HP accessories are the next proposed character block.
+    - CT-022 is complete only for the exact reviewed post-Marle travel/trial/parcel families; CT-021 remains partial. Native food-cap acceptance is complete on both platforms, while household population and converted household acceptance remain open.
+    - Source-exact inventory and bounded experimental profiles have separate ownership contracts; consult docs/overview/mapping-matrix.md and docs/implementation/operator-guide.md before selecting a profile.
+    - Archive evidence and failed hypotheses remain in the field-specific validation records and docs/research. Raw runtime payloads remain ignored under local-data; commit only derived findings and provenance.
 tasks:
   - id: CT-000
     title: Establish core repository boundaries and contracts
@@ -90,8 +94,8 @@ tasks:
       - At least one controlled before/after raw DS save pair is compared and documented
       - Real-save validation boundaries are explicit before CT-003 starts
     notes:
-      - Completed with a real-save validation summary in `docs/implementation/real-save-validation.md`.
-      - The original contaminated before/after pair identified the byte positions, and the broader public/local DS corpus closed the remaining roster identities and `0x80` padding-marker behavior.
+      - Historical adapter milestone is recorded in docs/implementation/real-save-validation.md.
+      - The original contaminated pair identified byte positions; the broader corpus corroborated roster identities and the 0x80 sentinel. Later CT-018 evidence established identity-bearing inactive bytes 0x80..0x86, including repeated inactive Frog entries.
     sources: []
 
   - id: CT-003
@@ -130,8 +134,8 @@ tasks:
       - chrono_trigger.ds.safe_v1 profile exists
       - chrono_trigger.snes.safe_v1 profile exists
     notes:
-      - This work is now better grounded by externally corroborated SNES offsets/checksum behavior and the completed `.dsv` wrapper layer.
-      - Implemented with a profiled planner bundle, explicit merge helper coverage, and blocked placeholders for still-unverified DS field groups.
+      - Historical foundation milestone used externally corroborated SNES offsets/checksum behavior, the wrapper layer, a profiled planner bundle and explicit merge coverage.
+      - Initial unverified groups were blocked placeholders. Later character, inventory and timer planners are implemented; current ownership is in docs/overview/mapping-matrix.md.
     sources: []
 
 
@@ -173,7 +177,7 @@ tasks:
       - Emits conversion plan in dry-run mode
       - Fails loudly on malformed input
     notes:
-      - Implemented as the `ct-convert snes-to-ds` subcommand plus the supporting SNES-to-DS direction/orchestration module.
+      - Initial CLI milestone implemented snes-to-ds and its direction module. Reverse conversion, catalog selection and research commands followed; docs/implementation/operator-guide.md documents the current CLI.
     sources: []
 
   - id: CT-008
@@ -301,6 +305,8 @@ tasks:
       - Generic utilities live under core rather than chrono_trigger
       - Chrono Trigger code lives under games/chrono_trigger
       - Adding a second game would require a sibling package, not edits to core Chrono Trigger files
+    notes:
+      - Deferred architectural context only. Multi-game implementation is outside the current project scope and roadmap.
     sources: []
 
   - id: CT-016
@@ -385,7 +391,7 @@ tasks:
       - Malformed manifests and output collisions cannot overwrite inputs
       - Recorded rescue comparisons run without per-session comparison scripts
     notes:
-      - Completed offline baseline with five historical cases and 36 captured regions; no new emulator or gameplay claim.
+      - Completed the original offline baseline with five historical cases and 36 captured regions; no new emulator or gameplay claim. Later experiment-specific manifests reuse this checker and keep their own acceptance records.
       - Two DS cases retain eight observed character-byte differences each. Corrected location checks require exact primary/secondary tuples; prior linear comparisons were non-isomorphic. Third tuples and padding are unclaimed. Three SNES cases are exact within captured regions.
       - Missing large DS capture payloads are not reconstructed from saves. Process freshness and capture origin remain separate runtime evidence.
       - See docs/implementation/runtime-reload-validation.md and data/runtime_reload_validation.json.
@@ -419,18 +425,14 @@ tasks:
       - All relevant differences have explicit ownership or rejection rules with keys and resources coupled
       - Any implemented writes pass independent boundary review and both converted continuation and save/reload checks
     notes:
-      - data/fair_history_evidence.json independently traces both ROMs, all seven direct jury predicates, fair currency and Telepod state.
-      - data/trial_prison_evidence.json traces replay phases and first prison rewards on both platforms. The attempted-sale replay can update household state and RNG; jury parcel collection has separate persistent and interaction guards. Both contrasting native trials and first-parcel repeats are complete; broader indirect dependency closure remains open.
-      - Silver Points and Cat Food have confirmed read mappings. Default profiles preserve both. Separate silver_points_experimental profiles now own event52 between reviewed early-fair world-save families, with matching household state, complete loss-free player transfer and template trial choices preserved; existing checkpoint/cat-candy fingerprints are unchanged.
-      - Native New Game controls now cover both Pendant orders on SNES and DS, with normal save/fresh reload. Six native cases pass 53 exact regions; eight DS character differences remain excluded. Each paired route has identical 512-byte event buffers at pickup and after joining.
-      - Expanded native controls now exercise lunch, Gato and exchange on both platforms, positive versus absent cat interactions, clean versus adverse candy waits, and Telepod departure into 600 AD. data/fair_milestone_native_controls.json records exact capture boundaries and incidental changes.
-      - Historical expanded reload validation passes four cases, 38 exact regions and one explicitly recorded DS character difference region. The later early-arc run recovered the missing DS600AD normal save and fresh reload; the earlier stalled run remains qualified separately.
-      - data/early_arc_native_controls.json adds paired native refusal/attempted-sale controls, paired absent-then-returned cat order and native campaign checkpoints. data/early_arc_reload_validation.json records exact regions and explicit observed differences in DS character bytes, SNES Headquarters events/location, prison location caches and DS Hall locals. DS world-save locals match exactly; Hall reload instead changes two local bytes and respawns an encounter despite an exact event buffer. No normalization follows.
-      - data/household_fair_update_evidence.json verifies the shared206-byte update block and interpreter widths with bounded modeled inputs and independent review. Both inspected map-entry paths clear locals; DS intervening callbacks and resume paths remain qualified. Three prize branches also agree on their5D/5E/5F arithmetic projection across1441792 modeled inputs, with explicit caller-local and omitted-effect assumptions. Separate native food-cap acceptance now passes on both platforms.
-      - Both native trials confirm all seven votes and actual awards (SNES one guilty/+3 Ether; DS three guilty/+1 Ether), with no repeat after fresh reload. DS theft selection remains derived, not visually captured. Converted cat/candy acceptance is complete in both directions and an actual game-written round trip.
-      - data/fair_resources_native_controls.json records native200-point capacity, extra successful capped awards,200→190 exchange and fresh reload on both platforms. data/silver_points_transport_validation.json records both direct converted continuations and actual game-written returns in both platform orders. Household progression and indirect story dependencies remain separate gates; CT-021 is partial.
-      - data/fair_household_native_controls.json adds independent first/repeat10,40,80 prizes and household consumers on both platforms. Clean food-cap branches each complete48 Gato rewards and20 paid40 wins;192→200 and an extra200→200 award both persist through separate fresh reloads. All40 prize comparisons preserve unrelated events, inventory, characters, techs, names, party and gold; independent ledgers account for all funding and fees. Household writes remain closed.
-      - Separate bounded population attempts start from untouched first-cap saves. SNES loses the prerequisite80 game and stops without retry; no enabled population test is reached. DS wins and observes additional count0→1/food200→97 on its first exterior entry, then normally saves and freshly reloads that state. This does not close paired population, count16, ending or converted household acceptance.
+      - Partial. docs/implementation/fair-history-validation.md is the evidence overview; general fair-history and household ownership are not closed by the bounded profiles.
+      - data/fair_history_evidence.json and data/trial_prison_evidence.json trace both ROMs, all seven direct jury predicates, replay phases and first prison rewards. Broader indirect dependency closure remains open; attempted-sale replay can affect household state and RNG.
+      - Native control milestones cover both Pendant orders, lunch, Gato, exchange, contrasting cat/candy choices, Telepod departure, refusal/attempted sale and first parcel repeats. data/fair_milestone_native_controls.json and data/early_arc_native_controls.json retain exact provenance, incidental changes and reload qualifications; the later DS 600 AD reload closes the historical stalled capture only.
+      - Both native trials confirm all seven votes and actual awards (SNES one guilty/+3 Ether; DS three guilty/+1 Ether), with no repeat after fresh reload. DS theft selection remains derived rather than visually captured. CT-022 records bounded converted cat/candy continuation and the actual SNES→DS→SNES loop; the opposite loop remains unplayed.
+      - Silver Points and Cat Food have confirmed reads and remain preserved by defaults. silver_points_experimental owns event52 only between reviewed early-fair world-save families, requiring matching household state and complete loss-free player transfer while retaining template trial choices. Native 200-point cap, extra capped awards, 200→190 exchange, both direct routes and both actual game-written return orders are complete; see data/fair_resources_native_controls.json and data/silver_points_transport_validation.json.
+      - data/household_fair_update_evidence.json records the shared 206-byte update block, interpreter widths and modeled arithmetic, including the 1,441,792-input prize projection and its caller-local/omitted-effect assumptions. Static agreement does not authorize household writes.
+      - Native food-cap acceptance is complete on both platforms. data/fair_household_native_controls.json records independent first/repeat 10/40/80 prizes, household consumers, 48 Gato rewards and 20 paid 40-point wins per clean cap route, plus separately reloaded 192→200 and 200→200 awards. All 40 prize comparisons preserve unrelated player/event state; funding and fees are independently accounted for.
+      - Household writes remain closed. The bounded SNES population attempt lost the prerequisite 80-point game and stopped without retry. DS observed additional count 0→1 and food 200→97 on first exterior entry, then normal save/fresh reload. Paired population, count 16, ending and converted household acceptance remain open.
     sources: []
 
   - id: CT-022
@@ -443,7 +445,7 @@ tasks:
       - Immediate pre-transition reload and actual return travel pass in both converted directions
       - Trial and prison continuation are either separately verified or explicitly rejected outside the admitted boundary
     notes:
-      - Completed for the exact reviewed post-Marle families. Separate two-mask cat/candy profiles pass both converted continuations and an actual game-written SNES→DS→SNES round trip; they do not advance the checkpoint.
+      - Bounded completion does not require or imply closure of the broader CT-021 umbrella. Completed for the exact reviewed post-Marle families. Separate two-mask cat/candy profiles pass both converted continuations and an actual game-written SNES→DS→SNES round trip; they do not advance the checkpoint.
       - Both independent native rescue/farewell and Marle pairs match world35,26. SNES has ten exact reload regions; DS has ten exact plus eight enumerated character differences. data/native_marle_checkpoint_audit.json retains six shared counter/party/location changes and four additional DS local/music-history changes without normalization. Native and converted return/trial/parcel controls are complete, including fresh reload and no repeat grant. Blank-name dialogue defects on both platforms were fixed and the affected scenes replayed; earlier failed branches remain excluded.
       - data/cat_candy_transport_validation.json records the corrected ancestry, seven votes, actual awards, incidental resource changes and capture-specific reload differences. Eight reference combinations pass offline checks; the opposite game-written DS→SNES→DS gameplay loop remains unplayed.
       - Use plans/campaign-transport.md acceptance gates for each separate travel/trial/prison experiment.
@@ -458,13 +460,12 @@ tasks:
       - Each supported behavior agrees between native and converted controls through subsequent normal save/reload
       - Unknown character flags have proven preservation boundaries or explicit mappings
     notes:
-      - Advance one effect or technique family per experiment; static descriptor equality alone does not certify later gameplay.
-      - This block feeds CT-011 and can run alongside progression research when controls are independent.
-      - data/character_behavior_matrix.json now defines eleven concrete behavior families, existing evidence, prerequisites and measured acceptance. Early growth, stat boosts, HP accessories, gear accounting and single/dual learning are first; magic access, rock techniques, other effects, later characters and opaque state follow. All families remain open pending their complete native/converted controls.
-      - data/early_party_learning_controls.json records independent native SNES/DS Cyclone learning with ordinary healed pre/post saves and fresh reloads, retaining the known DS character differences. Both participant records and mapped gear agree at both saved boundaries. Ten file-only conversions pass, including DS Aura checkpoints and SNES acquired equipment. Native SNES/DS Aura/Aura Whirl learning freshly reloads; both native Cyclone and Aura Whirl uses have measured MP costs and actual action effects. SNES Aura Whirl spentMP10/15 persists through an unhealed normal save and fresh reload. This September 28 package did not close converted learning/use; the September 29 block below adds that bounded evidence. Participant changes and discounted costs remain open.
-      - data/early_party_equipment_controls.json records native SNES Iron Blade purchase/equip, the spare Wood Sword returned to the bag, and later learning checkpoint retention. Merchant dialogue changes trial55 independently; this September 28 package claimed no isolated immediate equip reload or converted action.
-      - The bounded plans/early-party-transport.md block completed September 29 with four direct converted threshold routes, two native Aura/weapon controls, four actual game-written return legs and 34 normal-save/fresh-reload pairs. data/early_party_runtime_validation.json records accepted scope and qualifications, including the missing direct SNES Cyclone announcement image. Broader behavior-family closure remains separate.
-      - The bounded plans/character-boost-transport.md block completed September 29 for one naturally acquired low-stat strength item on Crono. Native boosted/unboosted siblings establish levels3/4; both direct routes grow2-to-3 and actual game-written returns grow3-to-4, with sword recomputation and32 normal-save/fresh-reload pairs. data/character_boost_runtime_validation.json records the measured scope and qualifications. Other items, accessories, caps, characters and broader behavior families remain open; no converter code or write ownership changed.
+      - Active; feeds CT-011. Use plans/campaign-transport.md acceptance gates and advance one effect or technique family per experiment. Static descriptor equality alone does not certify later gameplay.
+      - data/character_behavior_matrix.json defines eleven broad families with evidence, prerequisites and acceptance criteria. All eleven remain open despite completed individual scenarios; later characters, magic access, rock techniques, participant changes, discounted costs and opaque state still need controls.
+      - The September 28 native-learning milestone is retained in data/early_party_learning_controls.json: Cyclone, Aura/Aura Whirl, measured action/MP behavior and ten file-only conversions. data/early_party_equipment_controls.json retains Iron Blade purchase/equip, bag accounting and the independent merchant trial-history change. Those historical packages alone did not establish converted learning/use or isolated equipment reload.
+      - The September 29 early-party block is complete: four direct threshold routes, two native Aura/weapon controls, four actual game-written returns and 34 normal-save/fresh-reload pairs. See docs/implementation/early-party-runtime-validation.md and data/early_party_runtime_validation.json; the missing direct SNES Cyclone announcement image remains an explicit qualification.
+      - The September 29 permanent-strength block is complete for one naturally acquired low-stat item on Crono. Native boosted/unboosted controls reach levels 3/4; direct routes grow 2→3 and actual game-written returns grow 3→4, with sword recomputation and 32 normal-save/fresh-reload pairs. See docs/implementation/character-boost-validation.md and data/character_boost_runtime_validation.json. Other items, accessories, caps and characters remain open; no converter code or write ownership changed.
+      - Next proposed bounded experiment is naturally acquired HP accessories: establish native base/effective/current HP behavior before equivalent direct conversions and actual game-written returns. Exact acceptance and acquisition feasibility must be fixed before runtime work; this priority is not completed evidence.
     sources: []
 
   - id: CT-024

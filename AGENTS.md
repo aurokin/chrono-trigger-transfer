@@ -7,20 +7,21 @@
 - Patch only one selected slot in a target template; preserve unowned bytes.
 - Both directions transfer confirmed characters, guarded tech state, inventory, names, resources, and time; default party writes only reorder the same active members.
 - Default profiles preserve story/location progression and party availability.
-- Opt-in `cathedral_experimental` profiles own only fingerprint-bound recruitment/organ checkpoints; see `docs/implementation/cathedral-checkpoint-validation.md`.
-- Current character/tech evidence: `docs/implementation/character-fidelity-validation.md`.
+- Experimental profiles own only recorded Cathedral/rescue, cat/candy or Silver Points families; see `docs/overview/mapping-matrix.md`.
 - Keep multi-game support out of scope.
 
 ## First Read
 
 - `README.md`
 - `docs/INDEX.md`
-- `docs/overview/conversion-strategy.md`
-- `docs/overview/mapping-matrix.md`
+- `docs/overview/project-status.md`
+- `docs/overview/roadmap.md`
 - `plans/task-board.yaml`
 
 ## Read On Demand
 
+- Architecture and ownership: `docs/overview/conversion-strategy.md`, `docs/overview/mapping-matrix.md`
+- Runtime evidence and completed protocols: `docs/implementation/evidence-guide.md`
 - Format details: `docs/reference/file-format-snes.md`, `docs/reference/file-format-ds.md`
 - Data model: `docs/reference/canonical-ir.md`, `schemas/`
 - Implementation contracts: `docs/implementation/implementation-plan.md`, `docs/implementation/test-plan.md`, `docs/implementation/mismatch-policy.md`
@@ -48,4 +49,5 @@
 - Review current changes: `git status --short`
 - Lint: `uv run ruff check src tests docs`
 - Typecheck: `uv run basedpyright`
+- Complexity: `uv run xenon --max-absolute C --max-modules B --max-average A src tests`
 - Test: `uv run pytest -q`

@@ -1,7 +1,8 @@
 # Mapping Matrix
 
-This matrix records the implemented mapping boundary, not a guarantee of faithful
-in-game transport. Offsets are slot-local; character-relative offsets use SNES
+This is the detailed ownership reference. Start with [project status](project-status.md)
+for progress and [conversion strategy](conversion-strategy.md) for architecture.
+Implemented mapping is not a guarantee of faithful in-game transport. Offsets are slot-local; character-relative offsets use SNES
 base `0x200 + i*0x50` and DS base `0x045C + i*0x60` for the seven playable characters.
 
 SNES HP/MP/EXP offsets below agree with the
@@ -49,10 +50,10 @@ with the [DS adapter](../../src/saveconv/games/chrono_trigger/adapters/ds.py) an
 | Consumable items | IDs `0xBD..0xCF` in flat arrays | `0x0B08`, 43 × 4B; shared IDs `0x4001..0x4013` | Implemented | Default merge; opt-in exact source ordinary counts |
 | Key items | IDs `0xD0..0xE7` in flat arrays | `0x0BB4`, 45 × 4B; shared IDs `0x5001..0x5018` | Implemented preservation | Includes barter materials; Pendant `D6` maps to `5007`; target key bytes preserved |
 | Play time | `0x5E3` (6 clock counters + overflow flag) | `0x0D4C` (u32le seconds) | Implemented | DS mirror at `0x21E8`; sub-second precision lost; SNES caps at `99:59:59` |
-| Map ID | `0x5F3` (u16le) | `0x0428` (u16le) | Provisional | DS read-side field is corroborated on checksum-valid slots, but SNES->DS write remains preserve-target until world/era splitting is resolved |
+| Map ID | `0x5F3` (u16le) | `0x0428` (u16le) | Read mapping; target preserved | Experimental coordinates require the recorded matching map; arbitrary map/era transport is unsupported |
 | World / era | unresolved | `0x204A` is an independent u8 candidate | Blocked | Era interpretation remains unconfirmed; adjacent `0x204B` is separate |
 | X/Y position | `0x5F5` | `0x042A` packed `X | (Y << 8)` | Default preservation; experimental exception | Cathedral profiles write recorded `(25,35)`; rescue profiles write `(35,26)`; both require matching map `0x01F1` |
-| Story counter / event flags | counter `0x603`; event buffer `0x603..0x802` | counter `0x228`; event buffer `0x228..0x427` | Default preservation; experimental exception | Cathedral and rescue profiles own only their recorded counter/event bits and three matched pickup bits; no whole-buffer mapping |
+| Story counter / event flags | counter `0x603`; event buffer `0x603..0x802` | counter `0x228`; event buffer `0x228..0x427` | Default preservation; experimental exceptions | Cathedral/rescue own recorded checkpoint/pickup bits; separate cat/candy and Silver Points profiles own their narrow histories/resource byte; no whole-buffer mapping |
 | Learned counts | `0x0430`, 7 bytes | `0x0C68`, 7 bytes | Implemented | Counts 0..8 must agree with single masks |
 | Single-tech masks | `0x0437`, 7 bytes | `0x0C6F`, 7 bytes | Implemented | Eight MSB-first learned bits per character |
 | Dual-tech masks | `0x043E`, 15 bytes | `0x0C76`, 15 bytes | Implemented | Own upper three bits; preserve lower five |
@@ -119,13 +120,13 @@ Operator-facing reports should summarize that owned surface through
 useful for debugging exact planner output, but it is no longer the first
 surface users should read.
 
-Legacy internal profile ids:
+Compatibility profile IDs (the manual forward command still defaults to `safe_v1`):
 
 - `chrono_trigger.ds.safe_v1`: conservative compatibility/debug profile that owns only names, resources, and party
 - `chrono_trigger.ds.safe_v2`: compatibility alias for the current default migration write surface
 
 Default preservation boundaries:
-- target slot map/world word (DS field is confirmed on read, but source world word still carries unresolved era semantics)
+- target slot current-map word (read mapping is confirmed; general travel/event coupling is unowned)
 - target slot packed X/Y position (the checkpoint exceptions below do not enable arbitrary coordinates)
 
 ## Preserve-only set (default DS migration profiles)
@@ -137,9 +138,9 @@ The converter preserves these without attempting semantic edits:
 - DS-only feature state (Arena, Lost Sanctum, Dimensional Vortex)
 - unrelated tech-mask bits and unknown character flags
 - key items and party availability/reserve slots
-- story/event flags (not mapped)
-- world/map word (DS field confirmed on read, but still mixed with unresolved source era semantics for writes)
-- era indicator (partially mapped, not written)
+- story/event flags outside the selected experimental ownership
+- current-map word (read mapping confirmed; arbitrary travel/event transitions remain unsupported)
+- candidate era byte (interpretation unconfirmed, not written)
 - X/Y position (DS field confirmed on read, but not written)
 - unknown tail bytes
 - `.dsv` footer metadata except what must change to reflect new raw payload size/wrapping
@@ -285,6 +286,17 @@ Both converted directions and the game-written SNES → DS → SNES route pass
 return travel, trial, first parcel and repeat after reload. This is not general
 fair-history transport.
 
+## Bounded Silver Points
+
+`chrono_trigger.ds.silver_points_experimental` and
+`chrono_trigger.snes.silver_points_experimental` own SNES `0x655` / DS `0x027A`
+only between reviewed early-fair world-save families. They require complete,
+loss-free player-state transfer and retain trial choices, prize/household state,
+Cat Food and population. Scene-cache and fingerprint guards reject unreviewed
+states. Native cap/spend controls and both actual return orders are recorded in
+[Silver Points validation](../implementation/silver-points-transport-validation.md).
+Cat Food's separately observed native cap does not grant conversion ownership.
+
 ## DS → SNES boundary
 
 `ds-to-snes` has a real template writer using `chrono_trigger.snes.default`.
@@ -298,47 +310,15 @@ the opt-in Cathedral and rescue profiles add only their guarded transitions abov
 DS-only features are reported as losses. `ds-to-snes-report` exposes planning separately.
 See [reverse representability](../implementation/reverse-representability.md).
 
-## Suggested controlled-fixture tasks
+## Further validation
 
-### Party verification
-CT-009's active-ID mapping is complete. Historical evidence spans the Deth Guild
-raw save, Reddit / Google Drive raw save, multiple GameFAQs extractions, the GBAtemp
-JP save, and the earlier local before/after pair. Independent
-[SNES rescue producers](../../data/snes_rescue_scene_evidence.json),
-[SNES roster consumers](../../data/story_roster_static_evidence.json), and
-[DS rescue producers/consumers](../../data/ds_rescue_scene_evidence.json) establish
-inactive IDs `0x80..0x86` and retained native positions. Native SNES and independent DS departure save/reload are observed, including
-the retained duplicate inactive Frog entries `84 84`. See the
-[rescue comparison](../../data/rescue_checkpoint_comparison.json). Reserve
-membership, joined flags, and unknown adjacent metadata remain outside ordinary
-same-member reorder ownership.
+Active-ID and inactive-roster mapping have corpus, independent code traces and
+native departure/reload evidence. Broader membership ownership still requires a
+checkpoint contract. Name and inventory mappings are implemented; new cases need
+focused native evidence rather than repeating their original discovery plans.
 
-### Name verification
-Rename one character at a time in DS, export raw saves, and confirm:
-- buffer length,
-- termination behavior,
-- unaffected bytes in the 16-byte stride.
-
-### Inventory verification
-Add exactly one item in DS, export raw save, and diff the category ranges to confirm ID table expectations.
-
-
-
-## Mismatch handling classes
-
-Every row in this matrix should eventually carry one of these handling classes in code, even if the markdown table stays concise:
-- `exact`
-- `derived`
-- `defaulted`
-- `preserve_target`
-- `lossy`
-- `ambiguous`
-- `blocked`
-
-### Current Chrono Trigger examples
-- DS-only side-content state during SNES → DS: `preserve_target`
-- Arena/Lost Sanctum/Dimensional Vortex during DS → SNES: `lossy`
-- gold overflow when moving into a smaller target range: `lossy`
-- names that exceed target encoding/length: preserve the individual template name with an explicit `lossy` source difference
-- same-member party reordering: `exact`; membership changes: preserve target with `lossy` source difference
-- inventory crosswalk entries with multiple plausible targets: `ambiguous`
+The [roadmap](roadmap.md) orders current work. The
+[character behavior matrix](../../data/character_behavior_matrix.json) lists
+remaining behavior families. [Open questions](../implementation/open-questions-and-experiments.md)
+track unresolved semantics; the [mismatch policy](../implementation/mismatch-policy.md)
+defines exact, derived, preserved, lost, ambiguous and blocked outcomes.

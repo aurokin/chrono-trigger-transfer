@@ -1,11 +1,18 @@
 # Progress Map-vs-Story Archive Pass
 
+[Evidence guide](evidence-guide.md) · [Current project status](../overview/project-status.md)
+
+Historical archive-only research. Later [progress validation](progress-validation.md)
+establishes location layouts and bounded checkpoint ownership. The candidate
+hotspots and priorities below describe this earlier pass, not the current map
+or work queue. In particular, DS `0x204A` remains unconfirmed in meaning.
+
 This note records the first Phase 1 archive-only pass on the highest-priority
 reverse-engineering stream: separating DS location/progression bytes from
 story/event-heavy state.
 
 It uses only the existing public/local archive. No new fixtures were collected
- for this pass.
+for this pass.
 
 ## Inputs
 

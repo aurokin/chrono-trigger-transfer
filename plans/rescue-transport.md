@@ -1,5 +1,11 @@
 # Rescue progression and round-trip invariants
 
+**Completed historical protocol — September 26, 2026.** The
+[result report](../docs/implementation/rescue-progression-evidence.md) defines
+the accepted checkpoint and exclusions. Dated pending steps and test counts
+below preserve the investigation's state at that time. Use the
+[current roadmap](../docs/overview/roadmap.md) for new work.
+
 Started September 25, 2026, after the repeated ordinary-inventory milestone.
 This block implements a second bounded story-transition family with explicit
 event, roster, and return-location ownership in both directions. Earlier dated
@@ -144,7 +150,7 @@ cases pass; converted immediate save/reload and the two continuation branches
 in each direction are complete. See
 `data/rescue_checkpoint_comparison.json` for the comparison and second opinion.
 
-## September 26 completion and next priorities
+## September 26 completion
 
 CT-018 is complete for the recorded post-farewell `1C` family. Both production
 outputs saved and fresh-reloaded before movement. Separate copies passed castle
@@ -160,8 +166,9 @@ unavailable because its configured model was unsupported by the local account.
 Hashes, item use, battle rewards, reload comparisons and limits are recorded in
 [data/rescue_transport_validation.json](../data/rescue_transport_validation.json).
 
-Next work remains within CT-011/CT-012: establish the remaining character/cache
-boundaries, then trace retained fair/trial history and the next coherent story
-family before extending admission. The DS silver-point mapping is evidence for
-future work, not an implemented transfer. General location transport and an
-entire converter-only playthrough remain unverified.
+Subsequent work established bounded
+[cat/candy-history](../docs/implementation/cat-candy-transport-validation.md) and
+[Silver Points](../docs/implementation/silver-points-transport-validation.md)
+profiles, plus selected early-party and strength behavior. Those are separate
+contracts and do not widen this rescue family. General location transport and
+an entire converter-only playthrough remain unverified.

@@ -1,5 +1,7 @@
 # Permanent strength boost validation — September 29, 2026
 
+[Evidence guide](evidence-guide.md) · [Current project status](../overview/project-status.md)
+
 This bounded CT-023 block passed: one ordinarily acquired Power Tab / Strength
 Capsule on Crono survives weapon recomputation, growth through levels 3 and 4,
 both direct conversions and both actual game-written return trips. The 32

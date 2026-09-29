@@ -1,5 +1,7 @@
 # Cathedral Checkpoint Validation
 
+[Evidence guide](evidence-guide.md) · [Current project status](../overview/project-status.md)
+
 The September 25, 2026 version of the opt-in
 `chrono_trigger.ds.cathedral_experimental` and
 `chrono_trigger.snes.cathedral_experimental` profiles passed a bounded
@@ -24,7 +26,8 @@ game-written DS save back into the original SNES template passed an immediate
 save/fresh reload, one forest battle, and another save/fresh reload. The battle
 awarded 74G, 10 EXP and 3 TP per active character; Lucca leveled from 4 to 5.
 Normal SNES menu sorting preserved item/count pairs. These checks cover the
-corrected Cathedral checkpoint; rescue conversion remains disabled.
+corrected Cathedral checkpoint. The separate [rescue profiles](rescue-progression-evidence.md)
+subsequently completed their own bounded acceptance.
 See [treasure evidence](../../data/rescue_treasure_evidence.json).
 
 A follow-up [retained-event audit](../../data/retained_event_evidence.json) found

@@ -1,5 +1,7 @@
 # Early-party runtime validation — September 29, 2026
 
+[Evidence guide](evidence-guide.md) · [Current project status](../overview/project-status.md)
+
 This bounded CT-023 block tests ordinary early-party learning, technique use,
 single-character weapon exchange and actual game-written return trips on the
 inspected US SNES and DS games. The
@@ -131,3 +133,7 @@ two-character equipment exchange, accessories, discounted MP costs, permanent
 stat boosts, later growth, magic unlocks, later characters, or complete campaign
 transport. Player-state conversion continues to preserve destination story,
 location, party availability and event history.
+
+The subsequent [permanent strength experiment](character-boost-validation.md)
+adds bounded Crono boost and level-growth evidence; it does not extend this
+block's claims to other items or characters.

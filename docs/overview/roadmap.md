@@ -1,0 +1,83 @@
+# Roadmap
+
+Updated September 29, 2026. [Current status](project-status.md) · [Task board](../../plans/task-board.yaml)
+
+The goal is faithful shared-campaign SNES ↔ DS continuation, with explicit
+handling of platform differences. We are building confidence in bounded scenarios
+first, then expanding the campaign one independently supported boundary at a time.
+There is no defensible whole-project completion date yet: later story dependencies
+may need many scene-specific contracts.
+
+## Next work blocks
+
+| Priority | Deliverable | Acceptance before calling the block complete |
+|---|---|---|
+| 1 — Character behavior, CT-023 | Next recommended scenario: naturally acquired HP-affecting accessories, separating base/effective/current HP | Native equip/remove and ordinary healing/full-restoration controls, both conversions, actual game-written returns, normal saves and fresh reloads; account for clamping and growth separately |
+| 2 — Remaining fair/household boundary, CT-021 | Resolve population/prize/feeding dependencies and decide whether any further transport is supportable | Paired native controls and traced consumers; any new ownership needs guarded plans and converted acceptance. Preserve fields if evidence is insufficient |
+| 3 — Independent limited release, CT-024 | A reproducible set of advertised scenarios with exact support/exclusion statements | Independent saves, declared game/core versions, clean installation, clear loss reports and output/recovery checks |
+
+The first row is a recommended next experiment, not an already executed protocol
+or completed accessory capability. It follows the completed early-party and
+permanent-strength blocks. Choose its exact item, native starting saves and
+stopping point before running it. The
+[character behavior matrix](../../data/character_behavior_matrix.json) retains
+all eleven families and their individual acceptance requirements; a small scenario
+must not silently close an entire family.
+Near-cap accessory behavior needs its own scenario unless explicitly included
+in that protocol.
+
+Subsequent character blocks cover other permanent boosts and caps, other party
+members and later growth, equipment effects/exchanges, technique availability,
+participant changes and MP modifiers. Order them by available native controls
+and dependencies. The low-stat strength result does not settle the differing
+SNES/DS strength-item cap gates.
+
+Fair work starts beyond the already completed native Silver Points and Cat Food
+cap observations. Cat Food, cat count, clone/prize state and ending consumers
+remain separate questions. Do not repeat completed cap grinds merely because an
+old plan lists them as prerequisites.
+
+## Campaign expansion
+
+The [campaign evidence map](../../data/campaign_progression_map.json) separates
+observed early scenarios from proposed research packages. Its ordering is a
+research dependency sketch, not a verified walkthrough or automatic classifier.
+
+1. Close the remaining early history/escape prerequisites before advancing past
+   the currently observed first prison parcel.
+2. Establish future-era recruitment, route/key requirements, first hub arrival,
+   party selection and magic access as separate boundaries.
+3. Investigate the Masamune/prehistoric/Magus, Zeal/Ocean Palace and restored-travel
+   packages through matched native before/after controls.
+4. Cover contrasting optional quests, treasure and recruitment histories before
+   a final approach and ordinary ending trajectory.
+5. Replay repeated platform switches across the shared campaign, using actual
+   game-written outputs as subsequent inputs.
+
+Each new family needs native producers/consumers, explicit coupled player/key/
+event/location ownership, unchanged unowned bytes, immediate save/reload and
+relevant gameplay in both directions. Equal counters or a plausible destination
+template cannot satisfy that gate. The
+[campaign work plan](../../plans/campaign-transport.md#gate-for-every-new-progression-family)
+defines the reusable protocol.
+
+## What “trustworthy and complete” means
+
+| Milestone | Release claim | Remaining gate |
+|---|---|---|
+| Bounded experimental tool — current | Partial fields and exact recorded families, with explicit limits | Keep ownership and evidence claims aligned |
+| Trustworthy limited release — open | Independently reproducible advertised scenarios on declared versions | CT-024; scoped character/history evidence adequate for those scenarios |
+| Shared-campaign completion — open | Repeated switches from opening through an ending, including contrasting optional histories | Coherent character, inventory, key, party, event and travel transport; no hidden substitution of destination progression |
+| Extended systems — separate | NG+, alternative endings and DS-exclusive persistence/restoration | Their own evidence and loss/restoration contracts |
+
+Other games, Steam as a shipping target, a GUI and generalized plugin architecture
+are outside the active work. Retained [future notes](../future/phases-and-architecture.md)
+and [Steam research](../research/steam-save-decryption/README.md) are deferred inputs.
+
+## How to keep progress reviewable
+
+Use a bounded experiment with a declared start, end and independent expectation.
+Publish successes, failed attempts, ancestry and unobserved behavior together.
+Update the task board and current status when acceptance changes; preserve dated
+reports and raw local evidence. A failed experiment can produce a useful ownership
+decision, but must not be relabeled as successful transport.

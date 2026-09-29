@@ -1,6 +1,9 @@
 # Fair and trial history
 
-September 27, 2026. CT-021 is in progress. Independent US SNES and DS ROM
+[Evidence guide](evidence-guide.md) · [Current project status](../overview/project-status.md)
+
+Started September 27, 2026; includes subsequent native food-cap and population
+controls. CT-021 remains partial. Independent US SNES and DS ROM
 traces establish the shared resources and direct jury rules below. They do not
 establish safe campaign transport or authorize additional event writes.
 
@@ -138,8 +141,9 @@ byte remains zero until the first opcode. Two native fair-map captures corrobora
 zero upper bytes in the four participating words, with the household gate disabled.
 Count 16 and larger also lack a threshold assignment in this table.
 Do not generalize the simplified formula to arbitrary interrupted or reloaded
-scene state. Native prizes, feeding, population changes and flashback scheduling
-remain acceptance work; this audit grants no new write ownership.
+scene state. The native controls below subsequently establish selected prizes,
+food capacity and one DS population transition. Paired population behavior and
+flashback scheduling remain open; this static audit grants no new write ownership.
 
 ## Telepod state
 
@@ -360,7 +364,7 @@ normalization mask.
 
 The separate [cat/candy profiles](cat-candy-transport-validation.md) transport two
 coupled masks between exact post-Marle references. Both converted continuations
-and actual game-written reverse acceptance pass through the trial, first parcel
+and the actual SNES → DS → SNES return pass through the trial, first parcel
 and repeat after reload. The separate Silver Points contract has its own
 currency guards and acceptance evidence. Broader fair history, household
 effects and arbitrary post-Marle saves remain outside these capabilities.

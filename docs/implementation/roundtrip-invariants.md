@@ -45,8 +45,9 @@ inconsistent metadata preserves the whole target party. IDs `87..FF` remain
 unknown. The encoding is supported by independent
 [SNES rescue](../../data/snes_rescue_scene_evidence.json),
 [SNES roster](../../data/story_roster_static_evidence.json), and
-[DS](../../data/ds_rescue_scene_evidence.json) producer/consumer research; native
-departure save/reload validation remains pending.
+[DS](../../data/ds_rescue_scene_evidence.json) producer/consumer research.
+[Rescue validation](rescue-progression-evidence.md) additionally records native
+departure save/reload on both platforms, including duplicate inactive Frog entries.
 
 The name boundary tests include a valid SNES name containing four ellipsis glyphs:
 it expands to twelve ASCII periods and cannot fit the DS name field. Planning now
@@ -62,8 +63,10 @@ must be preserved or lost.
 - The name invariant concerns decoded text. Alternate SNES glyph encodings and
   trailing padding need not survive as identical bytes.
 - These tests do not recover sub-second time, overflowing elapsed time, DS-only
-  items, unavailable party members, or source story state. Silver points and cat
-  food remain outside the shared resource ownership contract.
+  items, unavailable party members, or source story state. Silver Points and Cat
+  Food remain outside the default resource contract; separate guarded
+  [Silver Points profiles](silver-points-transport-validation.md) have bounded
+  runtime acceptance.
 - Unit tests do not establish arbitrary cross-version or cross-region behavior.
   Recorded emulator acceptance remains separately documented in
   [character fidelity](character-fidelity-validation.md),

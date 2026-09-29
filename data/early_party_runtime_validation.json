@@ -1,0 +1,1530 @@
+{
+  "version": 1,
+  "date": "2026-09-29",
+  "task": "CT-023",
+  "status": "complete-with-recorded-qualifications",
+  "scope": "Bounded converted Cyclone/Aura/Aura Whirl learning and use, ordinary single-character sword exchange, and actual game-written return legs. This does not close the broader character behavior families or expand event ownership.",
+  "protocol": "plans/early-party-transport.md",
+  "conversions": [
+    {
+      "id": "native-snes-equipped-pre-cyclone-to-ds",
+      "direction": "snes-to-ds",
+      "verification": {
+        "path": "local-data/runtime-probe/early-party-20260929/conversions/native-snes-equipped-pre-cyclone-to-ds/verification.json",
+        "sha256": "a419e78bc787744dc9e69ac616902fa747519991392f21266deb5825946992f1"
+      },
+      "source": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-foodcap-pre-cyclone.srm",
+        "sha256": "b75b4b0a6ff415f134c3612cdf42fb353f71f0e5cf109671ac64f694fbcbdd01",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/household-precat-game-saved.sav",
+        "sha256": "cebe7d89abb7bfe176f30c2347cb5db3a15aeea497944c779b434cdb0793a078",
+        "slot": 1
+      },
+      "output": {
+        "path": "local-data/runtime-probe/early-party-20260929/conversions/native-snes-equipped-pre-cyclone-to-ds/output.sav",
+        "sha256": "5b3879dabaa48ace39cecf3e488dd0ab1ec5c8b9e0e88c94116f7659e6c0128c"
+      },
+      "result": {
+        "loss_free": true,
+        "all_changes_declared": true,
+        "selected_checksum_valid": true,
+        "all512_target_event_bytes_retained": true,
+        "other_slots_and_unowned_bytes_unchanged": true,
+        "source_and_template_unchanged": true
+      },
+      "crono_marle_and_tech_parity": {
+        "path": "local-data/runtime-probe/early-party-20260929/conversions/native-snes-equipped-pre-cyclone-to-ds/player-parity.json",
+        "sha256": "d6e2f352e31a7b18b96df69fa058317ee8fabe32a857a5460e260ce68f791aa8"
+      }
+    },
+    {
+      "id": "native-snes-equipped-pre-aura-to-ds",
+      "direction": "snes-to-ds",
+      "verification": {
+        "path": "local-data/runtime-probe/early-party-20260929/conversions/native-snes-equipped-pre-aura-to-ds/verification.json",
+        "sha256": "b8585e97763e1c12aa39ecab308a9062601e86871fce114eab3ffd95cf2cdf6b"
+      },
+      "source": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-foodcap-pre-aura.srm",
+        "sha256": "25c78c2d36d95a2cc6fc487482906c50f7bd627f824155a7b1053e17a946e97b",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/household-precat-game-saved.sav",
+        "sha256": "cebe7d89abb7bfe176f30c2347cb5db3a15aeea497944c779b434cdb0793a078",
+        "slot": 1
+      },
+      "output": {
+        "path": "local-data/runtime-probe/early-party-20260929/conversions/native-snes-equipped-pre-aura-to-ds/output.sav",
+        "sha256": "11d105325658b4dfea94f466e583651cfc505f7dbc8a687b103e9a10a1e8245d"
+      },
+      "result": {
+        "loss_free": true,
+        "all_changes_declared": true,
+        "selected_checksum_valid": true,
+        "all512_target_event_bytes_retained": true,
+        "other_slots_and_unowned_bytes_unchanged": true,
+        "source_and_template_unchanged": true
+      },
+      "crono_marle_and_tech_parity": {
+        "path": "local-data/runtime-probe/early-party-20260929/conversions/native-snes-equipped-pre-aura-to-ds/player-parity.json",
+        "sha256": "b66862c7e32650116a1d34f9dc4d115b30fd398d9e3c9779d1ebf848b1c1e60d"
+      }
+    },
+    {
+      "id": "native-ds-pre-cyclone-to-snes",
+      "direction": "ds-to-snes",
+      "verification": {
+        "path": "local-data/runtime-probe/early-party-20260929/conversions/native-ds-pre-cyclone-to-snes/verification.json",
+        "sha256": "a94fdde99ccdbe157dc68e45a2f32f08ffe95260877a5d3a296455080589060d"
+      },
+      "source": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-pre-cyclone-game-saved.sav",
+        "sha256": "5fc59168892dce7f7424c6755b3077c9ef2a3520d4136623a92500b5278c5d73",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-pre80.srm",
+        "sha256": "251ea5d32b9533fa723fc12396ef3567253dfdad23c27a240eacfe38e2222748",
+        "slot": 1
+      },
+      "output": {
+        "path": "local-data/runtime-probe/early-party-20260929/conversions/native-ds-pre-cyclone-to-snes/output.srm",
+        "sha256": "87a24eb6596254576480b00d1a2ce0b26ca6272a6699d0748a38d98a3f4baa78"
+      },
+      "result": {
+        "loss_free": true,
+        "all_changes_declared": true,
+        "selected_checksum_valid": true,
+        "all512_target_event_bytes_retained": true,
+        "other_slots_and_unowned_bytes_unchanged": true,
+        "source_and_template_unchanged": true
+      },
+      "crono_marle_and_tech_parity": {
+        "path": "local-data/runtime-probe/early-party-20260929/conversions/native-ds-pre-cyclone-to-snes/player-parity.json",
+        "sha256": "db350da72dacb3cd83dff271816bf0e4a3a4b1c47e159777d7e83c9716965549"
+      }
+    },
+    {
+      "id": "native-ds-pre-aura-to-snes",
+      "direction": "ds-to-snes",
+      "verification": {
+        "path": "local-data/runtime-probe/early-party-20260929/conversions/native-ds-pre-aura-to-snes/verification.json",
+        "sha256": "ae7db8ceee64957602c19305a84b52d185f1900d23db358a2018550394641239"
+      },
+      "source": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-pre-aura-game-saved.sav",
+        "sha256": "ec0d53d4bdbccbc320ff76cf488c3f36e80e2aa06e2b6b59c43250fe06404600",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-pre80.srm",
+        "sha256": "251ea5d32b9533fa723fc12396ef3567253dfdad23c27a240eacfe38e2222748",
+        "slot": 1
+      },
+      "output": {
+        "path": "local-data/runtime-probe/early-party-20260929/conversions/native-ds-pre-aura-to-snes/output.srm",
+        "sha256": "358cb9d4553bb07bab666cf128879d95aa9083b06e13987f8d1c9c7b0167bd4d"
+      },
+      "result": {
+        "loss_free": true,
+        "all_changes_declared": true,
+        "selected_checksum_valid": true,
+        "all512_target_event_bytes_retained": true,
+        "other_slots_and_unowned_bytes_unchanged": true,
+        "source_and_template_unchanged": true
+      },
+      "crono_marle_and_tech_parity": {
+        "path": "local-data/runtime-probe/early-party-20260929/conversions/native-ds-pre-aura-to-snes/player-parity.json",
+        "sha256": "ed0a66a31f42b75a15afcaed5df1c854219b8754be3ea4f0dec8a8dd9ce94984"
+      }
+    },
+    {
+      "id": "played-ds-cyclone-return-to-snes",
+      "direction": "ds-to-snes",
+      "verification": {
+        "path": "local-data/runtime-probe/early-party-20260929/conversions/played-ds-cyclone-return-to-snes/verification.json",
+        "sha256": "0ac447ce087b6d128b296ab2af247028477c778b21778c8364a1ccb406290ab1"
+      },
+      "source": {
+        "path": "local-data/runtime-probe/early-party-20260929/ds/direct-cyclone-postuse-game-saved.sav",
+        "sha256": "a86e0eb0f163268f1831390b79fa30c00935e08492a34119d104c637b15bad32",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-foodcap-pre-cyclone.srm",
+        "sha256": "b75b4b0a6ff415f134c3612cdf42fb353f71f0e5cf109671ac64f694fbcbdd01",
+        "slot": 1
+      },
+      "output": {
+        "path": "local-data/runtime-probe/early-party-20260929/conversions/played-ds-cyclone-return-to-snes/output.srm",
+        "sha256": "fa08d1f014a1f87d8a69c8b5d20ece9eb550b60a6fa4a875fd64380a59db1ccd"
+      },
+      "result": {
+        "loss_free": true,
+        "all_changes_declared": true,
+        "selected_checksum_valid": true,
+        "all512_target_event_bytes_retained": true,
+        "other_slots_and_unowned_bytes_unchanged": true,
+        "source_and_template_unchanged": true
+      },
+      "crono_marle_and_tech_parity": {
+        "path": "local-data/runtime-probe/early-party-20260929/conversions/played-ds-cyclone-return-to-snes/player-parity.json",
+        "sha256": "435e2e3942a96284667df977a3421ccdc6e239a5f22ab43a2a454f9027fc6314"
+      }
+    },
+    {
+      "id": "played-snes-cyclone-return-to-ds",
+      "direction": "snes-to-ds",
+      "verification": {
+        "path": "local-data/runtime-probe/early-party-20260929/conversions/played-snes-cyclone-return-to-ds/verification.json",
+        "sha256": "1efb826961bd21096eb462d2e294280dbb91159b432ce54a41e8786d7bc37201"
+      },
+      "source": {
+        "path": "local-data/runtime-probe/early-party-20260929/snes/direct-cyclone-used.srm",
+        "sha256": "d5be2cb9fe9a68119487a8e2bc356fb0e8e6122505f685524246aa33a083bed8",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-pre-cyclone-game-saved.sav",
+        "sha256": "5fc59168892dce7f7424c6755b3077c9ef2a3520d4136623a92500b5278c5d73",
+        "slot": 1
+      },
+      "output": {
+        "path": "local-data/runtime-probe/early-party-20260929/conversions/played-snes-cyclone-return-to-ds/output.sav",
+        "sha256": "6627ab6dbf6e397c0420bb8e4df0147a8cd0473fd5d920d7d79bf42eb9c0d2cd"
+      },
+      "result": {
+        "loss_free": true,
+        "all_changes_declared": true,
+        "selected_checksum_valid": true,
+        "all512_target_event_bytes_retained": true,
+        "other_slots_and_unowned_bytes_unchanged": true,
+        "source_and_template_unchanged": true
+      },
+      "crono_marle_and_tech_parity": {
+        "path": "local-data/runtime-probe/early-party-20260929/conversions/played-snes-cyclone-return-to-ds/player-parity.json",
+        "sha256": "4b108b475d357f7bcbe6c1da5e1d3abf1aa25492aa955996bd8a038073caec20"
+      }
+    },
+    {
+      "id": "played-ds-aura-return-to-snes",
+      "direction": "ds-to-snes",
+      "verification": {
+        "path": "local-data/runtime-probe/early-party-20260929/conversions/played-ds-aura-return-to-snes/verification.json",
+        "sha256": "d0797fdcd88e1b7debd937675b21388ff1a6231f5a53a18718a2f6ddc1792c24"
+      },
+      "source": {
+        "path": "local-data/runtime-probe/early-party-20260929/ds/direct-aura-gear02-game-saved.sav",
+        "sha256": "a957841ea9c1c2193b01d5f035e73c3da163e3d7e0807386d09dbb9f9d419e6f",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-foodcap-pre-aura.srm",
+        "sha256": "25c78c2d36d95a2cc6fc487482906c50f7bd627f824155a7b1053e17a946e97b",
+        "slot": 1
+      },
+      "output": {
+        "path": "local-data/runtime-probe/early-party-20260929/conversions/played-ds-aura-return-to-snes/output.srm",
+        "sha256": "63882ab4cc6803e68610ac91bd05dc0c01cdf554a6c371e10a2e5f64a6fde92a"
+      },
+      "result": {
+        "loss_free": true,
+        "all_changes_declared": true,
+        "selected_checksum_valid": true,
+        "all512_target_event_bytes_retained": true,
+        "other_slots_and_unowned_bytes_unchanged": true,
+        "source_and_template_unchanged": true
+      },
+      "crono_marle_and_tech_parity": {
+        "path": "local-data/runtime-probe/early-party-20260929/conversions/played-ds-aura-return-to-snes/player-parity.json",
+        "sha256": "6d0713facea5a65552f72aae98c3d7ee2ca80cf3e8562946cc0a456a4d650abe"
+      }
+    },
+    {
+      "id": "played-snes-aura-return-to-ds",
+      "direction": "snes-to-ds",
+      "verification": {
+        "path": "local-data/runtime-probe/early-party-20260929/conversions/played-snes-aura-return-to-ds/verification.json",
+        "sha256": "0ed1c0f57776eb1092cf9d6f55716939ef91678ec40819c87abb5230fec7c62f"
+      },
+      "source": {
+        "path": "local-data/runtime-probe/early-party-20260929/snes/direct-aura-geared.srm",
+        "sha256": "f2be094eb178fdc8cd46f0c3254c691bb1dbb14270637ff8b68df394e258a951",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-pre-aura-game-saved.sav",
+        "sha256": "ec0d53d4bdbccbc320ff76cf488c3f36e80e2aa06e2b6b59c43250fe06404600",
+        "slot": 1
+      },
+      "output": {
+        "path": "local-data/runtime-probe/early-party-20260929/conversions/played-snes-aura-return-to-ds/output.sav",
+        "sha256": "941e2d28bb63432344a1dd635717cd4850e506a7d0d579538c49ca185804bb18"
+      },
+      "result": {
+        "loss_free": true,
+        "all_changes_declared": true,
+        "selected_checksum_valid": true,
+        "all512_target_event_bytes_retained": true,
+        "other_slots_and_unowned_bytes_unchanged": true,
+        "source_and_template_unchanged": true
+      },
+      "crono_marle_and_tech_parity": {
+        "path": "local-data/runtime-probe/early-party-20260929/conversions/played-snes-aura-return-to-ds/player-parity.json",
+        "sha256": "b467701beacb1c8ca72c971fa51fee33b54d8275d127c7772edd3a97b50866a7"
+      }
+    }
+  ],
+  "native_postlearning_parity": [
+    {
+      "path": "local-data/runtime-probe/early-party-20260929/native-parity/ds-direct-postaura.json",
+      "sha256": "223f73e79290afcb38b0956fa26d3425dd6f4ad075495d358a65a79951facf59"
+    },
+    {
+      "path": "local-data/runtime-probe/early-party-20260929/native-parity/ds-direct-postcyclone.json",
+      "sha256": "624c6dcf8dfc3a3429c74cf0ea6a5eb2c44c2d01fa81d7d735c473aa2d46994f"
+    },
+    {
+      "path": "local-data/runtime-probe/early-party-20260929/native-parity/snes-direct-postaura.json",
+      "sha256": "69ecd348978b106762be9817a2cdf3cbb3c5f4f4cfc644d37aac54311d9e73f7"
+    },
+    {
+      "path": "local-data/runtime-probe/early-party-20260929/native-parity/snes-direct-postcyclone.json",
+      "sha256": "76a1d21492f88574b033ce6db908844331900e4bbe61ff92a6f3a084ab8f40f2"
+    }
+  ],
+  "runtime_routes": [
+    {
+      "id": "direct-cyclone-ds",
+      "platform": "ds",
+      "conversion_case": "native-snes-equipped-pre-cyclone-to-ds",
+      "status": "accepted-bounded",
+      "reports": [
+        {
+          "path": "local-data/runtime-probe/early-party-20260929/ds/direct-cyclone-learning-report.json",
+          "sha256": "ebfccc76fce1649604c1d64a669f0deb2346b7a4e325e4bbbb9d816d374f7b1f"
+        },
+        {
+          "path": "local-data/runtime-probe/early-party-20260929/ds/direct-cyclone-use-report.json",
+          "sha256": "59eafbed6ea4b91ed78ea179992ee7dedd0fb9552d7aa30bcc770cfe6d86f057"
+        }
+      ],
+      "checkpoints": [
+        {
+          "phase": "immediate",
+          "candidate": {
+            "path": "local-data/runtime-probe/early-party-20260929/ds/direct-cyclone-immediate-reload-candidate.json",
+            "sha256": "b5bdbcefc1f06b1fe94ef43b58c06e1fed5c8e6377c34c89fea6981da281c06d"
+          },
+          "reload_case_id": "early-party-ds-direct-cyclone-immediate",
+          "capture_case_id": "ds-native-fair-resource-direct-cyclone-immediate"
+        },
+        {
+          "phase": "postlearning-healed",
+          "candidate": {
+            "path": "local-data/runtime-probe/early-party-20260929/ds/direct-cyclone-postlearn-reload-candidate.json",
+            "sha256": "3afa54354b00ce398f2791de0c3c7d4a1822289a76f15001fd11c88d850af8f2"
+          },
+          "reload_case_id": "early-party-ds-direct-cyclone-postlearn",
+          "capture_case_id": "ds-native-fair-resource-direct-cyclone-postlearn"
+        },
+        {
+          "phase": "postuse-unhealed",
+          "candidate": {
+            "path": "local-data/runtime-probe/early-party-20260929/ds/direct-cyclone-postuse-reload-candidate.json",
+            "sha256": "f1af0c4ec1279c433b1fbb7baf1967765a6f7f73cf4ef6523b23720dd83ca13a"
+          },
+          "reload_case_id": "early-party-ds-direct-cyclone-postuse",
+          "capture_case_id": "ds-native-fair-resource-direct-cyclone-postuse"
+        }
+      ],
+      "observed": {
+        "learned_tech": "01",
+        "tp_before": [
+          4,
+          3
+        ],
+        "tp_after": [
+          5,
+          4
+        ],
+        "next_tp_after": [
+          89,
+          6
+        ],
+        "mp_before": [
+          10,
+          14
+        ],
+        "mp_after": [
+          8,
+          14
+        ],
+        "unhealed_saved_hp": [
+          68,
+          38
+        ],
+        "unhealed_saved_mp": [
+          8,
+          14
+        ]
+      },
+      "qualifications": [
+        "Crono levels 2 to 3 during use-battle settlement: max MP increases 10 to 12 while current MP stays 8.",
+        "The blank Crono name and leading spaces in Lucca originate in the ordinary native SNES source."
+      ]
+    },
+    {
+      "id": "direct-cyclone-snes",
+      "platform": "snes",
+      "conversion_case": "native-ds-pre-cyclone-to-snes",
+      "status": "accepted-bounded",
+      "reports": [
+        {
+          "path": "local-data/runtime-probe/early-party-20260929/snes/direct-cyclone-report.json",
+          "sha256": "f585721a54bc81fb14e7460563de2a2442fa91ca8697917f7e249e9ad9eb7632"
+        }
+      ],
+      "checkpoints": [
+        {
+          "phase": "immediate",
+          "candidate": {
+            "path": "local-data/runtime-probe/early-party-20260929/snes/direct-cyclone-immediate-reload-candidate.json",
+            "sha256": "2a1bf59f4305bf17fd3a70c4a9c799d77d4396141d3c7f9e2f180faec6093f19"
+          },
+          "reload_case_id": "early-party-snes-direct-cyclone-immediate"
+        },
+        {
+          "phase": "postlearning-healed",
+          "candidate": {
+            "path": "local-data/runtime-probe/early-party-20260929/snes/direct-cyclone-learned-reload-candidate.json",
+            "sha256": "dd51e1d1a6cf9e5d5a9865cb72903d1bf4163d4c64e38a1b5b4a6b0580d1f509"
+          },
+          "reload_case_id": "early-party-snes-direct-cyclone-learned"
+        },
+        {
+          "phase": "postuse-unhealed",
+          "candidate": {
+            "path": "local-data/runtime-probe/early-party-20260929/snes/direct-cyclone-used-reload-candidate.json",
+            "sha256": "d8396acf89974a692b31e58b0619e83d9760a36600f9314c68c4ac94730a7f18"
+          },
+          "reload_case_id": "early-party-snes-direct-cyclone-used"
+        }
+      ],
+      "observed": {
+        "learned_tech": "01",
+        "tp_before": [
+          4,
+          4
+        ],
+        "tp_after": [
+          5,
+          5
+        ],
+        "next_tp_after": [
+          89,
+          5
+        ],
+        "mp_before": [
+          10,
+          14
+        ],
+        "mp_after": [
+          8,
+          14
+        ],
+        "unhealed_saved_hp": [
+          70,
+          36
+        ],
+        "unhealed_saved_mp": [
+          8,
+          14
+        ]
+      },
+      "qualifications": [
+        "The Cyclone announcement was not captured visually. Exact count/mask/TP transition, complete healed native parity, actual use and reload independently support learning; the missing screenshot remains explicit.",
+        "Both participants level 2 to 3 during use-battle settlement. Some derived stat/display bytes refresh on the later menu; normal-save and reload records match."
+      ],
+      "supplements": [
+        {
+          "path": "local-data/runtime-probe/early-party-20260929/snes/direct-cyclone-screenshot-supplement.json",
+          "sha256": "aa95e5e02196a9f8ce860bdf68152dd8250c79deb7edaf16933c133a6508078d"
+        }
+      ]
+    },
+    {
+      "id": "return-cyclone-snes",
+      "platform": "snes",
+      "conversion_case": "played-ds-cyclone-return-to-snes",
+      "status": "accepted-bounded",
+      "reports": [
+        {
+          "path": "local-data/runtime-probe/early-party-20260929/snes/return-cyclone-report.json",
+          "sha256": "4e0539b31da0d9a4eabb16fa209c1ad77b72bab8a31fddb9b529e93186a18800"
+        }
+      ],
+      "checkpoints": [
+        {
+          "phase": "immediate",
+          "candidate": {
+            "path": "local-data/runtime-probe/early-party-20260929/snes/return-cyclone-immediate-reload-candidate.json",
+            "sha256": "6901580c6e269b55ecff20bdfb013397217cacef516ffb8db60ebcc865f9ad26"
+          },
+          "reload_case_id": "early-party-snes-return-cyclone-immediate"
+        },
+        {
+          "phase": "postuse-unhealed",
+          "candidate": {
+            "path": "local-data/runtime-probe/early-party-20260929/snes/return-cyclone-used-reload-candidate.json",
+            "sha256": "0a1308da68bf8e9dc53ba3fea231e498ef6afb600f98c3b24d7bd2a726e9f28c"
+          },
+          "reload_case_id": "early-party-snes-return-cyclone-used"
+        }
+      ],
+      "observed": {
+        "used_tech": "01",
+        "mp_before": [
+          8,
+          14
+        ],
+        "mp_after": [
+          6,
+          14
+        ],
+        "unhealed_saved_hp": [
+          68,
+          1
+        ],
+        "unhealed_saved_mp": [
+          6,
+          14
+        ],
+        "saved_tp": [
+          7,
+          5
+        ]
+      },
+      "qualifications": [
+        "Marle ends at field HP 1 without a TP gain; late battle identity bytes are retained, without a controlled eligibility or KO inference. No zero-HP or KO screenshot was captured; this is incidental evidence, not a controlled participant-removal or death/revival test."
+      ],
+      "supplements": [
+        {
+          "path": "local-data/runtime-probe/early-party-20260929/snes/return-cyclone-screenshot-supplement.json",
+          "sha256": "627893a42e4480e47086fec3f3cfdd30f46221d2b1ffae4658f7a5b7329fbfa3"
+        }
+      ]
+    },
+    {
+      "id": "direct-aura-ds",
+      "platform": "ds",
+      "conversion_case": "native-snes-equipped-pre-aura-to-ds",
+      "status": "accepted-bounded",
+      "reports": [
+        {
+          "path": "local-data/runtime-probe/early-party-20260929/ds/direct-aura-learning-report.json",
+          "sha256": "5b37203ff384341676faf4b5b5fdd327f23217cfe4e05f9b45922aa6ff3d6d80"
+        },
+        {
+          "path": "local-data/runtime-probe/early-party-20260929/ds/direct-aura-use-report.json",
+          "sha256": "a9aadec44e3a04bc7dac287163ddcb7e54ed73ab8f1105306e85719aa3906268"
+        },
+        {
+          "path": "local-data/runtime-probe/early-party-20260929/ds/direct-aura-gear-report.json",
+          "sha256": "34ec1fd63609950e9d891a538c281c07a893f47267221ae8bf42afff50120c38"
+        }
+      ],
+      "checkpoints": [
+        {
+          "phase": "immediate",
+          "candidate": {
+            "path": "local-data/runtime-probe/early-party-20260929/ds/direct-aura-immediate-reload-candidate.json",
+            "sha256": "7da525a1c36e9003851f805db21d7fb29b31e6cca18d4e3b178b940b55d62e3c"
+          },
+          "reload_case_id": "early-party-ds-direct-aura-immediate",
+          "capture_case_id": "ds-native-fair-resource-direct-aura-immediate"
+        },
+        {
+          "phase": "postlearning-healed",
+          "candidate": {
+            "path": "local-data/runtime-probe/early-party-20260929/ds/direct-aura-postlearn-reload-candidate.json",
+            "sha256": "1855cb213741ccd1e258c507f9ccbc583f7b6569be4fc1df0cfd6a4c509f86a9"
+          },
+          "reload_case_id": "early-party-ds-direct-aura-postlearn",
+          "capture_case_id": "ds-native-fair-resource-direct-aura-postlearn"
+        },
+        {
+          "phase": "postuse-unhealed",
+          "candidate": {
+            "path": "local-data/runtime-probe/early-party-20260929/ds/direct-aura-postuse-reload-candidate.json",
+            "sha256": "5471f110b878f59052bb25b5439ba604df476ab6f5fb9654224d184d940a89c8"
+          },
+          "reload_case_id": "early-party-ds-direct-aura-postuse",
+          "capture_case_id": "ds-native-fair-resource-direct-aura-postuse"
+        },
+        {
+          "phase": "sword01",
+          "candidate": {
+            "path": "local-data/runtime-probe/early-party-20260929/ds/direct-aura-gear01-reload-candidate.json",
+            "sha256": "863d3fdc2edbd5215fb4dc19258869d6c0b4d8150ece01387d0090b0b29cb364"
+          },
+          "reload_case_id": "early-party-ds-direct-aura-gear01",
+          "capture_case_id": "ds-native-fair-resource-direct-aura-gear01"
+        },
+        {
+          "phase": "sword02-final-return-source",
+          "candidate": {
+            "path": "local-data/runtime-probe/early-party-20260929/ds/direct-aura-gear02-reload-candidate.json",
+            "sha256": "b699fd1eb1a89bf7c6b0a99d24d92cde06dd421c498b4c072cda24e7e48c6d79"
+          },
+          "reload_case_id": "early-party-ds-direct-aura-gear02",
+          "capture_case_id": "ds-native-fair-resource-direct-aura-gear02"
+        }
+      ],
+      "observed": {
+        "learned_techs": [
+          "09",
+          "39"
+        ],
+        "tp_before": [
+          10,
+          9
+        ],
+        "tp_after_learning": [
+          11,
+          10
+        ],
+        "next_tp_after_learning": [
+          83,
+          49
+        ],
+        "aura_casts": [
+          {
+            "target": "full-health Crono",
+            "marle_mp_before": 16,
+            "marle_mp_after": 15,
+            "positive_healing_claim": false
+          },
+          {
+            "target": "injured Marle",
+            "marle_mp_before": 15,
+            "marle_mp_after": 14,
+            "captured_hp_before": 77,
+            "later_captured_hp": 79,
+            "gross_healing_unclaimed": true
+          }
+        ],
+        "aura_whirl_mp_before": [
+          12,
+          14
+        ],
+        "aura_whirl_mp_after": [
+          10,
+          13
+        ],
+        "aura_whirl_hp_before": [
+          94,
+          79
+        ],
+        "aura_whirl_hp_after": [
+          96,
+          87
+        ],
+        "unhealed_saved_hp": [
+          71,
+          87
+        ],
+        "unhealed_saved_mp": [
+          10,
+          13
+        ],
+        "weapon_sequence": [
+          2,
+          1,
+          2
+        ],
+        "spare_bag_sequence": [
+          1,
+          2,
+          1
+        ],
+        "attack_sequence": [
+          13,
+          11,
+          13
+        ],
+        "gear_bag_plus_equipped_counts": {
+          "1": 1,
+          "2": 1
+        }
+      },
+      "qualifications": [
+        "Two standalone Aura casts cost Marle two MP; the first full-health target is retained as an unsuccessful positive-healing attempt. Aura Whirl costs her a third MP.",
+        "The delayed-healing diagnostic supports the second Aura effect without claiming 47 effective healing, peak HP87 or an exact application frame.",
+        "Each gear action preserves full captured events, gold, techniques and unrelated character bytes. The later gear02 endpoint is the actual return source."
+      ]
+    },
+    {
+      "id": "direct-aura-snes",
+      "platform": "snes",
+      "conversion_case": "native-ds-pre-aura-to-snes",
+      "status": "accepted-bounded",
+      "reports": [
+        {
+          "path": "local-data/runtime-probe/early-party-20260929/snes/direct-aura-report.json",
+          "sha256": "85dc372fa5a117754d51fb15388c6b501505f2a84ad450e8a6a3ec048adfe7f3"
+        }
+      ],
+      "checkpoints": [
+        {
+          "phase": "immediate",
+          "candidate": {
+            "path": "local-data/runtime-probe/early-party-20260929/snes/direct-aura-immediate-reload-candidate.json",
+            "sha256": "295d65f146ac3c1cef2cc5e93cba680f23cac0e9a31f5defae0aef6754750877"
+          },
+          "reload_case_id": "early-party-snes-direct-aura-immediate"
+        },
+        {
+          "phase": "postlearning-healed",
+          "candidate": {
+            "path": "local-data/runtime-probe/early-party-20260929/snes/direct-aura-learned-reload-candidate.json",
+            "sha256": "237c02ca0abe30975e64befa757a1e9cfca84691ad3e0b43f9d546aa90401438"
+          },
+          "reload_case_id": "early-party-snes-direct-aura-learned"
+        },
+        {
+          "phase": "postuse-unhealed",
+          "candidate": {
+            "path": "local-data/runtime-probe/early-party-20260929/snes/direct-aura-used-reload-candidate.json",
+            "sha256": "aba23c584abf0158a25d89a89cd82cda961df15d0f2c4a3d08511a74523c93ec"
+          },
+          "reload_case_id": "early-party-snes-direct-aura-used"
+        },
+        {
+          "phase": "sword01",
+          "candidate": {
+            "path": "local-data/runtime-probe/early-party-20260929/snes/direct-aura-wood-reload-candidate.json",
+            "sha256": "830b3c1b0f1a1dc2385fca1d985748af906d525d9062f29ce8b20de91f6844fc"
+          },
+          "reload_case_id": "early-party-snes-direct-aura-wood"
+        },
+        {
+          "phase": "sword02-final-return-source",
+          "candidate": {
+            "path": "local-data/runtime-probe/early-party-20260929/snes/direct-aura-geared-reload-candidate.json",
+            "sha256": "3805508b878951f64404a1f8adf3e568245fd91e533d9753b09aff7b38ba9206"
+          },
+          "reload_case_id": "early-party-snes-direct-aura-geared"
+        }
+      ],
+      "observed": {
+        "learned_techs": [
+          "09",
+          "39"
+        ],
+        "tp_before": [
+          9,
+          9
+        ],
+        "tp_after_learning": [
+          10,
+          10
+        ],
+        "next_tp_after_learning": [
+          84,
+          49
+        ],
+        "aura_mp_before": [
+          12,
+          16
+        ],
+        "aura_mp_after": [
+          12,
+          15
+        ],
+        "aura_target": 1,
+        "aura_target_hp_before": 62,
+        "aura_target_hp_after": 87,
+        "aura_whirl_mp_before": [
+          12,
+          15
+        ],
+        "aura_whirl_mp_after": [
+          10,
+          14
+        ],
+        "aura_whirl_hp_before": [
+          83,
+          79
+        ],
+        "aura_whirl_hp_after": [
+          96,
+          87
+        ],
+        "unhealed_saved_hp": [
+          82,
+          87
+        ],
+        "unhealed_saved_mp": [
+          10,
+          14
+        ],
+        "purchase_gold": [
+          430,
+          80
+        ],
+        "purchase_item": 2,
+        "purchase_quantity": 1,
+        "purchase_equip_attack": [
+          11,
+          13
+        ],
+        "settled_merchant_choice": "I will try",
+        "settled_event_differences": [
+          {
+            "offset": 85,
+            "before": 132,
+            "after": 149
+          }
+        ],
+        "weapon_sequence": [
+          2,
+          1,
+          2
+        ],
+        "spare_bag_sequence": [
+          1,
+          2,
+          1
+        ],
+        "attack_sequence": [
+          13,
+          11,
+          13
+        ],
+        "gear_bag_plus_equipped_counts": {
+          "1": 1,
+          "2": 1
+        }
+      },
+      "qualifications": [
+        "Both learning announcements are captured. Single Aura and dual Aura Whirl have independent selection, deduction and actual HP-application traces.",
+        "Purchase and settled merchant dialogue are separate from gear-action effects; the merchant changes trial event55 from84 to95. Different native dialogue choices are not treated as event-equivalent.",
+        "The later geared endpoint is the actual return source; HP82/87 and MP10/14 remain unhealed through both sword reloads.",
+        "Six derived attack/display bytes refresh between early settled captures and normal saving. Full byte equality is asserted at normal-save/reload boundaries, not the earlier settled snapshot; Current HP/MP, TP and gear remain consistent."
+      ],
+      "supplements": [
+        {
+          "path": "local-data/runtime-probe/early-party-20260929/snes/direct-aura-screenshot-supplement.json",
+          "sha256": "a07147aab65f8fcd2db3ec0cc6b89f6ae71d824189418f6eaa646faafacd1e1d"
+        }
+      ]
+    },
+    {
+      "id": "return-cyclone-ds",
+      "platform": "ds",
+      "conversion_case": "played-snes-cyclone-return-to-ds",
+      "status": "accepted-bounded",
+      "reports": [
+        {
+          "path": "local-data/runtime-probe/early-party-20260929/ds/return-cyclone-use-report.json",
+          "sha256": "a954691271eb6ba0a2a66f009cb7ff40eb2957c8be67f6f2aa0617c4aedce5ca"
+        }
+      ],
+      "checkpoints": [
+        {
+          "phase": "immediate",
+          "candidate": {
+            "path": "local-data/runtime-probe/early-party-20260929/ds/return-cyclone-immediate-reload-candidate.json",
+            "sha256": "f9070d967582ec42e701426227451f43be1a631b93e18cc49c1f11d2f9ce4158"
+          },
+          "reload_case_id": "early-party-ds-return-cyclone-immediate",
+          "capture_case_id": "ds-native-fair-resource-return-cyclone-immediate"
+        },
+        {
+          "phase": "postuse-unhealed",
+          "candidate": {
+            "path": "local-data/runtime-probe/early-party-20260929/ds/return-cyclone-postuse-reload-candidate.json",
+            "sha256": "c35e0e3d43285a8f7652e680a8eda2441cf412d49c6e44e362e5b6d363b46c74"
+          },
+          "reload_case_id": "early-party-ds-return-cyclone-postuse",
+          "capture_case_id": "ds-native-fair-resource-return-cyclone-postuse"
+        }
+      ],
+      "observed": {
+        "used_tech": "01",
+        "imported_saved_hp": [
+          70,
+          36
+        ],
+        "imported_saved_mp": [
+          8,
+          14
+        ],
+        "ordinary_prebattle_healed_hp": [
+          96,
+          87
+        ],
+        "ordinary_prebattle_healed_mp": [
+          12,
+          16
+        ],
+        "mp_before": [
+          12,
+          16
+        ],
+        "mp_after": [
+          10,
+          16
+        ],
+        "unhealed_saved_hp": [
+          61,
+          73
+        ],
+        "unhealed_saved_mp": [
+          10,
+          16
+        ],
+        "saved_tp": [
+          7,
+          7
+        ],
+        "saved_next_tp": [
+          87,
+          3
+        ]
+      },
+      "qualifications": [
+        "Imported MP8/14 is verified at the immediate normal-save/reload boundary. A separately captured ordinary lunch changes the later casting baseline to12/16; the actual Cyclone cost is12 to10, not8 to6.",
+        "The post-use endpoint is saved and freshly reloaded without further healing."
+      ]
+    },
+    {
+      "id": "return-aura-ds",
+      "platform": "ds",
+      "conversion_case": "played-snes-aura-return-to-ds",
+      "status": "accepted-bounded",
+      "reports": [
+        {
+          "path": "local-data/runtime-probe/early-party-20260929/ds/return-aura-use-report.json",
+          "sha256": "3d6df5126b37a642f0799ec7ebd4c5b5bc37e1905efcfcde95f3fb711a18f27c"
+        },
+        {
+          "path": "local-data/runtime-probe/early-party-20260929/ds/return-aura-gear-report.json",
+          "sha256": "7ad6ccc54b5ae28816f95bbf8754e8d17074a78747242a5112e9f2096798ba82"
+        }
+      ],
+      "checkpoints": [
+        {
+          "phase": "immediate",
+          "candidate": {
+            "path": "local-data/runtime-probe/early-party-20260929/ds/return-aura-immediate-reload-candidate.json",
+            "sha256": "af64452f260b1a88f3e5d9b41270dc5a0c680b0c52047f3c7e9577f3eb9d0f02"
+          },
+          "reload_case_id": "early-party-ds-return-aura-immediate",
+          "capture_case_id": "ds-native-fair-resource-return-aura-immediate"
+        },
+        {
+          "phase": "postuse-unhealed",
+          "candidate": {
+            "path": "local-data/runtime-probe/early-party-20260929/ds/return-aura-postuse-reload-candidate.json",
+            "sha256": "5f27676291687f8bc3ea0163ef17a656387117d387bea83902a476335d95bffa"
+          },
+          "reload_case_id": "early-party-ds-return-aura-postuse",
+          "capture_case_id": "ds-native-fair-resource-return-aura-postuse"
+        },
+        {
+          "phase": "sword01",
+          "candidate": {
+            "path": "local-data/runtime-probe/early-party-20260929/ds/return-aura-gear01-reload-candidate.json",
+            "sha256": "218c02e63b9ece34afee728bbc59f8f473be61c267c5e7aaab007d32d5e24cb9"
+          },
+          "reload_case_id": "early-party-ds-return-aura-gear01",
+          "capture_case_id": "ds-native-fair-resource-return-aura-gear01"
+        },
+        {
+          "phase": "sword02",
+          "candidate": {
+            "path": "local-data/runtime-probe/early-party-20260929/ds/return-aura-gear02-reload-candidate.json",
+            "sha256": "1dbb28d3001031a3f068d583b6c4bde120691b1ec5c020b733d2410b75d6dce4"
+          },
+          "reload_case_id": "early-party-ds-return-aura-gear02",
+          "capture_case_id": "ds-native-fair-resource-return-aura-gear02"
+        }
+      ],
+      "observed": {
+        "used_techs": [
+          "09",
+          "39"
+        ],
+        "imported_saved_hp": [
+          82,
+          87
+        ],
+        "imported_saved_mp": [
+          10,
+          14
+        ],
+        "aura_mp_before": [
+          10,
+          14
+        ],
+        "aura_mp_after": [
+          10,
+          13
+        ],
+        "aura_target": 0,
+        "aura_target_hp_before": 73,
+        "aura_target_hp_after": 96,
+        "aura_whirl_mp_before": [
+          10,
+          13
+        ],
+        "aura_whirl_mp_after": [
+          8,
+          12
+        ],
+        "aura_whirl_hp_before": [
+          96,
+          86
+        ],
+        "aura_whirl_hp_after": [
+          96,
+          87
+        ],
+        "unhealed_saved_hp": [
+          60,
+          79
+        ],
+        "unhealed_saved_mp": [
+          8,
+          12
+        ],
+        "saved_tp": [
+          12,
+          12
+        ],
+        "saved_next_tp": [
+          82,
+          47
+        ],
+        "weapon_sequence": [
+          2,
+          1,
+          2
+        ],
+        "spare_bag_sequence": [
+          1,
+          2,
+          1
+        ],
+        "attack_sequence": [
+          13,
+          11,
+          13
+        ],
+        "gear_bag_plus_equipped_counts": {
+          "1": 1,
+          "2": 1
+        }
+      },
+      "qualifications": [
+        "No pre-use lunch or post-use healing. Both techniques have independent positive HP applications and MP costs.",
+        "The HUD can lag the exact live HP-application capture; the numeric screenshot at that frame is not claimed to have already refreshed.",
+        "The independent use review additionally binds existing full-field before/settled/exit/save/reload captures omitted from the owner report list.",
+        "Both sword exchanges follow the separately frozen unhealed use endpoint; full captured unrelated regions remain unchanged."
+      ]
+    },
+    {
+      "id": "return-aura-snes",
+      "platform": "snes",
+      "conversion_case": "played-ds-aura-return-to-snes",
+      "status": "accepted-bounded",
+      "reports": [
+        {
+          "path": "local-data/runtime-probe/early-party-20260929/snes/return-aura-report.json",
+          "sha256": "ce7df786884821faabb2b06a7624343e60ae289fe3132bfa8a95e850eb6e9131"
+        }
+      ],
+      "checkpoints": [
+        {
+          "phase": "immediate",
+          "candidate": {
+            "path": "local-data/runtime-probe/early-party-20260929/snes/return-aura-immediate-reload-candidate.json",
+            "sha256": "df9e4ee58e6a98c1530ad513852fadf8295901b10c1c1657da5acef892b7ae07"
+          },
+          "reload_case_id": "early-party-snes-return-aura-immediate"
+        },
+        {
+          "phase": "sword01",
+          "candidate": {
+            "path": "local-data/runtime-probe/early-party-20260929/snes/return-aura-wood-reload-candidate.json",
+            "sha256": "ff3ff4342e2f2e8510aeb7a58a4de4c33994afe4a0740c08f6e3af75591b7ae2"
+          },
+          "reload_case_id": "early-party-snes-return-aura-wood"
+        },
+        {
+          "phase": "sword02",
+          "candidate": {
+            "path": "local-data/runtime-probe/early-party-20260929/snes/return-aura-geared-reload-candidate.json",
+            "sha256": "7ce6c56fe9d729b738c906c03c45a90616f842368633490ba9eeb3a452a6f7f3"
+          },
+          "reload_case_id": "early-party-snes-return-aura-geared"
+        },
+        {
+          "phase": "postuse-unhealed",
+          "candidate": {
+            "path": "local-data/runtime-probe/early-party-20260929/snes/return-aura-used-reload-candidate.json",
+            "sha256": "d92ce45d2e7782f37245eb21ca18a23b95e7fc2f00e8810e2a1d919ad89a56ff"
+          },
+          "reload_case_id": "early-party-snes-return-aura-used"
+        }
+      ],
+      "observed": {
+        "used_techs": [
+          "09",
+          "39"
+        ],
+        "imported_saved_hp": [
+          71,
+          87
+        ],
+        "imported_saved_mp": [
+          10,
+          13
+        ],
+        "weapon_sequence": [
+          2,
+          1,
+          2
+        ],
+        "spare_bag_sequence": [
+          1,
+          2,
+          1
+        ],
+        "attack_sequence_during_gear": [
+          13,
+          11,
+          13
+        ],
+        "gear_bag_plus_equipped_counts": {
+          "1": 1,
+          "2": 1
+        },
+        "aura_mp_before": [
+          10,
+          13
+        ],
+        "aura_mp_after": [
+          10,
+          12
+        ],
+        "aura_target": 1,
+        "aura_target_hp_before": 62,
+        "aura_target_hp_after": 87,
+        "aura_whirl_mp_before": [
+          10,
+          12
+        ],
+        "aura_whirl_mp_after": [
+          8,
+          11
+        ],
+        "aura_whirl_hp_before": [
+          70,
+          78
+        ],
+        "aura_whirl_hp_after": [
+          96,
+          87
+        ],
+        "unhealed_saved_hp": [
+          83,
+          87
+        ],
+        "unhealed_saved_mp": [
+          8,
+          11
+        ],
+        "saved_max_hp": [
+          109,
+          87
+        ],
+        "saved_max_mp": [
+          14,
+          16
+        ],
+        "saved_levels": [
+          4,
+          3
+        ],
+        "saved_tp": [
+          13,
+          12
+        ],
+        "saved_next_tp": [
+          81,
+          47
+        ]
+      },
+      "qualifications": [
+        "Both imported sword swaps and their normal-save/reloads precede the separate healing actions. No pre-use or post-use healing is added.",
+        "Crono naturally levels3 to4 at settlement; current MP remains8 while maximum MP rises12 to14. This is incidental bounded growth evidence, not a complete later-growth control.",
+        "Derived attack bytes are9/10 in settled/world captures and refresh to15/8 on the normal menu/save. Complete byte equality is checked at saved reload boundaries; current HP/MP and TP remain explicitly recorded.",
+        "Twelve derived character bytes refresh between settled/world and menu/save captures: offsets 54, 55, 57, 59, 60, 61, 62, 63, 64, 141, 143 and 144. Complete byte equality is asserted at the normal-save/fresh-reload boundary, not across those earlier capture phases."
+      ]
+    }
+  ],
+  "native_controls": [
+    {
+      "id": "native-aura-and-gear-ds",
+      "platform": "ds",
+      "status": "accepted-bounded",
+      "origin": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-post-aura-game-saved.sav",
+        "sha256": "dc1995b78516261dc5ff5ff3aca3fb185e264e8a2683ff913b18eb71ee6d2dd2"
+      },
+      "reports": [
+        {
+          "path": "local-data/runtime-probe/early-party-20260929/ds/native-aura-gear-report.json",
+          "sha256": "0afeb2c6c7ce7248b7d67eaa97d189c7269decf32d63e2ff37e36d4fa3f2fbc9"
+        },
+        {
+          "path": "local-data/runtime-probe/early-party-20260929/ds/native-aura-single-use-report.json",
+          "sha256": "7041f30debca9fe40fbbad59ad358cf6d8c07b983878ce02f4874c12665eabc4"
+        }
+      ],
+      "checkpoints": [
+        {
+          "phase": "sword01",
+          "candidate": {
+            "path": "local-data/runtime-probe/early-party-20260929/ds/native-aura-gear01-reload-candidate.json",
+            "sha256": "0debafdd8153d28caaacd920b7eeeca8507f4bcb7eead2214736198ae2e45023"
+          },
+          "reload_case_id": "early-party-ds-native-aura-gear01",
+          "capture_case_id": "ds-native-fair-resource-native-aura-gear01"
+        },
+        {
+          "phase": "sword02",
+          "candidate": {
+            "path": "local-data/runtime-probe/early-party-20260929/ds/native-aura-gear02-reload-candidate.json",
+            "sha256": "dafd46a8a394c3726f4cf88749573fd452dbb541cee61ea3aecef9f8092eed1e"
+          },
+          "reload_case_id": "early-party-ds-native-aura-gear02",
+          "capture_case_id": "ds-native-fair-resource-native-aura-gear02"
+        },
+        {
+          "phase": "postuse-unhealed",
+          "candidate": {
+            "path": "local-data/runtime-probe/early-party-20260929/ds/native-aura-single-postuse-reload-candidate.json",
+            "sha256": "753dfca668d3a1df43f24545f73671e9b6dbc0118f17325a1c0df20de24ea2ac"
+          },
+          "reload_case_id": "early-party-ds-native-aura-single-postuse",
+          "capture_case_id": "ds-native-fair-resource-native-aura-single-postuse"
+        }
+      ],
+      "observed": {
+        "purchase_gold": [
+          430,
+          80
+        ],
+        "purchase_item": 2,
+        "purchase_quantity": 1,
+        "settled_merchant_choice": "Sorry.",
+        "settled_event_differences": [],
+        "weapon_sequence": [
+          2,
+          1,
+          2
+        ],
+        "spare_bag_sequence": [
+          1,
+          2,
+          1
+        ],
+        "attack_sequence": [
+          13,
+          11,
+          13
+        ],
+        "gear_bag_plus_equipped_counts": {
+          "1": 1,
+          "2": 1
+        },
+        "aura_user": 1,
+        "aura_target": 0,
+        "aura_mp_before": [
+          12,
+          16
+        ],
+        "aura_mp_after": [
+          12,
+          15
+        ],
+        "aura_hp_before": [
+          87,
+          87
+        ],
+        "aura_hp_after": [
+          96,
+          87
+        ],
+        "settled_and_reloaded": {
+          "hp": [
+            96,
+            74
+          ],
+          "mp": [
+            12,
+            15
+          ],
+          "tp": [
+            11,
+            11
+          ],
+          "next_tp": [
+            83,
+            48
+          ],
+          "silver_points": 65,
+          "gold": 80
+        }
+      },
+      "qualifications": [
+        "One living active Marle user with no MP-discount accessory and injured Crono target; no generic readiness or full-family claim.",
+        "Native targetCrono differs from converted injured-targetMarle; no exact damage, healing amount or animation timing equivalence claim.",
+        "No healing after this action; ordinary attacks and world navigation preserved Marle15MP to disk/freshreload.",
+        "No RAM/save edits, cheats, savestates or fast forward."
+      ]
+    },
+    {
+      "id": "native-aura-and-gear-snes",
+      "platform": "snes",
+      "status": "accepted-bounded",
+      "origin": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-foodcap-post-aura.srm",
+        "sha256": "cef6c1e115de287674452af1d06ecd127820d808ed90ff19286fa85971f3253c"
+      },
+      "reports": [
+        {
+          "path": "local-data/runtime-probe/early-party-20260929/snes/native-aura-control-report.json",
+          "sha256": "e7eca7f5f5053e4fd64a89779057777f95ac47ea83b2180e6bf1794f874a81ae"
+        }
+      ],
+      "checkpoints": [
+        {
+          "phase": "sword01",
+          "candidate": {
+            "path": "local-data/runtime-probe/early-party-20260929/snes/native-aura-control-wood-reload-candidate.json",
+            "sha256": "c9fd1882350d24670ae05845f1dffc9638f1751b685fe88da302c4bd2921f663"
+          },
+          "reload_case_id": "early-party-snes-native-aura-control-wood"
+        },
+        {
+          "phase": "sword02",
+          "candidate": {
+            "path": "local-data/runtime-probe/early-party-20260929/snes/native-aura-control-geared-reload-candidate.json",
+            "sha256": "d12e991fc794c78d06d6716ab24e5037049f59aa5d4dbcbe88539fb6c360ea12"
+          },
+          "reload_case_id": "early-party-snes-native-aura-control-geared"
+        },
+        {
+          "phase": "postuse-unhealed",
+          "candidate": {
+            "path": "local-data/runtime-probe/early-party-20260929/snes/native-aura-control-used-reload-candidate.json",
+            "sha256": "5f8cc1bae1c093de0e01ef7d20bcccac099c2890ab995c2bf556b03c55d130b3"
+          },
+          "reload_case_id": "early-party-snes-native-aura-control-used"
+        }
+      ],
+      "observed": {
+        "weapon_sequence": [
+          2,
+          1,
+          2
+        ],
+        "spare_bag_sequence": [
+          1,
+          2,
+          1
+        ],
+        "attack_sequence": [
+          13,
+          11,
+          13
+        ],
+        "gear_bag_plus_equipped_counts": {
+          "1": 1,
+          "2": 1
+        },
+        "aura_user": 1,
+        "aura_target": 1,
+        "aura_mp_before": [
+          12,
+          16
+        ],
+        "aura_mp_after": [
+          12,
+          15
+        ],
+        "aura_target_hp_before": 62,
+        "aura_target_hp_after": 87,
+        "settled_and_reloaded": {
+          "hp": [
+            83,
+            72
+          ],
+          "mp": [
+            12,
+            15
+          ],
+          "tp": [
+            12,
+            11
+          ],
+          "next_tp": [
+            82,
+            48
+          ],
+          "silver_points": 200,
+          "gold": 150
+        },
+        "gato_points_before": 185,
+        "gato_points_after": 200
+      },
+      "qualifications": [
+        "Naturally acquired sword02 and spare01 already belong to the original native source; this branch makes no purchase.",
+        "One standalone Aura is followed only by ordinary attacks and unhealed navigation/save/reload.",
+        "Native Marle-target and DS Crono-target effects establish bounded positive healing, not exact cross-platform output or timing equivalence.",
+        "Six derived attack/display bytes refresh before normal saving. Current HP/MP, TP and gear remain consistent; complete byte equality applies at the normal-save/reload boundary."
+      ]
+    }
+  ],
+  "independent_reviews": [
+    {
+      "path": "local-data/runtime-probe/early-party-20260929/contract-audit/early-party-acceptance-plan-review.json",
+      "sha256": "ab37ca325dafa6b0a9c859bfb4e4efe6a1cf99137d9c64fba107623965e9d434"
+    },
+    {
+      "path": "local-data/runtime-probe/early-party-20260929/contract-audit/early-party-acceptance-plan-adopted-addendum.json",
+      "sha256": "beabf7910233a1710f4c25332351633e7070d1dd31f438d32456c2bc442e0be9"
+    },
+    {
+      "path": "local-data/runtime-probe/early-party-20260929/contract-audit/ds-direct-cyclone-learning-review.json",
+      "sha256": "22f03f8f2fac29101c674418089535e9e59817109c89ecafba1ef4ff845a3931"
+    },
+    {
+      "path": "local-data/runtime-probe/early-party-20260929/contract-audit/direct-cyclone-use-and-ds-aura-learning-review.json",
+      "sha256": "663c0b9ba67b398fbe5c900fdb7322c5833c46be333ab281a72e46b9d55696d2"
+    },
+    {
+      "path": "local-data/runtime-probe/early-party-20260929/contract-audit/ds-aura-delayed-healing-diagnostic.json",
+      "sha256": "4758cdf1c1608a02a0a3a5dadce4add998f270348724c88d03cd774d80fca718"
+    },
+    {
+      "path": "local-data/runtime-probe/early-party-20260929/contract-audit/return-cyclone-and-ds-aura-use-review.json",
+      "sha256": "a01cb9cab75ef6bf9d92546abdbd8b60fa5f9423d26f2d26fe11ca1682e6bd10"
+    },
+    {
+      "path": "local-data/runtime-probe/early-party-20260929/contract-audit/ds-direct-aura-gear-review.json",
+      "sha256": "d71be8e0ffb3fa2a83a9493f7246dbe25536ba5078069ccbc91e575841b29321"
+    },
+    {
+      "path": "local-data/runtime-probe/early-party-20260929/contract-audit/ds-native-aura-gear-use-review.json",
+      "sha256": "204766e711b7f1d3f3360fba4c8ba9e1b7478026335d551a625d4ed7e0cec510"
+    },
+    {
+      "path": "local-data/runtime-probe/early-party-20260929/contract-audit/early-party-acceptance-plan-provenance-addendum.json",
+      "sha256": "4f025385eaa53ba518ebd934b1bac256a7f0e45e312ceb4a334c56cbcadb47f8"
+    },
+    {
+      "path": "local-data/runtime-probe/early-party-20260929/contract-audit/snes-direct-aura-route-review.json",
+      "sha256": "3aec8cd4c50cc5d28bc9b55302c0f207f9cc3baf0bae3dfe3ba8085085c8a876"
+    },
+    {
+      "path": "local-data/runtime-probe/early-party-20260929/contract-audit/ds-return-cyclone-and-snes-supplements-review.json",
+      "sha256": "7e54bf182f7a2d84a6698018c096efad7bf7a4e28797f47ad444415a0f9de3d3"
+    },
+    {
+      "path": "local-data/runtime-probe/early-party-20260929/contract-audit/snes-native-aura-control-review.json",
+      "sha256": "853075d18d9d952cdf115be5c79483da2388c87963accf5b12096aebbc032ad0"
+    },
+    {
+      "path": "local-data/runtime-probe/early-party-20260929/contract-audit/ds-return-aura-use-review.json",
+      "sha256": "312ba8c20221f68c48be274fc15f79e3ae6626e2c6bd717106af278e31638aaf"
+    },
+    {
+      "path": "local-data/runtime-probe/early-party-20260929/contract-audit/ds-return-aura-gear-review.json",
+      "sha256": "69ba92199371960cd18f01b69f7c311f4f93b38060eee7c0907b195139625481"
+    },
+    {
+      "path": "local-data/runtime-probe/early-party-20260929/contract-audit/snes-return-aura-route-review.json",
+      "sha256": "7b0911ed7e8b1277a0f1792dbe7ddc446ffac954fbaed2b804a766d3672261d2"
+    }
+  ],
+  "limits": [
+    "All raw saves, screenshots, RAM captures and tool binaries remain ignored local evidence; only provenance and derived findings are committed.",
+    "Default player-state profiles preserve destination events, story/location progression and party availability.",
+    "The scope excludes participant-removal controls, shared gear between two compatible characters, accessories, discounted costs, later growth and complete campaign fidelity."
+  ],
+  "tech_id_notation": "Two-digit technique ID strings are hexadecimal; numeric item and character values are integers.",
+  "converter_commit": "cccfe195da5c4d6272fd0f74bca2de54b784e5f2",
+  "methods": [
+    {
+      "path": "local-data/runtime-probe/fair-resources-20260928/learning-file-checks/run_case_v2.py",
+      "sha256": "6334eb3afd4da5823abc3d1fb45827dc770346c5e0074df6ba9e4b785eb1d602"
+    },
+    {
+      "path": "local-data/runtime-probe/fair-resources-20260928/learning-file-checks/compare_player_state.py",
+      "sha256": "40780cb67fcbb6c02d316f14608d5c7f584453044f07565a4948350405df242b"
+    },
+    {
+      "path": "local-data/runtime-probe/early-party-20260929/curate_reload.py",
+      "sha256": "e16de140797f500ca59dbd94b4ed4eff4e5140a5b28b6ba01846edc17150ce38"
+    }
+  ],
+  "platform_completion": {
+    "ds": {
+      "path": "local-data/runtime-probe/early-party-20260929/ds/completion-report.json",
+      "sha256": "ecbd951706275a73eb26643a146741a07684c09896d7af5040a27184bae0f98a"
+    },
+    "snes": {
+      "path": "local-data/runtime-probe/early-party-20260929/snes/completed-block-index.json",
+      "sha256": "d956a40565c7e6fed01643257b2b06ea122049862ad12f3fbb088c0463b3a9a5"
+    }
+  },
+  "reload_validation": {
+    "cases_manifest": {
+      "path": "data/early_party_runtime_reload_cases.json",
+      "sha256": "a44bcd6cb5845d4408ddb2238f275c5df9cf05ca13b7ce0e799c158f8c97b3ce"
+    },
+    "report": {
+      "path": "local-data/runtime-probe/early-party-20260929/reload-check-final.json",
+      "sha256": "3f4126e7b824a3b6e73f2a8ea83a845453b31bad98c211022283f8c05e5af758"
+    },
+    "passed": true,
+    "case_count": 39,
+    "normal_save_fresh_reload_pairs": 34,
+    "additional_initial_load_comparisons": 5,
+    "exact_regions": 390,
+    "regions_with_known_ds_character_differences": 17,
+    "policy": "Only the eight previously established DS character triples; no new exception or mask."
+  },
+  "conversion_cases_manifest": {
+    "path": "data/early_party_runtime_transport_cases.json",
+    "sha256": "c4394b7cdbd267649ee3a9e44bdf37477c2b42c94da5e5c29b1d325238a36337"
+  },
+  "summary": {
+    "direct_routes": 4,
+    "actual_game_written_return_routes": 4,
+    "new_native_control_routes": 2,
+    "file_conversions": 8,
+    "complete_postlearning_crono_marle_and_tech_native_comparisons": 4,
+    "all_owned_platform_runtimes_stopped": true
+  }
+}

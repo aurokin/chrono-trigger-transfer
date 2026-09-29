@@ -40,6 +40,9 @@ validation results do not establish that gameplay has been tested.
 - [Character behavior matrix](../data/character_behavior_matrix.json): eleven
   planned effect and progression families, qualified existing evidence, native
   prerequisites and measurable converted acceptance gates.
+- [Early-party runtime validation](implementation/early-party-runtime-validation.md):
+  converted Cyclone/Aura/Aura Whirl learning and use, native sword controls,
+  saved weapon exchanges and actual game-written return trips.
 - [Name-codec validation](implementation/name-codec-validation.md): blank-name
   dialogue failures, platform-specific encoding and corrected runtime gates.
 
@@ -90,7 +93,7 @@ validation results do not establish that gameplay has been tested.
   first/repeat prizes, household consumers, paired food-cap/extra-award reloads
   and separately bounded population attempts.
 - [Native early-party learning](../data/early_party_learning_controls.json):
-  ordinary learning checkpoints with fresh pre/post reloads; converted use remains open.
+  original ordinary learning/use controls with fresh pre/post reloads.
 - [Native equipment controls](../data/early_party_equipment_controls.json):
   ordinary purchase/equip accounting and later checkpoint retention.
 - [Aura Whirl learning callers](../data/aura_whirl_learning_evidence.json):

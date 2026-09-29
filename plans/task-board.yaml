@@ -30,8 +30,8 @@ progress:
     - CT-012
     - CT-021
   next_up:
-    - CT-021
     - CT-023
+    - CT-021
     - CT-024
   deferred:
     - CT-015
@@ -461,8 +461,9 @@ tasks:
       - Advance one effect or technique family per experiment; static descriptor equality alone does not certify later gameplay.
       - This block feeds CT-011 and can run alongside progression research when controls are independent.
       - data/character_behavior_matrix.json now defines eleven concrete behavior families, existing evidence, prerequisites and measured acceptance. Early growth, stat boosts, HP accessories, gear accounting and single/dual learning are first; magic access, rock techniques, other effects, later characters and opaque state follow. All families remain open pending their complete native/converted controls.
-      - data/early_party_learning_controls.json records independent native SNES/DS Cyclone learning with ordinary healed pre/post saves and fresh reloads, retaining the known DS character differences. Both participant records and mapped gear agree at both saved boundaries. Ten file-only conversions pass, including DS Aura checkpoints and SNES acquired equipment. Native SNES/DS Aura/Aura Whirl learning freshly reloads; both native Cyclone and Aura Whirl uses have measured MP costs and actual action effects. SNES Aura Whirl spentMP10/15 persists through an unhealed normal save and fresh reload. Converted learning/use, participant changes and discounted costs remain open.
-      - data/early_party_equipment_controls.json records native SNES Iron Blade purchase/equip, the spare Wood Sword returned to the bag, and later learning checkpoint retention. Merchant dialogue changes trial55 independently; no isolated immediate equip reload or converted action is claimed.
+      - data/early_party_learning_controls.json records independent native SNES/DS Cyclone learning with ordinary healed pre/post saves and fresh reloads, retaining the known DS character differences. Both participant records and mapped gear agree at both saved boundaries. Ten file-only conversions pass, including DS Aura checkpoints and SNES acquired equipment. Native SNES/DS Aura/Aura Whirl learning freshly reloads; both native Cyclone and Aura Whirl uses have measured MP costs and actual action effects. SNES Aura Whirl spentMP10/15 persists through an unhealed normal save and fresh reload. This September 28 package did not close converted learning/use; the September 29 block below adds that bounded evidence. Participant changes and discounted costs remain open.
+      - data/early_party_equipment_controls.json records native SNES Iron Blade purchase/equip, the spare Wood Sword returned to the bag, and later learning checkpoint retention. Merchant dialogue changes trial55 independently; this September 28 package claimed no isolated immediate equip reload or converted action.
+      - The bounded plans/early-party-transport.md block completed September 29 with four direct converted threshold routes, two native Aura/weapon controls, four actual game-written return legs and 34 normal-save/fresh-reload pairs. data/early_party_runtime_validation.json records accepted scope and qualifications, including the missing direct SNES Cyclone announcement image. Broader behavior-family closure remains separate.
     sources: []
 
   - id: CT-024

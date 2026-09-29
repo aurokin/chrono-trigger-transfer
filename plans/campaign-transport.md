@@ -1,6 +1,6 @@
 # Campaign transport work plan
 
-Updated September 28, 2026. Target the inspected US SNES and DS versions first.
+Updated September 29, 2026. Target the inspected US SNES and DS versions first.
 The goal is shared-campaign continuation with explicit handling of differences,
 not lossless representation of DS-exclusive content on SNES.
 
@@ -20,6 +20,12 @@ CT-011 and CT-012 remain umbrella fidelity work. Completing these blocks does
 not automatically complete either umbrella. The
 [campaign map](../data/campaign_progression_map.json) records later research
 packages; its arc labels are not runtime classifiers or write permissions.
+
+The [early-party converted behavior block](early-party-transport.md) is complete
+with recorded qualifications: Cyclone/Aura/Aura Whirl learning and use, bounded
+weapon accounting, 34 normal-save/fresh-reload pairs, and four actual game-written
+return legs. Check in with the user before continuing household or later-campaign
+work; broader character behavior families remain open.
 
 ## Completed block: native and converted early campaign through prison
 
@@ -72,10 +78,14 @@ and offline comparisons alone did not reveal those failures.
 - [Fair-history evidence](../docs/implementation/fair-history-validation.md)
   covers Pendant orders, lunch, Gato/exchange, contrasting cat/candy histories,
   absent-then-returned cat order and Telepod departure. Silver Points and Cat
-  Food reads are confirmed, but their writes remain target-preserved.
+  Food reads are confirmed. Defaults preserve both; separate guarded Silver
+  Points profiles now have converted spending and return acceptance. Cat Food
+  remains target-preserved.
 - [Household evidence](../data/household_fair_update_evidence.json) establishes
   bounded arithmetic and map-entry local clearing, with DS callback/resume
-  qualifications. Native household and resource-cap acceptance remain open.
+  qualifications. Later [native controls](../data/fair_household_native_controls.json)
+  complete paired food-cap/extra-award reloads and one DS population increase.
+  Broader household and indirect story acceptance remain open.
 - [Historical post-Marle metadata](../data/post_marle_metadata_semantics.json),
   [minimap](../data/post_marle_minimap_evidence.json),
   [world coordinates](../data/post_marle_world_coordinate_evidence.json) and
@@ -93,7 +103,7 @@ observations establish separate facts; the runner does not operate an emulator
 or authenticate capture origin. Raw payloads remain ignored under
 `local-data/runtime-probe/early-arc-20260928/`.
 
-## Active block: fair resources and household dependencies
+## Partial block: fair resources and household dependencies
 
 Continue CT-021 from the independent native fair saves. The earlier single-Gato
 controls established ordinary awards. The later currency package now reaches

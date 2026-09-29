@@ -131,7 +131,7 @@ regions, all equipment effects, or a complete faithful gameplay round trip.
 The later [converted gameplay experiment](converted-gameplay-validation.md)
 tracks source checkpoints and converted-game observations separately.
 
-## Next behavior experiments
+## Behavior coverage and remaining experiments
 
 The [behavior matrix](../../data/character_behavior_matrix.json) defines eleven
 open families with prerequisites and measured acceptance. Its first block uses
@@ -164,7 +164,8 @@ settlement. DS heals Crono `87 → 96`, with Marle already full; SNES heals Marl
 `62 → 87`, with Crono already full. SNES then normally saves before healing:
 fresh reload retains spent MP `10/15` and actual current HP `59/87`. DS healed
 before its later checkpoint, so it has no unhealed spent-MP reload assertion.
-Converted learning and use remain open. The later equipped SNES Aura branch
+The September 29 runtime block below adds converted learning and use for these
+selected techniques. The later equipped SNES Aura branch
 has different TP/gear/history from DS; the earlier full-record equality claim
 applies only to the original paired Cyclone boundaries.
 
@@ -172,10 +173,10 @@ A [native equipment control](../../data/early_party_equipment_controls.json)
 records buying one Iron Blade for 350G, equipping it and returning the Wood
 Sword to the bag. The attack field changes `9 → 11`; equip changes no events or
 gold. The preceding merchant dialogue separately changes trial event `55` from
-`84 → 95`. This has no isolated immediate equipment reload or converted-use
-acceptance. Later healed learning checkpoints retain the equipped Iron Blade
-and spare Wood Sword through fresh reload. Their four SNES-to-DS file checks
-also preserve mapped gear, complete decoded participant fields, tech state and
+`84 → 95`. That September 28 package has no isolated immediate equipment reload
+or converted-use acceptance. Later healed learning checkpoints retain the
+equipped Iron Blade and spare Wood Sword through fresh reload. Their four
+SNES-to-DS file checks also preserve mapped gear, complete decoded participant fields, tech state and
 bag counts without changing target events. DS independently purchases the mapped
 Bronze Blade for 350G, equips it, and returns item `01` to the bag with the
 same attack change. Its settled “Sorry” dialogue preserves existing `55=DD`;
@@ -183,6 +184,19 @@ the differing native dialogue choices are not an event-equivalence test.
 Its later first-food-cap save also retains the equipped blade and spare item
 through fresh reload. This is retention after ordinary funding and prizes,
 not an isolated immediate equipment-action reload.
+
+The [September 29 runtime block](early-party-runtime-validation.md) adds four
+direct converted threshold routes, native standalone Aura and sword-exchange
+controls, and actual game-written returns. Each direct post-learning save
+matches its original platform's native control across complete decoded
+Crono/Marle fields, mapped equipment and technique state. Actual Cyclone, Aura
+and Aura Whirl actions have separate MP/effect evidence and unhealed
+normal-save/reload checkpoints. Crono's sword `02 → 01 → 02` exchanges conserve
+bag-plus-equipped quantities through separately saved reloads. The
+[curated runtime evidence](../../data/early_party_runtime_validation.json)
+retains source ancestry, incidental changes, capture limitations and independent
+reviews. Broader learning trajectories, participant changes and equipment
+effects remain open beyond this selected block.
 
 Naturally obtained stat items and earrings then test retained boosts, HP
 recomputation and unequip behavior. Silver/Gold Studs provide an explicit

@@ -72,6 +72,13 @@ superseded for those fields. Consult
 [runtime validation](../implementation/retroarch-runtime-validation.md) for the
 scope of evidence. Parser agreement alone cannot validate field semantics.
 
+The [early-party runtime block](../implementation/early-party-runtime-validation.md)
+adds converted Cyclone/Aura/Aura Whirl learning and use, bounded sword exchanges,
+native controls and actual game-written return trips. Its saved post-learning
+Crono/Marle fields, mapped equipment and technique state match the corresponding
+native controls. The broader character
+behavior families and story ownership remain separately bounded.
+
 Default forward ordinary inventory merging retains items absent from the source;
 the opt-in `source_inventory`, Cathedral, and rescue profiles use exact source ordinary
 counts in both directions. Both directions retain template key items. Tech state transfers as one coupled unit

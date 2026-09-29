@@ -1,0 +1,284 @@
+{
+  "version": 1,
+  "scope": "File conversions supporting the bounded early-party gameplay block. Direct cases start from native learning checkpoints; later return cases use actual game-written endpoints. Runtime acceptance is separately recorded. All target events remain preserved.",
+  "cases": [
+    {
+      "id": "native-snes-equipped-pre-cyclone-to-ds",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-foodcap-pre-cyclone.srm",
+        "sha256": "b75b4b0a6ff415f134c3612cdf42fb353f71f0e5cf109671ac64f694fbcbdd01",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/household-precat-game-saved.sav",
+        "sha256": "cebe7d89abb7bfe176f30c2347cb5db3a15aeea497944c779b434cdb0793a078",
+        "slot": 1
+      },
+      "profile": "chrono_trigger.ds.source_inventory",
+      "expected_ordinary_counts": {
+        "1": 1
+      },
+      "expected_first_two_characters": [
+        {
+          "learned_count": 0,
+          "single_mask": 0,
+          "total_tp": 4,
+          "next_tech_tp": 1
+        },
+        {
+          "learned_count": 0,
+          "single_mask": 0,
+          "total_tp": 3,
+          "next_tech_tp": 7
+        }
+      ],
+      "expected_dual_group0": 0
+    },
+    {
+      "id": "native-snes-equipped-pre-aura-to-ds",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-foodcap-pre-aura.srm",
+        "sha256": "25c78c2d36d95a2cc6fc487482906c50f7bd627f824155a7b1053e17a946e97b",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/household-precat-game-saved.sav",
+        "sha256": "cebe7d89abb7bfe176f30c2347cb5db3a15aeea497944c779b434cdb0793a078",
+        "slot": 1
+      },
+      "profile": "chrono_trigger.ds.source_inventory",
+      "expected_ordinary_counts": {
+        "1": 1
+      },
+      "expected_first_two_characters": [
+        {
+          "learned_count": 1,
+          "single_mask": 128,
+          "total_tp": 10,
+          "next_tech_tp": 84
+        },
+        {
+          "learned_count": 0,
+          "single_mask": 0,
+          "total_tp": 9,
+          "next_tech_tp": 1
+        }
+      ],
+      "expected_dual_group0": 0
+    },
+    {
+      "id": "native-ds-pre-cyclone-to-snes",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-pre-cyclone-game-saved.sav",
+        "sha256": "5fc59168892dce7f7424c6755b3077c9ef2a3520d4136623a92500b5278c5d73",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-pre80.srm",
+        "sha256": "251ea5d32b9533fa723fc12396ef3567253dfdad23c27a240eacfe38e2222748",
+        "slot": 1
+      },
+      "profile": "chrono_trigger.snes.source_inventory",
+      "expected_ordinary_counts": {},
+      "expected_first_two_characters": [
+        {
+          "learned_count": 0,
+          "single_mask": 0,
+          "total_tp": 4,
+          "next_tech_tp": 1
+        },
+        {
+          "learned_count": 0,
+          "single_mask": 0,
+          "total_tp": 4,
+          "next_tech_tp": 6
+        }
+      ],
+      "expected_dual_group0": 0
+    },
+    {
+      "id": "native-ds-pre-aura-to-snes",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-pre-aura-game-saved.sav",
+        "sha256": "ec0d53d4bdbccbc320ff76cf488c3f36e80e2aa06e2b6b59c43250fe06404600",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-pre80.srm",
+        "sha256": "251ea5d32b9533fa723fc12396ef3567253dfdad23c27a240eacfe38e2222748",
+        "slot": 1
+      },
+      "profile": "chrono_trigger.snes.source_inventory",
+      "expected_ordinary_counts": {},
+      "expected_first_two_characters": [
+        {
+          "learned_count": 1,
+          "single_mask": 128,
+          "total_tp": 9,
+          "next_tech_tp": 85
+        },
+        {
+          "learned_count": 0,
+          "single_mask": 0,
+          "total_tp": 9,
+          "next_tech_tp": 1
+        }
+      ],
+      "expected_dual_group0": 0
+    },
+    {
+      "id": "played-ds-cyclone-return-to-snes",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/early-party-20260929/ds/direct-cyclone-postuse-game-saved.sav",
+        "sha256": "a86e0eb0f163268f1831390b79fa30c00935e08492a34119d104c637b15bad32",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-foodcap-pre-cyclone.srm",
+        "sha256": "b75b4b0a6ff415f134c3612cdf42fb353f71f0e5cf109671ac64f694fbcbdd01",
+        "slot": 1
+      },
+      "profile": "chrono_trigger.snes.source_inventory",
+      "expected_ordinary_counts": {
+        "1": 1
+      },
+      "expected_first_two_characters": [
+        {
+          "learned_count": 1,
+          "single_mask": 128,
+          "total_tp": 6,
+          "next_tech_tp": 88
+        },
+        {
+          "learned_count": 0,
+          "single_mask": 0,
+          "total_tp": 5,
+          "next_tech_tp": 5
+        }
+      ],
+      "expected_dual_group0": 0,
+      "ancestry": {
+        "kind": "actual-game-written-return",
+        "direct_case": "native-snes-equipped-pre-cyclone-to-ds",
+        "endpoint": "Normally saved unhealed Cyclone use, including an incidental Crono level-up."
+      }
+    },
+    {
+      "id": "played-snes-cyclone-return-to-ds",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/early-party-20260929/snes/direct-cyclone-used.srm",
+        "sha256": "d5be2cb9fe9a68119487a8e2bc356fb0e8e6122505f685524246aa33a083bed8",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-pre-cyclone-game-saved.sav",
+        "sha256": "5fc59168892dce7f7424c6755b3077c9ef2a3520d4136623a92500b5278c5d73",
+        "slot": 1
+      },
+      "profile": "chrono_trigger.ds.source_inventory",
+      "expected_ordinary_counts": {},
+      "expected_first_two_characters": [
+        {
+          "learned_count": 1,
+          "single_mask": 128,
+          "total_tp": 6,
+          "next_tech_tp": 88
+        },
+        {
+          "learned_count": 0,
+          "single_mask": 0,
+          "total_tp": 6,
+          "next_tech_tp": 4
+        }
+      ],
+      "expected_dual_group0": 0,
+      "ancestry": {
+        "kind": "actual-game-written-return",
+        "direct_case": "native-ds-pre-cyclone-to-snes",
+        "endpoint": "Normally saved unhealed Cyclone use, including incidental Crono and Marle level-ups."
+      }
+    },
+    {
+      "id": "played-ds-aura-return-to-snes",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/early-party-20260929/ds/direct-aura-gear02-game-saved.sav",
+        "sha256": "a957841ea9c1c2193b01d5f035e73c3da163e3d7e0807386d09dbb9f9d419e6f",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-foodcap-pre-aura.srm",
+        "sha256": "25c78c2d36d95a2cc6fc487482906c50f7bd627f824155a7b1053e17a946e97b",
+        "slot": 1
+      },
+      "profile": "chrono_trigger.snes.source_inventory",
+      "expected_ordinary_counts": {
+        "1": 1
+      },
+      "expected_first_two_characters": [
+        {
+          "learned_count": 1,
+          "single_mask": 128,
+          "total_tp": 12,
+          "next_tech_tp": 82
+        },
+        {
+          "learned_count": 1,
+          "single_mask": 128,
+          "total_tp": 11,
+          "next_tech_tp": 48
+        }
+      ],
+      "expected_dual_group0": 128,
+      "ancestry": {
+        "kind": "actual-game-written-return",
+        "direct_case": "native-snes-equipped-pre-aura-to-ds",
+        "endpoint": "Later normal gear save after separately frozen unhealed Aura/Aura Whirl use, sword02 to01 reload, and sword01 to02 reload. HP71/87 and MP10/13 remain unhealed."
+      }
+    },
+    {
+      "id": "played-snes-aura-return-to-ds",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/early-party-20260929/snes/direct-aura-geared.srm",
+        "sha256": "f2be094eb178fdc8cd46f0c3254c691bb1dbb14270637ff8b68df394e258a951",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-pre-aura-game-saved.sav",
+        "sha256": "ec0d53d4bdbccbc320ff76cf488c3f36e80e2aa06e2b6b59c43250fe06404600",
+        "slot": 1
+      },
+      "profile": "chrono_trigger.ds.source_inventory",
+      "expected_ordinary_counts": {
+        "1": 1
+      },
+      "expected_first_two_characters": [
+        {
+          "learned_count": 1,
+          "single_mask": 128,
+          "total_tp": 11,
+          "next_tech_tp": 83
+        },
+        {
+          "learned_count": 1,
+          "single_mask": 128,
+          "total_tp": 11,
+          "next_tech_tp": 48
+        }
+      ],
+      "expected_dual_group0": 128,
+      "ancestry": {
+        "kind": "actual-game-written-return",
+        "direct_case": "native-ds-pre-aura-to-snes",
+        "endpoint": "Later normal gear save after separately frozen unhealed Aura/Aura Whirl use, ordinary350G purchase/equip, sword02 to01 reload and sword01 to02 reload. HP82/87 and MP10/14 remain unhealed."
+      }
+    }
+  ]
+}

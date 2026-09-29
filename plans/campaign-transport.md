@@ -24,8 +24,13 @@ packages; its arc labels are not runtime classifiers or write permissions.
 The [early-party converted behavior block](early-party-transport.md) is complete
 with recorded qualifications: Cyclone/Aura/Aura Whirl learning and use, bounded
 weapon accounting, 34 normal-save/fresh-reload pairs, and four actual game-written
-return legs. Check in with the user before continuing household or later-campaign
-work; broader character behavior families remain open.
+return legs. Broader character behavior families remain open.
+
+The [permanent boost and growth block](character-boost-transport.md) is complete
+for one low-stat strength item on Crono: native boosted/unboosted controls,
+equipment recomputation, levels 3/4, both direct conversions, both actual
+game-written returns and 32 normal-save/fresh-reload pairs. Other stat items,
+accessories, caps and characters remain open. Check in before another block.
 
 ## Completed block: native and converted early campaign through prison
 

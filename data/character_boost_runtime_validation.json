@@ -1,0 +1,1099 @@
+{
+  "version": 1,
+  "date": "2026-09-29",
+  "task": "CT-023",
+  "status": "complete-bounded-block",
+  "scope": "One naturally acquired low-stat strength boost on Crono through equipment recomputation, measured level growth, strict player-state transport and actual game-written returns. Broader character families and story ownership remain open.",
+  "protocol": "plans/character-boost-transport.md",
+  "static_contract": {
+    "path": "data/character_boost_static_evidence.json",
+    "sha256": "4852a59d3efdba78797e08da5af07d818307ee0d561f1a8685bacce13f6d525e"
+  },
+  "converter_commit": "5dcc235bd8981e2c4fafb69cd0bbaf9eb68e091d",
+  "methods": [
+    {
+      "path": "local-data/runtime-probe/character-boost-20260929/compare_player_state.py",
+      "sha256": "074c21c44e44206988730cc15d66fc7108c119d5715feda8d1401fa62674680a"
+    },
+    {
+      "path": "local-data/runtime-probe/character-boost-20260929/compare_boost_siblings.py",
+      "sha256": "ef81477255da08ccef07c5ce0238f56521c35f44d95d0adce9144160e52c4535"
+    },
+    {
+      "path": "local-data/runtime-probe/character-boost-20260929/compare_growth_state.py",
+      "sha256": "ceec1ffc2adc93be8f0ca645006da84565d90607b0e033e5597d4527d5e212d4"
+    },
+    {
+      "path": "local-data/runtime-probe/character-boost-20260929/check_strength_saves.py",
+      "sha256": "5ee4e55452a33641018f94dcf1ce84335985920606e85ef0ade40509fb7ca0b6"
+    },
+    {
+      "path": "local-data/runtime-probe/character-boost-20260929/curate_reload.py",
+      "sha256": "f4c5b03d09e41586f1b76c35229b9dc6e0c8de00529257144baa01fea0b4ac51"
+    },
+    {
+      "path": "local-data/runtime-probe/fair-resources-20260928/learning-file-checks/run_case_v2.py",
+      "sha256": "6334eb3afd4da5823abc3d1fb45827dc770346c5e0074df6ba9e4b785eb1d602"
+    },
+    {
+      "path": "local-data/runtime-probe/character-boost-20260929/verify_references.py",
+      "sha256": "4a2ccb4c4299e6c7b9f677784d742d300172053f2c28eeb65922a7c4f89ac417"
+    },
+    {
+      "path": "local-data/runtime-probe/character-boost-20260929/publication-audit.py",
+      "sha256": "04e213ac1a6552ec25485b285a6ae5811fec1e8de2ff8ad565a95dd6afd5a2ec"
+    },
+    {
+      "path": "local-data/runtime-probe/character-boost-20260929/check_cleanup.py",
+      "sha256": "6d90435fe680932b285884ef171166b02fe605c29940cdaa088f7d650a218fad"
+    }
+  ],
+  "conversions": [
+    {
+      "id": "native-snes-strength-to-ds",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-boosted-pregrowth.srm",
+        "sha256": "a4755177085e616e2f63c76fc64a9f54034d6667c08e52952c29343b1e420b14"
+      },
+      "template": {
+        "path": "local-data/runtime-probe/character-boost-20260929/ds/native-preuse-game-saved.sav",
+        "sha256": "6b9ffd67351b5c19786a355e35830998bef7e57882d923dad452b366404a14ef"
+      },
+      "output": {
+        "path": "local-data/runtime-probe/character-boost-20260929/conversions/native-snes-strength-to-ds/output.sav",
+        "sha256": "d08c4482dba74ec29100cda055591f37936ab7cbffb28f2cd8cbb8cd4694437f"
+      },
+      "verification": {
+        "path": "local-data/runtime-probe/character-boost-20260929/conversions/native-snes-strength-to-ds/verification.json",
+        "sha256": "4ce5e2936561d5c56fa28da45fb4c19e84f7172793528a342ddfac287c7d5d80"
+      },
+      "crono_lucca_and_tech_parity": {
+        "path": "local-data/runtime-probe/character-boost-20260929/conversions/native-snes-strength-to-ds/player-parity.json",
+        "sha256": "5b4e8918a1e3452245072fc4dbf329c297283f2986dbfcedd9f55bcff9ce5cd1"
+      },
+      "result": {
+        "loss_free": true,
+        "selected_checksum_valid": true,
+        "all_changes_declared": true,
+        "all512_target_event_bytes_retained": true,
+        "inputs_other_slots_and_unowned_bytes_unchanged": true
+      }
+    },
+    {
+      "id": "native-ds-strength-to-snes",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-pregrowth-game-saved.sav",
+        "sha256": "b4e724797045d061e2e9c6cda7d52131a18d3bb7dedad85f974263cf0c80d3bb"
+      },
+      "template": {
+        "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-preuse-allslots.srm",
+        "sha256": "31d54a16676c5fe724f3116ff1988f3c44039edae51436dfa7c88b1e4ad91cf4"
+      },
+      "output": {
+        "path": "local-data/runtime-probe/character-boost-20260929/conversions/native-ds-strength-to-snes/output.srm",
+        "sha256": "43e4a906fd9c694ef75efc61b60d2b9020fe811c468995920d96ce8bb0ae18ca"
+      },
+      "verification": {
+        "path": "local-data/runtime-probe/character-boost-20260929/conversions/native-ds-strength-to-snes/verification.json",
+        "sha256": "9896f7145861b0e63930909c22046611f6b81a282505862b27a3026487ddddc8"
+      },
+      "crono_lucca_and_tech_parity": {
+        "path": "local-data/runtime-probe/character-boost-20260929/conversions/native-ds-strength-to-snes/player-parity.json",
+        "sha256": "6e1cf14d71c55618c096c7ee5615efbd2c6c047a3923bc449e0260bc1dd49751"
+      },
+      "result": {
+        "loss_free": true,
+        "selected_checksum_valid": true,
+        "all_changes_declared": true,
+        "all512_target_event_bytes_retained": true,
+        "inputs_other_slots_and_unowned_bytes_unchanged": true
+      }
+    },
+    {
+      "id": "played-snes-strength-return-to-ds",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-direct-level3.srm",
+        "sha256": "f1d8bfc1b8976e80f100b66551426af4e7387dfbc4e976c24d2e82846eff5a2e"
+      },
+      "template": {
+        "path": "local-data/runtime-probe/character-boost-20260929/ds/native-preuse-game-saved.sav",
+        "sha256": "6b9ffd67351b5c19786a355e35830998bef7e57882d923dad452b366404a14ef"
+      },
+      "output": {
+        "path": "local-data/runtime-probe/character-boost-20260929/conversions/played-snes-strength-return-to-ds/output.sav",
+        "sha256": "318d999f06d52c284ac9355c65977ca6e0e283bf039fd08f3f6ea298f8e78ffb"
+      },
+      "verification": {
+        "path": "local-data/runtime-probe/character-boost-20260929/conversions/played-snes-strength-return-to-ds/verification.json",
+        "sha256": "a5f18785a87de03f2cc932c12eb375a1109c18ae2ad346e61350e9f9c3036ba6"
+      },
+      "crono_lucca_and_tech_parity": {
+        "path": "local-data/runtime-probe/character-boost-20260929/conversions/played-snes-strength-return-to-ds/player-parity.json",
+        "sha256": "d8023ef0cc6a0d8d439d5ca9dc88c1c15dcdc148629365991ee76239c33201d8"
+      },
+      "result": {
+        "loss_free": true,
+        "selected_checksum_valid": true,
+        "all_changes_declared": true,
+        "all512_target_event_bytes_retained": true,
+        "inputs_other_slots_and_unowned_bytes_unchanged": true
+      }
+    },
+    {
+      "id": "played-ds-strength-return-to-snes",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/character-boost-20260929/ds/direct-strength-level3-game-saved.sav",
+        "sha256": "c916f354bdb0053c5c78b5a187233002a4ea81f68ca9376569cf2b7524e7e678"
+      },
+      "template": {
+        "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-preuse-allslots.srm",
+        "sha256": "31d54a16676c5fe724f3116ff1988f3c44039edae51436dfa7c88b1e4ad91cf4"
+      },
+      "output": {
+        "path": "local-data/runtime-probe/character-boost-20260929/conversions/played-ds-strength-return-to-snes/output.srm",
+        "sha256": "a3748b1316557b2edd20eb5de8164215c5eb871558dc40fd6a8ea266d313b887"
+      },
+      "verification": {
+        "path": "local-data/runtime-probe/character-boost-20260929/conversions/played-ds-strength-return-to-snes/verification.json",
+        "sha256": "6b558982d15f27438cd3ffb75be73b0895d5f6bfd27eaba7f6cd2bba47787399"
+      },
+      "crono_lucca_and_tech_parity": {
+        "path": "local-data/runtime-probe/character-boost-20260929/conversions/played-ds-strength-return-to-snes/player-parity.json",
+        "sha256": "9f11c10284bc740da51876b4894c13548b9d708fc3c73c99d2dd9311a450f29a"
+      },
+      "result": {
+        "loss_free": true,
+        "selected_checksum_valid": true,
+        "all_changes_declared": true,
+        "all512_target_event_bytes_retained": true,
+        "inputs_other_slots_and_unowned_bytes_unchanged": true
+      }
+    }
+  ],
+  "native_controls": [
+    {
+      "id": "native-strength-snes",
+      "platform": "snes",
+      "status": "complete-bounded-native-controls",
+      "reports": [
+        {
+          "path": "local-data/runtime-probe/character-boost-20260929/snes/native-preuse-and-consumption-report.json",
+          "sha256": "7929aa73d8ebcf99086632808e90479e729496196b1826ab854e2579b21bb1ff"
+        },
+        {
+          "path": "local-data/runtime-probe/character-boost-20260929/snes/native-preuse-and-consumption-visuals.json",
+          "sha256": "15da1a8a3a016abdb4426ce26a6fa81c32777d252d9c08ddba0234693c400d62"
+        },
+        {
+          "path": "local-data/runtime-probe/character-boost-20260929/snes/native-preuse-and-consumption-input-supplement.json",
+          "sha256": "81f740fb63a5b7c59ed878ec61b7a64308cbac315854ffd6d53fc1e9a46deda0"
+        },
+        {
+          "path": "local-data/runtime-probe/character-boost-20260929/snes/native-boosted-report.json",
+          "sha256": "a30920d00cb46af0db0daecad4eb8565d98ced5477ac9db0150f7d71916d0b68"
+        },
+        {
+          "path": "local-data/runtime-probe/character-boost-20260929/snes/native-unboosted-report.json",
+          "sha256": "ba70ce833ed0ee8615b11213262b574ee7da70b5f10b4b6b502a86e71d0d6c61"
+        }
+      ],
+      "checkpoints": [
+        {
+          "phase": "preuse",
+          "candidate": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-preuse-allslots-reload-candidate.json",
+            "sha256": "0af05e2b2ebaccd6a1492296d134e18e0c2c133f0a087e36fa8ec6dd9fa1258a"
+          },
+          "reload_case_id": "character-boost-snes-preuse-allslots"
+        },
+        {
+          "phase": "postuse-pregrowth",
+          "candidate": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-boosted-pregrowth-reload-candidate.json",
+            "sha256": "29cb8cc47123b79ac106ea5702f30dce6b4039cb5fc63d70147e920319f8f467"
+          },
+          "reload_case_id": "character-boost-snes-boosted-pregrowth"
+        },
+        {
+          "phase": "boosted-recomputed",
+          "candidate": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-boosted-recomputed-reload-candidate.json",
+            "sha256": "75e0f20ffe06541ca0bd119d48bedbd6ae21f77458406d5ed31dbf9fad17ac7a"
+          },
+          "reload_case_id": "character-boost-snes-boosted-recomputed"
+        },
+        {
+          "phase": "boosted-level3",
+          "candidate": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-boosted-level3-reload-candidate.json",
+            "sha256": "180e1dfc7236bde41e0531dfb1b2a039dd5caf7d08e62e3a68c695d233e4036a"
+          },
+          "reload_case_id": "character-boost-snes-boosted-level3"
+        },
+        {
+          "phase": "boosted-level4",
+          "candidate": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-boosted-level4-reload-candidate.json",
+            "sha256": "47cc7104c9ba2ce6c064f5a1cd6d398fafb056cc2ebf7fc3d6893deb0a4f9754"
+          },
+          "reload_case_id": "character-boost-snes-boosted-level4"
+        },
+        {
+          "phase": "unboosted-recomputed",
+          "candidate": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-unboosted-recomputed-reload-candidate.json",
+            "sha256": "160b72151a8a29271ff67b123a1f3063496e57c07c51bf2b6e05b6f3487a02f0"
+          },
+          "reload_case_id": "character-boost-snes-unboosted-recomputed"
+        },
+        {
+          "phase": "unboosted-level3",
+          "candidate": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-unboosted-level3-reload-candidate.json",
+            "sha256": "daec13fdb233b27dd4dcb021ad696a0e5e346bec35babe22b51a1bf25afe4056"
+          },
+          "reload_case_id": "character-boost-snes-unboosted-level3"
+        },
+        {
+          "phase": "unboosted-level4",
+          "candidate": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-unboosted-level4-reload-candidate.json",
+            "sha256": "cefb7d64276faad119d3f3a2907a7e1fba6760bcc58f9c42536269308b43b003"
+          },
+          "reload_case_id": "character-boost-snes-unboosted-level4"
+        }
+      ],
+      "qualifications": [
+        "Settled versus menu/reload Crono [base power, baseline, effective power, attack] at level3 is [8,6,7,9] versus [8,6,8,14]; level4 is [10,6,8,10] versus [10,6,10,17]. Comparisons use the separately captured menu/save boundary.",
+        "The generic capture summaries label transient battle-tail words1029/1028 as effective_max_hp; those values are not accepted as actual HP maxima. Normal-save and refreshed menu observations remain separate.",
+        "Lucca learned-count/single-mask and dual-group1 bit80 changes are retained as incidental raw progression; no extra named-tech use or learning-toast acceptance follows."
+      ]
+    },
+    {
+      "id": "native-strength-ds",
+      "platform": "ds",
+      "status": "complete-bounded-native-controls",
+      "reports": [
+        {
+          "path": "local-data/runtime-probe/character-boost-20260929/ds/native-preparation-report.json",
+          "sha256": "2a83e7fd951d5d8462fde6d6ad7853a4a97641943f1ff603e44c5e53d1243ad6"
+        },
+        {
+          "path": "local-data/runtime-probe/character-boost-20260929/ds/native-capsule-consumption-report.json",
+          "sha256": "18c3ccf492e1943d0c404940d28f5bf899ff1ac37df9088d7b9dcb97c4f11034"
+        },
+        {
+          "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-gear-report.json",
+          "sha256": "fe8d5e94d035ba848ff186e8108fd07e0c4b6ab7994e8601e6de07567d29f95d"
+        },
+        {
+          "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-level4-growth-report.json",
+          "sha256": "4102a1d127b2c2921db56937ef78aaee16304434c7f87d80493b623b877bc973"
+        },
+        {
+          "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-healing-ledger.json",
+          "sha256": "f49e31d6fa11b5da23e9712b65fd28d4be542ca53e96710d5c36f2ee787fd4fb"
+        },
+        {
+          "path": "local-data/runtime-probe/character-boost-20260929/ds/native-unboosted-gear-ledger.json",
+          "sha256": "0f6047521a9b3af17edb7b466f0a1488b865943801eb45eee4a8d997a1e58b45"
+        },
+        {
+          "path": "local-data/runtime-probe/character-boost-20260929/ds/native-unboosted-level4-growth-report.json",
+          "sha256": "14159a0ebc2fcc515d692f32dd36c9d7b8c031afd4797ca4601b0ba1afec5ba4"
+        },
+        {
+          "path": "local-data/runtime-probe/character-boost-20260929/ds/unboosted-growth-healing-ledger.json",
+          "sha256": "dff5ea8d8a8b902d80b493e1c1cb49c1a65ed4b24d8536a10856c9e8ea7fda15"
+        },
+        {
+          "path": "local-data/runtime-probe/character-boost-20260929/ds/native-sibling-comparison.json",
+          "sha256": "8423d22824bac695369d88fdadc9c77b09a692934b199fb98c2119dd96bb6ebb"
+        }
+      ],
+      "checkpoints": [
+        {
+          "phase": "preuse",
+          "candidate": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-preuse-reload-candidate.json",
+            "sha256": "002282da24c3be4aa861ae93a0a9385ddf7865e667f572b6d2e5fc560d77ed6b"
+          },
+          "reload_case_id": "character-boost-ds-native-preuse"
+        },
+        {
+          "phase": "postuse-pregrowth",
+          "candidate": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-pregrowth-reload-candidate.json",
+            "sha256": "26f72b5669f7e017d8dbcd61c211e6719c6ce0701974ad8a83409a50ab92cda4"
+          },
+          "reload_case_id": "character-boost-ds-native-boosted-pregrowth"
+        },
+        {
+          "phase": "boosted-wood",
+          "candidate": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-wood-reload-candidate.json",
+            "sha256": "2729e609c09bd6c3364f1f9bd392101636b65d013066f8a6b052db5d5430a704"
+          },
+          "reload_case_id": "character-boost-ds-native-boosted-wood"
+        },
+        {
+          "phase": "boosted-bronze",
+          "candidate": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-bronze-reload-candidate.json",
+            "sha256": "c274648dc24d71ebfc8734fbf6f8bafdcd4d05c2eda29073b14a70ab43eff968"
+          },
+          "reload_case_id": "character-boost-ds-native-boosted-bronze"
+        },
+        {
+          "phase": "boosted-level3",
+          "candidate": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-level3-reload-candidate.json",
+            "sha256": "c0c33223d4ceb35051f712c6f6f05b2dc5de06e6fc582ef629b3a77b5cade9a3"
+          },
+          "reload_case_id": "character-boost-ds-native-boosted-level3"
+        },
+        {
+          "phase": "boosted-level4",
+          "candidate": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-level4-reload-candidate.json",
+            "sha256": "284c203c0bc12bd6707affd32ad784d5eba9508cf5dad3e41c2e40405afb97e7"
+          },
+          "reload_case_id": "character-boost-ds-native-boosted-level4"
+        },
+        {
+          "phase": "unboosted-wood",
+          "candidate": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-unboosted-wood-reload-candidate.json",
+            "sha256": "4c35fb4cdb9c682984e67c87f50f0f374b653dd1489b3a8151a3dfda2e30fe8e"
+          },
+          "reload_case_id": "character-boost-ds-native-unboosted-wood"
+        },
+        {
+          "phase": "unboosted-bronze",
+          "candidate": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-unboosted-bronze-reload-candidate.json",
+            "sha256": "435b4893d11f6e2961ca15db285d3f9320be81d3cdb0c6e9a9a20cc505363df3"
+          },
+          "reload_case_id": "character-boost-ds-native-unboosted-bronze"
+        },
+        {
+          "phase": "unboosted-level3",
+          "candidate": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-unboosted-level3-reload-candidate.json",
+            "sha256": "4714672a5b8980d8d5916b66344da347c2a15ef8ceec19c60148ba1281448644"
+          },
+          "reload_case_id": "character-boost-ds-native-unboosted-level3"
+        },
+        {
+          "phase": "unboosted-level4",
+          "candidate": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-unboosted-level4-reload-candidate.json",
+            "sha256": "55024a3a557a5f177f0a239b356845cdbbe7e1300ce935ffe7d3e70221d301e9"
+          },
+          "reload_case_id": "character-boost-ds-native-unboosted-level4"
+        }
+      ],
+      "qualifications": [
+        "A bounded navigation guard stopped after level-message teardown; ordinary directional inputs recovered the field exit without an extra battle. Original and versioned helper evidence is retained.",
+        "One ordinary Potion selected Crono rather than Lucca; the HP guard stopped before another battle. The consumed Potion and corrective ordinary healing remain in the full ledger.",
+        "Incidental Lucca technique and event progression from native battles is retained as raw evidence; no additional named-tech use acceptance follows."
+      ]
+    }
+  ],
+  "runtime_routes": [
+    {
+      "id": "direct-strength-snes",
+      "platform": "snes",
+      "conversion_case": "native-ds-strength-to-snes",
+      "status": "complete-bounded-route",
+      "branch_provenance": {
+        "path": "local-data/runtime-probe/character-boost-20260929/snes/direct-branch-provenance.json",
+        "sha256": "f60ab0bf9e9b7db7a5922121d44332a0ec663d3ecdf23054f92ab414a5241763"
+      },
+      "checkpoints": [
+        {
+          "phase": "immediate",
+          "candidate": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-direct-immediate-reload-candidate.json",
+            "sha256": "07776f55b8e2878366d6b01e648f52981dc763521a9321c06e715c6a8f390591"
+          },
+          "reload_case_id": "character-boost-snes-direct-immediate"
+        },
+        {
+          "phase": "recomputed",
+          "candidate": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-direct-recomputed-reload-candidate.json",
+            "sha256": "3e180c8a68ac024e39bc4674b5719377d8910d59cc85c7a7cc364f2cd5aba1c7"
+          },
+          "reload_case_id": "character-boost-snes-direct-recomputed"
+        },
+        {
+          "phase": "level3-return-source",
+          "candidate": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-direct-level3-reload-candidate.json",
+            "sha256": "dc992c7995b7783e0ec64809d35fc56697211adc386f87f5ac611ba073b21e1e"
+          },
+          "reload_case_id": "character-boost-snes-direct-level3"
+        }
+      ],
+      "initial_source_loads": [
+        {
+          "scope": "Supplemental load of existing converted input; not a newly written normal-save/reload pair.",
+          "candidate": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-direct-input-reload-candidate.json",
+            "sha256": "56c0fd62dc383e719ea8857daa18e9c33d740ef53222aeae4f5383a8f8d5eb23"
+          }
+        }
+      ],
+      "reports": [
+        {
+          "path": "local-data/runtime-probe/character-boost-20260929/snes/direct-report.json",
+          "sha256": "f94b0557bc9e2226ac9c409e65dd2cb6a0c914bd8bb8d7cf3931ca477ccbfde7"
+        }
+      ],
+      "qualifications": [
+        "Ordinary Tonic selection derives its index from the actual imported bag order. Source-exact inventory differs from native menu order.",
+        "Three battles earned30EXP/9TP per active character,222G and3Tonics; five ordinary Tonics consumed leaves16.",
+        "Settled Crono [base power, baseline, effective power, attack] is [8,6,7,9]; normal menu/save is [8,6,8,14]. No visually accepted level-toast claim."
+      ]
+    },
+    {
+      "id": "direct-strength-ds",
+      "platform": "ds",
+      "conversion_case": "native-snes-strength-to-ds",
+      "status": "complete-bounded-route",
+      "branch_provenance": {
+        "path": "local-data/runtime-probe/character-boost-20260929/ds/direct-strength-lineage.json",
+        "sha256": "d97a0b222ae69f1c13348af0aa7a216a0c55794b1a1fcada2367646c43250bf7"
+      },
+      "checkpoints": [
+        {
+          "phase": "immediate",
+          "candidate": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/direct-strength-immediate-reload-candidate.json",
+            "sha256": "8093743cd8d48ae54a78a97dd227ec24482df56425d86ba91b4e522ccfb99d36"
+          },
+          "reload_case_id": "character-boost-ds-direct-strength-immediate"
+        },
+        {
+          "phase": "wood",
+          "candidate": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/direct-strength-wood-reload-candidate.json",
+            "sha256": "927a628eb3d04ab87be4539f4194257f7712769e56709f71f0cd27670b34ad71"
+          },
+          "reload_case_id": "character-boost-ds-direct-strength-wood"
+        },
+        {
+          "phase": "bronze",
+          "candidate": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/direct-strength-bronze-reload-candidate.json",
+            "sha256": "682ee745929898c32f4fca365b09b0ff4b6dd24e7a3dcf58ed3b2b3b51c5fa7b"
+          },
+          "reload_case_id": "character-boost-ds-direct-strength-bronze"
+        },
+        {
+          "phase": "level3-return-source",
+          "candidate": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/direct-strength-level3-reload-candidate.json",
+            "sha256": "b336589f8b9f924a65d33aec055b8913d384ee1b7dc6aa7f3cff901f65b79733"
+          },
+          "reload_case_id": "character-boost-ds-direct-strength-level3"
+        }
+      ],
+      "initial_source_loads": [
+        {
+          "scope": "Supplemental load of existing converted input; not a newly written normal-save/reload pair.",
+          "capture": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/direct-strength-initial-loaded.json",
+            "sha256": "f81119dbaa9fe29cff8b74a0b71f2b54333f40e208ff15e72afd50dad107723b"
+          }
+        }
+      ],
+      "reports": [
+        {
+          "path": "local-data/runtime-probe/character-boost-20260929/ds/direct-strength-gear-ledger.json",
+          "sha256": "94a7528b71b3a781dc453c9d65af43c454dc535f80a4e904563c19cff5510711"
+        },
+        {
+          "path": "local-data/runtime-probe/character-boost-20260929/ds/direct-strength-level3-growth-report.json",
+          "sha256": "a3de6e52451bcc12f0018bf770753e91a2d2f6b9403a76cdc1f96703af6f63ff"
+        },
+        {
+          "path": "local-data/runtime-probe/character-boost-20260929/ds/direct-growth-healing-ledger.json",
+          "sha256": "63a34b952c3492a96ac23c7ff68962ec45879c56895c37fa92dbf3784237beaa"
+        }
+      ],
+      "qualifications": [
+        "Two battles earned20EXP/6TP per active character,148G and2Potions; one ordinary Potion consumed leaves13.",
+        "Current HP and random damage remain observed separately from the matched native stat projection."
+      ]
+    },
+    {
+      "id": "return-strength-ds",
+      "platform": "ds",
+      "conversion_case": "played-snes-strength-return-to-ds",
+      "status": "complete-bounded-route",
+      "branch_provenance": {
+        "path": "local-data/runtime-probe/character-boost-20260929/ds/return-strength-lineage.json",
+        "sha256": "10661a4d11d887bb27c4b64b1f04667a025b4df23e8d04da11ea4240e84959c4"
+      },
+      "checkpoints": [
+        {
+          "phase": "immediate",
+          "candidate": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/return-strength-immediate-reload-candidate.json",
+            "sha256": "e62b41d269b50dbed8301141e7198aaa84ec263a7bf4134d608fcd3f0f949b6e"
+          },
+          "reload_case_id": "character-boost-ds-return-strength-immediate"
+        },
+        {
+          "phase": "wood",
+          "candidate": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/return-strength-wood-reload-candidate.json",
+            "sha256": "73b1aa28a4612bd1e589244ff91e689b452390a8f14ad456865cdb7348a9dfa1"
+          },
+          "reload_case_id": "character-boost-ds-return-strength-wood"
+        },
+        {
+          "phase": "bronze",
+          "candidate": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/return-strength-bronze-reload-candidate.json",
+            "sha256": "5f32e13b021bfe01f0ddcb6d6e651fca553c9ba932e93ebb4c802413d9efef07"
+          },
+          "reload_case_id": "character-boost-ds-return-strength-bronze"
+        },
+        {
+          "phase": "level4-final",
+          "candidate": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/return-strength-level4-reload-candidate.json",
+            "sha256": "42c7c59c83f1dda1863f445fff6cf49f00ee8362becfa472d1db5981e9014707"
+          },
+          "reload_case_id": "character-boost-ds-return-strength-level4"
+        }
+      ],
+      "initial_source_loads": [
+        {
+          "scope": "Supplemental load of actual-return converted input; not a newly written normal-save/reload pair.",
+          "capture": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/return-strength-initial-loaded.json",
+            "sha256": "87db06863dff8834f1c73820f290bf692d49182d16164cc1e1bf48d2be4b4f93"
+          }
+        }
+      ],
+      "reports": [
+        {
+          "path": "local-data/runtime-probe/character-boost-20260929/ds/return-strength-gear-ledger.json",
+          "sha256": "fc2bd152264b1666861bccc01f8e9819bd8b1ade0dd6561d9036273fb1834fa4"
+        },
+        {
+          "path": "local-data/runtime-probe/character-boost-20260929/ds/return-strength-level4-growth-report.json",
+          "sha256": "d0d7a6c9e1088c85d306f3241f41cd82e55de085c5cf280b93b51f16c3644939"
+        },
+        {
+          "path": "local-data/runtime-probe/character-boost-20260929/ds/return-growth-healing-ledger.json",
+          "sha256": "95bb409cf8e78969df4794f02da82d11dafb717baf7b2b4fb24cd679abd14a29"
+        },
+        {
+          "path": "local-data/runtime-probe/character-boost-20260929/ds/returned-native-comparison.json",
+          "sha256": "7ca17ca3bc95c0ef1c408b78f5d9df6a7a6d5d7cc0119847d0ee868f1ab0d894"
+        }
+      ],
+      "qualifications": [
+        "Seven ordinary wins earned70EXP/21TP per active character,518G and7Potions; two ordinary Potions consumed leaves21.",
+        "All saved character bytes match the originating native boosted level4 checkpoint except current HP at offsets10 (69 versus63) and202 (78 versus69). Damage/current HP remain observed-only, not equality claims.",
+        "Returned level3 sword01 attack follows the frozen formula; restored sword02 state matches native level3. Native sword cycles themselves were recorded at level2."
+      ]
+    },
+    {
+      "id": "return-strength-snes",
+      "platform": "snes",
+      "conversion_case": "played-ds-strength-return-to-snes",
+      "status": "complete-bounded-route",
+      "branch_provenance": {
+        "path": "local-data/runtime-probe/character-boost-20260929/snes/return-branch-provenance.json",
+        "sha256": "184fe39a78d5df8ba5eade39d9f7fb29e8b47d1369cfdf3d8111baf3ca82693f"
+      },
+      "checkpoints": [
+        {
+          "phase": "immediate",
+          "candidate": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-return-immediate-reload-candidate.json",
+            "sha256": "83fb5635d0b57895a2be1456991f06558865ae88c5f73a33a311d83e23c92301"
+          },
+          "reload_case_id": "character-boost-snes-return-immediate"
+        },
+        {
+          "phase": "recomputed",
+          "candidate": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-return-recomputed-reload-candidate.json",
+            "sha256": "8e069afc2e81e5fac3dbb59dd3af689471f9b8585b61c6f6f86ecbfbbd0dc429"
+          },
+          "reload_case_id": "character-boost-snes-return-recomputed"
+        },
+        {
+          "phase": "level4-final",
+          "candidate": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-return-level4-reload-candidate.json",
+            "sha256": "1a8f3869f8d3a362d0e727f146067fc6b4529d6c53c9b70ee1f89d09e44ddd4d"
+          },
+          "reload_case_id": "character-boost-snes-return-level4"
+        }
+      ],
+      "initial_source_loads": [
+        {
+          "scope": "Supplemental load of actual-return converted input; not a newly written normal-save/reload pair.",
+          "candidate": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-return-input-reload-candidate.json",
+            "sha256": "5c435cfdc67e815d2e4bdde4d1018145b0dcce0a580c270eb1420f6b75fd1d4c"
+          }
+        }
+      ],
+      "reports": [
+        {
+          "path": "local-data/runtime-probe/character-boost-20260929/snes/return-report.json",
+          "sha256": "8fd755d0f46a51c4f8322ca8212fabdfd97cd590a60a1bc18448d5c8f23ed8ba"
+        },
+        {
+          "path": "local-data/runtime-probe/character-boost-20260929/snes/return-native-level4-comparison.json",
+          "sha256": "9a8980560d4dcac7250726834c7244ff3e49bb28837c5e57aa5f5767192c1971"
+        }
+      ],
+      "qualifications": [
+        "Seven ordinary wins earned70EXP/21TP per active character,518G and7Tonics. Fifteen Tonics consumed includes two pre-battle heals after immediate and gear reload boundaries;13+7-15=5.",
+        "Full560-byte saved character block and44-byte technique region are byte-equal to the originating native boosted level4 checkpoint. This is boundary-specific raw-state equality, not broader all-character behavior acceptance.",
+        "Settled Crono [base power, baseline, effective power, attack] is [10,6,8,10]; normal menu/save is [10,6,10,17].",
+        "Returned level3 sword01 attack follows the frozen formula; the restored sword02 state matches native level3. Native sword cycles themselves were recorded at level2."
+      ]
+    }
+  ],
+  "strength_checks": [
+    {
+      "path": "local-data/runtime-probe/character-boost-20260929/strength-preuse-check.json",
+      "sha256": "c8577560a24a3a0939fdf3e821f791d3e1fb6ce369d9775f7cf599dd8e8820e9"
+    },
+    {
+      "path": "local-data/runtime-probe/character-boost-20260929/strength-boosted-check-01.json",
+      "sha256": "b4ef800dc2d89d3d43550d30d09a341c7d31dfaa42904fe2aa2afe9423066329"
+    },
+    {
+      "path": "local-data/runtime-probe/character-boost-20260929/strength-boosted-check-02.json",
+      "sha256": "2d58844d0c9ddc3fe1e6fb4cfbb693a2cd89b562bc27e9db9f7e98faac4b16e9"
+    },
+    {
+      "path": "local-data/runtime-probe/character-boost-20260929/strength-boosted-check-03.json",
+      "sha256": "b4f35de91df0700494e97d551aa6305daa95f39e849246e67a715d0c63eba743"
+    },
+    {
+      "path": "local-data/runtime-probe/character-boost-20260929/strength-boosted-check-04.json",
+      "sha256": "f337f98c03797cc3073620cb86a2d7706c03c1a7e15e8c4f42ba91a45f64fc62"
+    },
+    {
+      "path": "local-data/runtime-probe/character-boost-20260929/strength-boosted-check-05.json",
+      "sha256": "c26f0ad89ce996dae84321121e70996d761ca7f07e70b10cd97ee749fa5a427e"
+    },
+    {
+      "path": "local-data/runtime-probe/character-boost-20260929/strength-boosted-check-06.json",
+      "sha256": "e113a09f5c9ea113e2ba4c044864fb3d2354458a6a04d710c4e8741d6bd3388f"
+    },
+    {
+      "path": "local-data/runtime-probe/character-boost-20260929/strength-boosted-check-07.json",
+      "sha256": "a3c8b06556cfe58d15ead3b1e4c6e0f785ae2d7248c5c5bdf815cb8505ff524a"
+    },
+    {
+      "path": "local-data/runtime-probe/character-boost-20260929/strength-unboosted-check-01.json",
+      "sha256": "af73019d50b508c78e41ef5c058b4a04ff244d585c23960dbe38be737b67d1e7"
+    },
+    {
+      "path": "local-data/runtime-probe/character-boost-20260929/strength-boosted-check-08.json",
+      "sha256": "3737a3952ecdc50aadd104c33677467aff7896fc5a287e4bb172ed6dcbf871ec"
+    },
+    {
+      "path": "local-data/runtime-probe/character-boost-20260929/strength-unboosted-check-02.json",
+      "sha256": "6ae56cefb7d5230ec2d7025ed6b5d1d5006650d21479cc570cf4395b7666fa09"
+    },
+    {
+      "path": "local-data/runtime-probe/character-boost-20260929/strength-unboosted-check-03.json",
+      "sha256": "9725c02a8a18a3a9394799c06e1b37543b5f7ec06290221630c598a9cd76bb38"
+    },
+    {
+      "path": "local-data/runtime-probe/character-boost-20260929/strength-unboosted-check-04.json",
+      "sha256": "b2f4f79bb7d006382e269b9de6ee8028736c25199c6404a79334d42acf7cfbd9"
+    },
+    {
+      "path": "local-data/runtime-probe/character-boost-20260929/strength-boosted-check-09.json",
+      "sha256": "5d9b4f90e43f305afcbe360bc1c414866c4f8046c18c383797c25755084788a3"
+    },
+    {
+      "path": "local-data/runtime-probe/character-boost-20260929/strength-boosted-check-10.json",
+      "sha256": "309b77c70e209889a14a709a0cf9f8acc43510e34b8460fb7cf870ab3036f528"
+    },
+    {
+      "path": "local-data/runtime-probe/character-boost-20260929/strength-unboosted-check-05.json",
+      "sha256": "8877aca5bcabd49a7fea2b9a44a3928885483a7e96f0d3fd69c1fd443d68f39a"
+    },
+    {
+      "path": "local-data/runtime-probe/character-boost-20260929/strength-boosted-check-11.json",
+      "sha256": "3dd88405c9228c86ac9bc15b686a41e24223e0ed08e8380ee509de2ed3a82141"
+    },
+    {
+      "path": "local-data/runtime-probe/character-boost-20260929/strength-boosted-check-12.json",
+      "sha256": "3157cde9ea9070ace67f34130f692afcb0cbd5e38a79bdffbbc797d75750c7c8"
+    },
+    {
+      "path": "local-data/runtime-probe/character-boost-20260929/strength-boosted-check-13.json",
+      "sha256": "760d1dbd61903263e72ff2cc6ea9223b4785192e3b2bdd3c9ba3c61283d9014d"
+    },
+    {
+      "path": "local-data/runtime-probe/character-boost-20260929/strength-boosted-check-14.json",
+      "sha256": "90b6c216e3d41bb9c3d29735246378b73f9c7c401b38f84f260abdbe03a69b20"
+    },
+    {
+      "path": "local-data/runtime-probe/character-boost-20260929/strength-boosted-check-15.json",
+      "sha256": "5ea0e26fe0457807dae48722dbc2e75afe7c513996f3e8d519ea022c227269b0"
+    },
+    {
+      "path": "local-data/runtime-probe/character-boost-20260929/strength-boosted-check-16.json",
+      "sha256": "14b8ab06592a857d2ea62492d97b48459784df74514e9b0648c1f23ec804ce10"
+    },
+    {
+      "path": "local-data/runtime-probe/character-boost-20260929/strength-boosted-check-17.json",
+      "sha256": "2a2fa4b0dda922a68dd9e8ebe39e224e8ddff0117faa9708b189b812a5ee60f6"
+    },
+    {
+      "path": "local-data/runtime-probe/character-boost-20260929/strength-boosted-check-18.json",
+      "sha256": "ed5a4a46bb990c9673c4669624bca6d47d46e04975c579e2c104a4ba6795dd43"
+    },
+    {
+      "path": "local-data/runtime-probe/character-boost-20260929/strength-boosted-check-19.json",
+      "sha256": "94eaa4296cc658abcd5c8a11d61802695c570f8249374c7d534f50c3350fbfcd"
+    },
+    {
+      "path": "local-data/runtime-probe/character-boost-20260929/strength-boosted-check-20.json",
+      "sha256": "08ad68f44dfd93ab3a910ffffce9e1f0626af31e259b3b449d7518d9afac316e"
+    },
+    {
+      "path": "local-data/runtime-probe/character-boost-20260929/strength-boosted-check-21.json",
+      "sha256": "927ce113ab19994e7d62f31fc4f39d6869750d0c0ea0f46daaaac8f1c0fbdb83"
+    },
+    {
+      "path": "local-data/runtime-probe/character-boost-20260929/strength-boosted-check-22.json",
+      "sha256": "11cf5615c134ecccd7570636b1285fa82f3906bb9ea50669c789cfa19fd71cae"
+    }
+  ],
+  "native_sibling_comparisons": [
+    {
+      "phase": "same-level-recomputed",
+      "platform": "snes",
+      "report": {
+        "path": "local-data/runtime-probe/character-boost-20260929/snes-native-recomputed-sibling-comparison.json",
+        "sha256": "ea72f6d8145aea1f89d866e1d70ccea67a263b599041db6dd970f22800c6a1b6"
+      },
+      "growth_claim": false
+    },
+    {
+      "phase": "level3",
+      "platform": "snes",
+      "report": {
+        "path": "local-data/runtime-probe/character-boost-20260929/snes-native-level3-sibling-comparison.json",
+        "sha256": "a02465bf2dc7518aee7725e7eec4713a2b4c7ac19ac3aec725daa45d4afd793c"
+      },
+      "growth_claim": true,
+      "qualification": "Actual native transitions and normal reloads are separately evidenced; healing schedules and bag totals are not equality claims."
+    },
+    {
+      "phase": "level3",
+      "platform": "ds",
+      "report": {
+        "path": "local-data/runtime-probe/character-boost-20260929/ds-native-level3-sibling-comparison.json",
+        "sha256": "f79e16da88d50e5fa659f7ae37b52ef876a240f01cefc2b750f86aff43573c1a"
+      },
+      "growth_claim": true,
+      "qualification": "Actual ordinary transitions and reloads are separately evidenced; damage, healing and current HP are not equality claims."
+    },
+    {
+      "phase": "level4",
+      "platform": "snes",
+      "report": {
+        "path": "local-data/runtime-probe/character-boost-20260929/snes-native-level4-sibling-comparison.json",
+        "sha256": "e59364c6c23c94778b9254997858e0a6dbe418b09db12ec1f5066b7873593011"
+      },
+      "growth_claim": true,
+      "qualification": "Both actual ordinary transitions and reloads are separately evidenced; healing schedules and bag totals are not equality claims."
+    },
+    {
+      "phase": "level4",
+      "platform": "ds",
+      "report": {
+        "path": "local-data/runtime-probe/character-boost-20260929/ds-native-level4-sibling-comparison.json",
+        "sha256": "5b0e6017c9ce22f8aee79991a8e0af249753a1a949e2e6525c457783dd8bf6a0"
+      },
+      "growth_claim": true,
+      "qualification": "Both actual ordinary transitions and reloads are separately evidenced; damage, healing and current HP are not equality claims."
+    }
+  ],
+  "native_played_growth_comparisons": [
+    {
+      "conversion_case": "native-ds-strength-to-snes",
+      "level": 3,
+      "report": {
+        "path": "local-data/runtime-probe/character-boost-20260929/direct-snes-native-level3-comparison.json",
+        "sha256": "d718bc5e917c51b4fdc3925b93a79d3b8479189adecc7d17ec5be7abc397c4b1"
+      },
+      "scope": "Matched originating DS native boosted level3 Crono full stats/maxima/mapped gear; actual transition/rewards separately reviewed."
+    },
+    {
+      "conversion_case": "native-snes-strength-to-ds",
+      "level": 3,
+      "report": {
+        "path": "local-data/runtime-probe/character-boost-20260929/direct-ds-native-level3-comparison.json",
+        "sha256": "150177850831a1b3efae176d02a4753512cd344f212ee9e094db4f553b8fc342"
+      },
+      "scope": "Matched originating SNES native boosted level3 Crono full stats/maxima/mapped gear; actual transition/rewards separately reviewed."
+    },
+    {
+      "conversion_case": "played-ds-strength-return-to-snes",
+      "level": 4,
+      "report": {
+        "path": "local-data/runtime-probe/character-boost-20260929/return-snes-native-level4-comparison.json",
+        "sha256": "cba92645d0db3d779b533e33c9c7625583ca2f8f3db8e3d787ed15a618e841ee"
+      },
+      "scope": "Matched originating SNES native boosted level4 Crono full stats/maxima/mapped gear; actual transition/rewards separately reviewed."
+    },
+    {
+      "conversion_case": "played-snes-strength-return-to-ds",
+      "level": 4,
+      "report": {
+        "path": "local-data/runtime-probe/character-boost-20260929/return-ds-native-level4-comparison.json",
+        "sha256": "2fa00ba4f3b424afa3bc2cd3ed4e4bcf9be3f14c16d45a9c32e181ad17fbae6a"
+      },
+      "scope": "Matched originating DS native boosted level4 Crono full stats/maxima/mapped gear; actual transition/rewards separately reviewed."
+    }
+  ],
+  "independent_reviews": [
+    {
+      "path": "local-data/runtime-probe/character-boost-20260929/contract-audit/strength-static-contract-v2.json",
+      "sha256": "c3e374c7bb3ff92c20c932e174028e771d73a7dacf6cbe44f1e26fc92ecb7ecf"
+    },
+    {
+      "path": "local-data/runtime-probe/character-boost-20260929/contract-audit/acceptance-method-review-v1.json",
+      "sha256": "05fe9592cc11e544044aa79dee9e3719bdbef54bbc5621315c0f3a9789f49b5a"
+    },
+    {
+      "path": "local-data/runtime-probe/character-boost-20260929/contract-audit/snes-native-strength-effect-retention-review-v2.json",
+      "sha256": "c58ea97b78664dbb651010a7b81221ec5eef989b9b9cdadf7062f246d94b9fd5"
+    },
+    {
+      "path": "local-data/runtime-probe/character-boost-20260929/contract-audit/native-preparation-and-first-forward-review-v1.json",
+      "sha256": "9f7da2d1b1d1f96d8dc9b2c084d546229932487c683f2da8d2a81e95a30b5a31"
+    },
+    {
+      "path": "local-data/runtime-probe/character-boost-20260929/contract-audit/strength-save-method-review-v1.json",
+      "sha256": "0b09fb6978c21f051c0a06cea55f14dfa88f0130bb13832e4cd6125aaf0fd167"
+    },
+    {
+      "path": "local-data/runtime-probe/character-boost-20260929/contract-audit/snes-native-effect-visual-addendum-v1.json",
+      "sha256": "1314b09256ab21385e16517547f5bf8e9ea4ede28d16022a2f400bbb34e0ea6b"
+    },
+    {
+      "path": "local-data/runtime-probe/character-boost-20260929/contract-audit/ds-native-effect-and-second-conversion-review-v1.json",
+      "sha256": "aa8a6c9cbdd980eca75a0dd0b8b5fb2933017a4c98570207136db1b57c41daef"
+    },
+    {
+      "path": "local-data/runtime-probe/character-boost-20260929/contract-audit/ds-native-gear-and-snes-input-addendum-v1.json",
+      "sha256": "b1ac8476ff39a1fe2eb150fef4f55779f3c5469408103d4212cbffca269f630b"
+    },
+    {
+      "path": "local-data/runtime-probe/character-boost-20260929/contract-audit/snes-native-boosted-route-review-v1.json",
+      "sha256": "ad1357eaa4b4e699156a4fd687b460b397af8dcd41e622d4265a3624efe218b5"
+    },
+    {
+      "path": "local-data/runtime-probe/character-boost-20260929/contract-audit/ds-native-boosted-growth-review-v1.json",
+      "sha256": "77336daf095a373f5693b71646a1605fdaff313c4b3b01c27b0ee5e2abb4f503"
+    },
+    {
+      "path": "local-data/runtime-probe/character-boost-20260929/contract-audit/snes-native-unboosted-sibling-review-v1.json",
+      "sha256": "9f2a718e04ee85353a6123fdb8edcfd13da5283cc5deb19a1b231aab4ad4acb5"
+    },
+    {
+      "path": "local-data/runtime-probe/character-boost-20260929/contract-audit/ds-native-unboosted-sibling-review-v1.json",
+      "sha256": "11e6b82804e39ce7858d60af749ea29518027ba47607d84cccaccf6253ee981a"
+    },
+    {
+      "path": "local-data/runtime-probe/character-boost-20260929/contract-audit/snes-direct-strength-review-v1.json",
+      "sha256": "ca99e6030ffe6fd6c0364b8eec0620f56323f62b9d9e681a788f9457e797aca4"
+    },
+    {
+      "path": "local-data/runtime-probe/character-boost-20260929/contract-audit/ds-direct-strength-review-v1.json",
+      "sha256": "e3ae23cd6fb1731041262888467a19e330a6025cada1dad5ee5f46c0df0625ff"
+    },
+    {
+      "path": "local-data/runtime-probe/character-boost-20260929/contract-audit/snes-actual-return-strength-review-v1.json",
+      "sha256": "4836a93da8eab16a8b908c413e2fe45b5508c8e955ee07f65299ade0152ff5e1"
+    },
+    {
+      "path": "local-data/runtime-probe/character-boost-20260929/contract-audit/ds-actual-return-strength-review-v1.json",
+      "sha256": "fab972e336990f637ecc6fa0f69511bf5cb1e5f1d6bc4a49a378ac03ff1fb735"
+    },
+    {
+      "path": "local-data/runtime-probe/character-boost-20260929/contract-audit/completion-index-review-v1.json",
+      "sha256": "89ac9c07f90578fc82c02ec5ee48d37ef500aa51540f974bbc524e1335ce831b"
+    }
+  ],
+  "limits": [
+    "Static and file checks do not substitute for recorded ordinary gameplay and fresh-process reloads.",
+    "Source-derived direct growth compares with its originating native controls; unrelated destination-native EXP/history are not numerical oracles.",
+    "No cap, strength-accessory, other stat item, other-character or complete future-growth claim.",
+    "Destination story, location, party availability, keys and event bytes remain preserved by these profiles.",
+    "Native sword cycles were at level2. Returned level3 sword01 attack is checked against the frozen static formula, with the restored sword02 state matched against native level3; no additional native level3 sword01 action/reload is claimed."
+  ],
+  "adopted_extension": "Native boosted/unboosted controls preserve level3 and4 boundaries; direct converted routes grow2-to-3 and actual returns grow3-to-4. Each transition requires separate ordinary battle, normal save/fresh reload and matched native comparison evidence.",
+  "candidate_policy": "Owner capture candidates intentionally contain empty expected-difference lists. Acceptance uses independently curated reload cases and checker results; raw DS candidates do not pass standalone when the eight established triples are present.",
+  "native_crossplatform_growth_comparisons": [
+    {
+      "level": 3,
+      "boosted": true,
+      "scope": "Independent native Crono stats/maxima/mapped equipment only at matched level. EXP/TP/current HP/MP and histories are excluded; this is not converted acceptance.",
+      "report": {
+        "path": "local-data/runtime-probe/character-boost-20260929/native-crossplatform-boosted-level3.json",
+        "sha256": "d9bebecda651ec99474e68913df466baf8cb2e94ff0633b794b888e76f437266"
+      }
+    },
+    {
+      "level": 4,
+      "boosted": true,
+      "scope": "Independent native Crono stats/maxima/mapped equipment only at matched level. EXP/TP/current HP/MP and histories are excluded; this is not converted acceptance.",
+      "report": {
+        "path": "local-data/runtime-probe/character-boost-20260929/native-crossplatform-boosted-level4.json",
+        "sha256": "b62f79f5aae0cba8d1d1f956ee94a7e3ef9776742e31d1b23612f40c7255c1c9"
+      }
+    }
+  ],
+  "native_played_recomputation_comparisons": [
+    {
+      "conversion_case": "native-ds-strength-to-snes",
+      "level": 2,
+      "report": {
+        "path": "local-data/runtime-probe/character-boost-20260929/direct-snes-native-recomputed-comparison.json",
+        "sha256": "a61ffe81f8d90fbc9acb83f6c9bda84a0e17cdc4e40921ced47bde10c32ff5e4"
+      },
+      "growth_claim": false
+    },
+    {
+      "conversion_case": "native-snes-strength-to-ds",
+      "level": 2,
+      "report": {
+        "path": "local-data/runtime-probe/character-boost-20260929/direct-ds-native-recomputed-comparison.json",
+        "sha256": "bbbe69f5b157a39bbb991407ea302ead76b9c3bb7047198609b682e5c7649cad"
+      },
+      "growth_claim": false
+    },
+    {
+      "conversion_case": "played-ds-strength-return-to-snes",
+      "level": 3,
+      "report": {
+        "path": "local-data/runtime-probe/character-boost-20260929/return-snes-native-recomputed-comparison.json",
+        "sha256": "2d36c71a21fb3b1572a9425b931cc60fffc381843cc1e0a457d207271e9ada61"
+      },
+      "growth_claim": false,
+      "qualification": "Restored sword02 matches the originating native level3 save. Level3 sword01 attack follows the predeclared static formula; native sword cycles themselves were recorded at level2."
+    },
+    {
+      "conversion_case": "played-snes-strength-return-to-ds",
+      "level": 3,
+      "report": {
+        "path": "local-data/runtime-probe/character-boost-20260929/return-ds-native-recomputed-comparison.json",
+        "sha256": "757d625b3a246eaf448d05415def7ba2ff29522f97d79612944016a7668ecf04"
+      },
+      "growth_claim": false,
+      "qualification": "Restored sword02 matches the originating native level3 save. Level3 sword01 attack follows the predeclared static formula; native sword cycles themselves were recorded at level2."
+    }
+  ],
+  "repository_checks": {
+    "path": "local-data/runtime-probe/character-boost-20260929/repository-checks.json",
+    "sha256": "eb68b505238134723f131326cd792397bfa92a2d59ac417d8e347705e2a97d83"
+  },
+  "transport_cases": {
+    "path": "data/character_boost_transport_cases.json",
+    "sha256": "9ddeb17bd2c85f9d745849e2fce5e30454e26e4cc6294414c9c3f4a337ba2674"
+  },
+  "completion_indexes": [
+    {
+      "platform": "ds",
+      "report": {
+        "path": "local-data/runtime-probe/character-boost-20260929/ds/completion-report.json",
+        "sha256": "91012662a39a3ed7e67853859a806a70331c8716279e9b7eea2d0440999ac68e"
+      }
+    },
+    {
+      "platform": "snes",
+      "report": {
+        "path": "local-data/runtime-probe/character-boost-20260929/snes/completion-report.json",
+        "sha256": "abd7f8fd10cfbfb4f8da427582558c00d43bcc4af095b947bb6444830420ebc1"
+      }
+    }
+  ],
+  "reload_cases": {
+    "path": "data/character_boost_reload_cases.json",
+    "sha256": "c64aa3055930abb641326ea2891e99141203470b959b4a55f4099bdf3b1e2aae"
+  },
+  "acceptance_summary": {
+    "native_boosted_unboosted_pairs": 2,
+    "direct_routes": 2,
+    "actual_game_written_return_routes": 2,
+    "normal_save_fresh_reload_pairs": 32,
+    "initial_existing_source_loads_separate": 8,
+    "region_comparisons": 338,
+    "region_results": {
+      "exact": 320,
+      "observed_differences": 18
+    },
+    "native_thresholds": [
+      2,
+      3,
+      4
+    ],
+    "direct_growth": "2-to-3",
+    "return_growth": "3-to-4",
+    "permanent_strength_baseline": 6,
+    "boost_item_quantity_after_consumption": 0,
+    "converter_code_changed": false,
+    "write_ownership_expanded": false,
+    "broader_character_families_complete": false
+  },
+  "cleanup": {
+    "all_owned_runtime_and_caffeinate_processes_stopped": true,
+    "runtime_owner_completion_indexes": [
+      {
+        "platform": "ds",
+        "report": {
+          "path": "local-data/runtime-probe/character-boost-20260929/ds/completion-report.json",
+          "sha256": "91012662a39a3ed7e67853859a806a70331c8716279e9b7eea2d0440999ac68e"
+        }
+      },
+      {
+        "platform": "snes",
+        "report": {
+          "path": "local-data/runtime-probe/character-boost-20260929/snes/completion-report.json",
+          "sha256": "abd7f8fd10cfbfb4f8da427582558c00d43bcc4af095b947bb6444830420ebc1"
+        }
+      }
+    ],
+    "ports": [
+      55380,
+      55381
+    ],
+    "post_cleanup_observation": {
+      "path": "local-data/runtime-probe/character-boost-20260929/post-cleanup-observation.json",
+      "sha256": "782f1b4db2ab1eff36e07346b23b47c2844168155d6d68f27ab13cb4d8aa739a"
+    },
+    "qualification": "Original SNES lifecycle records log guarded caffeinate termination without a post-exit assertion. The separate final read-only observation verifies all40 recorded runtime and40 caffeinate PIDs absent and both owned UDP ports unoccupied."
+  },
+  "reload_verification": {
+    "path": "local-data/runtime-probe/character-boost-20260929/published-reload-check.json",
+    "sha256": "bbb3a761ce74f29bb373776331026f648d63c84d0cc92100d249b5b70d3c6181"
+  }
+}

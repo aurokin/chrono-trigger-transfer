@@ -1,0 +1,5013 @@
+{
+  "version": 1,
+  "scope": "Native controls, converted boost/recomputation/growth and actual return-leg reloads for the bounded character boost block. Gameplay outcomes and ancestry are recorded separately.",
+  "expectation_policy": "All listed regions must match exactly except the eight independently established DS character triples. Candidate observations never supply new expected differences.",
+  "cases": [
+    {
+      "id": "character-boost-snes-preuse-allslots",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-preuse-allslots.srm",
+        "sha256": "31d54a16676c5fe724f3116ff1988f3c44039edae51436dfa7c88b1e4ad91cf4",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-preuse-reloaded-location.bin",
+            "sha256": "8f304576418150960c2da70319574af6b0d64722e68f5e5338838f6e202eff3c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-preuse-reloaded-inventory.bin",
+            "sha256": "ef1d3605d59e854c138b77a2c09cafadf59d952b808dfb81fdf5332d9ee2b140"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-preuse-reloaded-characters.bin",
+            "sha256": "ad61c7b063a9bcbd149e27b62b155127a1e6d76ed62a4a466f71650fc0c711ce"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-preuse-reloaded-roster.bin",
+            "sha256": "464e38cd15257c19d666c034cea495f3c0b46cca8324283334414ca372782f66"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-preuse-reloaded-joined.bin",
+            "sha256": "7d8c5da7fd418379048e430b33dc8ffcda739e44326b8a5d647dc0ad81ed2157"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-preuse-reloaded-events.bin",
+            "sha256": "c6c2a688c3514c6d45d0665491d10c3ea4ccc2de4cad1df239c60c61ee53a41f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-preuse-reloaded-gold.bin",
+            "sha256": "8f186c4de82f7f8a8ec5e573153512d1dbb042f163a40d9a8a61c8f9d3190926"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-preuse-reloaded-names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-preuse-reloaded-techs.bin",
+            "sha256": "ab8d43af037d4f90db62e36b7c8a0acf46b225764dbf9998d76f010c827c6c41"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-preuse-reloaded-save_count.bin",
+            "sha256": "beead77994cf573341ec17b58bbf7eb34d2711c993c1d976b128b3188dc1829a"
+          },
+          "expected_differences": []
+        }
+      ]
+    },
+    {
+      "id": "character-boost-snes-boosted-pregrowth",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-boosted-pregrowth.srm",
+        "sha256": "a4755177085e616e2f63c76fc64a9f54034d6667c08e52952c29343b1e420b14",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-boosted-pregrowth-reloaded-location.bin",
+            "sha256": "8f304576418150960c2da70319574af6b0d64722e68f5e5338838f6e202eff3c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-boosted-pregrowth-reloaded-inventory.bin",
+            "sha256": "c6f0d2ced239c9aea7d860e7970fd0da46bf60fb81d3b93bab9566b882b71d38"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-boosted-pregrowth-reloaded-characters.bin",
+            "sha256": "588e71b2582b170058ed490c50a4097a2e21ef9766787bbe3b75773c65604cfe"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-boosted-pregrowth-reloaded-roster.bin",
+            "sha256": "464e38cd15257c19d666c034cea495f3c0b46cca8324283334414ca372782f66"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-boosted-pregrowth-reloaded-joined.bin",
+            "sha256": "7d8c5da7fd418379048e430b33dc8ffcda739e44326b8a5d647dc0ad81ed2157"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-boosted-pregrowth-reloaded-events.bin",
+            "sha256": "c6c2a688c3514c6d45d0665491d10c3ea4ccc2de4cad1df239c60c61ee53a41f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-boosted-pregrowth-reloaded-gold.bin",
+            "sha256": "8f186c4de82f7f8a8ec5e573153512d1dbb042f163a40d9a8a61c8f9d3190926"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-boosted-pregrowth-reloaded-names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-boosted-pregrowth-reloaded-techs.bin",
+            "sha256": "ab8d43af037d4f90db62e36b7c8a0acf46b225764dbf9998d76f010c827c6c41"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-boosted-pregrowth-reloaded-save_count.bin",
+            "sha256": "2b4c342f5433ebe591a1da77e013d1b72475562d48578dca8b84bac6651c3cb9"
+          },
+          "expected_differences": []
+        }
+      ]
+    },
+    {
+      "id": "character-boost-ds-native-preuse",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/character-boost-20260929/ds/native-preuse-game-saved.sav",
+        "sha256": "6b9ffd67351b5c19786a355e35830998bef7e57882d923dad452b366404a14ef",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-preuse-fresh-reload-events.bin",
+            "sha256": "2b5632ab2b1f2df4216b9d7300381e7f37caf8b5f3325b11f701cb8624e0986f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-preuse-fresh-reload-inventory.bin",
+            "sha256": "c114fbca3531800f1489fd8985cbc6885ec6ebdba42a52276bd5de82dde284ea"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-preuse-fresh-reload-roster_joined.bin",
+            "sha256": "b93bbbdee170e5573c6a4de9010256620a01e1d7d648c36c51b1aed625f8c9ed"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-preuse-fresh-reload-gold.bin",
+            "sha256": "412184ddef9dc026081346b3b2f525c3ade2f1d14c48a04950d197b6b456613e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-preuse-fresh-reload-names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-preuse-fresh-reload-location_primary.bin",
+            "sha256": "a3d2e7bb3cb76d27ab7b55071b42f965fca39d8b5a70702ebb0d53a0c10dfd3e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-preuse-fresh-reload-location_secondary.bin",
+            "sha256": "25a717f9c9908468b831d933a82bee093054e9d49ff0604447e05a4fc6356cbf"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-preuse-fresh-reload-location_tertiary.bin",
+            "sha256": "42dca9b8f7c5641503f0c6cfc67e2d67e518a306103eaaebe10e5153109ec069"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-preuse-fresh-reload-characters.bin",
+            "sha256": "b01562588acd90c0e25de028ac38b857658c45e043a59c2c53c1521bf2cd6d2d"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-preuse-fresh-reload-techs.bin",
+            "sha256": "ab8d43af037d4f90db62e36b7c8a0acf46b225764dbf9998d76f010c827c6c41"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-preuse-fresh-reload-locals.bin",
+            "sha256": "79d76965460b6f6a919fa46ecd6f1f344a57fb8f843854b13e291399c9231cbb"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "capture": {
+          "path": "local-data/runtime-probe/character-boost-20260929/ds/native-preuse-fresh-reload.json",
+          "sha256": "8b7bda768a0c0b7241388e8b3f4608fe9863e9e209518f120a27e04e0f28a1f5"
+        },
+        "process": {
+          "path": "local-data/runtime-probe/character-boost-20260929/ds/native-preuse-reload-process.json",
+          "sha256": "5f56bc1a767fc9f7a5bbcea5337e06b0ed2301c104040b866d696cf01fd8b35f"
+        },
+        "comparison": "local-data/runtime-probe/character-boost-20260929/ds/native-preuse-reload-comparison.json"
+      }
+    },
+    {
+      "id": "character-boost-snes-boosted-recomputed",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-boosted-recomputed.srm",
+        "sha256": "8fa03d4d90700ae82c089e3ff7d144bb8224348db7f9fc41fd18df392e6afe54",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-boosted-recomputed-reloaded-location.bin",
+            "sha256": "8f304576418150960c2da70319574af6b0d64722e68f5e5338838f6e202eff3c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-boosted-recomputed-reloaded-inventory.bin",
+            "sha256": "c6f0d2ced239c9aea7d860e7970fd0da46bf60fb81d3b93bab9566b882b71d38"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-boosted-recomputed-reloaded-characters.bin",
+            "sha256": "588e71b2582b170058ed490c50a4097a2e21ef9766787bbe3b75773c65604cfe"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-boosted-recomputed-reloaded-roster.bin",
+            "sha256": "464e38cd15257c19d666c034cea495f3c0b46cca8324283334414ca372782f66"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-boosted-recomputed-reloaded-joined.bin",
+            "sha256": "7d8c5da7fd418379048e430b33dc8ffcda739e44326b8a5d647dc0ad81ed2157"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-boosted-recomputed-reloaded-events.bin",
+            "sha256": "c6c2a688c3514c6d45d0665491d10c3ea4ccc2de4cad1df239c60c61ee53a41f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-boosted-recomputed-reloaded-gold.bin",
+            "sha256": "8f186c4de82f7f8a8ec5e573153512d1dbb042f163a40d9a8a61c8f9d3190926"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-boosted-recomputed-reloaded-names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-boosted-recomputed-reloaded-techs.bin",
+            "sha256": "ab8d43af037d4f90db62e36b7c8a0acf46b225764dbf9998d76f010c827c6c41"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-boosted-recomputed-reloaded-save_count.bin",
+            "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+          },
+          "expected_differences": []
+        }
+      ]
+    },
+    {
+      "id": "character-boost-ds-native-boosted-pregrowth",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-pregrowth-game-saved.sav",
+        "sha256": "b4e724797045d061e2e9c6cda7d52131a18d3bb7dedad85f974263cf0c80d3bb",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-pregrowth-fresh-reload-events.bin",
+            "sha256": "2b5632ab2b1f2df4216b9d7300381e7f37caf8b5f3325b11f701cb8624e0986f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-pregrowth-fresh-reload-inventory.bin",
+            "sha256": "8b69ffdf62dd4dce6751b57504f80f409a889a84a602396ef9eb71108f2d9cb5"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-pregrowth-fresh-reload-roster_joined.bin",
+            "sha256": "b93bbbdee170e5573c6a4de9010256620a01e1d7d648c36c51b1aed625f8c9ed"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-pregrowth-fresh-reload-gold.bin",
+            "sha256": "412184ddef9dc026081346b3b2f525c3ade2f1d14c48a04950d197b6b456613e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-pregrowth-fresh-reload-names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-pregrowth-fresh-reload-location_primary.bin",
+            "sha256": "a3d2e7bb3cb76d27ab7b55071b42f965fca39d8b5a70702ebb0d53a0c10dfd3e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-pregrowth-fresh-reload-location_secondary.bin",
+            "sha256": "25a717f9c9908468b831d933a82bee093054e9d49ff0604447e05a4fc6356cbf"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-pregrowth-fresh-reload-location_tertiary.bin",
+            "sha256": "42dca9b8f7c5641503f0c6cfc67e2d67e518a306103eaaebe10e5153109ec069"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-pregrowth-fresh-reload-characters.bin",
+            "sha256": "1baa6f507d44916dd66fa01cd78e6fc3dca3c500e417eba3650fdf38b92c62eb"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-pregrowth-fresh-reload-techs.bin",
+            "sha256": "ab8d43af037d4f90db62e36b7c8a0acf46b225764dbf9998d76f010c827c6c41"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-pregrowth-fresh-reload-locals.bin",
+            "sha256": "79d76965460b6f6a919fa46ecd6f1f344a57fb8f843854b13e291399c9231cbb"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "capture": {
+          "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-pregrowth-fresh-reload.json",
+          "sha256": "e2bf4744e9765e526218834d94a5692c21824cc8350fa065b06d7e5348cecec1"
+        },
+        "process": {
+          "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-pregrowth-reload-process.json",
+          "sha256": "7872a1d5c450f872d87aba231449f8fcd496ba53b007bbf7ac523bda409f5d7b"
+        },
+        "comparison": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-pregrowth-reload-comparison.json"
+      }
+    },
+    {
+      "id": "character-boost-snes-boosted-level3",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-boosted-level3.srm",
+        "sha256": "d5969d9b848b2794b8ef924efe3408943c033c6f40acd9311b5ceb93a87e88ce",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-boosted-level3-reloaded-location.bin",
+            "sha256": "8f304576418150960c2da70319574af6b0d64722e68f5e5338838f6e202eff3c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-boosted-level3-reloaded-inventory.bin",
+            "sha256": "c6f0d2ced239c9aea7d860e7970fd0da46bf60fb81d3b93bab9566b882b71d38"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-boosted-level3-reloaded-characters.bin",
+            "sha256": "c3859494100dc5936bae4acb7a4809c5855bc19d6d96d526055eca05e92033e5"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-boosted-level3-reloaded-roster.bin",
+            "sha256": "464e38cd15257c19d666c034cea495f3c0b46cca8324283334414ca372782f66"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-boosted-level3-reloaded-joined.bin",
+            "sha256": "7d8c5da7fd418379048e430b33dc8ffcda739e44326b8a5d647dc0ad81ed2157"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-boosted-level3-reloaded-events.bin",
+            "sha256": "c6c2a688c3514c6d45d0665491d10c3ea4ccc2de4cad1df239c60c61ee53a41f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-boosted-level3-reloaded-gold.bin",
+            "sha256": "9ec8f0a493cc26fad45d291e9d80c9eede36d140d94e7337ede6f3f02e0e46b9"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-boosted-level3-reloaded-names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-boosted-level3-reloaded-techs.bin",
+            "sha256": "36e2316c3f75a334e35ce8b23c922b3fff6447b1aed610bf20c03dddfdfc21ef"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-boosted-level3-reloaded-save_count.bin",
+            "sha256": "e7cf46a078fed4fafd0b5e3aff144802b853f8ae459a4f0c14add3314b7cc3a6"
+          },
+          "expected_differences": []
+        }
+      ]
+    },
+    {
+      "id": "character-boost-ds-native-boosted-wood",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-wood-game-saved.sav",
+        "sha256": "522b1110f28d412b51b711ec99ee0b3c2d386a054f67c3cea617d3c0a893e2ab",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-wood-fresh-reload-events.bin",
+            "sha256": "2b5632ab2b1f2df4216b9d7300381e7f37caf8b5f3325b11f701cb8624e0986f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-wood-fresh-reload-inventory.bin",
+            "sha256": "5168673e65bf65adebe42d5197c3bcda4b4f01aedf6869ce78365f7fb825c095"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-wood-fresh-reload-roster_joined.bin",
+            "sha256": "b93bbbdee170e5573c6a4de9010256620a01e1d7d648c36c51b1aed625f8c9ed"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-wood-fresh-reload-gold.bin",
+            "sha256": "412184ddef9dc026081346b3b2f525c3ade2f1d14c48a04950d197b6b456613e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-wood-fresh-reload-names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-wood-fresh-reload-location_primary.bin",
+            "sha256": "a3d2e7bb3cb76d27ab7b55071b42f965fca39d8b5a70702ebb0d53a0c10dfd3e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-wood-fresh-reload-location_secondary.bin",
+            "sha256": "25a717f9c9908468b831d933a82bee093054e9d49ff0604447e05a4fc6356cbf"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-wood-fresh-reload-location_tertiary.bin",
+            "sha256": "42dca9b8f7c5641503f0c6cfc67e2d67e518a306103eaaebe10e5153109ec069"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-wood-fresh-reload-characters.bin",
+            "sha256": "8e3ae1cced906f22f2dac887e077072044c35921069954171bde27026b2ac771"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-wood-fresh-reload-techs.bin",
+            "sha256": "ab8d43af037d4f90db62e36b7c8a0acf46b225764dbf9998d76f010c827c6c41"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-wood-fresh-reload-locals.bin",
+            "sha256": "79d76965460b6f6a919fa46ecd6f1f344a57fb8f843854b13e291399c9231cbb"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "capture": {
+          "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-wood-fresh-reload.json",
+          "sha256": "17e768ce3aa448820b51da2dbaf48388fc04a7dff92fc90186df8d0e051d35e8"
+        },
+        "process": {
+          "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-wood-reload-process.json",
+          "sha256": "cbb63786393bf7874acdecdf777d8d48f744fab75ac47e37e184fb06955d1e7d"
+        },
+        "comparison": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-wood-reload-comparison.json"
+      }
+    },
+    {
+      "id": "character-boost-ds-native-boosted-bronze",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-bronze-game-saved.sav",
+        "sha256": "8507b8d6cba32547e1bbbd31e50658c2533a961ee8ac93ad86ca633417162f6b",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-bronze-fresh-reload-events.bin",
+            "sha256": "2b5632ab2b1f2df4216b9d7300381e7f37caf8b5f3325b11f701cb8624e0986f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-bronze-fresh-reload-inventory.bin",
+            "sha256": "8b69ffdf62dd4dce6751b57504f80f409a889a84a602396ef9eb71108f2d9cb5"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-bronze-fresh-reload-roster_joined.bin",
+            "sha256": "b93bbbdee170e5573c6a4de9010256620a01e1d7d648c36c51b1aed625f8c9ed"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-bronze-fresh-reload-gold.bin",
+            "sha256": "412184ddef9dc026081346b3b2f525c3ade2f1d14c48a04950d197b6b456613e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-bronze-fresh-reload-names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-bronze-fresh-reload-location_primary.bin",
+            "sha256": "a3d2e7bb3cb76d27ab7b55071b42f965fca39d8b5a70702ebb0d53a0c10dfd3e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-bronze-fresh-reload-location_secondary.bin",
+            "sha256": "25a717f9c9908468b831d933a82bee093054e9d49ff0604447e05a4fc6356cbf"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-bronze-fresh-reload-location_tertiary.bin",
+            "sha256": "42dca9b8f7c5641503f0c6cfc67e2d67e518a306103eaaebe10e5153109ec069"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-bronze-fresh-reload-characters.bin",
+            "sha256": "1baa6f507d44916dd66fa01cd78e6fc3dca3c500e417eba3650fdf38b92c62eb"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-bronze-fresh-reload-techs.bin",
+            "sha256": "ab8d43af037d4f90db62e36b7c8a0acf46b225764dbf9998d76f010c827c6c41"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-bronze-fresh-reload-locals.bin",
+            "sha256": "79d76965460b6f6a919fa46ecd6f1f344a57fb8f843854b13e291399c9231cbb"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "capture": {
+          "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-bronze-fresh-reload.json",
+          "sha256": "5e365d86a9a28fc127297878679820e5ca2168e13a8a4cbfb473a55eee30bf4a"
+        },
+        "process": {
+          "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-bronze-reload-process.json",
+          "sha256": "8832403c2013af22f6a916efdd4d3cad912784be0f44494bd9f8d9974cb51884"
+        },
+        "comparison": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-bronze-reload-comparison.json"
+      }
+    },
+    {
+      "id": "character-boost-ds-native-boosted-level3",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-level3-game-saved.sav",
+        "sha256": "47e86ea0fe23495000e06d75fd800e92f664063c907cacbf9608696c2e638ce0",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-level3-fresh-reload-events.bin",
+            "sha256": "c1ef01c53f25e0cf88d3d3c88ce267e3c93d95d06519e26dda5cf73623e5db91"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-level3-fresh-reload-inventory.bin",
+            "sha256": "0c8c22574e9d01b17254a7bb0494a142d7491a369ccd3a8015f322f5c55a53a9"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-level3-fresh-reload-roster_joined.bin",
+            "sha256": "b93bbbdee170e5573c6a4de9010256620a01e1d7d648c36c51b1aed625f8c9ed"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-level3-fresh-reload-gold.bin",
+            "sha256": "43df2a507426572749dccec9c4f2d24fd69724eefe41a5c6fafdefed9dfaaa22"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-level3-fresh-reload-names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-level3-fresh-reload-location_primary.bin",
+            "sha256": "1ecf9637b78e8b532b18d3630d53a8431ccfc05c84482c533abbcf65d12215aa"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-level3-fresh-reload-location_secondary.bin",
+            "sha256": "97cfe8866c9b219b6044b97a7d11eca2fe92db9c5a8047a26f4f891d5698b9d0"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-level3-fresh-reload-location_tertiary.bin",
+            "sha256": "2a14406ab4dc7895e838cb5c2259f652013e13191658399b62961abb55f34a87"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-level3-fresh-reload-characters.bin",
+            "sha256": "0692bce80764f42d939644f2f1ef15b191cdf5a2b4267cc356132b748f152bd7"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-level3-fresh-reload-techs.bin",
+            "sha256": "ab8d43af037d4f90db62e36b7c8a0acf46b225764dbf9998d76f010c827c6c41"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-level3-fresh-reload-locals.bin",
+            "sha256": "fde4e8ace1055b4382e005d1a37d42099ab5654b061bf3425e50c07ab3a9233b"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "capture": {
+          "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-level3-fresh-reload.json",
+          "sha256": "c59a8a7c55c6502b61abc6a50c1f30b31a90b7e0480b5c0a2791ff023b59b9fe"
+        },
+        "process": {
+          "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-level3-reload-process.json",
+          "sha256": "b0b8b8583334937d9de5700cbde65afeeb234a944f0074c64468f6a3d7ca1905"
+        },
+        "comparison": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-level3-reload-comparison.json"
+      }
+    },
+    {
+      "id": "character-boost-snes-boosted-level4",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-boosted-level4.srm",
+        "sha256": "97d9f0070eb91c005a48d7f567f6767c4070f95e0c7336c38a2e0389b7a11faf",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-boosted-level4-reloaded-location.bin",
+            "sha256": "8f304576418150960c2da70319574af6b0d64722e68f5e5338838f6e202eff3c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-boosted-level4-reloaded-inventory.bin",
+            "sha256": "147685e32a1bd81357a58712b98346ef6615b2adefe6e835d9fd63c16695385b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-boosted-level4-reloaded-characters.bin",
+            "sha256": "5bf9c7a1a24dca36650b2ecc757e1665bf46c4da1e1b48195956764c281dca3e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-boosted-level4-reloaded-roster.bin",
+            "sha256": "464e38cd15257c19d666c034cea495f3c0b46cca8324283334414ca372782f66"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-boosted-level4-reloaded-joined.bin",
+            "sha256": "7d8c5da7fd418379048e430b33dc8ffcda739e44326b8a5d647dc0ad81ed2157"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-boosted-level4-reloaded-events.bin",
+            "sha256": "c6c2a688c3514c6d45d0665491d10c3ea4ccc2de4cad1df239c60c61ee53a41f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-boosted-level4-reloaded-gold.bin",
+            "sha256": "01ac26723cbcba804b62c46419db1c078912c2905c421b5be95ed5b3523cb78b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-boosted-level4-reloaded-names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-boosted-level4-reloaded-techs.bin",
+            "sha256": "36e2316c3f75a334e35ce8b23c922b3fff6447b1aed610bf20c03dddfdfc21ef"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-boosted-level4-reloaded-save_count.bin",
+            "sha256": "ef6cbd2161eaea7943ce8693b9824d23d1793ffb1c0fca05b600d3899b44c977"
+          },
+          "expected_differences": []
+        }
+      ]
+    },
+    {
+      "id": "character-boost-snes-unboosted-recomputed",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-unboosted-recomputed.srm",
+        "sha256": "b3236d29273a97bf2c5165d65f5a2d4511b6240cc92dc160852af9a797d6fba6",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-unboosted-recomputed-reloaded-location.bin",
+            "sha256": "8f304576418150960c2da70319574af6b0d64722e68f5e5338838f6e202eff3c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-unboosted-recomputed-reloaded-inventory.bin",
+            "sha256": "ef1d3605d59e854c138b77a2c09cafadf59d952b808dfb81fdf5332d9ee2b140"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-unboosted-recomputed-reloaded-characters.bin",
+            "sha256": "ad61c7b063a9bcbd149e27b62b155127a1e6d76ed62a4a466f71650fc0c711ce"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-unboosted-recomputed-reloaded-roster.bin",
+            "sha256": "464e38cd15257c19d666c034cea495f3c0b46cca8324283334414ca372782f66"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-unboosted-recomputed-reloaded-joined.bin",
+            "sha256": "7d8c5da7fd418379048e430b33dc8ffcda739e44326b8a5d647dc0ad81ed2157"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-unboosted-recomputed-reloaded-events.bin",
+            "sha256": "c6c2a688c3514c6d45d0665491d10c3ea4ccc2de4cad1df239c60c61ee53a41f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-unboosted-recomputed-reloaded-gold.bin",
+            "sha256": "8f186c4de82f7f8a8ec5e573153512d1dbb042f163a40d9a8a61c8f9d3190926"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-unboosted-recomputed-reloaded-names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-unboosted-recomputed-reloaded-techs.bin",
+            "sha256": "ab8d43af037d4f90db62e36b7c8a0acf46b225764dbf9998d76f010c827c6c41"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-unboosted-recomputed-reloaded-save_count.bin",
+            "sha256": "2b4c342f5433ebe591a1da77e013d1b72475562d48578dca8b84bac6651c3cb9"
+          },
+          "expected_differences": []
+        }
+      ]
+    },
+    {
+      "id": "character-boost-ds-native-boosted-level4",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-level4-game-saved.sav",
+        "sha256": "20886c478cb768c1a33f3c6006ec6be0ea9bfd6e1aec629755108ac2d2a62183",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-level4-fresh-reload-events.bin",
+            "sha256": "c1ef01c53f25e0cf88d3d3c88ce267e3c93d95d06519e26dda5cf73623e5db91"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-level4-fresh-reload-inventory.bin",
+            "sha256": "bf3787b56b203c4c80a89c6f31397a2fbc20f2b1a3da41fd9656cb5b9706f0e5"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-level4-fresh-reload-roster_joined.bin",
+            "sha256": "b93bbbdee170e5573c6a4de9010256620a01e1d7d648c36c51b1aed625f8c9ed"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-level4-fresh-reload-gold.bin",
+            "sha256": "1e519a0f4e05231d251a874a82f8713e432328d9aa7f26c193d2773f9023b222"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-level4-fresh-reload-names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-level4-fresh-reload-location_primary.bin",
+            "sha256": "1ecf9637b78e8b532b18d3630d53a8431ccfc05c84482c533abbcf65d12215aa"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-level4-fresh-reload-location_secondary.bin",
+            "sha256": "97cfe8866c9b219b6044b97a7d11eca2fe92db9c5a8047a26f4f891d5698b9d0"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-level4-fresh-reload-location_tertiary.bin",
+            "sha256": "2a14406ab4dc7895e838cb5c2259f652013e13191658399b62961abb55f34a87"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-level4-fresh-reload-characters.bin",
+            "sha256": "22080194679560705eadd1229f395093252a5cbeab1e81656951a3edddea0653"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-level4-fresh-reload-techs.bin",
+            "sha256": "36e2316c3f75a334e35ce8b23c922b3fff6447b1aed610bf20c03dddfdfc21ef"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-level4-fresh-reload-locals.bin",
+            "sha256": "fde4e8ace1055b4382e005d1a37d42099ab5654b061bf3425e50c07ab3a9233b"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "capture": {
+          "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-level4-fresh-reload.json",
+          "sha256": "b931e862d0a2dc5dea664e6aa2f394123ce7534440ce317aef0f3dabaf586cb2"
+        },
+        "process": {
+          "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-level4-reload-process.json",
+          "sha256": "852dfff1b66f8e2f5e9d219648ed0c48b7ecd2eac15bcc9c9086af0296e9e7e3"
+        },
+        "comparison": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-level4-reload-comparison.json"
+      }
+    },
+    {
+      "id": "character-boost-snes-unboosted-level3",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-unboosted-level3.srm",
+        "sha256": "d2fc95930feab8dd3242b21ebfa456c0d4fc3a497d47a44eed9633a23819517e",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-unboosted-level3-reloaded-location.bin",
+            "sha256": "8f304576418150960c2da70319574af6b0d64722e68f5e5338838f6e202eff3c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-unboosted-level3-reloaded-inventory.bin",
+            "sha256": "85364065a86918e6f2e4a73d2e53b8cda0efc3e19dc3ca2941758b653b5da2ca"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-unboosted-level3-reloaded-characters.bin",
+            "sha256": "ed06317fd6f6802157470f09455c0dc07c5ca9002814d0d2f09c7e9554ce0aca"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-unboosted-level3-reloaded-roster.bin",
+            "sha256": "464e38cd15257c19d666c034cea495f3c0b46cca8324283334414ca372782f66"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-unboosted-level3-reloaded-joined.bin",
+            "sha256": "7d8c5da7fd418379048e430b33dc8ffcda739e44326b8a5d647dc0ad81ed2157"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-unboosted-level3-reloaded-events.bin",
+            "sha256": "c6c2a688c3514c6d45d0665491d10c3ea4ccc2de4cad1df239c60c61ee53a41f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-unboosted-level3-reloaded-gold.bin",
+            "sha256": "9ec8f0a493cc26fad45d291e9d80c9eede36d140d94e7337ede6f3f02e0e46b9"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-unboosted-level3-reloaded-names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-unboosted-level3-reloaded-techs.bin",
+            "sha256": "36e2316c3f75a334e35ce8b23c922b3fff6447b1aed610bf20c03dddfdfc21ef"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-unboosted-level3-reloaded-save_count.bin",
+            "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+          },
+          "expected_differences": []
+        }
+      ]
+    },
+    {
+      "id": "character-boost-ds-native-unboosted-wood",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/character-boost-20260929/ds/native-unboosted-wood-game-saved.sav",
+        "sha256": "f085146a440c4ff05dec4b814ad0167400c2a17cdf096fcc1052c4c67e60eb62",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-unboosted-wood-fresh-reload-events.bin",
+            "sha256": "2b5632ab2b1f2df4216b9d7300381e7f37caf8b5f3325b11f701cb8624e0986f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-unboosted-wood-fresh-reload-inventory.bin",
+            "sha256": "aae0e5b05d4073b4a0adc347078d605694b73ffa9f3487e6faf9b37070e59f8c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-unboosted-wood-fresh-reload-roster_joined.bin",
+            "sha256": "b93bbbdee170e5573c6a4de9010256620a01e1d7d648c36c51b1aed625f8c9ed"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-unboosted-wood-fresh-reload-gold.bin",
+            "sha256": "412184ddef9dc026081346b3b2f525c3ade2f1d14c48a04950d197b6b456613e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-unboosted-wood-fresh-reload-names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-unboosted-wood-fresh-reload-location_primary.bin",
+            "sha256": "a3d2e7bb3cb76d27ab7b55071b42f965fca39d8b5a70702ebb0d53a0c10dfd3e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-unboosted-wood-fresh-reload-location_secondary.bin",
+            "sha256": "25a717f9c9908468b831d933a82bee093054e9d49ff0604447e05a4fc6356cbf"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-unboosted-wood-fresh-reload-location_tertiary.bin",
+            "sha256": "42dca9b8f7c5641503f0c6cfc67e2d67e518a306103eaaebe10e5153109ec069"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-unboosted-wood-fresh-reload-characters.bin",
+            "sha256": "ae8f7a8f253ef17d75e9c90aa58ad10f83d0b8de235448319631b69c689a01f4"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-unboosted-wood-fresh-reload-techs.bin",
+            "sha256": "ab8d43af037d4f90db62e36b7c8a0acf46b225764dbf9998d76f010c827c6c41"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-unboosted-wood-fresh-reload-locals.bin",
+            "sha256": "79d76965460b6f6a919fa46ecd6f1f344a57fb8f843854b13e291399c9231cbb"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "capture": {
+          "path": "local-data/runtime-probe/character-boost-20260929/ds/native-unboosted-wood-fresh-reload.json",
+          "sha256": "d7cbdada9b6db528bfa0a9e191b331cc9b9c4a0a73962ba6a60721bd1489b9ca"
+        },
+        "process": {
+          "path": "local-data/runtime-probe/character-boost-20260929/ds/native-unboosted-wood-reload-process.json",
+          "sha256": "071db1bfc7780a062f481065eddf90ba83862d52ed7e750a8926bfe5fa6c15cf"
+        },
+        "comparison": "local-data/runtime-probe/character-boost-20260929/ds/native-unboosted-wood-reload-comparison.json"
+      }
+    },
+    {
+      "id": "character-boost-ds-native-unboosted-bronze",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/character-boost-20260929/ds/native-unboosted-bronze-game-saved.sav",
+        "sha256": "4a2f797d6ec2669e130ac400e699b5c5aa874ceb2f67062076cfc549f038678f",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-unboosted-bronze-fresh-reload-events.bin",
+            "sha256": "2b5632ab2b1f2df4216b9d7300381e7f37caf8b5f3325b11f701cb8624e0986f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-unboosted-bronze-fresh-reload-inventory.bin",
+            "sha256": "c114fbca3531800f1489fd8985cbc6885ec6ebdba42a52276bd5de82dde284ea"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-unboosted-bronze-fresh-reload-roster_joined.bin",
+            "sha256": "b93bbbdee170e5573c6a4de9010256620a01e1d7d648c36c51b1aed625f8c9ed"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-unboosted-bronze-fresh-reload-gold.bin",
+            "sha256": "412184ddef9dc026081346b3b2f525c3ade2f1d14c48a04950d197b6b456613e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-unboosted-bronze-fresh-reload-names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-unboosted-bronze-fresh-reload-location_primary.bin",
+            "sha256": "a3d2e7bb3cb76d27ab7b55071b42f965fca39d8b5a70702ebb0d53a0c10dfd3e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-unboosted-bronze-fresh-reload-location_secondary.bin",
+            "sha256": "25a717f9c9908468b831d933a82bee093054e9d49ff0604447e05a4fc6356cbf"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-unboosted-bronze-fresh-reload-location_tertiary.bin",
+            "sha256": "42dca9b8f7c5641503f0c6cfc67e2d67e518a306103eaaebe10e5153109ec069"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-unboosted-bronze-fresh-reload-characters.bin",
+            "sha256": "b01562588acd90c0e25de028ac38b857658c45e043a59c2c53c1521bf2cd6d2d"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-unboosted-bronze-fresh-reload-techs.bin",
+            "sha256": "ab8d43af037d4f90db62e36b7c8a0acf46b225764dbf9998d76f010c827c6c41"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-unboosted-bronze-fresh-reload-locals.bin",
+            "sha256": "79d76965460b6f6a919fa46ecd6f1f344a57fb8f843854b13e291399c9231cbb"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "capture": {
+          "path": "local-data/runtime-probe/character-boost-20260929/ds/native-unboosted-bronze-fresh-reload.json",
+          "sha256": "130d3cfd0a5d523c97ee528d2542fb05ca56a7ad278ed6c1ad29a2b587731a6e"
+        },
+        "process": {
+          "path": "local-data/runtime-probe/character-boost-20260929/ds/native-unboosted-bronze-reload-process.json",
+          "sha256": "ac74a66a6c859d3f2f14866781e9ae4ddb131a64d0ea372b557b87097f3c5905"
+        },
+        "comparison": "local-data/runtime-probe/character-boost-20260929/ds/native-unboosted-bronze-reload-comparison.json"
+      }
+    },
+    {
+      "id": "character-boost-ds-native-unboosted-level3",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/character-boost-20260929/ds/native-unboosted-level3-game-saved.sav",
+        "sha256": "dcecc4811cff24e65d16b3916d88724d959c7148e60043bac1ab23d66392dbc1",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-unboosted-level3-fresh-reload-events.bin",
+            "sha256": "c1ef01c53f25e0cf88d3d3c88ce267e3c93d95d06519e26dda5cf73623e5db91"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-unboosted-level3-fresh-reload-inventory.bin",
+            "sha256": "2c11ba77687f7f8abc3df791758f4f7b936b5a9b0be885208ca936f112901d71"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-unboosted-level3-fresh-reload-roster_joined.bin",
+            "sha256": "b93bbbdee170e5573c6a4de9010256620a01e1d7d648c36c51b1aed625f8c9ed"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-unboosted-level3-fresh-reload-gold.bin",
+            "sha256": "43df2a507426572749dccec9c4f2d24fd69724eefe41a5c6fafdefed9dfaaa22"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-unboosted-level3-fresh-reload-names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-unboosted-level3-fresh-reload-location_primary.bin",
+            "sha256": "1ecf9637b78e8b532b18d3630d53a8431ccfc05c84482c533abbcf65d12215aa"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-unboosted-level3-fresh-reload-location_secondary.bin",
+            "sha256": "97cfe8866c9b219b6044b97a7d11eca2fe92db9c5a8047a26f4f891d5698b9d0"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-unboosted-level3-fresh-reload-location_tertiary.bin",
+            "sha256": "2a14406ab4dc7895e838cb5c2259f652013e13191658399b62961abb55f34a87"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-unboosted-level3-fresh-reload-characters.bin",
+            "sha256": "5a40957c484faff33a0db417b4ed266c05d988bf1064ed359a9672508aea7701"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-unboosted-level3-fresh-reload-techs.bin",
+            "sha256": "ab8d43af037d4f90db62e36b7c8a0acf46b225764dbf9998d76f010c827c6c41"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-unboosted-level3-fresh-reload-locals.bin",
+            "sha256": "fde4e8ace1055b4382e005d1a37d42099ab5654b061bf3425e50c07ab3a9233b"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "capture": {
+          "path": "local-data/runtime-probe/character-boost-20260929/ds/native-unboosted-level3-fresh-reload.json",
+          "sha256": "407a083e6d764c9d04b74210ecaea0681ebef2967b890ae97a2e45f33468b145"
+        },
+        "process": {
+          "path": "local-data/runtime-probe/character-boost-20260929/ds/native-unboosted-level3-reload-process.json",
+          "sha256": "567e5b587a6ada4cab173dd4d8cf73b554ea1fa1a70fa6da2f8d3a9b4e8f6706"
+        },
+        "comparison": "local-data/runtime-probe/character-boost-20260929/ds/native-unboosted-level3-reload-comparison.json"
+      }
+    },
+    {
+      "id": "character-boost-snes-unboosted-level4",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-unboosted-level4.srm",
+        "sha256": "eef8600d7c06b2a17ea45177f28f67678e158f88178888078ce8059cfcb39eae",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-unboosted-level4-reloaded-location.bin",
+            "sha256": "8f304576418150960c2da70319574af6b0d64722e68f5e5338838f6e202eff3c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-unboosted-level4-reloaded-inventory.bin",
+            "sha256": "133722331df02f1d04b87f8a343ecc57c0153c4293ecbe8763c1f313e1a7d40f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-unboosted-level4-reloaded-characters.bin",
+            "sha256": "42459877219c9d0200d26e058856cb4483736d7019d44240251ce1b54bc2846d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-unboosted-level4-reloaded-roster.bin",
+            "sha256": "464e38cd15257c19d666c034cea495f3c0b46cca8324283334414ca372782f66"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-unboosted-level4-reloaded-joined.bin",
+            "sha256": "7d8c5da7fd418379048e430b33dc8ffcda739e44326b8a5d647dc0ad81ed2157"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-unboosted-level4-reloaded-events.bin",
+            "sha256": "c6c2a688c3514c6d45d0665491d10c3ea4ccc2de4cad1df239c60c61ee53a41f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-unboosted-level4-reloaded-gold.bin",
+            "sha256": "01ac26723cbcba804b62c46419db1c078912c2905c421b5be95ed5b3523cb78b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-unboosted-level4-reloaded-names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-unboosted-level4-reloaded-techs.bin",
+            "sha256": "36e2316c3f75a334e35ce8b23c922b3fff6447b1aed610bf20c03dddfdfc21ef"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-unboosted-level4-reloaded-save_count.bin",
+            "sha256": "e7cf46a078fed4fafd0b5e3aff144802b853f8ae459a4f0c14add3314b7cc3a6"
+          },
+          "expected_differences": []
+        }
+      ]
+    },
+    {
+      "id": "character-boost-snes-direct-immediate",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-direct-immediate.srm",
+        "sha256": "4f38c4b53a99fe74cba57d390d836a8fc59484a802f1eb6234b4f8bb1d1ad4c4",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-direct-immediate-reloaded-location.bin",
+            "sha256": "8f304576418150960c2da70319574af6b0d64722e68f5e5338838f6e202eff3c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-direct-immediate-reloaded-inventory.bin",
+            "sha256": "7e67d863e93d942edb73254a143c3650cec6971a83229328ecdc7380b6c8357e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-direct-immediate-reloaded-characters.bin",
+            "sha256": "131df57f2d4d5950a9b1d0a7d50cce9accbd80a2cec8045bfdb00c575ccd44e8"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-direct-immediate-reloaded-roster.bin",
+            "sha256": "464e38cd15257c19d666c034cea495f3c0b46cca8324283334414ca372782f66"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-direct-immediate-reloaded-joined.bin",
+            "sha256": "7d8c5da7fd418379048e430b33dc8ffcda739e44326b8a5d647dc0ad81ed2157"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-direct-immediate-reloaded-events.bin",
+            "sha256": "c6c2a688c3514c6d45d0665491d10c3ea4ccc2de4cad1df239c60c61ee53a41f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-direct-immediate-reloaded-gold.bin",
+            "sha256": "e9238ddb2b450e586127f0c74344099c6803b19375718f54f3f2056089002fc8"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-direct-immediate-reloaded-names.bin",
+            "sha256": "c5ee6abae92a2eeda5e5dcd57152a35d1762963f2146a05bcaed47c04fb46663"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-direct-immediate-reloaded-techs.bin",
+            "sha256": "ab8d43af037d4f90db62e36b7c8a0acf46b225764dbf9998d76f010c827c6c41"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-direct-immediate-reloaded-save_count.bin",
+            "sha256": "beead77994cf573341ec17b58bbf7eb34d2711c993c1d976b128b3188dc1829a"
+          },
+          "expected_differences": []
+        }
+      ]
+    },
+    {
+      "id": "character-boost-snes-direct-recomputed",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-direct-recomputed.srm",
+        "sha256": "5ef11ed3f090537dc4f37315513b8549b2183a9a0f1d87838b82017117989226",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-direct-recomputed-reloaded-location.bin",
+            "sha256": "8f304576418150960c2da70319574af6b0d64722e68f5e5338838f6e202eff3c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-direct-recomputed-reloaded-inventory.bin",
+            "sha256": "7e67d863e93d942edb73254a143c3650cec6971a83229328ecdc7380b6c8357e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-direct-recomputed-reloaded-characters.bin",
+            "sha256": "131df57f2d4d5950a9b1d0a7d50cce9accbd80a2cec8045bfdb00c575ccd44e8"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-direct-recomputed-reloaded-roster.bin",
+            "sha256": "464e38cd15257c19d666c034cea495f3c0b46cca8324283334414ca372782f66"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-direct-recomputed-reloaded-joined.bin",
+            "sha256": "7d8c5da7fd418379048e430b33dc8ffcda739e44326b8a5d647dc0ad81ed2157"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-direct-recomputed-reloaded-events.bin",
+            "sha256": "c6c2a688c3514c6d45d0665491d10c3ea4ccc2de4cad1df239c60c61ee53a41f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-direct-recomputed-reloaded-gold.bin",
+            "sha256": "e9238ddb2b450e586127f0c74344099c6803b19375718f54f3f2056089002fc8"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-direct-recomputed-reloaded-names.bin",
+            "sha256": "c5ee6abae92a2eeda5e5dcd57152a35d1762963f2146a05bcaed47c04fb46663"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-direct-recomputed-reloaded-techs.bin",
+            "sha256": "ab8d43af037d4f90db62e36b7c8a0acf46b225764dbf9998d76f010c827c6c41"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-direct-recomputed-reloaded-save_count.bin",
+            "sha256": "2b4c342f5433ebe591a1da77e013d1b72475562d48578dca8b84bac6651c3cb9"
+          },
+          "expected_differences": []
+        }
+      ]
+    },
+    {
+      "id": "character-boost-ds-native-unboosted-level4",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/character-boost-20260929/ds/native-unboosted-level4-game-saved.sav",
+        "sha256": "871029e15d4b044fb4d332307bf1d7c4371effc2bd0973aedd86191f138eb2c5",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-unboosted-level4-fresh-reload-events.bin",
+            "sha256": "c1ef01c53f25e0cf88d3d3c88ce267e3c93d95d06519e26dda5cf73623e5db91"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-unboosted-level4-fresh-reload-inventory.bin",
+            "sha256": "0be25150890b3da2d0c910fa49af3559e894cc5c61dea0ec300b4b6aa46846d7"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-unboosted-level4-fresh-reload-roster_joined.bin",
+            "sha256": "b93bbbdee170e5573c6a4de9010256620a01e1d7d648c36c51b1aed625f8c9ed"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-unboosted-level4-fresh-reload-gold.bin",
+            "sha256": "1e519a0f4e05231d251a874a82f8713e432328d9aa7f26c193d2773f9023b222"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-unboosted-level4-fresh-reload-names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-unboosted-level4-fresh-reload-location_primary.bin",
+            "sha256": "1ecf9637b78e8b532b18d3630d53a8431ccfc05c84482c533abbcf65d12215aa"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-unboosted-level4-fresh-reload-location_secondary.bin",
+            "sha256": "97cfe8866c9b219b6044b97a7d11eca2fe92db9c5a8047a26f4f891d5698b9d0"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-unboosted-level4-fresh-reload-location_tertiary.bin",
+            "sha256": "2a14406ab4dc7895e838cb5c2259f652013e13191658399b62961abb55f34a87"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-unboosted-level4-fresh-reload-characters.bin",
+            "sha256": "9d982b987fa3ea6e35e868a4f747647bc2172869263a1e3618df6f5e6756a37e"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-unboosted-level4-fresh-reload-techs.bin",
+            "sha256": "36e2316c3f75a334e35ce8b23c922b3fff6447b1aed610bf20c03dddfdfc21ef"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/native-unboosted-level4-fresh-reload-locals.bin",
+            "sha256": "fde4e8ace1055b4382e005d1a37d42099ab5654b061bf3425e50c07ab3a9233b"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "capture": {
+          "path": "local-data/runtime-probe/character-boost-20260929/ds/native-unboosted-level4-fresh-reload.json",
+          "sha256": "fcc6ef8b0480e2f88286be782cd3700cbd8482151374302094283ff315b03f0b"
+        },
+        "process": {
+          "path": "local-data/runtime-probe/character-boost-20260929/ds/native-unboosted-level4-reload-process.json",
+          "sha256": "cbec4f3a6e2ee7da7eb0e135c2b0749eea5ddaddd0ae2e2e5bd1b032237df168"
+        },
+        "comparison": "local-data/runtime-probe/character-boost-20260929/ds/native-unboosted-level4-reload-comparison.json"
+      }
+    },
+    {
+      "id": "character-boost-ds-direct-strength-immediate",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/character-boost-20260929/ds/direct-strength-immediate-game-saved.sav",
+        "sha256": "55c2ec9befd9fe9e206242786014f678c7477d2a909516a9b8b0aba041f00056",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/direct-strength-immediate-fresh-reload-events.bin",
+            "sha256": "2b5632ab2b1f2df4216b9d7300381e7f37caf8b5f3325b11f701cb8624e0986f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/direct-strength-immediate-fresh-reload-inventory.bin",
+            "sha256": "3560214818f28a56ee625734b05569dd7b85b4ef9c8bddc7163aa997dc88746b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/direct-strength-immediate-fresh-reload-roster_joined.bin",
+            "sha256": "b93bbbdee170e5573c6a4de9010256620a01e1d7d648c36c51b1aed625f8c9ed"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/direct-strength-immediate-fresh-reload-gold.bin",
+            "sha256": "aea75a928024d366bad46f910a92af49893567b615044b87f2387858ed37d149"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/direct-strength-immediate-fresh-reload-names.bin",
+            "sha256": "156144b92611aa364bfcb367107b383fe41192bfa3ebc06f1c2e1be31a0c2198"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/direct-strength-immediate-fresh-reload-location_primary.bin",
+            "sha256": "a3d2e7bb3cb76d27ab7b55071b42f965fca39d8b5a70702ebb0d53a0c10dfd3e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/direct-strength-immediate-fresh-reload-location_secondary.bin",
+            "sha256": "25a717f9c9908468b831d933a82bee093054e9d49ff0604447e05a4fc6356cbf"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/direct-strength-immediate-fresh-reload-location_tertiary.bin",
+            "sha256": "42dca9b8f7c5641503f0c6cfc67e2d67e518a306103eaaebe10e5153109ec069"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/direct-strength-immediate-fresh-reload-characters.bin",
+            "sha256": "cccb6fc253014727501ff93f9ba67ca285dda66be9d1b7665022358afb49b090"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/direct-strength-immediate-fresh-reload-techs.bin",
+            "sha256": "ab8d43af037d4f90db62e36b7c8a0acf46b225764dbf9998d76f010c827c6c41"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/direct-strength-immediate-fresh-reload-locals.bin",
+            "sha256": "79d76965460b6f6a919fa46ecd6f1f344a57fb8f843854b13e291399c9231cbb"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "capture": {
+          "path": "local-data/runtime-probe/character-boost-20260929/ds/direct-strength-immediate-fresh-reload.json",
+          "sha256": "5f94752601a2ba263034b744c5ba758c3803be61ba8d6601a3437418a3c8a84a"
+        },
+        "process": {
+          "path": "local-data/runtime-probe/character-boost-20260929/ds/direct-strength-immediate-reload-process.json",
+          "sha256": "ec7b259e30fe05c3ba7e9fe016a61be5b80554f45e8ed30a70f3189e78ae6132"
+        },
+        "comparison": "local-data/runtime-probe/character-boost-20260929/ds/direct-strength-immediate-reload-comparison.json"
+      }
+    },
+    {
+      "id": "character-boost-snes-direct-level3",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-direct-level3.srm",
+        "sha256": "f1d8bfc1b8976e80f100b66551426af4e7387dfbc4e976c24d2e82846eff5a2e",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-direct-level3-reloaded-location.bin",
+            "sha256": "8f304576418150960c2da70319574af6b0d64722e68f5e5338838f6e202eff3c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-direct-level3-reloaded-inventory.bin",
+            "sha256": "5eafad524dd9a6163ef43fb409a9ef21a685a7d22497f459ad08c1ff38534e86"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-direct-level3-reloaded-characters.bin",
+            "sha256": "be547fc6cfb07913613aacaf2fad79d28d3c024bd6a425e0ea4f84375b836a1a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-direct-level3-reloaded-roster.bin",
+            "sha256": "464e38cd15257c19d666c034cea495f3c0b46cca8324283334414ca372782f66"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-direct-level3-reloaded-joined.bin",
+            "sha256": "7d8c5da7fd418379048e430b33dc8ffcda739e44326b8a5d647dc0ad81ed2157"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-direct-level3-reloaded-events.bin",
+            "sha256": "c6c2a688c3514c6d45d0665491d10c3ea4ccc2de4cad1df239c60c61ee53a41f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-direct-level3-reloaded-gold.bin",
+            "sha256": "024cdd25532090727d6b40a7549e7bbd0f5b046e9181adc03c2328abc5f3f259"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-direct-level3-reloaded-names.bin",
+            "sha256": "c5ee6abae92a2eeda5e5dcd57152a35d1762963f2146a05bcaed47c04fb46663"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-direct-level3-reloaded-techs.bin",
+            "sha256": "ab8d43af037d4f90db62e36b7c8a0acf46b225764dbf9998d76f010c827c6c41"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-direct-level3-reloaded-save_count.bin",
+            "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+          },
+          "expected_differences": []
+        }
+      ]
+    },
+    {
+      "id": "character-boost-ds-direct-strength-wood",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/character-boost-20260929/ds/direct-strength-wood-game-saved.sav",
+        "sha256": "c36e03585a042af50b782ef0c66c282b85bfe86d5d00be9197d11c044e53ff32",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/direct-strength-wood-fresh-reload-events.bin",
+            "sha256": "2b5632ab2b1f2df4216b9d7300381e7f37caf8b5f3325b11f701cb8624e0986f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/direct-strength-wood-fresh-reload-inventory.bin",
+            "sha256": "750f938b1ba1661e7db9ca913a75f05dd51ef68aa05270daf9afe3a64f22a07d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/direct-strength-wood-fresh-reload-roster_joined.bin",
+            "sha256": "b93bbbdee170e5573c6a4de9010256620a01e1d7d648c36c51b1aed625f8c9ed"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/direct-strength-wood-fresh-reload-gold.bin",
+            "sha256": "aea75a928024d366bad46f910a92af49893567b615044b87f2387858ed37d149"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/direct-strength-wood-fresh-reload-names.bin",
+            "sha256": "156144b92611aa364bfcb367107b383fe41192bfa3ebc06f1c2e1be31a0c2198"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/direct-strength-wood-fresh-reload-location_primary.bin",
+            "sha256": "a3d2e7bb3cb76d27ab7b55071b42f965fca39d8b5a70702ebb0d53a0c10dfd3e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/direct-strength-wood-fresh-reload-location_secondary.bin",
+            "sha256": "25a717f9c9908468b831d933a82bee093054e9d49ff0604447e05a4fc6356cbf"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/direct-strength-wood-fresh-reload-location_tertiary.bin",
+            "sha256": "42dca9b8f7c5641503f0c6cfc67e2d67e518a306103eaaebe10e5153109ec069"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/direct-strength-wood-fresh-reload-characters.bin",
+            "sha256": "3bc08b689cd3e404a5e42529cb3f47c99a0bbb3e8ee52341730a1a0cc1faa027"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/direct-strength-wood-fresh-reload-techs.bin",
+            "sha256": "ab8d43af037d4f90db62e36b7c8a0acf46b225764dbf9998d76f010c827c6c41"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/direct-strength-wood-fresh-reload-locals.bin",
+            "sha256": "79d76965460b6f6a919fa46ecd6f1f344a57fb8f843854b13e291399c9231cbb"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "capture": {
+          "path": "local-data/runtime-probe/character-boost-20260929/ds/direct-strength-wood-fresh-reload.json",
+          "sha256": "04caf87791b3c9ea8c355a3e455038b382c15fab35d1a2c49520dc00dd94e426"
+        },
+        "process": {
+          "path": "local-data/runtime-probe/character-boost-20260929/ds/direct-strength-wood-reload-process.json",
+          "sha256": "d9d82e2682af0bba217de36952ef6a0533d76bd410426ceafc15feef54b06323"
+        },
+        "comparison": "local-data/runtime-probe/character-boost-20260929/ds/direct-strength-wood-reload-comparison.json"
+      }
+    },
+    {
+      "id": "character-boost-ds-direct-strength-bronze",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/character-boost-20260929/ds/direct-strength-bronze-game-saved.sav",
+        "sha256": "e943317906acdaf3ccc8e069e82afdb9930f9102d543a2f7e97642dcf1364007",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/direct-strength-bronze-fresh-reload-events.bin",
+            "sha256": "2b5632ab2b1f2df4216b9d7300381e7f37caf8b5f3325b11f701cb8624e0986f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/direct-strength-bronze-fresh-reload-inventory.bin",
+            "sha256": "3560214818f28a56ee625734b05569dd7b85b4ef9c8bddc7163aa997dc88746b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/direct-strength-bronze-fresh-reload-roster_joined.bin",
+            "sha256": "b93bbbdee170e5573c6a4de9010256620a01e1d7d648c36c51b1aed625f8c9ed"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/direct-strength-bronze-fresh-reload-gold.bin",
+            "sha256": "aea75a928024d366bad46f910a92af49893567b615044b87f2387858ed37d149"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/direct-strength-bronze-fresh-reload-names.bin",
+            "sha256": "156144b92611aa364bfcb367107b383fe41192bfa3ebc06f1c2e1be31a0c2198"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/direct-strength-bronze-fresh-reload-location_primary.bin",
+            "sha256": "a3d2e7bb3cb76d27ab7b55071b42f965fca39d8b5a70702ebb0d53a0c10dfd3e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/direct-strength-bronze-fresh-reload-location_secondary.bin",
+            "sha256": "25a717f9c9908468b831d933a82bee093054e9d49ff0604447e05a4fc6356cbf"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/direct-strength-bronze-fresh-reload-location_tertiary.bin",
+            "sha256": "42dca9b8f7c5641503f0c6cfc67e2d67e518a306103eaaebe10e5153109ec069"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/direct-strength-bronze-fresh-reload-characters.bin",
+            "sha256": "cccb6fc253014727501ff93f9ba67ca285dda66be9d1b7665022358afb49b090"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/direct-strength-bronze-fresh-reload-techs.bin",
+            "sha256": "ab8d43af037d4f90db62e36b7c8a0acf46b225764dbf9998d76f010c827c6c41"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/direct-strength-bronze-fresh-reload-locals.bin",
+            "sha256": "79d76965460b6f6a919fa46ecd6f1f344a57fb8f843854b13e291399c9231cbb"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "capture": {
+          "path": "local-data/runtime-probe/character-boost-20260929/ds/direct-strength-bronze-fresh-reload.json",
+          "sha256": "ea6987f41fd1e36a92d4e9b65cc492a9f7bc1a5af6693d9b4b8af3d6f334437a"
+        },
+        "process": {
+          "path": "local-data/runtime-probe/character-boost-20260929/ds/direct-strength-bronze-reload-process.json",
+          "sha256": "15d432ba7068223bc7ef4815f05e5ab512855b3eb4efbb97070e37e75a1f0099"
+        },
+        "comparison": "local-data/runtime-probe/character-boost-20260929/ds/direct-strength-bronze-reload-comparison.json"
+      }
+    },
+    {
+      "id": "character-boost-ds-direct-strength-level3",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/character-boost-20260929/ds/direct-strength-level3-game-saved.sav",
+        "sha256": "c916f354bdb0053c5c78b5a187233002a4ea81f68ca9376569cf2b7524e7e678",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/direct-strength-level3-fresh-reload-events.bin",
+            "sha256": "c1ef01c53f25e0cf88d3d3c88ce267e3c93d95d06519e26dda5cf73623e5db91"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/direct-strength-level3-fresh-reload-inventory.bin",
+            "sha256": "013a37fbe48e2f0bda4ab5350c33f77995c646cbd6abc2848ce0c484e4c0e80a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/direct-strength-level3-fresh-reload-roster_joined.bin",
+            "sha256": "b93bbbdee170e5573c6a4de9010256620a01e1d7d648c36c51b1aed625f8c9ed"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/direct-strength-level3-fresh-reload-gold.bin",
+            "sha256": "ca3c9abacd39bbd9b5116e39cb38c500083f814406268ccd1cd40ffafc3825a6"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/direct-strength-level3-fresh-reload-names.bin",
+            "sha256": "156144b92611aa364bfcb367107b383fe41192bfa3ebc06f1c2e1be31a0c2198"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/direct-strength-level3-fresh-reload-location_primary.bin",
+            "sha256": "1ecf9637b78e8b532b18d3630d53a8431ccfc05c84482c533abbcf65d12215aa"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/direct-strength-level3-fresh-reload-location_secondary.bin",
+            "sha256": "97cfe8866c9b219b6044b97a7d11eca2fe92db9c5a8047a26f4f891d5698b9d0"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/direct-strength-level3-fresh-reload-location_tertiary.bin",
+            "sha256": "2a14406ab4dc7895e838cb5c2259f652013e13191658399b62961abb55f34a87"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/direct-strength-level3-fresh-reload-characters.bin",
+            "sha256": "cb93035a4b11899224fe640966fd2012ede312ace94003cd53658f3664188bdf"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/direct-strength-level3-fresh-reload-techs.bin",
+            "sha256": "36e2316c3f75a334e35ce8b23c922b3fff6447b1aed610bf20c03dddfdfc21ef"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/direct-strength-level3-fresh-reload-locals.bin",
+            "sha256": "fde4e8ace1055b4382e005d1a37d42099ab5654b061bf3425e50c07ab3a9233b"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "capture": {
+          "path": "local-data/runtime-probe/character-boost-20260929/ds/direct-strength-level3-fresh-reload.json",
+          "sha256": "6e23bad00a2143c713c79d1f23de508023d6d7ef333ee16b3f673c078ce57d33"
+        },
+        "process": {
+          "path": "local-data/runtime-probe/character-boost-20260929/ds/direct-strength-level3-reload-process.json",
+          "sha256": "7f360f5012fc1306493e2ff1b095740a51b735f592e381bcff0bdd0398364072"
+        },
+        "comparison": "local-data/runtime-probe/character-boost-20260929/ds/direct-strength-level3-reload-comparison.json"
+      }
+    },
+    {
+      "id": "character-boost-ds-return-strength-immediate",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/character-boost-20260929/ds/return-strength-immediate-game-saved.sav",
+        "sha256": "650ed6cc4f37eeca3505a6d577d252c00d96a3a4d8329d28801e11d3e8d7fcb5",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/return-strength-immediate-fresh-reload-events.bin",
+            "sha256": "2b5632ab2b1f2df4216b9d7300381e7f37caf8b5f3325b11f701cb8624e0986f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/return-strength-immediate-fresh-reload-inventory.bin",
+            "sha256": "8576b84bdffd60b17393673f26bd6a5dcb39a232e61376c05c1db4c53eb4800f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/return-strength-immediate-fresh-reload-roster_joined.bin",
+            "sha256": "b93bbbdee170e5573c6a4de9010256620a01e1d7d648c36c51b1aed625f8c9ed"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/return-strength-immediate-fresh-reload-gold.bin",
+            "sha256": "43df2a507426572749dccec9c4f2d24fd69724eefe41a5c6fafdefed9dfaaa22"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/return-strength-immediate-fresh-reload-names.bin",
+            "sha256": "f877d0a13b9894306d3c35960a8f29c9c6d8635ccfdcf99123503fb00cb0cacc"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/return-strength-immediate-fresh-reload-location_primary.bin",
+            "sha256": "a3d2e7bb3cb76d27ab7b55071b42f965fca39d8b5a70702ebb0d53a0c10dfd3e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/return-strength-immediate-fresh-reload-location_secondary.bin",
+            "sha256": "25a717f9c9908468b831d933a82bee093054e9d49ff0604447e05a4fc6356cbf"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/return-strength-immediate-fresh-reload-location_tertiary.bin",
+            "sha256": "42dca9b8f7c5641503f0c6cfc67e2d67e518a306103eaaebe10e5153109ec069"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/return-strength-immediate-fresh-reload-characters.bin",
+            "sha256": "6f4383c3923426b91d24cc8a2f25ca64af5ca5fb7caef40a0a4221b96aa6142b"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/return-strength-immediate-fresh-reload-techs.bin",
+            "sha256": "ab8d43af037d4f90db62e36b7c8a0acf46b225764dbf9998d76f010c827c6c41"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/return-strength-immediate-fresh-reload-locals.bin",
+            "sha256": "79d76965460b6f6a919fa46ecd6f1f344a57fb8f843854b13e291399c9231cbb"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "capture": {
+          "path": "local-data/runtime-probe/character-boost-20260929/ds/return-strength-immediate-fresh-reload.json",
+          "sha256": "a7c307d16913c76b9ce203e9400aeffe243609c7622a6f26c5691df81ddc4638"
+        },
+        "process": {
+          "path": "local-data/runtime-probe/character-boost-20260929/ds/return-strength-immediate-reload-process.json",
+          "sha256": "bcf17f5c74760b349187d0bd7191a1b834e645b548d84a5cbce876a27d2e1cc6"
+        },
+        "comparison": "local-data/runtime-probe/character-boost-20260929/ds/return-strength-immediate-reload-comparison.json"
+      }
+    },
+    {
+      "id": "character-boost-snes-return-immediate",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-return-immediate.srm",
+        "sha256": "384a4f80f4d9588d4fc4757054c3b02f49d79fb226151142ccf3290ceef053a7",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-return-immediate-reloaded-location.bin",
+            "sha256": "8f304576418150960c2da70319574af6b0d64722e68f5e5338838f6e202eff3c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-return-immediate-reloaded-inventory.bin",
+            "sha256": "8e03be71cd42c9674c0e14b473293b77634f909339719fc1d3155b4f38556ccb"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-return-immediate-reloaded-characters.bin",
+            "sha256": "2a16930e07721855621e5f1296b90606f1b34b9c194473b2c8d3af2534266517"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-return-immediate-reloaded-roster.bin",
+            "sha256": "464e38cd15257c19d666c034cea495f3c0b46cca8324283334414ca372782f66"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-return-immediate-reloaded-joined.bin",
+            "sha256": "7d8c5da7fd418379048e430b33dc8ffcda739e44326b8a5d647dc0ad81ed2157"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-return-immediate-reloaded-events.bin",
+            "sha256": "c6c2a688c3514c6d45d0665491d10c3ea4ccc2de4cad1df239c60c61ee53a41f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-return-immediate-reloaded-gold.bin",
+            "sha256": "9ec8f0a493cc26fad45d291e9d80c9eede36d140d94e7337ede6f3f02e0e46b9"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-return-immediate-reloaded-names.bin",
+            "sha256": "98a5530c9355aedbf1469dcdcddc45b875c1c3b503669ed4d3c7d4d1ac1a081a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-return-immediate-reloaded-techs.bin",
+            "sha256": "36e2316c3f75a334e35ce8b23c922b3fff6447b1aed610bf20c03dddfdfc21ef"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-return-immediate-reloaded-save_count.bin",
+            "sha256": "4d7b3ef7300acf70c892d8327db8272f54434adbc61a4e130a563cb59a0d0f47"
+          },
+          "expected_differences": []
+        }
+      ]
+    },
+    {
+      "id": "character-boost-snes-return-recomputed",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-return-recomputed.srm",
+        "sha256": "0fce8f61b1bef55ebdf51db344b237ebe7c4dbfbe3d3cad31140906800476f84",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-return-recomputed-reloaded-location.bin",
+            "sha256": "8f304576418150960c2da70319574af6b0d64722e68f5e5338838f6e202eff3c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-return-recomputed-reloaded-inventory.bin",
+            "sha256": "8e03be71cd42c9674c0e14b473293b77634f909339719fc1d3155b4f38556ccb"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-return-recomputed-reloaded-characters.bin",
+            "sha256": "2a16930e07721855621e5f1296b90606f1b34b9c194473b2c8d3af2534266517"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-return-recomputed-reloaded-roster.bin",
+            "sha256": "464e38cd15257c19d666c034cea495f3c0b46cca8324283334414ca372782f66"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-return-recomputed-reloaded-joined.bin",
+            "sha256": "7d8c5da7fd418379048e430b33dc8ffcda739e44326b8a5d647dc0ad81ed2157"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-return-recomputed-reloaded-events.bin",
+            "sha256": "c6c2a688c3514c6d45d0665491d10c3ea4ccc2de4cad1df239c60c61ee53a41f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-return-recomputed-reloaded-gold.bin",
+            "sha256": "9ec8f0a493cc26fad45d291e9d80c9eede36d140d94e7337ede6f3f02e0e46b9"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-return-recomputed-reloaded-names.bin",
+            "sha256": "98a5530c9355aedbf1469dcdcddc45b875c1c3b503669ed4d3c7d4d1ac1a081a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-return-recomputed-reloaded-techs.bin",
+            "sha256": "36e2316c3f75a334e35ce8b23c922b3fff6447b1aed610bf20c03dddfdfc21ef"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-return-recomputed-reloaded-save_count.bin",
+            "sha256": "dc0e9c3658a1a3ed1ec94274d8b19925c93e1abb7ddba294923ad9bde30f8cb8"
+          },
+          "expected_differences": []
+        }
+      ]
+    },
+    {
+      "id": "character-boost-ds-return-strength-wood",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/character-boost-20260929/ds/return-strength-wood-game-saved.sav",
+        "sha256": "d577d89dc660da0e4d6271b50c5f58a9bd4fea4dd097b1a75364df07100f11db",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/return-strength-wood-fresh-reload-events.bin",
+            "sha256": "2b5632ab2b1f2df4216b9d7300381e7f37caf8b5f3325b11f701cb8624e0986f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/return-strength-wood-fresh-reload-inventory.bin",
+            "sha256": "c2ab0e8e465fc0925f4894845fd7ea37cacbeb941df96f775154c881e9364c91"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/return-strength-wood-fresh-reload-roster_joined.bin",
+            "sha256": "b93bbbdee170e5573c6a4de9010256620a01e1d7d648c36c51b1aed625f8c9ed"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/return-strength-wood-fresh-reload-gold.bin",
+            "sha256": "43df2a507426572749dccec9c4f2d24fd69724eefe41a5c6fafdefed9dfaaa22"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/return-strength-wood-fresh-reload-names.bin",
+            "sha256": "f877d0a13b9894306d3c35960a8f29c9c6d8635ccfdcf99123503fb00cb0cacc"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/return-strength-wood-fresh-reload-location_primary.bin",
+            "sha256": "a3d2e7bb3cb76d27ab7b55071b42f965fca39d8b5a70702ebb0d53a0c10dfd3e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/return-strength-wood-fresh-reload-location_secondary.bin",
+            "sha256": "25a717f9c9908468b831d933a82bee093054e9d49ff0604447e05a4fc6356cbf"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/return-strength-wood-fresh-reload-location_tertiary.bin",
+            "sha256": "42dca9b8f7c5641503f0c6cfc67e2d67e518a306103eaaebe10e5153109ec069"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/return-strength-wood-fresh-reload-characters.bin",
+            "sha256": "f984d51bc26cbc292b8351299c11e809a5a8d50b8eb19f706edd6ab83ce60305"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/return-strength-wood-fresh-reload-techs.bin",
+            "sha256": "ab8d43af037d4f90db62e36b7c8a0acf46b225764dbf9998d76f010c827c6c41"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/return-strength-wood-fresh-reload-locals.bin",
+            "sha256": "79d76965460b6f6a919fa46ecd6f1f344a57fb8f843854b13e291399c9231cbb"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "capture": {
+          "path": "local-data/runtime-probe/character-boost-20260929/ds/return-strength-wood-fresh-reload.json",
+          "sha256": "05f231fd6e2136bbc33785c9a14622d37c519a02fb58b1d4cfa7568004168d7c"
+        },
+        "process": {
+          "path": "local-data/runtime-probe/character-boost-20260929/ds/return-strength-wood-reload-process.json",
+          "sha256": "735f5104aed7abdc1955f5ef547f3e9f2e2efac306a9e9dd74a478a1c4dc386f"
+        },
+        "comparison": "local-data/runtime-probe/character-boost-20260929/ds/return-strength-wood-reload-comparison.json"
+      }
+    },
+    {
+      "id": "character-boost-ds-return-strength-bronze",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/character-boost-20260929/ds/return-strength-bronze-game-saved.sav",
+        "sha256": "ea5d5187356b290886e447bae5cdda7aaeb95ebd5caa1e0da36089d81f641df4",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/return-strength-bronze-fresh-reload-events.bin",
+            "sha256": "2b5632ab2b1f2df4216b9d7300381e7f37caf8b5f3325b11f701cb8624e0986f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/return-strength-bronze-fresh-reload-inventory.bin",
+            "sha256": "8576b84bdffd60b17393673f26bd6a5dcb39a232e61376c05c1db4c53eb4800f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/return-strength-bronze-fresh-reload-roster_joined.bin",
+            "sha256": "b93bbbdee170e5573c6a4de9010256620a01e1d7d648c36c51b1aed625f8c9ed"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/return-strength-bronze-fresh-reload-gold.bin",
+            "sha256": "43df2a507426572749dccec9c4f2d24fd69724eefe41a5c6fafdefed9dfaaa22"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/return-strength-bronze-fresh-reload-names.bin",
+            "sha256": "f877d0a13b9894306d3c35960a8f29c9c6d8635ccfdcf99123503fb00cb0cacc"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/return-strength-bronze-fresh-reload-location_primary.bin",
+            "sha256": "a3d2e7bb3cb76d27ab7b55071b42f965fca39d8b5a70702ebb0d53a0c10dfd3e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/return-strength-bronze-fresh-reload-location_secondary.bin",
+            "sha256": "25a717f9c9908468b831d933a82bee093054e9d49ff0604447e05a4fc6356cbf"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/return-strength-bronze-fresh-reload-location_tertiary.bin",
+            "sha256": "42dca9b8f7c5641503f0c6cfc67e2d67e518a306103eaaebe10e5153109ec069"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/return-strength-bronze-fresh-reload-characters.bin",
+            "sha256": "6f4383c3923426b91d24cc8a2f25ca64af5ca5fb7caef40a0a4221b96aa6142b"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/return-strength-bronze-fresh-reload-techs.bin",
+            "sha256": "ab8d43af037d4f90db62e36b7c8a0acf46b225764dbf9998d76f010c827c6c41"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/return-strength-bronze-fresh-reload-locals.bin",
+            "sha256": "79d76965460b6f6a919fa46ecd6f1f344a57fb8f843854b13e291399c9231cbb"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "capture": {
+          "path": "local-data/runtime-probe/character-boost-20260929/ds/return-strength-bronze-fresh-reload.json",
+          "sha256": "35ef1dc7f2428fcdfc1cb3595ec4a324272237e1caf48ce9ce725dfab0ba85d3"
+        },
+        "process": {
+          "path": "local-data/runtime-probe/character-boost-20260929/ds/return-strength-bronze-reload-process.json",
+          "sha256": "8fa833f984a35ca89205d3515d46c2337379fb7297f2d3788b7cc2766036cfaf"
+        },
+        "comparison": "local-data/runtime-probe/character-boost-20260929/ds/return-strength-bronze-reload-comparison.json"
+      }
+    },
+    {
+      "id": "character-boost-snes-return-level4",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-return-level4.srm",
+        "sha256": "2be3eabf818af22c974dfe9dc128ea136a533227cf4793664285aec86705bd2f",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-return-level4-reloaded-location.bin",
+            "sha256": "8f304576418150960c2da70319574af6b0d64722e68f5e5338838f6e202eff3c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-return-level4-reloaded-inventory.bin",
+            "sha256": "a40a58c97286f6022a1ba1feba1d8a0ff04f2514ff070c0384dc1af382ef27ee"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-return-level4-reloaded-characters.bin",
+            "sha256": "5bf9c7a1a24dca36650b2ecc757e1665bf46c4da1e1b48195956764c281dca3e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-return-level4-reloaded-roster.bin",
+            "sha256": "464e38cd15257c19d666c034cea495f3c0b46cca8324283334414ca372782f66"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-return-level4-reloaded-joined.bin",
+            "sha256": "7d8c5da7fd418379048e430b33dc8ffcda739e44326b8a5d647dc0ad81ed2157"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-return-level4-reloaded-events.bin",
+            "sha256": "c6c2a688c3514c6d45d0665491d10c3ea4ccc2de4cad1df239c60c61ee53a41f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-return-level4-reloaded-gold.bin",
+            "sha256": "01ac26723cbcba804b62c46419db1c078912c2905c421b5be95ed5b3523cb78b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-return-level4-reloaded-names.bin",
+            "sha256": "98a5530c9355aedbf1469dcdcddc45b875c1c3b503669ed4d3c7d4d1ac1a081a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-return-level4-reloaded-techs.bin",
+            "sha256": "36e2316c3f75a334e35ce8b23c922b3fff6447b1aed610bf20c03dddfdfc21ef"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-return-level4-reloaded-save_count.bin",
+            "sha256": "c555eab45d08845ae9f10d452a99bfcb06f74a50b988fe7e48dd323789b88ee3"
+          },
+          "expected_differences": []
+        }
+      ]
+    },
+    {
+      "id": "character-boost-ds-return-strength-level4",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/character-boost-20260929/ds/return-strength-level4-game-saved.sav",
+        "sha256": "818641786ac8011bc883d801ed28ba4d2dbbc7112d5e7eb06ed40966993a3e23",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/return-strength-level4-fresh-reload-events.bin",
+            "sha256": "c1ef01c53f25e0cf88d3d3c88ce267e3c93d95d06519e26dda5cf73623e5db91"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/return-strength-level4-fresh-reload-inventory.bin",
+            "sha256": "0c8c22574e9d01b17254a7bb0494a142d7491a369ccd3a8015f322f5c55a53a9"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/return-strength-level4-fresh-reload-roster_joined.bin",
+            "sha256": "b93bbbdee170e5573c6a4de9010256620a01e1d7d648c36c51b1aed625f8c9ed"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/return-strength-level4-fresh-reload-gold.bin",
+            "sha256": "1e519a0f4e05231d251a874a82f8713e432328d9aa7f26c193d2773f9023b222"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/return-strength-level4-fresh-reload-names.bin",
+            "sha256": "f877d0a13b9894306d3c35960a8f29c9c6d8635ccfdcf99123503fb00cb0cacc"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/return-strength-level4-fresh-reload-location_primary.bin",
+            "sha256": "1ecf9637b78e8b532b18d3630d53a8431ccfc05c84482c533abbcf65d12215aa"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/return-strength-level4-fresh-reload-location_secondary.bin",
+            "sha256": "97cfe8866c9b219b6044b97a7d11eca2fe92db9c5a8047a26f4f891d5698b9d0"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/return-strength-level4-fresh-reload-location_tertiary.bin",
+            "sha256": "2a14406ab4dc7895e838cb5c2259f652013e13191658399b62961abb55f34a87"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/return-strength-level4-fresh-reload-characters.bin",
+            "sha256": "cfafe6b33d78b5a1c10aba6da7cbe223631292313d39d4197284cee409b318e9"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/return-strength-level4-fresh-reload-techs.bin",
+            "sha256": "36e2316c3f75a334e35ce8b23c922b3fff6447b1aed610bf20c03dddfdfc21ef"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/character-boost-20260929/ds/return-strength-level4-fresh-reload-locals.bin",
+            "sha256": "fde4e8ace1055b4382e005d1a37d42099ab5654b061bf3425e50c07ab3a9233b"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "capture": {
+          "path": "local-data/runtime-probe/character-boost-20260929/ds/return-strength-level4-fresh-reload.json",
+          "sha256": "666ed806b575a051a79b58c7ada30a855eab5627ea7be9ccc45ccc6420c37f05"
+        },
+        "process": {
+          "path": "local-data/runtime-probe/character-boost-20260929/ds/return-strength-level4-reload-process.json",
+          "sha256": "03ceb4d4273e68200b6e5838e10a94f8ba5cc258b7e8545e8cd558dbf5813a77"
+        },
+        "comparison": "local-data/runtime-probe/character-boost-20260929/ds/return-strength-level4-reload-comparison.json"
+      }
+    }
+  ]
+}

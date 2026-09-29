@@ -79,6 +79,14 @@ Crono/Marle fields, mapped equipment and technique state match the corresponding
 native controls. The broader character
 behavior families and story ownership remain separately bounded.
 
+The [permanent strength block](../implementation/character-boost-validation.md)
+adds ordinary native Crono boost consumption, boosted/unboosted controls through
+levels 3/4, weapon recomputation, both direct conversions and both actual
+game-written returns. Its 32 normal-save/fresh-reload pairs cover both control
+states and converted routes; boosted checkpoints retain the measured effect.
+Other items, accessories, caps and characters remain open; no
+new field or progression write ownership follows.
+
 Default forward ordinary inventory merging retains items absent from the source;
 the opt-in `source_inventory`, Cathedral, and rescue profiles use exact source ordinary
 counts in both directions. Both directions retain template key items. Tech state transfers as one coupled unit

@@ -27,6 +27,14 @@
     {
       "path": "data/early_party_runtime_validation.json",
       "sha256": "21c55851b6f148b7fb4c771266119ae1f291738d6364a06a5ff97fbb0b9d12b8"
+    },
+    {
+      "path": "data/character_boost_static_evidence.json",
+      "sha256": "4852a59d3efdba78797e08da5af07d818307ee0d561f1a8685bacce13f6d525e"
+    },
+    {
+      "path": "data/character_boost_runtime_validation.json",
+      "sha256": "6b65189fef96f0f6e807e4f02dd7381bf1f8f8b726bc84e489749fa3c521c344"
     }
   ],
   "common_protocol": [
@@ -45,9 +53,10 @@
       "existing_evidence": [
         "Native DS Crono level2\u21923 is recorded in character_progression_validation.json.",
         "Returned SNES Lucca level4\u21925 is recorded in converted_gameplay_validation.json, with the manually positioned DS ancestry qualification.",
-        "The September 29 early-party block records incidental direct level2-to-3 and returned SNES Crono level3-to-4 growth, distinguishing retained current MP from increased maximum MP through unhealed save/reload. This does not close controlled later growth or permanent-boost retention."
+        "The September 29 early-party block records incidental direct level2-to-3 and returned SNES Crono level3-to-4 growth, distinguishing retained current MP from increased maximum MP through unhealed save/reload. This does not close controlled later growth or permanent-boost retention.",
+        "September29 permanent-strength block: matched native boosted/unboosted Crono siblings grow2-to-3-to-4; both direct conversions grow2-to-3 and both actual game-written returns grow3-to-4. Normal-save/fresh-reload endpoints match originating native full Crono stats, HP/MP maxima and mapped equipment. This low-level Crono case does not close other characters or later thresholds."
       ],
-      "next_experiment": "Use a naturally played early party near an EXP threshold; win one measured battle, then a second level-up after normal reload.",
+      "next_experiment": "Extend controlled native and both-direction growth to another early-party character and later thresholds, retaining distinct current/max HP/MP and permanent inputs.",
       "acceptance": [
         "Level and EXP countdown agree with native results; base and effective HP/MP remain distinct.",
         "No source stat boosts disappear after recomputation, and the next threshold persists through both reloads."
@@ -57,7 +66,8 @@
         "Both direct conversions and actual game-written reverse ancestry"
       ],
       "status": "open",
-      "runtime_validation": "data/early_party_runtime_validation.json"
+      "runtime_validation": "data/early_party_runtime_validation.json",
+      "strength_runtime_validation": "data/character_boost_runtime_validation.json"
     },
     {
       "id": "permanent-stat-boosts",
@@ -65,9 +75,10 @@
       "behavior": "Consumed stat boosts survive equipment changes, level growth and round-trip conversion.",
       "existing_evidence": [
         "Six growth-baseline fields have independent mapping evidence.",
-        "Power Tab/Strength Capsule pickup and repeat-denial evidence exists; pickup is not evidence of consuming it or retaining its effect."
+        "Power Tab/Strength Capsule pickup and repeat-denial evidence exists; pickup is not evidence of consuming it or retaining its effect.",
+        "September29: one naturally obtained Power Tab/Strength Capsule consumed on native Crono increments permanent power baseline5-to-6. Matched boosted/unboosted siblings establish the difference through levels3/4. Boosted native and converted checkpoints retain the effect and item absence through sword recomputation, both direct directions and actual game-written returns. All32 normal-save/fresh-reload pairs pass their declared expectations; other stat items, strength-bonus equipment and caps remain unclaimed."
       ],
-      "next_experiment": "Consume one naturally obtained mapped stat item on a native control; convert, change equipment and level up.",
+      "next_experiment": "Choose another naturally obtained shared stat item, independently trace its effect and cap gate, then measure isolated use, recomputation, growth and actual returns on matched native controls.",
       "acceptance": [
         "Exactly one bag item is consumed and only the expected baseline/stat changes occur.",
         "The boost remains after equipment recomputation, level-up and fresh reload in each direction."
@@ -76,7 +87,8 @@
         "Naturally obtained item and isolated pre-use save",
         "Reviewed item-effect baseline and cap behavior"
       ],
-      "status": "open"
+      "status": "open",
+      "runtime_validation": "data/character_boost_runtime_validation.json"
     },
     {
       "id": "hp-accessories",
@@ -106,7 +118,8 @@
         "Source-exact ordinary inventory and representable loadouts are implemented; this alone does not prove every runtime equip/remove path.",
         "September 28 package: Native SNES purchase/equip of one Iron Blade conserves bag-plus-equipped quantities: purchased02 enters bag then equips, and old01 returns to bag. Attack cache9\u219211; the settled merchant interaction separately changes trial55:84\u219295. No isolated equip reload or converted comparison is claimed.",
         "September 28 package: Native DS Bronze Blade is the shared item02 at350G; purchase/equip conserves bag-plus-equipped quantities and attack9\u219211. The settled Sorry dialogue retains trial55DD and all events. The different SNES choice/history is not compared as equal; immediate isolated reload and converted actions remain open.",
-        "September 29 native controls, both direct Aura routes and both actual game-written Aura returns exercise Crono sword02-to-01-to-02 with each endpoint normally saved and freshly reloaded. Bag-plus-equipped totals conserve one of each weapon. Multi-character exchange and accessories remain open."
+        "September 29 native controls, both direct Aura routes and both actual game-written Aura returns exercise Crono sword02-to-01-to-02 with each endpoint normally saved and freshly reloaded. Bag-plus-equipped totals conserve one of each weapon. Multi-character exchange and accessories remain open.",
+        "September29 permanent-strength block repeats conserved Crono sword02-to-01-to-02 cycles with boosted/unboosted native level2 controls, direct level2 routes and actual level3 returns. Returned Wood attack12 follows the frozen formula; restored sword02 stats match native level3. No additional native level3 Wood action/reload is claimed. Multi-character exchange and accessories remain open."
       ],
       "next_experiment": "With a spare copy and two compatible characters, equip/remove/swap one shared item before and after conversion.",
       "acceptance": [
@@ -119,7 +132,8 @@
       ],
       "status": "open",
       "native_controls": "data/early_party_equipment_controls.json",
-      "runtime_validation": "data/early_party_runtime_validation.json"
+      "runtime_validation": "data/early_party_runtime_validation.json",
+      "strength_runtime_validation": "data/character_boost_runtime_validation.json"
     },
     {
       "id": "single-tech-learning",
@@ -372,8 +386,8 @@
     }
   ],
   "execution_order": [
-    "The bounded early-party learning/use and single-character sword block is complete. Continue with controlled later growth and multi-character or participant-change contrasts; broader families remain open.",
-    "Use naturally obtained stat items and HP accessories to test recomputation and persistent boosts.",
+    "The bounded early-party learning/use and low-stat Crono strength-retention blocks are complete. Continue with other character/equipment/participant contrasts; all broader behavior families remain open.",
+    "Use another naturally obtained stat item and HP accessories to extend recomputation and permanent-effect coverage beyond the measured Crono strength case.",
     "Advance campaign evidence to magic access, later characters and rock techniques; do not synthesize those prerequisites.",
     "Close remaining equipment-effect families and later caps, then reproduce the claimed subset on independent saves."
   ],

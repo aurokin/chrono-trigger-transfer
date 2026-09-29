@@ -43,6 +43,9 @@ validation results do not establish that gameplay has been tested.
 - [Early-party runtime validation](implementation/early-party-runtime-validation.md):
   converted Cyclone/Aura/Aura Whirl learning and use, native sword controls,
   saved weapon exchanges and actual game-written return trips.
+- [Permanent strength boost validation](implementation/character-boost-validation.md):
+  ordinary item consumption, native sibling controls, weapon recomputation,
+  growth through levels 3/4, both actual return trips and 32 save/reload pairs.
 - [Name-codec validation](implementation/name-codec-validation.md): blank-name
   dialogue failures, platform-specific encoding and corrected runtime gates.
 

@@ -1,0 +1,394 @@
+{
+  "version": 1,
+  "date": "2026-09-29",
+  "task": "CT-023",
+  "scope": "Independent static contract for one low-stat Crono Power Tab / Strength Capsule effect, equipment recomputation and subsequent growth in the inspected US games. Runtime acceptance is recorded separately; cap and other-character behavior remain unclaimed.",
+  "item": {
+    "snes_id": 205,
+    "snes_name": "Power Tab",
+    "ds_id": 16401,
+    "ds_name": "Strength Capsule"
+  },
+  "review": {
+    "path": "local-data/runtime-probe/character-boost-20260929/contract-audit/strength-static-contract-v2.json",
+    "sha256": "c3e374c7bb3ff92c20c932e174028e771d73a7dacf6cbe44f1e26fc92ecb7ecf"
+  },
+  "method_review": {
+    "path": "local-data/runtime-probe/character-boost-20260929/contract-audit/acceptance-method-review-v1.json",
+    "sha256": "05fe9592cc11e544044aa79dee9e3719bdbef54bbc5621315c0f3a9789f49b5a"
+  },
+  "roms": [
+    {
+      "path": "local-data/roms/chrono-trigger/snes/Chrono Trigger (USA) [SNES].sfc",
+      "sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9"
+    },
+    {
+      "path": "local-data/roms/chrono-trigger/ds/Chrono Trigger (USA) (En,Fr) [NDS].nds",
+      "sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5"
+    }
+  ],
+  "fields": {
+    "SNES": {
+      "record_stride": "0x50",
+      "Crono_live_record": "7E2600",
+      "base_power": "record+0B",
+      "permanent_growth_baseline": "record+2F",
+      "effective_power": "record+36",
+      "attack": "record+3D",
+      "level": "record+12"
+    },
+    "DS": {
+      "record_stride": "0x60",
+      "record_address": "02072088 + 088C + character_id*60",
+      "base_power": "record+12",
+      "permanent_growth_baseline": "record+3E",
+      "effective_power": "record+44",
+      "attack": "record+4B",
+      "level": "record+19"
+    }
+  },
+  "findings": [
+    "SNES item CD selects mode1; FFCF2B+1=0 and FFCF32+1=99. Selected target is valid when menu-copy base power +0B is below99. C2B2FC increments base power; C2B303..30B increments baseline +2F if below99; then recomputes equipment and removes one item. The annotated eligibility comment is reversed: nonzero0DBC authorizes use, not denial.",
+    "DS descriptor 4011 is 02 0B 01 00. Overlay12 recognizes4011 and sets per-target strength effect word+4 to1. Target validator copies a0x60 record at SP+0C and tests SP+50 (effective record+44) below99. Valid use removes one item, maps menu index through0203F180, then calls0202B3D4 with delta1.",
+    "DS0202B3D4 increments object+8CA+id*60 (record+3E), bounds stored byte at99, then calls0202B9A8. That recomputes base+12 from baseline+3E plus floor(rate*(level-1)/100), capped99; then recalculates equipment and commits effective stats. Native low-stat valid delta1 avoids byte-overflow branches; no generalized arithmetic claim for invalid injected values.",
+    "Both pinned growth tables are byte-identical. Crono power growth coefficient140 gives floor(140*(level-1)/100). SNES C1F630 applies this to permanent+2F and writes base+0B; later cap99. DS battle caller0213044C checks participants, loops level thresholds, and calls0202B9A8 after actual growth. No new KO/readiness acceptance is inferred.",
+    "Both sword01/02 power records are byte-identical and have power3/7. Crono normal menu attack is floor((5*weaponPower+12*effectivePower)/9), capped255. Attack is a derived integer, not the permanent boost. Speed accessory95/3001 descriptor/effect corroborates speed+1 with no power bonus.",
+    "Both existing conversion planners already emit baseline_power as well as base_power. Runtime acceptance still requires measured ordinary consumption, game-written source ancestry and preservation through the actual route; static field mapping alone is insufficient."
+  ],
+  "primary_spans": [
+    {
+      "binary": "snes",
+      "start": "0xc2b200",
+      "end_exclusive": "0xc2b249",
+      "sha256": "6729f845cb356f84511baaf0147a5b33f2fdc9bc419bf3c7c3a1fbd0d9eb1c8a",
+      "meaning": "Power Tab selection and valid-target apply/consume call order"
+    },
+    {
+      "binary": "snes",
+      "start": "0xc2b275",
+      "end_exclusive": "0xc2b353",
+      "sha256": "a9defa92ccd7c7e033f46c4de71e4ce98d6c06ca75ef5001c511a9e38c03c4a8",
+      "meaning": "Eligibility, base and permanent writes, recomputation and item consumption"
+    },
+    {
+      "binary": "snes",
+      "start": "0xffcf2b",
+      "end_exclusive": "0xffcf3a",
+      "sha256": "5b35744d71ee529c7dfb13208eee706ab64563a60f42f8451a9dbe115e23f9f9",
+      "meaning": "Stat offset and cap tables"
+    },
+    {
+      "binary": "snes",
+      "start": "0xc28820",
+      "end_exclusive": "0xc28861",
+      "sha256": "33d0a60b77140435870a6cdce9fb14a94e99229dce268ae60f3122d574853bb1",
+      "meaning": "Selected character record and menu buffer"
+    },
+    {
+      "binary": "snes",
+      "start": "0xc1f630",
+      "end_exclusive": "0xc1f688",
+      "sha256": "68b753c08bb29d4356dcd6bbe2fe289c2c4d186569dadc6de2af2a0336808a65",
+      "meaning": "Strength level growth"
+    },
+    {
+      "binary": "snes",
+      "start": "0xc1f791",
+      "end_exclusive": "0xc1f7b9",
+      "sha256": "520c4b899ec7b3a3592ae81f2df7baccd5ad06db20568bbe8ba5ee859e8ed88e",
+      "meaning": "Stat caps after growth"
+    },
+    {
+      "binary": "snes",
+      "start": "0xcc25fa",
+      "end_exclusive": "0xcc262b",
+      "sha256": "4b58cdfe446829c6a0344b4cec48cc383758cebd6e4799b67f1a88bda76c6145",
+      "meaning": "Seven stat-growth rows"
+    },
+    {
+      "binary": "snes",
+      "start": "0xc29137",
+      "end_exclusive": "0xc29223",
+      "sha256": "72a1c675f0087d82ece9728d15350f3840101fc776a415f8a0181f9a118c399a",
+      "meaning": "Menu recomputation and Crono attack"
+    },
+    {
+      "binary": "snes",
+      "start": "0xc29261",
+      "end_exclusive": "0xc292f4",
+      "sha256": "5b222285efe5f93becd90c85b3fe9728868840a3606079140a79eaf3a58dc166",
+      "meaning": "Equipment accumulation"
+    },
+    {
+      "binary": "snes",
+      "start": "0xc28881",
+      "end_exclusive": "0xc28900",
+      "sha256": "dfed6d34268b08c4347a2a1366f9e3455ad1bf6671dcf11ab89127b17d4d1916",
+      "meaning": "Item classification and descriptor addressing"
+    },
+    {
+      "binary": "snes",
+      "start": "0xc2992b",
+      "end_exclusive": "0xc29969",
+      "sha256": "f20a742968aeba1073e3205fa4fd96d954c89137468993366803d66754d6a7d7",
+      "meaning": "Menu item effect and power lookup"
+    },
+    {
+      "binary": "snes",
+      "start": "0xffcf0e",
+      "end_exclusive": "0xffcf2b",
+      "sha256": "d5252063f9e00aaeb918dde14fa11313f3dd80e8129d5d7fe23a9fb12e518b9a",
+      "meaning": "Item descriptor bases and strides"
+    },
+    {
+      "binary": "snes",
+      "start": "0xcc0267",
+      "end_exclusive": "0xcc0271",
+      "sha256": "3345bd3f85e7955d596b98ae138bb122258b570865e50ddd22b4c1b209fa0dc1",
+      "meaning": "Sword 01/02 power descriptors"
+    },
+    {
+      "binary": "snes",
+      "start": "0xcc0530",
+      "end_exclusive": "0xcc0534",
+      "sha256": "0f8bb9f45a4ee210ca118ba9feb1528f6ff045dfc753e3dfadde5f82ec0719b9",
+      "meaning": "Accessory 95 secondary descriptor"
+    },
+    {
+      "binary": "snes",
+      "start": "0xcc29d9",
+      "end_exclusive": "0xcc29db",
+      "sha256": "d2dbb1d582f0029c27ccaa9b62186a1d8e3af5daba05f629e4b13b3741f3795b",
+      "meaning": "Accessory effect 1: speed +1, no power bonus"
+    },
+    {
+      "binary": "arm9",
+      "start": "0x202b1e4",
+      "end_exclusive": "0x202b1f8",
+      "sha256": "70b83ce425114d581d98cbaa96fa6e8484328e20784ba2d31570b73059d49d79",
+      "meaning": "Character pointer"
+    },
+    {
+      "binary": "arm9",
+      "start": "0x202b3d4",
+      "end_exclusive": "0x202b40c",
+      "sha256": "5d9bf440088d629102c22a7aa60dd93cc4b4730321bf611177ad81293715ca11",
+      "meaning": "Permanent strength increment and recomputation"
+    },
+    {
+      "binary": "arm9",
+      "start": "0x202b9a8",
+      "end_exclusive": "0x202ba08",
+      "sha256": "d875889c1fa99b53554753574096959cbe17edca3ce107b61a738af7871a937d",
+      "meaning": "Baseline plus level-growth power"
+    },
+    {
+      "binary": "arm9",
+      "start": "0x202bb54",
+      "end_exclusive": "0x202bba0",
+      "sha256": "6a5aa42f4fdda6069081fed4fe97e74fe97ae712fbe2eecc52fb8d990de4048f",
+      "meaning": "Equipment recompute/commit calls and growth pointers"
+    },
+    {
+      "binary": "arm9",
+      "start": "0x202b5e8",
+      "end_exclusive": "0x202b65c",
+      "sha256": "4685ad53893777da04b91ba1c0a27a24f4f1aa81d9c6e813e12a6c5d00b89adb",
+      "meaning": "Base to equipped-stat scratch"
+    },
+    {
+      "binary": "arm9",
+      "start": "0x202b76c",
+      "end_exclusive": "0x202b894",
+      "sha256": "59ea0271081e4d2dca09e21581a0bca42ea1358635d5ced9fa38eab594a8c46b",
+      "meaning": "Equipment effects and Crono attack"
+    },
+    {
+      "binary": "arm9",
+      "start": "0x202bdb4",
+      "end_exclusive": "0x202be5c",
+      "sha256": "1bd2ddf26dc10a9ec770509b595c398944c55885fc64bb500d658bdae2a9f86f",
+      "meaning": "Equipped-stat commit"
+    },
+    {
+      "binary": "arm9",
+      "start": "0x202be8c",
+      "end_exclusive": "0x202bf50",
+      "sha256": "7d46429f86ddb42989be606adfd2d52cb06dc560a1bf6b0339cbeeb65dd0cc07",
+      "meaning": "Level threshold and growth dispatch"
+    },
+    {
+      "binary": "overlay3",
+      "start": "0x2130410",
+      "end_exclusive": "0x213058c",
+      "sha256": "3ad9b339a4cd90b3aa1d1c05af95733a9324b0109e374f90c38870dc23c9b903",
+      "meaning": "Battle reward level-up and subsequent stat recomputation"
+    },
+    {
+      "binary": "arm9",
+      "start": "0x202c3bc",
+      "end_exclusive": "0x202c454",
+      "sha256": "7c76882843ed3ae61d4d69a69cd9e2e0b1bc942db1acc87053d0820ce521f6e8",
+      "meaning": "Inventory removal"
+    },
+    {
+      "binary": "arm9",
+      "start": "0x20402ec",
+      "end_exclusive": "0x20402fc",
+      "sha256": "d6479d08271a499df1b2a2886582fffe23030ebc2d1d59647dcaefbd01e8ce49",
+      "meaning": "Weapon descriptor lookup"
+    },
+    {
+      "binary": "arm9",
+      "start": "0x2040338",
+      "end_exclusive": "0x2040348",
+      "sha256": "854d6a420f23af40b1c5e5c0daecbc4c3e7706cbc35f228e80e8f8f6a63ca37c",
+      "meaning": "Consumable descriptor lookup"
+    },
+    {
+      "binary": "arm9",
+      "start": "0x205fef4",
+      "end_exclusive": "0x205fef8",
+      "sha256": "ba5a46ecf4b94522b75ad86251d8105821a7bfaa952b0a132d3ab213fbba4909",
+      "meaning": "Strength Capsule descriptor 4011"
+    },
+    {
+      "binary": "arm9",
+      "start": "0x205513d",
+      "end_exclusive": "0x205516e",
+      "sha256": "4b58cdfe446829c6a0344b4cec48cc383758cebd6e4799b67f1a88bda76c6145",
+      "meaning": "Seven stat-growth rows"
+    },
+    {
+      "binary": "arm9",
+      "start": "0x2060881",
+      "end_exclusive": "0x206088b",
+      "sha256": "3345bd3f85e7955d596b98ae138bb122258b570865e50ddd22b4c1b209fa0dc1",
+      "meaning": "Sword 01/02 power descriptors"
+    },
+    {
+      "binary": "arm9",
+      "start": "0x2060028",
+      "end_exclusive": "0x206002c",
+      "sha256": "0f8bb9f45a4ee210ca118ba9feb1528f6ff045dfc753e3dfadde5f82ec0719b9",
+      "meaning": "Accessory 3001 descriptor"
+    },
+    {
+      "binary": "arm9",
+      "start": "0x205fb96",
+      "end_exclusive": "0x205fb98",
+      "sha256": "d2dbb1d582f0029c27ccaa9b62186a1d8e3af5daba05f629e4b13b3741f3795b",
+      "meaning": "Accessory effect 1"
+    },
+    {
+      "binary": "overlay12",
+      "start": "0x21339ac",
+      "end_exclusive": "0x2133a00",
+      "sha256": "723b745b082e0a42c62335a3b20ceefeacc256592ff3a916c50498433a5028ea",
+      "meaning": "Consumable descriptor index"
+    },
+    {
+      "binary": "overlay12",
+      "start": "0x2133b90",
+      "end_exclusive": "0x2133c40",
+      "sha256": "051e0cc8551e394630bb7907d3b7a9b43fc96ed56835611d7d22d36e8d3dc24f",
+      "meaning": "4011 sets strength delta 1 for available menu targets"
+    },
+    {
+      "binary": "overlay12",
+      "start": "0x2146780",
+      "end_exclusive": "0x2146968",
+      "sha256": "c6f8cab45df6f01af0fda0810992f801e304a72e9120ab595b00de1a9472f80e",
+      "meaning": "Target eligibility and consume one before apply"
+    },
+    {
+      "binary": "overlay12",
+      "start": "0x2146968",
+      "end_exclusive": "0x2146aac",
+      "sha256": "652cb5bdf57b4c611e2ef1427182498ea11f9ca044b04fc142c6114d8a419b7d",
+      "meaning": "Selected target effect dispatch to strength helper"
+    }
+  ],
+  "expected_low_stat_rows": [
+    {
+      "level": 2,
+      "permanent_baseline": 5,
+      "base_and_effective_power_no_strength_bonus": 6,
+      "sword01_attack": 9,
+      "sword02_attack": 11
+    },
+    {
+      "level": 2,
+      "permanent_baseline": 6,
+      "base_and_effective_power_no_strength_bonus": 7,
+      "sword01_attack": 11,
+      "sword02_attack": 13
+    },
+    {
+      "level": 3,
+      "permanent_baseline": 5,
+      "base_and_effective_power_no_strength_bonus": 7,
+      "sword01_attack": 11,
+      "sword02_attack": 13
+    },
+    {
+      "level": 3,
+      "permanent_baseline": 6,
+      "base_and_effective_power_no_strength_bonus": 8,
+      "sword01_attack": 12,
+      "sword02_attack": 14
+    },
+    {
+      "level": 4,
+      "permanent_baseline": 5,
+      "base_and_effective_power_no_strength_bonus": 9,
+      "sword01_attack": 13,
+      "sword02_attack": 15
+    },
+    {
+      "level": 4,
+      "permanent_baseline": 6,
+      "base_and_effective_power_no_strength_bonus": 10,
+      "sword01_attack": 15,
+      "sword02_attack": 17
+    },
+    {
+      "level": 5,
+      "permanent_baseline": 5,
+      "base_and_effective_power_no_strength_bonus": 10,
+      "sword01_attack": 15,
+      "sword02_attack": 17
+    },
+    {
+      "level": 5,
+      "permanent_baseline": 6,
+      "base_and_effective_power_no_strength_bonus": 11,
+      "sword01_attack": 16,
+      "sword02_attack": 18
+    }
+  ],
+  "predeclared_acceptance": [
+    "Freeze native pre-use normal saves and fresh reloads with target Crono, one mapped boost item, baseline5, base/effective strength below99, fixed ordinary01/02 loadout and no strength bonus. If measured baseline differs, derive expectations before use from the pinned formula instead of retrospectively fitting results.",
+    "Native boosted and unboosted siblings must start from the same immutable pre-use bytes. Consumption alone: mapped item total\u22121, Crono baseline+1 and base/effective power+1, expected integer attack; unchanged level/EXP/TP, current/max HP/MP, other stats/characters/techs/events/resources except independently recorded ordinary save metadata or menu-derived cache refresh. If any extra delta occurs, explain against phase and freeze rather than normalize it.",
+    "Each native sibling performs owned sword02\u219201\u219202 (or equivalent symmetric swap) and one measured level threshold. Same-platform baseline difference remains+1, matching level/loadout base and effective power difference+1, all other stat growth inputs unchanged. Capture full stat records before battle, after settlement and after normal menu refresh; attack can be stale during battle teardown.",
+    "Each direct conversion starts with native boosted post-use/pre-growth source and the other native pre-use template. Source-exact bag must remove target item1 rather than retain it. Verify all declared file writes, mapped player parity, exact template events/unowned state, immediate ordinary save/fresh reload, equipment recomputation, one level growth and final game-written save/fresh reload.",
+    "Compare each played direct endpoint with originating native boosted/unboosted siblings at the same level/loadout. Destination native source may differ in level/EXP/party history and is not an interchangeable numerical oracle.",
+    "Each reverse conversion uses the actual direct game-written endpoint as source and original native pre-use template. Minimum: immediate normal save/fresh reload, item absence, retained permanent baseline, ordinary equipment recomputation/restoration and final save/fresh reload. A second growth on the return is optional additional scope and requires matched native siblings at that threshold.",
+    "Keep existing reference-specific reload exceptions only when independently justified for the concrete sources. No new mask, no event ownership, no consumer/pickup equivalence, no whole-family closure, no exact damage/HP/RNG equivalence."
+  ],
+  "plan_review": {
+    "decision": "Minimum four conversions are adequate for the declared direct-growth plus return-recomputation subset. No mandatory extra route is missing.",
+    "highest_risk_assumption": "Confusing source-derived direct growth state with unrelated destination-native controls, or treating a transient attack cache as a permanent boost. Match originating sibling level/loadout and separately retain baseline, base/effective power and phase.",
+    "limits": [
+      "No native cap acceptance",
+      "No converted item consumption claim if converted starts are already boosted",
+      "No return-growth acceptance unless actual second threshold completed",
+      "Only Crono strength; no other items, characters or broad behavior-family closure"
+    ]
+  },
+  "limits": [
+    "The SNES eligibility check uses unequipped base power; DS uses effective power. This low-stat, no-strength-bonus experiment does not establish cap equivalence.",
+    "Normal menu/save attack is derived separately from permanent power; transient battle teardown values are not treated as equivalent phases.",
+    "Matching a parsed projection does not prove that a battle, item use, equipment action or fresh process actually occurred. Runtime and ancestry records must establish those actions."
+  ]
+}

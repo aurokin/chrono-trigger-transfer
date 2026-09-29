@@ -198,8 +198,17 @@ retains source ancestry, incidental changes, capture limitations and independent
 reviews. Broader learning trajectories, participant changes and equipment
 effects remain open beyond this selected block.
 
-Naturally obtained stat items and earrings then test retained boosts, HP
-recomputation and unequip behavior. Silver/Gold Studs provide an explicit
+The [permanent strength block](character-boost-validation.md) now records one
+ordinary Power Tab / Strength Capsule consumption on Crono in each native
+game, boosted/unboosted siblings through levels 3/4, weapon recomputation,
+both direct conversions and both actual game-written returns. All 32 normal
+save/reload pairs pass their declared expectations; boosted native and converted
+checkpoints retain baseline strength 6 and consumed-item absence. Matched
+native stat comparisons establish this low-stat scenario; other items,
+characters, accessories and caps remain open.
+
+Other naturally obtained stat items and earrings can extend retained-boost,
+HP recomputation and unequip evidence. Silver/Gold Studs provide an explicit
 rounding case: the inspected SNES helpers reduce Napalm's three MP to two or
 one. The bounded [DS use audit](../../data/aura_whirl_use_evidence.json) traces
 rounding up for half/quarter discounts and ordinary Aura Whirl deductions of

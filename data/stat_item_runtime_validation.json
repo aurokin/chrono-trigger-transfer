@@ -1,0 +1,573 @@
+{
+  "version": 1,
+  "date": "2026-09-30",
+  "task": "CT-023",
+  "scope": "One naturally obtained Power Tab / Strength Capsule (600 A.D. Guardia Forest) consumed on Crono while he wears a Power Glove, then Power Glove -> Bandana recomputation, one level threshold (6 -> 7) and Bandana -> Power Glove, on native controls of both platforms; both direct conversions carry the unused item and consume it in the converted game; both actual game-written returns repeat the recomputation.",
+  "static_contract": {
+    "path": "data/stat_item_static_evidence.json",
+    "sha256_before_play": "1537d577e1d0f087fbc0fa65aa336960c8cdd31be03bf24f84d5c80e2546cbbd",
+    "copy_before_play": "local-data/runtime-probe/stat-item-20260930/contract-before-play.json"
+  },
+  "method": {
+    "harness": "saveconv.games.chrono_trigger.runtime_cli from a shell (no computer use): ordinary input, normal world-menu saves, rt freeze and a fresh-process rt reload at every checkpoint; rt route/nav for the forest walks; no cheats, savestates, fast forward, memory or save writes.",
+    "harness_commits": "Native sessions and snes-template record 3462172; all later sessions record 7729949 (a commit by another agent during the run); src/ is identical between them. snes-template records a dirty tree (uncommitted working-tree files at that moment).",
+    "battle_mode": "No Config change. SNES settings slot+0x590..0x592 = 80 A0 01 (Wait) in the start save, unchanged since the Marle block; the DS saves descend from the Marle block's Wait setting. All battles were scripted A-attack pulses.",
+    "ports": {
+      "snes": 55398,
+      "ds": 55399
+    },
+    "helpers": {
+      "battles.sh": "3e4a7bd6c6cc01684c85c86b8e5a6d4a3ee0d5d1fe8fc9b3bb89d270c7e3ce54",
+      "bootcheck.py": "b0e5b6678e1e0bd4e98b81f74d3f4fae2cf0e045a8d37e6269ff49e9fe64dc5f",
+      "build_cases.py": "3b4f066b69fe4f2c8423d54ec6b88a3f82e754ca905e0749b9d95ed19c205efb",
+      "build_contract.py": "6742a2f09b1475e4301464ed99251c07c8ed278c6c2373e87b8ba6b6d82be49c",
+      "capdiff.py": "89dcb82286593ec51dacf51785a76cab312d525cfbc2bc281387037574344619",
+      "check_predictions.py": "6fb44cdd74c294b0dddcd08ac012544686be84daa5e26e7bd27524ea0623870c",
+      "ck.sh": "90f28040bcd6659a1a8659287d63b812e1864e1181765169a4db9ef45ec7901b",
+      "ckpt.sh": "304cb235777322f213b29513ff3e46e34969b0b710a94b9539864a6c0e112e3f",
+      "compare_routes.py": "48b42b17013a518185a54bfe8655c5ca8062dc9ebca25d20a405f363f542d886",
+      "curate_reload.py": "db315c40395756d61b763f367a2f936fba0dd4cc2934508726423ed61a238e5b",
+      "cycle.py": "1dbd7a900b56f631238101ac7aaad2f084c80d7143975a09ed669c5f4f569ce2",
+      "decode.py": "a6e54b906c3b91c6ecbd543ec4b4631f595ac6289a994f40b66d2a3056edaaef",
+      "ds-save-tokens.txt": "e66fb836141558cf8684d557a2c388aef1d2477d8143d264dba7e5c56a792f32",
+      "env.sh": "7844466ae6dfe7f74dcf2e9e2841876d9b0505945f247b7d86e19b45fd79340e",
+      "fight.py": "25552af55983c6075f515aabcc837f6509fb47aa3d233fdde815478c12d799d7",
+      "flush_template.py": "1bc7945b550dde6cb68d47d9fc1242cd2520052fd2f5051f067e929b59d3fc41",
+      "live.py": "dfeccc3f8f60fa3f3e63ecb847e95d533fbabcbf99a36e05f99725d7e8c2776f",
+      "save.py": "b9e27c78aafabc36921169054c9ab7bd96b85c27ba8ebdcc8eadd37311a7e365",
+      "scan_grants.py": "dbcd3398a0957497aabc707661d9870bfacbba47097002b432285e4fcd3cd0f6",
+      "snes-save-tokens.txt": "4d042a9a8b5194f70f693ef241b824258e7aefbaa055a8d08d143b8c94b7263c",
+      "walkback.sh": "debb2ebe0c2c81fb71d4cdee775126ce0663c56df9b4c7d6e255e25ef8bad3f3"
+    },
+    "pickup": "rt route world -> 0x77 (south entrance, arrival (19,45)); rt nav 37 36 --adjacent; one A press ('Found 1 Power Tab!' / 'Obtained Strength Capsule!'); A to close; out through an exit (SNES south to world (35,35), DS rt nav to the north exit rectangle (15,1,7,1), world (35,30)).",
+    "item_use": "SNES: X, right (Item), A; five downs to Power Tab; A, A; target Crono (first); A. DS: X, right (Items), A; the Strength Capsule tile (right column); A (select), A (use); target Crono (first); A. Menus closed with B before the world-menu save.",
+    "equip": "Accessory swaps through the equipment menus with the accessory block's token sequences (SNES: X, A, A, down x3, A, A; DS: X, A, down x3, A, A).",
+    "battle": "cycle.py (the KO block's north-forest cycle, award detected by gold) from world (35,30); battles.sh logs each battle. fight.py finished the one DS pickup-walk battle.",
+    "templates": {
+      "ds": "local-data/runtime-probe/stat-item-20260930/ds-n1/frozen/acquired.sav",
+      "snes": {
+        "path": "local-data/runtime-probe/stat-item-20260930/inputs/snes-acquired-allslots-template.srm",
+        "sha256": "a5a1f27efcfdcef3abdc676d212698df8aabc0a6eac8786bbbd05be1ece0697b",
+        "built_from": "local-data/runtime-probe/stat-item-20260930/snes-n1/frozen/acquired.srm",
+        "method": "Isolated session snes-template booted the native SNES acquired save and made ordinary world-menu saves to slot 2, slot 3, then slot 1 (save counts 21, 22, 23; last-saved slot byte 1FE0 = 0). flush_template.py flushed SAVE_FILES; all three checksums valid. Slot 1 differs from the native acquired save only in the save count and play time (slot+0x59C, 0x5E3, 0x5E4)."
+      }
+    }
+  },
+  "routes": {
+    "native_snes": {
+      "start": "local-data/runtime-probe/stat-item-20260930/inputs/snes-native-start.srm",
+      "battles": "none on the pickup walk; 4 growth battles",
+      "checkpoints": {
+        "acquired": {
+          "path": "local-data/runtime-probe/stat-item-20260930/snes-n1/frozen/acquired.srm",
+          "sha256": "3739a82e3696482ebdcbdc900e0f6dbd40ad4cf75d469dbcd632b5f59332476a",
+          "save_count": 20
+        },
+        "used": {
+          "path": "local-data/runtime-probe/stat-item-20260930/snes-n2/frozen/used.srm",
+          "sha256": "42b456aac552b30825f3e40c708677a586ed394f9fdf07fd31566a1c59617b61",
+          "save_count": 21
+        },
+        "bandana": {
+          "path": "local-data/runtime-probe/stat-item-20260930/snes-n3/frozen/bandana.srm",
+          "sha256": "5b534d4daa52f526127efeff130520b9e68eb079b655e4d95e2b6c659e0e4544",
+          "save_count": 22
+        },
+        "growth": {
+          "path": "local-data/runtime-probe/stat-item-20260930/snes-n4/frozen/growth.srm",
+          "sha256": "34103f017ecb7119ceaedd442e22ca8c9ee944e418d7d26799dd8a807d252d17",
+          "save_count": 23
+        },
+        "glove": {
+          "path": "local-data/runtime-probe/stat-item-20260930/snes-n5/frozen/glove.srm",
+          "sha256": "d93c503638d4dc2b89c2c22c460895b6619a84a2c1daf557080afb69cc29ac0e",
+          "save_count": 24
+        }
+      }
+    },
+    "native_ds": {
+      "start": "local-data/runtime-probe/stat-item-20260930/inputs/ds-native-start.sav",
+      "battles": "1 on the pickup walk (+10 EXP, +3 TP each, +74 G, +1 Tonic); 5 growth battles",
+      "checkpoints": {
+        "acquired": {
+          "path": "local-data/runtime-probe/stat-item-20260930/ds-n1/frozen/acquired.sav",
+          "sha256": "abe660510b301a8e7df58fdc9cb4241657b3bad76952b652fae72aa9e9f7d0ae",
+          "save_count": 21
+        },
+        "used": {
+          "path": "local-data/runtime-probe/stat-item-20260930/ds-n2/frozen/used.sav",
+          "sha256": "20e10394ba5b76ed03c8a52f0dd59690ae1a4e2a3633700ef98786b811b2db2f",
+          "save_count": 22
+        },
+        "bandana": {
+          "path": "local-data/runtime-probe/stat-item-20260930/ds-n3/frozen/bandana.sav",
+          "sha256": "04b876e4ea1b3f5b64d3a201b6406d90073851aaa6c5abcf43025a4da842954a",
+          "save_count": 23
+        },
+        "growth": {
+          "path": "local-data/runtime-probe/stat-item-20260930/ds-n4/frozen/growth.sav",
+          "sha256": "da43937f544bc43c114c9206983dfe8478456191b3c6a72f60ebda3a443d86c9",
+          "save_count": 24
+        },
+        "glove": {
+          "path": "local-data/runtime-probe/stat-item-20260930/ds-n5/frozen/glove.sav",
+          "sha256": "af6d04973c5d4ba370fa54b4ef58955dd69f49ce8d1461594cf0be31a8eae737",
+          "save_count": 25
+        }
+      }
+    },
+    "direct_snes_to_ds": {
+      "conversion": "stat-item-native-snes-to-ds",
+      "battles": "4 growth battles",
+      "checkpoints": {
+        "immediate": {
+          "path": "local-data/runtime-probe/stat-item-20260930/ds-d1/frozen/immediate.sav",
+          "sha256": "4b2954d3e57576d94a3423d4292ee60e3f56304b44738609ada6617e2ddda10e",
+          "save_count": 21
+        },
+        "used": {
+          "path": "local-data/runtime-probe/stat-item-20260930/ds-d2/frozen/used.sav",
+          "sha256": "83cca3ce1e147775f7a55bb9584984c7d7de12602df23c6f081d3778cc076995",
+          "save_count": 22
+        },
+        "bandana": {
+          "path": "local-data/runtime-probe/stat-item-20260930/ds-d3/frozen/bandana.sav",
+          "sha256": "f852132f77182ea20b41966e03a7fc6a288cd6b6e581558a88cd0fd14cadec88",
+          "save_count": 23
+        },
+        "growth": {
+          "path": "local-data/runtime-probe/stat-item-20260930/ds-d4/frozen/growth.sav",
+          "sha256": "1e4cadbe116163f6467024eedca440b229b30eaa6a9733041b50242e33d9a60b",
+          "save_count": 24
+        }
+      }
+    },
+    "direct_ds_to_snes": {
+      "conversion": "stat-item-native-ds-to-snes",
+      "battles": "5 growth battles",
+      "checkpoints": {
+        "immediate": {
+          "path": "local-data/runtime-probe/stat-item-20260930/snes-d1/frozen/immediate.srm",
+          "sha256": "3ec25e01fd8bc1b297e41687c88949491a03ebf4930a2f81e50f5199a8c72b6e",
+          "save_count": 22
+        },
+        "used": {
+          "path": "local-data/runtime-probe/stat-item-20260930/snes-d2/frozen/used.srm",
+          "sha256": "f9ea779d5b129a97df5311e38ba4a4c80dea8003146eec7fd46e57d92b361b83",
+          "save_count": 23
+        },
+        "bandana": {
+          "path": "local-data/runtime-probe/stat-item-20260930/snes-d3/frozen/bandana.srm",
+          "sha256": "48a4cbf1e965b5df3d309e6c601572fbb8e6441e36d4e8093cea274da2643377",
+          "save_count": 24
+        },
+        "growth": {
+          "path": "local-data/runtime-probe/stat-item-20260930/snes-d4/frozen/growth.srm",
+          "sha256": "a915f56205ab147754210b2bd4bfa79c8d8dd7a5abc5d3ea404b88111955ca99",
+          "save_count": 25
+        }
+      }
+    },
+    "return_to_snes": {
+      "conversion": "stat-item-played-ds-return-to-snes",
+      "source": "direct_snes_to_ds growth (actual DS game save)",
+      "checkpoints": {
+        "immediate": {
+          "path": "local-data/runtime-probe/stat-item-20260930/snes-r1/frozen/immediate.srm",
+          "sha256": "faeaaabe108892a968d466a16a5e42f36a1491e5426fe1fa72a3e956a5874ef6",
+          "save_count": 25
+        },
+        "glove": {
+          "path": "local-data/runtime-probe/stat-item-20260930/snes-r2/frozen/glove.srm",
+          "sha256": "10d78888dac457c69b6dc88c4f6db8928b259af971c230e8820763d3ef312c8d",
+          "save_count": 26
+        }
+      }
+    },
+    "return_to_ds": {
+      "conversion": "stat-item-played-snes-return-to-ds",
+      "source": "direct_ds_to_snes growth (actual SNES game save)",
+      "checkpoints": {
+        "immediate": {
+          "path": "local-data/runtime-probe/stat-item-20260930/ds-r1/frozen/immediate.sav",
+          "sha256": "e9a4051543b46e6338842d4432eba5b7244a11328487da71f03fac6e92ee030e",
+          "save_count": 26
+        },
+        "glove": {
+          "path": "local-data/runtime-probe/stat-item-20260930/ds-r2/frozen/glove.sav",
+          "sha256": "7647e6dae37915d7e8074bb40036c697ff2a861a65645f6a66de7000a4915057",
+          "save_count": 27
+        }
+      }
+    }
+  },
+  "observations": {
+    "pickup": "Both platforms set event 1D3&08 and added one Power Tab (SNES CD) / Strength Capsule (DS 4011); no other character field changed.",
+    "use": "All four consumptions (two native, two in converted games) changed exactly Crono's base power +1, permanent baseline +1, effective power +1 and attack 22 -> 23 and removed the single item (captures before and after the final A; see action_diffs). SNES record bytes +0B/+2F/+36/+3D; DS +12/+3E/+44/+4B. The SNES status screen read PWR 15; the DS item screen read Strength 14 -> 15 with Stock 0.",
+    "cap_gate": "Both gates accepted: SNES read unequipped base power 12, DS read effective power 14 (Power Glove included). The two gates were not driven to 97/98, so their difference is not exercised.",
+    "recomputation": "Power Glove -> Bandana: effective power 15 -> 13, speed 12 -> 13, attack 23 -> 21 (preview screens: SNES PWR 13 SPD 13 attack 21; DS Attack 23 -> 21, Strength 15 -> 13, Speed 12 -> 13). Bandana -> Power Glove at level 7: power 14 -> 16, speed 13 -> 12, attack 22 -> 25. Baseline 6 and base power unchanged by every swap; Power Glove and Bandana each total 1.",
+    "growth": "Crono reached level 7 on every growth route (SNES origin: battle 4; DS origin: battle 5) with baseline 6 and base power 14 = 6 + floor(140 x 6 / 100); HP/MP maxima 148/20, stamina 17, evade 10, magic defense 11, defense 25. Unboosted Crono at level 7 in the same lineage (ko-growth native growth) holds power 13 and attack 21 with the Bandana; this block's 14 and 22 carry the +1.",
+    "prediction_check": {
+      "file": "local-data/runtime-probe/stat-item-20260930/prediction-check.json",
+      "checkpoints": 22,
+      "passed": 22
+    },
+    "action_diffs": [
+      {
+        "session": "snes-n2",
+        "captures": [
+          "before-use",
+          "after-use"
+        ],
+        "differences": {
+          "characters": [
+            "b:0c->0d",
+            "2f:05->06",
+            "36:0e->0f",
+            "3d:16->17"
+          ],
+          "inventory": [
+            "5:cd->00",
+            "105:01->00"
+          ]
+        }
+      },
+      {
+        "session": "snes-n3",
+        "captures": [
+          "before-bandana",
+          "after-bandana"
+        ],
+        "differences": {
+          "characters": [
+            "2a:97->95",
+            "36:0f->0d",
+            "38:0c->0d",
+            "3d:17->15"
+          ],
+          "inventory": [
+            "5:00->97",
+            "6:95->00",
+            "105:00->01",
+            "106:01->00"
+          ]
+        }
+      },
+      {
+        "session": "snes-n5",
+        "captures": [
+          "before-glove",
+          "after-glove"
+        ],
+        "differences": {
+          "characters": [
+            "2a:95->97",
+            "36:0e->10",
+            "38:0d->0c",
+            "3d:16->19"
+          ],
+          "inventory": [
+            "5:97->00",
+            "6:00->95",
+            "105:01->00",
+            "106:00->01"
+          ]
+        }
+      },
+      {
+        "session": "ds-n2",
+        "captures": [
+          "before-use",
+          "after-use"
+        ],
+        "differences": {
+          "characters": [
+            "12:0c->0d",
+            "3e:05->06",
+            "44:0e->0f",
+            "4b:16->17"
+          ],
+          "inventory": [
+            "410:11->00",
+            "411:40->00",
+            "412:01->00"
+          ]
+        }
+      },
+      {
+        "session": "ds-n3",
+        "captures": [
+          "before-bandana",
+          "after-bandana"
+        ],
+        "differences": {
+          "characters": [
+            "38:03->01",
+            "44:0f->0d",
+            "46:0c->0d",
+            "4b:17->15"
+          ],
+          "inventory": [
+            "320:01->03"
+          ]
+        }
+      },
+      {
+        "session": "ds-n5",
+        "captures": [
+          "before-glove",
+          "after-glove"
+        ],
+        "differences": {
+          "characters": [
+            "38:01->03",
+            "44:0e->10",
+            "46:0d->0c",
+            "4b:16->19"
+          ],
+          "inventory": [
+            "320:03->01"
+          ]
+        }
+      },
+      {
+        "session": "ds-d2",
+        "captures": [
+          "before-use",
+          "after-use"
+        ],
+        "differences": {
+          "characters": [
+            "12:0c->0d",
+            "3e:05->06",
+            "44:0e->0f",
+            "4b:16->17"
+          ],
+          "inventory": [
+            "418:11->00",
+            "419:40->00",
+            "41a:01->00"
+          ]
+        }
+      },
+      {
+        "session": "ds-d3",
+        "captures": [
+          "before-bandana",
+          "after-bandana"
+        ],
+        "differences": {
+          "characters": [
+            "38:03->01",
+            "44:0f->0d",
+            "46:0c->0d",
+            "4b:17->15"
+          ],
+          "inventory": [
+            "320:01->03"
+          ]
+        }
+      },
+      {
+        "session": "snes-d2",
+        "captures": [
+          "before-use",
+          "after-use"
+        ],
+        "differences": {
+          "characters": [
+            "b:0c->0d",
+            "2f:05->06",
+            "36:0e->0f",
+            "3d:16->17"
+          ],
+          "inventory": [
+            "5:cd->00",
+            "105:01->00"
+          ]
+        }
+      },
+      {
+        "session": "snes-d3",
+        "captures": [
+          "before-bandana",
+          "after-bandana"
+        ],
+        "differences": {
+          "characters": [
+            "2a:97->95",
+            "36:0f->0d",
+            "38:0c->0d",
+            "3d:17->15"
+          ],
+          "inventory": [
+            "2:95->00",
+            "5:00->97",
+            "102:01->00",
+            "105:00->01"
+          ]
+        }
+      },
+      {
+        "session": "snes-r2",
+        "captures": [
+          "before-glove",
+          "after-glove"
+        ],
+        "differences": {
+          "characters": [
+            "2a:95->97",
+            "36:0e->10",
+            "38:0d->0c",
+            "3d:16->19"
+          ],
+          "inventory": [
+            "2:97->00",
+            "6:00->95",
+            "102:01->00",
+            "106:00->01"
+          ]
+        }
+      },
+      {
+        "session": "ds-r2",
+        "captures": [
+          "before-glove",
+          "after-glove"
+        ],
+        "differences": {
+          "characters": [
+            "38:01->03",
+            "44:0e->10",
+            "46:0d->0c",
+            "4b:16->19"
+          ],
+          "inventory": [
+            "320:03->01"
+          ]
+        }
+      }
+    ]
+  },
+  "comparisons": {
+    "file": "local-data/runtime-probe/stat-item-20260930/route-comparisons.json",
+    "fields": "All decoded Crono/Marle/Lucca fields except current HP/MP, gold, techniques and the ordinary bag (SNES IDs via the repository crosswalk).",
+    "results": [
+      {
+        "label": "direct SNES->DS immediate vs native SNES acquired",
+        "equal_except_current_hp_mp": true,
+        "differences": []
+      },
+      {
+        "label": "direct SNES->DS used vs native SNES used",
+        "equal_except_current_hp_mp": true,
+        "differences": []
+      },
+      {
+        "label": "direct SNES->DS bandana vs native SNES bandana",
+        "equal_except_current_hp_mp": true,
+        "differences": []
+      },
+      {
+        "label": "direct SNES->DS growth vs native SNES growth",
+        "equal_except_current_hp_mp": true,
+        "differences": []
+      },
+      {
+        "label": "direct DS->SNES immediate vs native DS acquired",
+        "equal_except_current_hp_mp": true,
+        "differences": []
+      },
+      {
+        "label": "direct DS->SNES used vs native DS used",
+        "equal_except_current_hp_mp": true,
+        "differences": []
+      },
+      {
+        "label": "direct DS->SNES bandana vs native DS bandana",
+        "equal_except_current_hp_mp": true,
+        "differences": []
+      },
+      {
+        "label": "direct DS->SNES growth vs native DS growth",
+        "equal_except_current_hp_mp": true,
+        "differences": []
+      },
+      {
+        "label": "return to SNES immediate vs played DS growth (source)",
+        "equal_except_current_hp_mp": true,
+        "differences": []
+      },
+      {
+        "label": "return to SNES glove vs native SNES glove",
+        "equal_except_current_hp_mp": true,
+        "differences": []
+      },
+      {
+        "label": "return to DS immediate vs played SNES growth (source)",
+        "equal_except_current_hp_mp": true,
+        "differences": []
+      },
+      {
+        "label": "return to DS glove vs native DS glove",
+        "equal_except_current_hp_mp": true,
+        "differences": []
+      },
+      {
+        "label": "native DS glove vs native SNES glove (independent histories)",
+        "equal_except_current_hp_mp": false,
+        "differences": [
+          "Crono.exp: played 629 origin 630",
+          "Crono.next_level_exp: played 291 origin 290",
+          "Crono.total_tp: played 153 origin 131",
+          "Marle.exp: played 536 origin 516",
+          "Marle.next_level_exp: played 115 origin 126",
+          "Marle.total_tp: played 106 origin 76",
+          "Lucca.level: played 6 origin 7",
+          "Lucca.exp: played 610 origin 621",
+          "Lucca.next_level_exp: played 10 origin 299",
+          "Lucca.total_tp: played 141 origin 122",
+          "Lucca.max_hp: played 127 origin 140",
+          "Lucca.base_max_hp: played 127 origin 140",
+          "Lucca.max_mp: played 22 origin 24",
+          "Lucca.stats: played {'baseline_power': 2, 'baseline_stamina': 6, 'baseline_hit': 8, 'baseline_evade': 7, 'baseline_magic': 8, 'baseline_magdef': 7, 'base_power': 3, 'base_stamina': 10, 'base_speed': 6, 'base_magic': 13, 'base_hit': 10, 'base_evade': 8, 'base_magdef': 15, 'current_power': 3, 'current_stamina': 10, 'current_speed': 6, 'current_magic': 13, 'current_hit': 10, 'current_evade': 8, 'current_magdef': 15, 'current_attack': 10, 'current_defense': 23} origin {'baseline_power': 2, 'baseline_stamina': 6, 'baseline_hit': 8, 'baseline_evade': 7, 'baseline_magic': 8, 'baseline_magdef': 7, 'base_power': 3, 'base_stamina': 10, 'base_speed': 6, 'base_magic': 14, 'base_hit': 10, 'base_evade': 8, 'base_magdef': 17, 'current_power': 3, 'current_stamina': 10, 'current_speed': 6, 'current_magic': 14, 'current_hit': 10, 'current_evade': 8, 'current_magdef': 17, 'current_attack': 10, 'current_defense': 23}",
+          "gold: played 5328 origin 5219",
+          "bag: played {'0x1': 1, '0x3001': 1, '0x4001': 2, '0x400b': 3, '0x5007': 1} origin {'0x5007': 1, '0x4001': 1, '0x400c': 1, '0x1': 1, '0x400b': 3, '0x3001': 1}"
+        ]
+      }
+    ],
+    "byte_level": "Each return's glove save differs from its origin's native glove save in all saved character bytes (SNES 560, DS 672) only at Marle's current HP (SNES 84 vs 96, DS 32 vs 9); SNES technique bytes are identical."
+  },
+  "conversion_validation": {
+    "manifest": "data/stat_item_transport_cases.json",
+    "report": {
+      "path": "local-data/runtime-probe/stat-item-20260930/transport-report.json",
+      "sha256": "d47c25ac0adf0b6c15bd6738c8a5b51e9596431dd575cebdb825cc61c35fa77c"
+    },
+    "passed": true,
+    "note": "Each case pins expected_output_sha256 to the file that was played and a strength_contract for Crono (direct: baseline 5 and one item in source and template; return: source baseline 6 and no item over a template with baseline 5 and one item). The CLI (default settings, --target-profile source_inventory) wrote a restoration sidecar next to direct-ds-to-snes.srm; the played return sources are game-written saves without sidecars. source_inventory does not own event 1D3; every template already had 1D3&08 set."
+  },
+  "reload_validation": {
+    "manifest": "data/stat_item_reload_cases.json",
+    "report": "data/stat_item_reload_validation.json",
+    "passed": true,
+    "cases": 28,
+    "fresh_reload_pairs": 22,
+    "initial_loads": 6,
+    "regions": 294,
+    "exact": 280,
+    "expected_differences": "14 DS character regions with the eight reviewed triples copied from data/ko_growth_reload_cases.json"
+  },
+  "failed_attempts": [
+    "Native SNES snes-n2, first 'used' save: after the item use, three B presses left the main menu (status screen) open; the world-menu save tokens then ran inside the menu, the game made no save and rt freeze refused (save count 20, expected 21). The status screen showed PWR 15. Two more B presses closed the menu and the save succeeded. Later SNES item and equip exits use four B presses and a screenshot before saving.",
+    "Native DS ds-n1: the first rt nav toward the pickup stopped at (27,33) when a forest encounter started (result 'unreachable' after 6 replans). fight.py finished it (+10 EXP and +3 TP each, +74 G, one Tonic); rt nav then reached the pickup. This battle had been declared as recorded, not predicted.",
+    "Prediction amendment (amendment-ds-schedule.json), written after the native DS 'acquired' save and before any DS growth battle: the declared DS schedule of 6 battles assumed no pickup battle; re-running the declared simulator from the observed state gave 5, and 5 were played. The SNES schedule (4) was declared in the contract and held unchanged."
+  ],
+  "limits": [
+    "One Power Tab from the same pickup as the earlier strength block, on Crono only. Magic Tab, Speed Tab and other targets remain open; no other stat item is reachable from story counter 21 (see the static contract).",
+    "Cap behavior is unclaimed: the SNES (unequipped) and DS (effective) gates disagree only at base power 97/98 with a strength accessory, which ordinary play here cannot reach.",
+    "One level threshold (6 -> 7); battle damage from the added power is not measured. Current HP/MP after battles are route-specific.",
+    "Player-state profiles preserve destination progression, location, keys and events; no new ownership follows from this block.",
+    "Raw saves, captures, screenshots and helpers remain ignored under local-data/."
+  ]
+}

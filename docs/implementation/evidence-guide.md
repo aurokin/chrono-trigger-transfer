@@ -49,6 +49,9 @@ contain the publishable map and expectations.
 - [2300 A.D. arrival](future-arrival-validation.md): first converted play past
   the prison escape; player state follows the source while story, events and
   location stay with the template, so returns revert continuation events.
+- [Power Tab under a Power Glove](stat-item-validation.md): an unused stat item
+  consumed after conversion on a character wearing a strength accessory; the
+  SNES use check reads base power, the DS check effective power.
 - [Slash use after conversion](tech-use-validation.md): a learned but unused
   damage technique used in battle on every route, with declared MP cost and
   damage.

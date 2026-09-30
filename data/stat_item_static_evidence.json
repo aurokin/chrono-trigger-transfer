@@ -1,0 +1,1050 @@
+{
+ "version": 1,
+ "date": "2026-09-30",
+ "task": "CT-023",
+ "scope": "Expectations declared before play for one naturally obtained Power Tab / Strength Capsule, picked up in the 600 A.D. Guardia Forest and consumed on Crono while he wears a Power Glove (power +2), then equipment recomputation (Power Glove <-> Bandana) and one level threshold (6 -> 7), from the accessory block's native back saves. Unlike the earlier strength block, the direct conversions carry the unused item and the item is consumed inside the converted games. Code and table reading only; runtime results are recorded separately.",
+ "option": "A (permanent-stat-boosts)",
+ "roms": [
+  {
+   "path": "local-data/roms/chrono-trigger/snes/Chrono Trigger (USA) [SNES].sfc",
+   "sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9"
+  },
+  {
+   "path": "local-data/roms/chrono-trigger/ds/Chrono Trigger (USA) (En,Fr) [NDS].nds",
+   "sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5"
+  },
+  {
+   "path": "local-data/runtime-probe/rescue-transport-20260925/treasure-audit/arm9.decomp",
+   "sha256": "4c5b89f97ef65ff14f0da9b3b27412857f875e8b2f9bd4b29233ce2379dddfb5",
+   "note": "Decoded DS arm9 (base 02000000), same hash as the earlier blocks"
+  },
+  {
+   "path": "DS overlay 3 / overlay 12 decompressed by ndspy from the ROM (base 021216E0)",
+   "sha256": {
+    "overlay3": "82658380dfe96179f1b2b344a46f770edea263dd64a7116d57482166278721be",
+    "overlay12": "5aed67a043d5ecce33c384cc4d0b508d756549c95bfb27849bcecd70721098d8"
+   }
+  }
+ ],
+ "selection": {
+  "request": "Another naturally obtained stat item (Magic Tab, Speed Tab or another Power Tab) reachable by ordinary play from the latest native saves.",
+  "chests": {
+   "finding": "Stat tabs in treasure chests (F5F000 index, F5F402 records): only Speed Tabs in maps 0x13C-0x145, far later in the story.",
+   "records": [
+    {
+     "map": "0x13c",
+     "tile": [
+      16,
+      53
+     ],
+     "chest_index": 197,
+     "snes_item": "0xcf"
+    },
+    {
+     "map": "0x13f",
+     "tile": [
+      61,
+      60
+     ],
+     "chest_index": 201,
+     "snes_item": "0xcf"
+    },
+    {
+     "map": "0x142",
+     "tile": [
+      19,
+      15
+     ],
+     "chest_index": 203,
+     "snes_item": "0xcf"
+    },
+    {
+     "map": "0x145",
+     "tile": [
+      3,
+      16
+     ],
+     "chest_index": 205,
+     "snes_item": "0xcf"
+    }
+   ]
+  },
+  "scripted_grants": {
+   "method": "scan_grants.py decompresses every SNES location event (map table F60000 + map*14 + 8, pointer table FCF9F0, the decompressor of retained-event-audit/build_report.py) and reads every DS PS_BIN/Atel script, searching the item-grant opcode CA with CD/CE/CF (SNES) or 4011/4012/4013 (DS, little-endian). A byte search, not a parser: a hit inside data would be a false positive, and a grant through another opcode would be missed.",
+   "snes_hits": 85,
+   "ds_hits": 99,
+   "snes_hits_by_map": [
+    {
+     "map": "0x13",
+     "snes_event": "0x71",
+     "snes_offset": "0xa1a",
+     "snes_item": "0xcd",
+     "ds_atel": 113
+    },
+    {
+     "map": "0x21",
+     "snes_event": "0x19e",
+     "snes_offset": "0x2ae",
+     "snes_item": "0xcf",
+     "ds_atel": 414
+    },
+    {
+     "map": "0x22",
+     "snes_event": "0x19f",
+     "snes_offset": "0x1b5",
+     "snes_item": "0xce",
+     "ds_atel": 415
+    },
+    {
+     "map": "0x3f",
+     "snes_event": "0x1b5",
+     "snes_offset": "0x2be",
+     "snes_item": "0xcf",
+     "ds_atel": 437
+    },
+    {
+     "map": "0x43",
+     "snes_event": "0x1b8",
+     "snes_offset": "0x171",
+     "snes_item": "0xcd",
+     "ds_atel": 440
+    },
+    {
+     "map": "0x45",
+     "snes_event": "0x1ba",
+     "snes_offset": "0x213",
+     "snes_item": "0xce",
+     "ds_atel": 442
+    },
+    {
+     "map": "0x49",
+     "snes_event": "0x1be",
+     "snes_offset": "0x51b",
+     "snes_item": "0xce",
+     "ds_atel": 446
+    },
+    {
+     "map": "0x6e",
+     "snes_event": "0x88",
+     "snes_offset": "0x6c3",
+     "snes_item": "0xcd",
+     "ds_atel": 136
+    },
+    {
+     "map": "0x77",
+     "snes_event": "0x74",
+     "snes_offset": "0x1087",
+     "snes_item": "0xcd",
+     "ds_atel": 116
+    },
+    {
+     "map": "0x77",
+     "snes_event": "0x74",
+     "snes_offset": "0x1048",
+     "snes_item": "0xcf",
+     "ds_atel": 116
+    },
+    {
+     "map": "0x78",
+     "snes_event": "0xf0",
+     "snes_offset": "0x9d7",
+     "snes_item": "0xcd",
+     "ds_atel": 240
+    },
+    {
+     "map": "0x80",
+     "snes_event": "0x156",
+     "snes_offset": "0x189",
+     "snes_item": "0xcd",
+     "ds_atel": 342
+    },
+    {
+     "map": "0x88",
+     "snes_event": "0xb5",
+     "snes_offset": "0x319",
+     "snes_item": "0xce",
+     "ds_atel": 181
+    },
+    {
+     "map": "0x94",
+     "snes_event": "0x93",
+     "snes_offset": "0x2cf",
+     "snes_item": "0xce",
+     "ds_atel": 147
+    },
+    {
+     "map": "0x95",
+     "snes_event": "0x24",
+     "snes_offset": "0x1ac",
+     "snes_item": "0xcf",
+     "ds_atel": 36
+    },
+    {
+     "map": "0x9d",
+     "snes_event": "0x80",
+     "snes_offset": "0x230",
+     "snes_item": "0xcd",
+     "ds_atel": 128
+    },
+    {
+     "map": "0xa0",
+     "snes_event": "0x1d5",
+     "snes_offset": "0x57c",
+     "snes_item": "0xcd",
+     "ds_atel": 469
+    },
+    {
+     "map": "0xad",
+     "snes_event": "0xfe",
+     "snes_offset": "0x59b",
+     "snes_item": "0xce",
+     "ds_atel": 254
+    },
+    {
+     "map": "0xb3",
+     "snes_event": "0x1da",
+     "snes_offset": "0x454",
+     "snes_item": "0xce",
+     "ds_atel": 474
+    },
+    {
+     "map": "0xbf",
+     "snes_event": "0x157",
+     "snes_offset": "0x1fe",
+     "snes_item": "0xcd",
+     "ds_atel": 343
+    },
+    {
+     "map": "0xc4",
+     "snes_event": "0x84",
+     "snes_offset": "0x2fe",
+     "snes_item": "0xcd",
+     "ds_atel": 132
+    },
+    {
+     "map": "0xc7",
+     "snes_event": "0xbf",
+     "snes_offset": "0x1f6",
+     "snes_item": "0xcd",
+     "ds_atel": 191
+    },
+    {
+     "map": "0xd3",
+     "snes_event": "0x102",
+     "snes_offset": "0x158",
+     "snes_item": "0xce",
+     "ds_atel": 258
+    },
+    {
+     "map": "0xdc",
+     "snes_event": "0x9b",
+     "snes_offset": "0x166",
+     "snes_item": "0xcd",
+     "ds_atel": 155
+    },
+    {
+     "map": "0xdf",
+     "snes_event": "0x159",
+     "snes_offset": "0x7dc",
+     "snes_item": "0xcd",
+     "ds_atel": 345
+    },
+    {
+     "map": "0xdf",
+     "snes_event": "0x159",
+     "snes_offset": "0x7eb",
+     "snes_item": "0xcd",
+     "ds_atel": 345
+    },
+    {
+     "map": "0xe1",
+     "snes_event": "0x15a",
+     "snes_offset": "0x3e2",
+     "snes_item": "0xcd",
+     "ds_atel": 346
+    },
+    {
+     "map": "0xe1",
+     "snes_event": "0x15a",
+     "snes_offset": "0x3f1",
+     "snes_item": "0xcd",
+     "ds_atel": 346
+    },
+    {
+     "map": "0xe3",
+     "snes_event": "0x15c",
+     "snes_offset": "0x84d",
+     "snes_item": "0xcd",
+     "ds_atel": 348
+    },
+    {
+     "map": "0xf2",
+     "snes_event": "0xa2",
+     "snes_offset": "0x4d8",
+     "snes_item": "0xce",
+     "ds_atel": 162
+    },
+    {
+     "map": "0xf4",
+     "snes_event": "0x34",
+     "snes_offset": "0x307",
+     "snes_item": "0xcd",
+     "ds_atel": 52
+    },
+    {
+     "map": "0x100",
+     "snes_event": "0x163",
+     "snes_offset": "0x1143",
+     "snes_item": "0xce",
+     "ds_atel": 355
+    },
+    {
+     "map": "0x100",
+     "snes_event": "0x163",
+     "snes_offset": "0x11f1",
+     "snes_item": "0xcf",
+     "ds_atel": 355
+    },
+    {
+     "map": "0x10c",
+     "snes_event": "0x167",
+     "snes_offset": "0xfb6",
+     "snes_item": "0xce",
+     "ds_atel": 359
+    },
+    {
+     "map": "0x128",
+     "snes_event": "0x81",
+     "snes_offset": "0x2bf",
+     "snes_item": "0xcd",
+     "ds_atel": 129
+    },
+    {
+     "map": "0x168",
+     "snes_event": "0xd4",
+     "snes_offset": "0x405",
+     "snes_item": "0xce",
+     "ds_atel": 212
+    },
+    {
+     "map": "0x168",
+     "snes_event": "0xd4",
+     "snes_offset": "0x341",
+     "snes_item": "0xcf",
+     "ds_atel": 212
+    },
+    {
+     "map": "0x169",
+     "snes_event": "0xd5",
+     "snes_offset": "0x2f8",
+     "snes_item": "0xce",
+     "ds_atel": 213
+    },
+    {
+     "map": "0x169",
+     "snes_event": "0xd5",
+     "snes_offset": "0x2fa",
+     "snes_item": "0xcf",
+     "ds_atel": 213
+    },
+    {
+     "map": "0x178",
+     "snes_event": "0x112",
+     "snes_offset": "0x569",
+     "snes_item": "0xce",
+     "ds_atel": 274
+    },
+    {
+     "map": "0x181",
+     "snes_event": "0x1f6",
+     "snes_offset": "0x332",
+     "snes_item": "0xcd",
+     "ds_atel": 502
+    },
+    {
+     "map": "0x182",
+     "snes_event": "0x1f7",
+     "snes_offset": "0x332",
+     "snes_item": "0xcd",
+     "ds_atel": 503
+    },
+    {
+     "map": "0x183",
+     "snes_event": "0x1f8",
+     "snes_offset": "0x369",
+     "snes_item": "0xcd",
+     "ds_atel": 504
+    },
+    {
+     "map": "0x184",
+     "snes_event": "0x1f9",
+     "snes_offset": "0x369",
+     "snes_item": "0xcd",
+     "ds_atel": 505
+    },
+    {
+     "map": "0x18b",
+     "snes_event": "0x1fd",
+     "snes_offset": "0x1d6",
+     "snes_item": "0xce",
+     "ds_atel": 509
+    },
+    {
+     "map": "0x1a1",
+     "snes_event": "0xe1",
+     "snes_offset": "0x1bd",
+     "snes_item": "0xce",
+     "ds_atel": 225
+    },
+    {
+     "map": "0x1aa",
+     "snes_event": "0x194",
+     "snes_offset": "0x1ef",
+     "snes_item": "0xce",
+     "ds_atel": 404
+    },
+    {
+     "map": "0x1d1",
+     "snes_event": "0x11c",
+     "snes_offset": "0x799",
+     "snes_item": "0xcd",
+     "ds_atel": 284
+    },
+    {
+     "map": "0x1d1",
+     "snes_event": "0x11c",
+     "snes_offset": "0x808",
+     "snes_item": "0xcd",
+     "ds_atel": 284
+    },
+    {
+     "map": "0x1d1",
+     "snes_event": "0x11c",
+     "snes_offset": "0x80a",
+     "snes_item": "0xcd",
+     "ds_atel": 284
+    },
+    {
+     "map": "0x1d1",
+     "snes_event": "0x11c",
+     "snes_offset": "0x80c",
+     "snes_item": "0xcd",
+     "ds_atel": 284
+    },
+    {
+     "map": "0x1d1",
+     "snes_event": "0x11c",
+     "snes_offset": "0x80e",
+     "snes_item": "0xcd",
+     "ds_atel": 284
+    },
+    {
+     "map": "0x1d1",
+     "snes_event": "0x11c",
+     "snes_offset": "0x810",
+     "snes_item": "0xcd",
+     "ds_atel": 284
+    },
+    {
+     "map": "0x1d1",
+     "snes_event": "0x11c",
+     "snes_offset": "0x812",
+     "snes_item": "0xcd",
+     "ds_atel": 284
+    },
+    {
+     "map": "0x1d1",
+     "snes_event": "0x11c",
+     "snes_offset": "0x814",
+     "snes_item": "0xcd",
+     "ds_atel": 284
+    },
+    {
+     "map": "0x1d1",
+     "snes_event": "0x11c",
+     "snes_offset": "0x816",
+     "snes_item": "0xcd",
+     "ds_atel": 284
+    },
+    {
+     "map": "0x1d1",
+     "snes_event": "0x11c",
+     "snes_offset": "0x818",
+     "snes_item": "0xcd",
+     "ds_atel": 284
+    },
+    {
+     "map": "0x1d1",
+     "snes_event": "0x11c",
+     "snes_offset": "0x81a",
+     "snes_item": "0xcd",
+     "ds_atel": 284
+    },
+    {
+     "map": "0x1d1",
+     "snes_event": "0x11c",
+     "snes_offset": "0x702",
+     "snes_item": "0xce",
+     "ds_atel": 284
+    },
+    {
+     "map": "0x1d1",
+     "snes_event": "0x11c",
+     "snes_offset": "0x722",
+     "snes_item": "0xce",
+     "ds_atel": 284
+    },
+    {
+     "map": "0x1d1",
+     "snes_event": "0x11c",
+     "snes_offset": "0x749",
+     "snes_item": "0xce",
+     "ds_atel": 284
+    },
+    {
+     "map": "0x1d1",
+     "snes_event": "0x11c",
+     "snes_offset": "0x770",
+     "snes_item": "0xce",
+     "ds_atel": 284
+    },
+    {
+     "map": "0x1d1",
+     "snes_event": "0x11c",
+     "snes_offset": "0x79b",
+     "snes_item": "0xce",
+     "ds_atel": 284
+    },
+    {
+     "map": "0x1d1",
+     "snes_event": "0x11c",
+     "snes_offset": "0x7cc",
+     "snes_item": "0xce",
+     "ds_atel": 284
+    },
+    {
+     "map": "0x1d1",
+     "snes_event": "0x11c",
+     "snes_offset": "0x7ce",
+     "snes_item": "0xce",
+     "ds_atel": 284
+    },
+    {
+     "map": "0x1d1",
+     "snes_event": "0x11c",
+     "snes_offset": "0x7d0",
+     "snes_item": "0xce",
+     "ds_atel": 284
+    },
+    {
+     "map": "0x1d1",
+     "snes_event": "0x11c",
+     "snes_offset": "0x7d2",
+     "snes_item": "0xce",
+     "ds_atel": 284
+    },
+    {
+     "map": "0x1d1",
+     "snes_event": "0x11c",
+     "snes_offset": "0x7d4",
+     "snes_item": "0xce",
+     "ds_atel": 284
+    },
+    {
+     "map": "0x1d1",
+     "snes_event": "0x11c",
+     "snes_offset": "0x7d6",
+     "snes_item": "0xce",
+     "ds_atel": 284
+    },
+    {
+     "map": "0x1d1",
+     "snes_event": "0x11c",
+     "snes_offset": "0x7d8",
+     "snes_item": "0xce",
+     "ds_atel": 284
+    },
+    {
+     "map": "0x1d1",
+     "snes_event": "0x11c",
+     "snes_offset": "0x7da",
+     "snes_item": "0xce",
+     "ds_atel": 284
+    },
+    {
+     "map": "0x1d1",
+     "snes_event": "0x11c",
+     "snes_offset": "0x7dc",
+     "snes_item": "0xce",
+     "ds_atel": 284
+    },
+    {
+     "map": "0x1d1",
+     "snes_event": "0x11c",
+     "snes_offset": "0x7de",
+     "snes_item": "0xce",
+     "ds_atel": 284
+    },
+    {
+     "map": "0x1d1",
+     "snes_event": "0x11c",
+     "snes_offset": "0x797",
+     "snes_item": "0xcf",
+     "ds_atel": 284
+    },
+    {
+     "map": "0x1d1",
+     "snes_event": "0x11c",
+     "snes_offset": "0x7f4",
+     "snes_item": "0xcf",
+     "ds_atel": 284
+    },
+    {
+     "map": "0x1d1",
+     "snes_event": "0x11c",
+     "snes_offset": "0x7f6",
+     "snes_item": "0xcf",
+     "ds_atel": 284
+    },
+    {
+     "map": "0x1d1",
+     "snes_event": "0x11c",
+     "snes_offset": "0x7f8",
+     "snes_item": "0xcf",
+     "ds_atel": 284
+    },
+    {
+     "map": "0x1d1",
+     "snes_event": "0x11c",
+     "snes_offset": "0x7fa",
+     "snes_item": "0xcf",
+     "ds_atel": 284
+    },
+    {
+     "map": "0x1d1",
+     "snes_event": "0x11c",
+     "snes_offset": "0x7fc",
+     "snes_item": "0xcf",
+     "ds_atel": 284
+    },
+    {
+     "map": "0x1d1",
+     "snes_event": "0x11c",
+     "snes_offset": "0x7fe",
+     "snes_item": "0xcf",
+     "ds_atel": 284
+    },
+    {
+     "map": "0x1d1",
+     "snes_event": "0x11c",
+     "snes_offset": "0x800",
+     "snes_item": "0xcf",
+     "ds_atel": 284
+    },
+    {
+     "map": "0x1d1",
+     "snes_event": "0x11c",
+     "snes_offset": "0x802",
+     "snes_item": "0xcf",
+     "ds_atel": 284
+    },
+    {
+     "map": "0x1d1",
+     "snes_event": "0x11c",
+     "snes_offset": "0x804",
+     "snes_item": "0xcf",
+     "ds_atel": 284
+    },
+    {
+     "map": "0x1d1",
+     "snes_event": "0x11c",
+     "snes_offset": "0x806",
+     "snes_item": "0xcf",
+     "ds_atel": 284
+    },
+    {
+     "map": "0x1d7",
+     "snes_event": "0x122",
+     "snes_offset": "0x46d",
+     "snes_item": "0xce",
+     "ds_atel": 290
+    }
+   ],
+   "reviewed": {
+    "0x77 0x1087": "CHOSEN. 600 A.D. Guardia Forest object 63 at tile (37,36); hidden once event 1D3&08 is set; no story gate. Unopened (1D3 = 00) in both start saves.",
+    "0x77 0x1048": "Same forest, object 62 at (47,5): Speed Tab, but activation first tests story counter 7F0000 >= A5 (16 00 A5 04) on both platforms; both start saves hold 21. Not reachable.",
+    "0x13 0xa1a": "1000 A.D. Guardia Forest (exits to world 0x1F0 (35,30)/(35,35)) object 41 at (46,33), event 1D3&04 (00 in both saves). Reaching 1000 A.D. requires the Truce Canyon gate, which continues the story (party and events change). Not attempted; reachability by ordinary play is plausible but unverified.",
+    "0x78 0x9d7": "600 A.D. Guardia Castle entrance object 15: scripted gift (item DB, then Power Tab) that runs only when event A9&08 is set (00 in both saves). Not reachable now."
+   },
+   "other_maps": "Every other hit lies in maps entered later in the story (other continents, 2300 A.D., Denadoro, Magus's lands) according to the world-exit tables; they were not individually traced and are recorded as not reachable from story counter 21 (unverified per map).",
+   "scan_script": {
+    "path": "local-data/runtime-probe/stat-item-20260930/scan_grants.py",
+    "sha256": "dbcd3398a0957497aabc707661d9870bfacbba47097002b432285e4fcd3cd0f6"
+   }
+  },
+  "choice": "The 600 A.D. Guardia Forest Power Tab (map 0x77 object 63, tile (37,36), event 1D3&08). It is the only stat item reachable without story progress from story counter 21, and it is unopened in both start saves. It is the same kind of item as the earlier strength block's; the new coverage is (a) consumption while a strength accessory is worn, where the two platforms' cap gates read different inputs, (b) consumption inside both converted games, and (c) a 6 -> 7 threshold.",
+  "not_chosen": "Magic Tab and Speed Tab: no grant is reachable from story counter 21 (see reviewed). Lucca or Marle as target: Lucca's power rate 28 gives no power growth at 6 -> 7; neither can swap an accessory without a spare; Crono has the Power Glove and a bag Bandana, so equipment recomputation needs no purchase."
+ },
+ "item": {
+  "snes_id": "CD",
+  "snes_name": "Power Tab",
+  "ds_id": "4011",
+  "ds_name": "Strength Capsule",
+  "crosswalk": "saveconv crosswalk.snes_to_ds_item(0xCD) = 0x4011",
+  "pickup": {
+   "map": "0x77 Guardia Forest (600 A.D.); world entrances (35,30) north and (35,35) south",
+   "object": 63,
+   "tile": [
+    37,
+    36
+   ],
+   "event": "1D3 mask 08 (SNES slot+0x7D6, DS slot+0x3FB)",
+   "scripts": {
+    "snes": {
+     "resource": "event 0x74 (map 0x77 via F60000 + 0x77*14 + 8)",
+     "decompressed_sha256": "3f5e938517f60713d18a6dec7c69b1d4dcaaabb11405b36743dcc402019df839",
+     "init": "82 70 8b 25 24 aa 02 84 00 16 d3 08 86 02 91 00 b2",
+     "activate": "e3 00 65 83 d3 91 ca cd 4f cd"
+    },
+    "ds": {
+     "resource": "PS_BIN/Atel/Atel_0116.dat (arm9 map table 02059E04 + 0x77*20 + 12)",
+     "sha256": "d66868875780e552ccd83f5d117d8937d73e5b1db5dd29a81314d604a3f2a6ad",
+     "init": "82 70 8b 25 24 aa 02 84 00 16 d3 08 86 02 91 00 b2",
+     "activate": "e3 00 65 83 d3 91 ca 11 40 4f cd"
+    }
+   },
+   "meaning": "Init: place object at (37,36); if 1D3&08 is set, hide it. Activate (A on the sparkle): set 1D3&08, hide, grant one item (SNES CA CD, DS CA 1140), show the item text (4F CD). Same structure on both platforms (data/retained_event_evidence.json forest_power_pickup).",
+   "start_state": {
+    "snes": {
+     "path": "local-data/runtime-probe/stat-item-20260930/inputs/snes-native-start.srm",
+     "sha256": "e2878d6fb679629e0d5b27d4cefa05af4886687fc8e43ee25ef42f790ea20291",
+     "slot": 1,
+     "story_counter_event_0": "0x21",
+     "event_1D3": "0x0",
+     "event_1D2": "0x0",
+     "event_A9": "0x0"
+    },
+    "ds": {
+     "path": "local-data/runtime-probe/stat-item-20260930/inputs/ds-native-start.sav",
+     "sha256": "c64b63c6901e6c91369708e1b1875c805e794585da3352d18c3594d9836b54bc",
+     "slot": 1,
+     "story_counter_event_0": "0x21",
+     "event_1D3": "0x0",
+     "event_1D2": "0x0",
+     "event_A9": "0x0"
+    }
+   },
+   "battle_interaction": "Objects 14, 15, 20, 21 and 35 hide/show object 63 around their battle paths (retained_event_evidence.json); walking near forest enemies may start a battle. Any battle on the way is recorded, not predicted."
+  }
+ },
+ "effect_and_cap_gate": {
+  "prior_spans_rehashed": "All 36 primary spans of data/character_boost_static_evidence.json re-hash identically from these binaries (SNES ROM, arm9, overlays 3 and 12).",
+  "snes": {
+   "gate": "C2B28E: LDX $0DBD; BEQ; LDA $FFCF2B,X (stat offset table 04 00 02 01 04 05 03 06: mode 1 -> offset 0); TAY; LDA $9A9B,Y (menu copy of the target's unequipped base power, record +0B); CMP $FFCF32,X (cap 99); BCS -> not usable; else LDA #2; STA $0DBC (usable).",
+   "apply": "C2B2FC INC $000B,X (base power +1, no check; the gate guarantees < 99); C2B303 LDA $002F,X; CMP #$63; BCS; INC; STA $002F,X (baseline +1 if below 99); then JSR 8820 / JSR 9137 recompute equipment and attack; one item is removed.",
+   "gate_input_here": "unequipped base power 12 (the Power Glove is not included)"
+  },
+  "ds": {
+   "gate": "Overlay 12 target validator copies the 0x60 record and tests effective power (record +44) < 99 (prior findings; spans re-hashed).",
+   "apply": "Valid use removes one item, then 0202B3D4 increments baseline +3E (bounded at 99) and 0202B9A8 recomputes base power +12 = baseline + floor(rate*(level-1)/100) (cap 99), then equipment and effective stats.",
+   "gate_input_here": "effective power 14 (base 12 + Power Glove 2)"
+  },
+  "difference": "The gates read different inputs. With the Power Glove worn they disagree only when base power is 97 or 98 (SNES usable, DS not). At base 12 / effective 14 both accept, so this block does not exercise the difference; cap behavior stays unclaimed.",
+  "glove": "Power Glove SNES 97 / DS 3003: accessory record 3 (00 40 03 00) -> stat-boost record 3 (80 02) = power +2; SNES CC052C/CC29D7 tables byte-identical to arm9 02060024/0205FB94. Bandana 95/3001: speed +1.",
+  "growth": "Crono power rate 140 (CC25FA row 0, identical at arm9 0205513D): base power = baseline + floor(140 * (level - 1) / 100); level 6 -> +7, level 7 -> +8.",
+  "attack": "Crono attack = floor((5 * weapon power + 12 * effective power) / 9); Iron Blade (02) power 7."
+ },
+ "fields": {
+  "SNES": {
+   "record": "slot+0x200 + id*0x50",
+   "baseline_power": "+2F",
+   "base_power": "+0B",
+   "effective_power": "+36",
+   "speed": "+38",
+   "attack": "+3D",
+   "accessory": "+2A",
+   "level": "+12"
+  },
+  "DS": {
+   "record": "slot+0x45C + id*0x60",
+   "baseline_power": "+3E",
+   "base_power": "+12",
+   "effective_power": "+44",
+   "speed": "+46",
+   "attack": "+4B",
+   "accessory": "+38 u16",
+   "level": "+19"
+  }
+ },
+ "starting_state": {
+  "both": {
+   "Crono": {
+    "level": 6,
+    "accessory": "Power Glove",
+    "baseline_power": 5,
+    "base_power": 12,
+    "power": 14,
+    "speed": 12,
+    "hit": 9,
+    "attack": 22,
+    "defense": 24
+   },
+   "bag": "Bandana x1, Wood Sword (01) x1, no Power Tab / Strength Capsule"
+  },
+  "snes": {
+   "gold": 4739,
+   "Crono": "L6 EXP 570 next 50 TP 107; HP 135/135 MP 0/18",
+   "Marle": "L6 EXP 456 next 186 TP 52 (1 technique, countdown 2); HP 120/120 MP 7/22",
+   "Lucca": "L6 EXP 561 next 59 TP 98; HP 113/127 MP 16/22"
+  },
+  "ds": {
+   "gold": 4654,
+   "Crono": "L6 EXP 544 next 76 TP 120; HP 117/135 MP 2/18",
+   "Marle": "L6 EXP 451 next 200 TP 73 (2 techniques); HP 60/120 MP 13/22",
+   "Lucca": "L6 EXP 525 next 95 TP 108; HP 106/127 MP 20/22"
+  },
+  "battle_mode": "SNES settings slot+0x590..0x592 = 80 A0 01 (Wait, unchanged since the Marle block); DS inherited from the Marle block (Wait)."
+ },
+ "expected": {
+  "crono_boosted": {
+   "start": {
+    "level": 6,
+    "accessory": "Power Glove",
+    "baseline_power": 5,
+    "base_power": 12,
+    "power": 14,
+    "speed": 12,
+    "hit": 9,
+    "attack": 22,
+    "defense": 24
+   },
+   "acquired": "unchanged from start",
+   "used": {
+    "level": 6,
+    "accessory": "Power Glove",
+    "baseline_power": 6,
+    "base_power": 13,
+    "power": 15,
+    "speed": 12,
+    "hit": 9,
+    "attack": 23,
+    "defense": 24,
+    "unchanged": "level, EXP, countdowns, TP, current/max HP and MP, every other stat and baseline, equipment, techniques, Marle and Lucca, gold, events"
+   },
+   "bandana": {
+    "level": 6,
+    "accessory": "Bandana",
+    "baseline_power": 6,
+    "base_power": 13,
+    "power": 13,
+    "speed": 13,
+    "hit": 9,
+    "attack": 21,
+    "defense": 24
+   },
+   "growth": {
+    "level": 7,
+    "accessory": "Bandana",
+    "baseline_power": 6,
+    "base_power": 14,
+    "power": 14,
+    "speed": 13,
+    "attack": 22,
+    "max_hp": 148,
+    "max_mp": 20,
+    "base_stamina": 17,
+    "base_speed": 12,
+    "base_hit": 9,
+    "base_evade": 10,
+    "base_magic": 7,
+    "base_magdef": 11,
+    "defense": 25
+   },
+   "glove": {
+    "level": 7,
+    "accessory": "Power Glove",
+    "baseline_power": 6,
+    "base_power": 14,
+    "power": 16,
+    "speed": 12,
+    "attack": 25,
+    "max_hp": 148,
+    "max_mp": 20,
+    "base_stamina": 17,
+    "base_speed": 12,
+    "base_hit": 9,
+    "base_evade": 10,
+    "base_magic": 7,
+    "base_magdef": 11,
+    "defense": 25
+   }
+  },
+  "crono_if_unboosted": {
+   "used": {
+    "base_power": 12,
+    "power": 14,
+    "attack": 22
+   },
+   "bandana": {
+    "base_power": 12,
+    "power": 12,
+    "attack": 19
+   },
+   "growth": {
+    "base_power": 13,
+    "power": 13,
+    "attack": 21
+   },
+   "glove": {
+    "base_power": 13,
+    "power": 15,
+    "attack": 23
+   }
+  },
+  "acquired": {
+   "bag": {
+    "Power Tab": 1
+   },
+   "event_1D3_bit_08": true,
+   "characters": "unchanged",
+   "not_predicted": "EXP, TP, gold, items and HP of any forest battle on the way"
+  },
+  "used": {
+   "bag": {
+    "Power Tab": 0
+   },
+   "exactly_one_item_consumed": true
+  },
+  "bandana": {
+   "bag": {
+    "Power Glove": 1,
+    "Bandana": 0
+   },
+   "totals": {
+    "Power Glove": 1,
+    "Bandana": 1
+   }
+  },
+  "glove": {
+   "bag": {
+    "Power Glove": 0,
+    "Bandana": 1
+   }
+  },
+  "growth_battles": {
+   "encounter": "The Marle/KO blocks' north Guardia Forest three-Roly-Rider encounter from world (35,30): 15 EXP, 6 TP and 120 G per battle to each standing member, no item.",
+   "until": "Crono reaches level 7; the growth save follows that battle.",
+   "no_ko_prediction": {
+    "snes": {
+     "battles": 4,
+     "gold_delta": 480,
+     "Crono": {
+      "level": 7,
+      "exp": 630,
+      "next_level_exp": 290,
+      "total_tp": 131,
+      "next_tech_tp": 0,
+      "single_techs": 2
+     },
+     "Marle": {
+      "level": 6,
+      "exp": 516,
+      "next_level_exp": 126,
+      "total_tp": 76,
+      "next_tech_tp": 0,
+      "single_techs": 2
+     },
+     "Lucca": {
+      "level": 7,
+      "exp": 621,
+      "next_level_exp": 299,
+      "total_tp": 122,
+      "next_tech_tp": 0,
+      "single_techs": 2
+     }
+    },
+    "ds": {
+     "battles": 6,
+     "gold_delta": 720,
+     "Crono": {
+      "level": 7,
+      "exp": 634,
+      "next_level_exp": 286,
+      "total_tp": 156,
+      "next_tech_tp": 0,
+      "single_techs": 2
+     },
+     "Marle": {
+      "level": 6,
+      "exp": 541,
+      "next_level_exp": 110,
+      "total_tp": 109,
+      "next_tech_tp": 0,
+      "single_techs": 2
+     },
+     "Lucca": {
+      "level": 6,
+      "exp": 615,
+      "next_level_exp": 5,
+      "total_tp": 144,
+      "next_tech_tp": 0,
+      "single_techs": 2
+     }
+    }
+   },
+   "lucca_level_7": {
+    "level": 7,
+    "max_hp": 140,
+    "max_mp": 24,
+    "base_power": 3,
+    "base_stamina": 10,
+    "base_speed": 6,
+    "base_hit": 10,
+    "base_evade": 8,
+    "base_magic": 14,
+    "base_magdef": 17,
+    "defense": 23
+   },
+   "ko_rule": "A member KO'd at the end of a battle gains no EXP/TP (ko-growth rules); the simulator is then re-run with the observed KO set, the only observed input.",
+   "simulator": {
+    "path": "local-data/runtime-probe/ko-growth-20260930/predict.py",
+    "sha256": "a80ecc42bff1f47b0257c1ee7f0ccb108186886a9f6c21edef1dd3892f874d4d",
+    "note": "Used unchanged with this block's START."
+   }
+  }
+ },
+ "routes": {
+  "native": "start -> walk to (37,36), A -> 'acquired' world save -> menu: Power Tab on Crono -> 'used' -> Crono equips Bandana -> 'bandana' -> north battles until Crono is level 7 -> 'growth' -> Crono equips Power Glove -> 'glove'",
+  "direct": "Native 'acquired' save converted into the other platform's native 'acquired' save (DS as is; SNES as an all-slot copy) with the source_inventory profile -> 'immediate' -> Power Tab / Strength Capsule on Crono -> 'used' -> Bandana -> 'bandana' -> the origin's number of battles -> 'growth'",
+  "returns": "Each direct route's game-written 'growth' save converted back into its origin platform's native 'acquired' template -> 'immediate' -> Power Glove -> 'glove', compared with the origin's native 'glove' save",
+  "every_checkpoint": "normal world-menu save, rt freeze, fresh-process rt reload"
+ },
+ "conversion": {
+  "profiles": {
+   "snes-to-ds": "chrono_trigger.ds.source_inventory",
+   "ds-to-snes": "chrono_trigger.snes.source_inventory"
+  },
+  "strength_contract": {
+   "direct": "source baseline 5, item 1; template baseline 5, item 1",
+   "return": "source baseline 6, item 0; template baseline 5, item 1 -> output baseline 6, item 0"
+  },
+  "event_1D3": "Not owned by source_inventory (only the checkpoint planner writes it). Every template is an 'acquired' save with 1D3&08 set, so outputs keep it set; the pickup cannot be repeated."
+ },
+ "not_predicted": [
+  "Battles during the pickup walk",
+  "Which member, if any, is KO'd in a growth battle",
+  "Current HP/MP after battles",
+  "Marle and Lucca attack",
+  "Unmapped bytes"
+ ],
+ "not_claimed": [
+  "Magic Tab, Speed Tab or any other stat item",
+  "Stat caps (97/98 base power with a strength accessory)",
+  "Other characters as item targets",
+  "Battle damage from the added power",
+  "1000 A.D. forest Power Tab reachability"
+ ],
+ "builder": {
+  "path": "local-data/runtime-probe/stat-item-20260930/build_contract.py"
+ }
+}

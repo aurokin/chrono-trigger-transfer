@@ -1,0 +1,197 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "stat-item-native-snes-to-ds",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/stat-item-20260930/snes-n1/frozen/acquired.srm",
+        "sha256": "3739a82e3696482ebdcbdc900e0f6dbd40ad4cf75d469dbcd632b5f59332476a",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/stat-item-20260930/ds-n1/frozen/acquired.sav",
+        "sha256": "abe660510b301a8e7df58fdc9cb4241657b3bad76952b652fae72aa9e9f7d0ae",
+        "slot": 1
+      },
+      "profile": "chrono_trigger.ds.source_inventory",
+      "expected_ordinary_counts": {
+        "1": 1,
+        "149": 1,
+        "189": 1,
+        "199": 3,
+        "200": 1,
+        "205": 1
+      },
+      "expected_first_two_characters": [
+        {
+          "learned_count": 2,
+          "single_mask": 192,
+          "total_tp": 107,
+          "next_tech_tp": 0
+        },
+        {
+          "learned_count": 1,
+          "single_mask": 128,
+          "total_tp": 52,
+          "next_tech_tp": 2
+        }
+      ],
+      "expected_dual_group0": 128,
+      "strength_contract": {
+        "character": "Crono",
+        "source_baseline": 5,
+        "template_baseline": 5,
+        "source_item_quantity": 1,
+        "template_item_quantity": 1
+      },
+      "expected_output_sha256": "c3e31c0acffdb10b774ef2d3c8275e51a9637a1e38f15427af8cd57fee590fac"
+    },
+    {
+      "id": "stat-item-native-ds-to-snes",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/stat-item-20260930/ds-n1/frozen/acquired.sav",
+        "sha256": "abe660510b301a8e7df58fdc9cb4241657b3bad76952b652fae72aa9e9f7d0ae",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/stat-item-20260930/inputs/snes-acquired-allslots-template.srm",
+        "sha256": "a5a1f27efcfdcef3abdc676d212698df8aabc0a6eac8786bbbd05be1ece0697b",
+        "slot": 1
+      },
+      "profile": "chrono_trigger.snes.source_inventory",
+      "expected_ordinary_counts": {
+        "1": 1,
+        "149": 1,
+        "189": 2,
+        "199": 3,
+        "205": 1
+      },
+      "expected_first_two_characters": [
+        {
+          "learned_count": 2,
+          "single_mask": 192,
+          "total_tp": 123,
+          "next_tech_tp": 0
+        },
+        {
+          "learned_count": 2,
+          "single_mask": 192,
+          "total_tp": 76,
+          "next_tech_tp": 0
+        }
+      ],
+      "expected_dual_group0": 128,
+      "strength_contract": {
+        "character": "Crono",
+        "source_baseline": 5,
+        "template_baseline": 5,
+        "source_item_quantity": 1,
+        "template_item_quantity": 1
+      },
+      "expected_output_sha256": "182aedc94b03eaecb2415b010dde09be8f9d5484c994f34f1b3792a3f2d7b8a7"
+    },
+    {
+      "id": "stat-item-played-ds-return-to-snes",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/stat-item-20260930/ds-d4/frozen/growth.sav",
+        "sha256": "1e4cadbe116163f6467024eedca440b229b30eaa6a9733041b50242e33d9a60b",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/stat-item-20260930/inputs/snes-acquired-allslots-template.srm",
+        "sha256": "a5a1f27efcfdcef3abdc676d212698df8aabc0a6eac8786bbbd05be1ece0697b",
+        "slot": 1
+      },
+      "profile": "chrono_trigger.snes.source_inventory",
+      "expected_ordinary_counts": {
+        "1": 1,
+        "151": 1,
+        "189": 1,
+        "199": 3,
+        "200": 1
+      },
+      "expected_first_two_characters": [
+        {
+          "learned_count": 2,
+          "single_mask": 192,
+          "total_tp": 131,
+          "next_tech_tp": 0
+        },
+        {
+          "learned_count": 2,
+          "single_mask": 192,
+          "total_tp": 76,
+          "next_tech_tp": 0
+        }
+      ],
+      "expected_dual_group0": 128,
+      "strength_contract": {
+        "character": "Crono",
+        "source_baseline": 6,
+        "template_baseline": 5,
+        "source_item_quantity": 0,
+        "template_item_quantity": 1
+      },
+      "expected_output_sha256": "0d5bb15438443a1d2ff6d03dc1add78efd40b1c05a04c11f6091f1ca01b6441a",
+      "ancestry": {
+        "kind": "actual-game-written-return",
+        "direct_case": "stat-item-native-snes-to-ds",
+        "source_kind": "actual-game-written-direct-growth-endpoint",
+        "source_reload_case": "stat-item-ds-d5"
+      }
+    },
+    {
+      "id": "stat-item-played-snes-return-to-ds",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/stat-item-20260930/snes-d4/frozen/growth.srm",
+        "sha256": "a915f56205ab147754210b2bd4bfa79c8d8dd7a5abc5d3ea404b88111955ca99",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/stat-item-20260930/ds-n1/frozen/acquired.sav",
+        "sha256": "abe660510b301a8e7df58fdc9cb4241657b3bad76952b652fae72aa9e9f7d0ae",
+        "slot": 1
+      },
+      "profile": "chrono_trigger.ds.source_inventory",
+      "expected_ordinary_counts": {
+        "1": 1,
+        "151": 1,
+        "189": 2,
+        "199": 3
+      },
+      "expected_first_two_characters": [
+        {
+          "learned_count": 2,
+          "single_mask": 192,
+          "total_tp": 153,
+          "next_tech_tp": 0
+        },
+        {
+          "learned_count": 2,
+          "single_mask": 192,
+          "total_tp": 106,
+          "next_tech_tp": 0
+        }
+      ],
+      "expected_dual_group0": 128,
+      "strength_contract": {
+        "character": "Crono",
+        "source_baseline": 6,
+        "template_baseline": 5,
+        "source_item_quantity": 0,
+        "template_item_quantity": 1
+      },
+      "expected_output_sha256": "8cf4781a452a17e2696f5521a409318271809f010505395dc88343772623dd57",
+      "ancestry": {
+        "kind": "actual-game-written-return",
+        "direct_case": "stat-item-native-ds-to-snes",
+        "source_kind": "actual-game-written-direct-growth-endpoint",
+        "source_reload_case": "stat-item-snes-d5"
+      }
+    }
+  ]
+}

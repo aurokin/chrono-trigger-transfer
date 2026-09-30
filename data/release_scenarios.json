@@ -238,6 +238,42 @@
       }
     },
     {
+      "id": "power-tab-under-power-glove",
+      "evidence_level": "bounded gameplay block complete",
+      "profiles": {
+        "snes-to-ds": "chrono_trigger.ds.source_inventory",
+        "ds-to-snes": "chrono_trigger.snes.source_inventory"
+      },
+      "admitted_saves": "Source-exact inventory rules; the recorded native saves of the stat-item block.",
+      "transfers": [
+        "an unused Power Tab/Strength Capsule consumed in the converted game on Crono wearing a Power Glove",
+        "permanent baseline through Power Glove/Bandana recomputation and level 6 -> 7"
+      ],
+      "template_owned": [
+        "story, location, availability and the forest pickup bit 1D3&08"
+      ],
+      "known_losses": [
+        "same as source-exact-inventory"
+      ],
+      "qualifications": [
+        "One forest Power Tab on Crono only; Magic/Speed Tabs, other targets, caps (SNES/DS use checks differ at base power 97/98 with a strength accessory) and battle damage remain open; no new ownership follows."
+      ],
+      "evidence": {
+        "docs": [
+          "docs/implementation/stat-item-validation.md"
+        ],
+        "data": [
+          "data/stat_item_runtime_validation.json",
+          "data/stat_item_static_evidence.json",
+          "data/stat_item_reload_validation.json"
+        ],
+        "offline_manifests": [
+          "data/stat_item_transport_cases.json",
+          "data/stat_item_reload_cases.json"
+        ]
+      }
+    },
+    {
       "id": "lucca-growth-and-armor-exchange",
       "evidence_level": "bounded gameplay block complete",
       "profiles": {

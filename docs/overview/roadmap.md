@@ -1,6 +1,6 @@
 # Roadmap
 
-Updated September 29, 2026. [Current status](project-status.md) · [Task board](../../plans/task-board.yaml)
+Updated September 30, 2026. [Current status](project-status.md) · [Task board](../../plans/task-board.yaml)
 
 The goal is faithful shared-campaign SNES ↔ DS continuation, with explicit
 handling of platform differences. We are building confidence in bounded scenarios
@@ -12,17 +12,17 @@ may need many scene-specific contracts.
 
 | Priority | Deliverable | Acceptance before calling the block complete |
 |---|---|---|
-| 1 — Character behavior, CT-023 | A scenario reachable from the current native saves: a later threshold, or an accessory/helmet exchange with non-defense effects (Marle's first threshold and technique are done) | Native controls, both conversions, actual game-written returns, normal saves and fresh reloads for the declared behavior |
-| 2 — Remaining fair/household boundary, CT-021 | Resolve population/prize/feeding dependencies and decide whether any further transport is supportable | Paired native controls and traced consumers; any new ownership needs guarded plans and converted acceptance. Preserve fields if evidence is insufficient |
+| 1 — Character behavior, CT-023 | A scenario reachable from the current native saves: a later threshold, a knocked-out member, a third character's equipment exchange, or tech use after conversion (Marle's first threshold and technique and the Power Glove exchange are done) | Native controls, both conversions, actual game-written returns, normal saves and fresh reloads for the declared behavior |
+| 2 — Remaining fair/household boundary, CT-021 | Native pairing, count 3, the empty bowl and cat loss are observed, and converted households are accepted for the recorded families. Remaining: first prizes, the Clone exchange, population 16 and endings | Paired native controls and traced consumers; any new ownership needs guarded plans and converted acceptance. Preserve fields if evidence is insufficient |
 | 3 — Independent limited release, CT-024 | A reproducible set of advertised scenarios with exact support/exclusion statements | Independent saves, declared game/core versions, clean installation, clear loss reports and output/recovery checks |
 
 The first row is a recommended next experiment, not an already executed protocol.
 It follows the completed early-party and permanent-strength blocks. Choose its
 exact behavior, native starting saves and stopping point before running it.
 Naturally acquired HP accessories are deferred: the only ordinary earring chests
-are at Denadoro Mountains (600 A.D.) and the Arris Dome sealed room (2300 A.D.),
-well beyond the furthest native saves at the first prison parcel. That block
-needs native SNES and DS campaign advancement to Denadoro first. New runtime
+are at Denadoro Mountains (600 A.D.) and the Arris Dome sealed room (2300 A.D.).
+Native SNES and DS campaigns are advancing toward Denadoro; both have passed the
+prison escape and frozen their 2300 A.D. arrival. New runtime
 work uses the [runtime harness](../implementation/runtime-harness.md). The
 [character behavior matrix](../../data/character_behavior_matrix.json) retains
 all eleven families and their individual acceptance requirements; a small scenario
@@ -47,8 +47,9 @@ The [campaign evidence map](../../data/campaign_progression_map.json) separates
 observed early scenarios from proposed research packages. Its ordering is a
 research dependency sketch, not a verified walkthrough or automatic classifier.
 
-1. Close the remaining early history/escape prerequisites before advancing past
-   the currently observed first prison parcel.
+1. Close the remaining early history/escape prerequisites. Native campaigns now
+   pass the prison escape; the first converted play at the 2300 A.D. arrival is
+   in progress.
 2. Establish future-era recruitment, route/key requirements, first hub arrival,
    party selection and magic access as separate boundaries.
 3. Investigate the Masamune/prehistoric/Magus, Zeal/Ocean Palace and restored-travel

@@ -47,6 +47,7 @@ feature family or campaign is complete.
 | Native Cat Food cap | Both platforms reach 200 and retain a further capped prize through separate saves/reloads | [Fair/household](../implementation/fair-history-validation.md) |
 | Early-party techniques and swords | Cyclone/Aura/Aura Whirl learning/use, native weapon controls, four actual returns, 34 save/reload pairs | [Early party](../implementation/early-party-runtime-validation.md) |
 | Permanent strength and growth | One Crono item, boosted/unboosted native controls, weapon recomputation, levels 3/4, both direct routes and both actual returns, 32 save/reload pairs | [Strength boost](../implementation/character-boost-validation.md) |
+| Lucca growth and armor exchange | Purchased spare, Crono/Lucca armor exchange and swap back, Lucca level 3 → 4; native controls, both direct routes and both actual returns, 18 save/reload pairs | [Lucca and armor](../implementation/lucca-growth-armor-validation.md) |
 
 The early-party record qualifies a missing direct SNES Cyclone announcement
 image. The boost record covers low-stat Crono only; its unboosted controls

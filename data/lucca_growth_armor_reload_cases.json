@@ -1,0 +1,3725 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "lucca-armor-ds-n1",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/lucca-growth-armor-20260929/inputs/ds-native-l4.sav",
+        "sha256": "20886c478cb768c1a33f3c6006ec6be0ea9bfd6e1aec629755108ac2d2a62183",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n1/captures/boot-0/events.bin",
+            "sha256": "c1ef01c53f25e0cf88d3d3c88ce267e3c93d95d06519e26dda5cf73623e5db91"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n1/captures/boot-0/locals.bin",
+            "sha256": "fde4e8ace1055b4382e005d1a37d42099ab5654b061bf3425e50c07ab3a9233b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n1/captures/boot-0/location_primary.bin",
+            "sha256": "1ecf9637b78e8b532b18d3630d53a8431ccfc05c84482c533abbcf65d12215aa"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n1/captures/boot-0/location_secondary.bin",
+            "sha256": "97cfe8866c9b219b6044b97a7d11eca2fe92db9c5a8047a26f4f891d5698b9d0"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n1/captures/boot-0/location_tertiary.bin",
+            "sha256": "2a14406ab4dc7895e838cb5c2259f652013e13191658399b62961abb55f34a87"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n1/captures/boot-0/roster_joined.bin",
+            "sha256": "b93bbbdee170e5573c6a4de9010256620a01e1d7d648c36c51b1aed625f8c9ed"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n1/captures/boot-0/inventory.bin",
+            "sha256": "bf3787b56b203c4c80a89c6f31397a2fbc20f2b1a3da41fd9656cb5b9706f0e5"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n1/captures/boot-0/gold.bin",
+            "sha256": "1e519a0f4e05231d251a874a82f8713e432328d9aa7f26c193d2773f9023b222"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n1/captures/boot-0/characters.bin",
+            "sha256": "22080194679560705eadd1229f395093252a5cbeab1e81656951a3edddea0653"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n1/captures/boot-0/names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n1/captures/boot-0/techs.bin",
+            "sha256": "36e2316c3f75a334e35ce8b23c922b3fff6447b1aed610bf20c03dddfdfc21ef"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "initial load of an existing or converted save",
+        "session": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n1",
+        "parent": null
+      }
+    },
+    {
+      "id": "lucca-armor-ds-n2",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n1/frozen/preexchange.sav",
+        "sha256": "4a46e87512d188538f1c9d5e3a42c0b8c1026c166d68c18372a32eaf0c0512b9",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n2/captures/boot-0/events.bin",
+            "sha256": "c1ef01c53f25e0cf88d3d3c88ce267e3c93d95d06519e26dda5cf73623e5db91"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n2/captures/boot-0/locals.bin",
+            "sha256": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n2/captures/boot-0/location_primary.bin",
+            "sha256": "c0a46fbb14a9e91d60ac10a074ee9a7b7457200b2c7ec196c8fd96dbdd74dfc0"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n2/captures/boot-0/location_secondary.bin",
+            "sha256": "43bdde6360dcd081a3be3a0c866eee91b474089391c9a7104ddb327b598b8692"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n2/captures/boot-0/location_tertiary.bin",
+            "sha256": "328e0fa3e46462bccb80bce4792481f44a290ed02d2002fbfc7c320b21128bcf"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n2/captures/boot-0/roster_joined.bin",
+            "sha256": "b93bbbdee170e5573c6a4de9010256620a01e1d7d648c36c51b1aed625f8c9ed"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n2/captures/boot-0/inventory.bin",
+            "sha256": "b1b68c8a7c83d8a57f60f116406ffcf969bdc44f4776082b4fdb7833c9965b6b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n2/captures/boot-0/gold.bin",
+            "sha256": "0fc2d6b70fdbf4bd14c4a7d1693112875cbb2c548e2dcd504cabf2c14b848f18"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n2/captures/boot-0/characters.bin",
+            "sha256": "22080194679560705eadd1229f395093252a5cbeab1e81656951a3edddea0653"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n2/captures/boot-0/names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n2/captures/boot-0/techs.bin",
+            "sha256": "36e2316c3f75a334e35ce8b23c922b3fff6447b1aed610bf20c03dddfdfc21ef"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n2",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/lucca-growth-armor-20260929/ds-n1",
+          "frozen": "preexchange",
+          "sha256": "4a46e87512d188538f1c9d5e3a42c0b8c1026c166d68c18372a32eaf0c0512b9"
+        }
+      }
+    },
+    {
+      "id": "lucca-armor-ds-n3",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n2/frozen/exchange.sav",
+        "sha256": "83cdeddd8f152b4ea4ec0630c77b976eb20aacca917f6c9fdd7b42bf9cc68e7e",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n3/captures/boot-0/events.bin",
+            "sha256": "c1ef01c53f25e0cf88d3d3c88ce267e3c93d95d06519e26dda5cf73623e5db91"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n3/captures/boot-0/locals.bin",
+            "sha256": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n3/captures/boot-0/location_primary.bin",
+            "sha256": "c0a46fbb14a9e91d60ac10a074ee9a7b7457200b2c7ec196c8fd96dbdd74dfc0"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n3/captures/boot-0/location_secondary.bin",
+            "sha256": "43bdde6360dcd081a3be3a0c866eee91b474089391c9a7104ddb327b598b8692"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n3/captures/boot-0/location_tertiary.bin",
+            "sha256": "328e0fa3e46462bccb80bce4792481f44a290ed02d2002fbfc7c320b21128bcf"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n3/captures/boot-0/roster_joined.bin",
+            "sha256": "b93bbbdee170e5573c6a4de9010256620a01e1d7d648c36c51b1aed625f8c9ed"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n3/captures/boot-0/inventory.bin",
+            "sha256": "b1b68c8a7c83d8a57f60f116406ffcf969bdc44f4776082b4fdb7833c9965b6b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n3/captures/boot-0/gold.bin",
+            "sha256": "0fc2d6b70fdbf4bd14c4a7d1693112875cbb2c548e2dcd504cabf2c14b848f18"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n3/captures/boot-0/characters.bin",
+            "sha256": "569c36233af4e09880e48394c414ad802127544169cefc6a68b7d48b42ad22d7"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n3/captures/boot-0/names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n3/captures/boot-0/techs.bin",
+            "sha256": "36e2316c3f75a334e35ce8b23c922b3fff6447b1aed610bf20c03dddfdfc21ef"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n3",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/lucca-growth-armor-20260929/ds-n2",
+          "frozen": "exchange",
+          "sha256": "83cdeddd8f152b4ea4ec0630c77b976eb20aacca917f6c9fdd7b42bf9cc68e7e"
+        }
+      }
+    },
+    {
+      "id": "lucca-armor-ds-n4",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n3/frozen/growth.sav",
+        "sha256": "ba0454569a9d8c075cb1ee5456ff64b5bfdeb6fbdd4e1317e223c37cf3cb41fc",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n4/captures/boot-0/events.bin",
+            "sha256": "c1ef01c53f25e0cf88d3d3c88ce267e3c93d95d06519e26dda5cf73623e5db91"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n4/captures/boot-0/locals.bin",
+            "sha256": "fde4e8ace1055b4382e005d1a37d42099ab5654b061bf3425e50c07ab3a9233b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n4/captures/boot-0/location_primary.bin",
+            "sha256": "1ecf9637b78e8b532b18d3630d53a8431ccfc05c84482c533abbcf65d12215aa"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n4/captures/boot-0/location_secondary.bin",
+            "sha256": "97cfe8866c9b219b6044b97a7d11eca2fe92db9c5a8047a26f4f891d5698b9d0"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n4/captures/boot-0/location_tertiary.bin",
+            "sha256": "2a14406ab4dc7895e838cb5c2259f652013e13191658399b62961abb55f34a87"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n4/captures/boot-0/roster_joined.bin",
+            "sha256": "b93bbbdee170e5573c6a4de9010256620a01e1d7d648c36c51b1aed625f8c9ed"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n4/captures/boot-0/inventory.bin",
+            "sha256": "a6c2ce531f4d63aeaae74b2719a35c5ae6e478457e4c11e15413b042fb2743f9"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n4/captures/boot-0/gold.bin",
+            "sha256": "fde54b7694c3ac4dc58da93abc145b7a168aa87023b1b9b81a726fd5f622e294"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n4/captures/boot-0/characters.bin",
+            "sha256": "f94a852f3a52fa22582bc37fde940079c2a3bbeaba8f5b5c3de43f99ba1465c1"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n4/captures/boot-0/names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n4/captures/boot-0/techs.bin",
+            "sha256": "36e2316c3f75a334e35ce8b23c922b3fff6447b1aed610bf20c03dddfdfc21ef"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n4",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/lucca-growth-armor-20260929/ds-n3",
+          "frozen": "growth",
+          "sha256": "ba0454569a9d8c075cb1ee5456ff64b5bfdeb6fbdd4e1317e223c37cf3cb41fc"
+        }
+      }
+    },
+    {
+      "id": "lucca-armor-ds-n5",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n4/frozen/swapback.sav",
+        "sha256": "510afff861c7e003557fd8423c2a670e52efc7af6db51ac6134366bb4c4807a8",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n5/captures/boot-0/events.bin",
+            "sha256": "c1ef01c53f25e0cf88d3d3c88ce267e3c93d95d06519e26dda5cf73623e5db91"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n5/captures/boot-0/locals.bin",
+            "sha256": "fde4e8ace1055b4382e005d1a37d42099ab5654b061bf3425e50c07ab3a9233b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n5/captures/boot-0/location_primary.bin",
+            "sha256": "1ecf9637b78e8b532b18d3630d53a8431ccfc05c84482c533abbcf65d12215aa"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n5/captures/boot-0/location_secondary.bin",
+            "sha256": "97cfe8866c9b219b6044b97a7d11eca2fe92db9c5a8047a26f4f891d5698b9d0"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n5/captures/boot-0/location_tertiary.bin",
+            "sha256": "2a14406ab4dc7895e838cb5c2259f652013e13191658399b62961abb55f34a87"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n5/captures/boot-0/roster_joined.bin",
+            "sha256": "b93bbbdee170e5573c6a4de9010256620a01e1d7d648c36c51b1aed625f8c9ed"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n5/captures/boot-0/inventory.bin",
+            "sha256": "a6c2ce531f4d63aeaae74b2719a35c5ae6e478457e4c11e15413b042fb2743f9"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n5/captures/boot-0/gold.bin",
+            "sha256": "fde54b7694c3ac4dc58da93abc145b7a168aa87023b1b9b81a726fd5f622e294"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n5/captures/boot-0/characters.bin",
+            "sha256": "7a508655f7802337b2509fb142420b0a247950ed6f1d4290677c468176e731f8"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n5/captures/boot-0/names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n5/captures/boot-0/techs.bin",
+            "sha256": "36e2316c3f75a334e35ce8b23c922b3fff6447b1aed610bf20c03dddfdfc21ef"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n5",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/lucca-growth-armor-20260929/ds-n4",
+          "frozen": "swapback",
+          "sha256": "510afff861c7e003557fd8423c2a670e52efc7af6db51ac6134366bb4c4807a8"
+        }
+      }
+    },
+    {
+      "id": "lucca-armor-snes-n1",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/lucca-growth-armor-20260929/inputs/snes-native-l4.srm",
+        "sha256": "97d9f0070eb91c005a48d7f567f6767c4070f95e0c7336c38a2e0389b7a11faf",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-n1/captures/boot-0/location.bin",
+            "sha256": "8f304576418150960c2da70319574af6b0d64722e68f5e5338838f6e202eff3c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-n1/captures/boot-0/inventory.bin",
+            "sha256": "147685e32a1bd81357a58712b98346ef6615b2adefe6e835d9fd63c16695385b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-n1/captures/boot-0/characters.bin",
+            "sha256": "5bf9c7a1a24dca36650b2ecc757e1665bf46c4da1e1b48195956764c281dca3e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-n1/captures/boot-0/roster.bin",
+            "sha256": "464e38cd15257c19d666c034cea495f3c0b46cca8324283334414ca372782f66"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-n1/captures/boot-0/joined.bin",
+            "sha256": "7d8c5da7fd418379048e430b33dc8ffcda739e44326b8a5d647dc0ad81ed2157"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-n1/captures/boot-0/events.bin",
+            "sha256": "c6c2a688c3514c6d45d0665491d10c3ea4ccc2de4cad1df239c60c61ee53a41f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-n1/captures/boot-0/gold.bin",
+            "sha256": "01ac26723cbcba804b62c46419db1c078912c2905c421b5be95ed5b3523cb78b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-n1/captures/boot-0/names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-n1/captures/boot-0/techs.bin",
+            "sha256": "36e2316c3f75a334e35ce8b23c922b3fff6447b1aed610bf20c03dddfdfc21ef"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-n1/captures/boot-0/save_count.bin",
+            "sha256": "ef6cbd2161eaea7943ce8693b9824d23d1793ffb1c0fca05b600d3899b44c977"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "initial load of an existing or converted save",
+        "session": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-n1",
+        "parent": null
+      }
+    },
+    {
+      "id": "lucca-armor-snes-n2",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-n1/frozen/preexchange.srm",
+        "sha256": "3cb0d2e0a309b6c7358af7d1db70f23760cc2068d91ea1010aadbc4424a2a50c",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-n2/captures/boot-0/location.bin",
+            "sha256": "6f5bd25b21e5ae9da6a61ce59864178f6d715387b21d00d2e3a3d9c47ebb453e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-n2/captures/boot-0/inventory.bin",
+            "sha256": "b13f0b0dc63d0f3d59cb01490c564e6ebdac52034e3535f199005c2f0bd2b713"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-n2/captures/boot-0/characters.bin",
+            "sha256": "5bf9c7a1a24dca36650b2ecc757e1665bf46c4da1e1b48195956764c281dca3e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-n2/captures/boot-0/roster.bin",
+            "sha256": "464e38cd15257c19d666c034cea495f3c0b46cca8324283334414ca372782f66"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-n2/captures/boot-0/joined.bin",
+            "sha256": "7d8c5da7fd418379048e430b33dc8ffcda739e44326b8a5d647dc0ad81ed2157"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-n2/captures/boot-0/events.bin",
+            "sha256": "c6c2a688c3514c6d45d0665491d10c3ea4ccc2de4cad1df239c60c61ee53a41f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-n2/captures/boot-0/gold.bin",
+            "sha256": "5d8d27f89923a2eb9b52ded449651fb86ca82d741654b3be60132b3767c112c1"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-n2/captures/boot-0/names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-n2/captures/boot-0/techs.bin",
+            "sha256": "36e2316c3f75a334e35ce8b23c922b3fff6447b1aed610bf20c03dddfdfc21ef"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-n2/captures/boot-0/save_count.bin",
+            "sha256": "9d1e0e2d9459d06523ad13e28a4093c2316baafe7aec5b25f30eba2e113599c4"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-n2",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/lucca-growth-armor-20260929/snes-n1",
+          "frozen": "preexchange",
+          "sha256": "3cb0d2e0a309b6c7358af7d1db70f23760cc2068d91ea1010aadbc4424a2a50c"
+        }
+      }
+    },
+    {
+      "id": "lucca-armor-snes-n3",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-n2/frozen/exchange.srm",
+        "sha256": "dda3a947a6216914c92ffe5a95d115480f52538200e2ba614d432ac6a9fe809f",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-n3/captures/boot-0/location.bin",
+            "sha256": "6f5bd25b21e5ae9da6a61ce59864178f6d715387b21d00d2e3a3d9c47ebb453e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-n3/captures/boot-0/inventory.bin",
+            "sha256": "b13f0b0dc63d0f3d59cb01490c564e6ebdac52034e3535f199005c2f0bd2b713"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-n3/captures/boot-0/characters.bin",
+            "sha256": "f8ac60afa6cf54cbb26f02b60c892d72947c05f0024ee1b1b24926da7d45f48e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-n3/captures/boot-0/roster.bin",
+            "sha256": "464e38cd15257c19d666c034cea495f3c0b46cca8324283334414ca372782f66"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-n3/captures/boot-0/joined.bin",
+            "sha256": "7d8c5da7fd418379048e430b33dc8ffcda739e44326b8a5d647dc0ad81ed2157"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-n3/captures/boot-0/events.bin",
+            "sha256": "c6c2a688c3514c6d45d0665491d10c3ea4ccc2de4cad1df239c60c61ee53a41f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-n3/captures/boot-0/gold.bin",
+            "sha256": "5d8d27f89923a2eb9b52ded449651fb86ca82d741654b3be60132b3767c112c1"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-n3/captures/boot-0/names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-n3/captures/boot-0/techs.bin",
+            "sha256": "36e2316c3f75a334e35ce8b23c922b3fff6447b1aed610bf20c03dddfdfc21ef"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-n3/captures/boot-0/save_count.bin",
+            "sha256": "4d7b3ef7300acf70c892d8327db8272f54434adbc61a4e130a563cb59a0d0f47"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-n3",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/lucca-growth-armor-20260929/snes-n2",
+          "frozen": "exchange",
+          "sha256": "dda3a947a6216914c92ffe5a95d115480f52538200e2ba614d432ac6a9fe809f"
+        }
+      }
+    },
+    {
+      "id": "lucca-armor-snes-n4",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-n3/frozen/growth.srm",
+        "sha256": "c62cac5720d293ef0a973e07bf2f79b26d98a01c00885c833673e14dcc2897cd",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-n4/captures/boot-0/location.bin",
+            "sha256": "8f304576418150960c2da70319574af6b0d64722e68f5e5338838f6e202eff3c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-n4/captures/boot-0/inventory.bin",
+            "sha256": "507614842871dd7ac2ce857c78c5d1e1ebb828f83ae3907cad72510ced1bfc0a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-n4/captures/boot-0/characters.bin",
+            "sha256": "1f665ad4528fac90780ed0b6e5d94320e4c7de4822559c3c9e9046ae60345db1"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-n4/captures/boot-0/roster.bin",
+            "sha256": "464e38cd15257c19d666c034cea495f3c0b46cca8324283334414ca372782f66"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-n4/captures/boot-0/joined.bin",
+            "sha256": "7d8c5da7fd418379048e430b33dc8ffcda739e44326b8a5d647dc0ad81ed2157"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-n4/captures/boot-0/events.bin",
+            "sha256": "c6c2a688c3514c6d45d0665491d10c3ea4ccc2de4cad1df239c60c61ee53a41f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-n4/captures/boot-0/gold.bin",
+            "sha256": "da51db58de81c6c55088a9711b369542bce020ac6da2738f304efe2cb7d5d6ee"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-n4/captures/boot-0/names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-n4/captures/boot-0/techs.bin",
+            "sha256": "36e2316c3f75a334e35ce8b23c922b3fff6447b1aed610bf20c03dddfdfc21ef"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-n4/captures/boot-0/save_count.bin",
+            "sha256": "dc0e9c3658a1a3ed1ec94274d8b19925c93e1abb7ddba294923ad9bde30f8cb8"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-n4",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/lucca-growth-armor-20260929/snes-n3",
+          "frozen": "growth",
+          "sha256": "c62cac5720d293ef0a973e07bf2f79b26d98a01c00885c833673e14dcc2897cd"
+        }
+      }
+    },
+    {
+      "id": "lucca-armor-snes-n5",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-n4/frozen/swapback.srm",
+        "sha256": "449a96e0129e70c166e1262ab149861d525725ea9b1e37f4896399df89af06c7",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-n5/captures/boot-0/location.bin",
+            "sha256": "8f304576418150960c2da70319574af6b0d64722e68f5e5338838f6e202eff3c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-n5/captures/boot-0/inventory.bin",
+            "sha256": "507614842871dd7ac2ce857c78c5d1e1ebb828f83ae3907cad72510ced1bfc0a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-n5/captures/boot-0/characters.bin",
+            "sha256": "1dd2ac385898b948289c76f527d595769d459b5be693112e2731a91678773a7d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-n5/captures/boot-0/roster.bin",
+            "sha256": "464e38cd15257c19d666c034cea495f3c0b46cca8324283334414ca372782f66"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-n5/captures/boot-0/joined.bin",
+            "sha256": "7d8c5da7fd418379048e430b33dc8ffcda739e44326b8a5d647dc0ad81ed2157"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-n5/captures/boot-0/events.bin",
+            "sha256": "c6c2a688c3514c6d45d0665491d10c3ea4ccc2de4cad1df239c60c61ee53a41f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-n5/captures/boot-0/gold.bin",
+            "sha256": "da51db58de81c6c55088a9711b369542bce020ac6da2738f304efe2cb7d5d6ee"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-n5/captures/boot-0/names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-n5/captures/boot-0/techs.bin",
+            "sha256": "36e2316c3f75a334e35ce8b23c922b3fff6447b1aed610bf20c03dddfdfc21ef"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-n5/captures/boot-0/save_count.bin",
+            "sha256": "c555eab45d08845ae9f10d452a99bfcb06f74a50b988fe7e48dd323789b88ee3"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-n5",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/lucca-growth-armor-20260929/snes-n4",
+          "frozen": "swapback",
+          "sha256": "449a96e0129e70c166e1262ab149861d525725ea9b1e37f4896399df89af06c7"
+        }
+      }
+    },
+    {
+      "id": "lucca-armor-ds-d1",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/lucca-growth-armor-20260929/conversions/direct-snes-to-ds.sav",
+        "sha256": "6325c5ad3c25b357eeab987e6af004e6811d0e67ca5173fcb33d81dda47b2b4d",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-d1/captures/boot-0/events.bin",
+            "sha256": "c1ef01c53f25e0cf88d3d3c88ce267e3c93d95d06519e26dda5cf73623e5db91"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-d1/captures/boot-0/locals.bin",
+            "sha256": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-d1/captures/boot-0/location_primary.bin",
+            "sha256": "c0a46fbb14a9e91d60ac10a074ee9a7b7457200b2c7ec196c8fd96dbdd74dfc0"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-d1/captures/boot-0/location_secondary.bin",
+            "sha256": "43bdde6360dcd081a3be3a0c866eee91b474089391c9a7104ddb327b598b8692"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-d1/captures/boot-0/location_tertiary.bin",
+            "sha256": "328e0fa3e46462bccb80bce4792481f44a290ed02d2002fbfc7c320b21128bcf"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-d1/captures/boot-0/roster_joined.bin",
+            "sha256": "b93bbbdee170e5573c6a4de9010256620a01e1d7d648c36c51b1aed625f8c9ed"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-d1/captures/boot-0/inventory.bin",
+            "sha256": "1bd4e95cb6e5631dd7bbc3ea176a9d851bc5d97d30289d2eb606f9730b07cdf0"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-d1/captures/boot-0/gold.bin",
+            "sha256": "ffe31aa3f427c58547363d7e4d2d6c1bc927eef6e63932d4c58d1e2c79246f8c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-d1/captures/boot-0/characters.bin",
+            "sha256": "c4f9dc55f5c51f81c103d5346ae0a32806864a22997b537227868bb21a457a7e"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-d1/captures/boot-0/names.bin",
+            "sha256": "156144b92611aa364bfcb367107b383fe41192bfa3ebc06f1c2e1be31a0c2198"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-d1/captures/boot-0/techs.bin",
+            "sha256": "36e2316c3f75a334e35ce8b23c922b3fff6447b1aed610bf20c03dddfdfc21ef"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "initial load of an existing or converted save",
+        "session": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-d1",
+        "parent": null
+      }
+    },
+    {
+      "id": "lucca-armor-ds-d2",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-d1/frozen/immediate.sav",
+        "sha256": "db4089f79979ea05315e3dcc6ed50377c12c31b20dd4fa5d21cb35876d25edbd",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-d2/captures/boot-0/events.bin",
+            "sha256": "c1ef01c53f25e0cf88d3d3c88ce267e3c93d95d06519e26dda5cf73623e5db91"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-d2/captures/boot-0/locals.bin",
+            "sha256": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-d2/captures/boot-0/location_primary.bin",
+            "sha256": "c0a46fbb14a9e91d60ac10a074ee9a7b7457200b2c7ec196c8fd96dbdd74dfc0"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-d2/captures/boot-0/location_secondary.bin",
+            "sha256": "43bdde6360dcd081a3be3a0c866eee91b474089391c9a7104ddb327b598b8692"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-d2/captures/boot-0/location_tertiary.bin",
+            "sha256": "328e0fa3e46462bccb80bce4792481f44a290ed02d2002fbfc7c320b21128bcf"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-d2/captures/boot-0/roster_joined.bin",
+            "sha256": "b93bbbdee170e5573c6a4de9010256620a01e1d7d648c36c51b1aed625f8c9ed"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-d2/captures/boot-0/inventory.bin",
+            "sha256": "1bd4e95cb6e5631dd7bbc3ea176a9d851bc5d97d30289d2eb606f9730b07cdf0"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-d2/captures/boot-0/gold.bin",
+            "sha256": "ffe31aa3f427c58547363d7e4d2d6c1bc927eef6e63932d4c58d1e2c79246f8c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-d2/captures/boot-0/characters.bin",
+            "sha256": "c4f9dc55f5c51f81c103d5346ae0a32806864a22997b537227868bb21a457a7e"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-d2/captures/boot-0/names.bin",
+            "sha256": "156144b92611aa364bfcb367107b383fe41192bfa3ebc06f1c2e1be31a0c2198"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-d2/captures/boot-0/techs.bin",
+            "sha256": "36e2316c3f75a334e35ce8b23c922b3fff6447b1aed610bf20c03dddfdfc21ef"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-d2",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/lucca-growth-armor-20260929/ds-d1",
+          "frozen": "immediate",
+          "sha256": "db4089f79979ea05315e3dcc6ed50377c12c31b20dd4fa5d21cb35876d25edbd"
+        }
+      }
+    },
+    {
+      "id": "lucca-armor-ds-d3",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-d2/frozen/exchange.sav",
+        "sha256": "e486ae2323d323cc9f01b113c6ae83aab20b4e06f78d463b8974563fef542ce2",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-d3/captures/boot-0/events.bin",
+            "sha256": "c1ef01c53f25e0cf88d3d3c88ce267e3c93d95d06519e26dda5cf73623e5db91"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-d3/captures/boot-0/locals.bin",
+            "sha256": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-d3/captures/boot-0/location_primary.bin",
+            "sha256": "c0a46fbb14a9e91d60ac10a074ee9a7b7457200b2c7ec196c8fd96dbdd74dfc0"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-d3/captures/boot-0/location_secondary.bin",
+            "sha256": "43bdde6360dcd081a3be3a0c866eee91b474089391c9a7104ddb327b598b8692"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-d3/captures/boot-0/location_tertiary.bin",
+            "sha256": "328e0fa3e46462bccb80bce4792481f44a290ed02d2002fbfc7c320b21128bcf"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-d3/captures/boot-0/roster_joined.bin",
+            "sha256": "b93bbbdee170e5573c6a4de9010256620a01e1d7d648c36c51b1aed625f8c9ed"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-d3/captures/boot-0/inventory.bin",
+            "sha256": "1bd4e95cb6e5631dd7bbc3ea176a9d851bc5d97d30289d2eb606f9730b07cdf0"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-d3/captures/boot-0/gold.bin",
+            "sha256": "ffe31aa3f427c58547363d7e4d2d6c1bc927eef6e63932d4c58d1e2c79246f8c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-d3/captures/boot-0/characters.bin",
+            "sha256": "0a1b474e61e71c61087587609f4d30635c130e52d82ece3ca8d9f6f6542f1365"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-d3/captures/boot-0/names.bin",
+            "sha256": "156144b92611aa364bfcb367107b383fe41192bfa3ebc06f1c2e1be31a0c2198"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-d3/captures/boot-0/techs.bin",
+            "sha256": "36e2316c3f75a334e35ce8b23c922b3fff6447b1aed610bf20c03dddfdfc21ef"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-d3",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/lucca-growth-armor-20260929/ds-d2",
+          "frozen": "exchange",
+          "sha256": "e486ae2323d323cc9f01b113c6ae83aab20b4e06f78d463b8974563fef542ce2"
+        }
+      }
+    },
+    {
+      "id": "lucca-armor-ds-d4",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-d3/frozen/growth.sav",
+        "sha256": "e40bd4aeeab1c5b2f93792ffcd90751b4e6fb4a2bd7420b6d4e200f91857795a",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-d4/captures/boot-0/events.bin",
+            "sha256": "c1ef01c53f25e0cf88d3d3c88ce267e3c93d95d06519e26dda5cf73623e5db91"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-d4/captures/boot-0/locals.bin",
+            "sha256": "fde4e8ace1055b4382e005d1a37d42099ab5654b061bf3425e50c07ab3a9233b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-d4/captures/boot-0/location_primary.bin",
+            "sha256": "1ecf9637b78e8b532b18d3630d53a8431ccfc05c84482c533abbcf65d12215aa"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-d4/captures/boot-0/location_secondary.bin",
+            "sha256": "97cfe8866c9b219b6044b97a7d11eca2fe92db9c5a8047a26f4f891d5698b9d0"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-d4/captures/boot-0/location_tertiary.bin",
+            "sha256": "2a14406ab4dc7895e838cb5c2259f652013e13191658399b62961abb55f34a87"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-d4/captures/boot-0/roster_joined.bin",
+            "sha256": "b93bbbdee170e5573c6a4de9010256620a01e1d7d648c36c51b1aed625f8c9ed"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-d4/captures/boot-0/inventory.bin",
+            "sha256": "d6212da68fbad2c0d00d152f182377e4f3023044979e07ba6eeb813c413092ea"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-d4/captures/boot-0/gold.bin",
+            "sha256": "b3e0adaf40f19d19ae5846a499ef09653350f3f359d52424cec547a12789b1fe"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-d4/captures/boot-0/characters.bin",
+            "sha256": "ba7b4f6e730015ef3a4459aedaff0f3ea844e28fdf6a5188ce64724153c7143b"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-d4/captures/boot-0/names.bin",
+            "sha256": "156144b92611aa364bfcb367107b383fe41192bfa3ebc06f1c2e1be31a0c2198"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-d4/captures/boot-0/techs.bin",
+            "sha256": "36e2316c3f75a334e35ce8b23c922b3fff6447b1aed610bf20c03dddfdfc21ef"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-d4",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/lucca-growth-armor-20260929/ds-d3",
+          "frozen": "growth",
+          "sha256": "e40bd4aeeab1c5b2f93792ffcd90751b4e6fb4a2bd7420b6d4e200f91857795a"
+        }
+      }
+    },
+    {
+      "id": "lucca-armor-snes-d1",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/lucca-growth-armor-20260929/conversions/direct-ds-to-snes.srm",
+        "sha256": "e4f4d7622a406b5f64637e444bd23021e1163b1ba42bea85cee1205d28b199a9",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-d1/captures/boot-0/location.bin",
+            "sha256": "6f5bd25b21e5ae9da6a61ce59864178f6d715387b21d00d2e3a3d9c47ebb453e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-d1/captures/boot-0/inventory.bin",
+            "sha256": "069bef1f0ab9bc584743b10456904a7ad58d5976143813403dbd609bb1b0d83a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-d1/captures/boot-0/characters.bin",
+            "sha256": "cb23e16e97c2b959d89af4bda6906fabd232f35ee6436018b727927ac6c68184"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-d1/captures/boot-0/roster.bin",
+            "sha256": "464e38cd15257c19d666c034cea495f3c0b46cca8324283334414ca372782f66"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-d1/captures/boot-0/joined.bin",
+            "sha256": "7d8c5da7fd418379048e430b33dc8ffcda739e44326b8a5d647dc0ad81ed2157"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-d1/captures/boot-0/events.bin",
+            "sha256": "c6c2a688c3514c6d45d0665491d10c3ea4ccc2de4cad1df239c60c61ee53a41f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-d1/captures/boot-0/gold.bin",
+            "sha256": "411de5dd8a7391cf0a0fbe9d455311c62dbb647104b2e91336f87f25f7e83c93"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-d1/captures/boot-0/names.bin",
+            "sha256": "c5ee6abae92a2eeda5e5dcd57152a35d1762963f2146a05bcaed47c04fb46663"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-d1/captures/boot-0/techs.bin",
+            "sha256": "36e2316c3f75a334e35ce8b23c922b3fff6447b1aed610bf20c03dddfdfc21ef"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-d1/captures/boot-0/save_count.bin",
+            "sha256": "ef6cbd2161eaea7943ce8693b9824d23d1793ffb1c0fca05b600d3899b44c977"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "initial load of an existing or converted save",
+        "session": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-d1",
+        "parent": null
+      }
+    },
+    {
+      "id": "lucca-armor-snes-d2",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-d1/frozen/immediate.srm",
+        "sha256": "1726a99d8878f4a31c6b186be046fad1569f718ae10eaedc5017fa31f05e2877",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-d2/captures/boot-0/location.bin",
+            "sha256": "6f5bd25b21e5ae9da6a61ce59864178f6d715387b21d00d2e3a3d9c47ebb453e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-d2/captures/boot-0/inventory.bin",
+            "sha256": "069bef1f0ab9bc584743b10456904a7ad58d5976143813403dbd609bb1b0d83a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-d2/captures/boot-0/characters.bin",
+            "sha256": "cb23e16e97c2b959d89af4bda6906fabd232f35ee6436018b727927ac6c68184"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-d2/captures/boot-0/roster.bin",
+            "sha256": "464e38cd15257c19d666c034cea495f3c0b46cca8324283334414ca372782f66"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-d2/captures/boot-0/joined.bin",
+            "sha256": "7d8c5da7fd418379048e430b33dc8ffcda739e44326b8a5d647dc0ad81ed2157"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-d2/captures/boot-0/events.bin",
+            "sha256": "c6c2a688c3514c6d45d0665491d10c3ea4ccc2de4cad1df239c60c61ee53a41f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-d2/captures/boot-0/gold.bin",
+            "sha256": "411de5dd8a7391cf0a0fbe9d455311c62dbb647104b2e91336f87f25f7e83c93"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-d2/captures/boot-0/names.bin",
+            "sha256": "c5ee6abae92a2eeda5e5dcd57152a35d1762963f2146a05bcaed47c04fb46663"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-d2/captures/boot-0/techs.bin",
+            "sha256": "36e2316c3f75a334e35ce8b23c922b3fff6447b1aed610bf20c03dddfdfc21ef"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-d2/captures/boot-0/save_count.bin",
+            "sha256": "9d1e0e2d9459d06523ad13e28a4093c2316baafe7aec5b25f30eba2e113599c4"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-d2",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/lucca-growth-armor-20260929/snes-d1",
+          "frozen": "immediate",
+          "sha256": "1726a99d8878f4a31c6b186be046fad1569f718ae10eaedc5017fa31f05e2877"
+        }
+      }
+    },
+    {
+      "id": "lucca-armor-snes-d3",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-d2/frozen/exchange.srm",
+        "sha256": "eacec4d3e8d54ce5ddad1af7fa8b460b5aeb3b974098ee62aff5d5046b5d8572",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-d3/captures/boot-0/location.bin",
+            "sha256": "6f5bd25b21e5ae9da6a61ce59864178f6d715387b21d00d2e3a3d9c47ebb453e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-d3/captures/boot-0/inventory.bin",
+            "sha256": "069bef1f0ab9bc584743b10456904a7ad58d5976143813403dbd609bb1b0d83a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-d3/captures/boot-0/characters.bin",
+            "sha256": "d3d0479bdb37579f92650f8e92bb3547ed4628a74a176722591f55881913c63d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-d3/captures/boot-0/roster.bin",
+            "sha256": "464e38cd15257c19d666c034cea495f3c0b46cca8324283334414ca372782f66"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-d3/captures/boot-0/joined.bin",
+            "sha256": "7d8c5da7fd418379048e430b33dc8ffcda739e44326b8a5d647dc0ad81ed2157"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-d3/captures/boot-0/events.bin",
+            "sha256": "c6c2a688c3514c6d45d0665491d10c3ea4ccc2de4cad1df239c60c61ee53a41f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-d3/captures/boot-0/gold.bin",
+            "sha256": "411de5dd8a7391cf0a0fbe9d455311c62dbb647104b2e91336f87f25f7e83c93"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-d3/captures/boot-0/names.bin",
+            "sha256": "c5ee6abae92a2eeda5e5dcd57152a35d1762963f2146a05bcaed47c04fb46663"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-d3/captures/boot-0/techs.bin",
+            "sha256": "36e2316c3f75a334e35ce8b23c922b3fff6447b1aed610bf20c03dddfdfc21ef"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-d3/captures/boot-0/save_count.bin",
+            "sha256": "4d7b3ef7300acf70c892d8327db8272f54434adbc61a4e130a563cb59a0d0f47"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-d3",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/lucca-growth-armor-20260929/snes-d2",
+          "frozen": "exchange",
+          "sha256": "eacec4d3e8d54ce5ddad1af7fa8b460b5aeb3b974098ee62aff5d5046b5d8572"
+        }
+      }
+    },
+    {
+      "id": "lucca-armor-snes-d4",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-d3/frozen/growth.srm",
+        "sha256": "35953287402b1a2e7c33093b0c565caba8d26642b6ff7af7743685976bf61707",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-d4/captures/boot-0/location.bin",
+            "sha256": "8f304576418150960c2da70319574af6b0d64722e68f5e5338838f6e202eff3c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-d4/captures/boot-0/inventory.bin",
+            "sha256": "ad9d0766b6375cb3b9e98224a097c299d0e0f0e53b9fd091730681c12c030445"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-d4/captures/boot-0/characters.bin",
+            "sha256": "5acf669645f5886c361cfa6be7161bf517cf06121228f1abf0558c3b0ef6cedf"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-d4/captures/boot-0/roster.bin",
+            "sha256": "464e38cd15257c19d666c034cea495f3c0b46cca8324283334414ca372782f66"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-d4/captures/boot-0/joined.bin",
+            "sha256": "7d8c5da7fd418379048e430b33dc8ffcda739e44326b8a5d647dc0ad81ed2157"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-d4/captures/boot-0/events.bin",
+            "sha256": "c6c2a688c3514c6d45d0665491d10c3ea4ccc2de4cad1df239c60c61ee53a41f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-d4/captures/boot-0/gold.bin",
+            "sha256": "46929151a959fa6c301199730000a1899197719d3f2138dab80a5cf42777ec2c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-d4/captures/boot-0/names.bin",
+            "sha256": "c5ee6abae92a2eeda5e5dcd57152a35d1762963f2146a05bcaed47c04fb46663"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-d4/captures/boot-0/techs.bin",
+            "sha256": "36e2316c3f75a334e35ce8b23c922b3fff6447b1aed610bf20c03dddfdfc21ef"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-d4/captures/boot-0/save_count.bin",
+            "sha256": "dc0e9c3658a1a3ed1ec94274d8b19925c93e1abb7ddba294923ad9bde30f8cb8"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-d4",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/lucca-growth-armor-20260929/snes-d3",
+          "frozen": "growth",
+          "sha256": "35953287402b1a2e7c33093b0c565caba8d26642b6ff7af7743685976bf61707"
+        }
+      }
+    },
+    {
+      "id": "lucca-armor-snes-r1",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/lucca-growth-armor-20260929/conversions/return-to-snes.srm",
+        "sha256": "c5c2f98bafba27671b97530fa7d38a0ae703f03a336f45f2d3f34f5eb2f80212",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-r1/captures/boot-0/location.bin",
+            "sha256": "6f5bd25b21e5ae9da6a61ce59864178f6d715387b21d00d2e3a3d9c47ebb453e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-r1/captures/boot-0/inventory.bin",
+            "sha256": "2a02153ed79bde2cf48a8296928595aceb997aa76fbcebd75d16251cb1bc79b4"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-r1/captures/boot-0/characters.bin",
+            "sha256": "6d26bdb86f2673c5b84b8fd135b441670a0c40cf6ec6778f351f9ccccdb1ec04"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-r1/captures/boot-0/roster.bin",
+            "sha256": "464e38cd15257c19d666c034cea495f3c0b46cca8324283334414ca372782f66"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-r1/captures/boot-0/joined.bin",
+            "sha256": "7d8c5da7fd418379048e430b33dc8ffcda739e44326b8a5d647dc0ad81ed2157"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-r1/captures/boot-0/events.bin",
+            "sha256": "c6c2a688c3514c6d45d0665491d10c3ea4ccc2de4cad1df239c60c61ee53a41f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-r1/captures/boot-0/gold.bin",
+            "sha256": "da51db58de81c6c55088a9711b369542bce020ac6da2738f304efe2cb7d5d6ee"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-r1/captures/boot-0/names.bin",
+            "sha256": "98a5530c9355aedbf1469dcdcddc45b875c1c3b503669ed4d3c7d4d1ac1a081a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-r1/captures/boot-0/techs.bin",
+            "sha256": "36e2316c3f75a334e35ce8b23c922b3fff6447b1aed610bf20c03dddfdfc21ef"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-r1/captures/boot-0/save_count.bin",
+            "sha256": "c555eab45d08845ae9f10d452a99bfcb06f74a50b988fe7e48dd323789b88ee3"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "initial load of an existing or converted save",
+        "session": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-r1",
+        "parent": null
+      }
+    },
+    {
+      "id": "lucca-armor-snes-r2",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-r1/frozen/immediate.srm",
+        "sha256": "d806a5895f915a65e2eb820c318930729f3acd9ca2ad101b72300e6248532325",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-r2/captures/boot-0/location.bin",
+            "sha256": "6f5bd25b21e5ae9da6a61ce59864178f6d715387b21d00d2e3a3d9c47ebb453e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-r2/captures/boot-0/inventory.bin",
+            "sha256": "2a02153ed79bde2cf48a8296928595aceb997aa76fbcebd75d16251cb1bc79b4"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-r2/captures/boot-0/characters.bin",
+            "sha256": "6d26bdb86f2673c5b84b8fd135b441670a0c40cf6ec6778f351f9ccccdb1ec04"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-r2/captures/boot-0/roster.bin",
+            "sha256": "464e38cd15257c19d666c034cea495f3c0b46cca8324283334414ca372782f66"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-r2/captures/boot-0/joined.bin",
+            "sha256": "7d8c5da7fd418379048e430b33dc8ffcda739e44326b8a5d647dc0ad81ed2157"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-r2/captures/boot-0/events.bin",
+            "sha256": "c6c2a688c3514c6d45d0665491d10c3ea4ccc2de4cad1df239c60c61ee53a41f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-r2/captures/boot-0/gold.bin",
+            "sha256": "da51db58de81c6c55088a9711b369542bce020ac6da2738f304efe2cb7d5d6ee"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-r2/captures/boot-0/names.bin",
+            "sha256": "98a5530c9355aedbf1469dcdcddc45b875c1c3b503669ed4d3c7d4d1ac1a081a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-r2/captures/boot-0/techs.bin",
+            "sha256": "36e2316c3f75a334e35ce8b23c922b3fff6447b1aed610bf20c03dddfdfc21ef"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-r2/captures/boot-0/save_count.bin",
+            "sha256": "4a64a107f0cb32536e5bce6c98c393db21cca7f4ea187ba8c4dca8b51d4ea80a"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-r2",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/lucca-growth-armor-20260929/snes-r1",
+          "frozen": "immediate",
+          "sha256": "d806a5895f915a65e2eb820c318930729f3acd9ca2ad101b72300e6248532325"
+        }
+      }
+    },
+    {
+      "id": "lucca-armor-snes-r3",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-r2/frozen/swapback.srm",
+        "sha256": "c5a98cecf25efb713fa4fc209b148859b58c4c9be64eb8d41663ccc3a7d903a4",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-r3/captures/boot-0/location.bin",
+            "sha256": "6f5bd25b21e5ae9da6a61ce59864178f6d715387b21d00d2e3a3d9c47ebb453e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-r3/captures/boot-0/inventory.bin",
+            "sha256": "2a02153ed79bde2cf48a8296928595aceb997aa76fbcebd75d16251cb1bc79b4"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-r3/captures/boot-0/characters.bin",
+            "sha256": "a4c95f4044652e14aafe3b658b7c26e0ff93f604fc76ee8dbe1b0bcf3f1fdccf"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-r3/captures/boot-0/roster.bin",
+            "sha256": "464e38cd15257c19d666c034cea495f3c0b46cca8324283334414ca372782f66"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-r3/captures/boot-0/joined.bin",
+            "sha256": "7d8c5da7fd418379048e430b33dc8ffcda739e44326b8a5d647dc0ad81ed2157"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-r3/captures/boot-0/events.bin",
+            "sha256": "c6c2a688c3514c6d45d0665491d10c3ea4ccc2de4cad1df239c60c61ee53a41f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-r3/captures/boot-0/gold.bin",
+            "sha256": "da51db58de81c6c55088a9711b369542bce020ac6da2738f304efe2cb7d5d6ee"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-r3/captures/boot-0/names.bin",
+            "sha256": "98a5530c9355aedbf1469dcdcddc45b875c1c3b503669ed4d3c7d4d1ac1a081a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-r3/captures/boot-0/techs.bin",
+            "sha256": "36e2316c3f75a334e35ce8b23c922b3fff6447b1aed610bf20c03dddfdfc21ef"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-r3/captures/boot-0/save_count.bin",
+            "sha256": "f299791cddd3d6664f6670842812ef6053eb6501bd6282a476bbbf3ee91e750c"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-r3",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/lucca-growth-armor-20260929/snes-r2",
+          "frozen": "swapback",
+          "sha256": "c5a98cecf25efb713fa4fc209b148859b58c4c9be64eb8d41663ccc3a7d903a4"
+        }
+      }
+    },
+    {
+      "id": "lucca-armor-ds-r1",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/lucca-growth-armor-20260929/conversions/return-to-ds.sav",
+        "sha256": "1d2878e1edac092a36055c20bfb259449e64770fdb82a9fcda0fdcb4e3c9b51d",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-r1/captures/boot-0/events.bin",
+            "sha256": "c1ef01c53f25e0cf88d3d3c88ce267e3c93d95d06519e26dda5cf73623e5db91"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-r1/captures/boot-0/locals.bin",
+            "sha256": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-r1/captures/boot-0/location_primary.bin",
+            "sha256": "c0a46fbb14a9e91d60ac10a074ee9a7b7457200b2c7ec196c8fd96dbdd74dfc0"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-r1/captures/boot-0/location_secondary.bin",
+            "sha256": "43bdde6360dcd081a3be3a0c866eee91b474089391c9a7104ddb327b598b8692"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-r1/captures/boot-0/location_tertiary.bin",
+            "sha256": "328e0fa3e46462bccb80bce4792481f44a290ed02d2002fbfc7c320b21128bcf"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-r1/captures/boot-0/roster_joined.bin",
+            "sha256": "b93bbbdee170e5573c6a4de9010256620a01e1d7d648c36c51b1aed625f8c9ed"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-r1/captures/boot-0/inventory.bin",
+            "sha256": "a6c2ce531f4d63aeaae74b2719a35c5ae6e478457e4c11e15413b042fb2743f9"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-r1/captures/boot-0/gold.bin",
+            "sha256": "fde54b7694c3ac4dc58da93abc145b7a168aa87023b1b9b81a726fd5f622e294"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-r1/captures/boot-0/characters.bin",
+            "sha256": "b8d115c81e710c72fcd8a8a9ad6c93d8d7e5045c23ee54601367ecb32f90039b"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-r1/captures/boot-0/names.bin",
+            "sha256": "f877d0a13b9894306d3c35960a8f29c9c6d8635ccfdcf99123503fb00cb0cacc"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-r1/captures/boot-0/techs.bin",
+            "sha256": "36e2316c3f75a334e35ce8b23c922b3fff6447b1aed610bf20c03dddfdfc21ef"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "initial load of an existing or converted save",
+        "session": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-r1",
+        "parent": null
+      }
+    },
+    {
+      "id": "lucca-armor-ds-r2",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-r1/frozen/immediate.sav",
+        "sha256": "18a874cb53e0e09879a455b1d9080e1f430b7345e867998b76d3bc77246c4756",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-r2/captures/boot-0/events.bin",
+            "sha256": "c1ef01c53f25e0cf88d3d3c88ce267e3c93d95d06519e26dda5cf73623e5db91"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-r2/captures/boot-0/locals.bin",
+            "sha256": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-r2/captures/boot-0/location_primary.bin",
+            "sha256": "c0a46fbb14a9e91d60ac10a074ee9a7b7457200b2c7ec196c8fd96dbdd74dfc0"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-r2/captures/boot-0/location_secondary.bin",
+            "sha256": "43bdde6360dcd081a3be3a0c866eee91b474089391c9a7104ddb327b598b8692"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-r2/captures/boot-0/location_tertiary.bin",
+            "sha256": "328e0fa3e46462bccb80bce4792481f44a290ed02d2002fbfc7c320b21128bcf"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-r2/captures/boot-0/roster_joined.bin",
+            "sha256": "b93bbbdee170e5573c6a4de9010256620a01e1d7d648c36c51b1aed625f8c9ed"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-r2/captures/boot-0/inventory.bin",
+            "sha256": "a6c2ce531f4d63aeaae74b2719a35c5ae6e478457e4c11e15413b042fb2743f9"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-r2/captures/boot-0/gold.bin",
+            "sha256": "fde54b7694c3ac4dc58da93abc145b7a168aa87023b1b9b81a726fd5f622e294"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-r2/captures/boot-0/characters.bin",
+            "sha256": "b8d115c81e710c72fcd8a8a9ad6c93d8d7e5045c23ee54601367ecb32f90039b"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-r2/captures/boot-0/names.bin",
+            "sha256": "f877d0a13b9894306d3c35960a8f29c9c6d8635ccfdcf99123503fb00cb0cacc"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-r2/captures/boot-0/techs.bin",
+            "sha256": "36e2316c3f75a334e35ce8b23c922b3fff6447b1aed610bf20c03dddfdfc21ef"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-r2",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/lucca-growth-armor-20260929/ds-r1",
+          "frozen": "immediate",
+          "sha256": "18a874cb53e0e09879a455b1d9080e1f430b7345e867998b76d3bc77246c4756"
+        }
+      }
+    },
+    {
+      "id": "lucca-armor-ds-r3",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-r2/frozen/swapback.sav",
+        "sha256": "473b377822f0ea8a93c70cc58866bb1fa47ad2b44cdb2de5bf90bbaafd1d73bc",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-r3/captures/boot-0/events.bin",
+            "sha256": "c1ef01c53f25e0cf88d3d3c88ce267e3c93d95d06519e26dda5cf73623e5db91"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-r3/captures/boot-0/locals.bin",
+            "sha256": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-r3/captures/boot-0/location_primary.bin",
+            "sha256": "c0a46fbb14a9e91d60ac10a074ee9a7b7457200b2c7ec196c8fd96dbdd74dfc0"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-r3/captures/boot-0/location_secondary.bin",
+            "sha256": "43bdde6360dcd081a3be3a0c866eee91b474089391c9a7104ddb327b598b8692"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-r3/captures/boot-0/location_tertiary.bin",
+            "sha256": "328e0fa3e46462bccb80bce4792481f44a290ed02d2002fbfc7c320b21128bcf"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-r3/captures/boot-0/roster_joined.bin",
+            "sha256": "b93bbbdee170e5573c6a4de9010256620a01e1d7d648c36c51b1aed625f8c9ed"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-r3/captures/boot-0/inventory.bin",
+            "sha256": "a6c2ce531f4d63aeaae74b2719a35c5ae6e478457e4c11e15413b042fb2743f9"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-r3/captures/boot-0/gold.bin",
+            "sha256": "fde54b7694c3ac4dc58da93abc145b7a168aa87023b1b9b81a726fd5f622e294"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-r3/captures/boot-0/characters.bin",
+            "sha256": "b71ab415f9e97397663a487a07ab5f7ec7b9ba92b4dc54e5af25b092e0a0d4a3"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-r3/captures/boot-0/names.bin",
+            "sha256": "f877d0a13b9894306d3c35960a8f29c9c6d8635ccfdcf99123503fb00cb0cacc"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-r3/captures/boot-0/techs.bin",
+            "sha256": "36e2316c3f75a334e35ce8b23c922b3fff6447b1aed610bf20c03dddfdfc21ef"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-r3",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/lucca-growth-armor-20260929/ds-r2",
+          "frozen": "swapback",
+          "sha256": "473b377822f0ea8a93c70cc58866bb1fa47ad2b44cdb2de5bf90bbaafd1d73bc"
+        }
+      }
+    }
+  ]
+}

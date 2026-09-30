@@ -66,6 +66,7 @@ COMMANDS: dict[str, Callable[[Session, argparse.Namespace], object]] = {
     "press": _press,
     "shot": lambda session, _args: str(screenshot(session)),
     "read": _read,
+    "where": lambda session, _args: harness.where(session),
     "capture": lambda session, args: harness.capture(session, args.label),
     "freeze": lambda session, args: harness.freeze(session, args.label, args.slot),
     "compare": lambda session, args: harness.compare(
@@ -94,6 +95,7 @@ def build_parser() -> argparse.ArgumentParser:
         ("shot", "write a screenshot PNG and print its path"),
         ("stop", "stop the owned process and verify cleanup"),
         ("status", "report process ownership, port and emulator status"),
+        ("where", "read the map ID, location tuple and field position"),
     ]:
         commands.add_parser(name, help=help_text).add_argument("session")
     boot = commands.add_parser("boot", help="load the save and verify the slot identity")

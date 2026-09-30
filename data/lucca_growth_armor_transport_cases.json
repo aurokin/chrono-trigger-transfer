@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "lucca-armor-native-snes-to-ds",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-n1/frozen/preexchange.srm",
+        "sha256": "3cb0d2e0a309b6c7358af7d1db70f23760cc2068d91ea1010aadbc4424a2a50c",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n1/frozen/preexchange.sav",
+        "sha256": "4a46e87512d188538f1c9d5e3a42c0b8c1026c166d68c18372a32eaf0c0512b9",
+        "slot": 1
+      },
+      "profile": "chrono_trigger.ds.source_inventory",
+      "expected_ordinary_counts": {
+        "1": 1,
+        "92": 1,
+        "189": 6
+      }
+    },
+    {
+      "id": "lucca-armor-native-ds-to-snes",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n1/frozen/preexchange.sav",
+        "sha256": "4a46e87512d188538f1c9d5e3a42c0b8c1026c166d68c18372a32eaf0c0512b9",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-n1/frozen/preexchange.srm",
+        "sha256": "3cb0d2e0a309b6c7358af7d1db70f23760cc2068d91ea1010aadbc4424a2a50c",
+        "slot": 1
+      },
+      "profile": "chrono_trigger.snes.source_inventory",
+      "expected_ordinary_counts": {
+        "1": 1,
+        "92": 1,
+        "189": 24
+      }
+    },
+    {
+      "id": "lucca-armor-played-ds-return-to-snes",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-d3/frozen/growth.sav",
+        "sha256": "e40bd4aeeab1c5b2f93792ffcd90751b4e6fb4a2bd7420b6d4e200f91857795a",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-n1/frozen/preexchange.srm",
+        "sha256": "3cb0d2e0a309b6c7358af7d1db70f23760cc2068d91ea1010aadbc4424a2a50c",
+        "slot": 1
+      },
+      "profile": "chrono_trigger.snes.source_inventory",
+      "expected_ordinary_counts": {
+        "1": 1,
+        "92": 1,
+        "189": 7
+      }
+    },
+    {
+      "id": "lucca-armor-played-snes-return-to-ds",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-d3/frozen/growth.srm",
+        "sha256": "35953287402b1a2e7c33093b0c565caba8d26642b6ff7af7743685976bf61707",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n1/frozen/preexchange.sav",
+        "sha256": "4a46e87512d188538f1c9d5e3a42c0b8c1026c166d68c18372a32eaf0c0512b9",
+        "slot": 1
+      },
+      "profile": "chrono_trigger.ds.source_inventory",
+      "expected_ordinary_counts": {
+        "1": 1,
+        "92": 1,
+        "189": 25
+      }
+    }
+  ]
+}

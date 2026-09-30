@@ -35,6 +35,14 @@
     {
       "path": "data/character_boost_runtime_validation.json",
       "sha256": "6b65189fef96f0f6e807e4f02dd7381bf1f8f8b726bc84e489749fa3c521c344"
+    },
+    {
+      "path": "data/lucca_growth_armor_static_evidence.json",
+      "sha256": "669dd1134b8b967ae0460166ca45c8bf7441f366832dde009ab0c9fd5a9a988a"
+    },
+    {
+      "path": "data/lucca_growth_armor_runtime_validation.json",
+      "sha256": "7795f7d45ab3dcb287697b6f13beeda6cea8d0cb31ffe949c52519eb5900f7b5"
     }
   ],
   "common_protocol": [
@@ -54,9 +62,10 @@
         "Native DS Crono level2\u21923 is recorded in character_progression_validation.json.",
         "Returned SNES Lucca level4\u21925 is recorded in converted_gameplay_validation.json, with the manually positioned DS ancestry qualification.",
         "The September 29 early-party block records incidental direct level2-to-3 and returned SNES Crono level3-to-4 growth, distinguishing retained current MP from increased maximum MP through unhealed save/reload. This does not close controlled later growth or permanent-boost retention.",
-        "September29 permanent-strength block: matched native boosted/unboosted Crono siblings grow2-to-3-to-4; both direct conversions grow2-to-3 and both actual game-written returns grow3-to-4. Normal-save/fresh-reload endpoints match originating native full Crono stats, HP/MP maxima and mapped equipment. This low-level Crono case does not close other characters or later thresholds."
+        "September29 permanent-strength block: matched native boosted/unboosted Crono siblings grow2-to-3-to-4; both direct conversions grow2-to-3 and both actual game-written returns grow3-to-4. Normal-save/fresh-reload endpoints match originating native full Crono stats, HP/MP maxima and mapped equipment. This low-level Crono case does not close other characters or later thresholds.",
+        "September29 Lucca block: native DS and SNES Lucca level3-to-4 (max HP 88-to-101, MP 16-to-18, stamina/hit/magic/magic defense growth), both direct conversions and both actual game-written returns; every played checkpoint equals its originating native checkpoint in all decoded Crono/Lucca fields except current HP/MP. The declared hit/evade expectation initially failed from an ambiguous growth-column reading and is recorded with its correction. Other characters and later thresholds remain open."
       ],
-      "next_experiment": "Extend controlled native and both-direction growth to another early-party character and later thresholds, retaining distinct current/max HP/MP and permanent inputs.",
+      "next_experiment": "Extend controlled growth to Marle and to later thresholds (for example Lucca 4-to-5 and Crono 4-to-5), retaining distinct current/max HP/MP and permanent inputs.",
       "acceptance": [
         "Level and EXP countdown agree with native results; base and effective HP/MP remain distinct.",
         "No source stat boosts disappear after recomputation, and the next threshold persists through both reloads."
@@ -67,7 +76,8 @@
       ],
       "status": "open",
       "runtime_validation": "data/early_party_runtime_validation.json",
-      "strength_runtime_validation": "data/character_boost_runtime_validation.json"
+      "strength_runtime_validation": "data/character_boost_runtime_validation.json",
+      "lucca_runtime_validation": "data/lucca_growth_armor_runtime_validation.json"
     },
     {
       "id": "permanent-stat-boosts",
@@ -121,9 +131,10 @@
         "September 28 package: Native SNES purchase/equip of one Iron Blade conserves bag-plus-equipped quantities: purchased02 enters bag then equips, and old01 returns to bag. Attack cache9\u219211; the settled merchant interaction separately changes trial55:84\u219295. No isolated equip reload or converted comparison is claimed.",
         "September 28 package: Native DS Bronze Blade is the shared item02 at350G; purchase/equip conserves bag-plus-equipped quantities and attack9\u219211. The settled Sorry dialogue retains trial55DD and all events. The different SNES choice/history is not compared as equal; immediate isolated reload and converted actions remain open.",
         "September 29 native controls, both direct Aura routes and both actual game-written Aura returns exercise Crono sword02-to-01-to-02 with each endpoint normally saved and freshly reloaded. Bag-plus-equipped totals conserve one of each weapon. Multi-character exchange and accessories remain open.",
-        "September29 permanent-strength block repeats conserved Crono sword02-to-01-to-02 cycles with boosted/unboosted native level2 controls, direct level2 routes and actual level3 returns. Returned Wood attack12 follows the frozen formula; restored sword02 stats match native level3. No additional native level3 Wood action/reload is claimed. Multi-character exchange and accessories remain open."
+        "September29 permanent-strength block repeats conserved Crono sword02-to-01-to-02 cycles with boosted/unboosted native level2 controls, direct level2 routes and actual level3 returns. Returned Wood attack12 follows the frozen formula; restored sword02 stats match native level3. No additional native level3 Wood action/reload is claimed. Multi-character exchange and accessories remain open.",
+        "September29 Lucca block: a purchased spare Karate Gi enables a two-character armor exchange (Crono Hide Tunic to Karate Gi, Lucca Karate Gi to Hide Tunic) and a later swap back on native controls, both direct routes and both actual returns. Defenses 20/20 to 25/15 and at level4 16 then 20/21 match the declared stamina+armor+helmet rule; bag-plus-equipped totals (Karate Gi 2, Hide Tunic 1) are conserved through every action, save and fresh reload."
       ],
-      "next_experiment": "With a spare copy and two compatible characters, equip/remove/swap one shared item before and after conversion.",
+      "next_experiment": "Exchange accessories or helmets with non-defense effects between two characters, and cover a third character, before and after conversion.",
       "acceptance": [
         "Total bag-plus-equipped quantity is conserved through each action and reload.",
         "Displayed and recomputed stats match the native action, with key items and unrelated gear unchanged."
@@ -135,7 +146,8 @@
       "status": "open",
       "native_controls": "data/early_party_equipment_controls.json",
       "runtime_validation": "data/early_party_runtime_validation.json",
-      "strength_runtime_validation": "data/character_boost_runtime_validation.json"
+      "strength_runtime_validation": "data/character_boost_runtime_validation.json",
+      "lucca_runtime_validation": "data/lucca_growth_armor_runtime_validation.json"
     },
     {
       "id": "single-tech-learning",

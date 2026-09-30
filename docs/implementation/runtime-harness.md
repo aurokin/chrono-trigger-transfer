@@ -53,6 +53,7 @@ rt stop local-data/runtime-probe/<exp>/ds-native-reload
 | `press` | Holds each `BUTTONS:FRAMES` token for exactly that many core frames. `shot` takes a screenshot. Buttons are `a b x y l r up down left right start select`; combine with `+`, and use `none` to wait. |
 | `shot` | Writes one new complete PNG, renamed with a sequence prefix so shots taken within the same second never overwrite each other, and prints its path. |
 | `read` | Reads core memory, taking a hex address and a size. It does not change state. |
+| `where` | Reads the map ID, location tuple and field position. SNES updates the world-map tuple live; DS refreshes it only on map changes and saves, so steer the DS world map with screenshots. |
 | `capture` | Writes every platform region to `captures/LABEL/`, with addresses and hashes. DS pointers are resolved live and checked against main RAM. |
 | `freeze` | Flushes the save. Keeps a copy only if the selected slot's checksum is valid, its save count advanced by exactly one since the previous freeze (or since the input), the other slots are unchanged, and the file is stable. |
 | `compare` | Compares a capture with a save slot using the offline reload checker, with no expected differences. |

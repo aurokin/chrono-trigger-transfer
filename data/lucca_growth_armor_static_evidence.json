@@ -1,0 +1,171 @@
+{
+  "version": 1,
+  "date": "2026-09-29",
+  "task": "CT-023",
+  "scope": "Expectations declared before play for one Crono/Lucca armor exchange and Lucca's level 3 to 4 growth on the inspected US games. Runtime results are recorded separately; no other character, threshold or item is claimed.",
+  "roms": [
+    {
+      "path": "local-data/roms/chrono-trigger/snes/Chrono Trigger (USA) [SNES].sfc",
+      "sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9"
+    },
+    {
+      "path": "local-data/roms/chrono-trigger/ds/Chrono Trigger (USA) (En,Fr) [NDS].nds",
+      "sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5"
+    },
+    {
+      "path": "local-data/runtime-probe/rescue-transport-20260925/treasure-audit/arm9.decomp",
+      "sha256_prefix": "4c5b89f97ef65ff1",
+      "note": "Decoded DS arm9, same hash as the strength block's decoded binary"
+    }
+  ],
+  "starting_saves": {
+    "snes": {
+      "path": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-boosted-level4.srm",
+      "note": "Native boosted level-4 control, world (35,35)"
+    },
+    "ds": {
+      "path": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-level4-game-saved.sav",
+      "note": "Native boosted level-4 control, world (35,35)"
+    }
+  },
+  "items": {
+    "hide_tunic": {
+      "snes_id": "5B",
+      "ds_id": "1001",
+      "defense": 5,
+      "equip_mask": "FE (all seven characters)"
+    },
+    "karate_gi": {
+      "snes_id": "5C",
+      "ds_id": "1002",
+      "defense": 10,
+      "equip_mask": "FE (all seven characters)"
+    },
+    "hide_cap": {
+      "snes_id": "7C",
+      "ds_id": "2001",
+      "defense": 3
+    }
+  },
+  "tables": {
+    "equip_records": "SNES CC06A4, 6-byte records indexed by item ID (Iron Blade 02 = 350 G, mask 80 anchors the indexing); equip mask at +3.",
+    "armor_defense": "SNES CC047E, 3-byte records indexed by item ID minus 5A.",
+    "growth": "SNES CC258A HP, CC25C2 MP, CC25FA stat growth, CC2632 EXP; all four are byte-identical in the decoded DS arm9 at 0205516E, 020551DE, 0205513D and 0205540C.",
+    "stat_growth_column_order": "The disassembly labels the rows pow,sta,spd,mag,hit,eva,mdef; Lucca's saved level-3 stats fit only with magic and evade swapped (pow,sta,spd,eva,hit,mag,mdef). The corrected order reproduces all six saved base stats on both platforms."
+  },
+  "rules": {
+    "defense": "defense = current stamina + armor defense + helmet defense (matches Crono 12+5+3=20 and Lucca 7+10+3=20 in both native saves)",
+    "stat_growth": "base = baseline + floor(rate * (level - 1) / 100)",
+    "hp_gain": "Lucca brackets (12:+13, 24:+15, 32:+16, 99:+18); level 4 gains 13",
+    "mp_gain": "Lucca brackets (36:+2, 99:+1); level 4 gains 2",
+    "next_level": "Lucca reaches level 4 at 130 total EXP; level 5 at 240 (Crono's saved 138+102=240 corroborates)"
+  },
+  "lucca_rates": {
+    "power": 28,
+    "stamina": 80,
+    "speed": 0,
+    "evade": 42,
+    "hit": 32,
+    "magic": 100,
+    "magic_defense": 168
+  },
+  "expected": {
+    "armor_swap_level4_crono_level3_lucca": {
+      "Crono": {
+        "armor": "Karate Gi",
+        "defense": 25,
+        "other_stats": "unchanged"
+      },
+      "Lucca": {
+        "armor": "Hide Tunic",
+        "defense": 15,
+        "other_stats": "unchanged"
+      },
+      "bag": "Karate Gi x1 (the purchased spare's counterpart); Hide Tunic x0. Totals Karate Gi 2, Hide Tunic 1 across bag and equipment."
+    },
+    "lucca_level_4_after_one_battle": {
+      "Lucca": {
+        "level": 4,
+        "max_hp": 101,
+        "max_mp": 18,
+        "base_stamina": 8,
+        "base_evade": 8,
+        "base_magic": 11,
+        "base_magdef": 12,
+        "base_power": 2,
+        "base_hit": 8,
+        "base_speed": 6,
+        "defense_with_hide_tunic": 16,
+        "next_level_total_exp": 240
+      },
+      "Crono": {
+        "level": 4,
+        "note": "10 EXP stays below the 240 threshold; stats unchanged"
+      },
+      "current_hp": "Recorded, not predicted"
+    },
+    "after_swap_back": {
+      "Crono": {
+        "armor": "Hide Tunic",
+        "defense": 20
+      },
+      "Lucca": {
+        "armor": "Karate Gi",
+        "defense": 21
+      }
+    }
+  },
+  "not_claimed": [
+    "Damage, escape or battle randomness",
+    "Current HP after battle",
+    "Other characters, levels or equipment",
+    "Technique thresholds (Lucca's next is about 34-37 TP away)"
+  ],
+  "amendments": [
+    {
+      "when": "2026-09-29, before any purchase or equipment action",
+      "reason": "Armor slots cannot be left empty and neither native bag holds a spare armor, so a direct two-character swap is impossible. A spare is bought at the 600 A.D. Market (map 76, shop list CC2CA0: Iron Blade, Dart Gun, Karate Gi, Bronze Helm, Tonic, Heal, Revive, Shelter).",
+      "purchase": {
+        "item": "Karate Gi",
+        "price": 300,
+        "gold_delta": -300,
+        "bag_delta": {
+          "Karate Gi": 1
+        }
+      },
+      "exchange_sequence": [
+        "Crono equips the bought Karate Gi; Hide Tunic enters the bag",
+        "Lucca equips that Hide Tunic; her Karate Gi enters the bag"
+      ],
+      "swap_back_sequence": [
+        "Lucca equips the bag Karate Gi; Hide Tunic enters the bag",
+        "Crono equips that Hide Tunic; his Karate Gi enters the bag"
+      ],
+      "bag_after_each_sequence": {
+        "Karate Gi": 1,
+        "Hide Tunic": 0
+      },
+      "totals_conserved": {
+        "Karate Gi": 2,
+        "Hide Tunic": 1
+      },
+      "defense_expectations": "Unchanged from 'expected'."
+    }
+  ],
+  "prediction_outcomes": [
+    {
+      "when": "2026-09-29, after the native DS level-up, before any other route",
+      "declared": "Lucca level 4: evade 7 to 8, hit unchanged (from the level-3 column disambiguation)",
+      "observed": "hit 8 to 9, evade unchanged; every other declared value matched",
+      "cause": "At level 3 both candidate assignments floor to zero, so the saved stats could not distinguish them; the declared choice was a guess presented as corrected.",
+      "correction": "Column order is power, stamina, speed, hit, evade, magic, magic defense (Lucca 28, 80, 0, 42, 32, 100, 168). It reproduces the saved base stats of Crono (level 4), Marle, Frog, Ayla and Lucca (levels 3 and 4); Robo and Magus save rows do not fit any tested order and are not used.",
+      "corrected_expectation": {
+        "Lucca_level_4": {
+          "base_hit": 9,
+          "base_evade": 7
+        }
+      },
+      "use": "Later routes compare against the native results, which agree with the corrected rule."
+    }
+  ]
+}

@@ -284,3 +284,24 @@ def test_boot_can_replay_recorded_title_inputs(
     harness.boot(session, 1, ("none:7", "a:2"))
     capture = json.loads((session.root / "captures" / "boot-0" / "capture.json").read_text())
     assert capture["frame"] == 9
+
+
+@pytest.mark.parametrize("name,build", [("snes", _snes_save), ("ds", _ds_save)])
+def test_where_reads_map_tuple_and_field_position(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, name: str, build: Callable[[int], bytes]
+) -> None:
+    platform = harness.PLATFORMS[name]
+    memory = _memory(platform, build(1))
+    if name == "snes":
+        memory[0x100:0x106] = bytes([0xF1, 0x01, 35, 36, 1, 0])
+        memory[0x197] = 4
+        memory[0x1804:0x1806] = (19 * 256 + 128).to_bytes(2, "little")
+        memory[0x1884:0x1886] = (46 * 256).to_bytes(2, "little")
+    else:
+        memory[DS_OBJECT + 0x18 : DS_OBJECT + 0x1D] = bytes([0x77, 0x00, 19, 45, 0])
+        memory[0x745DC + 0x58 + 0x26 : 0x745DC + 0x58 + 0x2A] = bytes([128, 19, 0, 46])
+    session = _session(tmp_path, name, build(1))
+    _use(monkeypatch, FakeGame(memory))
+    result = harness.where(session)
+    assert result["field_xy"] == [19.5, 46.0]
+    assert result["map"] == ("0x1f1" if name == "snes" else "0x77")

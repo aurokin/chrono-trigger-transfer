@@ -169,6 +169,29 @@ def _bases(platform: Platform, client: RetroArchClient) -> dict[str, int]:
     return {"object": game, "events": _pointer(client, game), "locals": _pointer(client, game + 4)}
 
 
+def where(session: Session) -> dict[str, object]:
+    """Read the map ID, saved location tuple and field actor position without input.
+
+    SNES updates the world-map tuple live. DS refreshes its tuple only on map
+    transitions and saves, so on the DS world map use screenshots to steer.
+    Field coordinates are in tiles; outside field maps they are not meaningful.
+    """
+    client = session.client()
+    if session.platform == "snes":
+        location = client.read_memory(0x100, 6)
+        actor = client.read_memory(0x197, 1)[0]
+        x, y = (client.read_memory(base + actor, 2) for base in (0x1800, 0x1880))
+    else:
+        game = _pointer(client, 0x708D4)
+        location = client.read_memory(game + 0x18, 5)
+        x, y = (client.read_memory(0x745DC + 0x58 + offset, 2) for offset in (0x26, 0x28))
+    return {
+        "map": hex(int.from_bytes(location[:2], "little")),
+        "tuple": list(location[2:]),
+        "field_xy": [int.from_bytes(x, "little") / 256, int.from_bytes(y, "little") / 256],
+    }
+
+
 def capture(session: Session, label: str) -> dict[str, object]:
     """Pause and write every platform region to ``captures/LABEL`` with hashes."""
     platform = platform_of(session)

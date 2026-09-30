@@ -38,6 +38,9 @@ contain the publishable map and expectations.
 - [Permanent strength boost validation](character-boost-validation.md):
   ordinary item consumption, native sibling controls, weapon recomputation,
   growth through levels 3/4, both actual return trips and 32 save/reload pairs.
+- [Lucca growth and armor exchange](lucca-growth-armor-validation.md):
+  purchased spare, two-character armor exchange and swap back, Lucca level 3 → 4,
+  both direct routes and both actual returns, with a recorded failed prediction.
 - [Name-codec validation](name-codec-validation.md): blank-name
   dialogue failures, platform-specific encoding and corrected runtime gates.
 

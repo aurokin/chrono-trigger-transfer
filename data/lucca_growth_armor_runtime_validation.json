@@ -1,0 +1,253 @@
+{
+  "version": 1,
+  "date": "2026-09-29",
+  "task": "CT-023",
+  "scope": "One two-character armor exchange (Crono/Lucca, with one purchased spare) and Lucca level 3 to 4 growth, on native controls of both platforms, both direct conversions and both actual game-written returns. No other character, level, item or technique is claimed; no converter code or write ownership changed.",
+  "static_contract": "data/lucca_growth_armor_static_evidence.json",
+  "method": {
+    "harness": "saveconv.games.chrono_trigger.runtime_cli (shell-driven, no computer use); ordinary input, normal saves, fresh-process reloads; no cheats, savestates, fast forward or save edits.",
+    "helpers": {
+      "battle.py": "b7f72a7f00fdd82b15e265fca2497d3432231c93b2600bca0bbf382fd396f499",
+      "state.py": "0f9b1d11fae081fa1a01529d7b217830cc18f885fc913aaf79505f1b1e0d6ca0",
+      "compare_routes.py": "421610644cf40a3d27267ea552e6f070476dbcf53cb1e684ec1a2be086223500",
+      "curate_reload.py": "fd2ad3ceeca0d6d07615e7480a0c914c97ce3160f81ba594f98749b2b8e9687a",
+      "where.py": "5ebbbe2c42fdb6c8fb47c412bdef1eee4be75cc21584857969ca643944cbafec"
+    },
+    "recorded_inputs": {
+      "ds-save-tokens.txt": "x:8 none:120 down:6 right:6 none:12 right:6 a:6 none:120 a:6 none:120 left:6 none:6 a:6 none:240",
+      "ds-exchange-tokens.txt": "x:8 none:120 a:8 none:60 down:6 none:20 down:6 none:30 a:8 none:60 a:8 none:60 r:6 none:60 a:8 none:60 a:8 none:60 b:8 none:30 b:8 none:180",
+      "ds-swapback-tokens.txt": "x:8 none:120 a:8 none:60 down:6 none:20 down:6 none:30 r:6 none:60 a:8 none:60 a:8 none:60 l:6 none:60 a:8 none:60 a:8 none:60 b:8 none:30 b:8 none:180",
+      "ds-to-forest-tokens.txt": "down:8 none:10 left:64 none:10 up:32 none:10 left:32 none:30 up:32 none:10 right:16 none:30 left:8 none:10 up:8 a:8 none:180",
+      "snes-save-tokens.txt": "x:2 none:60 left:2 none:2 a:2 none:60 a:2 none:30 a:2 none:180 b:2 none:30 b:2 none:90",
+      "snes-exchange-tokens.txt": "x:2 none:60 a:2 none:30 a:2 none:60 down:2 none:12 down:2 none:20 a:2 none:40 a:2 none:40 b:2 none:40 down:2 none:20 a:2 none:40 down:2 none:12 down:2 none:20 a:2 none:40 a:2 none:40 b:2 none:40 b:2 none:40 b:2 none:60",
+      "snes-swapback-tokens.txt": "x:2 none:60 a:2 none:30 down:2 none:20 a:2 none:40 down:2 none:12 down:2 none:20 a:2 none:40 a:2 none:40 b:2 none:40 up:2 none:20 a:2 none:40 down:2 none:12 down:2 none:20 a:2 none:40 a:2 none:40 b:2 none:40 b:2 none:40 b:2 none:60",
+      "snes-to-forest-tokens.txt": "down:8 none:4 left:40 none:4 up:8 none:4 left:40 none:4 up:16 none:4 left:8 none:4 up:12 a:2 none:150"
+    },
+    "battle": "Recorded character-boost forest cycle: approach, ordinary A-attack pulses until the first observed EXP award (captured), teardown and exit. DS awards came after 73 pulses and SNES after 68 on every route."
+  },
+  "routes": {
+    "native_ds": {
+      "start": "local-data/runtime-probe/lucca-growth-armor-20260929/inputs/ds-native-l4.sav",
+      "checkpoints": {
+        "preexchange": {
+          "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n1/frozen/preexchange.sav",
+          "sha256": "4a46e87512d188538f1c9d5e3a42c0b8c1026c166d68c18372a32eaf0c0512b9",
+          "save_count": 12
+        },
+        "exchange": {
+          "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n2/frozen/exchange.sav",
+          "sha256": "83cdeddd8f152b4ea4ec0630c77b976eb20aacca917f6c9fdd7b42bf9cc68e7e",
+          "save_count": 13
+        },
+        "growth": {
+          "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n3/frozen/growth.sav",
+          "sha256": "ba0454569a9d8c075cb1ee5456ff64b5bfdeb6fbdd4e1317e223c37cf3cb41fc",
+          "save_count": 14
+        },
+        "swapback": {
+          "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n4/frozen/swapback.sav",
+          "sha256": "510afff861c7e003557fd8423c2a670e52efc7af6db51ac6134366bb4c4807a8",
+          "save_count": 15
+        }
+      },
+      "purchase": {
+        "map": "76 (600 A.D. Market)",
+        "item": "Padded Vest (Karate Gi, DS 1002)",
+        "gold": "839 -> 539",
+        "bag_delta": {
+          "1002": 1
+        }
+      }
+    },
+    "native_snes": {
+      "start": "local-data/runtime-probe/lucca-growth-armor-20260929/inputs/snes-native-l4.srm",
+      "checkpoints": {
+        "preexchange": {
+          "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-n1/frozen/preexchange.srm",
+          "sha256": "3cb0d2e0a309b6c7358af7d1db70f23760cc2068d91ea1010aadbc4424a2a50c",
+          "save_count": 13
+        },
+        "exchange": {
+          "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-n2/frozen/exchange.srm",
+          "sha256": "dda3a947a6216914c92ffe5a95d115480f52538200e2ba614d432ac6a9fe809f",
+          "save_count": 14
+        },
+        "growth": {
+          "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-n3/frozen/growth.srm",
+          "sha256": "c62cac5720d293ef0a973e07bf2f79b26d98a01c00885c833673e14dcc2897cd",
+          "save_count": 15
+        },
+        "swapback": {
+          "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-n4/frozen/swapback.srm",
+          "sha256": "449a96e0129e70c166e1262ab149861d525725ea9b1e37f4896399df89af06c7",
+          "save_count": 16
+        }
+      },
+      "purchase": {
+        "map": "76 (600 A.D. Market)",
+        "item": "Karate Gi (5C)",
+        "gold": "770 -> 470",
+        "bag_delta": {
+          "5C": 1
+        }
+      }
+    },
+    "direct_snes_to_ds": {
+      "conversion": "lucca-armor-native-snes-to-ds",
+      "checkpoints": {
+        "immediate": {
+          "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-d1/frozen/immediate.sav",
+          "sha256": "db4089f79979ea05315e3dcc6ed50377c12c31b20dd4fa5d21cb35876d25edbd",
+          "save_count": 14
+        },
+        "exchange": {
+          "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-d2/frozen/exchange.sav",
+          "sha256": "e486ae2323d323cc9f01b113c6ae83aab20b4e06f78d463b8974563fef542ce2",
+          "save_count": 15
+        },
+        "growth": {
+          "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-d3/frozen/growth.sav",
+          "sha256": "e40bd4aeeab1c5b2f93792ffcd90751b4e6fb4a2bd7420b6d4e200f91857795a",
+          "save_count": 16
+        }
+      }
+    },
+    "direct_ds_to_snes": {
+      "conversion": "lucca-armor-native-ds-to-snes",
+      "checkpoints": {
+        "immediate": {
+          "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-d1/frozen/immediate.srm",
+          "sha256": "1726a99d8878f4a31c6b186be046fad1569f718ae10eaedc5017fa31f05e2877",
+          "save_count": 13
+        },
+        "exchange": {
+          "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-d2/frozen/exchange.srm",
+          "sha256": "eacec4d3e8d54ce5ddad1af7fa8b460b5aeb3b974098ee62aff5d5046b5d8572",
+          "save_count": 14
+        },
+        "growth": {
+          "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-d3/frozen/growth.srm",
+          "sha256": "35953287402b1a2e7c33093b0c565caba8d26642b6ff7af7743685976bf61707",
+          "save_count": 15
+        }
+      }
+    },
+    "return_to_snes": {
+      "conversion": "lucca-armor-played-ds-return-to-snes",
+      "source": "direct_snes_to_ds growth (actual DS game save)",
+      "checkpoints": {
+        "immediate": {
+          "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-r1/frozen/immediate.srm",
+          "sha256": "d806a5895f915a65e2eb820c318930729f3acd9ca2ad101b72300e6248532325",
+          "save_count": 17
+        },
+        "swapback": {
+          "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-r2/frozen/swapback.srm",
+          "sha256": "c5a98cecf25efb713fa4fc209b148859b58c4c9be64eb8d41663ccc3a7d903a4",
+          "save_count": 18
+        }
+      }
+    },
+    "return_to_ds": {
+      "conversion": "lucca-armor-played-snes-return-to-ds",
+      "source": "direct_ds_to_snes growth (actual SNES game save)",
+      "checkpoints": {
+        "immediate": {
+          "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-r1/frozen/immediate.sav",
+          "sha256": "18a874cb53e0e09879a455b1d9080e1f430b7345e867998b76d3bc77246c4756",
+          "save_count": 16
+        },
+        "swapback": {
+          "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-r2/frozen/swapback.sav",
+          "sha256": "473b377822f0ea8a93c70cc58866bb1fa47ad2b44cdb2de5bf90bbaafd1d73bc",
+          "save_count": 17
+        }
+      }
+    }
+  },
+  "observations": {
+    "exchange": "All four exchanges (both natives, both direct routes) gave Crono defense 25 and Lucca 15 with one Karate Gi in the bag; totals Karate Gi 2, Hide Tunic 1. Swap-backs (both natives, both returns) gave Crono 20, Lucca 21 at level 4.",
+    "growth": "Every growth checkpoint: Lucca level 4, max HP 101, max MP 18, base power 2, stamina 8, speed 6, magic 11, hit 9, evade 7, magic defense 12, next level at 240 total EXP; Crono unchanged at level 4. Battle rewards per route: +10 EXP each, +74 G, +1 Tonic.",
+    "snes_battle_phase": "At SNES battle settlement the effective stats and Crono attack still show the pre-battle phase (Lucca defense 15, Crono attack 12); opening the menu recomputes them (16 and 17). Saved and reloaded values are the recomputed ones, as in the strength block.",
+    "prediction": "One declared expectation failed on the first native level-up: evade/hit were predicted from an ambiguous column assignment. Recorded with its correction in the static contract before the other routes."
+  },
+  "comparisons": {
+    "file": "local-data/runtime-probe/lucca-growth-armor-20260929/route-comparisons.json",
+    "results": [
+      {
+        "label": "direct SNES->DS exchange vs native SNES exchange",
+        "equal_except_current_hp_mp": true,
+        "differences": []
+      },
+      {
+        "label": "direct SNES->DS growth vs native SNES growth",
+        "equal_except_current_hp_mp": true,
+        "differences": []
+      },
+      {
+        "label": "direct DS->SNES exchange vs native DS exchange",
+        "equal_except_current_hp_mp": true,
+        "differences": []
+      },
+      {
+        "label": "direct DS->SNES growth vs native DS growth",
+        "equal_except_current_hp_mp": true,
+        "differences": []
+      },
+      {
+        "label": "return to SNES swapback vs native SNES swapback",
+        "equal_except_current_hp_mp": true,
+        "differences": []
+      },
+      {
+        "label": "return to DS swapback vs native DS swapback",
+        "equal_except_current_hp_mp": true,
+        "differences": []
+      },
+      {
+        "label": "native DS growth vs native SNES growth (independent histories)",
+        "equal_except_current_hp_mp": false,
+        "differences": [
+          "Crono.exp: played 149 native 148",
+          "Crono.next_level_exp: played 91 native 92",
+          "Lucca.exp: played 130 native 139",
+          "Lucca.next_level_exp: played 110 native 101",
+          "Lucca.total_tp: played 33 native 36",
+          "Lucca.next_tech_tp: played 34 native 31",
+          "gold 613 vs 544",
+          "ordinary bag {'0x1': 1, '0x5c': 1, '0xbd': 25} vs {'0xbd': 7, '0x5c': 1, '0x1': 1}"
+        ]
+      }
+    ]
+  },
+  "conversion_validation": {
+    "manifest": "data/lucca_growth_armor_transport_cases.json",
+    "report": {
+      "path": "local-data/runtime-probe/lucca-growth-armor-20260929/transport-report.json",
+      "sha256": "56bf1d8f71dccdc6b17bf69d5d266bddc144acf1ebfe306d5a02f1bab0dce017"
+    },
+    "passed": true,
+    "note": "Checker outputs are byte-identical to the CLI outputs that were played."
+  },
+  "reload_validation": {
+    "manifest": "data/lucca_growth_armor_reload_cases.json",
+    "report": "data/lucca_growth_armor_reload_validation.json",
+    "cases": 24,
+    "fresh_reload_pairs": 18,
+    "initial_loads": 6,
+    "regions": 252,
+    "exact": 240,
+    "expected_differences": "12 DS character regions with the eight reviewed triples from data/character_boost_reload_cases.json"
+  },
+  "failed_attempts": [
+    "Direct armor swap without a spare is impossible (slots cannot be emptied); the plan was amended to buy one Karate Gi before any exchange.",
+    "Navigation probes on both world maps (blocked east of 35,35 on DS; blocked at 41,36 on SNES; several A presses beside the Market) consumed inputs without saves; all are in the action logs before the pre-exchange saves.",
+    "DS world-map location tuple does not refresh while walking; screenshots were used to steer there."
+  ],
+  "limits": [
+    "One exchange of two early armors between two characters; accessories, helmets, weapons and other characters remain open.",
+    "One level threshold for Lucca; later thresholds and other characters remain open.",
+    "Current HP/MP after battle differ between routes and are not compared.",
+    "The native DS and SNES histories are independent (different EXP, TP, gold and Tonic counts); direct routes are compared with their source platform\u2019s native control."
+  ]
+}

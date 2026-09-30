@@ -71,6 +71,7 @@ def test_commands_dispatch_under_the_session_lock(
     monkeypatch.setattr(harness, "freeze", record("freeze"))
     monkeypatch.setattr(harness, "compare", record("compare", {"passed": True}))
     monkeypatch.setattr(harness, "reload", record("reload"))
+    monkeypatch.setattr(harness, "where", record("where"))
     commands = [
         ["launch", root],
         ["boot", root, "--slot", "2"],
@@ -83,6 +84,7 @@ def test_commands_dispatch_under_the_session_lock(
         ["reap", root, "--reason", "crashed"],
         ["reload", root, "label", "child"],
         ["boot", root, "--boot-tokens", "none:9 a:2"],
+        ["where", root],
     ]
     for command in commands:
         assert cli.main(command) == 0, command
@@ -99,6 +101,7 @@ def test_commands_dispatch_under_the_session_lock(
         "reap crashed",
         "reload label child 1 None",
         "boot 1 ('none:9', 'a:2')",
+        "where",
     ]
     capsys.readouterr()
     assert cli.main(["read", root, "2c53", "2"]) == 0

@@ -11,8 +11,9 @@ Confirmed character fields, guarded techniques, names, resources, time and share
 ordinary inventory have implemented transport. Recorded US save families also
 have narrow opt-in Cathedral, rescue, cat/candy-history and Silver Points profiles.
 Gameplay validation covers several early-game continuations and actual return
-trips. The latest blocks completed early-party learning/use and Crono's permanent
-strength boost through equipment changes and levels 3/4.
+trips. The latest blocks completed Crono's permanent strength boost through
+levels 3/4, Lucca's level 3 → 4 growth with a two-character armor exchange, and
+both cat/candy actual return orders.
 
 Broader character behavior, household dependencies, later campaign progression
 and independent release acceptance remain open. Passing file checks or loading a

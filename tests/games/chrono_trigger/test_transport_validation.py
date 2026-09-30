@@ -91,6 +91,7 @@ def _manifest(case: validation.TransportCase) -> dict[str, object]:
         "expected_dual_group0": case.expected_dual_group0,
         "strength_contract": case.strength_contract,
         "expected_household": case.expected_household,
+        "expected_output_sha256": case.expected_output_sha256,
         "ancestry": case.ancestry,
     }
     return {
@@ -274,6 +275,7 @@ def test_rejects_bad_manifest(tmp_path: Path, replacement: object, message: str)
         ("strength_contract", {**_ZERO_STRENGTH, "source_baseline": 256}, "source_baseline"),
         ("expected_household", {"53": 0}, "exactly these keys"),
         ("expected_household", {**_ZERO_HOUSEHOLD, "5F": 256}, "expected_household 5F"),
+        ("expected_output_sha256", "A" * 64, "hexadecimal"),
         ("ancestry", [], "JSON object"),
         ("ancestry", {"kind": "x"}, "needs direct_case"),
         ("ancestry", {"direct_case": "reverse", "other": "x"}, "only these keys"),
@@ -428,3 +430,18 @@ def test_household_expectation_is_compared_with_decoded_output(tmp_path: Path) -
     result = validation.check_output(reverse, source, template, output_bytes, _empty_plan())
     assert cast(dict[str, bool], result["checks"])["household"] is False
     assert result["actual_household"] == {**_ZERO_HOUSEHOLD, "5F": 97}
+
+
+def test_output_hash_expectation_is_byte_exact(tmp_path: Path) -> None:
+    reverse = _cases(tmp_path)[1]
+    source = reverse.source.path.read_bytes()
+    template = reverse.template.path.read_bytes()
+    digest = hashlib.sha256(template).hexdigest()
+
+    def passed(expected: str) -> bool:
+        case = replace(reverse, expected_output_sha256=expected)
+        result = validation.check_output(case, source, template, template, _empty_plan())
+        return cast(dict[str, bool], result["checks"])["output_sha256"]
+
+    assert passed(digest)
+    assert not passed("0" * 64)

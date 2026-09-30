@@ -21,18 +21,59 @@
     "ds_rom_sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5",
     "september_21_to_25_records": "RetroArch 1.22.2 (Git 00dc81041d), melonDS DS 1.2.0, Snes9x 1.63 (fae2fea)",
     "september_28_to_29_records": "isolated corrected RetroArch frontend built from source commit 159dac03a846d3b119402fe021c2f91e4b24e2d7; the runtime harness pins frontend, core, ROM and config SHA-256 values",
+    "september_28_to_29_identity": {
+      "frontend": "RetroArch 1.22.2, built Sep 27 2026, SHA-256 31936a0bfc3a2b35343331b6b1567e06af2e6c305a05c2f5dc2d83796dc8bab4 (runtime-reliability/candidate-v2/RetroArch-reliability.app)",
+      "frontend_sources": {
+        "version_and_build_date": "local-data verbose logs: '[INFO] Version: 1.22.2' and '[INFO] Built: Sep 27 2026', e.g. local-data/runtime-probe/lucca-growth-armor-20260929/snes-n1/logs/runtime-0.log",
+        "sha256": "data/runtime_harness_qualification.json (retroarch_sha256); local-data session.json executable_sha256 and *-process.json binary_sha256",
+        "source_commit": "data/runtime_control_reliability_evidence.json binds source_commit 159dac03a846d3b119402fe021c2f91e4b24e2d7 to the same SHA-256; this build's logs print no Git line"
+      },
+      "melonds_ds_core": "melonDS DS 1.2.0, SHA-256 74ba0dcd5f79a8ae9f91f091d53145dc09e72e1dc298721f763ea1df073d43a2 (version: '[libretro INFO] melonDS DS 1.2.0' in the local-data DS logs; hash: data/runtime_harness_qualification.json and session/process core_sha256)",
+      "snes9x_core": "Snes9x core SHA-256 8ed333ac04544cc6ab67ceb445d095f7600bb17586d4887d99117fbd1ef776f6 (data/runtime_harness_qualification.json and session/process core_sha256); no Snes9x version string is logged",
+      "blocks": [
+        {
+          "block": "early-party techs and swords (September 29)",
+          "evidence": "local-data/runtime-probe/early-party-20260929/{ds,snes}/*-process.json (44 files) and logs; ds-theft-menu-20260929 and snes-cyclone-announcement-20260929 replay session.json; data/early_party_runtime_validation.json records the Snes9x core_sha256",
+          "identity": "pinned frontend and core hashes in every file"
+        },
+        {
+          "block": "permanent strength boost (September 29)",
+          "evidence": "local-data/runtime-probe/character-boost-20260929/{ds,snes}/*-process.json (40 files) and strength-level3-sword-20260929/*/session.json (6 files), with logs",
+          "identity": "pinned frontend and core hashes in every file; the strength-level3-sword sessions record a dirty harness tree"
+        },
+        {
+          "block": "Lucca growth and armor exchange (September 29)",
+          "evidence": "local-data/runtime-probe/lucca-growth-armor-20260929/*/session.json (24 sessions) and logs",
+          "identity": "pinned frontend, core and ROM hashes; clean harness tree"
+        },
+        {
+          "block": "Silver Points and fair resources (September 28)",
+          "evidence": "local-data/runtime-probe/fair-resources-20260928/{ds,snes}/*-process.json (53 files) and logs; data/fair_resources_native_controls.json runtime_binary_sha256",
+          "identity": "pinned frontend and core hashes in every file"
+        },
+        {
+          "block": "cat/candy history (September 28-29)",
+          "evidence": "local-data/runtime-probe/early-arc-20260928/{ds-runtime,ds-converted-runtime,ds-converted-fixed-runtime,snes-roundtrip-runtime,snes-roundtrip-fixed-runtime}/*-process.json and cat-candy-ds-return-20260929/*/session.json (6 sessions); data/cat_candy_transport_validation.json runtime_binary_sha256",
+          "identity": "pinned frontend and core hashes; four of the six DS-return sessions record a dirty harness tree"
+        }
+      ],
+      "exceptions": [
+        "local-data/runtime-probe/early-arc-20260928/snes-runtime/logs/initial.log and lucca-world-reload.log (and fair-branches initial) ran tools/retroarch/RetroArch-agent.app, logging 'RetroArch 1.22.2 (Git 00dc81041d)' built Apr 23 2026, with no SHA-256 recorded; later reloads in that directory, including marle-world-reload.log, ran the Sep 27 build.",
+        "local-data/runtime-probe/early-arc-20260928/{ds-cat-order,ds-cat-return-first,ds-fair-branches,ds-points-cap} ran re-signed app copies whose frontend SHA-256 values (c62316d2..., 9237f53d..., 94fb8be7..., 9a2c0ec9...) differ from the pinned value; their lineage.json records source_code_bundle_sha256 31936a0b... with only bundle identifier and signature changes. That equivalence is recorded, not independently verified."
+      ]
+    },
     "sources": [
       "data/runtime_harness_qualification.json",
       "docs/implementation/converted-gameplay-validation.md",
       "data/repeatable_transport_validation.json",
       "docs/implementation/retroarch-runtime-validation.md"
     ],
-    "gap": "The early-party, strength, Lucca, Silver Points and cat/candy validation records do not restate emulator version strings; CT-024 requires explicit version/core coverage per advertised scenario."
+    "gap": "september_28_to_29_identity restates frontend and core identities for the September 28-29 blocks from ignored local-data session, process and log files; the block validation records themselves still do not carry them. Still missing: any Snes9x version string in September 28-29 records (SNES core identity rests on its SHA-256 alone), a Git line for the Sep 27 build (its commit is bound only through data/runtime_control_reliability_evidence.json), and pinned hashes for the exceptions listed there."
   },
   "scenarios": [
     {
       "id": "default-player-state",
-      "evidence_level": "implemented contract; historical gameplay only",
+      "evidence_level": "implemented contract; offline default-profile manifest; historical gameplay only",
       "profiles": {
         "snes-to-ds": "chrono_trigger.ds.default (alias chrono_trigger.ds.safe_v2)",
         "ds-to-snes": "chrono_trigger.snes.default"
@@ -65,7 +106,7 @@
       "qualifications": [
         "The default_migration and reverse_migration gates describe implemented surfaces, not gameplay certification.",
         "The only default-profile gameplay record is the September 21 historical experiment, which used a manually prepared position fixture and does not prove an uninterrupted converter-only round trip.",
-        "No frozen offline manifest exercises the default profiles."
+        "data/default_profile_transport_cases.json reruns both default profiles over three recorded source/template pairs: Lucca native, post-Marle native, and a post-rescue source onto the pre-Frog template. Before its output hashes were recorded, every changed byte was checked to lie in the default-owned regions of data/confirmed_snes_offsets.json or data/confirmed_ds_offsets.json, with template-exact story, location, key items and party membership. The reverse default re-sorts the SNES bag, so key items keep their IDs and counts but not their positions."
       ],
       "evidence": {
         "docs": [
@@ -77,7 +118,9 @@
         "data": [
           "data/converted_gameplay_validation.json"
         ],
-        "offline_manifests": []
+        "offline_manifests": [
+          "data/default_profile_transport_cases.json"
+        ]
       }
     },
     {
@@ -325,7 +368,7 @@
       "qualifications": [
         "Preserved target secondary location/facing is the most uncertain assumption.",
         "Later 0x21 saves are validation outputs, not admitted sources.",
-        "The 11-case offline validation report is kept in local-data only; the tracked manifests cover the rescue cases in repeatable_transport_cases.json and five reload cases."
+        "The 11-case offline validation report under local-data is the checker output of data/repeatable_transport_cases.json, whose cases now record the report's output hashes; release_check reruns it byte-exactly. Five reload cases cover the rescue runtime captures."
       ],
       "evidence": {
         "docs": [

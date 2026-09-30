@@ -456,10 +456,12 @@
     "DS fresh reload retains eight observed character-byte differences; full character-block equality is not claimed. Earlier location-cache difference claims are superseded by traced primary/secondary tuple comparisons in data/runtime_reload_validation.json; third tuple and padding remain unclaimed."
   ],
   "offline_validation": {
+    "manifest": "data/repeatable_transport_cases.json",
     "path": "local-data/runtime-probe/rescue-transport-20260925/rescue-eleven-case-validation.json",
     "sha256": "ea089cac3995d17273628a9e7674b77db66f7f033f395b6f079a0d5f755b8b50",
     "cases": 11,
-    "passed": true
+    "passed": true,
+    "tracked_rerun": "The report is the transport checker's output for the tracked manifest: all 11 case IDs, profiles, input paths/hashes/slots and expected ordinary counts are identical. The manifest also records each report output_sha256 as expected_output_sha256, so release_check reruns the whole report byte-exactly; all 11 hashes reproduced on 2026-09-30. Only the report's copied conversion plans are not tracked."
   },
   "quality_checks": {
     "tests_passed": 1154,

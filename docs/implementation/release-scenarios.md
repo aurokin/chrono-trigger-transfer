@@ -17,8 +17,13 @@ usage remains in the [operator guide](operator-guide.md).
   are recorded in [runtime harness qualification](../../data/runtime_harness_qualification.json),
   [converted gameplay validation](converted-gameplay-validation.md) and
   [runtime validation](retroarch-runtime-validation.md).
-- Several block records do not restate emulator version strings. This is an
-  open CT-024 gap: the task requires explicit version and core coverage.
+- September 28–29 blocks ran RetroArch 1.22.2 built September 27 (SHA-256
+  `31936a0b…`), melonDS DS 1.2.0 (`74ba0dcd…`) and the Snes9x core `8ed333ac…`.
+  The catalog's `september_28_to_29_identity` names the local session, process
+  and log files behind each value. Those files are ignored local data; the block
+  records themselves still omit these values. Gaps remain open: no Snes9x version
+  string is logged, and the build prints no Git line. Some early-arc cat and fair
+  branches ran re-signed copies or the older build.
 - Slots are 1-based. Inputs are raw `.srm` and `.sav` files; a `.dsv` wrapper is
   accepted only as a forward template.
 - The selected DS slot must have a valid checksum. The SNES template needs valid
@@ -30,7 +35,7 @@ usage remains in the [operator guide](operator-guide.md).
 
 | Scenario | Profiles (forward / reverse) | Admitted saves | Adds beyond the template | Known losses | Evidence |
 |---|---|---|---|---|---|
-| Default player state | `ds.default` (alias `ds.safe_v2`) / `snes.default` | Any save meeting the preconditions | Names, money, save count, same-member party order, confirmed character fields, coupled techs, whole-second time; forward inventory merges, reverse replaces shared counts | Sub-second time; saturated gold/save count/time; unfit names, unrepresentable equipment/EXP and party changes keep template values; DS-only items; reverse counts above 99 clamp | [Invariants](roundtrip-invariants.md), [reverse limits](reverse-representability.md), [historical gameplay](converted-gameplay-validation.md) |
+| Default player state | `ds.default` (alias `ds.safe_v2`) / `snes.default` | Any save meeting the preconditions | Names, money, save count, same-member party order, confirmed character fields, coupled techs, whole-second time; forward inventory merges, reverse replaces shared counts | Sub-second time; saturated gold/save count/time; unfit names, unrepresentable equipment/EXP and party changes keep template values; DS-only items; reverse counts above 99 clamp | [Invariants](roundtrip-invariants.md), [reverse limits](reverse-representability.md), [historical gameplay](converted-gameplay-validation.md), [offline cases](../../data/default_profile_transport_cases.json) |
 | Source-exact inventory | `ds.source_inventory` / `snes.source_inventory` | Clean raw inventories in both slots | Default surface with an exact ordinary bag, including removals | As default; key differences reported, not moved; uncertain bags reject | [Repeated inventory](repeatable-transport-validation.md) |
 | Early-party techs and swords | `source_inventory` profiles | Recorded native early-party saves | Cyclone/Aura/Aura Whirl learning and use, Crono sword exchanges | As source-exact | [Early party](early-party-runtime-validation.md) |
 | Permanent strength boost | `source_inventory` profiles | Recorded boosted/unboosted Crono saves | One strength item on low-stat Crono through levels 3/4 | As source-exact | [Strength boost](character-boost-validation.md) |
@@ -53,9 +58,21 @@ part of each claim. Examples:
 - Marle's block covers one level threshold and her first technique.
 - A later `0x21` rescue output is not an admitted source.
 
-The rescue 11-case offline report exists only under local data. The tracked
-manifests cover its rescue cases in `repeatable_transport_cases.json` and five
-reload cases.
+The rescue 11-case offline report under local data is the checker output of
+`repeatable_transport_cases.json`. Its IDs, inputs and expected counts match
+that manifest exactly, and the manifest now records each report output hash.
+The release check therefore reruns the report byte for byte. Only the copied
+conversion plans stay local.
+
+`default_profile_transport_cases.json` runs both default profiles over three
+recorded pairs: Lucca native, post-Marle native, and a post-rescue source onto
+the pre-Frog template. Expected counts follow the documented rule: forward
+merges into the template bag and reverse replaces it. Each output hash was
+recorded only after an independent diff was checked against
+`confirmed_*_offsets.json`. That diff placed every change in a default-owned
+region and left story, location, key items and party membership
+template-exact. The reverse default re-sorts the SNES bag, so key items keep
+their IDs and counts but not their positions.
 
 Not advertised:
 
@@ -103,7 +120,9 @@ reports each as `pass`, `fail` or `unavailable`. Missing local payloads are
 [operator guide](operator-guide.md#release-qualification-summary).
 
 The transport checker verifies the recorded learned-tech, TP, dual-tech and
-strength expectations in three transport manifests against decoded output.
+strength expectations in three transport manifests against decoded output. It
+also compares the whole-file output hashes recorded in the default-profile and
+repeatable manifests.
 Their `ancestry` links are listed under `provenance_case_fields`: the checker
 confirms that each names an opposite-direction case but cannot prove the
 gameplay route. Any other recorded field appears under `unchecked_case_fields`.

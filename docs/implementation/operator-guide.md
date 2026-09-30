@@ -568,7 +568,9 @@ output. `expected_first_two_characters` lists Crono's and Marle's
 `learned_count`, `single_mask`, `total_tp` and `next_tech_tp`.
 `expected_dual_group0` is the first dual-tech mask's transported `0xE0` bits.
 `expected_household` gives the output's events `53`, `5D`, `5E` and `5F` as an
-object with exactly those keys.
+object with exactly those keys. `expected_output_sha256` is the lowercase
+SHA-256 of the whole output file; record it only after checking the output's
+protected regions independently, because it fingerprints every written byte.
 `strength_contract` names a `character`, and records `source_baseline`,
 `template_baseline`, `source_item_quantity` and `template_item_quantity` for the
 permanent strength baseline and Power Tab count. Both inputs must match it, and

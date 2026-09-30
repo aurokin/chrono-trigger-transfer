@@ -119,6 +119,8 @@ it and reloaded it in a fresh session.
 - SIGTERM left each game-written save byte-identical, and every stop released
   its process, caffeinate and port.
 - A deliberately concurrent command was refused by the session lock.
+- After commit `52826f1`, both frozen saves booted again with a clean harness
+  revision, with the same results.
 
 Two defects were found and fixed during qualification. A launched `caffeinate`
 had inherited the caller's stdout, which blocked shell pipelines. Freezing

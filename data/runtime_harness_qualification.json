@@ -355,5 +355,76 @@
     "Boot uses the default load cursor; the identity check proves which slot loaded.",
     "Only 600 A.D. world-map saves were exercised; other menus and locations need their own recorded inputs.",
     "Minimized-window behavior and long unattended runs are not qualified here."
-  ]
+  ],
+  "post_commit_confirmation": {
+    "purpose": "Boot the frozen qualification saves with the harness at its clean committed revision.",
+    "sessions": [
+      {
+        "session": "local-data/runtime-probe/harness-qualification-20260929/ds-confirm",
+        "platform": "ds",
+        "harness": {
+          "commit": "52826f1a133715988cd4b459315c7040cb972b7f",
+          "dirty": false
+        },
+        "input_save_sha256": "5f0b5c2275b29c13196ca55e3b27af8934dc7788705367f53c295913c00c1d89",
+        "boot_regions": {
+          "events": "exact",
+          "locals": "exact",
+          "location_primary": "exact",
+          "location_secondary": "exact",
+          "location_tertiary": "exact",
+          "roster_joined": "exact",
+          "inventory": "exact",
+          "gold": "exact",
+          "characters": "unexpected_differences",
+          "names": "exact",
+          "techs": "exact"
+        },
+        "differences_at_offsets": {
+          "characters": [
+            7,
+            26,
+            27,
+            94,
+            95,
+            103,
+            122,
+            123
+          ]
+        },
+        "stop": {
+          "exited": true,
+          "caffeinate_exited": true,
+          "port_free": true
+        }
+      },
+      {
+        "session": "local-data/runtime-probe/harness-qualification-20260929/snes-confirm",
+        "platform": "snes",
+        "harness": {
+          "commit": "52826f1a133715988cd4b459315c7040cb972b7f",
+          "dirty": false
+        },
+        "input_save_sha256": "e81677f18230686802d066766ad4cfc5ee2ecc81c57ee9926d7c47fca61b4d56",
+        "boot_regions": {
+          "location": "exact",
+          "inventory": "exact",
+          "characters": "exact",
+          "roster": "exact",
+          "joined": "exact",
+          "events": "exact",
+          "gold": "exact",
+          "names": "exact",
+          "techs": "exact",
+          "save_count": "exact"
+        },
+        "differences_at_offsets": {},
+        "stop": {
+          "exited": true,
+          "caffeinate_exited": true,
+          "port_free": true
+        }
+      }
+    ]
+  }
 }

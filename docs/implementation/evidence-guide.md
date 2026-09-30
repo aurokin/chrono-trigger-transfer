@@ -107,6 +107,9 @@ contain the publishable map and expectations.
 - [Household native pairing](household-native-pairing-validation.md): SNES
   first cat and first gate-enabled update, DS count 1 → 2, 20 gate-enabled
   updates matching the formula, the shared random table and its map-load reseed.
+- [Household extension](household-extension-validation.md): native count 3,
+  threshold-10 growth, the empty bowl and cat loss on both platforms; 82 updates
+  predicted at the reseed frame, and the 60-step reseed clock.
 - [Household transport](household-transport-validation.md): converted food-cap
   and won-cat households in both directions, fair-entry updates, a repeat prize
   and actual game-written returns.

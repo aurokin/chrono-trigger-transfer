@@ -98,8 +98,7 @@ eight reviewed opaque triples. Those triples are copied from
 
 ## Remaining
 
-- Count 3 and above.
-- The empty-bowl loss branch (food 0 with the threshold above R1).
+- Count 3, the empty-bowl loss branch and SNES threshold-10 growth are now
+  covered by the [household extension](household-extension-validation.md).
 - Count 16, and the consumers of the normal ending.
-- SNES growth at threshold 10.
 - Raw saves, captures, screenshots and tools remain ignored under `local-data/`.

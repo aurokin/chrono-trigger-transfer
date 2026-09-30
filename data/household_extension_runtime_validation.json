@@ -1,0 +1,4025 @@
+{
+ "version": 1,
+ "date": "2026-09-30",
+ "task": "CT-021",
+ "scope": "Native household extension: DS from the protocol A count-2 save to count 3, the first empty bowl and a count loss; SNES from the protocol A count-1 save to threshold-10 growth, the first empty bowl and a count loss. Native controls only; no converter code, profile or write ownership changed.",
+ "static_contract": [
+  "data/household_fair_update_evidence.json"
+ ],
+ "method": {
+  "harness": "saveconv.games.chrono_trigger.runtime_cli at clean commit 75dce1f (shell-driven, no computer use); SNES port 55402, DS port 55403; ordinary input only, in-game saves, rt freeze, fresh rt reload; no cheats, savestates, fast forward, RAM or save writes. Waits (none:W) are ordinary input.",
+  "helpers": {
+   "build_record.py": "51b53553fca632a7bbc83241044782f5625c270cc766b377ed9af0882dba2499",
+   "build_reload_cases.py": "03b811699879761c8864082985c56f4d3b3b54fea6e56f386c4cdc6a6456afe8",
+   "chardiff.py": "d0a13d3b3c262ba07d01f5d270c96b600857fa55f062db3241519a8c5cef5859",
+   "crop.sh": "8ad9c9c6a8c20e762a9fe379a32873182caf760a72a883863ed3b9e328647e11",
+   "ds_loop.sh": "47893707067ba65441484678b119a26043d219afa97f12f605ab4939e0f2b2c6",
+   "ds_save.sh": "352c1482e194e5d98dda68f4ddd598c60fd40e2e20250170a08398b4a5f7b166",
+   "dsdiff.py": "e344efcf5737d017d659e4a3cfbe683dcfcfcfdff7397e9d92e605a2ee0e1cfa",
+   "dsworld.py": "7324ef35809fa1c743035613bd76c4aba73aaf20d09933c933b7dd3e581a2fae",
+   "enter_fair_ds.py": "6d7cc268ad81b68a6feef85ee9db953cbf7dc426ec0c5ed9e08f5d3f1820a1b3",
+   "enter_fair_ds_timed.py": "013a6da9b2d16c9fead84a71d59c8e69443aafa3a7f5d4b48aa2a58d18b8b3f0",
+   "enter_fair_snes.py": "4b6febdec5e1bb07a10f867f171372c30235b28cdc90c0bce0f2256ebfa692ea",
+   "enter_fair_snes_timed.py": "64b2b9fff769490671b88a899fe7bf2f77b89de59fc94a3b5472e19633cf3dce",
+   "env.sh": "1e5752df52754906892dcea1de8722ee11103726ca239959ed4e53c449d26a5b",
+   "predict.py": "3f6c943357e695a2e067de5b2389fab5e1a4e96d980d834d87cae916209e046a",
+   "probe.py": "f6de73602906e9d4cbca32361896962fc2c95c3560eb732a315d3b67dd173c93",
+   "record.py": "23aa2db674a285ec65751ad5c6f012bf8e5d8ad9a1ae31ccb3271eac43bc1b4b",
+   "save_deltas.py": "9c37b57104b49d649a5da61bc06a5367fd1985979714ec56ef44b93bbdcce5b4",
+   "snes_clockscan.py": "e9f97e933ea6f371f980ff96a15c5f52955ce81b5d9288cd9eb71f701b4dee71",
+   "snes_loop.sh": "a2c60392eddc189a50982fdf8077c3d98e216a18ab021822b8a6371de56cfad4",
+   "snes_save.sh": "36408b72b9353499f77b794748444bbc9b9f4cc631e9c01e3ebf222ca98ee6ba",
+   "watch_entry.py": "320b9dfe1d33cbdcf071f16ad0e9faa2df308087514959859e42d2e5592ccc66",
+   "xcheck.py": "9a3452a1f6949847e56ba62da13c8f24ebe331cc05b032f9b245d910af43a043"
+  },
+  "ds_save_tokens": "down:60 none:120 x:8 none:120 down:6 right:6 none:12 right:6 none:30 a:6 none:120 a:6 none:120 left:6 none:6 a:6 none:240 b:6 none:60 b:6 none:60 b:6 none:60",
+  "snes_save_tokens": "down:60 none:120 x:2 none:60 left:2 none:2 a:2 none:60 a:2 none:30 a:2 none:180 b:2 none:30 b:2 none:90",
+  "formula": "Script 005 0x3A1-0x46F with 5D&80 set: R0; c=R0>>6; food1=food-c if food>=c else food; T=2 for count 0, else 10*count; R1; if food1==0 and T>R1 and count!=0: count-1; if food1>T+R1 and count!=16: count+1, food1-(T+R1).",
+  "prediction_procedure": "Each entry stopped at the reseed frame (DS about 12 frames after map 05; SNES in the map-change frame), printed and logged R0/R1/c/T/branch/count/food from T[i+1], T[i+2], then stepped on to the draw. record.py compared the draw row and the settled state.",
+  "timing_policy": "Declared after DS entry 22: the plain DS loop cadence (+8 per entry) could reach no index with R1 < 20, so one world-map wait was chosen from the clock model to reach index 26 (entry 24). DS entry 23's wait was misplaced (forecast failed; see entries). On SNES, after 29 plain empty-bowl entries without index 7/16/26 (entries 14-42), entry 43 waited on the label row to reach index 26. All other entries used the plain loop without waits."
+ },
+ "empty_bowl_static_prediction": {
+  "declared": "before any entry of this block (progress.md)",
+  "bytecode": "0x443 `12 20 00 00` food==0; 0x448 `14 22 15 02` T>R1 (byte); 0x44D `12 21 00 01` count!=0; 0x452 `73 21` count-1. Then 0x457 food>T+R1 is false for food 0.",
+  "statement": "When the bowl is (or becomes) empty and R1 < T, one household cat leaves (53 falls by one; food stays 0; 5D is untouched). When R1 >= T, nothing changes. Food 1..2 with c > food is left unchanged and cannot trigger a loss. Count 0 never falls."
+ },
+ "starting_saves": {
+  "ds": {
+   "path": "local-data/runtime-probe/ct021-native-pairing-20260930/ds-02/frozen/ds-growth2-saved.sav",
+   "sha256": "307b446724741435c48edc0939829f4d7155586404a526376d02430ffc6c1ed1",
+   "slot": 1,
+   "save_count": 14,
+   "household": {
+    "53": 2,
+    "5D": "81",
+    "5F": 79
+   },
+   "boot": "ds-01: all regions exact except the eight known character triples"
+  },
+  "snes": {
+   "path": "local-data/runtime-probe/ct021-native-pairing-20260930/snes-04/frozen/snes-extra-saved.srm",
+   "sha256": "d1cc2253ee9c8fa94fbf4ad6cad29687030370c038403187451c76feaf5c103f",
+   "slot": 1,
+   "save_count": 27,
+   "household": {
+    "53": 1,
+    "5D": "81",
+    "5F": 36
+   },
+   "boot": "snes-01: 10/10 regions exact"
+  }
+ },
+ "checkpoints": {
+  "ds-count3-saved": {
+   "platform": "ds",
+   "path": "local-data/runtime-probe/ct021-household-extension-20260930/ds-01/frozen/ds-count3-saved.sav",
+   "sha256": "91d23eece11d03cb9368e7ce07fd168a59e098a1c71fa2aa89fa39df65861376",
+   "save_count": 15,
+   "parent_save_sha256": "307b446724741435c48edc0939829f4d7155586404a526376d02430ffc6c1ed1",
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/ds-01",
+   "fresh_reloads": [
+    "local-data/runtime-probe/ct021-household-extension-20260930/ds-02",
+    "local-data/runtime-probe/ct021-household-extension-20260930/ds-03"
+   ]
+  },
+  "ds-empty-saved": {
+   "platform": "ds",
+   "path": "local-data/runtime-probe/ct021-household-extension-20260930/ds-03/frozen/ds-empty-saved.sav",
+   "sha256": "414fd3ff893da33716c628ee42516cef63c1c84448df7a2206677e92048063ab",
+   "save_count": 16,
+   "parent_save_sha256": "91d23eece11d03cb9368e7ce07fd168a59e098a1c71fa2aa89fa39df65861376",
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/ds-03",
+   "fresh_reloads": [
+    "local-data/runtime-probe/ct021-household-extension-20260930/ds-04"
+   ]
+  },
+  "ds-loss-saved": {
+   "platform": "ds",
+   "path": "local-data/runtime-probe/ct021-household-extension-20260930/ds-04/frozen/ds-loss-saved.sav",
+   "sha256": "bd80c708cbae9e3c4eb06b0b73b4b1c769ddfc63ce5e5db4831c1866825fd937",
+   "save_count": 17,
+   "parent_save_sha256": "414fd3ff893da33716c628ee42516cef63c1c84448df7a2206677e92048063ab",
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/ds-04",
+   "fresh_reloads": [
+    "local-data/runtime-probe/ct021-household-extension-20260930/ds-05"
+   ]
+  },
+  "snes-growth2-saved": {
+   "platform": "snes",
+   "path": "local-data/runtime-probe/ct021-household-extension-20260930/snes-01/frozen/snes-growth2-saved.srm",
+   "sha256": "c1fc757c4b2796b4a58f8c5b4d93683eeffd78c192b096fd67b3abb7fe236fc5",
+   "save_count": 28,
+   "parent_save_sha256": "d1cc2253ee9c8fa94fbf4ad6cad29687030370c038403187451c76feaf5c103f",
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/snes-01",
+   "fresh_reloads": [
+    "local-data/runtime-probe/ct021-household-extension-20260930/snes-02",
+    "local-data/runtime-probe/ct021-household-extension-20260930/snes-03"
+   ]
+  },
+  "snes-empty-saved": {
+   "platform": "snes",
+   "path": "local-data/runtime-probe/ct021-household-extension-20260930/snes-03/frozen/snes-empty-saved.srm",
+   "sha256": "65a7720c4b1f7e1b6da8822a5b50bd66fcba3a53716a2c71483a073195f47da3",
+   "save_count": 29,
+   "parent_save_sha256": "c1fc757c4b2796b4a58f8c5b4d93683eeffd78c192b096fd67b3abb7fe236fc5",
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/snes-03",
+   "fresh_reloads": [
+    "local-data/runtime-probe/ct021-household-extension-20260930/snes-04"
+   ]
+  },
+  "snes-loss-saved": {
+   "platform": "snes",
+   "path": "local-data/runtime-probe/ct021-household-extension-20260930/snes-04/frozen/snes-loss-saved.srm",
+   "sha256": "fc39c41f8aa0c9e52a2d106905c8e8e0e9c7bc4a333d8f5da13ced73940b74b0",
+   "save_count": 30,
+   "parent_save_sha256": "65a7720c4b1f7e1b6da8822a5b50bd66fcba3a53716a2c71483a073195f47da3",
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/snes-04",
+   "fresh_reloads": [
+    "local-data/runtime-probe/ct021-household-extension-20260930/snes-05"
+   ]
+  }
+ },
+ "save_event_deltas": [
+  {
+   "platform": "ds",
+   "from": "local-data/runtime-probe/ct021-native-pairing-20260930/ds-02/frozen/ds-growth2-saved.sav",
+   "to": "local-data/runtime-probe/ct021-household-extension-20260930/ds-01/frozen/ds-count3-saved.sav",
+   "event_delta": {
+    "0x53": [
+     2,
+     3
+    ],
+    "0x5f": [
+     79,
+     1
+    ]
+   },
+   "slot1_changed_offsets_outside_events": [
+    "0x0",
+    "0x48",
+    "0x4a",
+    "0x52",
+    "0x68",
+    "0x6a",
+    "0x6c",
+    "0x42a",
+    "0x42b",
+    "0xd48",
+    "0xd4c",
+    "0x2052",
+    "0x2054",
+    "0x21e8"
+   ],
+   "other_slots_unchanged": true
+  },
+  {
+   "platform": "ds",
+   "from": "local-data/runtime-probe/ct021-household-extension-20260930/ds-01/frozen/ds-count3-saved.sav",
+   "to": "local-data/runtime-probe/ct021-household-extension-20260930/ds-03/frozen/ds-empty-saved.sav",
+   "event_delta": {
+    "0x5f": [
+     1,
+     0
+    ]
+   },
+   "slot1_changed_offsets_outside_events": [
+    "0x0",
+    "0x1",
+    "0x4a",
+    "0x52",
+    "0x68",
+    "0x6c",
+    "0xd48",
+    "0xd4c",
+    "0x21e8"
+   ],
+   "other_slots_unchanged": true
+  },
+  {
+   "platform": "ds",
+   "from": "local-data/runtime-probe/ct021-household-extension-20260930/ds-03/frozen/ds-empty-saved.sav",
+   "to": "local-data/runtime-probe/ct021-household-extension-20260930/ds-04/frozen/ds-loss-saved.sav",
+   "event_delta": {
+    "0x53": [
+     3,
+     2
+    ]
+   },
+   "slot1_changed_offsets_outside_events": [
+    "0x0",
+    "0x1",
+    "0x48",
+    "0x52",
+    "0x6a",
+    "0x6c",
+    "0xd48",
+    "0xd4c",
+    "0xd4d",
+    "0x21e8",
+    "0x21e9"
+   ],
+   "other_slots_unchanged": true
+  },
+  {
+   "platform": "snes",
+   "from": "local-data/runtime-probe/ct021-native-pairing-20260930/snes-04/frozen/snes-extra-saved.srm",
+   "to": "local-data/runtime-probe/ct021-household-extension-20260930/snes-01/frozen/snes-growth2-saved.srm",
+   "event_delta": {
+    "0x53": [
+     1,
+     2
+    ],
+    "0x5f": [
+     36,
+     10
+    ]
+   },
+   "slot1_changed_offsets_outside_events": [
+    "0x59c",
+    "0x5e3",
+    "0x5e4",
+    "0x5f5"
+   ],
+   "other_slots_unchanged": true
+  },
+  {
+   "platform": "snes",
+   "from": "local-data/runtime-probe/ct021-household-extension-20260930/snes-01/frozen/snes-growth2-saved.srm",
+   "to": "local-data/runtime-probe/ct021-household-extension-20260930/snes-03/frozen/snes-empty-saved.srm",
+   "event_delta": {
+    "0x5f": [
+     10,
+     0
+    ]
+   },
+   "slot1_changed_offsets_outside_events": [
+    "0x59c",
+    "0x5e3",
+    "0x5e4",
+    "0x5e5"
+   ],
+   "other_slots_unchanged": true
+  },
+  {
+   "platform": "snes",
+   "from": "local-data/runtime-probe/ct021-household-extension-20260930/snes-03/frozen/snes-empty-saved.srm",
+   "to": "local-data/runtime-probe/ct021-household-extension-20260930/snes-04/frozen/snes-loss-saved.srm",
+   "event_delta": {
+    "0x53": [
+     2,
+     1
+    ]
+   },
+   "slot1_changed_offsets_outside_events": [
+    "0x59c",
+    "0x5e3",
+    "0x5e4",
+    "0x5e5",
+    "0x5e6"
+   ],
+   "other_slots_unchanged": true
+  }
+ ],
+ "entries": [
+  {
+   "platform": "ds",
+   "entry": 1,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/ds-01",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/ds-entry1.jsonl",
+   "before": {
+    "count53": 2,
+    "food5F": 79
+   },
+   "after": {
+    "count53": 2,
+    "food5F": 78
+   },
+   "reseed": {
+    "frame": 2129,
+    "index": 21
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 86,
+    "c": 1,
+    "R1": 158,
+    "T": 20,
+    "branch": "none",
+    "count": 2,
+    "food": 78
+   },
+   "draw_row": {
+    "frame": 2141,
+    "rng_index": 23,
+    "count53": 2,
+    "food5F": 78,
+    "locals": {
+     "0x15": 158,
+     "0x1b": 0,
+     "0x20": 78,
+     "0x21": 2,
+     "0x22": 178
+    }
+   },
+   "formula_match": true
+  },
+  {
+   "platform": "ds",
+   "entry": 2,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/ds-01",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/ds-entry2.jsonl",
+   "before": {
+    "count53": 2,
+    "food5F": 78
+   },
+   "after": {
+    "count53": 2,
+    "food5F": 77
+   },
+   "reseed": {
+    "frame": 2483,
+    "index": 15
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 79,
+    "c": 1,
+    "R1": 160,
+    "T": 20,
+    "branch": "none",
+    "count": 2,
+    "food": 77
+   },
+   "draw_row": {
+    "frame": 2495,
+    "rng_index": 17,
+    "count53": 2,
+    "food5F": 77,
+    "locals": {
+     "0x15": 160,
+     "0x1b": 0,
+     "0x20": 77,
+     "0x21": 2,
+     "0x22": 180
+    }
+   },
+   "formula_match": true
+  },
+  {
+   "platform": "ds",
+   "entry": 3,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/ds-01",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/ds-entry3.jsonl",
+   "before": {
+    "count53": 2,
+    "food5F": 77
+   },
+   "after": {
+    "count53": 2,
+    "food5F": 74
+   },
+   "reseed": {
+    "frame": 2791,
+    "index": 23
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 241,
+    "c": 3,
+    "R1": 154,
+    "T": 20,
+    "branch": "none",
+    "count": 2,
+    "food": 74
+   },
+   "draw_row": {
+    "frame": 2803,
+    "rng_index": 25,
+    "count53": 2,
+    "food5F": 74,
+    "locals": {
+     "0x15": 154,
+     "0x1b": 0,
+     "0x20": 74,
+     "0x21": 2,
+     "0x22": 174
+    }
+   },
+   "formula_match": true
+  },
+  {
+   "platform": "ds",
+   "entry": 4,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/ds-01",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/ds-entry4.jsonl",
+   "before": {
+    "count53": 2,
+    "food5F": 74
+   },
+   "after": {
+    "count53": 2,
+    "food5F": 72
+   },
+   "reseed": {
+    "frame": 3099,
+    "index": 31
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 148,
+    "c": 2,
+    "R1": 115,
+    "T": 20,
+    "branch": "none",
+    "count": 2,
+    "food": 72
+   },
+   "draw_row": {
+    "frame": 3111,
+    "rng_index": 33,
+    "count53": 2,
+    "food5F": 72,
+    "locals": {
+     "0x15": 115,
+     "0x1b": 0,
+     "0x20": 72,
+     "0x21": 2,
+     "0x22": 135
+    }
+   },
+   "formula_match": true
+  },
+  {
+   "platform": "ds",
+   "entry": 5,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/ds-01",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/ds-entry5.jsonl",
+   "before": {
+    "count53": 2,
+    "food5F": 72
+   },
+   "after": {
+    "count53": 2,
+    "food5F": 69
+   },
+   "reseed": {
+    "frame": 3407,
+    "index": 39
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 244,
+    "c": 3,
+    "R1": 128,
+    "T": 20,
+    "branch": "none",
+    "count": 2,
+    "food": 69
+   },
+   "draw_row": {
+    "frame": 3419,
+    "rng_index": 41,
+    "count53": 2,
+    "food5F": 69,
+    "locals": {
+     "0x15": 128,
+     "0x1b": 0,
+     "0x20": 69,
+     "0x21": 2,
+     "0x22": 148
+    }
+   },
+   "formula_match": true
+  },
+  {
+   "platform": "ds",
+   "entry": 6,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/ds-01",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/ds-entry6.jsonl",
+   "before": {
+    "count53": 2,
+    "food5F": 69
+   },
+   "after": {
+    "count53": 2,
+    "food5F": 66
+   },
+   "reseed": {
+    "frame": 3715,
+    "index": 47
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 208,
+    "c": 3,
+    "R1": 54,
+    "T": 20,
+    "branch": "none",
+    "count": 2,
+    "food": 66
+   },
+   "draw_row": {
+    "frame": 3727,
+    "rng_index": 49,
+    "count53": 2,
+    "food5F": 66,
+    "locals": {
+     "0x15": 54,
+     "0x1b": 0,
+     "0x20": 66,
+     "0x21": 2,
+     "0x22": 74
+    }
+   },
+   "formula_match": true
+  },
+  {
+   "platform": "ds",
+   "entry": 7,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/ds-01",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/ds-entry7.jsonl",
+   "before": {
+    "count53": 2,
+    "food5F": 66
+   },
+   "after": {
+    "count53": 2,
+    "food5F": 65
+   },
+   "reseed": {
+    "frame": 4023,
+    "index": 55
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 74,
+    "c": 1,
+    "R1": 103,
+    "T": 20,
+    "branch": "none",
+    "count": 2,
+    "food": 65
+   },
+   "draw_row": {
+    "frame": 4035,
+    "rng_index": 57,
+    "count53": 2,
+    "food5F": 65,
+    "locals": {
+     "0x15": 103,
+     "0x1b": 0,
+     "0x20": 65,
+     "0x21": 2,
+     "0x22": 123
+    }
+   },
+   "formula_match": true
+  },
+  {
+   "platform": "ds",
+   "entry": 8,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/ds-01",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/ds-entry8.jsonl",
+   "before": {
+    "count53": 2,
+    "food5F": 65
+   },
+   "after": {
+    "count53": 2,
+    "food5F": 64
+   },
+   "reseed": {
+    "frame": 4331,
+    "index": 3
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 90,
+    "c": 1,
+    "R1": 113,
+    "T": 20,
+    "branch": "none",
+    "count": 2,
+    "food": 64
+   },
+   "draw_row": {
+    "frame": 4343,
+    "rng_index": 5,
+    "count53": 2,
+    "food5F": 64,
+    "locals": {
+     "0x15": 113,
+     "0x1b": 0,
+     "0x20": 64,
+     "0x21": 2,
+     "0x22": 133
+    }
+   },
+   "formula_match": true
+  },
+  {
+   "platform": "ds",
+   "entry": 9,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/ds-01",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/ds-entry9.jsonl",
+   "before": {
+    "count53": 2,
+    "food5F": 64
+   },
+   "after": {
+    "count53": 2,
+    "food5F": 62
+   },
+   "reseed": {
+    "frame": 4639,
+    "index": 11
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 144,
+    "c": 2,
+    "R1": 107,
+    "T": 20,
+    "branch": "none",
+    "count": 2,
+    "food": 62
+   },
+   "draw_row": {
+    "frame": 4651,
+    "rng_index": 13,
+    "count53": 2,
+    "food5F": 62,
+    "locals": {
+     "0x15": 107,
+     "0x1b": 0,
+     "0x20": 62,
+     "0x21": 2,
+     "0x22": 127
+    }
+   },
+   "formula_match": true
+  },
+  {
+   "platform": "ds",
+   "entry": 10,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/ds-01",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/ds-entry10.jsonl",
+   "before": {
+    "count53": 2,
+    "food5F": 62
+   },
+   "after": {
+    "count53": 2,
+    "food5F": 59
+   },
+   "reseed": {
+    "frame": 4947,
+    "index": 19
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 223,
+    "c": 3,
+    "R1": 138,
+    "T": 20,
+    "branch": "none",
+    "count": 2,
+    "food": 59
+   },
+   "draw_row": {
+    "frame": 4959,
+    "rng_index": 21,
+    "count53": 2,
+    "food5F": 59,
+    "locals": {
+     "0x15": 138,
+     "0x1b": 0,
+     "0x20": 59,
+     "0x21": 2,
+     "0x22": 158
+    }
+   },
+   "formula_match": true
+  },
+  {
+   "platform": "ds",
+   "entry": 11,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/ds-01",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/ds-entry11.jsonl",
+   "before": {
+    "count53": 2,
+    "food5F": 59
+   },
+   "after": {
+    "count53": 2,
+    "food5F": 59
+   },
+   "reseed": {
+    "frame": 5255,
+    "index": 27
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 17,
+    "c": 0,
+    "R1": 145,
+    "T": 20,
+    "branch": "none",
+    "count": 2,
+    "food": 59
+   },
+   "draw_row": {
+    "frame": 5267,
+    "rng_index": 29,
+    "count53": 2,
+    "food5F": 59,
+    "locals": {
+     "0x15": 145,
+     "0x1b": 0,
+     "0x20": 59,
+     "0x21": 2,
+     "0x22": 165
+    }
+   },
+   "formula_match": true
+  },
+  {
+   "platform": "ds",
+   "entry": 12,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/ds-01",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/ds-entry12.jsonl",
+   "before": {
+    "count53": 2,
+    "food5F": 59
+   },
+   "after": {
+    "count53": 2,
+    "food5F": 56
+   },
+   "reseed": {
+    "frame": 5563,
+    "index": 35
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 217,
+    "c": 3,
+    "R1": 110,
+    "T": 20,
+    "branch": "none",
+    "count": 2,
+    "food": 56
+   },
+   "draw_row": {
+    "frame": 5575,
+    "rng_index": 37,
+    "count53": 2,
+    "food5F": 56,
+    "locals": {
+     "0x15": 110,
+     "0x1b": 0,
+     "0x20": 56,
+     "0x21": 2,
+     "0x22": 130
+    }
+   },
+   "formula_match": true
+  },
+  {
+   "platform": "ds",
+   "entry": 13,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/ds-01",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/ds-entry13.jsonl",
+   "before": {
+    "count53": 2,
+    "food5F": 56
+   },
+   "after": {
+    "count53": 2,
+    "food5F": 54
+   },
+   "reseed": {
+    "frame": 5871,
+    "index": 43
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 187,
+    "c": 2,
+    "R1": 141,
+    "T": 20,
+    "branch": "none",
+    "count": 2,
+    "food": 54
+   },
+   "draw_row": {
+    "frame": 5883,
+    "rng_index": 45,
+    "count53": 2,
+    "food5F": 54,
+    "locals": {
+     "0x15": 141,
+     "0x1b": 0,
+     "0x20": 54,
+     "0x21": 2,
+     "0x22": 161
+    }
+   },
+   "formula_match": true
+  },
+  {
+   "platform": "ds",
+   "entry": 14,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/ds-01",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/ds-entry14.jsonl",
+   "before": {
+    "count53": 2,
+    "food5F": 54
+   },
+   "after": {
+    "count53": 2,
+    "food5F": 53
+   },
+   "reseed": {
+    "frame": 6179,
+    "index": 51
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 112,
+    "c": 1,
+    "R1": 220,
+    "T": 20,
+    "branch": "none",
+    "count": 2,
+    "food": 53
+   },
+   "draw_row": {
+    "frame": 6191,
+    "rng_index": 53,
+    "count53": 2,
+    "food5F": 53,
+    "locals": {
+     "0x15": 220,
+     "0x1b": 0,
+     "0x20": 53,
+     "0x21": 2,
+     "0x22": 240
+    }
+   },
+   "formula_match": true
+  },
+  {
+   "platform": "ds",
+   "entry": 15,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/ds-01",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/ds-entry15.jsonl",
+   "before": {
+    "count53": 2,
+    "food5F": 53
+   },
+   "after": {
+    "count53": 2,
+    "food5F": 53
+   },
+   "reseed": {
+    "frame": 6285,
+    "index": 55
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 74,
+    "c": 1,
+    "R1": 103,
+    "T": 20,
+    "branch": "none",
+    "count": 2,
+    "food": 52
+   },
+   "draw_row": {
+    "frame": 6317,
+    "rng_index": 56,
+    "count53": 2,
+    "food5F": 53,
+    "locals": {
+     "0x15": 4,
+     "0x1b": 0,
+     "0x20": 53,
+     "0x21": 2,
+     "0x22": 240
+    }
+   },
+   "formula_match": null,
+   "failed_attempt": true,
+   "note": "Not a fair entry: the loop restarted without the south exit, so the party was still in map 05. No household block ran (53/5F unchanged). The 'reseed' row was an in-fair draw (54->55, then ->56), so the printed values were not a reseed prediction."
+  },
+  {
+   "platform": "ds",
+   "entry": 16,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/ds-01",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/ds-entry16.jsonl",
+   "before": {
+    "count53": 2,
+    "food5F": 53
+   },
+   "after": {
+    "count53": 2,
+    "food5F": 52
+   },
+   "reseed": {
+    "frame": 6573,
+    "index": 25
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 99,
+    "c": 1,
+    "R1": 117,
+    "T": 20,
+    "branch": "none",
+    "count": 2,
+    "food": 52
+   },
+   "draw_row": {
+    "frame": 6585,
+    "rng_index": 27,
+    "count53": 2,
+    "food5F": 52,
+    "locals": {
+     "0x15": 117,
+     "0x1b": 0,
+     "0x20": 52,
+     "0x21": 2,
+     "0x22": 137
+    }
+   },
+   "formula_match": true
+  },
+  {
+   "platform": "ds",
+   "entry": 17,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/ds-01",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/ds-entry17.jsonl",
+   "before": {
+    "count53": 2,
+    "food5F": 52
+   },
+   "after": {
+    "count53": 2,
+    "food5F": 49
+   },
+   "reseed": {
+    "frame": 6881,
+    "index": 33
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 247,
+    "c": 3,
+    "R1": 84,
+    "T": 20,
+    "branch": "none",
+    "count": 2,
+    "food": 49
+   },
+   "draw_row": {
+    "frame": 6893,
+    "rng_index": 35,
+    "count53": 2,
+    "food5F": 49,
+    "locals": {
+     "0x15": 84,
+     "0x1b": 0,
+     "0x20": 49,
+     "0x21": 2,
+     "0x22": 104
+    }
+   },
+   "formula_match": true
+  },
+  {
+   "platform": "ds",
+   "entry": 18,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/ds-01",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/ds-entry18.jsonl",
+   "before": {
+    "count53": 2,
+    "food5F": 49
+   },
+   "after": {
+    "count53": 2,
+    "food5F": 46
+   },
+   "reseed": {
+    "frame": 7189,
+    "index": 41
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 222,
+    "c": 3,
+    "R1": 185,
+    "T": 20,
+    "branch": "none",
+    "count": 2,
+    "food": 46
+   },
+   "draw_row": {
+    "frame": 7201,
+    "rng_index": 43,
+    "count53": 2,
+    "food5F": 46,
+    "locals": {
+     "0x15": 185,
+     "0x1b": 0,
+     "0x20": 46,
+     "0x21": 2,
+     "0x22": 205
+    }
+   },
+   "formula_match": true
+  },
+  {
+   "platform": "ds",
+   "entry": 19,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/ds-01",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/ds-entry19.jsonl",
+   "before": {
+    "count53": 2,
+    "food5F": 46
+   },
+   "after": {
+    "count53": 2,
+    "food5F": 43
+   },
+   "reseed": {
+    "frame": 7497,
+    "index": 49
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 225,
+    "c": 3,
+    "R1": 233,
+    "T": 20,
+    "branch": "none",
+    "count": 2,
+    "food": 43
+   },
+   "draw_row": {
+    "frame": 7509,
+    "rng_index": 51,
+    "count53": 2,
+    "food5F": 43,
+    "locals": {
+     "0x15": 233,
+     "0x1b": 0,
+     "0x20": 43,
+     "0x21": 2,
+     "0x22": 253
+    }
+   },
+   "formula_match": true
+  },
+  {
+   "platform": "ds",
+   "entry": 20,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/ds-01",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/ds-entry20.jsonl",
+   "before": {
+    "count53": 2,
+    "food5F": 43
+   },
+   "after": {
+    "count53": 2,
+    "food5F": 42
+   },
+   "reseed": {
+    "frame": 7805,
+    "index": 57
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 93,
+    "c": 1,
+    "R1": 210,
+    "T": 20,
+    "branch": "none",
+    "count": 2,
+    "food": 42
+   },
+   "draw_row": {
+    "frame": 7817,
+    "rng_index": 59,
+    "count53": 2,
+    "food5F": 42,
+    "locals": {
+     "0x15": 210,
+     "0x1b": 0,
+     "0x20": 42,
+     "0x21": 2,
+     "0x22": 230
+    }
+   },
+   "formula_match": true
+  },
+  {
+   "platform": "ds",
+   "entry": 21,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/ds-01",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/ds-entry21.jsonl",
+   "before": {
+    "count53": 2,
+    "food5F": 42
+   },
+   "after": {
+    "count53": 2,
+    "food5F": 42
+   },
+   "reseed": {
+    "frame": 8113,
+    "index": 5
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 46,
+    "c": 0,
+    "R1": 85,
+    "T": 20,
+    "branch": "none",
+    "count": 2,
+    "food": 42
+   },
+   "draw_row": {
+    "frame": 8125,
+    "rng_index": 7,
+    "count53": 2,
+    "food5F": 42,
+    "locals": {
+     "0x15": 85,
+     "0x1b": 0,
+     "0x20": 42,
+     "0x21": 2,
+     "0x22": 105
+    }
+   },
+   "formula_match": true
+  },
+  {
+   "platform": "ds",
+   "entry": 22,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/ds-01",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/ds-entry22.jsonl",
+   "before": {
+    "count53": 2,
+    "food5F": 42
+   },
+   "after": {
+    "count53": 2,
+    "food5F": 41
+   },
+   "reseed": {
+    "frame": 8421,
+    "index": 13
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 125,
+    "c": 1,
+    "R1": 235,
+    "T": 20,
+    "branch": "none",
+    "count": 2,
+    "food": 41
+   },
+   "draw_row": {
+    "frame": 8433,
+    "rng_index": 15,
+    "count53": 2,
+    "food5F": 41,
+    "locals": {
+     "0x15": 235,
+     "0x1b": 0,
+     "0x20": 41,
+     "0x21": 2,
+     "0x22": 255
+    }
+   },
+   "formula_match": true
+  },
+  {
+   "platform": "ds",
+   "entry": 23,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/ds-01",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/ds-entry23.jsonl",
+   "before": {
+    "count53": 2,
+    "food5F": 41
+   },
+   "after": {
+    "count53": 2,
+    "food5F": 39
+   },
+   "reseed": {
+    "frame": 8751,
+    "index": 43
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 187,
+    "c": 2,
+    "R1": 141,
+    "T": 20,
+    "branch": "none",
+    "count": 2,
+    "food": 39
+   },
+   "draw_row": {
+    "frame": 8763,
+    "rng_index": 45,
+    "count53": 2,
+    "food5F": 39,
+    "locals": {
+     "0x15": 141,
+     "0x1b": 0,
+     "0x20": 39,
+     "0x21": 2,
+     "0x22": 161
+    }
+   },
+   "formula_match": true,
+   "pre_input_clock_forecast": {
+    "forecast_index": 7,
+    "W": 46,
+    "held": false,
+    "note": "Wait placed before the up steps; it absorbed fade-in frames, so the reseed moved +22 not +46 (frame 8751, index 43). The clock model itself held: (8751-8) mod 60 = 43."
+   }
+  },
+  {
+   "platform": "ds",
+   "entry": 24,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/ds-01",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/ds-entry24.jsonl",
+   "before": {
+    "count53": 2,
+    "food5F": 39
+   },
+   "after": {
+    "count53": 3,
+    "food5F": 1
+   },
+   "reseed": {
+    "frame": 9094,
+    "index": 26
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 117,
+    "c": 1,
+    "R1": 17,
+    "T": 20,
+    "branch": "grow",
+    "count": 3,
+    "food": 1
+   },
+   "draw_row": {
+    "frame": 9106,
+    "rng_index": 28,
+    "count53": 3,
+    "food5F": 1,
+    "locals": {
+     "0x15": 17,
+     "0x1b": 0,
+     "0x20": 1,
+     "0x21": 3,
+     "0x22": 37
+    }
+   },
+   "formula_match": true,
+   "pre_input_clock_forecast": {
+    "forecast_index": 26,
+    "held": true,
+    "note": "enter_fair_ds_timed.py waited on the label row; reseed frame and index 26 as forecast; growth 2->3 with food 38 > 37 as forecast."
+   }
+  },
+  {
+   "platform": "ds",
+   "entry": 25,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/ds-03",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/ds-entry25.jsonl",
+   "before": {
+    "count53": 3,
+    "food5F": 1
+   },
+   "after": {
+    "count53": 3,
+    "food5F": 0
+   },
+   "reseed": {
+    "frame": 2063,
+    "index": 15
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 79,
+    "c": 1,
+    "R1": 160,
+    "T": 30,
+    "branch": "empty-no-loss",
+    "count": 3,
+    "food": 0
+   },
+   "draw_row": {
+    "frame": 2075,
+    "rng_index": 17,
+    "count53": 3,
+    "food5F": 0,
+    "locals": {
+     "0x15": 160,
+     "0x1b": 0,
+     "0x20": 0,
+     "0x21": 3,
+     "0x22": 190
+    }
+   },
+   "formula_match": true
+  },
+  {
+   "platform": "ds",
+   "entry": 26,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/ds-04",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/ds-entry26.jsonl",
+   "before": {
+    "count53": 3,
+    "food5F": 0
+   },
+   "after": {
+    "count53": 3,
+    "food5F": 0
+   },
+   "reseed": {
+    "frame": 2063,
+    "index": 15
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 79,
+    "c": 1,
+    "R1": 160,
+    "T": 30,
+    "branch": "empty-no-loss",
+    "count": 3,
+    "food": 0
+   },
+   "draw_row": {
+    "frame": 2075,
+    "rng_index": 17,
+    "count53": 3,
+    "food5F": 0,
+    "locals": {
+     "0x15": 160,
+     "0x1b": 0,
+     "0x20": 0,
+     "0x21": 3,
+     "0x22": 190
+    }
+   },
+   "formula_match": true,
+   "pre_input_clock_forecast": {
+    "forecast_index": 15,
+    "held": true,
+    "note": "Plain-loop forecast for ds-04 declared before entry 26 (index +8 per entry; loss at entry 40)."
+   }
+  },
+  {
+   "platform": "ds",
+   "entry": 27,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/ds-04",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/ds-entry27.jsonl",
+   "before": {
+    "count53": 3,
+    "food5F": 0
+   },
+   "after": {
+    "count53": 3,
+    "food5F": 0
+   },
+   "reseed": {
+    "frame": 2371,
+    "index": 23
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 241,
+    "c": 3,
+    "R1": 154,
+    "T": 30,
+    "branch": "empty-no-loss",
+    "count": 3,
+    "food": 0
+   },
+   "draw_row": {
+    "frame": 2383,
+    "rng_index": 25,
+    "count53": 3,
+    "food5F": 0,
+    "locals": {
+     "0x15": 154,
+     "0x1b": 0,
+     "0x20": 0,
+     "0x21": 3,
+     "0x22": 184
+    }
+   },
+   "formula_match": true,
+   "pre_input_clock_forecast": {
+    "forecast_index": 23,
+    "held": true,
+    "note": "Plain-loop forecast for ds-04 declared before entry 26 (index +8 per entry; loss at entry 40)."
+   }
+  },
+  {
+   "platform": "ds",
+   "entry": 28,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/ds-04",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/ds-entry28.jsonl",
+   "before": {
+    "count53": 3,
+    "food5F": 0
+   },
+   "after": {
+    "count53": 3,
+    "food5F": 0
+   },
+   "reseed": {
+    "frame": 2679,
+    "index": 31
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 148,
+    "c": 2,
+    "R1": 115,
+    "T": 30,
+    "branch": "empty-no-loss",
+    "count": 3,
+    "food": 0
+   },
+   "draw_row": {
+    "frame": 2691,
+    "rng_index": 33,
+    "count53": 3,
+    "food5F": 0,
+    "locals": {
+     "0x15": 115,
+     "0x1b": 0,
+     "0x20": 0,
+     "0x21": 3,
+     "0x22": 145
+    }
+   },
+   "formula_match": true,
+   "pre_input_clock_forecast": {
+    "forecast_index": 31,
+    "held": true,
+    "note": "Plain-loop forecast for ds-04 declared before entry 26 (index +8 per entry; loss at entry 40)."
+   }
+  },
+  {
+   "platform": "ds",
+   "entry": 29,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/ds-04",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/ds-entry29.jsonl",
+   "before": {
+    "count53": 3,
+    "food5F": 0
+   },
+   "after": {
+    "count53": 3,
+    "food5F": 0
+   },
+   "reseed": {
+    "frame": 2987,
+    "index": 39
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 244,
+    "c": 3,
+    "R1": 128,
+    "T": 30,
+    "branch": "empty-no-loss",
+    "count": 3,
+    "food": 0
+   },
+   "draw_row": {
+    "frame": 2999,
+    "rng_index": 41,
+    "count53": 3,
+    "food5F": 0,
+    "locals": {
+     "0x15": 128,
+     "0x1b": 0,
+     "0x20": 0,
+     "0x21": 3,
+     "0x22": 158
+    }
+   },
+   "formula_match": true,
+   "pre_input_clock_forecast": {
+    "forecast_index": 39,
+    "held": true,
+    "note": "Plain-loop forecast for ds-04 declared before entry 26 (index +8 per entry; loss at entry 40)."
+   }
+  },
+  {
+   "platform": "ds",
+   "entry": 30,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/ds-04",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/ds-entry30.jsonl",
+   "before": {
+    "count53": 3,
+    "food5F": 0
+   },
+   "after": {
+    "count53": 3,
+    "food5F": 0
+   },
+   "reseed": {
+    "frame": 3295,
+    "index": 47
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 208,
+    "c": 3,
+    "R1": 54,
+    "T": 30,
+    "branch": "empty-no-loss",
+    "count": 3,
+    "food": 0
+   },
+   "draw_row": {
+    "frame": 3307,
+    "rng_index": 49,
+    "count53": 3,
+    "food5F": 0,
+    "locals": {
+     "0x15": 54,
+     "0x1b": 0,
+     "0x20": 0,
+     "0x21": 3,
+     "0x22": 84
+    }
+   },
+   "formula_match": true,
+   "pre_input_clock_forecast": {
+    "forecast_index": 47,
+    "held": true,
+    "note": "Plain-loop forecast for ds-04 declared before entry 26 (index +8 per entry; loss at entry 40)."
+   }
+  },
+  {
+   "platform": "ds",
+   "entry": 31,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/ds-04",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/ds-entry31.jsonl",
+   "before": {
+    "count53": 3,
+    "food5F": 0
+   },
+   "after": {
+    "count53": 3,
+    "food5F": 0
+   },
+   "reseed": {
+    "frame": 3603,
+    "index": 55
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 74,
+    "c": 1,
+    "R1": 103,
+    "T": 30,
+    "branch": "empty-no-loss",
+    "count": 3,
+    "food": 0
+   },
+   "draw_row": {
+    "frame": 3615,
+    "rng_index": 57,
+    "count53": 3,
+    "food5F": 0,
+    "locals": {
+     "0x15": 103,
+     "0x1b": 0,
+     "0x20": 0,
+     "0x21": 3,
+     "0x22": 133
+    }
+   },
+   "formula_match": true,
+   "pre_input_clock_forecast": {
+    "forecast_index": 55,
+    "held": true,
+    "note": "Plain-loop forecast for ds-04 declared before entry 26 (index +8 per entry; loss at entry 40)."
+   }
+  },
+  {
+   "platform": "ds",
+   "entry": 32,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/ds-04",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/ds-entry32.jsonl",
+   "before": {
+    "count53": 3,
+    "food5F": 0
+   },
+   "after": {
+    "count53": 3,
+    "food5F": 0
+   },
+   "reseed": {
+    "frame": 3911,
+    "index": 3
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 90,
+    "c": 1,
+    "R1": 113,
+    "T": 30,
+    "branch": "empty-no-loss",
+    "count": 3,
+    "food": 0
+   },
+   "draw_row": {
+    "frame": 3923,
+    "rng_index": 5,
+    "count53": 3,
+    "food5F": 0,
+    "locals": {
+     "0x15": 113,
+     "0x1b": 0,
+     "0x20": 0,
+     "0x21": 3,
+     "0x22": 143
+    }
+   },
+   "formula_match": true,
+   "pre_input_clock_forecast": {
+    "forecast_index": 3,
+    "held": true,
+    "note": "Plain-loop forecast for ds-04 declared before entry 26 (index +8 per entry; loss at entry 40)."
+   }
+  },
+  {
+   "platform": "ds",
+   "entry": 33,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/ds-04",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/ds-entry33.jsonl",
+   "before": {
+    "count53": 3,
+    "food5F": 0
+   },
+   "after": {
+    "count53": 3,
+    "food5F": 0
+   },
+   "reseed": {
+    "frame": 4219,
+    "index": 11
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 144,
+    "c": 2,
+    "R1": 107,
+    "T": 30,
+    "branch": "empty-no-loss",
+    "count": 3,
+    "food": 0
+   },
+   "draw_row": {
+    "frame": 4231,
+    "rng_index": 13,
+    "count53": 3,
+    "food5F": 0,
+    "locals": {
+     "0x15": 107,
+     "0x1b": 0,
+     "0x20": 0,
+     "0x21": 3,
+     "0x22": 137
+    }
+   },
+   "formula_match": true,
+   "pre_input_clock_forecast": {
+    "forecast_index": 11,
+    "held": true,
+    "note": "Plain-loop forecast for ds-04 declared before entry 26 (index +8 per entry; loss at entry 40)."
+   }
+  },
+  {
+   "platform": "ds",
+   "entry": 34,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/ds-04",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/ds-entry34.jsonl",
+   "before": {
+    "count53": 3,
+    "food5F": 0
+   },
+   "after": {
+    "count53": 3,
+    "food5F": 0
+   },
+   "reseed": {
+    "frame": 4527,
+    "index": 19
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 223,
+    "c": 3,
+    "R1": 138,
+    "T": 30,
+    "branch": "empty-no-loss",
+    "count": 3,
+    "food": 0
+   },
+   "draw_row": {
+    "frame": 4539,
+    "rng_index": 21,
+    "count53": 3,
+    "food5F": 0,
+    "locals": {
+     "0x15": 138,
+     "0x1b": 0,
+     "0x20": 0,
+     "0x21": 3,
+     "0x22": 168
+    }
+   },
+   "formula_match": true,
+   "pre_input_clock_forecast": {
+    "forecast_index": 19,
+    "held": true,
+    "note": "Plain-loop forecast for ds-04 declared before entry 26 (index +8 per entry; loss at entry 40)."
+   }
+  },
+  {
+   "platform": "ds",
+   "entry": 35,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/ds-04",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/ds-entry35.jsonl",
+   "before": {
+    "count53": 3,
+    "food5F": 0
+   },
+   "after": {
+    "count53": 3,
+    "food5F": 0
+   },
+   "reseed": {
+    "frame": 4835,
+    "index": 27
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 17,
+    "c": 0,
+    "R1": 145,
+    "T": 30,
+    "branch": "empty-no-loss",
+    "count": 3,
+    "food": 0
+   },
+   "draw_row": {
+    "frame": 4847,
+    "rng_index": 29,
+    "count53": 3,
+    "food5F": 0,
+    "locals": {
+     "0x15": 145,
+     "0x1b": 0,
+     "0x20": 0,
+     "0x21": 3,
+     "0x22": 175
+    }
+   },
+   "formula_match": true,
+   "pre_input_clock_forecast": {
+    "forecast_index": 27,
+    "held": true,
+    "note": "Plain-loop forecast for ds-04 declared before entry 26 (index +8 per entry; loss at entry 40)."
+   }
+  },
+  {
+   "platform": "ds",
+   "entry": 36,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/ds-04",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/ds-entry36.jsonl",
+   "before": {
+    "count53": 3,
+    "food5F": 0
+   },
+   "after": {
+    "count53": 3,
+    "food5F": 0
+   },
+   "reseed": {
+    "frame": 5143,
+    "index": 35
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 217,
+    "c": 3,
+    "R1": 110,
+    "T": 30,
+    "branch": "empty-no-loss",
+    "count": 3,
+    "food": 0
+   },
+   "draw_row": {
+    "frame": 5155,
+    "rng_index": 37,
+    "count53": 3,
+    "food5F": 0,
+    "locals": {
+     "0x15": 110,
+     "0x1b": 0,
+     "0x20": 0,
+     "0x21": 3,
+     "0x22": 140
+    }
+   },
+   "formula_match": true,
+   "pre_input_clock_forecast": {
+    "forecast_index": 35,
+    "held": true,
+    "note": "Plain-loop forecast for ds-04 declared before entry 26 (index +8 per entry; loss at entry 40)."
+   }
+  },
+  {
+   "platform": "ds",
+   "entry": 37,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/ds-04",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/ds-entry37.jsonl",
+   "before": {
+    "count53": 3,
+    "food5F": 0
+   },
+   "after": {
+    "count53": 3,
+    "food5F": 0
+   },
+   "reseed": {
+    "frame": 5451,
+    "index": 43
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 187,
+    "c": 2,
+    "R1": 141,
+    "T": 30,
+    "branch": "empty-no-loss",
+    "count": 3,
+    "food": 0
+   },
+   "draw_row": {
+    "frame": 5463,
+    "rng_index": 45,
+    "count53": 3,
+    "food5F": 0,
+    "locals": {
+     "0x15": 141,
+     "0x1b": 0,
+     "0x20": 0,
+     "0x21": 3,
+     "0x22": 171
+    }
+   },
+   "formula_match": true,
+   "pre_input_clock_forecast": {
+    "forecast_index": 43,
+    "held": true,
+    "note": "Plain-loop forecast for ds-04 declared before entry 26 (index +8 per entry; loss at entry 40)."
+   }
+  },
+  {
+   "platform": "ds",
+   "entry": 38,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/ds-04",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/ds-entry38.jsonl",
+   "before": {
+    "count53": 3,
+    "food5F": 0
+   },
+   "after": {
+    "count53": 3,
+    "food5F": 0
+   },
+   "reseed": {
+    "frame": 5759,
+    "index": 51
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 112,
+    "c": 1,
+    "R1": 220,
+    "T": 30,
+    "branch": "empty-no-loss",
+    "count": 3,
+    "food": 0
+   },
+   "draw_row": {
+    "frame": 5771,
+    "rng_index": 53,
+    "count53": 3,
+    "food5F": 0,
+    "locals": {
+     "0x15": 220,
+     "0x1b": 0,
+     "0x20": 0,
+     "0x21": 3,
+     "0x22": 250
+    }
+   },
+   "formula_match": true,
+   "pre_input_clock_forecast": {
+    "forecast_index": 51,
+    "held": true,
+    "note": "Plain-loop forecast for ds-04 declared before entry 26 (index +8 per entry; loss at entry 40)."
+   }
+  },
+  {
+   "platform": "ds",
+   "entry": 39,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/ds-04",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/ds-entry39.jsonl",
+   "before": {
+    "count53": 3,
+    "food5F": 0
+   },
+   "after": {
+    "count53": 3,
+    "food5F": 0
+   },
+   "reseed": {
+    "frame": 6067,
+    "index": 59
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 96,
+    "c": 1,
+    "R1": 181,
+    "T": 30,
+    "branch": "empty-no-loss",
+    "count": 3,
+    "food": 0
+   },
+   "draw_row": {
+    "frame": 6079,
+    "rng_index": 61,
+    "count53": 3,
+    "food5F": 0,
+    "locals": {
+     "0x15": 181,
+     "0x1b": 0,
+     "0x20": 0,
+     "0x21": 3,
+     "0x22": 211
+    }
+   },
+   "formula_match": true,
+   "pre_input_clock_forecast": {
+    "forecast_index": 59,
+    "held": true,
+    "note": "Plain-loop forecast for ds-04 declared before entry 26 (index +8 per entry; loss at entry 40)."
+   }
+  },
+  {
+   "platform": "ds",
+   "entry": 40,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/ds-04",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/ds-entry40.jsonl",
+   "before": {
+    "count53": 3,
+    "food5F": 0
+   },
+   "after": {
+    "count53": 2,
+    "food5F": 0
+   },
+   "reseed": {
+    "frame": 6375,
+    "index": 7
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 214,
+    "c": 3,
+    "R1": 0,
+    "T": 30,
+    "branch": "loss",
+    "count": 2,
+    "food": 0
+   },
+   "draw_row": {
+    "frame": 6387,
+    "rng_index": 9,
+    "count53": 2,
+    "food5F": 0,
+    "locals": {
+     "0x15": 0,
+     "0x1b": 0,
+     "0x20": 0,
+     "0x21": 2,
+     "0x22": 30
+    }
+   },
+   "formula_match": true,
+   "pre_input_clock_forecast": {
+    "forecast_index": 7,
+    "held": true,
+    "note": "Plain-loop forecast for ds-04 declared before entry 26 (index +8 per entry; loss at entry 40)."
+   }
+  },
+  {
+   "platform": "snes",
+   "entry": 1,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/snes-01",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/snes-entry1.jsonl",
+   "before": {
+    "count53": 1,
+    "food5F": 36
+   },
+   "after": {
+    "count53": 1,
+    "food5F": 35
+   },
+   "reseed": {
+    "frame": 1087,
+    "index": 57
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 93,
+    "c": 1,
+    "R1": 210,
+    "T": 10,
+    "branch": "none",
+    "count": 1,
+    "food": 35
+   },
+   "draw_row": {
+    "frame": 1161,
+    "rng_index": 59,
+    "count53": 1,
+    "food5F": 35,
+    "locals": {
+     "0x15": 210,
+     "0x1b": 0,
+     "0x20": 35,
+     "0x21": 1,
+     "0x22": 220
+    }
+   },
+   "formula_match": true
+  },
+  {
+   "platform": "snes",
+   "entry": 2,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/snes-01",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/snes-entry2.jsonl",
+   "before": {
+    "count53": 1,
+    "food5F": 35
+   },
+   "after": {
+    "count53": 1,
+    "food5F": 32
+   },
+   "reseed": {
+    "frame": 1356,
+    "index": 47
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 208,
+    "c": 3,
+    "R1": 54,
+    "T": 10,
+    "branch": "none",
+    "count": 1,
+    "food": 32
+   },
+   "draw_row": {
+    "frame": 1431,
+    "rng_index": 49,
+    "count53": 1,
+    "food5F": 32,
+    "locals": {
+     "0x15": 54,
+     "0x1b": 0,
+     "0x20": 32,
+     "0x21": 1,
+     "0x22": 64
+    }
+   },
+   "formula_match": true
+  },
+  {
+   "platform": "snes",
+   "entry": 3,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/snes-01",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/snes-entry3.jsonl",
+   "before": {
+    "count53": 1,
+    "food5F": 32
+   },
+   "after": {
+    "count53": 1,
+    "food5F": 30
+   },
+   "reseed": {
+    "frame": 1629,
+    "index": 40
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 128,
+    "c": 2,
+    "R1": 222,
+    "T": 10,
+    "branch": "none",
+    "count": 1,
+    "food": 30
+   },
+   "draw_row": {
+    "frame": 1704,
+    "rng_index": 42,
+    "count53": 1,
+    "food5F": 30,
+    "locals": {
+     "0x15": 222,
+     "0x1b": 0,
+     "0x20": 30,
+     "0x21": 1,
+     "0x22": 232
+    },
+    "draws_split_across_frames": true,
+    "first_change_frame": 1703
+   },
+   "formula_match": true
+  },
+  {
+   "platform": "snes",
+   "entry": 4,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/snes-01",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/snes-entry4.jsonl",
+   "before": {
+    "count53": 1,
+    "food5F": 30
+   },
+   "after": {
+    "count53": 1,
+    "food5F": 28
+   },
+   "reseed": {
+    "frame": 1899,
+    "index": 31
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 148,
+    "c": 2,
+    "R1": 115,
+    "T": 10,
+    "branch": "none",
+    "count": 1,
+    "food": 28
+   },
+   "draw_row": {
+    "frame": 1974,
+    "rng_index": 33,
+    "count53": 1,
+    "food5F": 28,
+    "locals": {
+     "0x15": 115,
+     "0x1b": 0,
+     "0x20": 28,
+     "0x21": 1,
+     "0x22": 125
+    },
+    "draws_split_across_frames": false,
+    "first_change_frame": 1974
+   },
+   "formula_match": true
+  },
+  {
+   "platform": "snes",
+   "entry": 5,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/snes-01",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/snes-entry5.jsonl",
+   "before": {
+    "count53": 1,
+    "food5F": 28
+   },
+   "after": {
+    "count53": 1,
+    "food5F": 26
+   },
+   "reseed": {
+    "frame": 2172,
+    "index": 24
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 154,
+    "c": 2,
+    "R1": 99,
+    "T": 10,
+    "branch": "none",
+    "count": 1,
+    "food": 26
+   },
+   "draw_row": {
+    "frame": 2247,
+    "rng_index": 26,
+    "count53": 1,
+    "food5F": 26,
+    "locals": {
+     "0x15": 99,
+     "0x1b": 0,
+     "0x20": 26,
+     "0x21": 1,
+     "0x22": 109
+    },
+    "draws_split_across_frames": false,
+    "first_change_frame": 2247
+   },
+   "formula_match": true
+  },
+  {
+   "platform": "snes",
+   "entry": 6,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/snes-01",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/snes-entry6.jsonl",
+   "before": {
+    "count53": 1,
+    "food5F": 26
+   },
+   "after": {
+    "count53": 1,
+    "food5F": 23
+   },
+   "reseed": {
+    "frame": 2441,
+    "index": 14
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 235,
+    "c": 3,
+    "R1": 79,
+    "T": 10,
+    "branch": "none",
+    "count": 1,
+    "food": 23
+   },
+   "draw_row": {
+    "frame": 2516,
+    "rng_index": 16,
+    "count53": 1,
+    "food5F": 23,
+    "locals": {
+     "0x15": 79,
+     "0x1b": 0,
+     "0x20": 23,
+     "0x21": 1,
+     "0x22": 89
+    },
+    "draws_split_across_frames": false,
+    "first_change_frame": 2516
+   },
+   "formula_match": true
+  },
+  {
+   "platform": "snes",
+   "entry": 7,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/snes-01",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/snes-entry7.jsonl",
+   "before": {
+    "count53": 1,
+    "food5F": 23
+   },
+   "after": {
+    "count53": 2,
+    "food5F": 10
+   },
+   "reseed": {
+    "frame": 2714,
+    "index": 7
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 214,
+    "c": 3,
+    "R1": 0,
+    "T": 10,
+    "branch": "grow",
+    "count": 2,
+    "food": 10
+   },
+   "draw_row": {
+    "frame": 2789,
+    "rng_index": 9,
+    "count53": 2,
+    "food5F": 10,
+    "locals": {
+     "0x15": 0,
+     "0x1b": 0,
+     "0x20": 10,
+     "0x21": 2,
+     "0x22": 10
+    },
+    "draws_split_across_frames": true,
+    "first_change_frame": 2788
+   },
+   "formula_match": true
+  },
+  {
+   "platform": "snes",
+   "entry": 8,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/snes-03",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/snes-entry8.jsonl",
+   "before": {
+    "count53": 2,
+    "food5F": 10
+   },
+   "after": {
+    "count53": 2,
+    "food5F": 10
+   },
+   "reseed": {
+    "frame": 637,
+    "index": 8
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 0,
+    "c": 0,
+    "R1": 204,
+    "T": 20,
+    "branch": "none",
+    "count": 2,
+    "food": 10
+   },
+   "draw_row": {
+    "frame": 712,
+    "rng_index": 10,
+    "count53": 2,
+    "food5F": 10,
+    "locals": {
+     "0x15": 204,
+     "0x1b": 0,
+     "0x20": 10,
+     "0x21": 2,
+     "0x22": 224
+    },
+    "draws_split_across_frames": false,
+    "first_change_frame": 712
+   },
+   "formula_match": true
+  },
+  {
+   "platform": "snes",
+   "entry": 9,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/snes-03",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/snes-entry9.jsonl",
+   "before": {
+    "count53": 2,
+    "food5F": 10
+   },
+   "after": {
+    "count53": 2,
+    "food5F": 7
+   },
+   "reseed": {
+    "frame": 906,
+    "index": 58
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 210,
+    "c": 3,
+    "R1": 96,
+    "T": 20,
+    "branch": "none",
+    "count": 2,
+    "food": 7
+   },
+   "draw_row": {
+    "frame": 981,
+    "rng_index": 60,
+    "count53": 2,
+    "food5F": 7,
+    "locals": {
+     "0x15": 96,
+     "0x1b": 0,
+     "0x20": 7,
+     "0x21": 2,
+     "0x22": 116
+    },
+    "draws_split_across_frames": false,
+    "first_change_frame": 981
+   },
+   "formula_match": true
+  },
+  {
+   "platform": "snes",
+   "entry": 10,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/snes-03",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/snes-entry10.jsonl",
+   "before": {
+    "count53": 2,
+    "food5F": 7
+   },
+   "after": {
+    "count53": 2,
+    "food5F": 6
+   },
+   "reseed": {
+    "frame": 1179,
+    "index": 51
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 112,
+    "c": 1,
+    "R1": 220,
+    "T": 20,
+    "branch": "none",
+    "count": 2,
+    "food": 6
+   },
+   "draw_row": {
+    "frame": 1254,
+    "rng_index": 53,
+    "count53": 2,
+    "food5F": 6,
+    "locals": {
+     "0x15": 220,
+     "0x1b": 0,
+     "0x20": 6,
+     "0x21": 2,
+     "0x22": 240
+    },
+    "draws_split_across_frames": true,
+    "first_change_frame": 1253
+   },
+   "formula_match": true
+  },
+  {
+   "platform": "snes",
+   "entry": 11,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/snes-03",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/snes-entry11.jsonl",
+   "before": {
+    "count53": 2,
+    "food5F": 6
+   },
+   "after": {
+    "count53": 2,
+    "food5F": 3
+   },
+   "reseed": {
+    "frame": 1448,
+    "index": 41
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 222,
+    "c": 3,
+    "R1": 185,
+    "T": 20,
+    "branch": "none",
+    "count": 2,
+    "food": 3
+   },
+   "draw_row": {
+    "frame": 1523,
+    "rng_index": 43,
+    "count53": 2,
+    "food5F": 3,
+    "locals": {
+     "0x15": 185,
+     "0x1b": 0,
+     "0x20": 3,
+     "0x21": 2,
+     "0x22": 205
+    },
+    "draws_split_across_frames": false,
+    "first_change_frame": 1523
+   },
+   "formula_match": true
+  },
+  {
+   "platform": "snes",
+   "entry": 12,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/snes-03",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/snes-entry12.jsonl",
+   "before": {
+    "count53": 2,
+    "food5F": 3
+   },
+   "after": {
+    "count53": 2,
+    "food5F": 2
+   },
+   "reseed": {
+    "frame": 1721,
+    "index": 34
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 84,
+    "c": 1,
+    "R1": 217,
+    "T": 20,
+    "branch": "none",
+    "count": 2,
+    "food": 2
+   },
+   "draw_row": {
+    "frame": 1796,
+    "rng_index": 36,
+    "count53": 2,
+    "food5F": 2,
+    "locals": {
+     "0x15": 217,
+     "0x1b": 0,
+     "0x20": 2,
+     "0x21": 2,
+     "0x22": 237
+    },
+    "draws_split_across_frames": false,
+    "first_change_frame": 1796
+   },
+   "formula_match": true
+  },
+  {
+   "platform": "snes",
+   "entry": 13,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/snes-03",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/snes-entry13.jsonl",
+   "before": {
+    "count53": 2,
+    "food5F": 2
+   },
+   "after": {
+    "count53": 2,
+    "food5F": 0
+   },
+   "reseed": {
+    "frame": 1990,
+    "index": 24
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 154,
+    "c": 2,
+    "R1": 99,
+    "T": 20,
+    "branch": "empty-no-loss",
+    "count": 2,
+    "food": 0
+   },
+   "draw_row": {
+    "frame": 2065,
+    "rng_index": 26,
+    "count53": 2,
+    "food5F": 0,
+    "locals": {
+     "0x15": 99,
+     "0x1b": 0,
+     "0x20": 0,
+     "0x21": 2,
+     "0x22": 119
+    },
+    "draws_split_across_frames": true,
+    "first_change_frame": 2064
+   },
+   "formula_match": true
+  },
+  {
+   "platform": "snes",
+   "entry": 14,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/snes-04",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/snes-entry14.jsonl",
+   "before": {
+    "count53": 2,
+    "food5F": 0
+   },
+   "after": {
+    "count53": 2,
+    "food5F": 0
+   },
+   "reseed": {
+    "frame": 637,
+    "index": 25
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 99,
+    "c": 1,
+    "R1": 117,
+    "T": 20,
+    "branch": "empty-no-loss",
+    "count": 2,
+    "food": 0
+   },
+   "draw_row": {
+    "frame": 712,
+    "rng_index": 27,
+    "count53": 2,
+    "food5F": 0,
+    "locals": {
+     "0x15": 117,
+     "0x1b": 0,
+     "0x20": 0,
+     "0x21": 2,
+     "0x22": 137
+    },
+    "draws_split_across_frames": false,
+    "first_change_frame": 712
+   },
+   "formula_match": true
+  },
+  {
+   "platform": "snes",
+   "entry": 15,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/snes-04",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/snes-entry15.jsonl",
+   "before": {
+    "count53": 2,
+    "food5F": 0
+   },
+   "after": {
+    "count53": 2,
+    "food5F": 0
+   },
+   "reseed": {
+    "frame": 906,
+    "index": 15
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 79,
+    "c": 1,
+    "R1": 160,
+    "T": 20,
+    "branch": "empty-no-loss",
+    "count": 2,
+    "food": 0
+   },
+   "draw_row": {
+    "frame": 981,
+    "rng_index": 17,
+    "count53": 2,
+    "food5F": 0,
+    "locals": {
+     "0x15": 160,
+     "0x1b": 0,
+     "0x20": 0,
+     "0x21": 2,
+     "0x22": 180
+    },
+    "draws_split_across_frames": false,
+    "first_change_frame": 981
+   },
+   "formula_match": true
+  },
+  {
+   "platform": "snes",
+   "entry": 16,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/snes-04",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/snes-entry16.jsonl",
+   "before": {
+    "count53": 2,
+    "food5F": 0
+   },
+   "after": {
+    "count53": 2,
+    "food5F": 0
+   },
+   "reseed": {
+    "frame": 1179,
+    "index": 8
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 0,
+    "c": 0,
+    "R1": 204,
+    "T": 20,
+    "branch": "empty-no-loss",
+    "count": 2,
+    "food": 0
+   },
+   "draw_row": {
+    "frame": 1254,
+    "rng_index": 10,
+    "count53": 2,
+    "food5F": 0,
+    "locals": {
+     "0x15": 204,
+     "0x1b": 0,
+     "0x20": 0,
+     "0x21": 2,
+     "0x22": 224
+    },
+    "draws_split_across_frames": true,
+    "first_change_frame": 1253
+   },
+   "formula_match": true
+  },
+  {
+   "platform": "snes",
+   "entry": 17,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/snes-04",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/snes-entry17.jsonl",
+   "before": {
+    "count53": 2,
+    "food5F": 0
+   },
+   "after": {
+    "count53": 2,
+    "food5F": 0
+   },
+   "reseed": {
+    "frame": 1448,
+    "index": 58
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 210,
+    "c": 3,
+    "R1": 96,
+    "T": 20,
+    "branch": "empty-no-loss",
+    "count": 2,
+    "food": 0
+   },
+   "draw_row": {
+    "frame": 1523,
+    "rng_index": 60,
+    "count53": 2,
+    "food5F": 0,
+    "locals": {
+     "0x15": 96,
+     "0x1b": 0,
+     "0x20": 0,
+     "0x21": 2,
+     "0x22": 116
+    },
+    "draws_split_across_frames": false,
+    "first_change_frame": 1523
+   },
+   "formula_match": true,
+   "pre_input_clock_forecast": {
+    "forecast_index": 58,
+    "note": "Plain-loop forecast declared before entry 17's input (-10/-7 alternation; loss at entry 23).",
+    "held": true
+   }
+  },
+  {
+   "platform": "snes",
+   "entry": 18,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/snes-04",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/snes-entry18.jsonl",
+   "before": {
+    "count53": 2,
+    "food5F": 0
+   },
+   "after": {
+    "count53": 2,
+    "food5F": 0
+   },
+   "reseed": {
+    "frame": 1721,
+    "index": 51
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 112,
+    "c": 1,
+    "R1": 220,
+    "T": 20,
+    "branch": "empty-no-loss",
+    "count": 2,
+    "food": 0
+   },
+   "draw_row": {
+    "frame": 1796,
+    "rng_index": 53,
+    "count53": 2,
+    "food5F": 0,
+    "locals": {
+     "0x15": 220,
+     "0x1b": 0,
+     "0x20": 0,
+     "0x21": 2,
+     "0x22": 240
+    },
+    "draws_split_across_frames": false,
+    "first_change_frame": 1796
+   },
+   "formula_match": true,
+   "pre_input_clock_forecast": {
+    "forecast_index": 51,
+    "note": "Plain-loop forecast declared before entry 17's input (-10/-7 alternation; loss at entry 23).",
+    "held": true
+   }
+  },
+  {
+   "platform": "snes",
+   "entry": 19,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/snes-04",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/snes-entry19.jsonl",
+   "before": {
+    "count53": 2,
+    "food5F": 0
+   },
+   "after": {
+    "count53": 2,
+    "food5F": 0
+   },
+   "reseed": {
+    "frame": 1990,
+    "index": 41
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 222,
+    "c": 3,
+    "R1": 185,
+    "T": 20,
+    "branch": "empty-no-loss",
+    "count": 2,
+    "food": 0
+   },
+   "draw_row": {
+    "frame": 2065,
+    "rng_index": 43,
+    "count53": 2,
+    "food5F": 0,
+    "locals": {
+     "0x15": 185,
+     "0x1b": 0,
+     "0x20": 0,
+     "0x21": 2,
+     "0x22": 205
+    },
+    "draws_split_across_frames": true,
+    "first_change_frame": 2064
+   },
+   "formula_match": true,
+   "pre_input_clock_forecast": {
+    "forecast_index": 41,
+    "note": "Plain-loop forecast declared before entry 17's input (-10/-7 alternation; loss at entry 23).",
+    "held": true
+   }
+  },
+  {
+   "platform": "snes",
+   "entry": 20,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/snes-04",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/snes-entry20.jsonl",
+   "before": {
+    "count53": 2,
+    "food5F": 0
+   },
+   "after": {
+    "count53": 2,
+    "food5F": 0
+   },
+   "reseed": {
+    "frame": 2259,
+    "index": 31
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 148,
+    "c": 2,
+    "R1": 115,
+    "T": 20,
+    "branch": "empty-no-loss",
+    "count": 2,
+    "food": 0
+   },
+   "draw_row": {
+    "frame": 2334,
+    "rng_index": 33,
+    "count53": 2,
+    "food5F": 0,
+    "locals": {
+     "0x15": 115,
+     "0x1b": 0,
+     "0x20": 0,
+     "0x21": 2,
+     "0x22": 135
+    },
+    "draws_split_across_frames": true,
+    "first_change_frame": 2333
+   },
+   "formula_match": true,
+   "pre_input_clock_forecast": {
+    "forecast_index": 34,
+    "note": "Plain-loop forecast declared before entry 17's input (-10/-7 alternation; loss at entry 23).",
+    "held": false
+   }
+  },
+  {
+   "platform": "snes",
+   "entry": 21,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/snes-04",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/snes-entry21.jsonl",
+   "before": {
+    "count53": 2,
+    "food5F": 0
+   },
+   "after": {
+    "count53": 2,
+    "food5F": 0
+   },
+   "reseed": {
+    "frame": 2528,
+    "index": 21
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 86,
+    "c": 1,
+    "R1": 158,
+    "T": 20,
+    "branch": "empty-no-loss",
+    "count": 2,
+    "food": 0
+   },
+   "draw_row": {
+    "frame": 2603,
+    "rng_index": 23,
+    "count53": 2,
+    "food5F": 0,
+    "locals": {
+     "0x15": 158,
+     "0x1b": 0,
+     "0x20": 0,
+     "0x21": 2,
+     "0x22": 178
+    },
+    "draws_split_across_frames": false,
+    "first_change_frame": 2603
+   },
+   "formula_match": true,
+   "pre_input_clock_forecast": {
+    "forecast_index": 24,
+    "note": "Plain-loop forecast declared before entry 17's input (-10/-7 alternation; loss at entry 23).",
+    "held": false
+   }
+  },
+  {
+   "platform": "snes",
+   "entry": 22,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/snes-04",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/snes-entry22.jsonl",
+   "before": {
+    "count53": 2,
+    "food5F": 0
+   },
+   "after": {
+    "count53": 2,
+    "food5F": 0
+   },
+   "reseed": {
+    "frame": 2801,
+    "index": 14
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 235,
+    "c": 3,
+    "R1": 79,
+    "T": 20,
+    "branch": "empty-no-loss",
+    "count": 2,
+    "food": 0
+   },
+   "draw_row": {
+    "frame": 2876,
+    "rng_index": 16,
+    "count53": 2,
+    "food5F": 0,
+    "locals": {
+     "0x15": 79,
+     "0x1b": 0,
+     "0x20": 0,
+     "0x21": 2,
+     "0x22": 99
+    },
+    "draws_split_across_frames": true,
+    "first_change_frame": 2875
+   },
+   "formula_match": true,
+   "pre_input_clock_forecast": {
+    "forecast_index": 17,
+    "note": "Plain-loop forecast declared before entry 17's input (-10/-7 alternation; loss at entry 23).",
+    "held": false
+   }
+  },
+  {
+   "platform": "snes",
+   "entry": 23,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/snes-04",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/snes-entry23.jsonl",
+   "before": {
+    "count53": 2,
+    "food5F": 0
+   },
+   "after": {
+    "count53": 2,
+    "food5F": 0
+   },
+   "reseed": {
+    "frame": 3070,
+    "index": 4
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 113,
+    "c": 1,
+    "R1": 46,
+    "T": 20,
+    "branch": "empty-no-loss",
+    "count": 2,
+    "food": 0
+   },
+   "draw_row": {
+    "frame": 3145,
+    "rng_index": 6,
+    "count53": 2,
+    "food5F": 0,
+    "locals": {
+     "0x15": 46,
+     "0x1b": 0,
+     "0x20": 0,
+     "0x21": 2,
+     "0x22": 66
+    },
+    "draws_split_across_frames": false,
+    "first_change_frame": 3145
+   },
+   "formula_match": true,
+   "pre_input_clock_forecast": {
+    "forecast_index": 7,
+    "note": "Plain-loop forecast declared before entry 17's input (-10/-7 alternation; loss at entry 23).",
+    "held": false
+   }
+  },
+  {
+   "platform": "snes",
+   "entry": 24,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/snes-04",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/snes-entry24.jsonl",
+   "before": {
+    "count53": 2,
+    "food5F": 0
+   },
+   "after": {
+    "count53": 2,
+    "food5F": 0
+   },
+   "reseed": {
+    "frame": 3343,
+    "index": 57
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 93,
+    "c": 1,
+    "R1": 210,
+    "T": 20,
+    "branch": "empty-no-loss",
+    "count": 2,
+    "food": 0
+   },
+   "draw_row": {
+    "frame": 3418,
+    "rng_index": 59,
+    "count53": 2,
+    "food5F": 0,
+    "locals": {
+     "0x15": 210,
+     "0x1b": 0,
+     "0x20": 0,
+     "0x21": 2,
+     "0x22": 230
+    },
+    "draws_split_across_frames": false,
+    "first_change_frame": 3418
+   },
+   "formula_match": true
+  },
+  {
+   "platform": "snes",
+   "entry": 25,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/snes-04",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/snes-entry25.jsonl",
+   "before": {
+    "count53": 2,
+    "food5F": 0
+   },
+   "after": {
+    "count53": 2,
+    "food5F": 0
+   },
+   "reseed": {
+    "frame": 3612,
+    "index": 47
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 208,
+    "c": 3,
+    "R1": 54,
+    "T": 20,
+    "branch": "empty-no-loss",
+    "count": 2,
+    "food": 0
+   },
+   "draw_row": {
+    "frame": 3687,
+    "rng_index": 49,
+    "count53": 2,
+    "food5F": 0,
+    "locals": {
+     "0x15": 54,
+     "0x1b": 0,
+     "0x20": 0,
+     "0x21": 2,
+     "0x22": 74
+    },
+    "draws_split_across_frames": false,
+    "first_change_frame": 3687
+   },
+   "formula_match": true
+  },
+  {
+   "platform": "snes",
+   "entry": 26,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/snes-04",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/snes-entry26.jsonl",
+   "before": {
+    "count53": 2,
+    "food5F": 0
+   },
+   "after": {
+    "count53": 2,
+    "food5F": 0
+   },
+   "reseed": {
+    "frame": 3885,
+    "index": 40
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 128,
+    "c": 2,
+    "R1": 222,
+    "T": 20,
+    "branch": "empty-no-loss",
+    "count": 2,
+    "food": 0
+   },
+   "draw_row": {
+    "frame": 3960,
+    "rng_index": 42,
+    "count53": 2,
+    "food5F": 0,
+    "locals": {
+     "0x15": 222,
+     "0x1b": 0,
+     "0x20": 0,
+     "0x21": 2,
+     "0x22": 242
+    },
+    "draws_split_across_frames": false,
+    "first_change_frame": 3960
+   },
+   "formula_match": true
+  },
+  {
+   "platform": "snes",
+   "entry": 27,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/snes-04",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/snes-entry27.jsonl",
+   "before": {
+    "count53": 2,
+    "food5F": 0
+   },
+   "after": {
+    "count53": 2,
+    "food5F": 0
+   },
+   "reseed": {
+    "frame": 4154,
+    "index": 30
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 184,
+    "c": 2,
+    "R1": 148,
+    "T": 20,
+    "branch": "empty-no-loss",
+    "count": 2,
+    "food": 0
+   },
+   "draw_row": {
+    "frame": 4229,
+    "rng_index": 32,
+    "count53": 2,
+    "food5F": 0,
+    "locals": {
+     "0x15": 148,
+     "0x1b": 0,
+     "0x20": 0,
+     "0x21": 2,
+     "0x22": 168
+    },
+    "draws_split_across_frames": false,
+    "first_change_frame": 4229
+   },
+   "formula_match": true
+  },
+  {
+   "platform": "snes",
+   "entry": 28,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/snes-04",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/snes-entry28.jsonl",
+   "before": {
+    "count53": 2,
+    "food5F": 0
+   },
+   "after": {
+    "count53": 2,
+    "food5F": 0
+   },
+   "reseed": {
+    "frame": 4427,
+    "index": 23
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 241,
+    "c": 3,
+    "R1": 154,
+    "T": 20,
+    "branch": "empty-no-loss",
+    "count": 2,
+    "food": 0
+   },
+   "draw_row": {
+    "frame": 4502,
+    "rng_index": 25,
+    "count53": 2,
+    "food5F": 0,
+    "locals": {
+     "0x15": 154,
+     "0x1b": 0,
+     "0x20": 0,
+     "0x21": 2,
+     "0x22": 174
+    },
+    "draws_split_across_frames": true,
+    "first_change_frame": 4501
+   },
+   "formula_match": true
+  },
+  {
+   "platform": "snes",
+   "entry": 29,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/snes-04",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/snes-entry29.jsonl",
+   "before": {
+    "count53": 2,
+    "food5F": 0
+   },
+   "after": {
+    "count53": 2,
+    "food5F": 0
+   },
+   "reseed": {
+    "frame": 4696,
+    "index": 13
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 125,
+    "c": 1,
+    "R1": 235,
+    "T": 20,
+    "branch": "empty-no-loss",
+    "count": 2,
+    "food": 0
+   },
+   "draw_row": {
+    "frame": 4771,
+    "rng_index": 15,
+    "count53": 2,
+    "food5F": 0,
+    "locals": {
+     "0x15": 235,
+     "0x1b": 0,
+     "0x20": 0,
+     "0x21": 2,
+     "0x22": 255
+    },
+    "draws_split_across_frames": false,
+    "first_change_frame": 4771
+   },
+   "formula_match": true
+  },
+  {
+   "platform": "snes",
+   "entry": 30,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/snes-04",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/snes-entry30.jsonl",
+   "before": {
+    "count53": 2,
+    "food5F": 0
+   },
+   "after": {
+    "count53": 2,
+    "food5F": 0
+   },
+   "reseed": {
+    "frame": 4969,
+    "index": 6
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 85,
+    "c": 1,
+    "R1": 214,
+    "T": 20,
+    "branch": "empty-no-loss",
+    "count": 2,
+    "food": 0
+   },
+   "draw_row": {
+    "frame": 5044,
+    "rng_index": 8,
+    "count53": 2,
+    "food5F": 0,
+    "locals": {
+     "0x15": 214,
+     "0x1b": 0,
+     "0x20": 0,
+     "0x21": 2,
+     "0x22": 234
+    },
+    "draws_split_across_frames": false,
+    "first_change_frame": 5044
+   },
+   "formula_match": true
+  },
+  {
+   "platform": "snes",
+   "entry": 31,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/snes-04",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/snes-entry31.jsonl",
+   "before": {
+    "count53": 2,
+    "food5F": 0
+   },
+   "after": {
+    "count53": 2,
+    "food5F": 0
+   },
+   "reseed": {
+    "frame": 5238,
+    "index": 56
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 103,
+    "c": 1,
+    "R1": 93,
+    "T": 20,
+    "branch": "empty-no-loss",
+    "count": 2,
+    "food": 0
+   },
+   "draw_row": {
+    "frame": 5313,
+    "rng_index": 58,
+    "count53": 2,
+    "food5F": 0,
+    "locals": {
+     "0x15": 93,
+     "0x1b": 0,
+     "0x20": 0,
+     "0x21": 2,
+     "0x22": 113
+    },
+    "draws_split_across_frames": false,
+    "first_change_frame": 5313
+   },
+   "formula_match": true
+  },
+  {
+   "platform": "snes",
+   "entry": 32,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/snes-04",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/snes-entry32.jsonl",
+   "before": {
+    "count53": 2,
+    "food5F": 0
+   },
+   "after": {
+    "count53": 2,
+    "food5F": 0
+   },
+   "reseed": {
+    "frame": 5511,
+    "index": 49
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 225,
+    "c": 3,
+    "R1": 233,
+    "T": 20,
+    "branch": "empty-no-loss",
+    "count": 2,
+    "food": 0
+   },
+   "draw_row": {
+    "frame": 5586,
+    "rng_index": 51,
+    "count53": 2,
+    "food5F": 0,
+    "locals": {
+     "0x15": 233,
+     "0x1b": 0,
+     "0x20": 0,
+     "0x21": 2,
+     "0x22": 253
+    },
+    "draws_split_across_frames": false,
+    "first_change_frame": 5586
+   },
+   "formula_match": true
+  },
+  {
+   "platform": "snes",
+   "entry": 33,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/snes-04",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/snes-entry33.jsonl",
+   "before": {
+    "count53": 2,
+    "food5F": 0
+   },
+   "after": {
+    "count53": 2,
+    "food5F": 0
+   },
+   "reseed": {
+    "frame": 5780,
+    "index": 39
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 244,
+    "c": 3,
+    "R1": 128,
+    "T": 20,
+    "branch": "empty-no-loss",
+    "count": 2,
+    "food": 0
+   },
+   "draw_row": {
+    "frame": 5855,
+    "rng_index": 41,
+    "count53": 2,
+    "food5F": 0,
+    "locals": {
+     "0x15": 128,
+     "0x1b": 0,
+     "0x20": 0,
+     "0x21": 2,
+     "0x22": 148
+    },
+    "draws_split_across_frames": true,
+    "first_change_frame": 5854
+   },
+   "formula_match": true
+  },
+  {
+   "platform": "snes",
+   "entry": 34,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/snes-04",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/snes-entry34.jsonl",
+   "before": {
+    "count53": 2,
+    "food5F": 0
+   },
+   "after": {
+    "count53": 2,
+    "food5F": 0
+   },
+   "reseed": {
+    "frame": 6049,
+    "index": 29
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 163,
+    "c": 2,
+    "R1": 184,
+    "T": 20,
+    "branch": "empty-no-loss",
+    "count": 2,
+    "food": 0
+   },
+   "draw_row": {
+    "frame": 6124,
+    "rng_index": 31,
+    "count53": 2,
+    "food5F": 0,
+    "locals": {
+     "0x15": 184,
+     "0x1b": 0,
+     "0x20": 0,
+     "0x21": 2,
+     "0x22": 204
+    },
+    "draws_split_across_frames": false,
+    "first_change_frame": 6124
+   },
+   "formula_match": true
+  },
+  {
+   "platform": "snes",
+   "entry": 35,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/snes-04",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/snes-entry35.jsonl",
+   "before": {
+    "count53": 2,
+    "food5F": 0
+   },
+   "after": {
+    "count53": 2,
+    "food5F": 0
+   },
+   "reseed": {
+    "frame": 6318,
+    "index": 19
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 223,
+    "c": 3,
+    "R1": 138,
+    "T": 20,
+    "branch": "empty-no-loss",
+    "count": 2,
+    "food": 0
+   },
+   "draw_row": {
+    "frame": 6393,
+    "rng_index": 21,
+    "count53": 2,
+    "food5F": 0,
+    "locals": {
+     "0x15": 138,
+     "0x1b": 0,
+     "0x20": 0,
+     "0x21": 2,
+     "0x22": 158
+    },
+    "draws_split_across_frames": false,
+    "first_change_frame": 6393
+   },
+   "formula_match": true
+  },
+  {
+   "platform": "snes",
+   "entry": 36,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/snes-04",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/snes-entry36.jsonl",
+   "before": {
+    "count53": 2,
+    "food5F": 0
+   },
+   "after": {
+    "count53": 2,
+    "food5F": 0
+   },
+   "reseed": {
+    "frame": 6591,
+    "index": 12
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 107,
+    "c": 1,
+    "R1": 125,
+    "T": 20,
+    "branch": "empty-no-loss",
+    "count": 2,
+    "food": 0
+   },
+   "draw_row": {
+    "frame": 6666,
+    "rng_index": 14,
+    "count53": 2,
+    "food5F": 0,
+    "locals": {
+     "0x15": 125,
+     "0x1b": 0,
+     "0x20": 0,
+     "0x21": 2,
+     "0x22": 145
+    },
+    "draws_split_across_frames": true,
+    "first_change_frame": 6665
+   },
+   "formula_match": true
+  },
+  {
+   "platform": "snes",
+   "entry": 37,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/snes-04",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/snes-entry37.jsonl",
+   "before": {
+    "count53": 2,
+    "food5F": 0
+   },
+   "after": {
+    "count53": 2,
+    "food5F": 0
+   },
+   "reseed": {
+    "frame": 6860,
+    "index": 2
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 108,
+    "c": 1,
+    "R1": 90,
+    "T": 20,
+    "branch": "empty-no-loss",
+    "count": 2,
+    "food": 0
+   },
+   "draw_row": {
+    "frame": 6935,
+    "rng_index": 4,
+    "count53": 2,
+    "food5F": 0,
+    "locals": {
+     "0x15": 90,
+     "0x1b": 0,
+     "0x20": 0,
+     "0x21": 2,
+     "0x22": 110
+    },
+    "draws_split_across_frames": false,
+    "first_change_frame": 6935
+   },
+   "formula_match": true
+  },
+  {
+   "platform": "snes",
+   "entry": 38,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/snes-04",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/snes-entry38.jsonl",
+   "before": {
+    "count53": 2,
+    "food5F": 0
+   },
+   "after": {
+    "count53": 2,
+    "food5F": 0
+   },
+   "reseed": {
+    "frame": 7133,
+    "index": 55
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 74,
+    "c": 1,
+    "R1": 103,
+    "T": 20,
+    "branch": "empty-no-loss",
+    "count": 2,
+    "food": 0
+   },
+   "draw_row": {
+    "frame": 7208,
+    "rng_index": 57,
+    "count53": 2,
+    "food5F": 0,
+    "locals": {
+     "0x15": 103,
+     "0x1b": 0,
+     "0x20": 0,
+     "0x21": 2,
+     "0x22": 123
+    },
+    "draws_split_across_frames": true,
+    "first_change_frame": 7207
+   },
+   "formula_match": true
+  },
+  {
+   "platform": "snes",
+   "entry": 39,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/snes-04",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/snes-entry39.jsonl",
+   "before": {
+    "count53": 2,
+    "food5F": 0
+   },
+   "after": {
+    "count53": 2,
+    "food5F": 0
+   },
+   "reseed": {
+    "frame": 7402,
+    "index": 45
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 102,
+    "c": 1,
+    "R1": 38,
+    "T": 20,
+    "branch": "empty-no-loss",
+    "count": 2,
+    "food": 0
+   },
+   "draw_row": {
+    "frame": 7477,
+    "rng_index": 47,
+    "count53": 2,
+    "food5F": 0,
+    "locals": {
+     "0x15": 38,
+     "0x1b": 0,
+     "0x20": 0,
+     "0x21": 2,
+     "0x22": 58
+    },
+    "draws_split_across_frames": false,
+    "first_change_frame": 7477
+   },
+   "formula_match": true
+  },
+  {
+   "platform": "snes",
+   "entry": 40,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/snes-04",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/snes-entry40.jsonl",
+   "before": {
+    "count53": 2,
+    "food5F": 0
+   },
+   "after": {
+    "count53": 2,
+    "food5F": 0
+   },
+   "reseed": {
+    "frame": 7675,
+    "index": 38
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 192,
+    "c": 3,
+    "R1": 244,
+    "T": 20,
+    "branch": "empty-no-loss",
+    "count": 2,
+    "food": 0
+   },
+   "draw_row": {
+    "frame": 7750,
+    "rng_index": 40,
+    "count53": 2,
+    "food5F": 0,
+    "locals": {
+     "0x15": 244,
+     "0x1b": 0,
+     "0x20": 0,
+     "0x21": 2,
+     "0x22": 264
+    },
+    "draws_split_across_frames": true,
+    "first_change_frame": 7749
+   },
+   "formula_match": true
+  },
+  {
+   "platform": "snes",
+   "entry": 41,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/snes-04",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/snes-entry41.jsonl",
+   "before": {
+    "count53": 2,
+    "food5F": 0
+   },
+   "after": {
+    "count53": 2,
+    "food5F": 0
+   },
+   "reseed": {
+    "frame": 7944,
+    "index": 28
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 145,
+    "c": 2,
+    "R1": 163,
+    "T": 20,
+    "branch": "empty-no-loss",
+    "count": 2,
+    "food": 0
+   },
+   "draw_row": {
+    "frame": 8019,
+    "rng_index": 30,
+    "count53": 2,
+    "food5F": 0,
+    "locals": {
+     "0x15": 163,
+     "0x1b": 0,
+     "0x20": 0,
+     "0x21": 2,
+     "0x22": 183
+    },
+    "draws_split_across_frames": false,
+    "first_change_frame": 8019
+   },
+   "formula_match": true
+  },
+  {
+   "platform": "snes",
+   "entry": 42,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/snes-04",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/snes-entry42.jsonl",
+   "before": {
+    "count53": 2,
+    "food5F": 0
+   },
+   "after": {
+    "count53": 2,
+    "food5F": 0
+   },
+   "reseed": {
+    "frame": 8217,
+    "index": 21
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 86,
+    "c": 1,
+    "R1": 158,
+    "T": 20,
+    "branch": "empty-no-loss",
+    "count": 2,
+    "food": 0
+   },
+   "draw_row": {
+    "frame": 8292,
+    "rng_index": 23,
+    "count53": 2,
+    "food5F": 0,
+    "locals": {
+     "0x15": 158,
+     "0x1b": 0,
+     "0x20": 0,
+     "0x21": 2,
+     "0x22": 178
+    },
+    "draws_split_across_frames": true,
+    "first_change_frame": 8291
+   },
+   "formula_match": true
+  },
+  {
+   "platform": "snes",
+   "entry": 43,
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/snes-04",
+   "log": "local-data/runtime-probe/ct021-household-extension-20260930/snes-entry43.jsonl",
+   "before": {
+    "count53": 2,
+    "food5F": 0
+   },
+   "after": {
+    "count53": 1,
+    "food5F": 0
+   },
+   "reseed": {
+    "frame": 8561,
+    "index": 26
+   },
+   "prediction_declared_at_reseed": {
+    "R0": 117,
+    "c": 1,
+    "R1": 17,
+    "T": 20,
+    "branch": "loss",
+    "count": 1,
+    "food": 0
+   },
+   "draw_row": {
+    "frame": 8636,
+    "rng_index": 28,
+    "count53": 1,
+    "food5F": 0,
+    "locals": {
+     "0x15": 17,
+     "0x1b": 0,
+     "0x20": 0,
+     "0x21": 1,
+     "0x22": 37
+    },
+    "draws_split_across_frames": false,
+    "first_change_frame": 8636
+   },
+   "formula_match": true,
+   "pre_input_clock_forecast": {
+    "forecast_index": 26,
+    "held": true,
+    "note": "enter_fair_snes_timed.py: 7E0400 read 17 on row 28, waited W=50, then A; forecast index 26 (R1 17 < T 20: loss) logged before A."
+   }
+  }
+ ],
+ "entry_summary": {
+  "gate_enabled_updates": 82,
+  "formula_matches": 82,
+  "declared_at_reseed": 82,
+  "branches": {
+   "none": 33,
+   "grow": 2,
+   "empty-no-loss": 45,
+   "loss": 2,
+   "short-food": 0
+  },
+  "ds": {
+   "updates": 39
+  },
+  "snes": {
+   "updates": 43
+  }
+ },
+ "house_checks": [
+  {
+   "platform": "ds",
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/ds-02",
+   "state": "53=3, 5F=1",
+   "kitchen": "local-data/runtime-probe/ct021-household-extension-20260930/ds4-kitchen-crop.png",
+   "room": "local-data/runtime-probe/ct021-household-extension-20260930/ds4-upstairs-crop2.png",
+   "bowl": "local-data/runtime-probe/ct021-household-extension-20260930/ds4-bowl1-crop.png",
+   "screens": "local-data/runtime-probe/ct021-household-extension-20260930/ds-02/screenshots/0002, 0004, 0009, 0010",
+   "observed": "Kitchen: family cat and won cat (as at count 2). Crono's room: three extra cats - on the bed, by the railing (both present at count 2) and a new one beside Clone. Bowl: \"Grams of cat food: 1.\""
+  },
+  {
+   "platform": "ds",
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/ds-05",
+   "state": "53=2, 5F=0 (after the loss)",
+   "kitchen": "local-data/runtime-probe/ct021-household-extension-20260930/ds5-kitchen-crop.png",
+   "room": "local-data/runtime-probe/ct021-household-extension-20260930/ds5-upstairs-crop.png",
+   "bowl": "local-data/runtime-probe/ct021-household-extension-20260930/ds5-bowl0-crop.png",
+   "screens": "local-data/runtime-probe/ct021-household-extension-20260930/ds-05/screenshots/0000-0002",
+   "observed": "Kitchen: family cat and won cat (unchanged). Crono's room: two extra cats (bed, railing); the count-3 cat beside Clone is gone. Bowl: \"Grams of cat food: 0.\""
+  },
+  {
+   "platform": "snes",
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/snes-02",
+   "state": "53=2, 5F=10",
+   "kitchen": "local-data/runtime-probe/ct021-household-extension-20260930/snes2-shot0-crop.png",
+   "room": "local-data/runtime-probe/ct021-household-extension-20260930/snes2-shot2-crop.png",
+   "bowl": "local-data/runtime-probe/ct021-household-extension-20260930/snes2-bowl-crop.png",
+   "screens": "local-data/runtime-probe/ct021-household-extension-20260930/snes-02/screenshots/0000, 0002, 0003",
+   "observed": "Kitchen: family cat and won cat. Crono's room: two extra cats (bed, railing), Clone, Poyozo doll; protocol A count 1 showed only the bed cat. Bowl: \"10 ounces of cat food.\""
+  },
+  {
+   "platform": "snes",
+   "session": "local-data/runtime-probe/ct021-household-extension-20260930/snes-05",
+   "state": "53=1, 5F=0 (after the loss)",
+   "kitchen": "local-data/runtime-probe/ct021-household-extension-20260930/snes5-shot0-crop.png",
+   "room": "local-data/runtime-probe/ct021-household-extension-20260930/snes5-shot1-crop.png",
+   "bowl": "local-data/runtime-probe/ct021-household-extension-20260930/snes5-shot2-crop.png",
+   "screens": "local-data/runtime-probe/ct021-household-extension-20260930/snes-05/screenshots/0000-0002",
+   "observed": "Kitchen: family cat and won cat (unchanged). Crono's room: one extra cat (bed); the count-2 railing cat is gone. Bowl: \"0 ounces of cat food.\""
+  }
+ ],
+ "random_draw_findings": {
+  "table": "Same 256-byte table as protocol A (SNES C0FE00; DS RAM copies). Pre-increment draws R0=T[i+1], R1=T[i+2] held in every entry.",
+  "ds_reseed_clock": "DS reseed index = (harness frame at the reseed - 8) mod 60 in all 39 DS fair updates of this block (ds-01, ds-03, ds-04) and in protocol A DS entries 5-7 (ds-02). The reseed happens 62 frames after the end of the a:4 press (61 on the first entry after boot). The underlying game counter was not located on DS; the offset held across all sessions booted with the same boot tokens.",
+  "snes_reseed_clock": "SNES reseed index equals WRAM 7E0400 at the reseed frame, and equals (7E0400 read right after the entering a:2 press + 17) mod 60, in all 40 SNES entries that logged 7E0400 (entries 4-43). 7E0400 is a 0..59 per-frame counter (read-only scan, snes_clockscan.py). Harness frames do not map directly: the plain loop's index moved by -7 or -10 per cycle without a strict pattern.",
+  "reachable_draws": "Only indices 0..59 were ever observed on either platform (this block and protocol A), so only 60 (R0, R1) pairs are reachable at a household update. R1 < 20 occurs only at i=7 (R0 214, c 3, R1 0), i=16 (R1 7, c 2) and i=26 (R1 17, c 1); R1 < 10 only at i=7 and 16; R1 < 2 only at i=7. So losses and high-threshold growth depend on hitting these three phases.",
+  "split_draws": "On SNES the two draws sometimes fall in consecutive frames (R0 in one frame, R1 the next; e.g. entry 3 frames 1703/1704). record.py uses the frame where the index reaches +2.",
+  "in_fair_draws": "The DS fair map draws from the same table after the household block (DS failed entry 15: index 54->55->56 while standing in map 05)."
+ },
+ "failed_attempts": [
+  "DS entry 15 (ds-01): the loop was restarted at FIRST=15 and skips the south exit for its first entry, so the party was still in the fair; enter_fair_ds.py read the stale world position and pressed A in map 05. No household update; entries.jsonl keeps the row (match false) and the record marks it failed. The loop gained an `exit` argument.",
+  "DS entry 23 pre-input clock forecast (index 7, W=46) failed: the wait was placed before the up steps and absorbed frames otherwise lost to the fade-in, so the reseed moved only +22 (index 43). The at-reseed prediction for the entry still matched. enter_fair_ds_timed.py then waited on the label row.",
+  "DS world map: the first up:4 right after a fair exit was ignored (fade-in); south moves from (53,31) and (54,31) were blocked; the house route goes via (51,31)-(51,35)-(55,35).",
+  "DS Crono's House: a right press on the stairs walked the party back down to the kitchen (ds-02 screens 0005-0007); it walked back up.",
+  "SNES entry 1 first try (snes-01): the boot position was (52,29) and 20 up:4 presses did not move (blocked column); no map load. right:8 to (53,29), then entry 1 ran.",
+  "SNES entry 3: record.py flagged a mismatch because R0 and R1 were drawn in consecutive frames and it used the first index change; the declared prediction was exact. Fixed to use the frame where the index reaches +2, and entry 3 was re-recorded.",
+  "SNES clock forecast for plain-loop entries 17-23 held for 17-19 (58, 51, 41) and failed from entry 20 (31, not 34): the -10/-7 per-cycle alternation is not strict. The later rule (index = 7E0400 after the A press + 17) held in all logged entries."
+ ],
+ "coordinator_crosscheck_ds_world_position": {
+  "session": "local-data/runtime-probe/ct021-household-extension-20260930/ds-01",
+  "reads": [
+   {
+    "position": "after the fair exit",
+    "0x1DE283": 424,
+    "0x1DE285": 232,
+    "0x1DED84": 424,
+    "0x1DED88": 232,
+    "0x1DEE04": 0,
+    "0x1DEE08": 0,
+    "rt_where_world_xy": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "position": "after one up step",
+    "0x1DE283": 424,
+    "0x1DE285": 224,
+    "0x1DED84": 424,
+    "0x1DED88": 224,
+    "0x1DEE04": 0,
+    "0x1DEE08": 0,
+    "rt_where_world_xy": [
+     0.0,
+     0.0
+    ]
+   }
+  ],
+  "result": "0x1DE283/285 equal 0x1DED84/88 and track the move (/8 = world tile); 0x1DEE04/08 read 0."
+ },
+ "reload_validation": {
+  "manifest": "data/household_extension_reload_cases.json",
+  "report": "data/household_extension_reload_validation.json",
+  "cases": 6,
+  "regions": 63,
+  "exact": 60,
+  "passed": true,
+  "expected_differences": "3 DS character regions with the eight reviewed triples copied from data/household_native_pairing_reload_cases.json",
+  "additional_reloads": "ds-03 (second fresh reload of ds-count3-saved) and snes-03 (second of snes-growth2-saved) matched the same way; not separate manifest cases."
+ },
+ "limits": [
+  "Food 1..2 with c > food (the no-consumption branch while food is nonzero) was not observed; both bowls emptied exactly (DS 1->0 with c 1, SNES 2->0 with c 2).",
+  "DS growth to count 3 was reached with one chosen world-map wait (entry 24, index 26); the losses and the SNES threshold-10 growth came from the plain loop.",
+  "Counts 4 and above, count 16, a loss from count 1 to 0, and ending consumers were not exercised.",
+  "The reseed clock model is empirical: DS (frame-8) mod 60 for this boot sequence and save family; SNES equals 7E0400. The DS counter was not located and the rule is not generalized to other boots or states.",
+  "House checks are visual; object visibility bytes were not asserted.",
+  "Native controls only: no converted household save was played and no write ownership follows."
+ ]
+}

@@ -485,7 +485,7 @@
         "none accepted: failed guards reject output"
       ],
       "qualifications": [
-        "Crono as leader and the repeat 40-point prize only; first prizes, the 80-point game, the Clone exchange, population 16, the empty-bowl branch and endings remain open.",
+        "Crono as leader and the repeat 40-point prize only; first prizes, the 80-point game, the Clone exchange, population 16, a converted empty-bowl branch (observed natively only) and endings remain open.",
         "Most SNES draw checks were derived after the fact; the draw index is not saved, so converted updates are checked against the formula.",
         "Cannot be combined with checkpoint, cat/candy or Silver Points profiles."
       ],
@@ -554,11 +554,13 @@
         "data/fair_milestone_reload_cases.json",
         "data/fair_household_reload_cases.json",
         "data/early_arc_reload_cases.json",
-        "data/household_native_pairing_reload_cases.json"
+        "data/household_native_pairing_reload_cases.json",
+        "data/household_extension_reload_cases.json"
       ],
       "docs": [
         "docs/implementation/fair-history-validation.md",
-        "docs/implementation/household-native-pairing-validation.md"
+        "docs/implementation/household-native-pairing-validation.md",
+        "docs/implementation/household-extension-validation.md"
       ]
     }
   ],

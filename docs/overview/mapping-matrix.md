@@ -329,7 +329,7 @@ actual game-written returns: house displays, fair-entry updates against the
 formula, a repeat 40-point prize at the food cap and 17 fresh reloads
 ([validation](../implementation/household-transport-validation.md)). Only the
 immediate game-written saves remain admitted sources. First prizes, the Clone
-exchange, population 16, the empty-bowl branch and ending consumers remain
+exchange, population 16, a converted empty-bowl branch (observed natively only) and ending consumers remain
 unverified.
 
 ## DS → SNES boundary

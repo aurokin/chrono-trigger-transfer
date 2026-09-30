@@ -5,11 +5,18 @@ to the value actually exported. It is only a hint for a later return trip:
 binding checks here decide whether a document belongs to that return trip, and
 game planners decide field by field whether the returning save still holds the
 exported value.
+
+Lineage markers are monotonic progress counters (for example play time, save
+count and total EXP) read from the exported slot. A returning save that plays on
+from the export can only raise them, so any decrease shows the sidecar belongs
+to a different or overwritten save. This is plausibility, not cryptographic
+proof; the per-field value check still applies.
 """
 
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass
+from collections.abc import Mapping
+from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import cast
 
@@ -43,6 +50,7 @@ class SidecarDocument:
 
     export: SidecarExport
     entries: tuple[SidecarCapture, ...]
+    lineage: Mapping[str, int] = field(default_factory=dict[str, int])
 
     def to_dict(self) -> dict[str, object]:
         """Serialize to the shape described by ``conversion-sidecar.schema.json``."""
@@ -51,6 +59,7 @@ class SidecarDocument:
             "schema": SIDECAR_SCHEMA_ID,
             "schema_version": SIDECAR_SCHEMA_VERSION,
             "export": asdict(self.export),
+            "lineage": dict(self.lineage),
             "entries": [asdict(entry) for entry in self.entries],
         }
 
@@ -62,9 +71,14 @@ def sidecar_path_for(save_path: Path) -> Path:
 
 
 def build_sidecar_document(
-    meta: PlanMeta, captures: tuple[SidecarCapture, ...]
+    meta: PlanMeta,
+    captures: tuple[SidecarCapture, ...],
+    lineage: Mapping[str, int],
 ) -> SidecarDocument:
-    """Build a sidecar for one executed conversion whose meta names the output format."""
+    """Build a sidecar for one executed conversion whose meta names the output format.
+
+    ``lineage`` holds the monotonic progress markers decoded from the output slot.
+    """
 
     if meta.source_slot is None or meta.target_slot is None:
         raise SidecarError("sidecar export requires explicit source and target slots")
@@ -78,6 +92,7 @@ def build_sidecar_document(
             target_slot=meta.target_slot,
         ),
         entries=captures,
+        lineage=dict(lineage),
     )
 
 
@@ -106,6 +121,14 @@ def _value(mapping: dict[str, object], key: str) -> str | int:
     if isinstance(value, str) or type(value) is int:
         return value
     raise SidecarError(f"sidecar entries[].{key} must be a string or integer")
+
+
+def _parse_lineage(raw: object) -> dict[str, int]:
+    lineage = _mapping(raw, "lineage")
+    for key, value in lineage.items():
+        if type(value) is not int or value < 0:
+            raise SidecarError(f"sidecar lineage.{key} must be a non-negative integer")
+    return cast(dict[str, int], lineage)
 
 
 def _parse_entry(raw: object) -> SidecarCapture:
@@ -145,6 +168,7 @@ def parse_sidecar_document(payload: object) -> SidecarDocument:
             target_slot=_slot(export, "target_slot"),
         ),
         entries=entries,
+        lineage=_parse_lineage(document.get("lineage")),
     )
 
 
@@ -154,21 +178,14 @@ def _platform(format_id: str) -> str:
     return format_id.split("-", 1)[0]
 
 
-def sidecar_binding_problem(
-    document: SidecarDocument,
+def _identity_problem(
+    export: SidecarExport,
     *,
     game: str,
     source_format: str,
     target_format: str,
     source_slot: int,
 ) -> str | None:
-    """Return why a sidecar does not belong to this return trip, or ``None``.
-
-    A return trip reads the exported platform and slot, and writes back to the
-    platform the export came from.
-    """
-
-    export = document.export
     if export.game != game:
         return f"sidecar was written for game {export.game!r}"
     if _platform(export.target_format) != _platform(source_format):
@@ -186,3 +203,45 @@ def sidecar_binding_problem(
             f"not source slot {source_slot + 1}"
         )
     return None
+
+
+def _lineage_problem(
+    exported: Mapping[str, int], returning: Mapping[str, int]
+) -> str | None:
+    if not exported:
+        return "sidecar records no lineage markers, so descent cannot be checked"
+    for marker, value in exported.items():
+        current = returning.get(marker)
+        if current is None:
+            return f"source lacks lineage marker {marker}"
+        if current < value:
+            return (
+                f"source {marker} is {current}, below the exported {value}; "
+                "the source is not a continuation of the export"
+            )
+    return None
+
+
+def sidecar_binding_problem(
+    document: SidecarDocument,
+    *,
+    game: str,
+    source_format: str,
+    target_format: str,
+    source_slot: int,
+    source_lineage: Mapping[str, int],
+) -> str | None:
+    """Return why a sidecar does not belong to this return trip, or ``None``.
+
+    A return trip reads the exported platform and slot, writes back to the
+    platform the export came from, and must not have regressed any lineage
+    marker recorded at export.
+    """
+
+    return _identity_problem(
+        document.export,
+        game=game,
+        source_format=source_format,
+        target_format=target_format,
+        source_slot=source_slot,
+    ) or _lineage_problem(document.lineage, source_lineage)

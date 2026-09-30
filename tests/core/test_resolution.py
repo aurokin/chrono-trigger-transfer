@@ -20,6 +20,7 @@ from saveconv.core.plans.conversion_plan import (
     PlanMeta,
     PreservedTargetFeature,
     PreserveRegion,
+    SidecarCapture,
     SidecarPlan,
 )
 from saveconv.core.plans.report import build_conversion_report
@@ -36,7 +37,7 @@ from saveconv.core.policies.mismatch_policy import (
     strict_policy,
 )
 from saveconv.core.policies.questions import build_question_bundle
-from saveconv.core.sidecars.manifest import build_sidecar_manifest, derive_sidecar_recommendation
+from saveconv.core.sidecars.manifest import derive_sidecar_recommendation
 
 
 def _template_compatibility_payload(
@@ -1479,56 +1480,17 @@ def test_build_conversion_report_drops_all_other_invalid_template_compatibility_
     assert report.template_compatibility is None
 
 
-def test_build_sidecar_manifest_serializes_plan_details() -> None:
-    plan = _make_plan(
-        applied_decisions=(
-            AppliedDecision(
-                decision_id="party.toggle",
-                field="canonical.party.active",
-                resolution="skip",
-                source="interactive",
-            ),
-        ),
-        losses=(
-            PlanLoss(
-                field="canonical.names.epoch",
-                class_="lossy",
-                reason="truncated",
-            ),
-        ),
-        sidecar=SidecarPlan(recommended=True, filename_suffix=".sidecar.json"),
-    )
+def test_explicit_sidecar_plan_sets_the_recommendation() -> None:
+    plan = _make_plan(sidecar=SidecarPlan(recommended=True, filename_suffix=".sidecar.json"))
 
-    manifest = build_sidecar_manifest(plan)
-
-    assert manifest["game"] == "chrono-trigger"
-    assert manifest["sidecar_recommendation"] == {
+    assert derive_sidecar_recommendation(plan) == {
         "recommended": True,
         "filename_suffix": ".sidecar.json",
         "payload_keys": [],
     }
-    assert manifest["losses"] == [
-        {
-            "field": "canonical.names.epoch",
-            "class": "lossy",
-            "reason": "truncated",
-            "source_value": None,
-            "written_value": None,
-            "severity": None,
-        }
-    ]
-    assert manifest["applied_decisions"] == [
-        {
-            "decision_id": "party.toggle",
-            "field": "canonical.party.active",
-            "resolution": "skip",
-            "source": "interactive",
-        }
-    ]
-    assert manifest["issues"] == []
 
 
-def test_derive_sidecar_recommendation_infers_reverse_sidecar_shape() -> None:
+def test_sidecar_recommendation_follows_captures_not_unrestorable_losses() -> None:
     plan = _make_plan(
         losses=(
             PlanLoss(
@@ -1548,31 +1510,17 @@ def test_derive_sidecar_recommendation_infers_reverse_sidecar_shape() -> None:
                 sidecar_key="resources.cat_food",
             ),
         ),
-        applied_decisions=(
-            AppliedDecision(
-                decision_id="reverse.losses",
-                field="canonical.resources.cat_food",
-                resolution="report_only",
-                source="policy_default",
-            ),
-        ),
     )
 
-    assert derive_sidecar_recommendation(plan) == {
+    assert derive_sidecar_recommendation(plan) is None
+    captured = replace(
+        plan,
+        sidecar_captures=(
+            SidecarCapture("canonical.resources.gold", 20_000_000, 0xFFFFFF, "clamped"),
+        ),
+    )
+    assert derive_sidecar_recommendation(captured) == {
         "recommended": True,
         "filename_suffix": ".saveconv.sidecar.json",
-        "payload_keys": ["losses", "issues", "applied_decisions"],
+        "payload_keys": ["entries"],
     }
-    manifest = build_sidecar_manifest(plan)
-    assert manifest["sidecar_recommendation"] == derive_sidecar_recommendation(plan)
-    assert manifest["issues"] == [
-        {
-            "field_group": "resources",
-            "classification": "lossy",
-            "severity": "warning",
-            "message": "dropped",
-            "field": "canonical.resources.cat_food",
-            "default_action": "sidecar_when_available",
-            "sidecar_key": "resources.cat_food",
-        }
-    ]

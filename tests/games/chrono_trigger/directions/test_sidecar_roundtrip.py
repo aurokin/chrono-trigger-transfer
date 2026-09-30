@@ -45,6 +45,7 @@ from saveconv.games.chrono_trigger.directions.ds_to_snes import (
     get_write_target_profile,
 )
 from saveconv.games.chrono_trigger.directions.snes_to_ds import SnesToDsDirection
+from saveconv.games.chrono_trigger.sidecar_lineage import lineage_markers
 
 _NAMES = ("Crono", "Marle", "Lucca", "Robo", "Frog", "Ayla", "Magus")
 FULL_WIDTH_FROG = "\uff26\uff52\uff4f\uff47"
@@ -106,8 +107,12 @@ def _export_to_snes(ds_source: bytes) -> tuple[bytes, tuple[SidecarCapture, ...]
     )
     assert execution.output_bytes is not None
     # Serialize and parse, exactly as a sidecar file would travel.
-    document = build_sidecar_document(execution.report.meta, execution.report.sidecar_captures)
+    document = build_sidecar_document(
+        execution.report.meta, execution.report.sidecar_captures, execution.export_lineage
+    )
     parsed = parse_sidecar_document(json.loads(json.dumps(document.to_dict())))
+    assert parsed.lineage["canonical.progress.timer"] == TIMER_MAX_SECONDS
+    assert parsed.lineage["canonical.characters.Crono.exp"] == 0
     assert (
         sidecar_binding_problem(
             parsed,
@@ -115,6 +120,7 @@ def _export_to_snes(ds_source: bytes) -> tuple[bytes, tuple[SidecarCapture, ...]
             source_format="snes-raw",
             target_format="ds-raw",
             source_slot=1,
+            source_lineage=SnesToDsDirection().source_lineage(execution.output_bytes, 1),
         )
         is None
     )
@@ -251,3 +257,49 @@ def test_timer_restoration_respects_snes_timer_capacity() -> None:
     assert reverse.output_bytes is not None
     timer = snes.extract_ir(snes.parse(reverse.output_bytes), 0).canonical["progress"]["timer"]
     assert timer == {"seconds": 1}
+
+
+def test_restored_field_is_not_recaptured_with_a_contradictory_export() -> None:
+    # The DS template's full-width Frog would normally be narrowed and captured on
+    # the way back; restoring the original SNES name replaces that derivation.
+    ellipsis = "." * 12
+    forward = SnesToDsDirection().execute_conversion(
+        source_bytes=_snes_save(frog=ellipsis),
+        source_slot=0,
+        target_bytes=_ds_save(frog=FULL_WIDTH_FROG, gold=5, save_count=5, seconds=5),
+        target_slot=0,
+        profile=CHRONO_TRIGGER_DS_DEFAULT,
+        policy=compatible_policy(),
+    )
+    assert forward.output_bytes is not None
+    assert [item.exported_value for item in forward.report.sidecar_captures] == [
+        FULL_WIDTH_FROG
+    ]
+
+    reverse = DsToSnesDirection().execute_conversion(
+        source_bytes=forward.output_bytes,
+        source_slot=0,
+        target_bytes=_snes_save(),
+        target_slot=0,
+        profile=get_write_target_profile(),
+        policy=compatible_policy(),
+        sidecar_entries=forward.report.sidecar_captures,
+    )
+
+    assert reverse.output_bytes is not None
+    frog = NAME_AREA_OFFSET + 4 * NAME_ENTRY_SIZE
+    assert reverse.output_bytes[frog : frog + NAME_ENTRY_SIZE] == bytes.fromhex("F1F1F1F10000")
+    assert reverse.report.sidecar_restorations[0].status == "restored"
+    assert reverse.report.sidecar_captures == ()
+    assert not any(item.field.endswith("Frog") for item in reverse.report.assumptions)
+
+
+def test_lineage_omits_markers_the_slot_does_not_decode() -> None:
+    snes = SnesSaveAdapter()
+    ir = snes.extract_ir(snes.parse(_snes_save()), 0)
+    ir.canonical["progress"]["timer"] = None
+
+    markers = lineage_markers(ir)
+
+    assert "canonical.progress.timer" not in markers
+    assert markers["canonical.characters.Magus.exp"] == 0

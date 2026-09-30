@@ -8,6 +8,7 @@
     "schema",
     "schema_version",
     "export",
+    "lineage",
     "entries"
   ],
   "properties": {
@@ -55,6 +56,14 @@
         }
       },
       "additionalProperties": false
+    },
+    "lineage": {
+      "type": "object",
+      "description": "Monotonic progress markers decoded from the exported slot (play time, save count, each character's total EXP), keyed by canonical field path. A return trip binds only when its source holds every marker at or above these values.",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      }
     },
     "entries": {
       "type": "array",

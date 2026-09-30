@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from itertools import pairwise
 
 from saveconv.core.errors import PlanResolutionError, SaveconvError
@@ -31,6 +31,7 @@ from saveconv.games.chrono_trigger.planners.ds_to_snes import (
     build_ds_to_snes_plan,
 )
 from saveconv.games.chrono_trigger.planners.sidecar_restore import apply_sidecar_restoration
+from saveconv.games.chrono_trigger.sidecar_lineage import lineage_markers
 from saveconv.games.chrono_trigger.writers.snes_slot_writer import SnesSlotWriter
 
 
@@ -55,6 +56,8 @@ class DsToSnesExecution:
     plan: ConversionPlan
     report: ConversionReport
     output_bytes: bytes | None = None
+    # Lineage markers of the written target slot; empty on dry runs.
+    export_lineage: dict[str, int] = field(default_factory=dict[str, int])
 
 
 def get_default_target_profile() -> CapabilityProfile:
@@ -209,6 +212,11 @@ class DsToSnesDirection:
             policy=policy,
         )
 
+    def source_lineage(self, source_bytes: bytes, source_slot: int) -> dict[str, int]:
+        """Return lineage markers of the DS source slot for sidecar binding."""
+
+        return lineage_markers(_load_source_ir(self._ds_adapter, source_bytes, source_slot))
+
     def build_report_from_bytes(
         self,
         *,
@@ -296,10 +304,14 @@ class DsToSnesDirection:
             resolved,
             byte_diff_summary=_build_byte_diff_summary(target_bytes, output_bytes),
         )
+        output_ir = self._snes_adapter.extract_ir(
+            self._snes_adapter.parse(output_bytes), target_slot
+        )
         return DsToSnesExecution(
             plan=resolved,
             report=report,
             output_bytes=output_bytes,
+            export_lineage=lineage_markers(output_ir),
         )
 
     def execute(

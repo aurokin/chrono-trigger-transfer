@@ -154,9 +154,11 @@ with the captured source value, only when the returning save still holds the
 exported value. It never adds writes, so unowned bytes stay untouched; a changed
 played value wins. Each outcome is a `sidecar_restorations` plan entry.
 
-`auto` writes and reads sidecars. `required` additionally rejects any loss that
-no capture covers, and any sidecar that cannot be bound. `off` neither reads
-nor writes them. File naming, discovery and binding rules are in the
+Binding also requires lineage: monotonic progress markers recorded from the
+exported slot must not have decreased in the returning save. `auto` writes and
+reads sidecars. `required` additionally rejects any loss that no capture covers,
+an unreadable discovered sidecar, and any unusable explicit one. `off` neither
+reads nor writes them. File naming, discovery and binding rules are in the
 [operator guide](operator-guide.md#restoration-sidecars):
 
 ```text
@@ -164,9 +166,9 @@ result.sav
 result.sav.saveconv.sidecar.json
 ```
 
-The older [manifest module](../../src/saveconv/core/sidecars/manifest.py) derives
-only the report recommendation; it is not the sidecar file format. Keep original
-saves for the full source state.
+The report's `sidecar_recommendation` exists only when a plan has captures and
+names the sidecar's `entries`; unrestorable losses alone do not recommend one.
+Keep original saves for the full source state.
 
 ## Chrono Trigger Rules
 

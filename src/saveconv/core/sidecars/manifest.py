@@ -1,20 +1,19 @@
-"""Sidecar-manifest helpers derived from conversion plans and reports."""
+"""Report-level sidecar recommendation derived from a conversion plan."""
 
 from __future__ import annotations
 
-from dataclasses import asdict
-
-from saveconv.core.plans.conversion_plan import ConversionPlan, PlanIssue, SidecarPlan
+from saveconv.core.plans.conversion_plan import ConversionPlan
 
 DEFAULT_SIDECAR_FILENAME_SUFFIX = ".saveconv.sidecar.json"
 
 
-def _sidecar_issue(issue: PlanIssue) -> bool:
-    return issue.default_action == "sidecar_when_available" or issue.sidecar_key is not None
-
-
 def derive_sidecar_recommendation(plan: ConversionPlan) -> dict[str, object] | None:
-    """Return the recommended sidecar metadata for one plan, if any."""
+    """Describe the restoration sidecar this plan's captures call for, if any.
+
+    The recommendation mirrors the sidecar document: it exists only when the plan
+    captured restorable values, whose ``entries`` a real write stores. Whether a
+    sidecar was actually written is reported separately (``sidecar_written``).
+    """
 
     if plan.sidecar is not None:
         return {
@@ -22,43 +21,10 @@ def derive_sidecar_recommendation(plan: ConversionPlan) -> dict[str, object] | N
             "filename_suffix": plan.sidecar.filename_suffix,
             "payload_keys": list(plan.sidecar.payload_keys),
         }
-
-    payload_keys: list[str] = []
-    if plan.losses:
-        payload_keys.append("losses")
-    if any(_sidecar_issue(issue) for issue in plan.issues):
-        payload_keys.append("issues")
-    if plan.applied_decisions:
-        payload_keys.append("applied_decisions")
-    if not payload_keys:
+    if not plan.sidecar_captures:
         return None
-    inferred = SidecarPlan(
-        recommended=True,
-        filename_suffix=DEFAULT_SIDECAR_FILENAME_SUFFIX,
-        payload_keys=tuple(payload_keys),
-    )
     return {
-        "recommended": inferred.recommended,
-        "filename_suffix": inferred.filename_suffix,
-        "payload_keys": list(inferred.payload_keys),
-    }
-
-
-def build_sidecar_manifest(plan: ConversionPlan) -> dict[str, object]:
-    """Serialize one sidecar payload candidate from a resolved conversion plan."""
-
-    sidecar_issues = [asdict(item) for item in plan.issues if _sidecar_issue(item)]
-    return {
-        "game": plan.meta.game,
-        "source_format": plan.meta.source_format,
-        "target_format": plan.meta.target_format,
-        "source_slot": plan.meta.source_slot,
-        "target_slot": plan.meta.target_slot,
-        "sidecar_recommendation": derive_sidecar_recommendation(plan),
-        "losses": [item.to_dict() for item in plan.losses],
-        "issues": sidecar_issues,
-        "applied_decisions": [asdict(item) for item in plan.applied_decisions],
-        "preserved_target_features": [
-            item.to_dict() for item in plan.preserved_target_features
-        ],
+        "recommended": True,
+        "filename_suffix": DEFAULT_SIDECAR_FILENAME_SUFFIX,
+        "payload_keys": ["entries"],
     }

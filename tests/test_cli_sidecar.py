@@ -2,12 +2,16 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 import pytest
 
+import saveconv.games.chrono_trigger.template_compatibility as tc
 from saveconv.cli import main
+from saveconv.core.plans.conversion_plan import PlanMeta
+from saveconv.core.sidecars.document import build_sidecar_document
 from saveconv.games.chrono_trigger.adapters.ds import (
+    EPOCH_NAME_OFFSET,
     FILE_HEADER_MARKER_BYTES,
     FILE_HEADER_MARKER_OFFSET,
     MIN_FILE_SIZE,
@@ -17,9 +21,12 @@ from saveconv.games.chrono_trigger.adapters.ds import (
     PARTY_OFFSET,
     SLOT_BASE,
     SLOT_SIZE,
+    TIMER_MIRROR_OFFSET,
+    TIMER_OFFSET,
     DsSaveAdapter,
     write_ds_slot_checksum,
 )
+from saveconv.games.chrono_trigger.adapters.ds_dsv import DsDsvAdapter
 from saveconv.games.chrono_trigger.adapters.snes import (
     FILE_SIZE,
     NAME_AREA_OFFSET,
@@ -29,12 +36,24 @@ from saveconv.games.chrono_trigger.adapters.snes import (
 )
 from saveconv.games.chrono_trigger.adapters.snes import PARTY_OFFSET as SNES_PARTY_OFFSET
 from saveconv.games.chrono_trigger.adapters.snes import SLOT_SIZE as SNES_SLOT_SIZE
+from saveconv.games.chrono_trigger.directions.snes_to_ds import (
+    SnesTemplateRanking,
+    SnesToDsDirection,
+)
+from saveconv.games.chrono_trigger.template_compatibility import (
+    ProgressionBand,
+    RankedTemplateCandidate,
+    TemplateCandidate,
+    TemplateCompatibility,
+    assess_template_selection_policy,
+)
 
 _NAMES = ("Crono", "Marle", "Lucca", "Robo", "Frog", "Ayla", "Magus")
 FULL_WIDTH_FROG = "\uff26\uff52\uff4f\uff47"
+ELLIPSIS_FROG = "." * 12
 
 
-def _ds_save(path: Path, *, frog: str, gold: int) -> Path:
+def _ds_save(path: Path, *, frog: str, gold: int, seconds: int = 7200) -> Path:
     raw = bytearray(MIN_FILE_SIZE)
     raw[FILE_HEADER_MARKER_OFFSET : FILE_HEADER_MARKER_OFFSET + len(FILE_HEADER_MARKER_BYTES)] = (
         FILE_HEADER_MARKER_BYTES
@@ -42,11 +61,13 @@ def _ds_save(path: Path, *, frog: str, gold: int) -> Path:
     for slot in range(3):
         base = SLOT_BASE + slot * SLOT_SIZE
         for index, name in enumerate((*_NAMES, "Epoch")):
-            offset = NAME_OFFSET + index * NAME_STRIDE if name != "Epoch" else 0x0D08
+            offset = NAME_OFFSET + index * NAME_STRIDE if name != "Epoch" else EPOCH_NAME_OFFSET
             text = (frog if name == "Frog" else name).encode("shift_jis")
             raw[base + offset : base + offset + 10] = text.ljust(10, b"\x00")
         raw[base + PARTY_OFFSET : base + PARTY_OFFSET + 3] = bytes((0, 2, 0x80))
         raw[base + MONEY_OFFSET : base + MONEY_OFFSET + 4] = gold.to_bytes(4, "little")
+        for offset in (TIMER_OFFSET, TIMER_MIRROR_OFFSET):
+            raw[base + offset : base + offset + 4] = seconds.to_bytes(4, "little")
     result = bytes(raw)
     for slot in range(3):
         result = write_ds_slot_checksum(result, slot)
@@ -54,14 +75,14 @@ def _ds_save(path: Path, *, frog: str, gold: int) -> Path:
     return path
 
 
-def _snes_save(path: Path) -> Path:
+def _snes_save(path: Path, *, frog: str = "Toad") -> Path:
     raw = bytearray(FILE_SIZE)
     for slot in range(3):
         base = slot * SNES_SLOT_SIZE
         for index, name in enumerate((*_NAMES, "Epoch")):
             start = base + NAME_AREA_OFFSET + index * NAME_ENTRY_SIZE
             raw[start : start + NAME_ENTRY_SIZE] = encode_snes_name(
-                "Toad" if name == "Frog" else name
+                frog if name == "Frog" else name
             )
         raw[base + SNES_PARTY_OFFSET : base + SNES_PARTY_OFFSET + 3] = bytes((0, 2, 0x80))
     path.write_bytes(write_snes_checksums(bytes(raw)))
@@ -105,8 +126,8 @@ def _ds_canonical(path: Path) -> Any:
     return adapter.extract_ir(adapter.parse(path.read_bytes()), 0).canonical
 
 
-def _sidecar_report(path: Path) -> Any:
-    return json.loads(path.read_text(encoding="utf-8"))["sidecar"]
+def _json(path: Path) -> Any:
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def test_round_trip_writes_discovers_and_restores_sidecar(tmp_path: Path) -> None:
@@ -114,15 +135,17 @@ def test_round_trip_writes_discovers_and_restores_sidecar(tmp_path: Path) -> Non
     code, played = _export(tmp_path, "--json-report", str(report_path))
     assert code == 0
     sidecar_path = tmp_path / "played.srm.saveconv.sidecar.json"
-    sidecar = json.loads(sidecar_path.read_text(encoding="utf-8"))
+    sidecar = _json(sidecar_path)
     assert sidecar["export"]["target_slot"] == 1
+    assert sidecar["lineage"]["canonical.progress.timer"] == 7200
     assert {entry["field"] for entry in sidecar["entries"]} == {
         "canonical.names.characters.Frog",
         "canonical.resources.gold",
     }
-    export_report = json.loads(report_path.read_text(encoding="utf-8"))
+    export_report = _json(report_path)
     assert export_report["sidecar_written"] is True
     assert export_report["sidecar"]["output_path"] == str(sidecar_path)
+    assert export_report["sidecar_recommendation"]["payload_keys"] == ["entries"]
 
     code, back, back_report = _return(tmp_path, played, "2")
 
@@ -130,7 +153,7 @@ def test_round_trip_writes_discovers_and_restores_sidecar(tmp_path: Path) -> Non
     canonical = _ds_canonical(back)
     assert canonical["names"]["characters"]["Frog"] == FULL_WIDTH_FROG
     assert canonical["resources"]["gold"] == 20_000_000
-    report = json.loads(back_report.read_text(encoding="utf-8"))
+    report = _json(back_report)
     assert report["sidecar"]["input"] == {
         "path": str(sidecar_path),
         "origin": "discovered",
@@ -142,17 +165,35 @@ def test_round_trip_writes_discovers_and_restores_sidecar(tmp_path: Path) -> Non
     assert not (tmp_path / "back.sav.saveconv.sidecar.json").exists()
 
 
-def test_discovered_sidecar_for_another_slot_is_ignored_and_reported(tmp_path: Path) -> None:
+def test_stale_sidecar_beside_an_overwritten_source_is_not_restored(tmp_path: Path) -> None:
+    _, played = _export(tmp_path)
+    # A new playthrough replaces the exported save. Its Frog matches the exported
+    # value, but its play time is lower than the exported lineage allows.
+    _snes_save(played, frog="Frog")
+
+    code, back, report_path = _return(tmp_path, played, "2", "--sidecar", "required")
+
+    assert code == 0
+    assert _ds_canonical(back)["names"]["characters"]["Frog"] == "Frog"
+    sidecar = _json(report_path)["sidecar"]
+    assert sidecar["input"]["status"] == "ignored"
+    assert "canonical.progress.timer is 0, below the exported 7200" in sidecar["input"]["reason"]
+    assert sidecar["restorations"] == []
+
+
+@pytest.mark.parametrize("mode", ["auto", "required"])
+def test_discovered_sidecar_for_another_slot_is_ignored_in_every_mode(
+    tmp_path: Path, mode: str
+) -> None:
     _, played = _export(tmp_path)
 
-    code, back, report_path = _return(tmp_path, played, "1")
+    code, back, report_path = _return(tmp_path, played, "1", "--sidecar", mode)
 
     assert code == 0
     assert _ds_canonical(back)["names"]["characters"]["Frog"] == "Toad"
-    sidecar = _sidecar_report(report_path)
+    sidecar = _json(report_path)["sidecar"]
     assert sidecar["input"]["status"] == "ignored"
     assert "exported slot 2, not source slot 1" in sidecar["input"]["reason"]
-    assert sidecar["restorations"] == []
 
 
 def test_explicit_mismatched_sidecar_is_rejected(
@@ -168,36 +209,58 @@ def test_explicit_mismatched_sidecar_is_rejected(
     assert not back.exists()
 
 
-def test_required_mode_rejects_unreadable_discovered_sidecar(
+def test_unreadable_discovered_sidecar_is_ignored_unless_required(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     played = _snes_save(tmp_path / "played.srm")
     (tmp_path / "played.srm.saveconv.sidecar.json").write_text("{", encoding="utf-8")
 
     code, back, _ = _return(tmp_path, played, "2", "--sidecar", "required")
-
     assert code == 2
     assert "cannot be used" in capsys.readouterr().err
     assert not back.exists()
 
+    code, back, report_path = _return(tmp_path, played, "2")
+    assert code == 0
+    assert _json(report_path)["sidecar"]["input"]["status"] == "ignored"
 
-def test_off_mode_neither_writes_nor_accepts_sidecars(
+
+def _pairing_sidecar(path: Path, *, exported_slot: int = 0) -> None:
+    meta = PlanMeta("chrono-trigger", "snes-raw", "ds-raw", "test", 1, exported_slot)
+    document = build_sidecar_document(meta, (), {"canonical.progress.timer": 0})
+    path.write_text(json.dumps(document.to_dict()), encoding="utf-8")
+
+
+def test_off_mode_never_reads_or_writes_and_refuses_only_a_pairing_sidecar(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     report_path = tmp_path / "export.report.json"
     code, played = _export(tmp_path, "--sidecar", "off", "--json-report", str(report_path))
     assert code == 0
     assert not (tmp_path / "played.srm.saveconv.sidecar.json").exists()
-    assert json.loads(report_path.read_text(encoding="utf-8"))["sidecar_written"] is False
+    assert _json(report_path)["sidecar_written"] is False
 
     code, _, _ = _return(tmp_path, played, "2", "--sidecar", "off", "--sidecar-in", "x.json")
     assert code == 2
     assert "cannot be combined with --sidecar off" in capsys.readouterr().err
 
-    (tmp_path / "back.sav.saveconv.sidecar.json").write_text("{}", encoding="utf-8")
-    code, _, _ = _return(tmp_path, played, "2", "--sidecar", "off")
+    existing = tmp_path / "back.sav.saveconv.sidecar.json"
+    existing.write_text("{}", encoding="utf-8")
+    code, back, _ = _return(tmp_path, played, "2", "--sidecar", "off")
+    assert code == 0
+    assert existing.read_text(encoding="utf-8") == "{}"
+
+    back.unlink()
+    _pairing_sidecar(existing, exported_slot=2)
+    code, back, _ = _return(tmp_path, played, "2", "--sidecar", "off")
+    assert code == 0
+
+    back.unlink()
+    _pairing_sidecar(existing)
+    code, back, _ = _return(tmp_path, played, "2", "--sidecar", "off")
     assert code == 2
-    assert "would no longer describe --out" in capsys.readouterr().err
+    assert "would pair with the new --out" in capsys.readouterr().err
+    assert not back.exists()
 
 
 def test_lossless_rewrite_supersedes_a_stale_output_sidecar(tmp_path: Path) -> None:
@@ -208,8 +271,8 @@ def test_lossless_rewrite_supersedes_a_stale_output_sidecar(tmp_path: Path) -> N
     code, _, report_path = _return(tmp_path, played, "2")
 
     assert code == 0
-    assert json.loads(stale.read_text(encoding="utf-8"))["entries"] == []
-    assert _sidecar_report(report_path)["output_path"] == str(stale)
+    assert _json(stale)["entries"] == []
+    assert _json(report_path)["sidecar"]["output_path"] == str(stale)
 
 
 def test_dry_run_reports_captures_without_writing_a_sidecar(tmp_path: Path) -> None:
@@ -217,7 +280,7 @@ def test_dry_run_reports_captures_without_writing_a_sidecar(tmp_path: Path) -> N
     code, _ = _export(tmp_path, "--dry-run", "--json-report", str(report_path))
 
     assert code == 0
-    report = json.loads(report_path.read_text(encoding="utf-8"))
+    report = _json(report_path)
     assert report["sidecar_written"] is None
     assert len(report["sidecar"]["captures"]) == 2
     assert not (tmp_path / "played.srm.saveconv.sidecar.json").exists()
@@ -231,3 +294,120 @@ def test_report_may_not_alias_the_output_sidecar(
     assert code == 2
     assert "must not reuse the same path" in capsys.readouterr().err
 
+
+def _band(confidence: str) -> ProgressionBand:
+    return ProgressionBand(
+        band_id="early_present",
+        label="Early Present",
+        confidence=cast(Any, confidence),
+        map_id=496,
+        position={"x": 53, "y": 29},
+        reasons=("test anchor",),
+    )
+
+
+def _single_candidate_ranking(template: Path) -> SnesTemplateRanking:
+    candidate = TemplateCandidate(
+        template_id="temp_catalog_slot1",
+        fixture_id="fixture",
+        family_id="temp_catalog",
+        spawn_profile_id="early_present_anchor",
+        path=str(template),
+        slot_number=1,
+        band_id="early_present",
+        active_party=("Crono", "Marle"),
+        support_level="trusted",
+        selection_role="primary",
+        map_id=496,
+        position={"x": 53, "y": 29},
+        notes=(),
+    )
+    compatibility = TemplateCompatibility(
+        classification="risky",
+        score=80,
+        source_band=_band("weak"),
+        target_band=_band("strong"),
+        reasons=("test",),
+    )
+    party_match = cast(
+        Any,
+        tc._party_match_payload,  # pyright: ignore[reportPrivateUsage]
+    )(("Crono", "Marle"), candidate.active_party)
+    ranked = RankedTemplateCandidate(
+        rank=1,
+        candidate=candidate,
+        compatibility=compatibility,
+        selection_policy=assess_template_selection_policy(
+            candidate=candidate, compatibility=compatibility
+        ),
+        party_match=party_match,
+        reasons=("test",),
+    )
+    return SnesTemplateRanking(source_band=_band("weak"), ranked_candidates=(ranked,))
+
+
+def test_auto_snes_to_ds_restores_from_a_discovered_sidecar(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _, played = _export(tmp_path)
+    template = _ds_save(tmp_path / "catalog.sav", frog="Frog", gold=1)
+    ranking = _single_candidate_ranking(template)
+
+    def _rank(self: SnesToDsDirection, **kwargs: object) -> SnesTemplateRanking:
+        del self, kwargs
+        return ranking
+
+    monkeypatch.setattr(SnesToDsDirection, "rank_templates", _rank)
+    out = tmp_path / "auto.sav"
+    report_path = tmp_path / "auto.report.json"
+
+    code = main(
+        [
+            "auto-snes-to-ds",
+            "--snes", str(played), "--snes-slot", "2",
+            "--allow-untrusted-template",
+            "--out", str(out), "--json-report", str(report_path),
+        ]
+    )
+
+    assert code == 0
+    assert _ds_canonical(out)["names"]["characters"]["Frog"] == FULL_WIDTH_FROG
+    assert _json(report_path)["sidecar"]["input"]["status"] == "applied"
+
+
+def test_dsv_export_sidecar_restores_through_its_raw_contents(tmp_path: Path) -> None:
+    source = _snes_save(tmp_path / "source.srm", frog=ELLIPSIS_FROG)
+    raw_template = _ds_save(tmp_path / "template.sav", frog="Frog", gold=1)
+    dsv_template = tmp_path / "template.dsv"
+    dsv_template.write_bytes(DsDsvAdapter().wrap(raw_template.read_bytes()))
+    exported = tmp_path / "played.dsv"
+    code = main(
+        [
+            "snes-to-ds",
+            "--snes", str(source), "--snes-slot", "1",
+            "--ds-template", str(dsv_template), "--ds-slot", "1",
+            "--out", str(exported),
+        ]
+    )
+    assert code == 0
+    sidecar = tmp_path / "played.dsv.saveconv.sidecar.json"
+    assert _json(sidecar)["export"]["target_format"] == "ds-dsv"
+    # The reverse command needs raw DS bytes, so the sidecar is named explicitly.
+    raw = tmp_path / "played-raw.sav"
+    raw.write_bytes(DsDsvAdapter().parse(exported.read_bytes()).raw_bytes)
+    back = tmp_path / "back.srm"
+
+    code = main(
+        [
+            "ds-to-snes",
+            "--ds", str(raw), "--ds-slot", "1",
+            "--snes-template", str(_snes_save(tmp_path / "snes-template.srm")),
+            "--snes-slot", "3",
+            "--sidecar-in", str(sidecar),
+            "--out", str(back),
+        ]
+    )
+
+    assert code == 0
+    frog = 2 * SNES_SLOT_SIZE + NAME_AREA_OFFSET + 4 * NAME_ENTRY_SIZE
+    assert back.read_bytes()[frog : frog + NAME_ENTRY_SIZE] == bytes.fromhex("F1F1F1F10000")

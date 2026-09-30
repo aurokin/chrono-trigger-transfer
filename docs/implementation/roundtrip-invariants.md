@@ -26,11 +26,13 @@ and
 The rows above describe trips without a restoration sidecar. With a sidecar
 from the first hop, the return trip restores the source name, gold, save count
 or time for each field whose returning value still equals the exported value,
-provided the return profile writes that field. This covers DS full-width names,
+provided the return profile writes that field and the returning save has not
+lowered any recorded lineage marker. This covers DS full-width names,
 names either platform could not hold, and DS gold, save count and time above
 SNES limits. A field changed in play keeps the played value.
 [`test_sidecar_roundtrip.py`](../../tests/games/chrono_trigger/directions/test_sidecar_roundtrip.py)
-exercises both starting platforms and per-field played-change precedence; the
+exercises both starting platforms, per-field played-change precedence and
+restored fields that are not captured again; the
 [operator guide](operator-guide.md#restoration-sidecars) states the binding rules.
 
 The ordinary inventory test covers every shared ordinary ID with varied quantities,

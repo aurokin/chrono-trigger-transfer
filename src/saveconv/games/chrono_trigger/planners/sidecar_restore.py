@@ -159,7 +159,10 @@ def apply_sidecar_restoration(
     """Offer bound sidecar entries to a return-trip plan and record each outcome.
 
     Callers must first confirm that the sidecar belongs to this return trip
-    (game, platforms and exported slot); this function only decides per field.
+    (game, platforms, exported slot and lineage); this function only decides per
+    field. A restored field now carries its original value, so this hop's
+    capture and derivation assumption for it no longer describe the export and
+    are dropped; the next sidecar then reflects what was actually written.
     """
 
     restorations: list[SidecarRestoration] = []
@@ -167,6 +170,12 @@ def apply_sidecar_restoration(
         writes, restoration = _restore_entry(plan, source, entry)
         plan = replace(plan, writes=writes)
         restorations.append(restoration)
+    restored = {item.field for item in restorations if item.status == "restored"}
     return replace(
-        plan, sidecar_restorations=plan.sidecar_restorations + tuple(restorations)
+        plan,
+        sidecar_restorations=plan.sidecar_restorations + tuple(restorations),
+        sidecar_captures=tuple(
+            item for item in plan.sidecar_captures if item.field not in restored
+        ),
+        assumptions=tuple(item for item in plan.assumptions if item.field not in restored),
     )

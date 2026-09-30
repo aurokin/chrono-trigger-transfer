@@ -33,10 +33,13 @@ _META = PlanMeta(
     target_slot=1,
 )
 _ENTRY = SidecarCapture("canonical.resources.gold", 20_000_000, 0xFFFFFF, "clamped")
+_TIMER = "canonical.progress.timer"
+_EXP = "canonical.characters.Crono.exp"
+_LINEAGE = {_TIMER: 3600, _EXP: 440}
 
 
 def _payload() -> dict[str, Any]:
-    return build_sidecar_document(_META, (_ENTRY,)).to_dict()
+    return build_sidecar_document(_META, (_ENTRY,), _LINEAGE).to_dict()
 
 
 def test_sidecar_path_keeps_the_full_save_name() -> None:
@@ -50,12 +53,13 @@ def test_document_round_trips_through_json_shape() -> None:
 
     assert parsed.entries == (_ENTRY,)
     assert parsed.export.target_slot == 1
+    assert parsed.lineage == _LINEAGE
     assert parsed.to_dict() == _payload()
 
 
 def test_build_requires_explicit_slots() -> None:
     with pytest.raises(SidecarError, match="explicit source and target slots"):
-        build_sidecar_document(replace(_META, target_slot=None), ())
+        build_sidecar_document(replace(_META, target_slot=None), (), {})
 
 
 def _mutated(path: tuple[str | int, ...], value: object) -> object:
@@ -83,6 +87,9 @@ def _mutated(path: tuple[str | int, ...], value: object) -> object:
         (_mutated(("export", "source_slot"), False), "0-based slot index"),
         (_mutated(("export", "game"), 3), "export.game must be"),
         (_mutated(("entries",), [_payload()["entries"][0]] * 2), "must not repeat a field"),
+        (_mutated(("lineage",), None), "lineage must be an object"),
+        (_mutated(("lineage", _TIMER), -1), "non-negative integer"),
+        (_mutated(("lineage", _TIMER), True), "non-negative integer"),
     ],
 )
 def test_parse_rejects_malformed_documents(payload: object, message: str) -> None:
@@ -98,9 +105,21 @@ def test_parse_rejects_malformed_documents(payload: object, message: str) -> Non
         ({"source_format": "ds-raw"}, "not a ds-raw source"),
         ({"target_format": "snes-raw"}, "not snes-raw values"),
         ({"source_slot": 0}, "exported slot 2, not source slot 1"),
+        (
+            {"source_lineage": {_TIMER: 9000, _EXP: 440}},
+            None,
+        ),
+        (
+            {"source_lineage": {_TIMER: 3599, _EXP: 900}},
+            "source canonical.progress.timer is 3599, below the exported 3600",
+        ),
+        (
+            {"source_lineage": {_TIMER: 3600}},
+            "source lacks lineage marker canonical.characters.Crono.exp",
+        ),
     ],
 )
-def test_binding_requires_the_exported_platform_slot_and_game(
+def test_binding_requires_platform_slot_game_and_descending_lineage(
     overrides: dict[str, Any], message: str | None
 ) -> None:
     arguments: dict[str, Any] = {
@@ -108,6 +127,7 @@ def test_binding_requires_the_exported_platform_slot_and_game(
         "source_format": "snes-raw",
         "target_format": "ds-dsv",
         "source_slot": 1,
+        "source_lineage": _LINEAGE,
     } | overrides
     problem = sidecar_binding_problem(parse_sidecar_document(_payload()), **arguments)
 
@@ -116,6 +136,21 @@ def test_binding_requires_the_exported_platform_slot_and_game(
     else:
         assert problem is not None
         assert message in problem
+
+
+def test_binding_rejects_sidecar_without_lineage_markers() -> None:
+    document = parse_sidecar_document(build_sidecar_document(_META, (_ENTRY,), {}).to_dict())
+
+    problem = sidecar_binding_problem(
+        document,
+        game="chrono-trigger",
+        source_format="snes-raw",
+        target_format="ds-raw",
+        source_slot=1,
+        source_lineage=_LINEAGE,
+    )
+
+    assert problem == "sidecar records no lineage markers, so descent cannot be checked"
 
 
 def test_required_sidecar_accepts_captured_losses_and_names_uncaptured_ones() -> None:

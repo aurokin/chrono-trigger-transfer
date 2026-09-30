@@ -1308,11 +1308,7 @@ def test_main_ds_to_snes_report_prints_plan_and_writes_report(
         "progress",
     ]
     assert report["outcome_summary"]["blocked"] == ["characters", "inventory"]
-    assert report["sidecar_recommendation"] == {
-        "recommended": True,
-        "filename_suffix": ".saveconv.sidecar.json",
-        "payload_keys": ["losses"],
-    }
+    assert report["sidecar_recommendation"] is None
     assert any(
         issue["field_group"] == "characters" and issue["classification"] == "blocked"
         for issue in report["issues"]

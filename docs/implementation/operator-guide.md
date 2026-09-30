@@ -114,24 +114,37 @@ sub-second SNES time and other reported losses are not restorable.
   exists, it is always replaced, even with an empty sidecar, so it cannot describe
   an older output. Dry runs write no sidecar.
 - A return trip reads `--sidecar-in PATH`, or else
-  `<source name>.saveconv.sidecar.json` when present. The sidecar must name the
-  same game, the source platform as its export target, the destination platform
-  as its export source, and the source slot as its exported slot.
+  `<source name>.saveconv.sidecar.json` when present. A `.dsv` export's sidecar
+  describes the raw save inside it; pass it with `--sidecar-in` when the
+  reverse command reads extracted raw bytes under another name.
+- The sidecar binds only when it names the same game, the source platform as
+  its export target, the destination platform as its export source, and the
+  source slot as its exported slot. Its `lineage` records play time, save count
+  and each character's total EXP from the exported slot; the source must hold
+  every one at or above those values, because play only raises them. A lower
+  value means the file beside the source belongs to an older or different save.
 - Each entry is restored only when the returning save still holds exactly the
   exported value and the return plan already writes that field. If the player
   changed the field, the played value wins. Profiles that do not write a field,
-  such as time under `safe_v1`, leave it unrestored.
+  such as time under `safe_v1`, leave it unrestored. A restored field is not
+  captured again, so the next sidecar describes what was actually written.
+
+Lineage is a plausibility check, not proof: a different save that has since
+passed every recorded marker could still bind, and would then restore only
+fields whose values still equal the exported ones. Keep sidecars with their saves.
 
 | `--sidecar` | Behavior |
 |---|---|
-| `auto` (default except `strict`) | Write and read as above. A discovered sidecar that is unreadable or bound elsewhere is ignored and reported; a bad `--sidecar-in` is an error. |
-| `required` (`strict` default) | As `auto`, but any unusable sidecar is an error, and so is any loss the sidecar cannot restore. |
-| `off` | Neither read nor write. Rejects `--sidecar-in`, and rejects a write when a sidecar already exists beside `--out`. |
+| `auto` (default except `strict`) | Write and read as above. A discovered sidecar that is unreadable or does not bind is ignored and reported; a bad `--sidecar-in` is an error. |
+| `required` (`strict` default) | As `auto`, but an unreadable discovered sidecar is an error, and so is any loss no capture covers. A readable discovered sidecar that does not bind is still ignored. |
+| `off` | Neither read nor write; rejects `--sidecar-in`. A write is refused only when an existing sidecar beside `--out` would bind to the new output; any other existing file there stays untouched. |
 
 The report `sidecar` object lists `captures`, per-field `restorations`
 (`restored`, `played_value_kept`, `not_written`, `unrepresentable`,
 `unsupported_field`), the considered `input` and the written `output_path`.
-Keep original saves; a sidecar recovers only these fields.
+`sidecar_recommendation` appears only when the plan has captures, and names the
+`entries` a real write would store. Keep original saves; a sidecar recovers only
+these fields.
 
 ## Report shape
 

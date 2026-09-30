@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from itertools import pairwise
 from typing import Literal, cast
 
@@ -35,6 +35,7 @@ from saveconv.games.chrono_trigger.ds_runtime_crosswalk import (
 from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
 from saveconv.games.chrono_trigger.planners.profiled import build_profiled_plan
 from saveconv.games.chrono_trigger.planners.sidecar_restore import apply_sidecar_restoration
+from saveconv.games.chrono_trigger.sidecar_lineage import lineage_markers
 from saveconv.games.chrono_trigger.template_compatibility import (
     ProgressionBand,
     RankedTemplateCandidate,
@@ -85,6 +86,8 @@ class SnesToDsExecution:
     report: ConversionReport
     output_bytes: bytes | None
     output_format: Literal["ds-raw", "ds-dsv"]
+    # Lineage markers of the written target slot; empty on dry runs.
+    export_lineage: dict[str, int] = field(default_factory=dict[str, int])
 
 
 @dataclass(frozen=True, slots=True)
@@ -383,6 +386,11 @@ class SnesToDsDirection:
             policy=policy,
         )
 
+    def source_lineage(self, source_bytes: bytes, source_slot: int) -> dict[str, int]:
+        """Return lineage markers of the SNES source slot for sidecar binding."""
+
+        return lineage_markers(_load_source_ir(self._snes_adapter, source_bytes, source_slot))
+
     def rank_templates(
         self,
         *,
@@ -533,6 +541,7 @@ class SnesToDsDirection:
             report=report,
             output_bytes=output_bytes,
             output_format=output_format,
+            export_lineage=lineage_markers(output_ir),
         )
 
     def execute(

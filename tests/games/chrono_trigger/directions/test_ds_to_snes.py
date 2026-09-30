@@ -157,11 +157,8 @@ def test_build_report_from_bytes_marks_losses_and_blocked_groups(tmp_path: Path)
         "resolution_status": "resolved",
         "continuation_status": "unknown",
     }
-    assert execution.report.sidecar_recommendation == {
-        "recommended": True,
-        "filename_suffix": ".saveconv.sidecar.json",
-        "payload_keys": ["losses"],
-    }
+    # A party loss is not restorable, so no sidecar is recommended.
+    assert execution.report.sidecar_recommendation is None
 
 
 def test_execute_conversion_writes_one_snes_slot_and_diff_summary(tmp_path: Path) -> None:

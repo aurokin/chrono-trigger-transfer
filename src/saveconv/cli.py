@@ -253,7 +253,8 @@ def _finalize_execution_output(
     if output_bytes is None:
         raise SaveconvError("conversion did not produce output bytes")
     staged_items: list[tuple[Path, bytes]] = [(output_path, output_bytes)]
-    sidecar = sidecar_file(sidecar_paths, report)
+    export_lineage = cast(dict[str, int], dynamic_execution.export_lineage)
+    sidecar = sidecar_file(sidecar_paths, report, export_lineage)
     if sidecar is not None:
         staged_items.append(sidecar)
     report = annotate_report(
@@ -419,14 +420,16 @@ def run_snes_to_ds(args: argparse.Namespace) -> int:
             collision_paths.append(("--json-report", report_path))
         _validate_distinct_paths(collision_paths + sidecar_paths.collision_paths())
         file_decisions, cli_decisions = load_decision_inputs_from_args(args)
+        source_bytes = snes_path.read_bytes()
         sidecar_input = load_sidecar_input(
             sidecar_paths,
             source_format=_FORWARD_SPEC.source_format,
             target_format=_FORWARD_SPEC.target_format,
             source_slot=args.snes_slot - 1,
+            source_lineage=lambda: direction.source_lineage(source_bytes, args.snes_slot - 1),
         )
         execution = direction.execute_conversion(
-            source_bytes=snes_path.read_bytes(),
+            source_bytes=source_bytes,
             source_slot=args.snes_slot - 1,
             target_bytes=template_path.read_bytes(),
             target_slot=args.ds_slot - 1,
@@ -495,14 +498,16 @@ def run_ds_to_snes(args: argparse.Namespace) -> int:
             collision_paths.append(("--json-report", report_path))
         _validate_distinct_paths(collision_paths + sidecar_paths.collision_paths())
         file_decisions, cli_decisions = load_decision_inputs_from_args(args)
+        source_bytes = ds_path.read_bytes()
         sidecar_input = load_sidecar_input(
             sidecar_paths,
             source_format=_REVERSE_SPEC.source_format,
             target_format=_REVERSE_SPEC.target_format,
             source_slot=args.ds_slot - 1,
+            source_lineage=lambda: direction.source_lineage(source_bytes, args.ds_slot - 1),
         )
         execution = direction.execute_conversion(
-            source_bytes=ds_path.read_bytes(),
+            source_bytes=source_bytes,
             source_slot=args.ds_slot - 1,
             target_bytes=template_path.read_bytes(),
             target_slot=args.snes_slot - 1,
@@ -779,13 +784,14 @@ def _prepare_auto_snes_to_ds_execution(
     collision_paths.extend(sidecar_paths.collision_paths())
     _validate_distinct_paths(collision_paths)
     file_decisions, cli_decisions = load_decision_inputs_from_args(args)
+    source_bytes = snes_path.read_bytes()
     sidecar_input = load_sidecar_input(
         sidecar_paths,
         source_format=_FORWARD_SPEC.source_format,
         target_format=_FORWARD_SPEC.target_format,
         source_slot=args.snes_slot - 1,
+        source_lineage=lambda: direction.source_lineage(source_bytes, args.snes_slot - 1),
     )
-    source_bytes = snes_path.read_bytes()
     ranking = direction.rank_templates(
         source_bytes=source_bytes,
         source_slot=args.snes_slot - 1,

@@ -9,15 +9,17 @@ from __future__ import annotations
 
 import argparse
 import json
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Literal
 
 from saveconv.core.errors import SaveconvError
-from saveconv.core.plans.conversion_plan import SidecarCapture
+from saveconv.core.plans.conversion_plan import PlanMeta, SidecarCapture
 from saveconv.core.plans.report import ConversionReport, SidecarInputPayload
 from saveconv.core.policies.mismatch_policy import SidecarMode
 from saveconv.core.sidecars.document import (
+    SidecarDocument,
     SidecarError,
     build_sidecar_document,
     parse_sidecar_document,
@@ -65,23 +67,14 @@ def locate_sidecars(
     output_path: Path | None,
     dry_run: bool,
 ) -> SidecarPaths:
-    """Resolve sidecar paths without reading them.
-
-    ``off`` neither reads nor writes sidecars, and refuses to leave an existing
-    sidecar beside a new output where later discovery could misread it.
-    """
+    """Resolve sidecar paths without reading them; ``off`` reads nothing."""
 
     explicit = getattr(args, "sidecar_in", None)
     written = None if dry_run or output_path is None else sidecar_path_for(output_path)
     if mode is SidecarMode.OFF:
         if explicit is not None:
             raise SaveconvError("--sidecar-in cannot be combined with --sidecar off")
-        if written is not None and written.exists():
-            raise SaveconvError(
-                f"existing sidecar {written} would no longer describe --out; "
-                "remove it or rerun without --sidecar off"
-            )
-        return SidecarPaths(mode=mode)
+        return SidecarPaths(mode=mode, output_path=written)
     if explicit is not None:
         return SidecarPaths(
             mode=mode, input_path=Path(explicit), input_origin="explicit", output_path=written
@@ -94,66 +87,110 @@ def locate_sidecars(
     )
 
 
+def _read_document(path: Path) -> SidecarDocument:
+    try:
+        return parse_sidecar_document(json.loads(path.read_text(encoding="utf-8")))
+    except (OSError, ValueError) as exc:
+        raise SidecarError(str(exc)) from exc
+
+
+def _input_record(
+    paths: SidecarPaths, path: Path, status: Literal["applied", "ignored"], reason: str | None
+) -> SidecarInputPayload:
+    return {"path": str(path), "origin": paths.input_origin, "status": status, "reason": reason}
+
+
 def load_sidecar_input(
     paths: SidecarPaths,
     *,
     source_format: str,
     target_format: str,
     source_slot: int,
+    source_lineage: Callable[[], Mapping[str, int]],
 ) -> SidecarInput:
     """Read and bind the located sidecar.
 
-    An explicit or ``required`` sidecar that cannot be bound is an error; a
-    discovered one under ``auto`` is ignored and reported.
+    An explicit sidecar must be readable and bound, or the command fails. A
+    discovered sidecar that is bound elsewhere (another game, platform or slot,
+    or a save whose lineage markers regressed) is ignored and reported in every
+    mode; an unreadable discovered sidecar is an error only under ``required``.
     """
 
     path = paths.input_path
     if path is None:
         return SidecarInput()
+    explicit = paths.input_origin == "explicit"
     try:
-        document = parse_sidecar_document(json.loads(path.read_text(encoding="utf-8")))
-        problem = sidecar_binding_problem(
-            document,
-            game="chrono-trigger",
-            source_format=source_format,
-            target_format=target_format,
-            source_slot=source_slot,
-        )
-        if problem is not None:
-            raise SidecarError(problem)
-    except (OSError, ValueError, SidecarError) as exc:
-        if paths.input_origin == "explicit" or paths.mode is SidecarMode.REQUIRED:
+        document = _read_document(path)
+    except SidecarError as exc:
+        if explicit or paths.mode is SidecarMode.REQUIRED:
             raise SaveconvError(f"sidecar {path} cannot be used: {exc}") from exc
-        return SidecarInput(
-            report={
-                "path": str(path),
-                "origin": paths.input_origin,
-                "status": "ignored",
-                "reason": str(exc),
-            }
-        )
+        return SidecarInput(report=_input_record(paths, path, "ignored", str(exc)))
+    problem = sidecar_binding_problem(
+        document,
+        game="chrono-trigger",
+        source_format=source_format,
+        target_format=target_format,
+        source_slot=source_slot,
+        source_lineage=source_lineage(),
+    )
+    if problem is not None:
+        if explicit:
+            raise SaveconvError(f"sidecar {path} cannot be used: {problem}")
+        return SidecarInput(report=_input_record(paths, path, "ignored", problem))
     return SidecarInput(
-        entries=document.entries,
-        report={
-            "path": str(path),
-            "origin": paths.input_origin,
-            "status": "applied",
-            "reason": None,
-        },
+        entries=document.entries, report=_input_record(paths, path, "applied", None)
     )
 
 
-def sidecar_file(paths: SidecarPaths, report: ConversionReport) -> tuple[Path, bytes] | None:
+def _refuse_stale_pairing(path: Path, meta: PlanMeta, lineage: Mapping[str, int]) -> None:
+    """Reject ``off`` writes whose output would bind an existing, older sidecar.
+
+    A later return trip would discover that sidecar beside the new output. It is
+    left untouched when it could not bind there anyway (unreadable, another
+    platform or slot, or lineage the new output does not descend from).
+    """
+
+    if not path.exists():
+        return
+    try:
+        document = _read_document(path)
+    except SidecarError:
+        return
+    assert meta.target_slot is not None
+    problem = sidecar_binding_problem(
+        document,
+        game=meta.game,
+        source_format=meta.target_format,
+        target_format=meta.source_format,
+        source_slot=meta.target_slot,
+        source_lineage=lineage,
+    )
+    if problem is None:
+        raise SaveconvError(
+            f"existing sidecar {path} would pair with the new --out; "
+            "remove it or rerun without --sidecar off"
+        )
+
+
+def sidecar_file(
+    paths: SidecarPaths, report: ConversionReport, lineage: Mapping[str, int]
+) -> tuple[Path, bytes] | None:
     """Return the sidecar to stage with a real write, if any.
 
-    A sidecar is written when the plan captured values, or to supersede an
-    older sidecar that would otherwise describe a previous output.
+    Outside ``off``, a sidecar is written when the plan captured values, or to
+    supersede an older sidecar that would otherwise describe a previous output.
     """
 
     path = paths.output_path
-    if path is None or (not report.sidecar_captures and not path.exists()):
+    if path is None:
         return None
-    document = build_sidecar_document(report.meta, report.sidecar_captures)
+    if paths.mode is SidecarMode.OFF:
+        _refuse_stale_pairing(path, report.meta, lineage)
+        return None
+    if not report.sidecar_captures and not path.exists():
+        return None
+    document = build_sidecar_document(report.meta, report.sidecar_captures, lineage)
     payload = json.dumps(document.to_dict(), ensure_ascii=False, indent=2) + "\n"
     return path, payload.encode("utf-8")
 

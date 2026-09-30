@@ -310,6 +310,42 @@
       }
     },
     {
+      "id": "ko-member-and-level-7",
+      "evidence_level": "bounded gameplay block complete",
+      "profiles": {
+        "snes-to-ds": "chrono_trigger.ds.source_inventory",
+        "ds-to-snes": "chrono_trigger.snes.source_inventory"
+      },
+      "admitted_saves": "Source-exact inventory rules; the recorded native saves of the KO block.",
+      "transfers": [
+        "a member KO'd at battle end (saved at 1 HP, EXP/TP forfeited)",
+        "Crono, Lucca and Marle level 6 -> 7"
+      ],
+      "template_owned": [
+        "story, location and availability"
+      ],
+      "known_losses": [
+        "same as source-exact-inventory"
+      ],
+      "qualifications": [
+        "One KO of one member in one encounter, restored at an inn; saves never hold 0 HP, in-battle revival, game over and escapes remain open."
+      ],
+      "evidence": {
+        "docs": [
+          "docs/implementation/ko-growth-validation.md"
+        ],
+        "data": [
+          "data/ko_growth_runtime_validation.json",
+          "data/ko_growth_static_evidence.json",
+          "data/ko_growth_reload_validation.json"
+        ],
+        "offline_manifests": [
+          "data/ko_growth_transport_cases.json",
+          "data/ko_growth_reload_cases.json"
+        ]
+      }
+    },
+    {
       "id": "power-glove-accessory-exchange",
       "evidence_level": "bounded gameplay block complete",
       "profiles": {

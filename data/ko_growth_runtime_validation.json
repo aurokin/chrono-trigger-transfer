@@ -1,0 +1,295 @@
+{
+  "version": 1,
+  "date": "2026-09-30",
+  "task": "CT-023",
+  "scope": "A battle that ends with a party member knocked out, the normal save that follows, restoration at an inn and the next level threshold (all three members to level 7), on native controls of both platforms, both direct conversions of the KO-state save and both actual game-written returns.",
+  "static_contract": "data/ko_growth_static_evidence.json",
+  "method": {
+    "harness": "saveconv.games.chrono_trigger.runtime_cli from a shell (no computer use): ordinary input, normal world-menu saves, rt freeze and a fresh-process rt reload at every checkpoint; rt route/nav for the Guardia Forest and inn walks; no cheats, savestates, fast forward, memory or save writes. Battle Mode Wait confirmed in the native SNES Config menu (unchanged); both games were already in Wait in the Marle block and these saves descend from it.",
+    "harness_commits": "Sessions record 22a10bf, dc18637, 03a36b6 and 27fd04c (commits by other agents during the run); src/ is identical across them. ds-d1 records a dirty tree (other agents' uncommitted non-source files at that moment).",
+    "ports": {
+      "snes": 55398,
+      "ds": 55399
+    },
+    "helpers": {
+      "check_predictions.py": "c2be0a649b3aacee9c4d1ec3ac9ecf3107c6007e3e4434cf9e890ca129c79e0d",
+      "ckpt.sh": "26eb146242264bc90735701638c0860fd34c3c14159810b80fea14f63da6dc20",
+      "compare_routes.py": "10c31f05fb6da21a959260184bfae6b892030f9bf8e38530ee3fbdae05e8c2b1",
+      "curate_reload.py": "02c88fc16102602276e26365d6f0448281621587d96271290bc5e73d8e2d39dc",
+      "cycle.py": "1dbd7a900b56f631238101ac7aaad2f084c80d7143975a09ed669c5f4f569ce2",
+      "decode.py": "e441a7727f5f5ed079faf1e5afda8c626c1418b30c374f3983efafc07b3b58e0",
+      "env.sh": "9b6bb59b71e6a69891f2442cebddc77d2041421fb9dd4597b231ea27e855f27d",
+      "flee.py": "36e2a5ec252487184ca428fcc5e7b4db2e78bb63c937559d67836f558a6fd8c4",
+      "inntrip.sh": "fbe5b1173c1b39857d496f948217be02b1e3d0164cc9e3379db9f8a789489d0c",
+      "kobattles.sh": "c8c1667110adeb57ccd7f1248ca31b0c928c7386423123b0907cd936c071d0c6",
+      "live.py": "dfeccc3f8f60fa3f3e63ecb847e95d533fbabcbf99a36e05f99725d7e8c2776f",
+      "predict.py": "a80ecc42bff1f47b0257c1ee7f0ccb108186886a9f6c21edef1dd3892f874d4d",
+      "save.py": "b9e27c78aafabc36921169054c9ab7bd96b85c27ba8ebdcc8eadd37311a7e365",
+      "walkback.sh": "cad311458b3783aa74b52cc421aa239b4573d4126b5c94df1fe5d91293581232",
+      "write_contract.py": "96d2f78ff610bf8be91d6c702ae8688ac6255ac5f5d0425b3ad48158b895026a"
+    },
+    "battle": "cycle.py (the Marle block's north-forest cycle with the award detected by the gold change instead of Crono's EXP, so a KO'd leader cannot hide it): from world (35,30) into Guardia Forest (map 77), the recorded approach into the three-Roly-Rider encounter, ordinary A-attack pulses, fixed teardown, closed-loop exit to world (35,30). kobattles.sh logs level/EXP/HP per member after each battle and flags members whose EXP did not change. Every battle awarded 120 G, 15 EXP and 6 TP to each standing member, no item.",
+    "inn": "inntrip.sh: rt route world (35,30) -> 0x77 -> world (35,35) -> 0x74 Truce Inn; rt nav beside the counter; talk; accept ('That'll be 10 G' SNES / 'Rooms are 10 G for the night' DS); DS walks the 0x75 stairs exit with rt nav; rt route out to world (50,38); 'revived' save there. walkback.sh: rt route into 0x77 from the south, rt nav to the north exit (15,1,7,1), back on world (35,30). No forest encounter was triggered on any of the eight crossings, so the declared flee (flee.py) was never used.",
+    "pre_healing": "Native SNES only, before the 'pre' checkpoint: Marle's field Aura on Crono (52 -> 123 HP) and Lucca (47 -> 108), MP 12 -> 10. No other healing before the inn.",
+    "templates": {
+      "ds": "local-data/runtime-probe/marle-growth-20260930/ds-n1/frozen/prebattle.sav",
+      "snes": "local-data/runtime-probe/marle-growth-20260930/inputs/snes-prebattle-allslots-template.srm"
+    }
+  },
+  "routes": {
+    "native_snes": {
+      "start": "local-data/runtime-probe/ko-growth-20260930/inputs/snes-native-start.srm",
+      "battles": "1-6 until KO (Marle KO'd in 6); inn; 8 threshold battles; 1 post battle",
+      "checkpoints": {
+        "pre": {
+          "path": "local-data/runtime-probe/ko-growth-20260930/snes-n1/frozen/pre.srm",
+          "sha256": "ca977dad4ec80f66625bc2284c984332be5fd96128dba89467313583109ab13a",
+          "save_count": 16
+        },
+        "ko": {
+          "path": "local-data/runtime-probe/ko-growth-20260930/snes-n2/frozen/ko.srm",
+          "sha256": "00117004e63e8dfd35acda479e90d9a9696e4fddb159a363f1ea0ee1edb942cd",
+          "save_count": 17
+        },
+        "revived": {
+          "path": "local-data/runtime-probe/ko-growth-20260930/snes-n3/frozen/revived.srm",
+          "sha256": "f9316d63dd55b77bc71f0d300187b4cd84ab48c032378fff91f31ea59b95587d",
+          "save_count": 18
+        },
+        "growth": {
+          "path": "local-data/runtime-probe/ko-growth-20260930/snes-n4/frozen/growth.srm",
+          "sha256": "c48c816ec34616ad13a83a9aa1b2126d77fbb670a771699b9f193c4dcc48475d",
+          "save_count": 19
+        },
+        "post": {
+          "path": "local-data/runtime-probe/ko-growth-20260930/snes-n5/frozen/post.srm",
+          "sha256": "071cab2105e0e6310431883ed994bec05944ac00e8f06636332f00024e6ea8ec",
+          "save_count": 20
+        }
+      }
+    },
+    "native_ds": {
+      "start": "local-data/runtime-probe/ko-growth-20260930/inputs/ds-native-start.sav",
+      "battles": "1-8 until KO (Marle KO'd in 8); inn; 7 threshold battles; 1 post battle",
+      "checkpoints": {
+        "pre": {
+          "path": "local-data/runtime-probe/ko-growth-20260930/ds-n1/frozen/pre.sav",
+          "sha256": "f964383f341d3f30c681d9ca1344fcf982fdf860280db9d81221402fa796aa46",
+          "save_count": 17
+        },
+        "ko": {
+          "path": "local-data/runtime-probe/ko-growth-20260930/ds-n2/frozen/ko.sav",
+          "sha256": "3d0e8d478e162d955f89af1d3581a3d222be6e1d36e14294837c3205adfc7c85",
+          "save_count": 18
+        },
+        "revived": {
+          "path": "local-data/runtime-probe/ko-growth-20260930/ds-n3/frozen/revived.sav",
+          "sha256": "45bf72d0ea52376c2b4f0a2d21fcdb994fd398ddbdd7304290f11db0dd41fdaf",
+          "save_count": 19
+        },
+        "growth": {
+          "path": "local-data/runtime-probe/ko-growth-20260930/ds-n4/frozen/growth.sav",
+          "sha256": "d20afbf3b44d8545d114f033aca9fc7d5ebd331a6e31299e3ce5a9fcf1ee99f7",
+          "save_count": 20
+        },
+        "post": {
+          "path": "local-data/runtime-probe/ko-growth-20260930/ds-n5/frozen/post.sav",
+          "sha256": "5abacfb813209f88ba2954a5e09c5770c5c17563b8f8b70b29c4cb090b82b90e",
+          "save_count": 21
+        }
+      }
+    },
+    "direct_snes_to_ds": {
+      "conversion": "ko-growth-native-snes-to-ds",
+      "battles": "inn; 8 threshold battles",
+      "checkpoints": {
+        "immediate": {
+          "path": "local-data/runtime-probe/ko-growth-20260930/ds-d1/frozen/immediate.sav",
+          "sha256": "563f0bedead0cb900a1c3c8711945c8bdac5b54cd15f4779fbdf3ede74695649",
+          "save_count": 18
+        },
+        "revived": {
+          "path": "local-data/runtime-probe/ko-growth-20260930/ds-d2/frozen/revived.sav",
+          "sha256": "e466e75ca587b58183ff673e622a74ddd59fb35c113416a8563b2a4438e77980",
+          "save_count": 19
+        },
+        "growth": {
+          "path": "local-data/runtime-probe/ko-growth-20260930/ds-d3/frozen/growth.sav",
+          "sha256": "82aefcb7f1bede10e03eebfab72b95c9a4cf231a8fb6677ae247e0eb1fa69bc9",
+          "save_count": 20
+        }
+      }
+    },
+    "direct_ds_to_snes": {
+      "conversion": "ko-growth-native-ds-to-snes",
+      "battles": "inn; 7 threshold battles",
+      "checkpoints": {
+        "immediate": {
+          "path": "local-data/runtime-probe/ko-growth-20260930/snes-d1/frozen/immediate.srm",
+          "sha256": "d4704d1f86c1a3bfdfb47572bd77141b3c90fd7dc3ae07224c1de8ba19738e6b",
+          "save_count": 19
+        },
+        "revived": {
+          "path": "local-data/runtime-probe/ko-growth-20260930/snes-d2/frozen/revived.srm",
+          "sha256": "55387a7462e448fb703d7867dbcaefc467213690b397a363b7b04eaa7c1dbe56",
+          "save_count": 20
+        },
+        "growth": {
+          "path": "local-data/runtime-probe/ko-growth-20260930/snes-d3/frozen/growth.srm",
+          "sha256": "ec0ff7aa42954892e3b319553c25cffa33c45ad84b754a4880e84e3dce76b496",
+          "save_count": 21
+        }
+      }
+    },
+    "return_to_snes": {
+      "conversion": "ko-growth-played-ds-return-to-snes",
+      "source": "direct_snes_to_ds growth (actual DS game save)",
+      "battles": "1 post battle",
+      "checkpoints": {
+        "immediate": {
+          "path": "local-data/runtime-probe/ko-growth-20260930/snes-r1/frozen/immediate.srm",
+          "sha256": "7415ad47769ace1f82817a42ae402ae4e8a3d307e6515bd58dbf2b9752010ebd",
+          "save_count": 21
+        },
+        "post": {
+          "path": "local-data/runtime-probe/ko-growth-20260930/snes-r2/frozen/post.srm",
+          "sha256": "e7dc3873786b3f655faa5807b0864345871a0a65115fad3518652f51201c27aa",
+          "save_count": 22
+        }
+      }
+    },
+    "return_to_ds": {
+      "conversion": "ko-growth-played-snes-return-to-ds",
+      "source": "direct_ds_to_snes growth (actual SNES game save)",
+      "battles": "1 post battle",
+      "checkpoints": {
+        "immediate": {
+          "path": "local-data/runtime-probe/ko-growth-20260930/ds-r1/frozen/immediate.sav",
+          "sha256": "2a7dce1924ea65e51d5a5bb1631bbafc0a978de910bbeea6e261cdd431e86b8d",
+          "save_count": 22
+        },
+        "post": {
+          "path": "local-data/runtime-probe/ko-growth-20260930/ds-r2/frozen/post.sav",
+          "sha256": "eb5d342a2fb37cb91666f4e4b845985d9a8135e8e33f9b3514985d274697a493",
+          "save_count": 23
+        }
+      }
+    }
+  },
+  "observations": {
+    "ko": "Native SNES: the Roly Riders hit only Marle; she was KO'd at the end of battle 6 (after Crono reached level 7 in battle 4 and Lucca in battle 5). Native DS: Marle reached 1 HP standing in battle 6, stood through 7 and was KO'd at the end of battle 8. In each KO battle Marle's EXP, level, countdown, total TP and technique state stayed at their previous values while Crono and Lucca gained 15 EXP and 6 TP; gold rose by 120.",
+    "ko_save": "Both KO saves hold Marle at current HP 1 of 120 with MP unchanged (SNES 10, DS 13). SNES bytes +02 (80) and +18..+26 (zero) of her record equal the pre-KO save; no KO flag is persisted. The DS value, declared unknown, is also 1. Both converted KO saves loaded with Marle at 1 HP and standing.",
+    "inn": "10 G on both platforms (declared unknown before first use); every route paid 10 G and every 'revived' save holds all three at max HP and MP.",
+    "level_7": "Crono 148/20 HP/MP, 13/17/12/9/10/7/11, defense 25, attack 21; Lucca 140/24, 3/10/6/10/8/14/17, defense 23; Marle 131/24, 3/10/8/9/8/13/18, defense 18. Marle reached level 7 in the eighth SNES-origin and seventh DS-origin threshold battle with countdown 300 (overflow 0) on every route.",
+    "prediction_check": {
+      "file": "local-data/runtime-probe/ko-growth-20260930/prediction-check.json",
+      "checkpoints": 20,
+      "passed": 20
+    }
+  },
+  "comparisons": {
+    "file": "local-data/runtime-probe/ko-growth-20260930/route-comparisons.json",
+    "fields": "All decoded Crono/Marle/Lucca fields except current HP/MP, gold, techniques and the ordinary bag (SNES IDs via the repository crosswalk). Current HP/MP are compared separately where declared: Marle 1 HP in both KO saves and their immediate conversions; full HP/MP in every revived save.",
+    "results": [
+      {
+        "label": "direct SNES->DS immediate vs native SNES ko",
+        "equal_except_current_hp_mp": true,
+        "differences": []
+      },
+      {
+        "label": "direct SNES->DS revived vs native SNES revived",
+        "equal_except_current_hp_mp": true,
+        "differences": []
+      },
+      {
+        "label": "direct SNES->DS growth vs native SNES growth",
+        "equal_except_current_hp_mp": true,
+        "differences": []
+      },
+      {
+        "label": "direct DS->SNES immediate vs native DS ko",
+        "equal_except_current_hp_mp": true,
+        "differences": []
+      },
+      {
+        "label": "direct DS->SNES revived vs native DS revived",
+        "equal_except_current_hp_mp": true,
+        "differences": []
+      },
+      {
+        "label": "direct DS->SNES growth vs native DS growth",
+        "equal_except_current_hp_mp": true,
+        "differences": []
+      },
+      {
+        "label": "return to SNES immediate vs played DS growth (source)",
+        "equal_except_current_hp_mp": true,
+        "differences": []
+      },
+      {
+        "label": "return to SNES post vs native SNES post",
+        "equal_except_current_hp_mp": true,
+        "differences": []
+      },
+      {
+        "label": "return to DS immediate vs played SNES growth (source)",
+        "equal_except_current_hp_mp": true,
+        "differences": []
+      },
+      {
+        "label": "return to DS post vs native DS post",
+        "equal_except_current_hp_mp": true,
+        "differences": []
+      },
+      {
+        "label": "native DS growth vs native SNES growth (independent histories)",
+        "equal_except_current_hp_mp": false,
+        "differences": [
+          "Crono.exp: played 769 origin 771",
+          "Crono.next_level_exp: played 151 origin 149",
+          "Crono.total_tp: played 210 origin 188",
+          "Marle.exp: played 661 origin 642",
+          "Marle.next_level_exp: played 290 origin 300",
+          "Marle.total_tp: played 157 origin 127",
+          "Lucca.exp: played 750 origin 762",
+          "Lucca.next_level_exp: played 170 origin 158",
+          "Lucca.total_tp: played 198 origin 179",
+          "gold: played 6444 origin 6345",
+          "bag: played {'0x1': 1, '0x4001': 1, '0x400b': 3, '0x5007': 1} origin {'0x5007': 1, '0x400c': 1, '0x1': 1, '0x400b': 3}"
+        ]
+      }
+    ]
+  },
+  "conversion_validation": {
+    "manifest": "data/ko_growth_transport_cases.json",
+    "report": {
+      "path": "local-data/runtime-probe/ko-growth-20260930/transport-report.json",
+      "sha256": "f7faa3f221c23c9ddd18fac14fc19902c4909a2edcb1a75993427241f500f32c"
+    },
+    "passed": true,
+    "note": "Each case pins expected_output_sha256 to the file that was played; the checker reproduced all four byte-exactly. The CLI wrote a restoration sidecar next to direct-ds-to-snes.srm (default --sidecar auto); the played return sources are game-written saves without sidecars."
+  },
+  "reload_validation": {
+    "manifest": "data/ko_growth_reload_cases.json",
+    "report": "data/ko_growth_reload_validation.json",
+    "cases": 26,
+    "fresh_reload_pairs": 20,
+    "initial_loads": 6,
+    "regions": 273,
+    "exact": 260,
+    "expected_differences": "13 DS character regions with the eight reviewed triples copied from data/character_boost_reload_cases.json"
+  },
+  "failed_attempts": [
+    "Declared continuation overtaken before any continuation play: native SNES Crono and Lucca reached level 7 before the KO, so 'until Crono and Lucca are level 7' would have left no threshold for the conversions. Amended (contract amendment 1) before any 'ko' save to 'until all three are level 7'. The declared scenario table covered KO battles 1-4 only; the actual KO battles were 6 (SNES) and 8 (DS), checked with the same rules.",
+    "Native SNES snes-n1: after the Aura heals, the menu-closing presses were followed by X while the menu was still closing; X was ignored and the chained left moved the party to world (34,30). rt nav walked back to (35,30) before any save.",
+    "Native SNES snes-n3: the first 'revived' save ran right after arriving on the world map; the '600 A.D.' banner swallowed X, left moved the party to (49,38) and rt freeze refused (save count unchanged). After 120 idle frames and rt nav back to (50,38) the save succeeded. inntrip.sh adds the waits.",
+    "Native DS ds-n3: rt route from the inn's upper floor (0x75) reported nav-failed/unreachable, planning against map 0x74. rt nav to the stairs exit (39,12,1,2) worked and rt route then left the inn; inntrip.sh walks the stairs with rt nav on DS."
+  ],
+  "limits": [
+    "One KO of one member (Marle) at a time with no in-battle revival; Revive items, KOs at game over, escapes and scripted battles remain open.",
+    "The save never holds 0 HP after an ordinary battle on either platform, so an HP-0 field state was not exercised; SNES behaviour with a converted HP of 0 remains unpredicted.",
+    "One level threshold per member (6 -> 7) in one encounter; current HP/MP after battles are route-specific and not compared except where declared.",
+    "Player-state profiles preserve destination progression, location, keys and events; no new ownership follows from this block.",
+    "Raw saves, captures, screenshots and helpers remain ignored under local-data/."
+  ]
+}

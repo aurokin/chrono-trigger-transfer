@@ -1,0 +1,4037 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "ko-growth-snes-n1",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/ko-growth-20260930/inputs/snes-native-start.srm",
+        "sha256": "cf4faee0b372a0e01f29fd5349bc0b9227d7807b2231666c1eb48e643ba4f489",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-n1/captures/boot-0/location.bin",
+            "sha256": "d41d4e8d6d1a94dac30c927c5b21d7c7e29328045f76976f3bf60c81cc873d6f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-n1/captures/boot-0/inventory.bin",
+            "sha256": "701fc9b09b066eb7f639da3c6c859afed64b7ac2961b1630c125b127079419d0"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-n1/captures/boot-0/characters.bin",
+            "sha256": "222a5d00170b5decf9e310de387c1a34cc4402bbacab67e23d1bbe3dd89e6898"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-n1/captures/boot-0/roster.bin",
+            "sha256": "b259768124fda2cc817655d95cd82c4179c00807332f9740d39dbe5e2be12d76"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-n1/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-n1/captures/boot-0/events.bin",
+            "sha256": "9f17a706844dd3468642fde6c842ffd80f417cb2b83a99b0eb4fb37063fef424"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-n1/captures/boot-0/gold.bin",
+            "sha256": "fd92beb6bb528d7e18e66ed6a46cb2087593ec83acaeab05810b681276414ea9"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-n1/captures/boot-0/names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-n1/captures/boot-0/techs.bin",
+            "sha256": "3ec142a1ecf99b937ecc4dfac7ea3d150f92ca6e1290f49652171a4acb6f08c2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-n1/captures/boot-0/save_count.bin",
+            "sha256": "dc0e9c3658a1a3ed1ec94274d8b19925c93e1abb7ddba294923ad9bde30f8cb8"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "initial load of an existing or converted save",
+        "session": "local-data/runtime-probe/ko-growth-20260930/snes-n1",
+        "parent": null
+      }
+    },
+    {
+      "id": "ko-growth-snes-n2",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/ko-growth-20260930/snes-n1/frozen/pre.srm",
+        "sha256": "ca977dad4ec80f66625bc2284c984332be5fd96128dba89467313583109ab13a",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-n2/captures/boot-0/location.bin",
+            "sha256": "d41d4e8d6d1a94dac30c927c5b21d7c7e29328045f76976f3bf60c81cc873d6f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-n2/captures/boot-0/inventory.bin",
+            "sha256": "701fc9b09b066eb7f639da3c6c859afed64b7ac2961b1630c125b127079419d0"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-n2/captures/boot-0/characters.bin",
+            "sha256": "6642b07c1b032ea944be0d6789f2d3adfd35c96f05bce899b0b4f3b18dd287ad"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-n2/captures/boot-0/roster.bin",
+            "sha256": "b259768124fda2cc817655d95cd82c4179c00807332f9740d39dbe5e2be12d76"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-n2/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-n2/captures/boot-0/events.bin",
+            "sha256": "9f17a706844dd3468642fde6c842ffd80f417cb2b83a99b0eb4fb37063fef424"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-n2/captures/boot-0/gold.bin",
+            "sha256": "fd92beb6bb528d7e18e66ed6a46cb2087593ec83acaeab05810b681276414ea9"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-n2/captures/boot-0/names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-n2/captures/boot-0/techs.bin",
+            "sha256": "3ec142a1ecf99b937ecc4dfac7ea3d150f92ca6e1290f49652171a4acb6f08c2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-n2/captures/boot-0/save_count.bin",
+            "sha256": "c555eab45d08845ae9f10d452a99bfcb06f74a50b988fe7e48dd323789b88ee3"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/ko-growth-20260930/snes-n2",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/ko-growth-20260930/snes-n1",
+          "frozen": "pre",
+          "sha256": "ca977dad4ec80f66625bc2284c984332be5fd96128dba89467313583109ab13a"
+        }
+      }
+    },
+    {
+      "id": "ko-growth-snes-n3",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/ko-growth-20260930/snes-n2/frozen/ko.srm",
+        "sha256": "00117004e63e8dfd35acda479e90d9a9696e4fddb159a363f1ea0ee1edb942cd",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-n3/captures/boot-0/location.bin",
+            "sha256": "d41d4e8d6d1a94dac30c927c5b21d7c7e29328045f76976f3bf60c81cc873d6f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-n3/captures/boot-0/inventory.bin",
+            "sha256": "701fc9b09b066eb7f639da3c6c859afed64b7ac2961b1630c125b127079419d0"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-n3/captures/boot-0/characters.bin",
+            "sha256": "b2f1d7ca0cb2773df6f80a7ff6d946c3b89cc9e8439990e80a61b3a8ad596a5e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-n3/captures/boot-0/roster.bin",
+            "sha256": "b259768124fda2cc817655d95cd82c4179c00807332f9740d39dbe5e2be12d76"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-n3/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-n3/captures/boot-0/events.bin",
+            "sha256": "9f17a706844dd3468642fde6c842ffd80f417cb2b83a99b0eb4fb37063fef424"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-n3/captures/boot-0/gold.bin",
+            "sha256": "43d21f859c5dfbf43d39ee193341c1b01eab9e994b70df2f6edae79aefd41524"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-n3/captures/boot-0/names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-n3/captures/boot-0/techs.bin",
+            "sha256": "9ba30dd3f535b36cbf5ab921668ae4efa79e25853583783b719140a6df05d496"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-n3/captures/boot-0/save_count.bin",
+            "sha256": "4a64a107f0cb32536e5bce6c98c393db21cca7f4ea187ba8c4dca8b51d4ea80a"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/ko-growth-20260930/snes-n3",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/ko-growth-20260930/snes-n2",
+          "frozen": "ko",
+          "sha256": "00117004e63e8dfd35acda479e90d9a9696e4fddb159a363f1ea0ee1edb942cd"
+        }
+      }
+    },
+    {
+      "id": "ko-growth-snes-n4",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/ko-growth-20260930/snes-n3/frozen/revived.srm",
+        "sha256": "f9316d63dd55b77bc71f0d300187b4cd84ab48c032378fff91f31ea59b95587d",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-n4/captures/boot-0/location.bin",
+            "sha256": "af407705c94ce0c8f00dc176f0ad791a54733cb7d4391d18f4a14086cca9a0dc"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-n4/captures/boot-0/inventory.bin",
+            "sha256": "701fc9b09b066eb7f639da3c6c859afed64b7ac2961b1630c125b127079419d0"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-n4/captures/boot-0/characters.bin",
+            "sha256": "0c338b7db75ad4849579443a2391fda56cb1b442d79ab9f50ed0dd3c72c33007"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-n4/captures/boot-0/roster.bin",
+            "sha256": "b259768124fda2cc817655d95cd82c4179c00807332f9740d39dbe5e2be12d76"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-n4/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-n4/captures/boot-0/events.bin",
+            "sha256": "49c72ddc817fc66e480847254ce4792110bcda15202e115c33238c00d76bf132"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-n4/captures/boot-0/gold.bin",
+            "sha256": "e5c54e79278f83414b71f42878d4bb61f82969f22d23ac89c5be1e838c64d945"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-n4/captures/boot-0/names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-n4/captures/boot-0/techs.bin",
+            "sha256": "9ba30dd3f535b36cbf5ab921668ae4efa79e25853583783b719140a6df05d496"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-n4/captures/boot-0/save_count.bin",
+            "sha256": "f299791cddd3d6664f6670842812ef6053eb6501bd6282a476bbbf3ee91e750c"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/ko-growth-20260930/snes-n4",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/ko-growth-20260930/snes-n3",
+          "frozen": "revived",
+          "sha256": "f9316d63dd55b77bc71f0d300187b4cd84ab48c032378fff91f31ea59b95587d"
+        }
+      }
+    },
+    {
+      "id": "ko-growth-snes-n5",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/ko-growth-20260930/snes-n4/frozen/growth.srm",
+        "sha256": "c48c816ec34616ad13a83a9aa1b2126d77fbb670a771699b9f193c4dcc48475d",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-n5/captures/boot-0/location.bin",
+            "sha256": "d41d4e8d6d1a94dac30c927c5b21d7c7e29328045f76976f3bf60c81cc873d6f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-n5/captures/boot-0/inventory.bin",
+            "sha256": "701fc9b09b066eb7f639da3c6c859afed64b7ac2961b1630c125b127079419d0"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-n5/captures/boot-0/characters.bin",
+            "sha256": "37f2fd11cd5565c610fb77f2d199668b7ea2892e6a0f659566b2e027d43532d0"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-n5/captures/boot-0/roster.bin",
+            "sha256": "b259768124fda2cc817655d95cd82c4179c00807332f9740d39dbe5e2be12d76"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-n5/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-n5/captures/boot-0/events.bin",
+            "sha256": "49c72ddc817fc66e480847254ce4792110bcda15202e115c33238c00d76bf132"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-n5/captures/boot-0/gold.bin",
+            "sha256": "580b04b453faa6dba98b52babf866e93bda5c143cab94fcc28bc7e7ad397f823"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-n5/captures/boot-0/names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-n5/captures/boot-0/techs.bin",
+            "sha256": "9ba30dd3f535b36cbf5ab921668ae4efa79e25853583783b719140a6df05d496"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-n5/captures/boot-0/save_count.bin",
+            "sha256": "ab897fbdedfa502b2d839b6a56100887dccdc507555c282e59589e06300a62e2"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/ko-growth-20260930/snes-n5",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/ko-growth-20260930/snes-n4",
+          "frozen": "growth",
+          "sha256": "c48c816ec34616ad13a83a9aa1b2126d77fbb670a771699b9f193c4dcc48475d"
+        }
+      }
+    },
+    {
+      "id": "ko-growth-snes-n6",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/ko-growth-20260930/snes-n5/frozen/post.srm",
+        "sha256": "071cab2105e0e6310431883ed994bec05944ac00e8f06636332f00024e6ea8ec",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-n6/captures/boot-0/location.bin",
+            "sha256": "d41d4e8d6d1a94dac30c927c5b21d7c7e29328045f76976f3bf60c81cc873d6f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-n6/captures/boot-0/inventory.bin",
+            "sha256": "701fc9b09b066eb7f639da3c6c859afed64b7ac2961b1630c125b127079419d0"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-n6/captures/boot-0/characters.bin",
+            "sha256": "0fc76480252ca1f5acc2ebb86c9dad559f77f86b37e440c8f26fadbef6edd12a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-n6/captures/boot-0/roster.bin",
+            "sha256": "b259768124fda2cc817655d95cd82c4179c00807332f9740d39dbe5e2be12d76"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-n6/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-n6/captures/boot-0/events.bin",
+            "sha256": "49c72ddc817fc66e480847254ce4792110bcda15202e115c33238c00d76bf132"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-n6/captures/boot-0/gold.bin",
+            "sha256": "1324b7f489d3192cca81224cefe3e00b1de285ac59ca568d19a668e4274eff07"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-n6/captures/boot-0/names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-n6/captures/boot-0/techs.bin",
+            "sha256": "9ba30dd3f535b36cbf5ab921668ae4efa79e25853583783b719140a6df05d496"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-n6/captures/boot-0/save_count.bin",
+            "sha256": "83891d7fe85c33e52c8b4e5814c92fb6a3b9467299200538a6babaa8b452d879"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/ko-growth-20260930/snes-n6",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/ko-growth-20260930/snes-n5",
+          "frozen": "post",
+          "sha256": "071cab2105e0e6310431883ed994bec05944ac00e8f06636332f00024e6ea8ec"
+        }
+      }
+    },
+    {
+      "id": "ko-growth-ds-n1",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/ko-growth-20260930/inputs/ds-native-start.sav",
+        "sha256": "ce69db4af7f1d1e717f24da7dace609f9f7c1194bd3a7800297badf8a82bbd9b",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-n1/captures/boot-0/events.bin",
+            "sha256": "d4cde2f1b3633ed4931ea37654bdbebefb099f6915da458b233aaa02d0645566"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-n1/captures/boot-0/locals.bin",
+            "sha256": "0aba33ffefa4a38d3e530f1dc6848ef404071cf0ca726c065f2cde7701ea5c12"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-n1/captures/boot-0/location_primary.bin",
+            "sha256": "24bc77eab9976dd9ed9f7641fe7141f2a7aae5996cec10ef4d0bf79f0307df4c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-n1/captures/boot-0/location_secondary.bin",
+            "sha256": "7f1ec6807710dfe57d5a4da0e46bf92e261a0907f9fd29bebe24aa891da65bba"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-n1/captures/boot-0/location_tertiary.bin",
+            "sha256": "4efc02eae35c5e01751600b1af43fd53222950b0fe4a0aa62f1f10ff7602bd2f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-n1/captures/boot-0/roster_joined.bin",
+            "sha256": "96f5045ac544bec86092dbf4c5a2e755a02b2829097b3f9b8a6b410875de112f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-n1/captures/boot-0/inventory.bin",
+            "sha256": "4736cddb3959bab1bae7526eb460738c73370c804fd222e84fc999959f76d37e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-n1/captures/boot-0/gold.bin",
+            "sha256": "3bee86c12eacdf071d760b9744366cc1d9db9877831fe7afbe38982022cff60a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-n1/captures/boot-0/characters.bin",
+            "sha256": "c6c629ce5166a2b9c5d0168c21f4d344dc5e7d5d21e7ff5cb282d9417da8a2b5"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-n1/captures/boot-0/names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-n1/captures/boot-0/techs.bin",
+            "sha256": "9ba30dd3f535b36cbf5ab921668ae4efa79e25853583783b719140a6df05d496"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "initial load of an existing or converted save",
+        "session": "local-data/runtime-probe/ko-growth-20260930/ds-n1",
+        "parent": null
+      }
+    },
+    {
+      "id": "ko-growth-ds-n2",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/ko-growth-20260930/ds-n1/frozen/pre.sav",
+        "sha256": "f964383f341d3f30c681d9ca1344fcf982fdf860280db9d81221402fa796aa46",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-n2/captures/boot-0/events.bin",
+            "sha256": "d4cde2f1b3633ed4931ea37654bdbebefb099f6915da458b233aaa02d0645566"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-n2/captures/boot-0/locals.bin",
+            "sha256": "0aba33ffefa4a38d3e530f1dc6848ef404071cf0ca726c065f2cde7701ea5c12"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-n2/captures/boot-0/location_primary.bin",
+            "sha256": "24bc77eab9976dd9ed9f7641fe7141f2a7aae5996cec10ef4d0bf79f0307df4c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-n2/captures/boot-0/location_secondary.bin",
+            "sha256": "7f1ec6807710dfe57d5a4da0e46bf92e261a0907f9fd29bebe24aa891da65bba"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-n2/captures/boot-0/location_tertiary.bin",
+            "sha256": "4efc02eae35c5e01751600b1af43fd53222950b0fe4a0aa62f1f10ff7602bd2f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-n2/captures/boot-0/roster_joined.bin",
+            "sha256": "96f5045ac544bec86092dbf4c5a2e755a02b2829097b3f9b8a6b410875de112f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-n2/captures/boot-0/inventory.bin",
+            "sha256": "4736cddb3959bab1bae7526eb460738c73370c804fd222e84fc999959f76d37e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-n2/captures/boot-0/gold.bin",
+            "sha256": "3bee86c12eacdf071d760b9744366cc1d9db9877831fe7afbe38982022cff60a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-n2/captures/boot-0/characters.bin",
+            "sha256": "c6c629ce5166a2b9c5d0168c21f4d344dc5e7d5d21e7ff5cb282d9417da8a2b5"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-n2/captures/boot-0/names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-n2/captures/boot-0/techs.bin",
+            "sha256": "9ba30dd3f535b36cbf5ab921668ae4efa79e25853583783b719140a6df05d496"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/ko-growth-20260930/ds-n2",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/ko-growth-20260930/ds-n1",
+          "frozen": "pre",
+          "sha256": "f964383f341d3f30c681d9ca1344fcf982fdf860280db9d81221402fa796aa46"
+        }
+      }
+    },
+    {
+      "id": "ko-growth-ds-n3",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/ko-growth-20260930/ds-n2/frozen/ko.sav",
+        "sha256": "3d0e8d478e162d955f89af1d3581a3d222be6e1d36e14294837c3205adfc7c85",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-n3/captures/boot-0/events.bin",
+            "sha256": "d4cde2f1b3633ed4931ea37654bdbebefb099f6915da458b233aaa02d0645566"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-n3/captures/boot-0/locals.bin",
+            "sha256": "0aba33ffefa4a38d3e530f1dc6848ef404071cf0ca726c065f2cde7701ea5c12"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-n3/captures/boot-0/location_primary.bin",
+            "sha256": "24bc77eab9976dd9ed9f7641fe7141f2a7aae5996cec10ef4d0bf79f0307df4c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-n3/captures/boot-0/location_secondary.bin",
+            "sha256": "7f1ec6807710dfe57d5a4da0e46bf92e261a0907f9fd29bebe24aa891da65bba"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-n3/captures/boot-0/location_tertiary.bin",
+            "sha256": "4efc02eae35c5e01751600b1af43fd53222950b0fe4a0aa62f1f10ff7602bd2f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-n3/captures/boot-0/roster_joined.bin",
+            "sha256": "96f5045ac544bec86092dbf4c5a2e755a02b2829097b3f9b8a6b410875de112f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-n3/captures/boot-0/inventory.bin",
+            "sha256": "4736cddb3959bab1bae7526eb460738c73370c804fd222e84fc999959f76d37e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-n3/captures/boot-0/gold.bin",
+            "sha256": "163f51a5bc4ca5a513f471be58459edbf3e276fc9c0429e96d0f585382889eef"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-n3/captures/boot-0/characters.bin",
+            "sha256": "2032562ab54b648011485b87c1655f8bdead2695e65eb85b9dc08c2149df2cc4"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-n3/captures/boot-0/names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-n3/captures/boot-0/techs.bin",
+            "sha256": "9ba30dd3f535b36cbf5ab921668ae4efa79e25853583783b719140a6df05d496"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/ko-growth-20260930/ds-n3",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/ko-growth-20260930/ds-n2",
+          "frozen": "ko",
+          "sha256": "3d0e8d478e162d955f89af1d3581a3d222be6e1d36e14294837c3205adfc7c85"
+        }
+      }
+    },
+    {
+      "id": "ko-growth-ds-n4",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/ko-growth-20260930/ds-n3/frozen/revived.sav",
+        "sha256": "45bf72d0ea52376c2b4f0a2d21fcdb994fd398ddbdd7304290f11db0dd41fdaf",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-n4/captures/boot-0/events.bin",
+            "sha256": "d4cde2f1b3633ed4931ea37654bdbebefb099f6915da458b233aaa02d0645566"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-n4/captures/boot-0/locals.bin",
+            "sha256": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-n4/captures/boot-0/location_primary.bin",
+            "sha256": "ff5dc06bd727cc2b69c61f355a371ab23182154dc70c6c58aacf02c60f666d58"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-n4/captures/boot-0/location_secondary.bin",
+            "sha256": "85bce14062f6137f55032c45694d24b67cb8a91775a7efdc991a58d1db86babf"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-n4/captures/boot-0/location_tertiary.bin",
+            "sha256": "42dca9b8f7c5641503f0c6cfc67e2d67e518a306103eaaebe10e5153109ec069"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-n4/captures/boot-0/roster_joined.bin",
+            "sha256": "96f5045ac544bec86092dbf4c5a2e755a02b2829097b3f9b8a6b410875de112f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-n4/captures/boot-0/inventory.bin",
+            "sha256": "4736cddb3959bab1bae7526eb460738c73370c804fd222e84fc999959f76d37e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-n4/captures/boot-0/gold.bin",
+            "sha256": "b5fbbc53d6f6065cd0fa96e466074f8edd56b1baa2b79cad323f9116655e64d5"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-n4/captures/boot-0/characters.bin",
+            "sha256": "aafdf8db4cbb97b55f63c603c44545002de8319dbb9e046dc5533d7043ce9b7d"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-n4/captures/boot-0/names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-n4/captures/boot-0/techs.bin",
+            "sha256": "9ba30dd3f535b36cbf5ab921668ae4efa79e25853583783b719140a6df05d496"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/ko-growth-20260930/ds-n4",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/ko-growth-20260930/ds-n3",
+          "frozen": "revived",
+          "sha256": "45bf72d0ea52376c2b4f0a2d21fcdb994fd398ddbdd7304290f11db0dd41fdaf"
+        }
+      }
+    },
+    {
+      "id": "ko-growth-ds-n5",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/ko-growth-20260930/ds-n4/frozen/growth.sav",
+        "sha256": "d20afbf3b44d8545d114f033aca9fc7d5ebd331a6e31299e3ce5a9fcf1ee99f7",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-n5/captures/boot-0/events.bin",
+            "sha256": "d4cde2f1b3633ed4931ea37654bdbebefb099f6915da458b233aaa02d0645566"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-n5/captures/boot-0/locals.bin",
+            "sha256": "0aba33ffefa4a38d3e530f1dc6848ef404071cf0ca726c065f2cde7701ea5c12"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-n5/captures/boot-0/location_primary.bin",
+            "sha256": "24bc77eab9976dd9ed9f7641fe7141f2a7aae5996cec10ef4d0bf79f0307df4c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-n5/captures/boot-0/location_secondary.bin",
+            "sha256": "7f1ec6807710dfe57d5a4da0e46bf92e261a0907f9fd29bebe24aa891da65bba"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-n5/captures/boot-0/location_tertiary.bin",
+            "sha256": "4efc02eae35c5e01751600b1af43fd53222950b0fe4a0aa62f1f10ff7602bd2f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-n5/captures/boot-0/roster_joined.bin",
+            "sha256": "96f5045ac544bec86092dbf4c5a2e755a02b2829097b3f9b8a6b410875de112f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-n5/captures/boot-0/inventory.bin",
+            "sha256": "4736cddb3959bab1bae7526eb460738c73370c804fd222e84fc999959f76d37e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-n5/captures/boot-0/gold.bin",
+            "sha256": "a9cab4accb10634b8d4c14e128005a84cc0557459988c1e5b07d5248335eb9f1"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-n5/captures/boot-0/characters.bin",
+            "sha256": "74d2764c73a3d841d6081f6f9b56a91e7df563a5c5fad475c72b003c5b821a3b"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-n5/captures/boot-0/names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-n5/captures/boot-0/techs.bin",
+            "sha256": "9ba30dd3f535b36cbf5ab921668ae4efa79e25853583783b719140a6df05d496"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/ko-growth-20260930/ds-n5",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/ko-growth-20260930/ds-n4",
+          "frozen": "growth",
+          "sha256": "d20afbf3b44d8545d114f033aca9fc7d5ebd331a6e31299e3ce5a9fcf1ee99f7"
+        }
+      }
+    },
+    {
+      "id": "ko-growth-ds-n6",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/ko-growth-20260930/ds-n5/frozen/post.sav",
+        "sha256": "5abacfb813209f88ba2954a5e09c5770c5c17563b8f8b70b29c4cb090b82b90e",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-n6/captures/boot-0/events.bin",
+            "sha256": "d4cde2f1b3633ed4931ea37654bdbebefb099f6915da458b233aaa02d0645566"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-n6/captures/boot-0/locals.bin",
+            "sha256": "0aba33ffefa4a38d3e530f1dc6848ef404071cf0ca726c065f2cde7701ea5c12"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-n6/captures/boot-0/location_primary.bin",
+            "sha256": "24bc77eab9976dd9ed9f7641fe7141f2a7aae5996cec10ef4d0bf79f0307df4c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-n6/captures/boot-0/location_secondary.bin",
+            "sha256": "7f1ec6807710dfe57d5a4da0e46bf92e261a0907f9fd29bebe24aa891da65bba"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-n6/captures/boot-0/location_tertiary.bin",
+            "sha256": "4efc02eae35c5e01751600b1af43fd53222950b0fe4a0aa62f1f10ff7602bd2f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-n6/captures/boot-0/roster_joined.bin",
+            "sha256": "96f5045ac544bec86092dbf4c5a2e755a02b2829097b3f9b8a6b410875de112f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-n6/captures/boot-0/inventory.bin",
+            "sha256": "4736cddb3959bab1bae7526eb460738c73370c804fd222e84fc999959f76d37e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-n6/captures/boot-0/gold.bin",
+            "sha256": "6f6bb602dec4a44e84debe18ff19bc7ca94fc0ad8d37eaa6e5f219872a9652fe"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-n6/captures/boot-0/characters.bin",
+            "sha256": "b6fd1b04088a550896696cbb22ea861fe614012e0077b47ad1c593ae1c86fc4f"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-n6/captures/boot-0/names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-n6/captures/boot-0/techs.bin",
+            "sha256": "9ba30dd3f535b36cbf5ab921668ae4efa79e25853583783b719140a6df05d496"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/ko-growth-20260930/ds-n6",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/ko-growth-20260930/ds-n5",
+          "frozen": "post",
+          "sha256": "5abacfb813209f88ba2954a5e09c5770c5c17563b8f8b70b29c4cb090b82b90e"
+        }
+      }
+    },
+    {
+      "id": "ko-growth-ds-d1",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/ko-growth-20260930/conversions/direct-snes-to-ds.sav",
+        "sha256": "5d0301de08824a8375141c080cb32629bab58b0a285532d97eb8820d83e3b05b",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-d1/captures/boot-0/events.bin",
+            "sha256": "222503686c631b432bb9e1843a5e5af876dc24938ad7fbcabbd7c5f235065bf6"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-d1/captures/boot-0/locals.bin",
+            "sha256": "25056d5c88a903cc3f67fb4d2f03e440418139681d1b3f9b5ff71af8ec974fc9"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-d1/captures/boot-0/location_primary.bin",
+            "sha256": "b5e1ef55fa2158ea434bba402536464813e20100fbd9ac4681ce54c6bcd8ef52"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-d1/captures/boot-0/location_secondary.bin",
+            "sha256": "566087de31eb0f6e72df1c4b982ece6da9745f96f31b7fcbef6542f1ac1f2da5"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-d1/captures/boot-0/location_tertiary.bin",
+            "sha256": "b9de201ec4eddf7fa8694be8b0086f2d8647563c1ea7454ca9bd3e677f89648e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-d1/captures/boot-0/roster_joined.bin",
+            "sha256": "96f5045ac544bec86092dbf4c5a2e755a02b2829097b3f9b8a6b410875de112f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-d1/captures/boot-0/inventory.bin",
+            "sha256": "8ca94de908f1d335a538f5b69d8858f3a24039ebc5b39b9743cd43fbe27f1414"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-d1/captures/boot-0/gold.bin",
+            "sha256": "2247002c9efe5e9761f1d0ad39d7c375fca1dc72420a2a0837e16f096b26624e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-d1/captures/boot-0/characters.bin",
+            "sha256": "e6fb268e9e2e1c3b8f7e5a9632b01787877979314941210337d1737703b3cb64"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-d1/captures/boot-0/names.bin",
+            "sha256": "156144b92611aa364bfcb367107b383fe41192bfa3ebc06f1c2e1be31a0c2198"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-d1/captures/boot-0/techs.bin",
+            "sha256": "9ba30dd3f535b36cbf5ab921668ae4efa79e25853583783b719140a6df05d496"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "initial load of an existing or converted save",
+        "session": "local-data/runtime-probe/ko-growth-20260930/ds-d1",
+        "parent": null
+      }
+    },
+    {
+      "id": "ko-growth-ds-d2",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/ko-growth-20260930/ds-d1/frozen/immediate.sav",
+        "sha256": "563f0bedead0cb900a1c3c8711945c8bdac5b54cd15f4779fbdf3ede74695649",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-d2/captures/boot-0/events.bin",
+            "sha256": "222503686c631b432bb9e1843a5e5af876dc24938ad7fbcabbd7c5f235065bf6"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-d2/captures/boot-0/locals.bin",
+            "sha256": "25056d5c88a903cc3f67fb4d2f03e440418139681d1b3f9b5ff71af8ec974fc9"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-d2/captures/boot-0/location_primary.bin",
+            "sha256": "b5e1ef55fa2158ea434bba402536464813e20100fbd9ac4681ce54c6bcd8ef52"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-d2/captures/boot-0/location_secondary.bin",
+            "sha256": "566087de31eb0f6e72df1c4b982ece6da9745f96f31b7fcbef6542f1ac1f2da5"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-d2/captures/boot-0/location_tertiary.bin",
+            "sha256": "b9de201ec4eddf7fa8694be8b0086f2d8647563c1ea7454ca9bd3e677f89648e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-d2/captures/boot-0/roster_joined.bin",
+            "sha256": "96f5045ac544bec86092dbf4c5a2e755a02b2829097b3f9b8a6b410875de112f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-d2/captures/boot-0/inventory.bin",
+            "sha256": "8ca94de908f1d335a538f5b69d8858f3a24039ebc5b39b9743cd43fbe27f1414"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-d2/captures/boot-0/gold.bin",
+            "sha256": "2247002c9efe5e9761f1d0ad39d7c375fca1dc72420a2a0837e16f096b26624e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-d2/captures/boot-0/characters.bin",
+            "sha256": "e6fb268e9e2e1c3b8f7e5a9632b01787877979314941210337d1737703b3cb64"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-d2/captures/boot-0/names.bin",
+            "sha256": "156144b92611aa364bfcb367107b383fe41192bfa3ebc06f1c2e1be31a0c2198"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-d2/captures/boot-0/techs.bin",
+            "sha256": "9ba30dd3f535b36cbf5ab921668ae4efa79e25853583783b719140a6df05d496"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/ko-growth-20260930/ds-d2",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/ko-growth-20260930/ds-d1",
+          "frozen": "immediate",
+          "sha256": "563f0bedead0cb900a1c3c8711945c8bdac5b54cd15f4779fbdf3ede74695649"
+        }
+      }
+    },
+    {
+      "id": "ko-growth-ds-d3",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/ko-growth-20260930/ds-d2/frozen/revived.sav",
+        "sha256": "e466e75ca587b58183ff673e622a74ddd59fb35c113416a8563b2a4438e77980",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-d3/captures/boot-0/events.bin",
+            "sha256": "222503686c631b432bb9e1843a5e5af876dc24938ad7fbcabbd7c5f235065bf6"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-d3/captures/boot-0/locals.bin",
+            "sha256": "8f73c0be286b1125075ada8be1878ad312dee58d04b56854759ba264d1a2af95"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-d3/captures/boot-0/location_primary.bin",
+            "sha256": "ff5dc06bd727cc2b69c61f355a371ab23182154dc70c6c58aacf02c60f666d58"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-d3/captures/boot-0/location_secondary.bin",
+            "sha256": "85bce14062f6137f55032c45694d24b67cb8a91775a7efdc991a58d1db86babf"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-d3/captures/boot-0/location_tertiary.bin",
+            "sha256": "42dca9b8f7c5641503f0c6cfc67e2d67e518a306103eaaebe10e5153109ec069"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-d3/captures/boot-0/roster_joined.bin",
+            "sha256": "96f5045ac544bec86092dbf4c5a2e755a02b2829097b3f9b8a6b410875de112f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-d3/captures/boot-0/inventory.bin",
+            "sha256": "8ca94de908f1d335a538f5b69d8858f3a24039ebc5b39b9743cd43fbe27f1414"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-d3/captures/boot-0/gold.bin",
+            "sha256": "8c233d1c580ec72c5057e8be170b9a022d64806d44b4d29815dab7334e710571"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-d3/captures/boot-0/characters.bin",
+            "sha256": "540a46de7dd44ef9a6124fd5e28e75218191cac1a685d7d8d6aff5bf02a52c51"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-d3/captures/boot-0/names.bin",
+            "sha256": "156144b92611aa364bfcb367107b383fe41192bfa3ebc06f1c2e1be31a0c2198"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-d3/captures/boot-0/techs.bin",
+            "sha256": "9ba30dd3f535b36cbf5ab921668ae4efa79e25853583783b719140a6df05d496"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/ko-growth-20260930/ds-d3",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/ko-growth-20260930/ds-d2",
+          "frozen": "revived",
+          "sha256": "e466e75ca587b58183ff673e622a74ddd59fb35c113416a8563b2a4438e77980"
+        }
+      }
+    },
+    {
+      "id": "ko-growth-ds-d4",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/ko-growth-20260930/ds-d3/frozen/growth.sav",
+        "sha256": "82aefcb7f1bede10e03eebfab72b95c9a4cf231a8fb6677ae247e0eb1fa69bc9",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-d4/captures/boot-0/events.bin",
+            "sha256": "d4cde2f1b3633ed4931ea37654bdbebefb099f6915da458b233aaa02d0645566"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-d4/captures/boot-0/locals.bin",
+            "sha256": "0aba33ffefa4a38d3e530f1dc6848ef404071cf0ca726c065f2cde7701ea5c12"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-d4/captures/boot-0/location_primary.bin",
+            "sha256": "24bc77eab9976dd9ed9f7641fe7141f2a7aae5996cec10ef4d0bf79f0307df4c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-d4/captures/boot-0/location_secondary.bin",
+            "sha256": "7f1ec6807710dfe57d5a4da0e46bf92e261a0907f9fd29bebe24aa891da65bba"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-d4/captures/boot-0/location_tertiary.bin",
+            "sha256": "4efc02eae35c5e01751600b1af43fd53222950b0fe4a0aa62f1f10ff7602bd2f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-d4/captures/boot-0/roster_joined.bin",
+            "sha256": "96f5045ac544bec86092dbf4c5a2e755a02b2829097b3f9b8a6b410875de112f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-d4/captures/boot-0/inventory.bin",
+            "sha256": "8ca94de908f1d335a538f5b69d8858f3a24039ebc5b39b9743cd43fbe27f1414"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-d4/captures/boot-0/gold.bin",
+            "sha256": "87399988318f09b7ac059ff130d6cd1f19da0d0e7feb3f2aba22a56898c89b3f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-d4/captures/boot-0/characters.bin",
+            "sha256": "b00b6224b4c0262785dbe8c39206e8fd402e8e240b25b037ee46e26129b774fb"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-d4/captures/boot-0/names.bin",
+            "sha256": "156144b92611aa364bfcb367107b383fe41192bfa3ebc06f1c2e1be31a0c2198"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-d4/captures/boot-0/techs.bin",
+            "sha256": "9ba30dd3f535b36cbf5ab921668ae4efa79e25853583783b719140a6df05d496"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/ko-growth-20260930/ds-d4",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/ko-growth-20260930/ds-d3",
+          "frozen": "growth",
+          "sha256": "82aefcb7f1bede10e03eebfab72b95c9a4cf231a8fb6677ae247e0eb1fa69bc9"
+        }
+      }
+    },
+    {
+      "id": "ko-growth-snes-d1",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/ko-growth-20260930/conversions/direct-ds-to-snes.srm",
+        "sha256": "855610aa244593a3e41629275a42a6fc9f53ac2634818638ce21be7b8fcfab4e",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-d1/captures/boot-0/location.bin",
+            "sha256": "d41d4e8d6d1a94dac30c927c5b21d7c7e29328045f76976f3bf60c81cc873d6f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-d1/captures/boot-0/inventory.bin",
+            "sha256": "b50d032cc808850aee3be2967d3576742b65d205955e2d16083bb851d68b8821"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-d1/captures/boot-0/characters.bin",
+            "sha256": "fffd257cdbc591c1445bb6ddaf3931ea0f9acdfba0e153d84765265b90e06cba"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-d1/captures/boot-0/roster.bin",
+            "sha256": "b259768124fda2cc817655d95cd82c4179c00807332f9740d39dbe5e2be12d76"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-d1/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-d1/captures/boot-0/events.bin",
+            "sha256": "82a8a3e85476b7aed64a21008e1c5520420ed5bb066ed5ce67b4b18c19c25b0f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-d1/captures/boot-0/gold.bin",
+            "sha256": "500dc7ecdb6b76295ac250bd968e8e852e57589cd77c156a6f77520320866067"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-d1/captures/boot-0/names.bin",
+            "sha256": "c5ee6abae92a2eeda5e5dcd57152a35d1762963f2146a05bcaed47c04fb46663"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-d1/captures/boot-0/techs.bin",
+            "sha256": "9ba30dd3f535b36cbf5ab921668ae4efa79e25853583783b719140a6df05d496"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-d1/captures/boot-0/save_count.bin",
+            "sha256": "f299791cddd3d6664f6670842812ef6053eb6501bd6282a476bbbf3ee91e750c"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "initial load of an existing or converted save",
+        "session": "local-data/runtime-probe/ko-growth-20260930/snes-d1",
+        "parent": null
+      }
+    },
+    {
+      "id": "ko-growth-snes-d2",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/ko-growth-20260930/snes-d1/frozen/immediate.srm",
+        "sha256": "d4704d1f86c1a3bfdfb47572bd77141b3c90fd7dc3ae07224c1de8ba19738e6b",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-d2/captures/boot-0/location.bin",
+            "sha256": "d41d4e8d6d1a94dac30c927c5b21d7c7e29328045f76976f3bf60c81cc873d6f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-d2/captures/boot-0/inventory.bin",
+            "sha256": "b50d032cc808850aee3be2967d3576742b65d205955e2d16083bb851d68b8821"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-d2/captures/boot-0/characters.bin",
+            "sha256": "fffd257cdbc591c1445bb6ddaf3931ea0f9acdfba0e153d84765265b90e06cba"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-d2/captures/boot-0/roster.bin",
+            "sha256": "b259768124fda2cc817655d95cd82c4179c00807332f9740d39dbe5e2be12d76"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-d2/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-d2/captures/boot-0/events.bin",
+            "sha256": "82a8a3e85476b7aed64a21008e1c5520420ed5bb066ed5ce67b4b18c19c25b0f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-d2/captures/boot-0/gold.bin",
+            "sha256": "500dc7ecdb6b76295ac250bd968e8e852e57589cd77c156a6f77520320866067"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-d2/captures/boot-0/names.bin",
+            "sha256": "c5ee6abae92a2eeda5e5dcd57152a35d1762963f2146a05bcaed47c04fb46663"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-d2/captures/boot-0/techs.bin",
+            "sha256": "9ba30dd3f535b36cbf5ab921668ae4efa79e25853583783b719140a6df05d496"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-d2/captures/boot-0/save_count.bin",
+            "sha256": "ab897fbdedfa502b2d839b6a56100887dccdc507555c282e59589e06300a62e2"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/ko-growth-20260930/snes-d2",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/ko-growth-20260930/snes-d1",
+          "frozen": "immediate",
+          "sha256": "d4704d1f86c1a3bfdfb47572bd77141b3c90fd7dc3ae07224c1de8ba19738e6b"
+        }
+      }
+    },
+    {
+      "id": "ko-growth-snes-d3",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/ko-growth-20260930/snes-d2/frozen/revived.srm",
+        "sha256": "55387a7462e448fb703d7867dbcaefc467213690b397a363b7b04eaa7c1dbe56",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-d3/captures/boot-0/location.bin",
+            "sha256": "af407705c94ce0c8f00dc176f0ad791a54733cb7d4391d18f4a14086cca9a0dc"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-d3/captures/boot-0/inventory.bin",
+            "sha256": "b50d032cc808850aee3be2967d3576742b65d205955e2d16083bb851d68b8821"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-d3/captures/boot-0/characters.bin",
+            "sha256": "09debe6690bacfe1ee92633ec90c0699f434f1612d7cfe846fcf6f1e23dd6ab6"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-d3/captures/boot-0/roster.bin",
+            "sha256": "b259768124fda2cc817655d95cd82c4179c00807332f9740d39dbe5e2be12d76"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-d3/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-d3/captures/boot-0/events.bin",
+            "sha256": "2d9857be01389ab4468fa6b77b07f95f853b2919600a4dc180cc41ce19c21811"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-d3/captures/boot-0/gold.bin",
+            "sha256": "f09761133f650faa27157542db4c2ffefd493a38f3ad3543888fb27bc8e1bbda"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-d3/captures/boot-0/names.bin",
+            "sha256": "c5ee6abae92a2eeda5e5dcd57152a35d1762963f2146a05bcaed47c04fb46663"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-d3/captures/boot-0/techs.bin",
+            "sha256": "9ba30dd3f535b36cbf5ab921668ae4efa79e25853583783b719140a6df05d496"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-d3/captures/boot-0/save_count.bin",
+            "sha256": "83891d7fe85c33e52c8b4e5814c92fb6a3b9467299200538a6babaa8b452d879"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/ko-growth-20260930/snes-d3",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/ko-growth-20260930/snes-d2",
+          "frozen": "revived",
+          "sha256": "55387a7462e448fb703d7867dbcaefc467213690b397a363b7b04eaa7c1dbe56"
+        }
+      }
+    },
+    {
+      "id": "ko-growth-snes-d4",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/ko-growth-20260930/snes-d3/frozen/growth.srm",
+        "sha256": "ec0ff7aa42954892e3b319553c25cffa33c45ad84b754a4880e84e3dce76b496",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-d4/captures/boot-0/location.bin",
+            "sha256": "d41d4e8d6d1a94dac30c927c5b21d7c7e29328045f76976f3bf60c81cc873d6f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-d4/captures/boot-0/inventory.bin",
+            "sha256": "b50d032cc808850aee3be2967d3576742b65d205955e2d16083bb851d68b8821"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-d4/captures/boot-0/characters.bin",
+            "sha256": "7f5c10205da6a223a523feb7be62f0ea8f34079876acb4babee0eae477a33fb3"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-d4/captures/boot-0/roster.bin",
+            "sha256": "b259768124fda2cc817655d95cd82c4179c00807332f9740d39dbe5e2be12d76"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-d4/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-d4/captures/boot-0/events.bin",
+            "sha256": "49c72ddc817fc66e480847254ce4792110bcda15202e115c33238c00d76bf132"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-d4/captures/boot-0/gold.bin",
+            "sha256": "0f0a1eef9fd5bc839f2776c9f172d48221a09237c4d0e866e4c68dcf1811e6ee"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-d4/captures/boot-0/names.bin",
+            "sha256": "c5ee6abae92a2eeda5e5dcd57152a35d1762963f2146a05bcaed47c04fb46663"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-d4/captures/boot-0/techs.bin",
+            "sha256": "9ba30dd3f535b36cbf5ab921668ae4efa79e25853583783b719140a6df05d496"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-d4/captures/boot-0/save_count.bin",
+            "sha256": "2f0fd1e89b8de1d57292742ec380ea47066e307ad645f5bc3adad8a06ff58608"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/ko-growth-20260930/snes-d4",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/ko-growth-20260930/snes-d3",
+          "frozen": "growth",
+          "sha256": "ec0ff7aa42954892e3b319553c25cffa33c45ad84b754a4880e84e3dce76b496"
+        }
+      }
+    },
+    {
+      "id": "ko-growth-snes-r1",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/ko-growth-20260930/conversions/return-to-snes.srm",
+        "sha256": "0c70eede63c7b318f4dfe263db41304630bb193de21d232d1f5cfa89cb3e1159",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-r1/captures/boot-0/location.bin",
+            "sha256": "d41d4e8d6d1a94dac30c927c5b21d7c7e29328045f76976f3bf60c81cc873d6f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-r1/captures/boot-0/inventory.bin",
+            "sha256": "4c897e8a4505d9acc4cdb4fbc10c9906f7f72f406d428c7de42b835a6b04d2e9"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-r1/captures/boot-0/characters.bin",
+            "sha256": "f763e4427707f282e7f50200e84dfebf2fe5b7271132b535a4cc622d710a7ea0"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-r1/captures/boot-0/roster.bin",
+            "sha256": "b259768124fda2cc817655d95cd82c4179c00807332f9740d39dbe5e2be12d76"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-r1/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-r1/captures/boot-0/events.bin",
+            "sha256": "82a8a3e85476b7aed64a21008e1c5520420ed5bb066ed5ce67b4b18c19c25b0f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-r1/captures/boot-0/gold.bin",
+            "sha256": "580b04b453faa6dba98b52babf866e93bda5c143cab94fcc28bc7e7ad397f823"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-r1/captures/boot-0/names.bin",
+            "sha256": "98a5530c9355aedbf1469dcdcddc45b875c1c3b503669ed4d3c7d4d1ac1a081a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-r1/captures/boot-0/techs.bin",
+            "sha256": "9ba30dd3f535b36cbf5ab921668ae4efa79e25853583783b719140a6df05d496"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-r1/captures/boot-0/save_count.bin",
+            "sha256": "83891d7fe85c33e52c8b4e5814c92fb6a3b9467299200538a6babaa8b452d879"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "initial load of an existing or converted save",
+        "session": "local-data/runtime-probe/ko-growth-20260930/snes-r1",
+        "parent": null
+      }
+    },
+    {
+      "id": "ko-growth-snes-r2",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/ko-growth-20260930/snes-r1/frozen/immediate.srm",
+        "sha256": "7415ad47769ace1f82817a42ae402ae4e8a3d307e6515bd58dbf2b9752010ebd",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-r2/captures/boot-0/location.bin",
+            "sha256": "d41d4e8d6d1a94dac30c927c5b21d7c7e29328045f76976f3bf60c81cc873d6f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-r2/captures/boot-0/inventory.bin",
+            "sha256": "4c897e8a4505d9acc4cdb4fbc10c9906f7f72f406d428c7de42b835a6b04d2e9"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-r2/captures/boot-0/characters.bin",
+            "sha256": "f763e4427707f282e7f50200e84dfebf2fe5b7271132b535a4cc622d710a7ea0"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-r2/captures/boot-0/roster.bin",
+            "sha256": "b259768124fda2cc817655d95cd82c4179c00807332f9740d39dbe5e2be12d76"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-r2/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-r2/captures/boot-0/events.bin",
+            "sha256": "82a8a3e85476b7aed64a21008e1c5520420ed5bb066ed5ce67b4b18c19c25b0f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-r2/captures/boot-0/gold.bin",
+            "sha256": "580b04b453faa6dba98b52babf866e93bda5c143cab94fcc28bc7e7ad397f823"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-r2/captures/boot-0/names.bin",
+            "sha256": "98a5530c9355aedbf1469dcdcddc45b875c1c3b503669ed4d3c7d4d1ac1a081a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-r2/captures/boot-0/techs.bin",
+            "sha256": "9ba30dd3f535b36cbf5ab921668ae4efa79e25853583783b719140a6df05d496"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-r2/captures/boot-0/save_count.bin",
+            "sha256": "2f0fd1e89b8de1d57292742ec380ea47066e307ad645f5bc3adad8a06ff58608"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/ko-growth-20260930/snes-r2",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/ko-growth-20260930/snes-r1",
+          "frozen": "immediate",
+          "sha256": "7415ad47769ace1f82817a42ae402ae4e8a3d307e6515bd58dbf2b9752010ebd"
+        }
+      }
+    },
+    {
+      "id": "ko-growth-snes-r3",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/ko-growth-20260930/snes-r2/frozen/post.srm",
+        "sha256": "e7dc3873786b3f655faa5807b0864345871a0a65115fad3518652f51201c27aa",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-r3/captures/boot-0/location.bin",
+            "sha256": "d41d4e8d6d1a94dac30c927c5b21d7c7e29328045f76976f3bf60c81cc873d6f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-r3/captures/boot-0/inventory.bin",
+            "sha256": "4c897e8a4505d9acc4cdb4fbc10c9906f7f72f406d428c7de42b835a6b04d2e9"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-r3/captures/boot-0/characters.bin",
+            "sha256": "8a87669fcb34b77df3e253928821dc10684ac7e80ecf1616cb69f7422c5bd76b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-r3/captures/boot-0/roster.bin",
+            "sha256": "b259768124fda2cc817655d95cd82c4179c00807332f9740d39dbe5e2be12d76"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-r3/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-r3/captures/boot-0/events.bin",
+            "sha256": "9f17a706844dd3468642fde6c842ffd80f417cb2b83a99b0eb4fb37063fef424"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-r3/captures/boot-0/gold.bin",
+            "sha256": "1324b7f489d3192cca81224cefe3e00b1de285ac59ca568d19a668e4274eff07"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-r3/captures/boot-0/names.bin",
+            "sha256": "98a5530c9355aedbf1469dcdcddc45b875c1c3b503669ed4d3c7d4d1ac1a081a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-r3/captures/boot-0/techs.bin",
+            "sha256": "9ba30dd3f535b36cbf5ab921668ae4efa79e25853583783b719140a6df05d496"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/snes-r3/captures/boot-0/save_count.bin",
+            "sha256": "7cb7c4547cf2653590d7a9ace60cc623d25148adfbc88a89aeb0ef88da7839ba"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/ko-growth-20260930/snes-r3",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/ko-growth-20260930/snes-r2",
+          "frozen": "post",
+          "sha256": "e7dc3873786b3f655faa5807b0864345871a0a65115fad3518652f51201c27aa"
+        }
+      }
+    },
+    {
+      "id": "ko-growth-ds-r1",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/ko-growth-20260930/conversions/return-to-ds.sav",
+        "sha256": "8fd8751b0fe51b5dfc370d15911e4bbfc00077104f7fa4b86216d3b15e892391",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-r1/captures/boot-0/events.bin",
+            "sha256": "222503686c631b432bb9e1843a5e5af876dc24938ad7fbcabbd7c5f235065bf6"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-r1/captures/boot-0/locals.bin",
+            "sha256": "25056d5c88a903cc3f67fb4d2f03e440418139681d1b3f9b5ff71af8ec974fc9"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-r1/captures/boot-0/location_primary.bin",
+            "sha256": "b5e1ef55fa2158ea434bba402536464813e20100fbd9ac4681ce54c6bcd8ef52"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-r1/captures/boot-0/location_secondary.bin",
+            "sha256": "566087de31eb0f6e72df1c4b982ece6da9745f96f31b7fcbef6542f1ac1f2da5"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-r1/captures/boot-0/location_tertiary.bin",
+            "sha256": "b9de201ec4eddf7fa8694be8b0086f2d8647563c1ea7454ca9bd3e677f89648e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-r1/captures/boot-0/roster_joined.bin",
+            "sha256": "96f5045ac544bec86092dbf4c5a2e755a02b2829097b3f9b8a6b410875de112f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-r1/captures/boot-0/inventory.bin",
+            "sha256": "459c120e1a4becef6b2e133fb75b956c44fc451b0351b1b3962350a7a78131c2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-r1/captures/boot-0/gold.bin",
+            "sha256": "a9cab4accb10634b8d4c14e128005a84cc0557459988c1e5b07d5248335eb9f1"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-r1/captures/boot-0/characters.bin",
+            "sha256": "ee576461806d70a1f948843b77d7d866b1ffc7a79e157ac26998869a54591d50"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-r1/captures/boot-0/names.bin",
+            "sha256": "f877d0a13b9894306d3c35960a8f29c9c6d8635ccfdcf99123503fb00cb0cacc"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-r1/captures/boot-0/techs.bin",
+            "sha256": "9ba30dd3f535b36cbf5ab921668ae4efa79e25853583783b719140a6df05d496"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "initial load of an existing or converted save",
+        "session": "local-data/runtime-probe/ko-growth-20260930/ds-r1",
+        "parent": null
+      }
+    },
+    {
+      "id": "ko-growth-ds-r2",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/ko-growth-20260930/ds-r1/frozen/immediate.sav",
+        "sha256": "2a7dce1924ea65e51d5a5bb1631bbafc0a978de910bbeea6e261cdd431e86b8d",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-r2/captures/boot-0/events.bin",
+            "sha256": "222503686c631b432bb9e1843a5e5af876dc24938ad7fbcabbd7c5f235065bf6"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-r2/captures/boot-0/locals.bin",
+            "sha256": "25056d5c88a903cc3f67fb4d2f03e440418139681d1b3f9b5ff71af8ec974fc9"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-r2/captures/boot-0/location_primary.bin",
+            "sha256": "b5e1ef55fa2158ea434bba402536464813e20100fbd9ac4681ce54c6bcd8ef52"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-r2/captures/boot-0/location_secondary.bin",
+            "sha256": "566087de31eb0f6e72df1c4b982ece6da9745f96f31b7fcbef6542f1ac1f2da5"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-r2/captures/boot-0/location_tertiary.bin",
+            "sha256": "b9de201ec4eddf7fa8694be8b0086f2d8647563c1ea7454ca9bd3e677f89648e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-r2/captures/boot-0/roster_joined.bin",
+            "sha256": "96f5045ac544bec86092dbf4c5a2e755a02b2829097b3f9b8a6b410875de112f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-r2/captures/boot-0/inventory.bin",
+            "sha256": "459c120e1a4becef6b2e133fb75b956c44fc451b0351b1b3962350a7a78131c2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-r2/captures/boot-0/gold.bin",
+            "sha256": "a9cab4accb10634b8d4c14e128005a84cc0557459988c1e5b07d5248335eb9f1"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-r2/captures/boot-0/characters.bin",
+            "sha256": "ee576461806d70a1f948843b77d7d866b1ffc7a79e157ac26998869a54591d50"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-r2/captures/boot-0/names.bin",
+            "sha256": "f877d0a13b9894306d3c35960a8f29c9c6d8635ccfdcf99123503fb00cb0cacc"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-r2/captures/boot-0/techs.bin",
+            "sha256": "9ba30dd3f535b36cbf5ab921668ae4efa79e25853583783b719140a6df05d496"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/ko-growth-20260930/ds-r2",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/ko-growth-20260930/ds-r1",
+          "frozen": "immediate",
+          "sha256": "2a7dce1924ea65e51d5a5bb1631bbafc0a978de910bbeea6e261cdd431e86b8d"
+        }
+      }
+    },
+    {
+      "id": "ko-growth-ds-r3",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/ko-growth-20260930/ds-r2/frozen/post.sav",
+        "sha256": "eb5d342a2fb37cb91666f4e4b845985d9a8135e8e33f9b3514985d274697a493",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-r3/captures/boot-0/events.bin",
+            "sha256": "d4cde2f1b3633ed4931ea37654bdbebefb099f6915da458b233aaa02d0645566"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-r3/captures/boot-0/locals.bin",
+            "sha256": "0aba33ffefa4a38d3e530f1dc6848ef404071cf0ca726c065f2cde7701ea5c12"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-r3/captures/boot-0/location_primary.bin",
+            "sha256": "24bc77eab9976dd9ed9f7641fe7141f2a7aae5996cec10ef4d0bf79f0307df4c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-r3/captures/boot-0/location_secondary.bin",
+            "sha256": "7f1ec6807710dfe57d5a4da0e46bf92e261a0907f9fd29bebe24aa891da65bba"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-r3/captures/boot-0/location_tertiary.bin",
+            "sha256": "4efc02eae35c5e01751600b1af43fd53222950b0fe4a0aa62f1f10ff7602bd2f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-r3/captures/boot-0/roster_joined.bin",
+            "sha256": "96f5045ac544bec86092dbf4c5a2e755a02b2829097b3f9b8a6b410875de112f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-r3/captures/boot-0/inventory.bin",
+            "sha256": "459c120e1a4becef6b2e133fb75b956c44fc451b0351b1b3962350a7a78131c2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-r3/captures/boot-0/gold.bin",
+            "sha256": "6f6bb602dec4a44e84debe18ff19bc7ca94fc0ad8d37eaa6e5f219872a9652fe"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-r3/captures/boot-0/characters.bin",
+            "sha256": "619e6c343de4d5b58008e2105270b0903e2b1546a2f7911c14cecf854f358da5"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-r3/captures/boot-0/names.bin",
+            "sha256": "f877d0a13b9894306d3c35960a8f29c9c6d8635ccfdcf99123503fb00cb0cacc"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/ko-growth-20260930/ds-r3/captures/boot-0/techs.bin",
+            "sha256": "9ba30dd3f535b36cbf5ab921668ae4efa79e25853583783b719140a6df05d496"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/ko-growth-20260930/ds-r3",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/ko-growth-20260930/ds-r2",
+          "frozen": "post",
+          "sha256": "eb5d342a2fb37cb91666f4e4b845985d9a8135e8e33f9b3514985d274697a493"
+        }
+      }
+    }
+  ]
+}

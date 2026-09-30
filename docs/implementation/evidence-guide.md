@@ -43,6 +43,9 @@ contain the publishable map and expectations.
 - [Lucca growth and armor exchange](lucca-growth-armor-validation.md):
   purchased spare, two-character armor exchange and swap back, Lucca level 3 → 4,
   both direct routes and both actual returns, with a recorded failed prediction.
+- [Knocked-out member and level 7](ko-growth-validation.md): a member KO'd at
+  battle end gains no EXP/TP and is saved at 1 HP on both platforms; all three
+  members reach level 7 on every route.
 - [Power Glove accessory exchange](accessory-effect-validation.md): a
   chest-acquired accessory moved between Crono and Marle on every route, with
   recomputed stats; no accessory is sold on SNES.

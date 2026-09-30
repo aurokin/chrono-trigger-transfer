@@ -41,6 +41,7 @@ usage remains in the [operator guide](operator-guide.md).
 | Early-party techs and swords | `source_inventory` profiles | Recorded native early-party saves | Cyclone/Aura/Aura Whirl learning and use, Crono sword exchanges | As source-exact | [Early party](early-party-runtime-validation.md) |
 | Permanent strength boost | `source_inventory` profiles | Recorded boosted/unboosted Crono saves | One strength item on low-stat Crono through levels 3/4 | As source-exact | [Strength boost](character-boost-validation.md) |
 | Lucca growth and armor exchange | `source_inventory` profiles | Recorded native Lucca-block saves | Crono/Lucca armor exchange and swap back, Lucca level 3 → 4 | As source-exact | [Lucca and armor](lucca-growth-armor-validation.md) |
+| Knocked-out member and level 7 | `source_inventory` profiles | Recorded native KO-block saves | A member KO'd at battle end (saved at 1 HP), Crono/Lucca/Marle level 6 → 7 | As source-exact | [KO and growth](ko-growth-validation.md) |
 | Power Glove accessory exchange | `source_inventory` profiles | Recorded native accessory-block saves | Power Glove moved Crono → Marle → Crono, Bandana/Ribbon returned and taken | As source-exact | [Accessory](accessory-effect-validation.md) |
 | Marle growth and first technique | `source_inventory` profiles | Recorded native Marle-block saves | Marle level 5 → 6, Aura and Aura Whirl learning | As source-exact | [Marle growth](marle-growth-validation.md) |
 | Cathedral checkpoint | `ds.cathedral_experimental` / `snes.cathedral_experimental` | Recorded SNES pre-organ, post-organ, `post_organ_return`; DS native post-organ and corrected `post_organ_treasure_return`; original pre-Frog destination | Counter `0x15`, organ state, three pickup bits, roster, joined mask, X/Y `(25,35)` | None accepted; coupled losses reject output | [Cathedral](cathedral-checkpoint-validation.md) |
@@ -60,6 +61,7 @@ part of each claim. Examples:
 - Lucca's block covers one armor exchange and one level threshold.
 - Marle's block covers one level threshold and her first technique.
 - The accessory block covers one chest-acquired accessory between two characters.
+- The KO block never saves 0 HP: ordinary battles leave a KO'd member at 1 HP.
 - A later `0x21` rescue output is not an admitted source.
 
 The rescue 11-case offline report under local data is the checker output of

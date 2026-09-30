@@ -1,0 +1,2377 @@
+{
+  "version": 1,
+  "date": "2026-09-30",
+  "task": "CT-023",
+  "scope": "Expectations declared before play for a battle that ends with a party member knocked out (KO, 0 HP), the normal save that follows it, the next level threshold (6 -> 7) of the members still standing, and restoration afterwards, on the inspected US games, from the Marle block's native post saves. Written from the SNES ROM, the dscotton disassembly and the decoded DS overlay 3 before any input in this block.",
+  "roms": [
+    {
+      "path": "local-data/roms/chrono-trigger/snes/Chrono Trigger (USA) [SNES].sfc",
+      "sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9"
+    },
+    {
+      "path": "local-data/roms/chrono-trigger/ds/Chrono Trigger (USA) (En,Fr) [NDS].nds",
+      "sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5"
+    },
+    {
+      "path": "local-data/rom-analysis/nds/unpacked/overlay_3.bin.decomp",
+      "sha256": "82658380dfe96179f1b2b344a46f770edea263dd64a7116d57482166278721be",
+      "note": "Decoded DS overlay 3 (base 021216E0)"
+    },
+    {
+      "path": "local-data/references/dscotton-ct-disassembly",
+      "note": "SNES disassembly used for routine boundaries; every claim below was read at the cited SNES addresses"
+    }
+  ],
+  "starting_saves": {
+    "snes": {
+      "path": "local-data/runtime-probe/ko-growth-20260930/inputs/snes-native-start.srm",
+      "sha256": "cf4faee0b372a0e01f29fd5349bc0b9227d7807b2231666c1eb48e643ba4f489",
+      "slot": 1,
+      "save_count": 15,
+      "note": "Copy of the Marle block's native SNES post save (marle-growth-20260930/snes-n4/frozen/post.srm), 600 A.D. world (35,30)"
+    },
+    "ds": {
+      "path": "local-data/runtime-probe/ko-growth-20260930/inputs/ds-native-start.sav",
+      "sha256": "ce69db4af7f1d1e717f24da7dace609f9f7c1194bd3a7800297badf8a82bbd9b",
+      "slot": 1,
+      "save_count": 16,
+      "note": "Copy of the Marle block's native DS post save (marle-growth-20260930/ds-n5/frozen/post.sav), 600 A.D. world (35,30)"
+    }
+  },
+  "starting_state": {
+    "snes": {
+      "gold": 4675,
+      "Crono": {
+        "level": 6,
+        "exp": 561,
+        "next_level_exp": 59,
+        "total_tp": 104,
+        "next_tech_tp": 0,
+        "single_techs": 2
+      },
+      "Marle": {
+        "level": 6,
+        "exp": 447,
+        "next_level_exp": 195,
+        "total_tp": 49,
+        "next_tech_tp": 5,
+        "single_techs": 1
+      },
+      "Lucca": {
+        "level": 6,
+        "exp": 552,
+        "next_level_exp": 68,
+        "total_tp": 95,
+        "next_tech_tp": 0,
+        "single_techs": 2
+      }
+    },
+    "ds": {
+      "gold": 4654,
+      "Crono": {
+        "level": 6,
+        "exp": 544,
+        "next_level_exp": 76,
+        "total_tp": 120,
+        "next_tech_tp": 0,
+        "single_techs": 2
+      },
+      "Marle": {
+        "level": 6,
+        "exp": 451,
+        "next_level_exp": 200,
+        "total_tp": 73,
+        "next_tech_tp": 0,
+        "single_techs": 2
+      },
+      "Lucca": {
+        "level": 6,
+        "exp": 525,
+        "next_level_exp": 95,
+        "total_tp": 108,
+        "next_tech_tp": 0,
+        "single_techs": 2
+      }
+    },
+    "current_hp_mp": {
+      "snes": "Crono 52/135 MP 0/18, Marle 28/120 MP 12/22, Lucca 47/127 MP 16/22",
+      "ds": "Crono 117/135 MP 2/18, Marle 60/120 MP 13/22, Lucca 106/127 MP 20/22"
+    },
+    "bags": {
+      "snes": "Revive (C7) x3, Shelter (C8) x1, weapon 01 x1, key item D6 x1; no Tonic",
+      "ds": "Tonic (4001) x1, Revive (400B) x3, weapon 1 x1, key item 5007 x1"
+    }
+  },
+  "ko_rules": {
+    "death_marks_slot": "SNES Battle_ProcessSlotDeath C1B279: a party slot whose battle HP (5E30+slot*80) is 0 gets StatusCur0 (+1D) = 80 and its current-battle identity 7EAEFF+slot = FF (C1B2BE). A revive during battle restores the identity from 7EAF0A (C1B28B); none is used here. DS: the zero-current-HP path at ov3 02142C6C sets work+1D bit 80 and the battle identity to FFFF (data/aura_whirl_learning_evidence.json span).",
+    "exp": "SNES Battle_DistributePartyXp C1F93E adds the award to each slot only when 7EAEFF+slot is not negative (BMI skip at C1F948/C1F97E/C1F9B4), then processes level-ups for that slot. DS 0213044C (disassembled here, span sha256 739ac3d3...) skips a slot whose identity halfword B+176+2*i has bit 80 set (FFFF) before calling the EXP adder 0202BE5C, and skips level processing when work+1D bit 80 is set. A member KO'd at the end of the battle therefore gains no EXP and no level; the countdown (+2B) is unchanged.",
+    "tp": "SNES Battle_Victory_ProcessParty C1F205 skips a slot whose identity is FF before Battle_AwardTp (C1F220); DS 0212F214 loops the three identity words and skips FFFF. A KO'd member gains no TP and learns nothing. Bit 10 of 5E2F tested at C1F23E is the all-techniques-learned flag set by Tech_Learn at C1F52D, not a death flag.",
+    "reserve": "Battle_GrantReserveXp C1F9EB grants 75% only to recruited characters absent from the battle (7EB1BE negative). A KO'd member is present, so gains nothing there. DS reserve routine 0213058C was not traced; all three recruited characters are in the party, so it has no recipient either way.",
+    "gold": "The battle's gold is added once (C183E7), independent of KOs: +120 per north-forest battle.",
+    "combo_participants": "Dual-technique requirement checks use the same identity bytes (Tech_BuildPartyCharMasks C1F2DB); no dual threshold is reachable in this block, so this has no declared effect."
+  },
+  "save_after_ko": {
+    "snes": {
+      "current_hp": 1,
+      "derivation": "Battle_EndVictorySequence C183BB: Battle_ClearPcStatusCur0All (C1EAE8) zeroes StatusCur0 (+1D) for all three slots, then Battle_CommitPartyRecordsToLive (C1B442) copies battle record bytes 00-4F (HP 0) to 7E2600+id*50. Battle_TeardownAndExitToField (CFFBE5) then loops over the seven character HP words (table CCFC1E, 7E2603+id*50) and increments every HP of 0 to 1 (CFFCD4..CFFCE4) before returning to the field. There is no field state with HP 0 after an ordinary battle, so the save cannot hold 0.",
+      "declared": "The KO'd member's saved current HP is 1, max HP unchanged, no KO/status flag at +1D; EXP, level, countdown, TP, technique counts and masks equal the values before the KO battle. Current MP is not predicted (MP is not touched by these routines; it is recorded)."
+    },
+    "ds": {
+      "current_hp": "unknown",
+      "note": "A search of the decoded DS arm9 and all 19 overlays for a load/compare-with-0/store-1 pattern on character HP (+0A in the 0x60 DS record) found no counterpart of CFFCD4. Whether a DS save after a KO holds 0 or 1 is left to the native DS control. EXP/TP/countdowns follow ko_rules on both platforms."
+    },
+    "conversion": "Current HP is converter-owned character state. A DS save holding 0 would carry 0 into SNES; SNES field behaviour with HP 0 is not predicted."
+  },
+  "tables": {
+    "growth": "SNES CC258A HP brackets, CC25C2 MP brackets, CC25FA stat growth (7 bytes, power, stamina, speed, hit, evade, magic, magic defense), CC2632 EXP-to-next; byte-identical in the decoded DS arm9 (Marle and Lucca contracts).",
+    "rows": {
+      "Crono": {
+        "hp": "10:+13 21:+15 48:+21 99:+10",
+        "mp": "34:+2 99:+1",
+        "stat_rates": [
+          140,
+          165,
+          0,
+          30,
+          38,
+          42,
+          160
+        ]
+      },
+      "Marle": {
+        "hp": "12:+11 23:+14 99:+18",
+        "mp": "33:+2 99:+1",
+        "stat_rates": [
+          30,
+          70,
+          0,
+          30,
+          36,
+          90,
+          172
+        ]
+      },
+      "Lucca": {
+        "hp": "12:+13 24:+15 32:+16 99:+18",
+        "mp": "36:+2 99:+1",
+        "stat_rates": [
+          28,
+          80,
+          0,
+          42,
+          32,
+          100,
+          168
+        ]
+      }
+    },
+    "exp_to_next": [
+      0,
+      20,
+      40,
+      70,
+      110,
+      160,
+      220,
+      300,
+      400,
+      520,
+      650,
+      790
+    ],
+    "baselines_from_start_saves": {
+      "Crono": {
+        "power": 5,
+        "stamina": 8,
+        "hit": 8,
+        "evade": 8,
+        "magic": 5,
+        "magic_defense": 2
+      },
+      "Marle": {
+        "power": 2,
+        "stamina": 6,
+        "hit": 8,
+        "evade": 6,
+        "magic": 8,
+        "magic_defense": 8
+      },
+      "Lucca": {
+        "power": 2,
+        "stamina": 6,
+        "hit": 8,
+        "evade": 7,
+        "magic": 8,
+        "magic_defense": 7
+      }
+    }
+  },
+  "rules": {
+    "level_up": "Unchanged from data/marle_growth_static_evidence.json: the award is compared with the saved countdown (+2B); on level-up the countdown reloads from CC2632[new level] minus the overflow. Level 7 reloads 300.",
+    "stat_growth": "base = baseline + floor(rate * (level - 1) / 100) for power, stamina, hit, evade, magic, magic defense; speed unchanged (C1F630).",
+    "hp_mp_growth": "Per level gained, the first bracket whose maximum level is at least the new level.",
+    "tp": "Learning battle: countdown = next requirement - overflow, then the second subtraction unless the next technique is magic-gated; magic-gated next with magic not granted leaves 0. Total TP always grows by the award for a standing member. SNES Marle (1 technique, countdown 5) learns Provoke at her first standing battle (overflow 1); Ice is next and magic-gated, so her countdown becomes 0. Every other countdown is already 0 (magic-gated next).",
+    "defense_attack": "defense = stamina + armor + helmet (Crono 8, Marle 8, Lucca 13 from the start saves); Crono attack = floor((5*7 + 12*power)/9)."
+  },
+  "encounter": "The Marle block's north Guardia Forest encounter (map 77, field tile (9.5,12.25) from world (35,30)): three Roly Riders, 5 EXP, 2 TP and 40 G each (SNES CC5E00 record 13h), so 15 EXP and 6 TP to every standing member and 120 G per battle, no item. Battles are scripted A-attack pulses in Wait mode (both games already in Wait, checked in the Marle block).",
+  "schedule": {
+    "native": "start -> (SNES only: Marle's field Aura on Crono and Lucca, to make a multi-KO less likely; only current HP/MP change) -> 'pre' save at world (35,30) -> north battles until the first battle that ends with at least one member KO'd and at least one standing -> 'ko' save at (35,30) -> walk to the 600 A.D. Truce Inn (map 74, world entrance (50,38)) through Guardia Forest with rt route, fleeing (L+R) every encounter -> rest -> 'revived' save on the world map outside the inn -> walk back to world (35,30), fleeing encounters -> north battles until Crono and Lucca are both level 7 -> 'growth' save -> one more battle -> 'post' save",
+    "direct": "The native 'ko' save converted into the other platform's Marle-block template -> 'immediate' save -> the same inn trip -> 'revived' save -> back to (35,30) -> the origin's number of threshold battles -> 'growth' save",
+    "returns": "Each direct route's game-written 'growth' save converted back into its origin platform's Marle-block template -> 'immediate' save -> one battle -> 'post' save, compared with the native 'post' save",
+    "templates": "Marle-block writer templates: DS local-data/runtime-probe/marle-growth-20260930/ds-n1/frozen/prebattle.sav; SNES local-data/runtime-probe/marle-growth-20260930/inputs/snes-prebattle-allslots-template.srm (all three slots valid), with profiles chrono_trigger.ds.source_inventory / chrono_trigger.snes.source_inventory."
+  },
+  "expected": {
+    "ko_battle": "Standing members: +15 EXP, +6 TP, countdown rules; KO'd members: EXP, level, countdown, total TP, technique count/mask and TP countdown all unchanged; gold +120; no item.",
+    "ko_save": "As ko_battle, plus the SNES KO'd member's current HP 1 (DS unknown).",
+    "flee": "Fleeing a forest encounter changes no EXP, TP, gold, bag or technique (the Marle block verified one SNES flee); current HP/MP may change.",
+    "revived": {
+      "current_hp": "max_hp for all three",
+      "current_mp": "max_mp for all three",
+      "gold": "start-of-trip gold minus the inn price; the price is not predicted and is recorded on first use per destination platform; every later route on that platform must pay the same",
+      "other_fields": "unchanged from the ko save"
+    },
+    "level_7": {
+      "Crono": {
+        "level": 7,
+        "max_hp": 148,
+        "max_mp": 20,
+        "base_power": 13,
+        "base_stamina": 17,
+        "base_speed": 12,
+        "base_hit": 9,
+        "base_evade": 10,
+        "base_magic": 7,
+        "base_magdef": 11,
+        "defense": 25,
+        "attack": 21,
+        "next_level_exp_on_reaching": "300 - overflow"
+      },
+      "Lucca": {
+        "level": 7,
+        "max_hp": 140,
+        "max_mp": 24,
+        "base_power": 3,
+        "base_stamina": 10,
+        "base_speed": 6,
+        "base_hit": 10,
+        "base_evade": 8,
+        "base_magic": 14,
+        "base_magdef": 17,
+        "defense": 23,
+        "next_level_exp_on_reaching": "300 - overflow"
+      },
+      "Marle": {
+        "level": 7,
+        "max_hp": 131,
+        "max_mp": 24,
+        "base_power": 3,
+        "base_stamina": 10,
+        "base_speed": 8,
+        "base_hit": 9,
+        "base_evade": 8,
+        "base_magic": 13,
+        "base_magdef": 18,
+        "defense": 18,
+        "note": "Not reached in this block (countdown 195/200); declared for completeness."
+      }
+    },
+    "growth_and_post": "Crono and Lucca at level 7 with the level_7 values; Marle level 6. Countdowns and TP follow the scenario tables; gold delta = 120 * battles - inn price.",
+    "scenarios": {
+      "snes": [
+        {
+          "victim": "Crono",
+          "ko_battle": 1,
+          "ko": {
+            "gold_delta": 120,
+            "Crono": {
+              "level": 6,
+              "exp": 561,
+              "next_level_exp": 59,
+              "total_tp": 104,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 462,
+              "next_level_exp": 180,
+              "total_tp": 55,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 6,
+              "exp": 567,
+              "next_level_exp": 53,
+              "total_tp": 101,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          },
+          "threshold_battles_after_ko": 4,
+          "growth": {
+            "gold_delta": 600,
+            "Crono": {
+              "level": 7,
+              "exp": 621,
+              "next_level_exp": 299,
+              "total_tp": 128,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 522,
+              "next_level_exp": 120,
+              "total_tp": 79,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 7,
+              "exp": 627,
+              "next_level_exp": 293,
+              "total_tp": 125,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          },
+          "post": {
+            "gold_delta": 720,
+            "Crono": {
+              "level": 7,
+              "exp": 636,
+              "next_level_exp": 284,
+              "total_tp": 134,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 537,
+              "next_level_exp": 105,
+              "total_tp": 85,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 7,
+              "exp": 642,
+              "next_level_exp": 278,
+              "total_tp": 131,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          }
+        },
+        {
+          "victim": "Crono",
+          "ko_battle": 2,
+          "ko": {
+            "gold_delta": 240,
+            "Crono": {
+              "level": 6,
+              "exp": 576,
+              "next_level_exp": 44,
+              "total_tp": 110,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 477,
+              "next_level_exp": 165,
+              "total_tp": 61,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 6,
+              "exp": 582,
+              "next_level_exp": 38,
+              "total_tp": 107,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          },
+          "threshold_battles_after_ko": 3,
+          "growth": {
+            "gold_delta": 600,
+            "Crono": {
+              "level": 7,
+              "exp": 621,
+              "next_level_exp": 299,
+              "total_tp": 128,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 522,
+              "next_level_exp": 120,
+              "total_tp": 79,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 7,
+              "exp": 627,
+              "next_level_exp": 293,
+              "total_tp": 125,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          },
+          "post": {
+            "gold_delta": 720,
+            "Crono": {
+              "level": 7,
+              "exp": 636,
+              "next_level_exp": 284,
+              "total_tp": 134,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 537,
+              "next_level_exp": 105,
+              "total_tp": 85,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 7,
+              "exp": 642,
+              "next_level_exp": 278,
+              "total_tp": 131,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          }
+        },
+        {
+          "victim": "Crono",
+          "ko_battle": 3,
+          "ko": {
+            "gold_delta": 360,
+            "Crono": {
+              "level": 6,
+              "exp": 591,
+              "next_level_exp": 29,
+              "total_tp": 116,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 492,
+              "next_level_exp": 150,
+              "total_tp": 67,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 6,
+              "exp": 597,
+              "next_level_exp": 23,
+              "total_tp": 113,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          },
+          "threshold_battles_after_ko": 2,
+          "growth": {
+            "gold_delta": 600,
+            "Crono": {
+              "level": 7,
+              "exp": 621,
+              "next_level_exp": 299,
+              "total_tp": 128,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 522,
+              "next_level_exp": 120,
+              "total_tp": 79,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 7,
+              "exp": 627,
+              "next_level_exp": 293,
+              "total_tp": 125,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          },
+          "post": {
+            "gold_delta": 720,
+            "Crono": {
+              "level": 7,
+              "exp": 636,
+              "next_level_exp": 284,
+              "total_tp": 134,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 537,
+              "next_level_exp": 105,
+              "total_tp": 85,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 7,
+              "exp": 642,
+              "next_level_exp": 278,
+              "total_tp": 131,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          }
+        },
+        {
+          "victim": "Crono",
+          "ko_battle": 4,
+          "ko": {
+            "gold_delta": 480,
+            "Crono": {
+              "level": 6,
+              "exp": 606,
+              "next_level_exp": 14,
+              "total_tp": 122,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 507,
+              "next_level_exp": 135,
+              "total_tp": 73,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 6,
+              "exp": 612,
+              "next_level_exp": 8,
+              "total_tp": 119,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          },
+          "threshold_battles_after_ko": 1,
+          "growth": {
+            "gold_delta": 600,
+            "Crono": {
+              "level": 7,
+              "exp": 621,
+              "next_level_exp": 299,
+              "total_tp": 128,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 522,
+              "next_level_exp": 120,
+              "total_tp": 79,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 7,
+              "exp": 627,
+              "next_level_exp": 293,
+              "total_tp": 125,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          },
+          "post": {
+            "gold_delta": 720,
+            "Crono": {
+              "level": 7,
+              "exp": 636,
+              "next_level_exp": 284,
+              "total_tp": 134,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 537,
+              "next_level_exp": 105,
+              "total_tp": 85,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 7,
+              "exp": 642,
+              "next_level_exp": 278,
+              "total_tp": 131,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          }
+        },
+        {
+          "victim": "Marle",
+          "ko_battle": 1,
+          "ko": {
+            "gold_delta": 120,
+            "Crono": {
+              "level": 6,
+              "exp": 576,
+              "next_level_exp": 44,
+              "total_tp": 110,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 447,
+              "next_level_exp": 195,
+              "total_tp": 49,
+              "next_tech_tp": 5,
+              "single_techs": 1
+            },
+            "Lucca": {
+              "level": 6,
+              "exp": 567,
+              "next_level_exp": 53,
+              "total_tp": 101,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          },
+          "threshold_battles_after_ko": 4,
+          "growth": {
+            "gold_delta": 600,
+            "Crono": {
+              "level": 7,
+              "exp": 636,
+              "next_level_exp": 284,
+              "total_tp": 134,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 507,
+              "next_level_exp": 135,
+              "total_tp": 73,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 7,
+              "exp": 627,
+              "next_level_exp": 293,
+              "total_tp": 125,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          },
+          "post": {
+            "gold_delta": 720,
+            "Crono": {
+              "level": 7,
+              "exp": 651,
+              "next_level_exp": 269,
+              "total_tp": 140,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 522,
+              "next_level_exp": 120,
+              "total_tp": 79,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 7,
+              "exp": 642,
+              "next_level_exp": 278,
+              "total_tp": 131,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          }
+        },
+        {
+          "victim": "Marle",
+          "ko_battle": 2,
+          "ko": {
+            "gold_delta": 240,
+            "Crono": {
+              "level": 6,
+              "exp": 591,
+              "next_level_exp": 29,
+              "total_tp": 116,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 462,
+              "next_level_exp": 180,
+              "total_tp": 55,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 6,
+              "exp": 582,
+              "next_level_exp": 38,
+              "total_tp": 107,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          },
+          "threshold_battles_after_ko": 3,
+          "growth": {
+            "gold_delta": 600,
+            "Crono": {
+              "level": 7,
+              "exp": 636,
+              "next_level_exp": 284,
+              "total_tp": 134,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 507,
+              "next_level_exp": 135,
+              "total_tp": 73,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 7,
+              "exp": 627,
+              "next_level_exp": 293,
+              "total_tp": 125,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          },
+          "post": {
+            "gold_delta": 720,
+            "Crono": {
+              "level": 7,
+              "exp": 651,
+              "next_level_exp": 269,
+              "total_tp": 140,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 522,
+              "next_level_exp": 120,
+              "total_tp": 79,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 7,
+              "exp": 642,
+              "next_level_exp": 278,
+              "total_tp": 131,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          }
+        },
+        {
+          "victim": "Marle",
+          "ko_battle": 3,
+          "ko": {
+            "gold_delta": 360,
+            "Crono": {
+              "level": 6,
+              "exp": 606,
+              "next_level_exp": 14,
+              "total_tp": 122,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 477,
+              "next_level_exp": 165,
+              "total_tp": 61,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 6,
+              "exp": 597,
+              "next_level_exp": 23,
+              "total_tp": 113,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          },
+          "threshold_battles_after_ko": 2,
+          "growth": {
+            "gold_delta": 600,
+            "Crono": {
+              "level": 7,
+              "exp": 636,
+              "next_level_exp": 284,
+              "total_tp": 134,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 507,
+              "next_level_exp": 135,
+              "total_tp": 73,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 7,
+              "exp": 627,
+              "next_level_exp": 293,
+              "total_tp": 125,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          },
+          "post": {
+            "gold_delta": 720,
+            "Crono": {
+              "level": 7,
+              "exp": 651,
+              "next_level_exp": 269,
+              "total_tp": 140,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 522,
+              "next_level_exp": 120,
+              "total_tp": 79,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 7,
+              "exp": 642,
+              "next_level_exp": 278,
+              "total_tp": 131,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          }
+        },
+        {
+          "victim": "Marle",
+          "ko_battle": 4,
+          "ko": {
+            "gold_delta": 480,
+            "Crono": {
+              "level": 7,
+              "exp": 621,
+              "next_level_exp": 299,
+              "total_tp": 128,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 492,
+              "next_level_exp": 150,
+              "total_tp": 67,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 6,
+              "exp": 612,
+              "next_level_exp": 8,
+              "total_tp": 119,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          },
+          "threshold_battles_after_ko": 1,
+          "growth": {
+            "gold_delta": 600,
+            "Crono": {
+              "level": 7,
+              "exp": 636,
+              "next_level_exp": 284,
+              "total_tp": 134,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 507,
+              "next_level_exp": 135,
+              "total_tp": 73,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 7,
+              "exp": 627,
+              "next_level_exp": 293,
+              "total_tp": 125,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          },
+          "post": {
+            "gold_delta": 720,
+            "Crono": {
+              "level": 7,
+              "exp": 651,
+              "next_level_exp": 269,
+              "total_tp": 140,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 522,
+              "next_level_exp": 120,
+              "total_tp": 79,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 7,
+              "exp": 642,
+              "next_level_exp": 278,
+              "total_tp": 131,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          }
+        },
+        {
+          "victim": "Lucca",
+          "ko_battle": 1,
+          "ko": {
+            "gold_delta": 120,
+            "Crono": {
+              "level": 6,
+              "exp": 576,
+              "next_level_exp": 44,
+              "total_tp": 110,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 462,
+              "next_level_exp": 180,
+              "total_tp": 55,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 6,
+              "exp": 552,
+              "next_level_exp": 68,
+              "total_tp": 95,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          },
+          "threshold_battles_after_ko": 5,
+          "growth": {
+            "gold_delta": 720,
+            "Crono": {
+              "level": 7,
+              "exp": 651,
+              "next_level_exp": 269,
+              "total_tp": 140,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 537,
+              "next_level_exp": 105,
+              "total_tp": 85,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 7,
+              "exp": 627,
+              "next_level_exp": 293,
+              "total_tp": 125,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          },
+          "post": {
+            "gold_delta": 840,
+            "Crono": {
+              "level": 7,
+              "exp": 666,
+              "next_level_exp": 254,
+              "total_tp": 146,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 552,
+              "next_level_exp": 90,
+              "total_tp": 91,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 7,
+              "exp": 642,
+              "next_level_exp": 278,
+              "total_tp": 131,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          }
+        },
+        {
+          "victim": "Lucca",
+          "ko_battle": 2,
+          "ko": {
+            "gold_delta": 240,
+            "Crono": {
+              "level": 6,
+              "exp": 591,
+              "next_level_exp": 29,
+              "total_tp": 116,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 477,
+              "next_level_exp": 165,
+              "total_tp": 61,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 6,
+              "exp": 567,
+              "next_level_exp": 53,
+              "total_tp": 101,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          },
+          "threshold_battles_after_ko": 4,
+          "growth": {
+            "gold_delta": 720,
+            "Crono": {
+              "level": 7,
+              "exp": 651,
+              "next_level_exp": 269,
+              "total_tp": 140,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 537,
+              "next_level_exp": 105,
+              "total_tp": 85,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 7,
+              "exp": 627,
+              "next_level_exp": 293,
+              "total_tp": 125,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          },
+          "post": {
+            "gold_delta": 840,
+            "Crono": {
+              "level": 7,
+              "exp": 666,
+              "next_level_exp": 254,
+              "total_tp": 146,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 552,
+              "next_level_exp": 90,
+              "total_tp": 91,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 7,
+              "exp": 642,
+              "next_level_exp": 278,
+              "total_tp": 131,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          }
+        },
+        {
+          "victim": "Lucca",
+          "ko_battle": 3,
+          "ko": {
+            "gold_delta": 360,
+            "Crono": {
+              "level": 6,
+              "exp": 606,
+              "next_level_exp": 14,
+              "total_tp": 122,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 492,
+              "next_level_exp": 150,
+              "total_tp": 67,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 6,
+              "exp": 582,
+              "next_level_exp": 38,
+              "total_tp": 107,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          },
+          "threshold_battles_after_ko": 3,
+          "growth": {
+            "gold_delta": 720,
+            "Crono": {
+              "level": 7,
+              "exp": 651,
+              "next_level_exp": 269,
+              "total_tp": 140,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 537,
+              "next_level_exp": 105,
+              "total_tp": 85,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 7,
+              "exp": 627,
+              "next_level_exp": 293,
+              "total_tp": 125,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          },
+          "post": {
+            "gold_delta": 840,
+            "Crono": {
+              "level": 7,
+              "exp": 666,
+              "next_level_exp": 254,
+              "total_tp": 146,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 552,
+              "next_level_exp": 90,
+              "total_tp": 91,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 7,
+              "exp": 642,
+              "next_level_exp": 278,
+              "total_tp": 131,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          }
+        },
+        {
+          "victim": "Lucca",
+          "ko_battle": 4,
+          "ko": {
+            "gold_delta": 480,
+            "Crono": {
+              "level": 7,
+              "exp": 621,
+              "next_level_exp": 299,
+              "total_tp": 128,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 507,
+              "next_level_exp": 135,
+              "total_tp": 73,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 6,
+              "exp": 597,
+              "next_level_exp": 23,
+              "total_tp": 113,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          },
+          "threshold_battles_after_ko": 2,
+          "growth": {
+            "gold_delta": 720,
+            "Crono": {
+              "level": 7,
+              "exp": 651,
+              "next_level_exp": 269,
+              "total_tp": 140,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 537,
+              "next_level_exp": 105,
+              "total_tp": 85,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 7,
+              "exp": 627,
+              "next_level_exp": 293,
+              "total_tp": 125,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          },
+          "post": {
+            "gold_delta": 840,
+            "Crono": {
+              "level": 7,
+              "exp": 666,
+              "next_level_exp": 254,
+              "total_tp": 146,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 552,
+              "next_level_exp": 90,
+              "total_tp": 91,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 7,
+              "exp": 642,
+              "next_level_exp": 278,
+              "total_tp": 131,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          }
+        }
+      ],
+      "ds": [
+        {
+          "victim": "Crono",
+          "ko_battle": 1,
+          "ko": {
+            "gold_delta": 120,
+            "Crono": {
+              "level": 6,
+              "exp": 544,
+              "next_level_exp": 76,
+              "total_tp": 120,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 466,
+              "next_level_exp": 185,
+              "total_tp": 79,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 6,
+              "exp": 540,
+              "next_level_exp": 80,
+              "total_tp": 114,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          },
+          "threshold_battles_after_ko": 6,
+          "growth": {
+            "gold_delta": 840,
+            "Crono": {
+              "level": 7,
+              "exp": 634,
+              "next_level_exp": 286,
+              "total_tp": 156,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 556,
+              "next_level_exp": 95,
+              "total_tp": 115,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 7,
+              "exp": 630,
+              "next_level_exp": 290,
+              "total_tp": 150,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          },
+          "post": {
+            "gold_delta": 960,
+            "Crono": {
+              "level": 7,
+              "exp": 649,
+              "next_level_exp": 271,
+              "total_tp": 162,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 571,
+              "next_level_exp": 80,
+              "total_tp": 121,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 7,
+              "exp": 645,
+              "next_level_exp": 275,
+              "total_tp": 156,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          }
+        },
+        {
+          "victim": "Crono",
+          "ko_battle": 2,
+          "ko": {
+            "gold_delta": 240,
+            "Crono": {
+              "level": 6,
+              "exp": 559,
+              "next_level_exp": 61,
+              "total_tp": 126,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 481,
+              "next_level_exp": 170,
+              "total_tp": 85,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 6,
+              "exp": 555,
+              "next_level_exp": 65,
+              "total_tp": 120,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          },
+          "threshold_battles_after_ko": 5,
+          "growth": {
+            "gold_delta": 840,
+            "Crono": {
+              "level": 7,
+              "exp": 634,
+              "next_level_exp": 286,
+              "total_tp": 156,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 556,
+              "next_level_exp": 95,
+              "total_tp": 115,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 7,
+              "exp": 630,
+              "next_level_exp": 290,
+              "total_tp": 150,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          },
+          "post": {
+            "gold_delta": 960,
+            "Crono": {
+              "level": 7,
+              "exp": 649,
+              "next_level_exp": 271,
+              "total_tp": 162,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 571,
+              "next_level_exp": 80,
+              "total_tp": 121,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 7,
+              "exp": 645,
+              "next_level_exp": 275,
+              "total_tp": 156,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          }
+        },
+        {
+          "victim": "Crono",
+          "ko_battle": 3,
+          "ko": {
+            "gold_delta": 360,
+            "Crono": {
+              "level": 6,
+              "exp": 574,
+              "next_level_exp": 46,
+              "total_tp": 132,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 496,
+              "next_level_exp": 155,
+              "total_tp": 91,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 6,
+              "exp": 570,
+              "next_level_exp": 50,
+              "total_tp": 126,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          },
+          "threshold_battles_after_ko": 4,
+          "growth": {
+            "gold_delta": 840,
+            "Crono": {
+              "level": 7,
+              "exp": 634,
+              "next_level_exp": 286,
+              "total_tp": 156,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 556,
+              "next_level_exp": 95,
+              "total_tp": 115,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 7,
+              "exp": 630,
+              "next_level_exp": 290,
+              "total_tp": 150,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          },
+          "post": {
+            "gold_delta": 960,
+            "Crono": {
+              "level": 7,
+              "exp": 649,
+              "next_level_exp": 271,
+              "total_tp": 162,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 571,
+              "next_level_exp": 80,
+              "total_tp": 121,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 7,
+              "exp": 645,
+              "next_level_exp": 275,
+              "total_tp": 156,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          }
+        },
+        {
+          "victim": "Crono",
+          "ko_battle": 4,
+          "ko": {
+            "gold_delta": 480,
+            "Crono": {
+              "level": 6,
+              "exp": 589,
+              "next_level_exp": 31,
+              "total_tp": 138,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 511,
+              "next_level_exp": 140,
+              "total_tp": 97,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 6,
+              "exp": 585,
+              "next_level_exp": 35,
+              "total_tp": 132,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          },
+          "threshold_battles_after_ko": 3,
+          "growth": {
+            "gold_delta": 840,
+            "Crono": {
+              "level": 7,
+              "exp": 634,
+              "next_level_exp": 286,
+              "total_tp": 156,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 556,
+              "next_level_exp": 95,
+              "total_tp": 115,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 7,
+              "exp": 630,
+              "next_level_exp": 290,
+              "total_tp": 150,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          },
+          "post": {
+            "gold_delta": 960,
+            "Crono": {
+              "level": 7,
+              "exp": 649,
+              "next_level_exp": 271,
+              "total_tp": 162,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 571,
+              "next_level_exp": 80,
+              "total_tp": 121,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 7,
+              "exp": 645,
+              "next_level_exp": 275,
+              "total_tp": 156,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          }
+        },
+        {
+          "victim": "Marle",
+          "ko_battle": 1,
+          "ko": {
+            "gold_delta": 120,
+            "Crono": {
+              "level": 6,
+              "exp": 559,
+              "next_level_exp": 61,
+              "total_tp": 126,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 451,
+              "next_level_exp": 200,
+              "total_tp": 73,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 6,
+              "exp": 540,
+              "next_level_exp": 80,
+              "total_tp": 114,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          },
+          "threshold_battles_after_ko": 6,
+          "growth": {
+            "gold_delta": 840,
+            "Crono": {
+              "level": 7,
+              "exp": 649,
+              "next_level_exp": 271,
+              "total_tp": 162,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 541,
+              "next_level_exp": 110,
+              "total_tp": 109,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 7,
+              "exp": 630,
+              "next_level_exp": 290,
+              "total_tp": 150,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          },
+          "post": {
+            "gold_delta": 960,
+            "Crono": {
+              "level": 7,
+              "exp": 664,
+              "next_level_exp": 256,
+              "total_tp": 168,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 556,
+              "next_level_exp": 95,
+              "total_tp": 115,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 7,
+              "exp": 645,
+              "next_level_exp": 275,
+              "total_tp": 156,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          }
+        },
+        {
+          "victim": "Marle",
+          "ko_battle": 2,
+          "ko": {
+            "gold_delta": 240,
+            "Crono": {
+              "level": 6,
+              "exp": 574,
+              "next_level_exp": 46,
+              "total_tp": 132,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 466,
+              "next_level_exp": 185,
+              "total_tp": 79,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 6,
+              "exp": 555,
+              "next_level_exp": 65,
+              "total_tp": 120,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          },
+          "threshold_battles_after_ko": 5,
+          "growth": {
+            "gold_delta": 840,
+            "Crono": {
+              "level": 7,
+              "exp": 649,
+              "next_level_exp": 271,
+              "total_tp": 162,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 541,
+              "next_level_exp": 110,
+              "total_tp": 109,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 7,
+              "exp": 630,
+              "next_level_exp": 290,
+              "total_tp": 150,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          },
+          "post": {
+            "gold_delta": 960,
+            "Crono": {
+              "level": 7,
+              "exp": 664,
+              "next_level_exp": 256,
+              "total_tp": 168,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 556,
+              "next_level_exp": 95,
+              "total_tp": 115,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 7,
+              "exp": 645,
+              "next_level_exp": 275,
+              "total_tp": 156,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          }
+        },
+        {
+          "victim": "Marle",
+          "ko_battle": 3,
+          "ko": {
+            "gold_delta": 360,
+            "Crono": {
+              "level": 6,
+              "exp": 589,
+              "next_level_exp": 31,
+              "total_tp": 138,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 481,
+              "next_level_exp": 170,
+              "total_tp": 85,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 6,
+              "exp": 570,
+              "next_level_exp": 50,
+              "total_tp": 126,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          },
+          "threshold_battles_after_ko": 4,
+          "growth": {
+            "gold_delta": 840,
+            "Crono": {
+              "level": 7,
+              "exp": 649,
+              "next_level_exp": 271,
+              "total_tp": 162,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 541,
+              "next_level_exp": 110,
+              "total_tp": 109,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 7,
+              "exp": 630,
+              "next_level_exp": 290,
+              "total_tp": 150,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          },
+          "post": {
+            "gold_delta": 960,
+            "Crono": {
+              "level": 7,
+              "exp": 664,
+              "next_level_exp": 256,
+              "total_tp": 168,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 556,
+              "next_level_exp": 95,
+              "total_tp": 115,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 7,
+              "exp": 645,
+              "next_level_exp": 275,
+              "total_tp": 156,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          }
+        },
+        {
+          "victim": "Marle",
+          "ko_battle": 4,
+          "ko": {
+            "gold_delta": 480,
+            "Crono": {
+              "level": 6,
+              "exp": 604,
+              "next_level_exp": 16,
+              "total_tp": 144,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 496,
+              "next_level_exp": 155,
+              "total_tp": 91,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 6,
+              "exp": 585,
+              "next_level_exp": 35,
+              "total_tp": 132,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          },
+          "threshold_battles_after_ko": 3,
+          "growth": {
+            "gold_delta": 840,
+            "Crono": {
+              "level": 7,
+              "exp": 649,
+              "next_level_exp": 271,
+              "total_tp": 162,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 541,
+              "next_level_exp": 110,
+              "total_tp": 109,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 7,
+              "exp": 630,
+              "next_level_exp": 290,
+              "total_tp": 150,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          },
+          "post": {
+            "gold_delta": 960,
+            "Crono": {
+              "level": 7,
+              "exp": 664,
+              "next_level_exp": 256,
+              "total_tp": 168,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 556,
+              "next_level_exp": 95,
+              "total_tp": 115,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 7,
+              "exp": 645,
+              "next_level_exp": 275,
+              "total_tp": 156,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          }
+        },
+        {
+          "victim": "Lucca",
+          "ko_battle": 1,
+          "ko": {
+            "gold_delta": 120,
+            "Crono": {
+              "level": 6,
+              "exp": 559,
+              "next_level_exp": 61,
+              "total_tp": 126,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 466,
+              "next_level_exp": 185,
+              "total_tp": 79,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 6,
+              "exp": 525,
+              "next_level_exp": 95,
+              "total_tp": 108,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          },
+          "threshold_battles_after_ko": 7,
+          "growth": {
+            "gold_delta": 960,
+            "Crono": {
+              "level": 7,
+              "exp": 664,
+              "next_level_exp": 256,
+              "total_tp": 168,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 571,
+              "next_level_exp": 80,
+              "total_tp": 121,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 7,
+              "exp": 630,
+              "next_level_exp": 290,
+              "total_tp": 150,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          },
+          "post": {
+            "gold_delta": 1080,
+            "Crono": {
+              "level": 7,
+              "exp": 679,
+              "next_level_exp": 241,
+              "total_tp": 174,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 586,
+              "next_level_exp": 65,
+              "total_tp": 127,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 7,
+              "exp": 645,
+              "next_level_exp": 275,
+              "total_tp": 156,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          }
+        },
+        {
+          "victim": "Lucca",
+          "ko_battle": 2,
+          "ko": {
+            "gold_delta": 240,
+            "Crono": {
+              "level": 6,
+              "exp": 574,
+              "next_level_exp": 46,
+              "total_tp": 132,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 481,
+              "next_level_exp": 170,
+              "total_tp": 85,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 6,
+              "exp": 540,
+              "next_level_exp": 80,
+              "total_tp": 114,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          },
+          "threshold_battles_after_ko": 6,
+          "growth": {
+            "gold_delta": 960,
+            "Crono": {
+              "level": 7,
+              "exp": 664,
+              "next_level_exp": 256,
+              "total_tp": 168,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 571,
+              "next_level_exp": 80,
+              "total_tp": 121,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 7,
+              "exp": 630,
+              "next_level_exp": 290,
+              "total_tp": 150,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          },
+          "post": {
+            "gold_delta": 1080,
+            "Crono": {
+              "level": 7,
+              "exp": 679,
+              "next_level_exp": 241,
+              "total_tp": 174,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 586,
+              "next_level_exp": 65,
+              "total_tp": 127,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 7,
+              "exp": 645,
+              "next_level_exp": 275,
+              "total_tp": 156,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          }
+        },
+        {
+          "victim": "Lucca",
+          "ko_battle": 3,
+          "ko": {
+            "gold_delta": 360,
+            "Crono": {
+              "level": 6,
+              "exp": 589,
+              "next_level_exp": 31,
+              "total_tp": 138,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 496,
+              "next_level_exp": 155,
+              "total_tp": 91,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 6,
+              "exp": 555,
+              "next_level_exp": 65,
+              "total_tp": 120,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          },
+          "threshold_battles_after_ko": 5,
+          "growth": {
+            "gold_delta": 960,
+            "Crono": {
+              "level": 7,
+              "exp": 664,
+              "next_level_exp": 256,
+              "total_tp": 168,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 571,
+              "next_level_exp": 80,
+              "total_tp": 121,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 7,
+              "exp": 630,
+              "next_level_exp": 290,
+              "total_tp": 150,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          },
+          "post": {
+            "gold_delta": 1080,
+            "Crono": {
+              "level": 7,
+              "exp": 679,
+              "next_level_exp": 241,
+              "total_tp": 174,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 586,
+              "next_level_exp": 65,
+              "total_tp": 127,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 7,
+              "exp": 645,
+              "next_level_exp": 275,
+              "total_tp": 156,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          }
+        },
+        {
+          "victim": "Lucca",
+          "ko_battle": 4,
+          "ko": {
+            "gold_delta": 480,
+            "Crono": {
+              "level": 6,
+              "exp": 604,
+              "next_level_exp": 16,
+              "total_tp": 144,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 511,
+              "next_level_exp": 140,
+              "total_tp": 97,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 6,
+              "exp": 570,
+              "next_level_exp": 50,
+              "total_tp": 126,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          },
+          "threshold_battles_after_ko": 4,
+          "growth": {
+            "gold_delta": 960,
+            "Crono": {
+              "level": 7,
+              "exp": 664,
+              "next_level_exp": 256,
+              "total_tp": 168,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 571,
+              "next_level_exp": 80,
+              "total_tp": 121,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 7,
+              "exp": 630,
+              "next_level_exp": 290,
+              "total_tp": 150,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          },
+          "post": {
+            "gold_delta": 1080,
+            "Crono": {
+              "level": 7,
+              "exp": 679,
+              "next_level_exp": 241,
+              "total_tp": 174,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Marle": {
+              "level": 6,
+              "exp": 586,
+              "next_level_exp": 65,
+              "total_tp": 127,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 7,
+              "exp": 645,
+              "next_level_exp": 275,
+              "total_tp": 156,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          }
+        }
+      ]
+    },
+    "scenario_note": "Rows assume exactly one victim in the KO battle k and no KO in any other battle. Any other KO pattern is checked with the same rules by predict.py (sha256 below), whose only observed inputs are which members were KO'd in which battle.",
+    "predictor": {
+      "path": "local-data/runtime-probe/ko-growth-20260930/predict.py",
+      "sha256": "a80ecc42bff1f47b0257c1ee7f0ccb108186886a9f6c21edef1dd3892f874d4d"
+    }
+  },
+  "not_predicted": [
+    "Which member is KO'd and in which battle (battle randomness)",
+    "The DS current HP of the KO'd member after battle",
+    "Current HP/MP after battles and flees",
+    "Inn price",
+    "Marle and Lucca attack values",
+    "SNES character byte +02 and other unmapped bytes"
+  ],
+  "not_claimed": [
+    "Revive items or in-battle revival (none used)",
+    "KOs at game over, escapes or scripted battles",
+    "Marle level 7 and any magic learning",
+    "Dual or triple techniques beyond those already learned"
+  ],
+  "amendments": [
+    {
+      "when": "2026-09-30, after native SNES KO battle 6 and native DS battle 6, before any 'ko' save, conversion or continuation battle.",
+      "reason": "On native SNES the enemies hit only Marle; she was KO'd at the end of battle 6, after Crono reached level 7 in battle 4 and Lucca in battle 5. The declared continuation ('until Crono and Lucca are both level 7') would then be empty on the SNES origin, so the conversions would replay no threshold. On native DS Crono reached level 7 in battle 6 and no member has been KO'd yet.",
+      "continuation": "After the revived save and the walk back to (35,30): north battles until all three members are level 7 (the KO'd Marle included once restored), then 'growth' save, one more battle, 'post' save. Marle's level-7 values were declared before play (expected.level_7.Marle). On the SNES origin this is 8 battles (Marle countdown 120 after battle 6, 15 per battle); the DS count follows from the DS KO battle by the same rules.",
+      "unchanged": "All rules, level-7 values, the KO/save/inn expectations and predict.py. The KO battle index is outside the declared k = 1..4 table (SNES k = 6); predict.py applies the same rules to any index."
+    }
+  ]
+}

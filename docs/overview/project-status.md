@@ -60,6 +60,8 @@ order, DS → SNES → DS, has not been played.
 - **Character behavior (CT-023):** all eleven broad families remain open despite
   completed scenarios. Accessories, other boosts/characters, later growth,
   participant changes, discounted MP and later technique interactions need proof.
+  Ordinary HP-accessory acquisition first requires native play to Denadoro
+  Mountains, beyond the current native saves.
 - **Retained fair history (CT-021):** Cat Food/population, repeat prizes and
   indirect trial/ending dependencies remain unowned. Currency is separately bounded.
 - **Campaign transport (CT-011/CT-012):** general key/event/location coupling,
@@ -72,10 +74,12 @@ order, DS → SNES → DS, has not been played.
 
 ## Engineering baseline and confidence
 
-At commit `374b1a6` (September 29), 1,454 tests passed with 100% statement/branch
-coverage; lint, type and complexity checks and CI passed. CI also builds the
-distribution and runs the installed CLI outside the checkout. This is a dated
-baseline, not a permanently current test count or proof of gameplay correctness.
+On September 29, after the runtime harness was added, 1,501 tests passed with
+100% statement/branch coverage; lint, type and complexity checks passed. CI also
+builds the distribution and runs the installed CLI outside the checkout. This is
+a dated baseline, not a permanently current test count or proof of gameplay
+correctness. New gameplay evidence runs through the qualified
+[runtime harness](../implementation/runtime-harness.md), which needs no computer use.
 
 Evidence has distinct roles: tests check code contracts; static traces support
 field meanings; offline checks reproduce frozen byte comparisons; played native

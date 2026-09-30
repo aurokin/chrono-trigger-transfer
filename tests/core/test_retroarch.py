@@ -188,3 +188,53 @@ def test_continued_playing_expires_completion_deadline(monkeypatch: pytest.Monke
         RetroArchClient(1).step(256, 60, timeout=1)
     assert commands.count("GET_STATUS") == 1
     assert commands[-2:] == ["SET_PAUSE ON", "CLEAR_INPUT_PORT 0"]
+
+
+def test_send_delivers_one_unanswered_command() -> None:
+    with _udp_reply(None) as (port, commands):
+        RetroArchClient(port).send("SCREENSHOT")
+    assert commands == [b"SCREENSHOT\n"]
+
+
+def test_send_rejects_invalid_or_undeliverable_commands() -> None:
+    with pytest.raises(ValueError, match="single nonempty line"):
+        RetroArchClient(1).send("SCREENSHOT\nQUIT")
+    with pytest.raises(RuntimeControlError, match="SCREENSHOT"):
+        RetroArchClient(1).send("SCREENSHOT é")
+
+
+def test_save_files_requires_ok(monkeypatch: pytest.MonkeyPatch) -> None:
+    commands = _script(monkeypatch, ["OK", "NOPE"])
+    RetroArchClient(1).save_files()
+    with pytest.raises(RuntimeControlError, match="SAVE_FILES"):
+        RetroArchClient(1).save_files()
+    assert commands == ["SAVE_FILES", "SAVE_FILES"]
+
+
+def test_read_memory_decodes_exactly_the_requested_bytes(monkeypatch: pytest.MonkeyPatch) -> None:
+    commands = _script(monkeypatch, ["READ_CORE_MEMORY 2c53 0a 0b ff"])
+    assert RetroArchClient(1).read_memory(0x2C53, 3) == b"\x0a\x0b\xff"
+    assert commands == ["READ_CORE_MEMORY 2c53 3"]
+
+
+@pytest.mark.parametrize(
+    "reply,message",
+    [
+        ("READ_CORE_MEMORY 10 00", "unexpected reply"),
+        ("GET_STATUS PAUSED", "unexpected reply"),
+        ("READ_CORE_MEMORY 2c53 -1 no memory", "unreadable reply"),
+        ("READ_CORE_MEMORY 2c53 0a", "expected 3 bytes"),
+    ],
+)
+def test_read_memory_rejects_error_or_short_replies(
+    monkeypatch: pytest.MonkeyPatch, reply: str, message: str
+) -> None:
+    _script(monkeypatch, [reply])
+    with pytest.raises(RuntimeControlError, match=message):
+        RetroArchClient(1).read_memory(0x2C53, 3)
+
+
+@pytest.mark.parametrize("address,size", [(-1, 1), (0x100000000, 1), (0, 0), (0, 4097)])
+def test_read_memory_bounds_are_checked_before_io(address: int, size: int) -> None:
+    with pytest.raises(ValueError, match="address"):
+        RetroArchClient(1).read_memory(address, size)

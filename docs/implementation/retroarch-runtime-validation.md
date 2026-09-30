@@ -10,7 +10,9 @@ For offline reproduction of frozen SNES and DS reload comparisons, use the
 [common reload checker](runtime-reload-validation.md). Keep controller/process
 observations separate from its byte-comparison results.
 
-For a new local run, start with the [qualified isolated frontend](#isolated-corrected-frontend)
+For new gameplay runs, use the [runtime harness](runtime-harness.md). It applies
+this contract with generated isolated configs, recorded input and checked
+freezes and reloads. For a manual run, start with the [qualified isolated frontend](#isolated-corrected-frontend)
 and its exact launch/configuration requirements, then follow the
 [frame-bounded input protocol](#frame-bounded-native-input). The earlier wrapper
 and baseline-binary findings below remain historical constraints; they do not

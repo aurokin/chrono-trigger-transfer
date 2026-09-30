@@ -31,6 +31,11 @@ def _validate_timeout(timeout: float) -> None:
         raise ValueError("timeout must be finite and positive")
 
 
+def _validate_command(command: str) -> None:
+    if not command or any(char in command for char in "\r\n\0"):
+        raise ValueError("command must be a single nonempty line")
+
+
 @dataclass(frozen=True)
 class RetroArchClient:
     port: int
@@ -50,8 +55,7 @@ class RetroArchClient:
         """
         duration = self.command_timeout if timeout is None else timeout
         _validate_timeout(duration)
-        if not command or any(char in command for char in "\r\n\0"):
-            raise ValueError("command must be a single nonempty line")
+        _validate_command(command)
         try:
             payload = (command + "\n").encode("ascii")
             with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as connection:
@@ -59,6 +63,18 @@ class RetroArchClient:
                 connection.connect(("127.0.0.1", self.port))
                 connection.send(payload)
                 return connection.recv(65535).decode("ascii").strip()
+        except (OSError, UnicodeError) as error:
+            raise RuntimeControlError(f"{command}: {error}") from error
+
+    def send(self, command: str) -> None:
+        """Send a command that RetroArch never answers, such as ``SCREENSHOT``.
+
+        Delivery is not acknowledgement; the caller must observe the effect.
+        """
+        _validate_command(command)
+        try:
+            with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as connection:
+                connection.sendto((command + "\n").encode("ascii"), ("127.0.0.1", self.port))
         except (OSError, UnicodeError) as error:
             raise RuntimeControlError(f"{command}: {error}") from error
 
@@ -78,6 +94,27 @@ class RetroArchClient:
 
     def clear_input(self) -> None:
         self._expect("CLEAR_INPUT_PORT 0", "CLEAR_INPUT_PORT 0")
+
+    def save_files(self) -> None:
+        """Ask RetroArch to flush cartridge saves; this does not prove the game saved."""
+        self._expect("SAVE_FILES", "OK")
+
+    def read_memory(self, address: int, size: int) -> bytes:
+        """Read ``size`` bytes of the core's exposed memory window, validating the reply."""
+        if not 0 <= address <= 0xFFFFFFFF or not 1 <= size <= 4096:
+            raise ValueError("address must fit uint32 and size must be 1..4096")
+        command = f"READ_CORE_MEMORY {address:x} {size}"
+        reply = self.request(command)
+        parts = reply.split()
+        if parts[:2] != ["READ_CORE_MEMORY", f"{address:x}"]:
+            raise RuntimeControlError(f"{command}: unexpected reply {reply[:80]!r}")
+        try:
+            data = bytes(int(part, 16) for part in parts[2:])
+        except ValueError as error:
+            raise RuntimeControlError(f"{command}: unreadable reply {reply[:80]!r}") from error
+        if len(data) != size:
+            raise RuntimeControlError(f"{command}: expected {size} bytes, received {len(data)}")
+        return data
 
     def _recover(self) -> tuple[str, ...]:
         failures: list[str] = []

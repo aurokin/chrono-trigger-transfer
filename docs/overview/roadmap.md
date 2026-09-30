@@ -12,19 +12,23 @@ may need many scene-specific contracts.
 
 | Priority | Deliverable | Acceptance before calling the block complete |
 |---|---|---|
-| 1 — Character behavior, CT-023 | Next recommended scenario: naturally acquired HP-affecting accessories, separating base/effective/current HP | Native equip/remove and ordinary healing/full-restoration controls, both conversions, actual game-written returns, normal saves and fresh reloads; account for clamping and growth separately |
+| 1 — Character behavior, CT-023 | A scenario reachable from the current native saves, such as another character's growth or a two-character equipment exchange | Native controls, both conversions, actual game-written returns, normal saves and fresh reloads for the declared behavior |
 | 2 — Remaining fair/household boundary, CT-021 | Resolve population/prize/feeding dependencies and decide whether any further transport is supportable | Paired native controls and traced consumers; any new ownership needs guarded plans and converted acceptance. Preserve fields if evidence is insufficient |
 | 3 — Independent limited release, CT-024 | A reproducible set of advertised scenarios with exact support/exclusion statements | Independent saves, declared game/core versions, clean installation, clear loss reports and output/recovery checks |
 
-The first row is a recommended next experiment, not an already executed protocol
-or completed accessory capability. It follows the completed early-party and
-permanent-strength blocks. Choose its exact item, native starting saves and
-stopping point before running it. The
+The first row is a recommended next experiment, not an already executed protocol.
+It follows the completed early-party and permanent-strength blocks. Choose its
+exact behavior, native starting saves and stopping point before running it.
+Naturally acquired HP accessories are deferred: the only ordinary earring chests
+are at Denadoro Mountains (600 A.D.) and the Arris Dome sealed room (2300 A.D.),
+well beyond the furthest native saves at the first prison parcel. That block
+needs native SNES and DS campaign advancement to Denadoro first. New runtime
+work uses the [runtime harness](../implementation/runtime-harness.md). The
 [character behavior matrix](../../data/character_behavior_matrix.json) retains
 all eleven families and their individual acceptance requirements; a small scenario
 must not silently close an entire family.
 Near-cap accessory behavior needs its own scenario unless explicitly included
-in that protocol.
+in the accessory protocol.
 
 Subsequent character blocks cover other permanent boosts and caps, other party
 members and later growth, equipment effects/exchanges, technique availability,

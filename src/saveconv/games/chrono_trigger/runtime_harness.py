@@ -1,0 +1,396 @@
+"""Chrono Trigger boot, capture, freeze and reload checks for owned RetroArch sessions.
+
+These helpers turn an isolated session (``saveconv.core.retroarch_session``) into
+evidence: boot reaches gameplay and proves the intended slot loaded, captures
+hash raw memory regions, freezing requires an actual in-game save, and reloads
+start a new process from the frozen bytes. Comparisons reuse the offline reload
+checker with no expected differences; any difference is reported for review
+rather than accepted automatically.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import shutil
+import time
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Literal, cast
+
+from saveconv.core.retroarch import RetroArchClient, RuntimeControlError
+from saveconv.core.retroarch_session import (
+    Session,
+    SessionError,
+    append_record,
+    create_session,
+    frame_counter,
+    launch,
+    load_session,
+    process_state,
+    sha256_file,
+    step,
+    stop,
+)
+from saveconv.games.chrono_trigger.adapters import ds, snes
+from saveconv.games.chrono_trigger.runtime_validation import (
+    Artifact,
+    RuntimeCase,
+    RuntimeRegion,
+    run_case,
+)
+
+DS_POINTER_WINDOW = range(0x2000000, 0x2400000)
+
+
+@dataclass(frozen=True)
+class Region:
+    """A captured memory range and, when known, its selected-slot save offset."""
+
+    name: str
+    offset: int
+    size: int
+    slot_offset: int | None
+    base: Literal["object", "events", "locals"] | None = None
+
+
+@dataclass(frozen=True)
+class Platform:
+    name: Literal["snes", "ds"]
+    format_id: Literal["snes-raw", "ds-raw"]
+    save_subdir: str
+    save_suffix: str
+    boot: tuple[str, ...]
+    regions: tuple[Region, ...]
+    identity: tuple[str, ...]
+
+    def slots(self, raw: bytes) -> tuple[tuple[bytes, bool], ...]:
+        """Return each slot's bytes and whether its checksum is valid."""
+        parsed = (
+            snes.SnesSaveAdapter().parse(raw)
+            if self.name == "snes"
+            else ds.DsSaveAdapter().parse(raw)
+        )
+        status = parsed.checksum_status
+        return tuple(
+            (slot.data, status.expected[index] == status.actual[index])
+            for index, slot in enumerate(parsed.slots)
+        )
+
+    def save_count(self, slot: bytes) -> int:
+        if self.name == "snes":
+            return slot[snes.SAVE_COUNT_OFFSET]
+        return int.from_bytes(slot[ds.SAVE_COUNT_OFFSET : ds.SAVE_COUNT_OFFSET + 4], "little")
+
+    def next_save_count(self, count: int) -> int:
+        return (count + 1) & 0xFF if self.name == "snes" else count + 1
+
+
+# Region maps and boot inputs come from the September 29 character-boost reload
+# manifest and its qualified title/load sequences. Boot selects the title
+# screen's default load cursor; the identity check proves which slot loaded.
+SNES = Platform(
+    name="snes",
+    format_id="snes-raw",
+    save_subdir="Snes9x",
+    save_suffix=".srm",
+    boot=("none:300", "start:2", "none:120", "a:2", "none:180"),
+    regions=(
+        Region("location", 0x100, 16, 0x5F3),
+        Region("inventory", 0x2400, 512, 0x000),
+        Region("characters", 0x2600, 560, 0x200),
+        Region("roster", 0x2980, 9, 0x580),
+        Region("joined", 0x29AF, 1, 0x5AF),
+        Region("events", 0x10000, 512, 0x603),
+        Region("gold", 0x2C53, 3, 0x5E0),
+        Region("names", 0x2C23, 48, 0x5B0),
+        Region("techs", 0x2830, 44, 0x430),
+        Region("save_count", 0x299C, 1, 0x59C),
+        Region("locals", 0x10200, 512, None),
+    ),
+    identity=("names", "gold", "inventory", "save_count"),
+)
+
+DS = Platform(
+    name="ds",
+    format_id="ds-raw",
+    save_subdir="melonDS DS",
+    save_suffix=".sav",
+    boot=(
+        "none:780",
+        "a:30",
+        "none:360",
+        "a:10",
+        "none:120",
+        "a:10",
+        "none:120",
+        "a:5",
+        "none:90",
+        "left:5",
+        "none:5",
+        "a:5",
+        "none:420",
+    ),
+    regions=(
+        Region("events", 0, 512, 0x228, "events"),
+        Region("locals", 0, 512, 0x028, "locals"),
+        Region("location_primary", 0x18, 5, 0x428, "object"),
+        Region("location_secondary", 0x2A, 5, 0x42E, "object"),
+        Region("location_tertiary", 0x30, 5, 0x434, "object"),
+        Region("roster_joined", 0x731F0, 10, 0xD38),
+        Region("inventory", 0x72BB4, 0x56C, 0x6FC),
+        Region("keys", 0x7306C, 0xB4, None),
+        Region("gold", 0x731FC, 4, 0xD44),
+        Region("characters", 0x72914, 0x2A0, 0x45C),
+        Region("names", 0x73150, 0x70, 0xC98),
+        Region("techs", 0x73120, 44, 0xC68),
+    ),
+    identity=("names", "gold", "inventory"),
+)
+
+PLATFORMS: dict[str, Platform] = {"snes": SNES, "ds": DS}
+
+
+def platform_of(session: Session) -> Platform:
+    return PLATFORMS[session.platform]
+
+
+def _pointer(client: RetroArchClient, address: int) -> int:
+    value = int.from_bytes(client.read_memory(address, 4), "little")
+    if value not in DS_POINTER_WINDOW:
+        raise RuntimeControlError(f"pointer at {address:#x} is outside main RAM: {value:#x}")
+    return value - DS_POINTER_WINDOW.start
+
+
+def _bases(platform: Platform, client: RetroArchClient) -> dict[str, int]:
+    if platform.name == "snes":
+        return {}
+    game = _pointer(client, 0x708D4)
+    return {"object": game, "events": _pointer(client, game), "locals": _pointer(client, game + 4)}
+
+
+def capture(session: Session, label: str) -> dict[str, object]:
+    """Pause and write every platform region to ``captures/LABEL`` with hashes."""
+    platform = platform_of(session)
+    directory = session.root / "captures" / label
+    if directory.exists():
+        raise SessionError(f"capture label already used: {label}")
+    client = session.client()
+    client.pause()
+    status = client.status()
+    bases = _bases(platform, client)
+    directory.mkdir(parents=True)
+    regions: dict[str, object] = {}
+    for region in platform.regions:
+        address = region.offset + (bases[region.base] if region.base else 0)
+        data = client.read_memory(address, region.size)
+        path = directory / f"{region.name}.bin"
+        path.write_bytes(data)
+        regions[region.name] = {
+            "address": address,
+            "size": region.size,
+            "slot_offset": region.slot_offset,
+            "path": str(path),
+            "sha256": hashlib.sha256(data).hexdigest(),
+        }
+    record: dict[str, object] = {
+        "label": label,
+        "epoch": time.time(),
+        "status": status,
+        "frame": frame_counter(status),
+        "bases": {name: hex(value) for name, value in bases.items()},
+        "regions": regions,
+    }
+    (directory / "capture.json").write_text(json.dumps(record, indent=2) + "\n")
+    append_record(session.actions, {"epoch": time.time(), "event": "capture", "label": label})
+    return record
+
+
+def compare(session: Session, label: str, save: Path, slot: int) -> dict[str, object]:
+    """Compare a capture with one save slot; every difference is reported, none excused."""
+    platform = platform_of(session)
+    record = cast(
+        dict[str, object],
+        json.loads((session.root / "captures" / label / "capture.json").read_text()),
+    )
+    regions: list[RuntimeRegion] = []
+    for name, raw in cast(dict[str, dict[str, object]], record["regions"]).items():
+        slot_offset = raw["slot_offset"]
+        if slot_offset is None:
+            continue
+        regions.append(
+            RuntimeRegion(
+                name,
+                cast(int, slot_offset),
+                cast(int, raw["address"]),
+                Artifact(Path(cast(str, raw["path"])), cast(str, raw["sha256"])),
+                cast(int, raw["size"]),
+                (),
+            )
+        )
+    save_sha256 = sha256_file(save)
+    case = RuntimeCase(
+        f"{session.root.name}-{label}",
+        platform.format_id,
+        Artifact(save, save_sha256),
+        slot,
+        tuple(regions),
+        {"session": str(session.root), "capture": label},
+    )
+    report = run_case(case)
+    output = session.root / "comparisons" / f"{label}-vs-{save_sha256[:12]}-slot{slot}.json"
+    output.parent.mkdir(exist_ok=True)
+    output.write_text(json.dumps(report, indent=2) + "\n")
+    return report
+
+
+def _region_status(report: dict[str, object]) -> dict[str, str]:
+    return {
+        cast(str, region["name"]): cast(str, region.get("status", "error"))
+        for region in cast(list[dict[str, object]], report.get("regions", []))
+    }
+
+
+def boot(session: Session, slot: int = 1) -> dict[str, object]:
+    """Load the save through the title menu, then prove the expected slot is live."""
+    platform = platform_of(session)
+    for token in platform.boot:
+        step(session, token)
+    label = f"boot-{len(list((session.root / 'captures').glob('boot-*')))}"
+    capture(session, label)
+    report = compare(session, label, session.root / "input.save", slot)
+    statuses = _region_status(report)
+    mismatched = [name for name in platform.identity if statuses.get(name) != "exact"]
+    if mismatched:
+        raise SessionError(f"loaded game does not match slot {slot}: {', '.join(mismatched)}")
+    return {"capture": label, "regions": statuses, "passed": report["passed"]}
+
+
+def _baseline(session: Session) -> tuple[Path, str]:
+    records = [
+        cast(dict[str, object], json.loads(path.read_text()))
+        for path in (session.root / "frozen").glob("*.json")
+    ]
+    if not records:
+        return session.root / "input.save", "input"
+    latest = max(records, key=lambda record: cast(float, record["epoch"]))
+    return Path(cast(str, latest["path"])), cast(str, latest["label"])
+
+
+def _stable_save(session: Session) -> bytes:
+    first = session.save_file.read_bytes()
+    time.sleep(0.5)
+    second = session.save_file.read_bytes()
+    if first != second:
+        raise SessionError("save file is still changing after SAVE_FILES")
+    return second
+
+
+def freeze(session: Session, label: str, slot: int) -> dict[str, object]:
+    """Flush and keep a save only if the game wrote exactly the selected slot anew."""
+    platform = platform_of(session)
+    output = session.root / "frozen" / f"{label}{platform.save_suffix}"
+    if output.exists():
+        raise SessionError(f"frozen label already used: {label}")
+    client = session.client()
+    client.pause()
+    client.clear_input()
+    client.save_files()
+    raw = _stable_save(session)
+    baseline_path, baseline_label = _baseline(session)
+    before = platform.slots(baseline_path.read_bytes())
+    after = platform.slots(raw)
+    index = slot - 1
+    data, valid = after[index]
+    if not valid:
+        raise SessionError(f"slot {slot} checksum is invalid")
+    expected_count = platform.next_save_count(platform.save_count(before[index][0]))
+    if platform.save_count(data) != expected_count:
+        raise SessionError(
+            f"slot {slot} save count is {platform.save_count(data)}, expected {expected_count};"
+            " the game has not saved this slot since the baseline"
+        )
+    changed_others = [
+        number
+        for number, (old, new) in enumerate(zip(before, after, strict=True), start=1)
+        if number != slot and old[0] != new[0]
+    ]
+    if changed_others:
+        raise SessionError(f"other slots changed: {changed_others}")
+    output.parent.mkdir(exist_ok=True)
+    output.write_bytes(raw)
+    inputs = output.with_name(f"{label}-inputs.jsonl")
+    shutil.copyfile(session.actions, inputs)
+    record: dict[str, object] = {
+        "label": label,
+        "epoch": time.time(),
+        "path": str(output),
+        "sha256": hashlib.sha256(raw).hexdigest(),
+        "slot": slot,
+        "save_count": platform.save_count(data),
+        "baseline": baseline_label,
+        "baseline_sha256": sha256_file(baseline_path),
+        "status": client.status(),
+        "inputs": str(inputs),
+    }
+    output.with_suffix(".json").write_text(json.dumps(record, indent=2) + "\n")
+    append_record(session.actions, {"epoch": time.time(), "event": "freeze", "label": label})
+    return record
+
+
+def new_session(
+    root: Path,
+    *,
+    platform: str,
+    port: int,
+    executable: Path,
+    core: Path,
+    rom: Path,
+    save: Path,
+    parent: dict[str, object] | None = None,
+) -> Session:
+    """Create a Chrono Trigger session and keep an immutable copy of its input save."""
+    session = create_session(
+        root,
+        platform=platform,
+        port=port,
+        executable=executable,
+        core=core,
+        rom=rom,
+        save=save,
+        save_subdir=PLATFORMS[platform].save_subdir,
+        parent=parent,
+    )
+    shutil.copyfile(save, session.root / "input.save")
+    return session
+
+
+def reload(parent: Session, label: str, root: Path, slot: int) -> dict[str, object]:
+    """Stop the parent, then load its frozen save in a new session and process."""
+    platform = platform_of(parent)
+    frozen = parent.root / "frozen" / f"{label}{platform.save_suffix}"
+    record = cast(dict[str, object], json.loads(frozen.with_suffix(".json").read_text()))
+    if sha256_file(frozen) != record["sha256"]:
+        raise SessionError(f"frozen save {label} no longer matches its recorded hash")
+    if process_state(parent)["record"] is not None:
+        stop(parent)
+    child = new_session(
+        root,
+        platform=platform.name,
+        port=parent.port,
+        executable=Path(cast(str, parent.record["executable"])),
+        core=Path(cast(str, parent.record["core"])),
+        rom=Path(cast(str, parent.record["rom"])),
+        save=frozen,
+        parent={"session": str(parent.root), "frozen": label, "sha256": record["sha256"]},
+    )
+    launch(child)
+    result = boot(child, slot)
+    return {"session": str(child.root), **result}
+
+
+def load(root: Path) -> Session:
+    session = load_session(root)
+    if session.platform not in PLATFORMS:
+        raise SessionError(f"unsupported platform: {session.platform}")
+    return session

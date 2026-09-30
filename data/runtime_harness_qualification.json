@@ -1,0 +1,359 @@
+{
+  "version": 1,
+  "date": "2026-09-29",
+  "task": "runtime tooling (supports CT-023 and later gameplay blocks)",
+  "scope": "Real-process qualification of the tracked runtime harness (saveconv.games.chrono_trigger.runtime_cli). Establishes control, isolation, freeze and fresh-reload mechanics only; it makes no gameplay or conversion claim.",
+  "runtime": {
+    "retroarch_sha256": "31936a0bfc3a2b35343331b6b1567e06af2e6c305a05c2f5dc2d83796dc8bab4",
+    "melondsds_core_sha256": "74ba0dcd5f79a8ae9f91f091d53145dc09e72e1dc298721f763ea1df073d43a2",
+    "snes9x_core_sha256": "8ed333ac04544cc6ab67ceb445d095f7600bb17586d4887d99117fbd1ef776f6",
+    "ds_rom_sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5",
+    "snes_rom_sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9",
+    "ds_config_sha256": "a938d6037c46c3bed2376592a3ec6173d010978b97a3e2ecdd3fb95d6b018401",
+    "snes_config_sha256": "6e6ab91e8373e6b6fff77ba27b47b3e94cc1e30ba01bda1d6db1df899f45b045",
+    "harness_commit": "1c3170513c00961965563c3a46baea8c7199764e",
+    "harness_tree": "uncommitted harness under development; later edits before commit were behavior-neutral (action log created at session creation, launch typing)"
+  },
+  "inputs": {
+    "ds": {
+      "path": "local-data/runtime-probe/character-boost-20260929/ds/saves/melonDS DS/branch.srm",
+      "sha256": "818641786ac8011bc883d801ed28ba4d2dbbc7112d5e7eb06ed40966993a3e23",
+      "note": "final character-boost DS branch save at the 600 A.D. world map"
+    },
+    "snes": {
+      "path": "local-data/runtime-probe/character-boost-20260929/snes/return/saves/Snes9x/ct-character-boost.srm",
+      "sha256": "2be3eabf818af22c974dfe9dc128ea136a533227cf4793664285aec86705bd2f",
+      "note": "final character-boost SNES return save at the 600 A.D. world map"
+    }
+  },
+  "sessions": [
+    {
+      "session": "local-data/runtime-probe/harness-qualification-20260929/ds-a",
+      "platform": "ds",
+      "input_save_sha256": "818641786ac8011bc883d801ed28ba4d2dbbc7112d5e7eb06ed40966993a3e23",
+      "parent": null,
+      "steps": 0,
+      "step_errors": 0,
+      "exact_frame_deltas": true,
+      "fps_long_steps": [],
+      "comparisons": [],
+      "frozen": [],
+      "stops": [
+        {
+          "exited": true,
+          "caffeinate_exited": true,
+          "port_free": true,
+          "control_failures_before_stop": [],
+          "save_sha256_at_launch": "818641786ac8011bc883d801ed28ba4d2dbbc7112d5e7eb06ed40966993a3e23",
+          "save_sha256_after_stop": "818641786ac8011bc883d801ed28ba4d2dbbc7112d5e7eb06ed40966993a3e23"
+        }
+      ]
+    },
+    {
+      "session": "local-data/runtime-probe/harness-qualification-20260929/ds-b",
+      "platform": "ds",
+      "input_save_sha256": "818641786ac8011bc883d801ed28ba4d2dbbc7112d5e7eb06ed40966993a3e23",
+      "parent": null,
+      "steps": 27,
+      "step_errors": 0,
+      "exact_frame_deltas": true,
+      "fps_long_steps": [
+        59.4,
+        59.2,
+        59.2,
+        58.6
+      ],
+      "comparisons": [
+        {
+          "capture": "boot-0",
+          "save_sha256": "818641786ac8011bc883d801ed28ba4d2dbbc7112d5e7eb06ed40966993a3e23",
+          "regions": {
+            "events": "exact",
+            "locals": "exact",
+            "location_primary": "exact",
+            "location_secondary": "exact",
+            "location_tertiary": "exact",
+            "roster_joined": "exact",
+            "inventory": "exact",
+            "gold": "exact",
+            "characters": "unexpected_differences",
+            "names": "exact",
+            "techs": "exact"
+          },
+          "differences": {
+            "characters": [
+              {
+                "offset": 7,
+                "saved": 104,
+                "runtime": 0
+              },
+              {
+                "offset": 26,
+                "saved": 153,
+                "runtime": 0
+              },
+              {
+                "offset": 27,
+                "saved": 119,
+                "runtime": 0
+              },
+              {
+                "offset": 94,
+                "saved": 104,
+                "runtime": 0
+              },
+              {
+                "offset": 95,
+                "saved": 85,
+                "runtime": 0
+              },
+              {
+                "offset": 103,
+                "saved": 134,
+                "runtime": 0
+              },
+              {
+                "offset": 122,
+                "saved": 146,
+                "runtime": 0
+              },
+              {
+                "offset": 123,
+                "saved": 23,
+                "runtime": 0
+              }
+            ]
+          }
+        }
+      ],
+      "frozen": [
+        {
+          "label": "world-save",
+          "sha256": "5f0b5c2275b29c13196ca55e3b27af8934dc7788705367f53c295913c00c1d89",
+          "slot": 1,
+          "save_count": 15,
+          "baseline": "input",
+          "baseline_sha256": "818641786ac8011bc883d801ed28ba4d2dbbc7112d5e7eb06ed40966993a3e23"
+        }
+      ],
+      "stops": [
+        {
+          "exited": true,
+          "caffeinate_exited": true,
+          "port_free": true,
+          "control_failures_before_stop": [],
+          "save_sha256_at_launch": "818641786ac8011bc883d801ed28ba4d2dbbc7112d5e7eb06ed40966993a3e23",
+          "save_sha256_after_stop": "5f0b5c2275b29c13196ca55e3b27af8934dc7788705367f53c295913c00c1d89"
+        }
+      ]
+    },
+    {
+      "session": "local-data/runtime-probe/harness-qualification-20260929/ds-c",
+      "platform": "ds",
+      "input_save_sha256": "5f0b5c2275b29c13196ca55e3b27af8934dc7788705367f53c295913c00c1d89",
+      "parent": {
+        "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/harness-qualification-20260929/ds-b",
+        "frozen": "world-save",
+        "sha256": "5f0b5c2275b29c13196ca55e3b27af8934dc7788705367f53c295913c00c1d89"
+      },
+      "steps": 13,
+      "step_errors": 0,
+      "exact_frame_deltas": true,
+      "fps_long_steps": [
+        59.4,
+        59.2,
+        59.1
+      ],
+      "comparisons": [
+        {
+          "capture": "boot-0",
+          "save_sha256": "5f0b5c2275b29c13196ca55e3b27af8934dc7788705367f53c295913c00c1d89",
+          "regions": {
+            "events": "exact",
+            "locals": "exact",
+            "location_primary": "exact",
+            "location_secondary": "exact",
+            "location_tertiary": "exact",
+            "roster_joined": "exact",
+            "inventory": "exact",
+            "gold": "exact",
+            "characters": "unexpected_differences",
+            "names": "exact",
+            "techs": "exact"
+          },
+          "differences": {
+            "characters": [
+              {
+                "offset": 7,
+                "saved": 104,
+                "runtime": 0
+              },
+              {
+                "offset": 26,
+                "saved": 153,
+                "runtime": 0
+              },
+              {
+                "offset": 27,
+                "saved": 119,
+                "runtime": 0
+              },
+              {
+                "offset": 94,
+                "saved": 104,
+                "runtime": 0
+              },
+              {
+                "offset": 95,
+                "saved": 85,
+                "runtime": 0
+              },
+              {
+                "offset": 103,
+                "saved": 134,
+                "runtime": 0
+              },
+              {
+                "offset": 122,
+                "saved": 146,
+                "runtime": 0
+              },
+              {
+                "offset": 123,
+                "saved": 23,
+                "runtime": 0
+              }
+            ]
+          }
+        }
+      ],
+      "frozen": [],
+      "stops": [
+        {
+          "exited": true,
+          "caffeinate_exited": true,
+          "port_free": true,
+          "control_failures_before_stop": [],
+          "save_sha256_at_launch": "5f0b5c2275b29c13196ca55e3b27af8934dc7788705367f53c295913c00c1d89",
+          "save_sha256_after_stop": "5f0b5c2275b29c13196ca55e3b27af8934dc7788705367f53c295913c00c1d89"
+        }
+      ]
+    },
+    {
+      "session": "local-data/runtime-probe/harness-qualification-20260929/snes-a",
+      "platform": "snes",
+      "input_save_sha256": "2be3eabf818af22c974dfe9dc128ea136a533227cf4793664285aec86705bd2f",
+      "parent": null,
+      "steps": 19,
+      "step_errors": 0,
+      "exact_frame_deltas": true,
+      "fps_long_steps": [
+        59.1,
+        58.8,
+        58.5
+      ],
+      "comparisons": [
+        {
+          "capture": "boot-0",
+          "save_sha256": "2be3eabf818af22c974dfe9dc128ea136a533227cf4793664285aec86705bd2f",
+          "regions": {
+            "location": "exact",
+            "inventory": "exact",
+            "characters": "exact",
+            "roster": "exact",
+            "joined": "exact",
+            "events": "exact",
+            "gold": "exact",
+            "names": "exact",
+            "techs": "exact",
+            "save_count": "exact"
+          },
+          "differences": {}
+        }
+      ],
+      "frozen": [
+        {
+          "label": "world-save",
+          "sha256": "e81677f18230686802d066766ad4cfc5ee2ecc81c57ee9926d7c47fca61b4d56",
+          "slot": 1,
+          "save_count": 17,
+          "baseline": "input",
+          "baseline_sha256": "2be3eabf818af22c974dfe9dc128ea136a533227cf4793664285aec86705bd2f"
+        }
+      ],
+      "stops": [
+        {
+          "exited": true,
+          "caffeinate_exited": true,
+          "port_free": true,
+          "control_failures_before_stop": [],
+          "save_sha256_at_launch": "2be3eabf818af22c974dfe9dc128ea136a533227cf4793664285aec86705bd2f",
+          "save_sha256_after_stop": "e81677f18230686802d066766ad4cfc5ee2ecc81c57ee9926d7c47fca61b4d56"
+        }
+      ]
+    },
+    {
+      "session": "local-data/runtime-probe/harness-qualification-20260929/snes-b",
+      "platform": "snes",
+      "input_save_sha256": "e81677f18230686802d066766ad4cfc5ee2ecc81c57ee9926d7c47fca61b4d56",
+      "parent": {
+        "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/harness-qualification-20260929/snes-a",
+        "frozen": "world-save",
+        "sha256": "e81677f18230686802d066766ad4cfc5ee2ecc81c57ee9926d7c47fca61b4d56"
+      },
+      "steps": 5,
+      "step_errors": 0,
+      "exact_frame_deltas": true,
+      "fps_long_steps": [
+        59.3,
+        58.5
+      ],
+      "comparisons": [
+        {
+          "capture": "boot-0",
+          "save_sha256": "e81677f18230686802d066766ad4cfc5ee2ecc81c57ee9926d7c47fca61b4d56",
+          "regions": {
+            "location": "exact",
+            "inventory": "exact",
+            "characters": "exact",
+            "roster": "exact",
+            "joined": "exact",
+            "events": "exact",
+            "gold": "exact",
+            "names": "exact",
+            "techs": "exact",
+            "save_count": "exact"
+          },
+          "differences": {}
+        }
+      ],
+      "frozen": [],
+      "stops": [
+        {
+          "exited": true,
+          "caffeinate_exited": true,
+          "port_free": true,
+          "control_failures_before_stop": [],
+          "save_sha256_at_launch": "e81677f18230686802d066766ad4cfc5ee2ecc81c57ee9926d7c47fca61b4d56",
+          "save_sha256_after_stop": "e81677f18230686802d066766ad4cfc5ee2ecc81c57ee9926d7c47fca61b4d56"
+        }
+      ]
+    }
+  ],
+  "checks": [
+    "ds-a exposed a launch defect: caffeinate inherited the caller stdout and blocked a shell pipeline; stop and the session lock behaved correctly and the save was unchanged. Fixed before ds-b.",
+    "A second DS freeze without a new in-game save was refused: save count 15, expected 16.",
+    "DS boot differences are exactly the eight known opaque character bytes with the same saved values as data/character_boost_reload_cases.json; they are reported, not accepted.",
+    "No file under ~/Library/Application Support/RetroArch changed during harness-configured runs."
+  ],
+  "incident": {
+    "what": "A pre-harness minimal-config smoke run extracted RetroArch bundled assets into the shared ~/Library/Application Support/RetroArch (about 10,900 files in assets, autoconfig, database, info, overlays, shaders).",
+    "impact": "The reliability build assets.zip is byte-identical to /Applications/RetroArch.app (1.22.2), so rewritten contents equal the installed bundle; modification times changed. retroarch.cfg, saves, cores and remaps untouched. Prior customization of a bundled file cannot be ruled out.",
+    "prevention": "Generated configs set bundle_assets_extract_enable to false."
+  },
+  "limits": [
+    "Boot uses the default load cursor; the identity check proves which slot loaded.",
+    "Only 600 A.D. world-map saves were exercised; other menus and locations need their own recorded inputs.",
+    "Minimized-window behavior and long unattended runs are not qualified here."
+  ]
+}

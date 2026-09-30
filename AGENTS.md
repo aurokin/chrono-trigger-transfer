@@ -51,3 +51,4 @@
 - Typecheck: `uv run basedpyright`
 - Complexity: `uv run xenon --max-absolute C --max-modules B --max-average A src tests`
 - Test: `uv run pytest -q`
+- Runtime sessions: `uv run python -m saveconv.games.chrono_trigger.runtime_cli --help`; see `docs/implementation/runtime-harness.md`

@@ -13,8 +13,9 @@ local-data/runtime-probe/
 Runtime probe inputs and outputs are ignored by git. Capture reproducible
 commands, hashes, and non-infringing conclusions in tracked docs instead.
 
-Use the [isolated runtime protocol](../../docs/implementation/retroarch-runtime-validation.md)
-and [reload checker](../../docs/implementation/runtime-reload-validation.md).
+Create sessions with the [runtime harness](../../docs/implementation/runtime-harness.md);
+it follows the [isolated runtime protocol](../../docs/implementation/retroarch-runtime-validation.md)
+and feeds the [reload checker](../../docs/implementation/runtime-reload-validation.md).
 Keep each experiment's inputs, manifests, captures and normal-save descendants
 separate. Preserve frozen evidence and record process ownership before launching
 or cleaning up runtimes. Folder existence does not mean a runtime is active.

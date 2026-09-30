@@ -96,14 +96,16 @@
       "behavior": "Base HP, effective HP, current-HP clamp and restoration honor equipment.",
       "existing_evidence": [
         "Static evidence identifies Silver/Gold Earring +25%/+50% and effective cap999.",
-        "The DS Silver Earring96\u2192120 probe used a manually inserted bag item; it is a prepared fixture, not natural acquisition or converted acceptance."
+        "The DS Silver Earring96\u2192120 probe used a manually inserted bag item; it is a prepared fixture, not natural acquisition or converted acceptance.",
+        "September 29 acquisition feasibility: only Silver Earring (SNES A0 / DS 300C) and Gold Earring (A1 / 300D) change maximum HP in the inspected SNES equipment routine. Each has exactly one ordinary treasure record in the SNES and DS tables: Silver Earring on Denadoro North Face (600 A.D.) and Gold Earring in the Arris Dome sealed room (2300 A.D.); no SNES shop sells either and the only SNES enemy source is a Synchrite Charm. No native save on either platform reaches these areas; the furthest native saves are at the first prison parcel. Story prerequisites, event-script gifts, DS shops and DS enemy tables were not verified."
       ],
-      "next_experiment": "Acquire an earring normally; equip, heal, remove it and reload on native and converted controls, including a later near-cap case.",
+      "next_experiment": "After native campaign advancement reaches Denadoro on both platforms, acquire the Silver Earring there; equip, heal, remove it and reload on native and converted controls. Near-cap behavior is a separate scenario.",
       "acceptance": [
         "Base HP is unchanged by equipment; effective HP and full restoration match the native rule.",
         "Removing equipment clamps current HP correctly without losing the underlying base or growth baseline."
       ],
       "requires": [
+        "Native SNES and DS campaign advancement from the prison to Denadoro Mountains, with checkpoint saves",
         "Ordinary native earring acquisition",
         "Separate near-cap native fixture"
       ],

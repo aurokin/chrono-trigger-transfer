@@ -43,6 +43,9 @@ contain the publishable map and expectations.
 - [Lucca growth and armor exchange](lucca-growth-armor-validation.md):
   purchased spare, two-character armor exchange and swap back, Lucca level 3 → 4,
   both direct routes and both actual returns, with a recorded failed prediction.
+- [Power Glove accessory exchange](accessory-effect-validation.md): a
+  chest-acquired accessory moved between Crono and Marle on every route, with
+  recomputed stats; no accessory is sold on SNES.
 - [Marle growth and first technique](marle-growth-validation.md): Marle level
   5 → 6 with Aura and Aura Whirl on every route. It confirms that the saved EXP
   countdown, not total EXP, decides a level, and that a learning battle deducts

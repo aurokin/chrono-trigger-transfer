@@ -1,0 +1,665 @@
+{
+  "version": 1,
+  "date": "2026-09-30",
+  "task": "CT-023",
+  "scope": "Expectations declared before play for one accessory with a non-HP stat effect moved between two characters (Crono, then Marle) and back, from the Marle block's native post saves. Code and table reading only; runtime results are recorded separately.",
+  "roms": [
+    {
+      "path": "local-data/roms/chrono-trigger/snes/Chrono Trigger (USA) [SNES].sfc",
+      "sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9"
+    },
+    {
+      "path": "local-data/roms/chrono-trigger/ds/Chrono Trigger (USA) (En,Fr) [NDS].nds",
+      "sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5"
+    },
+    {
+      "path": "local-data/runtime-probe/rescue-transport-20260925/treasure-audit/arm9.decomp",
+      "sha256": "4c5b89f97ef65ff14f0da9b3b27412857f875e8b2f9bd4b29233ce2379dddfb5",
+      "note": "Decoded DS arm9 (base 02000000), same hash as the Lucca and Marle blocks"
+    },
+    {
+      "path": "local-data/rom-analysis/nds/unpacked/overlay_4.bin.decomp",
+      "sha256": "017e0056c8c3165b21283f0d262526d6fe9b9297b696822473d20be7da6e5304",
+      "note": "Decoded DS overlay 4 (base 021216E0), same hash as data/rescue_treasure_evidence.json"
+    }
+  ],
+  "selection": {
+    "request": "An early purchasable accessory whose effect is not HP.",
+    "finding": "No shop sells any accessory. The 24 SNES shop lists (pointer table CC2C6D, the same table labelled in the local disassembly) contain weapons, armor, helmets and consumables only; no ID in 95-BB appears. The 600 A.D. Market list CC2CA0 is the one the Lucca block bought from.",
+    "shops": [
+      {
+        "index": 0,
+        "list": "0xcc2c9d",
+        "items": [
+          "02 Iron Blade",
+          "04 Lode Sword"
+        ]
+      },
+      {
+        "index": 1,
+        "list": "0xcc2ca0",
+        "items": [
+          "02 Iron Blade",
+          "20 Dart Gun",
+          "5C Karate Gi",
+          "7D BronzeHelm",
+          "BD Tonic",
+          "C6 Heal",
+          "C7 Revive",
+          "C8 Shelter"
+        ]
+      },
+      {
+        "index": 2,
+        "list": "0xcc2ca9",
+        "items": [
+          "03 SteelSaber",
+          "12 Iron Bow",
+          "5D BronzeMail",
+          "5E MaidenSuit",
+          "7D BronzeHelm",
+          "BD Tonic",
+          "C6 Heal",
+          "C7 Revive",
+          "C8 Shelter"
+        ]
+      },
+      {
+        "index": 3,
+        "list": "0xcc2cb3",
+        "items": [
+          "21 Auto Gun",
+          "5F Iron Suit",
+          "7E Iron Helm",
+          "BD Tonic",
+          "C6 Heal",
+          "C7 Revive",
+          "C8 Shelter"
+        ]
+      },
+      {
+        "index": 4,
+        "list": "0xcc2cbb",
+        "items": [
+          "05 Red Katana",
+          "14 Robin Bow",
+          "23 Plasma Gun",
+          "2F Hammer Arm",
+          "60 Titan Vest",
+          "BD Tonic",
+          "BE Mid Tonic",
+          "C6 Heal",
+          "C8 Shelter"
+        ]
+      },
+      {
+        "index": 5,
+        "list": "0xcc2cc5",
+        "items": [
+          "BD Tonic",
+          "BE Mid Tonic",
+          "C6 Heal",
+          "C7 Revive",
+          "C8 Shelter"
+        ]
+      },
+      {
+        "index": 6,
+        "list": "0xcc2ccb",
+        "items": [
+          "61 Gold Suit",
+          "7F Beret",
+          "BD Tonic",
+          "BE Mid Tonic",
+          "C6 Heal",
+          "C7 Revive",
+          "C8 Shelter"
+        ]
+      },
+      {
+        "index": 7,
+        "list": "0xcc2cd3",
+        "items": [
+          "BD Tonic",
+          "BE Mid Tonic",
+          "BF Full Tonic",
+          "C6 Heal",
+          "C7 Revive",
+          "C8 Shelter",
+          "C0 Ether"
+        ]
+      },
+      {
+        "index": 8,
+        "list": "0xcc2cdb",
+        "items": [
+          "BD Tonic",
+          "BE Mid Tonic",
+          "C6 Heal"
+        ]
+      },
+      {
+        "index": 9,
+        "list": "0xcc2cdf",
+        "items": [
+          "0B Star Sword",
+          "18 SonicArrow",
+          "27 Shock Wave",
+          "36 Kaiser Arm",
+          "40 Rune Blade",
+          "4C Hurricane",
+          "69 Aeon Suit",
+          "85 Aeon Helm",
+          "BD Tonic",
+          "BE Mid Tonic",
+          "BF Full Tonic",
+          "C6 Heal",
+          "C7 Revive",
+          "C8 Shelter",
+          "C0 Ether",
+          "C1 Mid Ether"
+        ]
+      },
+      {
+        "index": 10,
+        "list": "0xcc2cf0",
+        "items": [
+          "0A AlloyBlade",
+          "35 Big Hand",
+          "3F Pearl Edge",
+          "68 Lode Vest",
+          "84 Lode Helm",
+          "BD Tonic",
+          "BE Mid Tonic",
+          "BF Full Tonic",
+          "C6 Heal",
+          "C7 Revive",
+          "C8 Shelter",
+          "C0 Ether"
+        ]
+      },
+      {
+        "index": 11,
+        "list": "0xcc2cfd",
+        "items": [
+          "BD Tonic",
+          "BE Mid Tonic",
+          "BF Full Tonic",
+          "C6 Heal",
+          "C7 Revive",
+          "C8 Shelter",
+          "C0 Ether"
+        ]
+      },
+      {
+        "index": 12,
+        "list": "0xcc2d05",
+        "items": [
+          "03 SteelSaber",
+          "12 Iron Bow",
+          "20 Dart Gun",
+          "5C Karate Gi",
+          "5D BronzeMail",
+          "7D BronzeHelm",
+          "BD Tonic",
+          "C6 Heal",
+          "C7 Revive",
+          "C8 Shelter"
+        ]
+      },
+      {
+        "index": 13,
+        "list": "0xcc2d10",
+        "items": [
+          "09 Demon Edge",
+          "17 CometArrow",
+          "26 Megablast",
+          "34 MegatonArm",
+          "3E FlashBlade",
+          "66 Lumin Robe",
+          "67 Flash Mail",
+          "83 Glow Helm",
+          "BD Tonic",
+          "BE Mid Tonic",
+          "BF Full Tonic",
+          "C6 Heal",
+          "C7 Revive",
+          "C8 Shelter",
+          "C0 Ether"
+        ]
+      },
+      {
+        "index": 14,
+        "list": "0xcc2d20",
+        "items": [
+          "BD Tonic",
+          "BE Mid Tonic",
+          "BF Full Tonic",
+          "C0 Ether",
+          "C1 Mid Ether",
+          "C6 Heal",
+          "C7 Revive",
+          "C8 Shelter"
+        ]
+      },
+      {
+        "index": 15,
+        "list": "0xcc2d29",
+        "items": [
+          "BD Tonic",
+          "BE Mid Tonic",
+          "BF Full Tonic",
+          "C0 Ether",
+          "C1 Mid Ether",
+          "C6 Heal",
+          "C7 Revive",
+          "C8 Shelter"
+        ]
+      },
+      {
+        "index": 16,
+        "list": "0xcc2d32",
+        "items": [
+          "5C Karate Gi",
+          "7D BronzeHelm"
+        ]
+      },
+      {
+        "index": 17,
+        "list": "0xcc2d35",
+        "items": [
+          "BD Tonic",
+          "C6 Heal",
+          "C7 Revive",
+          "C8 Shelter"
+        ]
+      },
+      {
+        "index": 18,
+        "list": "0xcc2d3a",
+        "items": []
+      },
+      {
+        "index": 19,
+        "list": "0xcc2d3b",
+        "items": [
+          "21 Auto Gun",
+          "5F Iron Suit",
+          "7E Iron Helm",
+          "BD Tonic",
+          "BE Mid Tonic",
+          "C6 Heal",
+          "C7 Revive",
+          "C8 Shelter"
+        ]
+      },
+      {
+        "index": 20,
+        "list": "0xcc2d44",
+        "items": [
+          "03 SteelSaber",
+          "12 Iron Bow",
+          "5D BronzeMail",
+          "5E MaidenSuit",
+          "7D BronzeHelm",
+          "BD Tonic",
+          "C6 Heal",
+          "C7 Revive",
+          "C8 Shelter",
+          "BE Mid Tonic"
+        ]
+      },
+      {
+        "index": 21,
+        "list": "0xcc2d4f",
+        "items": [
+          "02 Iron Blade",
+          "03 SteelSaber",
+          "09 Demon Edge",
+          "66 Lumin Robe",
+          "67 Flash Mail",
+          "83 Glow Helm",
+          "BD Tonic",
+          "BE Mid Tonic",
+          "BF Full Tonic",
+          "C6 Heal",
+          "C7 Revive",
+          "C8 Shelter",
+          "C0 Ether"
+        ]
+      },
+      {
+        "index": 22,
+        "list": "0xcc2d5d",
+        "items": [
+          "8C Sight Cap",
+          "8D Memory Cap",
+          "8E Time Hat",
+          "8F Vigil Hat"
+        ]
+      },
+      {
+        "index": 23,
+        "list": "0xcc2d62",
+        "items": [
+          "BE Mid Tonic",
+          "BF Full Tonic",
+          "C1 Mid Ether",
+          "C2 Full Ether",
+          "C4 HyperEther"
+        ]
+      }
+    ],
+    "ds_shops": "Not decoded. A DS-only shop could not make an item purchasable on both platforms.",
+    "amendment": "Use the nearest ordinarily obtainable accessory instead: the Power Glove in Truce Canyon (600 A.D., map 0x70) chest 28 at tile (17, 15), reachable from the 600 A.D. world entrance at world (54, 26). Other accessory chests before Denadoro are the Magic Scarf in Heckran Cave and Frog's Burrow (later story); Denadoro holds the Silver Stud and Silver Earring.",
+    "early_accessory_chests": [
+      "0x2f (12, 11) MagicScarf",
+      "0x70 (17, 15) PowerGlove",
+      "0x8d (11, 4) MagicScarf",
+      "0x90 (37, 42) SilverStud",
+      "0x90 (50, 58) SilverErng"
+    ],
+    "why_power_glove": "Power +2, a stat stored in the save's effective-stat block and shown on the status screen; for Crono it also raises the saved attack. Moving it from Crono to Marle replaces his Bandana (speed +1) and her Ribbon (hit +2), so each move changes two stored stats per character."
+  },
+  "item": {
+    "name": "Power Glove",
+    "snes_id": "97",
+    "ds_id": "3003",
+    "crosswalk": "DS 0x3000 | (SNES - 0x94), as in saveconv crosswalk.snes_to_ds_item and the DS legacy-ID converter at 02040288..020402A8 (0x94 <= id < 0xBC -> 0x3000 | (id - 0x94))",
+    "effect": "Power +2",
+    "snes_effect_record": "CC0538 = 00 40 03 00 (effect type bit 40: index 3 into the stat-boost records)",
+    "boost_record": "CC29DD = 80 02 (mask 80 = power, amount 2)",
+    "price": {
+      "snes_item_record": "CC0A28 = 04 02 00 FE: flags 04, price field 2, equip mask FE (all seven characters)",
+      "shop_price": "none; not sold in any shop",
+      "ds_price": "unknown (the DS item record format was not decoded)"
+    },
+    "acquisition": {
+      "map": "0x70 Truce Canyon (600 A.D.)",
+      "tile": [
+        17,
+        15
+      ],
+      "chest_index": 28,
+      "snes_record": "F5F472 = 11 0F 97 00",
+      "ds_record": "overlay 4 02141600 = 11 0F 03 30",
+      "opened_bit": "event byte 4 (1 + (28 >> 3)), mask 10; SNES slot+0x607, DS slot+0x22C (evidence formula from data/rescue_treasure_evidence.json)",
+      "start_state": {
+        "snes": {
+          "path": "local-data/runtime-probe/accessory-effect-20260930/inputs/snes-native-start.srm",
+          "sha256": "cf4faee0b372a0e01f29fd5349bc0b9227d7807b2231666c1eb48e643ba4f489",
+          "slot": 1,
+          "chest_28_event_byte_4": "0x0"
+        },
+        "ds": {
+          "path": "local-data/runtime-probe/accessory-effect-20260930/inputs/ds-native-start.sav",
+          "sha256": "ce69db4af7f1d1e717f24da7dace609f9f7c1194bd3a7800297badf8a82bbd9b",
+          "slot": 1,
+          "chest_28_event_byte_4": "0x0"
+        },
+        "note": "Both 00: the chest is unopened in both starting saves."
+      }
+    },
+    "other_items": {
+      "Bandana": {
+        "snes_id": "95",
+        "ds_id": "3001",
+        "effect": "speed +1 (CC0530 00 40 01 00 -> 40 01)"
+      },
+      "Ribbon": {
+        "snes_id": "96",
+        "ds_id": "3002",
+        "effect": "hit +2 (CC0534 00 40 02 00 -> 10 02)"
+      }
+    }
+  },
+  "platform_equivalence": {
+    "accessory_effect_records": "SNES CC052C..CC05CC (40 x 4 bytes) and DS arm9 02060024..020600C4 are byte-identical (sha256 47048d4b2fc23f0f7212a05be8dd87ffe107e739a2fd5233aff31c5ad3edec0e).",
+    "stat_boost_records": "Records 0-21 (SNES CC29D7..CC2A03, DS arm9 0205FB94..0205FBC0) are byte-identical; the DS table differs from record 22, which no item here uses.",
+    "consumers": "SNES menu C29261 (accessory: effect index -> CC29D7 mask, MSB first through FFCF2C to power/speed/stamina/hit/evade/magic/magic defense, capped by FFCF33 99/16/99/99/99/99/99). DS 0202BBA0 type 3: record 02060024+index*4, effect type bit 40 -> 0205FB94+index*2; mask 80 power, 40 speed (cap 16), 20 stamina, 10 hit, 08 evade, 04 magic, 02 magic defense (cap 99).",
+    "attack": "Both platforms dispatch attack by character: Crono floor((5 x weapon power + 12 x power) / 9); Marle and Lucca floor(2 x (weapon power + hit) / 3) (SNES C291DB table -> C291EB / C29223; DS 0202B840 table -> 0202B868 / 0202B898). Weapon powers: 02 Iron Blade 7, 11 Bronze Bow 3 (CC0262 and arm9 0206087C records identical)."
+  },
+  "fields": {
+    "SNES": {
+      "record": "slot+0x200 + id*0x50",
+      "accessory": "+2A u8",
+      "effective": "+36 power, +38 speed, +3A hit, +3D attack, +3E defense",
+      "base": "+0B power, +0D speed, +0F hit",
+      "bag": "slot+0x000 IDs, slot+0x100 counts"
+    },
+    "DS": {
+      "record": "slot+0x45C + id*0x60",
+      "accessory": "+38 u16",
+      "effective": "+44 power, +46 speed, +48 hit, +4B attack, +4C defense",
+      "base": "+12 power, +14 speed, +16 hit",
+      "bag": "native ordinary inventory (u16 id, u16 count)"
+    },
+    "unchanged_by_equip": "Base stats, baselines, level, EXP, TP, HP/MP (no HP accessory is involved), other equipment, gold, key items, events."
+  },
+  "starting_state": {
+    "both_platforms": {
+      "Crono": {
+        "accessory": "Bandana",
+        "power": 12,
+        "speed": 13,
+        "hit": 9,
+        "attack": 19,
+        "defense": 24
+      },
+      "Marle": {
+        "accessory": "Ribbon",
+        "power": 3,
+        "speed": 8,
+        "hit": 11,
+        "attack": 9,
+        "defense": 17
+      },
+      "Lucca": {
+        "accessory": "Sight Scope (A4 / 3010, no stat record)"
+      },
+      "bag_accessories": "none"
+    },
+    "check": "Both saves already fit the rules: Crono speed 12 + 1, attack floor((35 + 144) / 9) = 19; Marle hit 9 + 2, attack floor(2 x (3 + 11) / 3) = 9."
+  },
+  "expected": {
+    "acquired": {
+      "bag": {
+        "Power Glove": 1
+      },
+      "chest_28_opened": true,
+      "characters": "unchanged equipment and stats",
+      "not_predicted": "EXP, TP, gold, items and HP from any Truce Canyon battle on the way (recorded, not predicted)"
+    },
+    "equip_on_crono": {
+      "action": "Crono equips the Power Glove; his Bandana enters the bag",
+      "Crono": {
+        "accessory": "Power Glove",
+        "power": 14,
+        "speed": 12,
+        "hit": 9,
+        "attack": 22,
+        "defense": 24
+      },
+      "Marle": {
+        "accessory": "Ribbon",
+        "power": 3,
+        "hit": 11,
+        "attack": 9
+      },
+      "bag": {
+        "Power Glove": 0,
+        "Bandana": 1,
+        "Ribbon": 0
+      }
+    },
+    "move_to_marle": {
+      "action": "Crono equips the bag Bandana (Power Glove to the bag), then Marle equips the Power Glove (Ribbon to the bag)",
+      "Crono": {
+        "accessory": "Bandana",
+        "power": 12,
+        "speed": 13,
+        "hit": 9,
+        "attack": 19,
+        "defense": 24
+      },
+      "Marle": {
+        "accessory": "Power Glove",
+        "power": 5,
+        "speed": 8,
+        "hit": 9,
+        "attack": 8,
+        "defense": 17
+      },
+      "bag": {
+        "Power Glove": 0,
+        "Bandana": 0,
+        "Ribbon": 1
+      }
+    },
+    "move_back_to_crono": {
+      "action": "Marle equips the bag Ribbon (Power Glove to the bag), then Crono equips the Power Glove (Bandana to the bag)",
+      "Crono": "as equip_on_crono",
+      "Marle": {
+        "accessory": "Ribbon",
+        "power": 3,
+        "hit": 11,
+        "attack": 9
+      },
+      "bag": {
+        "Power Glove": 0,
+        "Bandana": 1,
+        "Ribbon": 0
+      }
+    },
+    "totals_conserved": {
+      "Power Glove": 1,
+      "Bandana": 1,
+      "Ribbon": 1
+    },
+    "base_stats": {
+      "Crono": {
+        "base_power": 12,
+        "base_speed": 12,
+        "base_hit": 9,
+        "stamina": 16,
+        "defense": 24
+      },
+      "Marle": {
+        "base_power": 3,
+        "base_hit": 9,
+        "base_speed": 8
+      }
+    }
+  },
+  "not_claimed": [
+    "Battle damage or any other in-battle use of power",
+    "Purchase of any accessory (none is sold)",
+    "The DS item price field",
+    "Lucca, other accessories, earrings or stat caps"
+  ],
+  "primary_spans": [
+    {
+      "binary": "snes",
+      "start": "0xcc052c",
+      "end_exclusive": "0xcc05cc",
+      "sha256": "47048d4b2fc23f0f7212a05be8dd87ffe107e739a2fd5233aff31c5ad3edec0e",
+      "meaning": "Accessory effect records (4 bytes, id-0x94): flags, effect type, effect index, parameter"
+    },
+    {
+      "binary": "snes",
+      "start": "0xcc29d7",
+      "end_exclusive": "0xcc2a03",
+      "sha256": "efcb250e9b69580e439038e3e4b617c894fe110cc4f27d8f4581214c18650f41",
+      "meaning": "Stat-boost records 0-21 (mask, amount)"
+    },
+    {
+      "binary": "snes",
+      "start": "0xcc0a1c",
+      "end_exclusive": "0xcc0abc",
+      "sha256": "e09770a4c0dc711193223564b8f0b3a8c80101fe8d52292fbb99b9f55da55d2e",
+      "meaning": "Accessory item records: flags, price u16, equip mask"
+    },
+    {
+      "binary": "snes",
+      "start": "0xcc2c6d",
+      "end_exclusive": "0xcc2d68",
+      "sha256": "65d9ae60e3c7196e88ad853599c6f7014fed719d3de4bc224161a9ec14aaba79",
+      "meaning": "24 shop pointers and their zero-terminated lists"
+    },
+    {
+      "binary": "snes",
+      "start": "0xc29137",
+      "end_exclusive": "0xc292f4",
+      "sha256": "d961191e7bf918b682629fc6529f06cad27d4ceafbaa2efe5b0f8d85a25c49e8",
+      "meaning": "Menu stat commit, equipped-stat recompute, attack dispatch, slot accumulation"
+    },
+    {
+      "binary": "snes",
+      "start": "0xf5f472",
+      "end_exclusive": "0xf5f476",
+      "sha256": "60fecf7a1347db3f410eead97f20ab3508bada56cc57fb0d5defb3eaa71884eb",
+      "meaning": "Truce Canyon chest 28 record"
+    },
+    {
+      "binary": "arm9",
+      "start": "0x2060024",
+      "end_exclusive": "0x20600c4",
+      "sha256": "47048d4b2fc23f0f7212a05be8dd87ffe107e739a2fd5233aff31c5ad3edec0e",
+      "meaning": "Accessory effect records, byte-identical to CC052C..CC05CC"
+    },
+    {
+      "binary": "arm9",
+      "start": "0x205fb94",
+      "end_exclusive": "0x205fbc0",
+      "sha256": "efcb250e9b69580e439038e3e4b617c894fe110cc4f27d8f4581214c18650f41",
+      "meaning": "Stat-boost records 0-21, byte-identical to CC29D7..CC2A03 (DS diverges from record 22)"
+    },
+    {
+      "binary": "arm9",
+      "start": "0x2040328",
+      "end_exclusive": "0x2040348",
+      "sha256": "3544b3042010b347681b605d5c4be87d20b87d282c9dfa6874e2d4cb1d2d2bf2",
+      "meaning": "Accessor: 02060024 + index*4"
+    },
+    {
+      "binary": "arm9",
+      "start": "0x20403c8",
+      "end_exclusive": "0x20403d8",
+      "sha256": "15bc85d261254da99b47387b2199f6c5c996662dbc1aa2d2dc109283d0cee1e8",
+      "meaning": "Accessor: 0205FB94 + index*2"
+    },
+    {
+      "binary": "arm9",
+      "start": "0x202bba0",
+      "end_exclusive": "0x202bdb4",
+      "sha256": "d30594d57d963754f363143a1618d05121c655129c8fb07897c5bd78bb3e2d90",
+      "meaning": "Per-slot equipment accumulation (type 3 accessory: effect type bit 40 -> boost record)"
+    },
+    {
+      "binary": "arm9",
+      "start": "0x202b7ac",
+      "end_exclusive": "0x202b998",
+      "sha256": "76afe85682ca30582d7cf31a9d4a21c1576e5788695dc84de0764bd40fa50c65",
+      "meaning": "Earring HP, per-character attack dispatch"
+    },
+    {
+      "binary": "overlay4",
+      "start": "0x21415ec",
+      "end_exclusive": "0x21415f0",
+      "sha256": "54cc511189c3f59e222adff06a42ed645b380f0f1699b91ddb5932b3189d05b4",
+      "meaning": "Truce Canyon chest 28 record"
+    }
+  ],
+  "builder": {
+    "path": "local-data/runtime-probe/accessory-effect-20260930/build_contract.py",
+    "sha256": "e5b6fbc4bf3c2ef71d74b3f4364ddceef0f5fc2c5766afce700a9e8f1bbcaf93"
+  },
+  "prediction_outcomes": [
+    {
+      "when": "2026-09-30, after all routes",
+      "declared": "equip_on_crono, move_to_marle and move_back_to_crono values, bag counts, conserved totals and the chest-28 bit",
+      "observed": "All 16 frozen checkpoints (native acquired/crono/marle/back on both platforms, direct immediate/marle, return immediate/back) match every declared value; see data/accessory_effect_runtime_validation.json.",
+      "failed": "Only the request's premise failed: no accessory is sold in any SNES shop (recorded in selection before play)."
+    }
+  ]
+}

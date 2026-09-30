@@ -1,0 +1,3413 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "accessory-effect-snes-n1",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/accessory-effect-20260930/inputs/snes-native-start.srm",
+        "sha256": "cf4faee0b372a0e01f29fd5349bc0b9227d7807b2231666c1eb48e643ba4f489",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-n1/captures/boot-0/location.bin",
+            "sha256": "d41d4e8d6d1a94dac30c927c5b21d7c7e29328045f76976f3bf60c81cc873d6f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-n1/captures/boot-0/inventory.bin",
+            "sha256": "701fc9b09b066eb7f639da3c6c859afed64b7ac2961b1630c125b127079419d0"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-n1/captures/boot-0/characters.bin",
+            "sha256": "222a5d00170b5decf9e310de387c1a34cc4402bbacab67e23d1bbe3dd89e6898"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-n1/captures/boot-0/roster.bin",
+            "sha256": "b259768124fda2cc817655d95cd82c4179c00807332f9740d39dbe5e2be12d76"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-n1/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-n1/captures/boot-0/events.bin",
+            "sha256": "9f17a706844dd3468642fde6c842ffd80f417cb2b83a99b0eb4fb37063fef424"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-n1/captures/boot-0/gold.bin",
+            "sha256": "fd92beb6bb528d7e18e66ed6a46cb2087593ec83acaeab05810b681276414ea9"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-n1/captures/boot-0/names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-n1/captures/boot-0/techs.bin",
+            "sha256": "3ec142a1ecf99b937ecc4dfac7ea3d150f92ca6e1290f49652171a4acb6f08c2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-n1/captures/boot-0/save_count.bin",
+            "sha256": "dc0e9c3658a1a3ed1ec94274d8b19925c93e1abb7ddba294923ad9bde30f8cb8"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "initial load of an existing or converted save",
+        "session": "local-data/runtime-probe/accessory-effect-20260930/snes-n1",
+        "parent": null
+      }
+    },
+    {
+      "id": "accessory-effect-snes-n2",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/accessory-effect-20260930/snes-n1/frozen/acquired.srm",
+        "sha256": "39ee026f2391489fbbd30090b1ba23a369af488b2fd764600595c57e6115fd2f",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-n2/captures/boot-0/location.bin",
+            "sha256": "dc9d35cdebb760105eab4bf25cc9984015f26ee2b7d59f41284e800af366b97b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-n2/captures/boot-0/inventory.bin",
+            "sha256": "490a3cd57e440f60b88aafdaa3e79157cccdbae9dd5f313c4bd45a9b2adb9994"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-n2/captures/boot-0/characters.bin",
+            "sha256": "4b29918eb8567602759bbc62068cf8239b3e784dd67f48cefce3289869015bca"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-n2/captures/boot-0/roster.bin",
+            "sha256": "b259768124fda2cc817655d95cd82c4179c00807332f9740d39dbe5e2be12d76"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-n2/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-n2/captures/boot-0/events.bin",
+            "sha256": "73d2eb6e2e2880932f44ecd6ee5ed995444ac1cc0436452d00c80a9bc93bd4a4"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-n2/captures/boot-0/gold.bin",
+            "sha256": "cf90486b7820dc61f34c38d86d61e28ede00ec6e3f9f313f3dddee44d3774056"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-n2/captures/boot-0/names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-n2/captures/boot-0/techs.bin",
+            "sha256": "3ec142a1ecf99b937ecc4dfac7ea3d150f92ca6e1290f49652171a4acb6f08c2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-n2/captures/boot-0/save_count.bin",
+            "sha256": "c555eab45d08845ae9f10d452a99bfcb06f74a50b988fe7e48dd323789b88ee3"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/accessory-effect-20260930/snes-n2",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/accessory-effect-20260930/snes-n1",
+          "frozen": "acquired",
+          "sha256": "39ee026f2391489fbbd30090b1ba23a369af488b2fd764600595c57e6115fd2f"
+        }
+      }
+    },
+    {
+      "id": "accessory-effect-snes-n3",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/accessory-effect-20260930/snes-n2/frozen/crono.srm",
+        "sha256": "caf111208a3c40d2053895d81f2c8ee9fa6ced9483fca1d190167436d510674b",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-n3/captures/boot-0/location.bin",
+            "sha256": "dc9d35cdebb760105eab4bf25cc9984015f26ee2b7d59f41284e800af366b97b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-n3/captures/boot-0/inventory.bin",
+            "sha256": "82d472c3cfeb33043674f296555fc55d34b80a004fcbec67b3d6ecf607582db1"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-n3/captures/boot-0/characters.bin",
+            "sha256": "a34966117d258cc76825c50199eb87379a1439fca85a2498e8b3c5c3db69a5b7"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-n3/captures/boot-0/roster.bin",
+            "sha256": "b259768124fda2cc817655d95cd82c4179c00807332f9740d39dbe5e2be12d76"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-n3/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-n3/captures/boot-0/events.bin",
+            "sha256": "73d2eb6e2e2880932f44ecd6ee5ed995444ac1cc0436452d00c80a9bc93bd4a4"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-n3/captures/boot-0/gold.bin",
+            "sha256": "cf90486b7820dc61f34c38d86d61e28ede00ec6e3f9f313f3dddee44d3774056"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-n3/captures/boot-0/names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-n3/captures/boot-0/techs.bin",
+            "sha256": "3ec142a1ecf99b937ecc4dfac7ea3d150f92ca6e1290f49652171a4acb6f08c2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-n3/captures/boot-0/save_count.bin",
+            "sha256": "4a64a107f0cb32536e5bce6c98c393db21cca7f4ea187ba8c4dca8b51d4ea80a"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/accessory-effect-20260930/snes-n3",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/accessory-effect-20260930/snes-n2",
+          "frozen": "crono",
+          "sha256": "caf111208a3c40d2053895d81f2c8ee9fa6ced9483fca1d190167436d510674b"
+        }
+      }
+    },
+    {
+      "id": "accessory-effect-snes-n4",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/accessory-effect-20260930/snes-n3/frozen/marle.srm",
+        "sha256": "a30fd3acbb638493cd256fd649a5ac2cc815b9cbfd0348c842afdb9af0b27931",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-n4/captures/boot-0/location.bin",
+            "sha256": "dc9d35cdebb760105eab4bf25cc9984015f26ee2b7d59f41284e800af366b97b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-n4/captures/boot-0/inventory.bin",
+            "sha256": "e3b0747f511be3eece1ed95ca38378370a5abf2adaeba13a4f5b29161b65a56b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-n4/captures/boot-0/characters.bin",
+            "sha256": "740271cba947eb7283419dd4e7448f4979ed27ab18e76f59594fd1303abeb41e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-n4/captures/boot-0/roster.bin",
+            "sha256": "b259768124fda2cc817655d95cd82c4179c00807332f9740d39dbe5e2be12d76"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-n4/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-n4/captures/boot-0/events.bin",
+            "sha256": "73d2eb6e2e2880932f44ecd6ee5ed995444ac1cc0436452d00c80a9bc93bd4a4"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-n4/captures/boot-0/gold.bin",
+            "sha256": "cf90486b7820dc61f34c38d86d61e28ede00ec6e3f9f313f3dddee44d3774056"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-n4/captures/boot-0/names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-n4/captures/boot-0/techs.bin",
+            "sha256": "3ec142a1ecf99b937ecc4dfac7ea3d150f92ca6e1290f49652171a4acb6f08c2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-n4/captures/boot-0/save_count.bin",
+            "sha256": "f299791cddd3d6664f6670842812ef6053eb6501bd6282a476bbbf3ee91e750c"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/accessory-effect-20260930/snes-n4",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/accessory-effect-20260930/snes-n3",
+          "frozen": "marle",
+          "sha256": "a30fd3acbb638493cd256fd649a5ac2cc815b9cbfd0348c842afdb9af0b27931"
+        }
+      }
+    },
+    {
+      "id": "accessory-effect-snes-n5",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/accessory-effect-20260930/snes-n4/frozen/back.srm",
+        "sha256": "e2878d6fb679629e0d5b27d4cefa05af4886687fc8e43ee25ef42f790ea20291",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-n5/captures/boot-0/location.bin",
+            "sha256": "dc9d35cdebb760105eab4bf25cc9984015f26ee2b7d59f41284e800af366b97b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-n5/captures/boot-0/inventory.bin",
+            "sha256": "82d472c3cfeb33043674f296555fc55d34b80a004fcbec67b3d6ecf607582db1"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-n5/captures/boot-0/characters.bin",
+            "sha256": "a34966117d258cc76825c50199eb87379a1439fca85a2498e8b3c5c3db69a5b7"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-n5/captures/boot-0/roster.bin",
+            "sha256": "b259768124fda2cc817655d95cd82c4179c00807332f9740d39dbe5e2be12d76"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-n5/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-n5/captures/boot-0/events.bin",
+            "sha256": "73d2eb6e2e2880932f44ecd6ee5ed995444ac1cc0436452d00c80a9bc93bd4a4"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-n5/captures/boot-0/gold.bin",
+            "sha256": "cf90486b7820dc61f34c38d86d61e28ede00ec6e3f9f313f3dddee44d3774056"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-n5/captures/boot-0/names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-n5/captures/boot-0/techs.bin",
+            "sha256": "3ec142a1ecf99b937ecc4dfac7ea3d150f92ca6e1290f49652171a4acb6f08c2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-n5/captures/boot-0/save_count.bin",
+            "sha256": "ab897fbdedfa502b2d839b6a56100887dccdc507555c282e59589e06300a62e2"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/accessory-effect-20260930/snes-n5",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/accessory-effect-20260930/snes-n4",
+          "frozen": "back",
+          "sha256": "e2878d6fb679629e0d5b27d4cefa05af4886687fc8e43ee25ef42f790ea20291"
+        }
+      }
+    },
+    {
+      "id": "accessory-effect-ds-n1",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/accessory-effect-20260930/inputs/ds-native-start.sav",
+        "sha256": "ce69db4af7f1d1e717f24da7dace609f9f7c1194bd3a7800297badf8a82bbd9b",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-n1/captures/boot-0/events.bin",
+            "sha256": "d4cde2f1b3633ed4931ea37654bdbebefb099f6915da458b233aaa02d0645566"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-n1/captures/boot-0/locals.bin",
+            "sha256": "0aba33ffefa4a38d3e530f1dc6848ef404071cf0ca726c065f2cde7701ea5c12"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-n1/captures/boot-0/location_primary.bin",
+            "sha256": "24bc77eab9976dd9ed9f7641fe7141f2a7aae5996cec10ef4d0bf79f0307df4c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-n1/captures/boot-0/location_secondary.bin",
+            "sha256": "7f1ec6807710dfe57d5a4da0e46bf92e261a0907f9fd29bebe24aa891da65bba"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-n1/captures/boot-0/location_tertiary.bin",
+            "sha256": "4efc02eae35c5e01751600b1af43fd53222950b0fe4a0aa62f1f10ff7602bd2f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-n1/captures/boot-0/roster_joined.bin",
+            "sha256": "96f5045ac544bec86092dbf4c5a2e755a02b2829097b3f9b8a6b410875de112f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-n1/captures/boot-0/inventory.bin",
+            "sha256": "4736cddb3959bab1bae7526eb460738c73370c804fd222e84fc999959f76d37e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-n1/captures/boot-0/gold.bin",
+            "sha256": "3bee86c12eacdf071d760b9744366cc1d9db9877831fe7afbe38982022cff60a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-n1/captures/boot-0/characters.bin",
+            "sha256": "c6c629ce5166a2b9c5d0168c21f4d344dc5e7d5d21e7ff5cb282d9417da8a2b5"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-n1/captures/boot-0/names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-n1/captures/boot-0/techs.bin",
+            "sha256": "9ba30dd3f535b36cbf5ab921668ae4efa79e25853583783b719140a6df05d496"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "initial load of an existing or converted save",
+        "session": "local-data/runtime-probe/accessory-effect-20260930/ds-n1",
+        "parent": null
+      }
+    },
+    {
+      "id": "accessory-effect-ds-n2",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/accessory-effect-20260930/ds-n1/frozen/acquired.sav",
+        "sha256": "a0c916f9d94fb8b1a9e6ccf9d96718f0b44d4d081371b81437aa5dc95fb4e1e6",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-n2/captures/boot-0/events.bin",
+            "sha256": "443111f3295bd441b343a27c3325e1c4929a3ab870610e12e48dfb2194008ee8"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-n2/captures/boot-0/locals.bin",
+            "sha256": "a10adac64e170b2bc0de1c52cbc7df1bf64fa25cf267a58ceda9053b9cd2d611"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-n2/captures/boot-0/location_primary.bin",
+            "sha256": "c9e20c1325a20c37d7960d8a158b1ca51981386dd075c5121c731b621efd5f44"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-n2/captures/boot-0/location_secondary.bin",
+            "sha256": "25add798811fe24fbed3aa24ab13ec597ff08471820b26f3e04df59781a4271e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-n2/captures/boot-0/location_tertiary.bin",
+            "sha256": "63f581710908597f8a5e066b0f0f3d5dccc5c2a643a70158bf4b3af553f8501d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-n2/captures/boot-0/roster_joined.bin",
+            "sha256": "96f5045ac544bec86092dbf4c5a2e755a02b2829097b3f9b8a6b410875de112f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-n2/captures/boot-0/inventory.bin",
+            "sha256": "8aa7bd28278a0b3366fcba7cc15450af458487b7b5535440e9ef9d5c7b822461"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-n2/captures/boot-0/gold.bin",
+            "sha256": "3bee86c12eacdf071d760b9744366cc1d9db9877831fe7afbe38982022cff60a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-n2/captures/boot-0/characters.bin",
+            "sha256": "c6c629ce5166a2b9c5d0168c21f4d344dc5e7d5d21e7ff5cb282d9417da8a2b5"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-n2/captures/boot-0/names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-n2/captures/boot-0/techs.bin",
+            "sha256": "9ba30dd3f535b36cbf5ab921668ae4efa79e25853583783b719140a6df05d496"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/accessory-effect-20260930/ds-n2",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/accessory-effect-20260930/ds-n1",
+          "frozen": "acquired",
+          "sha256": "a0c916f9d94fb8b1a9e6ccf9d96718f0b44d4d081371b81437aa5dc95fb4e1e6"
+        }
+      }
+    },
+    {
+      "id": "accessory-effect-ds-n3",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/accessory-effect-20260930/ds-n2/frozen/crono.sav",
+        "sha256": "bad02d6ed2ee896d9c912c1f2876b4d63d2831d8bde0c0406b35c6a2460974fa",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-n3/captures/boot-0/events.bin",
+            "sha256": "443111f3295bd441b343a27c3325e1c4929a3ab870610e12e48dfb2194008ee8"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-n3/captures/boot-0/locals.bin",
+            "sha256": "a10adac64e170b2bc0de1c52cbc7df1bf64fa25cf267a58ceda9053b9cd2d611"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-n3/captures/boot-0/location_primary.bin",
+            "sha256": "c9e20c1325a20c37d7960d8a158b1ca51981386dd075c5121c731b621efd5f44"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-n3/captures/boot-0/location_secondary.bin",
+            "sha256": "25add798811fe24fbed3aa24ab13ec597ff08471820b26f3e04df59781a4271e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-n3/captures/boot-0/location_tertiary.bin",
+            "sha256": "63f581710908597f8a5e066b0f0f3d5dccc5c2a643a70158bf4b3af553f8501d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-n3/captures/boot-0/roster_joined.bin",
+            "sha256": "96f5045ac544bec86092dbf4c5a2e755a02b2829097b3f9b8a6b410875de112f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-n3/captures/boot-0/inventory.bin",
+            "sha256": "a40e3310cfc0168e86f7a0944abee1759cac12adb39b2333af835a501f7896ce"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-n3/captures/boot-0/gold.bin",
+            "sha256": "3bee86c12eacdf071d760b9744366cc1d9db9877831fe7afbe38982022cff60a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-n3/captures/boot-0/characters.bin",
+            "sha256": "f5e130e1fba5b6edc7350964ed478a52e209e1065be40fc4f321cf04144eb79c"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-n3/captures/boot-0/names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-n3/captures/boot-0/techs.bin",
+            "sha256": "9ba30dd3f535b36cbf5ab921668ae4efa79e25853583783b719140a6df05d496"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/accessory-effect-20260930/ds-n3",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/accessory-effect-20260930/ds-n2",
+          "frozen": "crono",
+          "sha256": "bad02d6ed2ee896d9c912c1f2876b4d63d2831d8bde0c0406b35c6a2460974fa"
+        }
+      }
+    },
+    {
+      "id": "accessory-effect-ds-n4",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/accessory-effect-20260930/ds-n3/frozen/marle.sav",
+        "sha256": "860b5269e53b600736dcbc196064a3603c53b384199eb7bd917cec0280167eb7",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-n4/captures/boot-0/events.bin",
+            "sha256": "443111f3295bd441b343a27c3325e1c4929a3ab870610e12e48dfb2194008ee8"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-n4/captures/boot-0/locals.bin",
+            "sha256": "a10adac64e170b2bc0de1c52cbc7df1bf64fa25cf267a58ceda9053b9cd2d611"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-n4/captures/boot-0/location_primary.bin",
+            "sha256": "c9e20c1325a20c37d7960d8a158b1ca51981386dd075c5121c731b621efd5f44"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-n4/captures/boot-0/location_secondary.bin",
+            "sha256": "25add798811fe24fbed3aa24ab13ec597ff08471820b26f3e04df59781a4271e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-n4/captures/boot-0/location_tertiary.bin",
+            "sha256": "63f581710908597f8a5e066b0f0f3d5dccc5c2a643a70158bf4b3af553f8501d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-n4/captures/boot-0/roster_joined.bin",
+            "sha256": "96f5045ac544bec86092dbf4c5a2e755a02b2829097b3f9b8a6b410875de112f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-n4/captures/boot-0/inventory.bin",
+            "sha256": "8e801ae7a78ed497f4e1bf8f078b211dda7b58b6e9ae21ff302a518e035fa04b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-n4/captures/boot-0/gold.bin",
+            "sha256": "3bee86c12eacdf071d760b9744366cc1d9db9877831fe7afbe38982022cff60a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-n4/captures/boot-0/characters.bin",
+            "sha256": "117cc2fa8ffd3c570e3d616c04bebf9da939d06f86d3a7e71a7a8df84f350270"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-n4/captures/boot-0/names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-n4/captures/boot-0/techs.bin",
+            "sha256": "9ba30dd3f535b36cbf5ab921668ae4efa79e25853583783b719140a6df05d496"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/accessory-effect-20260930/ds-n4",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/accessory-effect-20260930/ds-n3",
+          "frozen": "marle",
+          "sha256": "860b5269e53b600736dcbc196064a3603c53b384199eb7bd917cec0280167eb7"
+        }
+      }
+    },
+    {
+      "id": "accessory-effect-ds-n5",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/accessory-effect-20260930/ds-n4/frozen/back.sav",
+        "sha256": "c64b63c6901e6c91369708e1b1875c805e794585da3352d18c3594d9836b54bc",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-n5/captures/boot-0/events.bin",
+            "sha256": "443111f3295bd441b343a27c3325e1c4929a3ab870610e12e48dfb2194008ee8"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-n5/captures/boot-0/locals.bin",
+            "sha256": "a10adac64e170b2bc0de1c52cbc7df1bf64fa25cf267a58ceda9053b9cd2d611"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-n5/captures/boot-0/location_primary.bin",
+            "sha256": "c9e20c1325a20c37d7960d8a158b1ca51981386dd075c5121c731b621efd5f44"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-n5/captures/boot-0/location_secondary.bin",
+            "sha256": "25add798811fe24fbed3aa24ab13ec597ff08471820b26f3e04df59781a4271e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-n5/captures/boot-0/location_tertiary.bin",
+            "sha256": "63f581710908597f8a5e066b0f0f3d5dccc5c2a643a70158bf4b3af553f8501d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-n5/captures/boot-0/roster_joined.bin",
+            "sha256": "96f5045ac544bec86092dbf4c5a2e755a02b2829097b3f9b8a6b410875de112f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-n5/captures/boot-0/inventory.bin",
+            "sha256": "a40e3310cfc0168e86f7a0944abee1759cac12adb39b2333af835a501f7896ce"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-n5/captures/boot-0/gold.bin",
+            "sha256": "3bee86c12eacdf071d760b9744366cc1d9db9877831fe7afbe38982022cff60a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-n5/captures/boot-0/characters.bin",
+            "sha256": "f5e130e1fba5b6edc7350964ed478a52e209e1065be40fc4f321cf04144eb79c"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-n5/captures/boot-0/names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-n5/captures/boot-0/techs.bin",
+            "sha256": "9ba30dd3f535b36cbf5ab921668ae4efa79e25853583783b719140a6df05d496"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/accessory-effect-20260930/ds-n5",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/accessory-effect-20260930/ds-n4",
+          "frozen": "back",
+          "sha256": "c64b63c6901e6c91369708e1b1875c805e794585da3352d18c3594d9836b54bc"
+        }
+      }
+    },
+    {
+      "id": "accessory-effect-ds-d1",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/accessory-effect-20260930/conversions/direct-snes-to-ds.sav",
+        "sha256": "1715c5f4db0a06266af7f354a672f7349940fe38001f11aa1f976eade4b9b542",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-d1/captures/boot-0/events.bin",
+            "sha256": "443111f3295bd441b343a27c3325e1c4929a3ab870610e12e48dfb2194008ee8"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-d1/captures/boot-0/locals.bin",
+            "sha256": "a10adac64e170b2bc0de1c52cbc7df1bf64fa25cf267a58ceda9053b9cd2d611"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-d1/captures/boot-0/location_primary.bin",
+            "sha256": "c9e20c1325a20c37d7960d8a158b1ca51981386dd075c5121c731b621efd5f44"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-d1/captures/boot-0/location_secondary.bin",
+            "sha256": "25add798811fe24fbed3aa24ab13ec597ff08471820b26f3e04df59781a4271e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-d1/captures/boot-0/location_tertiary.bin",
+            "sha256": "63f581710908597f8a5e066b0f0f3d5dccc5c2a643a70158bf4b3af553f8501d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-d1/captures/boot-0/roster_joined.bin",
+            "sha256": "96f5045ac544bec86092dbf4c5a2e755a02b2829097b3f9b8a6b410875de112f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-d1/captures/boot-0/inventory.bin",
+            "sha256": "b74b783ef25f95e58fb9888c76d51f335f48bb679234925b9a9c47dd6a023af8"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-d1/captures/boot-0/gold.bin",
+            "sha256": "2c9b597b3c97736b0d81d3a84daf9132ca4ef4f775f28e20a76ea7261efd4106"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-d1/captures/boot-0/characters.bin",
+            "sha256": "36f4ffd40c765df232fa02f474a8fbd656c73e8e883a6ae5fa3c7302f98610ed"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-d1/captures/boot-0/names.bin",
+            "sha256": "156144b92611aa364bfcb367107b383fe41192bfa3ebc06f1c2e1be31a0c2198"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-d1/captures/boot-0/techs.bin",
+            "sha256": "3ec142a1ecf99b937ecc4dfac7ea3d150f92ca6e1290f49652171a4acb6f08c2"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "initial load of an existing or converted save",
+        "session": "local-data/runtime-probe/accessory-effect-20260930/ds-d1",
+        "parent": null
+      }
+    },
+    {
+      "id": "accessory-effect-ds-d2",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/accessory-effect-20260930/ds-d1/frozen/immediate.sav",
+        "sha256": "2678d911fdb33cc1eedfa6d282141753710f288051f3b71901f25fb5a969ce12",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-d2/captures/boot-0/events.bin",
+            "sha256": "443111f3295bd441b343a27c3325e1c4929a3ab870610e12e48dfb2194008ee8"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-d2/captures/boot-0/locals.bin",
+            "sha256": "a10adac64e170b2bc0de1c52cbc7df1bf64fa25cf267a58ceda9053b9cd2d611"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-d2/captures/boot-0/location_primary.bin",
+            "sha256": "c9e20c1325a20c37d7960d8a158b1ca51981386dd075c5121c731b621efd5f44"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-d2/captures/boot-0/location_secondary.bin",
+            "sha256": "25add798811fe24fbed3aa24ab13ec597ff08471820b26f3e04df59781a4271e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-d2/captures/boot-0/location_tertiary.bin",
+            "sha256": "63f581710908597f8a5e066b0f0f3d5dccc5c2a643a70158bf4b3af553f8501d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-d2/captures/boot-0/roster_joined.bin",
+            "sha256": "96f5045ac544bec86092dbf4c5a2e755a02b2829097b3f9b8a6b410875de112f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-d2/captures/boot-0/inventory.bin",
+            "sha256": "b74b783ef25f95e58fb9888c76d51f335f48bb679234925b9a9c47dd6a023af8"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-d2/captures/boot-0/gold.bin",
+            "sha256": "2c9b597b3c97736b0d81d3a84daf9132ca4ef4f775f28e20a76ea7261efd4106"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-d2/captures/boot-0/characters.bin",
+            "sha256": "36f4ffd40c765df232fa02f474a8fbd656c73e8e883a6ae5fa3c7302f98610ed"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-d2/captures/boot-0/names.bin",
+            "sha256": "156144b92611aa364bfcb367107b383fe41192bfa3ebc06f1c2e1be31a0c2198"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-d2/captures/boot-0/techs.bin",
+            "sha256": "3ec142a1ecf99b937ecc4dfac7ea3d150f92ca6e1290f49652171a4acb6f08c2"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/accessory-effect-20260930/ds-d2",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/accessory-effect-20260930/ds-d1",
+          "frozen": "immediate",
+          "sha256": "2678d911fdb33cc1eedfa6d282141753710f288051f3b71901f25fb5a969ce12"
+        }
+      }
+    },
+    {
+      "id": "accessory-effect-ds-d3",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/accessory-effect-20260930/ds-d2/frozen/marle.sav",
+        "sha256": "9044bf1b21879768f528f923389492093d83206611c8a654d44af54e08a1d321",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-d3/captures/boot-0/events.bin",
+            "sha256": "443111f3295bd441b343a27c3325e1c4929a3ab870610e12e48dfb2194008ee8"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-d3/captures/boot-0/locals.bin",
+            "sha256": "a10adac64e170b2bc0de1c52cbc7df1bf64fa25cf267a58ceda9053b9cd2d611"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-d3/captures/boot-0/location_primary.bin",
+            "sha256": "c9e20c1325a20c37d7960d8a158b1ca51981386dd075c5121c731b621efd5f44"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-d3/captures/boot-0/location_secondary.bin",
+            "sha256": "25add798811fe24fbed3aa24ab13ec597ff08471820b26f3e04df59781a4271e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-d3/captures/boot-0/location_tertiary.bin",
+            "sha256": "63f581710908597f8a5e066b0f0f3d5dccc5c2a643a70158bf4b3af553f8501d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-d3/captures/boot-0/roster_joined.bin",
+            "sha256": "96f5045ac544bec86092dbf4c5a2e755a02b2829097b3f9b8a6b410875de112f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-d3/captures/boot-0/inventory.bin",
+            "sha256": "4cb1e9b8bbd2315cefb99bd219d99642eee5852e7bbb3b110030fa71f861a327"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-d3/captures/boot-0/gold.bin",
+            "sha256": "2c9b597b3c97736b0d81d3a84daf9132ca4ef4f775f28e20a76ea7261efd4106"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-d3/captures/boot-0/characters.bin",
+            "sha256": "edd00566254bd31f56245e11b9730a749a94993b3fe329f1c745ef90d5a19efa"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-d3/captures/boot-0/names.bin",
+            "sha256": "156144b92611aa364bfcb367107b383fe41192bfa3ebc06f1c2e1be31a0c2198"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-d3/captures/boot-0/techs.bin",
+            "sha256": "3ec142a1ecf99b937ecc4dfac7ea3d150f92ca6e1290f49652171a4acb6f08c2"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/accessory-effect-20260930/ds-d3",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/accessory-effect-20260930/ds-d2",
+          "frozen": "marle",
+          "sha256": "9044bf1b21879768f528f923389492093d83206611c8a654d44af54e08a1d321"
+        }
+      }
+    },
+    {
+      "id": "accessory-effect-snes-d1",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/accessory-effect-20260930/conversions/direct-ds-to-snes.srm",
+        "sha256": "7fa817544a726652d63db5b3eee05992a26c782d25dc1195274f6821f993db44",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-d1/captures/boot-0/location.bin",
+            "sha256": "dc9d35cdebb760105eab4bf25cc9984015f26ee2b7d59f41284e800af366b97b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-d1/captures/boot-0/inventory.bin",
+            "sha256": "a963bf0f7220bd13c4aa727ecba70e5f80c23a31664ab3d3f93677194e8b151c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-d1/captures/boot-0/characters.bin",
+            "sha256": "635d7143ed4fb366972cf4c6a868c9d702ce552b2bde6224c69cc756c50126e8"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-d1/captures/boot-0/roster.bin",
+            "sha256": "b259768124fda2cc817655d95cd82c4179c00807332f9740d39dbe5e2be12d76"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-d1/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-d1/captures/boot-0/events.bin",
+            "sha256": "73d2eb6e2e2880932f44ecd6ee5ed995444ac1cc0436452d00c80a9bc93bd4a4"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-d1/captures/boot-0/gold.bin",
+            "sha256": "4d834eaa6b971bdccc1c6ce5efab0cf009fda59c018d77e68f9364eb42ba272a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-d1/captures/boot-0/names.bin",
+            "sha256": "c5ee6abae92a2eeda5e5dcd57152a35d1762963f2146a05bcaed47c04fb46663"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-d1/captures/boot-0/techs.bin",
+            "sha256": "9ba30dd3f535b36cbf5ab921668ae4efa79e25853583783b719140a6df05d496"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-d1/captures/boot-0/save_count.bin",
+            "sha256": "f299791cddd3d6664f6670842812ef6053eb6501bd6282a476bbbf3ee91e750c"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "initial load of an existing or converted save",
+        "session": "local-data/runtime-probe/accessory-effect-20260930/snes-d1",
+        "parent": null
+      }
+    },
+    {
+      "id": "accessory-effect-snes-d2",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/accessory-effect-20260930/snes-d1/frozen/immediate.srm",
+        "sha256": "eab3fca883170c7d5701c91724d4a6f926fe8afc16da5031462560290c3b1383",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-d2/captures/boot-0/location.bin",
+            "sha256": "dc9d35cdebb760105eab4bf25cc9984015f26ee2b7d59f41284e800af366b97b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-d2/captures/boot-0/inventory.bin",
+            "sha256": "a963bf0f7220bd13c4aa727ecba70e5f80c23a31664ab3d3f93677194e8b151c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-d2/captures/boot-0/characters.bin",
+            "sha256": "635d7143ed4fb366972cf4c6a868c9d702ce552b2bde6224c69cc756c50126e8"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-d2/captures/boot-0/roster.bin",
+            "sha256": "b259768124fda2cc817655d95cd82c4179c00807332f9740d39dbe5e2be12d76"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-d2/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-d2/captures/boot-0/events.bin",
+            "sha256": "73d2eb6e2e2880932f44ecd6ee5ed995444ac1cc0436452d00c80a9bc93bd4a4"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-d2/captures/boot-0/gold.bin",
+            "sha256": "4d834eaa6b971bdccc1c6ce5efab0cf009fda59c018d77e68f9364eb42ba272a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-d2/captures/boot-0/names.bin",
+            "sha256": "c5ee6abae92a2eeda5e5dcd57152a35d1762963f2146a05bcaed47c04fb46663"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-d2/captures/boot-0/techs.bin",
+            "sha256": "9ba30dd3f535b36cbf5ab921668ae4efa79e25853583783b719140a6df05d496"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-d2/captures/boot-0/save_count.bin",
+            "sha256": "ab897fbdedfa502b2d839b6a56100887dccdc507555c282e59589e06300a62e2"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/accessory-effect-20260930/snes-d2",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/accessory-effect-20260930/snes-d1",
+          "frozen": "immediate",
+          "sha256": "eab3fca883170c7d5701c91724d4a6f926fe8afc16da5031462560290c3b1383"
+        }
+      }
+    },
+    {
+      "id": "accessory-effect-snes-d3",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/accessory-effect-20260930/snes-d2/frozen/marle.srm",
+        "sha256": "4d736f9eb8e91b8d0fd8c503eaaf661d6cbabc75c6b11c8a21d00125effb32ae",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-d3/captures/boot-0/location.bin",
+            "sha256": "dc9d35cdebb760105eab4bf25cc9984015f26ee2b7d59f41284e800af366b97b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-d3/captures/boot-0/inventory.bin",
+            "sha256": "b9b2024b7dd81ec5e6e4d866c770df4a8a078ef5d6ed8a776a7d4a233e04330a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-d3/captures/boot-0/characters.bin",
+            "sha256": "eab05fdf022079bdf2d8a03de37127cd70ef632e2aaa7a2ac23e18c298d31362"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-d3/captures/boot-0/roster.bin",
+            "sha256": "b259768124fda2cc817655d95cd82c4179c00807332f9740d39dbe5e2be12d76"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-d3/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-d3/captures/boot-0/events.bin",
+            "sha256": "73d2eb6e2e2880932f44ecd6ee5ed995444ac1cc0436452d00c80a9bc93bd4a4"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-d3/captures/boot-0/gold.bin",
+            "sha256": "4d834eaa6b971bdccc1c6ce5efab0cf009fda59c018d77e68f9364eb42ba272a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-d3/captures/boot-0/names.bin",
+            "sha256": "c5ee6abae92a2eeda5e5dcd57152a35d1762963f2146a05bcaed47c04fb46663"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-d3/captures/boot-0/techs.bin",
+            "sha256": "9ba30dd3f535b36cbf5ab921668ae4efa79e25853583783b719140a6df05d496"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-d3/captures/boot-0/save_count.bin",
+            "sha256": "83891d7fe85c33e52c8b4e5814c92fb6a3b9467299200538a6babaa8b452d879"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/accessory-effect-20260930/snes-d3",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/accessory-effect-20260930/snes-d2",
+          "frozen": "marle",
+          "sha256": "4d736f9eb8e91b8d0fd8c503eaaf661d6cbabc75c6b11c8a21d00125effb32ae"
+        }
+      }
+    },
+    {
+      "id": "accessory-effect-snes-r1",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/accessory-effect-20260930/conversions/return-to-snes.srm",
+        "sha256": "574af2ef9cc8eb6bcdf3e5f6180eb12d172aeadf4181a5acb668dc6a4bf11632",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-r1/captures/boot-0/location.bin",
+            "sha256": "dc9d35cdebb760105eab4bf25cc9984015f26ee2b7d59f41284e800af366b97b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-r1/captures/boot-0/inventory.bin",
+            "sha256": "479d1035bbf737301d48c36c514c21c8a633ce7a45fe2196e4413942fba5b2fb"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-r1/captures/boot-0/characters.bin",
+            "sha256": "740271cba947eb7283419dd4e7448f4979ed27ab18e76f59594fd1303abeb41e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-r1/captures/boot-0/roster.bin",
+            "sha256": "b259768124fda2cc817655d95cd82c4179c00807332f9740d39dbe5e2be12d76"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-r1/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-r1/captures/boot-0/events.bin",
+            "sha256": "73d2eb6e2e2880932f44ecd6ee5ed995444ac1cc0436452d00c80a9bc93bd4a4"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-r1/captures/boot-0/gold.bin",
+            "sha256": "cf90486b7820dc61f34c38d86d61e28ede00ec6e3f9f313f3dddee44d3774056"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-r1/captures/boot-0/names.bin",
+            "sha256": "98a5530c9355aedbf1469dcdcddc45b875c1c3b503669ed4d3c7d4d1ac1a081a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-r1/captures/boot-0/techs.bin",
+            "sha256": "3ec142a1ecf99b937ecc4dfac7ea3d150f92ca6e1290f49652171a4acb6f08c2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-r1/captures/boot-0/save_count.bin",
+            "sha256": "ab897fbdedfa502b2d839b6a56100887dccdc507555c282e59589e06300a62e2"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "initial load of an existing or converted save",
+        "session": "local-data/runtime-probe/accessory-effect-20260930/snes-r1",
+        "parent": null
+      }
+    },
+    {
+      "id": "accessory-effect-snes-r2",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/accessory-effect-20260930/snes-r1/frozen/immediate.srm",
+        "sha256": "248a746f97221138e441de301c3590f4410a0abdb54dff3a8b596171d12ea8e5",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-r2/captures/boot-0/location.bin",
+            "sha256": "dc9d35cdebb760105eab4bf25cc9984015f26ee2b7d59f41284e800af366b97b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-r2/captures/boot-0/inventory.bin",
+            "sha256": "479d1035bbf737301d48c36c514c21c8a633ce7a45fe2196e4413942fba5b2fb"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-r2/captures/boot-0/characters.bin",
+            "sha256": "740271cba947eb7283419dd4e7448f4979ed27ab18e76f59594fd1303abeb41e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-r2/captures/boot-0/roster.bin",
+            "sha256": "b259768124fda2cc817655d95cd82c4179c00807332f9740d39dbe5e2be12d76"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-r2/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-r2/captures/boot-0/events.bin",
+            "sha256": "73d2eb6e2e2880932f44ecd6ee5ed995444ac1cc0436452d00c80a9bc93bd4a4"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-r2/captures/boot-0/gold.bin",
+            "sha256": "cf90486b7820dc61f34c38d86d61e28ede00ec6e3f9f313f3dddee44d3774056"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-r2/captures/boot-0/names.bin",
+            "sha256": "98a5530c9355aedbf1469dcdcddc45b875c1c3b503669ed4d3c7d4d1ac1a081a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-r2/captures/boot-0/techs.bin",
+            "sha256": "3ec142a1ecf99b937ecc4dfac7ea3d150f92ca6e1290f49652171a4acb6f08c2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-r2/captures/boot-0/save_count.bin",
+            "sha256": "83891d7fe85c33e52c8b4e5814c92fb6a3b9467299200538a6babaa8b452d879"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/accessory-effect-20260930/snes-r2",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/accessory-effect-20260930/snes-r1",
+          "frozen": "immediate",
+          "sha256": "248a746f97221138e441de301c3590f4410a0abdb54dff3a8b596171d12ea8e5"
+        }
+      }
+    },
+    {
+      "id": "accessory-effect-snes-r3",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/accessory-effect-20260930/snes-r2/frozen/back.srm",
+        "sha256": "fb22664113bfdd0a7cb23d2a2b377ea80b38bfd250b8f3df82fa35f7fac8a444",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-r3/captures/boot-0/location.bin",
+            "sha256": "dc9d35cdebb760105eab4bf25cc9984015f26ee2b7d59f41284e800af366b97b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-r3/captures/boot-0/inventory.bin",
+            "sha256": "a104d8708f6c28f1a1a38619f8ae4c54c2977db21d7ec83565d479299991391b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-r3/captures/boot-0/characters.bin",
+            "sha256": "a34966117d258cc76825c50199eb87379a1439fca85a2498e8b3c5c3db69a5b7"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-r3/captures/boot-0/roster.bin",
+            "sha256": "b259768124fda2cc817655d95cd82c4179c00807332f9740d39dbe5e2be12d76"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-r3/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-r3/captures/boot-0/events.bin",
+            "sha256": "73d2eb6e2e2880932f44ecd6ee5ed995444ac1cc0436452d00c80a9bc93bd4a4"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-r3/captures/boot-0/gold.bin",
+            "sha256": "cf90486b7820dc61f34c38d86d61e28ede00ec6e3f9f313f3dddee44d3774056"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-r3/captures/boot-0/names.bin",
+            "sha256": "98a5530c9355aedbf1469dcdcddc45b875c1c3b503669ed4d3c7d4d1ac1a081a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-r3/captures/boot-0/techs.bin",
+            "sha256": "3ec142a1ecf99b937ecc4dfac7ea3d150f92ca6e1290f49652171a4acb6f08c2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/snes-r3/captures/boot-0/save_count.bin",
+            "sha256": "2f0fd1e89b8de1d57292742ec380ea47066e307ad645f5bc3adad8a06ff58608"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/accessory-effect-20260930/snes-r3",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/accessory-effect-20260930/snes-r2",
+          "frozen": "back",
+          "sha256": "fb22664113bfdd0a7cb23d2a2b377ea80b38bfd250b8f3df82fa35f7fac8a444"
+        }
+      }
+    },
+    {
+      "id": "accessory-effect-ds-r1",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/accessory-effect-20260930/conversions/return-to-ds.sav",
+        "sha256": "f20579f2d440e4c79157f1564c4d5b6af5f5480159b044473912cb39c1cac337",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-r1/captures/boot-0/events.bin",
+            "sha256": "443111f3295bd441b343a27c3325e1c4929a3ab870610e12e48dfb2194008ee8"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-r1/captures/boot-0/locals.bin",
+            "sha256": "a10adac64e170b2bc0de1c52cbc7df1bf64fa25cf267a58ceda9053b9cd2d611"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-r1/captures/boot-0/location_primary.bin",
+            "sha256": "c9e20c1325a20c37d7960d8a158b1ca51981386dd075c5121c731b621efd5f44"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-r1/captures/boot-0/location_secondary.bin",
+            "sha256": "25add798811fe24fbed3aa24ab13ec597ff08471820b26f3e04df59781a4271e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-r1/captures/boot-0/location_tertiary.bin",
+            "sha256": "63f581710908597f8a5e066b0f0f3d5dccc5c2a643a70158bf4b3af553f8501d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-r1/captures/boot-0/roster_joined.bin",
+            "sha256": "96f5045ac544bec86092dbf4c5a2e755a02b2829097b3f9b8a6b410875de112f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-r1/captures/boot-0/inventory.bin",
+            "sha256": "1cab0f1980e542830037f584da32d97917ad92c49bb05a77aaacd32ef978d81f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-r1/captures/boot-0/gold.bin",
+            "sha256": "3bee86c12eacdf071d760b9744366cc1d9db9877831fe7afbe38982022cff60a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-r1/captures/boot-0/characters.bin",
+            "sha256": "117cc2fa8ffd3c570e3d616c04bebf9da939d06f86d3a7e71a7a8df84f350270"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-r1/captures/boot-0/names.bin",
+            "sha256": "f877d0a13b9894306d3c35960a8f29c9c6d8635ccfdcf99123503fb00cb0cacc"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-r1/captures/boot-0/techs.bin",
+            "sha256": "9ba30dd3f535b36cbf5ab921668ae4efa79e25853583783b719140a6df05d496"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "initial load of an existing or converted save",
+        "session": "local-data/runtime-probe/accessory-effect-20260930/ds-r1",
+        "parent": null
+      }
+    },
+    {
+      "id": "accessory-effect-ds-r2",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/accessory-effect-20260930/ds-r1/frozen/immediate.sav",
+        "sha256": "9057b01f4cc2c3ff8c0650d4dc54a79f190914e946d450256e80cd6537d68964",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-r2/captures/boot-0/events.bin",
+            "sha256": "443111f3295bd441b343a27c3325e1c4929a3ab870610e12e48dfb2194008ee8"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-r2/captures/boot-0/locals.bin",
+            "sha256": "a10adac64e170b2bc0de1c52cbc7df1bf64fa25cf267a58ceda9053b9cd2d611"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-r2/captures/boot-0/location_primary.bin",
+            "sha256": "c9e20c1325a20c37d7960d8a158b1ca51981386dd075c5121c731b621efd5f44"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-r2/captures/boot-0/location_secondary.bin",
+            "sha256": "25add798811fe24fbed3aa24ab13ec597ff08471820b26f3e04df59781a4271e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-r2/captures/boot-0/location_tertiary.bin",
+            "sha256": "63f581710908597f8a5e066b0f0f3d5dccc5c2a643a70158bf4b3af553f8501d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-r2/captures/boot-0/roster_joined.bin",
+            "sha256": "96f5045ac544bec86092dbf4c5a2e755a02b2829097b3f9b8a6b410875de112f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-r2/captures/boot-0/inventory.bin",
+            "sha256": "1cab0f1980e542830037f584da32d97917ad92c49bb05a77aaacd32ef978d81f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-r2/captures/boot-0/gold.bin",
+            "sha256": "3bee86c12eacdf071d760b9744366cc1d9db9877831fe7afbe38982022cff60a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-r2/captures/boot-0/characters.bin",
+            "sha256": "117cc2fa8ffd3c570e3d616c04bebf9da939d06f86d3a7e71a7a8df84f350270"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-r2/captures/boot-0/names.bin",
+            "sha256": "f877d0a13b9894306d3c35960a8f29c9c6d8635ccfdcf99123503fb00cb0cacc"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-r2/captures/boot-0/techs.bin",
+            "sha256": "9ba30dd3f535b36cbf5ab921668ae4efa79e25853583783b719140a6df05d496"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/accessory-effect-20260930/ds-r2",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/accessory-effect-20260930/ds-r1",
+          "frozen": "immediate",
+          "sha256": "9057b01f4cc2c3ff8c0650d4dc54a79f190914e946d450256e80cd6537d68964"
+        }
+      }
+    },
+    {
+      "id": "accessory-effect-ds-r3",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/accessory-effect-20260930/ds-r2/frozen/back.sav",
+        "sha256": "ecf3f4b843df8f83c8e51cf6f9850f7888cd38df0bdf60f96af6b3b99ecec397",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-r3/captures/boot-0/events.bin",
+            "sha256": "443111f3295bd441b343a27c3325e1c4929a3ab870610e12e48dfb2194008ee8"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-r3/captures/boot-0/locals.bin",
+            "sha256": "a10adac64e170b2bc0de1c52cbc7df1bf64fa25cf267a58ceda9053b9cd2d611"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-r3/captures/boot-0/location_primary.bin",
+            "sha256": "c9e20c1325a20c37d7960d8a158b1ca51981386dd075c5121c731b621efd5f44"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-r3/captures/boot-0/location_secondary.bin",
+            "sha256": "25add798811fe24fbed3aa24ab13ec597ff08471820b26f3e04df59781a4271e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-r3/captures/boot-0/location_tertiary.bin",
+            "sha256": "63f581710908597f8a5e066b0f0f3d5dccc5c2a643a70158bf4b3af553f8501d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-r3/captures/boot-0/roster_joined.bin",
+            "sha256": "96f5045ac544bec86092dbf4c5a2e755a02b2829097b3f9b8a6b410875de112f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-r3/captures/boot-0/inventory.bin",
+            "sha256": "f3af552a822559440a88e2a985448301f2d350431a1d7109bc745268d3e1fc83"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-r3/captures/boot-0/gold.bin",
+            "sha256": "3bee86c12eacdf071d760b9744366cc1d9db9877831fe7afbe38982022cff60a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-r3/captures/boot-0/characters.bin",
+            "sha256": "f5e130e1fba5b6edc7350964ed478a52e209e1065be40fc4f321cf04144eb79c"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-r3/captures/boot-0/names.bin",
+            "sha256": "f877d0a13b9894306d3c35960a8f29c9c6d8635ccfdcf99123503fb00cb0cacc"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/accessory-effect-20260930/ds-r3/captures/boot-0/techs.bin",
+            "sha256": "9ba30dd3f535b36cbf5ab921668ae4efa79e25853583783b719140a6df05d496"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/accessory-effect-20260930/ds-r3",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/accessory-effect-20260930/ds-r2",
+          "frozen": "back",
+          "sha256": "ecf3f4b843df8f83c8e51cf6f9850f7888cd38df0bdf60f96af6b3b99ecec397"
+        }
+      }
+    }
+  ]
+}

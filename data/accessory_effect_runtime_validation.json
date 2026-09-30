@@ -1,0 +1,300 @@
+{
+  "version": 1,
+  "date": "2026-09-30",
+  "task": "CT-023",
+  "scope": "One Power Glove (power +2) moved between Crono and Marle and back, on native controls of both platforms, both direct conversions and both actual game-written returns. No other accessory, character or battle use is claimed.",
+  "static_contract": "data/accessory_effect_static_evidence.json",
+  "method": {
+    "harness": "saveconv.games.chrono_trigger.runtime_cli at commit 22a10bf (clean), shell-driven, no computer use; ordinary input, normal world-menu saves, rt freeze and fresh-process rt reload at every checkpoint; rt route / rt nav for walking; no cheats, savestates, fast forward or save edits.",
+    "ports": {
+      "snes": 55406,
+      "ds": 55407
+    },
+    "battle_mode": "No Config change. The saves descend from the Marle block's post saves, whose Config menus were checked as Wait; the SNES settings bytes (slot+0x590..0x592 = 80 A0 01) are unchanged in every SNES checkpoint. The only battle was the native SNES Truce Canyon encounter before the acquired checkpoint.",
+    "helpers": {
+      "build_contract.py": "e5b6fbc4bf3c2ef71d74b3f4364ddceef0f5fc2c5766afce700a9e8f1bbcaf93",
+      "build_cases.py": "4acd57d828ec0ab5e0e5294b887552bc65c7bd61029dc1e53342fbebf08d13a6",
+      "build_runtime.py": "d4768a50511366168d67c232d9f3f2c49e33ccaec9f9b5786d079d45d231b180",
+      "check_predictions.py": "22ec7b65d8354bf978079e92a1dc024607f798053bb0bfe83db484dd76abf113",
+      "compare_routes.py": "59410025a1b4de8a7f745cd9cc77ffaae7867b9f1922c9c23a8ea429f8b259e1",
+      "curate_reload.py": "a2c24c64f9c3873c8e55935586978b58d80e8f7174d91e80fa2417293dcfeef3",
+      "decode.py": "940a3f1ce5ed82b466c555fd9f1434fc9c966afdb94986e7b8faa80b4163a1e1",
+      "fight.py": "49cf1378e35d7d2d4a492a4c6783435ca0dde67e5e0bf97f9fead52789dce6e6",
+      "flush_template.py": "1bc7945b550dde6cb68d47d9fc1242cd2520052fd2f5051f067e929b59d3fc41",
+      "save.py": "6aa1a0137a8993f0f00b742d0854f0298976c19f84aeb8f77a4982c5150dd84c",
+      "ckpt.sh": "03fc08ca6164890b13efe9794ea94b8c57ba94980f889a06504ce8c26e66693c",
+      "env.sh": "a6c45b357a700eff2427fdc05cec2cffb12d60d3898021fc950678de58535938"
+    },
+    "recorded_inputs": {
+      "snes-save-tokens.txt": "none:60 x:2 none:60 left:2 none:20 a:2 none:60 a:2 none:30 a:2 none:180 b:2 none:30 b:2 none:90",
+      "ds-save-tokens.txt": "x:8 none:120 down:6 right:6 none:12 right:6 a:6 none:120 a:6 none:120 left:6 none:6 a:6 none:240",
+      "snes-move-tokens.txt": "x:2 none:60 a:2 none:40 a:2 none:40 down:2 none:12 down:2 none:12 down:2 none:20 a:2 none:40 a:2 none:40 b:2 none:40 down:2 none:20 down:2 none:20 a:2 none:40 down:2 none:12 down:2 none:12 down:2 none:20 a:2 none:40 a:2 none:40 shot b:2 none:30 b:2 none:30 b:2 none:60",
+      "snes-back-tokens.txt": "x:2 none:60 a:2 none:40 down:2 none:20 down:2 none:20 a:2 none:40 down:2 none:12 down:2 none:12 down:2 none:20 a:2 none:40 a:2 none:40 b:2 none:40 up:2 none:20 up:2 none:20 a:2 none:40 down:2 none:12 down:2 none:12 down:2 none:20 a:2 none:40 a:2 none:40 shot b:2 none:30 b:2 none:30 b:2 none:60",
+      "ds-move-tokens.txt": "x:8 none:120 a:8 none:60 down:6 none:20 down:6 none:20 down:6 none:30 a:8 none:60 a:8 none:60 r:6 none:60 r:6 none:60 a:8 none:60 a:8 none:60 shot b:8 none:30 b:8 none:180",
+      "ds-back-tokens.txt": "x:8 none:120 a:8 none:60 r:6 none:60 r:6 none:60 down:6 none:20 down:6 none:20 down:6 none:30 a:8 none:60 a:8 none:60 l:6 none:60 l:6 none:60 a:8 none:60 a:8 none:60 shot b:8 none:30 b:8 none:180"
+    },
+    "acquisition": "rt route from world (35,30) through Guardia Forest (0x77) to Truce Canyon (0x70); plain up presses on the rope ladder at tile column 8 (not modelled by nav); rt nav --adjacent to chest (17,15); A; ladder down; rt route back to world (55,27).",
+    "snes_writer_template": {
+      "path": "local-data/runtime-probe/accessory-effect-20260930/inputs/snes-crono-allslots-template.srm",
+      "sha256": "4a84aaeaf46a48ebacb170605733f987b04dbd442c55d642149cc4a77a54479b",
+      "built_from": "local-data/runtime-probe/accessory-effect-20260930/snes-n2/frozen/crono.srm",
+      "method": "Isolated session snes-template booted the native SNES crono save and made ordinary world-menu saves to slot 2, slot 3, then slot 1 (save counts 18, 19, 20; last-saved slot byte 1FE0 = 0). SAVE_FILES flush via flush_template.py; all three checksums valid. The SNES writer refuses a template whose slots are not all checksum-valid."
+    },
+    "ds_writer_template": "local-data/runtime-probe/accessory-effect-20260930/ds-n2/frozen/crono.sav",
+    "status_screenshots": {
+      "snes_crono_equip_preview": "local-data/runtime-probe/accessory-effect-20260930/snes-n2/screenshots/0003-game-260930-120841.png",
+      "snes_crono_equipped": "local-data/runtime-probe/accessory-effect-20260930/snes-n2/screenshots/0004-game-260930-120847.png",
+      "snes_marle_equip_preview": "local-data/runtime-probe/accessory-effect-20260930/snes-n3/screenshots/0003-game-260930-120950.png",
+      "snes_marle_equipped": "local-data/runtime-probe/accessory-effect-20260930/snes-n3/screenshots/0004-game-260930-120951.png",
+      "snes_chest": "local-data/runtime-probe/accessory-effect-20260930/snes-n1/screenshots/0016-game-260930-120617.png",
+      "ds_crono_equip_preview": "local-data/runtime-probe/accessory-effect-20260930/ds-n2/screenshots/0002-game-260930-121933.png",
+      "ds_crono_equipped": "local-data/runtime-probe/accessory-effect-20260930/ds-n2/screenshots/0003-game-260930-121941.png",
+      "ds_marle_equipped": "local-data/runtime-probe/accessory-effect-20260930/ds-n3/screenshots/0004-game-260930-122105.png",
+      "ds_chest": "local-data/runtime-probe/accessory-effect-20260930/ds-n1/screenshots/0008-game-260930-121751.png"
+    }
+  },
+  "routes": {
+    "native_snes": {
+      "start": "local-data/runtime-probe/accessory-effect-20260930/inputs/snes-native-start.srm",
+      "checkpoints": {
+        "acquired": {
+          "path": "local-data/runtime-probe/accessory-effect-20260930/snes-n1/frozen/acquired.srm",
+          "sha256": "39ee026f2391489fbbd30090b1ba23a369af488b2fd764600595c57e6115fd2f",
+          "save_count": 16,
+          "fresh_reload": "local-data/runtime-probe/accessory-effect-20260930/snes-n2"
+        },
+        "crono": {
+          "path": "local-data/runtime-probe/accessory-effect-20260930/snes-n2/frozen/crono.srm",
+          "sha256": "caf111208a3c40d2053895d81f2c8ee9fa6ced9483fca1d190167436d510674b",
+          "save_count": 17,
+          "fresh_reload": "local-data/runtime-probe/accessory-effect-20260930/snes-n3"
+        },
+        "marle": {
+          "path": "local-data/runtime-probe/accessory-effect-20260930/snes-n3/frozen/marle.srm",
+          "sha256": "a30fd3acbb638493cd256fd649a5ac2cc815b9cbfd0348c842afdb9af0b27931",
+          "save_count": 18,
+          "fresh_reload": "local-data/runtime-probe/accessory-effect-20260930/snes-n4"
+        },
+        "back": {
+          "path": "local-data/runtime-probe/accessory-effect-20260930/snes-n4/frozen/back.srm",
+          "sha256": "e2878d6fb679629e0d5b27d4cefa05af4886687fc8e43ee25ef42f790ea20291",
+          "save_count": 19,
+          "fresh_reload": "local-data/runtime-probe/accessory-effect-20260930/snes-n5"
+        }
+      },
+      "acquisition_battle": "One Green Imp / Roly Rider encounter at the canyon floor: 30 attack pulses, +9 EXP to each member, +64 G, one Tonic; no member knocked out. Before walking in, four field Auras from Marle (MP 12 -> 7) restored current HP only."
+    },
+    "native_ds": {
+      "start": "local-data/runtime-probe/accessory-effect-20260930/inputs/ds-native-start.sav",
+      "checkpoints": {
+        "acquired": {
+          "path": "local-data/runtime-probe/accessory-effect-20260930/ds-n1/frozen/acquired.sav",
+          "sha256": "a0c916f9d94fb8b1a9e6ccf9d96718f0b44d4d081371b81437aa5dc95fb4e1e6",
+          "save_count": 17,
+          "fresh_reload": "local-data/runtime-probe/accessory-effect-20260930/ds-n2"
+        },
+        "crono": {
+          "path": "local-data/runtime-probe/accessory-effect-20260930/ds-n2/frozen/crono.sav",
+          "sha256": "bad02d6ed2ee896d9c912c1f2876b4d63d2831d8bde0c0406b35c6a2460974fa",
+          "save_count": 18,
+          "fresh_reload": "local-data/runtime-probe/accessory-effect-20260930/ds-n3"
+        },
+        "marle": {
+          "path": "local-data/runtime-probe/accessory-effect-20260930/ds-n3/frozen/marle.sav",
+          "sha256": "860b5269e53b600736dcbc196064a3603c53b384199eb7bd917cec0280167eb7",
+          "save_count": 19,
+          "fresh_reload": "local-data/runtime-probe/accessory-effect-20260930/ds-n4"
+        },
+        "back": {
+          "path": "local-data/runtime-probe/accessory-effect-20260930/ds-n4/frozen/back.sav",
+          "sha256": "c64b63c6901e6c91369708e1b1875c805e794585da3352d18c3594d9836b54bc",
+          "save_count": 20,
+          "fresh_reload": "local-data/runtime-probe/accessory-effect-20260930/ds-n5"
+        }
+      },
+      "acquisition_battle": "None; the canyon enemies did not engage."
+    },
+    "direct_snes_to_ds": {
+      "conversion": "accessory-effect-native-snes-to-ds",
+      "checkpoints": {
+        "immediate": {
+          "path": "local-data/runtime-probe/accessory-effect-20260930/ds-d1/frozen/immediate.sav",
+          "sha256": "2678d911fdb33cc1eedfa6d282141753710f288051f3b71901f25fb5a969ce12",
+          "save_count": 18,
+          "fresh_reload": "local-data/runtime-probe/accessory-effect-20260930/ds-d2"
+        },
+        "marle": {
+          "path": "local-data/runtime-probe/accessory-effect-20260930/ds-d2/frozen/marle.sav",
+          "sha256": "9044bf1b21879768f528f923389492093d83206611c8a654d44af54e08a1d321",
+          "save_count": 19,
+          "fresh_reload": "local-data/runtime-probe/accessory-effect-20260930/ds-d3"
+        }
+      }
+    },
+    "direct_ds_to_snes": {
+      "conversion": "accessory-effect-native-ds-to-snes",
+      "checkpoints": {
+        "immediate": {
+          "path": "local-data/runtime-probe/accessory-effect-20260930/snes-d1/frozen/immediate.srm",
+          "sha256": "eab3fca883170c7d5701c91724d4a6f926fe8afc16da5031462560290c3b1383",
+          "save_count": 19,
+          "fresh_reload": "local-data/runtime-probe/accessory-effect-20260930/snes-d2"
+        },
+        "marle": {
+          "path": "local-data/runtime-probe/accessory-effect-20260930/snes-d2/frozen/marle.srm",
+          "sha256": "4d736f9eb8e91b8d0fd8c503eaaf661d6cbabc75c6b11c8a21d00125effb32ae",
+          "save_count": 20,
+          "fresh_reload": "local-data/runtime-probe/accessory-effect-20260930/snes-d3"
+        }
+      }
+    },
+    "return_to_snes": {
+      "conversion": "accessory-effect-played-ds-return-to-snes",
+      "source": "direct_snes_to_ds marle (actual DS game save)",
+      "checkpoints": {
+        "immediate": {
+          "path": "local-data/runtime-probe/accessory-effect-20260930/snes-r1/frozen/immediate.srm",
+          "sha256": "248a746f97221138e441de301c3590f4410a0abdb54dff3a8b596171d12ea8e5",
+          "save_count": 20,
+          "fresh_reload": "local-data/runtime-probe/accessory-effect-20260930/snes-r2"
+        },
+        "back": {
+          "path": "local-data/runtime-probe/accessory-effect-20260930/snes-r2/frozen/back.srm",
+          "sha256": "fb22664113bfdd0a7cb23d2a2b377ea80b38bfd250b8f3df82fa35f7fac8a444",
+          "save_count": 21,
+          "fresh_reload": "local-data/runtime-probe/accessory-effect-20260930/snes-r3"
+        }
+      }
+    },
+    "return_to_ds": {
+      "conversion": "accessory-effect-played-snes-return-to-ds",
+      "source": "direct_ds_to_snes marle (actual SNES game save)",
+      "checkpoints": {
+        "immediate": {
+          "path": "local-data/runtime-probe/accessory-effect-20260930/ds-r1/frozen/immediate.sav",
+          "sha256": "9057b01f4cc2c3ff8c0650d4dc54a79f190914e946d450256e80cd6537d68964",
+          "save_count": 21,
+          "fresh_reload": "local-data/runtime-probe/accessory-effect-20260930/ds-r2"
+        },
+        "back": {
+          "path": "local-data/runtime-probe/accessory-effect-20260930/ds-r2/frozen/back.sav",
+          "sha256": "ecf3f4b843df8f83c8e51cf6f9850f7888cd38df0bdf60f96af6b3b99ecec397",
+          "save_count": 22,
+          "fresh_reload": "local-data/runtime-probe/accessory-effect-20260930/ds-r3"
+        }
+      }
+    }
+  },
+  "observations": {
+    "equip_on_crono": "Every crono-state checkpoint (both natives, both direct immediates, both return backs): Crono power 14, speed 12, hit 9, attack 22, defense 24; Bandana x1 in the bag. The equip preview and status screens on both platforms show the same values (SNES PWR 14 / SPD 12 / attack 22; DS Strength 14 / Speed 12 / Attack 22).",
+    "move_to_marle": "Every marle-state checkpoint: Crono back to power 12, speed 13, attack 19; Marle power 5, hit 9, attack 8, defense 17; Ribbon x1 in the bag. Marle's attack follows hit, not power (bow formula), so the glove lowers it through the lost Ribbon.",
+    "conservation": "Power Glove, Bandana and Ribbon each total 1 across bag and equipment at every checkpoint; base stats, levels, EXP, TP, HP/MP, gold and techniques are unchanged by every equip action.",
+    "events": "Acquisition set chest-28 bit (event byte 4, mask 10) on both platforms. SNES event byte 1EE also changed 51 -> 44 across the canyon visit (undecoded; the DS did not change it). No equip action changed any event byte.",
+    "snes_battle_phase": "A capture right after the SNES canyon battle showed stale attack caches (Crono 14, Marle 229) before any menu; the menu recomputed them and the saved values are the recomputed ones, as in the strength and Lucca blocks.",
+    "predictions": "16 of 16 checkpoints match every declared value (local-data/runtime-probe/accessory-effect-20260930/prediction-check.json). No declared value failed."
+  },
+  "comparisons": {
+    "file": "local-data/runtime-probe/accessory-effect-20260930/route-comparisons.json",
+    "scope": "all decoded Crono/Marle/Lucca fields including current HP/MP, gold, techniques, ordinary bag (DS numbering) and the chest-28 bit",
+    "results": [
+      {
+        "label": "direct SNES->DS immediate vs native SNES crono",
+        "equal": true,
+        "differences": []
+      },
+      {
+        "label": "direct SNES->DS marle vs native SNES marle",
+        "equal": true,
+        "differences": []
+      },
+      {
+        "label": "direct DS->SNES immediate vs native DS crono",
+        "equal": true,
+        "differences": []
+      },
+      {
+        "label": "direct DS->SNES marle vs native DS marle",
+        "equal": true,
+        "differences": []
+      },
+      {
+        "label": "return to SNES immediate vs played DS marle (source)",
+        "equal": true,
+        "differences": []
+      },
+      {
+        "label": "return to SNES back vs native SNES back",
+        "equal": true,
+        "differences": []
+      },
+      {
+        "label": "return to DS immediate vs played SNES marle (source)",
+        "equal": true,
+        "differences": []
+      },
+      {
+        "label": "return to DS back vs native DS back",
+        "equal": true,
+        "differences": []
+      },
+      {
+        "label": "native DS crono vs native SNES crono (independent histories)",
+        "equal": false,
+        "differences": [
+          "Crono.exp: played 544 origin 570",
+          "Crono.next_level_exp: played 76 origin 50",
+          "Crono.total_tp: played 120 origin 107",
+          "Crono.current_hp: played 117 origin 135",
+          "Crono.current_mp: played 2 origin 0",
+          "Marle.exp: played 451 origin 456",
+          "Marle.next_level_exp: played 200 origin 186",
+          "Marle.total_tp: played 73 origin 52",
+          "Marle.next_tech_tp: played 0 origin 2",
+          "Marle.current_hp: played 60 origin 120",
+          "Marle.current_mp: played 13 origin 7",
+          "Lucca.exp: played 525 origin 561",
+          "Lucca.next_level_exp: played 95 origin 59",
+          "Lucca.total_tp: played 108 origin 98",
+          "Lucca.current_hp: played 106 origin 113",
+          "Lucca.current_mp: played 20 origin 16",
+          "gold: played 4654 origin 4739",
+          "techs: played {'counts': [2, 2, 2, 2, 2, 0, 3], 'single_masks': [192, 192, 192, 192, 192, 0, 224], 'dual_masks': [128, 128, 0, 128, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 'triple_masks': [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 'magic_access_mask': 0} origin {'counts': [2, 1, 2, 2, 2, 0, 3], 'single_masks': [192, 128, 192, 192, 192, 0, 224], 'dual_masks': [128, 128, 0, 128, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 'triple_masks': [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 'magic_access_mask': 0}",
+          "bag: played {'0x1': 1, '0x3001': 1, '0x4001': 1, '0x400b': 3, '0x5007': 1} origin {'0x5007': 1, '0x4001': 1, '0x400c': 1, '0x1': 1, '0x400b': 3, '0x3001': 1}"
+        ]
+      }
+    ]
+  },
+  "conversion_validation": {
+    "manifest": "data/accessory_effect_transport_cases.json",
+    "report": {
+      "path": "local-data/runtime-probe/accessory-effect-20260930/transport-report.json",
+      "sha256": "5bb3d04acc930182990a812e5683284e00eec9893cd315ae2b77867825ef5999"
+    },
+    "passed": true,
+    "note": "Checker outputs are byte-identical to the CLI outputs that were played (1715c5f4, 7fa81754, 574af2ef, f20579f2)."
+  },
+  "reload_validation": {
+    "manifest": "data/accessory_effect_reload_cases.json",
+    "report": "data/accessory_effect_reload_validation.json",
+    "passed": true,
+    "cases": 22,
+    "fresh_reload_pairs": 16,
+    "initial_loads": 6,
+    "regions": 231,
+    "exact": 220,
+    "expected_differences": "11 DS character regions with the eight reviewed triples copied from data/marle_growth_reload_cases.json"
+  },
+  "failed_attempts": [
+    "Premise: no SNES shop sells any accessory (all 24 lists decoded; DS lists not decoded), so no accessory is purchasable on both platforms. Recorded in the static contract before play; the Truce Canyon Power Glove chest was used instead.",
+    "SNES snes-n1: the first world-menu save ran the Marle block's save tokens right after rt route returned; no save was made and rt freeze refused (save count 15, expected 16). A capture showed bag, gold, HP and MP unchanged. The save was then made step by step with screenshots; the recorded SNES save tokens gained a 60-frame lead-in and a 20-frame gap after 'left'.",
+    "DS ds-n1: fight.py was started on the canyon floor because the DS field HUD (party HP bars) was mistaken for a battle. No battle existed; its 200 A pulses gave no EXP and changed no HP, MP, gold, bag or event byte (checked at the acquired checkpoint: only the chest bit differs from the start).",
+    "rt route --tile 17 16 and rt nav to the chest reported 'unreachable' from the canyon floor on both platforms: the rope ladder is not modelled. Climbing with plain up presses, then rt nav --adjacent, worked."
+  ],
+  "limits": [
+    "One accessory with one stat effect (power +2), moved between Crono and Marle; Lucca, other accessories, stat caps and earrings remain open.",
+    "No battle use of the added power is measured; damage is not claimed.",
+    "The accessory is a chest pickup, not a purchase; no shop sells accessories.",
+    "The native DS and SNES histories are independent (EXP, TP, gold, HP and bag differ); direct routes are compared with their source platform's native checkpoints.",
+    "Player-state profiles preserve destination progression, location, keys and events; no new ownership follows from this block."
+  ]
+}

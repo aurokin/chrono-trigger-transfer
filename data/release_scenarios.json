@@ -310,6 +310,42 @@
       }
     },
     {
+      "id": "power-glove-accessory-exchange",
+      "evidence_level": "bounded gameplay block complete",
+      "profiles": {
+        "snes-to-ds": "chrono_trigger.ds.source_inventory",
+        "ds-to-snes": "chrono_trigger.snes.source_inventory"
+      },
+      "admitted_saves": "Source-exact inventory rules; the recorded native saves of the accessory block.",
+      "transfers": [
+        "Power Glove moved Crono -> Marle -> Crono with recomputed power, speed, hit and attack",
+        "Bandana and Ribbon returned to and taken from the bag"
+      ],
+      "template_owned": [
+        "story, location and availability"
+      ],
+      "known_losses": [
+        "same as source-exact-inventory"
+      ],
+      "qualifications": [
+        "One chest-acquired accessory (no accessory is sold) with one stat effect between two characters; battle use, Lucca, other accessories, caps and earrings remain open."
+      ],
+      "evidence": {
+        "docs": [
+          "docs/implementation/accessory-effect-validation.md"
+        ],
+        "data": [
+          "data/accessory_effect_runtime_validation.json",
+          "data/accessory_effect_static_evidence.json",
+          "data/accessory_effect_reload_validation.json"
+        ],
+        "offline_manifests": [
+          "data/accessory_effect_transport_cases.json",
+          "data/accessory_effect_reload_cases.json"
+        ]
+      }
+    },
+    {
       "id": "cathedral-checkpoint",
       "evidence_level": "bounded experimental checkpoint",
       "profiles": {

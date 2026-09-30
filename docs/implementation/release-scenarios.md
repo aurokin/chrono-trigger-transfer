@@ -96,7 +96,9 @@ reports each as `pass`, `fail` or `unavailable`. Missing local payloads are
 `unavailable`, not failures. See the
 [operator guide](operator-guide.md#release-qualification-summary).
 
-Three transport manifests record character or strength expectations that the
-transport checker does not verify. The summary lists these under
-`unchecked_case_fields`. A pass reproduces byte comparisons only; it does not
-replay gameplay.
+The transport checker verifies the recorded learned-tech, TP, dual-tech and
+strength expectations in three transport manifests against decoded output.
+Their `ancestry` links are listed under `provenance_case_fields`: the checker
+confirms that each names an opposite-direction case but cannot prove the
+gameplay route. Any other recorded field appears under `unchecked_case_fields`.
+A pass reproduces byte comparisons only; it does not replay gameplay.

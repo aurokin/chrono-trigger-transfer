@@ -100,9 +100,11 @@ the purchased save, not this consumed branch.
 
 ## Offline checks and rejected checkpoint
 
-Seven fixture cases passed independently declared ordinary quantities, input
-hashes, selected-slot checksum, output size, and declared-write-only byte
-changes. Run them from the repository root with the local fixture payloads:
+This block's seven fixture cases passed independently declared ordinary
+quantities, input hashes, selected-slot checksum, output size, and
+declared-write-only byte changes. The manifest now holds 11 cases: a later
+corrected Cathedral treasure return and three rescue cases use the same checks.
+Run them from the repository root with the local fixture payloads:
 
 ```sh
 uv run python -m saveconv.games.chrono_trigger.transport_validation \

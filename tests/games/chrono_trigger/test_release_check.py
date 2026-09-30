@@ -50,14 +50,18 @@ class Layout:
         path.write_text(json.dumps({"version": 1, "cases": cases}))
         return path
 
-    def transport(self, case_id: str, counts: int = 7, **extra: object) -> dict[str, object]:
+    def transport(
+        self, case_id: str, counts: int = 7, *, reverse: bool = False, **extra: object
+    ) -> dict[str, object]:
         snes_bytes, ds_bytes = _saves()
+        snes_save = {**self.payload("source.srm", snes_bytes), "slot": 1}
+        ds_save = {**self.payload("template.sav", ds_bytes), "slot": 1}
         return {
             "id": case_id,
-            "direction": "snes-to-ds",
-            "source": {**self.payload("source.srm", snes_bytes), "slot": 1},
-            "template": {**self.payload("template.sav", ds_bytes), "slot": 1},
-            "profile": "chrono_trigger.ds.default",
+            "direction": "ds-to-snes" if reverse else "snes-to-ds",
+            "source": ds_save if reverse else snes_save,
+            "template": snes_save if reverse else ds_save,
+            "profile": f"chrono_trigger.{'snes' if reverse else 'ds'}.default",
             "expected_ordinary_counts": {"189": counts},
             **extra,
         }
@@ -104,7 +108,8 @@ def test_statuses_distinguish_failures_from_unavailable_payloads(tmp_path: Path)
     layout.manifest(
         "mixed_transport_cases.json",
         [
-            layout.transport("pass", note="recorded only"),
+            layout.transport("pass", note="recorded only", expected_dual_group0=0),
+            layout.transport("return", reverse=True, ancestry={"direct_case": "pass"}),
             layout.transport("wrong-counts", counts=8),
             {
                 **layout.transport("missing"),
@@ -137,15 +142,17 @@ def test_statuses_distinguish_failures_from_unavailable_payloads(tmp_path: Path)
     assert summary["complete"] is False
     assert summary["totals"] == {
         "manifests": {"pass": 1, "fail": 4, "unavailable": 1},
-        "cases": {"pass": 2, "fail": 4, "unavailable": 2},
+        "cases": {"pass": 3, "fail": 4, "unavailable": 2},
     }
     manifests = _by_name(summary)
     assert "ignored_cases.json" not in manifests
     mixed = manifests["mixed_transport_cases.json"]
     assert mixed["status"] == "fail"
     assert mixed["unchecked_case_fields"] == ["note"]
+    assert mixed["provenance_case_fields"] == ["ancestry"]
     assert mixed["cases"] == [
         {"id": "pass", "status": "pass"},
+        {"id": "return", "status": "pass"},
         {"id": "wrong-counts", "status": "fail", "failures": ["ordinary_counts"]},
         {
             "id": "missing",

@@ -494,8 +494,21 @@ Both fixture objects contain `path`, lowercase SHA-256 `sha256`, and a one-based
 SNES item IDs as string keys, for example `{"189": 20, "199": 2}`; omit absent
 items and all keys.
 
+Optional case fields are validated strictly and checked against the decoded
+output. `expected_first_two_characters` lists Crono's and Marle's
+`learned_count`, `single_mask`, `total_tp` and `next_tech_tp`.
+`expected_dual_group0` is the first dual-tech mask's transported `0xE0` bits.
+`strength_contract` names a `character`, and records `source_baseline`,
+`template_baseline`, `source_item_quantity` and `template_item_quantity` for the
+permanent strength baseline and Power Tab count. Both inputs must match it, and
+the output must carry the source values. `ancestry` is provenance: its
+`direct_case` must name an opposite-direction case in the same manifest; the
+optional `kind`, `source_kind`, `source_reload_case` and `endpoint` strings are
+copied into the report unverified.
+
 The runner checks fixture hashes, selected checksum, output size, changes only
-at declared write/checksum bytes, and exact expected ordinary counts. Its exit
+at declared write/checksum bytes, exact expected ordinary counts and any optional
+expectations above. Its exit
 status is nonzero on failure. It creates no converted save files and does not
 establish gameplay, item effects, or successful normal save/reload behavior.
 Keep raw fixtures under ignored `local-data/` paths.
@@ -518,8 +531,9 @@ another checkout's ignored payloads. `--data` defaults to `data`. The summary
 lists each manifest as `pass`, `fail` or `unavailable` with per-case statuses and
 totals. A case whose save or capture is absent is `unavailable`, not a failure;
 `complete` is true only when every case ran and passed. `unchecked_case_fields`
-names recorded case fields the checker does not verify, such as character or
-strength expectations kept for provenance. The exit status is nonzero only on
+names recorded case fields the checker does not read at all;
+`provenance_case_fields` names fields, such as `ancestry`, that are only
+link-checked and copied into the checker report. The exit status is nonzero only on
 failures. Like the underlying checkers, a pass reproduces byte comparisons only;
 see the [release scenario catalog](release-scenarios.md) for what each manifest
 supports.

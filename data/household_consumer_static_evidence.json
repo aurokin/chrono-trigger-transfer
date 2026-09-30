@@ -69,7 +69,7 @@
     "DS saves fair scene-cached food; SNES does not"
   ],
   "proposed_guarded_profile": {
-    "status": "not implemented",
+    "status": "Implemented as opt-in chrono_trigger.ds/snes.household_experimental for the six recorded native families in data/household_transport_model.json; four file-only cases pass (data/household_transport_cases.json). Gameplay protocols A-C pending; not accepted.",
     "rules": [
       "Transfer 53/5D/5E/5F together or not at all",
       "Reject out-of-range values (count>16, food>200, 5E&80, cats without 5D&80)",
@@ -87,7 +87,7 @@
   },
   "decision": {
     "default_profiles": "Keep template-owned (confidence 0.9)",
-    "experimental_profile": "Supportable only after A-D pass (confidence 0.75); value mostly cosmetic"
+    "experimental_profile": "Guarded experimental profile implemented for recorded families only; acceptance still requires protocols A-C to pass (confidence 0.75); value mostly cosmetic"
   },
   "not_verified": [
     "That no DS native code reads these bytes (heuristic scan, confidence about 0.6)",

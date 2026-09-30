@@ -1,5 +1,6 @@
 """Opt-in fair household transfer: cat count, prizes, clones and Cat Food together.
 
+Only recorded native save families are admitted (data/household_transport_model.json).
 Guards follow data/household_consumer_static_evidence.json. Gameplay acceptance
 of converted households is pending; every failed guard rejects the conversion.
 """
@@ -21,11 +22,26 @@ from saveconv.games.chrono_trigger.adapters.snes import CHARACTER_NAMES
 from saveconv.games.chrono_trigger.household_state import HOUSEHOLD_EVENTS, HouseholdState
 from saveconv.games.chrono_trigger.inventory_state import InventoryState
 from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
-from saveconv.games.chrono_trigger.planners.player_state_guard import (
-    coupled_state_guard_failure,
-    inventory_guard_failure,
-)
+from saveconv.games.chrono_trigger.planners.player_state_guard import player_transfer_failure
 
+# Recorded native early-fair world saves; provenance and each reference's retained
+# state are in data/household_transport_model.json. Either role may use any of them.
+HOUSEHOLD_REFERENCES: Final[dict[str, frozenset[str]]] = {
+    "snes-raw": frozenset(
+        {
+            "210020100ef33e461cec83deec07be0326ca56718dd0cb0c6b2b2a634233b0b9",
+            "946802c55886d3600e9926437d9f3e4e048065e967b0e37b1adfb36240a3349d",
+            "b72ea3400c2a9432357d18e6c99d7ea2262dc6894c687a158f5e031afd9ef37e",
+        }
+    ),
+    "ds-raw": frozenset(
+        {
+            "a19a97f73ef35b13265fa1328c5768333790bc09e02e350101e5c14b7b8045ee",
+            "e087904c40dec0ed3fb7428ca8d043d6d6c8c11f0c504adac8e4fdf42fea28aa",
+            "ec57f3a2444623be46ff9708306800aa8036fc5e15c8d3501abc0883ebacfcc5",
+        }
+    ),
+}
 _STORY = "canonical.progress.story_state"
 # Written in HOUSEHOLD_EVENTS order: 53, 5D, 5E, 5F.
 _FIELDS: Final[tuple[str, ...]] = (
@@ -75,7 +91,7 @@ def apply_household(
     source_values = _state(source)["household"]
     target_values = _state(target)["household"]
     event_base = 0x228 if plan.meta.target_format == "ds-raw" else 0x603
-    owned = {*_FIELDS, _STORY}
+    owned = set(_FIELDS)
     return replace(
         plan,
         owned_field_groups=(*plan.owned_field_groups, "household"),
@@ -96,9 +112,10 @@ def apply_household(
                 )
             ),
         ),
+        # The ordinary story_state info issue stays; only owned fields leave preservation.
         issues=tuple(issue for issue in plan.issues if issue.field not in owned),
         preserved_target_features=(
-            *(f for f in plan.preserved_target_features if f.field not in owned),
+            *(f for f in plan.preserved_target_features if f.field not in {*owned, _STORY}),
             PreservedTargetFeature(
                 field=f"{_STORY}.other_flags",
                 class_="preserve_target",
@@ -143,11 +160,17 @@ def _guard_failure(
     valid_target = _valid(target, target_format)
     if valid_source is None or valid_target is None:
         return "Household transfer requires checksum-valid source and template slots"
+    for role, ir, fmt in (
+        ("Source", valid_source, source_format),
+        ("Template", valid_target, target_format),
+    ):
+        if _state(ir)["fingerprint_sha256"] not in HOUSEHOLD_REFERENCES[fmt]:
+            return f"{role} does not match a recorded household save family"
     return (
         _value_failure(_state(valid_source)["household"])
         or _clone_route_failure(valid_source, valid_target)
         or _target_failure(_state(valid_source)["household"], _state(valid_target))
-        or _player_transfer_failure(plan, valid_target, profile)
+        or player_transfer_failure(plan, valid_target, profile, "Household transfer")
     )
 
 
@@ -196,15 +219,3 @@ def _target_failure(household: list[int], target: HouseholdState) -> str | None:
     if prizes & _WON_CAT and sum(joined & (0x80 >> i) != 0 for i in range(7)) < 2:
         return "The won cat (5D&80) requires at least two joined characters in the template"
     return None
-
-
-def _player_transfer_failure(
-    plan: ConversionPlan,
-    target: ChronoTriggerIr,
-    profile: CapabilityProfile,
-) -> str | None:
-    if plan.blocked_field_groups or any(issue.severity == "error" for issue in plan.issues):
-        return "Household transfer requires a successful ordinary player-state plan"
-    if plan.losses or not any(write.field == "canonical.progress.timer" for write in plan.writes):
-        return "Household transfer requires loss-free player transfer, including play time"
-    return inventory_guard_failure(plan, target, profile) or coupled_state_guard_failure(plan)

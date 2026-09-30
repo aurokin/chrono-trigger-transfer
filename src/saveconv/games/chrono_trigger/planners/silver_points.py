@@ -13,10 +13,7 @@ from saveconv.core.plans.conversion_plan import (
 )
 from saveconv.core.policies.capability_profiles import CapabilityProfile
 from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
-from saveconv.games.chrono_trigger.planners.player_state_guard import (
-    coupled_state_guard_failure,
-    inventory_guard_failure,
-)
+from saveconv.games.chrono_trigger.planners.player_state_guard import player_transfer_failure
 from saveconv.games.chrono_trigger.silver_points_state import SilverPointsState
 
 # Populated only by reviewed native/game-written world-save references. This
@@ -151,16 +148,4 @@ def _guard_failure(
             return "Source and template Silver Points must be integers from 0 through 200"
     if source_state["household"] != target_state["household"]:
         return "Silver Points transfer requires matching cat count, prize flags and Cat Food"
-    return _player_transfer_failure(plan, target, profile)
-
-
-def _player_transfer_failure(
-    plan: ConversionPlan,
-    target: ChronoTriggerIr,
-    profile: CapabilityProfile,
-) -> str | None:
-    if plan.blocked_field_groups or any(issue.severity == "error" for issue in plan.issues):
-        return "Silver Points requires a successful ordinary player-state plan"
-    if plan.losses or not any(write.field == "canonical.progress.timer" for write in plan.writes):
-        return "Silver Points requires loss-free player transfer, including play time"
-    return inventory_guard_failure(plan, target, profile) or coupled_state_guard_failure(plan)
+    return player_transfer_failure(plan, target, profile, "Silver Points")

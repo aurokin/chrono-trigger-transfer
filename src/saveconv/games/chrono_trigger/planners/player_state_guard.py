@@ -58,6 +58,21 @@ _COUPLED_PREFIXES = (
 )
 
 
+def player_transfer_failure(
+    plan: ConversionPlan,
+    target: ChronoTriggerIr,
+    profile: CapabilityProfile,
+    capability: str,
+) -> str | None:
+    """Require a successful, loss-free ordinary player plan before ``capability`` applies."""
+
+    if plan.blocked_field_groups or any(issue.severity == "error" for issue in plan.issues):
+        return f"{capability} requires a successful ordinary player-state plan"
+    if plan.losses or not any(write.field == "canonical.progress.timer" for write in plan.writes):
+        return f"{capability} requires loss-free player transfer, including play time"
+    return inventory_guard_failure(plan, target, profile) or coupled_state_guard_failure(plan)
+
+
 def coupled_state_guard_failure(plan: ConversionPlan) -> str | None:
     fields = {write.field for write in plan.writes}
     if not _required_coupled_fields().issubset(fields):

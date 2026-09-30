@@ -301,8 +301,11 @@ Cat Food's separately observed native cap does not grant conversion ownership.
 
 `chrono_trigger.ds.household_experimental` and
 `chrono_trigger.snes.household_experimental` add one `household` group to the
-source-exact inventory profile. It writes the source's four fair household
-events together or not at all:
+source-exact inventory profile. Source and template must both match one of six
+recorded native early-fair world-save families
+([model](../../data/household_transport_model.json)); their fingerprint clears
+only these four bytes beyond the checkpoint normalization. It writes the source's
+four fair household events together or not at all:
 
 | Event | Meaning | SNES slot | DS slot |
 |---|---|---|---|

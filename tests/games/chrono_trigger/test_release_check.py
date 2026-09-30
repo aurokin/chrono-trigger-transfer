@@ -7,6 +7,7 @@ from typing import cast
 
 import pytest
 
+from saveconv.core.policies.capability_profiles import default_profiles
 from saveconv.games.chrono_trigger import release_check
 from saveconv.games.chrono_trigger.adapters import ds, snes
 
@@ -220,17 +221,23 @@ def test_scenario_catalog_references_existing_files_and_every_manifest() -> None
     catalog = cast(
         dict[str, object], json.loads((root / "data" / "release_scenarios.json").read_text())
     )
-    entries = [
-        entry
-        for key in ("scenarios", "native_only_records", "unadvertised_profiles")
-        for entry in cast(list[dict[str, object]], catalog[key])
-    ]
+    entries = cast(list[dict[str, object]], catalog["scenarios"]) + cast(
+        list[dict[str, object]], catalog["native_only_records"]
+    )
     referenced: set[str] = set()
     for entry in entries:
         evidence = cast(dict[str, list[str]], entry.get("evidence", entry))
-        referenced.update(evidence.get("offline_manifests", []))
+        referenced.update(evidence["offline_manifests"])
         for path in (*evidence.get("docs", []), *evidence.get("data", [])):
             assert (root / path).is_file(), path
+    profile_ids = {profile.profile_id for profile in default_profiles()}
+    for entry in cast(list[dict[str, object]], catalog["unadvertised_profiles"]):
+        assert {"profile", "note"} <= entry.keys() <= {"profile", "note", "offline_manifests"}
+        assert entry["profile"] in profile_ids
+        assert isinstance(entry["note"], str) and entry["note"]
+        manifests = cast(list[str], entry.get("offline_manifests", []))
+        assert isinstance(manifests, list) and all(isinstance(path, str) for path in manifests)
+        referenced.update(manifests)
     for boundary in cast(list[dict[str, object]], catalog["excluded_boundaries"]):
         for path in cast(list[str], boundary["sources"]):
             assert (root / path).is_file(), path

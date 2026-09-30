@@ -1,0 +1,179 @@
+{
+  "version": 1,
+  "date": "2026-09-30",
+  "task": "CT-021",
+  "status": "Experimental profile implemented for these recorded families; gameplay protocols A-C in data/household_consumer_static_evidence.json are pending. Not accepted.",
+  "scope": "Household transfer (events 53/5D/5E/5F) between recorded native early-fair world saves only; no story advancement or Silver Points ownership.",
+  "profiles": [
+    "chrono_trigger.ds.household_experimental",
+    "chrono_trigger.snes.household_experimental"
+  ],
+  "owned_event_bytes": {
+    "events": [
+      "53",
+      "5D",
+      "5E",
+      "5F"
+    ],
+    "snes_slot_offsets": [
+      "0x656",
+      "0x660",
+      "0x661",
+      "0x662"
+    ],
+    "ds_slot_offsets": [
+      "0x27B",
+      "0x285",
+      "0x286",
+      "0x287"
+    ]
+  },
+  "normalization": "Clear events 53/5D/5E/5F only, in addition to the unchanged checkpoint normalization (ordinary inventory, character fields and documented variable fields). Silver Points, story, keys, location, DS saved locals and retained opaque bytes stay bound.",
+  "admission": "Source and template fingerprints must both appear below for their formats; each reference may act as source or template. Every household value guard still applies.",
+  "references": [
+    {
+      "id": "native-food200-cap",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-food200-cap.srm",
+        "sha256": "2bec827b1a09cf6057eddb8cb751b66c2cc859377df03a47b5b2759442a94057"
+      },
+      "slot": 1,
+      "selected_checksum_valid": true,
+      "fingerprint_sha256": "946802c55886d3600e9926437d9f3e4e048065e967b0e37b1adfb36240a3349d",
+      "story_counter": 8,
+      "map_id": 496,
+      "joined_mask": 192,
+      "clone_route": {
+        "7C": 0,
+        "14F": 0
+      },
+      "household": {
+        "53": 0,
+        "5D": 1,
+        "5E": 1,
+        "5F": 200
+      }
+    },
+    {
+      "id": "household-precat-game-saved",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/household-precat-game-saved.sav",
+        "sha256": "cebe7d89abb7bfe176f30c2347cb5db3a15aeea497944c779b434cdb0793a078"
+      },
+      "slot": 1,
+      "selected_checksum_valid": true,
+      "fingerprint_sha256": "a19a97f73ef35b13265fa1328c5768333790bc09e02e350101e5c14b7b8045ee",
+      "story_counter": 8,
+      "map_id": 496,
+      "joined_mask": 192,
+      "clone_route": {
+        "7C": 0,
+        "14F": 0
+      },
+      "household": {
+        "53": 0,
+        "5D": 1,
+        "5E": 1,
+        "5F": 12
+      }
+    },
+    {
+      "id": "native-foodcap-200-game-saved",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-foodcap-200-game-saved.sav",
+        "sha256": "3979d74e04ec2972d14b3b60eefe35d58b798c5998120688be4404783b1bcf3e"
+      },
+      "slot": 1,
+      "selected_checksum_valid": true,
+      "fingerprint_sha256": "ec57f3a2444623be46ff9708306800aa8036fc5e15c8d3501abc0883ebacfcc5",
+      "story_counter": 8,
+      "map_id": 496,
+      "joined_mask": 192,
+      "clone_route": {
+        "7C": 0,
+        "14F": 0
+      },
+      "household": {
+        "53": 0,
+        "5D": 1,
+        "5E": 1,
+        "5F": 200
+      }
+    },
+    {
+      "id": "native-pre80",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-pre80.srm",
+        "sha256": "251ea5d32b9533fa723fc12396ef3567253dfdad23c27a240eacfe38e2222748"
+      },
+      "slot": 1,
+      "selected_checksum_valid": true,
+      "fingerprint_sha256": "210020100ef33e461cec83deec07be0326ca56718dd0cb0c6b2b2a634233b0b9",
+      "story_counter": 8,
+      "map_id": 496,
+      "joined_mask": 192,
+      "clone_route": {
+        "7C": 0,
+        "14F": 0
+      },
+      "household": {
+        "53": 0,
+        "5D": 1,
+        "5E": 1,
+        "5F": 12
+      }
+    },
+    {
+      "id": "native-growth-game-saved",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-growth-game-saved.sav",
+        "sha256": "9d461dbd61ea977c976a0db5c54d03d32713714cf538092cfa8c89ff458f7aa7"
+      },
+      "slot": 1,
+      "selected_checksum_valid": true,
+      "fingerprint_sha256": "e087904c40dec0ed3fb7428ca8d043d6d6c8c11f0c504adac8e4fdf42fea28aa",
+      "story_counter": 8,
+      "map_id": 496,
+      "joined_mask": 192,
+      "clone_route": {
+        "7C": 0,
+        "14F": 0
+      },
+      "household": {
+        "53": 1,
+        "5D": 129,
+        "5E": 1,
+        "5F": 97
+      }
+    },
+    {
+      "id": "native-won-cat",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-won-cat.srm",
+        "sha256": "ab2b720bde9ec9ce96136af056019b945860bf6cef2220ea354ddb0dde67b02b"
+      },
+      "slot": 1,
+      "selected_checksum_valid": true,
+      "fingerprint_sha256": "b72ea3400c2a9432357d18e6c99d7ea2262dc6894c687a158f5e031afd9ef37e",
+      "story_counter": 8,
+      "map_id": 496,
+      "joined_mask": 192,
+      "clone_route": {
+        "7C": 0,
+        "14F": 0
+      },
+      "household": {
+        "53": 0,
+        "5D": 129,
+        "5E": 1,
+        "5F": 32
+      }
+    }
+  ]
+}

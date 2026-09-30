@@ -1,7 +1,9 @@
 from __future__ import annotations
 
+import json
 from dataclasses import replace
-from typing import TypedDict
+from pathlib import Path
+from typing import TypedDict, cast
 
 import pytest
 
@@ -16,9 +18,13 @@ from saveconv.core.policies.capability_profiles import (
 from saveconv.core.policies.mismatch_policy import compatible_policy
 from saveconv.games.chrono_trigger.adapters import ds, snes
 from saveconv.games.chrono_trigger.checkpoint_state import CATHEDRAL_CHECKPOINT_LAYOUTS
+from saveconv.games.chrono_trigger.household_state import HouseholdState
 from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
 from saveconv.games.chrono_trigger.planners.ds_to_snes import build_ds_to_snes_plan
-from saveconv.games.chrono_trigger.planners.household import apply_household
+from saveconv.games.chrono_trigger.planners.household import (
+    HOUSEHOLD_REFERENCES,
+    apply_household,
+)
 from saveconv.games.chrono_trigger.planners.profiled import build_profiled_plan
 from saveconv.games.chrono_trigger.writers.ds_slot_writer import DsSlotWriter, DsSlotWriterError
 from saveconv.games.chrono_trigger.writers.snes_slot_writer import (
@@ -90,6 +96,19 @@ def _fixture(
     return payload, snes_adapter.extract_ir(snes_adapter.parse(payload), slot)
 
 
+def _register(monkeypatch: pytest.MonkeyPatch, *irs: ChronoTriggerIr) -> None:
+    """Admit synthetic fixtures as recorded families for the duration of one test."""
+
+    for ir in irs:
+        fmt = ir.meta["source"]["format"]
+        state = cast(HouseholdState, ir.native["source"]["format_specific"]["household_state"])
+        monkeypatch.setitem(
+            HOUSEHOLD_REFERENCES,
+            fmt,
+            HOUSEHOLD_REFERENCES[fmt] | {state["fingerprint_sha256"]},
+        )
+
+
 def _other(fmt: str) -> str:
     return "snes-raw" if fmt == "ds-raw" else "ds-raw"
 
@@ -136,16 +155,33 @@ def _assert_rejected(plan: ConversionPlan, template: bytes, fmt: str, match: str
         _writer(fmt).apply_plan(template, plan)
 
 
+def _assert_reported_ownership(plan: ConversionPlan, ordinary: ConversionPlan) -> None:
+    """Cat Food leaves preservation; story preservation stays reported."""
+
+    fields = {p.field for p in plan.preserved_target_features}
+    assert "canonical.resources.cat_food" not in fields
+    assert "canonical.resources.silver_points" in fields
+    assert "canonical.progress.story_state.other_flags" in fields
+    assert "canonical.progress.story_state" not in fields
+    story = "canonical.progress.story_state"
+    kept = [i for i in plan.issues if i.field == story]
+    assert kept == [i for i in ordinary.issues if i.field == story]
+    assert bool(kept) is (plan.meta.target_format == "ds-raw")
+    assert not any(i.field == "canonical.resources.cat_food" for i in plan.issues)
+    assert any("gameplay acceptance pending" in warning for warning in plan.warnings)
+
+
 @pytest.mark.parametrize("fmt", FORMATS)
 @pytest.mark.parametrize(
     "household",
     [(0, 0, 0, 0), (0, 1, 1, 200), (1, 0x81, 1, 97), (0, 0x81, 1, 32), (16, 0x83, 3, 0)],
 )
 def test_household_owns_exactly_four_bytes_beyond_ordinary_player_state(
-    fmt: str, household: tuple[int, int, int, int]
+    monkeypatch: pytest.MonkeyPatch, fmt: str, household: tuple[int, int, int, int]
 ) -> None:
     _, source = _fixture(_other(fmt), 0, household)
     template, target = _fixture(fmt, 2, (0, 1, 1, 12))
+    _register(monkeypatch, source, target)
     ordinary = _plan(source, target, fmt, ordinary=True)
     plan = _plan(source, target, fmt)
     assert not plan.losses and not any(i.severity == "error" for i in plan.issues)
@@ -164,12 +200,7 @@ def test_household_owns_exactly_four_bytes_beyond_ordinary_player_state(
         for i, (a, b) in enumerate(zip(baseline, output, strict=True))
         if i not in checksum | owned
     )
-    fields = {p.field for p in plan.preserved_target_features}
-    assert "canonical.resources.cat_food" not in fields
-    assert "canonical.resources.silver_points" in fields
-    assert "canonical.progress.story_state.other_flags" in fields
-    assert not any(i.field == "canonical.resources.cat_food" for i in plan.issues)
-    assert any("gameplay acceptance pending" in warning for warning in plan.warnings)
+    _assert_reported_ownership(plan, ordinary)
     parsed = (ds.DsSaveAdapter() if fmt == "ds-raw" else snes.SnesSaveAdapter()).parse(output)
     assert parsed.checksum_status.is_valid()
 
@@ -208,24 +239,31 @@ _REJECTIONS: dict[str, tuple[_Options, _Options, str]] = {
 
 @pytest.mark.parametrize("fmt", FORMATS)
 @pytest.mark.parametrize("guard", sorted(_REJECTIONS))
-def test_each_household_guard_rejects_the_conversion(fmt: str, guard: str) -> None:
+def test_each_household_guard_rejects_the_conversion(
+    monkeypatch: pytest.MonkeyPatch, fmt: str, guard: str
+) -> None:
     source_options, target_options, message = _REJECTIONS[guard]
     _, source = _fixture(_other(fmt), 0, **source_options)
     template, target = _fixture(fmt, 2, **target_options)
+    _register(monkeypatch, source, target)
     _assert_rejected(_plan(source, target, fmt), template, fmt, message)
 
 
 @pytest.mark.parametrize("fmt", FORMATS)
-def test_clone_route_flags_need_their_own_bit(fmt: str) -> None:
+def test_clone_route_flags_need_their_own_bit(monkeypatch: pytest.MonkeyPatch, fmt: str) -> None:
     _, source = _fixture(_other(fmt), 0, events={0x7C: 0xFE, 0x14F: 0xFE})
     _, target = _fixture(fmt, 2)
+    _register(monkeypatch, source, target)
     assert "household" in _plan(source, target, fmt).owned_field_groups
 
 
 @pytest.mark.parametrize("group", ["silver_points", "fair_history", "checkpoint", "policy"])
-def test_household_cannot_be_combined_with_other_history_profiles(group: str) -> None:
+def test_household_cannot_be_combined_with_other_history_profiles(
+    monkeypatch: pytest.MonkeyPatch, group: str
+) -> None:
     _, source = _fixture("snes-raw", 0, (0, 1, 1, 200))
     template, target = _fixture("ds-raw", 2)
+    _register(monkeypatch, source, target)
     ordinary = _plan(source, target, "ds-raw", ordinary=True)
     profile = _profile("ds-raw")
     mixed = (
@@ -256,9 +294,12 @@ def test_requires_checksum_valid_slots_of_both_formats(fault: str) -> None:
 
 
 @pytest.mark.parametrize("fault", ["timer", "character", "inventory", "loss", "error"])
-def test_household_cannot_accompany_partial_player_transfer(fault: str) -> None:
+def test_household_cannot_accompany_partial_player_transfer(
+    monkeypatch: pytest.MonkeyPatch, fault: str
+) -> None:
     _, source = _fixture("snes-raw", 0, (0, 1, 1, 200))
     template, target = _fixture("ds-raw", 2)
+    _register(monkeypatch, source, target)
     plan = _plan(source, target, "ds-raw", ordinary=True)
     message = "player"
     if fault in ("timer", "character", "inventory"):
@@ -297,3 +338,48 @@ def test_household_cannot_accompany_partial_player_transfer(fault: str) -> None:
     )
     with pytest.raises(DsSlotWriterError, match="error-level"):
         DsSlotWriter().apply_plan(template, rejected)
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+@pytest.mark.parametrize("role", ["Source", "Template"])
+def test_otherwise_valid_save_outside_recorded_families_is_rejected(
+    monkeypatch: pytest.MonkeyPatch, fmt: str, role: str
+) -> None:
+    _, source = _fixture(_other(fmt), 0, (0, 1, 1, 200))
+    template, target = _fixture(fmt, 2, (0, 1, 1, 12))
+    _register(monkeypatch, target if role == "Source" else source)
+    _assert_rejected(
+        _plan(source, target, fmt),
+        template,
+        fmt,
+        f"{role} does not match a recorded household save family",
+    )
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+def test_family_fingerprint_ignores_only_the_owned_household_bytes(fmt: str) -> None:
+    def fingerprint(ir: ChronoTriggerIr) -> str:
+        state = cast(HouseholdState, ir.native["source"]["format_specific"]["household_state"])
+        return state["fingerprint_sha256"]
+
+    _, plain = _fixture(fmt, 0)
+    _, household = _fixture(fmt, 0, (16, 0xFF, 0x7F, 200))
+    _, silver = _fixture(fmt, 0, events={0x52: 15})
+    assert fingerprint(plain) == fingerprint(household) != fingerprint(silver)
+
+
+def test_registered_families_match_recorded_model() -> None:
+    path = Path(__file__).resolve().parents[4] / "data/household_transport_model.json"
+    model = cast(dict[str, object], json.loads(path.read_text()))
+    references = cast(list[dict[str, object]], model["references"])
+    for fmt, registered in HOUSEHOLD_REFERENCES.items():
+        assert registered == {
+            reference["fingerprint_sha256"]
+            for reference in references
+            if reference["format"] == fmt
+        }
+    for reference in references:
+        assert reference["selected_checksum_valid"] is True
+        assert reference["story_counter"] == 8 and reference["map_id"] == 0x1F0
+        assert reference["joined_mask"] == 0xC0
+        assert reference["clone_route"] == {"7C": 0, "14F": 0}

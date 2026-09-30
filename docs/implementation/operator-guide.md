@@ -531,7 +531,9 @@ saves, suspended scenes and later campaign states remain outside this contract.
 `chrono_trigger.snes.household_experimental` are experimental and not yet
 accepted in gameplay. With an explicit template they copy the source's cat
 count, prize/won-cat flags, clone flags and Cat Food (events `53/5D/5E/5F`) as
-one unit, on top of the source-exact inventory profile. Inspect `--dry-run`
+one unit, on top of the source-exact inventory profile. Only the recorded
+native fair saves listed in `data/household_transport_model.json` are admitted as
+source or template; other saves are rejected. Inspect `--dry-run`
 first; its warnings show the source and template household values.
 
 The whole conversion is rejected, with the reason in the report, for

@@ -376,7 +376,7 @@
     },
     {
       "profile": "chrono_trigger.ds.household_experimental",
-      "note": "Experimental all-or-nothing household transfer (events 53/5D/5E/5F); gameplay acceptance pending, file-only offline cases only.",
+      "note": "Experimental all-or-nothing household transfer (events 53/5D/5E/5F) between the recorded native families in data/household_transport_model.json; gameplay acceptance pending, file-only offline cases only.",
       "offline_manifests": ["data/household_transport_cases.json"]
     },
     {

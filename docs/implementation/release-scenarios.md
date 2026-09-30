@@ -62,7 +62,8 @@ Not advertised:
 - `snes.safe_v1` is a no-write scaffold.
 - `snes.report_v1` is the write-free report profile.
 - `ds.household_experimental` / `snes.household_experimental` transfer the fair
-  household bytes; gameplay acceptance is pending and only file-only cases exist.
+  household bytes between recorded native families only; gameplay acceptance is
+  pending and only file-only cases exist.
 
 ## Excluded boundaries
 

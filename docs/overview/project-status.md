@@ -49,8 +49,9 @@ feature family or campaign is complete.
 | Permanent strength and growth | One Crono item, boosted/unboosted native controls, weapon recomputation, levels 3/4, both direct routes and both actual returns, 32 save/reload pairs | [Strength boost](../implementation/character-boost-validation.md) |
 | Lucca growth and armor exchange | Purchased spare, Crono/Lucca armor exchange and swap back, Lucca level 3 → 4; native controls, both direct routes and both actual returns, 18 save/reload pairs | [Lucca and armor](../implementation/lucca-growth-armor-validation.md) |
 
-The early-party record qualifies a missing direct SNES Cyclone announcement
-image. The boost record covers low-stat Crono only; its unboosted controls
+The early-party direct SNES Cyclone announcement and the native DS theft menu,
+both missing from their original runs, were later captured by frame-exact
+re-execution of the recorded inputs. The boost record covers low-stat Crono only; its unboosted controls
 intentionally retain the item. Native food-cap results do not authorize Cat Food
 writes: only DS has the separately observed bounded population increase, and
 broader household acceptance remains open. Both cat/candy actual return orders

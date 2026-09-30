@@ -354,8 +354,9 @@ Complete household growth and indirect story dependencies. The
 [native trial record](../../data/native_trial_controls.json) now confirms all
 seven votes on both platforms: SNES has one guilty vote and gains three Ether;
 DS has three guilty votes and gains one Ether. Both deny a repeated parcel grant
-after a normal save and fresh reload. DS theft selection is supported by its
-measured flags and script path but was not captured visually.
+after a normal save and fresh reload. The DS theft selection was first derived
+from its measured flags and script path. A frame-exact re-execution of the native
+inputs later captured the menu and the affirmative choice on screen.
 
 Pre-parcel reloads retain explicit location-cache differences; DS also changes
 two script locals. Post-parcel standard regions match, with DS's eight opaque

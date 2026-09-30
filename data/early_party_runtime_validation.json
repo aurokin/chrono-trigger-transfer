@@ -1526,5 +1526,38 @@
     "file_conversions": 8,
     "complete_postlearning_crono_marle_and_tech_native_comparisons": 4,
     "all_owned_platform_runtimes_stopped": true
+  },
+  "snes_direct_cyclone_announcement_replay": {
+    "date": "2026-09-29",
+    "result": "Visually observed: \"Crono learns Cyclone!\" in a frame-exact re-execution of the direct SNES Cyclone learning segment.",
+    "method": "The frozen game-written immediate save (local-data/runtime-probe/early-party-20260929/snes/direct-cyclone-immediate.srm) was loaded with the recorded title inputs; the recorded 262 frame-exact steps were replayed through the runtime harness with the same Snes9x core build. All seven original RAM captures in the segment matched region by region, including the learned-message boundary, battle settlement and the learned normal save.",
+    "save_sha256": "8f36df2e4fe86910c6ba21e0ae40c2e29e0d56f4770670526fc8d14d48c21e87",
+    "core_sha256": "8ed333ac04544cc6ab67ceb445d095f7600bb17586d4887d99117fbd1ef776f6",
+    "replay_helper": {
+      "path": "local-data/runtime-probe/ds-theft-menu-20260929/replay_snes.py",
+      "sha256": "e6cc5ab638bf0a9850515b9e74f0402c9fa7f97cd43ca26ec8aadfe7ae4a9456"
+    },
+    "screenshots": {
+      "exp_award": {
+        "path": "local-data/runtime-probe/snes-cyclone-announcement-20260929/replay/screenshots/0005-game-260929-213705.png",
+        "sha256": "87438ec2b25a05ec4d56c16a54c8a7e64e3a0b7ec5386122009e09e07b99de6f",
+        "shows": "Got 10 experience point(s)!"
+      },
+      "tp_award": {
+        "path": "local-data/runtime-probe/snes-cyclone-announcement-20260929/replay/screenshots/0007-game-260929-213706.png",
+        "sha256": "6b67fb2ed572f926dddd10eacc09186b549cd024c43da4c2336cc53fe39ba71f",
+        "shows": "Got 1 tech point(s)!"
+      },
+      "announcement": {
+        "path": "local-data/runtime-probe/snes-cyclone-announcement-20260929/replay/screenshots/0009-game-260929-213707.png",
+        "sha256": "0dc70b03b6ce1832bad8b92d8c2261256826d43624bb48cb890f94ab2111a34f",
+        "shows": "Crono learns Cyclone!"
+      }
+    },
+    "output": {
+      "path": "local-data/runtime-probe/snes-cyclone-announcement-20260929/replay-output.txt",
+      "sha256": "54ed2956b59bf649a2e380b1c941af75c1dbc4c0d1405f1ad65ecb55332f1152"
+    },
+    "limits": "This re-executes recorded inputs on the recorded save; it shows what the original run displayed and does not add a new route."
   }
 }

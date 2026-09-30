@@ -102,11 +102,14 @@ save/reload, then records ordinary lunch healing to `12/16` before battle.
 Its measured Cyclone cost is `12 → 10`, and the later unhealed save retains
 `10/16`. Other routes retain their own explicit casting baselines.
 
-The converted SNES Cyclone learning announcement was not captured visually.
-The measured count/mask/TP transition, complete healed native parity, actual
-Cyclone use and subsequent reload support the bounded learning result. The
-missing screenshot remains explicit rather than being inferred from a capture
-label.
+The original converted SNES run did not capture the Cyclone learning
+announcement. The learning result rested on the measured count/mask/TP
+transition, complete healed native parity, actual Cyclone use and the later
+reload. A frame-exact re-execution of the recorded segment from its game-written
+immediate save matched all seven original captures. It showed "Got 1 tech
+point(s)!" followed by "Crono learns Cyclone!". See
+`snes_direct_cyclone_announcement_replay` in the
+[runtime record](../../data/early_party_runtime_validation.json).
 
 The direct DS Aura branch retains an initial full-HP target attempt, then a
 correctly targeted injured-Marle cast. MP deduction preceded HP application:

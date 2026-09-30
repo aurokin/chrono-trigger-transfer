@@ -54,10 +54,13 @@ The [native trial record](../../data/native_trial_controls.json) records literal
 choices, all seven individual votes, actual inventory deltas, normal saves and
 fresh-process reloads. SNES confirms one guilty vote and three Ether, with no
 second grant after reload. DS confirms three guilty votes and one Ether,
-also with no second grant after reload. The DS theft menu was not captured visually and is qualified
-against the script path and measured answer flags. The theft question occurs
-before the accusation/replay; denial sets `50&01`, which remains clear. Its
-affirmative effect is derived, not a visually recorded selection.
+also with no second grant after reload. The original DS run did not capture
+the theft menu. The selection was derived from the script path and the measured
+answer flags: the question precedes the accusation/replay, and denial sets
+`50&01`, which remained clear. A later frame-exact re-execution of the native
+DS inputs captured the menu ("Have you ever stolen anything?"), the highlighted
+"I have." choice and the response "See! He admits it." See
+`ds_theft_menu_replay` in the native trial record.
 
 The reverse template is a separate native SNES branch with ordinary saves into
 slots two and three. This satisfies the writer's all-slot checksum requirement;

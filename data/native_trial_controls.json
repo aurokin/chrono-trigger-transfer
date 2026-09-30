@@ -608,7 +608,7 @@
   "limits": [
     "Both native controls are complete; converted acceptance is recorded separately.",
     "Prison countdown changes on SNES are incidental observations, not parcel-owned writes.",
-    "DS theft selection is derived from script and flags; it was not captured visually."
+    "DS theft selection was derived from script and flags in the original run; a frame-exact re-execution later captured the menu and the affirmative choice visually (ds_theft_menu_replay)."
   ],
   "ds_theft_choice_qualification": {
     "source_proof": {
@@ -650,5 +650,40 @@
     "observed_state": "Event50=00,54=0E,55=B4 across captured phases1,2,3.",
     "conclusion": "The affirmative effect is supported by script/control-state evidence; the theft menu and selection were not visually captured. Event55&10 does not skip this menu.",
     "acceptance_limit": "Retains numeric state/vote/parcel acceptance with this qualification; does not claim four visually documented DS answers."
+  },
+  "ds_theft_menu_replay": {
+    "date": "2026-09-29",
+    "result": "Visually observed: the theft question and the affirmative selection in a frame-exact re-execution of the native DS trial inputs.",
+    "method": "The native DS return-1000ad game save was loaded with the native title inputs, and the native frame-exact trial steps were replayed through the runtime harness. All 16 native checkpoints up to the first vote matched in location, events, gold, characters, keys and roster. A screenshot followed every step from 140 to 243.",
+    "save": {
+      "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/return-1000ad-game-saved.sav",
+      "sha256": "7087c9b98cfd0aa058291669f49a1e53aa4b855a375d581a8ba3beaf4fdaf8db"
+    },
+    "replay_helper": {
+      "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/replay.py",
+      "sha256": "59ef7c76aba0e7ce8bbde45663ad4c343347ed669bbd608f942e051fa99a3b2c"
+    },
+    "screenshots": {
+      "step_187_menu": {
+        "path": "local-data/runtime-probe/ds-theft-menu-20260929/replay/screenshots/0047-game-260929-213127.png",
+        "sha256": "4961a64bf42562ab1b98b8604ea025ced595d409e0cd05d9e88fc7e580aa9dbc",
+        "shows": "Chancellor: Have you ever stolen anything? with choices I have. (highlighted) and No, never!"
+      },
+      "step_188_select": {
+        "path": "local-data/runtime-probe/ds-theft-menu-20260929/replay/screenshots/0048-game-260929-213127.png",
+        "sha256": "374bc18f45c13258928e44ab2de0976c0c19b455c9746c3d5630b4c966547ad4",
+        "input": "a:6"
+      },
+      "step_189_response": {
+        "path": "local-data/runtime-probe/ds-theft-menu-20260929/replay/screenshots/0049-game-260929-213131.png",
+        "sha256": "7ddeccf2ef3eb98e5e5edad4e717b8d695dff271ec637cc9dcddb6940315f2c0",
+        "shows": "Chancellor: See! He admits it. This man clearly lacks morals."
+      }
+    },
+    "output": {
+      "path": "local-data/runtime-probe/ds-theft-menu-20260929/replay-output.txt",
+      "sha256": "41efaedece10cae7bfe4feec5e8758c2bcbcf5bcb5ec2bfed2a0ed33a7dbad9d"
+    },
+    "limits": "This re-executes the recorded native inputs on the native save; it confirms what the original run selected and does not add a new native history."
   }
 }

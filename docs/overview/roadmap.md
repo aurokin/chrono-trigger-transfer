@@ -48,8 +48,9 @@ observed early scenarios from proposed research packages. Its ordering is a
 research dependency sketch, not a verified walkthrough or automatic classifier.
 
 1. Close the remaining early history/escape prerequisites. Native campaigns now
-   pass the prison escape; the first converted play at the 2300 A.D. arrival is
-   in progress.
+   pass the prison escape, and converted player state is played at the 2300 A.D.
+   arrival. Story progress made on the other platform still reverts on return,
+   because events stay template-owned.
 2. Establish future-era recruitment, route/key requirements, first hub arrival,
    party selection and magic access as separate boundaries.
 3. Investigate the Masamune/prehistoric/Magus, Zeal/Ocean Palace and restored-travel

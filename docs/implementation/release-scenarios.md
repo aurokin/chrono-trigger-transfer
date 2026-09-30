@@ -43,6 +43,7 @@ usage remains in the [operator guide](operator-guide.md).
 | Lucca growth and armor exchange | `source_inventory` profiles | Recorded native Lucca-block saves | Crono/Lucca armor exchange and swap back, Lucca level 3 → 4 | As source-exact | [Lucca and armor](lucca-growth-armor-validation.md) |
 | Knocked-out member and level 7 | `source_inventory` profiles | Recorded native KO-block saves | A member KO'd at battle end (saved at 1 HP), Crono/Lucca/Marle level 6 → 7 | As source-exact | [KO and growth](ko-growth-validation.md) |
 | Slash use after conversion | `source_inventory` profiles | Recorded native tech-use saves | Learned Slash usable for 2 MP after conversion and return; spent MP retained | As source-exact | [Tech use](tech-use-validation.md) |
+| 2300 A.D. arrival | `source_inventory` profiles | Recorded native 2300 A.D. world saves after the prison escape; SNES templates with all three slots valid | Player state across the first future-era continuation | As source-exact; returns revert continuation events and location | [Future arrival](future-arrival-validation.md) |
 | Power Glove accessory exchange | `source_inventory` profiles | Recorded native accessory-block saves | Power Glove moved Crono → Marle → Crono, Bandana/Ribbon returned and taken | As source-exact | [Accessory](accessory-effect-validation.md) |
 | Marle growth and first technique | `source_inventory` profiles | Recorded native Marle-block saves | Marle level 5 → 6, Aura and Aura Whirl learning | As source-exact | [Marle growth](marle-growth-validation.md) |
 | Cathedral checkpoint | `ds.cathedral_experimental` / `snes.cathedral_experimental` | Recorded SNES pre-organ, post-organ, `post_organ_return`; DS native post-organ and corrected `post_organ_treasure_return`; original pre-Frog destination | Counter `0x15`, organ state, three pickup bits, roster, joined mask, X/Y `(25,35)` | None accepted; coupled losses reject output | [Cathedral](cathedral-checkpoint-validation.md) |
@@ -93,8 +94,10 @@ Not advertised:
 - General story, key, event and location transport; whole event-buffer copies;
   arbitrary roster, chapter or map writes.
 - Saves that merely share a chapter, map or story counter with an admitted family.
-- Later recruitment and travel, prison escape, future eras, later campaign
-  packages, optional histories and repeated switches through an ending.
+- Later recruitment and travel; story and event transport across the prison
+  escape and future eras (player state is covered only at the recorded 2300 A.D.
+  arrival); later campaign packages, optional histories and repeated switches
+  through an ending.
 - Cat Food, cat population, prizes and other household writes outside the
   household profiles' recorded families.
 - All eleven character behavior families remain open. This includes HP

@@ -1,0 +1,169 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "future-arrival-native-snes-to-ds",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/future-arrival-20260930/inputs/snes-native-start.srm",
+        "sha256": "c553e5592618c52f60cf6878bf34ce8203f892dc1226acc6bd02180ccfd8263d",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/future-arrival-20260930/inputs/ds-native-start.sav",
+        "sha256": "5d5b15c484ec3299ffaa3584667760a151d07869df2e651980e19991b374e3d1",
+        "slot": 1
+      },
+      "profile": "chrono_trigger.ds.source_inventory",
+      "expected_ordinary_counts": {
+        "1": 1,
+        "91": 1,
+        "189": 3,
+        "192": 5,
+        "199": 2,
+        "200": 1
+      },
+      "expected_first_two_characters": [
+        {
+          "learned_count": 1,
+          "single_mask": 128,
+          "total_tp": 90,
+          "next_tech_tp": 3
+        },
+        {
+          "learned_count": 1,
+          "single_mask": 128,
+          "total_tp": 16,
+          "next_tech_tp": 41
+        }
+      ],
+      "expected_dual_group0": 128
+    },
+    {
+      "id": "future-arrival-native-ds-to-snes",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/future-arrival-20260930/inputs/ds-native-start.sav",
+        "sha256": "5d5b15c484ec3299ffaa3584667760a151d07869df2e651980e19991b374e3d1",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/future-arrival-20260930/inputs/snes-allslots-template.srm",
+        "sha256": "9d41e4a92bcd9d4f1dfde2540c8e8d03b90f4895fba3cd75109977311ae5cf8f",
+        "slot": 1
+      },
+      "profile": "chrono_trigger.snes.source_inventory",
+      "expected_ordinary_counts": {
+        "1": 1,
+        "91": 1,
+        "189": 4,
+        "192": 2,
+        "199": 3,
+        "200": 1
+      },
+      "expected_first_two_characters": [
+        {
+          "learned_count": 1,
+          "single_mask": 128,
+          "total_tp": 65,
+          "next_tech_tp": 28
+        },
+        {
+          "learned_count": 0,
+          "single_mask": 0,
+          "total_tp": 1,
+          "next_tech_tp": 9
+        }
+      ],
+      "expected_dual_group0": 0
+    },
+    {
+      "id": "future-arrival-played-ds-return-to-snes",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/future-arrival-20260930/ds-d2/frozen/continued.sav",
+        "sha256": "4a8b1550b44d0d88b205d78e32ae9eaebc02c6eebc56184069c3d39fff606ec7",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/future-arrival-20260930/inputs/snes-allslots-template.srm",
+        "sha256": "9d41e4a92bcd9d4f1dfde2540c8e8d03b90f4895fba3cd75109977311ae5cf8f",
+        "slot": 1
+      },
+      "profile": "chrono_trigger.snes.source_inventory",
+      "expected_ordinary_counts": {
+        "1": 1,
+        "91": 1,
+        "189": 4,
+        "192": 6,
+        "199": 2,
+        "200": 1
+      },
+      "expected_first_two_characters": [
+        {
+          "learned_count": 2,
+          "single_mask": 192,
+          "total_tp": 94,
+          "next_tech_tp": 0
+        },
+        {
+          "learned_count": 1,
+          "single_mask": 128,
+          "total_tp": 20,
+          "next_tech_tp": 37
+        }
+      ],
+      "expected_dual_group0": 128,
+      "ancestry": {
+        "kind": "actual-game-written-return",
+        "direct_case": "future-arrival-native-snes-to-ds",
+        "source_kind": "actual-game-written-direct-continuation-endpoint",
+        "source_reload_case": "future-arrival-ds-d3"
+      }
+    },
+    {
+      "id": "future-arrival-played-snes-return-to-ds",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/future-arrival-20260930/snes-d2/frozen/continued.srm",
+        "sha256": "be5ec5ea262cf4746b1f4d5801e786cce8eaba7d8577abafd5ed147012b502bc",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/future-arrival-20260930/inputs/ds-native-start.sav",
+        "sha256": "5d5b15c484ec3299ffaa3584667760a151d07869df2e651980e19991b374e3d1",
+        "slot": 1
+      },
+      "profile": "chrono_trigger.ds.source_inventory",
+      "expected_ordinary_counts": {
+        "1": 1,
+        "91": 1,
+        "189": 5,
+        "192": 3,
+        "199": 3,
+        "200": 1
+      },
+      "expected_first_two_characters": [
+        {
+          "learned_count": 1,
+          "single_mask": 128,
+          "total_tp": 69,
+          "next_tech_tp": 24
+        },
+        {
+          "learned_count": 0,
+          "single_mask": 0,
+          "total_tp": 5,
+          "next_tech_tp": 5
+        }
+      ],
+      "expected_dual_group0": 0,
+      "ancestry": {
+        "kind": "actual-game-written-return",
+        "direct_case": "future-arrival-native-ds-to-snes",
+        "source_kind": "actual-game-written-direct-continuation-endpoint",
+        "source_reload_case": "future-arrival-snes-d3"
+      }
+    }
+  ]
+}

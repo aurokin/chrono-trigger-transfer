@@ -1,0 +1,1178 @@
+{
+ "version": 1,
+ "date": "2026-09-30",
+ "task": "campaign expansion (first converted play past the prison escape)",
+ "scope": "Native SNES and DS saves at the same 2300 A.D. boundary (world map just after the prison escape, save count 17). Declares the planner outcome per direction, the expected converted state and a short Lab 16 / Trann Dome continuation before any continuation play. No story, location, key or event ownership is added.",
+ "roms": [
+  {
+   "path": "local-data/roms/chrono-trigger/snes/Chrono Trigger (USA) [SNES].sfc",
+   "sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9"
+  },
+  {
+   "path": "local-data/roms/chrono-trigger/ds/Chrono Trigger (USA) (En,Fr) [NDS].nds",
+   "sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5"
+  },
+  {
+   "path": "local-data/runtime-probe/rescue-transport-20260925/treasure-audit/arm9.decomp",
+   "sha256_prefix": "4c5b89f97ef65ff1",
+   "note": "Decoded DS arm9 used by earlier blocks"
+  }
+ ],
+ "native_saves": {
+  "snes": {
+   "origin": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s03/frozen/future-arrival.srm",
+   "copy": "local-data/runtime-probe/future-arrival-20260930/inputs/snes-native-start.srm",
+   "sha256": "c553e5592618c52f60cf6878bf34ce8203f892dc1226acc6bd02180ccfd8263d",
+   "slot": 1,
+   "save_count": 17,
+   "note": "SNES campaign agent checkpoint 1 (reload s04 exact). Slots 2 and 3 unwritten (invalid checksums). Party names on this SNES lineage are blank for Crono and '   ca' for Lucca, as in every earlier SNES native save."
+  },
+  "ds": {
+   "origin": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d05/frozen/escape-2300.sav",
+   "copy": "local-data/runtime-probe/future-arrival-20260930/inputs/ds-native-start.sav",
+   "sha256": "5d5b15c484ec3299ffaa3584667760a151d07869df2e651980e19991b374e3d1",
+   "slot": 1,
+   "save_count": 17,
+   "note": "DS campaign agent checkpoint 1 (reload d06 exact except the eight known character bytes)."
+  }
+ },
+ "boundary_comparison": {
+  "story_counter_byte_0": {
+   "snes": "33",
+   "ds": "33"
+  },
+  "event_buffer_512": {
+   "differing_bytes": 7,
+   "differences": [
+    {
+     "offset": "0x51",
+     "snes": "01",
+     "ds": "03"
+    },
+    {
+     "offset": "0x54",
+     "snes": "0D",
+     "ds": "0E"
+    },
+    {
+     "offset": "0x55",
+     "snes": "84",
+     "ds": "B4"
+    },
+    {
+     "offset": "0x166",
+     "snes": "00",
+     "ds": "75"
+    },
+    {
+     "offset": "0x168",
+     "snes": "00",
+     "ds": "27"
+    },
+    {
+     "offset": "0x16a",
+     "snes": "00",
+     "ds": "0C"
+    },
+    {
+     "offset": "0x16c",
+     "snes": "00",
+     "ds": "01"
+    }
+   ],
+   "note": "SNES slot 0x603 and DS slot 0x228 buffers. Offsets 0x51/0x54/0x55 are optional-history bytes of the two independent campaign runs (not decoded); 0x166-0x16C are nonzero only on DS. All stay template-owned."
+  },
+  "location": {
+   "snes_0x5F3_16": "f2 01 1b 37 01 d0 00 07 0d 00 d0 00 07 06 01 00",
+   "ds_primary_0x428": "f2 01 1b 37 01",
+   "ds_secondary_0x42E": "d0 00 08 0d 00",
+   "ds_tertiary_0x434": "d0 00 07 06 01",
+   "reading": "Both: world 0x1F2 (2300 A.D.) at (27,55) with Bangor Dome 0xD0 as the stored entrance. The SNES second tuple has x 07, the DS secondary x 08 (d0 00 07 0d 00 vs d0 00 08 0d 00)."
+  },
+  "roster": {
+   "snes_0x580_9_and_joined_0x5AF": "00 02 01 81 82 80 80 80 80 | E8",
+   "ds_0xD38_10": "00 02 01 81 82 80 80 80 80 e8",
+   "reading": "Identical: Crono, Lucca, Marle active; joined mask E8."
+  },
+  "keys": {
+   "snes": "Pendant (D6) at bag index 0, Gate Key (D7) at bag index 5",
+   "ds": "Pendant (5007) and Gate Key (5008) in the key array",
+   "reading": "The same two key items on both platforms; no Bike Key, Seed or other future-era key yet."
+  }
+ },
+ "player_state": {
+  "snes": {
+   "Crono": {
+    "level": 7,
+    "exp": 682,
+    "next_level_exp": 238,
+    "total_tp": 90,
+    "next_tech_tp": 3,
+    "current_hp": 102,
+    "max_hp": 148,
+    "current_mp": 18,
+    "max_mp": 20,
+    "equipment": {
+     "weapon": 2,
+     "helmet": 124,
+     "armor": 93,
+     "accessory": 149
+    },
+    "stats": {
+     "base_power": 13,
+     "base_stamina": 17,
+     "base_speed": 12,
+     "base_magic": 7,
+     "base_hit": 9,
+     "base_evade": 10,
+     "base_magdef": 11,
+     "current_power": 13,
+     "current_stamina": 17,
+     "current_speed": 13,
+     "current_magic": 7,
+     "current_hit": 9,
+     "current_evade": 10,
+     "current_magdef": 11,
+     "current_attack": 21,
+     "current_defense": 36
+    },
+    "single_techs": 1,
+    "single_mask": 128
+   },
+   "Marle": {
+    "level": 6,
+    "exp": 514,
+    "next_level_exp": 130,
+    "total_tp": 16,
+    "next_tech_tp": 41,
+    "current_hp": 96,
+    "max_hp": 120,
+    "current_mp": 20,
+    "max_mp": 22,
+    "equipment": {
+     "weapon": 17,
+     "helmet": 124,
+     "armor": 91,
+     "accessory": 150
+    },
+    "stats": {
+     "base_power": 3,
+     "base_stamina": 9,
+     "base_speed": 8,
+     "base_magic": 12,
+     "base_hit": 9,
+     "base_evade": 7,
+     "base_magdef": 16,
+     "current_power": 3,
+     "current_stamina": 9,
+     "current_speed": 8,
+     "current_magic": 12,
+     "current_hit": 11,
+     "current_evade": 7,
+     "current_magdef": 16,
+     "current_attack": 9,
+     "current_defense": 17
+    },
+    "single_techs": 1,
+    "single_mask": 128
+   },
+   "Lucca": {
+    "level": 7,
+    "exp": 670,
+    "next_level_exp": 250,
+    "total_tp": 78,
+    "next_tech_tp": 0,
+    "current_hp": 73,
+    "max_hp": 140,
+    "current_mp": 22,
+    "max_mp": 24,
+    "equipment": {
+     "weapon": 31,
+     "helmet": 124,
+     "armor": 92,
+     "accessory": 164
+    },
+    "stats": {
+     "base_power": 3,
+     "base_stamina": 10,
+     "base_speed": 6,
+     "base_magic": 14,
+     "base_hit": 10,
+     "base_evade": 8,
+     "base_magdef": 17,
+     "current_power": 3,
+     "current_stamina": 10,
+     "current_speed": 6,
+     "current_magic": 14,
+     "current_hit": 10,
+     "current_evade": 8,
+     "current_magdef": 17,
+     "current_attack": 10,
+     "current_defense": 23
+    },
+    "single_techs": 2,
+    "single_mask": 192
+   },
+   "dual_masks_first_3": [
+    128,
+    128,
+    0
+   ],
+   "gold": 5382,
+   "save_count": 17,
+   "party": [
+    "Crono",
+    "Lucca",
+    "Marle"
+   ],
+   "bag": [
+    {
+     "snes_id": 214,
+     "count": 1
+    },
+    {
+     "snes_id": 189,
+     "count": 3
+    },
+    {
+     "snes_id": 192,
+     "count": 5
+    },
+    {
+     "snes_id": 1,
+     "count": 1
+    },
+    {
+     "snes_id": 199,
+     "count": 2
+    },
+    {
+     "snes_id": 215,
+     "count": 1
+    },
+    {
+     "snes_id": 200,
+     "count": 1
+    },
+    {
+     "snes_id": 91,
+     "count": 1
+    }
+   ]
+  },
+  "ds": {
+   "Crono": {
+    "level": 6,
+    "exp": 540,
+    "next_level_exp": 80,
+    "total_tp": 65,
+    "next_tech_tp": 28,
+    "current_hp": 135,
+    "max_hp": 135,
+    "current_mp": 14,
+    "max_mp": 18,
+    "equipment": {
+     "weapon": 2,
+     "armor": 4099,
+     "helmet": 8193,
+     "accessory": 12289
+    },
+    "stats": {
+     "base_power": 12,
+     "base_stamina": 16,
+     "base_speed": 12,
+     "base_magic": 7,
+     "base_hit": 9,
+     "base_evade": 9,
+     "base_magdef": 10,
+     "current_power": 12,
+     "current_stamina": 16,
+     "current_speed": 13,
+     "current_magic": 7,
+     "current_hit": 9,
+     "current_evade": 9,
+     "current_magdef": 10,
+     "current_attack": 19,
+     "current_defense": 35
+    },
+    "single_techs": 1,
+    "single_mask": 128
+   },
+   "Marle": {
+    "level": 5,
+    "exp": 399,
+    "next_level_exp": 32,
+    "total_tp": 1,
+    "next_tech_tp": 9,
+    "current_hp": 109,
+    "max_hp": 109,
+    "current_mp": 20,
+    "max_mp": 20,
+    "equipment": {
+     "weapon": 17,
+     "armor": 4097,
+     "helmet": 8193,
+     "accessory": 12290
+    },
+    "stats": {
+     "base_power": 3,
+     "base_stamina": 8,
+     "base_speed": 8,
+     "base_magic": 11,
+     "base_hit": 9,
+     "base_evade": 7,
+     "base_magdef": 14,
+     "current_power": 3,
+     "current_stamina": 8,
+     "current_speed": 8,
+     "current_magic": 11,
+     "current_hit": 11,
+     "current_evade": 7,
+     "current_magdef": 14,
+     "current_attack": 9,
+     "current_defense": 16
+    },
+    "single_techs": 0,
+    "single_mask": 0
+   },
+   "Lucca": {
+    "level": 6,
+    "exp": 521,
+    "next_level_exp": 99,
+    "total_tp": 53,
+    "next_tech_tp": 15,
+    "current_hp": 104,
+    "max_hp": 127,
+    "current_mp": 19,
+    "max_mp": 22,
+    "equipment": {
+     "weapon": 31,
+     "armor": 4098,
+     "helmet": 8193,
+     "accessory": 12304
+    },
+    "stats": {
+     "base_power": 3,
+     "base_stamina": 10,
+     "base_speed": 6,
+     "base_magic": 13,
+     "base_hit": 10,
+     "base_evade": 8,
+     "base_magdef": 15,
+     "current_power": 3,
+     "current_stamina": 10,
+     "current_speed": 6,
+     "current_magic": 13,
+     "current_hit": 10,
+     "current_evade": 8,
+     "current_magdef": 15,
+     "current_attack": 10,
+     "current_defense": 23
+    },
+    "single_techs": 1,
+    "single_mask": 128
+   },
+   "dual_masks_first_3": [
+    0,
+    128,
+    0
+   ],
+   "gold": 4439,
+   "save_count": 17,
+   "party": [
+    "Crono",
+    "Lucca",
+    "Marle"
+   ],
+   "bag": [
+    {
+     "category": "weapon",
+     "ds_id": 1,
+     "count": 1
+    },
+    {
+     "category": "armor",
+     "ds_id": 4097,
+     "count": 1
+    },
+    {
+     "category": "consumable",
+     "ds_id": 16385,
+     "count": 4
+    },
+    {
+     "category": "consumable",
+     "ds_id": 16388,
+     "count": 2
+    },
+    {
+     "category": "consumable",
+     "ds_id": 16395,
+     "count": 3
+    },
+    {
+     "category": "consumable",
+     "ds_id": 16396,
+     "count": 1
+    },
+    {
+     "category": "key_item",
+     "ds_id": 20487,
+     "count": 1
+    },
+    {
+     "category": "key_item",
+     "ds_id": 20488,
+     "count": 1
+    }
+   ]
+  }
+ },
+ "planner": {
+  "profile_choice": {
+   "chosen": "chrono_trigger.ds.source_inventory / chrono_trigger.snes.source_inventory",
+   "reason": "The declared converted state is the source's exact ordinary bag. The default forward profile merges into the template bag (the DS template's 4 Potions, 2 Ethers and 3 Athenian Waters would be kept or merged), so it cannot make the converted player state equal the source. Both bags are clean (no DS-only, dummy or duplicate IDs), keys are identical, and both dry runs plan without losses. No experimental profile applies: none admits a 2300 A.D. family.",
+   "default_profile_dry_runs": {
+    "forward": {
+     "status": "warning",
+     "transferred": [
+      "names",
+      "resources",
+      "party",
+      "characters",
+      "inventory",
+      "progress",
+      "techs"
+     ],
+     "preserved_target_features": [
+      "canonical.inventory.key_item",
+      "canonical.progress.position",
+      "canonical.progress.story_state",
+      "canonical.progress.world",
+      "canonical.resources.cat_food",
+      "canonical.resources.silver_points"
+     ],
+     "losses": [],
+     "blocked_field_groups": [],
+     "issues_blocked": []
+    },
+    "reverse_native_template": "error: SNES target template must be checksum-valid in all slots",
+    "reverse_allslots_template": {
+     "status": "warning",
+     "transferred": [
+      "names",
+      "resources",
+      "party",
+      "characters",
+      "inventory",
+      "progress",
+      "techs"
+     ],
+     "preserved_target_features": [
+      "canonical.inventory.key_items_and_unknown_ids",
+      "canonical.resources.cat_food",
+      "canonical.resources.silver_points"
+     ],
+     "losses": [],
+     "blocked_field_groups": [],
+     "issues_blocked": [
+      "reverse SNES planning does not own map/world writes; keep world/map bytes from the chosen SNES template until CT-012 evidence is strong enough",
+      "reverse SNES planning does not own position writes; keep spawn/location bytes from the chosen SNES template"
+     ]
+    }
+   }
+  },
+  "snes_to_ds": {
+   "source": {
+    "path": "local-data/runtime-probe/future-arrival-20260930/inputs/snes-native-start.srm",
+    "sha256": "c553e5592618c52f60cf6878bf34ce8203f892dc1226acc6bd02180ccfd8263d",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/runtime-probe/future-arrival-20260930/inputs/ds-native-start.sav",
+    "sha256": "5d5b15c484ec3299ffaa3584667760a151d07869df2e651980e19991b374e3d1",
+    "slot": 1
+   },
+   "dry_run": {
+    "status": "warning",
+    "transferred": [
+     "names",
+     "resources",
+     "party",
+     "characters",
+     "inventory",
+     "progress",
+     "techs"
+    ],
+    "preserved_target_features": [
+     "canonical.inventory.key_item",
+     "canonical.progress.position",
+     "canonical.progress.story_state",
+     "canonical.progress.world",
+     "canonical.resources.cat_food",
+     "canonical.resources.silver_points"
+    ],
+    "losses": [],
+    "blocked_field_groups": [],
+    "issues_blocked": []
+   },
+   "outcome": "plans cleanly (status warning = informational preserve-target notes only; no losses, no blocked groups)",
+   "output": {
+    "path": "local-data/runtime-probe/future-arrival-20260930/conversions/direct-snes-to-ds.sav",
+    "sha256": "5954d425cbfdc1156e647c9fb3d7a51c773213f66016f2158dbdac5d5e292a8c",
+    "changed_bytes_by_region_vs_template": {
+     "slot checksum": 2,
+     "characters": 58,
+     "inventory": 3,
+     "techs": 5,
+     "names": 64,
+     "epoch name": 10,
+     "gold": 2,
+     "play time": 2,
+     "play time mirror": 2
+    },
+    "bytes_outside_slot_1_changed": 0
+   }
+  },
+  "ds_to_snes": {
+   "source": {
+    "path": "local-data/runtime-probe/future-arrival-20260930/inputs/ds-native-start.sav",
+    "sha256": "5d5b15c484ec3299ffaa3584667760a151d07869df2e651980e19991b374e3d1",
+    "slot": 1
+   },
+   "native_template": {
+    "path": "local-data/runtime-probe/future-arrival-20260930/inputs/snes-native-start.srm",
+    "sha256": "c553e5592618c52f60cf6878bf34ce8203f892dc1226acc6bd02180ccfd8263d",
+    "slot": 1,
+    "outcome": "rejected before planning: error: SNES target template must be checksum-valid in all slots",
+    "why": "The native SNES campaign save has only slot 1 written; slots 2 and 3 fail their checksums, and the SNES writer requires all three slots valid."
+   },
+   "allslots_template": {
+    "path": "local-data/runtime-probe/future-arrival-20260930/inputs/snes-allslots-template.srm",
+    "sha256": "9d41e4a92bcd9d4f1dfde2540c8e8d03b90f4895fba3cd75109977311ae5cf8f",
+    "slot": 1,
+    "built_from": "local-data/runtime-probe/future-arrival-20260930/inputs/snes-native-start.srm",
+    "method": "Isolated session snes-template booted the native save (boot identity exact) and made ordinary world-menu saves to slot 2, slot 3, then slot 1 (save counts 18, 19, 20); SAVE_FILES flush via flush_template.py; all three checksums valid; last-saved slot byte 1FE0 = 0.",
+    "slot_1_differences_from_native": [
+     {
+      "offset": "0x59c",
+      "native": 17,
+      "template": 20
+     },
+     {
+      "offset": "0x5ad",
+      "native": 211,
+      "template": 23
+     },
+     {
+      "offset": "0x5e3",
+      "native": 7,
+      "template": 49
+     },
+     {
+      "offset": "0x5e4",
+      "native": 4,
+      "template": 13
+     }
+    ],
+    "note": "0x59C save count and 0x5E3/0x5E4 play time are player/resource fields the conversion overwrites; 0x5AD is an undecoded byte (211 -> 23) that stays template-owned."
+   },
+   "dry_run": {
+    "status": "warning",
+    "transferred": [
+     "names",
+     "resources",
+     "party",
+     "characters",
+     "inventory",
+     "progress",
+     "techs"
+    ],
+    "preserved_target_features": [
+     "canonical.inventory.key_item",
+     "canonical.resources.cat_food",
+     "canonical.resources.silver_points"
+    ],
+    "losses": [],
+    "blocked_field_groups": [],
+    "issues_blocked": [
+     "reverse SNES planning does not own map/world writes; keep world/map bytes from the chosen SNES template until CT-012 evidence is strong enough",
+     "reverse SNES planning does not own position writes; keep spawn/location bytes from the chosen SNES template"
+    ]
+   },
+   "outcome": "plans cleanly with the all-slot template (status warning: world/position blocked = kept from the template, informational)",
+   "output": {
+    "path": "local-data/runtime-probe/future-arrival-20260930/conversions/direct-ds-to-snes.srm",
+    "sha256": "e21d9fd4830c9e59e870a9ee91e7b9e7cff9c0f1c3c5c02ff2c68bbf20fc73cd",
+    "changed_bytes_by_region_vs_template": {
+     "inventory": 13,
+     "characters": 58,
+     "techs": 5,
+     "save_count": 1,
+     "names": 8,
+     "gold": 2,
+     "play time": 5
+    },
+    "bytes_outside_slot_1_changed": [
+     "0x1ff0",
+     "0x1ff1"
+    ],
+    "sidecar": "The writer also emitted a restoration sidecar (full-width DS names narrowed to ASCII). It is not used by any route."
+   }
+  },
+  "template_owned_in_both_outputs": [
+   "events (512)",
+   "location tuples",
+   "roster and joined mask",
+   "key items (Pendant, Gate Key) at template positions",
+   "silver points, cat food",
+   "DS locals"
+  ]
+ },
+ "continuation": {
+  "segment": [
+   "Start on the 2300 A.D. world map (0x1F2) at (27,55), outside Bangor Dome, as in both native saves.",
+   "Walk to Lab 16 west (map 0xD4, entrance north of Bangor) and fight its first encounter with scripted Wait-mode attack pulses; do not open chests; avoid Rats.",
+   "Leave Lab 16 by the entrance, walk to Trann Dome (0xD2, south of Bangor), use the Enertron (full HP/MP), buy one Tonic (DS: Potion) from the entrance merchant.",
+   "Leave to the world map and make a normal world-menu save to slot 1; rt freeze; fresh rt reload."
+  ],
+  "encounter": {
+   "expected_composition": "Two Octopods and one Meat Eater (the first Lab 16 west encounter seen by both campaign agents; SNES agent screenshot names 'Octopod' and 'Meat Eater'). Identity is confirmed at runtime from the enemy names shown in battle.",
+   "rewards_rom": {
+    "octopod": {
+     "id": "0x22",
+     "name": "Octopod",
+     "exp": 12,
+     "gold": 10,
+     "tp": 1,
+     "drop_snes": "0x0",
+     "drop_ds": "0x0",
+     "hp": 130
+    },
+    "meat_eater": {
+     "id": "0x27",
+     "name": "Meat Eater",
+     "exp": 19,
+     "gold": 60,
+     "tp": 1,
+     "drop_snes": "0xc0",
+     "drop_ds": "0x4004",
+     "hp": 75
+    },
+    "table": "SNES CC5E00 7-byte records (EXP u16, G u16, drop, charm, TP); DS arm9 02061B64 10-byte records (EXP, G, drop u16, charm u16, TP u16). EXP/G/TP identical on all 256 records except DS-only dummies FC-FE. Checked against runtime: Guard 10 EXP; Green Imp + Roly Rider 9 EXP / 64 G (accessory block)."
+   },
+   "other_lab16_enemies_for_reference": [
+    {
+     "id": "0x5b",
+     "name": "Crater",
+     "exp": 15,
+     "gold": 35,
+     "tp": 1,
+     "drop_snes": "0x0",
+     "drop_ds": "0x0",
+     "hp": 80
+    },
+    {
+     "id": "0x66",
+     "name": "Shadow",
+     "exp": 14,
+     "gold": 50,
+     "tp": 1,
+     "drop_snes": "0x0",
+     "drop_ds": "0x0",
+     "hp": 1
+    },
+    {
+     "id": "0x86",
+     "name": "Rat",
+     "exp": 18,
+     "gold": 0,
+     "tp": 1,
+     "drop_snes": "0x0",
+     "drop_ds": "0x0",
+     "hp": 45
+    },
+    {
+     "id": "0xa3",
+     "name": "Mutant",
+     "exp": 22,
+     "gold": 30,
+     "tp": 1,
+     "drop_snes": "0x0",
+     "drop_ds": "0x0",
+     "hp": 300
+    }
+   ],
+   "award_each_surviving_member": {
+    "exp": 43,
+    "gold": 80,
+    "tp": 3
+   },
+   "drop": "Meat Eater carries Ether (SNES C0, DS 4004); the drop probability is not derived. Expected +1 Ether (the SNES campaign run gained one after this encounter) but a 0 is recorded, not treated as a failure of transport.",
+   "abandon_rule": "A KO'd member forfeits EXP/TP: the attempt is abandoned and reloaded from the last frozen save. A Rat theft is recorded as a deviation."
+  },
+  "shop": {
+   "item": "Tonic (SNES BD) / Potion (DS 4001)",
+   "price": "10 G on SNES per the campaign route plan's reading of shop list 19 (unverified here); DS price unverified, expected 10",
+   "enertron": "Restores current HP and MP of the three active members to max (runtime expectation, not ROM-derived)."
+  },
+  "rules": {
+   "level_up": "data/marle_growth_static_evidence.json#/rules/level_up",
+   "tp_learning": "data/marle_growth_static_evidence.json#/rules/tp_learning",
+   "exp_to_next_CC2632": [
+    0,
+    20,
+    40,
+    70,
+    110,
+    160,
+    220,
+    300,
+    400,
+    520,
+    650,
+    790
+   ],
+   "tp_to_next_CC26FA": {
+    "Crono": [
+     5,
+     90,
+     0,
+     200
+    ],
+    "Marle": [
+     10,
+     50,
+     0,
+     150
+    ],
+    "Lucca": [
+     10,
+     60,
+     0,
+     160
+    ]
+   }
+  }
+ },
+ "expected": {
+  "snes_origin": {
+   "applies_to": [
+    "native SNES continuation",
+    "direct SNES->DS immediate (player state only) and continuation",
+    "return to SNES (immediate)"
+   ],
+   "start": {
+    "Crono": {
+     "level": 7,
+     "exp": 682,
+     "next_level_exp": 238,
+     "total_tp": 90,
+     "next_tech_tp": 3,
+     "single_techs": 1
+    },
+    "Marle": {
+     "level": 6,
+     "exp": 514,
+     "next_level_exp": 130,
+     "total_tp": 16,
+     "next_tech_tp": 41,
+     "single_techs": 1
+    },
+    "Lucca": {
+     "level": 7,
+     "exp": 670,
+     "next_level_exp": 250,
+     "total_tp": 78,
+     "next_tech_tp": 0,
+     "single_techs": 2
+    }
+   },
+   "after_continuation": {
+    "Crono": {
+     "level": 7,
+     "exp": 725,
+     "next_level_exp": 195,
+     "total_tp": 93,
+     "next_tech_tp": 0,
+     "single_techs": 2,
+     "max_hp": 148,
+     "max_mp": 20,
+     "current_hp_after_enertron": 148,
+     "current_mp_after_enertron": 20,
+     "new_technique": "Slash (SNES) / Wind Slash (DS): Crono single mask 80 -> C0; next is magic-gated Lightning, countdown 0"
+    },
+    "Marle": {
+     "level": 6,
+     "exp": 557,
+     "next_level_exp": 87,
+     "total_tp": 19,
+     "next_tech_tp": 38,
+     "single_techs": 1,
+     "max_hp": 120,
+     "max_mp": 22,
+     "current_hp_after_enertron": 120,
+     "current_mp_after_enertron": 22
+    },
+    "Lucca": {
+     "level": 7,
+     "exp": 713,
+     "next_level_exp": 207,
+     "total_tp": 81,
+     "next_tech_tp": 0,
+     "single_techs": 2,
+     "max_hp": 140,
+     "max_mp": 24,
+     "current_hp_after_enertron": 140,
+     "current_mp_after_enertron": 24
+    }
+   },
+   "gold": {
+    "start": 5382,
+    "after_continuation": 5452
+   },
+   "bag_after_continuation": "Start bag + Tonic x1 (purchase) + Ether x1 (drop, if it drops); keys unchanged",
+   "equipment": "unchanged"
+  },
+  "ds_origin": {
+   "applies_to": [
+    "native DS continuation",
+    "direct DS->SNES immediate (player state only) and continuation",
+    "return to DS (immediate)"
+   ],
+   "start": {
+    "Crono": {
+     "level": 6,
+     "exp": 540,
+     "next_level_exp": 80,
+     "total_tp": 65,
+     "next_tech_tp": 28,
+     "single_techs": 1
+    },
+    "Marle": {
+     "level": 5,
+     "exp": 399,
+     "next_level_exp": 32,
+     "total_tp": 1,
+     "next_tech_tp": 9,
+     "single_techs": 0
+    },
+    "Lucca": {
+     "level": 6,
+     "exp": 521,
+     "next_level_exp": 99,
+     "total_tp": 53,
+     "next_tech_tp": 15,
+     "single_techs": 1
+    }
+   },
+   "after_continuation": {
+    "Crono": {
+     "level": 6,
+     "exp": 583,
+     "next_level_exp": 37,
+     "total_tp": 68,
+     "next_tech_tp": 25,
+     "single_techs": 1,
+     "max_hp": 135,
+     "max_mp": 18,
+     "current_hp_after_enertron": 135,
+     "current_mp_after_enertron": 18
+    },
+    "Marle": {
+     "level": 6,
+     "exp": 442,
+     "next_level_exp": 209,
+     "total_tp": 4,
+     "next_tech_tp": 6,
+     "single_techs": 0,
+     "max_hp": 120,
+     "max_mp": 22,
+     "current_hp_after_enertron": 120,
+     "current_mp_after_enertron": 22,
+     "level_up": "5 -> 6; values as marle_level_6"
+    },
+    "Lucca": {
+     "level": 6,
+     "exp": 564,
+     "next_level_exp": 56,
+     "total_tp": 56,
+     "next_tech_tp": 12,
+     "single_techs": 1,
+     "max_hp": 127,
+     "max_mp": 22,
+     "current_hp_after_enertron": 127,
+     "current_mp_after_enertron": 22
+    }
+   },
+   "marle_level_6": {
+    "level": 6,
+    "max_hp": 120,
+    "max_mp": 22,
+    "base_power": 3,
+    "base_stamina": 9,
+    "base_speed": 8,
+    "base_hit": 9,
+    "base_evade": 7,
+    "base_magic": 12,
+    "base_magdef": 16,
+    "current_hit": 11,
+    "current_attack": 9,
+    "current_defense": 17,
+    "source": "data/marle_growth_static_evidence.json#/expected/marle_level_6 (same equipment: bow 11h, Hide Tunic, Hide Cap, Ribbon); equals the SNES native Marle level-6 record in this block's SNES save"
+   },
+   "gold": {
+    "start": 4439,
+    "after_continuation": 4509
+   },
+   "bag_after_continuation": "Start bag + Potion x1 (purchase) + Ether x1 (drop, if it drops); keys unchanged",
+   "equipment": "unchanged"
+  },
+  "converted_state": {
+   "immediate": "Every player field of the source (names, gold, save count and time as written, Crono/Marle/Lucca and all other characters' levels, EXP, HP/MP, stats, equipment, techs, ordinary bag) and every story/location/key/roster byte of the template: world 0x1F2 (27,55), story counter 33, the template's event buffer and keys. The converted immediate save must decode equal to the source in the player fields and equal to the template in the template-owned regions.",
+   "continuation": "The source origin's after_continuation values, played on the destination platform's route (destination encounter, shop and Enertron).",
+   "events": "The event-buffer change made by the continuation on each converted route should equal the change the destination's native control makes on the same route (same map visits, no chests)."
+  },
+  "returns": {
+   "immediate": "The return's player state equals its source (the destination-played continuation save), i.e. the origin's after_continuation values; story/location/keys revert to the origin native template (world (27,55), pre-Lab 16 events). Continuation event changes are dropped by design (template-owned).",
+   "further_action": "Walk to Trann Dome, buy one more Tonic/Potion (gold -10, Tonic/Potion +1), return to the world map, normal save, fresh reload."
+  },
+  "not_predicted": [
+   "Damage, turn order and battle randomness",
+   "Whether the Ether drops",
+   "Exact play time",
+   "Event bytes other than the continuation-diff comparison"
+  ]
+ },
+ "amendments": [
+  {
+   "when": "2026-09-30, after the failed native SNES attempt snes-n1 and before any counted checkpoint; no save was made or frozen in snes-n1.",
+   "what_happened": "In snes-n1 a Rat stole a Tonic at about (12-14,38-39) of Lab 16 west after the party walked (5,62)->(5,46)->(14,38). Walking west from there, the encounter at (8,40) was three Craters and a Meat Eater, not the two Octopods and Meat Eater declared. The battle was fought (+64 EXP, +165 G, +4 TP, Ether drop, no damage); Crono learned Slash. The shop (Tonic 10 G) and the Enertron (HP/MP restored) were then located in Trann Dome.",
+   "change": "The continuation's encounter is the Lab 16 west Crater encounter (three Craters and a Meat Eater), approached straight north along x=5-6 from the entrance to avoid the Rat. Route, shop, Enertron and save are otherwise unchanged.",
+   "independence": "The SNES-origin values below were observed in snes-n1 before this amendment and are therefore not independent predictions for the native SNES control; they remain ROM-derived predictions for the direct SNES->DS continuation and the return to SNES. The DS-origin values are declared before any DS play.",
+   "encounter": {
+    "crater": {
+     "id": "0x5b",
+     "name": "Crater",
+     "exp": 15,
+     "gold": 35,
+     "tp": 1,
+     "drop_snes": "0x0",
+     "drop_ds": "0x0",
+     "hp": 80
+    },
+    "meat_eater": {
+     "id": "0x27",
+     "name": "Meat Eater",
+     "exp": 19,
+     "gold": 60,
+     "tp": 1,
+     "drop_snes": "0xc0",
+     "drop_ds": "0x4004",
+     "hp": 75
+    },
+    "award_each_surviving_member": {
+     "exp": 64,
+     "gold": 165,
+     "tp": 4
+    }
+   },
+   "expected": {
+    "snes_origin": {
+     "Crono": {
+      "level": 7,
+      "exp": 746,
+      "next_level_exp": 174,
+      "total_tp": 94,
+      "next_tech_tp": 0,
+      "single_techs": 2,
+      "max_hp": 148,
+      "max_mp": 20,
+      "current_hp_after_enertron": 148,
+      "current_mp_after_enertron": 20
+     },
+     "Marle": {
+      "level": 6,
+      "exp": 578,
+      "next_level_exp": 66,
+      "total_tp": 20,
+      "next_tech_tp": 37,
+      "single_techs": 1,
+      "max_hp": 120,
+      "max_mp": 22,
+      "current_hp_after_enertron": 120,
+      "current_mp_after_enertron": 22
+     },
+     "Lucca": {
+      "level": 7,
+      "exp": 734,
+      "next_level_exp": 186,
+      "total_tp": 82,
+      "next_tech_tp": 0,
+      "single_techs": 2,
+      "max_hp": 140,
+      "max_mp": 24,
+      "current_hp_after_enertron": 140,
+      "current_mp_after_enertron": 24
+     },
+     "gold_after_continuation": 5537,
+     "bag_after_continuation": "start bag + Tonic/Potion x1 (purchase) + Ether x1 (Meat Eater drop, if it drops); keys unchanged"
+    },
+    "ds_origin": {
+     "Crono": {
+      "level": 6,
+      "exp": 604,
+      "next_level_exp": 16,
+      "total_tp": 69,
+      "next_tech_tp": 24,
+      "single_techs": 1,
+      "max_hp": 135,
+      "max_mp": 18,
+      "current_hp_after_enertron": 135,
+      "current_mp_after_enertron": 18
+     },
+     "Marle": {
+      "level": 6,
+      "exp": 463,
+      "next_level_exp": 188,
+      "total_tp": 5,
+      "next_tech_tp": 5,
+      "single_techs": 0,
+      "max_hp": 120,
+      "max_mp": 22,
+      "current_hp_after_enertron": 120,
+      "current_mp_after_enertron": 22,
+      "level_up": "5 -> 6; values as marle_level_6"
+     },
+     "Lucca": {
+      "level": 6,
+      "exp": 585,
+      "next_level_exp": 35,
+      "total_tp": 57,
+      "next_tech_tp": 11,
+      "single_techs": 1,
+      "max_hp": 127,
+      "max_mp": 22,
+      "current_hp_after_enertron": 127,
+      "current_mp_after_enertron": 22
+     },
+     "gold_after_continuation": 4594,
+     "bag_after_continuation": "start bag + Tonic/Potion x1 (purchase) + Ether x1 (Meat Eater drop, if it drops); keys unchanged"
+    }
+   }
+  },
+  {
+   "when": "2026-09-30, after ds-d2 and snes-d2 continued saves were frozen and before either return conversion was written or played.",
+   "profile": "chrono_trigger.snes.source_inventory / chrono_trigger.ds.source_inventory, same templates as the direct conversions",
+   "expected": {
+    "snes_origin": {
+     "route": "return to SNES (source ds-d2/frozen/continued.sav, template inputs/snes-allslots-template.srm)",
+     "immediate": {
+      "player_state": {
+       "Crono": {
+        "level": 7,
+        "exp": 746,
+        "next_level_exp": 174,
+        "total_tp": 94,
+        "next_tech_tp": 0,
+        "single_techs": 2,
+        "max_hp": 148,
+        "max_mp": 20,
+        "current_hp": 148,
+        "current_mp": 20
+       },
+       "Marle": {
+        "level": 6,
+        "exp": 578,
+        "next_level_exp": 66,
+        "total_tp": 20,
+        "next_tech_tp": 37,
+        "single_techs": 1,
+        "max_hp": 120,
+        "max_mp": 22,
+        "current_hp": 120,
+        "current_mp": 22
+       },
+       "Lucca": {
+        "level": 7,
+        "exp": 734,
+        "next_level_exp": 186,
+        "total_tp": 82,
+        "next_tech_tp": 0,
+        "single_techs": 2,
+        "max_hp": 140,
+        "max_mp": 24,
+        "current_hp": 140,
+        "current_mp": 24
+       }
+      },
+      "gold": 5537,
+      "equals": "the origin platform's native continued save in every decoded Crono/Marle/Lucca field, gold, techniques and ordinary bag",
+      "template_owned": "world 0x1F2 (27,55), story counter 33, the native start template's event buffer (pre-Lab 16), roster, Pendant and Gate Key; the continuation's event changes are not carried"
+     },
+     "further_action": {
+      "action": "walk to Trann Dome, buy one Tonic BD from the entrance merchant, walk out, world-menu save",
+      "gold": 5527,
+      "bag": "+1 Tonic BD; everything else unchanged"
+     }
+    },
+    "ds_origin": {
+     "route": "return to DS (source snes-d2/frozen/continued.srm, template inputs/ds-native-start.sav)",
+     "immediate": {
+      "player_state": {
+       "Crono": {
+        "level": 6,
+        "exp": 604,
+        "next_level_exp": 16,
+        "total_tp": 69,
+        "next_tech_tp": 24,
+        "single_techs": 1,
+        "max_hp": 135,
+        "max_mp": 18,
+        "current_hp": 135,
+        "current_mp": 18
+       },
+       "Marle": {
+        "level": 6,
+        "exp": 463,
+        "next_level_exp": 188,
+        "total_tp": 5,
+        "next_tech_tp": 5,
+        "single_techs": 0,
+        "max_hp": 120,
+        "max_mp": 22,
+        "current_hp": 120,
+        "current_mp": 22
+       },
+       "Lucca": {
+        "level": 6,
+        "exp": 585,
+        "next_level_exp": 35,
+        "total_tp": 57,
+        "next_tech_tp": 11,
+        "single_techs": 1,
+        "max_hp": 127,
+        "max_mp": 22,
+        "current_hp": 127,
+        "current_mp": 22
+       }
+      },
+      "gold": 4594,
+      "equals": "the origin platform's native continued save in every decoded Crono/Marle/Lucca field, gold, techniques and ordinary bag",
+      "template_owned": "world 0x1F2 (27,55), story counter 33, the native start template's event buffer (pre-Lab 16), roster, Pendant and Gate Key; the continuation's event changes are not carried"
+     },
+     "further_action": {
+      "action": "walk to Trann Dome, buy one Potion 4001 from the entrance merchant, walk out, world-menu save",
+      "gold": 4584,
+      "bag": "+1 Potion 4001; everything else unchanged"
+     }
+    }
+   },
+   "names": "Return to DS narrows nothing new: the SNES names (blank Crono, '   ca' Lucca) carried to DS return to SNES unchanged; the return to DS writes the DS-origin names as ASCII 'Crono'/'Lucca'/... (full-width originals are only in the unused sidecar), a known documented loss."
+  }
+ ],
+ "builder": {
+  "script": "local-data/runtime-probe/future-arrival-20260930/build_contract.py",
+  "sha256": "16a58a693c093ed121d618f2d4640b2c01e20b5f5d0380a74573d63108cb7057"
+ }
+}

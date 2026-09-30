@@ -1,0 +1,344 @@
+{
+  "version": 1,
+  "date": "2026-09-30",
+  "task": "campaign expansion: first converted play past the prison escape",
+  "scope": "Native SNES and DS saves at the 2300 A.D. world map just after the prison escape (save count 17), a Lab 16 west encounter plus Trann Dome shop and Enertron continuation on native controls, both direct conversions and both actual game-written returns. Player state only; story, location, keys and events remain template-owned. No story/event/key transport is claimed.",
+  "static_contract": "data/future_arrival_static_evidence.json",
+  "declaration_log": {
+    "path": "local-data/runtime-probe/future-arrival-20260930/declarations.log",
+    "entries": [
+      "2026-09-30T22:42:27Z static contract v1 data/future_arrival_static_evidence.json sha256 2cea3fcc608d372e696f225915165e5c9e19e4fa085ca2cb8798bf1ea1b61b78 (before any continuation play)",
+      "2026-09-30T22:52:18Z amendment 1 (Crater encounter) sha256 ed3445083eb265d0b71e24f090c3f821ce096c0f176539d584dbaaf768bec675 after failed snes-n1, before any counted play or any DS play",
+      "2026-09-30T23:34:29Z amendment 2 (returns) sha256 ff37e43e3b1bf1b384aff71f84e701ab9dff742e25d5309e918361264f0072ae before return conversions/play"
+    ],
+    "order": "v1 (Octopod encounter) before any continuation play; amendment 1 (Crater encounter) after the failed SNES scouting attempt snes-n1 and before any counted or DS play; amendment 2 (returns) after both direct continuations and before either return conversion. The SNES-origin encounter values in amendment 1 were already observed in snes-n1; they are independent only for the direct SNES->DS continuation and the return to SNES."
+  },
+  "method": {
+    "harness": "saveconv.games.chrono_trigger.runtime_cli at commit(s) 27fd04c (dirty tree), 3462172, 7729949; the dirty files were other agents' docs/data, not harness code (git diff --stat 27fd04c -- src/saveconv: 'empty'). Shell-driven, no computer use; ordinary input only; normal world-menu saves, rt freeze and fresh-process rt reload at every checkpoint; rt route / rt nav for walking; no cheats, savestates, fast forward or save edits.",
+    "ports": {
+      "snes": 55402,
+      "ds": 55403
+    },
+    "battle_mode": "Wait on both platforms, no Config change. SNES settings bytes slot+0x590..0x592 = 80 A0 01 (the value recorded as Wait by the Marle and accessory blocks) in the native start, the all-slot template and every SNES checkpoint. DS Config screen shows Battle Mode WAIT (ds-config-check session booted from ds-d2 continued, menu viewed, stopped without saving; save hash unchanged). Battles ran from fight.py (A-attack pulses until the EXP award).",
+    "helpers": {
+      "build_contract.py": "16a58a693c093ed121d618f2d4640b2c01e20b5f5d0380a74573d63108cb7057",
+      "build_cases.py": "4713538fbd4e07cd5e91088fc2bb7963311bf96aa5429d700a593329ed532ed6",
+      "build_runtime.py": "e7577128a0325ced93d6ab0cef732b15f27ebc73b484e09c0fc49d08a9c7303d",
+      "compare_routes.py": "dfe072079e4d04b83c736b4e0b71cfb2d20b363c983cfbafde3606b5f219c86a",
+      "curate_reload.py": "aec2425d683e954c6ca63b8a746971cd54a115a8f3f9679c1b2a598d461c765e",
+      "state.py": "bc313798d8f76d16bc4556c74bbefe1648e3108d7875e3b10124390ed3698ccf",
+      "dspos.py": "b56b983e10443315321751140902fc542dbd4cbad95b5cbcbbb0a1c982da9a20",
+      "fight.py": "49cf1378e35d7d2d4a492a4c6783435ca0dde67e5e0bf97f9fead52789dce6e6",
+      "flush_template.py": "1bc7945b550dde6cb68d47d9fc1242cd2520052fd2f5051f067e929b59d3fc41",
+      "save.py": "39000ece06e3899924f6adb683a68c447b5a7ad7bd44262bedebba4b2a2a1b11",
+      "ckpt.sh": "0b55911d9e1656e801086689956a3c8c04a755dc573054c96ae98651f331576e",
+      "env.sh": "7fff6a679002a09ca682143ca0a41603295fd409406ce3c1743d016261792f63"
+    },
+    "recorded_inputs": {
+      "snes-save-tokens.txt": "none:60 x:2 none:60 left:2 none:20 a:2 none:60 a:2 none:30 a:2 none:180 b:2 none:30 b:2 none:90",
+      "ds-save-tokens.txt": "x:8 none:120 down:6 right:6 none:12 right:6 a:6 none:120 a:6 none:120 left:6 none:6 a:6 none:240"
+    },
+    "continuation": {
+      "lab16": "rt route world (27,55) -> 0xD4 (5,62); rt nav (5,46), (6,41); up presses to the crater clearing; the encounter began while walking left from about x 5.9-7.3 at y 37.3 (SNES) or right from the Meat Eater at (2.5,36.2) (DS). The trigger point was not pinned down: on snes-d2 it took extra walking in the clearing.",
+      "battle": "Three Craters and a Meat Eater (names shown on SNES); fight.py A pulses (75-100); no member damaged or knocked out on any route.",
+      "trann_shop": "rt route -> 0xD2 (26,45); rt nav (26,40)/(26,39); SNES up:32; rt nav (18,39); face the entrance merchant (left, after a short step down) and A; Buy; Tonic/Potion row 4 on SNES, first row on DS; quantity 1; confirm.",
+      "enertron": "rt nav (5,42); face up; A; Yes. HP/MP restored for all three.",
+      "trann_npc_workaround_snes": "On SNES the stationary NPC at object slot 0x18 (12.5,42) blocks the level-2/level-1 junction on the way back, and rt nav/route report unreachable. Manual path from (10,42): right:12 down+right:8 right:8 down+right:8 right:8 up:8 right:12 right:12 up+right:8 right:12, then rt route to 0x1F2. On the way in, a 'Save money' NPC dialogue interrupted nav; left:16 up:28 left:48 then rt nav reached the Enertron.",
+      "save": "Trann exit to world (24,69); world-menu save to slot 1 (save.py with the recorded tokens; DS overwrite prompt confirmed by screenshot)."
+    },
+    "snes_writer_template": {
+      "path": "local-data/runtime-probe/future-arrival-20260930/inputs/snes-allslots-template.srm",
+      "sha256": "9d41e4a92bcd9d4f1dfde2540c8e8d03b90f4895fba3cd75109977311ae5cf8f",
+      "built_from": "local-data/runtime-probe/future-arrival-20260930/inputs/snes-native-start.srm",
+      "method": "Isolated session snes-template booted the native SNES future-arrival save (boot exact) and made ordinary world-menu saves to slot 2, slot 3, then slot 1 (save counts 18, 19, 20; last-saved slot byte 1FE0 = 0). SAVE_FILES flush via flush_template.py; all three checksums valid. The native save's slots 2/3 were unwritten, and the SNES writer refuses a template whose slots are not all checksum-valid.",
+      "slot_1_vs_native": "differs only at 0x59C (save count), 0x5E3/0x5E4 (play time) and undecoded 0x5AD (D3 -> 17), all outside the regions compared as template-owned"
+    },
+    "ds_writer_template": "local-data/runtime-probe/future-arrival-20260930/inputs/ds-native-start.sav",
+    "screenshots": {
+      "snes_battle_start_crater_meat_eater": "local-data/runtime-probe/future-arrival-20260930/snes-n2/screenshots/0010-game-260930-165424.png",
+      "snes_shop_tonic_10g": "local-data/runtime-probe/future-arrival-20260930/snes-n2/screenshots/0015-game-260930-165730.png",
+      "snes_shop_after_purchase": "local-data/runtime-probe/future-arrival-20260930/snes-n2/screenshots/0016-game-260930-165736.png",
+      "snes_enertron_restored": "local-data/runtime-probe/future-arrival-20260930/snes-n2/screenshots/0022-game-260930-170009.png",
+      "snes_scouting_rat_theft": "local-data/runtime-probe/future-arrival-20260930/snes-n1/screenshots/0005-game-260930-164413.png",
+      "snes_scouting_crater_battle": "local-data/runtime-probe/future-arrival-20260930/snes-n1/screenshots/0007-game-260930-164444.png",
+      "ds_battle_start": "local-data/runtime-probe/future-arrival-20260930/ds-n1/screenshots/0009-game-260930-171336.png",
+      "ds_shop_potion_10g": "local-data/runtime-probe/future-arrival-20260930/ds-n1/screenshots/0018-game-260930-171636.png",
+      "ds_shop_after_purchase": "local-data/runtime-probe/future-arrival-20260930/ds-n1/screenshots/0020-game-260930-171650.png",
+      "ds_enertron_restored": "local-data/runtime-probe/future-arrival-20260930/ds-n1/screenshots/0026-game-260930-171807.png",
+      "ds_save_screen_after_native_save": "local-data/runtime-probe/future-arrival-20260930/ds-n1/screenshots/0031-game-260930-171908.png",
+      "ds_converted_shop_shows_snes_names": "local-data/runtime-probe/future-arrival-20260930/ds-d2/screenshots/0005-game-260930-172441.png",
+      "ds_converted_first_frame_snes_hp": "local-data/runtime-probe/future-arrival-20260930/ds-d1/screenshots/0000-game-260930-172040.png",
+      "ds_config_wait_mode": "local-data/runtime-probe/future-arrival-20260930/ds-config-check/screenshots/0001-game-260930-174315.png",
+      "snes_trann_blocking_npc": "local-data/runtime-probe/future-arrival-20260930/snes-n2/screenshots/0027-game-260930-170236.png"
+    }
+  },
+  "routes": {
+    "native_snes": {
+      "start": "local-data/runtime-probe/future-arrival-20260930/inputs/snes-native-start.srm",
+      "checkpoints": {
+        "continued": {
+          "path": "local-data/runtime-probe/future-arrival-20260930/snes-n2/frozen/continued.srm",
+          "sha256": "566fcf6b245d6443041fba6b601425eff32a2c3fcbe14cd71df70d969432fefe",
+          "save_count": 18,
+          "fresh_reload": "local-data/runtime-probe/future-arrival-20260930/snes-n3"
+        }
+      }
+    },
+    "native_ds": {
+      "start": "local-data/runtime-probe/future-arrival-20260930/inputs/ds-native-start.sav",
+      "checkpoints": {
+        "continued": {
+          "path": "local-data/runtime-probe/future-arrival-20260930/ds-n1/frozen/continued.sav",
+          "sha256": "f30f2f7014949a3195ce0db10c428875a1846a2d5cd97c28a0aa2a32b08631c3",
+          "save_count": 18,
+          "fresh_reload": "local-data/runtime-probe/future-arrival-20260930/ds-n2"
+        }
+      }
+    },
+    "direct_snes_to_ds": {
+      "conversion": "future-arrival-native-snes-to-ds",
+      "checkpoints": {
+        "immediate": {
+          "path": "local-data/runtime-probe/future-arrival-20260930/ds-d1/frozen/immediate.sav",
+          "sha256": "f53a68f8433d59ff0e2e6299a1bf4579e1f6250185f47250eb917fdae1fd8b9b",
+          "save_count": 18,
+          "fresh_reload": "local-data/runtime-probe/future-arrival-20260930/ds-d2"
+        },
+        "continued": {
+          "path": "local-data/runtime-probe/future-arrival-20260930/ds-d2/frozen/continued.sav",
+          "sha256": "4a8b1550b44d0d88b205d78e32ae9eaebc02c6eebc56184069c3d39fff606ec7",
+          "save_count": 19,
+          "fresh_reload": "local-data/runtime-probe/future-arrival-20260930/ds-d3"
+        }
+      }
+    },
+    "direct_ds_to_snes": {
+      "conversion": "future-arrival-native-ds-to-snes",
+      "checkpoints": {
+        "immediate": {
+          "path": "local-data/runtime-probe/future-arrival-20260930/snes-d1/frozen/immediate.srm",
+          "sha256": "22e660ef8597981fff13d3fd36f995048c961c89183cc9242c7213e0a32f886d",
+          "save_count": 18,
+          "fresh_reload": "local-data/runtime-probe/future-arrival-20260930/snes-d2"
+        },
+        "continued": {
+          "path": "local-data/runtime-probe/future-arrival-20260930/snes-d2/frozen/continued.srm",
+          "sha256": "be5ec5ea262cf4746b1f4d5801e786cce8eaba7d8577abafd5ed147012b502bc",
+          "save_count": 19,
+          "fresh_reload": "local-data/runtime-probe/future-arrival-20260930/snes-d3"
+        }
+      }
+    },
+    "return_to_snes": {
+      "conversion": "future-arrival-played-ds-return-to-snes",
+      "source": "direct_snes_to_ds continued (actual DS game save)",
+      "checkpoints": {
+        "immediate": {
+          "path": "local-data/runtime-probe/future-arrival-20260930/snes-r1/frozen/immediate.srm",
+          "sha256": "8d4d6ebd7dfc7d1ad5ddfabe2f05599b5e7046f3114b783cc035a11d0ee65f54",
+          "save_count": 20,
+          "fresh_reload": "local-data/runtime-probe/future-arrival-20260930/snes-r2"
+        },
+        "further": {
+          "path": "local-data/runtime-probe/future-arrival-20260930/snes-r2/frozen/further.srm",
+          "sha256": "05f5f22b941d409bbfe6416af6f27461108488e5c2d4be71799ef24781629683",
+          "save_count": 21,
+          "fresh_reload": "local-data/runtime-probe/future-arrival-20260930/snes-r3"
+        }
+      }
+    },
+    "return_to_ds": {
+      "conversion": "future-arrival-played-snes-return-to-ds",
+      "source": "direct_ds_to_snes continued (actual SNES game save)",
+      "checkpoints": {
+        "immediate": {
+          "path": "local-data/runtime-probe/future-arrival-20260930/ds-r1/frozen/immediate.sav",
+          "sha256": "ea2fe54c4870e8954048ade5b7d6a2450d3265faf3d2e236c9b728c06183102e",
+          "save_count": 20,
+          "fresh_reload": "local-data/runtime-probe/future-arrival-20260930/ds-r2"
+        },
+        "further": {
+          "path": "local-data/runtime-probe/future-arrival-20260930/ds-r2/frozen/further.sav",
+          "sha256": "3b2501f9839417da62882ea3aee6b76c5562ec7b55f58b1bb1ec9c0bd2d061c4",
+          "save_count": 21,
+          "fresh_reload": "local-data/runtime-probe/future-arrival-20260930/ds-r3"
+        }
+      }
+    }
+  },
+  "observations": {
+    "encounter": "Every played continuation fought three Craters and a Meat Eater: +64 EXP and +4 TP to each member, +165 G, one Ether (Meat Eater drop) on all four routes; equal to the ROM reward records (SNES CC5E00 / DS arm9 02061B64).",
+    "snes_origin_state": "Native SNES and direct SNES->DS continuations: Crono 746 EXP (next 174), TP 94, learned Slash / Wind Slash (single mask C0, next 0); Marle 578 (66), TP 20 (37); Lucca 734 (186), TP 82 (0); gold 5537; Tonic/Potion 4, Ether 6.",
+    "ds_origin_state": "Native DS and direct DS->SNES continuations: Marle 5 -> 6 (max HP 120, MP 22, base stats 3/9/8/9/7/12/16, attack 9, defense 17), EXP 463 (next 188); Crono 604 (16), TP 69 (24); Lucca 585 (35), TP 57 (11); gold 4594; Tonic/Potion 5, Ether 3.",
+    "cross_platform_behavior": "Level-up and technique learning followed the source player state on the destination platform: the SNES player state learned Wind Slash on DS; the DS player state levelled Marle on SNES.",
+    "rest_and_shop": "Enertron restored all current HP/MP to max on both platforms. Tonic (SNES) and Potion (DS) cost 10 G at the Trann entrance merchant on both.",
+    "names": "The SNES lineage's names (blank Crono, '   ca' Lucca) appear on the DS after conversion (shop screen). DS full-width names return to SNES as 'Crono', 'Lucca', ... (sidecar written by the CLI, not used).",
+    "template_owned": "Every converted immediate save keeps its template's 512-byte event buffer, location bytes, roster/joined bytes and key items (Pendant, Gate Key) exactly. The continuation's only event change is byte 0x1EE C1 -> 17, identical on all four played continuations (native and converted, both platforms); the returns revert it because events are template-owned, and the further actions changed no event byte.",
+    "predictions": "8 of 8 checkpoints match every declared value (local-data/runtime-probe/future-arrival-20260930/prediction-check.json). Immediate converted saves equal their sources in every decoded player field."
+  },
+  "comparisons": {
+    "file": "local-data/runtime-probe/future-arrival-20260930/route-comparisons.json",
+    "scope": "all decoded Crono/Marle/Lucca fields including current HP/MP, gold, techniques, ordinary bag and keys (DS numbering); template-owned events/location/roster/keys; continuation event deltas",
+    "player_results": [
+      {
+        "label": "direct SNES->DS immediate vs SNES source",
+        "equal": true,
+        "differences": []
+      },
+      {
+        "label": "direct SNES->DS continued vs native SNES continued",
+        "equal": true,
+        "differences": []
+      },
+      {
+        "label": "direct DS->SNES immediate vs DS source",
+        "equal": true,
+        "differences": []
+      },
+      {
+        "label": "direct DS->SNES continued vs native DS continued",
+        "equal": true,
+        "differences": []
+      },
+      {
+        "label": "return to SNES immediate vs its source (DS-played continued)",
+        "equal": true,
+        "differences": []
+      },
+      {
+        "label": "return to SNES immediate vs native SNES continued",
+        "equal": true,
+        "differences": []
+      },
+      {
+        "label": "return to SNES further vs native SNES continued + one Tonic",
+        "equal": true,
+        "differences": []
+      },
+      {
+        "label": "return to DS immediate vs its source (SNES-played continued)",
+        "equal": true,
+        "differences": []
+      },
+      {
+        "label": "return to DS immediate vs native DS continued",
+        "equal": true,
+        "differences": []
+      },
+      {
+        "label": "return to DS further vs native DS continued + one Potion",
+        "equal": true,
+        "differences": []
+      }
+    ],
+    "template_results": [
+      {
+        "label": "direct SNES->DS immediate keeps DS template story/location/roster/keys",
+        "equal": true,
+        "regions": {
+          "events": true,
+          "location": true,
+          "roster": true,
+          "keys": true
+        }
+      },
+      {
+        "label": "direct DS->SNES immediate keeps SNES template story/location/roster/keys",
+        "equal": true,
+        "regions": {
+          "events": true,
+          "location": true,
+          "roster": true,
+          "keys": true
+        }
+      },
+      {
+        "label": "return to SNES immediate keeps SNES template story/location/roster/keys",
+        "equal": true,
+        "regions": {
+          "events": true,
+          "location": true,
+          "roster": true,
+          "keys": true
+        }
+      },
+      {
+        "label": "return to DS immediate keeps DS template story/location/roster/keys",
+        "equal": true,
+        "regions": {
+          "events": true,
+          "location": true,
+          "roster": true,
+          "keys": true
+        }
+      }
+    ],
+    "event_deltas": {
+      "snes_native": {
+        "0x1ee": [
+          193,
+          23
+        ]
+      },
+      "snes_direct_from_ds": {
+        "0x1ee": [
+          193,
+          23
+        ]
+      },
+      "ds_native": {
+        "0x1ee": [
+          193,
+          23
+        ]
+      },
+      "ds_direct_from_snes": {
+        "0x1ee": [
+          193,
+          23
+        ]
+      },
+      "snes_return_further": {},
+      "ds_return_further": {}
+    },
+    "event_delta_checks": {
+      "ds direct equals ds native": true,
+      "snes direct equals snes native": true
+    }
+  },
+  "conversion_validation": {
+    "manifest": "data/future_arrival_transport_cases.json",
+    "report": {
+      "path": "local-data/runtime-probe/future-arrival-20260930/transport-report.json",
+      "sha256": "dbde6a66dbf682811b4a425160b8deae49cdd81b1b79bdac8b26c55fa7687bd2"
+    },
+    "passed": true,
+    "planner_outcomes": "Forward (DS native template) plans cleanly with both default and source_inventory profiles. Reverse onto the native SNES save is rejected before planning (slots 2/3 checksum-invalid); onto the all-slot template it plans cleanly with either profile. source_inventory was used on all four conversions; no losses, no blocked groups.",
+    "note": "Checker outputs are byte-identical to the CLI outputs that were played (5954d425, e21d9fd4, 84b5e13a, c346c00c)."
+  },
+  "reload_validation": {
+    "manifest": "data/future_arrival_reload_cases.json",
+    "report": "data/future_arrival_reload_validation.json",
+    "passed": true,
+    "cases": 16,
+    "fresh_reload_pairs": 10,
+    "initial_loads": 6,
+    "regions": 168,
+    "exact": 160,
+    "expected_differences": "8 DS character regions with the eight reviewed triples copied from data/marle_growth_reload_cases.json; no other region differed"
+  },
+  "failed_attempts": [
+    "Declared encounter wrong (v1): the contract declared the two-Octopod + Meat Eater encounter the campaign agents had met; the route actually reaches the three-Crater + Meat Eater encounter first. Amended after snes-n1 (amendment 1).",
+    "SNES snes-n1 (scouting, not frozen): a Rat stole a Tonic at about (12-14,38-39) of Lab 16 west after walking (5,62)->(5,46)->(14,38); the attempt was abandoned as a counted route. It then fought the Crater encounter (+64 EXP, +165 G, +4 TP, Ether), located the Trann shop and Enertron, and was stopped without saving.",
+    "SNES snes-n2: rt nav/route could not leave the Enertron room (stationary NPC at the junction, unreachable/stuck/nav-failed; over 8,000 frames of waiting and several manual probes); a manual down-right path around the NPC then worked. No state change besides walking.",
+    "SNES snes-d2: the encounter did not start where it had on snes-n2; about 15 extra walking moves in the crater clearing were needed. A Rat came close on snes-n2, ds-n1 and snes-d2 but stole nothing (bag checked).",
+    "DS nav reported 'stopped' once right after leaving the shop (input not yet accepted); plain d-pad presses then nav worked."
+  ],
+  "limits": [
+    "One boundary (2300 A.D. world after the prison escape) and one short continuation; later future-era boundaries (Arris Dome, Robo, Factory, End of Time) are not covered.",
+    "Player-state profiles only: story, location, keys and events come from the template. The returns drop the continuation's event byte 0x1EE change and return the party to (27,55).",
+    "Event byte 0x1EE and the native optional-history bytes (0x51/0x54/0x55, DS-only 0x166-0x16C) are undecoded; no ownership follows.",
+    "Only Crono, Marle and Lucca are active; other characters' records are carried but not exercised.",
+    "Damage, turn order and drop probability are not claimed; no member took damage in these fights."
+  ]
+}

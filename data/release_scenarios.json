@@ -383,6 +383,41 @@
       }
     },
     {
+      "id": "future-arrival-2300-world",
+      "evidence_level": "bounded gameplay block complete",
+      "profiles": {
+        "snes-to-ds": "chrono_trigger.ds.source_inventory",
+        "ds-to-snes": "chrono_trigger.snes.source_inventory"
+      },
+      "admitted_saves": "Source-exact inventory rules; the recorded native 2300 A.D. world saves after the prison escape and their game-written continuations; SNES templates need all three slots valid.",
+      "transfers": [
+        "player state across the 2300 A.D. arrival: Lab 16 growth (Marle 5 -> 6, Crono Slash), a Trann Dome purchase and Enertron rest"
+      ],
+      "template_owned": [
+        "story, location, keys, events (including continuation byte 0x1EE) and availability"
+      ],
+      "known_losses": [
+        "same as source-exact-inventory"
+      ],
+      "qualifications": [
+        "One boundary and one short continuation; returns revert continuation events and location to the template; later future-era boundaries and story transport remain open."
+      ],
+      "evidence": {
+        "docs": [
+          "docs/implementation/future-arrival-validation.md"
+        ],
+        "data": [
+          "data/future_arrival_runtime_validation.json",
+          "data/future_arrival_static_evidence.json",
+          "data/future_arrival_reload_validation.json"
+        ],
+        "offline_manifests": [
+          "data/future_arrival_transport_cases.json",
+          "data/future_arrival_reload_cases.json"
+        ]
+      }
+    },
+    {
       "id": "power-glove-accessory-exchange",
       "evidence_level": "bounded gameplay block complete",
       "profiles": {
@@ -670,7 +705,7 @@
     },
     {
       "id": "later-campaign",
-      "description": "Later recruitment and travel, prison escape, future-era transport, later campaign packages, optional histories and repeated switches through an ending.",
+      "description": "Later recruitment and travel, story/event transport across the prison escape and future eras (player state is covered only at the recorded 2300 A.D. arrival), later campaign packages, optional histories and repeated switches through an ending.",
       "sources": [
         "docs/overview/project-status.md",
         "data/campaign_progression_map.json",

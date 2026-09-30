@@ -6,11 +6,12 @@ common SNES item IDs as decimal keys and exclude key items and DS-exclusive item
 
 Optional case fields are checked against the decoded output: ``expected_first_two_characters``
 (Crono's and Marle's learned-tech count, single-tech mask, total TP and next-tech countdown),
-``expected_dual_group0`` (the transported 0xE0 bits of the first dual-tech mask) and
+``expected_dual_group0`` (the transported 0xE0 bits of the first dual-tech mask),
 ``strength_contract`` (the named character's permanent strength baseline and Power Tab
 quantity, which must match in source and template and carry the source values into the
-output). ``ancestry`` is recorded provenance: its ``direct_case`` must name an
-opposite-direction case in the same manifest; the rest is copied to the report unverified.
+output) and ``expected_household`` (output fair household events 53/5D/5E/5F). ``ancestry``
+is recorded provenance: its ``direct_case`` must name an opposite-direction case in the same
+manifest; the rest is copied to the report unverified.
 Only a JSON report is written; these checks do not establish emulator/gameplay behavior.
 """
 
@@ -32,6 +33,7 @@ from saveconv.core.policies.mismatch_policy import compatible_policy
 from saveconv.games.chrono_trigger.adapters import ds, snes
 from saveconv.games.chrono_trigger.crosswalk import ds_to_snes_shared_item, snes_to_ds_item
 from saveconv.games.chrono_trigger.directions import ds_to_snes, snes_to_ds
+from saveconv.games.chrono_trigger.household_state import HouseholdState
 from saveconv.games.chrono_trigger.ir import CharacterCanonicalDict, ChronoTriggerIr
 
 # Power Tab / Strength Capsule, keyed like expected_ordinary_counts; see
@@ -39,6 +41,7 @@ from saveconv.games.chrono_trigger.ir import CharacterCanonicalDict, ChronoTrigg
 STRENGTH_ITEM = "205"
 # The tech planner transports only these bits of each dual-tech mask.
 DUAL_OWNED_MASK = 0xE0
+HOUSEHOLD_KEYS = ("53", "5D", "5E", "5F")
 ANCESTRY_KEYS = frozenset(("direct_case", "kind", "source_kind", "source_reload_case", "endpoint"))
 
 
@@ -75,6 +78,7 @@ class TransportCase:
     expected_first_two_characters: tuple[TechState, TechState] | None = None
     expected_dual_group0: int | None = None
     strength_contract: StrengthContract | None = None
+    expected_household: dict[str, int] | None = None
     ancestry: dict[str, str] | None = None
 
 
@@ -166,6 +170,11 @@ def _strength_contract(value: object) -> StrengthContract:
     )
 
 
+def _household(value: object) -> dict[str, int]:
+    raw = _exact(value, HOUSEHOLD_KEYS, "expected_household")
+    return {key: _int(raw[key], 0xFF, f"expected_household {key}") for key in HOUSEHOLD_KEYS}
+
+
 def _ancestry(value: object) -> dict[str, str]:
     raw = _object(value)
     if "direct_case" not in raw or not raw.keys() <= ANCESTRY_KEYS:
@@ -193,6 +202,7 @@ def _case(raw: dict[str, object]) -> TransportCase:
         _optional(raw, "expected_first_two_characters", _first_two),
         _optional(raw, "expected_dual_group0", _dual_group0),
         _optional(raw, "strength_contract", _strength_contract),
+        _optional(raw, "expected_household", _household),
         _optional(raw, "ancestry", _ancestry),
     )
 
@@ -345,6 +355,12 @@ def _field_checks(
         passed, strength = _strength_check(case, case.strength_contract, inputs, output)
         checks["strength_contract"] = passed
         actual["actual_strength"] = strength
+    if case.expected_household is not None:
+        native = output.ir.native["source"]["format_specific"]
+        state = cast(HouseholdState, native["household_state"])
+        household = dict(zip(HOUSEHOLD_KEYS, state["household"], strict=True))
+        checks["household"] = household == case.expected_household
+        actual["actual_household"] = household
     return checks, actual
 
 

@@ -232,6 +232,28 @@ CHRONO_TRIGGER_SNES_SILVER_POINTS_EXPERIMENTAL = replace(
 )
 
 
+CHRONO_TRIGGER_DS_HOUSEHOLD_EXPERIMENTAL = replace(
+    CHRONO_TRIGGER_DS_SOURCE_INVENTORY,
+    profile_id="chrono_trigger.ds.household_experimental",
+    write_enabled_field_groups=CHRONO_TRIGGER_DS_SOURCE_INVENTORY.write_enabled_field_groups
+    | {"household"},
+    description=(
+        "Experimental fair household transfer; gameplay acceptance pending. Owns cat count, "
+        "prize/won-cat flags, clone flags and Cat Food together, with complete player transfer. "
+        "Rejects out-of-range values, unrecruited prize owners, the Clone route and fair-map "
+        "templates. Silver Points, other story and location state remain target-owned."
+    ),
+)
+
+CHRONO_TRIGGER_SNES_HOUSEHOLD_EXPERIMENTAL = replace(
+    CHRONO_TRIGGER_SNES_SOURCE_INVENTORY,
+    profile_id="chrono_trigger.snes.household_experimental",
+    write_enabled_field_groups=CHRONO_TRIGGER_SNES_SOURCE_INVENTORY.write_enabled_field_groups
+    | {"household"},
+    description=CHRONO_TRIGGER_DS_HOUSEHOLD_EXPERIMENTAL.description,
+)
+
+
 def default_profiles() -> tuple[CapabilityProfile, ...]:
     """Return the built-in capability profiles shipped by the package."""
 
@@ -244,6 +266,7 @@ def default_profiles() -> tuple[CapabilityProfile, ...]:
         CHRONO_TRIGGER_DS_RESCUE_EXPERIMENTAL,
         CHRONO_TRIGGER_DS_CAT_CANDY_EXPERIMENTAL,
         CHRONO_TRIGGER_DS_SILVER_POINTS_EXPERIMENTAL,
+        CHRONO_TRIGGER_DS_HOUSEHOLD_EXPERIMENTAL,
         CHRONO_TRIGGER_SNES_DEFAULT,
         CHRONO_TRIGGER_SNES_SAFE_V1,
         CHRONO_TRIGGER_SNES_SOURCE_INVENTORY,
@@ -251,5 +274,6 @@ def default_profiles() -> tuple[CapabilityProfile, ...]:
         CHRONO_TRIGGER_SNES_RESCUE_EXPERIMENTAL,
         CHRONO_TRIGGER_SNES_CAT_CANDY_EXPERIMENTAL,
         CHRONO_TRIGGER_SNES_SILVER_POINTS_EXPERIMENTAL,
+        CHRONO_TRIGGER_SNES_HOUSEHOLD_EXPERIMENTAL,
         CHRONO_TRIGGER_SNES_REPORT_V1,
     )

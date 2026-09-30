@@ -220,13 +220,15 @@ def test_scenario_catalog_references_existing_files_and_every_manifest() -> None
     catalog = cast(
         dict[str, object], json.loads((root / "data" / "release_scenarios.json").read_text())
     )
-    entries = cast(list[dict[str, object]], catalog["scenarios"]) + cast(
-        list[dict[str, object]], catalog["native_only_records"]
-    )
+    entries = [
+        entry
+        for key in ("scenarios", "native_only_records", "unadvertised_profiles")
+        for entry in cast(list[dict[str, object]], catalog[key])
+    ]
     referenced: set[str] = set()
     for entry in entries:
         evidence = cast(dict[str, list[str]], entry.get("evidence", entry))
-        referenced.update(evidence["offline_manifests"])
+        referenced.update(evidence.get("offline_manifests", []))
         for path in (*evidence.get("docs", []), *evidence.get("data", [])):
             assert (root / path).is_file(), path
     for boundary in cast(list[dict[str, object]], catalog["excluded_boundaries"]):

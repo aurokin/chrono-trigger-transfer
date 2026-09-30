@@ -42,6 +42,7 @@ CHECKED_FIELDS: dict[Kind, frozenset[str]] = {
             "expected_first_two_characters",
             "expected_dual_group0",
             "strength_contract",
+            "expected_household",
         )
     ),
     "reload": frozenset(("id", "format", "save", "regions", "evidence")),

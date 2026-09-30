@@ -525,6 +525,24 @@ The [currency validation record](silver-points-transport-validation.md) identifi
 accepted references and actual save/reload and spending checks. Arbitrary fair
 saves, suspended scenes and later campaign states remain outside this contract.
 
+## Experimental household
+
+`chrono_trigger.ds.household_experimental` and
+`chrono_trigger.snes.household_experimental` are experimental and not yet
+accepted in gameplay. With an explicit template they copy the source's cat
+count, prize/won-cat flags, clone flags and Cat Food (events `53/5D/5E/5F`) as
+one unit, on top of the source-exact inventory profile. Inspect `--dry-run`
+first; its warnings show the source and template household values.
+
+The whole conversion is rejected, with the reason in the report, for
+out-of-range household values, prize or clone flags for characters the template
+has not recruited, a won cat with fewer than two joined template characters, the
+Clone revival route (`7C&01`, `14F&01` or the Clone key) in either save, a template
+saved inside the fair, or an incomplete player-state transfer. It cannot be
+combined with checkpoint, cat/candy or Silver Points profiles; Silver Points and
+story stay with the template. See the
+[mapping matrix](../overview/mapping-matrix.md#experimental-household-gameplay-acceptance-pending).
+
 ## Offline inventory fixture validation
 
 The module runner converts fixtures in memory and writes a JSON report:
@@ -547,6 +565,8 @@ Optional case fields are validated strictly and checked against the decoded
 output. `expected_first_two_characters` lists Crono's and Marle's
 `learned_count`, `single_mask`, `total_tp` and `next_tech_tp`.
 `expected_dual_group0` is the first dual-tech mask's transported `0xE0` bits.
+`expected_household` gives the output's events `53`, `5D`, `5E` and `5F` as an
+object with exactly those keys.
 `strength_contract` names a `character`, and records `source_baseline`,
 `template_baseline`, `source_item_quantity` and `template_item_quantity` for the
 permanent strength baseline and Power Tab count. Both inputs must match it, and

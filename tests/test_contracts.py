@@ -182,6 +182,7 @@ def test_capability_profiles_expose_safe_v1_defaults() -> None:
         "chrono_trigger.ds.rescue_experimental",
         "chrono_trigger.ds.cat_candy_experimental",
         "chrono_trigger.ds.silver_points_experimental",
+        "chrono_trigger.ds.household_experimental",
         "chrono_trigger.snes.default",
         "chrono_trigger.snes.safe_v1",
         "chrono_trigger.snes.source_inventory",
@@ -189,6 +190,7 @@ def test_capability_profiles_expose_safe_v1_defaults() -> None:
         "chrono_trigger.snes.rescue_experimental",
         "chrono_trigger.snes.cat_candy_experimental",
         "chrono_trigger.snes.silver_points_experimental",
+        "chrono_trigger.snes.household_experimental",
         "chrono_trigger.snes.report_v1",
     ]
 

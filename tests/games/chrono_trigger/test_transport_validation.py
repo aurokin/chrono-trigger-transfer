@@ -52,6 +52,9 @@ _ZERO_STRENGTH = validation.StrengthContract(
 )
 
 
+_ZERO_HOUSEHOLD = {"53": 0, "5D": 0, "5E": 0, "5F": 0}
+
+
 def _cases(tmp_path: Path) -> tuple[validation.TransportCase, ...]:
     snes_fixture, ds_fixture = _fixtures(tmp_path)
     return (
@@ -73,6 +76,7 @@ def _cases(tmp_path: Path) -> tuple[validation.TransportCase, ...]:
             expected_first_two_characters=(_ZERO_TECHS, _ZERO_TECHS),
             expected_dual_group0=0,
             strength_contract=_ZERO_STRENGTH,
+            expected_household=_ZERO_HOUSEHOLD,
             ancestry={"direct_case": "forward", "kind": "synthetic-return"},
         ),
     )
@@ -86,6 +90,7 @@ def _manifest(case: validation.TransportCase) -> dict[str, object]:
         "expected_first_two_characters": case.expected_first_two_characters,
         "expected_dual_group0": case.expected_dual_group0,
         "strength_contract": case.strength_contract,
+        "expected_household": case.expected_household,
         "ancestry": case.ancestry,
     }
     return {
@@ -119,7 +124,9 @@ def test_both_directions_check_counts_bytes_and_selected_checksums(tmp_path: Pat
         "first_two_characters",
         "dual_group0",
         "strength_contract",
+        "household",
     }
+    assert reverse["actual_household"] == _ZERO_HOUSEHOLD
     assert reverse["ancestry"] == {"direct_case": "forward", "kind": "synthetic-return"}
     assert sorted(path.name for path in tmp_path.iterdir()) == [
         "cases.json",
@@ -265,6 +272,8 @@ def test_rejects_bad_manifest(tmp_path: Path, replacement: object, message: str)
         ("strength_contract", {**_ZERO_STRENGTH, "character": "Nobody"}, "character"),
         ("strength_contract", {**_ZERO_STRENGTH, "character": 0}, "character"),
         ("strength_contract", {**_ZERO_STRENGTH, "source_baseline": 256}, "source_baseline"),
+        ("expected_household", {"53": 0}, "exactly these keys"),
+        ("expected_household", {**_ZERO_HOUSEHOLD, "5F": 256}, "expected_household 5F"),
         ("ancestry", [], "JSON object"),
         ("ancestry", {"kind": "x"}, "needs direct_case"),
         ("ancestry", {"direct_case": "reverse", "other": "x"}, "only these keys"),
@@ -407,3 +416,15 @@ def test_empty_output_slot_fails_recorded_expectations(tmp_path: Path) -> None:
     assert not any(checks[name] for name in ("first_two_characters", "dual_group0"))
     assert result["actual_first_two_characters"] is None
     assert result["actual_dual_group0"] is None
+
+
+def test_household_expectation_is_compared_with_decoded_output(tmp_path: Path) -> None:
+    reverse = _cases(tmp_path)[1]
+    source = reverse.source.path.read_bytes()
+    template = reverse.template.path.read_bytes()
+    output = bytearray(template)
+    output[reverse.template.slot * snes.SLOT_SIZE + snes.CAT_FOOD_OFFSET] = 97
+    output_bytes = snes.write_snes_checksums(bytes(output))
+    result = validation.check_output(reverse, source, template, output_bytes, _empty_plan())
+    assert cast(dict[str, bool], result["checks"])["household"] is False
+    assert result["actual_household"] == {**_ZERO_HOUSEHOLD, "5F": 97}

@@ -37,6 +37,7 @@ from saveconv.games.chrono_trigger.planners.common import (
     exact_write_plan,
     planner_meta,
 )
+from saveconv.games.chrono_trigger.planners.household import apply_household
 from saveconv.games.chrono_trigger.planners.party_state import (
     active_party_writes,
     guard_party_reordering,
@@ -599,4 +600,5 @@ def build_ds_to_snes_plan(
     )
 
     plan = apply_cat_candy_history(plan, source=source, target=target, profile=profile)
-    return apply_silver_points(plan, source=source, target=target, profile=profile)
+    plan = apply_silver_points(plan, source=source, target=target, profile=profile)
+    return apply_household(plan, source=source, target=target, profile=profile)

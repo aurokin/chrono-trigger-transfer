@@ -10,6 +10,7 @@ from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
 from saveconv.games.chrono_trigger.planners.cat_candy import apply_cat_candy_history
 from saveconv.games.chrono_trigger.planners.characters import CharactersPlanner
 from saveconv.games.chrono_trigger.planners.checkpoint import apply_cathedral_checkpoint
+from saveconv.games.chrono_trigger.planners.household import apply_household
 from saveconv.games.chrono_trigger.planners.inventory import InventoryPlanner
 from saveconv.games.chrono_trigger.planners.names import NamesPlanner
 from saveconv.games.chrono_trigger.planners.party import PartyPlanner
@@ -61,4 +62,5 @@ def build_profiled_plan(
     )
 
     plan = apply_cat_candy_history(plan, source=source, target=target, profile=profile)
-    return apply_silver_points(plan, source=source, target=target, profile=profile)
+    plan = apply_silver_points(plan, source=source, target=target, profile=profile)
+    return apply_household(plan, source=source, target=target, profile=profile)

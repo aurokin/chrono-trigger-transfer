@@ -8,6 +8,7 @@ from typing import Final, cast
 from saveconv.core.errors import SaveconvError
 from saveconv.games.chrono_trigger.adapters.snes import CHARACTER_NAMES
 from saveconv.games.chrono_trigger.checkpoint_state import build_cathedral_checkpoint_state
+from saveconv.games.chrono_trigger.household_state import build_household_state
 from saveconv.games.chrono_trigger.inventory_layout import (
     ACCESSORIES_MAX as ACCESSORIES_MAX,
 )
@@ -279,6 +280,7 @@ class DsSaveAdapter:
             "progress_candidates": build_progress_candidate_report(slot.data),
             "cathedral_checkpoint": build_cathedral_checkpoint_state(slot.data, self.format_id),
             "silver_points_checkpoint": build_silver_points_state(slot.data, self.format_id),
+            "household_state": build_household_state(slot.data, self.format_id),
             "inventory_validation": inspect_inventory(slot.data, self.format_id),
         }
         meta: MetaDict = {

@@ -373,6 +373,16 @@
     {
       "profile": "chrono_trigger.snes.report_v1",
       "note": "Write-free template-free ds-to-snes-report profile; does not preview ds-to-snes writes."
+    },
+    {
+      "profile": "chrono_trigger.ds.household_experimental",
+      "note": "Experimental all-or-nothing household transfer (events 53/5D/5E/5F); gameplay acceptance pending, file-only offline cases only.",
+      "offline_manifests": ["data/household_transport_cases.json"]
+    },
+    {
+      "profile": "chrono_trigger.snes.household_experimental",
+      "note": "Reverse counterpart of ds.household_experimental; gameplay acceptance pending, file-only offline cases only.",
+      "offline_manifests": ["data/household_transport_cases.json"]
     }
   ],
   "excluded_boundaries": [
@@ -397,7 +407,7 @@
     },
     {
       "id": "household-state",
-      "description": "Cat Food, cat population, prizes and other household writes.",
+      "description": "Cat Food, cat population, prizes and other household writes in default and advertised profiles; the unadvertised household_experimental profiles await gameplay acceptance.",
       "sources": [
         "docs/overview/project-status.md",
         "docs/implementation/silver-points-transport-validation.md"

@@ -7,6 +7,7 @@ from typing import Final, cast
 
 from saveconv.core.errors import SaveconvError
 from saveconv.games.chrono_trigger.checkpoint_state import build_cathedral_checkpoint_state
+from saveconv.games.chrono_trigger.household_state import build_household_state
 from saveconv.games.chrono_trigger.inventory_state import inspect_inventory
 from saveconv.games.chrono_trigger.ir import (
     CanonicalDict,
@@ -238,6 +239,7 @@ class SnesSaveAdapter:
             "world_raw": world_raw,
             "cathedral_checkpoint": build_cathedral_checkpoint_state(slot.data, self.format_id),
             "silver_points_checkpoint": build_silver_points_state(slot.data, self.format_id),
+            "household_state": build_household_state(slot.data, self.format_id),
             "inventory_validation": inspect_inventory(slot.data, self.format_id),
         }
         meta: MetaDict = {

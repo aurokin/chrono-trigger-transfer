@@ -61,6 +61,8 @@ Not advertised:
   party.
 - `snes.safe_v1` is a no-write scaffold.
 - `snes.report_v1` is the write-free report profile.
+- `ds.household_experimental` / `snes.household_experimental` transfer the fair
+  household bytes; gameplay acceptance is pending and only file-only cases exist.
 
 ## Excluded boundaries
 
@@ -69,7 +71,8 @@ Not advertised:
 - Saves that merely share a chapter, map or story counter with an admitted family.
 - Later recruitment and travel, prison escape, future eras, later campaign
   packages, optional histories and repeated switches through an ending.
-- Cat Food, cat population, prizes and other household writes.
+- Cat Food, cat population, prizes and other household writes outside the
+  unadvertised household profiles.
 - All eleven character behavior families remain open. This includes HP
   accessories, which need native play to Denadoro Mountains first.
 - Party membership changes under default profiles.

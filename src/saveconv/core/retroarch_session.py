@@ -581,7 +581,11 @@ def _archive_process_record(session: Session, outcome: dict[str, object]) -> Non
 
 
 def stop(session: Session, *, timeout: float = 10.0) -> dict[str, object]:
-    """Stop only this session's process and its caffeinate, then verify the port is free."""
+    """Stop only this session's process and its caffeinate, then verify the port is free.
+
+    Cartridge saves are flushed first: a SIGTERM alone can drop in-game saves that
+    the core has not yet written to disk.
+    """
     record = _process_record(session)
     if record is None:
         raise SessionError("no process record to stop")
@@ -589,7 +593,8 @@ def stop(session: Session, *, timeout: float = 10.0) -> dict[str, object]:
     if _alive(pid) and not owns_process(session, pid):
         raise SessionError(f"pid {pid} is alive but is not this session's RetroArch")
     control: list[str] = []
-    for action in (session.client().pause, session.client().clear_input):
+    client = session.client()
+    for action in (client.save_files, client.pause, client.clear_input):
         try:
             action()
         except RuntimeControlError as error:

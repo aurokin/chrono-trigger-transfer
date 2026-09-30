@@ -55,6 +55,7 @@ feature family or campaign is complete.
 | Sidecar name restoration | DS full-width names survive DS → SNES → DS with a bound sidecar, two DS saves/fresh reloads, stale/wrong-slot sidecars ignored | [Sidecar round trip](../implementation/sidecar-roundtrip-validation.md) |
 | Permanent strength and growth | One Crono item, boosted/unboosted native controls, weapon recomputation, levels 3/4, both direct routes and both actual returns, 32 save/reload pairs | [Strength boost](../implementation/character-boost-validation.md) |
 | Lucca growth and armor exchange | Purchased spare, Crono/Lucca armor exchange and swap back, Lucca level 3 → 4; native controls, both direct routes and both actual returns, 18 save/reload pairs | [Lucca and armor](../implementation/lucca-growth-armor-validation.md) |
+| Marle growth and first technique | Marle level 5 → 6 with Aura and Aura Whirl; native controls, both direct routes and both actual returns, 21 save/reload pairs | [Marle growth](../implementation/marle-growth-validation.md) |
 
 The early-party direct SNES Cyclone announcement and the native DS theft menu,
 both missing from their original runs, were later captured by frame-exact

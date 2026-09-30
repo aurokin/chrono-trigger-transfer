@@ -1,0 +1,309 @@
+{
+  "version": 1,
+  "date": "2026-09-30",
+  "task": "CT-023",
+  "scope": "Marle level 5 to 6 growth and her first single technique (Aura, with Aura Whirl) on native controls of both platforms, both direct conversions and both actual game-written returns. Crono and Lucca thresholds crossed on the same schedules (DS-origin Crono and Lucca level 6; both origins' second techniques; DS-origin Marle's second technique) are recorded too. No converter code or write ownership changed.",
+  "static_contract": "data/marle_growth_static_evidence.json",
+  "method": {
+    "harness": "saveconv.games.chrono_trigger.runtime_cli (shell-driven, no computer use); ordinary input, normal world-menu saves, rt freeze, fresh-process rt reload at every checkpoint; no cheats, savestates, fast forward or save edits. Both games already in Wait battle mode (checked in each Config menu; unchanged).",
+    "ports": {
+      "snes": 55398,
+      "ds": 55399
+    },
+    "helpers": {
+      "check_predictions.py": "095e7f7de376811943c6d30163e70c94d95cebf046eb7675030c27370107f313",
+      "compare_routes.py": "0fe323301685af9aed2f4d59c4a76cec3b2964e914561e2d6576f0a06fd6aa92",
+      "curate_reload.py": "1743c23866301ac6291f11ef4114ed065bc64530006f68a2ed89f9944c2da1db",
+      "cycle.py": "b6d62b699f11e4eeeee773089e5828a4e91b33f3e4f9b468d0cc36da723a2827",
+      "cycle_v1.py": "a6231c804badc453ad59717412a0a2b2dfdfa4f5e6084c55ce2ba70d0912c75a",
+      "decode.py": "e441a7727f5f5ed079faf1e5afda8c626c1418b30c374f3983efafc07b3b58e0",
+      "flush_template.py": "1bc7945b550dde6cb68d47d9fc1242cd2520052fd2f5051f067e929b59d3fc41",
+      "goto.py": "e31ea723bd1de263b31308dea37e9a4d5f1a5cdc6061155191f45c7aa8e77065",
+      "live.py": "dfeccc3f8f60fa3f3e63ecb847e95d533fbabcbf99a36e05f99725d7e8c2776f",
+      "save.py": "b9e27c78aafabc36921169054c9ab7bd96b85c27ba8ebdcc8eadd37311a7e365",
+      "battles.sh": "93ad37139297148cc7edbfd9622d4eac727bfffc5f6f467d989682f3903f9cbf",
+      "ckpt.sh": "b569de91faa5c8f2e4f369c383faf5ed19c85c6aa27931ad1448c96c4c9c4667",
+      "env.sh": "7d92df8ba0a4e8ad9093312eeb2f42c6e2871bbd6083783b40c89d3fdf4cbf53",
+      "walk.sh": "beebfe5f9867220e93e90eb7b62ec736d2890d7f164e69ae00395335c4238788"
+    },
+    "recorded_inputs": {
+      "ds-aura-marle-tokens.txt": "x:8 none:120 right:6 none:20 right:6 none:20 a:8 none:90 r:6 none:40 r:6 none:40 a:8 none:60 right:6 none:30 right:6 none:30 a:8 none:120 shot b:8 none:60 b:8 none:60 b:8 none:60 b:8 none:90",
+      "ds-save-tokens.txt": "x:8 none:120 down:6 right:6 none:12 right:6 a:6 none:120 a:6 none:120 left:6 none:6 a:6 none:240",
+      "snes-save-tokens.txt": "x:2 none:60 left:2 none:2 a:2 none:60 a:2 none:30 a:2 none:180 b:2 none:30 b:2 none:90"
+    },
+    "battle": "cycle.py: from world (35,30) enter Guardia Forest (map 77) north, walk the recorded approach into the three-Roly-Rider encounter at field tile (9.5,12.25), ordinary A-attack pulses until Crono's EXP changes (captured), fixed teardown, closed-loop walk back to field (18.5,3) and out to the world map. Every battle took 35-46 pulses; all awards were 15 EXP and 6 TP to each active member and 120 G, no item.",
+    "healing": "Before each origin's prebattle checkpoint: SNES one Tonic on Marle (28 -> 78 HP); DS three Potions (Crono 67 -> 117, Lucca 56 -> 106, Marle 76 -> 109). After Aura was learned, DS field-menu Aura on Marle (only current HP/MP change): native DS after the mid checkpoint (50 -> 109 HP, MP 14 -> 13) and direct SNES->DS after the aura checkpoint (55 -> 109, MP 12 -> 11). No other healing; no member was KO'd.",
+    "snes_writer_template": {
+      "path": "local-data/runtime-probe/marle-growth-20260930/inputs/snes-prebattle-allslots-template.srm",
+      "sha256": "fe7ffdf824a6bb4005730d06e7aa86805679e0742b05a631e981775d01dd26f3",
+      "built_from": "local-data/runtime-probe/marle-growth-20260930/snes-n1/frozen/prebattle.srm",
+      "method": "Isolated session snes-template2 booted the native SNES prebattle save and made ordinary world-menu saves to slot 2, slot 3, then slot 1 (save counts 13, 14, 15; last-saved slot byte 1FE0 = 0, so the title cursor defaults to slot 1). SAVE_FILES flush via flush_template.py; all three checksums valid. Slot 1 differs from the native prebattle only by the later ordinary save.",
+      "record": "local-data/runtime-probe/marle-growth-20260930/inputs/snes-prebattle-allslots-template.json"
+    },
+    "ds_writer_template": "local-data/runtime-probe/marle-growth-20260930/ds-n1/frozen/prebattle.sav"
+  },
+  "routes": {
+    "native_snes": {
+      "start": "local-data/runtime-probe/marle-growth-20260930/inputs/snes-native-start.srm",
+      "checkpoints": {
+        "prebattle": {
+          "path": "local-data/runtime-probe/marle-growth-20260930/snes-n1/frozen/prebattle.srm",
+          "sha256": "07d12e55201dc8a29f2990aca4eb567c2764b3b197cb47797ae32a3a9bd822e0",
+          "save_count": 12
+        },
+        "aura": {
+          "path": "local-data/runtime-probe/marle-growth-20260930/snes-n2/frozen/aura.srm",
+          "sha256": "faa09a97c55711decd74e8f94e1f1c40c88e010ac493174f365e7f3640fd1457",
+          "save_count": 13
+        },
+        "growth": {
+          "path": "local-data/runtime-probe/marle-growth-20260930/snes-n3/frozen/growth.srm",
+          "sha256": "586880fb1bd5e8046c4b1c68d2eb9ea19f70fec382a7765d9a7dc059b7bf86b9",
+          "save_count": 14
+        },
+        "post": {
+          "path": "local-data/runtime-probe/marle-growth-20260930/snes-n4/frozen/post.srm",
+          "sha256": "cf4faee0b372a0e01f29fd5349bc0b9227d7807b2231666c1eb48e643ba4f489",
+          "save_count": 15
+        }
+      },
+      "battles": "1-2 aura, 3-7 growth, 8 post"
+    },
+    "native_ds": {
+      "start": "local-data/runtime-probe/marle-growth-20260930/inputs/ds-native-start.sav",
+      "checkpoints": {
+        "prebattle": {
+          "path": "local-data/runtime-probe/marle-growth-20260930/ds-n1/frozen/prebattle.sav",
+          "sha256": "ec37e6b11c58a3dea22ae3eebbd314681c67dea9fdd0f1838e6c863a1de01bc1",
+          "save_count": 12
+        },
+        "aura": {
+          "path": "local-data/runtime-probe/marle-growth-20260930/ds-n2b/frozen/aura.sav",
+          "sha256": "fad63a93879d17ece23156ca28621ac77f3e1e3d0cfb457cc6b4ba85674dcb35",
+          "save_count": 13
+        },
+        "mid": {
+          "path": "local-data/runtime-probe/marle-growth-20260930/ds-n3/frozen/mid.sav",
+          "sha256": "0c3e8dfe589528e3b25a40d59a9cfb1dc9fa67c599c776b7bb22f424fcde66fb",
+          "save_count": 14
+        },
+        "growth": {
+          "path": "local-data/runtime-probe/marle-growth-20260930/ds-n4/frozen/growth.sav",
+          "sha256": "d3862d8e779404f05296cafc83253a268984af2087a500ae6519674176e6b817",
+          "save_count": 15
+        },
+        "post": {
+          "path": "local-data/runtime-probe/marle-growth-20260930/ds-n5/frozen/post.sav",
+          "sha256": "ce69db4af7f1d1e717f24da7dace609f9f7c1194bd3a7800297badf8a82bbd9b",
+          "save_count": 16
+        }
+      },
+      "battles": "1-2 aura, 3-6 mid, 7-11 growth, 12 post"
+    },
+    "direct_snes_to_ds": {
+      "conversion": "marle-growth-native-snes-to-ds",
+      "checkpoints": {
+        "immediate": {
+          "path": "local-data/runtime-probe/marle-growth-20260930/ds-d1/frozen/immediate.sav",
+          "sha256": "2bbccf79057838033f3b7fe906d697fc4b78ee50a876af9b9faa7643c45484b0",
+          "save_count": 13
+        },
+        "aura": {
+          "path": "local-data/runtime-probe/marle-growth-20260930/ds-d2/frozen/aura.sav",
+          "sha256": "aed49b08da7f5051f4831826b154d8ca85f150bc4f59c20a549233f7e97d581c",
+          "save_count": 14
+        },
+        "growth": {
+          "path": "local-data/runtime-probe/marle-growth-20260930/ds-d3/frozen/growth.sav",
+          "sha256": "51afcfe4601c854133bf89a185a9f76f43a600f6ab9dc2c310fc7d4e9020b2af",
+          "save_count": 15
+        }
+      },
+      "battles": "1-2 aura, 3-7 growth"
+    },
+    "direct_ds_to_snes": {
+      "conversion": "marle-growth-native-ds-to-snes",
+      "checkpoints": {
+        "immediate": {
+          "path": "local-data/runtime-probe/marle-growth-20260930/snes-d1/frozen/immediate.srm",
+          "sha256": "67abf5f8d13f8157f95184fcbc4db1ee50af27ff8c1137484e3191654ae81689",
+          "save_count": 13
+        },
+        "aura": {
+          "path": "local-data/runtime-probe/marle-growth-20260930/snes-d2/frozen/aura.srm",
+          "sha256": "2636594775fc8ffd3fa83e6e8cf9a76d0ec439a1dd5c10b99ee376066eecc2a9",
+          "save_count": 14
+        },
+        "mid": {
+          "path": "local-data/runtime-probe/marle-growth-20260930/snes-d3/frozen/mid.srm",
+          "sha256": "f82aa9f2a33ebe9fdc72ddc2af924244fd92859f028a5fb111f9ec5afbc88472",
+          "save_count": 15
+        },
+        "growth": {
+          "path": "local-data/runtime-probe/marle-growth-20260930/snes-d4/frozen/growth.srm",
+          "sha256": "890176a4b1ce4b943bcba12e2a5e58ead8922afff46d3eca2e36862ccfe53cb1",
+          "save_count": 16
+        }
+      },
+      "battles": "1-2 aura, 3-6 mid, 7-11 growth"
+    },
+    "return_to_snes": {
+      "conversion": "marle-growth-played-ds-return-to-snes",
+      "source": "direct_snes_to_ds growth (actual DS game save)",
+      "checkpoints": {
+        "immediate": {
+          "path": "local-data/runtime-probe/marle-growth-20260930/snes-r1/frozen/immediate.srm",
+          "sha256": "3d375ca8ad2c7d41d1c6f96e2b78b86ff55a55acf010300e25039a771b932677",
+          "save_count": 16
+        },
+        "post": {
+          "path": "local-data/runtime-probe/marle-growth-20260930/snes-r2/frozen/post.srm",
+          "sha256": "647e6de51f8a68bb6e938a872f3f097dc3e4eb05cfff13b4c16d51bb016de4dd",
+          "save_count": 17
+        }
+      },
+      "battles": "8"
+    },
+    "return_to_ds": {
+      "conversion": "marle-growth-played-snes-return-to-ds",
+      "source": "direct_ds_to_snes growth (actual SNES game save)",
+      "checkpoints": {
+        "immediate": {
+          "path": "local-data/runtime-probe/marle-growth-20260930/ds-r1/frozen/immediate.sav",
+          "sha256": "af40ff81128866dbf9c5fade45cb3c3a76a43f61c424162014745dbe405e521a",
+          "save_count": 17
+        },
+        "post": {
+          "path": "local-data/runtime-probe/marle-growth-20260930/ds-r2/frozen/post.sav",
+          "sha256": "56b5f82ea6960f536de0d762c3fb3a941c5297941508d371386ed38bdf70a032",
+          "save_count": 18
+        }
+      },
+      "battles": "12"
+    }
+  },
+  "observations": {
+    "marle_growth": "Every growth and post checkpoint (8 saves): Marle level 6, max HP 120, max MP 22, base power 3, stamina 9, speed 8, hit 9, evade 7, magic 12, magic defense 16, defense 17, equipment unchanged. Countdown 210 after SNES-origin battle 7 (award 15 against countdown 5, remainder 10) and 215 after DS-origin battle 11 (award 15 against 10, remainder 5), as declared; the level was decided by the saved countdown, not by total EXP (SNES level 6 at total 432, DS at 436).",
+    "aura": "Battle 2 on every route: Marle learned Aura (count 1, mask 80), Aura Whirl was learned (dual group 0 mask 80), total TP 13 and countdown 41. The countdown confirms the double subtraction of the award after a learning battle (50 - 3 overflow - 6 award).",
+    "other_thresholds": "SNES origin: Lucca Hypno Wave at battle 4 and Crono's second technique at battle 7, both countdowns 0 (magic-gated next). DS origin: Crono level 6 at battle 3 (max HP 135, max MP 18, 12/16/12/9/9/7/10, attack 19, defense 24), Lucca level 6 at battle 4 (127, 22, 3/10/6/10/8/13/15, defense 23), Lucca second technique at battle 6, Crono at 8 and Marle's second (Provoke/Allure) at 9, each countdown 0. No other dual or triple technique appeared.",
+    "prediction_check": {
+      "file": "local-data/runtime-probe/marle-growth-20260930/prediction-check.json",
+      "checkpoints": 16,
+      "passed": 16,
+      "note": "Every aura, mid, growth, immediate-return and post checkpoint matches the amended contract's level, EXP, countdowns, TP, technique counts, gold deltas and Marle level-6 values."
+    },
+    "determinism": "The abandoned DS session ds-n2 and its replacement ds-n2b ran the same first two battles from the same frozen save with identical pulse counts (41, 44), HP and rewards."
+  },
+  "comparisons": {
+    "file": "local-data/runtime-probe/marle-growth-20260930/route-comparisons.json",
+    "fields": "All decoded Crono/Marle/Lucca fields except current HP/MP, gold, techniques and the ordinary bag (SNES equipment and bag IDs via the repository crosswalk).",
+    "results": [
+      {
+        "label": "direct SNES->DS immediate vs native SNES prebattle",
+        "equal_except_current_hp_mp": true,
+        "differences": []
+      },
+      {
+        "label": "direct SNES->DS aura vs native SNES aura",
+        "equal_except_current_hp_mp": true,
+        "differences": []
+      },
+      {
+        "label": "direct SNES->DS growth vs native SNES growth",
+        "equal_except_current_hp_mp": true,
+        "differences": []
+      },
+      {
+        "label": "direct DS->SNES immediate vs native DS prebattle",
+        "equal_except_current_hp_mp": true,
+        "differences": []
+      },
+      {
+        "label": "direct DS->SNES aura vs native DS aura",
+        "equal_except_current_hp_mp": true,
+        "differences": []
+      },
+      {
+        "label": "direct DS->SNES mid vs native DS mid",
+        "equal_except_current_hp_mp": true,
+        "differences": []
+      },
+      {
+        "label": "direct DS->SNES growth vs native DS growth",
+        "equal_except_current_hp_mp": true,
+        "differences": []
+      },
+      {
+        "label": "return to SNES immediate vs played DS growth (source)",
+        "equal_except_current_hp_mp": true,
+        "differences": []
+      },
+      {
+        "label": "return to SNES post vs native SNES post",
+        "equal_except_current_hp_mp": true,
+        "differences": []
+      },
+      {
+        "label": "return to DS immediate vs played SNES growth (source)",
+        "equal_except_current_hp_mp": true,
+        "differences": []
+      },
+      {
+        "label": "return to DS post vs native DS post",
+        "equal_except_current_hp_mp": true,
+        "differences": []
+      },
+      {
+        "label": "native DS growth vs native SNES growth (independent histories)",
+        "equal_except_current_hp_mp": false,
+        "differences": [
+          "Crono.exp: played 529 origin 546",
+          "Crono.next_level_exp: played 91 origin 74",
+          "Crono.total_tp: played 114 origin 98",
+          "Marle.exp: played 436 origin 432",
+          "Marle.next_level_exp: played 215 origin 210",
+          "Marle.total_tp: played 67 origin 43",
+          "Marle.next_tech_tp: played 0 origin 11",
+          "Lucca.exp: played 510 origin 537",
+          "Lucca.next_level_exp: played 110 origin 83",
+          "Lucca.total_tp: played 102 origin 89",
+          "gold: played 4534 origin 4555",
+          "techs: played {'counts': [2, 2, 2, 2, 2, 0, 3], 'single_masks': [192, 192, 192, 192, 192, 0, 224], 'dual_masks': [128, 128, 0, 128, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 'triple_masks': [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 'magic_access_mask': 0} origin {'counts': [2, 1, 2, 2, 2, 0, 3], 'single_masks': [192, 128, 192, 192, 192, 0, 224], 'dual_masks': [128, 128, 0, 128, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 'triple_masks': [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 'magic_access_mask': 0}",
+          "bag: played {'0x1': 1, '0x4001': 1, '0x400b': 3, '0x5007': 1} origin {'0x5007': 1, '0x400c': 1, '0x1': 1, '0x400b': 3}"
+        ]
+      }
+    ]
+  },
+  "conversion_validation": {
+    "manifest": "data/marle_growth_transport_cases.json",
+    "report": {
+      "path": "local-data/runtime-probe/marle-growth-20260930/transport-report.json",
+      "sha256": "02262d96991ec0fdda16126ae84957f60f225aa777f0a23c7b75b9264d6dea0a"
+    },
+    "passed": true,
+    "note": "Checker outputs are byte-identical to the CLI outputs that were played (2d097e1d, 550848aa, 3cebc32d, 078aae21)."
+  },
+  "reload_validation": {
+    "manifest": "data/marle_growth_reload_cases.json",
+    "report": "data/marle_growth_reload_validation.json",
+    "cases": 27,
+    "fresh_reload_pairs": 21,
+    "initial_loads": 6,
+    "regions": 284,
+    "exact": 270,
+    "expected_differences": "14 DS character regions with the eight reviewed triples from data/character_boost_reload_cases.json"
+  },
+  "failed_attempts": [
+    "Declared south plan: native SNES walked from the castle into the forest and probed the north and east field areas (up to field tile (38.6,27.9)) without finding the path to the south exit and the Truce Inn; one Roly Rider encounter at (9.25,12.25) was fled with L+R (EXP, TP, gold and bag verified unchanged). The schedule was amended before any checkpoint save or scheduled battle (contract amendment 1).",
+    "DS ds-n2: after battle 2 the fixed exit tokens were blocked at field (10.5,6.4) because the post-battle leader position differed; the chained world-save inputs then ran in the forest and opened the Party menu (order unchanged, 00 02 01). rt freeze refused (save count unchanged). The session was stopped and the prebattle save reloaded as ds-n2b; the exit became closed-loop (cycle.py; the fixed-token version is kept as cycle_v1.py and was used for native SNES battles 1-8) and saves became guarded by save.py.",
+    "First SNES template session (snes-template): the three in-game saves were not flushed before rt stop, so the file stayed identical to its input; rebuilt in snes-template2 with a SAVE_FILES flush.",
+    "One rt press with a zsh $(cat tokens) argument was refused as a single malformed token before any step."
+  ],
+  "limits": [
+    "One Marle level threshold (5 to 6) and her first technique; later levels and techniques remain open.",
+    "Rewards come from one north-forest encounter; other encounters and KO handling remain open.",
+    "Current HP/MP differ by route and are not compared; field Aura healing is route-specific.",
+    "The native DS and SNES histories are independent; direct routes are compared with their source platform's native checkpoints.",
+    "Player-state profiles preserve destination progression, location, keys and events; no new ownership follows from this block."
+  ]
+}

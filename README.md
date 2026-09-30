@@ -12,8 +12,9 @@ ordinary inventory have implemented transport. Recorded US save families also
 have narrow opt-in Cathedral, rescue, cat/candy-history and Silver Points profiles.
 Gameplay validation covers several early-game continuations and actual return
 trips. The latest blocks completed Crono's permanent strength boost through
-levels 3/4, Lucca's level 3 → 4 growth with a two-character armor exchange, and
-both cat/candy actual return orders.
+levels 3/4, Lucca's level 3 → 4 growth with a two-character armor exchange,
+Marle's level 5 → 6 growth with her first technique, and both cat/candy actual
+return orders.
 
 Broader character behavior, household dependencies, later campaign progression
 and independent release acceptance remain open. Passing file checks or loading a

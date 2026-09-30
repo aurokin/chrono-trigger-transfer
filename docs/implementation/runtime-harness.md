@@ -59,7 +59,7 @@ rt stop local-data/runtime-probe/<exp>/ds-native-reload
 | `freeze` | Flushes the save. Keeps a copy only if the selected slot's checksum is valid, its save count advanced by exactly one since the previous freeze (or since the input), the other slots are unchanged, and the file is stable. |
 | `compare` | Compares a capture with a save slot using the offline reload checker, with no expected differences. |
 | `reload` | Stops the parent and starts a child session from the frozen bytes. The child records its parent, then launches and boots (also accepting `--boot-tokens`). |
-| `stop` / `reap` | `stop` terminates only a process whose command line names this session's config, then verifies that caffeinate and the port were released. `reap` retires the record of a process that has already exited and states why. |
+| `stop` / `reap` | `stop` flushes cartridge saves, then terminates only a process whose command line names this session's config, then verifies that caffeinate and the port were released. `reap` retires the record of a process that has already exited and states why. |
 | `status` | Reports ownership, whether the process is alive and whether the port is free, and adds the emulator status while it runs. |
 
 Exit status is 0 for success and 1 for a failed command or precondition. A 2

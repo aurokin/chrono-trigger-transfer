@@ -1,0 +1,4219 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "marle-growth-snes-n1",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/marle-growth-20260930/inputs/snes-native-start.srm",
+        "sha256": "677a2b39471ebf35b2b3bbd162c4504baa8ad1f9ce82e13393be7b838e78448f",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-n1/captures/boot-0/location.bin",
+            "sha256": "961be9140656ebe75a5fe2d5a7e646f854f1856d39cf120cab1b42ea1744ec1e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-n1/captures/boot-0/inventory.bin",
+            "sha256": "187641964be25ed42edd3dede923a959738d045d7dde0bf43a80ecf5ca4df7b3"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-n1/captures/boot-0/characters.bin",
+            "sha256": "1727d0ec44d2b7e6daa842c8762e57a5bc3505d8cfdf9cbdb40121d37fa80991"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-n1/captures/boot-0/roster.bin",
+            "sha256": "b259768124fda2cc817655d95cd82c4179c00807332f9740d39dbe5e2be12d76"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-n1/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-n1/captures/boot-0/events.bin",
+            "sha256": "f5d1085dcf944851c547c48f5fbb92543a8b61afdb2ac739d64e166bf8d41ab4"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-n1/captures/boot-0/gold.bin",
+            "sha256": "ce04370e76c59b5b1d4a0f75c02cb0278f4d2405e6bfcdd82371d5a5de7af97e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-n1/captures/boot-0/names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-n1/captures/boot-0/techs.bin",
+            "sha256": "89c4c55dbfc0f822fbe74f204975a01b9605305219d396191951801ad516fc64"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-n1/captures/boot-0/save_count.bin",
+            "sha256": "e7cf46a078fed4fafd0b5e3aff144802b853f8ae459a4f0c14add3314b7cc3a6"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "initial load of an existing or converted save",
+        "session": "local-data/runtime-probe/marle-growth-20260930/snes-n1",
+        "parent": null
+      }
+    },
+    {
+      "id": "marle-growth-snes-n2",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/marle-growth-20260930/snes-n1/frozen/prebattle.srm",
+        "sha256": "07d12e55201dc8a29f2990aca4eb567c2764b3b197cb47797ae32a3a9bd822e0",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-n2/captures/boot-0/location.bin",
+            "sha256": "d41d4e8d6d1a94dac30c927c5b21d7c7e29328045f76976f3bf60c81cc873d6f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-n2/captures/boot-0/inventory.bin",
+            "sha256": "701fc9b09b066eb7f639da3c6c859afed64b7ac2961b1630c125b127079419d0"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-n2/captures/boot-0/characters.bin",
+            "sha256": "34947e97ee3abfddcf79ed1ee8622cd34b1882d2c8f096210fff3b6f272bd2d5"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-n2/captures/boot-0/roster.bin",
+            "sha256": "b259768124fda2cc817655d95cd82c4179c00807332f9740d39dbe5e2be12d76"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-n2/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-n2/captures/boot-0/events.bin",
+            "sha256": "82a8a3e85476b7aed64a21008e1c5520420ed5bb066ed5ce67b4b18c19c25b0f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-n2/captures/boot-0/gold.bin",
+            "sha256": "ce04370e76c59b5b1d4a0f75c02cb0278f4d2405e6bfcdd82371d5a5de7af97e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-n2/captures/boot-0/names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-n2/captures/boot-0/techs.bin",
+            "sha256": "89c4c55dbfc0f822fbe74f204975a01b9605305219d396191951801ad516fc64"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-n2/captures/boot-0/save_count.bin",
+            "sha256": "ef6cbd2161eaea7943ce8693b9824d23d1793ffb1c0fca05b600d3899b44c977"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/marle-growth-20260930/snes-n2",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/marle-growth-20260930/snes-n1",
+          "frozen": "prebattle",
+          "sha256": "07d12e55201dc8a29f2990aca4eb567c2764b3b197cb47797ae32a3a9bd822e0"
+        }
+      }
+    },
+    {
+      "id": "marle-growth-snes-n3",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/marle-growth-20260930/snes-n2/frozen/aura.srm",
+        "sha256": "faa09a97c55711decd74e8f94e1f1c40c88e010ac493174f365e7f3640fd1457",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-n3/captures/boot-0/location.bin",
+            "sha256": "d41d4e8d6d1a94dac30c927c5b21d7c7e29328045f76976f3bf60c81cc873d6f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-n3/captures/boot-0/inventory.bin",
+            "sha256": "701fc9b09b066eb7f639da3c6c859afed64b7ac2961b1630c125b127079419d0"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-n3/captures/boot-0/characters.bin",
+            "sha256": "1cba53191cdd457d1e7c8bc896919f78e837b5e4184306b293838f1b75af159d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-n3/captures/boot-0/roster.bin",
+            "sha256": "b259768124fda2cc817655d95cd82c4179c00807332f9740d39dbe5e2be12d76"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-n3/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-n3/captures/boot-0/events.bin",
+            "sha256": "9f17a706844dd3468642fde6c842ffd80f417cb2b83a99b0eb4fb37063fef424"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-n3/captures/boot-0/gold.bin",
+            "sha256": "9f4071e19c2f3462a79856fad53273bd01cde50132f862b59f3150a81e31b6e4"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-n3/captures/boot-0/names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-n3/captures/boot-0/techs.bin",
+            "sha256": "d03a2f14caa76a9073418e87bcf85c428f96f130e8c4c5abf6c29a6947c11dfb"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-n3/captures/boot-0/save_count.bin",
+            "sha256": "9d1e0e2d9459d06523ad13e28a4093c2316baafe7aec5b25f30eba2e113599c4"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/marle-growth-20260930/snes-n3",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/marle-growth-20260930/snes-n2",
+          "frozen": "aura",
+          "sha256": "faa09a97c55711decd74e8f94e1f1c40c88e010ac493174f365e7f3640fd1457"
+        }
+      }
+    },
+    {
+      "id": "marle-growth-snes-n4",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/marle-growth-20260930/snes-n3/frozen/growth.srm",
+        "sha256": "586880fb1bd5e8046c4b1c68d2eb9ea19f70fec382a7765d9a7dc059b7bf86b9",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-n4/captures/boot-0/location.bin",
+            "sha256": "d41d4e8d6d1a94dac30c927c5b21d7c7e29328045f76976f3bf60c81cc873d6f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-n4/captures/boot-0/inventory.bin",
+            "sha256": "701fc9b09b066eb7f639da3c6c859afed64b7ac2961b1630c125b127079419d0"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-n4/captures/boot-0/characters.bin",
+            "sha256": "9d8e6be4221314cedb4c12659be16876ed3c10aae5a892fae59d6ece2f753ca8"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-n4/captures/boot-0/roster.bin",
+            "sha256": "b259768124fda2cc817655d95cd82c4179c00807332f9740d39dbe5e2be12d76"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-n4/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-n4/captures/boot-0/events.bin",
+            "sha256": "9f17a706844dd3468642fde6c842ffd80f417cb2b83a99b0eb4fb37063fef424"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-n4/captures/boot-0/gold.bin",
+            "sha256": "bb7c258f5235cc170e7b1f3b65d6ba23456ee342a2ff3da359552904e2363bac"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-n4/captures/boot-0/names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-n4/captures/boot-0/techs.bin",
+            "sha256": "3ec142a1ecf99b937ecc4dfac7ea3d150f92ca6e1290f49652171a4acb6f08c2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-n4/captures/boot-0/save_count.bin",
+            "sha256": "4d7b3ef7300acf70c892d8327db8272f54434adbc61a4e130a563cb59a0d0f47"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/marle-growth-20260930/snes-n4",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/marle-growth-20260930/snes-n3",
+          "frozen": "growth",
+          "sha256": "586880fb1bd5e8046c4b1c68d2eb9ea19f70fec382a7765d9a7dc059b7bf86b9"
+        }
+      }
+    },
+    {
+      "id": "marle-growth-snes-n5",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/marle-growth-20260930/snes-n4/frozen/post.srm",
+        "sha256": "cf4faee0b372a0e01f29fd5349bc0b9227d7807b2231666c1eb48e643ba4f489",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-n5/captures/boot-0/location.bin",
+            "sha256": "d41d4e8d6d1a94dac30c927c5b21d7c7e29328045f76976f3bf60c81cc873d6f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-n5/captures/boot-0/inventory.bin",
+            "sha256": "701fc9b09b066eb7f639da3c6c859afed64b7ac2961b1630c125b127079419d0"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-n5/captures/boot-0/characters.bin",
+            "sha256": "222a5d00170b5decf9e310de387c1a34cc4402bbacab67e23d1bbe3dd89e6898"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-n5/captures/boot-0/roster.bin",
+            "sha256": "b259768124fda2cc817655d95cd82c4179c00807332f9740d39dbe5e2be12d76"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-n5/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-n5/captures/boot-0/events.bin",
+            "sha256": "9f17a706844dd3468642fde6c842ffd80f417cb2b83a99b0eb4fb37063fef424"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-n5/captures/boot-0/gold.bin",
+            "sha256": "fd92beb6bb528d7e18e66ed6a46cb2087593ec83acaeab05810b681276414ea9"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-n5/captures/boot-0/names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-n5/captures/boot-0/techs.bin",
+            "sha256": "3ec142a1ecf99b937ecc4dfac7ea3d150f92ca6e1290f49652171a4acb6f08c2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-n5/captures/boot-0/save_count.bin",
+            "sha256": "dc0e9c3658a1a3ed1ec94274d8b19925c93e1abb7ddba294923ad9bde30f8cb8"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/marle-growth-20260930/snes-n5",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/marle-growth-20260930/snes-n4",
+          "frozen": "post",
+          "sha256": "cf4faee0b372a0e01f29fd5349bc0b9227d7807b2231666c1eb48e643ba4f489"
+        }
+      }
+    },
+    {
+      "id": "marle-growth-ds-n1",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/marle-growth-20260930/inputs/ds-native-start.sav",
+        "sha256": "09f564d51c75ba6ef4fc0612955a5dc0d21951516e45a49b90711edda78e6eca",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n1/captures/boot-0/events.bin",
+            "sha256": "222503686c631b432bb9e1843a5e5af876dc24938ad7fbcabbd7c5f235065bf6"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n1/captures/boot-0/locals.bin",
+            "sha256": "25056d5c88a903cc3f67fb4d2f03e440418139681d1b3f9b5ff71af8ec974fc9"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n1/captures/boot-0/location_primary.bin",
+            "sha256": "6febba3c40b84ac7f88c50384c19a2f2f3eeda5bc8f7bbe3e720173a53cb793c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n1/captures/boot-0/location_secondary.bin",
+            "sha256": "566087de31eb0f6e72df1c4b982ece6da9745f96f31b7fcbef6542f1ac1f2da5"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n1/captures/boot-0/location_tertiary.bin",
+            "sha256": "b9de201ec4eddf7fa8694be8b0086f2d8647563c1ea7454ca9bd3e677f89648e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n1/captures/boot-0/roster_joined.bin",
+            "sha256": "96f5045ac544bec86092dbf4c5a2e755a02b2829097b3f9b8a6b410875de112f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n1/captures/boot-0/inventory.bin",
+            "sha256": "8d0c9160c5d95e917604b1431f53dba1458c890d79ea7ebdf3cff20d6a86016b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n1/captures/boot-0/gold.bin",
+            "sha256": "f5efec3d3c2a170cf76cc2dbe626ff1469735628995b56f54af09eb77a582c94"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n1/captures/boot-0/characters.bin",
+            "sha256": "be9a21ee6667955f7167c7a96f965830e5a3e40d3d30d11052684f4c6b8b23f2"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n1/captures/boot-0/names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n1/captures/boot-0/techs.bin",
+            "sha256": "89c4c55dbfc0f822fbe74f204975a01b9605305219d396191951801ad516fc64"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "initial load of an existing or converted save",
+        "session": "local-data/runtime-probe/marle-growth-20260930/ds-n1",
+        "parent": null
+      }
+    },
+    {
+      "id": "marle-growth-ds-n2",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/marle-growth-20260930/ds-n1/frozen/prebattle.sav",
+        "sha256": "ec37e6b11c58a3dea22ae3eebbd314681c67dea9fdd0f1838e6c863a1de01bc1",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n2/captures/boot-0/events.bin",
+            "sha256": "222503686c631b432bb9e1843a5e5af876dc24938ad7fbcabbd7c5f235065bf6"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n2/captures/boot-0/locals.bin",
+            "sha256": "25056d5c88a903cc3f67fb4d2f03e440418139681d1b3f9b5ff71af8ec974fc9"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n2/captures/boot-0/location_primary.bin",
+            "sha256": "b5e1ef55fa2158ea434bba402536464813e20100fbd9ac4681ce54c6bcd8ef52"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n2/captures/boot-0/location_secondary.bin",
+            "sha256": "566087de31eb0f6e72df1c4b982ece6da9745f96f31b7fcbef6542f1ac1f2da5"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n2/captures/boot-0/location_tertiary.bin",
+            "sha256": "b9de201ec4eddf7fa8694be8b0086f2d8647563c1ea7454ca9bd3e677f89648e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n2/captures/boot-0/roster_joined.bin",
+            "sha256": "96f5045ac544bec86092dbf4c5a2e755a02b2829097b3f9b8a6b410875de112f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n2/captures/boot-0/inventory.bin",
+            "sha256": "4736cddb3959bab1bae7526eb460738c73370c804fd222e84fc999959f76d37e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n2/captures/boot-0/gold.bin",
+            "sha256": "f5efec3d3c2a170cf76cc2dbe626ff1469735628995b56f54af09eb77a582c94"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n2/captures/boot-0/characters.bin",
+            "sha256": "d77738f2b43d2a13086e1a2872896a737a928e6522949ab558e608c92beda38c"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n2/captures/boot-0/names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n2/captures/boot-0/techs.bin",
+            "sha256": "89c4c55dbfc0f822fbe74f204975a01b9605305219d396191951801ad516fc64"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload (session later abandoned after a failed exit; see failed attempts)",
+        "session": "local-data/runtime-probe/marle-growth-20260930/ds-n2",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/marle-growth-20260930/ds-n1",
+          "frozen": "prebattle",
+          "sha256": "ec37e6b11c58a3dea22ae3eebbd314681c67dea9fdd0f1838e6c863a1de01bc1"
+        }
+      }
+    },
+    {
+      "id": "marle-growth-ds-n2b",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/marle-growth-20260930/ds-n1/frozen/prebattle.sav",
+        "sha256": "ec37e6b11c58a3dea22ae3eebbd314681c67dea9fdd0f1838e6c863a1de01bc1",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n2b/captures/boot-0/events.bin",
+            "sha256": "222503686c631b432bb9e1843a5e5af876dc24938ad7fbcabbd7c5f235065bf6"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n2b/captures/boot-0/locals.bin",
+            "sha256": "25056d5c88a903cc3f67fb4d2f03e440418139681d1b3f9b5ff71af8ec974fc9"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n2b/captures/boot-0/location_primary.bin",
+            "sha256": "b5e1ef55fa2158ea434bba402536464813e20100fbd9ac4681ce54c6bcd8ef52"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n2b/captures/boot-0/location_secondary.bin",
+            "sha256": "566087de31eb0f6e72df1c4b982ece6da9745f96f31b7fcbef6542f1ac1f2da5"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n2b/captures/boot-0/location_tertiary.bin",
+            "sha256": "b9de201ec4eddf7fa8694be8b0086f2d8647563c1ea7454ca9bd3e677f89648e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n2b/captures/boot-0/roster_joined.bin",
+            "sha256": "96f5045ac544bec86092dbf4c5a2e755a02b2829097b3f9b8a6b410875de112f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n2b/captures/boot-0/inventory.bin",
+            "sha256": "4736cddb3959bab1bae7526eb460738c73370c804fd222e84fc999959f76d37e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n2b/captures/boot-0/gold.bin",
+            "sha256": "f5efec3d3c2a170cf76cc2dbe626ff1469735628995b56f54af09eb77a582c94"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n2b/captures/boot-0/characters.bin",
+            "sha256": "d77738f2b43d2a13086e1a2872896a737a928e6522949ab558e608c92beda38c"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n2b/captures/boot-0/names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n2b/captures/boot-0/techs.bin",
+            "sha256": "89c4c55dbfc0f822fbe74f204975a01b9605305219d396191951801ad516fc64"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload (second fresh reload of the same frozen prebattle save)",
+        "session": "local-data/runtime-probe/marle-growth-20260930/ds-n2b",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/marle-growth-20260930/ds-n1",
+          "frozen": "prebattle",
+          "sha256": "ec37e6b11c58a3dea22ae3eebbd314681c67dea9fdd0f1838e6c863a1de01bc1"
+        }
+      }
+    },
+    {
+      "id": "marle-growth-ds-n3",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/marle-growth-20260930/ds-n2b/frozen/aura.sav",
+        "sha256": "fad63a93879d17ece23156ca28621ac77f3e1e3d0cfb457cc6b4ba85674dcb35",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n3/captures/boot-0/events.bin",
+            "sha256": "d4cde2f1b3633ed4931ea37654bdbebefb099f6915da458b233aaa02d0645566"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n3/captures/boot-0/locals.bin",
+            "sha256": "0aba33ffefa4a38d3e530f1dc6848ef404071cf0ca726c065f2cde7701ea5c12"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n3/captures/boot-0/location_primary.bin",
+            "sha256": "24bc77eab9976dd9ed9f7641fe7141f2a7aae5996cec10ef4d0bf79f0307df4c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n3/captures/boot-0/location_secondary.bin",
+            "sha256": "7f1ec6807710dfe57d5a4da0e46bf92e261a0907f9fd29bebe24aa891da65bba"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n3/captures/boot-0/location_tertiary.bin",
+            "sha256": "4efc02eae35c5e01751600b1af43fd53222950b0fe4a0aa62f1f10ff7602bd2f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n3/captures/boot-0/roster_joined.bin",
+            "sha256": "96f5045ac544bec86092dbf4c5a2e755a02b2829097b3f9b8a6b410875de112f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n3/captures/boot-0/inventory.bin",
+            "sha256": "4736cddb3959bab1bae7526eb460738c73370c804fd222e84fc999959f76d37e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n3/captures/boot-0/gold.bin",
+            "sha256": "582cb24f5296b439228978bae31e1b55e2eafb8409983ef9aa1fb8b2eb097ecf"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n3/captures/boot-0/characters.bin",
+            "sha256": "9ab7c14d1a396450040ef8253eb67be5708f3f097b0936a3467666e4fd7bd24d"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n3/captures/boot-0/names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n3/captures/boot-0/techs.bin",
+            "sha256": "d03a2f14caa76a9073418e87bcf85c428f96f130e8c4c5abf6c29a6947c11dfb"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/marle-growth-20260930/ds-n3",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/marle-growth-20260930/ds-n2b",
+          "frozen": "aura",
+          "sha256": "fad63a93879d17ece23156ca28621ac77f3e1e3d0cfb457cc6b4ba85674dcb35"
+        }
+      }
+    },
+    {
+      "id": "marle-growth-ds-n4",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/marle-growth-20260930/ds-n3/frozen/mid.sav",
+        "sha256": "0c3e8dfe589528e3b25a40d59a9cfb1dc9fa67c599c776b7bb22f424fcde66fb",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n4/captures/boot-0/events.bin",
+            "sha256": "d4cde2f1b3633ed4931ea37654bdbebefb099f6915da458b233aaa02d0645566"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n4/captures/boot-0/locals.bin",
+            "sha256": "0aba33ffefa4a38d3e530f1dc6848ef404071cf0ca726c065f2cde7701ea5c12"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n4/captures/boot-0/location_primary.bin",
+            "sha256": "24bc77eab9976dd9ed9f7641fe7141f2a7aae5996cec10ef4d0bf79f0307df4c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n4/captures/boot-0/location_secondary.bin",
+            "sha256": "7f1ec6807710dfe57d5a4da0e46bf92e261a0907f9fd29bebe24aa891da65bba"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n4/captures/boot-0/location_tertiary.bin",
+            "sha256": "4efc02eae35c5e01751600b1af43fd53222950b0fe4a0aa62f1f10ff7602bd2f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n4/captures/boot-0/roster_joined.bin",
+            "sha256": "96f5045ac544bec86092dbf4c5a2e755a02b2829097b3f9b8a6b410875de112f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n4/captures/boot-0/inventory.bin",
+            "sha256": "4736cddb3959bab1bae7526eb460738c73370c804fd222e84fc999959f76d37e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n4/captures/boot-0/gold.bin",
+            "sha256": "a53300e4c37d525c2bfc2e5b8f9b00ae0c240f272381af19fbcb0fbf2e4a71dd"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n4/captures/boot-0/characters.bin",
+            "sha256": "8ee3569e651e29b3e136b921699258fdc2bb93f00a1560c6e3e625a9b672a8e9"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n4/captures/boot-0/names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n4/captures/boot-0/techs.bin",
+            "sha256": "5475632003d1fab2e8275a5e20ac3eca870e2572958e68967557915d415aa845"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/marle-growth-20260930/ds-n4",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/marle-growth-20260930/ds-n3",
+          "frozen": "mid",
+          "sha256": "0c3e8dfe589528e3b25a40d59a9cfb1dc9fa67c599c776b7bb22f424fcde66fb"
+        }
+      }
+    },
+    {
+      "id": "marle-growth-ds-n5",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/marle-growth-20260930/ds-n4/frozen/growth.sav",
+        "sha256": "d3862d8e779404f05296cafc83253a268984af2087a500ae6519674176e6b817",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n5/captures/boot-0/events.bin",
+            "sha256": "d4cde2f1b3633ed4931ea37654bdbebefb099f6915da458b233aaa02d0645566"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n5/captures/boot-0/locals.bin",
+            "sha256": "0aba33ffefa4a38d3e530f1dc6848ef404071cf0ca726c065f2cde7701ea5c12"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n5/captures/boot-0/location_primary.bin",
+            "sha256": "24bc77eab9976dd9ed9f7641fe7141f2a7aae5996cec10ef4d0bf79f0307df4c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n5/captures/boot-0/location_secondary.bin",
+            "sha256": "7f1ec6807710dfe57d5a4da0e46bf92e261a0907f9fd29bebe24aa891da65bba"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n5/captures/boot-0/location_tertiary.bin",
+            "sha256": "4efc02eae35c5e01751600b1af43fd53222950b0fe4a0aa62f1f10ff7602bd2f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n5/captures/boot-0/roster_joined.bin",
+            "sha256": "96f5045ac544bec86092dbf4c5a2e755a02b2829097b3f9b8a6b410875de112f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n5/captures/boot-0/inventory.bin",
+            "sha256": "4736cddb3959bab1bae7526eb460738c73370c804fd222e84fc999959f76d37e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n5/captures/boot-0/gold.bin",
+            "sha256": "f1cc901fc2c1a3df3fa5fcefbc2e5cc482ee9b6d683f44becf6b19544cf041f5"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n5/captures/boot-0/characters.bin",
+            "sha256": "5d5bd6d2f265f806bf82cb7bb431292bccf55eeee27147bc6ec8b0da1940d657"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n5/captures/boot-0/names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n5/captures/boot-0/techs.bin",
+            "sha256": "9ba30dd3f535b36cbf5ab921668ae4efa79e25853583783b719140a6df05d496"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/marle-growth-20260930/ds-n5",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/marle-growth-20260930/ds-n4",
+          "frozen": "growth",
+          "sha256": "d3862d8e779404f05296cafc83253a268984af2087a500ae6519674176e6b817"
+        }
+      }
+    },
+    {
+      "id": "marle-growth-ds-n6",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/marle-growth-20260930/ds-n5/frozen/post.sav",
+        "sha256": "ce69db4af7f1d1e717f24da7dace609f9f7c1194bd3a7800297badf8a82bbd9b",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n6/captures/boot-0/events.bin",
+            "sha256": "d4cde2f1b3633ed4931ea37654bdbebefb099f6915da458b233aaa02d0645566"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n6/captures/boot-0/locals.bin",
+            "sha256": "0aba33ffefa4a38d3e530f1dc6848ef404071cf0ca726c065f2cde7701ea5c12"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n6/captures/boot-0/location_primary.bin",
+            "sha256": "24bc77eab9976dd9ed9f7641fe7141f2a7aae5996cec10ef4d0bf79f0307df4c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n6/captures/boot-0/location_secondary.bin",
+            "sha256": "7f1ec6807710dfe57d5a4da0e46bf92e261a0907f9fd29bebe24aa891da65bba"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n6/captures/boot-0/location_tertiary.bin",
+            "sha256": "4efc02eae35c5e01751600b1af43fd53222950b0fe4a0aa62f1f10ff7602bd2f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n6/captures/boot-0/roster_joined.bin",
+            "sha256": "96f5045ac544bec86092dbf4c5a2e755a02b2829097b3f9b8a6b410875de112f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n6/captures/boot-0/inventory.bin",
+            "sha256": "4736cddb3959bab1bae7526eb460738c73370c804fd222e84fc999959f76d37e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n6/captures/boot-0/gold.bin",
+            "sha256": "3bee86c12eacdf071d760b9744366cc1d9db9877831fe7afbe38982022cff60a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n6/captures/boot-0/characters.bin",
+            "sha256": "c6c629ce5166a2b9c5d0168c21f4d344dc5e7d5d21e7ff5cb282d9417da8a2b5"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n6/captures/boot-0/names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-n6/captures/boot-0/techs.bin",
+            "sha256": "9ba30dd3f535b36cbf5ab921668ae4efa79e25853583783b719140a6df05d496"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/marle-growth-20260930/ds-n6",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/marle-growth-20260930/ds-n5",
+          "frozen": "post",
+          "sha256": "ce69db4af7f1d1e717f24da7dace609f9f7c1194bd3a7800297badf8a82bbd9b"
+        }
+      }
+    },
+    {
+      "id": "marle-growth-ds-d1",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/marle-growth-20260930/conversions/direct-snes-to-ds.sav",
+        "sha256": "2d097e1dc1e45c5a093393ba663757176d0cc5e5acd68e93e40e76481ff4cfdf",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-d1/captures/boot-0/events.bin",
+            "sha256": "222503686c631b432bb9e1843a5e5af876dc24938ad7fbcabbd7c5f235065bf6"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-d1/captures/boot-0/locals.bin",
+            "sha256": "25056d5c88a903cc3f67fb4d2f03e440418139681d1b3f9b5ff71af8ec974fc9"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-d1/captures/boot-0/location_primary.bin",
+            "sha256": "b5e1ef55fa2158ea434bba402536464813e20100fbd9ac4681ce54c6bcd8ef52"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-d1/captures/boot-0/location_secondary.bin",
+            "sha256": "566087de31eb0f6e72df1c4b982ece6da9745f96f31b7fcbef6542f1ac1f2da5"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-d1/captures/boot-0/location_tertiary.bin",
+            "sha256": "b9de201ec4eddf7fa8694be8b0086f2d8647563c1ea7454ca9bd3e677f89648e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-d1/captures/boot-0/roster_joined.bin",
+            "sha256": "96f5045ac544bec86092dbf4c5a2e755a02b2829097b3f9b8a6b410875de112f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-d1/captures/boot-0/inventory.bin",
+            "sha256": "8ca94de908f1d335a538f5b69d8858f3a24039ebc5b39b9743cd43fbe27f1414"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-d1/captures/boot-0/gold.bin",
+            "sha256": "5d85668ec8def92197506bd4b50f3e2172ceaf1ddfc30323bd2e1eb8f9f4c0ab"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-d1/captures/boot-0/characters.bin",
+            "sha256": "fa698f1c7360e47ee79e3f0ecd453e6f287d8f866ed4e54a0f1ed47e1ac4a756"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-d1/captures/boot-0/names.bin",
+            "sha256": "156144b92611aa364bfcb367107b383fe41192bfa3ebc06f1c2e1be31a0c2198"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-d1/captures/boot-0/techs.bin",
+            "sha256": "89c4c55dbfc0f822fbe74f204975a01b9605305219d396191951801ad516fc64"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "initial load of an existing or converted save",
+        "session": "local-data/runtime-probe/marle-growth-20260930/ds-d1",
+        "parent": null
+      }
+    },
+    {
+      "id": "marle-growth-ds-d2",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/marle-growth-20260930/ds-d1/frozen/immediate.sav",
+        "sha256": "2bbccf79057838033f3b7fe906d697fc4b78ee50a876af9b9faa7643c45484b0",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-d2/captures/boot-0/events.bin",
+            "sha256": "222503686c631b432bb9e1843a5e5af876dc24938ad7fbcabbd7c5f235065bf6"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-d2/captures/boot-0/locals.bin",
+            "sha256": "25056d5c88a903cc3f67fb4d2f03e440418139681d1b3f9b5ff71af8ec974fc9"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-d2/captures/boot-0/location_primary.bin",
+            "sha256": "b5e1ef55fa2158ea434bba402536464813e20100fbd9ac4681ce54c6bcd8ef52"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-d2/captures/boot-0/location_secondary.bin",
+            "sha256": "566087de31eb0f6e72df1c4b982ece6da9745f96f31b7fcbef6542f1ac1f2da5"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-d2/captures/boot-0/location_tertiary.bin",
+            "sha256": "b9de201ec4eddf7fa8694be8b0086f2d8647563c1ea7454ca9bd3e677f89648e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-d2/captures/boot-0/roster_joined.bin",
+            "sha256": "96f5045ac544bec86092dbf4c5a2e755a02b2829097b3f9b8a6b410875de112f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-d2/captures/boot-0/inventory.bin",
+            "sha256": "8ca94de908f1d335a538f5b69d8858f3a24039ebc5b39b9743cd43fbe27f1414"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-d2/captures/boot-0/gold.bin",
+            "sha256": "5d85668ec8def92197506bd4b50f3e2172ceaf1ddfc30323bd2e1eb8f9f4c0ab"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-d2/captures/boot-0/characters.bin",
+            "sha256": "fa698f1c7360e47ee79e3f0ecd453e6f287d8f866ed4e54a0f1ed47e1ac4a756"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-d2/captures/boot-0/names.bin",
+            "sha256": "156144b92611aa364bfcb367107b383fe41192bfa3ebc06f1c2e1be31a0c2198"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-d2/captures/boot-0/techs.bin",
+            "sha256": "89c4c55dbfc0f822fbe74f204975a01b9605305219d396191951801ad516fc64"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/marle-growth-20260930/ds-d2",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/marle-growth-20260930/ds-d1",
+          "frozen": "immediate",
+          "sha256": "2bbccf79057838033f3b7fe906d697fc4b78ee50a876af9b9faa7643c45484b0"
+        }
+      }
+    },
+    {
+      "id": "marle-growth-ds-d3",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/marle-growth-20260930/ds-d2/frozen/aura.sav",
+        "sha256": "aed49b08da7f5051f4831826b154d8ca85f150bc4f59c20a549233f7e97d581c",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-d3/captures/boot-0/events.bin",
+            "sha256": "d4cde2f1b3633ed4931ea37654bdbebefb099f6915da458b233aaa02d0645566"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-d3/captures/boot-0/locals.bin",
+            "sha256": "0aba33ffefa4a38d3e530f1dc6848ef404071cf0ca726c065f2cde7701ea5c12"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-d3/captures/boot-0/location_primary.bin",
+            "sha256": "24bc77eab9976dd9ed9f7641fe7141f2a7aae5996cec10ef4d0bf79f0307df4c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-d3/captures/boot-0/location_secondary.bin",
+            "sha256": "7f1ec6807710dfe57d5a4da0e46bf92e261a0907f9fd29bebe24aa891da65bba"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-d3/captures/boot-0/location_tertiary.bin",
+            "sha256": "4efc02eae35c5e01751600b1af43fd53222950b0fe4a0aa62f1f10ff7602bd2f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-d3/captures/boot-0/roster_joined.bin",
+            "sha256": "96f5045ac544bec86092dbf4c5a2e755a02b2829097b3f9b8a6b410875de112f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-d3/captures/boot-0/inventory.bin",
+            "sha256": "8ca94de908f1d335a538f5b69d8858f3a24039ebc5b39b9743cd43fbe27f1414"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-d3/captures/boot-0/gold.bin",
+            "sha256": "9549bb0c68d7d6f0b5fd2e17e78524a9fd63cb15099d787adc81cfab687c7ea4"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-d3/captures/boot-0/characters.bin",
+            "sha256": "257e7591052e297ab8f42058230af02f61d790d6b18894af79ca5227b7dcf35a"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-d3/captures/boot-0/names.bin",
+            "sha256": "156144b92611aa364bfcb367107b383fe41192bfa3ebc06f1c2e1be31a0c2198"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-d3/captures/boot-0/techs.bin",
+            "sha256": "d03a2f14caa76a9073418e87bcf85c428f96f130e8c4c5abf6c29a6947c11dfb"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/marle-growth-20260930/ds-d3",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/marle-growth-20260930/ds-d2",
+          "frozen": "aura",
+          "sha256": "aed49b08da7f5051f4831826b154d8ca85f150bc4f59c20a549233f7e97d581c"
+        }
+      }
+    },
+    {
+      "id": "marle-growth-ds-d4",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/marle-growth-20260930/ds-d3/frozen/growth.sav",
+        "sha256": "51afcfe4601c854133bf89a185a9f76f43a600f6ab9dc2c310fc7d4e9020b2af",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-d4/captures/boot-0/events.bin",
+            "sha256": "d4cde2f1b3633ed4931ea37654bdbebefb099f6915da458b233aaa02d0645566"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-d4/captures/boot-0/locals.bin",
+            "sha256": "0aba33ffefa4a38d3e530f1dc6848ef404071cf0ca726c065f2cde7701ea5c12"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-d4/captures/boot-0/location_primary.bin",
+            "sha256": "24bc77eab9976dd9ed9f7641fe7141f2a7aae5996cec10ef4d0bf79f0307df4c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-d4/captures/boot-0/location_secondary.bin",
+            "sha256": "7f1ec6807710dfe57d5a4da0e46bf92e261a0907f9fd29bebe24aa891da65bba"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-d4/captures/boot-0/location_tertiary.bin",
+            "sha256": "4efc02eae35c5e01751600b1af43fd53222950b0fe4a0aa62f1f10ff7602bd2f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-d4/captures/boot-0/roster_joined.bin",
+            "sha256": "96f5045ac544bec86092dbf4c5a2e755a02b2829097b3f9b8a6b410875de112f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-d4/captures/boot-0/inventory.bin",
+            "sha256": "8ca94de908f1d335a538f5b69d8858f3a24039ebc5b39b9743cd43fbe27f1414"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-d4/captures/boot-0/gold.bin",
+            "sha256": "29303012c1bcb80dab1d14f05472e0e2471aef62e146874c58dc1421bd454c4f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-d4/captures/boot-0/characters.bin",
+            "sha256": "d12699c187cf471fc789556fff0675f7a5b7cac6bea7736d17a18dd539216875"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-d4/captures/boot-0/names.bin",
+            "sha256": "156144b92611aa364bfcb367107b383fe41192bfa3ebc06f1c2e1be31a0c2198"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-d4/captures/boot-0/techs.bin",
+            "sha256": "3ec142a1ecf99b937ecc4dfac7ea3d150f92ca6e1290f49652171a4acb6f08c2"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/marle-growth-20260930/ds-d4",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/marle-growth-20260930/ds-d3",
+          "frozen": "growth",
+          "sha256": "51afcfe4601c854133bf89a185a9f76f43a600f6ab9dc2c310fc7d4e9020b2af"
+        }
+      }
+    },
+    {
+      "id": "marle-growth-snes-d1",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/marle-growth-20260930/conversions/direct-ds-to-snes.srm",
+        "sha256": "550848aa743c3fb41243ae6198cc3ff4eec0b047584fd2656f49fb0cfca2f975",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-d1/captures/boot-0/location.bin",
+            "sha256": "d41d4e8d6d1a94dac30c927c5b21d7c7e29328045f76976f3bf60c81cc873d6f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-d1/captures/boot-0/inventory.bin",
+            "sha256": "b50d032cc808850aee3be2967d3576742b65d205955e2d16083bb851d68b8821"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-d1/captures/boot-0/characters.bin",
+            "sha256": "988e2ee65c5f8cac672619c3a11c7db78a2cad051c80d3cc2e8cbf78fd9ef6d0"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-d1/captures/boot-0/roster.bin",
+            "sha256": "b259768124fda2cc817655d95cd82c4179c00807332f9740d39dbe5e2be12d76"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-d1/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-d1/captures/boot-0/events.bin",
+            "sha256": "82a8a3e85476b7aed64a21008e1c5520420ed5bb066ed5ce67b4b18c19c25b0f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-d1/captures/boot-0/gold.bin",
+            "sha256": "579ab2ac3bb9c5235a461e071b2d217774996170246d5156cdd0440f4f04d57a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-d1/captures/boot-0/names.bin",
+            "sha256": "c5ee6abae92a2eeda5e5dcd57152a35d1762963f2146a05bcaed47c04fb46663"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-d1/captures/boot-0/techs.bin",
+            "sha256": "89c4c55dbfc0f822fbe74f204975a01b9605305219d396191951801ad516fc64"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-d1/captures/boot-0/save_count.bin",
+            "sha256": "ef6cbd2161eaea7943ce8693b9824d23d1793ffb1c0fca05b600d3899b44c977"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "initial load of an existing or converted save",
+        "session": "local-data/runtime-probe/marle-growth-20260930/snes-d1",
+        "parent": null
+      }
+    },
+    {
+      "id": "marle-growth-snes-d2",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/marle-growth-20260930/snes-d1/frozen/immediate.srm",
+        "sha256": "67abf5f8d13f8157f95184fcbc4db1ee50af27ff8c1137484e3191654ae81689",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-d2/captures/boot-0/location.bin",
+            "sha256": "d41d4e8d6d1a94dac30c927c5b21d7c7e29328045f76976f3bf60c81cc873d6f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-d2/captures/boot-0/inventory.bin",
+            "sha256": "b50d032cc808850aee3be2967d3576742b65d205955e2d16083bb851d68b8821"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-d2/captures/boot-0/characters.bin",
+            "sha256": "988e2ee65c5f8cac672619c3a11c7db78a2cad051c80d3cc2e8cbf78fd9ef6d0"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-d2/captures/boot-0/roster.bin",
+            "sha256": "b259768124fda2cc817655d95cd82c4179c00807332f9740d39dbe5e2be12d76"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-d2/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-d2/captures/boot-0/events.bin",
+            "sha256": "82a8a3e85476b7aed64a21008e1c5520420ed5bb066ed5ce67b4b18c19c25b0f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-d2/captures/boot-0/gold.bin",
+            "sha256": "579ab2ac3bb9c5235a461e071b2d217774996170246d5156cdd0440f4f04d57a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-d2/captures/boot-0/names.bin",
+            "sha256": "c5ee6abae92a2eeda5e5dcd57152a35d1762963f2146a05bcaed47c04fb46663"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-d2/captures/boot-0/techs.bin",
+            "sha256": "89c4c55dbfc0f822fbe74f204975a01b9605305219d396191951801ad516fc64"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-d2/captures/boot-0/save_count.bin",
+            "sha256": "9d1e0e2d9459d06523ad13e28a4093c2316baafe7aec5b25f30eba2e113599c4"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/marle-growth-20260930/snes-d2",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/marle-growth-20260930/snes-d1",
+          "frozen": "immediate",
+          "sha256": "67abf5f8d13f8157f95184fcbc4db1ee50af27ff8c1137484e3191654ae81689"
+        }
+      }
+    },
+    {
+      "id": "marle-growth-snes-d3",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/marle-growth-20260930/snes-d2/frozen/aura.srm",
+        "sha256": "2636594775fc8ffd3fa83e6e8cf9a76d0ec439a1dd5c10b99ee376066eecc2a9",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-d3/captures/boot-0/location.bin",
+            "sha256": "d41d4e8d6d1a94dac30c927c5b21d7c7e29328045f76976f3bf60c81cc873d6f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-d3/captures/boot-0/inventory.bin",
+            "sha256": "b50d032cc808850aee3be2967d3576742b65d205955e2d16083bb851d68b8821"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-d3/captures/boot-0/characters.bin",
+            "sha256": "f9f3bcb89711934286ce9695c97df456258f2bf96bddfcb663f03ed5fa6918fa"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-d3/captures/boot-0/roster.bin",
+            "sha256": "b259768124fda2cc817655d95cd82c4179c00807332f9740d39dbe5e2be12d76"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-d3/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-d3/captures/boot-0/events.bin",
+            "sha256": "9f17a706844dd3468642fde6c842ffd80f417cb2b83a99b0eb4fb37063fef424"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-d3/captures/boot-0/gold.bin",
+            "sha256": "f90e627346e4df8ee1cc37c3472a5e89d26f337c11a1ae7183d582a88a58eb54"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-d3/captures/boot-0/names.bin",
+            "sha256": "c5ee6abae92a2eeda5e5dcd57152a35d1762963f2146a05bcaed47c04fb46663"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-d3/captures/boot-0/techs.bin",
+            "sha256": "d03a2f14caa76a9073418e87bcf85c428f96f130e8c4c5abf6c29a6947c11dfb"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-d3/captures/boot-0/save_count.bin",
+            "sha256": "4d7b3ef7300acf70c892d8327db8272f54434adbc61a4e130a563cb59a0d0f47"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/marle-growth-20260930/snes-d3",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/marle-growth-20260930/snes-d2",
+          "frozen": "aura",
+          "sha256": "2636594775fc8ffd3fa83e6e8cf9a76d0ec439a1dd5c10b99ee376066eecc2a9"
+        }
+      }
+    },
+    {
+      "id": "marle-growth-snes-d4",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/marle-growth-20260930/snes-d3/frozen/mid.srm",
+        "sha256": "f82aa9f2a33ebe9fdc72ddc2af924244fd92859f028a5fb111f9ec5afbc88472",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-d4/captures/boot-0/location.bin",
+            "sha256": "d41d4e8d6d1a94dac30c927c5b21d7c7e29328045f76976f3bf60c81cc873d6f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-d4/captures/boot-0/inventory.bin",
+            "sha256": "b50d032cc808850aee3be2967d3576742b65d205955e2d16083bb851d68b8821"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-d4/captures/boot-0/characters.bin",
+            "sha256": "529231dfe243ff5d90fd740a5556668f59bd70d23fdc7f029e8e904c5588b986"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-d4/captures/boot-0/roster.bin",
+            "sha256": "b259768124fda2cc817655d95cd82c4179c00807332f9740d39dbe5e2be12d76"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-d4/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-d4/captures/boot-0/events.bin",
+            "sha256": "9f17a706844dd3468642fde6c842ffd80f417cb2b83a99b0eb4fb37063fef424"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-d4/captures/boot-0/gold.bin",
+            "sha256": "1f373c98c186e18936ada65ca5fc6e2f0e06237e7da7b200efd36abf9101b243"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-d4/captures/boot-0/names.bin",
+            "sha256": "c5ee6abae92a2eeda5e5dcd57152a35d1762963f2146a05bcaed47c04fb46663"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-d4/captures/boot-0/techs.bin",
+            "sha256": "5475632003d1fab2e8275a5e20ac3eca870e2572958e68967557915d415aa845"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-d4/captures/boot-0/save_count.bin",
+            "sha256": "dc0e9c3658a1a3ed1ec94274d8b19925c93e1abb7ddba294923ad9bde30f8cb8"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/marle-growth-20260930/snes-d4",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/marle-growth-20260930/snes-d3",
+          "frozen": "mid",
+          "sha256": "f82aa9f2a33ebe9fdc72ddc2af924244fd92859f028a5fb111f9ec5afbc88472"
+        }
+      }
+    },
+    {
+      "id": "marle-growth-snes-d5",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/marle-growth-20260930/snes-d4/frozen/growth.srm",
+        "sha256": "890176a4b1ce4b943bcba12e2a5e58ead8922afff46d3eca2e36862ccfe53cb1",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-d5/captures/boot-0/location.bin",
+            "sha256": "d41d4e8d6d1a94dac30c927c5b21d7c7e29328045f76976f3bf60c81cc873d6f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-d5/captures/boot-0/inventory.bin",
+            "sha256": "b50d032cc808850aee3be2967d3576742b65d205955e2d16083bb851d68b8821"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-d5/captures/boot-0/characters.bin",
+            "sha256": "06ecce480622d0c991ceee3d81721760ed1654971241054e82fd8e42b68e4082"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-d5/captures/boot-0/roster.bin",
+            "sha256": "b259768124fda2cc817655d95cd82c4179c00807332f9740d39dbe5e2be12d76"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-d5/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-d5/captures/boot-0/events.bin",
+            "sha256": "9f17a706844dd3468642fde6c842ffd80f417cb2b83a99b0eb4fb37063fef424"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-d5/captures/boot-0/gold.bin",
+            "sha256": "14bd5d21c1a8e5ebf9803c93a9826a5e5c34efd4fad2c49b46b962a6722836ca"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-d5/captures/boot-0/names.bin",
+            "sha256": "c5ee6abae92a2eeda5e5dcd57152a35d1762963f2146a05bcaed47c04fb46663"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-d5/captures/boot-0/techs.bin",
+            "sha256": "9ba30dd3f535b36cbf5ab921668ae4efa79e25853583783b719140a6df05d496"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-d5/captures/boot-0/save_count.bin",
+            "sha256": "c555eab45d08845ae9f10d452a99bfcb06f74a50b988fe7e48dd323789b88ee3"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/marle-growth-20260930/snes-d5",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/marle-growth-20260930/snes-d4",
+          "frozen": "growth",
+          "sha256": "890176a4b1ce4b943bcba12e2a5e58ead8922afff46d3eca2e36862ccfe53cb1"
+        }
+      }
+    },
+    {
+      "id": "marle-growth-snes-r1",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/marle-growth-20260930/conversions/return-to-snes.srm",
+        "sha256": "3cebc32d0dfdc2a004e1426bf6193398a29a14afb8c2d88b38d00ab62b7793ae",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-r1/captures/boot-0/location.bin",
+            "sha256": "d41d4e8d6d1a94dac30c927c5b21d7c7e29328045f76976f3bf60c81cc873d6f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-r1/captures/boot-0/inventory.bin",
+            "sha256": "4c897e8a4505d9acc4cdb4fbc10c9906f7f72f406d428c7de42b835a6b04d2e9"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-r1/captures/boot-0/characters.bin",
+            "sha256": "35ee063e5d221183e99ad099a592ec2e1243c3f328eb9b2dd87a7e5fd6a08743"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-r1/captures/boot-0/roster.bin",
+            "sha256": "b259768124fda2cc817655d95cd82c4179c00807332f9740d39dbe5e2be12d76"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-r1/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-r1/captures/boot-0/events.bin",
+            "sha256": "82a8a3e85476b7aed64a21008e1c5520420ed5bb066ed5ce67b4b18c19c25b0f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-r1/captures/boot-0/gold.bin",
+            "sha256": "bb7c258f5235cc170e7b1f3b65d6ba23456ee342a2ff3da359552904e2363bac"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-r1/captures/boot-0/names.bin",
+            "sha256": "98a5530c9355aedbf1469dcdcddc45b875c1c3b503669ed4d3c7d4d1ac1a081a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-r1/captures/boot-0/techs.bin",
+            "sha256": "3ec142a1ecf99b937ecc4dfac7ea3d150f92ca6e1290f49652171a4acb6f08c2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-r1/captures/boot-0/save_count.bin",
+            "sha256": "dc0e9c3658a1a3ed1ec94274d8b19925c93e1abb7ddba294923ad9bde30f8cb8"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "initial load of an existing or converted save",
+        "session": "local-data/runtime-probe/marle-growth-20260930/snes-r1",
+        "parent": null
+      }
+    },
+    {
+      "id": "marle-growth-snes-r2",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/marle-growth-20260930/snes-r1/frozen/immediate.srm",
+        "sha256": "3d375ca8ad2c7d41d1c6f96e2b78b86ff55a55acf010300e25039a771b932677",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-r2/captures/boot-0/location.bin",
+            "sha256": "d41d4e8d6d1a94dac30c927c5b21d7c7e29328045f76976f3bf60c81cc873d6f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-r2/captures/boot-0/inventory.bin",
+            "sha256": "4c897e8a4505d9acc4cdb4fbc10c9906f7f72f406d428c7de42b835a6b04d2e9"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-r2/captures/boot-0/characters.bin",
+            "sha256": "35ee063e5d221183e99ad099a592ec2e1243c3f328eb9b2dd87a7e5fd6a08743"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-r2/captures/boot-0/roster.bin",
+            "sha256": "b259768124fda2cc817655d95cd82c4179c00807332f9740d39dbe5e2be12d76"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-r2/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-r2/captures/boot-0/events.bin",
+            "sha256": "82a8a3e85476b7aed64a21008e1c5520420ed5bb066ed5ce67b4b18c19c25b0f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-r2/captures/boot-0/gold.bin",
+            "sha256": "bb7c258f5235cc170e7b1f3b65d6ba23456ee342a2ff3da359552904e2363bac"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-r2/captures/boot-0/names.bin",
+            "sha256": "98a5530c9355aedbf1469dcdcddc45b875c1c3b503669ed4d3c7d4d1ac1a081a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-r2/captures/boot-0/techs.bin",
+            "sha256": "3ec142a1ecf99b937ecc4dfac7ea3d150f92ca6e1290f49652171a4acb6f08c2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-r2/captures/boot-0/save_count.bin",
+            "sha256": "c555eab45d08845ae9f10d452a99bfcb06f74a50b988fe7e48dd323789b88ee3"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/marle-growth-20260930/snes-r2",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/marle-growth-20260930/snes-r1",
+          "frozen": "immediate",
+          "sha256": "3d375ca8ad2c7d41d1c6f96e2b78b86ff55a55acf010300e25039a771b932677"
+        }
+      }
+    },
+    {
+      "id": "marle-growth-snes-r3",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/marle-growth-20260930/snes-r2/frozen/post.srm",
+        "sha256": "647e6de51f8a68bb6e938a872f3f097dc3e4eb05cfff13b4c16d51bb016de4dd",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-r3/captures/boot-0/location.bin",
+            "sha256": "d41d4e8d6d1a94dac30c927c5b21d7c7e29328045f76976f3bf60c81cc873d6f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-r3/captures/boot-0/inventory.bin",
+            "sha256": "4c897e8a4505d9acc4cdb4fbc10c9906f7f72f406d428c7de42b835a6b04d2e9"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-r3/captures/boot-0/characters.bin",
+            "sha256": "0e91ce7a5faf84b5f1c701886bd7ae4b2b57db7348de70077e9839d8b476cacf"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-r3/captures/boot-0/roster.bin",
+            "sha256": "b259768124fda2cc817655d95cd82c4179c00807332f9740d39dbe5e2be12d76"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-r3/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-r3/captures/boot-0/events.bin",
+            "sha256": "9f17a706844dd3468642fde6c842ffd80f417cb2b83a99b0eb4fb37063fef424"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-r3/captures/boot-0/gold.bin",
+            "sha256": "fd92beb6bb528d7e18e66ed6a46cb2087593ec83acaeab05810b681276414ea9"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-r3/captures/boot-0/names.bin",
+            "sha256": "98a5530c9355aedbf1469dcdcddc45b875c1c3b503669ed4d3c7d4d1ac1a081a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-r3/captures/boot-0/techs.bin",
+            "sha256": "3ec142a1ecf99b937ecc4dfac7ea3d150f92ca6e1290f49652171a4acb6f08c2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/snes-r3/captures/boot-0/save_count.bin",
+            "sha256": "4a64a107f0cb32536e5bce6c98c393db21cca7f4ea187ba8c4dca8b51d4ea80a"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/marle-growth-20260930/snes-r3",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/marle-growth-20260930/snes-r2",
+          "frozen": "post",
+          "sha256": "647e6de51f8a68bb6e938a872f3f097dc3e4eb05cfff13b4c16d51bb016de4dd"
+        }
+      }
+    },
+    {
+      "id": "marle-growth-ds-r1",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/marle-growth-20260930/conversions/return-to-ds.sav",
+        "sha256": "078aae2144c8ed7267acf42e9bd2f23c684b72f063841a22c9626fe42c41ce8f",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-r1/captures/boot-0/events.bin",
+            "sha256": "222503686c631b432bb9e1843a5e5af876dc24938ad7fbcabbd7c5f235065bf6"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-r1/captures/boot-0/locals.bin",
+            "sha256": "25056d5c88a903cc3f67fb4d2f03e440418139681d1b3f9b5ff71af8ec974fc9"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-r1/captures/boot-0/location_primary.bin",
+            "sha256": "b5e1ef55fa2158ea434bba402536464813e20100fbd9ac4681ce54c6bcd8ef52"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-r1/captures/boot-0/location_secondary.bin",
+            "sha256": "566087de31eb0f6e72df1c4b982ece6da9745f96f31b7fcbef6542f1ac1f2da5"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-r1/captures/boot-0/location_tertiary.bin",
+            "sha256": "b9de201ec4eddf7fa8694be8b0086f2d8647563c1ea7454ca9bd3e677f89648e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-r1/captures/boot-0/roster_joined.bin",
+            "sha256": "96f5045ac544bec86092dbf4c5a2e755a02b2829097b3f9b8a6b410875de112f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-r1/captures/boot-0/inventory.bin",
+            "sha256": "459c120e1a4becef6b2e133fb75b956c44fc451b0351b1b3962350a7a78131c2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-r1/captures/boot-0/gold.bin",
+            "sha256": "f1cc901fc2c1a3df3fa5fcefbc2e5cc482ee9b6d683f44becf6b19544cf041f5"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-r1/captures/boot-0/characters.bin",
+            "sha256": "e1964a9f4c7648f0e122458365418f3c40f95a2d418cfc33a1282db127908e84"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-r1/captures/boot-0/names.bin",
+            "sha256": "f877d0a13b9894306d3c35960a8f29c9c6d8635ccfdcf99123503fb00cb0cacc"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-r1/captures/boot-0/techs.bin",
+            "sha256": "9ba30dd3f535b36cbf5ab921668ae4efa79e25853583783b719140a6df05d496"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "initial load of an existing or converted save",
+        "session": "local-data/runtime-probe/marle-growth-20260930/ds-r1",
+        "parent": null
+      }
+    },
+    {
+      "id": "marle-growth-ds-r2",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/marle-growth-20260930/ds-r1/frozen/immediate.sav",
+        "sha256": "af40ff81128866dbf9c5fade45cb3c3a76a43f61c424162014745dbe405e521a",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-r2/captures/boot-0/events.bin",
+            "sha256": "222503686c631b432bb9e1843a5e5af876dc24938ad7fbcabbd7c5f235065bf6"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-r2/captures/boot-0/locals.bin",
+            "sha256": "25056d5c88a903cc3f67fb4d2f03e440418139681d1b3f9b5ff71af8ec974fc9"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-r2/captures/boot-0/location_primary.bin",
+            "sha256": "b5e1ef55fa2158ea434bba402536464813e20100fbd9ac4681ce54c6bcd8ef52"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-r2/captures/boot-0/location_secondary.bin",
+            "sha256": "566087de31eb0f6e72df1c4b982ece6da9745f96f31b7fcbef6542f1ac1f2da5"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-r2/captures/boot-0/location_tertiary.bin",
+            "sha256": "b9de201ec4eddf7fa8694be8b0086f2d8647563c1ea7454ca9bd3e677f89648e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-r2/captures/boot-0/roster_joined.bin",
+            "sha256": "96f5045ac544bec86092dbf4c5a2e755a02b2829097b3f9b8a6b410875de112f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-r2/captures/boot-0/inventory.bin",
+            "sha256": "459c120e1a4becef6b2e133fb75b956c44fc451b0351b1b3962350a7a78131c2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-r2/captures/boot-0/gold.bin",
+            "sha256": "f1cc901fc2c1a3df3fa5fcefbc2e5cc482ee9b6d683f44becf6b19544cf041f5"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-r2/captures/boot-0/characters.bin",
+            "sha256": "e1964a9f4c7648f0e122458365418f3c40f95a2d418cfc33a1282db127908e84"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-r2/captures/boot-0/names.bin",
+            "sha256": "f877d0a13b9894306d3c35960a8f29c9c6d8635ccfdcf99123503fb00cb0cacc"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-r2/captures/boot-0/techs.bin",
+            "sha256": "9ba30dd3f535b36cbf5ab921668ae4efa79e25853583783b719140a6df05d496"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/marle-growth-20260930/ds-r2",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/marle-growth-20260930/ds-r1",
+          "frozen": "immediate",
+          "sha256": "af40ff81128866dbf9c5fade45cb3c3a76a43f61c424162014745dbe405e521a"
+        }
+      }
+    },
+    {
+      "id": "marle-growth-ds-r3",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/marle-growth-20260930/ds-r2/frozen/post.sav",
+        "sha256": "56b5f82ea6960f536de0d762c3fb3a941c5297941508d371386ed38bdf70a032",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-r3/captures/boot-0/events.bin",
+            "sha256": "d4cde2f1b3633ed4931ea37654bdbebefb099f6915da458b233aaa02d0645566"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-r3/captures/boot-0/locals.bin",
+            "sha256": "0aba33ffefa4a38d3e530f1dc6848ef404071cf0ca726c065f2cde7701ea5c12"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-r3/captures/boot-0/location_primary.bin",
+            "sha256": "24bc77eab9976dd9ed9f7641fe7141f2a7aae5996cec10ef4d0bf79f0307df4c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-r3/captures/boot-0/location_secondary.bin",
+            "sha256": "7f1ec6807710dfe57d5a4da0e46bf92e261a0907f9fd29bebe24aa891da65bba"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-r3/captures/boot-0/location_tertiary.bin",
+            "sha256": "4efc02eae35c5e01751600b1af43fd53222950b0fe4a0aa62f1f10ff7602bd2f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-r3/captures/boot-0/roster_joined.bin",
+            "sha256": "96f5045ac544bec86092dbf4c5a2e755a02b2829097b3f9b8a6b410875de112f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-r3/captures/boot-0/inventory.bin",
+            "sha256": "459c120e1a4becef6b2e133fb75b956c44fc451b0351b1b3962350a7a78131c2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-r3/captures/boot-0/gold.bin",
+            "sha256": "3bee86c12eacdf071d760b9744366cc1d9db9877831fe7afbe38982022cff60a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-r3/captures/boot-0/characters.bin",
+            "sha256": "04762a13914deb5c368ea7a10f5e19599ee368b5646b68c6bccd6ada9b7431b8"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-r3/captures/boot-0/names.bin",
+            "sha256": "f877d0a13b9894306d3c35960a8f29c9c6d8635ccfdcf99123503fb00cb0cacc"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/marle-growth-20260930/ds-r3/captures/boot-0/techs.bin",
+            "sha256": "9ba30dd3f535b36cbf5ab921668ae4efa79e25853583783b719140a6df05d496"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/marle-growth-20260930/ds-r3",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/marle-growth-20260930/ds-r2",
+          "frozen": "post",
+          "sha256": "56b5f82ea6960f536de0d762c3fb3a941c5297941508d371386ed38bdf70a032"
+        }
+      }
+    }
+  ]
+}

@@ -231,6 +231,42 @@
       }
     },
     {
+      "id": "marle-growth-and-first-technique",
+      "evidence_level": "bounded gameplay block complete",
+      "profiles": {
+        "snes-to-ds": "chrono_trigger.ds.source_inventory",
+        "ds-to-snes": "chrono_trigger.snes.source_inventory"
+      },
+      "admitted_saves": "Source-exact inventory rules; the recorded native saves of the Marle block.",
+      "transfers": [
+        "Marle level 5 -> 6 growth",
+        "Marle learning Aura and the Aura Whirl dual technique"
+      ],
+      "template_owned": [
+        "story, location and availability"
+      ],
+      "known_losses": [
+        "same as source-exact-inventory"
+      ],
+      "qualifications": [
+        "One Marle level threshold and her first technique in one encounter; later levels, magic learning, other encounters and knocked-out members remain open."
+      ],
+      "evidence": {
+        "docs": [
+          "docs/implementation/marle-growth-validation.md"
+        ],
+        "data": [
+          "data/marle_growth_runtime_validation.json",
+          "data/marle_growth_static_evidence.json",
+          "data/marle_growth_reload_validation.json"
+        ],
+        "offline_manifests": [
+          "data/marle_growth_transport_cases.json",
+          "data/marle_growth_reload_cases.json"
+        ]
+      }
+    },
+    {
       "id": "cathedral-checkpoint",
       "evidence_level": "bounded experimental checkpoint",
       "profiles": {

@@ -35,6 +35,7 @@ usage remains in the [operator guide](operator-guide.md).
 | Early-party techs and swords | `source_inventory` profiles | Recorded native early-party saves | Cyclone/Aura/Aura Whirl learning and use, Crono sword exchanges | As source-exact | [Early party](early-party-runtime-validation.md) |
 | Permanent strength boost | `source_inventory` profiles | Recorded boosted/unboosted Crono saves | One strength item on low-stat Crono through levels 3/4 | As source-exact | [Strength boost](character-boost-validation.md) |
 | Lucca growth and armor exchange | `source_inventory` profiles | Recorded native Lucca-block saves | Crono/Lucca armor exchange and swap back, Lucca level 3 → 4 | As source-exact | [Lucca and armor](lucca-growth-armor-validation.md) |
+| Marle growth and first technique | `source_inventory` profiles | Recorded native Marle-block saves | Marle level 5 → 6, Aura and Aura Whirl learning | As source-exact | [Marle growth](marle-growth-validation.md) |
 | Cathedral checkpoint | `ds.cathedral_experimental` / `snes.cathedral_experimental` | Recorded SNES pre-organ, post-organ, `post_organ_return`; DS native post-organ and corrected `post_organ_treasure_return`; original pre-Frog destination | Counter `0x15`, organ state, three pickup bits, roster, joined mask, X/Y `(25,35)` | None accepted; coupled losses reject output | [Cathedral](cathedral-checkpoint-validation.md) |
 | Rescue checkpoint | `ds.rescue_experimental` / `snes.rescue_experimental` | Recorded post-farewell, pre-Marle `0x1C` sources at `(35,26)`; original pre-Frog targets | Counter `0x1C`, farewell/latch/conveyor/puzzle bits, pickups, roster, joined mask, X/Y | None accepted | [Rescue](rescue-progression-evidence.md) |
 | Cat/candy history | `ds.cat_candy_experimental` / `snes.cat_candy_experimental` | Four exact reviewed post-Marle fingerprints, as source and as target | Two cat-history bits and the candy complaint/testimony bits | Whole-second time; DS full-width names return as ASCII unless the bound sidecar restores them; other losses reject | [Cat/candy](cat-candy-transport-validation.md) |
@@ -49,6 +50,7 @@ part of each claim. Examples:
   prepared position fixture.
 - The strength boost covers low-stat Crono only.
 - Lucca's block covers one armor exchange and one level threshold.
+- Marle's block covers one level threshold and her first technique.
 - A later `0x21` rescue output is not an admitted source.
 
 The rescue 11-case offline report exists only under local data. The tracked

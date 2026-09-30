@@ -1,0 +1,157 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "marle-growth-native-snes-to-ds",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/marle-growth-20260930/snes-n1/frozen/prebattle.srm",
+        "sha256": "07d12e55201dc8a29f2990aca4eb567c2764b3b197cb47797ae32a3a9bd822e0",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/marle-growth-20260930/ds-n1/frozen/prebattle.sav",
+        "sha256": "ec37e6b11c58a3dea22ae3eebbd314681c67dea9fdd0f1838e6c863a1de01bc1",
+        "slot": 1
+      },
+      "profile": "chrono_trigger.ds.source_inventory",
+      "expected_ordinary_counts": {
+        "1": 1,
+        "199": 3,
+        "200": 1
+      },
+      "expected_first_two_characters": [
+        {
+          "learned_count": 1,
+          "single_mask": 128,
+          "total_tp": 56,
+          "next_tech_tp": 37
+        },
+        {
+          "learned_count": 0,
+          "single_mask": 0,
+          "total_tp": 1,
+          "next_tech_tp": 9
+        }
+      ],
+      "expected_dual_group0": 0
+    },
+    {
+      "id": "marle-growth-native-ds-to-snes",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/marle-growth-20260930/ds-n1/frozen/prebattle.sav",
+        "sha256": "ec37e6b11c58a3dea22ae3eebbd314681c67dea9fdd0f1838e6c863a1de01bc1",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/marle-growth-20260930/inputs/snes-prebattle-allslots-template.srm",
+        "sha256": "fe7ffdf824a6bb4005730d06e7aa86805679e0742b05a631e981775d01dd26f3",
+        "slot": 1
+      },
+      "profile": "chrono_trigger.snes.source_inventory",
+      "expected_ordinary_counts": {
+        "1": 1,
+        "189": 1,
+        "199": 3
+      },
+      "expected_first_two_characters": [
+        {
+          "learned_count": 1,
+          "single_mask": 128,
+          "total_tp": 48,
+          "next_tech_tp": 45
+        },
+        {
+          "learned_count": 0,
+          "single_mask": 0,
+          "total_tp": 1,
+          "next_tech_tp": 9
+        }
+      ],
+      "expected_dual_group0": 0
+    },
+    {
+      "id": "marle-growth-played-ds-return-to-snes",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/marle-growth-20260930/ds-d3/frozen/growth.sav",
+        "sha256": "51afcfe4601c854133bf89a185a9f76f43a600f6ab9dc2c310fc7d4e9020b2af",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/marle-growth-20260930/inputs/snes-prebattle-allslots-template.srm",
+        "sha256": "fe7ffdf824a6bb4005730d06e7aa86805679e0742b05a631e981775d01dd26f3",
+        "slot": 1
+      },
+      "profile": "chrono_trigger.snes.source_inventory",
+      "expected_ordinary_counts": {
+        "1": 1,
+        "199": 3,
+        "200": 1
+      },
+      "expected_first_two_characters": [
+        {
+          "learned_count": 2,
+          "single_mask": 192,
+          "total_tp": 98,
+          "next_tech_tp": 0
+        },
+        {
+          "learned_count": 1,
+          "single_mask": 128,
+          "total_tp": 43,
+          "next_tech_tp": 11
+        }
+      ],
+      "expected_dual_group0": 128,
+      "ancestry": {
+        "kind": "actual-game-written-return",
+        "direct_case": "marle-growth-native-snes-to-ds",
+        "source_kind": "actual-game-written-direct-growth-endpoint",
+        "source_reload_case": "marle-growth-ds-d4"
+      }
+    },
+    {
+      "id": "marle-growth-played-snes-return-to-ds",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/marle-growth-20260930/snes-d4/frozen/growth.srm",
+        "sha256": "890176a4b1ce4b943bcba12e2a5e58ead8922afff46d3eca2e36862ccfe53cb1",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/marle-growth-20260930/ds-n1/frozen/prebattle.sav",
+        "sha256": "ec37e6b11c58a3dea22ae3eebbd314681c67dea9fdd0f1838e6c863a1de01bc1",
+        "slot": 1
+      },
+      "profile": "chrono_trigger.ds.source_inventory",
+      "expected_ordinary_counts": {
+        "1": 1,
+        "189": 1,
+        "199": 3
+      },
+      "expected_first_two_characters": [
+        {
+          "learned_count": 2,
+          "single_mask": 192,
+          "total_tp": 114,
+          "next_tech_tp": 0
+        },
+        {
+          "learned_count": 2,
+          "single_mask": 192,
+          "total_tp": 67,
+          "next_tech_tp": 0
+        }
+      ],
+      "expected_dual_group0": 128,
+      "ancestry": {
+        "kind": "actual-game-written-return",
+        "direct_case": "marle-growth-native-ds-to-snes",
+        "source_kind": "actual-game-written-direct-growth-endpoint",
+        "source_reload_case": "marle-growth-snes-d5"
+      }
+    }
+  ]
+}

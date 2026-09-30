@@ -12,7 +12,7 @@ may need many scene-specific contracts.
 
 | Priority | Deliverable | Acceptance before calling the block complete |
 |---|---|---|
-| 1 — Character behavior, CT-023 | A scenario reachable from the current native saves: Marle growth, a later threshold, or an accessory/helmet exchange with non-defense effects | Native controls, both conversions, actual game-written returns, normal saves and fresh reloads for the declared behavior |
+| 1 — Character behavior, CT-023 | A scenario reachable from the current native saves: a later threshold, or an accessory/helmet exchange with non-defense effects (Marle's first threshold and technique are done) | Native controls, both conversions, actual game-written returns, normal saves and fresh reloads for the declared behavior |
 | 2 — Remaining fair/household boundary, CT-021 | Resolve population/prize/feeding dependencies and decide whether any further transport is supportable | Paired native controls and traced consumers; any new ownership needs guarded plans and converted acceptance. Preserve fields if evidence is insufficient |
 | 3 — Independent limited release, CT-024 | A reproducible set of advertised scenarios with exact support/exclusion statements | Independent saves, declared game/core versions, clean installation, clear loss reports and output/recovery checks |
 

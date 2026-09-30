@@ -45,6 +45,9 @@ class FakeClient:
     def clear_input(self) -> None:
         self.calls.append("clear")
 
+    def save_files(self) -> None:
+        self.calls.append("save_files")
+
     def send(self, command: str) -> None:
         self.calls.append(command)
         if self.on_send is not None:
@@ -314,6 +317,7 @@ def test_stop_terminates_only_the_owned_process(
     assert child.poll() is not None
     assert outcome["exited"] and outcome["caffeinate_exited"] and outcome["port_free"]
     assert outcome["control_failures_before_stop"] == ["no reply"]
+    assert client.calls[:2] == ["save_files", "pause"]
     assert not session.process_file.exists()
     assert "save_sha256_after_stop" in (session.root / "logs" / "processes.jsonl").read_text()
     assert rs.process_state(session)["record"] is None

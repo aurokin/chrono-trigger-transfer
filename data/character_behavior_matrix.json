@@ -63,9 +63,10 @@
         "Returned SNES Lucca level4\u21925 is recorded in converted_gameplay_validation.json, with the manually positioned DS ancestry qualification.",
         "The September 29 early-party block records incidental direct level2-to-3 and returned SNES Crono level3-to-4 growth, distinguishing retained current MP from increased maximum MP through unhealed save/reload. This does not close controlled later growth or permanent-boost retention.",
         "September29 permanent-strength block: matched native boosted/unboosted Crono siblings grow2-to-3-to-4; both direct conversions grow2-to-3 and both actual game-written returns grow3-to-4. Normal-save/fresh-reload endpoints match originating native full Crono stats, HP/MP maxima and mapped equipment. This low-level Crono case does not close other characters or later thresholds.",
-        "September29 Lucca block: native DS and SNES Lucca level3-to-4 (max HP 88-to-101, MP 16-to-18, stamina/hit/magic/magic defense growth), both direct conversions and both actual game-written returns; every played checkpoint equals its originating native checkpoint in all decoded Crono/Lucca fields except current HP/MP. The declared hit/evade expectation initially failed from an ambiguous growth-column reading and is recorded with its correction. Other characters and later thresholds remain open."
+        "September29 Lucca block: native DS and SNES Lucca level3-to-4 (max HP 88-to-101, MP 16-to-18, stamina/hit/magic/magic defense growth), both direct conversions and both actual game-written returns; every played checkpoint equals its originating native checkpoint in all decoded Crono/Lucca fields except current HP/MP. The declared hit/evade expectation initially failed from an ambiguous growth-column reading and is recorded with its correction. Other characters and later thresholds remain open.",
+        "September30 Marle block: native DS and SNES Marle level5-to-6 (max HP 120, MP 22) with Aura and Aura Whirl learned in the same encounter, both direct conversions and both actual game-written returns; all 16 declared checkpoints match. The saved EXP countdown, not total EXP, decides the level, and a learning battle deducts its TP award twice. Later Marle thresholds, magic learning and knocked-out members remain open."
       ],
-      "next_experiment": "Extend controlled growth to Marle and to later thresholds (for example Lucca 4-to-5 and Crono 4-to-5), retaining distinct current/max HP/MP and permanent inputs.",
+      "next_experiment": "Extend controlled growth to later thresholds (for example Lucca 4-to-5, Crono 4-to-5 and Marle 6-to-7), retaining distinct current/max HP/MP and permanent inputs.",
       "acceptance": [
         "Level and EXP countdown agree with native results; base and effective HP/MP remain distinct.",
         "No source stat boosts disappear after recomputation, and the next threshold persists through both reloads."
@@ -77,7 +78,8 @@
       "status": "open",
       "runtime_validation": "data/early_party_runtime_validation.json",
       "strength_runtime_validation": "data/character_boost_runtime_validation.json",
-      "lucca_runtime_validation": "data/lucca_growth_armor_runtime_validation.json"
+      "lucca_runtime_validation": "data/lucca_growth_armor_runtime_validation.json",
+      "marle_runtime_validation": "data/marle_growth_runtime_validation.json"
     },
     {
       "id": "permanent-stat-boosts",

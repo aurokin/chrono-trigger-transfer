@@ -1,0 +1,569 @@
+{
+  "version": 1,
+  "date": "2026-09-30",
+  "task": "CT-023",
+  "scope": "Expectations declared before play for Marle's level 5 to 6 growth and her first single technique (Aura) on the inspected US games, from the post-Marle 600 A.D. native saves. Crono and Lucca thresholds crossed on the same battle schedule are declared too. Runtime results are recorded separately; no other character, threshold or item is claimed.",
+  "roms": [
+    {
+      "path": "local-data/roms/chrono-trigger/snes/Chrono Trigger (USA) [SNES].sfc",
+      "sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9"
+    },
+    {
+      "path": "local-data/roms/chrono-trigger/ds/Chrono Trigger (USA) (En,Fr) [NDS].nds",
+      "sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5"
+    },
+    {
+      "path": "local-data/runtime-probe/rescue-transport-20260925/treasure-audit/arm9.decomp",
+      "sha256_prefix": "4c5b89f97ef65ff1",
+      "note": "Decoded DS arm9 used by the strength and Lucca blocks"
+    },
+    {
+      "path": "local-data/rom-analysis/nds/unpacked/overlay_3.bin.decomp",
+      "sha256": "82658380dfe96179f1b2b344a46f770edea263dd64a7116d57482166278721be",
+      "note": "Decoded DS overlay 3 (base 021216E0), same hash as data/aura_whirl_learning_evidence.json"
+    }
+  ],
+  "starting_saves": {
+    "snes": {
+      "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/marle-world.srm",
+      "sha256": "677a2b39471ebf35b2b3bbd162c4504baa8ad1f9ce82e13393be7b838e78448f",
+      "slot": 1,
+      "save_count": 11,
+      "note": "Native post-Marle world save, 600 A.D. world (35,26); slots 2 and 3 invalid"
+    },
+    "ds": {
+      "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-marle-game-saved.sav",
+      "sha256": "09f564d51c75ba6ef4fc0612955a5dc0d21951516e45a49b90711edda78e6eca",
+      "slot": 1,
+      "save_count": 11,
+      "note": "Native post-Marle world save, 600 A.D. world (35,26)"
+    }
+  },
+  "starting_state": {
+    "snes": {
+      "Crono": {
+        "level": 6,
+        "exp": 441,
+        "next_level_exp": 179,
+        "total_tp": 56,
+        "next_tech_tp": 37,
+        "single_techs": 1
+      },
+      "Marle": {
+        "level": 5,
+        "exp": 327,
+        "next_level_exp": 95,
+        "total_tp": 1,
+        "next_tech_tp": 9,
+        "single_techs": 0,
+        "max_hp": 109,
+        "max_mp": 20
+      },
+      "Lucca": {
+        "level": 6,
+        "exp": 432,
+        "next_level_exp": 188,
+        "total_tp": 47,
+        "next_tech_tp": 20,
+        "single_techs": 1
+      }
+    },
+    "ds": {
+      "Crono": {
+        "level": 5,
+        "exp": 364,
+        "next_level_exp": 36,
+        "total_tp": 48,
+        "next_tech_tp": 45,
+        "single_techs": 1,
+        "max_hp": 122,
+        "max_mp": 16
+      },
+      "Marle": {
+        "level": 5,
+        "exp": 271,
+        "next_level_exp": 160,
+        "total_tp": 1,
+        "next_tech_tp": 9,
+        "single_techs": 0,
+        "max_hp": 109,
+        "max_mp": 20
+      },
+      "Lucca": {
+        "level": 5,
+        "exp": 345,
+        "next_level_exp": 55,
+        "total_tp": 36,
+        "next_tech_tp": 32,
+        "single_techs": 1,
+        "max_hp": 114,
+        "max_mp": 20
+      }
+    },
+    "note": "Marle's saved EXP plus countdown is 422 on SNES and 431 on DS, not the cumulative level-6 total 400. The two native histories differ, and the countdown, not total EXP, decides the level (rule below)."
+  },
+  "tables": {
+    "growth": "SNES CC258A HP, CC25C2 MP, CC25FA stat growth (7 bytes per character), CC2632 EXP-to-next; byte-identical in the decoded DS arm9 at 0205516E, 020551DE, 0205513D and 0205540C.",
+    "tp_to_next_tech": "SNES CC26FA (16 bytes per character, u16 per learned count); byte-identical in decoded DS overlay 3 at 02190D08. Marle row 10, 50, 0, 150, ...; Crono 5, 90, 0, ...; Lucca 10, 60, 0, ....",
+    "dual_tech_requirements": "SNES CC2778 (5-byte records) with requirement lists at CC27FA. Crono+Marle record 0 needs learned counts Crono 1 and Marle 1 for its first dual (Aura Whirl); Crono+Lucca needs 4/3 for its second; Marle+Lucca needs 3/3 for its first. The DS copy of these tables was not located; the DS dual expectation rests on the earlier native DS Aura Whirl learning (docs/implementation/early-party-runtime-validation.md).",
+    "stat_growth_column_order": "power, stamina, speed, hit, evade, magic, magic defense (the corrected Lucca-block order; C1F630 writes record +0B, +0C, +0F, +10, +0E, +11 from table bytes 0, 1, 3, 4, 5, 6 and never recomputes speed)."
+  },
+  "rules": {
+    "stat_growth": "base = baseline + floor(rate * (level - 1) / 100), recomputed from the baselines at each level-up (SNES C1F630).",
+    "level_up": "SNES C1F7B9: when the battle's EXP award is at least the saved countdown (record +2B), subtract it, increment the level and reload the countdown from CC2632[new level]; the remainder is then deducted from the new countdown. Total EXP does not decide the level. DS inferred identical from the identical EXP table and the DS level-up caller 0213044C (character-boost static contract).",
+    "hp_mp_growth": "Per level gained, the first bracket whose maximum level is at least the new level. Marle HP (12:+11, 23:+14, 99:+18), MP (33:+2, 99:+1); Crono HP (10:+13, ...), MP (34:+2, ...); Lucca HP (12:+13, ...), MP (36:+2, ...).",
+    "tp_learning": "SNES C1F39A/C1F45F: if the battle's TP award is at least the countdown, the technique is learned and the countdown holds the overflow; it becomes next requirement minus overflow. The loop then compares the countdown with the full award again: if the next technique is not magic-gated and the countdown exceeds the award, the award is subtracted a second time. A magic next technique (id bit 80) returns early while magic has not been granted, so the countdown stays at requirement 0 minus overflow, floored by the reverse branch to 0. Earlier native Aura learning on both platforms (award 1) gave countdown 49 = 50 - 0 - 1, matching this rule.",
+    "defense": "defense = current stamina + armor defense + helmet defense (Hide Tunic 5, Karate Gi 10, Hide Cap 3)",
+    "crono_attack": "floor((5 * weapon power + 12 * effective power) / 9); weapon 02 has power 7 (strength block contract)."
+  },
+  "marle_rates": {
+    "power": 30,
+    "stamina": 70,
+    "speed": 0,
+    "hit": 30,
+    "evade": 36,
+    "magic": 90,
+    "magic_defense": 172,
+    "baselines": {
+      "power": 2,
+      "stamina": 6,
+      "hit": 8,
+      "evade": 6,
+      "magic": 8,
+      "magic_defense": 8
+    },
+    "check": "Reproduces both platforms' saved level-5 base stats (3, 8, 8, 9, 7, 11, 14)."
+  },
+  "battle": {
+    "encounter": "The recorded south Guardia Forest (map 77) encounter from world (35,35) used by the character-boost and Lucca blocks.",
+    "reward_per_battle": "10 EXP and 3 TP to each surviving active member, 74 G, one Tonic. This is a prior runtime observation (Lucca block, all routes), not a ROM derivation. Every battle count below assumes it; a different award changes the counts and is recorded.",
+    "requirement": "No active member may be KO'd; a KO forfeits that member's EXP/TP and the attempt is abandoned and reloaded from the last frozen save.",
+    "healing": "Only full inn rests at the 600 A.D. Truce Inn (map 74, world entrance (50,38)); the same rest schedule is replayed on every route derived from a native schedule. Current HP/MP are not compared."
+  },
+  "expected": {
+    "marle_level_6": {
+      "level": 6,
+      "max_hp": 120,
+      "max_mp": 22,
+      "base_power": 3,
+      "base_stamina": 9,
+      "base_speed": 8,
+      "base_hit": 9,
+      "base_evade": 7,
+      "base_magic": 12,
+      "base_magdef": 16,
+      "defense_with_hide_tunic_and_cap": 17,
+      "unchanged_equipment": "weapon, armor, helmet, accessory",
+      "current_hp": "Recorded, not predicted"
+    },
+    "marle_aura": {
+      "battle": 3,
+      "total_tp": 10,
+      "next_tech_tp": 47,
+      "single_techs": 1,
+      "single_mask": "80 (Aura)",
+      "dual": "Aura Whirl learned in the same battle (Crono+Marle dual mask 80); no other dual or triple technique"
+    },
+    "snes_origin_schedule": {
+      "applies_to": "native SNES, direct SNES to DS, and the return to SNES",
+      "after_battle_3": {
+        "Marle": {
+          "level": 5,
+          "exp": 357,
+          "next_level_exp": 65,
+          "total_tp": 10,
+          "next_tech_tp": 47,
+          "single_techs": 1
+        },
+        "Crono": {
+          "level": 6,
+          "exp": 471,
+          "next_level_exp": 149,
+          "total_tp": 65,
+          "next_tech_tp": 28
+        },
+        "Lucca": {
+          "level": 6,
+          "exp": 462,
+          "next_level_exp": 158,
+          "total_tp": 56,
+          "next_tech_tp": 11
+        }
+      },
+      "lucca_second_tech_battle_7": "Lucca learns her second technique (Hypno Wave; countdown 2 before, overflow 1); next is magic-gated Fire, so her countdown becomes 0 and stays 0.",
+      "after_battle_10_growth": {
+        "Marle": {
+          "level": 6,
+          "exp": 427,
+          "next_level_exp": 215,
+          "total_tp": 31,
+          "next_tech_tp": 26
+        },
+        "Crono": {
+          "level": 6,
+          "exp": 541,
+          "next_level_exp": 79,
+          "total_tp": 86,
+          "next_tech_tp": 7
+        },
+        "Lucca": {
+          "level": 6,
+          "exp": 532,
+          "next_level_exp": 88,
+          "total_tp": 77,
+          "next_tech_tp": 0,
+          "single_techs": 2
+        },
+        "gold_delta_from_battles": 740,
+        "tonic_delta": 10
+      },
+      "after_battle_11_post": {
+        "Marle": {
+          "level": 6,
+          "exp": 437,
+          "next_level_exp": 205,
+          "total_tp": 34,
+          "next_tech_tp": 23
+        },
+        "Crono": {
+          "level": 6,
+          "exp": 551,
+          "next_level_exp": 69,
+          "total_tp": 89,
+          "next_tech_tp": 4
+        },
+        "Lucca": {
+          "level": 6,
+          "exp": 542,
+          "next_level_exp": 78,
+          "total_tp": 80,
+          "next_tech_tp": 0
+        }
+      }
+    },
+    "ds_origin_schedule": {
+      "applies_to": "native DS, direct DS to SNES, and the return to DS",
+      "after_battle_3": {
+        "Marle": {
+          "level": 5,
+          "exp": 301,
+          "next_level_exp": 130,
+          "total_tp": 10,
+          "next_tech_tp": 47,
+          "single_techs": 1
+        },
+        "Crono": {
+          "level": 5,
+          "exp": 394,
+          "next_level_exp": 6,
+          "total_tp": 57,
+          "next_tech_tp": 36
+        },
+        "Lucca": {
+          "level": 5,
+          "exp": 375,
+          "next_level_exp": 25,
+          "total_tp": 45,
+          "next_tech_tp": 23
+        }
+      },
+      "crono_level_6_battle_4": {
+        "level": 6,
+        "max_hp": 135,
+        "max_mp": 18,
+        "base_power": 12,
+        "base_stamina": 16,
+        "base_speed": 12,
+        "base_hit": 9,
+        "base_evade": 9,
+        "base_magic": 7,
+        "base_magdef": 10,
+        "defense": 24,
+        "attack": 19,
+        "next_level_exp_after": 216
+      },
+      "lucca_level_6_battle_6": {
+        "level": 6,
+        "max_hp": 127,
+        "max_mp": 22,
+        "base_power": 3,
+        "base_stamina": 10,
+        "base_speed": 6,
+        "base_hit": 10,
+        "base_evade": 8,
+        "base_magic": 13,
+        "base_magdef": 15,
+        "defense": 23,
+        "next_level_exp_after": 215
+      },
+      "lucca_second_tech_battle_11": "Lucca learns Hypno Wave (countdown 2 before, overflow 1); countdown becomes 0 and stays 0.",
+      "crono_second_tech_battle_15": "Crono learns his second technique (Slash; countdown 3 before, overflow 0); next is magic-gated Lightning, so his countdown becomes 0 and stays 0.",
+      "after_battle_16_growth": {
+        "Marle": {
+          "level": 6,
+          "exp": 431,
+          "next_level_exp": 220,
+          "total_tp": 49,
+          "next_tech_tp": 8
+        },
+        "Crono": {
+          "level": 6,
+          "exp": 524,
+          "next_level_exp": 96,
+          "total_tp": 96,
+          "next_tech_tp": 0,
+          "single_techs": 2
+        },
+        "Lucca": {
+          "level": 6,
+          "exp": 505,
+          "next_level_exp": 115,
+          "total_tp": 84,
+          "next_tech_tp": 0,
+          "single_techs": 2
+        },
+        "gold_delta_from_battles": 1184,
+        "tonic_delta": 16
+      },
+      "after_battle_17_post": {
+        "Marle": {
+          "level": 6,
+          "exp": 441,
+          "next_level_exp": 210,
+          "total_tp": 52,
+          "next_tech_tp": 5
+        },
+        "Crono": {
+          "level": 6,
+          "exp": 534,
+          "next_level_exp": 86,
+          "total_tp": 99,
+          "next_tech_tp": 0
+        },
+        "Lucca": {
+          "level": 6,
+          "exp": 515,
+          "next_level_exp": 105,
+          "total_tp": 87,
+          "next_tech_tp": 0
+        }
+      }
+    },
+    "not_predicted": [
+      "Marle and Lucca attack values",
+      "Current HP/MP",
+      "Inn price (recorded on first use; expected equal on every route of one schedule)"
+    ]
+  },
+  "not_claimed": [
+    "Damage, escape or battle randomness",
+    "Marle levels beyond 6 or techniques beyond Aura",
+    "Other characters' later thresholds",
+    "Magic learning (magic is not granted at this story point)"
+  ],
+  "amendments": [
+    {
+      "when": "2026-09-30, before any scheduled battle or checkpoint save; the only input so far was menu inspection (both platforms already in Wait mode) and walking from the castle into the forest's north half on native SNES, where one Roly Rider encounter at forest tile (9,12) was fled with L+R (no EXP, TP, gold or item change, verified live).",
+      "reason": "The south encounter and Truce Inn lie beyond the forest; the forest's north-to-south field path was not found after several probes. The declared schedule is replaced by the three-Roly-Rider encounter nearest the north entrance (world (35,30)), and inn rests by Marle's Aura used from the field menu once learned (changes only current HP/MP). The pre-checkpoint Tonic or Potion use needed to survive the first two battles precedes the prebattle checkpoint.",
+      "encounter": "Three Roly Riders (enemy 13h, SNES CC4700 record: HP 30, level 2). Rewards from SNES CC5E00 record 13h: 5 EXP, 40 G, 2 TP each, no item. Per battle: 15 EXP and 6 TP to each surviving active member, 120 G, no item.",
+      "schedule": {
+        "snes_origin": "prebattle save at world (35,30); battles 1-2 (Aura); aura save; battles 3-7 (growth); growth save; battle 8; post save",
+        "ds_origin": "prebattle save at world (35,30); battles 1-2 (Aura); aura save; battles 3-6; mid save; battles 7-11 (growth); growth save; battle 12; post save",
+        "returns": "each return replays its origin schedule's last battle after an immediate save"
+      },
+      "unchanged": "Marle level-6 values, Crono/Lucca level-6 values, Aura/Aura Whirl and all rules above.",
+      "expected": {
+        "snes_origin": {
+          "after_battle_2_aura": {
+            "Marle": {
+              "level": 5,
+              "exp": 357,
+              "next_level_exp": 65,
+              "total_tp": 13,
+              "next_tech_tp": 41,
+              "single_techs": 1
+            },
+            "Crono": {
+              "level": 6,
+              "exp": 471,
+              "next_level_exp": 149,
+              "total_tp": 68,
+              "next_tech_tp": 25
+            },
+            "Lucca": {
+              "level": 6,
+              "exp": 462,
+              "next_level_exp": 158,
+              "total_tp": 59,
+              "next_tech_tp": 8
+            },
+            "dual": "Aura Whirl learned"
+          },
+          "lucca_second_tech_battle_4": "Hypno Wave (countdown 2, award 6, overflow 4); magic-gated Fire next, countdown 0",
+          "crono_second_tech_battle_7": "Slash (countdown 1, award 6, overflow 5); magic-gated Lightning next, countdown 0",
+          "after_battle_7_growth": {
+            "Marle": {
+              "level": 6,
+              "exp": 432,
+              "next_level_exp": 210,
+              "total_tp": 43,
+              "next_tech_tp": 11,
+              "single_techs": 1
+            },
+            "Crono": {
+              "level": 6,
+              "exp": 546,
+              "next_level_exp": 74,
+              "total_tp": 98,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 6,
+              "exp": 537,
+              "next_level_exp": 83,
+              "total_tp": 89,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "gold_delta": 840
+          },
+          "after_battle_8_post": {
+            "Marle": {
+              "level": 6,
+              "exp": 447,
+              "next_level_exp": 195,
+              "total_tp": 49,
+              "next_tech_tp": 5
+            },
+            "Crono": {
+              "level": 6,
+              "exp": 561,
+              "next_level_exp": 59,
+              "total_tp": 104,
+              "next_tech_tp": 0
+            },
+            "Lucca": {
+              "level": 6,
+              "exp": 552,
+              "next_level_exp": 68,
+              "total_tp": 95,
+              "next_tech_tp": 0
+            },
+            "gold_delta": 960
+          }
+        },
+        "ds_origin": {
+          "after_battle_2_aura": {
+            "Marle": {
+              "level": 5,
+              "exp": 301,
+              "next_level_exp": 130,
+              "total_tp": 13,
+              "next_tech_tp": 41,
+              "single_techs": 1
+            },
+            "Crono": {
+              "level": 5,
+              "exp": 394,
+              "next_level_exp": 6,
+              "total_tp": 60,
+              "next_tech_tp": 33
+            },
+            "Lucca": {
+              "level": 5,
+              "exp": 375,
+              "next_level_exp": 25,
+              "total_tp": 48,
+              "next_tech_tp": 20
+            },
+            "dual": "Aura Whirl learned"
+          },
+          "crono_level_6_battle_3": "overflow 9, countdown 211; level-6 values as declared (max HP 135, max MP 18, 12/16/12/9/9/7/10, defense 24, attack 19)",
+          "lucca_level_6_battle_4": "overflow 5, countdown 215; level-6 values as declared (max HP 127, max MP 22, 3/10/6/10/8/13/15, defense 23)",
+          "lucca_second_tech_battle_6": "Hypno Wave (countdown 2, overflow 4); countdown 0",
+          "after_battle_6_mid": {
+            "Marle": {
+              "level": 5,
+              "exp": 361,
+              "next_level_exp": 70,
+              "total_tp": 37,
+              "next_tech_tp": 17,
+              "single_techs": 1
+            },
+            "Crono": {
+              "level": 6,
+              "exp": 454,
+              "next_level_exp": 166,
+              "total_tp": 84,
+              "next_tech_tp": 9,
+              "single_techs": 1
+            },
+            "Lucca": {
+              "level": 6,
+              "exp": 435,
+              "next_level_exp": 185,
+              "total_tp": 72,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            }
+          },
+          "crono_second_tech_battle_8": "Slash (countdown 3, overflow 3); countdown 0",
+          "marle_second_tech_battle_9": "Provoke (countdown 5, award 6, overflow 1); magic-gated Ice next, countdown 0. No dual or triple technique follows (Crono+Marle second dual needs counts 4/3).",
+          "after_battle_11_growth": {
+            "Marle": {
+              "level": 6,
+              "exp": 436,
+              "next_level_exp": 215,
+              "total_tp": 67,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Crono": {
+              "level": 6,
+              "exp": 529,
+              "next_level_exp": 91,
+              "total_tp": 114,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "Lucca": {
+              "level": 6,
+              "exp": 510,
+              "next_level_exp": 110,
+              "total_tp": 102,
+              "next_tech_tp": 0,
+              "single_techs": 2
+            },
+            "gold_delta": 1320
+          },
+          "after_battle_12_post": {
+            "Marle": {
+              "level": 6,
+              "exp": 451,
+              "next_level_exp": 200,
+              "total_tp": 73,
+              "next_tech_tp": 0
+            },
+            "Crono": {
+              "level": 6,
+              "exp": 544,
+              "next_level_exp": 76,
+              "total_tp": 120,
+              "next_tech_tp": 0
+            },
+            "Lucca": {
+              "level": 6,
+              "exp": 525,
+              "next_level_exp": 95,
+              "total_tp": 108,
+              "next_tech_tp": 0
+            },
+            "gold_delta": 1440
+          }
+        }
+      },
+      "superseded": "expected.snes_origin_schedule, expected.ds_origin_schedule and battle.reward_per_battle/healing above (the south-encounter plan)."
+    }
+  ]
+}

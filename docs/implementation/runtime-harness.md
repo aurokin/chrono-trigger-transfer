@@ -54,6 +54,7 @@ rt stop local-data/runtime-probe/<exp>/ds-native-reload
 | `shot` | Writes one new complete PNG, renamed with a sequence prefix so shots taken within the same second never overwrite each other, and prints its path. |
 | `read` | Reads core memory, taking a hex address and a size. It does not change state. |
 | `where` | Reads the map ID, location tuple and field position. SNES updates the world-map tuple live; DS refreshes it only on map changes and saves, so steer the DS world map with screenshots. |
+| `replay` | Steps the completed frame-exact steps of an action log (a harness `actions.jsonl` or an earlier step log), starting at `--first`, for `--count` steps, with screenshots after indexes in `--shot-range A:B`. Failed and non-step records are skipped. |
 | `capture` | Writes every platform region to `captures/LABEL/`, with addresses and hashes. DS pointers are resolved live and checked against main RAM. |
 | `freeze` | Flushes the save. Keeps a copy only if the selected slot's checksum is valid, its save count advanced by exactly one since the previous freeze (or since the input), the other slots are unchanged, and the file is stable. |
 | `compare` | Compares a capture with a save slot using the offline reload checker, with no expected differences. |
@@ -68,9 +69,12 @@ means a comparison ran but found differences.
 
 The emulator is deterministic for identical per-frame input. When a save matches
 a recorded native save in all state the route reads, replaying that route's
-frame-exact steps with the same boot inputs reproduces it. The September 29
-cat/candy DS return did this and matched all 38 native checkpoints. Check each
-recorded capture point rather than assuming a replay stayed aligned. An
+frame-exact steps with the same boot inputs reproduces it. `rt replay` does
+this for any harness or earlier step log. Its September 29 check replayed a
+recorded DS armor exchange and produced identical characters, inventory and gold. The September 29
+cat/candy DS return did this and matched all 38 native checkpoints. The same technique later captured two screens missing from original runs:
+the DS theft menu and the SNES Cyclone announcement. Check each recorded
+capture point rather than assuming a replay stayed aligned. An
 in-game save that the route attempted but the game did not perform is refused
 by `freeze`. Wall-clock-timed inputs from older logs cannot be replayed exactly.
 

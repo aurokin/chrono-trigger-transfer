@@ -376,3 +376,42 @@ def test_stop_records_a_process_that_already_exited(
     _serve(monkeypatch, FakeClient())
     outcome = rs.stop(session)
     assert outcome["exited"] and not session.process_file.exists()
+
+
+def test_recorded_steps_accepts_harness_and_earlier_logs(tmp_path: Path) -> None:
+    log = tmp_path / "actions.jsonl"
+    rows: list[dict[str, object]] = [
+        {"event": "launch", "status": "GET_STATUS PAUSED core,game,frame=0"},
+        {"event": "step", "token": "a:6", "mask": 256, "frames": 6},
+        {"event": "step", "token": "b:1", "mask": 1, "frames": 1, "error": "timed out"},
+        {"event": "screenshot", "path": "x.png"},
+        {"action": "mask3072:600", "result": {"mask": 3072, "frames": 600}},
+        {"action": "up:8", "mask": 16, "frames": 8},
+        {"utc_epoch": 1.0, "action": "shot"},
+    ]
+    log.write_text("".join(json.dumps(row) + "\n" for row in rows))
+    assert rs.recorded_steps(log) == ["a:6", "l+r:600", "up:8"]
+    assert rs.mask_token(0, 30) == "none:30"
+    with pytest.raises(ValueError, match="outside the known buttons"):
+        rs.mask_token(0x8000, 1)
+
+
+def test_replay_steps_in_order_and_screenshots_inside_range(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    session = _session(tmp_path)
+    stepped: list[str] = []
+
+    def fake_step(_session: Session, token: str) -> dict[str, object]:
+        stepped.append(token)
+        return {}
+
+    def fake_shot(_session: Session) -> Path:
+        return tmp_path / f"shot-{len(stepped)}.png"
+
+    monkeypatch.setattr(rs, "step", fake_step)
+    monkeypatch.setattr(rs, "screenshot", fake_shot)
+    result = rs.replay(session, ["a:1", "b:2", "none:3"], shot_range=(1, 2))
+    assert stepped == ["a:1", "b:2", "none:3"]
+    assert result == {"steps": 3, "screenshots": [str(tmp_path / "shot-2.png")]}
+    assert rs.replay(session, ["a:1"]) == {"steps": 1, "screenshots": []}

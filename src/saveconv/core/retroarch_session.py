@@ -476,6 +476,52 @@ def parse_token(token: str) -> tuple[int, int]:
     return mask, int(count)
 
 
+def mask_token(mask: int, frames: int) -> str:
+    """Render a RetroPad mask as a ``button[+button]:frames`` token."""
+    names = [name for name, bit in BUTTONS.items() if mask & bit]
+    if mask & ~sum(BUTTONS.values()):
+        raise ValueError(f"mask {mask:#x} has bits outside the known buttons")
+    return f"{'+'.join(names) if names else 'none'}:{frames}"
+
+
+def recorded_steps(path: Path) -> list[str]:
+    """Return the completed frame-exact steps of a harness or earlier step log as tokens.
+
+    Accepts harness ``actions.jsonl`` step records and earlier logs whose rows carry
+    ``mask``/``frames`` at the top level or under ``result``. Failed steps and
+    non-step records (screenshots, captures, launches) are skipped.
+    """
+    tokens: list[str] = []
+    for line in path.read_text().splitlines():
+        row = cast(dict[str, object], json.loads(line))
+        if row.get("event", "step") != "step" or "error" in row:
+            continue
+        source = cast(dict[str, object], row.get("result", row))
+        mask, frames = source.get("mask"), source.get("frames")
+        if isinstance(mask, int) and isinstance(frames, int):
+            tokens.append(mask_token(mask, frames))
+    return tokens
+
+
+def replay(
+    session: Session,
+    tokens: list[str],
+    *,
+    shot_range: tuple[int, int] | None = None,
+) -> dict[str, object]:
+    """Step recorded tokens in order, screenshotting after indexes inside ``shot_range``.
+
+    Replaying reproduces a recorded route only from identical save bytes, boot inputs
+    and emulator build; compare the recorded captures rather than assuming it did.
+    """
+    shots: list[str] = []
+    for index, token in enumerate(tokens):
+        step(session, token)
+        if shot_range is not None and shot_range[0] <= index < shot_range[1]:
+            shots.append(str(screenshot(session)))
+    return {"steps": len(tokens), "screenshots": shots}
+
+
 def step(session: Session, token: str, *, timeout: float = 120.0) -> dict[str, object]:
     """Hold one input for an exact frame count and log it, including failures."""
     mask, frames = parse_token(token)

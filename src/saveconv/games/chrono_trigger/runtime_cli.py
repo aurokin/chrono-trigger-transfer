@@ -23,6 +23,8 @@ from saveconv.core.retroarch_session import (
     launch,
     process_state,
     reap,
+    recorded_steps,
+    replay,
     screenshot,
     session_lock,
     step,
@@ -50,6 +52,15 @@ def _status(session: Session, _args: argparse.Namespace) -> object:
     return state
 
 
+def _replay(session: Session, args: argparse.Namespace) -> object:
+    tokens = recorded_steps(Path(args.log))[args.first :]
+    if args.count is not None:
+        tokens = tokens[: args.count]
+    shot_range = tuple(int(v) for v in args.shot_range.split(":")) if args.shot_range else None
+    result = replay(session, tokens, shot_range=cast(tuple[int, int] | None, shot_range))
+    return {"log": args.log, "first": args.first, **result}
+
+
 def _reload(session: Session, args: argparse.Namespace) -> object:
     return harness.reload(
         session, args.label, Path(args.new_session), args.slot, _boot_tokens(args)
@@ -67,6 +78,7 @@ COMMANDS: dict[str, Callable[[Session, argparse.Namespace], object]] = {
     "shot": lambda session, _args: str(screenshot(session)),
     "read": _read,
     "where": lambda session, _args: harness.where(session),
+    "replay": _replay,
     "capture": lambda session, args: harness.capture(session, args.label),
     "freeze": lambda session, args: harness.freeze(session, args.label, args.slot),
     "compare": lambda session, args: harness.compare(
@@ -126,6 +138,12 @@ def build_parser() -> argparse.ArgumentParser:
     reap_parser = commands.add_parser("reap", help="retire the record of an exited process")
     reap_parser.add_argument("session")
     reap_parser.add_argument("--reason", required=True)
+    replay_parser = commands.add_parser("replay", help="step the recorded steps of an action log")
+    replay_parser.add_argument("session")
+    replay_parser.add_argument("log")
+    replay_parser.add_argument("--first", type=int, default=0, help="index of the first step")
+    replay_parser.add_argument("--count", type=int, default=None)
+    replay_parser.add_argument("--shot-range", help="A:B screenshot after replayed steps A..B-1")
     reload = commands.add_parser("reload", help="load a frozen save in a new session")
     reload.add_argument("session")
     reload.add_argument("label")

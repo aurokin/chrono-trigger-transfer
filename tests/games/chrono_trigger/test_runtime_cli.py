@@ -72,6 +72,16 @@ def test_commands_dispatch_under_the_session_lock(
     monkeypatch.setattr(harness, "compare", record("compare", {"passed": True}))
     monkeypatch.setattr(harness, "reload", record("reload"))
     monkeypatch.setattr(harness, "where", record("where"))
+
+    def fake_replay(
+        _session: Session, tokens: list[str], *, shot_range: tuple[int, int] | None
+    ) -> dict[str, object]:
+        calls.append(f"replay {' '.join(tokens)} {shot_range}")
+        return {"steps": len(tokens)}
+
+    monkeypatch.setattr(cli, "replay", fake_replay)
+    log = tmp_path / "log.jsonl"
+    log.write_text("".join(json.dumps({"mask": m, "frames": 2}) + "\n" for m in (0, 256, 1)))
     commands = [
         ["launch", root],
         ["boot", root, "--slot", "2"],
@@ -85,6 +95,8 @@ def test_commands_dispatch_under_the_session_lock(
         ["reload", root, "label", "child"],
         ["boot", root, "--boot-tokens", "none:9 a:2"],
         ["where", root],
+        ["replay", root, str(log), "--first", "1", "--count", "1", "--shot-range", "0:1"],
+        ["replay", root, str(log)],
     ]
     for command in commands:
         assert cli.main(command) == 0, command
@@ -102,6 +114,8 @@ def test_commands_dispatch_under_the_session_lock(
         "reload label child 1 None",
         "boot 1 ('none:9', 'a:2')",
         "where",
+        "replay a:2 (0, 1)",
+        "replay none:2 a:2 b:2 None",
     ]
     capsys.readouterr()
     assert cli.main(["read", root, "2c53", "2"]) == 0

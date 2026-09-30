@@ -177,10 +177,11 @@ coverage. Those checks are separate from the recorded gameplay evidence.
   capture, game-written-save and fresh-process provenance establish the route.
 - Exact damage, enemy behavior and current HP equality are not inferred from
   matching strength and equipment.
-- Native sword cycles were recorded at level 2. Returned level-3 sword01 attack
-  is checked against the frozen formula; the restored sword02 state matches
-  the native level-3 save. No additional native level-3 sword01 action/reload is
-  claimed.
+- Native sword cycles were originally recorded at level 2. A later native
+  level-3 cycle on both platforms equips sword01 (attack 12, as the frozen
+  formula predicts) and restores sword02 with normal saves and fresh reloads.
+  After the restore, all character bytes equal the original level-3 save. See
+  `native_level3_sword01_cycle` in the runtime evidence map.
 - Player-state profiles preserve destination progression, location, party
   availability, keys and event history. No new ownership follows from this block.
 - Raw saves, ROMs, screenshots, captures and tools remain ignored in `local-data/`.

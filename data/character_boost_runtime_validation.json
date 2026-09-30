@@ -1095,5 +1095,58 @@
   "reload_verification": {
     "path": "local-data/runtime-probe/character-boost-20260929/published-reload-check.json",
     "sha256": "bbb3a761ce74f29bb373776331026f648d63c84d0cc92100d249b5b70d3c6181"
+  },
+  "native_level3_sword01_cycle": {
+    "date": "2026-09-29",
+    "result": "Passed on both platforms: native boosted level-3 Crono equips sword01 (attack 14 to 12, predicted floor((5*3+12*8)/9)=12), then sword02 again (attack 14); permanent baseline stays 6, bag-plus-equipped totals are conserved, and each checkpoint is a normal save with a fresh-process reload. After restoring sword02, all saved character bytes equal the original native level-3 save (DS 672, SNES 560).",
+    "starts": {
+      "ds": {
+        "path": "local-data/runtime-probe/strength-level3-sword-20260929/ds-native-boosted-level3.sav",
+        "sha256": "47e86ea0fe23495000e06d75fd800e92f664063c907cacbf9608696c2e638ce0",
+        "origin": "local-data/runtime-probe/character-boost-20260929/ds/native-boosted-level3-game-saved.sav"
+      },
+      "snes": {
+        "path": "local-data/runtime-probe/strength-level3-sword-20260929/snes-native-boosted-level3.srm",
+        "sha256": "d5969d9b848b2794b8ef924efe3408943c033c6f40acd9311b5ceb93a87e88ce",
+        "origin": "local-data/runtime-probe/character-boost-20260929/snes/character-boost-snes-boosted-level3.srm"
+      }
+    },
+    "checkpoints": {
+      "ds": {
+        "sword01": {
+          "path": "local-data/runtime-probe/strength-level3-sword-20260929/ds-1/frozen/wood.sav",
+          "sha256": "81cac4966697f21bab1e38550860b9ba9c02a8405cc5fb98ffc2863f18c81cdf",
+          "save_count": 11
+        },
+        "sword02": {
+          "path": "local-data/runtime-probe/strength-level3-sword-20260929/ds-2/frozen/bronze.sav",
+          "sha256": "9138779293f785328864d62741202cda6c60aec042bc14f091124eca3356904f",
+          "save_count": 12
+        }
+      },
+      "snes": {
+        "sword01": {
+          "path": "local-data/runtime-probe/strength-level3-sword-20260929/snes-1/frozen/wood.srm",
+          "sha256": "8ff7f3bdb9c3772c94238df278ceff649d0b1e39b7ddab70d4abc3315717bf41",
+          "save_count": 12
+        },
+        "sword02": {
+          "path": "local-data/runtime-probe/strength-level3-sword-20260929/snes-2/frozen/iron.srm",
+          "sha256": "5a768f9d08a130d2628dd7369c33575fc91ab6d40eaf96a99f3d364524a4d7b9",
+          "save_count": 13
+        }
+      }
+    },
+    "reload_validation": {
+      "manifest": "data/strength_level3_sword_reload_cases.json",
+      "report": "data/strength_level3_sword_reload_validation.json",
+      "cases": 6,
+      "fresh_reload_pairs": 4,
+      "initial_loads": 2,
+      "regions": 63,
+      "exact": 60,
+      "expected_differences": "Three DS character regions with the eight reviewed triples"
+    },
+    "method": "runtime harness, ordinary Equipment-menu input, normal world saves; recorded inputs in the session action logs."
   }
 }

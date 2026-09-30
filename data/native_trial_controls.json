@@ -684,6 +684,7 @@
       "path": "local-data/runtime-probe/ds-theft-menu-20260929/replay-output.txt",
       "sha256": "41efaedece10cae7bfe4feec5e8758c2bcbcf5bcb5ec2bfed2a0ed33a7dbad9d"
     },
-    "limits": "This re-executes the recorded native inputs on the native save; it confirms what the original run selected and does not add a new native history."
+    "limits": "This re-executes the recorded native inputs on the native save; it confirms what the original run selected and does not add a new native history.",
+    "also_observed": "Per-step screenshots cover the later witness segment (steps 219-233), including a fair flashback at step 231 before the candy-witness checkpoint. That scene is not independently tied to the candy flag here, so the candy-flashback qualification is unchanged."
   }
 }

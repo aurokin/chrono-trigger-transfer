@@ -1,0 +1,1259 @@
+{
+  "version": 1,
+  "scope": "offline captured-byte comparisons; no emulator operation or gameplay validation",
+  "passed": true,
+  "cases": [
+    {
+      "id": "strength-level3-sword-ds-1",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/strength-level3-sword-20260929/ds-native-boosted-level3.sav",
+        "sha256": "47e86ea0fe23495000e06d75fd800e92f664063c907cacbf9608696c2e638ce0",
+        "slot": 1
+      },
+      "evidence": {
+        "kind": "initial load of the native level-3 save",
+        "session": "local-data/runtime-probe/strength-level3-sword-20260929/ds-1",
+        "parent": null
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/strength-level3-sword-20260929/ds-1/captures/boot-0/events.bin",
+            "sha256": "c1ef01c53f25e0cf88d3d3c88ce267e3c93d95d06519e26dda5cf73623e5db91"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/strength-level3-sword-20260929/ds-1/captures/boot-0/locals.bin",
+            "sha256": "fde4e8ace1055b4382e005d1a37d42099ab5654b061bf3425e50c07ab3a9233b"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/strength-level3-sword-20260929/ds-1/captures/boot-0/location_primary.bin",
+            "sha256": "1ecf9637b78e8b532b18d3630d53a8431ccfc05c84482c533abbcf65d12215aa"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/strength-level3-sword-20260929/ds-1/captures/boot-0/location_secondary.bin",
+            "sha256": "97cfe8866c9b219b6044b97a7d11eca2fe92db9c5a8047a26f4f891d5698b9d0"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/strength-level3-sword-20260929/ds-1/captures/boot-0/location_tertiary.bin",
+            "sha256": "2a14406ab4dc7895e838cb5c2259f652013e13191658399b62961abb55f34a87"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/strength-level3-sword-20260929/ds-1/captures/boot-0/roster_joined.bin",
+            "sha256": "b93bbbdee170e5573c6a4de9010256620a01e1d7d648c36c51b1aed625f8c9ed"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/strength-level3-sword-20260929/ds-1/captures/boot-0/inventory.bin",
+            "sha256": "0c8c22574e9d01b17254a7bb0494a142d7491a369ccd3a8015f322f5c55a53a9"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/strength-level3-sword-20260929/ds-1/captures/boot-0/gold.bin",
+            "sha256": "43df2a507426572749dccec9c4f2d24fd69724eefe41a5c6fafdefed9dfaaa22"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/strength-level3-sword-20260929/ds-1/captures/boot-0/characters.bin",
+            "sha256": "0692bce80764f42d939644f2f1ef15b191cdf5a2b4267cc356132b748f152bd7"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ],
+          "passed": true,
+          "status": "observed_differences",
+          "actual_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/strength-level3-sword-20260929/ds-1/captures/boot-0/names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/strength-level3-sword-20260929/ds-1/captures/boot-0/techs.bin",
+            "sha256": "ab8d43af037d4f90db62e36b7c8a0acf46b225764dbf9998d76f010c827c6c41"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "strength-level3-sword-ds-2",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/strength-level3-sword-20260929/ds-1/frozen/wood.sav",
+        "sha256": "81cac4966697f21bab1e38550860b9ba9c02a8405cc5fb98ffc2863f18c81cdf",
+        "slot": 1
+      },
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/strength-level3-sword-20260929/ds-2",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/strength-level3-sword-20260929/ds-1",
+          "frozen": "wood",
+          "sha256": "81cac4966697f21bab1e38550860b9ba9c02a8405cc5fb98ffc2863f18c81cdf"
+        }
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/strength-level3-sword-20260929/ds-2/captures/boot-0/events.bin",
+            "sha256": "c1ef01c53f25e0cf88d3d3c88ce267e3c93d95d06519e26dda5cf73623e5db91"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/strength-level3-sword-20260929/ds-2/captures/boot-0/locals.bin",
+            "sha256": "fde4e8ace1055b4382e005d1a37d42099ab5654b061bf3425e50c07ab3a9233b"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/strength-level3-sword-20260929/ds-2/captures/boot-0/location_primary.bin",
+            "sha256": "1ecf9637b78e8b532b18d3630d53a8431ccfc05c84482c533abbcf65d12215aa"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/strength-level3-sword-20260929/ds-2/captures/boot-0/location_secondary.bin",
+            "sha256": "97cfe8866c9b219b6044b97a7d11eca2fe92db9c5a8047a26f4f891d5698b9d0"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/strength-level3-sword-20260929/ds-2/captures/boot-0/location_tertiary.bin",
+            "sha256": "2a14406ab4dc7895e838cb5c2259f652013e13191658399b62961abb55f34a87"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/strength-level3-sword-20260929/ds-2/captures/boot-0/roster_joined.bin",
+            "sha256": "b93bbbdee170e5573c6a4de9010256620a01e1d7d648c36c51b1aed625f8c9ed"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/strength-level3-sword-20260929/ds-2/captures/boot-0/inventory.bin",
+            "sha256": "619ed38c3d05c996166fd82980a04536a2cf10c81c4ee6ed5d4f308d3a58205f"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/strength-level3-sword-20260929/ds-2/captures/boot-0/gold.bin",
+            "sha256": "43df2a507426572749dccec9c4f2d24fd69724eefe41a5c6fafdefed9dfaaa22"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/strength-level3-sword-20260929/ds-2/captures/boot-0/characters.bin",
+            "sha256": "dcba77f028f0d740e1df5731a9fa03373ca70a0ad7a0290166da33fdea06b93d"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ],
+          "passed": true,
+          "status": "observed_differences",
+          "actual_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/strength-level3-sword-20260929/ds-2/captures/boot-0/names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/strength-level3-sword-20260929/ds-2/captures/boot-0/techs.bin",
+            "sha256": "ab8d43af037d4f90db62e36b7c8a0acf46b225764dbf9998d76f010c827c6c41"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "strength-level3-sword-ds-3",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/strength-level3-sword-20260929/ds-2/frozen/bronze.sav",
+        "sha256": "9138779293f785328864d62741202cda6c60aec042bc14f091124eca3356904f",
+        "slot": 1
+      },
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/strength-level3-sword-20260929/ds-3",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/strength-level3-sword-20260929/ds-2",
+          "frozen": "bronze",
+          "sha256": "9138779293f785328864d62741202cda6c60aec042bc14f091124eca3356904f"
+        }
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/strength-level3-sword-20260929/ds-3/captures/boot-0/events.bin",
+            "sha256": "c1ef01c53f25e0cf88d3d3c88ce267e3c93d95d06519e26dda5cf73623e5db91"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/strength-level3-sword-20260929/ds-3/captures/boot-0/locals.bin",
+            "sha256": "fde4e8ace1055b4382e005d1a37d42099ab5654b061bf3425e50c07ab3a9233b"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/strength-level3-sword-20260929/ds-3/captures/boot-0/location_primary.bin",
+            "sha256": "1ecf9637b78e8b532b18d3630d53a8431ccfc05c84482c533abbcf65d12215aa"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/strength-level3-sword-20260929/ds-3/captures/boot-0/location_secondary.bin",
+            "sha256": "97cfe8866c9b219b6044b97a7d11eca2fe92db9c5a8047a26f4f891d5698b9d0"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/strength-level3-sword-20260929/ds-3/captures/boot-0/location_tertiary.bin",
+            "sha256": "2a14406ab4dc7895e838cb5c2259f652013e13191658399b62961abb55f34a87"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/strength-level3-sword-20260929/ds-3/captures/boot-0/roster_joined.bin",
+            "sha256": "b93bbbdee170e5573c6a4de9010256620a01e1d7d648c36c51b1aed625f8c9ed"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/strength-level3-sword-20260929/ds-3/captures/boot-0/inventory.bin",
+            "sha256": "0c8c22574e9d01b17254a7bb0494a142d7491a369ccd3a8015f322f5c55a53a9"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/strength-level3-sword-20260929/ds-3/captures/boot-0/gold.bin",
+            "sha256": "43df2a507426572749dccec9c4f2d24fd69724eefe41a5c6fafdefed9dfaaa22"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/strength-level3-sword-20260929/ds-3/captures/boot-0/characters.bin",
+            "sha256": "0692bce80764f42d939644f2f1ef15b191cdf5a2b4267cc356132b748f152bd7"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ],
+          "passed": true,
+          "status": "observed_differences",
+          "actual_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/strength-level3-sword-20260929/ds-3/captures/boot-0/names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/strength-level3-sword-20260929/ds-3/captures/boot-0/techs.bin",
+            "sha256": "ab8d43af037d4f90db62e36b7c8a0acf46b225764dbf9998d76f010c827c6c41"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "strength-level3-sword-snes-1",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/strength-level3-sword-20260929/snes-native-boosted-level3.srm",
+        "sha256": "d5969d9b848b2794b8ef924efe3408943c033c6f40acd9311b5ceb93a87e88ce",
+        "slot": 1
+      },
+      "evidence": {
+        "kind": "initial load of the native level-3 save",
+        "session": "local-data/runtime-probe/strength-level3-sword-20260929/snes-1",
+        "parent": null
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/strength-level3-sword-20260929/snes-1/captures/boot-0/location.bin",
+            "sha256": "8f304576418150960c2da70319574af6b0d64722e68f5e5338838f6e202eff3c"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/strength-level3-sword-20260929/snes-1/captures/boot-0/inventory.bin",
+            "sha256": "c6f0d2ced239c9aea7d860e7970fd0da46bf60fb81d3b93bab9566b882b71d38"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/strength-level3-sword-20260929/snes-1/captures/boot-0/characters.bin",
+            "sha256": "c3859494100dc5936bae4acb7a4809c5855bc19d6d96d526055eca05e92033e5"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/strength-level3-sword-20260929/snes-1/captures/boot-0/roster.bin",
+            "sha256": "464e38cd15257c19d666c034cea495f3c0b46cca8324283334414ca372782f66"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/strength-level3-sword-20260929/snes-1/captures/boot-0/joined.bin",
+            "sha256": "7d8c5da7fd418379048e430b33dc8ffcda739e44326b8a5d647dc0ad81ed2157"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/strength-level3-sword-20260929/snes-1/captures/boot-0/events.bin",
+            "sha256": "c6c2a688c3514c6d45d0665491d10c3ea4ccc2de4cad1df239c60c61ee53a41f"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/strength-level3-sword-20260929/snes-1/captures/boot-0/gold.bin",
+            "sha256": "9ec8f0a493cc26fad45d291e9d80c9eede36d140d94e7337ede6f3f02e0e46b9"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/strength-level3-sword-20260929/snes-1/captures/boot-0/names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/strength-level3-sword-20260929/snes-1/captures/boot-0/techs.bin",
+            "sha256": "36e2316c3f75a334e35ce8b23c922b3fff6447b1aed610bf20c03dddfdfc21ef"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/strength-level3-sword-20260929/snes-1/captures/boot-0/save_count.bin",
+            "sha256": "e7cf46a078fed4fafd0b5e3aff144802b853f8ae459a4f0c14add3314b7cc3a6"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "strength-level3-sword-snes-2",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/strength-level3-sword-20260929/snes-1/frozen/wood.srm",
+        "sha256": "8ff7f3bdb9c3772c94238df278ceff649d0b1e39b7ddab70d4abc3315717bf41",
+        "slot": 1
+      },
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/strength-level3-sword-20260929/snes-2",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/strength-level3-sword-20260929/snes-1",
+          "frozen": "wood",
+          "sha256": "8ff7f3bdb9c3772c94238df278ceff649d0b1e39b7ddab70d4abc3315717bf41"
+        }
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/strength-level3-sword-20260929/snes-2/captures/boot-0/location.bin",
+            "sha256": "8f304576418150960c2da70319574af6b0d64722e68f5e5338838f6e202eff3c"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/strength-level3-sword-20260929/snes-2/captures/boot-0/inventory.bin",
+            "sha256": "367373a64ec033b1afab564455277b1f0bdc5abcec019d96e118a57cba4ed855"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/strength-level3-sword-20260929/snes-2/captures/boot-0/characters.bin",
+            "sha256": "528b4f11242e5835af1d3ef8e171105141e883724aa1d5f07564926b5ee94ad7"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/strength-level3-sword-20260929/snes-2/captures/boot-0/roster.bin",
+            "sha256": "464e38cd15257c19d666c034cea495f3c0b46cca8324283334414ca372782f66"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/strength-level3-sword-20260929/snes-2/captures/boot-0/joined.bin",
+            "sha256": "7d8c5da7fd418379048e430b33dc8ffcda739e44326b8a5d647dc0ad81ed2157"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/strength-level3-sword-20260929/snes-2/captures/boot-0/events.bin",
+            "sha256": "c6c2a688c3514c6d45d0665491d10c3ea4ccc2de4cad1df239c60c61ee53a41f"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/strength-level3-sword-20260929/snes-2/captures/boot-0/gold.bin",
+            "sha256": "9ec8f0a493cc26fad45d291e9d80c9eede36d140d94e7337ede6f3f02e0e46b9"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/strength-level3-sword-20260929/snes-2/captures/boot-0/names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/strength-level3-sword-20260929/snes-2/captures/boot-0/techs.bin",
+            "sha256": "36e2316c3f75a334e35ce8b23c922b3fff6447b1aed610bf20c03dddfdfc21ef"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/strength-level3-sword-20260929/snes-2/captures/boot-0/save_count.bin",
+            "sha256": "ef6cbd2161eaea7943ce8693b9824d23d1793ffb1c0fca05b600d3899b44c977"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "strength-level3-sword-snes-3",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/strength-level3-sword-20260929/snes-2/frozen/iron.srm",
+        "sha256": "5a768f9d08a130d2628dd7369c33575fc91ab6d40eaf96a99f3d364524a4d7b9",
+        "slot": 1
+      },
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/strength-level3-sword-20260929/snes-3",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/strength-level3-sword-20260929/snes-2",
+          "frozen": "iron",
+          "sha256": "5a768f9d08a130d2628dd7369c33575fc91ab6d40eaf96a99f3d364524a4d7b9"
+        }
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/strength-level3-sword-20260929/snes-3/captures/boot-0/location.bin",
+            "sha256": "8f304576418150960c2da70319574af6b0d64722e68f5e5338838f6e202eff3c"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/strength-level3-sword-20260929/snes-3/captures/boot-0/inventory.bin",
+            "sha256": "c6f0d2ced239c9aea7d860e7970fd0da46bf60fb81d3b93bab9566b882b71d38"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/strength-level3-sword-20260929/snes-3/captures/boot-0/characters.bin",
+            "sha256": "c3859494100dc5936bae4acb7a4809c5855bc19d6d96d526055eca05e92033e5"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/strength-level3-sword-20260929/snes-3/captures/boot-0/roster.bin",
+            "sha256": "464e38cd15257c19d666c034cea495f3c0b46cca8324283334414ca372782f66"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/strength-level3-sword-20260929/snes-3/captures/boot-0/joined.bin",
+            "sha256": "7d8c5da7fd418379048e430b33dc8ffcda739e44326b8a5d647dc0ad81ed2157"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/strength-level3-sword-20260929/snes-3/captures/boot-0/events.bin",
+            "sha256": "c6c2a688c3514c6d45d0665491d10c3ea4ccc2de4cad1df239c60c61ee53a41f"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/strength-level3-sword-20260929/snes-3/captures/boot-0/gold.bin",
+            "sha256": "9ec8f0a493cc26fad45d291e9d80c9eede36d140d94e7337ede6f3f02e0e46b9"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/strength-level3-sword-20260929/snes-3/captures/boot-0/names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/strength-level3-sword-20260929/snes-3/captures/boot-0/techs.bin",
+            "sha256": "36e2316c3f75a334e35ce8b23c922b3fff6447b1aed610bf20c03dddfdfc21ef"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/strength-level3-sword-20260929/snes-3/captures/boot-0/save_count.bin",
+            "sha256": "9d1e0e2d9459d06523ad13e28a4093c2316baafe7aec5b25f30eba2e113599c4"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    }
+  ]
+}

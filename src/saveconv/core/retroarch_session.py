@@ -503,7 +503,12 @@ def step(session: Session, token: str, *, timeout: float = 120.0) -> dict[str, o
 
 
 def screenshot(session: Session, *, timeout: float = 5.0) -> Path:
-    """Request a screenshot and return the single new, complete PNG it produced."""
+    """Request a screenshot and return the single new, complete PNG it produced.
+
+    RetroArch names screenshots by the second, so a second shot within the same
+    second would overwrite the first. Each result is renamed with a sequence
+    number, which keeps earlier evidence and lets the next shot appear as new.
+    """
     client = session.client()
     client.pause()
     before = set(session.screenshots.glob("*.png"))
@@ -513,11 +518,12 @@ def screenshot(session: Session, *, timeout: float = 5.0) -> Path:
         client.status()
         new = sorted(set(session.screenshots.glob("*.png")) - before)
         if len(new) == 1 and new[0].read_bytes().endswith(PNG_TRAILER):
+            kept = new[0].rename(new[0].with_name(f"{len(before):04d}-{new[0].name}"))
             append_record(
                 session.actions,
-                {"epoch": time.time(), "event": "screenshot", "path": str(new[0])},
+                {"epoch": time.time(), "event": "screenshot", "path": str(kept)},
             )
-            return new[0]
+            return kept
         time.sleep(0.05)
     raise RuntimeControlError("no complete new screenshot appeared")
 

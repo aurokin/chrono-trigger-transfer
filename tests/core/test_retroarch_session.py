@@ -292,8 +292,11 @@ def test_screenshot_returns_the_new_complete_png(
         statuses=["GET_STATUS PAUSED core,game,frame=1"], on_send=session.screenshots / "n.png"
     )
     _use(monkeypatch, client)
-    assert rs.screenshot(session) == session.screenshots / "n.png"
+    assert rs.screenshot(session) == session.screenshots / "0001-n.png"
     assert client.calls[:2] == ["pause", "SCREENSHOT"]
+    # RetroArch reuses a name within one second; the renamed first shot survives.
+    assert rs.screenshot(session) == session.screenshots / "0002-n.png"
+    assert (session.screenshots / "0001-n.png").is_file()
     client.on_send = None
     with pytest.raises(RuntimeControlError, match="no complete new screenshot"):
         rs.screenshot(session, timeout=0.01)

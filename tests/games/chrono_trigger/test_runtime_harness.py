@@ -242,7 +242,7 @@ def test_reload_starts_a_child_session_from_the_frozen_bytes(
     def launch(session: Session) -> None:
         events.append(f"launch {session.root.name}")
 
-    def boot(_session: Session, slot: int) -> dict[str, object]:
+    def boot(_session: Session, slot: int, _tokens: tuple[str, ...] | None) -> dict[str, object]:
         return {"capture": "boot-0", "slot": slot, "passed": True}
 
     monkeypatch.setattr(harness, "process_state", state)
@@ -273,3 +273,14 @@ def test_load_rejects_unknown_platforms(tmp_path: Path) -> None:
     (session.root / "session.json").write_text(json.dumps({**record, "platform": "gba"}))
     with pytest.raises(SessionError, match="unsupported platform"):
         harness.load(session.root)
+
+
+def test_boot_can_replay_recorded_title_inputs(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    save = _snes_save(3)
+    session = _session(tmp_path, "snes", save)
+    _use(monkeypatch, FakeGame(_memory(harness.SNES, save)))
+    harness.boot(session, 1, ("none:7", "a:2"))
+    capture = json.loads((session.root / "captures" / "boot-0" / "capture.json").read_text())
+    assert capture["frame"] == 9

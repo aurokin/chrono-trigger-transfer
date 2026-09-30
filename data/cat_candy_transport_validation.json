@@ -99,12 +99,13 @@
   },
   "runtime_status": {
     "snes": "Passed full direct DS-native\u2192SNES continuation through trial and first parcel, normal reloads and repeat denial.",
-    "ds": "Passed: corrected forward names, immediate normal save/reload, return to 1000 AD, all seven votes (one guilty), actual +3 Ether, normal save/fresh reload and no repeat grant."
+    "ds": "Passed: corrected forward names, immediate normal save/reload, return to 1000 AD, all seven votes (one guilty), actual +3 Ether, normal save/fresh reload and no repeat grant.",
+    "ds_return": "Passed: actual game-written DS\u2192SNES endpoint converted back to DS, immediate save/reload, return to 1000 AD, all seven votes (three guilty), +1 Ether, fresh reload and no repeat grant."
   },
   "limits": [
     "File preservation and valid checksums do not establish trial behavior.",
     "Only exact reviewed US post-Marle families; no general progression transfer.",
-    "Eight source/template combinations are checked offline. Gameplay coverage is limited to the listed native/direct/actual SNES\u2192DS\u2192SNES routes; a separate DS\u2192SNES\u2192DS gameplay loop is not recorded."
+    "Eight source/template combinations are checked offline. Gameplay coverage is limited to the listed native, direct and actual SNES\u2192DS\u2192SNES and DS\u2192SNES\u2192DS routes."
   ],
   "immediate_snes": {
     "save": {
@@ -2668,5 +2669,114 @@
     "cases": 19,
     "exact_regions": 185,
     "observed_difference_regions": 11
+  },
+  "ds_return_roundtrip": {
+    "date": "2026-09-29",
+    "status": "Passed: DS native \u2192 converted SNES (game-written) \u2192 DS. Immediate normal save/fresh reload, return through the gate, all seven trial votes, first parcel, fresh reload and repeat denial.",
+    "source": {
+      "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/inputs/snes-game-written-source.srm",
+      "sha256": "20aecc2e2289001f1ce3dd4430d686d4942f17f4f892229c7f5556f85ffc7030",
+      "origin": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/converted-immediate.srm",
+      "note": "Actual SNES save written by the game in the direct DS-native \u2192 SNES route (immediate_snes)."
+    },
+    "template": {
+      "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/inputs/ds-native-template.sav",
+      "sha256": "09f564d51c75ba6ef4fc0612955a5dc0d21951516e45a49b90711edda78e6eca",
+      "origin": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-marle-game-saved.sav"
+    },
+    "conversion": {
+      "command": "ct-convert snes-to-ds --target-profile chrono_trigger.ds.cat_candy_experimental --on-lossy fail --sidecar off --output-raw",
+      "output": {
+        "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/roundtrip-ds.sav",
+        "sha256": "41474d89ae4ae37b686f82c5a5d170f89eb6dab9503b813949144b9dd3a3afdc"
+      },
+      "report": {
+        "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/roundtrip-ds-report.json",
+        "sha256": "4c4c89dec44ed009f1eb8a24707d11ba9183cab3cedfae34645501bf99b665bf"
+      },
+      "equals_frozen_offline_case": "cat-candy-snes-to-ds-game-written-source-native-template"
+    },
+    "declared_expectation": "Before play: output events 54/55 = 0E/B4 and all character bytes equal the native DS post-Marle save, so native DS behavior is expected: three guilty votes and one Ether, with no repeat grant.",
+    "output_vs_native_ds": {
+      "identical": [
+        "characters (672 bytes)",
+        "events (512 bytes, including 54=0E and 55=B4)",
+        "location",
+        "keys",
+        "gold",
+        "techs"
+      ],
+      "different": {
+        "names": "Native full-width Shift_JIS (for example \uff23\uff52\uff4f\uff4e\uff4f) returns as ASCII (Crono): DS\u2192SNES narrows full-width ASCII by design and SNES\u2192DS writes ASCII. Rendered normally in the observed save menus; full-width bytes are not restored.",
+        "epoch_name": "Same full-width to ASCII change at 0xD08.",
+        "inventory": "Same counts; one entry is compacted into an earlier empty position (0x410 vs 0x414).",
+        "save_count": "11 \u2192 12 (SNES immediate save).",
+        "play_time": "0xD4C and mirror 0x21E8: 53 \u2192 60 seconds."
+      }
+    },
+    "method": {
+      "harness": "saveconv.games.chrono_trigger.runtime_cli; boot-token and screenshot-naming changes were made during this run and committed with this record.",
+      "replay": {
+        "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/replay.py",
+        "sha256": "0ca45068889fa7c3fde4f373e50a782828fa3e50f39871bf21f3423c3c4b6ce1"
+      },
+      "route": "Frame-exact replay of the native DS route inputs (early-arc-20260928/ds-runtime shared-step-actions.jsonl) with the native title/load inputs; at every native capture point the same regions were captured and compared.",
+      "result": "All 38 native checkpoints matched in location, events, gold, characters, keys and roster: forest escape, gate, 1000 AD, castle, every trial question and answer, all seven votes, verdict, prison arrival, parcel interaction and award, after-parcel reload and repeat approach."
+    },
+    "checkpoints": {
+      "immediate": {
+        "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/s1-immediate/frozen/immediate.sav",
+        "sha256": "ce8ba203372b05c31911920d41b03971cc7511532578194f31c0a0e3b7204bc5",
+        "save_count": 13
+      },
+      "return_1000ad": {
+        "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/s2-replay/frozen/return-1000ad.sav",
+        "sha256": "3f0916fd3aed4afa7104de33ef6b2da3892b05bac208ebc9e6d3d49f0d0e010c",
+        "save_count": 14
+      },
+      "prison_before_parcel": {
+        "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/s3-trial/frozen/prison-before-parcel.sav",
+        "sha256": "df32ede7f03c91cf2cf1542782df93065798f138f961840cbac1b9564733d1f7",
+        "save_count": 15
+      },
+      "after_parcel": {
+        "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/s4-parcel/frozen/after-parcel.sav",
+        "sha256": "6ad8ed5e7585fd3ccd2301aeec8d729d45a0e54e954c2c307e7272b4a4197f38",
+        "save_count": 16
+      }
+    },
+    "trial": {
+      "tally_event_51": 3,
+      "answers_event_50": 0,
+      "native_ds_tally": 3
+    },
+    "parcel": {
+      "event_19B": "00 \u2192 80",
+      "inventory_delta": {
+        "0x4004 Ether": 1
+      },
+      "message": "Obtained Ether! (singular), screenshot s4-parcel/screenshots at step 13"
+    },
+    "repeat": {
+      "result": "Same native approach after fresh reload: no message, inventory and parcel flag unchanged; only event 1CF 80\u219200 (save-point latch after walking off the point, as in the earlier routes)."
+    },
+    "saved_vs_native_ds": "Each frozen checkpoint differs from the matching native DS save only in names/Epoch name, the compacted inventory entry, save count, play time and checksum.",
+    "reload_validation": {
+      "manifest": "data/cat_candy_ds_return_reload_cases.json",
+      "report": "data/cat_candy_ds_return_reload_validation.json",
+      "cases": 5,
+      "passed": true,
+      "expectations": "Copied from the reviewed DS cases at the same boundaries, not generated from this run."
+    },
+    "failed_attempts": [
+      "The first freeze attempt after the native route\u2019s first save input was refused by the harness: that input opened Party, not Save (not on the save point); native made the same failed attempt before its successful save.",
+      "One end-of-segment screenshot was lost to same-second filename reuse; the harness now renames each screenshot, and the repeat state was screenshotted afterward without further input.",
+      "A first reload session (s2-travel) used the harness default boot timing and was stopped without gameplay input; the replay used s2-replay with native boot timing."
+    ],
+    "limits": [
+      "This is one recorded family; it does not admit other post-Marle saves.",
+      "The replay reproduces native inputs; it shows the round-trip save behaves like native DS on this route, not that every route behaves identically.",
+      "Full-width DS names are not restored after a DS\u2192SNES\u2192DS loop."
+    ]
   }
 }

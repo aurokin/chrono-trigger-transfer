@@ -51,12 +51,18 @@ def _status(session: Session, _args: argparse.Namespace) -> object:
 
 
 def _reload(session: Session, args: argparse.Namespace) -> object:
-    return harness.reload(session, args.label, Path(args.new_session), args.slot)
+    return harness.reload(
+        session, args.label, Path(args.new_session), args.slot, _boot_tokens(args)
+    )
+
+
+def _boot_tokens(args: argparse.Namespace) -> tuple[str, ...] | None:
+    return tuple(args.boot_tokens.split()) if args.boot_tokens else None
 
 
 COMMANDS: dict[str, Callable[[Session, argparse.Namespace], object]] = {
     "launch": lambda session, _args: launch(session),
-    "boot": lambda session, args: harness.boot(session, args.slot),
+    "boot": lambda session, args: harness.boot(session, args.slot, _boot_tokens(args)),
     "press": _press,
     "shot": lambda session, _args: str(screenshot(session)),
     "read": _read,
@@ -93,6 +99,7 @@ def build_parser() -> argparse.ArgumentParser:
     boot = commands.add_parser("boot", help="load the save and verify the slot identity")
     boot.add_argument("session")
     boot.add_argument("--slot", type=int, default=1)
+    boot.add_argument("--boot-tokens", help="space-separated title/load inputs to use instead")
     press = commands.add_parser("press", help="step BUTTONS:FRAMES tokens; 'shot' screenshots")
     press.add_argument("session")
     press.add_argument("tokens", nargs="+")
@@ -122,6 +129,7 @@ def build_parser() -> argparse.ArgumentParser:
     reload.add_argument("label")
     reload.add_argument("new_session")
     reload.add_argument("--slot", type=int, default=1)
+    reload.add_argument("--boot-tokens", help="space-separated title/load inputs to use instead")
     return parser
 
 

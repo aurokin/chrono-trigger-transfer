@@ -49,19 +49,29 @@ rt stop local-data/runtime-probe/<exp>/ds-native-reload
 |---|---|
 | `new` | Creates a new directory: generated config, content link, core save copied from `--save`, immutable `input.save`, empty action log, and input/tool hashes with the harness commit. Refuses an existing directory. |
 | `launch` | Refuses a busy port, a live record or changed executable/core/ROM hashes. Starts RetroArch plus `caffeinate -w`, then waits for `PAUSED` at frame 0. |
-| `boot` | Presses the platform's recorded title/load sequence and captures memory. Fails unless names, gold and inventory (and SNES save count) equal the selected slot of `input.save`. |
+| `boot` | Presses the platform's recorded title/load sequence and captures memory. Fails unless names, gold and inventory (and SNES save count) equal the selected slot of `input.save`. `--boot-tokens "..."` substitutes another sequence, for example a recorded route's exact title inputs. |
 | `press` | Holds each `BUTTONS:FRAMES` token for exactly that many core frames. `shot` takes a screenshot. Buttons are `a b x y l r up down left right start select`; combine with `+`, and use `none` to wait. |
-| `shot` | Writes one new complete PNG and prints its path. |
+| `shot` | Writes one new complete PNG, renamed with a sequence prefix so shots taken within the same second never overwrite each other, and prints its path. |
 | `read` | Reads core memory, taking a hex address and a size. It does not change state. |
 | `capture` | Writes every platform region to `captures/LABEL/`, with addresses and hashes. DS pointers are resolved live and checked against main RAM. |
 | `freeze` | Flushes the save. Keeps a copy only if the selected slot's checksum is valid, its save count advanced by exactly one since the previous freeze (or since the input), the other slots are unchanged, and the file is stable. |
 | `compare` | Compares a capture with a save slot using the offline reload checker, with no expected differences. |
-| `reload` | Stops the parent and starts a child session from the frozen bytes. The child records its parent, then launches and boots. |
+| `reload` | Stops the parent and starts a child session from the frozen bytes. The child records its parent, then launches and boots (also accepting `--boot-tokens`). |
 | `stop` / `reap` | `stop` terminates only a process whose command line names this session's config, then verifies that caffeinate and the port were released. `reap` retires the record of a process that has already exited and states why. |
 | `status` | Reports ownership, whether the process is alive and whether the port is free, and adds the emulator status while it runs. |
 
 Exit status is 0 for success and 1 for a failed command or precondition. A 2
 means a comparison ran but found differences.
+
+## Replaying a recorded route
+
+The emulator is deterministic for identical per-frame input. When a save matches
+a recorded native save in all state the route reads, replaying that route's
+frame-exact steps with the same boot inputs reproduces it. The September 29
+cat/candy DS return did this and matched all 38 native checkpoints. Check each
+recorded capture point rather than assuming a replay stayed aligned. An
+in-game save that the route attempted but the game did not perform is refused
+by `freeze`. Wall-clock-timed inputs from older logs cannot be replayed exactly.
 
 ## Evidence guarantees
 

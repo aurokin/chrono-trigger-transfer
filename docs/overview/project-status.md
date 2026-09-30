@@ -42,7 +42,7 @@ feature family or campaign is complete.
 | Cathedral and pickups | Guarded recruitment/organ transport; original-template return; corrected collection flags and repeat-denial checks | [Cathedral](../implementation/cathedral-checkpoint-validation.md) |
 | Repeated ordinary inventory | Earn, purchase, consume to zero, return and reload without resurrecting a consumed item | [Inventory cycle](../implementation/repeatable-transport-validation.md) |
 | Rescue and farewell | Both directions pass immediate reload, castle/Marle/battle continuation and Cathedral revisit | [Rescue](../implementation/rescue-progression-evidence.md) |
-| Return through time, trial and parcel | Contrasting native histories, both direct conversions, actual SNES → DS → SNES return; all seven votes, parcel and repeat denial | [Cat/candy](../implementation/cat-candy-transport-validation.md) |
+| Return through time, trial and parcel | Contrasting native histories, both direct conversions, actual returns in both orders; all seven votes, parcel and repeat denial | [Cat/candy](../implementation/cat-candy-transport-validation.md) |
 | Silver Points | Native cap 200, extra capped award and spending; both direct conversions and actual returns in both platform orders | [Currency](../implementation/silver-points-transport-validation.md) |
 | Native Cat Food cap | Both platforms reach 200 and retain a further capped prize through separate saves/reloads | [Fair/household](../implementation/fair-history-validation.md) |
 | Early-party techniques and swords | Cyclone/Aura/Aura Whirl learning/use, native weapon controls, four actual returns, 34 save/reload pairs | [Early party](../implementation/early-party-runtime-validation.md) |
@@ -52,8 +52,9 @@ The early-party record qualifies a missing direct SNES Cyclone announcement
 image. The boost record covers low-stat Crono only; its unboosted controls
 intentionally retain the item. Native food-cap results do not authorize Cat Food
 writes: only DS has the separately observed bounded population increase, and
-broader household acceptance remains open. The opposite cat/candy actual return
-order, DS → SNES → DS, has not been played.
+broader household acceptance remains open. Both cat/candy actual return orders
+are now played; after DS → SNES → DS, native full-width DS names return as ASCII,
+by the documented round-trip invariant.
 
 ## What remains
 

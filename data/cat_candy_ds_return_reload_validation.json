@@ -1,0 +1,1336 @@
+{
+  "version": 1,
+  "scope": "offline captured-byte comparisons; no emulator operation or gameplay validation",
+  "passed": true,
+  "cases": [
+    {
+      "id": "cat-candy-ds-return-s1-immediate",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/roundtrip-ds.sav",
+        "sha256": "41474d89ae4ae37b686f82c5a5d170f89eb6dab9503b813949144b9dd3a3afdc",
+        "slot": 1
+      },
+      "evidence": {
+        "kind": "Production DS output, first fresh load before any input",
+        "session": "local-data/runtime-probe/cat-candy-ds-return-20260929/s1-immediate",
+        "expectations_from": "cat-candy-ds-name-fixed-immediate",
+        "process_history": "local-data/runtime-probe/cat-candy-ds-return-20260929/s1-immediate/logs/processes.jsonl"
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/s1-immediate/captures/boot-0/events.bin",
+            "sha256": "222503686c631b432bb9e1843a5e5af876dc24938ad7fbcabbd7c5f235065bf6"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/s1-immediate/captures/boot-0/locals.bin",
+            "sha256": "25056d5c88a903cc3f67fb4d2f03e440418139681d1b3f9b5ff71af8ec974fc9"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/s1-immediate/captures/boot-0/location_primary.bin",
+            "sha256": "6febba3c40b84ac7f88c50384c19a2f2f3eeda5bc8f7bbe3e720173a53cb793c"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/s1-immediate/captures/boot-0/location_secondary.bin",
+            "sha256": "566087de31eb0f6e72df1c4b982ece6da9745f96f31b7fcbef6542f1ac1f2da5"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/s1-immediate/captures/boot-0/location_tertiary.bin",
+            "sha256": "b9de201ec4eddf7fa8694be8b0086f2d8647563c1ea7454ca9bd3e677f89648e"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/s1-immediate/captures/boot-0/roster_joined.bin",
+            "sha256": "96f5045ac544bec86092dbf4c5a2e755a02b2829097b3f9b8a6b410875de112f"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/s1-immediate/captures/boot-0/inventory.bin",
+            "sha256": "0b7a1d47b9c9bb272fa613df87788ee7dff2132d691c4ee72ce7b70fc64daa22"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/s1-immediate/captures/boot-0/gold.bin",
+            "sha256": "f5efec3d3c2a170cf76cc2dbe626ff1469735628995b56f54af09eb77a582c94"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/s1-immediate/captures/boot-0/characters.bin",
+            "sha256": "be9a21ee6667955f7167c7a96f965830e5a3e40d3d30d11052684f4c6b8b23f2"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ],
+          "passed": true,
+          "status": "observed_differences",
+          "actual_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/s1-immediate/captures/boot-0/names.bin",
+            "sha256": "f877d0a13b9894306d3c35960a8f29c9c6d8635ccfdcf99123503fb00cb0cacc"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/s1-immediate/captures/boot-0/techs.bin",
+            "sha256": "89c4c55dbfc0f822fbe74f204975a01b9605305219d396191951801ad516fc64"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "cat-candy-ds-return-s2-replay",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/s1-immediate/frozen/immediate.sav",
+        "sha256": "ce8ba203372b05c31911920d41b03971cc7511532578194f31c0a0e3b7204bc5",
+        "slot": 1
+      },
+      "evidence": {
+        "kind": "Immediate normal save, fresh process",
+        "session": "local-data/runtime-probe/cat-candy-ds-return-20260929/s2-replay",
+        "expectations_from": "cat-candy-ds-name-fixed-immediate",
+        "process_history": "local-data/runtime-probe/cat-candy-ds-return-20260929/s2-replay/logs/processes.jsonl"
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/s2-replay/captures/boot-0/events.bin",
+            "sha256": "222503686c631b432bb9e1843a5e5af876dc24938ad7fbcabbd7c5f235065bf6"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/s2-replay/captures/boot-0/locals.bin",
+            "sha256": "25056d5c88a903cc3f67fb4d2f03e440418139681d1b3f9b5ff71af8ec974fc9"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/s2-replay/captures/boot-0/location_primary.bin",
+            "sha256": "6febba3c40b84ac7f88c50384c19a2f2f3eeda5bc8f7bbe3e720173a53cb793c"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/s2-replay/captures/boot-0/location_secondary.bin",
+            "sha256": "566087de31eb0f6e72df1c4b982ece6da9745f96f31b7fcbef6542f1ac1f2da5"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/s2-replay/captures/boot-0/location_tertiary.bin",
+            "sha256": "b9de201ec4eddf7fa8694be8b0086f2d8647563c1ea7454ca9bd3e677f89648e"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/s2-replay/captures/boot-0/roster_joined.bin",
+            "sha256": "96f5045ac544bec86092dbf4c5a2e755a02b2829097b3f9b8a6b410875de112f"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/s2-replay/captures/boot-0/inventory.bin",
+            "sha256": "0b7a1d47b9c9bb272fa613df87788ee7dff2132d691c4ee72ce7b70fc64daa22"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/s2-replay/captures/boot-0/gold.bin",
+            "sha256": "f5efec3d3c2a170cf76cc2dbe626ff1469735628995b56f54af09eb77a582c94"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/s2-replay/captures/boot-0/characters.bin",
+            "sha256": "be9a21ee6667955f7167c7a96f965830e5a3e40d3d30d11052684f4c6b8b23f2"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ],
+          "passed": true,
+          "status": "observed_differences",
+          "actual_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/s2-replay/captures/boot-0/names.bin",
+            "sha256": "f877d0a13b9894306d3c35960a8f29c9c6d8635ccfdcf99123503fb00cb0cacc"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/s2-replay/captures/boot-0/techs.bin",
+            "sha256": "89c4c55dbfc0f822fbe74f204975a01b9605305219d396191951801ad516fc64"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "cat-candy-ds-return-s3-trial",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/s2-replay/frozen/return-1000ad.sav",
+        "sha256": "3f0916fd3aed4afa7104de33ef6b2da3892b05bac208ebc9e6d3d49f0d0e010c",
+        "slot": 1
+      },
+      "evidence": {
+        "kind": "Return to 1000 A.D. world save, fresh process",
+        "session": "local-data/runtime-probe/cat-candy-ds-return-20260929/s3-trial",
+        "expectations_from": "cat-candy-ds-name-fixed-return-world",
+        "process_history": "local-data/runtime-probe/cat-candy-ds-return-20260929/s3-trial/logs/processes.jsonl"
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/s3-trial/captures/boot-0/events.bin",
+            "sha256": "a6fbdff7587a2f8dfb48eb2331bf4203cc4fef0ee21b4657c36a6d5b16a3da9c"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/s3-trial/captures/boot-0/locals.bin",
+            "sha256": "081913c45d34406e2394a00576d088d234770263f012beae4e9afc81b5705793"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/s3-trial/captures/boot-0/location_primary.bin",
+            "sha256": "3d2b893409e9a1275c1da4f693c60bfa023f86e1e1eca05430295e42c287442d"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/s3-trial/captures/boot-0/location_secondary.bin",
+            "sha256": "b0fae5f517a1725ad11da9f2679bbebccc23f12a734fad7818b5dea0ecdca106"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/s3-trial/captures/boot-0/location_tertiary.bin",
+            "sha256": "43be1172926e0f87cef883a18615676d2c1dd7d1435d21605e7d84af046a42bb"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/s3-trial/captures/boot-0/roster_joined.bin",
+            "sha256": "ad9cde1c804109d859fda1e604eb39b87a2970859e08114fa0357054716fa529"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/s3-trial/captures/boot-0/inventory.bin",
+            "sha256": "60452f0e8a128992ef5eb4decc8632180ef23f2a3fa6b751024325a00eb717fc"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/s3-trial/captures/boot-0/gold.bin",
+            "sha256": "f5efec3d3c2a170cf76cc2dbe626ff1469735628995b56f54af09eb77a582c94"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/s3-trial/captures/boot-0/characters.bin",
+            "sha256": "0e3f019b513d4a671ec690b6049e087fba6b261ee6f43307777e4b374ac020fd"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ],
+          "passed": true,
+          "status": "observed_differences",
+          "actual_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/s3-trial/captures/boot-0/names.bin",
+            "sha256": "f877d0a13b9894306d3c35960a8f29c9c6d8635ccfdcf99123503fb00cb0cacc"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/s3-trial/captures/boot-0/techs.bin",
+            "sha256": "89c4c55dbfc0f822fbe74f204975a01b9605305219d396191951801ad516fc64"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "cat-candy-ds-return-s4-parcel",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/s3-trial/frozen/prison-before-parcel.sav",
+        "sha256": "df32ede7f03c91cf2cf1542782df93065798f138f961840cbac1b9564733d1f7",
+        "slot": 1
+      },
+      "evidence": {
+        "kind": "Prison before parcel, fresh process",
+        "session": "local-data/runtime-probe/cat-candy-ds-return-20260929/s4-parcel",
+        "expectations_from": "cat-candy-ds-name-fixed-before-parcel",
+        "process_history": "local-data/runtime-probe/cat-candy-ds-return-20260929/s4-parcel/logs/processes.jsonl"
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/s4-parcel/captures/boot-0/events.bin",
+            "sha256": "f0af54a9b8b492b157958664213415e67e8673154994b8974a617d0f0e1f638c"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/s4-parcel/captures/boot-0/locals.bin",
+            "sha256": "4b64a49455d376946b6578b4565325194915d85f83a4a4b89dc0cc4c9196a7fb"
+          },
+          "expected_differences": [
+            {
+              "offset": 50,
+              "saved": 4,
+              "runtime": 0
+            },
+            {
+              "offset": 52,
+              "saved": 3,
+              "runtime": 0
+            }
+          ],
+          "passed": true,
+          "status": "observed_differences",
+          "actual_differences": [
+            {
+              "offset": 50,
+              "saved": 4,
+              "runtime": 0
+            },
+            {
+              "offset": 52,
+              "saved": 3,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/s4-parcel/captures/boot-0/location_primary.bin",
+            "sha256": "ba08eed12f2782d0bf2554fa2d76ddb062a7c357a3f7a5ef0ce4182bef1cca36"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/s4-parcel/captures/boot-0/location_secondary.bin",
+            "sha256": "2a2010a146251dc596640a7d0d34826fa7bf94c8c91ddb6318e51d51f492bff4"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/s4-parcel/captures/boot-0/location_tertiary.bin",
+            "sha256": "ba08eed12f2782d0bf2554fa2d76ddb062a7c357a3f7a5ef0ce4182bef1cca36"
+          },
+          "expected_differences": [
+            {
+              "offset": 2,
+              "saved": 20,
+              "runtime": 17
+            },
+            {
+              "offset": 3,
+              "saved": 31,
+              "runtime": 32
+            },
+            {
+              "offset": 4,
+              "saved": 1,
+              "runtime": 0
+            }
+          ],
+          "passed": true,
+          "status": "observed_differences",
+          "actual_differences": [
+            {
+              "offset": 2,
+              "saved": 20,
+              "runtime": 17
+            },
+            {
+              "offset": 3,
+              "saved": 31,
+              "runtime": 32
+            },
+            {
+              "offset": 4,
+              "saved": 1,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/s4-parcel/captures/boot-0/roster_joined.bin",
+            "sha256": "01460c9e7853d43973f8670c6419b78267fca18c6c34fd060a88da4c5a70e03c"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/s4-parcel/captures/boot-0/inventory.bin",
+            "sha256": "60452f0e8a128992ef5eb4decc8632180ef23f2a3fa6b751024325a00eb717fc"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/s4-parcel/captures/boot-0/gold.bin",
+            "sha256": "f5efec3d3c2a170cf76cc2dbe626ff1469735628995b56f54af09eb77a582c94"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/s4-parcel/captures/boot-0/characters.bin",
+            "sha256": "0aa3e3f74c071000f0f8f4719cc8fc0a9c82645c1d7c67e75c7af6eff7f33b61"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ],
+          "passed": true,
+          "status": "observed_differences",
+          "actual_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/s4-parcel/captures/boot-0/names.bin",
+            "sha256": "f877d0a13b9894306d3c35960a8f29c9c6d8635ccfdcf99123503fb00cb0cacc"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/s4-parcel/captures/boot-0/techs.bin",
+            "sha256": "89c4c55dbfc0f822fbe74f204975a01b9605305219d396191951801ad516fc64"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "cat-candy-ds-return-s5-repeat",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/s4-parcel/frozen/after-parcel.sav",
+        "sha256": "6ad8ed5e7585fd3ccd2301aeec8d729d45a0e54e954c2c307e7272b4a4197f38",
+        "slot": 1
+      },
+      "evidence": {
+        "kind": "After parcel award, fresh process before repeat",
+        "session": "local-data/runtime-probe/cat-candy-ds-return-20260929/s5-repeat",
+        "expectations_from": "cat-candy-ds-name-fixed-after-parcel",
+        "process_history": "local-data/runtime-probe/cat-candy-ds-return-20260929/s5-repeat/logs/processes.jsonl"
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/s5-repeat/captures/boot-0/events.bin",
+            "sha256": "eb78f1f31a13e9da3d284f1015073c83c2434045fcf2231781f347516451f859"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/s5-repeat/captures/boot-0/locals.bin",
+            "sha256": "4b64a49455d376946b6578b4565325194915d85f83a4a4b89dc0cc4c9196a7fb"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/s5-repeat/captures/boot-0/location_primary.bin",
+            "sha256": "ba08eed12f2782d0bf2554fa2d76ddb062a7c357a3f7a5ef0ce4182bef1cca36"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/s5-repeat/captures/boot-0/location_secondary.bin",
+            "sha256": "2a2010a146251dc596640a7d0d34826fa7bf94c8c91ddb6318e51d51f492bff4"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/s5-repeat/captures/boot-0/location_tertiary.bin",
+            "sha256": "ba08eed12f2782d0bf2554fa2d76ddb062a7c357a3f7a5ef0ce4182bef1cca36"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/s5-repeat/captures/boot-0/roster_joined.bin",
+            "sha256": "01460c9e7853d43973f8670c6419b78267fca18c6c34fd060a88da4c5a70e03c"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/s5-repeat/captures/boot-0/inventory.bin",
+            "sha256": "604537c1fa4b3cd19b48ebefb0615fee948f1889de4b47b417fc1d91d6ca44bb"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/s5-repeat/captures/boot-0/gold.bin",
+            "sha256": "f5efec3d3c2a170cf76cc2dbe626ff1469735628995b56f54af09eb77a582c94"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/s5-repeat/captures/boot-0/characters.bin",
+            "sha256": "0aa3e3f74c071000f0f8f4719cc8fc0a9c82645c1d7c67e75c7af6eff7f33b61"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ],
+          "passed": true,
+          "status": "observed_differences",
+          "actual_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/s5-repeat/captures/boot-0/names.bin",
+            "sha256": "f877d0a13b9894306d3c35960a8f29c9c6d8635ccfdcf99123503fb00cb0cacc"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/s5-repeat/captures/boot-0/techs.bin",
+            "sha256": "89c4c55dbfc0f822fbe74f204975a01b9605305219d396191951801ad516fc64"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    }
+  ]
+}

@@ -82,12 +82,13 @@ def test_commands_dispatch_under_the_session_lock(
         ["stop", root],
         ["reap", root, "--reason", "crashed"],
         ["reload", root, "label", "child"],
+        ["boot", root, "--boot-tokens", "none:9 a:2"],
     ]
     for command in commands:
         assert cli.main(command) == 0, command
     assert calls == [
         "launch",
-        "boot 2",
+        "boot 2 None",
         "step a:2",
         "shot",
         "shot",
@@ -96,7 +97,8 @@ def test_commands_dispatch_under_the_session_lock(
         "compare label save.srm 1",
         "stop",
         "reap crashed",
-        "reload label child 1",
+        "reload label child 1 None",
+        "boot 1 ('none:9', 'a:2')",
     ]
     capsys.readouterr()
     assert cli.main(["read", root, "2c53", "2"]) == 0

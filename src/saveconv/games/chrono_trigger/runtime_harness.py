@@ -251,10 +251,16 @@ def _region_status(report: dict[str, object]) -> dict[str, str]:
     }
 
 
-def boot(session: Session, slot: int = 1) -> dict[str, object]:
-    """Load the save through the title menu, then prove the expected slot is live."""
+def boot(
+    session: Session, slot: int = 1, tokens: tuple[str, ...] | None = None
+) -> dict[str, object]:
+    """Load the save through the title menu, then prove the expected slot is live.
+
+    ``tokens`` replaces the platform's default title/load inputs, for example to
+    reproduce a recorded route's exact frame timing.
+    """
     platform = platform_of(session)
-    for token in platform.boot:
+    for token in platform.boot if tokens is None else tokens:
         step(session, token)
     label = f"boot-{len(list((session.root / 'captures').glob('boot-*')))}"
     capture(session, label)
@@ -365,7 +371,13 @@ def new_session(
     return session
 
 
-def reload(parent: Session, label: str, root: Path, slot: int) -> dict[str, object]:
+def reload(
+    parent: Session,
+    label: str,
+    root: Path,
+    slot: int,
+    boot_tokens: tuple[str, ...] | None = None,
+) -> dict[str, object]:
     """Stop the parent, then load its frozen save in a new session and process."""
     platform = platform_of(parent)
     frozen = parent.root / "frozen" / f"{label}{platform.save_suffix}"
@@ -385,7 +397,7 @@ def reload(parent: Session, label: str, root: Path, slot: int) -> dict[str, obje
         parent={"session": str(parent.root), "frozen": label, "sha256": record["sha256"]},
     )
     launch(child)
-    result = boot(child, slot)
+    result = boot(child, slot, boot_tokens)
     return {"session": str(child.root), **result}
 
 

@@ -79,7 +79,8 @@ contain the publishable map and expectations.
 - [Native trial and prison controls](../../data/native_trial_controls.json): actual
   choices, individual juror votes, parcel inventory deltas and repeat checks.
 - [Bounded cat/candy transport](cat-candy-transport-validation.md):
-  exact-reference ownership and completed native/converted trial and parcel routes.
+  exact-reference ownership and completed native/converted trial and parcel routes,
+  including actual returns in both orders.
 - [Household update audit](../../data/household_fair_update_evidence.json):
   shared fair-map and prize-reward arithmetic, interpreter widths and bounded inputs;
   qualified map-entry clearing and remaining native household acceptance.
@@ -104,6 +105,9 @@ contain the publishable map and expectations.
 - [Isolated runtime build qualification](../../data/runtime_control_reliability_evidence.json):
   rejected pacing experiments and the corrected fast-forward-OFF frontend;
   original intermittent-stall prevention remains unverified.
+- [Runtime harness qualification](../../data/runtime_harness_qualification.json):
+  shell-driven sessions on both platforms; control, isolation, freeze and
+  fresh-reload mechanics only. See the [runbook](runtime-harness.md).
 - [Post-Marle metadata bindings](../../data/post_marle_metadata_bindings.json):
   serializer/loader bindings for all fifteen retained DS differences.
 - [Post-Marle metadata meanings](../../data/post_marle_metadata_semantics.json):

@@ -2,9 +2,9 @@
 
 [Evidence guide](evidence-guide.md) · [Current project status](../overview/project-status.md)
 
-Status: bounded acceptance complete for both converted directions and the
-actual game-written SNES → DS → SNES round trip. Default profiles preserve fair
-history.
+Status: bounded acceptance complete for both converted directions and both
+actual game-written round-trip orders, SNES → DS → SNES and DS → SNES → DS.
+Default profiles preserve fair history.
 
 The experiment exchanges two choices between exact native post-Marle saves at
 600 AD world `(35,26)`. It does not advance the story or move the party to another
@@ -70,8 +70,7 @@ their native parents only at the two owned event bytes under the unchanged
 fingerprint. This does not admit other nearby saves.
 
 Eight source/template combinations pass offline conversion checks. Gameplay
-coverage is limited to the routes below; a separate game-written
-DS → SNES → DS loop has not been played.
+coverage is limited to the routes below.
 
 | Route | Immediate normal save/reload | Return gate/world reload | Trial and parcel |
 |---|---|---|---|
@@ -80,6 +79,7 @@ DS → SNES → DS loop has not been played.
 | DS native → converted SNES | Passed | Passed | Three guilty, +1 Ether; repeat denied |
 | SNES native → converted DS | Corrected run passed | Passed | One guilty, +3 Ether; no repeat grant after reload |
 | Game-written converted DS → SNES | Corrected run passed | Passed | One guilty, +3 Ether; no repeat grant after reload |
+| Game-written converted SNES → DS | Passed | Passed | Three guilty, +1 Ether; no repeat grant after reload |
 
 The rejected runs passed byte-level reload checks. Their
 [blank-name failures](name-codec-validation.md) require corrected forward output
@@ -116,6 +116,47 @@ These checks establish only the recorded US save families and these routes.
 They do not establish every fair choice, Silver Point or Cat Food capacity,
 native household behavior, general treasure history, arbitrary post-Marle saves,
 regional equivalence, or complete campaign transport.
+
+## DS → SNES → DS return — September 29, 2026
+
+The source is the actual SNES save written by the game in the direct
+DS-native → SNES route. It was converted back into the native DS post-Marle
+template with the public CLI. The output is byte-identical to the frozen offline
+case `cat-candy-snes-to-ds-game-written-source-native-template`.
+
+Before play, the output's characters, events, location, keys, gold and techs
+equal the native DS save, including `54=0E,55=B4`. The declared expectation was
+therefore native DS behavior: three guilty votes, one Ether and no repeat grant.
+The remaining differences are save count, play time, one inventory entry moved
+into an earlier empty position, and names. Native full-width DS names such as
+`Ｃｒｏｎｏ` return as ASCII `Crono`. This follows the documented
+[round-trip invariant](roundtrip-invariants.md): DS → SNES narrows full-width
+ASCII, and the narrowed names render normally in the observed DS menus. The
+full-width bytes are not restored.
+
+The route replayed the native DS inputs frame-exactly through the
+[runtime harness](runtime-harness.md), using the native title/load inputs. At
+all 38 native capture points it compared location, events, gold, characters,
+keys and roster. All matched: the forest escape, gate, 1000 A.D. arrival, castle,
+every trial question and answer, all seven votes, the verdict, prison, parcel
+award, after-parcel reload and repeat approach. The trial tally was three
+guilty. The parcel set `19B` to `80` and added exactly one Ether (`4004`), shown
+as "Obtained Ether!". After a fresh reload, the repeat approach produced no
+message and no inventory change. The only event change was the save-point latch
+`1CF 80→00`, as in the earlier routes.
+
+Each checkpoint was a normal game save, confirmed as a save-count advance
+(13 through 16), and reloaded in a fresh process. Every frozen checkpoint differs
+from the matching native DS save only in names, the moved inventory entry, save
+count, play time and checksum. The
+[reload cases](../../data/cat_candy_ds_return_reload_cases.json) take their
+expected differences from the reviewed DS cases at the same boundaries; all five
+[pass](../../data/cat_candy_ds_return_reload_validation.json). The route record,
+including failed attempts, is `ds_return_roundtrip` in the
+[conversion record](../../data/cat_candy_transport_validation.json).
+
+This shows that the returned save behaves like native DS on this route. It does
+not admit other post-Marle saves or show that every route behaves identically.
 
 ## Reproducing file and reload checks
 

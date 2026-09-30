@@ -47,10 +47,6 @@ class Exit:
     def tiles(self) -> list[tuple[int, int]]:
         return [(self.x + i, self.y + j) for i in range(self.w) for j in range(self.h)]
 
-    def near(self, tx: int, ty: int) -> bool:
-        """Whether a tile lies within two tiles of the rectangle."""
-        return self.x - 2 <= tx <= self.x + self.w + 1 and self.y - 2 <= ty <= self.y + self.h + 1
-
 
 @dataclass(frozen=True)
 class Planes:

@@ -32,6 +32,7 @@ from saveconv.games.chrono_trigger.navigation.walk import (
     EXIT_RESULTS,
     FieldWalk,
     describe,
+    navigate,
     settle,
     world_nav,
 )
@@ -87,8 +88,7 @@ class _Dijkstra:
                 continue
             if state[0] == dest:
                 return self._chain(state, start_map)
-            if state[0] not in self.router.avoid:
-                self._expand(state, cost)
+            self._expand(state, cost)
         return None
 
     def _expand(self, state: State, cost: int) -> None:
@@ -124,7 +124,6 @@ class _Dijkstra:
 class Router:
     driver: Driver
     rom: bytes
-    avoid: frozenset[int] = frozenset()
     rooms: dict[int, dict[Tile, Room]] = field(default_factory=dict[int, dict[Tile, Room]])
     worlds: dict[int, World] = field(default_factory=dict[int, World])
     _rom_rooms: dict[tuple[int, Tile, bool], Room | None] = field(
@@ -156,15 +155,8 @@ class Router:
         return None if world is None else world_room(self.exits(m), world, arrival, self.parity)
 
     def _explored(self, m: int, arrival: Tile) -> Room | None:
-        """An exact live flood, or one whose room reaches an exit near the arrival tile."""
-        rooms = self.rooms.get(m, {})
-        if arrival in rooms:
-            return rooms[arrival]
-        options = self.exits(m)
-        for room in rooms.values():
-            if any(index < len(options) and options[index].near(*arrival) for index in room):
-                return room
-        return None
+        """The room flooded live from this exact arrival tile earlier in the run."""
+        return self.rooms.get(m, {}).get(arrival)
 
     def _rom_room(self, m: int, arrival: Tile, doors: bool) -> Room | None:
         key = (m, arrival, doors)
@@ -218,7 +210,7 @@ class Router:
     ) -> dict[str, object]:
         summary = {**describe("arrived", position, self.driver), "hops": hops}
         if tile is not None and not dry_run:
-            summary["nav"] = FieldWalk(self.driver, tile).run()
+            summary["nav"] = navigate(self.driver, tile)
             summary["inputs"] = self.driver.log
         return summary
 

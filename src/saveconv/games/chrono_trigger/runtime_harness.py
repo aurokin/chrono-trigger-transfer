@@ -177,8 +177,12 @@ def where(session: Session) -> dict[str, object]:
     coordinates are in world tiles and only meaningful on a world map: SNES
     reads its live tuple; DS reads the live pixel position at 01DE283/01DE285,
     the mirror of the SNES world-exit matcher's $0283/$0285 (DS refreshes its
-    saved tuple only on map changes and saves). The member record at 01DEE04
-    used before moves between saves (01DED84 in another state), so it is not read.
+    saved tuple only on map changes and saves). It tracked walks on world 0x1F1
+    (nav-toolkit ds-world600 save, 35,35 to 38,38) and 0x1F0 (household save,
+    equal to 01DED84/88 at 424/232 and 424/224; see
+    docs/implementation/household-native-pairing-validation.md), where the member
+    record at 01DEE04 read before was 0. The value fills in some frames after
+    arrival and is exact only on the 8 px grid; a raw 0/0 is reported as None.
     """
     client = session.client()
     if session.platform == "snes":
@@ -190,9 +194,8 @@ def where(session: Session) -> dict[str, object]:
         game = _pointer(client, 0x708D4)
         location = client.read_memory(game + 0x18, 5)
         x, y = (client.read_memory(0x745DC + 0x58 + offset, 2) for offset in (0x26, 0x28))
-        world = [
-            int.from_bytes(client.read_memory(a, 2), "little") / 8 for a in (0x1DE283, 0x1DE285)
-        ]
+        raw = [int.from_bytes(client.read_memory(a, 2), "little") for a in (0x1DE283, 0x1DE285)]
+        world = None if raw == [0, 0] else [value / 8 for value in raw]
     return {
         "map": hex(int.from_bytes(location[:2], "little")),
         "tuple": list(location[2:]),

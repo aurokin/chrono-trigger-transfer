@@ -53,7 +53,7 @@ rt stop local-data/runtime-probe/<exp>/ds-native-reload
 | `press` | Holds each `BUTTONS:FRAMES` token for exactly that many core frames. `shot` takes a screenshot. Buttons are `a b x y l r up down left right start select`; combine with `+`, and use `none` to wait. |
 | `shot` | Writes one new complete PNG, renamed with a sequence prefix so shots taken within the same second never overwrite each other, and prints its path. |
 | `read` | Reads core memory, taking a hex address and a size of at most 2,048 bytes (a 4,096-byte DS read was never answered). It does not change state. |
-| `where` | Reads the map ID, saved location tuple, field position (tiles, field maps only) and live world position (world tiles, world maps only). DS world coordinates come from `01DE283`/`01DE285`, the mirror of the SNES world-exit matcher's `$0283`/`$0285`. The member record at `01DEE04` read before moves between saves (`01DED84` in another state). |
+| `where` | Reads the map ID, saved location tuple, field position (tiles, field maps only) and live world position (world tiles, world maps only). DS world coordinates come from `01DE283`/`01DE285`, the mirror of the SNES world-exit matcher's `$0283`/`$0285`. They tracked walks on world 0x1F1 (toolkit `ds-world600` save) and 0x1F0 (household save; see [household pairing](household-native-pairing-validation.md)), where the member record at `01DEE04` read before was 0. The value fills in some frames after arrival and is exact only on the 8 px grid; a raw 0/0 prints `world_xy: null`. |
 | `replay` | Steps the completed frame-exact steps of an action log (a harness `actions.jsonl` or an earlier step log), starting at `--first`, for `--count` steps, with screenshots after indexes in `--shot-range A:B`. Failed and non-step records are skipped. |
 | `capture` | Writes every platform region to `captures/LABEL/`, with addresses and hashes. DS pointers are resolved live and checked against main RAM. |
 | `freeze` | Flushes the save. Keeps a copy only if the selected slot's checksum is valid, its save count advanced by exactly one since the previous freeze (or since the input), the other slots are unchanged, and the file is stable. |
@@ -97,7 +97,8 @@ rt route $S 0x47 [--tile 3 10] [--dry-run] [--max-hops 12]
   a shortest-hop search over (map, arrival tile). Other rooms are flooded on ROM
   planes as loaded, and world maps on the live world grid once visited. It walks
   one exit per hop. On a world map it walks the 2x2 exit and presses A once the
-  matched-exit variable is set. It stops with `no-route`, `nav-failed`,
+  matched-exit variable is set. A room flooded live is reused only for the same
+  arrival tile. `--tile` walks like `nav`, in world tiles on a world map. It stops with `no-route`, `nav-failed`,
   `unexpected-map` or `max-hops`, and caches nothing across runs.
 
 | Data | SNES (WRAM offset) | DS (main RAM) |
@@ -112,13 +113,16 @@ rt route $S 0x47 [--tile 3 10] [--dry-run] [--max-hops 12]
 | World leader pixels, matched exit | `0283`/`0285`, `1B32` | `1DE283`/`1DE285`, `1DFB32` |
 | Walk speed per frame | 0x10 | 0x20, input lands one frame late |
 
-Validated on September 30 with the office save. On SNES, `nav` crossed 0x1D,
+Validated on September 30. On SNES (office save), `nav` crossed 0x1D,
 including its double door. `route` went 0x1D → 0x48 → 0x48 (same-map stairs) →
-0x47 cells, then back to 0x1D with `--tile`. On DS, `route` from world 0x1F1
+0x47 cells, then back to 0x1D with `--tile`. On DS (toolkit `ds-world600`
+save), `route` from world 0x1F1
 entered 0x77 and walked to a tile, then went 0x77 → 0x1F1 → 0x78. The
 research toolkit this code came from also reported runs in 0x0C, 0x0D, 0x0E,
 0x1C and world 0x1F0; they were not rerun with this code. Offline, the decoders matched all 1,042 toolkit exits and
-its plane rebuilds, and route search reproduced its chains.
+its plane rebuilds, and route search reproduced its chains. The unit tests check
+a transcription of the game's movement rules against synthetic grids and a fake
+emulator that moves by the same model; they do not replay recorded game behavior.
 
 Limits:
 
@@ -132,6 +136,9 @@ Limits:
   ignores an object at the leader's exact position, a hidden follower seen in
   0x1D.
 - Locked doors are tried twice, then excluded.
+- On SNES the live flood treats solid NPCs as walls, so an NPC standing in a
+  corridor can make `route` treat the room's far exits as unreachable. Wait or
+  walk around it with `nav`, then rerun `route`.
 
 ## Replaying a recorded route
 

@@ -108,7 +108,6 @@ def test_field_and_world_exits_decode_records() -> None:
 def test_exit_geometry_helpers() -> None:
     exit_ = Exit(3, 4, 2, 1, 0x10, 0, 0)
     assert exit_.tiles() == [(3, 4), (4, 4)]
-    assert exit_.near(1, 2) and exit_.near(6, 6) and not exit_.near(7, 4)
 
 
 def test_rom_planes_rebuild_properties_exits_and_chests() -> None:

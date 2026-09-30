@@ -76,6 +76,7 @@ class FakeEmu:
     frame: int = 0
     frozen: bool = False
     accept_a: bool = True
+    world_fade: int = 6  # frames from A to the field map
     pending: tuple[int, int, int] | None = None
     delay: int = 0
     world_frames: int = 0
@@ -189,7 +190,7 @@ class FakeEmu:
     def world_tick(self, mask: int, dx: int, dy: int) -> None:
         tile = self.world_tile()
         if mask & BUTTONS["a"] and self.accept_a and self.word(self.layout.world_trigger) != 0xFFFF:
-            self.pending, self.delay = self.world_exits[tile], 6
+            self.pending, self.delay = self.world_exits[tile], self.world_fade
             return
         if self.frozen or not (dx or dy):
             return
@@ -505,6 +506,28 @@ def test_stepping_off_an_exit_uses_the_first_free_direction(
     assert walk.world_nav(driver, (30, 20, 2, 2), enter=True)["result"] == "no-entry"
 
 
+def test_a_slow_fade_after_a_long_world_walk_gets_one_confirm(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    emu = _world_emu(False, start=(20, 21))
+    emu.world_fade = 60
+    driver, _ = _driver(tmp_path, monkeypatch, emu)
+    result = walk.world_nav(driver, (30, 20, 2, 2), enter=True)
+    assert result["result"] == "map-change" and result["map"] == "0x12"
+    assert driver.log.count("a:6") == 1
+
+
+def test_route_to_a_world_tile_walks_the_world(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _tables(monkeypatch)
+    driver, _ = _driver(tmp_path, monkeypatch, _world_emu(False))
+    result = route_module.Router(driver, b"").route(WORLD, tile=(24, 22))
+    nav = cast(dict[str, object], result["nav"])
+    assert result["result"] == "arrived" and nav["result"] == "arrived"
+    assert nav["tile"] == [24, 22]
+
+
 def test_world_nav_reports_no_entry_when_a_is_ignored(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -687,7 +710,7 @@ def test_route_world_hop_failures(tmp_path: Path, monkeypatch: pytest.MonkeyPatc
     assert route_module.Router(driver, b"").route(0x11)["result"] == "no-route"
 
 
-def test_route_search_keeps_the_cheapest_arrival_and_respects_avoid(
+def test_route_search_keeps_the_cheapest_arrival(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     _tables(monkeypatch)
@@ -708,8 +731,6 @@ def test_route_search_keeps_the_cheapest_arrival_and_respects_avoid(
         assert route_module.format_chain(chain) == ["0x20#1->0x21(1,1)", "0x21#1->0x12(2,2)"]
     unknown = router.search(0x21, {0: 5}, 0x12)  # 0x22 has no planes: assumed walkable
     assert unknown is not None and route_module.format_chain(unknown)[-1] == "0x22#0->0x12(2,2)"
-    avoiding = route_module.Router(driver, b"", avoid=frozenset({0x21}))
-    assert avoiding.search(0x20, {0: 10}, 0x12) is None
 
 
 def test_known_rooms_prefer_live_floods_then_rom_planes(
@@ -720,7 +741,7 @@ def test_known_rooms_prefer_live_floods_then_rom_planes(
     router = route_module.Router(driver, b"")
     router.rooms[0x11] = {(1, 1): {0: 50}}
     assert router.known_room(0x11, (1, 1), False) == {0: 50}
-    assert router.known_room(0x11, (13, 1), False) == {0: 50}  # within two tiles of exit 0
+    assert router.known_room(0x11, (13, 1), False) != {0: 50}  # other arrivals use ROM planes
     assert router.known_room(0x11, (6, 1), False) is not None  # ROM flood of the hall
     assert router.known_room(0x11, (6, 1), False) is not None  # cached
     assert router.known_room(0x55, (1, 1), False) is None  # no planes: optimistic

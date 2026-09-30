@@ -375,7 +375,10 @@ def world_nav(
         if status == "map-change":
             break
         if status == "arrived" and _registered(driver, tile):
-            entered = _confirm(driver, (start_map, x << 5, y << 5))
+            # Leave from where A is pressed: after a long walk the start tile is
+            # already far away, and settle would return before a slow fade ends.
+            _, here_x, here_y = driver.world_position()
+            entered = _confirm(driver, (start_map, here_x << 5, here_y << 5))
             if entered is not None:
                 return entered
     m, x, y = driver.world_position()

@@ -312,3 +312,6 @@ def test_where_reads_map_tuple_and_field_position(
     assert result["field_xy"] == [19.5, 46.0]
     assert result["world_xy"] == ([35.0, 36.0] if name == "snes" else [46.0, 37.0])
     assert result["map"] == ("0x1f1" if name == "snes" else "0x77")
+    if name == "ds":  # not filled in yet (just after arrival) or on a field map
+        memory[0x1DE283:0x1DE287] = bytes(4)
+        assert harness.where(session)["world_xy"] is None

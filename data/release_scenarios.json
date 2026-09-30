@@ -434,10 +434,12 @@
         "data/fair_history_reload_cases.json",
         "data/fair_milestone_reload_cases.json",
         "data/fair_household_reload_cases.json",
-        "data/early_arc_reload_cases.json"
+        "data/early_arc_reload_cases.json",
+        "data/household_native_pairing_reload_cases.json"
       ],
       "docs": [
-        "docs/implementation/fair-history-validation.md"
+        "docs/implementation/fair-history-validation.md",
+        "docs/implementation/household-native-pairing-validation.md"
       ]
     }
   ],

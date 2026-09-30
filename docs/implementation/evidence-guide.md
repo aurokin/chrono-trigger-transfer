@@ -101,6 +101,9 @@ contain the publishable map and expectations.
 - [Native household controls](../../data/fair_household_native_controls.json):
   first/repeat prizes, household consumers, paired food-cap/extra-award reloads
   and separately bounded population attempts.
+- [Household native pairing](household-native-pairing-validation.md): SNES
+  first cat and first gate-enabled update, DS count 1 → 2, 20 gate-enabled
+  updates matching the formula, the shared random table and its map-load reseed.
 - [Native early-party learning](../../data/early_party_learning_controls.json):
   original ordinary learning/use controls with fresh pre/post reloads.
 - [Native equipment controls](../../data/early_party_equipment_controls.json):

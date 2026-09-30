@@ -61,8 +61,10 @@ The early-party direct SNES Cyclone announcement and the native DS theft menu,
 both missing from their original runs, were later captured by frame-exact
 re-execution of the recorded inputs. The boost record covers low-stat Crono only; its unboosted controls
 intentionally retain the item. Native food-cap results do not authorize Cat Food
-writes: only DS has the separately observed bounded population increase, and
-broader household acceptance remains open. Both cat/candy actual return orders
+writes. Native pairing now shows population growth on both platforms (SNES
+count 0 → 1, DS count 1 → 2), with 20 gate-enabled updates matching the
+[formula](../implementation/household-native-pairing-validation.md); converted
+household acceptance remains open. Both cat/candy actual return orders
 are now played. Without a sidecar, native full-width DS names return as ASCII
 after DS → SNES → DS; with the bound restoration sidecar they return byte-exactly,
 as a played loop confirmed.

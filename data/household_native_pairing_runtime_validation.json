@@ -1,0 +1,1014 @@
+{
+ "version": 1,
+ "date": "2026-09-30",
+ "task": "CT-021",
+ "scope": "Protocol A native household pairing: SNES first cat prize, first gate-enabled fair entry and later entries; DS entries from the recorded count-1 save. Native controls only; no converter code, profile or write ownership changed.",
+ "static_contract": [
+  "data/household_fair_update_evidence.json",
+  "data/household_consumer_static_evidence.json"
+ ],
+ "method": {
+  "harness": "saveconv.games.chrono_trigger.runtime_cli at clean commit 0b7c3f6 (shell-driven, no computer use); SNES port 55402, DS port 55403; ordinary input only, in-game saves, rt freeze, fresh rt reload; no cheats, savestates, fast forward, RAM or save writes.",
+  "helpers": {
+   "dsdiff.py": "e344efcf5737d017d659e4a3cfbe683dcfcfcfdff7397e9d92e605a2ee0e1cfa",
+   "dsworld.py": "7324ef35809fa1c743035613bd76c4aba73aaf20d09933c933b7dd3e581a2fae",
+   "enter_fair_ds.py": "6d7cc268ad81b68a6feef85ee9db953cbf7dc426ec0c5ed9e08f5d3f1820a1b3",
+   "enter_fair_snes.py": "4b6febdec5e1bb07a10f867f171372c30235b28cdc90c0bce0f2256ebfa692ea",
+   "predict.py": "53884194e4d515b0de32cb432fff7ee9052fed2e82a9184103c949c7f993f678",
+   "probe.py": "85a43e1739c35b5aca4528f885b8b7aebccbd97c008a4681e666b60d8130266a",
+   "skull_game.py": "6bc85c20c920760291f3fe4da22ba1cb7e7ac13e15e5fbdc9319dfd4f4d31b56",
+   "skull_game2.py": "d7d9bd7dfc9795724431ca8819d29015763f8261e94175637582e23da44dc659",
+   "snes_prize_watch.py": "70083e6c3e533d62092540c0450c1d3a5677ce35ba82b8a0c2bfe795527bf4a7",
+   "summarize.py": "9f553f4fd5c351b3d0ee0f8fc70cfba4c2aa865d4a2513400746d47c1d924fe5",
+   "watch_entry.py": "320b9dfe1d33cbdcf071f16ad0e9faa2df308087514959859e42d2e5592ccc66",
+   "crop.sh": "8ad9c9c6a8c20e762a9fe379a32873182caf760a72a883863ed3b9e328647e11",
+   "ds_loop.sh": "7cb4944790233d237c879b63296e22c917ff114138d7a36999c6969de0a7468a",
+   "env.sh": "5c5750a3d6dd101c3c4b5eca90050126279c32cd812402344a17f59e2fc346ca",
+   "snes_loop.sh": "7be3d0ced6edfd2f4a33f1ac5d69017bc596a92acdec1deaf4311d0b80d7aded"
+  },
+  "snes_save_tokens": "x:2 none:60 left:2 none:2 a:2 none:60 a:2 none:30 a:2 none:180",
+  "ds_save_tokens": "x:8 none:120 down:6 right:6 none:12 right:6 a:6 none:120 a:6 none:120 left:6 none:6 a:6 none:240",
+  "formula": "With 5D&80 set: c=R0>>6; food1=food-c if food>=c; T=2 for count 0, else 10*count; grow iff food1 > T+R1 (count != 16): count+1, food1-(T+R1)."
+ },
+ "starting_saves": {
+  "snes": {
+   "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-growth-funded80.srm",
+   "sha256": "0e046176c54fe924f721460e14538c70abf4e2fa69a59c5f8972ac5d3e9969a7",
+   "slot": 1,
+   "save_count": 24,
+   "points52": 80,
+   "household": {
+    "53": 0,
+    "5D": "01",
+    "5E": "01",
+    "5F": 200
+   },
+   "boot": "snes-01: 10/10 regions exact"
+  },
+  "ds": {
+   "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-growth-game-saved.sav",
+   "sha256": "9d461dbd61ea977c976a0db5c54d03d32713714cf538092cfa8c89ff458f7aa7",
+   "slot": 1,
+   "save_count": 12,
+   "household": {
+    "53": 1,
+    "5D": "81",
+    "5E": "01",
+    "5F": 97
+   },
+   "boot": "ds-01: all regions exact except the eight reviewed character triples"
+  }
+ },
+ "checkpoints": {
+  "ds-entry1-saved": {
+   "path": "local-data/runtime-probe/ct021-native-pairing-20260930/ds-01/frozen/ds-entry1-saved.sav",
+   "sha256": "b75399d0c826f855090c63018c1e19aaf8eb472b786224b5c8d52728a933a38a",
+   "save_count": 13,
+   "parent_save_sha256": "9d461dbd61ea977c976a0db5c54d03d32713714cf538092cfa8c89ff458f7aa7",
+   "session": "local-data/runtime-probe/ct021-native-pairing-20260930/ds-01"
+  },
+  "ds-growth2-saved": {
+   "path": "local-data/runtime-probe/ct021-native-pairing-20260930/ds-02/frozen/ds-growth2-saved.sav",
+   "sha256": "307b446724741435c48edc0939829f4d7155586404a526376d02430ffc6c1ed1",
+   "save_count": 14,
+   "parent_save_sha256": "b75399d0c826f855090c63018c1e19aaf8eb472b786224b5c8d52728a933a38a",
+   "session": "local-data/runtime-probe/ct021-native-pairing-20260930/ds-02"
+  },
+  "snes-growth1-saved": {
+   "path": "local-data/runtime-probe/ct021-native-pairing-20260930/snes-02/frozen/snes-growth1-saved.srm",
+   "sha256": "8786d7490475d255b23c61e2786209c69476256f14e6d0b9cc879f906efcca07",
+   "save_count": 25,
+   "parent_save_sha256": "0e046176c54fe924f721460e14538c70abf4e2fa69a59c5f8972ac5d3e9969a7",
+   "session": "local-data/runtime-probe/ct021-native-pairing-20260930/snes-02"
+  },
+  "snes-entry2-saved": {
+   "path": "local-data/runtime-probe/ct021-native-pairing-20260930/snes-03/frozen/snes-entry2-saved.srm",
+   "sha256": "c8ce697d245981bee13e1c1fbb9be79d78468ebbce5091e12438d9454c3f0506",
+   "save_count": 26,
+   "parent_save_sha256": "8786d7490475d255b23c61e2786209c69476256f14e6d0b9cc879f906efcca07",
+   "session": "local-data/runtime-probe/ct021-native-pairing-20260930/snes-03"
+  },
+  "snes-extra-saved": {
+   "path": "local-data/runtime-probe/ct021-native-pairing-20260930/snes-04/frozen/snes-extra-saved.srm",
+   "sha256": "d1cc2253ee9c8fa94fbf4ad6cad29687030370c038403187451c76feaf5c103f",
+   "save_count": 27,
+   "parent_save_sha256": "c8ce697d245981bee13e1c1fbb9be79d78468ebbce5091e12438d9454c3f0506",
+   "session": "local-data/runtime-probe/ct021-native-pairing-20260930/snes-04"
+  }
+ },
+ "household_transitions": {
+  "snes_prize": {
+   "log": "local-data/runtime-probe/ct021-native-pairing-20260930/snes-prize-entry1.jsonl",
+   "dialogue_screenshot": "local-data/runtime-probe/ct021-native-pairing-20260930/snes-02/screenshots/0005-game-260930-112327.png",
+   "change": "5D 01->81 at frame 4582; 52=0, 53=0, 5F=200 unchanged",
+   "declared": "5D 01->81 only",
+   "match": true
+  },
+  "snes_gate_clear_entry": {
+   "log": "local-data/runtime-probe/ct021-native-pairing-20260930/snes-entry0.jsonl",
+   "change": "none (53=0, 5F=200)",
+   "declared": "no draws and no change while 5D&80 is clear",
+   "match": true
+  },
+  "save_event_deltas": [
+   {
+    "platform": "snes",
+    "from": "local-data/runtime-probe/fair-resources-20260928/snes/native-growth-funded80.srm",
+    "to": "local-data/runtime-probe/ct021-native-pairing-20260930/snes-02/frozen/snes-growth1-saved.srm",
+    "event_delta": {
+     "0x52": [
+      80,
+      0
+     ],
+     "0x53": [
+      0,
+      1
+     ],
+     "0x5d": [
+      1,
+      129
+     ],
+     "0x5f": [
+      200,
+      52
+     ]
+    },
+    "other_slots_unchanged": true
+   },
+   {
+    "platform": "snes",
+    "from": "local-data/runtime-probe/ct021-native-pairing-20260930/snes-02/frozen/snes-growth1-saved.srm",
+    "to": "local-data/runtime-probe/ct021-native-pairing-20260930/snes-03/frozen/snes-entry2-saved.srm",
+    "event_delta": {
+     "0x5f": [
+      52,
+      49
+     ]
+    },
+    "other_slots_unchanged": true
+   },
+   {
+    "platform": "snes",
+    "from": "local-data/runtime-probe/ct021-native-pairing-20260930/snes-03/frozen/snes-entry2-saved.srm",
+    "to": "local-data/runtime-probe/ct021-native-pairing-20260930/snes-04/frozen/snes-extra-saved.srm",
+    "event_delta": {
+     "0x5f": [
+      49,
+      36
+     ]
+    },
+    "other_slots_unchanged": true
+   },
+   {
+    "platform": "ds",
+    "from": "local-data/runtime-probe/fair-resources-20260928/ds/native-growth-game-saved.sav",
+    "to": "local-data/runtime-probe/ct021-native-pairing-20260930/ds-01/frozen/ds-entry1-saved.sav",
+    "event_delta": {
+     "0x5f": [
+      97,
+      96
+     ]
+    },
+    "other_slots_unchanged": true
+   },
+   {
+    "platform": "ds",
+    "from": "local-data/runtime-probe/ct021-native-pairing-20260930/ds-01/frozen/ds-entry1-saved.sav",
+    "to": "local-data/runtime-probe/ct021-native-pairing-20260930/ds-02/frozen/ds-growth2-saved.sav",
+    "event_delta": {
+     "0x53": [
+      1,
+      2
+     ],
+     "0x5f": [
+      96,
+      79
+     ]
+    },
+    "other_slots_unchanged": true
+   }
+  ],
+  "save_event_delta_note": "Full 512-byte event deltas between consecutive saves contain only 52 (SNES 80-point fee), 53, 5D and 5F. Other slot-1 bytes that changed (save count, play time, location and local-script bytes) are not asserted here."
+ },
+ "entries": [
+  {
+   "label": "DS entry 1 (threshold 10)",
+   "platform": "ds",
+   "session": "ds-01",
+   "log": "local-data/runtime-probe/ct021-native-pairing-20260930/ds-entry1.jsonl",
+   "before": {
+    "count53": 1,
+    "food5F": 97,
+    "flags5D": "0x81"
+   },
+   "after": {
+    "count53": 1,
+    "food5F": 96
+   },
+   "update_frame": 2277,
+   "observed_R1_local15": 192,
+   "local22": 202,
+   "local20": 96,
+   "prediction_declared_before_draw": "generic formula only",
+   "formula_match": true,
+   "derived_c": 1,
+   "formula_from_observed_R1_and_c": {
+    "c": 1,
+    "T": 10,
+    "grow": false,
+    "count": 1,
+    "food": 96
+   },
+   "note": "An index-based guess (probe address 0xC0C read 0; predicted count 1, food 94) was wrong because the address was wrong; not counted.",
+   "table_note": "Probe read the wrong DS index address (0xC0C) in this run; (R0,R1)=(T[38],T[39])=(114,192) is the unique table pair with R1=192 and c=1."
+  },
+  {
+   "label": "DS entry 2 (threshold 10)",
+   "platform": "ds",
+   "session": "ds-02",
+   "log": "local-data/runtime-probe/ct021-native-pairing-20260930/ds-entry2.jsonl",
+   "before": {
+    "count53": 1,
+    "food5F": 96,
+    "flags5D": "0x81"
+   },
+   "after": {
+    "count53": 1,
+    "food5F": 96
+   },
+   "update_frame": 5567,
+   "observed_R1_local15": 145,
+   "local22": 155,
+   "local20": 96,
+   "prediction_declared_before_draw": "generic formula only",
+   "formula_match": true,
+   "reseed": {
+    "frame": 5555,
+    "index": 27
+   },
+   "index_before_draws": 27,
+   "index_after_draws": 29,
+   "draws_are_first_after_reseed": true,
+   "table_R0": 17,
+   "table_R1": 145,
+   "formula_from_table": {
+    "c": 0,
+    "T": 10,
+    "grow": false,
+    "count": 1,
+    "food": 96
+   },
+   "note": "A before-draw hypothesis (37 draws after the world-map index; predicted food 93) was wrong: the index is reseeded on fair load."
+  },
+  {
+   "label": "DS entry 3 (threshold 10)",
+   "platform": "ds",
+   "session": "ds-02",
+   "log": "local-data/runtime-probe/ct021-native-pairing-20260930/ds-entry3.jsonl",
+   "before": {
+    "count53": 1,
+    "food5F": 96,
+    "flags5D": "0x81"
+   },
+   "after": {
+    "count53": 1,
+    "food5F": 95
+   },
+   "update_frame": 6356,
+   "observed_R1_local15": 114,
+   "local22": 124,
+   "local20": 95,
+   "prediction_declared_before_draw": "generic formula only",
+   "formula_match": true,
+   "reseed": {
+    "frame": 6344,
+    "index": 36
+   },
+   "index_before_draws": 36,
+   "index_after_draws": 38,
+   "draws_are_first_after_reseed": true,
+   "table_R0": 110,
+   "table_R1": 114,
+   "formula_from_table": {
+    "c": 1,
+    "T": 10,
+    "grow": false,
+    "count": 1,
+    "food": 95
+   }
+  },
+  {
+   "label": "DS entry 4 (threshold 10)",
+   "platform": "ds",
+   "session": "ds-02",
+   "log": "local-data/runtime-probe/ct021-native-pairing-20260930/ds-entry4.jsonl",
+   "before": {
+    "count53": 1,
+    "food5F": 95,
+    "flags5D": "0x81"
+   },
+   "after": {
+    "count53": 1,
+    "food5F": 94
+   },
+   "update_frame": 7097,
+   "observed_R1_local15": 210,
+   "local22": 220,
+   "local20": 94,
+   "prediction_declared_before_draw": "exact values declared at the reseed frame, before the draws",
+   "formula_match": true,
+   "reseed": {
+    "frame": 7085,
+    "index": 57
+   },
+   "index_before_draws": 57,
+   "index_after_draws": 59,
+   "draws_are_first_after_reseed": true,
+   "table_R0": 93,
+   "table_R1": 210,
+   "formula_from_table": {
+    "c": 1,
+    "T": 10,
+    "grow": false,
+    "count": 1,
+    "food": 94
+   }
+  },
+  {
+   "label": "DS entry 5 (threshold 10)",
+   "platform": "ds",
+   "session": "ds-02",
+   "log": "local-data/runtime-probe/ct021-native-pairing-20260930/ds-entry5.jsonl",
+   "before": {
+    "count53": 1,
+    "food5F": 94,
+    "flags5D": "0x81"
+   },
+   "after": {
+    "count53": 1,
+    "food5F": 93
+   },
+   "update_frame": 7811,
+   "observed_R1_local15": 220,
+   "local22": 230,
+   "local20": 93,
+   "prediction_declared_before_draw": "exact values declared at the reseed frame, before the draws",
+   "formula_match": true,
+   "reseed": {
+    "frame": 7799,
+    "index": 51
+   },
+   "index_before_draws": 51,
+   "index_after_draws": 53,
+   "draws_are_first_after_reseed": true,
+   "table_R0": 112,
+   "table_R1": 220,
+   "formula_from_table": {
+    "c": 1,
+    "T": 10,
+    "grow": false,
+    "count": 1,
+    "food": 93
+   }
+  },
+  {
+   "label": "DS entry 6 (threshold 10)",
+   "platform": "ds",
+   "session": "ds-02",
+   "log": "local-data/runtime-probe/ct021-native-pairing-20260930/ds-entry6.jsonl",
+   "before": {
+    "count53": 1,
+    "food5F": 93,
+    "flags5D": "0x81"
+   },
+   "after": {
+    "count53": 1,
+    "food5F": 92
+   },
+   "update_frame": 8119,
+   "observed_R1_local15": 181,
+   "local22": 191,
+   "local20": 92,
+   "prediction_declared_before_draw": "exact values declared at the reseed frame, before the draws",
+   "formula_match": true,
+   "reseed": {
+    "frame": 8107,
+    "index": 59
+   },
+   "index_before_draws": 59,
+   "index_after_draws": 61,
+   "draws_are_first_after_reseed": true,
+   "table_R0": 96,
+   "table_R1": 181,
+   "formula_from_table": {
+    "c": 1,
+    "T": 10,
+    "grow": false,
+    "count": 1,
+    "food": 92
+   }
+  },
+  {
+   "label": "DS entry 7 (threshold 10)",
+   "platform": "ds",
+   "session": "ds-02",
+   "log": "local-data/runtime-probe/ct021-native-pairing-20260930/ds-entry7.jsonl",
+   "before": {
+    "count53": 1,
+    "food5F": 92,
+    "flags5D": "0x81"
+   },
+   "after": {
+    "count53": 2,
+    "food5F": 79
+   },
+   "update_frame": 8427,
+   "observed_R1_local15": 0,
+   "local22": 10,
+   "local20": 79,
+   "prediction_declared_before_draw": "exact values declared at the reseed frame, before the draws",
+   "formula_match": true,
+   "reseed": {
+    "frame": 8415,
+    "index": 7
+   },
+   "index_before_draws": 7,
+   "index_after_draws": 9,
+   "draws_are_first_after_reseed": true,
+   "table_R0": 214,
+   "table_R1": 0,
+   "formula_from_table": {
+    "c": 3,
+    "T": 10,
+    "grow": true,
+    "count": 2,
+    "food": 79
+   }
+  },
+  {
+   "label": "SNES first gate-enabled entry after the cat prize (threshold 2)",
+   "platform": "snes",
+   "session": "snes-02",
+   "log": "local-data/runtime-probe/ct021-native-pairing-20260930/snes-prize-entry1.jsonl",
+   "before": {
+    "count53": 0,
+    "food5F": 200,
+    "flags5D": "0x81"
+   },
+   "after": {
+    "count53": 1,
+    "food5F": 52
+   },
+   "update_frame": 4834,
+   "observed_R1_local15": 144,
+   "local22": 146,
+   "local20": 52,
+   "prediction_declared_before_draw": "generic formula only",
+   "formula_match": true,
+   "reseed": {
+    "frame": 4760,
+    "index": 10
+   },
+   "index_before_draws": 10,
+   "index_after_draws": 12,
+   "draws_are_first_after_reseed": true,
+   "table_R0": 153,
+   "table_R1": 144,
+   "formula_from_table": {
+    "c": 2,
+    "T": 2,
+    "grow": true,
+    "count": 1,
+    "food": 52
+   },
+   "note": "Index recovered afterwards from per-frame WRAM snapshots."
+  },
+  {
+   "label": "SNES re-entry from the frozen growth save (threshold 10)",
+   "platform": "snes",
+   "session": "snes-03",
+   "log": "local-data/runtime-probe/ct021-native-pairing-20260930/snes-entry2.jsonl",
+   "before": {
+    "count53": 1,
+    "food5F": 52,
+    "flags5D": "0x81"
+   },
+   "after": {
+    "count53": 1,
+    "food5F": 49
+   },
+   "update_frame": 714,
+   "observed_R1_local15": 128,
+   "local22": 138,
+   "local20": 49,
+   "prediction_declared_before_draw": "generic formula only",
+   "formula_match": true,
+   "reseed": {
+    "frame": 639,
+    "index": 39
+   },
+   "index_before_draws": 39,
+   "index_after_draws": 41,
+   "draws_are_first_after_reseed": true,
+   "table_R0": 244,
+   "table_R1": 128,
+   "formula_from_table": {
+    "c": 3,
+    "T": 10,
+    "grow": false,
+    "count": 1,
+    "food": 49
+   },
+   "note": "The helper printed an exact prediction only after the draw frame (it used the arrival-frame index as baseline); that printout is not counted."
+  },
+  {
+   "label": "SNES extra entry 3 (threshold 10)",
+   "platform": "snes",
+   "session": "snes-04",
+   "log": "local-data/runtime-probe/ct021-native-pairing-20260930/snes-entry3.jsonl",
+   "before": {
+    "count53": 1,
+    "food5F": 49,
+    "flags5D": "0x81"
+   },
+   "after": {
+    "count53": 1,
+    "food5F": 48
+   },
+   "update_frame": 3046,
+   "observed_R1_local15": 158,
+   "local22": 168,
+   "local20": 48,
+   "prediction_declared_before_draw": "exact values declared at the reseed frame, before the draws",
+   "formula_match": true,
+   "reseed": {
+    "frame": 2971,
+    "index": 21
+   },
+   "index_before_draws": 21,
+   "index_after_draws": 23,
+   "draws_are_first_after_reseed": true,
+   "table_R0": 86,
+   "table_R1": 158,
+   "formula_from_table": {
+    "c": 1,
+    "T": 10,
+    "grow": false,
+    "count": 1,
+    "food": 48
+   }
+  },
+  {
+   "label": "SNES extra entry 4 (threshold 10)",
+   "platform": "snes",
+   "session": "snes-04",
+   "log": "local-data/runtime-probe/ct021-native-pairing-20260930/snes-entry4.jsonl",
+   "before": {
+    "count53": 1,
+    "food5F": 48,
+    "flags5D": "0x81"
+   },
+   "after": {
+    "count53": 1,
+    "food5F": 47
+   },
+   "update_frame": 3668,
+   "observed_R1_local15": 46,
+   "local22": 56,
+   "local20": 47,
+   "prediction_declared_before_draw": "exact values declared at the reseed frame, before the draws",
+   "formula_match": true,
+   "reseed": {
+    "frame": 3594,
+    "index": 4
+   },
+   "index_before_draws": 4,
+   "index_after_draws": 6,
+   "draws_are_first_after_reseed": true,
+   "table_R0": 113,
+   "table_R1": 46,
+   "formula_from_table": {
+    "c": 1,
+    "T": 10,
+    "grow": false,
+    "count": 1,
+    "food": 47
+   }
+  },
+  {
+   "label": "SNES extra entry 5 (threshold 10)",
+   "platform": "snes",
+   "session": "snes-04",
+   "log": "local-data/runtime-probe/ct021-native-pairing-20260930/snes-entry5.jsonl",
+   "before": {
+    "count53": 1,
+    "food5F": 47,
+    "flags5D": "0x81"
+   },
+   "after": {
+    "count53": 1,
+    "food5F": 47
+   },
+   "update_frame": 3938,
+   "observed_R1_local15": 74,
+   "local22": 84,
+   "local20": 47,
+   "prediction_declared_before_draw": "exact values declared at the reseed frame, before the draws",
+   "formula_match": true,
+   "reseed": {
+    "frame": 3863,
+    "index": 54
+   },
+   "index_before_draws": 54,
+   "index_after_draws": 56,
+   "draws_are_first_after_reseed": true,
+   "table_R0": 47,
+   "table_R1": 74,
+   "formula_from_table": {
+    "c": 0,
+    "T": 10,
+    "grow": false,
+    "count": 1,
+    "food": 47
+   }
+  },
+  {
+   "label": "SNES extra entry 6 (threshold 10)",
+   "platform": "snes",
+   "session": "snes-04",
+   "log": "local-data/runtime-probe/ct021-native-pairing-20260930/snes-entry6.jsonl",
+   "before": {
+    "count53": 1,
+    "food5F": 47,
+    "flags5D": "0x81"
+   },
+   "after": {
+    "count53": 1,
+    "food5F": 45
+   },
+   "update_frame": 4207,
+   "observed_R1_local15": 102,
+   "local22": 112,
+   "local20": 45,
+   "prediction_declared_before_draw": "exact values declared at the reseed frame, before the draws",
+   "formula_match": true,
+   "reseed": {
+    "frame": 4132,
+    "index": 44
+   },
+   "index_before_draws": 44,
+   "index_after_draws": 46,
+   "draws_are_first_after_reseed": true,
+   "table_R0": 141,
+   "table_R1": 102,
+   "formula_from_table": {
+    "c": 2,
+    "T": 10,
+    "grow": false,
+    "count": 1,
+    "food": 45
+   }
+  },
+  {
+   "label": "SNES extra entry 7 (threshold 10)",
+   "platform": "snes",
+   "session": "snes-04",
+   "log": "local-data/runtime-probe/ct021-native-pairing-20260930/snes-entry7.jsonl",
+   "before": {
+    "count53": 1,
+    "food5F": 45,
+    "flags5D": "0x81"
+   },
+   "after": {
+    "count53": 1,
+    "food5F": 44
+   },
+   "update_frame": 4480,
+   "observed_R1_local15": 192,
+   "local22": 202,
+   "local20": 44,
+   "prediction_declared_before_draw": "exact values declared at the reseed frame, before the draws",
+   "formula_match": true,
+   "reseed": {
+    "frame": 4405,
+    "index": 37
+   },
+   "index_before_draws": 37,
+   "index_after_draws": 39,
+   "draws_are_first_after_reseed": true,
+   "table_R0": 114,
+   "table_R1": 192,
+   "formula_from_table": {
+    "c": 1,
+    "T": 10,
+    "grow": false,
+    "count": 1,
+    "food": 44
+   }
+  },
+  {
+   "label": "SNES extra entry 8 (threshold 10)",
+   "platform": "snes",
+   "session": "snes-04",
+   "log": "local-data/runtime-probe/ct021-native-pairing-20260930/snes-entry8.jsonl",
+   "before": {
+    "count53": 1,
+    "food5F": 44,
+    "flags5D": "0x81"
+   },
+   "after": {
+    "count53": 1,
+    "food5F": 44
+   },
+   "update_frame": 4749,
+   "observed_R1_local15": 145,
+   "local22": 155,
+   "local20": 44,
+   "prediction_declared_before_draw": "exact values declared at the reseed frame, before the draws",
+   "formula_match": true,
+   "reseed": {
+    "frame": 4674,
+    "index": 27
+   },
+   "index_before_draws": 27,
+   "index_after_draws": 29,
+   "draws_are_first_after_reseed": true,
+   "table_R0": 17,
+   "table_R1": 145,
+   "formula_from_table": {
+    "c": 0,
+    "T": 10,
+    "grow": false,
+    "count": 1,
+    "food": 44
+   }
+  },
+  {
+   "label": "SNES extra entry 9 (threshold 10)",
+   "platform": "snes",
+   "session": "snes-04",
+   "log": "local-data/runtime-probe/ct021-native-pairing-20260930/snes-entry9.jsonl",
+   "before": {
+    "count53": 1,
+    "food5F": 44,
+    "flags5D": "0x81"
+   },
+   "after": {
+    "count53": 1,
+    "food5F": 42
+   },
+   "update_frame": 5022,
+   "observed_R1_local15": 86,
+   "local22": 96,
+   "local20": 42,
+   "prediction_declared_before_draw": "exact values declared at the reseed frame, before the draws",
+   "formula_match": true,
+   "reseed": {
+    "frame": 4947,
+    "index": 20
+   },
+   "index_before_draws": 20,
+   "index_after_draws": 22,
+   "draws_are_first_after_reseed": true,
+   "table_R0": 138,
+   "table_R1": 86,
+   "formula_from_table": {
+    "c": 2,
+    "T": 10,
+    "grow": false,
+    "count": 1,
+    "food": 42
+   }
+  },
+  {
+   "label": "SNES extra entry 10 (threshold 10)",
+   "platform": "snes",
+   "session": "snes-04",
+   "log": "local-data/runtime-probe/ct021-native-pairing-20260930/snes-entry10.jsonl",
+   "before": {
+    "count53": 1,
+    "food5F": 42,
+    "flags5D": "0x81"
+   },
+   "after": {
+    "count53": 1,
+    "food5F": 40
+   },
+   "update_frame": 5291,
+   "observed_R1_local15": 144,
+   "local22": 154,
+   "local20": 40,
+   "prediction_declared_before_draw": "exact values declared at the reseed frame, before the draws",
+   "formula_match": true,
+   "reseed": {
+    "frame": 5216,
+    "index": 10
+   },
+   "index_before_draws": 10,
+   "index_after_draws": 12,
+   "draws_are_first_after_reseed": true,
+   "table_R0": 153,
+   "table_R1": 144,
+   "formula_from_table": {
+    "c": 2,
+    "T": 10,
+    "grow": false,
+    "count": 1,
+    "food": 40
+   }
+  },
+  {
+   "label": "SNES extra entry 11 (threshold 10)",
+   "platform": "snes",
+   "session": "snes-04",
+   "log": "local-data/runtime-probe/ct021-native-pairing-20260930/snes-entry11.jsonl",
+   "before": {
+    "count53": 1,
+    "food5F": 40,
+    "flags5D": "0x81"
+   },
+   "after": {
+    "count53": 1,
+    "food5F": 39
+   },
+   "update_frame": 5564,
+   "observed_R1_local15": 113,
+   "local22": 123,
+   "local20": 39,
+   "prediction_declared_before_draw": "exact values declared at the reseed frame, before the draws",
+   "formula_match": true,
+   "reseed": {
+    "frame": 5489,
+    "index": 3
+   },
+   "index_before_draws": 3,
+   "index_after_draws": 5,
+   "draws_are_first_after_reseed": true,
+   "table_R0": 90,
+   "table_R1": 113,
+   "formula_from_table": {
+    "c": 1,
+    "T": 10,
+    "grow": false,
+    "count": 1,
+    "food": 39
+   }
+  },
+  {
+   "label": "SNES extra entry 12 (threshold 10)",
+   "platform": "snes",
+   "session": "snes-04",
+   "log": "local-data/runtime-probe/ct021-native-pairing-20260930/snes-entry12.jsonl",
+   "before": {
+    "count53": 1,
+    "food5F": 39,
+    "flags5D": "0x81"
+   },
+   "after": {
+    "count53": 1,
+    "food5F": 36
+   },
+   "update_frame": 5833,
+   "observed_R1_local15": 47,
+   "local22": 57,
+   "local20": 36,
+   "prediction_declared_before_draw": "exact values declared at the reseed frame, before the draws",
+   "formula_match": true,
+   "reseed": {
+    "frame": 5758,
+    "index": 53
+   },
+   "index_before_draws": 53,
+   "index_after_draws": 55,
+   "draws_are_first_after_reseed": true,
+   "table_R0": 205,
+   "table_R1": 47,
+   "formula_from_table": {
+    "c": 3,
+    "T": 10,
+    "grow": false,
+    "count": 1,
+    "food": 36
+   }
+  },
+  {
+   "label": "SNES extra entry 13 (threshold 10)",
+   "platform": "snes",
+   "session": "snes-04",
+   "log": "local-data/runtime-probe/ct021-native-pairing-20260930/snes-entry13.jsonl",
+   "before": {
+    "count53": 1,
+    "food5F": 36,
+    "flags5D": "0x81"
+   },
+   "after": {
+    "count53": 1,
+    "food5F": 36
+   },
+   "update_frame": 6106,
+   "observed_R1_local15": 208,
+   "local22": 218,
+   "local20": 36,
+   "prediction_declared_before_draw": "exact values declared at the reseed frame, before the draws",
+   "formula_match": true,
+   "reseed": {
+    "frame": 6031,
+    "index": 46
+   },
+   "index_before_draws": 46,
+   "index_after_draws": 48,
+   "draws_are_first_after_reseed": true,
+   "table_R0": 38,
+   "table_R1": 208,
+   "formula_from_table": {
+    "c": 0,
+    "T": 10,
+    "grow": false,
+    "count": 1,
+    "food": 36
+   }
+  }
+ ],
+ "entry_summary": {
+  "gate_enabled_updates": 20,
+  "formula_matches": 20,
+  "exact_predictions_declared_before_draw": "15 (DS entries 4-7, SNES entries 3-13), all matched",
+  "growth_observed": [
+   "SNES threshold 2: count 0->1, food 200->52",
+   "DS threshold 10: count 1->2, food 92->79"
+  ],
+  "no_growth_threshold_10": "SNES 12 updates, DS 6 updates"
+ },
+ "house_checks": [
+  {
+   "platform": "ds",
+   "session": "local-data/runtime-probe/ct021-native-pairing-20260930/ds-02",
+   "state": "53=1, 5F=96",
+   "kitchen": "local-data/runtime-probe/ct021-native-pairing-20260930/ds-house-kitchen-crop.png",
+   "room": "local-data/runtime-probe/ct021-native-pairing-20260930/ds-house-upstairs-crop.png",
+   "bowl": "local-data/runtime-probe/ct021-native-pairing-20260930/ds-02/screenshots/0020-game-260930-104753.png",
+   "observed": "Kitchen: family cat and won cat. Crono's room: one extra cat on the bed, Clone, Poyozo doll. Bowl: \"Grams of cat food: 96.\""
+  },
+  {
+   "platform": "ds",
+   "session": "local-data/runtime-probe/ct021-native-pairing-20260930/ds-03",
+   "state": "53=2, 5F=79",
+   "kitchen": "local-data/runtime-probe/ct021-native-pairing-20260930/ds3-kitchen-crop.png",
+   "room": "local-data/runtime-probe/ct021-native-pairing-20260930/ds3-upstairs-crop3.png",
+   "bowl": "local-data/runtime-probe/ct021-native-pairing-20260930/ds-03/screenshots/0007-game-260930-110522.png",
+   "observed": "Kitchen: family cat and won cat. Crono's room: cat on the bed and a second extra cat (hidden behind the party at the stairs until the party moved). Bowl: \"Grams of cat food: 79.\""
+  },
+  {
+   "platform": "snes",
+   "session": "local-data/runtime-probe/ct021-native-pairing-20260930/snes-06",
+   "state": "53=1, 5F=52 (second fresh reload of snes-growth1-saved, exact 10/10)",
+   "kitchen": "local-data/runtime-probe/ct021-native-pairing-20260930/snes-06/screenshots/0000-game-260930-113806.png",
+   "room": "local-data/runtime-probe/ct021-native-pairing-20260930/snes-06/screenshots/0001-game-260930-113828.png",
+   "bowl": "local-data/runtime-probe/ct021-native-pairing-20260930/snes-06/screenshots/0002-game-260930-113829.png",
+   "observed": "Crono's room: one extra cat on the bed. Bowl: \"52 ounces of cat food.\""
+  },
+  {
+   "platform": "snes",
+   "session": "local-data/runtime-probe/ct021-native-pairing-20260930/snes-04",
+   "state": "53=1, 5F=49",
+   "kitchen": "local-data/runtime-probe/ct021-native-pairing-20260930/snes4-kitchen-crop.png",
+   "room": "local-data/runtime-probe/ct021-native-pairing-20260930/snes4-upstairs-crop.png",
+   "bowl": "local-data/runtime-probe/ct021-native-pairing-20260930/snes-04/screenshots/0006-game-260930-113003.png",
+   "observed": "Kitchen: family cat and won cat. Crono's room: one extra cat on the bed, Clone, Poyozo doll. Bowl: \"49 ounces of cat food.\""
+  }
+ ],
+ "random_draw_findings": {
+  "table": "One 256-byte table (SNES C0FE00, sha256 87263fd92818551fe2fbdb3fd8d59b50c3db8ebddd9f9356ec21ab2a96cf0ccf). DS main RAM holds byte-identical copies at 0x020556D4 and 0x021F0B00.",
+  "snes_index": "7E01F8. Handler C06D09 loads direct-page $F8; the live per-frame WRAM diff at the first enabled update found 7E01F8 as the only byte stepping +2 whose table entries matched R0/R1, so direct page is 0x0100 there. The progress file's earlier 7E00F8 note assumed D=0 and was wrong; probes read 7E00F8 through the SNES prize/first enabled entry (those rows were corrected from WRAM snapshots) and 7E01F8 afterwards.",
+  "ds_index": "Byte at *(0x020708D4)+0x80C (handler 02126E28; literal 0x80C; helper 0x0202E778 is ldrb table[r0]). The first DS entry probed +0xC0C by a misread literal; entries 2-7 read +0x80C.",
+  "draw_rule": "Pre-increment: with index i when the household block starts, R0=T[i+1], R1=T[i+2]. Holds in all 19 entries where the index was logged; DS entry 1 matches the unique table pair (T[38],T[39])=(114,192).",
+  "reseed": "Both platforms reseed the index when the fair map loads (SNES in the map-change frame, 74-75 frames before the draws; DS about 12 frames after map 05 appears). The household draws were the first draws after the reseed in all 19 logged entries. Observed reseed values 3-59; their source was not identified.",
+  "not_saved": "The index is not restored from saves: SNES read 52 after every boot and DS read 0, and fair entry reseeds it anyway.",
+  "ds_world_coordinates": "In these DS sessions live world pixel x/y were at 0x1DED84/0x1DED88 (found by controlled moves, dsdiff.py); the documented 0x1DEE04/0x1DEE08 read 0 throughout. Not generalized to other states."
+ },
+ "reload_validation": {
+  "manifest": "data/household_native_pairing_reload_cases.json",
+  "report": "data/household_native_pairing_reload_validation.json",
+  "cases": 5,
+  "regions": 52,
+  "exact": 50,
+  "expected_differences": "2 DS character regions with the eight reviewed triples from data/fair_household_reload_cases.json",
+  "additional_reload": "local-data/runtime-probe/ct021-native-pairing-20260930/snes-06 (second fresh reload of snes-growth1-saved for the house check): 10/10 exact, not a separate manifest case."
+ },
+ "failed_attempts": [
+  "SNES 80-point skull game attempt 1 (snes-01, skull_game.py v1, snes-skull1.jsonl): lost when the right skull reached tile 10 (L19=3); fee 80 spent, no prize (5D=01), no save. The first A from y 11.0 was out of range and the blue light was pressed repeatedly while the rescue ran. Session stopped; snes-02 booted the same input save and replayed snes-01 steps 5..168 frame-exactly before playing v2.",
+  "DS world map: three A presses on (53,29) at pixel row 29 did not enter Leene Square (era label only); entry needs row 28 where the place label shows.",
+  "SNES world map: one A press on row 29 after exiting the fair did not enter.",
+  "DS and SNES X presses during the fair-exit transition did not open the menu; on DS the following down/right/right tokens moved on the world map before the menu was reopened.",
+  "SNES bowl: the first a:2 after walking to the bowl showed nothing; up:2 a:4 showed the text.",
+  "DS Crono's House: two A presses on nearby world tiles without the place label did not enter.",
+  "Probe errors (read-only): DS entry 1 used +0xC0C; SNES probe read 7E00F8 until the index was located; the SNES re-entry reseed-stop printed its prediction after the draw."
+ ],
+ "limits": [
+  "No SNES threshold-10 growth was observed (12 non-growth updates); one DS threshold-10 growth was observed.",
+  "Counts 3 and above, the empty-bowl loss branch (food 0 with T > R1), count 16 and ending consumers were not exercised.",
+  "Draws cannot be predicted from a save or before the fair map loads; the reseed source is unknown.",
+  "The house checks are visual; object visibility bytes were not asserted.",
+  "Native controls only: no converted household save was played and no write ownership follows."
+ ]
+}

@@ -8,6 +8,7 @@ import pytest
 from saveconv.core.retroarch_session import Session, SessionError
 from saveconv.games.chrono_trigger import runtime_cli as cli
 from saveconv.games.chrono_trigger import runtime_harness as harness
+from saveconv.games.chrono_trigger.navigation.live import Driver
 
 
 class FakeClient:
@@ -156,3 +157,88 @@ def test_failures_and_unpassed_comparisons_have_distinct_exit_codes(
     assert cli.main(["stop", root]) == 1
     assert "no process record" in capsys.readouterr().err
     assert cli.main(["status", str(tmp_path / "missing")]) == 1
+
+
+def test_navigation_commands_resolve_the_snes_rom_and_dispatch(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    root = str(_new(tmp_path, capsys))
+    _serve(monkeypatch)
+    loaded: list[str] = []
+    calls: list[object] = []
+
+    def load(path: Path) -> bytes:
+        loaded.append(path.name)
+        return b"rom"
+
+    def navigate(_driver: Driver, target: tuple[int, int], **options: object) -> object:
+        calls.append(("nav", target, options))
+        return {"result": "arrived"}
+
+    class FakeRouter:
+        def __init__(self, driver: Driver, rom: bytes) -> None:
+            calls.append(("router", driver.session.platform, rom))
+
+        def route(self, dest: int, **options: object) -> object:
+            calls.append(("route", dest, options))
+            return {"result": "arrived"}
+
+    def show(_driver: Driver, window: tuple[int, int, int, int] | None) -> str:
+        return f"grid {window}"
+
+    monkeypatch.setattr(cli, "load_rom", load)
+    monkeypatch.setattr(cli, "navigate", navigate)
+    monkeypatch.setattr(cli, "Router", FakeRouter)
+    monkeypatch.setattr(cli, "show", show)
+    assert cli.main(["nav", root, "3", "4", "--rect", "2", "1", "--dry-run"]) == 0
+    other = str(tmp_path / "other.sfc")
+    assert cli.main(["nav", root, "3", "4", "--adjacent", "--rom", other]) == 0
+    assert cli.main(["route", root, "0x1d", "--tile", "5", "6"]) == 0
+    assert cli.main(["route", root, "1f0", "--dry-run", "--max-hops", "3"]) == 0
+    capsys.readouterr()
+    assert cli.main(["grid", root, "--window", "0", "0", "3", "3"]) == 0
+    assert cli.main(["grid", root]) == 0
+    assert capsys.readouterr().out == "grid (0, 0, 3, 3)\ngrid None\n"
+    assert loaded == ["rom.sfc", "other.sfc", "rom.sfc", "rom.sfc", "rom.sfc", "rom.sfc"]
+    nav = {"adjacent": False, "size": (2, 1), "dry_run": True, "max_replans": 8}
+    assert calls == [
+        ("nav", (3, 4), nav),
+        ("nav", (3, 4), {**nav, "adjacent": True, "size": (1, 1), "dry_run": False}),
+        ("router", "snes", b"rom"),
+        ("route", 0x1D, {"tile": (5, 6), "max_hops": 12, "dry_run": False}),
+        ("router", "snes", b"rom"),
+        ("route", 0x1F0, {"tile": None, "max_hops": 3, "dry_run": True}),
+    ]
+
+
+def test_ds_sessions_need_a_recorded_or_given_snes_rom(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    for name in ("retroarch", "core", "rom.nds", "save"):
+        (tmp_path / name).write_bytes(name.encode())
+    inputs = [
+        *("--platform", "ds", "--port", "55000", "--retroarch", str(tmp_path / "retroarch")),
+        *("--core", str(tmp_path / "core"), "--rom", str(tmp_path / "rom.nds")),
+        *("--save", str(tmp_path / "save")),
+    ]
+    assert cli.main(["new", str(tmp_path / "plain"), *inputs]) == 0
+    nav_rom = tmp_path / "snes.sfc"
+    assert cli.main(["new", str(tmp_path / "nav"), *inputs, "--nav-rom", str(nav_rom)]) == 0
+    capsys.readouterr()
+    assert harness.load(tmp_path / "nav").record["nav_rom"] == str(nav_rom.resolve())
+    _serve(monkeypatch)
+    loaded: list[Path] = []
+
+    def load(path: Path) -> bytes:
+        loaded.append(path)
+        return b"rom"
+
+    def show(_driver: Driver, _window: object) -> str:
+        return "grid"
+
+    monkeypatch.setattr(cli, "load_rom", load)
+    monkeypatch.setattr(cli, "show", show)
+    assert cli.main(["grid", str(tmp_path / "plain")]) == 1
+    assert "DS sessions need --rom" in capsys.readouterr().err
+    assert cli.main(["grid", str(tmp_path / "nav")]) == 0
+    assert loaded == [nav_rom.resolve()]

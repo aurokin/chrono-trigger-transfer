@@ -31,6 +31,46 @@ from saveconv.core.retroarch_session import (
     stop,
 )
 from saveconv.games.chrono_trigger import runtime_harness as harness
+from saveconv.games.chrono_trigger.navigation.live import Driver, show
+from saveconv.games.chrono_trigger.navigation.rom import NavigationError, load_rom, slope_tables
+from saveconv.games.chrono_trigger.navigation.route import Router
+from saveconv.games.chrono_trigger.navigation.walk import navigate
+
+
+def _nav_rom(session: Session, override: str | None) -> bytes:
+    """The SNES (USA) ROM: --rom, else session.json ``nav_rom``, else an SNES session's ROM."""
+    recorded = session.record.get("nav_rom")
+    if override is not None:
+        return load_rom(Path(override))
+    if isinstance(recorded, str):
+        return load_rom(Path(recorded))
+    if session.platform == "snes":
+        return load_rom(Path(cast(str, session.record["rom"])))
+    raise NavigationError("DS sessions need --rom with the SNES (USA) ROM, or new --nav-rom")
+
+
+def _nav(session: Session, args: argparse.Namespace) -> object:
+    driver = Driver(session, slope_tables(_nav_rom(session, args.rom)))
+    return navigate(
+        driver,
+        (args.tx, args.ty),
+        adjacent=args.adjacent,
+        size=(args.rect[0], args.rect[1]) if args.rect else (1, 1),
+        dry_run=args.dry_run,
+        max_replans=args.max_replans,
+    )
+
+
+def _route(session: Session, args: argparse.Namespace) -> object:
+    rom = _nav_rom(session, args.rom)
+    router = Router(Driver(session, slope_tables(rom)), rom)
+    tile = (args.tile[0], args.tile[1]) if args.tile else None
+    return router.route(int(args.map, 16), tile=tile, max_hops=args.max_hops, dry_run=args.dry_run)
+
+
+def _grid(session: Session, args: argparse.Namespace) -> object:
+    window = cast(tuple[int, int, int, int], tuple(args.window)) if args.window else None
+    return show(Driver(session, slope_tables(_nav_rom(session, args.rom))), window)
 
 
 def _press(session: Session, args: argparse.Namespace) -> object:
@@ -88,7 +128,33 @@ COMMANDS: dict[str, Callable[[Session, argparse.Namespace], object]] = {
     "reap": lambda session, args: reap(session, args.reason),
     "status": _status,
     "reload": _reload,
+    "nav": _nav,
+    "route": _route,
+    "grid": _grid,
 }
+
+
+def _add_navigation(add_parser: Callable[..., argparse.ArgumentParser]) -> None:
+    rom_help = "SNES (USA) ROM; default: session.json nav_rom, else an SNES session's ROM"
+    nav = add_parser("nav", help="walk to a tile of the current map on live collision")
+    nav.add_argument("session")
+    nav.add_argument("tx", type=int)
+    nav.add_argument("ty", type=int)
+    nav.add_argument("--adjacent", action="store_true", help="stand next to the tile, face it")
+    nav.add_argument("--rect", type=int, nargs=2, metavar=("W", "H"), help="goal rectangle")
+    nav.add_argument("--dry-run", action="store_true", help="print the plan; press nothing")
+    nav.add_argument("--max-replans", type=int, default=8)
+    route = add_parser("route", help="chain exits to a map (hex id), then walk")
+    route.add_argument("session")
+    route.add_argument("map")
+    route.add_argument("--tile", type=int, nargs=2, metavar=("X", "Y"))
+    route.add_argument("--max-hops", type=int, default=12)
+    route.add_argument("--dry-run", action="store_true", help="plan the first hop only")
+    grid = add_parser("grid", help="print the live collision map as ASCII")
+    grid.add_argument("session")
+    grid.add_argument("--window", type=int, nargs=4, metavar=("X0", "Y0", "X1", "Y1"))
+    for parser in (nav, route, grid):
+        parser.add_argument("--rom", help=rom_help)
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -102,6 +168,7 @@ def build_parser() -> argparse.ArgumentParser:
     new.add_argument("--core", required=True)
     new.add_argument("--rom", required=True)
     new.add_argument("--save", required=True, help="raw save installed as the core's save file")
+    new.add_argument("--nav-rom", help="SNES (USA) ROM recorded as nav_rom for nav/route/grid")
     for name, help_text in [
         ("launch", "start the owned process paused at frame 0"),
         ("shot", "write a screenshot PNG and print its path"),
@@ -150,6 +217,7 @@ def build_parser() -> argparse.ArgumentParser:
     reload.add_argument("new_session")
     reload.add_argument("--slot", type=int, default=1)
     reload.add_argument("--boot-tokens", help="space-separated title/load inputs to use instead")
+    _add_navigation(commands.add_parser)
     return parser
 
 
@@ -162,6 +230,7 @@ def _new(args: argparse.Namespace) -> object:
         core=Path(args.core),
         rom=Path(args.rom),
         save=Path(args.save),
+        nav_rom=Path(args.nav_rom) if args.nav_rom else None,
     )
     return session.record
 
@@ -175,10 +244,18 @@ def main(argv: list[str] | None = None) -> int:
             session = harness.load(Path(args.session))
             with session_lock(session):
                 result = COMMANDS[args.command](session, args)
-    except (SessionError, RuntimeControlError, OSError, ValueError, KeyError) as error:
+    except (
+        SessionError,
+        RuntimeControlError,
+        NavigationError,
+        OSError,
+        ValueError,
+        KeyError,
+    ) as error:
         print(f"error: {error}", file=sys.stderr)
         return 1
-    print(json.dumps(result, indent=2, default=str))
+    # The ASCII grid is printed as text; every other result is JSON.
+    print(result if args.command == "grid" else json.dumps(result, indent=2, default=str))
     # A comparison that ran but found differences is not a tool failure; flag it apart.
     if isinstance(result, dict) and cast(dict[str, object], result).get("passed") is False:
         return 2

@@ -20,6 +20,7 @@ from typing import Literal, cast
 
 from saveconv.core.retroarch import RetroArchClient, RuntimeControlError
 from saveconv.core.retroarch_session import (
+    SESSION_FILE,
     Session,
     SessionError,
     append_record,
@@ -174,9 +175,10 @@ def where(session: Session) -> dict[str, object]:
 
     Field coordinates are in tiles and only meaningful on field maps. World
     coordinates are in world tiles and only meaningful on a world map: SNES
-    reads its live tuple; DS reads live pixel coordinates at 01DEE04/01DEE08,
-    found by controlled moves and matched to saved tuples in two processes
-    (DS refreshes its saved tuple only on map changes and saves).
+    reads its live tuple; DS reads the live pixel position at 01DE283/01DE285,
+    the mirror of the SNES world-exit matcher's $0283/$0285 (DS refreshes its
+    saved tuple only on map changes and saves). The member record at 01DEE04
+    used before moves between saves (01DED84 in another state), so it is not read.
     """
     client = session.client()
     if session.platform == "snes":
@@ -189,7 +191,7 @@ def where(session: Session) -> dict[str, object]:
         location = client.read_memory(game + 0x18, 5)
         x, y = (client.read_memory(0x745DC + 0x58 + offset, 2) for offset in (0x26, 0x28))
         world = [
-            int.from_bytes(client.read_memory(a, 2), "little") / 8 for a in (0x1DEE04, 0x1DEE08)
+            int.from_bytes(client.read_memory(a, 2), "little") / 8 for a in (0x1DE283, 0x1DE285)
         ]
     return {
         "map": hex(int.from_bytes(location[:2], "little")),
@@ -384,8 +386,12 @@ def new_session(
     rom: Path,
     save: Path,
     parent: dict[str, object] | None = None,
+    nav_rom: Path | None = None,
 ) -> Session:
-    """Create a Chrono Trigger session and keep an immutable copy of its input save."""
+    """Create a Chrono Trigger session and keep an immutable copy of its input save.
+
+    ``nav_rom`` records the SNES (USA) ROM that navigation decodes; DS sessions need it.
+    """
     session = create_session(
         root,
         platform=platform,
@@ -398,6 +404,9 @@ def new_session(
         parent=parent,
     )
     shutil.copyfile(save, session.root / "input.save")
+    if nav_rom is not None:
+        session.record["nav_rom"] = str(nav_rom.resolve())
+        (session.root / SESSION_FILE).write_text(json.dumps(session.record, indent=2) + "\n")
     return session
 
 
@@ -416,6 +425,7 @@ def reload(
         raise SessionError(f"frozen save {label} no longer matches its recorded hash")
     if process_state(parent)["record"] is not None:
         stop(parent)
+    nav_rom = parent.record.get("nav_rom")
     child = new_session(
         root,
         platform=platform.name,
@@ -425,6 +435,7 @@ def reload(
         rom=Path(cast(str, parent.record["rom"])),
         save=frozen,
         parent={"session": str(parent.root), "frozen": label, "sha256": record["sha256"]},
+        nav_rom=Path(nav_rom) if isinstance(nav_rom, str) else None,
     )
     launch(child)
     result = boot(child, slot, boot_tokens)

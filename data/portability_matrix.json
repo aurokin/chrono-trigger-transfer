@@ -59,18 +59,18 @@
       "next_action": "wait_for_controlled_progression_fixtures"
     },
     "current_mp": {
-      "current_state": "blocked",
+      "current_state": "owned_default",
       "user_value": "medium",
       "bidirectional_value": "medium",
-      "evidence": "low",
-      "next_action": "wait_for_controlled_mp_fixture"
+      "evidence": "confirmed",
+      "next_action": "regression_only"
     },
     "experience": {
-      "current_state": "preserve_target",
+      "current_state": "owned_default",
       "user_value": "medium",
       "bidirectional_value": "medium",
-      "evidence": "medium",
-      "next_action": "keep_preserved_until_controlled_fixture_exists"
+      "evidence": "confirmed",
+      "next_action": "regression_only"
     }
   }
 }

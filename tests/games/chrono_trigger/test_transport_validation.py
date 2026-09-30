@@ -42,6 +42,16 @@ def _fixtures(tmp_path: Path) -> tuple[validation.Fixture, validation.Fixture]:
     return fixtures[0], fixtures[1]
 
 
+_ZERO_TECHS = validation.TechState(learned_count=0, single_mask=0, total_tp=0, next_tech_tp=0)
+_ZERO_STRENGTH = validation.StrengthContract(
+    character="Crono",
+    source_baseline=0,
+    template_baseline=0,
+    source_item_quantity=0,
+    template_item_quantity=0,
+)
+
+
 def _cases(tmp_path: Path) -> tuple[validation.TransportCase, ...]:
     snes_fixture, ds_fixture = _fixtures(tmp_path)
     return (
@@ -60,6 +70,10 @@ def _cases(tmp_path: Path) -> tuple[validation.TransportCase, ...]:
             snes_fixture,
             "chrono_trigger.snes.default",
             {"189": 7},
+            expected_first_two_characters=(_ZERO_TECHS, _ZERO_TECHS),
+            expected_dual_group0=0,
+            strength_contract=_ZERO_STRENGTH,
+            ancestry={"direct_case": "forward", "kind": "synthetic-return"},
         ),
     )
 
@@ -68,6 +82,12 @@ def _manifest(case: validation.TransportCase) -> dict[str, object]:
     def fixture(value: validation.Fixture) -> dict[str, object]:
         return {"path": str(value.path), "sha256": value.sha256, "slot": value.slot + 1}
 
+    optional = {
+        "expected_first_two_characters": case.expected_first_two_characters,
+        "expected_dual_group0": case.expected_dual_group0,
+        "strength_contract": case.strength_contract,
+        "ancestry": case.ancestry,
+    }
     return {
         "id": case.case_id,
         "direction": case.direction,
@@ -75,6 +95,7 @@ def _manifest(case: validation.TransportCase) -> dict[str, object]:
         "template": fixture(case.template),
         "profile": case.profile,
         "expected_ordinary_counts": case.expected_ordinary_counts,
+        **{key: value for key, value in optional.items() if value is not None},
     }
 
 
@@ -93,6 +114,13 @@ def test_both_directions_check_counts_bytes_and_selected_checksums(tmp_path: Pat
         assert result["undeclared_changed_offsets"] == []
         assert len(cast(str, result["output_sha256"])) == 64
         assert result["plan"]
+    reverse = cast(list[dict[str, object]], report["cases"])[1]
+    assert cast(dict[str, bool], reverse["checks"]).keys() >= {
+        "first_two_characters",
+        "dual_group0",
+        "strength_contract",
+    }
+    assert reverse["ancestry"] == {"direct_case": "forward", "kind": "synthetic-return"}
     assert sorted(path.name for path in tmp_path.iterdir()) == [
         "cases.json",
         "reports",
@@ -166,9 +194,9 @@ def test_output_validation_catches_writer_regressions(tmp_path: Path, mutation: 
             ),
         )
         with pytest.raises(ValueError, match="unsupported plan write space"):
-            validation.check_output(case, template, bytes(output), plan)
+            validation.check_output(case, template, template, bytes(output), plan)
         return
-    result = validation.check_output(case, template, bytes(output), plan)
+    result = validation.check_output(case, template, template, bytes(output), plan)
     assert result["passed"] is False
     checks = cast(dict[str, bool], result["checks"])
     assert (
@@ -218,6 +246,31 @@ def test_rejects_bad_manifest(tmp_path: Path, replacement: object, message: str)
         ("expected_ordinary_counts", {"213": 2}, "ordinary item"),
         ("expected_ordinary_counts", {"189": True}, "positive integers"),
         ("expected_ordinary_counts", {"189": 0}, "positive integers"),
+        ("expected_first_two_characters", "x", "exactly two"),
+        ("expected_first_two_characters", [_ZERO_TECHS], "exactly two"),
+        ("expected_first_two_characters", [{"total_tp": 0}, _ZERO_TECHS], "exactly these keys"),
+        (
+            "expected_first_two_characters",
+            [{**_ZERO_TECHS, "learned_count": 256}, _ZERO_TECHS],
+            "learned_count must be",
+        ),
+        (
+            "expected_first_two_characters",
+            [_ZERO_TECHS, {**_ZERO_TECHS, "total_tp": True}],
+            "total_tp must be",
+        ),
+        ("expected_dual_group0", -1, "expected_dual_group0 must be"),
+        ("expected_dual_group0", 0x10, "0xE0 bits"),
+        ("strength_contract", {"character": "Crono"}, "exactly these keys"),
+        ("strength_contract", {**_ZERO_STRENGTH, "character": "Nobody"}, "character"),
+        ("strength_contract", {**_ZERO_STRENGTH, "character": 0}, "character"),
+        ("strength_contract", {**_ZERO_STRENGTH, "source_baseline": 256}, "source_baseline"),
+        ("ancestry", [], "JSON object"),
+        ("ancestry", {"kind": "x"}, "needs direct_case"),
+        ("ancestry", {"direct_case": "reverse", "other": "x"}, "only these keys"),
+        ("ancestry", {"direct_case": ""}, "nonempty string"),
+        ("ancestry", {"direct_case": "absent"}, "opposite-direction"),
+        ("ancestry", {"direct_case": "forward"}, "opposite-direction"),
     ],
 )
 def test_rejects_invalid_case_fields(
@@ -284,3 +337,73 @@ def test_case_failure_returns_nonzero_and_continues_other_cases(tmp_path: Path) 
     report = cast(dict[str, object], json.loads(report_path.read_text()))
     results = cast(list[dict[str, object]], report["cases"])
     assert [result["passed"] for result in results] == [False, True]
+
+
+def test_recorded_expectations_are_compared_with_decoded_output(tmp_path: Path) -> None:
+    forward = _cases(tmp_path)[0]
+    slot = forward.template.slot
+    source = bytearray(forward.source.path.read_bytes())
+    source[slot * snes.SLOT_SIZE + snes.CHARACTER_BLOCK_OFFSET + 0x2F] = 6
+    template = bytearray(forward.template.path.read_bytes())
+    crono = ds.ds_abs(slot, ds.STATUS_BLOCK_OFFSET)
+    capsule = ds.ds_abs(slot, ds.CONSUMABLES_OFFSET + ds.INVENTORY_ENTRY_SIZE)
+    template[crono + 0x3E] = 5
+    template[capsule : capsule + 4] = b"\x11\x40\x01\x00"
+    output = bytearray(template)
+    output[crono + 0x3E] = 6
+    output[capsule : capsule + 4] = bytes(4)
+    output[ds.ds_abs(slot, ds.TECH_COUNTS_OFFSET)] = 1
+    output[ds.ds_abs(slot, ds.TECH_SINGLE_MASKS_OFFSET)] = 0x80
+    output[ds.ds_abs(slot, ds.TECH_DUAL_MASKS_OFFSET)] = 0x9F
+    output[crono + ds.CHAR_NEXT_TECH_TP_OFFSET] = 78
+    output[crono + ds.STATUS_BLOCK_SIZE + ds.CHAR_TOTAL_TP_OFFSET] = 9
+    source_bytes = snes.write_snes_checksums(bytes(source))
+    template_bytes = ds.write_ds_slot_checksum(bytes(template), slot)
+    output_bytes = ds.write_ds_slot_checksum(bytes(output), slot)
+    crono_techs = validation.TechState(
+        learned_count=1, single_mask=0x80, total_tp=0, next_tech_tp=78
+    )
+    marle_techs = validation.TechState(learned_count=0, single_mask=0, total_tp=9, next_tech_tp=0)
+    contract = validation.StrengthContract(
+        character="Crono",
+        source_baseline=6,
+        template_baseline=5,
+        source_item_quantity=0,
+        template_item_quantity=1,
+    )
+    case = replace(
+        forward,
+        expected_first_two_characters=(crono_techs, marle_techs),
+        expected_dual_group0=0x80,
+        strength_contract=contract,
+    )
+
+    def field_checks(expected: validation.TransportCase) -> list[bool]:
+        result = validation.check_output(
+            expected, source_bytes, template_bytes, output_bytes, _empty_plan()
+        )
+        checks = cast(dict[str, bool], result["checks"])
+        return [
+            checks[name] for name in ("first_two_characters", "dual_group0", "strength_contract")
+        ]
+
+    assert field_checks(case) == [True, True, True]
+    wrong = replace(
+        case,
+        expected_first_two_characters=(crono_techs, {**marle_techs, "next_tech_tp": 1}),
+        expected_dual_group0=0xA0,
+        strength_contract={**contract, "template_item_quantity": 2},
+    )
+    assert field_checks(wrong) == [False, False, False]
+
+
+def test_empty_output_slot_fails_recorded_expectations(tmp_path: Path) -> None:
+    reverse = _cases(tmp_path)[1]
+    source = reverse.source.path.read_bytes()
+    template = reverse.template.path.read_bytes()
+    output = snes.write_snes_checksums(bytes(snes.FILE_SIZE))
+    result = validation.check_output(reverse, source, template, output, _empty_plan())
+    checks = cast(dict[str, bool], result["checks"])
+    assert not any(checks[name] for name in ("first_two_characters", "dual_group0"))
+    assert result["actual_first_two_characters"] is None
+    assert result["actual_dual_group0"] is None

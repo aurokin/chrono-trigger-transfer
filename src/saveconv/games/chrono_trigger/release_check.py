@@ -28,12 +28,27 @@ MANIFEST_SUFFIXES: dict[Kind, str] = {
     "transport": "_transport_cases.json",
     "reload": "_reload_cases.json",
 }
-# Case fields each checker reads; any other case field is reported as unchecked.
+# Case fields each checker verifies; provenance fields are shape- and link-checked and
+# copied to the checker report but not proven. Any other case field is reported as unchecked.
 CHECKED_FIELDS: dict[Kind, frozenset[str]] = {
     "transport": frozenset(
-        ("id", "direction", "source", "template", "profile", "expected_ordinary_counts")
+        (
+            "id",
+            "direction",
+            "source",
+            "template",
+            "profile",
+            "expected_ordinary_counts",
+            "expected_first_two_characters",
+            "expected_dual_group0",
+            "strength_contract",
+        )
     ),
     "reload": frozenset(("id", "format", "save", "regions", "evidence")),
+}
+PROVENANCE_FIELDS: dict[Kind, frozenset[str]] = {
+    "transport": frozenset(("ancestry",)),
+    "reload": frozenset(),
 }
 LOCAL_DATA_PREFIX = "local-data"
 
@@ -115,10 +130,14 @@ def _run_case(case: Case) -> dict[str, object]:
     return {"id": case.case_id, "status": "fail", "failures": _failure_detail(result)}
 
 
-def _unchecked_fields(path: Path, kind: Kind) -> list[str]:
+def _field_report(path: Path, kind: Kind) -> dict[str, list[str]]:
     document = cast(dict[str, object], json.loads(path.read_text()))
     cases = cast(list[dict[str, object]], document["cases"])
-    return sorted({key for case in cases for key in case} - CHECKED_FIELDS[kind])
+    fields = {key for case in cases for key in case} - CHECKED_FIELDS[kind]
+    return {
+        "provenance_case_fields": sorted(fields & PROVENANCE_FIELDS[kind]),
+        "unchecked_case_fields": sorted(fields - PROVENANCE_FIELDS[kind]),
+    }
 
 
 def check_manifest(path: Path, kind: Kind, local_data: Path) -> dict[str, object]:
@@ -135,7 +154,7 @@ def check_manifest(path: Path, kind: Kind, local_data: Path) -> dict[str, object
     summary.update(
         status=status,
         case_counts={name: counts[name] for name in ("pass", "fail", "unavailable")},
-        unchecked_case_fields=_unchecked_fields(path, kind),
+        **_field_report(path, kind),
         cases=results,
     )
     return summary

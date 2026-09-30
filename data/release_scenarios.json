@@ -1,0 +1,450 @@
+{
+  "version": 1,
+  "date": "2026-09-30",
+  "task": "CT-024",
+  "status": "groundwork; not a release claim",
+  "scope": "Catalog of currently implemented, evidence-backed transport scenarios and explicitly excluded boundaries, derived from existing docs and data only. CT-024 independent reproduction remains open; the supported_checkpoint_release gate is not satisfied.",
+  "release_check": {
+    "command": "uv run python -m saveconv.games.chrono_trigger.release_check --local-data <checkout>/local-data --output <summary.json>",
+    "meaning": "Reruns every frozen data/*_transport_cases.json and data/*_reload_cases.json manifest. A pass reproduces recorded byte comparisons only; it is not gameplay certification."
+  },
+  "common_preconditions": [
+    "US game versions only; slots are 1-based (1-3); raw SNES .srm and DS .sav inputs; a DeSmuME .dsv wrapper is accepted only as a forward template.",
+    "The selected DS destination slot must have a valid checksum.",
+    "The SNES destination template must have valid checksums in all three slots.",
+    "Story, location, key items and party availability come from the destination template unless an experimental profile explicitly owns a recorded transition.",
+    "Sidecar emission is not implemented; sidecar_recommendation does not mean a recovery file was written."
+  ],
+  "recorded_runtime": {
+    "games": "US releases",
+    "snes_rom_sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9",
+    "ds_rom_sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5",
+    "september_21_to_25_records": "RetroArch 1.22.2 (Git 00dc81041d), melonDS DS 1.2.0, Snes9x 1.63 (fae2fea)",
+    "september_28_to_29_records": "isolated corrected RetroArch frontend built from source commit 159dac03a846d3b119402fe021c2f91e4b24e2d7; the runtime harness pins frontend, core, ROM and config SHA-256 values",
+    "sources": [
+      "data/runtime_harness_qualification.json",
+      "docs/implementation/converted-gameplay-validation.md",
+      "data/repeatable_transport_validation.json",
+      "docs/implementation/retroarch-runtime-validation.md"
+    ],
+    "gap": "The early-party, strength, Lucca, Silver Points and cat/candy validation records do not restate emulator version strings; CT-024 requires explicit version/core coverage per advertised scenario."
+  },
+  "scenarios": [
+    {
+      "id": "default-player-state",
+      "evidence_level": "implemented contract; historical gameplay only",
+      "profiles": {
+        "snes-to-ds": "chrono_trigger.ds.default (alias chrono_trigger.ds.safe_v2)",
+        "ds-to-snes": "chrono_trigger.snes.default"
+      },
+      "admitted_saves": "Any saves meeting the common preconditions; choose a template whose story and location should be retained.",
+      "transfers": [
+        "save count, money, character and Epoch names",
+        "active-party order, only reordering the same unique active members",
+        "level, EXP and countdown, HP/MP, growth baselines, base/current stats and representable equipment",
+        "learned techs, TP and magic access as one coupled unit when all loadouts are representable",
+        "play time in whole seconds",
+        "ordinary inventory: forward merges with the template; reverse replaces shared ordinary counts"
+      ],
+      "template_owned": [
+        "story/event flags, map, X/Y and candidate era byte",
+        "key items, party availability and reserve slots",
+        "Silver Points and Cat Food",
+        "DS-only features, DS header, other slots, unknown bytes and unrelated tech bits",
+        "forward: destination-only ordinary items remain"
+      ],
+      "known_losses": [
+        "sub-second time; SNES time above 99:59:59 saturates",
+        "gold above 0xFFFFFF and save count above 255 saturate with a reported loss",
+        "names that do not fit the destination encoding keep the template name with a reported loss",
+        "DS full-width ASCII and ideographic spaces return narrowed after DS -> SNES -> DS",
+        "unrepresentable equipment or EXP preserves the whole destination character",
+        "reverse ordinary counts above 99 clamp with a loss; DS-only and unmapped items are reported losses",
+        "party membership changes preserve the target party with a reported loss"
+      ],
+      "qualifications": [
+        "The default_migration and reverse_migration gates describe implemented surfaces, not gameplay certification.",
+        "The only default-profile gameplay record is the September 21 historical experiment, which used a manually prepared position fixture and does not prove an uninterrupted converter-only round trip.",
+        "No frozen offline manifest exercises the default profiles."
+      ],
+      "evidence": {
+        "docs": [
+          "docs/overview/mapping-matrix.md",
+          "docs/implementation/roundtrip-invariants.md",
+          "docs/implementation/reverse-representability.md",
+          "docs/implementation/converted-gameplay-validation.md"
+        ],
+        "data": ["data/converted_gameplay_validation.json"],
+        "offline_manifests": []
+      }
+    },
+    {
+      "id": "source-exact-inventory",
+      "evidence_level": "bounded gameplay blocks complete",
+      "profiles": {
+        "snes-to-ds": "chrono_trigger.ds.source_inventory",
+        "ds-to-snes": "chrono_trigger.snes.source_inventory"
+      },
+      "admitted_saves": "Any saves meeting the common preconditions whose selected slots have clean raw inventories.",
+      "transfers": [
+        "the default player-state surface",
+        "exact shared ordinary bag counts, including removal of items absent from the source"
+      ],
+      "template_owned": [
+        "key IDs and counts at their template positions; DS fourth bytes",
+        "story, location and party availability"
+      ],
+      "known_losses": [
+        "same time, name and resource losses as default-player-state",
+        "source key-item differences are reported, not moved"
+      ],
+      "rejections": [
+        "unknown, dummy or DS-only IDs; duplicates; half-empty entries; wrong DS categories; counts above 99; nonzero DS ordinary fourth bytes"
+      ],
+      "qualifications": [
+        "The repeated cycle is one recorded trajectory with item use and purchase, not another battle; it does not establish arbitrary checkpoints, every item effect or other regions."
+      ],
+      "evidence": {
+        "docs": [
+          "docs/implementation/repeatable-transport-validation.md",
+          "docs/implementation/inventory-merge-design.md"
+        ],
+        "data": [
+          "data/repeatable_transport_validation.json",
+          "data/inventory_transport_evidence.json"
+        ],
+        "offline_manifests": ["data/repeatable_transport_cases.json"]
+      }
+    },
+    {
+      "id": "early-party-techs-and-swords",
+      "evidence_level": "bounded gameplay block complete",
+      "profiles": {
+        "snes-to-ds": "chrono_trigger.ds.source_inventory",
+        "ds-to-snes": "chrono_trigger.snes.source_inventory"
+      },
+      "admitted_saves": "Source-exact inventory rules; recorded native early-party saves and the other platform's native template.",
+      "transfers": [
+        "Crono/Marle character and technique state around Cyclone, Aura and Aura Whirl learning and use",
+        "Crono sword exchanges, with the source-exact ordinary bag"
+      ],
+      "template_owned": ["all event bytes, story, location and availability"],
+      "known_losses": ["same as source-exact-inventory"],
+      "qualifications": [
+        "Does not establish participant removal or revival, two-character equipment exchange, accessories, discounted MP, permanent boosts, later growth, magic unlocks, later characters or campaign transport."
+      ],
+      "evidence": {
+        "docs": ["docs/implementation/early-party-runtime-validation.md"],
+        "data": [
+          "data/early_party_runtime_validation.json",
+          "data/early_party_learning_controls.json",
+          "data/early_party_equipment_controls.json",
+          "data/early_party_learning_transport_validation.json"
+        ],
+        "offline_manifests": [
+          "data/early_party_runtime_transport_cases.json",
+          "data/early_party_runtime_reload_cases.json",
+          "data/early_party_learning_transport_cases.json"
+        ]
+      }
+    },
+    {
+      "id": "permanent-strength-boost",
+      "evidence_level": "bounded gameplay block complete",
+      "profiles": {
+        "snes-to-ds": "chrono_trigger.ds.source_inventory",
+        "ds-to-snes": "chrono_trigger.snes.source_inventory"
+      },
+      "admitted_saves": "Source-exact inventory rules; recorded boosted and unboosted Crono saves.",
+      "transfers": [
+        "one consumed strength item's effect on low-stat Crono through levels 3/4, with weapon recomputation"
+      ],
+      "template_owned": ["story, location and availability"],
+      "known_losses": ["same as source-exact-inventory"],
+      "qualifications": [
+        "Low-stat Crono only; other stat items, characters, accessories, caps and later growth remain open; no new ownership follows."
+      ],
+      "evidence": {
+        "docs": ["docs/implementation/character-boost-validation.md"],
+        "data": [
+          "data/character_boost_runtime_validation.json",
+          "data/character_boost_static_evidence.json",
+          "data/strength_level3_sword_reload_validation.json"
+        ],
+        "offline_manifests": [
+          "data/character_boost_transport_cases.json",
+          "data/character_boost_reload_cases.json",
+          "data/strength_level3_sword_reload_cases.json"
+        ]
+      }
+    },
+    {
+      "id": "lucca-growth-and-armor-exchange",
+      "evidence_level": "bounded gameplay block complete",
+      "profiles": {
+        "snes-to-ds": "chrono_trigger.ds.source_inventory",
+        "ds-to-snes": "chrono_trigger.snes.source_inventory"
+      },
+      "admitted_saves": "Source-exact inventory rules; the recorded native saves of the Lucca block.",
+      "transfers": [
+        "Crono/Lucca armor exchange and swap back",
+        "Lucca level 3 -> 4 growth"
+      ],
+      "template_owned": ["story, location and availability"],
+      "known_losses": ["same as source-exact-inventory"],
+      "qualifications": [
+        "One exchange of two early armors between two characters and one Lucca level threshold; accessories, helmets, weapons, other characters and special-effect equipment remain open."
+      ],
+      "evidence": {
+        "docs": ["docs/implementation/lucca-growth-armor-validation.md"],
+        "data": [
+          "data/lucca_growth_armor_runtime_validation.json",
+          "data/lucca_growth_armor_static_evidence.json",
+          "data/lucca_growth_armor_reload_validation.json"
+        ],
+        "offline_manifests": [
+          "data/lucca_growth_armor_transport_cases.json",
+          "data/lucca_growth_armor_reload_cases.json"
+        ]
+      }
+    },
+    {
+      "id": "cathedral-checkpoint",
+      "evidence_level": "bounded experimental checkpoint",
+      "profiles": {
+        "snes-to-ds": "chrono_trigger.ds.cathedral_experimental",
+        "ds-to-snes": "chrono_trigger.snes.cathedral_experimental"
+      },
+      "admitted_saves": "Recorded US families only. SNES sources: pre-organ, post-organ and post_organ_return. DS sources: the independent native post-organ church save and the corrected post_organ_treasure_return. Destination: the original pre-Frog template family.",
+      "transfers": [
+        "complete source-exact player state (required; any loss or preservation blocks output)",
+        "story counter 0x15, recorded organ state, three pickup bits, complete roster, joined mask 0xE8 and X/Y (25,35) on the matching map 0x01F1"
+      ],
+      "template_owned": [
+        "other event bits, facing, secondary locations, key bytes, fair currency and trial choices"
+      ],
+      "known_losses": ["none accepted: coupled losses reject output"],
+      "qualifications": [
+        "Older pickup-inconsistent DS descendants are rejected.",
+        "Changing an arbitrary byte can reject a save at the same visible chapter.",
+        "No arbitrary roster, chapter, map or whole event-buffer transport."
+      ],
+      "evidence": {
+        "docs": ["docs/implementation/cathedral-checkpoint-validation.md"],
+        "data": [
+          "data/cathedral_profile_validation.json",
+          "data/cathedral_checkpoint_model.json",
+          "data/checkpoint_reference_provenance.json",
+          "data/rescue_treasure_evidence.json"
+        ],
+        "offline_manifests": ["data/repeatable_transport_cases.json"]
+      }
+    },
+    {
+      "id": "rescue-checkpoint",
+      "evidence_level": "bounded experimental checkpoint",
+      "profiles": {
+        "snes-to-ds": "chrono_trigger.ds.rescue_experimental",
+        "ds-to-snes": "chrono_trigger.snes.rescue_experimental"
+      },
+      "admitted_saves": "Recorded post-farewell, pre-Marle sources at counter 0x1C, map 0x01F1, (35,26), against the original pre-Frog targets. Pre-farewell 0x1C and post-Marle 0x21 saves are not admitted.",
+      "transfers": [
+        "complete source-exact player state (required)",
+        "counter 0x1C, farewell, Hall latch, conveyor and puzzle bits, three pickup bits, roster, joined mask 0xE8 and X/Y (35,26)"
+      ],
+      "template_owned": [
+        "key items, fair/trial history, secondary location tuples and unrelated bits"
+      ],
+      "known_losses": ["none accepted: coupled losses reject output"],
+      "qualifications": [
+        "Preserved target secondary location/facing is the most uncertain assumption.",
+        "Later 0x21 saves are validation outputs, not admitted sources.",
+        "The 11-case offline validation report is kept in local-data only; the tracked manifests cover the rescue cases in repeatable_transport_cases.json and five reload cases."
+      ],
+      "evidence": {
+        "docs": ["docs/implementation/rescue-progression-evidence.md"],
+        "data": [
+          "data/rescue_transport_validation.json",
+          "data/runtime_reload_validation.json",
+          "data/rescue_checkpoint_comparison.json"
+        ],
+        "offline_manifests": [
+          "data/repeatable_transport_cases.json",
+          "data/runtime_reload_cases.json"
+        ]
+      }
+    },
+    {
+      "id": "cat-candy-history",
+      "evidence_level": "bounded experimental history exchange",
+      "profiles": {
+        "snes-to-ds": "chrono_trigger.ds.cat_candy_experimental",
+        "ds-to-snes": "chrono_trigger.snes.cat_candy_experimental"
+      },
+      "admitted_saves": "One of four exact reviewed post-Marle fingerprints (native and game-written swapped-history variants on each platform) at world (35,26); source and target roles are both bounded.",
+      "transfers": [
+        "complete source-exact player state with a required play-time write",
+        "both cat-history bits and the candy complaint/testimony bits"
+      ],
+      "template_owned": [
+        "other fair choices, Silver Points, Cat Food, keys, story, availability and position"
+      ],
+      "known_losses": [
+        "whole-second time conversion",
+        "DS full-width names return as ASCII after DS -> SNES -> DS"
+      ],
+      "qualifications": [
+        "Reported losses reject output; cannot be combined with checkpoint profiles.",
+        "Does not establish every fair choice, Silver Point or Cat Food capacity, household behavior, arbitrary post-Marle saves, regional equivalence or campaign transport."
+      ],
+      "evidence": {
+        "docs": ["docs/implementation/cat-candy-transport-validation.md"],
+        "data": [
+          "data/cat_candy_transport_model.json",
+          "data/cat_candy_transport_validation.json",
+          "data/cat_candy_reload_validation.json",
+          "data/cat_candy_ds_return_reload_validation.json",
+          "data/native_trial_controls.json"
+        ],
+        "offline_manifests": [
+          "data/cat_candy_transport_cases.json",
+          "data/cat_candy_reload_cases.json",
+          "data/cat_candy_ds_return_reload_cases.json"
+        ]
+      }
+    },
+    {
+      "id": "silver-points",
+      "evidence_level": "bounded experimental currency exchange",
+      "profiles": {
+        "snes-to-ds": "chrono_trigger.ds.silver_points_experimental",
+        "ds-to-snes": "chrono_trigger.snes.silver_points_experimental"
+      },
+      "admitted_saves": "Reviewed ordinary world-save families at story 08, world map 1F0, with a 0-200 balance and matching household bytes; suspended-scene saves are excluded.",
+      "transfers": [
+        "complete loss-free source-exact player state",
+        "the Silver Points byte (SNES 0x655 / DS 0x027A)"
+      ],
+      "template_owned": [
+        "trial choices (reported), Cat Food, cat population, prizes, keys, story and location"
+      ],
+      "known_losses": ["none accepted: reported losses reject output"],
+      "qualifications": [
+        "Cannot be combined with cat/candy or checkpoint profiles.",
+        "Arbitrary fair saves, suspended scenes and later campaign states are outside the contract."
+      ],
+      "evidence": {
+        "docs": ["docs/implementation/silver-points-transport-validation.md"],
+        "data": [
+          "data/silver_points_transport_model.json",
+          "data/silver_points_transport_validation.json",
+          "data/fair_resources_reload_validation.json",
+          "data/fair_resources_native_controls.json"
+        ],
+        "offline_manifests": [
+          "data/silver_points_transport_cases.json",
+          "data/fair_resources_reload_cases.json"
+        ]
+      }
+    }
+  ],
+  "native_only_records": [
+    {
+      "id": "native-fair-and-household-controls",
+      "note": "Native controls only; the Cat Food cap result does not authorize Cat Food writes.",
+      "offline_manifests": [
+        "data/fair_history_reload_cases.json",
+        "data/fair_milestone_reload_cases.json",
+        "data/fair_household_reload_cases.json",
+        "data/early_arc_reload_cases.json"
+      ],
+      "docs": ["docs/implementation/fair-history-validation.md"]
+    }
+  ],
+  "unadvertised_profiles": [
+    {
+      "profile": "chrono_trigger.ds.safe_v1",
+      "note": "Manual snes-to-ds default; conservative compatibility/debug profile owning names, resources and party only; no gameplay record."
+    },
+    {
+      "profile": "chrono_trigger.snes.safe_v1",
+      "note": "Legacy no-write scaffold, not the reverse counterpart of ds.safe_v1."
+    },
+    {
+      "profile": "chrono_trigger.snes.report_v1",
+      "note": "Write-free template-free ds-to-snes-report profile; does not preview ds-to-snes writes."
+    }
+  ],
+  "excluded_boundaries": [
+    {
+      "id": "arbitrary-campaign-transport",
+      "description": "General story/key/event/location transport, whole event-buffer copies and arbitrary roster/chapter/map writes.",
+      "sources": ["docs/overview/mapping-matrix.md", "plans/task-board.yaml"]
+    },
+    {
+      "id": "same-chapter-saves",
+      "description": "Saves at the same chapter, map or story counter as an admitted family are not admitted by that fact.",
+      "sources": ["docs/overview/project-status.md", "docs/overview/mapping-matrix.md"]
+    },
+    {
+      "id": "later-campaign",
+      "description": "Later recruitment and travel, prison escape, future-era transport, later campaign packages, optional histories and repeated switches through an ending.",
+      "sources": [
+        "docs/overview/project-status.md",
+        "data/campaign_progression_map.json",
+        "plans/task-board.yaml"
+      ]
+    },
+    {
+      "id": "household-state",
+      "description": "Cat Food, cat population, prizes and other household writes.",
+      "sources": [
+        "docs/overview/project-status.md",
+        "docs/implementation/silver-points-transport-validation.md"
+      ]
+    },
+    {
+      "id": "open-character-families",
+      "description": "All eleven character behavior families remain open, including HP accessories (native play has not reached Denadoro Mountains), other boosts and caps, other characters and later growth, participant changes and MP modifiers.",
+      "sources": ["docs/overview/project-status.md", "data/character_behavior_matrix.json"]
+    },
+    {
+      "id": "party-membership-changes",
+      "description": "Default profiles only reorder the same active members; membership and availability stay template-owned.",
+      "sources": ["plans/task-board.yaml", "docs/overview/mapping-matrix.md"]
+    },
+    {
+      "id": "ng-plus-endings-ds-exclusive",
+      "description": "NG+, alternative endings and DS-exclusive persistence or restoration; DS-only features are reported as losses.",
+      "sources": ["docs/overview/roadmap.md", "plans/task-board.yaml"]
+    },
+    {
+      "id": "sidecar-restoration",
+      "description": "Sidecar emission and restoration of unrepresentable state are not implemented.",
+      "sources": ["docs/implementation/operator-guide.md", "docs/overview/conversion-strategy.md"]
+    },
+    {
+      "id": "other-versions-and-regions",
+      "description": "Non-US versions and arbitrary cross-version behavior; evidence covers the inspected US games on the recorded emulator builds only.",
+      "sources": [
+        "docs/implementation/roundtrip-invariants.md",
+        "data/campaign_progression_map.json"
+      ]
+    },
+    {
+      "id": "batch-writes-and-atomicity",
+      "description": "Batch auto-migration is dry-run only; crash-atomic multi-file writes are not established.",
+      "sources": ["docs/implementation/operator-guide.md", "plans/task-board.yaml"]
+    },
+    {
+      "id": "other-platforms-and-games",
+      "description": "Other games, Steam and other shipping platforms, savestate conversion, GUI and generalized plugin architecture.",
+      "sources": ["README.md", "docs/overview/roadmap.md"]
+    },
+    {
+      "id": "offline-checks-as-gameplay-proof",
+      "description": "Offline byte equality, including a passing release_check summary, is not gameplay certification.",
+      "sources": ["plans/task-board.yaml", "docs/implementation/evidence-guide.md"]
+    }
+  ]
+}

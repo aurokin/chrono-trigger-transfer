@@ -1,0 +1,102 @@
+# Release scenario catalog
+
+Updated September 30, 2026. CT-024 groundwork, **not a release claim**. The
+`supported_checkpoint_release` gate on the [task board](../../plans/task-board.yaml)
+is unsatisfied until advertised scenarios are independently reproduced.
+
+This catalog restates existing evidence: it gathers each scenario's profile,
+admitted saves, ownership, losses and evidence in one place. It adds no support.
+The machine-readable form is [release_scenarios.json](../../data/release_scenarios.json);
+a test keeps its paths and manifest list consistent with `data/`. Exact offsets
+and guards remain in the [mapping matrix](../overview/mapping-matrix.md); profile
+usage remains in the [operator guide](operator-guide.md).
+
+## Common preconditions
+
+- Evidence covers the inspected US games only. ROM hashes and emulator builds
+  are recorded in [runtime harness qualification](../../data/runtime_harness_qualification.json),
+  [converted gameplay validation](converted-gameplay-validation.md) and
+  [runtime validation](retroarch-runtime-validation.md).
+- Several block records do not restate emulator version strings. This is an
+  open CT-024 gap: the task requires explicit version and core coverage.
+- Slots are 1-based. Inputs are raw `.srm` and `.sav` files; a `.dsv` wrapper is
+  accepted only as a forward template.
+- The selected DS slot must have a valid checksum. The SNES template needs valid
+  checksums in all three slots.
+- Story, location, keys and party availability come from the template unless an
+  experimental profile owns a recorded transition. No sidecar is ever written.
+
+## Supported scenarios
+
+| Scenario | Profiles (forward / reverse) | Admitted saves | Adds beyond the template | Known losses | Evidence |
+|---|---|---|---|---|---|
+| Default player state | `ds.default` (alias `ds.safe_v2`) / `snes.default` | Any save meeting the preconditions | Names, money, save count, same-member party order, confirmed character fields, coupled techs, whole-second time; forward inventory merges, reverse replaces shared counts | Sub-second time; saturated gold/save count/time; unfit names, unrepresentable equipment/EXP and party changes keep template values; DS-only items; reverse counts above 99 clamp | [Invariants](roundtrip-invariants.md), [reverse limits](reverse-representability.md), [historical gameplay](converted-gameplay-validation.md) |
+| Source-exact inventory | `ds.source_inventory` / `snes.source_inventory` | Clean raw inventories in both slots | Default surface with an exact ordinary bag, including removals | As default; key differences reported, not moved; uncertain bags reject | [Repeated inventory](repeatable-transport-validation.md) |
+| Early-party techs and swords | `source_inventory` profiles | Recorded native early-party saves | Cyclone/Aura/Aura Whirl learning and use, Crono sword exchanges | As source-exact | [Early party](early-party-runtime-validation.md) |
+| Permanent strength boost | `source_inventory` profiles | Recorded boosted/unboosted Crono saves | One strength item on low-stat Crono through levels 3/4 | As source-exact | [Strength boost](character-boost-validation.md) |
+| Lucca growth and armor exchange | `source_inventory` profiles | Recorded native Lucca-block saves | Crono/Lucca armor exchange and swap back, Lucca level 3 → 4 | As source-exact | [Lucca and armor](lucca-growth-armor-validation.md) |
+| Cathedral checkpoint | `ds.cathedral_experimental` / `snes.cathedral_experimental` | Recorded SNES pre-organ, post-organ, `post_organ_return`; DS native post-organ and corrected `post_organ_treasure_return`; original pre-Frog destination | Counter `0x15`, organ state, three pickup bits, roster, joined mask, X/Y `(25,35)` | None accepted; coupled losses reject output | [Cathedral](cathedral-checkpoint-validation.md) |
+| Rescue checkpoint | `ds.rescue_experimental` / `snes.rescue_experimental` | Recorded post-farewell, pre-Marle `0x1C` sources at `(35,26)`; original pre-Frog targets | Counter `0x1C`, farewell/latch/conveyor/puzzle bits, pickups, roster, joined mask, X/Y | None accepted | [Rescue](rescue-progression-evidence.md) |
+| Cat/candy history | `ds.cat_candy_experimental` / `snes.cat_candy_experimental` | Four exact reviewed post-Marle fingerprints, as source and as target | Two cat-history bits and the candy complaint/testimony bits | Whole-second time; DS full-width names return as ASCII; other losses reject | [Cat/candy](cat-candy-transport-validation.md) |
+| Silver Points | `ds.silver_points_experimental` / `snes.silver_points_experimental` | Reviewed story `08`, map `1F0` world saves; balance 0–200; matching household bytes | Silver Points byte | None accepted | [Currency](silver-points-transport-validation.md) |
+
+All profile IDs above carry the `chrono_trigger.` prefix. Every experimental
+profile also requires complete, loss-free source-exact player state; they cannot
+be combined with one another. Scope qualifications in the linked records are
+part of each claim. Examples:
+
+- The only default-profile gameplay record is historical and used a manually
+  prepared position fixture.
+- The strength boost covers low-stat Crono only.
+- Lucca's block covers one armor exchange and one level threshold.
+- A later `0x21` rescue output is not an admitted source.
+
+The rescue 11-case offline report exists only under local data. The tracked
+manifests cover its rescue cases in `repeatable_transport_cases.json` and five
+reload cases.
+
+Not advertised:
+
+- `ds.safe_v1` is the manual forward default. It owns only names, resources and
+  party.
+- `snes.safe_v1` is a no-write scaffold.
+- `snes.report_v1` is the write-free report profile.
+
+## Excluded boundaries
+
+- General story, key, event and location transport; whole event-buffer copies;
+  arbitrary roster, chapter or map writes.
+- Saves that merely share a chapter, map or story counter with an admitted family.
+- Later recruitment and travel, prison escape, future eras, later campaign
+  packages, optional histories and repeated switches through an ending.
+- Cat Food, cat population, prizes and other household writes.
+- All eleven character behavior families remain open. This includes HP
+  accessories, which need native play to Denadoro Mountains first.
+- Party membership changes under default profiles.
+- NG+, alternative endings and DS-exclusive persistence or restoration.
+- Sidecar emission or restoration of unrepresentable state.
+- Non-US versions and arbitrary emulator versions.
+- Real batch writes and crash-atomic multi-file writes.
+- Other games and platforms, savestates, GUI and plugin architecture.
+- Treating offline byte equality, including a passing release check, as
+  gameplay certification.
+
+Sources for each boundary are listed in the JSON catalog.
+
+## Reproducing the offline evidence
+
+```sh
+uv run python -m saveconv.games.chrono_trigger.release_check \
+  --local-data /path/to/checkout/local-data \
+  --output local-data/reports/release-check.json
+```
+
+The runner reruns every frozen transport and reload manifest in `data/` and
+reports each as `pass`, `fail` or `unavailable`. Missing local payloads are
+`unavailable`, not failures. See the
+[operator guide](operator-guide.md#release-qualification-summary).
+
+Three transport manifests record character or strength expectations that the
+transport checker does not verify. The summary lists these under
+`unchecked_case_fields`. A pass reproduces byte comparisons only; it does not
+replay gameplay.

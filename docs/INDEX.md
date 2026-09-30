@@ -13,6 +13,7 @@ and dated evidence have separate homes.
 | Convert a save or understand a report | [Operator guide](implementation/operator-guide.md) |
 | Check an exact field/profile boundary | [Mapping matrix](overview/mapping-matrix.md) |
 | Inspect the proof behind a claim | [Evidence guide](implementation/evidence-guide.md) |
+| See every evidence-backed scenario and exclusion in one place | [Release scenario catalog](implementation/release-scenarios.md) |
 
 ## Build and maintain the converter
 

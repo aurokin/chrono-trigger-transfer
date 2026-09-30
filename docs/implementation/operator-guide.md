@@ -500,6 +500,30 @@ status is nonzero on failure. It creates no converted save files and does not
 establish gameplay, item effects, or successful normal save/reload behavior.
 Keep raw fixtures under ignored `local-data/` paths.
 
+## Release-qualification summary
+
+One command reruns every frozen `data/*_transport_cases.json` manifest through
+the transport checker and every `data/*_reload_cases.json` manifest through the
+[offline reload checker](runtime-reload-validation.md):
+
+```sh
+uv run python -m saveconv.games.chrono_trigger.release_check \
+  --local-data /path/to/checkout/local-data \
+  --output local-data/reports/release-check.json
+```
+
+Manifest payload paths start with `local-data/`; `--local-data` (default
+`local-data`) replaces that prefix, so a worktree or clean clone can point at
+another checkout's ignored payloads. `--data` defaults to `data`. The summary
+lists each manifest as `pass`, `fail` or `unavailable` with per-case statuses and
+totals. A case whose save or capture is absent is `unavailable`, not a failure;
+`complete` is true only when every case ran and passed. `unchecked_case_fields`
+names recorded case fields the checker does not verify, such as character or
+strength expectations kept for provenance. The exit status is nonzero only on
+failures. Like the underlying checkers, a pass reproduces byte comparisons only;
+see the [release scenario catalog](release-scenarios.md) for what each manifest
+supports.
+
 ## Byte-diff interpretation
 
 For the current safe write set, the expected pattern is:

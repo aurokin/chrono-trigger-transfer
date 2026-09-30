@@ -1,0 +1,701 @@
+{
+  "version": 1,
+  "date": "2026-09-30",
+  "task": "CT-023",
+  "declared_before_play": true,
+  "scope": "Expectations declared before play for using an already-learned single technique, Crono's Slash, in an ordinary battle on the inspected US games: native controls on both platforms, both direct conversions of the learned-but-unused save and both actual game-written returns. Runtime results are recorded separately.",
+  "roms": [
+    {
+      "path": "local-data/roms/chrono-trigger/snes/Chrono Trigger (USA) [SNES].sfc",
+      "sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9"
+    },
+    {
+      "path": "local-data/roms/chrono-trigger/ds/Chrono Trigger (USA) (En,Fr) [NDS].nds",
+      "sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5"
+    },
+    {
+      "path": "local-data/runtime-probe/rescue-transport-20260925/treasure-audit/arm9.decomp",
+      "sha256": "4c5b89f97ef65ff14f0da9b3b27412857f875e8b2f9bd4b29233ce2379dddfb5",
+      "note": "Decoded DS arm9 (base 02000000), as in the strength, Lucca and accessory blocks"
+    },
+    {
+      "path": "local-data/references/dscotton-ct-disassembly/bank_C1.asm",
+      "sha256": "15c3ac741dda1988b8e23fe474fde641cf5442f66d3fc6aa53118460bdd4392d",
+      "note": "Annotated reference disassembly used to follow the SNES damage path; every table value here is read from the ROM"
+    }
+  ],
+  "tables": {
+    "tech_names": "SNES CC15C3 + id*11 (icon byte, 10 name bytes). DS names are not decoded here; an earlier converted DS menu screenshot showed 'Wind Slash' for Crono (docs/implementation/converted-gameplay-validation.md), unverified in this block until play.",
+    "descriptors": "SNES CC1BEB + id*11 (byte0 bit80 = magic gate, byte3 = element, byte8 = effect-handler index); DS arm9 02061420 + id*15, first 11 bytes equal for every tech below.",
+    "properties": "SNES CC213F + id*12 (type, flags, status bits, accuracy stats, formula, defense stat, action flags, pierce, power, ...); DS arm9 020610C0 + id*12, identical for records 0-0x44 (0x45-0x47 differ; no player tech below uses them).",
+    "targeting": "SNES CC1ACB + id*2 (menu target mode, flags); DS arm9 02060FD4, identical.",
+    "mp_cost": "SNES CC253B + id; DS arm9 02060EF4, identical.",
+    "tp_to_next_tech": "SNES CC26FA (16 bytes per character, u16 per learned count); byte-identical in decoded DS overlay 3 (Marle block).",
+    "enemy_stats": "SNES CC4700 + id*23; DS arm9 stride 24, Roly Rider (13h) record identical at 02062A30."
+  },
+  "second_techniques": {
+    "Crono": {
+      "tp_requirements_by_learned_count": [
+        5,
+        90,
+        0
+      ],
+      "techs": [
+        {
+          "id": "0x01",
+          "snes_name": "Cyclone",
+          "magic_gated": false,
+          "mp_cost": 2,
+          "ds_mp_cost": 2,
+          "target_mode": "0x12",
+          "target_flags": "0x03",
+          "element_byte3": "0x04",
+          "fx_index_byte8": 0,
+          "descriptor": "00 00 40 04 00 01 80 80 00 00 00",
+          "properties": "03 00 00 3a 3b 01 3e 80 80 0a 04 00",
+          "ds_first_11_descriptor_bytes_equal": true,
+          "ds_properties_equal": true,
+          "ds_target_equal": true
+        },
+        {
+          "id": "0x02",
+          "snes_name": "Slash",
+          "magic_gated": false,
+          "mp_cost": 2,
+          "ds_mp_cost": 2,
+          "target_mode": "0x0B",
+          "target_flags": "0x01",
+          "element_byte3": "0x82",
+          "fx_index_byte8": 7,
+          "descriptor": "00 00 40 82 00 02 80 80 07 00 00",
+          "properties": "03 00 00 00 00 03 3c 70 00 0a 00 00",
+          "ds_first_11_descriptor_bytes_equal": true,
+          "ds_properties_equal": true,
+          "ds_target_equal": true
+        },
+        {
+          "id": "0x03",
+          "snes_name": "Lightning",
+          "magic_gated": true,
+          "mp_cost": 2,
+          "ds_mp_cost": 2,
+          "target_mode": "0x07",
+          "target_flags": "0x00",
+          "element_byte3": "0x82",
+          "fx_index_byte8": 7,
+          "descriptor": "80 00 40 82 00 03 80 80 07 00 00",
+          "properties": "03 00 00 00 00 03 3c 70 00 0c 00 00",
+          "ds_first_11_descriptor_bytes_equal": true,
+          "ds_properties_equal": true,
+          "ds_target_equal": true
+        }
+      ],
+      "note": "The third technique is magic-gated; magic is not granted at this story point, so the countdown stays 0 after the second is learned."
+    },
+    "Marle": {
+      "tp_requirements_by_learned_count": [
+        10,
+        50,
+        0
+      ],
+      "techs": [
+        {
+          "id": "0x09",
+          "snes_name": "Aura",
+          "magic_gated": false,
+          "mp_cost": 1,
+          "ds_mp_cost": 1,
+          "target_mode": "0x80",
+          "target_flags": "0x00",
+          "element_byte3": "0x00",
+          "fx_index_byte8": 0,
+          "descriptor": "01 00 40 00 00 09 80 80 00 00 00",
+          "properties": "00 05 80 00 00 00 00 00 00 00 00 00",
+          "ds_first_11_descriptor_bytes_equal": true,
+          "ds_properties_equal": true,
+          "ds_target_equal": true
+        },
+        {
+          "id": "0x0A",
+          "snes_name": "Provoke",
+          "magic_gated": false,
+          "mp_cost": 1,
+          "ds_mp_cost": 1,
+          "target_mode": "0x07",
+          "target_flags": "0x00",
+          "element_byte3": "0x02",
+          "fx_index_byte8": 0,
+          "descriptor": "01 00 40 02 00 0a 80 80 00 00 00",
+          "properties": "02 01 04 00 00 50 00 50 00 00 00 00",
+          "ds_first_11_descriptor_bytes_equal": true,
+          "ds_properties_equal": true,
+          "ds_target_equal": true
+        },
+        {
+          "id": "0x0B",
+          "snes_name": "Ice",
+          "magic_gated": true,
+          "mp_cost": 2,
+          "ds_mp_cost": 2,
+          "target_mode": "0x07",
+          "target_flags": "0x00",
+          "element_byte3": "0x22",
+          "fx_index_byte8": 7,
+          "descriptor": "81 00 40 22 00 0b 80 80 07 00 00",
+          "properties": "03 00 00 00 00 03 3c 70 00 0b 00 00",
+          "ds_first_11_descriptor_bytes_equal": true,
+          "ds_properties_equal": true,
+          "ds_target_equal": true
+        }
+      ],
+      "note": "The third technique is magic-gated; magic is not granted at this story point, so the countdown stays 0 after the second is learned."
+    },
+    "Lucca": {
+      "tp_requirements_by_learned_count": [
+        10,
+        60,
+        0
+      ],
+      "techs": [
+        {
+          "id": "0x11",
+          "snes_name": "Flame Toss",
+          "magic_gated": false,
+          "mp_cost": 1,
+          "ds_mp_cost": 1,
+          "target_mode": "0x0C",
+          "target_flags": "0x05",
+          "element_byte3": "0x12",
+          "fx_index_byte8": 7,
+          "descriptor": "02 00 40 12 00 11 80 80 07 00 00",
+          "properties": "03 00 00 00 00 03 3c 70 00 06 00 00",
+          "ds_first_11_descriptor_bytes_equal": true,
+          "ds_properties_equal": true,
+          "ds_target_equal": true
+        },
+        {
+          "id": "0x12",
+          "snes_name": "Hypno Wave",
+          "magic_gated": false,
+          "mp_cost": 1,
+          "ds_mp_cost": 1,
+          "target_mode": "0x08",
+          "target_flags": "0x00",
+          "element_byte3": "0x02",
+          "fx_index_byte8": 0,
+          "descriptor": "02 00 40 02 00 12 80 80 00 00 00",
+          "properties": "02 01 02 00 00 3c 0a 50 00 00 00 00",
+          "ds_first_11_descriptor_bytes_equal": true,
+          "ds_properties_equal": true,
+          "ds_target_equal": true
+        },
+        {
+          "id": "0x13",
+          "snes_name": "Fire",
+          "magic_gated": true,
+          "mp_cost": 2,
+          "ds_mp_cost": 2,
+          "target_mode": "0x07",
+          "target_flags": "0x00",
+          "element_byte3": "0x12",
+          "fx_index_byte8": 7,
+          "descriptor": "82 00 40 12 00 13 80 80 07 00 00",
+          "properties": "03 00 00 00 00 03 3c 70 00 0b 00 00",
+          "ds_first_11_descriptor_bytes_equal": true,
+          "ds_properties_equal": true,
+          "ds_target_equal": true
+        }
+      ],
+      "note": "The third technique is magic-gated; magic is not granted at this story point, so the countdown stays 0 after the second is learned."
+    }
+  },
+  "starting_saves": {
+    "snes": {
+      "path": "local-data/runtime-probe/tech-use-20260930/inputs/snes-native-start.srm",
+      "sha256": "e2878d6fb679629e0d5b27d4cefa05af4886687fc8e43ee25ef42f790ea20291",
+      "slot": 1,
+      "save_count": 19,
+      "gold": 4739,
+      "party": [
+        "Crono",
+        "Lucca",
+        "Marle"
+      ],
+      "world_xy": [
+        55,
+        27
+      ],
+      "Crono": {
+        "level": 6,
+        "exp": 570,
+        "next_level_exp": 50,
+        "total_tp": 107,
+        "next_tech_tp": 0,
+        "single_techs": 2,
+        "single_mask": "0xC0",
+        "learned": [
+          "Cyclone",
+          "Slash"
+        ],
+        "current_hp": 135,
+        "max_hp": 135,
+        "current_mp": 0,
+        "max_mp": 18,
+        "level_magic": [
+          6,
+          7
+        ]
+      },
+      "Marle": {
+        "level": 6,
+        "exp": 456,
+        "next_level_exp": 186,
+        "total_tp": 52,
+        "next_tech_tp": 2,
+        "single_techs": 1,
+        "single_mask": "0x80",
+        "learned": [
+          "Aura"
+        ],
+        "current_hp": 120,
+        "max_hp": 120,
+        "current_mp": 7,
+        "max_mp": 22,
+        "level_magic": [
+          6,
+          12
+        ]
+      },
+      "Lucca": {
+        "level": 6,
+        "exp": 561,
+        "next_level_exp": 59,
+        "total_tp": 98,
+        "next_tech_tp": 0,
+        "single_techs": 2,
+        "single_mask": "0xC0",
+        "learned": [
+          "Flame Toss",
+          "Hypno Wave"
+        ],
+        "current_hp": 113,
+        "max_hp": 127,
+        "current_mp": 16,
+        "max_mp": 22,
+        "level_magic": [
+          6,
+          13
+        ]
+      },
+      "dual_masks_first4": [
+        "0x80",
+        "0x80",
+        "0x00",
+        "0x80"
+      ]
+    },
+    "ds": {
+      "path": "local-data/runtime-probe/tech-use-20260930/inputs/ds-native-start.sav",
+      "sha256": "c64b63c6901e6c91369708e1b1875c805e794585da3352d18c3594d9836b54bc",
+      "slot": 1,
+      "save_count": 20,
+      "gold": 4654,
+      "party": [
+        "Crono",
+        "Lucca",
+        "Marle"
+      ],
+      "world_xy": [
+        55,
+        27
+      ],
+      "Crono": {
+        "level": 6,
+        "exp": 544,
+        "next_level_exp": 76,
+        "total_tp": 120,
+        "next_tech_tp": 0,
+        "single_techs": 2,
+        "single_mask": "0xC0",
+        "learned": [
+          "Cyclone",
+          "Slash"
+        ],
+        "current_hp": 117,
+        "max_hp": 135,
+        "current_mp": 2,
+        "max_mp": 18,
+        "level_magic": [
+          6,
+          7
+        ]
+      },
+      "Marle": {
+        "level": 6,
+        "exp": 451,
+        "next_level_exp": 200,
+        "total_tp": 73,
+        "next_tech_tp": 0,
+        "single_techs": 2,
+        "single_mask": "0xC0",
+        "learned": [
+          "Aura",
+          "Provoke"
+        ],
+        "current_hp": 60,
+        "max_hp": 120,
+        "current_mp": 13,
+        "max_mp": 22,
+        "level_magic": [
+          6,
+          12
+        ]
+      },
+      "Lucca": {
+        "level": 6,
+        "exp": 525,
+        "next_level_exp": 95,
+        "total_tp": 108,
+        "next_tech_tp": 0,
+        "single_techs": 2,
+        "single_mask": "0xC0",
+        "learned": [
+          "Flame Toss",
+          "Hypno Wave"
+        ],
+        "current_hp": 106,
+        "max_hp": 127,
+        "current_mp": 20,
+        "max_mp": 22,
+        "level_magic": [
+          6,
+          13
+        ]
+      },
+      "dual_masks_first4": [
+        "0x80",
+        "0x80",
+        "0x00",
+        "0x80"
+      ]
+    }
+  },
+  "standing": {
+    "snes": "Crono has Cyclone and Slash (count 2, countdown 0, Lightning gated); Lucca has Flame Toss and Hypno Wave (count 2, countdown 0); Marle has Aura only (count 1, countdown 2): Provoke is two TP away. Crono's current MP is 0.",
+    "ds": "Crono, Marle and Lucca each have both first techniques (count 2, countdown 0; the thirds are magic-gated). Crono's current MP is 2.",
+    "history": "Slash and Hypno Wave were learned in the Marle block (SNES battles 7 and 4, DS battles 8 and 6; Provoke on DS in battle 9). Every later battle was fought with plain A attacks, so no learned second technique has been used in battle."
+  },
+  "selection": {
+    "tech": "Slash (0x02), Crono's second technique",
+    "why": "Its threshold is already crossed in both recorded native saves and on every converted route of the Marle block, it is the only second technique that deals damage, and it has an MP cost to measure. Hypno Wave (status only, all enemies) and Provoke (status, SNES not yet learned) are not used. Marle's Provoke threshold on SNES is crossed incidentally by the first battle of the SNES-origin schedule and is declared below.",
+    "mp_restore": "Crono lacks MP for a use on SNES (0) and has exactly one use on DS (2). Before the learned checkpoint each native party rests once at the 600 A.D. inn (world exit (50,38) -> map 0x74), which restores current HP/MP to maximum and charges gold. The inn price is recorded, not predicted."
+  },
+  "slash": {
+    "mp_cost": 2,
+    "menu": "Listed second in Crono's battle Tech list (after Cyclone), enabled when Crono's MP >= 2.",
+    "targeting": "Menu target mode 0x0B, flags 0x01 (Lightning/Spincut/Provoke use single-enemy mode 0x07; Flame Toss line 0x0C and Cyclone area 0x12). The battle target builder C1C4E8 puts 0x0B in the same class as 0x0C and 0x12 (reacquire the chosen enemy, then $3A = 2, a geometric set). So the chosen enemy is always hit; whether other Roly Riders are hit depends on their positions and is not predicted.",
+    "damage_path": [
+      "Property record 03 00 00 00 00 03 3C 70 00 0A 00 00: type 3 (damage), formula 3 (magic), defense stat 3C (magic defense), action flags 70, power 10.",
+      "Flags 70 have bit 10 (skip the enemy-category immunity test) and bit 20 (skip the hit/evade roll): Slash cannot miss (TechType_Damage C1D2E4-C1D30B).",
+      "Magnitude (C1E203): floor(power * (12*level + 12*magic) / 15).",
+      "Spread (C1C063, C1AF22): v uniform in 0..floor(~0.3008*magic) from the battle random table.",
+      "Defense (C1E65F): stat 3C -> target magic defense * 5 / 2, capped at 255; ailing targets defend less (none here).",
+      "Reduction (C1DCAD): floor(magnitude * (256 - defense) / 256) + v, at least 1.",
+      "Element (descriptor byte8 = 7 -> handler 0x0A at CC2A05, C1EF3A): element from byte3 0x82 = Lightning; damage * 4 / (target lightning byte & 3F).",
+      "No attacker status multipliers apply to an unaffected Crono (C1E575)."
+    ],
+    "inputs": {
+      "crono_level": 6,
+      "crono_magic": 7,
+      "roly_rider": {
+        "hp": 30,
+        "level": 2,
+        "imm0": 0,
+        "imm1": 0,
+        "imm2": 0,
+        "sdef0": 0,
+        "sdef1": 0,
+        "mpow": 10,
+        "speed": 7,
+        "magic": 1,
+        "hit": 8,
+        "evade": 6,
+        "mdef": 50,
+        "off": 6,
+        "def": 127,
+        "e_lit": 4,
+        "e_shd": 4,
+        "e_wat": 4,
+        "e_fir": 4,
+        "f19": 64,
+        "f1a": 0,
+        "f1b": 1
+      },
+      "roly_rider_name": "Roly Rider"
+    },
+    "predicted_damage_per_hit": [
+      53,
+      54,
+      55
+    ],
+    "prediction": "Each Roly Rider that Slash hits takes 53-55 damage (104 magnitude, defense 125, spread 0-2, lightning x1) and, from 30 HP, falls to 0 HP: its HP decrease is exactly its remaining HP. The shown damage number, when captured, must lie in that range.",
+    "status": "Property byte2 = 0: Slash inflicts no status. The damage path clears the target's sleep/confuse bits (none present).",
+    "ds": "DS tables used here (descriptor, properties, targeting, MP and the Roly Rider record) are identical. The DS ARM damage code is not traced, so the DS damage range is an inference from identical data, not a derivation."
+  },
+  "battle": {
+    "encounter": "The three-Roly-Rider encounter entered from world (35,30) through the north Guardia Forest entrance (map 0x77), as in the Marle block. ROM rewards (CC5E00 record 13h): 15 EXP and 6 TP to each standing member, 120 G, no item per battle.",
+    "script": "Wait mode. The first command menu that opens for Crono (battle slot 0; party order Crono, Lucca, Marle) selects Tech, Slash, the first living enemy, confirm. Every other menu selects Attack. Slash is used exactly once per battle.",
+    "abandon": "A KO, a missing Slash, a second MP use or a wrong target: stop, reload the last frozen save, record the attempt."
+  },
+  "expected": {
+    "snes_origin": {
+      "applies_to": "native SNES, direct SNES to DS, and the return to SNES",
+      "learned": {
+        "Crono": {
+          "level": 6,
+          "exp": 570,
+          "next_level_exp": 50,
+          "total_tp": 107,
+          "next_tech_tp": 0,
+          "single_techs": 2,
+          "single_mask": "0xC0",
+          "current_mp": 18,
+          "max_mp": 18,
+          "current_hp": 135
+        },
+        "Marle": {
+          "level": 6,
+          "exp": 456,
+          "next_level_exp": 186,
+          "total_tp": 52,
+          "next_tech_tp": 2,
+          "single_techs": 1,
+          "single_mask": "0x80",
+          "current_mp": 22,
+          "max_mp": 22,
+          "current_hp": 120
+        },
+        "Lucca": {
+          "level": 6,
+          "exp": 561,
+          "next_level_exp": 59,
+          "total_tp": 98,
+          "next_tech_tp": 0,
+          "single_techs": 2,
+          "single_mask": "0xC0",
+          "current_mp": 22,
+          "max_mp": 22,
+          "current_hp": 127
+        },
+        "note": "After the inn: all current HP/MP at maximum; gold = start gold - inn price. Techniques, EXP and TP as in the start save."
+      },
+      "used_after_battle_1": {
+        "Crono": {
+          "level": 6,
+          "exp": 585,
+          "next_level_exp": 35,
+          "total_tp": 113,
+          "next_tech_tp": 0,
+          "single_techs": 2,
+          "single_mask": "0xC0",
+          "current_mp": 16,
+          "max_mp": 18
+        },
+        "Marle": {
+          "level": 6,
+          "exp": 471,
+          "next_level_exp": 171,
+          "total_tp": 58,
+          "next_tech_tp": 0,
+          "single_techs": 2,
+          "single_mask": "0xC0",
+          "current_mp": 22,
+          "max_mp": 22
+        },
+        "Lucca": {
+          "level": 6,
+          "exp": 576,
+          "next_level_exp": 44,
+          "total_tp": 104,
+          "next_tech_tp": 0,
+          "single_techs": 2,
+          "single_mask": "0xC0",
+          "current_mp": 22,
+          "max_mp": 22
+        },
+        "gold_delta_from_learned": 120,
+        "marle_provoke": "Marle's countdown 2 <= award 6: she learns Provoke (count 1->2, mask 80->C0, overflow 4); Ice is magic-gated, so her countdown becomes 0. No dual technique is learned (Crono+Marle's second needs counts 4/3; Marle+Lucca's first needs 3/3; CC2778/CC27FA)."
+      },
+      "again_after_battle_2": {
+        "Crono": {
+          "level": 6,
+          "exp": 600,
+          "next_level_exp": 20,
+          "total_tp": 119,
+          "next_tech_tp": 0,
+          "single_techs": 2,
+          "single_mask": "0xC0",
+          "current_mp": 14,
+          "max_mp": 18
+        },
+        "Marle": {
+          "level": 6,
+          "exp": 486,
+          "next_level_exp": 156,
+          "total_tp": 64,
+          "next_tech_tp": 0,
+          "single_techs": 2,
+          "single_mask": "0xC0",
+          "current_mp": 22,
+          "max_mp": 22
+        },
+        "Lucca": {
+          "level": 6,
+          "exp": 591,
+          "next_level_exp": 29,
+          "total_tp": 110,
+          "next_tech_tp": 0,
+          "single_techs": 2,
+          "single_mask": "0xC0",
+          "current_mp": 22,
+          "max_mp": 22
+        },
+        "gold_delta_from_learned": 240
+      }
+    },
+    "ds_origin": {
+      "applies_to": "native DS, direct DS to SNES, and the return to DS",
+      "learned": {
+        "Crono": {
+          "level": 6,
+          "exp": 544,
+          "next_level_exp": 76,
+          "total_tp": 120,
+          "next_tech_tp": 0,
+          "single_techs": 2,
+          "single_mask": "0xC0",
+          "current_mp": 18,
+          "max_mp": 18,
+          "current_hp": 135
+        },
+        "Marle": {
+          "level": 6,
+          "exp": 451,
+          "next_level_exp": 200,
+          "total_tp": 73,
+          "next_tech_tp": 0,
+          "single_techs": 2,
+          "single_mask": "0xC0",
+          "current_mp": 22,
+          "max_mp": 22,
+          "current_hp": 120
+        },
+        "Lucca": {
+          "level": 6,
+          "exp": 525,
+          "next_level_exp": 95,
+          "total_tp": 108,
+          "next_tech_tp": 0,
+          "single_techs": 2,
+          "single_mask": "0xC0",
+          "current_mp": 22,
+          "max_mp": 22,
+          "current_hp": 127
+        },
+        "note": "After the inn: all current HP/MP at maximum; gold = start gold - inn price."
+      },
+      "used_after_battle_1": {
+        "Crono": {
+          "level": 6,
+          "exp": 559,
+          "next_level_exp": 61,
+          "total_tp": 126,
+          "next_tech_tp": 0,
+          "single_techs": 2,
+          "single_mask": "0xC0",
+          "current_mp": 16,
+          "max_mp": 18
+        },
+        "Marle": {
+          "level": 6,
+          "exp": 466,
+          "next_level_exp": 185,
+          "total_tp": 79,
+          "next_tech_tp": 0,
+          "single_techs": 2,
+          "single_mask": "0xC0",
+          "current_mp": 22,
+          "max_mp": 22
+        },
+        "Lucca": {
+          "level": 6,
+          "exp": 540,
+          "next_level_exp": 80,
+          "total_tp": 114,
+          "next_tech_tp": 0,
+          "single_techs": 2,
+          "single_mask": "0xC0",
+          "current_mp": 22,
+          "max_mp": 22
+        },
+        "gold_delta_from_learned": 120
+      },
+      "again_after_battle_2": {
+        "Crono": {
+          "level": 6,
+          "exp": 574,
+          "next_level_exp": 46,
+          "total_tp": 132,
+          "next_tech_tp": 0,
+          "single_techs": 2,
+          "single_mask": "0xC0",
+          "current_mp": 14,
+          "max_mp": 18
+        },
+        "Marle": {
+          "level": 6,
+          "exp": 481,
+          "next_level_exp": 170,
+          "total_tp": 85,
+          "next_tech_tp": 0,
+          "single_techs": 2,
+          "single_mask": "0xC0",
+          "current_mp": 22,
+          "max_mp": 22
+        },
+        "Lucca": {
+          "level": 6,
+          "exp": 555,
+          "next_level_exp": 65,
+          "total_tp": 120,
+          "next_tech_tp": 0,
+          "single_techs": 2,
+          "single_mask": "0xC0",
+          "current_mp": 22,
+          "max_mp": 22
+        },
+        "gold_delta_from_learned": 240
+      }
+    },
+    "every_use": [
+      "Crono's MP falls by exactly 2 when Slash executes (battle work +7 before/after), and the lower value survives settlement, the normal save and the fresh reload.",
+      "Marle's and Lucca's MP are unchanged by the battle.",
+      "The chosen Roly Rider's HP falls from its current value to 0 at the Slash hit; its decrease equals its HP before the hit.",
+      "A Slash name window / animation is visible on screen when it executes.",
+      "Crono's learned count, single mask and countdown are unchanged by use.",
+      "No level changes (smallest countdown 20 after two battles)."
+    ],
+    "not_predicted": [
+      "Current HP of party members (enemy damage is random)",
+      "Which additional Roly Riders the Slash line hits",
+      "The exact spread value v",
+      "Inn price"
+    ]
+  },
+  "not_claimed": [
+    "Hypno Wave, Provoke or Cyclone use",
+    "Damage formula for any other tech, enemy or level",
+    "DS damage code (tables only)",
+    "Slash geometry (which enemies a line includes)"
+  ]
+}

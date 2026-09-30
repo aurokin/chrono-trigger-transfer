@@ -346,6 +346,43 @@
       }
     },
     {
+      "id": "slash-tech-use",
+      "evidence_level": "bounded gameplay block complete",
+      "profiles": {
+        "snes-to-ds": "chrono_trigger.ds.source_inventory",
+        "ds-to-snes": "chrono_trigger.snes.source_inventory"
+      },
+      "admitted_saves": "Source-exact inventory rules; the recorded native saves of the tech-use block.",
+      "transfers": [
+        "Learned Slash state, usable in battle for 2 MP after conversion and after return",
+        "Spent MP retained through normal saves",
+        "Marle's Provoke learned on the SNES-origin schedule"
+      ],
+      "template_owned": [
+        "story, location and availability"
+      ],
+      "known_losses": [
+        "same as source-exact-inventory"
+      ],
+      "qualifications": [
+        "One technique against one formation at level 6; the DS damage code is not traced; line geometry, Hypno Wave, Provoke use and magic remain open."
+      ],
+      "evidence": {
+        "docs": [
+          "docs/implementation/tech-use-validation.md"
+        ],
+        "data": [
+          "data/tech_use_runtime_validation.json",
+          "data/tech_use_static_evidence.json",
+          "data/tech_use_reload_validation.json"
+        ],
+        "offline_manifests": [
+          "data/tech_use_transport_cases.json",
+          "data/tech_use_reload_cases.json"
+        ]
+      }
+    },
+    {
       "id": "power-glove-accessory-exchange",
       "evidence_level": "bounded gameplay block complete",
       "profiles": {

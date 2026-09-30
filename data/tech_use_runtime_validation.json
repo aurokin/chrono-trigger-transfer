@@ -1,0 +1,420 @@
+{
+  "version": 1,
+  "date": "2026-09-30",
+  "task": "CT-023",
+  "scope": "Crono's already-learned second technique, Slash (DS 'Wind Slash'), used once per ordinary Roly Rider battle on native controls of both platforms, both direct conversions of the learned-but-unused save and both actual game-written returns. No other technique use is claimed; Marle's Provoke threshold is crossed incidentally on the SNES-origin schedule.",
+  "static_contract": {
+    "path": "data/tech_use_static_evidence.json",
+    "sha256_as_declared": "f14eba3488ae82b7fec640a219d43f48ece1f3787457b462c477832b1dbcfe6c",
+    "declared_before_play": "Written and hashed (progress.md, 2026-09-30T18:48:51Z) before the first session was created; unchanged since."
+  },
+  "method": {
+    "harness": "saveconv.games.chrono_trigger.runtime_cli at commits 03a36b6 (native SNES sessions snes-n1..n4) and 3462172 (all later sessions), both clean; shell-driven, no computer use; ordinary input, normal world-menu saves, rt freeze and fresh-process rt reload at every checkpoint; rt route / rt nav for walking; no cheats, savestates, fast forward or save edits.",
+    "ports": {
+      "snes": 55406,
+      "ds": 55407
+    },
+    "battle_mode": "No Config change. SNES settings bytes slot+0x590..0x592 = 80 A0 01 (Wait) in every SNES input, checkpoint and conversion. The DS Config menu was not reopened; the DS saves descend from the Marle block saves whose Config was checked as Wait.",
+    "battles": "Scripted: use_snes.py / use_ds.py. Crono's first command menu selects Tech, Slash (second list row), the first living enemy (slot 3), confirm; every other menu Attack with the default target. SNES menus are found by the pointing hand in screenshots (hand.py), DS menus by RAM 11AF6B/11AF72+m/11AF75/11B38F. After the Slash confirm, battle work (SNES 7E5E2D+0x80*slot, DS 119A80+0x80*slot: HP +3, MP +7) is traced every 2 frames with screenshots every 8 frames.",
+    "mp_restore": "Each native party rested once at the 600 A.D. inn (map 0x74, 10 G on both platforms) before its learned checkpoint; SNES Crono had MP 0 and DS Crono MP 2.",
+    "walking": "rt route to 0x74; innkeeper across the counter from tile (11,28) after a short left step; rt route to Guardia Forest 0x77 (south entrance); rt nav (18,1) through the forest to the north exit, arriving at world (35,30) with no encounter. On DS the upstairs room was left with fixed d-pad steps because rt nav read map 0x74 there while rt where read 0x75. The encounter approach and exit are the Marle block's cycle.py tokens.",
+    "helpers": {
+      "build_contract.py": "7d5959ea07a73de713446f3b026f50ee5ac3cd20ffa613e3cf138af51a616111",
+      "build_cases.py": "fa00cc5564fc0085cba73d28678766c104b04022b2be4689626f2e284f56defa",
+      "build_runtime.py": "ed875b9f3e0329f5e6a171d8d08443b05fa27c9b2d65c9d8e8165cb749d0555d",
+      "check_predictions.py": "f66ccb2ce79f747b1999766c13bbd779e66696dd03d1084598a8d1627c6d2bf4",
+      "compare_routes.py": "b3ee570374935231eae53f9d282ecfe6a37d795de33dcae6506c90d8cbfaaa77",
+      "curate_reload.py": "0fd836d287e9fc673d1f1d69acda4296a1a5aaa918b146aa3addf3aaf45bb164",
+      "decode.py": "e441a7727f5f5ed079faf1e5afda8c626c1418b30c374f3983efafc07b3b58e0",
+      "live.py": "dfeccc3f8f60fa3f3e63ecb847e95d533fbabcbf99a36e05f99725d7e8c2776f",
+      "hand.py": "1c9b302279dd4f6134410ea252f14a70e2e63d9a7c8b88b8c853f6e869f9b947",
+      "pngpix.py": "a53a138d8e3e78c8ba7362385328b88fc4cdff9a689115c3d276ababbf9c6f82",
+      "snes_probe.py": "a6b79bd0feed7eeb4434a8c1d24b8fe7e01235ab859636d1ea83c9145608cb46",
+      "ds_probe.py": "87b77459a89848cd5bb01baba535b77e36cfe70a1986917b6d9b6fde141e5a99",
+      "use_snes.py": "237140b9b9568ad2521921736dd6bccbef9b118a5d0b4c3aaae360a58cd41fb4",
+      "use_ds.py": "3c113efb43d1893f7056934635e0e62542e28bef888d8ee00bfd041e4a189f8d",
+      "save.py": "6aa1a0137a8993f0f00b742d0854f0298976c19f84aeb8f77a4982c5150dd84c",
+      "ckpt.sh": "07944f3c7b9df401b52248380eebdf33799a2a602d30b248c3f14064673aa347",
+      "env.sh": "109a2f987acbe4f2140e51260c803e4b7645a793293c5e4407fcb38ce731834c"
+    },
+    "recorded_inputs": {
+      "snes-save-tokens.txt": "none:60 x:2 none:60 left:2 none:20 a:2 none:60 a:2 none:30 a:2 none:180 b:2 none:30 b:2 none:90",
+      "ds-save-tokens.txt": "x:8 none:120 down:6 right:6 none:12 right:6 a:6 none:120 a:6 none:120 left:6 none:6 a:6 none:240"
+    },
+    "snes_writer_template": {
+      "path": "local-data/runtime-probe/tech-use-20260930/inputs/snes-learned-allslots-template.srm",
+      "sha256": "9732a22aeb82fb8a280af57f472d0a6cf7aefb8969bead55c9c34f5f33edee2e",
+      "built_from": "local-data/runtime-probe/tech-use-20260930/snes-n1/frozen/learned.srm",
+      "method": "Isolated session snes-template booted the native SNES learned save and made ordinary world-menu saves to slot 2, slot 3, then slot 1 (save counts 21, 22, 23; last-saved slot byte 1FE0 = 0). SAVE_FILES flush via the accessory block's flush_template.py; all three checksums valid."
+    },
+    "ds_writer_template": "local-data/runtime-probe/tech-use-20260930/ds-n1/frozen/learned.sav",
+    "screenshots": {
+      "snes_tech_list_slash_row": "local-data/runtime-probe/tech-use-20260930/snes-n3b/screenshots/0026-game-260930-163846.png",
+      "snes_slash_name_window": "local-data/runtime-probe/tech-use-20260930/snes-n2/screenshots/0031-game-260930-163228.png",
+      "snes_slash_animation": "local-data/runtime-probe/tech-use-20260930/snes-n2/screenshots/0040-game-260930-163237.png",
+      "snes_slash_damage_55": "local-data/runtime-probe/tech-use-20260930/snes-n2/screenshots/0046-game-260930-163243.png",
+      "snes_direct_tech_list": "local-data/runtime-probe/tech-use-20260930/snes-d2/screenshots/0025-game-260930-170108.png",
+      "ds_tech_list_wind_slash": "local-data/runtime-probe/tech-use-20260930/ds-n2/screenshots/0006-game-260930-164814.png",
+      "ds_wind_slash_animation": "local-data/runtime-probe/tech-use-20260930/ds-n2/screenshots/0038-game-260930-164912.png",
+      "ds_wind_slash_damage_53": "local-data/runtime-probe/tech-use-20260930/ds-n2/screenshots/0048-game-260930-164921.png",
+      "ds_direct_tech_list": "local-data/runtime-probe/tech-use-20260930/ds-d2/screenshots/0001-game-260930-165720.png",
+      "ds_direct_damage_53": "local-data/runtime-probe/tech-use-20260930/ds-d2/screenshots/0040-game-260930-165753.png",
+      "ds_return_damage_53": "local-data/runtime-probe/tech-use-20260930/ds-r2/screenshots/0040-game-260930-171115.png",
+      "ds_native_again_damage_53": "local-data/runtime-probe/tech-use-20260930/ds-n3/screenshots/0019-game-260930-165246.png",
+      "snes_inn": "local-data/runtime-probe/tech-use-20260930/snes-n1/screenshots/0003-game-260930-124953.png",
+      "ds_inn": "local-data/runtime-probe/tech-use-20260930/ds-n1/screenshots/0002-game-260930-164431.png"
+    }
+  },
+  "routes": {
+    "native_snes": {
+      "start": "local-data/runtime-probe/tech-use-20260930/inputs/snes-native-start.srm",
+      "checkpoints": {
+        "learned": {
+          "path": "local-data/runtime-probe/tech-use-20260930/snes-n1/frozen/learned.srm",
+          "sha256": "2774d98d8a5159fbcb2ab0d704a14de4f6610b267a4df2dff30577409fc7ff02",
+          "save_count": 20,
+          "fresh_reload": "local-data/runtime-probe/tech-use-20260930/snes-n2"
+        },
+        "used": {
+          "path": "local-data/runtime-probe/tech-use-20260930/snes-n2/frozen/used.srm",
+          "sha256": "e8ac03f6cb606e642f80ab5b1857c622ea4c818a6433675b098304d812f38b1e",
+          "save_count": 21,
+          "fresh_reload": "local-data/runtime-probe/tech-use-20260930/snes-n3b"
+        },
+        "again": {
+          "path": "local-data/runtime-probe/tech-use-20260930/snes-n3b/frozen/again.srm",
+          "sha256": "192b1b14db27083e421434f0b8de74665d9c461d5ce908d966b31f2396caa837",
+          "save_count": 22,
+          "fresh_reload": "local-data/runtime-probe/tech-use-20260930/snes-n4"
+        }
+      },
+      "uses": {
+        "used": {
+          "battle_log": "local-data/runtime-probe/tech-use-20260930/snes-n2/use-battle.json",
+          "crono_mp": [
+            18,
+            16
+          ],
+          "target_slot": 3,
+          "target_hp_before": 30,
+          "target_hp_after_hit": null,
+          "damage": 55,
+          "damage_source": "7EAD89",
+          "other_riders_hit": [],
+          "note": "Entered from the discovery probe (snes_probe.py opened the Item list first, then B, Tech); first recorded trace lacks raw enemy HP: the target left the enemy table by frame 216 after 7EAD89 = 55 and '55' was shown."
+        },
+        "again": {
+          "battle_log": "local-data/runtime-probe/tech-use-20260930/snes-n3b/again-battle.json",
+          "crono_mp": [
+            16,
+            14
+          ],
+          "target_slot": 3,
+          "target_hp_before": 30,
+          "target_hp_after_hit": 0,
+          "damage": 55,
+          "damage_source": "7EAD89",
+          "other_riders_hit": [],
+          "note": "Continued with --in-tech-list after the first run stopped with the Tech list open."
+        }
+      }
+    },
+    "native_ds": {
+      "start": "local-data/runtime-probe/tech-use-20260930/inputs/ds-native-start.sav",
+      "checkpoints": {
+        "learned": {
+          "path": "local-data/runtime-probe/tech-use-20260930/ds-n1/frozen/learned.sav",
+          "sha256": "1939203a6e572ff899d09d4a55e304e48532a4795adf7df116df87ac33889a24",
+          "save_count": 21,
+          "fresh_reload": "local-data/runtime-probe/tech-use-20260930/ds-n2"
+        },
+        "used": {
+          "path": "local-data/runtime-probe/tech-use-20260930/ds-n2/frozen/used.sav",
+          "sha256": "69b43968907f0caf3c29755ad420fc18ef693a4c6b0ebf1d02d8feb12d396163",
+          "save_count": 22,
+          "fresh_reload": "local-data/runtime-probe/tech-use-20260930/ds-n3"
+        },
+        "again": {
+          "path": "local-data/runtime-probe/tech-use-20260930/ds-n3/frozen/again.sav",
+          "sha256": "c6c75326c26ec2aab617b0d4164609d7ed9c5daac600ed4f81490f1da796f2e9",
+          "save_count": 23,
+          "fresh_reload": "local-data/runtime-probe/tech-use-20260930/ds-n4"
+        }
+      },
+      "uses": {
+        "used": {
+          "battle_log": "local-data/runtime-probe/tech-use-20260930/ds-n2/use-battle.json",
+          "crono_mp": [
+            18,
+            16
+          ],
+          "target_slot": 3,
+          "target_hp_before": 30,
+          "target_hp_after_hit": 0,
+          "damage": 53,
+          "damage_source": "screenshot ds-n2/screenshots/0048-game-260930-164921.png",
+          "other_riders_hit": [],
+          "note": "Entered from ds_probe.py, which located the Tech list cursor 11AF75 with one down/up pair."
+        },
+        "again": {
+          "battle_log": "local-data/runtime-probe/tech-use-20260930/ds-n3/again-battle.json",
+          "crono_mp": [
+            16,
+            14
+          ],
+          "target_slot": 3,
+          "target_hp_before": 30,
+          "target_hp_after_hit": 0,
+          "damage": 53,
+          "damage_source": "screenshot ds-n3/screenshots/0019-game-260930-165246.png",
+          "other_riders_hit": [],
+          "note": "Full scripted battle from world (35,30)."
+        }
+      }
+    },
+    "direct_snes_to_ds": {
+      "conversion": "tech-use-native-snes-to-ds",
+      "checkpoints": {
+        "immediate": {
+          "path": "local-data/runtime-probe/tech-use-20260930/ds-d1/frozen/immediate.sav",
+          "sha256": "06cc1d9c2a03ba8be28f1e91949091e31ddbc124b78a6d1bdbb639afad09664e",
+          "save_count": 21,
+          "fresh_reload": "local-data/runtime-probe/tech-use-20260930/ds-d2"
+        },
+        "used": {
+          "path": "local-data/runtime-probe/tech-use-20260930/ds-d2/frozen/used.sav",
+          "sha256": "dca140ee7608f6236f96f972d66a76206b6f81b2f8da1b38cf982664d2fbb000",
+          "save_count": 22,
+          "fresh_reload": "local-data/runtime-probe/tech-use-20260930/ds-d3"
+        }
+      },
+      "uses": {
+        "used": {
+          "battle_log": "local-data/runtime-probe/tech-use-20260930/ds-d2/use-battle.json",
+          "crono_mp": [
+            18,
+            16
+          ],
+          "target_slot": 3,
+          "target_hp_before": 30,
+          "target_hp_after_hit": 0,
+          "damage": 53,
+          "damage_source": "screenshot ds-d2/screenshots/0040-game-260930-165753.png",
+          "other_riders_hit": [],
+          "note": "Wind Slash listed with MP 2 in the converted game's battle Tech list."
+        }
+      }
+    },
+    "direct_ds_to_snes": {
+      "conversion": "tech-use-native-ds-to-snes",
+      "checkpoints": {
+        "immediate": {
+          "path": "local-data/runtime-probe/tech-use-20260930/snes-d1/frozen/immediate.srm",
+          "sha256": "e8d029c40ff82e2cf1019f49f8d9528807cfc770439321f46d3b481768cbafeb",
+          "save_count": 22,
+          "fresh_reload": "local-data/runtime-probe/tech-use-20260930/snes-d2"
+        },
+        "used": {
+          "path": "local-data/runtime-probe/tech-use-20260930/snes-d2/frozen/used.srm",
+          "sha256": "6eb07d907a42304c1bbf9a6e5aa77de3f6fa17fc837f50ecdac3a27a7b67ca15",
+          "save_count": 23,
+          "fresh_reload": "local-data/runtime-probe/tech-use-20260930/snes-d3"
+        }
+      },
+      "uses": {
+        "used": {
+          "battle_log": "local-data/runtime-probe/tech-use-20260930/snes-d2/use-battle.json",
+          "crono_mp": [
+            18,
+            16
+          ],
+          "target_slot": 3,
+          "target_hp_before": 30,
+          "target_hp_after_hit": 0,
+          "damage": 55,
+          "damage_source": "7EAD89",
+          "other_riders_hit": [],
+          "note": "Slash listed with MP 2 in the converted game's battle Tech list."
+        }
+      }
+    },
+    "return_to_snes": {
+      "conversion": "tech-use-played-ds-return-to-snes",
+      "source": "direct_snes_to_ds used (actual DS game save)",
+      "checkpoints": {
+        "immediate": {
+          "path": "local-data/runtime-probe/tech-use-20260930/snes-r1/frozen/immediate.srm",
+          "sha256": "c734f3793835901ab0f11b5d917a4a6bc4fb3993b1e3aa581aac07554dfb7394",
+          "save_count": 23,
+          "fresh_reload": "local-data/runtime-probe/tech-use-20260930/snes-r2"
+        },
+        "again": {
+          "path": "local-data/runtime-probe/tech-use-20260930/snes-r2/frozen/again.srm",
+          "sha256": "551450c413cd455ec43b647b65eb14f3ad4b3fc7e6fa40ca445b7dc9768194ba",
+          "save_count": 24,
+          "fresh_reload": "local-data/runtime-probe/tech-use-20260930/snes-r3"
+        }
+      },
+      "uses": {
+        "again": {
+          "battle_log": "local-data/runtime-probe/tech-use-20260930/snes-r2/again-battle.json",
+          "crono_mp": [
+            16,
+            14
+          ],
+          "target_slot": 3,
+          "target_hp_before": 30,
+          "target_hp_after_hit": 0,
+          "damage": 55,
+          "damage_source": "7EAD89",
+          "other_riders_hit": [],
+          "note": "Second use of the route's history, after the return."
+        }
+      }
+    },
+    "return_to_ds": {
+      "conversion": "tech-use-played-snes-return-to-ds",
+      "source": "direct_ds_to_snes used (actual SNES game save)",
+      "checkpoints": {
+        "immediate": {
+          "path": "local-data/runtime-probe/tech-use-20260930/ds-r1/frozen/immediate.sav",
+          "sha256": "eb3197be42986dccb756a1ed611c7efb005d5c506eb3a14bfa851c88bd25c136",
+          "save_count": 24,
+          "fresh_reload": "local-data/runtime-probe/tech-use-20260930/ds-r2"
+        },
+        "again": {
+          "path": "local-data/runtime-probe/tech-use-20260930/ds-r2/frozen/again.sav",
+          "sha256": "175b613bf197c9d2b49fade2907eae08b390e55844ec9f40bf0d414cdc67d80a",
+          "save_count": 25,
+          "fresh_reload": "local-data/runtime-probe/tech-use-20260930/ds-r3"
+        }
+      },
+      "uses": {
+        "again": {
+          "battle_log": "local-data/runtime-probe/tech-use-20260930/ds-r2/again-battle.json",
+          "crono_mp": [
+            16,
+            14
+          ],
+          "target_slot": 3,
+          "target_hp_before": 30,
+          "target_hp_after_hit": 0,
+          "damage": 53,
+          "damage_source": "screenshot ds-r2/screenshots/0040-game-260930-171115.png",
+          "other_riders_hit": [],
+          "note": "Second use of the route's history, after the return."
+        }
+      }
+    }
+  },
+  "observations": {
+    "mp": "All eight uses cost Crono exactly 2 MP (18 -> 16 on first uses, 16 -> 14 on second uses); Marle and Lucca MP stayed 22. The lower value is in the unhealed normal save and every fresh reload.",
+    "damage": "SNES 7EAD89 held 55 at the Slash hit on all four SNES uses, and '55' was shown on screen; the DS showed 53 on all four DS uses (screenshot crops). Both inside the declared 53-55. The spread value differs by platform; each platform repeated its own value on every route.",
+    "target": "Every use targeted battle slot 3 (Roly Rider, HP 30); its HP went 30 -> 0 at the hit and it left the enemy table. Slash hit no other Roly Rider in this formation (slots 7 and 9 stayed at 30 HP).",
+    "display": "SNES: Tech list 'Cyclone 2 / Slash 2', name window 'Slash attack' during execution. DS: Single Tech list 'Cyclone 2 / Wind Slash 2 / Aura Whirl 2+1', help 'Slash enemies with wind ...'; no name banner was captured during the DS animation.",
+    "learning": "SNES-origin routes: Marle learned Provoke in battle 1 (count 1 -> 2, mask 80 -> C0, countdown 2 -> 0) as declared. No dual technique changed. Crono's count, mask and countdown never changed.",
+    "party_hp": "Enemy hits on Marle differed by platform (SNES 13, DS 12 per hit here); current HP is excluded from route comparisons and was not predicted.",
+    "predictions": "14 of 14 checkpoints and 8 of 8 uses match every declared value (local-data/runtime-probe/tech-use-20260930/prediction-check.json)."
+  },
+  "comparisons": {
+    "file": "local-data/runtime-probe/tech-use-20260930/route-comparisons.json",
+    "scope": "all decoded Crono/Marle/Lucca fields except current HP (current MP included), gold, techniques and ordinary bag (DS numbering)",
+    "results": [
+      {
+        "label": "direct SNES->DS immediate vs native SNES learned",
+        "equal": true,
+        "differences": []
+      },
+      {
+        "label": "direct SNES->DS used vs native SNES used",
+        "equal": true,
+        "differences": []
+      },
+      {
+        "label": "direct DS->SNES immediate vs native DS learned",
+        "equal": true,
+        "differences": []
+      },
+      {
+        "label": "direct DS->SNES used vs native DS used",
+        "equal": true,
+        "differences": []
+      },
+      {
+        "label": "return to SNES immediate vs played DS used (source)",
+        "equal": true,
+        "differences": []
+      },
+      {
+        "label": "return to SNES again vs native SNES again",
+        "equal": true,
+        "differences": []
+      },
+      {
+        "label": "return to DS immediate vs played SNES used (source)",
+        "equal": true,
+        "differences": []
+      },
+      {
+        "label": "return to DS again vs native DS again",
+        "equal": true,
+        "differences": []
+      },
+      {
+        "label": "native DS learned vs native SNES learned (independent histories)",
+        "equal": false,
+        "differences": [
+          "Crono.exp: played 544 origin 570",
+          "Crono.next_level_exp: played 76 origin 50",
+          "Crono.total_tp: played 120 origin 107",
+          "Marle.exp: played 451 origin 456",
+          "Marle.next_level_exp: played 200 origin 186",
+          "Marle.total_tp: played 73 origin 52",
+          "Marle.next_tech_tp: played 0 origin 2",
+          "Lucca.exp: played 525 origin 561",
+          "Lucca.next_level_exp: played 95 origin 59",
+          "Lucca.total_tp: played 108 origin 98",
+          "gold: played 4644 origin 4729",
+          "techs: played {'counts': [2, 2, 2, 2, 2, 0, 3], 'single_masks': [192, 192, 192, 192, 192, 0, 224], 'dual_masks': [128, 128, 0, 128, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 'triple_masks': [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 'magic_access_mask': 0} origin {'counts': [2, 1, 2, 2, 2, 0, 3], 'single_masks': [192, 128, 192, 192, 192, 0, 224], 'dual_masks': [128, 128, 0, 128, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 'triple_masks': [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 'magic_access_mask': 0}",
+          "bag: played {'0x1': 1, '0x3001': 1, '0x4001': 1, '0x400b': 3, '0x5007': 1} origin {'0x5007': 1, '0x4001': 1, '0x400c': 1, '0x1': 1, '0x400b': 3, '0x3001': 1}"
+        ]
+      }
+    ]
+  },
+  "conversion_validation": {
+    "manifest": "data/tech_use_transport_cases.json",
+    "report": {
+      "path": "local-data/runtime-probe/tech-use-20260930/transport-report.json",
+      "sha256": "b7a2ac525e4dbeb387db7e81ed2a2aae8afe77586e99f12ae4cf5413834f2ad2"
+    },
+    "passed": true,
+    "note": "Checker outputs are byte-identical to the CLI outputs that were played (9ee36d46, aea2edc2, 383567a3, 9a846314)."
+  },
+  "reload_validation": {
+    "manifest": "data/tech_use_reload_cases.json",
+    "report": "data/tech_use_reload_validation.json",
+    "passed": true,
+    "cases": 21,
+    "fresh_reload_pairs": 15,
+    "initial_loads": 6,
+    "regions": 220,
+    "exact": 210,
+    "expected_differences": "10 DS character regions with the eight reviewed triples copied from data/marle_growth_reload_cases.json"
+  },
+  "failed_attempts": [
+    "snes-n1: rt route 0x1f1 --tile 35 30 from the inn reported 'unreachable'; world (35,30) is reachable only through Guardia Forest. rt route 0x77 then rt nav (18,1) worked.",
+    "snes-n2 (discovery probe): 'up up down' from Att opened the Item list (the command cursor wraps). Cancelled with B, then Tech; no item used.",
+    "snes-n3 (abandoned): the Tech list remembered its cursor on Slash; the script's 'down' moved to the Double Technique header, then A and ten 'right' presses left the hand on Fire Whirl and the target byte at 0. Nothing executed (MP 16 unchanged). The session was stopped and the used save reloaded as snes-n3b; the script now checks the list hand row and 7E9EE3 = 02.",
+    "snes-n3b: the first run stopped with the Tech list open because the command-menu hand detector did not see the list hand; list_hand (x = 12) was added and the same battle continued with --in-tech-list.",
+    "ds-n2 (discovery probe, first run): the menu byte 11AF6B read 0 before the battle records were initialised, so the probe's down x6, A, down, up landed during the battle intro with no menu open (HP/MP unchanged). The probe was patched to wait for the records.",
+    "ds-n1: rt nav in the inn's upper room read map 0x74 (rt where read 0x75) and reported 'unreachable'; fixed d-pad steps reached the stairs."
+  ],
+  "limits": [
+    "One technique (Slash) against one formation (three Roly Riders) at Crono level 6, magic 7; each hit overkills a 30-HP target, so the HP decrease is capped by the target's HP. The damage number is measured separately (SNES RAM, DS screenshots).",
+    "The SNES damage path was followed in an annotated disassembly and the ROM tables; the DS ARM damage code was not traced, so the DS range is an inference from identical tables that the observations fit.",
+    "Slash line geometry is not modelled; only the chosen enemy was hit in this formation.",
+    "Current party HP after battles is random and excluded from comparisons.",
+    "The native DS and SNES histories are independent (EXP, TP, gold and bag differ); direct routes are compared with their source platform's native checkpoints.",
+    "Player-state profiles preserve destination progression, location, keys and events; no new ownership follows from this block."
+  ]
+}

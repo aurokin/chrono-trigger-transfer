@@ -46,6 +46,9 @@ contain the publishable map and expectations.
 - [Knocked-out member and level 7](ko-growth-validation.md): a member KO'd at
   battle end gains no EXP/TP and is saved at 1 HP on both platforms; all three
   members reach level 7 on every route.
+- [Slash use after conversion](tech-use-validation.md): a learned but unused
+  damage technique used in battle on every route, with declared MP cost and
+  damage.
 - [Power Glove accessory exchange](accessory-effect-validation.md): a
   chest-acquired accessory moved between Crono and Marle on every route, with
   recomputed stats; no accessory is sold on SNES.

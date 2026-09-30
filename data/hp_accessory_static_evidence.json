@@ -1,0 +1,1205 @@
+{
+  "version": 1,
+  "date": "2026-09-30",
+  "task": "CT-023",
+  "scope": "Static contract for the HP accessories (Silver Earring SNES A0 / DS 300C, Gold Earring A1 / 300D) declared before any gameplay with the earring. Code reading only; no runtime observation is claimed. Expected values below are predictions to be checked by native play.",
+  "roms": [
+    {
+      "path": "local-data/roms/chrono-trigger/snes/Chrono Trigger (USA) [SNES].sfc",
+      "sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9"
+    },
+    {
+      "path": "local-data/roms/chrono-trigger/ds/Chrono Trigger (USA) (En,Fr) [NDS].nds",
+      "sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5"
+    },
+    {
+      "path": "local-data/runtime-probe/rescue-transport-20260925/treasure-audit/arm9.decomp",
+      "sha256_prefix": "4c5b89f97ef65ff1",
+      "note": "Decoded DS arm9 (base 0x2000000); overlays decoded with ndspy loadArm9Overlays, hashed at their RAM addresses as in character_boost_static_evidence.json"
+    }
+  ],
+  "fields": {
+    "SNES": {
+      "record": "7E2600 + id*0x50",
+      "current_hp": "+03 u16",
+      "base_max_hp": "+05 u16",
+      "effective_max_hp": "+3F u16",
+      "accessory": "+2A u8"
+    },
+    "DS": {
+      "record": "02072088 + 088C + id*0x60",
+      "current_hp": "+0A u16",
+      "base_max_hp": "+10 u16",
+      "effective_max_hp": "+08 u16",
+      "accessory": "+38 u16 (type nibble 3)"
+    }
+  },
+  "items": {
+    "silver_earring": {
+      "snes_id": "A0",
+      "ds_id": "300C",
+      "bonus": "floor(base/4)"
+    },
+    "gold_earring": {
+      "snes_id": "A1",
+      "ds_id": "300D",
+      "bonus": "floor(base/2)"
+    },
+    "starting_accessories": {
+      "Crono": "SNES 95 / DS 3001",
+      "Marle": "SNES 96 / DS 3002",
+      "Lucca": "SNES A4 / DS 3010 (DS ids by the 0x3000 + (snes - 0x94) pattern that fits 95/3001 and A0/300C; inferred for 96 and A4)"
+    },
+    "restoratives": {
+      "Tonic": "50 (BD / 4001)",
+      "Mid Tonic": "200 (BE / 4002)",
+      "Full Tonic": "500 (BF / 4003)",
+      "Elixir, MegaElixir": "full HP and MP (C3, C5 / 4007, 4009)",
+      "Shelter": "full HP and MP for the active party (C8 / 400C)",
+      "descriptor_identity": "CC05D0..CC0600 and 0205FEB4..0205FEE4 are byte-identical"
+    }
+  },
+  "rules": [
+    {
+      "id": "R1-formula",
+      "confidence": "high (code read on both platforms)",
+      "rule": "effective_max = min(999, base + floor(base/4)) with A0/300C; min(999, base + floor(base/2)) with A1/300D; = min(999, base) otherwise.",
+      "order": "Bonus is computed from the base, added, then the sum is capped at 999 (no cap on the base before adding beyond the level-up cap of 999). floor comes from a logical shift right on both platforms.",
+      "evidence": [
+        "SNES C29295..C292B6 (menu) and FDB3AA..FDB3E4 (battle) and C28D1C..C28D41 (full restore)",
+        "DS 0202B7AC..0202B81C with literals 0202B998 (0x300C) and 0202B99C (999); 300D is literal+1"
+      ]
+    },
+    {
+      "id": "R2-no-double-application",
+      "confidence": "high",
+      "rule": "The bonus is always recomputed from the unboosted base; neither platform stores a boosted value into the base field.",
+      "evidence": [
+        "SNES menu reads buffer +05 (9A95) and writes only 9B25 -> +3F",
+        "SNES battle boosts the battle copy of +05 after backing it up at C1FD27 and restores the backup at C183BB / C18423 before XP, level-up and the 0x50-byte writeback C1B442",
+        "DS reads base +10 into scratch, boosts scratch, commits scratch to +08 only; battle writeback 021433C4 writes current HP/MP etc., not base or effective max"
+      ]
+    },
+    {
+      "id": "R3-equip",
+      "confidence": "high",
+      "rule": "Equipping the earring from the menu sets effective max to the boosted value and leaves current HP unchanged (no refill).",
+      "evidence": [
+        "SNES C29CC1 writes the accessory, C2A64D -> C2A22F reloads the record and C29137 commits; the accessory branch only lowers 9A93",
+        "DS overlay12 0213EA64 -> 0202B550 -> 0202B5E8 + 0202BDB4; 0202B244 only lowers current"
+      ]
+    },
+    {
+      "id": "R4-remove-clamp",
+      "confidence": "high",
+      "rule": "Removing the earring (equipping another accessory; the slot is never empty) sets effective max back to min(999, base) and current := min(current, new effective max).",
+      "evidence": [
+        "SNES C292B9..C292BE: if new eff < current then current := new eff; C2914E writes it to +03",
+        "DS 0202BDB4 commits +08 then re-sets +0A through 0202B244 (strhhi clamp)"
+      ]
+    },
+    {
+      "id": "R5-reequip",
+      "confidence": "high",
+      "rule": "Re-equipping restores the boosted effective max; current stays at its clamped value until healed."
+    },
+    {
+      "id": "R6-inn-full-restore",
+      "confidence": "high for the opcode path; medium that a given inn/bed uses F8 or F9 (event scripts not scanned)",
+      "rule": "Event F8 (HP and MP) or F9 (HP) sets current HP of all seven records to the full effective value.",
+      "platform_detail": {
+        "SNES": "party op 6 recomputes min(999, base + bonus(+2A)) from base and accessory and writes only +03 (C28D1C); it does not read or write +3F",
+        "DS": "party op 6 copies the stored effective max +08 into current via the clamping setter (021069EC -> 0202B334 / 0202B244)"
+      },
+      "equivalence": "Identical results whenever the stored effective max equals min(999, base + bonus). DS trusts +08; SNES ignores +3F."
+    },
+    {
+      "id": "R7-item-restores",
+      "confidence": "high",
+      "rule": "Menu Tonic/Mid Tonic/Full Tonic: current := min(current + 50*n, effective max) with n = 1/4/10. Elixir, MegaElixir and Shelter: current := effective max (amount = effective max) for the target/active party.",
+      "evidence": [
+        "SNES C28E82 (amount or +3F capped 999, then min with +3F); 0DC0 bit6 selects full",
+        "DS 021338FC (n==F -> +08, else n*unit), 02146A38 -> 0202B384 add then clamp"
+      ],
+      "note": "SNES menu entry recomputes all +3F (C28139 -> C29977 -> C299B2) before any menu item use, so +3F is current when a menu item heals."
+    },
+    {
+      "id": "R8-level-up",
+      "confidence": "high for growth and current; medium for the SNES saved +3F timing",
+      "rule": "Level-up adds the bracket gain to the base (cap 999) and does not change current HP. The effective max becomes min(999, new_base + floor(new_base/k)); the increase can exceed floor(gain/k) by one because of rounding.",
+      "platform_detail": {
+        "SNES": "C1F89E grows base; +3F is not recomputed in battle and stays stale until the next menu entry (C299B2). Saving requires the menu, so saved +3F is expected to be refreshed (inferred, not traced for the save-menu entry).",
+        "DS": "battle reward overlay3 02130534 calls 0202B9A8, which commits +08 immediately."
+      }
+    },
+    {
+      "id": "R9-battle",
+      "confidence": "high for SNES; DS battle-internal max not traced",
+      "rule": "SNES battle max HP is base + bonus (FDB363) and battle healing clamps to it (C1ECD1). DS battle max source is not established statically; only the writeback path is traced."
+    }
+  ],
+  "snes_ds_differences": [
+    {
+      "id": "D1-full-restore-source",
+      "kind": "implementation",
+      "observable_in_normal_play": false,
+      "detail": "SNES op 6 recomputes from base and accessory; DS op 6 uses stored +08. A converted save whose effective max field disagrees with min(999, base + bonus) would restore to different values: SNES self-corrects (menu entry recomputes +3F; inn ignores it) while DS keeps the stale +08 until an equipment change, stat item or level-up recomputes it.",
+      "converter_consequence": "Write DS +08 and SNES +3F as min(999, base + bonus(accessory)); never copy base into effective max or vice versa. Keep current <= that value."
+    },
+    {
+      "id": "D2-event-equip-op10",
+      "kind": "behavioral",
+      "observable_in_normal_play": "only through event opcode D5 (scripted equip/strip), not the menu",
+      "detail": "SNES op 10 ends with Party_RecalcCharHpBonus, refilling current to min(999, base + bonus) and leaving +3F stale; DS op 10 goes through the slot setters, recomputing +08 and only clamping current. No D5 use in the Denadoro route is claimed."
+    },
+    {
+      "id": "D3-effective-max-refresh-timing",
+      "kind": "transient",
+      "observable_in_normal_play": "RAM only, between a level-up battle and the next SNES menu entry",
+      "detail": "SNES +3F lags a level-up until menu entry; DS +08 is committed during reward processing. Saved values are expected to agree."
+    },
+    {
+      "id": "D4-lower-bound",
+      "kind": "edge",
+      "observable_in_normal_play": false,
+      "detail": "DS 0202B208 floors effective max at 1; SNES has no such floor. Unreachable with real bases."
+    }
+  ],
+  "expected": [
+    {
+      "state": "Crono nominal",
+      "level": 11,
+      "base_max_hp": 202,
+      "basis": "Formula-derived: level-1 70, +13 for levels 2-10, +15 for 11-21 (growth rows CC258A / 0205516E); floor(202/4)=50 exercises rounding",
+      "steps": [
+        {
+          "step": "0 before equip (full)",
+          "base": 202,
+          "effective_max": 202,
+          "current": 202
+        },
+        {
+          "step": "1 equip Silver Earring from menu",
+          "base": 202,
+          "effective_max": 252,
+          "current": 202
+        },
+        {
+          "step": "2 heal to full (inn F8/F9, Shelter, Elixir/MegaElixir, or enough Tonics)",
+          "base": 202,
+          "effective_max": 252,
+          "current": 252,
+          "tonics_needed": 1,
+          "mid_tonics_needed": 1
+        },
+        {
+          "step": "3 remove (equip the original accessory) at full",
+          "base": 202,
+          "effective_max": 202,
+          "current": 202,
+          "clamped_by": 50
+        },
+        {
+          "step": "4 re-equip Silver Earring",
+          "base": 202,
+          "effective_max": 252,
+          "current": 202
+        },
+        {
+          "step": "5 full restore (inn F8/F9 or Shelter)",
+          "base": 202,
+          "effective_max": 252,
+          "current": 252
+        },
+        {
+          "step": "6 one level-up in battle with earring equipped",
+          "base": 217,
+          "effective_max": 271,
+          "current": "battle-end current, unchanged by the level-up (<= 252); not predicted",
+          "effective_max_timing": {
+            "SNES": "record +3F stays 252 until the next menu entry recomputes it to 271; battle-internal max is already 252",
+            "DS": "record +08 committed as 271 during reward processing"
+          }
+        },
+        {
+          "step": "7 full restore after level-up",
+          "base": 217,
+          "effective_max": 271,
+          "current": 271
+        }
+      ],
+      "gold_earring_same_base": {
+        "effective_max": 303,
+        "after_level_up": 325
+      }
+    },
+    {
+      "state": "Marle nominal",
+      "level": 13,
+      "base_max_hp": 200,
+      "basis": "Formula-derived: level-1 65, +11 for levels 2-12, +14 for 13-23",
+      "steps": [
+        {
+          "step": "0 before equip (full)",
+          "base": 200,
+          "effective_max": 200,
+          "current": 200
+        },
+        {
+          "step": "1 equip Silver Earring from menu",
+          "base": 200,
+          "effective_max": 250,
+          "current": 200
+        },
+        {
+          "step": "2 heal to full (inn F8/F9, Shelter, Elixir/MegaElixir, or enough Tonics)",
+          "base": 200,
+          "effective_max": 250,
+          "current": 250,
+          "tonics_needed": 1,
+          "mid_tonics_needed": 1
+        },
+        {
+          "step": "3 remove (equip the original accessory) at full",
+          "base": 200,
+          "effective_max": 200,
+          "current": 200,
+          "clamped_by": 50
+        },
+        {
+          "step": "4 re-equip Silver Earring",
+          "base": 200,
+          "effective_max": 250,
+          "current": 200
+        },
+        {
+          "step": "5 full restore (inn F8/F9 or Shelter)",
+          "base": 200,
+          "effective_max": 250,
+          "current": 250
+        },
+        {
+          "step": "6 one level-up in battle with earring equipped",
+          "base": 214,
+          "effective_max": 267,
+          "current": "battle-end current, unchanged by the level-up (<= 250); not predicted",
+          "effective_max_timing": {
+            "SNES": "record +3F stays 250 until the next menu entry recomputes it to 267; battle-internal max is already 250",
+            "DS": "record +08 committed as 267 during reward processing"
+          }
+        },
+        {
+          "step": "7 full restore after level-up",
+          "base": 214,
+          "effective_max": 267,
+          "current": 267
+        }
+      ],
+      "gold_earring_same_base": {
+        "effective_max": 300,
+        "after_level_up": 321
+      }
+    },
+    {
+      "state": "Lucca nominal",
+      "level": 12,
+      "base_max_hp": 205,
+      "basis": "Formula-derived: level-2 75, +13 for levels 3-12, +15 for 13-24; floor(205/4)=51",
+      "steps": [
+        {
+          "step": "0 before equip (full)",
+          "base": 205,
+          "effective_max": 205,
+          "current": 205
+        },
+        {
+          "step": "1 equip Silver Earring from menu",
+          "base": 205,
+          "effective_max": 256,
+          "current": 205
+        },
+        {
+          "step": "2 heal to full (inn F8/F9, Shelter, Elixir/MegaElixir, or enough Tonics)",
+          "base": 205,
+          "effective_max": 256,
+          "current": 256,
+          "tonics_needed": 2,
+          "mid_tonics_needed": 1
+        },
+        {
+          "step": "3 remove (equip the original accessory) at full",
+          "base": 205,
+          "effective_max": 205,
+          "current": 205,
+          "clamped_by": 51
+        },
+        {
+          "step": "4 re-equip Silver Earring",
+          "base": 205,
+          "effective_max": 256,
+          "current": 205
+        },
+        {
+          "step": "5 full restore (inn F8/F9 or Shelter)",
+          "base": 205,
+          "effective_max": 256,
+          "current": 256
+        },
+        {
+          "step": "6 one level-up in battle with earring equipped",
+          "base": 220,
+          "effective_max": 275,
+          "current": "battle-end current, unchanged by the level-up (<= 256); not predicted",
+          "effective_max_timing": {
+            "SNES": "record +3F stays 256 until the next menu entry recomputes it to 275; battle-internal max is already 256",
+            "DS": "record +08 committed as 275 during reward processing"
+          }
+        },
+        {
+          "step": "7 full restore after level-up",
+          "base": 220,
+          "effective_max": 275,
+          "current": 275
+        }
+      ],
+      "gold_earring_same_base": {
+        "effective_max": 307,
+        "after_level_up": 330
+      }
+    },
+    {
+      "state": "generic 250",
+      "level": null,
+      "base_max_hp": 250,
+      "basis": "Generic base in requested range; gain 15 illustrative",
+      "steps": [
+        {
+          "step": "0 before equip (full)",
+          "base": 250,
+          "effective_max": 250,
+          "current": 250
+        },
+        {
+          "step": "1 equip Silver Earring from menu",
+          "base": 250,
+          "effective_max": 312,
+          "current": 250
+        },
+        {
+          "step": "2 heal to full (inn F8/F9, Shelter, Elixir/MegaElixir, or enough Tonics)",
+          "base": 250,
+          "effective_max": 312,
+          "current": 312,
+          "tonics_needed": 2,
+          "mid_tonics_needed": 1
+        },
+        {
+          "step": "3 remove (equip the original accessory) at full",
+          "base": 250,
+          "effective_max": 250,
+          "current": 250,
+          "clamped_by": 62
+        },
+        {
+          "step": "4 re-equip Silver Earring",
+          "base": 250,
+          "effective_max": 312,
+          "current": 250
+        },
+        {
+          "step": "5 full restore (inn F8/F9 or Shelter)",
+          "base": 250,
+          "effective_max": 312,
+          "current": 312
+        },
+        {
+          "step": "6 one level-up in battle with earring equipped",
+          "base": 265,
+          "effective_max": 331,
+          "current": "battle-end current, unchanged by the level-up (<= 312); not predicted",
+          "effective_max_timing": {
+            "SNES": "record +3F stays 312 until the next menu entry recomputes it to 331; battle-internal max is already 312",
+            "DS": "record +08 committed as 331 during reward processing"
+          }
+        },
+        {
+          "step": "7 full restore after level-up",
+          "base": 265,
+          "effective_max": 331,
+          "current": 331
+        }
+      ],
+      "gold_earring_same_base": {
+        "effective_max": 375,
+        "after_level_up": 397
+      }
+    },
+    {
+      "state": "generic 301",
+      "level": null,
+      "base_max_hp": 301,
+      "basis": "Generic odd base; floor(301/4)=75",
+      "steps": [
+        {
+          "step": "0 before equip (full)",
+          "base": 301,
+          "effective_max": 301,
+          "current": 301
+        },
+        {
+          "step": "1 equip Silver Earring from menu",
+          "base": 301,
+          "effective_max": 376,
+          "current": 301
+        },
+        {
+          "step": "2 heal to full (inn F8/F9, Shelter, Elixir/MegaElixir, or enough Tonics)",
+          "base": 301,
+          "effective_max": 376,
+          "current": 376,
+          "tonics_needed": 2,
+          "mid_tonics_needed": 1
+        },
+        {
+          "step": "3 remove (equip the original accessory) at full",
+          "base": 301,
+          "effective_max": 301,
+          "current": 301,
+          "clamped_by": 75
+        },
+        {
+          "step": "4 re-equip Silver Earring",
+          "base": 301,
+          "effective_max": 376,
+          "current": 301
+        },
+        {
+          "step": "5 full restore (inn F8/F9 or Shelter)",
+          "base": 301,
+          "effective_max": 376,
+          "current": 376
+        },
+        {
+          "step": "6 one level-up in battle with earring equipped",
+          "base": 316,
+          "effective_max": 395,
+          "current": "battle-end current, unchanged by the level-up (<= 376); not predicted",
+          "effective_max_timing": {
+            "SNES": "record +3F stays 376 until the next menu entry recomputes it to 395; battle-internal max is already 376",
+            "DS": "record +08 committed as 395 during reward processing"
+          }
+        },
+        {
+          "step": "7 full restore after level-up",
+          "base": 316,
+          "effective_max": 395,
+          "current": 395
+        }
+      ],
+      "gold_earring_same_base": {
+        "effective_max": 451,
+        "after_level_up": 474
+      }
+    },
+    {
+      "state": "generic 333",
+      "level": null,
+      "base_max_hp": 333,
+      "basis": "Generic; floor(333/4)=83; gold floor(333/2)=166",
+      "steps": [
+        {
+          "step": "0 before equip (full)",
+          "base": 333,
+          "effective_max": 333,
+          "current": 333
+        },
+        {
+          "step": "1 equip Silver Earring from menu",
+          "base": 333,
+          "effective_max": 416,
+          "current": 333
+        },
+        {
+          "step": "2 heal to full (inn F8/F9, Shelter, Elixir/MegaElixir, or enough Tonics)",
+          "base": 333,
+          "effective_max": 416,
+          "current": 416,
+          "tonics_needed": 2,
+          "mid_tonics_needed": 1
+        },
+        {
+          "step": "3 remove (equip the original accessory) at full",
+          "base": 333,
+          "effective_max": 333,
+          "current": 333,
+          "clamped_by": 83
+        },
+        {
+          "step": "4 re-equip Silver Earring",
+          "base": 333,
+          "effective_max": 416,
+          "current": 333
+        },
+        {
+          "step": "5 full restore (inn F8/F9 or Shelter)",
+          "base": 333,
+          "effective_max": 416,
+          "current": 416
+        },
+        {
+          "step": "6 one level-up in battle with earring equipped",
+          "base": 348,
+          "effective_max": 435,
+          "current": "battle-end current, unchanged by the level-up (<= 416); not predicted",
+          "effective_max_timing": {
+            "SNES": "record +3F stays 416 until the next menu entry recomputes it to 435; battle-internal max is already 416",
+            "DS": "record +08 committed as 435 during reward processing"
+          }
+        },
+        {
+          "step": "7 full restore after level-up",
+          "base": 348,
+          "effective_max": 435,
+          "current": 435
+        }
+      ],
+      "gold_earring_same_base": {
+        "effective_max": 499,
+        "after_level_up": 522
+      }
+    },
+    {
+      "state": "generic 400",
+      "level": null,
+      "base_max_hp": 400,
+      "basis": "Upper end of requested range",
+      "steps": [
+        {
+          "step": "0 before equip (full)",
+          "base": 400,
+          "effective_max": 400,
+          "current": 400
+        },
+        {
+          "step": "1 equip Silver Earring from menu",
+          "base": 400,
+          "effective_max": 500,
+          "current": 400
+        },
+        {
+          "step": "2 heal to full (inn F8/F9, Shelter, Elixir/MegaElixir, or enough Tonics)",
+          "base": 400,
+          "effective_max": 500,
+          "current": 500,
+          "tonics_needed": 2,
+          "mid_tonics_needed": 1
+        },
+        {
+          "step": "3 remove (equip the original accessory) at full",
+          "base": 400,
+          "effective_max": 400,
+          "current": 400,
+          "clamped_by": 100
+        },
+        {
+          "step": "4 re-equip Silver Earring",
+          "base": 400,
+          "effective_max": 500,
+          "current": 400
+        },
+        {
+          "step": "5 full restore (inn F8/F9 or Shelter)",
+          "base": 400,
+          "effective_max": 500,
+          "current": 500
+        },
+        {
+          "step": "6 one level-up in battle with earring equipped",
+          "base": 415,
+          "effective_max": 518,
+          "current": "battle-end current, unchanged by the level-up (<= 500); not predicted",
+          "effective_max_timing": {
+            "SNES": "record +3F stays 500 until the next menu entry recomputes it to 518; battle-internal max is already 500",
+            "DS": "record +08 committed as 518 during reward processing"
+          }
+        },
+        {
+          "step": "7 full restore after level-up",
+          "base": 415,
+          "effective_max": 518,
+          "current": 518
+        }
+      ],
+      "gold_earring_same_base": {
+        "effective_max": 600,
+        "after_level_up": 622
+      }
+    }
+  ],
+  "rounding_and_cap_rows": [
+    {
+      "base": 1,
+      "silver": 1,
+      "gold": 1
+    },
+    {
+      "base": 3,
+      "silver": 3,
+      "gold": 4
+    },
+    {
+      "base": 4,
+      "silver": 5,
+      "gold": 6
+    },
+    {
+      "base": 7,
+      "silver": 8,
+      "gold": 10
+    },
+    {
+      "base": 96,
+      "silver": 120,
+      "gold": 144
+    },
+    {
+      "base": 665,
+      "silver": 831,
+      "gold": 997
+    },
+    {
+      "base": 666,
+      "silver": 832,
+      "gold": 999
+    },
+    {
+      "base": 667,
+      "silver": 833,
+      "gold": 999
+    },
+    {
+      "base": 799,
+      "silver": 998,
+      "gold": 999
+    },
+    {
+      "base": 800,
+      "silver": 999,
+      "gold": 999
+    },
+    {
+      "base": 801,
+      "silver": 999,
+      "gold": 999
+    },
+    {
+      "base": 999,
+      "silver": 999,
+      "gold": 999
+    }
+  ],
+  "prior_evidence": {
+    "ds_prepared_fixture": "Crono 96 -> 120 with 300C (floor(96/4)=24) in data/character_progression_validation.json; prepared bag insertion, consistent with R1 but not natural acquisition."
+  },
+  "predeclared_native_tests": [
+    {
+      "test": "T1 equip",
+      "rules": [
+        "R1",
+        "R3"
+      ],
+      "procedure": "On each platform, with the earring in the bag and the wearer below full HP, equip it from the main menu; normal save; fresh reload.",
+      "expect": "base unchanged; effective max = silver(base); current unchanged; old accessory in bag, earring count -1."
+    },
+    {
+      "test": "T2 heal to full with Tonics/Mid Tonic",
+      "rules": [
+        "R7"
+      ],
+      "procedure": "Use Tonics or one Mid Tonic until full; save; reload.",
+      "expect": "current stops exactly at silver(base); the last item heals only the remainder."
+    },
+    {
+      "test": "T3 remove at full",
+      "rules": [
+        "R4"
+      ],
+      "procedure": "At current = silver(base), equip the original accessory; save; reload.",
+      "expect": "effective max = base; current = base (clamped by floor(base/4))."
+    },
+    {
+      "test": "T4 remove below base",
+      "rules": [
+        "R4"
+      ],
+      "procedure": "With current < base (after a battle), remove the earring; save; reload.",
+      "expect": "current unchanged."
+    },
+    {
+      "test": "T5 re-equip",
+      "rules": [
+        "R5"
+      ],
+      "procedure": "Re-equip after T3; save; reload.",
+      "expect": "effective max = silver(base); current = base."
+    },
+    {
+      "test": "T6 full restore",
+      "rules": [
+        "R6",
+        "R7"
+      ],
+      "procedure": "Rest at an inn (or use a Shelter at a save point) with the earring equipped; save; reload.",
+      "expect": "current = silver(base) for the wearer; other members at their own effective max."
+    },
+    {
+      "test": "T7 level-up",
+      "rules": [
+        "R8",
+        "R2"
+      ],
+      "procedure": "Win a battle that crosses one level threshold with the earring equipped. SNES: read 7E2603/7E2605/7E263F (Crono) before opening the menu and again after; DS: read record +0A/+10/+08. Then save and reload.",
+      "expect": "base += bracket gain; current unchanged by the level-up; saved effective max = silver(new base); SNES +3F lags until menu entry (read-only RAM check)."
+    },
+    {
+      "test": "T8 no double application",
+      "rules": [
+        "R2"
+      ],
+      "procedure": "After T7, open and close the menu twice, fight one more battle without levelling, save and reload.",
+      "expect": "base unchanged; effective max unchanged at silver(base)."
+    },
+    {
+      "test": "T9 converted parity",
+      "rules": [
+        "R1",
+        "R6",
+        "D1"
+      ],
+      "procedure": "Convert the T1/T6 native saves in each direction; reload; rest at an inn; save; reload.",
+      "expect": "destination effective max = silver(base) before and after the inn; current = effective max after the inn."
+    }
+  ],
+  "not_claimed": [
+    "Which inns, beds or Enertrons use F8 versus F9 (event scripts not scanned); Enertron behaviour is unverified",
+    "DS battle-internal max HP source and battle item clamping",
+    "Save-menu entry path on SNES running Menu_RecalcAllCharStats (inferred from the shared menu init)",
+    "Any use of event D5 on the Denadoro route",
+    "Current HP after any battle",
+    "Gold Earring availability before Denadoro"
+  ],
+  "verified_snes_listing_lines": 548,
+  "primary_spans": [
+    {
+      "binary": "snes",
+      "start": "0xc28839",
+      "end_exclusive": "0xc2885d",
+      "sha256": "3c2cfe44bc002b8aec76d7b5be678938b4d2e33d5bc749bd619ad8e1e2373d80",
+      "meaning": "Menu buffer load: 0x50-byte record copy to 7E9A90 (buffer+03 current, +05 base, +2A accessory)"
+    },
+    {
+      "binary": "snes",
+      "start": "0xc29137",
+      "end_exclusive": "0xc2916e",
+      "sha256": "0b5c974a7eff44ce29daa231d38f78deb9347c1bfe6f0401b8880b4eb880c9e9",
+      "meaning": "Menu_CommitComputedStats: record+03 := buffer current 9A93; record+36..+40 := 9B1C..9B26 (9B25 -> +3F effective max)"
+    },
+    {
+      "binary": "snes",
+      "start": "0xc2916e",
+      "end_exclusive": "0xc291db",
+      "sha256": "614a4c8d64a5895a82799415904905b5f17e7fa730ba9fefdb307190a97a510b",
+      "meaning": "Menu_ComputeEquippedStats: runs slot accumulators 3..0 then stat caps"
+    },
+    {
+      "binary": "snes",
+      "start": "0xc29261",
+      "end_exclusive": "0xc292f4",
+      "sha256": "5b222285efe5f93becd90c85b3fe9728868840a3606079140a79eaf3a58dc166",
+      "meaning": "Slot accumulators; accessory branch C29295..C292BE: eff = min(999, base + base>>2 [A0] or base>>1 [A1]); if eff < current then current := eff"
+    },
+    {
+      "binary": "snes",
+      "start": "0xc2926e",
+      "end_exclusive": "0xc29276",
+      "sha256": "d0888746f880503b4727c9a13d58ef334f51090db8fe65f849dece3adcd79030",
+      "meaning": "Slot dispatch table (index 3 = accessory C29295)"
+    },
+    {
+      "binary": "snes",
+      "start": "0xc299b2",
+      "end_exclusive": "0xc299ca",
+      "sha256": "96f272ad59db9c31e8d7b3226a7ced90d062ca0f6b306affb5c935be9f9de1c6",
+      "meaning": "Menu_RecalcAllCharStats: recompute+commit all seven records"
+    },
+    {
+      "binary": "snes",
+      "start": "0xc28124",
+      "end_exclusive": "0xc2813c",
+      "sha256": "5d9db138b4562ed9f182b9f2c5481d3822ad34c6101b2f084dd677eb857e035a",
+      "meaning": "Menu entry init reaches Menu_BuildItemInfoTables (which calls C299B2 at C29977)"
+    },
+    {
+      "binary": "snes",
+      "start": "0xc29969",
+      "end_exclusive": "0xc2997a",
+      "sha256": "c4970fdc90439ae1dcc9fca358195bdf395e0f5b602d0e3aa4b7eb9babff1cd1",
+      "meaning": "Menu_BuildItemInfoTables tail: JSR Menu_RecalcAllCharStats"
+    },
+    {
+      "binary": "snes",
+      "start": "0xc29cc1",
+      "end_exclusive": "0xc29ce4",
+      "sha256": "3ab5f7d17e45f88c787c4614751841970ec1912533cfba67b38b834348ccd403",
+      "meaning": "Main-menu equip confirm: old item to bag, new item into record, remove from bag"
+    },
+    {
+      "binary": "snes",
+      "start": "0xc2a64d",
+      "end_exclusive": "0xc2a656",
+      "sha256": "c62837223b7c7f4201de05b80a5fbddaccb49f8d786059dfb15191b0578a27f8",
+      "meaning": "Equip confirm redraw calls Menu_DrawCharDetailPanel"
+    },
+    {
+      "binary": "snes",
+      "start": "0xc2a22f",
+      "end_exclusive": "0xc2a24a",
+      "sha256": "2d0591642c82ce79d5e0a5073a612a38acb8feab4cad58aea3b6f92567f146dc",
+      "meaning": "Detail panel: reload record into buffer then Menu_CommitComputedStats"
+    },
+    {
+      "binary": "snes",
+      "start": "0xc2d792",
+      "end_exclusive": "0xc2d7bb",
+      "sha256": "635fa2bdb6b7b00466d58dbf9278886e8c3300dc9799f719097f92c6e61ae338",
+      "meaning": "Shop equip confirm then Menu_CommitComputedStats"
+    },
+    {
+      "binary": "snes",
+      "start": "0xc28c36",
+      "end_exclusive": "0xc28c75",
+      "sha256": "b3184360a38cf8b503e591b9e50cfc90debc971889e3c1749804a7a5c47470d6",
+      "meaning": "Party op dispatcher and jump table (op 6 = C28D05, op 7 = C28D45, op 10 = C28D8F)"
+    },
+    {
+      "binary": "snes",
+      "start": "0xc28d05",
+      "end_exclusive": "0xc28d45",
+      "sha256": "302776cda911afab50318c6b79ce0ecff074cb31e6bc05ee4e3a0f207441dcac",
+      "meaning": "Party op 6 over seven records; Party_RecalcCharHpBonus writes current +03 = min(999, base + bonus(+2A)); +3F untouched"
+    },
+    {
+      "binary": "snes",
+      "start": "0xc28d8f",
+      "end_exclusive": "0xc28e1e",
+      "sha256": "43619eb00595de771039ce2794f43868432c26c248c8ac8f0f5216bbe353d0e6",
+      "meaning": "Party op 10 (event D5 equip/strip) ends in Party_RecalcCharHpBonus: current refilled to base+bonus"
+    },
+    {
+      "binary": "snes",
+      "start": "0xc03e5c",
+      "end_exclusive": "0xc03e7f",
+      "sha256": "9fff8b3305d25225bd7c20c406c8d3dab4945d6d671d72b670d3d8787403359a",
+      "meaning": "Event opcodes F8 (ops 6 and 7), F9 (op 6), FA (op 7)"
+    },
+    {
+      "binary": "snes",
+      "start": "0xc03a68",
+      "end_exclusive": "0xc03a83",
+      "sha256": "cd0bc8981bd022f2794f66b8f3a2a089098aff2cdab0f4938b78a6bb82e700ee",
+      "meaning": "Event opcode D5 calls party op 10"
+    },
+    {
+      "binary": "snes",
+      "start": "0xc28e2d",
+      "end_exclusive": "0xc28eab",
+      "sha256": "c957b2f8b18d2246fb398420643c6dfcdcfda742400e0978d845b0552645e8ad",
+      "meaning": "Menu restore item apply; Item_ApplyHpRestore: amount (or +3F when full) capped 999, current := min(current + amount, +3F)"
+    },
+    {
+      "binary": "snes",
+      "start": "0xc28ecc",
+      "end_exclusive": "0xc28ef9",
+      "sha256": "8cb89b540fe820ef1a914ddb6fbea87852af5d9b02a74e9cbce5dea76707268c",
+      "meaning": "Fixed restore amount = (0DBF & 7F) * (0DC0 & 0F)"
+    },
+    {
+      "binary": "snes",
+      "start": "0xc2b0ab",
+      "end_exclusive": "0xc2b0fa",
+      "sha256": "2f8c9ef26eef76f85ae13c40b1650a5ffae00c72d0ccb85a3008366809a5577a",
+      "meaning": "Item use setup: 0DC0 = descriptor byte2 low nibble, 0F -> 40 (full)"
+    },
+    {
+      "binary": "snes",
+      "start": "0xc2b17f",
+      "end_exclusive": "0xc2b18b",
+      "sha256": "05bbeb6625e9c6d144d0a49c4e769af91777eea24824f3b3473df56238ef2244",
+      "meaning": "HP restore handler sets 0DBF = B2 (unit 50)"
+    },
+    {
+      "binary": "snes",
+      "start": "0xc2b1f8",
+      "end_exclusive": "0xc2b200",
+      "sha256": "c033d09f22e6c9019fb8512d81e7d4af6cbeea70623505048f9c6854c63b1a07",
+      "meaning": "Shelter handler: 0DBD = CA (HP+MP, whole party)"
+    },
+    {
+      "binary": "snes",
+      "start": "0xcc05d0",
+      "end_exclusive": "0xcc0600",
+      "sha256": "645446ccc26844400cdb38c8f649c4fec9e8af0741351853f521cbece393149c",
+      "meaning": "Consumable secondary descriptors BD..C8 (Tonic 80 80 01 32 ... Shelter 08 C2 0F 00)"
+    },
+    {
+      "binary": "snes",
+      "start": "0xcc055c",
+      "end_exclusive": "0xcc0564",
+      "sha256": "cd0250be3e9c7abb5751c06b9efcba8087187266e8972b86d8478c510bc18f0f",
+      "meaning": "Silver/Gold Earring secondary descriptors (no 7B00 stat effect bit 40)"
+    },
+    {
+      "binary": "snes",
+      "start": "0xc1fd27",
+      "end_exclusive": "0xc1fd53",
+      "sha256": "9375920bf8046c0805f4371dda6d6821bb070a2d3554aba69607f169b90f43d9",
+      "meaning": "Battle init: back up base max HP B316.. then FDB363 for three PCs"
+    },
+    {
+      "binary": "snes",
+      "start": "0xfdb363",
+      "end_exclusive": "0xfdb3eb",
+      "sha256": "9028cc7287275b3ae343722194ab79a6398de716240daa53f9b02a7c1b7aad21",
+      "meaning": "Battle work max HP (+05 copy) := min(999, base + base>>2 [A0] / base>>1 [A1])"
+    },
+    {
+      "binary": "snes",
+      "start": "0xc183bb",
+      "end_exclusive": "0xc183ff",
+      "sha256": "1563ad9e39f83ea0bcc358f26a509bd265e23d381f31573cefca6dc904d23990",
+      "meaning": "Victory: restore unboosted base, then XP/level-up, then commit records"
+    },
+    {
+      "binary": "snes",
+      "start": "0xc18423",
+      "end_exclusive": "0xc1843a",
+      "sha256": "4cb91f422bb588557d6e3b2a378ad32b2de360f7331cbba9b1926495ef892e7c",
+      "meaning": "Non-reward battle end also restores unboosted base"
+    },
+    {
+      "binary": "snes",
+      "start": "0xc1b442",
+      "end_exclusive": "0xc1b488",
+      "sha256": "db022f8c6940837fa2325dd6b0bbf8832ddd5919303dcbed590a5ffd49b930b2",
+      "meaning": "Commit first 0x50 battle bytes to live record (+3F copied through unchanged)"
+    },
+    {
+      "binary": "snes",
+      "start": "0xc1f871",
+      "end_exclusive": "0xc1f8b5",
+      "sha256": "fd064e1a24a1e50b2927217710585943064a15d8c5d53af6d6c02d162f737eee",
+      "meaning": "Level-up HP growth: base +05 += bracket gain, cap 999; current untouched"
+    },
+    {
+      "binary": "snes",
+      "start": "0xc1ecc7",
+      "end_exclusive": "0xc1ecdb",
+      "sha256": "b32a26ae64e1b2b756a597d412c324cf1a7e99c5d0ecfc3cbff78b173bd3454a",
+      "meaning": "Battle HP result clamped to boosted battle max"
+    },
+    {
+      "binary": "snes",
+      "start": "0xcc258a",
+      "end_exclusive": "0xcc25a2",
+      "sha256": "48040422ef0c4d1ad10d248912a163368201bfee8b6c82570f669231958f3cd8",
+      "meaning": "HP growth rows Crono/Marle/Lucca"
+    },
+    {
+      "binary": "arm9",
+      "start": "0x202b5e8",
+      "end_exclusive": "0x202b9a8",
+      "sha256": "c3add2ee752a64034396f69abcbaa256ab0cae03cb5d0c6cb21da3b01f5fd245",
+      "meaning": "Equipment stat compute: scratch+0 = base +10; accessory 300C: s + s>>2, 300D: s + s>>1; then cap 999"
+    },
+    {
+      "binary": "arm9",
+      "start": "0x202b7ac",
+      "end_exclusive": "0x202b824",
+      "sha256": "8f7365b65141502fc51db4759d8f884e01452685d6707d2c67b36120b2f43064",
+      "meaning": "Earring bonus and 999 cap core"
+    },
+    {
+      "binary": "arm9",
+      "start": "0x202b998",
+      "end_exclusive": "0x202b9a0",
+      "sha256": "0a476612a12ae3ac794742ea90a36eb34e8493ed1d3d5c0ef821a172bd900d92",
+      "meaning": "Literals 0x300C and 999"
+    },
+    {
+      "binary": "arm9",
+      "start": "0x202bdb4",
+      "end_exclusive": "0x202be5c",
+      "sha256": "1bd2ddf26dc10a9ec770509b595c398944c55885fc64bb500d658bdae2a9f86f",
+      "meaning": "Commit: set effective max from scratch, then re-set current through clamping setter"
+    },
+    {
+      "binary": "arm9",
+      "start": "0x202b208",
+      "end_exclusive": "0x202b244",
+      "sha256": "5ca5a02ef262ce995af6aed1a668363e3bcb5a9f1a11704808ba6e0a5b6e5d3d",
+      "meaning": "Effective max +08 setter: clamp 1..999"
+    },
+    {
+      "binary": "arm9",
+      "start": "0x202b244",
+      "end_exclusive": "0x202b274",
+      "sha256": "59d6d43bb626c54de451f1fe77487e6a7a3ed2227ca1a332f5e9bf6723411be7",
+      "meaning": "Current HP +0A setter: current := min(value, +08)"
+    },
+    {
+      "binary": "arm9",
+      "start": "0x202b334",
+      "end_exclusive": "0x202b348",
+      "sha256": "6e4bf62c7c7cc40956bb7e7d433bdc111b2e10b7962aa13a28207704d0c8ea04",
+      "meaning": "Effective max getter (+08)"
+    },
+    {
+      "binary": "arm9",
+      "start": "0x202b384",
+      "end_exclusive": "0x202b3ac",
+      "sha256": "5a12033b693c02677007ece328e191b7d9b12ebc686313ec0229c9a1a4862194",
+      "meaning": "Add to current HP (16-bit) then clamping setter"
+    },
+    {
+      "binary": "arm9",
+      "start": "0x202b550",
+      "end_exclusive": "0x202b598",
+      "sha256": "b3f1441c7c8402e6a25dfea1dde1421fe8f1720535467f47ddd0635acc208029",
+      "meaning": "Accessory setter (+38) then recompute and commit"
+    },
+    {
+      "binary": "arm9",
+      "start": "0x202bb54",
+      "end_exclusive": "0x202bba0",
+      "sha256": "6a5aa42f4fdda6069081fed4fe97e74fe97ae712fbe2eecc52fb8d990de4048f",
+      "meaning": "Stat recompute tail: compute and commit"
+    },
+    {
+      "binary": "arm9",
+      "start": "0x202bf50",
+      "end_exclusive": "0x202bfc0",
+      "sha256": "0c6243831615736eaa511e3212900d6ea8c455da5963b5dfce1a893b9f45863f",
+      "meaning": "Level-up HP growth: base +10 += gain, cap 999; current untouched"
+    },
+    {
+      "binary": "arm9",
+      "start": "0x205516e",
+      "end_exclusive": "0x2055186",
+      "sha256": "48040422ef0c4d1ad10d248912a163368201bfee8b6c82570f669231958f3cd8",
+      "meaning": "HP growth rows Crono/Marle/Lucca"
+    },
+    {
+      "binary": "arm9",
+      "start": "0x205feb4",
+      "end_exclusive": "0x205fee4",
+      "sha256": "645446ccc26844400cdb38c8f649c4fec9e8af0741351853f521cbece393149c",
+      "meaning": "Consumable descriptors 4001..400C"
+    },
+    {
+      "binary": "arm9",
+      "start": "0x2040338",
+      "end_exclusive": "0x2040348",
+      "sha256": "854d6a420f23af40b1c5e5c0daecbc4c3e7706cbc35f228e80e8f8f6a63ca37c",
+      "meaning": "Consumable descriptor lookup"
+    },
+    {
+      "binary": "overlay12",
+      "start": "0x213e9bc",
+      "end_exclusive": "0x213ea80",
+      "sha256": "5b9c6abb08d3bf5936a13a5711fd5656e94e3856c03fa25845b541a97eb27563",
+      "meaning": "Menu equip confirm dispatches slot setters (accessory -> 0202B550)"
+    },
+    {
+      "binary": "overlay12",
+      "start": "0x21338fc",
+      "end_exclusive": "0x21339ac",
+      "sha256": "d2e325e88e22ea32b5bdf928d237bddfd4399b2832b6e1aa59f797d03a125d37",
+      "meaning": "Restore amounts: n==F uses effective max +08, else n*unit"
+    },
+    {
+      "binary": "overlay12",
+      "start": "0x21339ac",
+      "end_exclusive": "0x2133b90",
+      "sha256": "2d62ba1919b6e7846910f171866ba9d1bddd0b67ef05f4cdc7720b578d1f3b7a",
+      "meaning": "Consumable effect builder (byte0 bit7 amount; bit3 Shelter full HP/MP)"
+    },
+    {
+      "binary": "overlay12",
+      "start": "0x2146968",
+      "end_exclusive": "0x2146a74",
+      "sha256": "c5bd54ee6012f0f220c7022e0498d7146c8f57349a568fcff25aecce21485efb",
+      "meaning": "Menu item apply: HP via 0202B384 add-and-clamp"
+    },
+    {
+      "binary": "overlay0",
+      "start": "0x21064e8",
+      "end_exclusive": "0x21066ac",
+      "sha256": "fdb3e8050aba17e5eb55d2079ad9df85cba0b90efa774e42e739401c853037a4",
+      "meaning": "Party op dispatcher (65816-style op*2 >> 1); case 6 -> 021069EC, 7 -> 02106A9C, 10 -> 02106D6C"
+    },
+    {
+      "binary": "overlay0",
+      "start": "0x21069ec",
+      "end_exclusive": "0x2106a74",
+      "sha256": "0777e1ad5e15c6b06ca66af4d749ee36b6df4152099067a497e791c1b38307bc",
+      "meaning": "Party op 6: for seven records current := stored effective max +08"
+    },
+    {
+      "binary": "overlay0",
+      "start": "0x2106a9c",
+      "end_exclusive": "0x2106b24",
+      "sha256": "c4609935448bc1f55377bb4b7dfd0d08e21d5ff543efc28796e2f295139e9c65",
+      "meaning": "Party op 7: MP restore"
+    },
+    {
+      "binary": "overlay0",
+      "start": "0x2106d6c",
+      "end_exclusive": "0x2106ec8",
+      "sha256": "4557f08d7a3e003bafec467abd2d6de83b95e3bdabad949c6ad5488001ea9668",
+      "meaning": "Party op 10: event equip/strip through slot setters (clamp only, no refill)"
+    },
+    {
+      "binary": "overlay4",
+      "start": "0x212f318",
+      "end_exclusive": "0x212f44c",
+      "sha256": "6d52f115d9437d771bb72f5abaf89e2eb92fbec20e3ff886f1133a1b62a1cfb2",
+      "meaning": "Event handlers F8/F9/FA (Thumb) set party ops 6/7"
+    },
+    {
+      "binary": "overlay4",
+      "start": "0x213f210",
+      "end_exclusive": "0x213f21c",
+      "sha256": "cb73549fd463b096337ca8570313a87f1fde7956e25f1d6f3aa3da7afd840e7a",
+      "meaning": "Event handler table entries F8/F9/FA"
+    },
+    {
+      "binary": "overlay3",
+      "start": "0x2130410",
+      "end_exclusive": "0x213058c",
+      "sha256": "3ad9b339a4cd90b3aa1d1c05af95733a9324b0109e374f90c38870dc23c9b903",
+      "meaning": "Battle reward level-up then 0202B9A8 recompute/commit"
+    },
+    {
+      "binary": "overlay3",
+      "start": "0x21433c4",
+      "end_exclusive": "0x21434d8",
+      "sha256": "9507252e1a80e94126bcbf110da26d9ab9662ac5f11a0cd53f6d44acd7181cba",
+      "meaning": "Battle writeback: current HP/MP etc. through setters; base/effective max not written"
+    }
+  ],
+  "status": "Predeclared static contract, frozen before any native earring play (the earring is not yet acquired on either platform). Runtime acceptance will be recorded separately.",
+  "builder": {
+    "path": "local-data/runtime-probe/hp-accessory-static-20260930/build_contract.py",
+    "note": "Ignored local helper that regenerates this contract from the local ROMs and decoded DS arm9."
+  }
+}

@@ -107,7 +107,8 @@
       "existing_evidence": [
         "Static evidence identifies Silver/Gold Earring +25%/+50% and effective cap999.",
         "The DS Silver Earring96\u2192120 probe used a manually inserted bag item; it is a prepared fixture, not natural acquisition or converted acceptance.",
-        "September 29 acquisition feasibility: only Silver Earring (SNES A0 / DS 300C) and Gold Earring (A1 / 300D) change maximum HP in the inspected SNES equipment routine. Each has exactly one ordinary treasure record in the SNES and DS tables: Silver Earring on Denadoro North Face (600 A.D.) and Gold Earring in the Arris Dome sealed room (2300 A.D.); no SNES shop sells either and the only SNES enemy source is a Synchrite Charm. No native save on either platform reaches these areas; the furthest native saves are at the first prison parcel. Story prerequisites, event-script gifts, DS shops and DS enemy tables were not verified."
+        "September 29 acquisition feasibility: only Silver Earring (SNES A0 / DS 300C) and Gold Earring (A1 / 300D) change maximum HP in the inspected SNES equipment routine. Each has exactly one ordinary treasure record in the SNES and DS tables: Silver Earring on Denadoro North Face (600 A.D.) and Gold Earring in the Arris Dome sealed room (2300 A.D.); no SNES shop sells either and the only SNES enemy source is a Synchrite Charm. No native save on either platform reaches these areas; the furthest native saves are at the first prison parcel. Story prerequisites, event-script gifts, DS shops and DS enemy tables were not verified.",
+        "September30 predeclared static contract (both platforms, frozen before play): effective max = min(999, base + floor(base/4)) for Silver, + floor(base/2) for Gold, recomputed from the unboosted base; equip leaves current HP; removal clamps current to the new max; inn events F8/F9 fill to the boosted max (SNES recomputes, DS copies the stored effective max); nine native tests T1-T9 are declared."
       ],
       "next_experiment": "After native campaign advancement reaches Denadoro on both platforms, acquire the Silver Earring there; equip, heal, remove it and reload on native and converted controls. Near-cap behavior is a separate scenario.",
       "acceptance": [
@@ -119,7 +120,8 @@
         "Ordinary native earring acquisition",
         "Separate near-cap native fixture"
       ],
-      "status": "open"
+      "status": "open",
+      "static_contract": "data/hp_accessory_static_evidence.json"
     },
     {
       "id": "equipment-bag-accounting",

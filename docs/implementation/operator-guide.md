@@ -22,7 +22,8 @@ Run `uv sync` from the repository root first; Python 3.13 or newer is required. 
 below are placeholders and all slot numbers are **1-based, from 1 through 3**.
 Use raw SNES `.srm` and DS `.sav` saves. The forward command also accepts a
 DeSmuME `.dsv` template and preserves its wrapper by default. The reverse command
-expects a raw DS save.
+expects a raw DS save. It does not detect or validate a `.dsv` wrapper; it reads
+the raw image at the start of the file.
 
 Choose a destination template whose story/location you want to retain. Preview
 with the same profile you intend to use for the write:
@@ -155,7 +156,8 @@ these fields.
 High-value fields:
 
 - `status`: `ok`, `warning`, or `error`
-- `meta`: source/target format, target profile, source slot, target slot
+- `meta`: source/target format, target profile, source slot, target slot. Report
+  slots are zero-based, so CLI slot `1` appears as `0`.
 - `outcome_summary`: concise grouped summary of what transferred, what stayed preserved, what remains blocked, and the current continuation posture
 - `sidecar_recommendation`: whether the plan recommends a lossy sidecar, which filename suffix it expects, and which payload sections would be needed
 - `sidecar`, `sidecar_written`: restorable values captured, restorations applied, and sidecar files read or written; see [restoration sidecars](#restoration-sidecars)
@@ -203,7 +205,8 @@ inspect exact planner output without forcing users to read raw internals first.
 
 A `trusted` continuation label describes the catalog and parser policy, not a
 completed gameplay certification. Post-write `template_band_validation` can be
-`matches_template`, `shifted`, or `unknown`. It is absent on dry runs. An unknown
+`matches_template`, `shifted`, or `unknown`. It is `null` on dry runs and reverse
+runs. An unknown
 band does not imply that DS parsing failed; the decoded map/position may simply
 fall outside the supported classification model.
 
@@ -215,7 +218,9 @@ and `sidecar.output_path` do. Review reported losses directly. For policy flags 
 
 Auto-selection is useful when the curated DS save files already exist locally.
 The repository ships catalog metadata, **not those save payloads**. A fresh clone
-can use the manual commands above with the user's own saves. See the
+can use the manual commands above with the user's own saves. Catalog paths
+resolve from the working directory; without the payloads, `auto-snes-to-ds`
+exits `2` with a missing-file error. See the
 [template catalog](template-catalog.md) for available anchors and their limits.
 
 ```sh
@@ -288,7 +293,9 @@ uv run ct-convert batch-auto-snes-to-ds \
 The command validates the fixture manifest, runs the same curated-template
 auto-selection path for each occupied SNES raw slot, and writes one aggregate
 JSON report. Each entry records the inferred source band, selected template,
-template compatibility, outcome summary, and any per-slot failure.
+template compatibility, outcome summary, and any per-slot failure. The command
+exits `1` when any entry fails, after still writing the report. Template paths
+resolve from the working directory unless `--template-root` is given.
 
 Batch mode is intentionally dry-run-only for now. Real output fan-out still
 needs an explicit output directory and naming policy before it should write

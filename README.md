@@ -57,7 +57,7 @@ uv run ct-convert ds-to-snes \
 ```
 
 Forward DS templates may be raw `.sav` or DeSmuME `.dsv`; reverse input must be
-raw DS save bytes. For an isolated CLI
+raw DS save bytes (the reverse command does not detect `.dsv` wrappers). For an isolated CLI
 installation from this checkout, run `uv tool install .` and use `ct-convert`
 directly. Automatic template selection requires a separate local fixture catalog;
 see the [operator guide](docs/implementation/operator-guide.md).

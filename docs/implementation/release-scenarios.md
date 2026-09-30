@@ -25,7 +25,8 @@ usage remains in the [operator guide](operator-guide.md).
   string is logged, and the build prints no Git line. Some early-arc cat and fair
   branches ran re-signed copies or the older build.
 - Slots are 1-based. Inputs are raw `.srm` and `.sav` files; a `.dsv` wrapper is
-  accepted only as a forward template.
+  supported only as a forward template. Reverse conversion does not detect a
+  wrapper; it reads the raw image at the start of the file.
 - The selected DS slot must have a valid checksum. The SNES template needs valid
   checksums in all three slots.
 - Story, location, keys and party availability come from the template unless an
@@ -125,3 +126,17 @@ Their `ancestry` links are listed under `provenance_case_fields`: the checker
 confirms that each names an opposite-direction case but cannot prove the
 gameplay route. Any other recorded field appears under `unchecked_case_fields`.
 A pass reproduces byte comparisons only; it does not replay gameplay.
+
+## Clean-environment audit
+
+[clean_environment_audit.json](../../data/clean_environment_audit.json) records
+the September 30 audit at commit `56ba9c8`. It covers a fresh clone, an
+isolated `uv tool install .` and the built wheel in a new venv. Every command
+in the README and [operator guide](operator-guide.md) was run against recorded
+saves from another checkout's `local-data/`. Each entry gives the source doc
+lines, the exit code and whether the documented behavior held. The audit fixed
+three mismatches: CLI help that presented auto-selection as the primary
+workflow, the claim that reverse conversion rejects `.dsv` input, and two report
+field descriptions. It also documented the batch exit status and how catalog
+paths resolve. Nothing needed a ROM or emulator. This is macOS arm64 evidence
+only and does not cover gameplay.

@@ -104,6 +104,9 @@ contain the publishable map and expectations.
 - [Household native pairing](household-native-pairing-validation.md): SNES
   first cat and first gate-enabled update, DS count 1 → 2, 20 gate-enabled
   updates matching the formula, the shared random table and its map-load reseed.
+- [Household transport](household-transport-validation.md): converted food-cap
+  and won-cat households in both directions, fair-entry updates, a repeat prize
+  and actual game-written returns.
 - [Native early-party learning](../../data/early_party_learning_controls.json):
   original ordinary learning/use controls with fresh pre/post reloads.
 - [Native equipment controls](../../data/early_party_equipment_controls.json):

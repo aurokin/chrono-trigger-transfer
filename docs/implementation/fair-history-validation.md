@@ -347,6 +347,9 @@ save and fresh reload retain count one and 97 food, with only the established
 eight DS character differences. The combined household reload manifest now
 passes 21 cases. This single positive DS transition does not establish paired
 population behavior, population 16, endings or converted household acceptance.
+Later native pairing and converted-household blocks are recorded in
+[household native pairing](household-native-pairing-validation.md) and
+[household transport](household-transport-validation.md).
 
 ## Remaining acceptance
 

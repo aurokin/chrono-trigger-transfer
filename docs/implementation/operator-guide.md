@@ -528,8 +528,9 @@ saves, suspended scenes and later campaign states remain outside this contract.
 ## Experimental household
 
 `chrono_trigger.ds.household_experimental` and
-`chrono_trigger.snes.household_experimental` are experimental and not yet
-accepted in gameplay. With an explicit template they copy the source's cat
+`chrono_trigger.snes.household_experimental` are experimental. Converted
+households from the recorded families are accepted in play, within the limits in
+the [household validation](household-transport-validation.md). With an explicit template they copy the source's cat
 count, prize/won-cat flags, clone flags and Cat Food (events `53/5D/5E/5F`) as
 one unit, on top of the source-exact inventory profile. Only the recorded
 native fair saves listed in `data/household_transport_model.json` are admitted as
@@ -543,7 +544,7 @@ Clone revival route (`7C&01`, `14F&01` or the Clone key) in either save, a templ
 saved inside the fair, or an incomplete player-state transfer. It cannot be
 combined with checkpoint, cat/candy or Silver Points profiles; Silver Points and
 story stay with the template. See the
-[mapping matrix](../overview/mapping-matrix.md#experimental-household-gameplay-acceptance-pending).
+[mapping matrix](../overview/mapping-matrix.md#experimental-household).
 
 ## Offline inventory fixture validation
 

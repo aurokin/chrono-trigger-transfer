@@ -30,7 +30,7 @@ with the [DS adapter](../../src/saveconv/games/chrono_trigger/adapters/ds.py) an
 | Character names (7) | `0x5B0 + i*6` | `0x0C98 + i*16` | Implemented | Five SNES glyphs plus a terminator / ten Shift_JIS bytes; preserve individual unrepresentable template names with explicit loss |
 | Epoch name | `0x5B0 + 7*6` | `0x0D08` | Implemented | Treat as separate name field on DS |
 | Silver Points | `0x655` (u8) | `0x027A` (u8) | Default preservation; experimental transfer | Separate `silver_points_experimental` profiles own this byte only between reviewed early-fair world-save families, with complete player transfer and matching household state |
-| Cat Food | `0x662` (u8) | `0x0287` (u8) | Default preservation; experimental transfer | Only the opt-in `household_experimental` profiles write it, together with events `53/5D/5E`; gameplay acceptance pending |
+| Cat Food | `0x662` (u8) | `0x0287` (u8) | Default preservation; experimental transfer | Only the opt-in `household_experimental` profiles write it, together with events `53/5D/5E`, between recorded families |
 | Character level | `+0x12` (u8) | `+0x19` (u8) | Implemented | No level-copy field; prior interpretation overwrote MP |
 | Character current HP | `+0x03` (u16le) | `+0x0A` (u16le) | Implemented | Current HP only |
 | Character base max HP | `+0x05` (u16le) | `+0x10` (u16le) | Implemented | Growth input before equipment bonuses |
@@ -297,7 +297,7 @@ states. Native cap/spend controls and both actual return orders are recorded in
 [Silver Points validation](../implementation/silver-points-transport-validation.md).
 Cat Food's separately observed native cap does not grant conversion ownership.
 
-## Experimental household (gameplay acceptance pending)
+## Experimental household
 
 `chrono_trigger.ds.household_experimental` and
 `chrono_trigger.snes.household_experimental` add one `household` group to the
@@ -324,8 +324,13 @@ failed player-state plan. Silver Points, trial choices, keys, story and location
 stay with the template. The guards follow the
 [static census](../../data/household_consumer_static_evidence.json); four
 file-only cases in `data/household_transport_cases.json` pass the offline checker.
-No converted household has been played, so later fair-entry updates, house
-displays and ending consumers remain unverified.
+Converted households are accepted in play for protocols B and C, including
+actual game-written returns: house displays, fair-entry updates against the
+formula, a repeat 40-point prize at the food cap and 17 fresh reloads
+([validation](../implementation/household-transport-validation.md)). Only the
+immediate game-written saves remain admitted sources. First prizes, the Clone
+exchange, population 16, the empty-bowl branch and ending consumers remain
+unverified.
 
 ## DS → SNES boundary
 

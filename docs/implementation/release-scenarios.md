@@ -44,6 +44,7 @@ usage remains in the [operator guide](operator-guide.md).
 | Cathedral checkpoint | `ds.cathedral_experimental` / `snes.cathedral_experimental` | Recorded SNES pre-organ, post-organ, `post_organ_return`; DS native post-organ and corrected `post_organ_treasure_return`; original pre-Frog destination | Counter `0x15`, organ state, three pickup bits, roster, joined mask, X/Y `(25,35)` | None accepted; coupled losses reject output | [Cathedral](cathedral-checkpoint-validation.md) |
 | Rescue checkpoint | `ds.rescue_experimental` / `snes.rescue_experimental` | Recorded post-farewell, pre-Marle `0x1C` sources at `(35,26)`; original pre-Frog targets | Counter `0x1C`, farewell/latch/conveyor/puzzle bits, pickups, roster, joined mask, X/Y | None accepted | [Rescue](rescue-progression-evidence.md) |
 | Cat/candy history | `ds.cat_candy_experimental` / `snes.cat_candy_experimental` | Four exact reviewed post-Marle fingerprints, as source and as target | Two cat-history bits and the candy complaint/testimony bits | Whole-second time; DS full-width names return as ASCII unless the bound sidecar restores them; other losses reject | [Cat/candy](cat-candy-transport-validation.md) |
+| Fair household | `ds.household_experimental` / `snes.household_experimental` | Six recorded native early-fair world-save families and their immediate game-written saves | Cat count, prize dolls/won cat, clones and Cat Food (events `53/5D/5E/5F`) as one unit | None accepted; failed guards reject output | [Household](household-transport-validation.md) |
 | Silver Points | `ds.silver_points_experimental` / `snes.silver_points_experimental` | Reviewed story `08`, map `1F0` world saves; balance 0–200; matching household bytes | Silver Points byte | None accepted | [Currency](silver-points-transport-validation.md) |
 
 All profile IDs above carry the `chrono_trigger.` prefix. Every experimental
@@ -80,9 +81,6 @@ Not advertised:
   party.
 - `snes.safe_v1` is a no-write scaffold.
 - `snes.report_v1` is the write-free report profile.
-- `ds.household_experimental` / `snes.household_experimental` transfer the fair
-  household bytes between recorded native families only; gameplay acceptance is
-  pending and only file-only cases exist.
 
 ## Excluded boundaries
 
@@ -92,7 +90,7 @@ Not advertised:
 - Later recruitment and travel, prison escape, future eras, later campaign
   packages, optional histories and repeated switches through an ending.
 - Cat Food, cat population, prizes and other household writes outside the
-  unadvertised household profiles.
+  household profiles' recorded families.
 - All eleven character behavior families remain open. This includes HP
   accessories, which need native play to Denadoro Mountains first.
 - Party membership changes under default profiles.

@@ -1,0 +1,2701 @@
+{
+ "version": 1,
+ "scope": "Fresh-process reloads of converted household saves (CT-021 protocols B/C and actual returns): each frozen game-written save against the regions captured by a new process after boot. Gameplay, conversion and ancestry are recorded in data/household_runtime_validation.json.",
+ "expectation_policy": "DS character exceptions are only the eight exact triples already reviewed in data/fair_resources_reload_cases.json and the other DS reload manifests; they are declared only where the observed triples equal them exactly. Every other region is exact. No expectations are inferred from these candidate captures.",
+ "cases": [
+  {
+   "id": "household-B-fwd-ds-02-fresh-reload",
+   "format": "ds-raw",
+   "save": {
+    "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-fwd-ds-01/frozen/immediate-save.sav",
+    "sha256": "221a98ef29f6ad2cc7a36a46a944fa876283e7a3b36f7a8d9085fbbe2c8e30f5",
+    "slot": 1
+   },
+   "regions": [
+    {
+     "name": "events",
+     "slot_offset": 552,
+     "ram_address": 1835008,
+     "length": 512,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-fwd-ds-02/captures/boot-0/events.bin",
+      "sha256": "47dee8f154cbced854470ce028a9ddf80ab359be62168f200a50f1770512876c"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "locals",
+     "slot_offset": 40,
+     "ram_address": 1835520,
+     "length": 512,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-fwd-ds-02/captures/boot-0/locals.bin",
+      "sha256": "8112dd8169a9dd61795bf8fa5551d3c9a6e9f6828f9ffea6a9b66194bbaebb68"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "location_primary",
+     "slot_offset": 1064,
+     "ram_address": 467104,
+     "length": 5,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-fwd-ds-02/captures/boot-0/location_primary.bin",
+      "sha256": "3d2b893409e9a1275c1da4f693c60bfa023f86e1e1eca05430295e42c287442d"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "location_secondary",
+     "slot_offset": 1070,
+     "ram_address": 467122,
+     "length": 5,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-fwd-ds-02/captures/boot-0/location_secondary.bin",
+      "sha256": "7d30b1d63d860453c32f039fbb45579fcd584c2abbfd15433fd0c023d06206f5"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "location_tertiary",
+     "slot_offset": 1076,
+     "ram_address": 467128,
+     "length": 5,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-fwd-ds-02/captures/boot-0/location_tertiary.bin",
+      "sha256": "fb967ea4cbc7a7c7b7efd5363171dfaf461457b5e5dbe060a827d97805056787"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "roster_joined",
+     "slot_offset": 3384,
+     "ram_address": 471536,
+     "length": 10,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-fwd-ds-02/captures/boot-0/roster_joined.bin",
+      "sha256": "7581dd8ff804fbe519ec074484a3e9ee0f0a5a0d21c4df2e98f0936fdee94e73"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "inventory",
+     "slot_offset": 1788,
+     "ram_address": 469940,
+     "length": 1388,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-fwd-ds-02/captures/boot-0/inventory.bin",
+      "sha256": "2124f4fe0fe99973129aad78acc9dffb25097147122f41a932fd262ad749353b"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "gold",
+     "slot_offset": 3396,
+     "ram_address": 471548,
+     "length": 4,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-fwd-ds-02/captures/boot-0/gold.bin",
+      "sha256": "5a667734987b65ef5c4d07bf176148504bcf8378a5a1a0e23a7fa2c1121cc143"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "characters",
+     "slot_offset": 1116,
+     "ram_address": 469268,
+     "length": 672,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-fwd-ds-02/captures/boot-0/characters.bin",
+      "sha256": "995b3eebe30ffda850b8cc1af70b1df3a9f6c5bb1fc171763021cf713187cf09"
+     },
+     "expected_differences": [
+      {
+       "offset": 7,
+       "saved": 104,
+       "runtime": 0
+      },
+      {
+       "offset": 26,
+       "saved": 153,
+       "runtime": 0
+      },
+      {
+       "offset": 27,
+       "saved": 119,
+       "runtime": 0
+      },
+      {
+       "offset": 94,
+       "saved": 104,
+       "runtime": 0
+      },
+      {
+       "offset": 95,
+       "saved": 85,
+       "runtime": 0
+      },
+      {
+       "offset": 103,
+       "saved": 134,
+       "runtime": 0
+      },
+      {
+       "offset": 122,
+       "saved": 146,
+       "runtime": 0
+      },
+      {
+       "offset": 123,
+       "saved": 23,
+       "runtime": 0
+      }
+     ]
+    },
+    {
+     "name": "names",
+     "slot_offset": 3224,
+     "ram_address": 471376,
+     "length": 112,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-fwd-ds-02/captures/boot-0/names.bin",
+      "sha256": "156144b92611aa364bfcb367107b383fe41192bfa3ebc06f1c2e1be31a0c2198"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "techs",
+     "slot_offset": 3176,
+     "ram_address": 471328,
+     "length": 44,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-fwd-ds-02/captures/boot-0/techs.bin",
+      "sha256": "7d1d231cfed59cf3ea9fcf91c61ed4e06212bcbf50c35adc22f38b335b5adfaa"
+     },
+     "expected_differences": []
+    }
+   ],
+   "evidence": {
+    "session": "local-data/runtime-probe/ct021-converted-household-20260930/B-fwd-ds-02",
+    "capture": {
+     "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-fwd-ds-02/captures/boot-0/capture.json",
+     "sha256": "76639a1e002fa10aaa3a671110b321170b86c98d8a3a882a8cf9d6459941d609"
+    },
+    "parent_session": "local-data/runtime-probe/ct021-converted-household-20260930/B-fwd-ds-01",
+    "parent_frozen_label": "immediate-save",
+    "harness_comparison": {
+     "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-fwd-ds-02/comparisons/boot-0-vs-221a98ef29f6-slot1.json",
+     "sha256": "09dcb9433f9884855fae557e1dccf0c571d7717094684cd2f6814cc6e013fe6d"
+    }
+   }
+  },
+  {
+   "id": "household-B-fwd-ds-03-fresh-reload",
+   "format": "ds-raw",
+   "save": {
+    "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-fwd-ds-02/frozen/after-bekkler-save.sav",
+    "sha256": "1b6e5c2665b35145b1d990426306ab14182ca288f7c211738d7b2e222b667536",
+    "slot": 1
+   },
+   "regions": [
+    {
+     "name": "events",
+     "slot_offset": 552,
+     "ram_address": 1835008,
+     "length": 512,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-fwd-ds-03/captures/boot-0/events.bin",
+      "sha256": "81e7b6487758da17170d35bc46671ed9fef2827d44720e37c4576bc6ae6ad433"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "locals",
+     "slot_offset": 40,
+     "ram_address": 1835520,
+     "length": 512,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-fwd-ds-03/captures/boot-0/locals.bin",
+      "sha256": "43ab0a787c6174d0fe81261b3ff6964560568923c1db42f6153cafd3605a20e5"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "location_primary",
+     "slot_offset": 1064,
+     "ram_address": 467104,
+     "length": 5,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-fwd-ds-03/captures/boot-0/location_primary.bin",
+      "sha256": "3d2b893409e9a1275c1da4f693c60bfa023f86e1e1eca05430295e42c287442d"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "location_secondary",
+     "slot_offset": 1070,
+     "ram_address": 467122,
+     "length": 5,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-fwd-ds-03/captures/boot-0/location_secondary.bin",
+      "sha256": "7d30b1d63d860453c32f039fbb45579fcd584c2abbfd15433fd0c023d06206f5"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "location_tertiary",
+     "slot_offset": 1076,
+     "ram_address": 467128,
+     "length": 5,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-fwd-ds-03/captures/boot-0/location_tertiary.bin",
+      "sha256": "fb967ea4cbc7a7c7b7efd5363171dfaf461457b5e5dbe060a827d97805056787"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "roster_joined",
+     "slot_offset": 3384,
+     "ram_address": 471536,
+     "length": 10,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-fwd-ds-03/captures/boot-0/roster_joined.bin",
+      "sha256": "7581dd8ff804fbe519ec074484a3e9ee0f0a5a0d21c4df2e98f0936fdee94e73"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "inventory",
+     "slot_offset": 1788,
+     "ram_address": 469940,
+     "length": 1388,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-fwd-ds-03/captures/boot-0/inventory.bin",
+      "sha256": "2124f4fe0fe99973129aad78acc9dffb25097147122f41a932fd262ad749353b"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "gold",
+     "slot_offset": 3396,
+     "ram_address": 471548,
+     "length": 4,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-fwd-ds-03/captures/boot-0/gold.bin",
+      "sha256": "5a667734987b65ef5c4d07bf176148504bcf8378a5a1a0e23a7fa2c1121cc143"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "characters",
+     "slot_offset": 1116,
+     "ram_address": 469268,
+     "length": 672,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-fwd-ds-03/captures/boot-0/characters.bin",
+      "sha256": "995b3eebe30ffda850b8cc1af70b1df3a9f6c5bb1fc171763021cf713187cf09"
+     },
+     "expected_differences": [
+      {
+       "offset": 7,
+       "saved": 104,
+       "runtime": 0
+      },
+      {
+       "offset": 26,
+       "saved": 153,
+       "runtime": 0
+      },
+      {
+       "offset": 27,
+       "saved": 119,
+       "runtime": 0
+      },
+      {
+       "offset": 94,
+       "saved": 104,
+       "runtime": 0
+      },
+      {
+       "offset": 95,
+       "saved": 85,
+       "runtime": 0
+      },
+      {
+       "offset": 103,
+       "saved": 134,
+       "runtime": 0
+      },
+      {
+       "offset": 122,
+       "saved": 146,
+       "runtime": 0
+      },
+      {
+       "offset": 123,
+       "saved": 23,
+       "runtime": 0
+      }
+     ]
+    },
+    {
+     "name": "names",
+     "slot_offset": 3224,
+     "ram_address": 471376,
+     "length": 112,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-fwd-ds-03/captures/boot-0/names.bin",
+      "sha256": "156144b92611aa364bfcb367107b383fe41192bfa3ebc06f1c2e1be31a0c2198"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "techs",
+     "slot_offset": 3176,
+     "ram_address": 471328,
+     "length": 44,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-fwd-ds-03/captures/boot-0/techs.bin",
+      "sha256": "7d1d231cfed59cf3ea9fcf91c61ed4e06212bcbf50c35adc22f38b335b5adfaa"
+     },
+     "expected_differences": []
+    }
+   ],
+   "evidence": {
+    "session": "local-data/runtime-probe/ct021-converted-household-20260930/B-fwd-ds-03",
+    "capture": {
+     "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-fwd-ds-03/captures/boot-0/capture.json",
+     "sha256": "693dea63b30cef47a2c7892f9bebb9b543f430ac2aad8f0a1284ca083aa80743"
+    },
+    "parent_session": "local-data/runtime-probe/ct021-converted-household-20260930/B-fwd-ds-02",
+    "parent_frozen_label": "after-bekkler-save",
+    "harness_comparison": {
+     "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-fwd-ds-03/comparisons/boot-0-vs-1b6e5c2665b3-slot1.json",
+     "sha256": "4a47542f9b36a4cd2079140660b5db758b334a2956055775ddfaf2f3b8100003"
+    }
+   }
+  },
+  {
+   "id": "household-B-rev-snes-02-fresh-reload",
+   "format": "snes-raw",
+   "save": {
+    "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-rev-snes-01/frozen/immediate-save.srm",
+    "sha256": "8b2498de8bb34679bd131ec11d91377ba3e0a8385802c356dfae5667600829ac",
+    "slot": 1
+   },
+   "regions": [
+    {
+     "name": "location",
+     "slot_offset": 1523,
+     "ram_address": 256,
+     "length": 16,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-rev-snes-02/captures/boot-0/location.bin",
+      "sha256": "8866954e26d77c69a480b7ee2a2bea9a4579dd4a75d4571ff5a88859d6acdffc"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "inventory",
+     "slot_offset": 0,
+     "ram_address": 9216,
+     "length": 512,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-rev-snes-02/captures/boot-0/inventory.bin",
+      "sha256": "caf34b954358bb58fb40a196df3812a7fabbe79deb0394e548b3860c1b74152e"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "characters",
+     "slot_offset": 512,
+     "ram_address": 9728,
+     "length": 560,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-rev-snes-02/captures/boot-0/characters.bin",
+      "sha256": "4a71844cfcb7e2c6a0e6cace99d26b957ac17eb5e25c7a0aedaa7cb1972c2122"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "roster",
+     "slot_offset": 1408,
+     "ram_address": 10624,
+     "length": 9,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-rev-snes-02/captures/boot-0/roster.bin",
+      "sha256": "401b2229d3c5b2975746298494bcf7b4f288675ad509e439b70d7344bc05bb8e"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "joined",
+     "slot_offset": 1455,
+     "ram_address": 10671,
+     "length": 1,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-rev-snes-02/captures/boot-0/joined.bin",
+      "sha256": "e4ff5e7d7a7f08e9800a3e25cb774533cb20040df30b6ba10f956f9acd0eb3f7"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "events",
+     "slot_offset": 1539,
+     "ram_address": 65536,
+     "length": 512,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-rev-snes-02/captures/boot-0/events.bin",
+      "sha256": "9fd9482c3032abdf003e42758b23dce5e888c1e237fb4f04bd0fb78dca1e8827"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "gold",
+     "slot_offset": 1504,
+     "ram_address": 11347,
+     "length": 3,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-rev-snes-02/captures/boot-0/gold.bin",
+      "sha256": "48f684fb5b6022b5c83a9f68ee78e1598d2a512ce7fd6be8c4b9500c37222fd2"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "names",
+     "slot_offset": 1456,
+     "ram_address": 11299,
+     "length": 48,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-rev-snes-02/captures/boot-0/names.bin",
+      "sha256": "c5ee6abae92a2eeda5e5dcd57152a35d1762963f2146a05bcaed47c04fb46663"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "techs",
+     "slot_offset": 1072,
+     "ram_address": 10288,
+     "length": 44,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-rev-snes-02/captures/boot-0/techs.bin",
+      "sha256": "7d1d231cfed59cf3ea9fcf91c61ed4e06212bcbf50c35adc22f38b335b5adfaa"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "save_count",
+     "slot_offset": 1436,
+     "ram_address": 10652,
+     "length": 1,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-rev-snes-02/captures/boot-0/save_count.bin",
+      "sha256": "ef6cbd2161eaea7943ce8693b9824d23d1793ffb1c0fca05b600d3899b44c977"
+     },
+     "expected_differences": []
+    }
+   ],
+   "evidence": {
+    "session": "local-data/runtime-probe/ct021-converted-household-20260930/B-rev-snes-02",
+    "capture": {
+     "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-rev-snes-02/captures/boot-0/capture.json",
+     "sha256": "72a82f270bf462fc47d0d859cb6dc829dcf1fa8e3ab082019de0c1c51a71e68f"
+    },
+    "parent_session": "local-data/runtime-probe/ct021-converted-household-20260930/B-rev-snes-01",
+    "parent_frozen_label": "immediate-save",
+    "harness_comparison": {
+     "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-rev-snes-02/comparisons/boot-0-vs-8b2498de8bb3-slot1.json",
+     "sha256": "40fbdcf00d641ca6a508a5ad19b4019918f50424802c65f595e91e4dc96e437a"
+    }
+   }
+  },
+  {
+   "id": "household-B-rev-snes-03-fresh-reload",
+   "format": "snes-raw",
+   "save": {
+    "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-rev-snes-02/frozen/after-bekkler-save.srm",
+    "sha256": "5c1ae20946f58a56e43e2cb1c3f5bb09ace8855fa1f7dad705d4041621940358",
+    "slot": 1
+   },
+   "regions": [
+    {
+     "name": "location",
+     "slot_offset": 1523,
+     "ram_address": 256,
+     "length": 16,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-rev-snes-03/captures/boot-0/location.bin",
+      "sha256": "8866954e26d77c69a480b7ee2a2bea9a4579dd4a75d4571ff5a88859d6acdffc"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "inventory",
+     "slot_offset": 0,
+     "ram_address": 9216,
+     "length": 512,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-rev-snes-03/captures/boot-0/inventory.bin",
+      "sha256": "caf34b954358bb58fb40a196df3812a7fabbe79deb0394e548b3860c1b74152e"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "characters",
+     "slot_offset": 512,
+     "ram_address": 9728,
+     "length": 560,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-rev-snes-03/captures/boot-0/characters.bin",
+      "sha256": "4a71844cfcb7e2c6a0e6cace99d26b957ac17eb5e25c7a0aedaa7cb1972c2122"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "roster",
+     "slot_offset": 1408,
+     "ram_address": 10624,
+     "length": 9,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-rev-snes-03/captures/boot-0/roster.bin",
+      "sha256": "401b2229d3c5b2975746298494bcf7b4f288675ad509e439b70d7344bc05bb8e"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "joined",
+     "slot_offset": 1455,
+     "ram_address": 10671,
+     "length": 1,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-rev-snes-03/captures/boot-0/joined.bin",
+      "sha256": "e4ff5e7d7a7f08e9800a3e25cb774533cb20040df30b6ba10f956f9acd0eb3f7"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "events",
+     "slot_offset": 1539,
+     "ram_address": 65536,
+     "length": 512,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-rev-snes-03/captures/boot-0/events.bin",
+      "sha256": "3c9e69f45d770fba1ea544b5033fd6d661f50d1da694b92f16c0eef0623e5a71"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "gold",
+     "slot_offset": 1504,
+     "ram_address": 11347,
+     "length": 3,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-rev-snes-03/captures/boot-0/gold.bin",
+      "sha256": "48f684fb5b6022b5c83a9f68ee78e1598d2a512ce7fd6be8c4b9500c37222fd2"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "names",
+     "slot_offset": 1456,
+     "ram_address": 11299,
+     "length": 48,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-rev-snes-03/captures/boot-0/names.bin",
+      "sha256": "c5ee6abae92a2eeda5e5dcd57152a35d1762963f2146a05bcaed47c04fb46663"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "techs",
+     "slot_offset": 1072,
+     "ram_address": 10288,
+     "length": 44,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-rev-snes-03/captures/boot-0/techs.bin",
+      "sha256": "7d1d231cfed59cf3ea9fcf91c61ed4e06212bcbf50c35adc22f38b335b5adfaa"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "save_count",
+     "slot_offset": 1436,
+     "ram_address": 10652,
+     "length": 1,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-rev-snes-03/captures/boot-0/save_count.bin",
+      "sha256": "9d1e0e2d9459d06523ad13e28a4093c2316baafe7aec5b25f30eba2e113599c4"
+     },
+     "expected_differences": []
+    }
+   ],
+   "evidence": {
+    "session": "local-data/runtime-probe/ct021-converted-household-20260930/B-rev-snes-03",
+    "capture": {
+     "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-rev-snes-03/captures/boot-0/capture.json",
+     "sha256": "588725122042effc1e75392584922006ad7225a3babdccb0ab8231524bf3ae4d"
+    },
+    "parent_session": "local-data/runtime-probe/ct021-converted-household-20260930/B-rev-snes-02",
+    "parent_frozen_label": "after-bekkler-save",
+    "harness_comparison": {
+     "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-rev-snes-03/comparisons/boot-0-vs-5c1ae20946f5-slot1.json",
+     "sha256": "bf2382d400c51c61b61db5cdc2f18755b930eb29c8959261b072274495f4caf4"
+    }
+   }
+  },
+  {
+   "id": "household-C-fwd-snes-02-fresh-reload",
+   "format": "snes-raw",
+   "save": {
+    "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-01/frozen/immediate-save.srm",
+    "sha256": "dc510391482f430a4b6b512b6714e104630ac35e54e9a4f9940bd43b5e6db5e9",
+    "slot": 1
+   },
+   "regions": [
+    {
+     "name": "location",
+     "slot_offset": 1523,
+     "ram_address": 256,
+     "length": 16,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-02/captures/boot-0/location.bin",
+      "sha256": "8866954e26d77c69a480b7ee2a2bea9a4579dd4a75d4571ff5a88859d6acdffc"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "inventory",
+     "slot_offset": 0,
+     "ram_address": 9216,
+     "length": 512,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-02/captures/boot-0/inventory.bin",
+      "sha256": "caf34b954358bb58fb40a196df3812a7fabbe79deb0394e548b3860c1b74152e"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "characters",
+     "slot_offset": 512,
+     "ram_address": 9728,
+     "length": 560,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-02/captures/boot-0/characters.bin",
+      "sha256": "d629d8f339c7fb22c9c4ffbfcddec650330e4cfeea74220554c0cdb0951860e1"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "roster",
+     "slot_offset": 1408,
+     "ram_address": 10624,
+     "length": 9,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-02/captures/boot-0/roster.bin",
+      "sha256": "401b2229d3c5b2975746298494bcf7b4f288675ad509e439b70d7344bc05bb8e"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "joined",
+     "slot_offset": 1455,
+     "ram_address": 10671,
+     "length": 1,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-02/captures/boot-0/joined.bin",
+      "sha256": "e4ff5e7d7a7f08e9800a3e25cb774533cb20040df30b6ba10f956f9acd0eb3f7"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "events",
+     "slot_offset": 1539,
+     "ram_address": 65536,
+     "length": 512,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-02/captures/boot-0/events.bin",
+      "sha256": "0883ecafbfae6e2b59927421ef201e726949a32b76ce1bd1a7604bfad6ba0c65"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "gold",
+     "slot_offset": 1504,
+     "ram_address": 11347,
+     "length": 3,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-02/captures/boot-0/gold.bin",
+      "sha256": "48f684fb5b6022b5c83a9f68ee78e1598d2a512ce7fd6be8c4b9500c37222fd2"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "names",
+     "slot_offset": 1456,
+     "ram_address": 11299,
+     "length": 48,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-02/captures/boot-0/names.bin",
+      "sha256": "c5ee6abae92a2eeda5e5dcd57152a35d1762963f2146a05bcaed47c04fb46663"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "techs",
+     "slot_offset": 1072,
+     "ram_address": 10288,
+     "length": 44,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-02/captures/boot-0/techs.bin",
+      "sha256": "7d1d231cfed59cf3ea9fcf91c61ed4e06212bcbf50c35adc22f38b335b5adfaa"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "save_count",
+     "slot_offset": 1436,
+     "ram_address": 10652,
+     "length": 1,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-02/captures/boot-0/save_count.bin",
+      "sha256": "9d1e0e2d9459d06523ad13e28a4093c2316baafe7aec5b25f30eba2e113599c4"
+     },
+     "expected_differences": []
+    }
+   ],
+   "evidence": {
+    "session": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-02",
+    "capture": {
+     "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-02/captures/boot-0/capture.json",
+     "sha256": "dcef693c81a0f5a8bba0917a8d1a2a5fe796f1aaf65bdec02e52a74db8019ffd"
+    },
+    "parent_session": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-01",
+    "parent_frozen_label": "immediate-save",
+    "harness_comparison": {
+     "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-02/comparisons/boot-0-vs-dc510391482f-slot1.json",
+     "sha256": "0cc3767c45f3417f0e5a25132b41ade614d6a109c74b4ef3371bee0ecdf4e37f"
+    }
+   }
+  },
+  {
+   "id": "household-C-fwd-snes-03-fresh-reload",
+   "format": "snes-raw",
+   "save": {
+    "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-02/frozen/entry1-save.srm",
+    "sha256": "7a6039c605f5d38ec5de4d29d129fdcaa01af41c3468291027c738461444be87",
+    "slot": 1
+   },
+   "regions": [
+    {
+     "name": "location",
+     "slot_offset": 1523,
+     "ram_address": 256,
+     "length": 16,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-03/captures/boot-0/location.bin",
+      "sha256": "7d74100e04fc24ef72c73f39bbb4910ab7da75742955885fc43f0cfb17b98b4b"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "inventory",
+     "slot_offset": 0,
+     "ram_address": 9216,
+     "length": 512,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-03/captures/boot-0/inventory.bin",
+      "sha256": "caf34b954358bb58fb40a196df3812a7fabbe79deb0394e548b3860c1b74152e"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "characters",
+     "slot_offset": 512,
+     "ram_address": 9728,
+     "length": 560,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-03/captures/boot-0/characters.bin",
+      "sha256": "d629d8f339c7fb22c9c4ffbfcddec650330e4cfeea74220554c0cdb0951860e1"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "roster",
+     "slot_offset": 1408,
+     "ram_address": 10624,
+     "length": 9,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-03/captures/boot-0/roster.bin",
+      "sha256": "401b2229d3c5b2975746298494bcf7b4f288675ad509e439b70d7344bc05bb8e"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "joined",
+     "slot_offset": 1455,
+     "ram_address": 10671,
+     "length": 1,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-03/captures/boot-0/joined.bin",
+      "sha256": "e4ff5e7d7a7f08e9800a3e25cb774533cb20040df30b6ba10f956f9acd0eb3f7"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "events",
+     "slot_offset": 1539,
+     "ram_address": 65536,
+     "length": 512,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-03/captures/boot-0/events.bin",
+      "sha256": "b462ef8cbffbeed379cab608da2568e19544c866277f0b22ea71d13a59fb3341"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "gold",
+     "slot_offset": 1504,
+     "ram_address": 11347,
+     "length": 3,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-03/captures/boot-0/gold.bin",
+      "sha256": "48f684fb5b6022b5c83a9f68ee78e1598d2a512ce7fd6be8c4b9500c37222fd2"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "names",
+     "slot_offset": 1456,
+     "ram_address": 11299,
+     "length": 48,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-03/captures/boot-0/names.bin",
+      "sha256": "c5ee6abae92a2eeda5e5dcd57152a35d1762963f2146a05bcaed47c04fb46663"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "techs",
+     "slot_offset": 1072,
+     "ram_address": 10288,
+     "length": 44,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-03/captures/boot-0/techs.bin",
+      "sha256": "7d1d231cfed59cf3ea9fcf91c61ed4e06212bcbf50c35adc22f38b335b5adfaa"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "save_count",
+     "slot_offset": 1436,
+     "ram_address": 10652,
+     "length": 1,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-03/captures/boot-0/save_count.bin",
+      "sha256": "4d7b3ef7300acf70c892d8327db8272f54434adbc61a4e130a563cb59a0d0f47"
+     },
+     "expected_differences": []
+    }
+   ],
+   "evidence": {
+    "session": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-03",
+    "capture": {
+     "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-03/captures/boot-0/capture.json",
+     "sha256": "0e582bdbbb34d52b966ae4c6de66355cd423492845875380bdd82d3729ea831f"
+    },
+    "parent_session": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-02",
+    "parent_frozen_label": "entry1-save",
+    "harness_comparison": {
+     "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-03/comparisons/boot-0-vs-7a6039c605f5-slot1.json",
+     "sha256": "7f4e3646ce790031b93faf457e82c065df0ce777c5e3818fa470b3e356d22071"
+    }
+   }
+  },
+  {
+   "id": "household-C-fwd-snes-04-fresh-reload",
+   "format": "snes-raw",
+   "save": {
+    "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-03/frozen/growth-save.srm",
+    "sha256": "7263ca7bbe324406d0a00a35cd8d089a67d04fda62eab6afabed68fb2e5865a6",
+    "slot": 1
+   },
+   "regions": [
+    {
+     "name": "location",
+     "slot_offset": 1523,
+     "ram_address": 256,
+     "length": 16,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-04/captures/boot-0/location.bin",
+      "sha256": "7d74100e04fc24ef72c73f39bbb4910ab7da75742955885fc43f0cfb17b98b4b"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "inventory",
+     "slot_offset": 0,
+     "ram_address": 9216,
+     "length": 512,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-04/captures/boot-0/inventory.bin",
+      "sha256": "caf34b954358bb58fb40a196df3812a7fabbe79deb0394e548b3860c1b74152e"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "characters",
+     "slot_offset": 512,
+     "ram_address": 9728,
+     "length": 560,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-04/captures/boot-0/characters.bin",
+      "sha256": "d629d8f339c7fb22c9c4ffbfcddec650330e4cfeea74220554c0cdb0951860e1"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "roster",
+     "slot_offset": 1408,
+     "ram_address": 10624,
+     "length": 9,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-04/captures/boot-0/roster.bin",
+      "sha256": "401b2229d3c5b2975746298494bcf7b4f288675ad509e439b70d7344bc05bb8e"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "joined",
+     "slot_offset": 1455,
+     "ram_address": 10671,
+     "length": 1,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-04/captures/boot-0/joined.bin",
+      "sha256": "e4ff5e7d7a7f08e9800a3e25cb774533cb20040df30b6ba10f956f9acd0eb3f7"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "events",
+     "slot_offset": 1539,
+     "ram_address": 65536,
+     "length": 512,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-04/captures/boot-0/events.bin",
+      "sha256": "4193672a5bd4462429ac547aefb2213d2aeefd5ca3974ff64a2616aeea20c737"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "gold",
+     "slot_offset": 1504,
+     "ram_address": 11347,
+     "length": 3,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-04/captures/boot-0/gold.bin",
+      "sha256": "48f684fb5b6022b5c83a9f68ee78e1598d2a512ce7fd6be8c4b9500c37222fd2"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "names",
+     "slot_offset": 1456,
+     "ram_address": 11299,
+     "length": 48,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-04/captures/boot-0/names.bin",
+      "sha256": "c5ee6abae92a2eeda5e5dcd57152a35d1762963f2146a05bcaed47c04fb46663"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "techs",
+     "slot_offset": 1072,
+     "ram_address": 10288,
+     "length": 44,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-04/captures/boot-0/techs.bin",
+      "sha256": "7d1d231cfed59cf3ea9fcf91c61ed4e06212bcbf50c35adc22f38b335b5adfaa"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "save_count",
+     "slot_offset": 1436,
+     "ram_address": 10652,
+     "length": 1,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-04/captures/boot-0/save_count.bin",
+      "sha256": "dc0e9c3658a1a3ed1ec94274d8b19925c93e1abb7ddba294923ad9bde30f8cb8"
+     },
+     "expected_differences": []
+    }
+   ],
+   "evidence": {
+    "session": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-04",
+    "capture": {
+     "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-04/captures/boot-0/capture.json",
+     "sha256": "5bf88a8ee87141d7cfd3334408b84b3b1767d532789e7ff905bcf232bee95abe"
+    },
+    "parent_session": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-03",
+    "parent_frozen_label": "growth-save",
+    "harness_comparison": {
+     "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-04/comparisons/boot-0-vs-7263ca7bbe32-slot1.json",
+     "sha256": "110c94a3a9be815e9a9eedc2f84293b5e3d52bdd7ce1708f9e7d81cff0ef6870"
+    }
+   }
+  },
+  {
+   "id": "household-C-rev-ds-02-fresh-reload",
+   "format": "ds-raw",
+   "save": {
+    "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-rev-ds-01/frozen/immediate-save.sav",
+    "sha256": "f942ae2a1834cdbb1026016b97611ea32e06218b4d6d815d79c2284eccf671f5",
+    "slot": 1
+   },
+   "regions": [
+    {
+     "name": "events",
+     "slot_offset": 552,
+     "ram_address": 1835008,
+     "length": 512,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-rev-ds-02/captures/boot-0/events.bin",
+      "sha256": "2f4191c2cf836dcc93412835bd800cf1fdcdfc24015b24c471f1a726918ef0af"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "locals",
+     "slot_offset": 40,
+     "ram_address": 1835520,
+     "length": 512,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-rev-ds-02/captures/boot-0/locals.bin",
+      "sha256": "8112dd8169a9dd61795bf8fa5551d3c9a6e9f6828f9ffea6a9b66194bbaebb68"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "location_primary",
+     "slot_offset": 1064,
+     "ram_address": 467104,
+     "length": 5,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-rev-ds-02/captures/boot-0/location_primary.bin",
+      "sha256": "3d2b893409e9a1275c1da4f693c60bfa023f86e1e1eca05430295e42c287442d"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "location_secondary",
+     "slot_offset": 1070,
+     "ram_address": 467122,
+     "length": 5,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-rev-ds-02/captures/boot-0/location_secondary.bin",
+      "sha256": "7d30b1d63d860453c32f039fbb45579fcd584c2abbfd15433fd0c023d06206f5"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "location_tertiary",
+     "slot_offset": 1076,
+     "ram_address": 467128,
+     "length": 5,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-rev-ds-02/captures/boot-0/location_tertiary.bin",
+      "sha256": "fb967ea4cbc7a7c7b7efd5363171dfaf461457b5e5dbe060a827d97805056787"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "roster_joined",
+     "slot_offset": 3384,
+     "ram_address": 471536,
+     "length": 10,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-rev-ds-02/captures/boot-0/roster_joined.bin",
+      "sha256": "7581dd8ff804fbe519ec074484a3e9ee0f0a5a0d21c4df2e98f0936fdee94e73"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "inventory",
+     "slot_offset": 1788,
+     "ram_address": 469940,
+     "length": 1388,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-rev-ds-02/captures/boot-0/inventory.bin",
+      "sha256": "7e7ae63c256bd0352013151e21ed0f518cccfcd5e141260ee3bac1ab947ae044"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "gold",
+     "slot_offset": 3396,
+     "ram_address": 471548,
+     "length": 4,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-rev-ds-02/captures/boot-0/gold.bin",
+      "sha256": "518e535b44efdc5dfc3b7c94b639b1fdd9057dc8b73d472bc6841401a56283f1"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "characters",
+     "slot_offset": 1116,
+     "ram_address": 469268,
+     "length": 672,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-rev-ds-02/captures/boot-0/characters.bin",
+      "sha256": "be8673a4a3d4cdfaa3d3a0fb19d4399a4f6bcb2131401829732e09f790616fb2"
+     },
+     "expected_differences": [
+      {
+       "offset": 7,
+       "saved": 104,
+       "runtime": 0
+      },
+      {
+       "offset": 26,
+       "saved": 153,
+       "runtime": 0
+      },
+      {
+       "offset": 27,
+       "saved": 119,
+       "runtime": 0
+      },
+      {
+       "offset": 94,
+       "saved": 104,
+       "runtime": 0
+      },
+      {
+       "offset": 95,
+       "saved": 85,
+       "runtime": 0
+      },
+      {
+       "offset": 103,
+       "saved": 134,
+       "runtime": 0
+      },
+      {
+       "offset": 122,
+       "saved": 146,
+       "runtime": 0
+      },
+      {
+       "offset": 123,
+       "saved": 23,
+       "runtime": 0
+      }
+     ]
+    },
+    {
+     "name": "names",
+     "slot_offset": 3224,
+     "ram_address": 471376,
+     "length": 112,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-rev-ds-02/captures/boot-0/names.bin",
+      "sha256": "156144b92611aa364bfcb367107b383fe41192bfa3ebc06f1c2e1be31a0c2198"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "techs",
+     "slot_offset": 3176,
+     "ram_address": 471328,
+     "length": 44,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-rev-ds-02/captures/boot-0/techs.bin",
+      "sha256": "ab8d43af037d4f90db62e36b7c8a0acf46b225764dbf9998d76f010c827c6c41"
+     },
+     "expected_differences": []
+    }
+   ],
+   "evidence": {
+    "session": "local-data/runtime-probe/ct021-converted-household-20260930/C-rev-ds-02",
+    "capture": {
+     "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-rev-ds-02/captures/boot-0/capture.json",
+     "sha256": "64561b2268c7794be6d7c004a3eca548f0074bbb42daae6b1e2dff42567508d5"
+    },
+    "parent_session": "local-data/runtime-probe/ct021-converted-household-20260930/C-rev-ds-01",
+    "parent_frozen_label": "immediate-save",
+    "harness_comparison": {
+     "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-rev-ds-02/comparisons/boot-0-vs-f942ae2a1834-slot1.json",
+     "sha256": "fe7b96a15e84aa6dc28cecd8429dfe9324c59f6fd919b663de297964dba85483"
+    }
+   }
+  },
+  {
+   "id": "household-C-rev-ds-03-fresh-reload",
+   "format": "ds-raw",
+   "save": {
+    "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-rev-ds-02/frozen/entry1-save.sav",
+    "sha256": "185f546e2d8a031024e294c8aa23d9e3e2cf7400f257da962a34d7d107b45358",
+    "slot": 1
+   },
+   "regions": [
+    {
+     "name": "events",
+     "slot_offset": 552,
+     "ram_address": 1835008,
+     "length": 512,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-rev-ds-03/captures/boot-0/events.bin",
+      "sha256": "ce79ff908bec0f00570dd0ffacb6caaa26d27fd038026ad00a5d7a59ee2d9c82"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "locals",
+     "slot_offset": 40,
+     "ram_address": 1835520,
+     "length": 512,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-rev-ds-03/captures/boot-0/locals.bin",
+      "sha256": "538fa8798d44d2040a5bc83c63ccfa282651e9cb2bdc5d1bb3671d6d9f9573ed"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "location_primary",
+     "slot_offset": 1064,
+     "ram_address": 467104,
+     "length": 5,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-rev-ds-03/captures/boot-0/location_primary.bin",
+      "sha256": "3d2b893409e9a1275c1da4f693c60bfa023f86e1e1eca05430295e42c287442d"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "location_secondary",
+     "slot_offset": 1070,
+     "ram_address": 467122,
+     "length": 5,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-rev-ds-03/captures/boot-0/location_secondary.bin",
+      "sha256": "7d30b1d63d860453c32f039fbb45579fcd584c2abbfd15433fd0c023d06206f5"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "location_tertiary",
+     "slot_offset": 1076,
+     "ram_address": 467128,
+     "length": 5,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-rev-ds-03/captures/boot-0/location_tertiary.bin",
+      "sha256": "0e8c32457099cbe8c701e800801fb3061e5b3d5d20b1c1f77639d293d9363c74"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "roster_joined",
+     "slot_offset": 3384,
+     "ram_address": 471536,
+     "length": 10,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-rev-ds-03/captures/boot-0/roster_joined.bin",
+      "sha256": "7581dd8ff804fbe519ec074484a3e9ee0f0a5a0d21c4df2e98f0936fdee94e73"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "inventory",
+     "slot_offset": 1788,
+     "ram_address": 469940,
+     "length": 1388,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-rev-ds-03/captures/boot-0/inventory.bin",
+      "sha256": "7e7ae63c256bd0352013151e21ed0f518cccfcd5e141260ee3bac1ab947ae044"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "gold",
+     "slot_offset": 3396,
+     "ram_address": 471548,
+     "length": 4,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-rev-ds-03/captures/boot-0/gold.bin",
+      "sha256": "518e535b44efdc5dfc3b7c94b639b1fdd9057dc8b73d472bc6841401a56283f1"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "characters",
+     "slot_offset": 1116,
+     "ram_address": 469268,
+     "length": 672,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-rev-ds-03/captures/boot-0/characters.bin",
+      "sha256": "be8673a4a3d4cdfaa3d3a0fb19d4399a4f6bcb2131401829732e09f790616fb2"
+     },
+     "expected_differences": [
+      {
+       "offset": 7,
+       "saved": 104,
+       "runtime": 0
+      },
+      {
+       "offset": 26,
+       "saved": 153,
+       "runtime": 0
+      },
+      {
+       "offset": 27,
+       "saved": 119,
+       "runtime": 0
+      },
+      {
+       "offset": 94,
+       "saved": 104,
+       "runtime": 0
+      },
+      {
+       "offset": 95,
+       "saved": 85,
+       "runtime": 0
+      },
+      {
+       "offset": 103,
+       "saved": 134,
+       "runtime": 0
+      },
+      {
+       "offset": 122,
+       "saved": 146,
+       "runtime": 0
+      },
+      {
+       "offset": 123,
+       "saved": 23,
+       "runtime": 0
+      }
+     ]
+    },
+    {
+     "name": "names",
+     "slot_offset": 3224,
+     "ram_address": 471376,
+     "length": 112,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-rev-ds-03/captures/boot-0/names.bin",
+      "sha256": "156144b92611aa364bfcb367107b383fe41192bfa3ebc06f1c2e1be31a0c2198"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "techs",
+     "slot_offset": 3176,
+     "ram_address": 471328,
+     "length": 44,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-rev-ds-03/captures/boot-0/techs.bin",
+      "sha256": "ab8d43af037d4f90db62e36b7c8a0acf46b225764dbf9998d76f010c827c6c41"
+     },
+     "expected_differences": []
+    }
+   ],
+   "evidence": {
+    "session": "local-data/runtime-probe/ct021-converted-household-20260930/C-rev-ds-03",
+    "capture": {
+     "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-rev-ds-03/captures/boot-0/capture.json",
+     "sha256": "65bfea1b7b44b8e88f7cf65fc277bd0cb787b60d58fb41c700494e29ffc53891"
+    },
+    "parent_session": "local-data/runtime-probe/ct021-converted-household-20260930/C-rev-ds-02",
+    "parent_frozen_label": "entry1-save",
+    "harness_comparison": {
+     "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-rev-ds-03/comparisons/boot-0-vs-185f546e2d8a-slot1.json",
+     "sha256": "83bbed4d318339c9f7addee166cb4be5231d8172108ba1c532f2959c04a67a10"
+    }
+   }
+  },
+  {
+   "id": "household-RB1-snes-02-fresh-reload",
+   "format": "snes-raw",
+   "save": {
+    "path": "local-data/runtime-probe/ct021-converted-household-20260930/RB1-snes-01/frozen/immediate-save.srm",
+    "sha256": "6a58f8082d38ced0a497655c2dcb02594eafdb733223b989dea1f49827157287",
+    "slot": 1
+   },
+   "regions": [
+    {
+     "name": "location",
+     "slot_offset": 1523,
+     "ram_address": 256,
+     "length": 16,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RB1-snes-02/captures/boot-0/location.bin",
+      "sha256": "8866954e26d77c69a480b7ee2a2bea9a4579dd4a75d4571ff5a88859d6acdffc"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "inventory",
+     "slot_offset": 0,
+     "ram_address": 9216,
+     "length": 512,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RB1-snes-02/captures/boot-0/inventory.bin",
+      "sha256": "caf34b954358bb58fb40a196df3812a7fabbe79deb0394e548b3860c1b74152e"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "characters",
+     "slot_offset": 512,
+     "ram_address": 9728,
+     "length": 560,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RB1-snes-02/captures/boot-0/characters.bin",
+      "sha256": "f4f513e0f64492cb0785d826b7a6738e1fa03e81204012e7026f80a581c0f336"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "roster",
+     "slot_offset": 1408,
+     "ram_address": 10624,
+     "length": 9,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RB1-snes-02/captures/boot-0/roster.bin",
+      "sha256": "401b2229d3c5b2975746298494bcf7b4f288675ad509e439b70d7344bc05bb8e"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "joined",
+     "slot_offset": 1455,
+     "ram_address": 10671,
+     "length": 1,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RB1-snes-02/captures/boot-0/joined.bin",
+      "sha256": "e4ff5e7d7a7f08e9800a3e25cb774533cb20040df30b6ba10f956f9acd0eb3f7"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "events",
+     "slot_offset": 1539,
+     "ram_address": 65536,
+     "length": 512,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RB1-snes-02/captures/boot-0/events.bin",
+      "sha256": "9fd9482c3032abdf003e42758b23dce5e888c1e237fb4f04bd0fb78dca1e8827"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "gold",
+     "slot_offset": 1504,
+     "ram_address": 11347,
+     "length": 3,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RB1-snes-02/captures/boot-0/gold.bin",
+      "sha256": "afdfec1f6db2024b7c66c5c4a18cf63131ec9121e6fefb2b46a8046ea2ae0910"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "names",
+     "slot_offset": 1456,
+     "ram_address": 11299,
+     "length": 48,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RB1-snes-02/captures/boot-0/names.bin",
+      "sha256": "98a5530c9355aedbf1469dcdcddc45b875c1c3b503669ed4d3c7d4d1ac1a081a"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "techs",
+     "slot_offset": 1072,
+     "ram_address": 10288,
+     "length": 44,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RB1-snes-02/captures/boot-0/techs.bin",
+      "sha256": "7d1d231cfed59cf3ea9fcf91c61ed4e06212bcbf50c35adc22f38b335b5adfaa"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "save_count",
+     "slot_offset": 1436,
+     "ram_address": 10652,
+     "length": 1,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RB1-snes-02/captures/boot-0/save_count.bin",
+      "sha256": "68aa2e2ee5dff96e3355e6c7ee373e3d6a4e17f75f9518d843709c0c9bc3e3d4"
+     },
+     "expected_differences": []
+    }
+   ],
+   "evidence": {
+    "session": "local-data/runtime-probe/ct021-converted-household-20260930/RB1-snes-02",
+    "capture": {
+     "path": "local-data/runtime-probe/ct021-converted-household-20260930/RB1-snes-02/captures/boot-0/capture.json",
+     "sha256": "f4b131eff3dcf1fb9b9f07b21e590bd74ed83f0d62501999f60a3f8faadc0135"
+    },
+    "parent_session": "local-data/runtime-probe/ct021-converted-household-20260930/RB1-snes-01",
+    "parent_frozen_label": "immediate-save",
+    "harness_comparison": {
+     "path": "local-data/runtime-probe/ct021-converted-household-20260930/RB1-snes-02/comparisons/boot-0-vs-6a58f8082d38-slot1.json",
+     "sha256": "c219a2f547c35f1f8eecf89244b6774f8f5006e76da1c373b5fd687e74fe4bfd"
+    }
+   }
+  },
+  {
+   "id": "household-RB1-snes-03-fresh-reload",
+   "format": "snes-raw",
+   "save": {
+    "path": "local-data/runtime-probe/ct021-converted-household-20260930/RB1-snes-02/frozen/entry1-save.srm",
+    "sha256": "f65bfdfc1669631f2a7c39646337224925367a84516df822d35a322022bd3b14",
+    "slot": 1
+   },
+   "regions": [
+    {
+     "name": "location",
+     "slot_offset": 1523,
+     "ram_address": 256,
+     "length": 16,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RB1-snes-03/captures/boot-0/location.bin",
+      "sha256": "7d74100e04fc24ef72c73f39bbb4910ab7da75742955885fc43f0cfb17b98b4b"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "inventory",
+     "slot_offset": 0,
+     "ram_address": 9216,
+     "length": 512,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RB1-snes-03/captures/boot-0/inventory.bin",
+      "sha256": "caf34b954358bb58fb40a196df3812a7fabbe79deb0394e548b3860c1b74152e"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "characters",
+     "slot_offset": 512,
+     "ram_address": 9728,
+     "length": 560,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RB1-snes-03/captures/boot-0/characters.bin",
+      "sha256": "f4f513e0f64492cb0785d826b7a6738e1fa03e81204012e7026f80a581c0f336"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "roster",
+     "slot_offset": 1408,
+     "ram_address": 10624,
+     "length": 9,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RB1-snes-03/captures/boot-0/roster.bin",
+      "sha256": "401b2229d3c5b2975746298494bcf7b4f288675ad509e439b70d7344bc05bb8e"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "joined",
+     "slot_offset": 1455,
+     "ram_address": 10671,
+     "length": 1,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RB1-snes-03/captures/boot-0/joined.bin",
+      "sha256": "e4ff5e7d7a7f08e9800a3e25cb774533cb20040df30b6ba10f956f9acd0eb3f7"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "events",
+     "slot_offset": 1539,
+     "ram_address": 65536,
+     "length": 512,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RB1-snes-03/captures/boot-0/events.bin",
+      "sha256": "9fd9482c3032abdf003e42758b23dce5e888c1e237fb4f04bd0fb78dca1e8827"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "gold",
+     "slot_offset": 1504,
+     "ram_address": 11347,
+     "length": 3,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RB1-snes-03/captures/boot-0/gold.bin",
+      "sha256": "afdfec1f6db2024b7c66c5c4a18cf63131ec9121e6fefb2b46a8046ea2ae0910"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "names",
+     "slot_offset": 1456,
+     "ram_address": 11299,
+     "length": 48,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RB1-snes-03/captures/boot-0/names.bin",
+      "sha256": "98a5530c9355aedbf1469dcdcddc45b875c1c3b503669ed4d3c7d4d1ac1a081a"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "techs",
+     "slot_offset": 1072,
+     "ram_address": 10288,
+     "length": 44,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RB1-snes-03/captures/boot-0/techs.bin",
+      "sha256": "7d1d231cfed59cf3ea9fcf91c61ed4e06212bcbf50c35adc22f38b335b5adfaa"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "save_count",
+     "slot_offset": 1436,
+     "ram_address": 10652,
+     "length": 1,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RB1-snes-03/captures/boot-0/save_count.bin",
+      "sha256": "58f7b0780592032e4d8602a3e8690fb2c701b2e1dd546e703445aabd6469734d"
+     },
+     "expected_differences": []
+    }
+   ],
+   "evidence": {
+    "session": "local-data/runtime-probe/ct021-converted-household-20260930/RB1-snes-03",
+    "capture": {
+     "path": "local-data/runtime-probe/ct021-converted-household-20260930/RB1-snes-03/captures/boot-0/capture.json",
+     "sha256": "96e9f5f77ab8b93fe169d4c96c0af0aeb5a7dc19412ada37f941c1eb36ad08d1"
+    },
+    "parent_session": "local-data/runtime-probe/ct021-converted-household-20260930/RB1-snes-02",
+    "parent_frozen_label": "entry1-save",
+    "harness_comparison": {
+     "path": "local-data/runtime-probe/ct021-converted-household-20260930/RB1-snes-03/comparisons/boot-0-vs-f65bfdfc1669-slot1.json",
+     "sha256": "fdfb37a307f4094278f3d94393c7505b44bee13e4907709d6128329e502b6bb4"
+    }
+   }
+  },
+  {
+   "id": "household-RB2-ds-02-fresh-reload",
+   "format": "ds-raw",
+   "save": {
+    "path": "local-data/runtime-probe/ct021-converted-household-20260930/RB2-ds-01/frozen/immediate-save.sav",
+    "sha256": "16718cdee9642a7abd0ccb2f077c2829c3c48f84719b8411ffe2208bf3081e2b",
+    "slot": 1
+   },
+   "regions": [
+    {
+     "name": "events",
+     "slot_offset": 552,
+     "ram_address": 1835008,
+     "length": 512,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RB2-ds-02/captures/boot-0/events.bin",
+      "sha256": "47dee8f154cbced854470ce028a9ddf80ab359be62168f200a50f1770512876c"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "locals",
+     "slot_offset": 40,
+     "ram_address": 1835520,
+     "length": 512,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RB2-ds-02/captures/boot-0/locals.bin",
+      "sha256": "8112dd8169a9dd61795bf8fa5551d3c9a6e9f6828f9ffea6a9b66194bbaebb68"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "location_primary",
+     "slot_offset": 1064,
+     "ram_address": 467104,
+     "length": 5,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RB2-ds-02/captures/boot-0/location_primary.bin",
+      "sha256": "3d2b893409e9a1275c1da4f693c60bfa023f86e1e1eca05430295e42c287442d"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "location_secondary",
+     "slot_offset": 1070,
+     "ram_address": 467122,
+     "length": 5,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RB2-ds-02/captures/boot-0/location_secondary.bin",
+      "sha256": "7d30b1d63d860453c32f039fbb45579fcd584c2abbfd15433fd0c023d06206f5"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "location_tertiary",
+     "slot_offset": 1076,
+     "ram_address": 467128,
+     "length": 5,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RB2-ds-02/captures/boot-0/location_tertiary.bin",
+      "sha256": "fb967ea4cbc7a7c7b7efd5363171dfaf461457b5e5dbe060a827d97805056787"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "roster_joined",
+     "slot_offset": 3384,
+     "ram_address": 471536,
+     "length": 10,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RB2-ds-02/captures/boot-0/roster_joined.bin",
+      "sha256": "7581dd8ff804fbe519ec074484a3e9ee0f0a5a0d21c4df2e98f0936fdee94e73"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "inventory",
+     "slot_offset": 1788,
+     "ram_address": 469940,
+     "length": 1388,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RB2-ds-02/captures/boot-0/inventory.bin",
+      "sha256": "2124f4fe0fe99973129aad78acc9dffb25097147122f41a932fd262ad749353b"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "gold",
+     "slot_offset": 3396,
+     "ram_address": 471548,
+     "length": 4,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RB2-ds-02/captures/boot-0/gold.bin",
+      "sha256": "29374cfdd45d8433713bb3252954e48841401c4ee254a651cfffd2287f5360de"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "characters",
+     "slot_offset": 1116,
+     "ram_address": 469268,
+     "length": 672,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RB2-ds-02/captures/boot-0/characters.bin",
+      "sha256": "8d268ad4f984c76e7378536f99158f134749acf803308828f2f63f6b19fa9a31"
+     },
+     "expected_differences": [
+      {
+       "offset": 7,
+       "saved": 104,
+       "runtime": 0
+      },
+      {
+       "offset": 26,
+       "saved": 153,
+       "runtime": 0
+      },
+      {
+       "offset": 27,
+       "saved": 119,
+       "runtime": 0
+      },
+      {
+       "offset": 94,
+       "saved": 104,
+       "runtime": 0
+      },
+      {
+       "offset": 95,
+       "saved": 85,
+       "runtime": 0
+      },
+      {
+       "offset": 103,
+       "saved": 134,
+       "runtime": 0
+      },
+      {
+       "offset": 122,
+       "saved": 146,
+       "runtime": 0
+      },
+      {
+       "offset": 123,
+       "saved": 23,
+       "runtime": 0
+      }
+     ]
+    },
+    {
+     "name": "names",
+     "slot_offset": 3224,
+     "ram_address": 471376,
+     "length": 112,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RB2-ds-02/captures/boot-0/names.bin",
+      "sha256": "f877d0a13b9894306d3c35960a8f29c9c6d8635ccfdcf99123503fb00cb0cacc"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "techs",
+     "slot_offset": 3176,
+     "ram_address": 471328,
+     "length": 44,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RB2-ds-02/captures/boot-0/techs.bin",
+      "sha256": "7d1d231cfed59cf3ea9fcf91c61ed4e06212bcbf50c35adc22f38b335b5adfaa"
+     },
+     "expected_differences": []
+    }
+   ],
+   "evidence": {
+    "session": "local-data/runtime-probe/ct021-converted-household-20260930/RB2-ds-02",
+    "capture": {
+     "path": "local-data/runtime-probe/ct021-converted-household-20260930/RB2-ds-02/captures/boot-0/capture.json",
+     "sha256": "4c9f2faeab8001e74fa905c81c76c07b3fe8abdf80fc6ea011b67e5d2d344585"
+    },
+    "parent_session": "local-data/runtime-probe/ct021-converted-household-20260930/RB2-ds-01",
+    "parent_frozen_label": "immediate-save",
+    "harness_comparison": {
+     "path": "local-data/runtime-probe/ct021-converted-household-20260930/RB2-ds-02/comparisons/boot-0-vs-16718cdee964-slot1.json",
+     "sha256": "0cadcadfe2e4a66e503f37ee41e72f5d9a020d2300c1188fb7166a971cf41d4a"
+    }
+   }
+  },
+  {
+   "id": "household-RB2-ds-03-fresh-reload",
+   "format": "ds-raw",
+   "save": {
+    "path": "local-data/runtime-probe/ct021-converted-household-20260930/RB2-ds-02/frozen/entry1-save.sav",
+    "sha256": "0ea1ff91d4afbbb0eb07afe2fb09612f44552832094962ef232ba393dd2718cc",
+    "slot": 1
+   },
+   "regions": [
+    {
+     "name": "events",
+     "slot_offset": 552,
+     "ram_address": 1835008,
+     "length": 512,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RB2-ds-03/captures/boot-0/events.bin",
+      "sha256": "47dee8f154cbced854470ce028a9ddf80ab359be62168f200a50f1770512876c"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "locals",
+     "slot_offset": 40,
+     "ram_address": 1835520,
+     "length": 512,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RB2-ds-03/captures/boot-0/locals.bin",
+      "sha256": "72da3bf031cf3e237e09e1fc2542aa7b46b55499eb87fb597c2679bb01dce4c4"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "location_primary",
+     "slot_offset": 1064,
+     "ram_address": 467104,
+     "length": 5,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RB2-ds-03/captures/boot-0/location_primary.bin",
+      "sha256": "3d2b893409e9a1275c1da4f693c60bfa023f86e1e1eca05430295e42c287442d"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "location_secondary",
+     "slot_offset": 1070,
+     "ram_address": 467122,
+     "length": 5,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RB2-ds-03/captures/boot-0/location_secondary.bin",
+      "sha256": "7d30b1d63d860453c32f039fbb45579fcd584c2abbfd15433fd0c023d06206f5"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "location_tertiary",
+     "slot_offset": 1076,
+     "ram_address": 467128,
+     "length": 5,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RB2-ds-03/captures/boot-0/location_tertiary.bin",
+      "sha256": "0e8c32457099cbe8c701e800801fb3061e5b3d5d20b1c1f77639d293d9363c74"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "roster_joined",
+     "slot_offset": 3384,
+     "ram_address": 471536,
+     "length": 10,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RB2-ds-03/captures/boot-0/roster_joined.bin",
+      "sha256": "7581dd8ff804fbe519ec074484a3e9ee0f0a5a0d21c4df2e98f0936fdee94e73"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "inventory",
+     "slot_offset": 1788,
+     "ram_address": 469940,
+     "length": 1388,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RB2-ds-03/captures/boot-0/inventory.bin",
+      "sha256": "2124f4fe0fe99973129aad78acc9dffb25097147122f41a932fd262ad749353b"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "gold",
+     "slot_offset": 3396,
+     "ram_address": 471548,
+     "length": 4,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RB2-ds-03/captures/boot-0/gold.bin",
+      "sha256": "29374cfdd45d8433713bb3252954e48841401c4ee254a651cfffd2287f5360de"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "characters",
+     "slot_offset": 1116,
+     "ram_address": 469268,
+     "length": 672,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RB2-ds-03/captures/boot-0/characters.bin",
+      "sha256": "8d268ad4f984c76e7378536f99158f134749acf803308828f2f63f6b19fa9a31"
+     },
+     "expected_differences": [
+      {
+       "offset": 7,
+       "saved": 104,
+       "runtime": 0
+      },
+      {
+       "offset": 26,
+       "saved": 153,
+       "runtime": 0
+      },
+      {
+       "offset": 27,
+       "saved": 119,
+       "runtime": 0
+      },
+      {
+       "offset": 94,
+       "saved": 104,
+       "runtime": 0
+      },
+      {
+       "offset": 95,
+       "saved": 85,
+       "runtime": 0
+      },
+      {
+       "offset": 103,
+       "saved": 134,
+       "runtime": 0
+      },
+      {
+       "offset": 122,
+       "saved": 146,
+       "runtime": 0
+      },
+      {
+       "offset": 123,
+       "saved": 23,
+       "runtime": 0
+      }
+     ]
+    },
+    {
+     "name": "names",
+     "slot_offset": 3224,
+     "ram_address": 471376,
+     "length": 112,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RB2-ds-03/captures/boot-0/names.bin",
+      "sha256": "f877d0a13b9894306d3c35960a8f29c9c6d8635ccfdcf99123503fb00cb0cacc"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "techs",
+     "slot_offset": 3176,
+     "ram_address": 471328,
+     "length": 44,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RB2-ds-03/captures/boot-0/techs.bin",
+      "sha256": "7d1d231cfed59cf3ea9fcf91c61ed4e06212bcbf50c35adc22f38b335b5adfaa"
+     },
+     "expected_differences": []
+    }
+   ],
+   "evidence": {
+    "session": "local-data/runtime-probe/ct021-converted-household-20260930/RB2-ds-03",
+    "capture": {
+     "path": "local-data/runtime-probe/ct021-converted-household-20260930/RB2-ds-03/captures/boot-0/capture.json",
+     "sha256": "c4173487c99ac9783c264e3f1b05247501660dc19bebc214ba7e1507949cfc9e"
+    },
+    "parent_session": "local-data/runtime-probe/ct021-converted-household-20260930/RB2-ds-02",
+    "parent_frozen_label": "entry1-save",
+    "harness_comparison": {
+     "path": "local-data/runtime-probe/ct021-converted-household-20260930/RB2-ds-03/comparisons/boot-0-vs-0ea1ff91d4af-slot1.json",
+     "sha256": "090b0cc8fa7b716734a908cbdb348034c6e726ee74a9c051403283d00c687106"
+    }
+   }
+  },
+  {
+   "id": "household-RC1-ds-02-fresh-reload",
+   "format": "ds-raw",
+   "save": {
+    "path": "local-data/runtime-probe/ct021-converted-household-20260930/RC1-ds-01/frozen/immediate-save.sav",
+    "sha256": "b22ff32dbbd19c317f61da74b8095cb278ab54c94e79ac1c2bdb3a51e578cb38",
+    "slot": 1
+   },
+   "regions": [
+    {
+     "name": "events",
+     "slot_offset": 552,
+     "ram_address": 1835008,
+     "length": 512,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RC1-ds-02/captures/boot-0/events.bin",
+      "sha256": "5302d3ca7c10b2ad5a0b7b6ba763ca4f4b413fe8111443612660959772fd6259"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "locals",
+     "slot_offset": 40,
+     "ram_address": 1835520,
+     "length": 512,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RC1-ds-02/captures/boot-0/locals.bin",
+      "sha256": "8112dd8169a9dd61795bf8fa5551d3c9a6e9f6828f9ffea6a9b66194bbaebb68"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "location_primary",
+     "slot_offset": 1064,
+     "ram_address": 467104,
+     "length": 5,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RC1-ds-02/captures/boot-0/location_primary.bin",
+      "sha256": "3d2b893409e9a1275c1da4f693c60bfa023f86e1e1eca05430295e42c287442d"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "location_secondary",
+     "slot_offset": 1070,
+     "ram_address": 467122,
+     "length": 5,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RC1-ds-02/captures/boot-0/location_secondary.bin",
+      "sha256": "7d30b1d63d860453c32f039fbb45579fcd584c2abbfd15433fd0c023d06206f5"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "location_tertiary",
+     "slot_offset": 1076,
+     "ram_address": 467128,
+     "length": 5,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RC1-ds-02/captures/boot-0/location_tertiary.bin",
+      "sha256": "fb967ea4cbc7a7c7b7efd5363171dfaf461457b5e5dbe060a827d97805056787"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "roster_joined",
+     "slot_offset": 3384,
+     "ram_address": 471536,
+     "length": 10,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RC1-ds-02/captures/boot-0/roster_joined.bin",
+      "sha256": "7581dd8ff804fbe519ec074484a3e9ee0f0a5a0d21c4df2e98f0936fdee94e73"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "inventory",
+     "slot_offset": 1788,
+     "ram_address": 469940,
+     "length": 1388,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RC1-ds-02/captures/boot-0/inventory.bin",
+      "sha256": "2124f4fe0fe99973129aad78acc9dffb25097147122f41a932fd262ad749353b"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "gold",
+     "slot_offset": 3396,
+     "ram_address": 471548,
+     "length": 4,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RC1-ds-02/captures/boot-0/gold.bin",
+      "sha256": "29374cfdd45d8433713bb3252954e48841401c4ee254a651cfffd2287f5360de"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "characters",
+     "slot_offset": 1116,
+     "ram_address": 469268,
+     "length": 672,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RC1-ds-02/captures/boot-0/characters.bin",
+      "sha256": "d293b8f91bf015e569d7a45bfbfe1365af439ca86cce745245496d9696253eef"
+     },
+     "expected_differences": [
+      {
+       "offset": 7,
+       "saved": 104,
+       "runtime": 0
+      },
+      {
+       "offset": 26,
+       "saved": 153,
+       "runtime": 0
+      },
+      {
+       "offset": 27,
+       "saved": 119,
+       "runtime": 0
+      },
+      {
+       "offset": 94,
+       "saved": 104,
+       "runtime": 0
+      },
+      {
+       "offset": 95,
+       "saved": 85,
+       "runtime": 0
+      },
+      {
+       "offset": 103,
+       "saved": 134,
+       "runtime": 0
+      },
+      {
+       "offset": 122,
+       "saved": 146,
+       "runtime": 0
+      },
+      {
+       "offset": 123,
+       "saved": 23,
+       "runtime": 0
+      }
+     ]
+    },
+    {
+     "name": "names",
+     "slot_offset": 3224,
+     "ram_address": 471376,
+     "length": 112,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RC1-ds-02/captures/boot-0/names.bin",
+      "sha256": "f877d0a13b9894306d3c35960a8f29c9c6d8635ccfdcf99123503fb00cb0cacc"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "techs",
+     "slot_offset": 3176,
+     "ram_address": 471328,
+     "length": 44,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RC1-ds-02/captures/boot-0/techs.bin",
+      "sha256": "7d1d231cfed59cf3ea9fcf91c61ed4e06212bcbf50c35adc22f38b335b5adfaa"
+     },
+     "expected_differences": []
+    }
+   ],
+   "evidence": {
+    "session": "local-data/runtime-probe/ct021-converted-household-20260930/RC1-ds-02",
+    "capture": {
+     "path": "local-data/runtime-probe/ct021-converted-household-20260930/RC1-ds-02/captures/boot-0/capture.json",
+     "sha256": "944bfdbc5d763644d95bd007b40ba98e5b23563c84a6e1ab3d94854f97315ef9"
+    },
+    "parent_session": "local-data/runtime-probe/ct021-converted-household-20260930/RC1-ds-01",
+    "parent_frozen_label": "immediate-save",
+    "harness_comparison": {
+     "path": "local-data/runtime-probe/ct021-converted-household-20260930/RC1-ds-02/comparisons/boot-0-vs-b22ff32dbbd1-slot1.json",
+     "sha256": "44721de7b9ea452c989930042e3399b4297c6a8d6d273be8dbe0b330861d461b"
+    }
+   }
+  },
+  {
+   "id": "household-RC1-ds-03-fresh-reload",
+   "format": "ds-raw",
+   "save": {
+    "path": "local-data/runtime-probe/ct021-converted-household-20260930/RC1-ds-02/frozen/entry1-save.sav",
+    "sha256": "0682126f2a15bec5717c68325c7b7dffb56b1ca615fee899b526aa942f6e1ed8",
+    "slot": 1
+   },
+   "regions": [
+    {
+     "name": "events",
+     "slot_offset": 552,
+     "ram_address": 1835008,
+     "length": 512,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RC1-ds-03/captures/boot-0/events.bin",
+      "sha256": "8578c4dcc126421165ca1a78dcefe5eea6a86ad900a758d0d46901723d6841f1"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "locals",
+     "slot_offset": 40,
+     "ram_address": 1835520,
+     "length": 512,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RC1-ds-03/captures/boot-0/locals.bin",
+      "sha256": "e89107dcbf8320aaa11e0e7c1ce4c64d3b71a33ffd4d2fe347412ae4a6d85644"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "location_primary",
+     "slot_offset": 1064,
+     "ram_address": 467104,
+     "length": 5,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RC1-ds-03/captures/boot-0/location_primary.bin",
+      "sha256": "3d2b893409e9a1275c1da4f693c60bfa023f86e1e1eca05430295e42c287442d"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "location_secondary",
+     "slot_offset": 1070,
+     "ram_address": 467122,
+     "length": 5,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RC1-ds-03/captures/boot-0/location_secondary.bin",
+      "sha256": "7d30b1d63d860453c32f039fbb45579fcd584c2abbfd15433fd0c023d06206f5"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "location_tertiary",
+     "slot_offset": 1076,
+     "ram_address": 467128,
+     "length": 5,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RC1-ds-03/captures/boot-0/location_tertiary.bin",
+      "sha256": "0e8c32457099cbe8c701e800801fb3061e5b3d5d20b1c1f77639d293d9363c74"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "roster_joined",
+     "slot_offset": 3384,
+     "ram_address": 471536,
+     "length": 10,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RC1-ds-03/captures/boot-0/roster_joined.bin",
+      "sha256": "7581dd8ff804fbe519ec074484a3e9ee0f0a5a0d21c4df2e98f0936fdee94e73"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "inventory",
+     "slot_offset": 1788,
+     "ram_address": 469940,
+     "length": 1388,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RC1-ds-03/captures/boot-0/inventory.bin",
+      "sha256": "2124f4fe0fe99973129aad78acc9dffb25097147122f41a932fd262ad749353b"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "gold",
+     "slot_offset": 3396,
+     "ram_address": 471548,
+     "length": 4,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RC1-ds-03/captures/boot-0/gold.bin",
+      "sha256": "29374cfdd45d8433713bb3252954e48841401c4ee254a651cfffd2287f5360de"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "characters",
+     "slot_offset": 1116,
+     "ram_address": 469268,
+     "length": 672,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RC1-ds-03/captures/boot-0/characters.bin",
+      "sha256": "d293b8f91bf015e569d7a45bfbfe1365af439ca86cce745245496d9696253eef"
+     },
+     "expected_differences": [
+      {
+       "offset": 7,
+       "saved": 104,
+       "runtime": 0
+      },
+      {
+       "offset": 26,
+       "saved": 153,
+       "runtime": 0
+      },
+      {
+       "offset": 27,
+       "saved": 119,
+       "runtime": 0
+      },
+      {
+       "offset": 94,
+       "saved": 104,
+       "runtime": 0
+      },
+      {
+       "offset": 95,
+       "saved": 85,
+       "runtime": 0
+      },
+      {
+       "offset": 103,
+       "saved": 134,
+       "runtime": 0
+      },
+      {
+       "offset": 122,
+       "saved": 146,
+       "runtime": 0
+      },
+      {
+       "offset": 123,
+       "saved": 23,
+       "runtime": 0
+      }
+     ]
+    },
+    {
+     "name": "names",
+     "slot_offset": 3224,
+     "ram_address": 471376,
+     "length": 112,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RC1-ds-03/captures/boot-0/names.bin",
+      "sha256": "f877d0a13b9894306d3c35960a8f29c9c6d8635ccfdcf99123503fb00cb0cacc"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "techs",
+     "slot_offset": 3176,
+     "ram_address": 471328,
+     "length": 44,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RC1-ds-03/captures/boot-0/techs.bin",
+      "sha256": "7d1d231cfed59cf3ea9fcf91c61ed4e06212bcbf50c35adc22f38b335b5adfaa"
+     },
+     "expected_differences": []
+    }
+   ],
+   "evidence": {
+    "session": "local-data/runtime-probe/ct021-converted-household-20260930/RC1-ds-03",
+    "capture": {
+     "path": "local-data/runtime-probe/ct021-converted-household-20260930/RC1-ds-03/captures/boot-0/capture.json",
+     "sha256": "b7e26214878bbdc2104624e65d782e7a6cba012460becfdf58d82b61fcbcd7ca"
+    },
+    "parent_session": "local-data/runtime-probe/ct021-converted-household-20260930/RC1-ds-02",
+    "parent_frozen_label": "entry1-save",
+    "harness_comparison": {
+     "path": "local-data/runtime-probe/ct021-converted-household-20260930/RC1-ds-03/comparisons/boot-0-vs-0682126f2a15-slot1.json",
+     "sha256": "23a9b092a9e2aa47a2623bd191ba4fc6fafe00983bb3bf3ec33203e6c5673d02"
+    }
+   }
+  },
+  {
+   "id": "household-RC2-snes-02-fresh-reload",
+   "format": "snes-raw",
+   "save": {
+    "path": "local-data/runtime-probe/ct021-converted-household-20260930/RC2-snes-01/frozen/immediate-save.srm",
+    "sha256": "1b32727492d9afaa2d892c41988d9f6866527f897aac86038d92d929fff679b1",
+    "slot": 1
+   },
+   "regions": [
+    {
+     "name": "location",
+     "slot_offset": 1523,
+     "ram_address": 256,
+     "length": 16,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RC2-snes-02/captures/boot-0/location.bin",
+      "sha256": "8866954e26d77c69a480b7ee2a2bea9a4579dd4a75d4571ff5a88859d6acdffc"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "inventory",
+     "slot_offset": 0,
+     "ram_address": 9216,
+     "length": 512,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RC2-snes-02/captures/boot-0/inventory.bin",
+      "sha256": "8166e6d794f6f17be3357050f399030e55046d3bcc081c3f39320c872122ec39"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "characters",
+     "slot_offset": 512,
+     "ram_address": 9728,
+     "length": 560,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RC2-snes-02/captures/boot-0/characters.bin",
+      "sha256": "852747f38c2a716be5b4196acb1a1b0218b586eb10e0bf75cd017208b23e564b"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "roster",
+     "slot_offset": 1408,
+     "ram_address": 10624,
+     "length": 9,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RC2-snes-02/captures/boot-0/roster.bin",
+      "sha256": "401b2229d3c5b2975746298494bcf7b4f288675ad509e439b70d7344bc05bb8e"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "joined",
+     "slot_offset": 1455,
+     "ram_address": 10671,
+     "length": 1,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RC2-snes-02/captures/boot-0/joined.bin",
+      "sha256": "e4ff5e7d7a7f08e9800a3e25cb774533cb20040df30b6ba10f956f9acd0eb3f7"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "events",
+     "slot_offset": 1539,
+     "ram_address": 65536,
+     "length": 512,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RC2-snes-02/captures/boot-0/events.bin",
+      "sha256": "fdb3b5034fad5c9c24c013965f439fce20b3879e9518e62474b1b1b54b423502"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "gold",
+     "slot_offset": 1504,
+     "ram_address": 11347,
+     "length": 3,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RC2-snes-02/captures/boot-0/gold.bin",
+      "sha256": "aaf07be46a001568f51527dc9fc6f7ac50f85bc71e2701491e700cf6c14d29e5"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "names",
+     "slot_offset": 1456,
+     "ram_address": 11299,
+     "length": 48,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RC2-snes-02/captures/boot-0/names.bin",
+      "sha256": "98a5530c9355aedbf1469dcdcddc45b875c1c3b503669ed4d3c7d4d1ac1a081a"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "techs",
+     "slot_offset": 1072,
+     "ram_address": 10288,
+     "length": 44,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RC2-snes-02/captures/boot-0/techs.bin",
+      "sha256": "ab8d43af037d4f90db62e36b7c8a0acf46b225764dbf9998d76f010c827c6c41"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "save_count",
+     "slot_offset": 1436,
+     "ram_address": 10652,
+     "length": 1,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RC2-snes-02/captures/boot-0/save_count.bin",
+      "sha256": "9d1e0e2d9459d06523ad13e28a4093c2316baafe7aec5b25f30eba2e113599c4"
+     },
+     "expected_differences": []
+    }
+   ],
+   "evidence": {
+    "session": "local-data/runtime-probe/ct021-converted-household-20260930/RC2-snes-02",
+    "capture": {
+     "path": "local-data/runtime-probe/ct021-converted-household-20260930/RC2-snes-02/captures/boot-0/capture.json",
+     "sha256": "d8f6942ca7c5f6154e28707d9b8769507de25e3b9a2af1556f73cc902e282104"
+    },
+    "parent_session": "local-data/runtime-probe/ct021-converted-household-20260930/RC2-snes-01",
+    "parent_frozen_label": "immediate-save",
+    "harness_comparison": {
+     "path": "local-data/runtime-probe/ct021-converted-household-20260930/RC2-snes-02/comparisons/boot-0-vs-1b32727492d9-slot1.json",
+     "sha256": "e1d9ea8a0e34ab8a9c5c7697a8cf814e5d1e0558097c610df2e913aadce07faa"
+    }
+   }
+  },
+  {
+   "id": "household-RC2-snes-03-fresh-reload",
+   "format": "snes-raw",
+   "save": {
+    "path": "local-data/runtime-probe/ct021-converted-household-20260930/RC2-snes-02/frozen/entry1-save.srm",
+    "sha256": "885e33942c8e8a22e6e25b1c27f28b352aee2264d7e7c3a8747641ba08efdc0b",
+    "slot": 1
+   },
+   "regions": [
+    {
+     "name": "location",
+     "slot_offset": 1523,
+     "ram_address": 256,
+     "length": 16,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RC2-snes-03/captures/boot-0/location.bin",
+      "sha256": "7d74100e04fc24ef72c73f39bbb4910ab7da75742955885fc43f0cfb17b98b4b"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "inventory",
+     "slot_offset": 0,
+     "ram_address": 9216,
+     "length": 512,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RC2-snes-03/captures/boot-0/inventory.bin",
+      "sha256": "8166e6d794f6f17be3357050f399030e55046d3bcc081c3f39320c872122ec39"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "characters",
+     "slot_offset": 512,
+     "ram_address": 9728,
+     "length": 560,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RC2-snes-03/captures/boot-0/characters.bin",
+      "sha256": "852747f38c2a716be5b4196acb1a1b0218b586eb10e0bf75cd017208b23e564b"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "roster",
+     "slot_offset": 1408,
+     "ram_address": 10624,
+     "length": 9,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RC2-snes-03/captures/boot-0/roster.bin",
+      "sha256": "401b2229d3c5b2975746298494bcf7b4f288675ad509e439b70d7344bc05bb8e"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "joined",
+     "slot_offset": 1455,
+     "ram_address": 10671,
+     "length": 1,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RC2-snes-03/captures/boot-0/joined.bin",
+      "sha256": "e4ff5e7d7a7f08e9800a3e25cb774533cb20040df30b6ba10f956f9acd0eb3f7"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "events",
+     "slot_offset": 1539,
+     "ram_address": 65536,
+     "length": 512,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RC2-snes-03/captures/boot-0/events.bin",
+      "sha256": "273a0136731b2975cc3d1cecb00d15ae09d495f5e84230a8fc86550cefca3d41"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "gold",
+     "slot_offset": 1504,
+     "ram_address": 11347,
+     "length": 3,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RC2-snes-03/captures/boot-0/gold.bin",
+      "sha256": "aaf07be46a001568f51527dc9fc6f7ac50f85bc71e2701491e700cf6c14d29e5"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "names",
+     "slot_offset": 1456,
+     "ram_address": 11299,
+     "length": 48,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RC2-snes-03/captures/boot-0/names.bin",
+      "sha256": "98a5530c9355aedbf1469dcdcddc45b875c1c3b503669ed4d3c7d4d1ac1a081a"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "techs",
+     "slot_offset": 1072,
+     "ram_address": 10288,
+     "length": 44,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RC2-snes-03/captures/boot-0/techs.bin",
+      "sha256": "ab8d43af037d4f90db62e36b7c8a0acf46b225764dbf9998d76f010c827c6c41"
+     },
+     "expected_differences": []
+    },
+    {
+     "name": "save_count",
+     "slot_offset": 1436,
+     "ram_address": 10652,
+     "length": 1,
+     "artifact": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RC2-snes-03/captures/boot-0/save_count.bin",
+      "sha256": "4d7b3ef7300acf70c892d8327db8272f54434adbc61a4e130a563cb59a0d0f47"
+     },
+     "expected_differences": []
+    }
+   ],
+   "evidence": {
+    "session": "local-data/runtime-probe/ct021-converted-household-20260930/RC2-snes-03",
+    "capture": {
+     "path": "local-data/runtime-probe/ct021-converted-household-20260930/RC2-snes-03/captures/boot-0/capture.json",
+     "sha256": "dcd1a0e1cc015121f195159f98506e7154ab223f3a2c5f1bbe69a0464e7bd467"
+    },
+    "parent_session": "local-data/runtime-probe/ct021-converted-household-20260930/RC2-snes-02",
+    "parent_frozen_label": "entry1-save",
+    "harness_comparison": {
+     "path": "local-data/runtime-probe/ct021-converted-household-20260930/RC2-snes-03/comparisons/boot-0-vs-885e33942c8e-slot1.json",
+     "sha256": "12377fea17a9e25ddd2226a20843edf1e33eae87b07da93267699c0ba23c0196"
+    }
+   }
+  }
+ ]
+}

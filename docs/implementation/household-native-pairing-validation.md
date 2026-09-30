@@ -102,6 +102,4 @@ eight reviewed opaque triples. Those triples are copied from
 - The empty-bowl loss branch (food 0 with the threshold above R1).
 - Count 16, and the consumers of the normal ending.
 - SNES growth at threshold 10.
-- Converted household saves played through an update; see protocols B and C
-  in `data/household_consumer_static_evidence.json`.
 - Raw saves, captures, screenshots and tools remain ignored under `local-data/`.

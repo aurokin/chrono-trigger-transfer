@@ -1,0 +1,1328 @@
+{
+ "version": 1,
+ "date": "2026-09-30",
+ "task": "CT-021",
+ "status": "Protocols B and C pass for the recorded families, including actual game-written returns; see qualifications.",
+ "scope": "Gameplay continuation of converted households (events 53/5D/5E/5F) produced by the experimental household profiles between the six recorded native early-fair world saves. No story advancement, ending, Clone-route or population-16 claim.",
+ "protocol": [
+  "Public CLI only: ct-convert snes-to-ds|ds-to-snes --target-profile chrono_trigger.{ds,snes}.household_experimental --on-lossy fail --sidecar off.",
+  "Ordinary controller input through the runtime harness only (rt press / scripted harness steps); memory reads only; no cheats, savestates, fast forward or save edits.",
+  "Every checkpoint: in-game world-map save, rt freeze (save-count advance), fresh-process rt reload; comparisons in data/household_reload_cases.json.",
+  "Fair-entry expectations were declared in progress.md before each enabled entry; boot, save and house expectations for B-fwd, B-rev, C-rev and the B returns were recorded together with their results against the consumer-evidence protocol. DS draws were predicted at the reseed frame, before the household draws; the C-fwd entry-1 and RC2 draws were derived after the fact."
+ ],
+ "harness": {
+  "commit": "abd41c7fac226bfb8e111a9b5953c8fed07b7953",
+  "dirty": false,
+  "ports": {
+   "snes": 55406,
+   "ds": 55407
+  }
+ },
+ "formula": "data/household_fair_update_evidence.json: with 5D&80 set, c=R0>>6, food1=food-c (if food>=c), T=2 (count 0) or 10*count; growth iff food1 > T+R1 and count != 16 (count+1, food1-(T+R1)). R0/R1 = ROM table C0FE00 at index+1/index+2 (pre-increment). RNG index: SNES 7E01F8 (found here by per-frame WRAM diff; independently by protocol A), DS byte game+0x80C.",
+ "file_checks": {
+  "cases": "data/household_transport_cases.json",
+  "result": {
+   "path": "local-data/runtime-probe/ct021-converted-household-20260930/converted/file-check.json",
+   "sha256": "3d34093765d2f2e8df63d1a906c6b9277d3d46a272953b59e3efe50f89e97e28"
+  },
+  "passed": true,
+  "commit": {
+   "path": "local-data/runtime-probe/ct021-converted-household-20260930/converted/commit.txt",
+   "sha256": "f8b5d154d428adf3a89876fa08e49fdc7f6b80de0c6ad023809527fa28f247e6"
+  }
+ },
+ "routes": [
+  {
+   "id": "B-snes-food200-to-ds-precat",
+   "direction": "snes-to-ds",
+   "source": {
+    "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-food200-cap.srm",
+    "sha256": "2bec827b1a09cf6057eddb8cb751b66c2cc859377df03a47b5b2759442a94057"
+   },
+   "template": {
+    "path": "local-data/runtime-probe/fair-resources-20260928/ds/household-precat-game-saved.sav",
+    "sha256": "cebe7d89abb7bfe176f30c2347cb5db3a15aeea497944c779b434cdb0793a078"
+   },
+   "output": {
+    "path": "local-data/runtime-probe/ct021-converted-household-20260930/converted/B-fwd-snes-food200-to-ds-precat.sav",
+    "sha256": "af1beb6edfd22a23c7c27ecf89851739bab3f5d493bca6ba8249180579f2e406"
+   },
+   "cli_report": {
+    "path": "local-data/runtime-probe/ct021-converted-household-20260930/converted/B-fwd-report.json",
+    "sha256": "464ee8cc1b63b9346282b7765b691bde0eff89e2f5cf1525fda48e339495e79d"
+   },
+   "expected_event_delta": {
+    "5F": [
+     12,
+     200
+    ]
+   },
+   "observed_event_delta": {
+    "5F": [
+     12,
+     200
+    ]
+   },
+   "sessions": [
+    "B-fwd-ds-01",
+    "B-fwd-ds-02",
+    "B-fwd-ds-03"
+   ],
+   "steps": [
+    {
+     "step": "boot",
+     "expected": "53/5D/5E/5F 0/01/01/200, points 90",
+     "observed": "same; all regions exact except the 8 reviewed DS character bytes",
+     "match": true
+    },
+    {
+     "step": "immediate world save, freeze, fresh reload",
+     "save": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-fwd-ds-01/frozen/immediate-save.sav",
+      "sha256": "221a98ef29f6ad2cc7a36a46a944fa876283e7a3b36f7a8d9085fbbe2c8e30f5"
+     },
+     "save_count": 24,
+     "observed": "no event change; reload exact except the 8 reviewed character bytes",
+     "match": true
+    },
+    {
+     "step": "Crono's house",
+     "expected": "no won cat, no extra cat, bowl 200",
+     "observed": "kitchen family cat only; room Clone + Poyozo, no bed cat; 'Grams of cat food: 200.'",
+     "screenshots": [
+      {
+       "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-fwd-ds-02-kitchen-no-woncat.png",
+       "sha256": "e0a82696feb8acb7a5ccd8909a86720921c4de49711a35c5343c7559ee611212"
+      },
+      {
+       "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-fwd-ds-02-upstairs-no-extra-cat.png",
+       "sha256": "972d241fb31b57502f312ff357a802e53388c55dfc3b8c906bfefa9ec95b277a"
+      },
+      {
+       "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-fwd-ds-02-bowl-200.png",
+       "sha256": "f17a8957270120ada18b10636c0a7a16a7ac449ec02454ea3e7f8337433fcdbc"
+      }
+     ],
+     "match": true
+    },
+    {
+     "step": "fair entry",
+     "expected": "gate clear: no household draw, 53=0, 5F=200",
+     "log": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-fwd-ds-02-entry1.jsonl",
+      "sha256": "10febdd3e392524b9299f8f94657883c19242f7d84f14fe136900be64cb8c0d3"
+     },
+     "observed": "init frame 4680 loads locals 1B=90, 20=200, 22=0; RNG index unchanged at 40 across init; household unchanged",
+     "match": true
+    },
+    {
+     "step": "repeat 40-point Bekkler win (leader Crono, 5E&01 already set)",
+     "expected": "points 90->50, food stays 200 (cap), flags unchanged",
+     "log": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-fwd-ds-02-mimic.jsonl",
+      "sha256": "6903aaf5130d7a955ba8029df26bc3c66ecdad8cefc5b9c6ca70925eb6478770"
+     },
+     "screenshots": [
+      {
+       "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-fwd-ds-02-bekkler40-excellent.png",
+       "sha256": "6738943c633be4589c852aed5de923f1febd21a58922640f15523506f9707a63"
+      },
+      {
+       "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-fwd-ds-02-bekkler40-prize-dialogue.png",
+       "sha256": "b2d5b654530cd759638fd16fdade803da2ce47339d08ada0eb40130bf0b348a1"
+      }
+     ],
+     "observed": "22/22 cues answered; 'Excellent!' and cat-food prize dialogue; tent local 1B=200; exterior re-entry locals 1B=50, 20=200, 22=0; full event diff only 52 90->50",
+     "exterior_log": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-fwd-ds-02-entry2.jsonl",
+      "sha256": "a04e2be39adf1c9e0d12b409b1ec832d1c086ae958f4d32128c02228905cecec"
+     },
+     "match": true
+    },
+    {
+     "step": "world save, freeze, fresh reload",
+     "save": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-fwd-ds-02/frozen/after-bekkler-save.sav",
+      "sha256": "1b6e5c2665b35145b1d990426306ab14182ca288f7c211738d7b2e222b667536"
+     },
+     "save_count": 25,
+     "observed": "event diff vs immediate save only 52 90->50; reload RAM 0/01/01/200, points 50",
+     "match": true
+    }
+   ]
+  },
+  {
+   "id": "B-ds-foodcap-to-snes-pre80",
+   "direction": "ds-to-snes",
+   "source": {
+    "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-foodcap-200-game-saved.sav",
+    "sha256": "3979d74e04ec2972d14b3b60eefe35d58b798c5998120688be4404783b1bcf3e"
+   },
+   "template": {
+    "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-pre80.srm",
+    "sha256": "251ea5d32b9533fa723fc12396ef3567253dfdad23c27a240eacfe38e2222748"
+   },
+   "output": {
+    "path": "local-data/runtime-probe/ct021-converted-household-20260930/converted/B-rev-ds-foodcap-to-snes-pre80.srm",
+    "sha256": "ae03812b2feb3f9a766f59683b78a8ab8df77daea317ab44bcc40225b42793f1"
+   },
+   "cli_report": {
+    "path": "local-data/runtime-probe/ct021-converted-household-20260930/converted/B-rev-report.json",
+    "sha256": "6e216fb34f327818ce5a288ddb0e55671c17ff22777cacbee9572217be17d460"
+   },
+   "expected_event_delta": {
+    "5F": [
+     12,
+     200
+    ]
+   },
+   "observed_event_delta": {
+    "5F": [
+     12,
+     200
+    ]
+   },
+   "sessions": [
+    "B-rev-snes-01",
+    "B-rev-snes-02",
+    "B-rev-snes-03"
+   ],
+   "steps": [
+    {
+     "step": "boot",
+     "observed": "all 10 regions exact; RAM 0/01/01/200, points 90",
+     "match": true
+    },
+    {
+     "step": "immediate world save, freeze, fresh reload",
+     "save": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-rev-snes-01/frozen/immediate-save.srm",
+      "sha256": "8b2498de8bb34679bd131ec11d91377ba3e0a8385802c356dfae5667600829ac"
+     },
+     "save_count": 12,
+     "observed": "no event change; reload exact 10/10",
+     "match": true
+    },
+    {
+     "step": "Crono's house",
+     "expected": "no won cat, no extra cat, bowl 200",
+     "observed": "kitchen family cat only; no bed cat; '200 ounces of cat food.'",
+     "screenshots": [
+      {
+       "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-rev-snes-02-kitchen.png",
+       "sha256": "7742d150f09d22328b8c9022277675c3ebba1382ea284f85eb5b3158d40a1e60"
+      },
+      {
+       "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-rev-snes-02-upstairs-no-extra-cat.png",
+       "sha256": "7a8f82907d8fee1b447c712b5dc8bc0581e4d3ceb66c2531c3f735e700a5311d"
+      },
+      {
+       "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-rev-snes-02-bowl-200.png",
+       "sha256": "c76432c384cfcb6ea69850ac04ec52dddbeb3734503288e5195f6953acf4dc87"
+      }
+     ],
+     "match": true
+    },
+    {
+     "step": "fair entry",
+     "expected": "gate clear: 53=0, 5F=200",
+     "log": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-rev-snes-02-entry1.jsonl",
+      "sha256": "44626292f4c3a70cb4f9e763eff5391b5f74a1b7a00ebd1760df258ceec370bf"
+     },
+     "observed": "init loads locals 1B=90, 20=200, 21=0, 22=0; household unchanged",
+     "match": true
+    },
+    {
+     "step": "repeat 40-point Bekkler win",
+     "expected": "points 90->50, food stays 200",
+     "log": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-rev-snes-02-mimic.jsonl",
+      "sha256": "909fad8d2fb70ffa5f346b53b33f67fec21769558fb23c03e64debb32f9a74ed"
+     },
+     "screenshots": [
+      {
+       "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-rev-snes-02-bekkler40-excellent.png",
+       "sha256": "e6045ce9e34a2cff5312c88f9c89746e590db37ca02a1a8dd3e5f79c268fddfa"
+      },
+      {
+       "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-rev-snes-02-bekkler40-prize-dialogue.png",
+       "sha256": "d9e7edd450adaba9fe2a6d45149261302c6edb14350c780916fa9c75b2e015b5"
+      }
+     ],
+     "observed": "22/22 accepted; 'Excellent!' and cat-food dialogue; tent local 1B=200; exterior re-entry unchanged; full event diff only 52 90->50",
+     "exterior_log": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-rev-snes-02-entry2.jsonl",
+      "sha256": "b765351a3f2f03cb662d56ae0f1abd39c16d120e2887deae3e5077c0910c5be3"
+     },
+     "match": true
+    },
+    {
+     "step": "world save, freeze, fresh reload",
+     "save": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/B-rev-snes-02/frozen/after-bekkler-save.srm",
+      "sha256": "5c1ae20946f58a56e43e2cb1c3f5bb09ace8855fa1f7dad705d4041621940358"
+     },
+     "save_count": 13,
+     "observed": "event diff only 52 90->50; reload exact",
+     "match": true
+    }
+   ]
+  },
+  {
+   "id": "C-ds-growth-to-snes-pre80",
+   "direction": "ds-to-snes",
+   "source": {
+    "path": "local-data/runtime-probe/fair-resources-20260928/ds/native-growth-game-saved.sav",
+    "sha256": "9d461dbd61ea977c976a0db5c54d03d32713714cf538092cfa8c89ff458f7aa7"
+   },
+   "template": {
+    "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-pre80.srm",
+    "sha256": "251ea5d32b9533fa723fc12396ef3567253dfdad23c27a240eacfe38e2222748"
+   },
+   "output": {
+    "path": "local-data/runtime-probe/ct021-converted-household-20260930/converted/C-fwd-ds-growth-to-snes-pre80.srm",
+    "sha256": "5260fd4659d2015d29580fa105d25777b9ecbf42c3735e869bb7f294b1e0d9b0"
+   },
+   "cli_report": {
+    "path": "local-data/runtime-probe/ct021-converted-household-20260930/converted/C-fwd-report.json",
+    "sha256": "c22cd20d5f71cf898ef4a8f29525bb4cb15c40305064557e75939738e22d84f6"
+   },
+   "expected_event_delta": {
+    "53": [
+     0,
+     1
+    ],
+    "5D": [
+     1,
+     129
+    ],
+    "5F": [
+     12,
+     97
+    ]
+   },
+   "observed_event_delta": {
+    "53": [
+     0,
+     1
+    ],
+    "5D": [
+     1,
+     129
+    ],
+    "5F": [
+     12,
+     97
+    ]
+   },
+   "sessions": [
+    "C-fwd-snes-01",
+    "C-fwd-snes-02",
+    "C-fwd-snes-03",
+    "C-fwd-snes-04"
+   ],
+   "steps": [
+    {
+     "step": "boot",
+     "observed": "exact 10/10; RAM 1/81/01/97",
+     "match": true
+    },
+    {
+     "step": "immediate world save, freeze, fresh reload",
+     "save": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-01/frozen/immediate-save.srm",
+      "sha256": "dc510391482f430a4b6b512b6714e104630ac35e54e9a4f9940bd43b5e6db5e9"
+     },
+     "save_count": 13,
+     "observed": "no event change; reload exact",
+     "match": true
+    },
+    {
+     "step": "Crono's house",
+     "expected": "family + won cat downstairs; one extra cat; bowl 97",
+     "observed": "two cats downstairs; cat on the bed; Clone + Poyozo; '97 ounces of cat food.'",
+     "screenshots": [
+      {
+       "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-02-kitchen-crop.png",
+       "sha256": "b7b150166422925b0dd036b80a771d748235b1ba519c7f797fabe5f6ecb553cf"
+      },
+      {
+       "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-02-upstairs.png",
+       "sha256": "aa739545ad652402434629f6e6ee9f484b9c5ad9e088c9c8f8986eca12c3a61b"
+      },
+      {
+       "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-02-bowl.png",
+       "sha256": "9f8051cf4b9e974e0cba07f3cb4236849b4bf5eb2146d6728b5169b627078ce5"
+      }
+     ],
+     "match": true
+    },
+    {
+     "step": "first fair entry",
+     "expected": "food1=97-c; growth iff R1<87-c",
+     "log": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-02-entry1.jsonl",
+      "sha256": "7ba9f73fec5cedc73ed4714dbaa5abccbd8fd53b88a32dfa54acf9ca8a858635"
+     },
+     "observed": {
+      "frame": 2116,
+      "index_before": 52,
+      "index_after": 54,
+      "R0": 220,
+      "c": 3,
+      "R1": 205,
+      "local15": 205,
+      "local22": 215,
+      "grow": false,
+      "count_food": [
+       1,
+       94
+      ]
+     },
+     "prediction_timing": "post-hoc (index address found at this entry)",
+     "match": true
+    },
+    {
+     "step": "world save, freeze, fresh reload",
+     "save": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-02/frozen/entry1-save.srm",
+      "sha256": "7a6039c605f5d38ec5de4d29d129fdcaa01af41c3468291027c738461444be87"
+     },
+     "save_count": 14,
+     "observed": "event diff only 5F 97->94; reload exact",
+     "match": true
+    },
+    {
+     "step": "additional entries 2-16 (identical exit/enter inputs)",
+     "logs": [
+      {
+       "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-03-entry2.jsonl",
+       "sha256": "1f69a361e9e5741f5e6d6f1a8dcb6f15fabdff011215e19b9fe04880ee75e62a"
+      },
+      {
+       "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-03-entry3.jsonl",
+       "sha256": "306ac4c6ce3d844caa692cd260446d7f898308da8c76e046e82a86165194f97d"
+      },
+      {
+       "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-03-entry4.jsonl",
+       "sha256": "89d472dda58d528376594c8c0369dbcfcb9949b0bd1c66be5df4f991a50e54b1"
+      },
+      {
+       "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-03-entry5.jsonl",
+       "sha256": "f320d5709f0707c1417946939938645db69b7b93a5db3b5ad79d01461e9e5802"
+      },
+      {
+       "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-03-entry6.jsonl",
+       "sha256": "c03a493cedf9bb9f776eba80622ad4ea178fda693b40808f7cb64ba6ea41a8a9"
+      },
+      {
+       "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-03-entry7.jsonl",
+       "sha256": "225bda91b6884de5c013935683f3e2c323078ae86e4be364fafdca9365ed756b"
+      },
+      {
+       "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-03-entry8.jsonl",
+       "sha256": "bd753b958bfffb660041344975d16fc91136f52d041b9aa8e2622aab69d93abf"
+      },
+      {
+       "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-03-entry9.jsonl",
+       "sha256": "8095d80715a5793b7e97ec7cdddba5e66c3ffd4f18a769de576bbc42dd6ad2c8"
+      },
+      {
+       "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-03-entry10.jsonl",
+       "sha256": "e5e1c5f622e4fc1bd8e08d39687c84dcc8a99ea84bab291f7cbb7fc2e00ccb24"
+      },
+      {
+       "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-03-entry11.jsonl",
+       "sha256": "d26e7f72082c36279ed9001f314ed1580f73bb73fd498c3c2416fd11d799a88d"
+      },
+      {
+       "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-03-entry12.jsonl",
+       "sha256": "69935eb12c561599c19536f0154fbc3405e4387c5720fc7fd86bfae23d845360"
+      },
+      {
+       "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-03-entry13.jsonl",
+       "sha256": "28ebbc1f701017d40d85600aedc9fece0cf73f7a5766d58c754267b50542fd0f"
+      },
+      {
+       "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-03-entry14.jsonl",
+       "sha256": "aedf27d56250ab870cbb64325e85326756838b51a9922e7bdb1aa1ef9ed3a175"
+      },
+      {
+       "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-03-entry15.jsonl",
+       "sha256": "6edb6f32ba4ed41a6f682e306511f9eaa0c39ba8c3e71d3d99297dab03441e72"
+      },
+      {
+       "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-03-entry16.jsonl",
+       "sha256": "efb5cf169eedfcc724f9d7ad91461d7f7a39c5f0d88f9e947692d32da7431091"
+      }
+     ],
+     "entries": [
+      {
+       "entry": "C-fwd-snes-03-entry2.jsonl",
+       "frame": 718,
+       "count_food_before": [
+        1,
+        94
+       ],
+       "index_before": 22,
+       "index_after": 24,
+       "R0": 158,
+       "c": 2,
+       "R1": 241,
+       "local15": 241,
+       "local22": 251,
+       "T": 10,
+       "grow": false,
+       "expected": [
+        1,
+        92
+       ],
+       "observed": [
+        1,
+        92
+       ],
+       "match": true
+      },
+      {
+       "entry": "C-fwd-snes-03-entry3.jsonl",
+       "frame": 1180,
+       "count_food_before": [
+        1,
+        92
+       ],
+       "index_before": 25,
+       "index_after": 27,
+       "R0": 99,
+       "c": 1,
+       "R1": 117,
+       "local15": 117,
+       "local22": 127,
+       "T": 10,
+       "grow": false,
+       "expected": [
+        1,
+        91
+       ],
+       "observed": [
+        1,
+        91
+       ],
+       "match": true
+      },
+      {
+       "entry": "C-fwd-snes-03-entry4.jsonl",
+       "frame": 1522,
+       "count_food_before": [
+        1,
+        91
+       ],
+       "index_before": 28,
+       "index_after": 30,
+       "R0": 145,
+       "c": 2,
+       "R1": 163,
+       "local15": 163,
+       "local22": 173,
+       "T": 10,
+       "grow": false,
+       "expected": [
+        1,
+        89
+       ],
+       "observed": [
+        1,
+        89
+       ],
+       "match": true
+      },
+      {
+       "entry": "C-fwd-snes-03-entry5.jsonl",
+       "frame": 1864,
+       "count_food_before": [
+        1,
+        89
+       ],
+       "index_before": 31,
+       "index_after": 33,
+       "R0": 148,
+       "c": 2,
+       "R1": 115,
+       "local15": 115,
+       "local22": 125,
+       "T": 10,
+       "grow": false,
+       "expected": [
+        1,
+        87
+       ],
+       "observed": [
+        1,
+        87
+       ],
+       "match": true
+      },
+      {
+       "entry": "C-fwd-snes-03-entry6.jsonl",
+       "frame": 2206,
+       "count_food_before": [
+        1,
+        87
+       ],
+       "index_before": 34,
+       "index_after": 36,
+       "R0": 84,
+       "c": 1,
+       "R1": 217,
+       "local15": 217,
+       "local22": 227,
+       "T": 10,
+       "grow": false,
+       "expected": [
+        1,
+        86
+       ],
+       "observed": [
+        1,
+        86
+       ],
+       "match": true
+      },
+      {
+       "entry": "C-fwd-snes-03-entry7.jsonl",
+       "frame": 2548,
+       "count_food_before": [
+        1,
+        86
+       ],
+       "index_before": 37,
+       "index_after": 39,
+       "R0": 114,
+       "c": 1,
+       "R1": 192,
+       "local15": 192,
+       "local22": 202,
+       "T": 10,
+       "grow": false,
+       "expected": [
+        1,
+        85
+       ],
+       "observed": [
+        1,
+        85
+       ],
+       "match": true
+      },
+      {
+       "entry": "C-fwd-snes-03-entry8.jsonl",
+       "frame": 2890,
+       "count_food_before": [
+        1,
+        85
+       ],
+       "index_before": 40,
+       "index_after": 42,
+       "R0": 128,
+       "c": 2,
+       "R1": 222,
+       "local15": 222,
+       "local22": 232,
+       "T": 10,
+       "grow": false,
+       "expected": [
+        1,
+        83
+       ],
+       "observed": [
+        1,
+        83
+       ],
+       "match": true
+      },
+      {
+       "entry": "C-fwd-snes-03-entry9.jsonl",
+       "frame": 3232,
+       "count_food_before": [
+        1,
+        83
+       ],
+       "index_before": 43,
+       "index_after": 45,
+       "R0": 187,
+       "c": 2,
+       "R1": 141,
+       "local15": 141,
+       "local22": 151,
+       "T": 10,
+       "grow": false,
+       "expected": [
+        1,
+        81
+       ],
+       "observed": [
+        1,
+        81
+       ],
+       "match": true
+      },
+      {
+       "entry": "C-fwd-snes-03-entry10.jsonl",
+       "frame": 3574,
+       "count_food_before": [
+        1,
+        81
+       ],
+       "index_before": 46,
+       "index_after": 48,
+       "R0": 38,
+       "c": 0,
+       "R1": 208,
+       "local15": 208,
+       "local22": 218,
+       "T": 10,
+       "grow": false,
+       "expected": [
+        1,
+        81
+       ],
+       "observed": [
+        1,
+        81
+       ],
+       "match": true
+      },
+      {
+       "entry": "C-fwd-snes-03-entry11.jsonl",
+       "frame": 3916,
+       "count_food_before": [
+        1,
+        81
+       ],
+       "index_before": 49,
+       "index_after": 51,
+       "R0": 225,
+       "c": 3,
+       "R1": 233,
+       "local15": 233,
+       "local22": 243,
+       "T": 10,
+       "grow": false,
+       "expected": [
+        1,
+        78
+       ],
+       "observed": [
+        1,
+        78
+       ],
+       "match": true
+      },
+      {
+       "entry": "C-fwd-snes-03-entry12.jsonl",
+       "frame": 4258,
+       "count_food_before": [
+        1,
+        78
+       ],
+       "index_before": 52,
+       "index_after": 54,
+       "R0": 220,
+       "c": 3,
+       "R1": 205,
+       "local15": 205,
+       "local22": 215,
+       "T": 10,
+       "grow": false,
+       "expected": [
+        1,
+        75
+       ],
+       "observed": [
+        1,
+        75
+       ],
+       "match": true
+      },
+      {
+       "entry": "C-fwd-snes-03-entry13.jsonl",
+       "frame": 4600,
+       "count_food_before": [
+        1,
+        75
+       ],
+       "index_before": 55,
+       "index_after": 57,
+       "R0": 74,
+       "c": 1,
+       "R1": 103,
+       "local15": 103,
+       "local22": 113,
+       "T": 10,
+       "grow": false,
+       "expected": [
+        1,
+        74
+       ],
+       "observed": [
+        1,
+        74
+       ],
+       "match": true
+      },
+      {
+       "entry": "C-fwd-snes-03-entry14.jsonl",
+       "frame": 4942,
+       "count_food_before": [
+        1,
+        74
+       ],
+       "index_before": 58,
+       "index_after": 60,
+       "R0": 210,
+       "c": 3,
+       "R1": 96,
+       "local15": 96,
+       "local22": 106,
+       "T": 10,
+       "grow": false,
+       "expected": [
+        1,
+        71
+       ],
+       "observed": [
+        1,
+        71
+       ],
+       "match": true
+      },
+      {
+       "entry": "C-fwd-snes-03-entry15.jsonl",
+       "frame": 5284,
+       "count_food_before": [
+        1,
+        71
+       ],
+       "index_before": 1,
+       "index_after": 3,
+       "R0": 238,
+       "c": 3,
+       "R1": 108,
+       "local15": 108,
+       "local22": 118,
+       "T": 10,
+       "grow": false,
+       "expected": [
+        1,
+        68
+       ],
+       "observed": [
+        1,
+        68
+       ],
+       "match": true
+      },
+      {
+       "entry": "C-fwd-snes-03-entry16.jsonl",
+       "frame": 5626,
+       "count_food_before": [
+        1,
+        68
+       ],
+       "index_before": 4,
+       "index_after": 6,
+       "R0": 113,
+       "c": 1,
+       "R1": 46,
+       "local15": 46,
+       "local22": 56,
+       "T": 10,
+       "grow": true,
+       "expected": [
+        2,
+        11
+       ],
+       "observed": [
+        2,
+        11
+       ],
+       "match": true
+      }
+     ],
+     "declared_projection": "Before entry 6: pre-draw index continues +3 per identical re-entry. Entries 6-14 matched it exactly; entry 15 broke it (index 1, not 61).",
+     "observed": "all 15 match the formula; entry 16 grows 1->2 with food 68->11 (R0 113 c=1, R1 46)",
+     "match": true
+    },
+    {
+     "step": "world save, freeze, fresh reload after growth",
+     "save": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-03/frozen/growth-save.srm",
+      "sha256": "7263ca7bbe324406d0a00a35cd8d089a67d04fda62eab6afabed68fb2e5865a6"
+     },
+     "save_count": 15,
+     "observed": "event diff vs entry1 save 53 1->2, 5F 94->11; reload exact; house shows cat on bed + second extra cat; '11 ounces of cat food.'",
+     "screenshots": [
+      {
+       "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-04-kitchen.png",
+       "sha256": "8db8eaefd68cf3fa23bd54fa368bc850aecb61b8cecb2d3bc5a847b894f30808"
+      },
+      {
+       "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-04-upstairs.png",
+       "sha256": "2090544f43a4bd5bb40956de8ead52c0e364e23237ce90cd2e2d7fbdc0c8c097"
+      },
+      {
+       "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-fwd-snes-04-bowl.png",
+       "sha256": "e8256eede6b4c537aa733ae507afc5576cc304278bbaf4f10059e2075e41e50b"
+      }
+     ],
+     "match": true
+    }
+   ]
+  },
+  {
+   "id": "C-snes-woncat-to-ds-precat",
+   "direction": "snes-to-ds",
+   "source": {
+    "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-won-cat.srm",
+    "sha256": "ab2b720bde9ec9ce96136af056019b945860bf6cef2220ea354ddb0dde67b02b"
+   },
+   "template": {
+    "path": "local-data/runtime-probe/fair-resources-20260928/ds/household-precat-game-saved.sav",
+    "sha256": "cebe7d89abb7bfe176f30c2347cb5db3a15aeea497944c779b434cdb0793a078"
+   },
+   "output": {
+    "path": "local-data/runtime-probe/ct021-converted-household-20260930/converted/C-rev-snes-woncat-to-ds-precat.sav",
+    "sha256": "e249836d1e5cdc77035abd439f6acd3892acc7272ca1e38f04242d3fc8058d18"
+   },
+   "cli_report": {
+    "path": "local-data/runtime-probe/ct021-converted-household-20260930/converted/C-rev-report.json",
+    "sha256": "9c3ba9d7ad546fc100b31b192497b713df03381e16688332f5be339c5e6dc957"
+   },
+   "expected_event_delta": {
+    "5D": [
+     1,
+     129
+    ],
+    "5F": [
+     12,
+     32
+    ]
+   },
+   "observed_event_delta": {
+    "5D": [
+     1,
+     129
+    ],
+    "5F": [
+     12,
+     32
+    ]
+   },
+   "sessions": [
+    "C-rev-ds-01",
+    "C-rev-ds-02",
+    "C-rev-ds-03"
+   ],
+   "steps": [
+    {
+     "step": "boot",
+     "observed": "exact except the 8 reviewed character bytes; RAM 0/81/01/32",
+     "match": true
+    },
+    {
+     "step": "immediate world save, freeze, fresh reload",
+     "save": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-rev-ds-01/frozen/immediate-save.sav",
+      "sha256": "f942ae2a1834cdbb1026016b97611ea32e06218b4d6d815d79c2284eccf671f5"
+     },
+     "save_count": 12,
+     "observed": "no event change; reload same",
+     "match": true
+    },
+    {
+     "step": "Crono's house",
+     "expected": "family + won cat downstairs; no extra cat; bowl 32",
+     "observed": "two cats downstairs; no bed cat; 'Grams of cat food: 32.'",
+     "screenshots": [
+      {
+       "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-rev-ds-02-kitchen.png",
+       "sha256": "bc7a35ee2cbcd0ee498856fb9821797a67e874e191074140d645553d39bf3547"
+      },
+      {
+       "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-rev-ds-02-upstairs.png",
+       "sha256": "c66583bf4b3c5d02471dd39d5bab4dcd09631096d28ec7967b9ac3791f5c8777"
+      },
+      {
+       "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-rev-ds-02-bowl.png",
+       "sha256": "8db567563603c52a24af92ba1c74fa613e933b1d3af09ea711fe8f1141f10b74"
+      }
+     ],
+     "match": true
+    },
+    {
+     "step": "first fair entry",
+     "expected": "food1=32-c; growth iff R1<30-c",
+     "log": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-rev-ds-02-entry1.jsonl",
+      "sha256": "605b8d13fb0812dc9f19e7a895f23e5c556f2adb26a0514bb1a401dc897f99d5"
+     },
+     "prediction_at_reseed": {
+      "frame": 3488,
+      "index": 0,
+      "R0": 202,
+      "c": 3,
+      "R1": 238,
+      "grow": false,
+      "count_food": [
+       0,
+       29
+      ]
+     },
+     "observed": {
+      "frame": 3500,
+      "local15": 238,
+      "local22": 240,
+      "count_food": [
+       0,
+       29
+      ]
+     },
+     "prediction_timing": "declared at the reseed, 12 frames before the draws",
+     "match": true
+    },
+    {
+     "step": "world save, freeze, fresh reload",
+     "save": {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/C-rev-ds-02/frozen/entry1-save.sav",
+      "sha256": "185f546e2d8a031024e294c8aa23d9e3e2cf7400f257da962a34d7d107b45358"
+     },
+     "save_count": 13,
+     "observed": "event diff only 5F 32->29; reload same",
+     "match": true
+    }
+   ]
+  }
+ ],
+ "returns": {
+  "admission": "Only the immediate game-written saves remain in recorded household families. Post-fair game-written saves change bound location history (SNES 5E3/5E4/5FA/5FF-601; DS saved locals and location bytes) or points, so the planner rejects them as sources.",
+  "template_choice": "Returns target the contrasting recorded templates (SNES pre80 / DS precat); onto the original sources the household write is a no-op. File-only round trips onto the originals (RB1o, RC1o) have no event difference.",
+  "file_only_originals": [
+   {
+    "path": "local-data/runtime-probe/ct021-converted-household-20260930/returns/RB1o-ds-gw-to-snes-original.srm",
+    "sha256": "36270bd7015eb3f4723a049cc9fd1a0ba18fbc98e2dd0b86cc7e093b3888ec18"
+   },
+   {
+    "path": "local-data/runtime-probe/ct021-converted-household-20260930/returns/RC1o-snes-gw-to-ds-original.sav",
+    "sha256": "270853e2b20c56ccd01f8b4ad8255988101c41de08612f24770bf38aa4dbf634"
+   }
+  ],
+  "routes": [
+   {
+    "id": "RB1-ds-gamewritten-to-snes-pre80",
+    "source": {
+     "path": "local-data/runtime-probe/ct021-converted-household-20260930/returns/B-fwd-gamewritten.sav",
+     "sha256": "221a98ef29f6ad2cc7a36a46a944fa876283e7a3b36f7a8d9085fbbe2c8e30f5"
+    },
+    "template": {
+     "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-pre80.srm",
+     "sha256": "251ea5d32b9533fa723fc12396ef3567253dfdad23c27a240eacfe38e2222748"
+    },
+    "output": {
+     "path": "local-data/runtime-probe/ct021-converted-household-20260930/returns/RB1-ds-gw-to-snes-pre80.srm",
+     "sha256": "864090ebb85623bc03aefd7682a9a8180aea5c9729bffd9031a2764c66c8e768"
+    },
+    "event_delta": {
+     "5F": [
+      12,
+      200
+     ]
+    },
+    "log": {
+     "path": "local-data/runtime-probe/ct021-converted-household-20260930/RB1-snes-run.log",
+     "sha256": "b7c06a05f54be572910ca6cd1a46247d442589e05a830ed04865697f36e11978"
+    },
+    "entry_log": {
+     "path": "local-data/runtime-probe/ct021-converted-household-20260930/RB1-snes-02-entry1.jsonl",
+     "sha256": "9f6e165a1172e5b179fa8f40340e3fc91ea74d4a82e3418d5cb0b31f1f82212a"
+    },
+    "saves": [
+     {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RB1-snes-01/frozen/immediate-save.srm",
+      "sha256": "6a58f8082d38ced0a497655c2dcb02594eafdb733223b989dea1f49827157287"
+     },
+     {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RB1-snes-02/frozen/entry1-save.srm",
+      "sha256": "f65bfdfc1669631f2a7c39646337224925367a84516df822d35a322022bd3b14"
+     }
+    ],
+    "observed": "boot/immediate/reload exact 10/10; fair entry gate clear, household unchanged; exit save and reload exact",
+    "match": true
+   },
+   {
+    "id": "RB2-snes-gamewritten-to-ds-precat",
+    "source": {
+     "path": "local-data/runtime-probe/ct021-converted-household-20260930/returns/B-rev-gamewritten.srm",
+     "sha256": "8b2498de8bb34679bd131ec11d91377ba3e0a8385802c356dfae5667600829ac"
+    },
+    "template": {
+     "path": "local-data/runtime-probe/fair-resources-20260928/ds/household-precat-game-saved.sav",
+     "sha256": "cebe7d89abb7bfe176f30c2347cb5db3a15aeea497944c779b434cdb0793a078"
+    },
+    "output": {
+     "path": "local-data/runtime-probe/ct021-converted-household-20260930/returns/RB2-snes-gw-to-ds-precat.sav",
+     "sha256": "1f1cd1b65fdd686bf642650273e8078a87ae9e5690e156532e213700f9e05978"
+    },
+    "event_delta": {
+     "5F": [
+      12,
+      200
+     ]
+    },
+    "log": {
+     "path": "local-data/runtime-probe/ct021-converted-household-20260930/RB2-ds-run.log",
+     "sha256": "145539c303a8d6fdc72a6c68bf4c199b7a2c9dd3aeb9ef8726e339d89ff96ec7"
+    },
+    "entry_log": {
+     "path": "local-data/runtime-probe/ct021-converted-household-20260930/RB2-ds-02-entry1.jsonl",
+     "sha256": "b00752c12fc2cd5c3cc17f706dfc33d1b9e4f4b5b8c6d1410b036906b2c74785"
+    },
+    "saves": [
+     {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RB2-ds-01/frozen/immediate-save.sav",
+      "sha256": "16718cdee9642a7abd0ccb2f077c2829c3c48f84719b8411ffe2208bf3081e2b"
+     },
+     {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RB2-ds-02/frozen/entry1-save.sav",
+      "sha256": "0ea1ff91d4afbbb0eb07afe2fb09612f44552832094962ef232ba393dd2718cc"
+     }
+    ],
+    "observed": "boot/reloads exact except the 8 reviewed character bytes; fair entry household unchanged",
+    "match": true
+   },
+   {
+    "id": "RC1-snes-gamewritten-to-ds-precat",
+    "source": {
+     "path": "local-data/runtime-probe/ct021-converted-household-20260930/returns/C-fwd-gamewritten.srm",
+     "sha256": "dc510391482f430a4b6b512b6714e104630ac35e54e9a4f9940bd43b5e6db5e9"
+    },
+    "template": {
+     "path": "local-data/runtime-probe/fair-resources-20260928/ds/household-precat-game-saved.sav",
+     "sha256": "cebe7d89abb7bfe176f30c2347cb5db3a15aeea497944c779b434cdb0793a078"
+    },
+    "output": {
+     "path": "local-data/runtime-probe/ct021-converted-household-20260930/returns/RC1-snes-gw-to-ds-precat.sav",
+     "sha256": "93cbf7caa76b1460cc02a5abb51e3986c3c6a513e2f69da7992463018f750d7b"
+    },
+    "event_delta": {
+     "53": [
+      0,
+      1
+     ],
+     "5D": [
+      1,
+      129
+     ],
+     "5F": [
+      12,
+      97
+     ]
+    },
+    "log": {
+     "path": "local-data/runtime-probe/ct021-converted-household-20260930/RC1-ds-run.log",
+     "sha256": "0fc4aa2b1e23efce7716b56f447139e9cd1999c520e3d4e456c1e223b497d584"
+    },
+    "entry_log": {
+     "path": "local-data/runtime-probe/ct021-converted-household-20260930/RC1-ds-02-entry1.jsonl",
+     "sha256": "19525a5cedccb0fc6e4ffe570a0b2284be46e5e7cc990885f3b6f027c143e813"
+    },
+    "saves": [
+     {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RC1-ds-01/frozen/immediate-save.sav",
+      "sha256": "b22ff32dbbd19c317f61da74b8095cb278ab54c94e79ac1c2bdb3a51e578cb38"
+     },
+     {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RC1-ds-02/frozen/entry1-save.sav",
+      "sha256": "0682126f2a15bec5717c68325c7b7dffb56b1ca615fee899b526aa942f6e1ed8"
+     }
+    ],
+    "prediction_at_reseed": {
+     "frame": 2053,
+     "index": 5,
+     "R0": 46,
+     "c": 0,
+     "R1": 85,
+     "T": 10,
+     "grow": true,
+     "count_food": [
+      2,
+      2
+     ]
+    },
+    "observed": "update frame 2065: count 1->2, food 97->2, local15=85, local22=95; exit save event diff 53 1->2, 5F 97->2; reloads as expected",
+    "match": true
+   },
+   {
+    "id": "RC2-ds-gamewritten-to-snes-pre80",
+    "source": {
+     "path": "local-data/runtime-probe/ct021-converted-household-20260930/returns/C-rev-gamewritten.sav",
+     "sha256": "f942ae2a1834cdbb1026016b97611ea32e06218b4d6d815d79c2284eccf671f5"
+    },
+    "template": {
+     "path": "local-data/runtime-probe/fair-resources-20260928/snes/native-pre80.srm",
+     "sha256": "251ea5d32b9533fa723fc12396ef3567253dfdad23c27a240eacfe38e2222748"
+    },
+    "output": {
+     "path": "local-data/runtime-probe/ct021-converted-household-20260930/returns/RC2-ds-gw-to-snes-pre80.srm",
+     "sha256": "0c2a5449dba77467858801ad886747257e56a6e508012b72e49774aaa1722356"
+    },
+    "event_delta": {
+     "5D": [
+      1,
+      129
+     ],
+     "5F": [
+      12,
+      32
+     ]
+    },
+    "log": {
+     "path": "local-data/runtime-probe/ct021-converted-household-20260930/RC2-snes-run.log",
+     "sha256": "b35a62c5a7bc3f571fd5b5e6260d81abd62e2aa047975b16fcd7e14f5198474e"
+    },
+    "entry_log": {
+     "path": "local-data/runtime-probe/ct021-converted-household-20260930/RC2-snes-02-entry1.jsonl",
+     "sha256": "800ac09b26b00d157c7d21d4a7a91b90e44ec516f17a959c8c015f81138b1235"
+    },
+    "saves": [
+     {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RC2-snes-01/frozen/immediate-save.srm",
+      "sha256": "1b32727492d9afaa2d892c41988d9f6866527f897aac86038d92d929fff679b1"
+     },
+     {
+      "path": "local-data/runtime-probe/ct021-converted-household-20260930/RC2-snes-02/frozen/entry1-save.srm",
+      "sha256": "885e33942c8e8a22e6e25b1c27f28b352aee2264d7e7c3a8747641ba08efdc0b"
+     }
+    ],
+    "entry": {
+     "entry": "RC2-snes-02-entry1.jsonl",
+     "frame": 718,
+     "count_food_before": [
+      0,
+      32
+     ],
+     "index_before": 13,
+     "index_after": 15,
+     "R0": 125,
+     "c": 1,
+     "R1": 235,
+     "local15": 235,
+     "local22": 237,
+     "T": 2,
+     "grow": false,
+     "expected": [
+      0,
+      31
+     ],
+     "observed": [
+      0,
+      31
+     ],
+     "match": true
+    },
+    "observed": "32->31, count 0 (R0 125 c=1, R1 235), post-hoc; exit save diff 5F 32->31; reloads exact",
+    "match": true
+   }
+  ]
+ },
+ "reload_checks": {
+  "cases": "data/household_reload_cases.json",
+  "result": "data/household_reload_validation.json",
+  "summary": "17 fresh-process reload cases pass: 170 exact regions and 8 DS character regions with only the reviewed triples."
+ },
+ "failed_attempts_and_corrections": [
+  "DS world position reads (01DEE04 and 1DED84) returned 0 or stalled on some walks; navigation used screenshots and the saved tuple instead. No state effect.",
+  "DS Crono's-room exit: several presses at the stair landing did not move the party (blocked tile); a different path left the room. No state effect.",
+  "SNES tent approach ended 0.5 tile right of the recorded route position (NPC contact); one left:8 correction before entering.",
+  "The copied probe read the SNES RNG index at 7E00F8 (constant 0); corrected to 7E01F8 after the first enabled entry. Entry-1 draws come from the per-frame WRAM search.",
+  "watch_household.py flagged the SNES map-05 local clear as the update in C-fwd entries 3-5 (stale local 22 on SNES); entry_analysis.py derives the actual draws from the same logs.",
+  "In C-fwd entry 2 and RC2 the SNES index changed to its post-draw value within the logged frame step, so those watcher 'prediction' rows are post-hoc; in entries 3-16 the pre-draw index was visible one frame earlier but was not declared live. Only the DS reseed rows (C-rev, RC1) and the declared C-fwd entry 6-14 projection were made before the draws. Protocol A later predicted SNES draws at the map-change reseed.",
+  "Rows tagged 'prediction' in gate-clear runs (B routes, RB1/RB2) are unrelated NPC index changes.",
+  "No game over, lost minigame, refused freeze or failed reload occurred."
+ ],
+ "qualifications": [
+  "Only the six recorded native families and their immediate game-written saves; arbitrary saves remain rejected by design.",
+  "Leader Crono only; repeat 40-point prize only; no first-prize, 80-point, Clone exchange, population 16, ending or trial-replay behavior.",
+  "The draw index is not saved on either platform (fresh boots reset it), so converted and native updates are compared against the formula, not paired draws.",
+  "House displays verified at counts 0, 1 and 2 by screenshots; object identity of each cat sprite is inferred from counts, not traced."
+ ],
+ "local_artifacts": [
+  {
+   "path": "local-data/runtime-probe/ct021-converted-household-20260930/probe.py",
+   "sha256": "fc8c1d185046d26d9dfbe6c02033b018d9b2c3075b99c725f2ef05e7f30aa2e8"
+  },
+  {
+   "path": "local-data/runtime-probe/ct021-converted-household-20260930/watch_household.py",
+   "sha256": "0c17c2c38f9080c949a69636178e5e66128c8653c5729d03a7c9e8c7c20945a2"
+  },
+  {
+   "path": "local-data/runtime-probe/ct021-converted-household-20260930/entry_analysis.py",
+   "sha256": "91d6d787d76d91d1624e80ae0cec24b3138ec5757ddc5188933959031c8d9543"
+  },
+  {
+   "path": "local-data/runtime-probe/ct021-converted-household-20260930/mimic_ds.py",
+   "sha256": "6fc1de5cc1894a13311c0f6afbe34f694bda898fb583f328787bf8de8831ff06"
+  },
+  {
+   "path": "local-data/runtime-probe/ct021-converted-household-20260930/mimic_snes.py",
+   "sha256": "573d47bdfb72c70cca15c04300ae78f6c803683d9183c7b9b7abb32b5dbc5492"
+  },
+  {
+   "path": "local-data/runtime-probe/ct021-converted-household-20260930/eventdiff.py",
+   "sha256": "89a702c85df494944bcb878917ccca9b1c8ed2b5dbb46b490742c016542da66d"
+  },
+  {
+   "path": "local-data/runtime-probe/ct021-converted-household-20260930/fp.py",
+   "sha256": "24061d74293ee84312647e954023b8ecea5407a3a87c5eb5235ba4d5071e4965"
+  },
+  {
+   "path": "local-data/runtime-probe/ct021-converted-household-20260930/livediff.py",
+   "sha256": "80e6da303112c0a01b875dff6ae2b27ccbe8702e7b0a085955b8814a58e99861"
+  },
+  {
+   "path": "local-data/runtime-probe/ct021-converted-household-20260930/cmpsum.py",
+   "sha256": "d64a18bb6f0f5d07812b01a6d3ec42a5c463590b9c8cd69b0ab4d6d51b5c5ced"
+  },
+  {
+   "path": "local-data/runtime-probe/ct021-converted-household-20260930/dsworld.py",
+   "sha256": "7324ef35809fa1c743035613bd76c4aba73aaf20d09933c933b7dd3e581a2fae"
+  },
+  {
+   "path": "local-data/runtime-probe/ct021-converted-household-20260930/snesworld.py",
+   "sha256": "72c74c3f64e00ed30b5af14c169dfb0ae93e86c316d1525cd4269e2c93243dd7"
+  },
+  {
+   "path": "local-data/runtime-probe/ct021-converted-household-20260930/snesfield.py",
+   "sha256": "0c32afd0f06f76f936915db34d5815005ea652fe709ca2efcefb1a1227ade9aa"
+  },
+  {
+   "path": "local-data/runtime-probe/ct021-converted-household-20260930/run_return.sh",
+   "sha256": "66ad7fd7da3c91adb86530c74f01601e091dc3c18cc4f5566481e317eca68e27"
+  },
+  {
+   "path": "local-data/runtime-probe/ct021-converted-household-20260930/build_reload_cases.py",
+   "sha256": "8a8b1385f23bd6df1f76d338b5f0d6bcab3c20fd0a89ef167e6c02c5d0e3551b"
+  },
+  {
+   "path": "local-data/runtime-probe/ct021-converted-household-20260930/build_runtime_validation.py",
+   "sha256": "742c4b32ea7f742f07685b44b01dab8e595e2262e13d57bc87cc77bbf05df2a0"
+  },
+  {
+   "path": "local-data/runtime-probe/ct021-converted-household-20260930/HELPERS-PROVENANCE.txt",
+   "sha256": "34796c81c28b23445bf23d1ca89f60c944d0bc58522ee7c507ae640f6a7b17a5"
+  },
+  {
+   "path": "local-data/runtime-probe/ct021-converted-household-20260930/progress.md",
+   "sha256": "e914d2dc4eb1d1938b23ef0c4a41b10267c2614ebb1f46b711e63e5044faa028"
+  }
+ ]
+}

@@ -28,8 +28,8 @@ Both `source_inventory` profiles replace shared ordinary bag counts exactly,
 including removing consumed items, and reject uncertain raw inventory. They do
 not transport key/event history. Experimental profiles add only fingerprint-bound
 Cathedral/rescue checkpoints, same-stage cat/candy choices, early-fair Silver
-Points, or recorded fair-household families (household gameplay acceptance is
-still pending). None admits arbitrary saves at the same chapter or map.
+Points, or recorded fair-household families (converted households accepted in play
+for those families). None admits arbitrary saves at the same chapter or map.
 
 Lossy real writes now emit a restoration sidecar next to the output. A return
 conversion restores a captured value only when the returning slot still holds
@@ -50,6 +50,7 @@ feature family or campaign is complete.
 | Rescue and farewell | Both directions pass immediate reload, castle/Marle/battle continuation and Cathedral revisit | [Rescue](../implementation/rescue-progression-evidence.md) |
 | Return through time, trial and parcel | Contrasting native histories, both direct conversions, actual returns in both orders; all seven votes, parcel and repeat denial | [Cat/candy](../implementation/cat-candy-transport-validation.md) |
 | Silver Points | Native cap 200, extra capped award and spending; both direct conversions and actual returns in both platform orders | [Currency](../implementation/silver-points-transport-validation.md) |
+| Converted fair household | Food cap and won cat in both directions; house displays, fair-entry updates, repeat prize, actual returns, 17 save/reload pairs | [Household](../implementation/household-transport-validation.md) |
 | Native Cat Food cap | Both platforms reach 200 and retain a further capped prize through separate saves/reloads | [Fair/household](../implementation/fair-history-validation.md) |
 | Early-party techniques and swords | Cyclone/Aura/Aura Whirl learning/use, native weapon controls, four actual returns, 34 save/reload pairs | [Early party](../implementation/early-party-runtime-validation.md) |
 | Sidecar name restoration | DS full-width names survive DS → SNES → DS with a bound sidecar, two DS saves/fresh reloads, stale/wrong-slot sidecars ignored | [Sidecar round trip](../implementation/sidecar-roundtrip-validation.md) |
@@ -64,7 +65,7 @@ intentionally retain the item. Native food-cap results do not authorize Cat Food
 writes. Native pairing now shows population growth on both platforms (SNES
 count 0 → 1, DS count 1 → 2), with 20 gate-enabled updates matching the
 [formula](../implementation/household-native-pairing-validation.md); converted
-household acceptance remains open. Both cat/candy actual return orders
+households are accepted in play for the recorded families only. Both cat/candy actual return orders
 are now played. Without a sidecar, native full-width DS names return as ASCII
 after DS → SNES → DS; with the bound restoration sidecar they return byte-exactly,
 as a played loop confirmed.

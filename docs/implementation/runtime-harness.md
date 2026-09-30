@@ -47,13 +47,13 @@ rt stop local-data/runtime-probe/<exp>/ds-native-reload
 
 | Command | Effect |
 |---|---|
-| `new` | Creates a new directory: generated config, content link, core save copied from `--save`, immutable `input.save`, empty action log, and input/tool hashes with the harness commit. Refuses an existing directory. |
+| `new` | Creates a new directory: generated config, content link, core save copied from `--save`, immutable `input.save`, empty action log, and input/tool hashes with the harness commit. Refuses an existing directory. `--nav-rom` records the SNES (USA) ROM that navigation decodes as `nav_rom` in `session.json`; reloads inherit it. |
 | `launch` | Refuses a busy port, a live record or changed executable/core/ROM hashes. Starts RetroArch plus `caffeinate -w`, then waits for `PAUSED` at frame 0. |
 | `boot` | Presses the platform's recorded title/load sequence and captures memory. Fails unless names, gold and inventory (and SNES save count) equal the selected slot of `input.save`. `--boot-tokens "..."` substitutes another sequence, for example a recorded route's exact title inputs. |
 | `press` | Holds each `BUTTONS:FRAMES` token for exactly that many core frames. `shot` takes a screenshot. Buttons are `a b x y l r up down left right start select`; combine with `+`, and use `none` to wait. |
 | `shot` | Writes one new complete PNG, renamed with a sequence prefix so shots taken within the same second never overwrite each other, and prints its path. |
 | `read` | Reads core memory, taking a hex address and a size of at most 2,048 bytes (a 4,096-byte DS read was never answered). It does not change state. |
-| `where` | Reads the map ID, saved location tuple, field position (tiles, field maps only) and live world position (world tiles, world maps only). DS world coordinates come from live pixel values at `01DEE04`/`01DEE08`, which matched saved tuples in two processes. |
+| `where` | Reads the map ID, saved location tuple, field position (tiles, field maps only) and live world position (world tiles, world maps only). DS world coordinates come from `01DE283`/`01DE285`, the mirror of the SNES world-exit matcher's `$0283`/`$0285`. They tracked walks on world 0x1F1 (toolkit `ds-world600` save) and 0x1F0 (household save; see [household pairing](household-native-pairing-validation.md)), where the member record at `01DEE04` read before was 0. The value fills in some frames after arrival and is exact only on the 8 px grid; a raw 0/0 prints `world_xy: null`. |
 | `replay` | Steps the completed frame-exact steps of an action log (a harness `actions.jsonl` or an earlier step log), starting at `--first`, for `--count` steps, with screenshots after indexes in `--shot-range A:B`. Failed and non-step records are skipped. |
 | `capture` | Writes every platform region to `captures/LABEL/`, with addresses and hashes. DS pointers are resolved live and checked against main RAM. |
 | `freeze` | Flushes the save. Keeps a copy only if the selected slot's checksum is valid, its save count advanced by exactly one since the previous freeze (or since the input), the other slots are unchanged, and the file is stable. |
@@ -61,9 +61,84 @@ rt stop local-data/runtime-probe/<exp>/ds-native-reload
 | `reload` | Stops the parent and starts a child session from the frozen bytes. The child records its parent, then launches and boots (also accepting `--boot-tokens`). |
 | `stop` / `reap` | `stop` flushes cartridge saves, then terminates only a process whose command line names this session's config, then verifies that caffeinate and the port were released. `reap` retires the record of a process that has already exited and states why. |
 | `status` | Reports ownership, whether the process is alive and whether the port is free, and adds the emulator status while it runs. |
+| `nav` / `route` / `grid` | Walk on live collision data; see [Navigation](#navigation). |
 
 Exit status is 0 for success and 1 for a failed command or precondition. A 2
 means a comparison ran but found differences.
+
+## Navigation
+
+`nav`, `route` and `grid` plan on the game's own collision planes and walk with
+ordinary frame-exact d-pad steps, logged like `press`. They read memory only.
+Each needs the SNES (USA) ROM, verified by hash: `--rom PATH`, else `nav_rom` in
+`session.json`, else an SNES session's own ROM. DS sessions therefore need
+`--rom` or `new --nav-rom`. Exit tables, map planes and slope tables are decoded
+from it on demand and never written anywhere.
+
+```sh
+rt grid $S [--window X0 Y0 X1 Y1]      # ASCII: '.' walkable, '#' solid, '+' partly, 'E' exit, '@' leader
+rt nav $S 10 21 [--rect 1 2] [--adjacent] [--dry-run] [--max-replans 8]
+rt route $S 0x47 [--tile 3 10] [--dry-run] [--max-hops 12]
+```
+
+- **Coordinates** are ROM tiles: the tile holding the leader's centre, as in the
+  exit tables (`where` field_xy floored). On world maps they are 8 px world tiles
+  (`where` world_xy), and `nav` walks without entering.
+- **`nav`** plans a hybrid A* over the corner-probe and slide rules, holds each
+  direction for the predicted frames, then re-reads the position. A run that ends
+  off its prediction waits 30 frames and re-plans. A move that fails twice on an
+  unchanged grid is blocked. If no path exists, it tries suspected closed doors:
+  one-tile walls between walkable tiles, which open when walked into. If a path
+  exists only without objects, it waits 45 frames for NPCs. `--adjacent` stands
+  beside the tile and faces it; press A yourself. Results: `arrived`,
+  `exit-taken`, `map-change`, `teleport`, `stopped` (no movement three times:
+  dialogue, battle or cutscene), `unreachable`, `stuck` or `planned`.
+- **`route`** floods the live grid to find the exits this room reaches, then runs
+  a shortest-hop search over (map, arrival tile). Other rooms are flooded on ROM
+  planes as loaded, and world maps on the live world grid once visited. It walks
+  one exit per hop. On a world map it walks the 2x2 exit and presses A once the
+  matched-exit variable is set. A room flooded live is reused only for the same
+  arrival tile. `--tile` walks like `nav`, in world tiles on a world map. It stops with `no-route`, `nav-failed`,
+  `unexpected-map` or `max-hops`, and caches nothing across runs.
+
+| Data | SNES (WRAM offset) | DS (main RAM) |
+|---|---|---|
+| Map id, live tuple | `0100`, `0102` | `1DE100`, `1DE102` |
+| Planes: P1 at row +C0; P2, P3, exit, chest at +00/+40/+80/+C0 | `3000`, `7000` rows of 256 | `1D1000`, `1D5000` |
+| Width/height masks | `1D1E` | `75BF6` (0 read as 3F) |
+| Leader | slot `0197`, x/y `1800`/`1880` + slot | actor = `7213A` / 2, x/y `745DC` + 58·actor + 26/28 |
+| Walk level | `0155` | derived from the tile underfoot |
+| Solid objects | count `12000`, `0F00`, `1100` bit 7, `1B01` bit 0 | not modelled |
+| World blocks, properties | `5800`, `7000` | `1D3800`, `1D5000` |
+| World leader pixels, matched exit | `0283`/`0285`, `1B32` | `1DE283`/`1DE285`, `1DFB32` |
+| Walk speed per frame | 0x10 | 0x20, input lands one frame late |
+
+Validated on September 30. On SNES (office save), `nav` crossed 0x1D,
+including its double door. `route` went 0x1D → 0x48 → 0x48 (same-map stairs) →
+0x47 cells, then back to 0x1D with `--tile`. On DS (toolkit `ds-world600`
+save), `route` from world 0x1F1
+entered 0x77 and walked to a tile, then went 0x77 → 0x1F1 → 0x78. The
+research toolkit this code came from also reported runs in 0x0C, 0x0D, 0x0E,
+0x1C and world 0x1F0; they were not rerun with this code. Offline, the decoders matched all 1,042 toolkit exits and
+its plane rebuilds, and route search reproduced its chains. The unit tests check
+a transcription of the game's movement rules against synthetic grids and a fake
+emulator that moves by the same model; they do not replay recorded game behavior.
+
+Limits:
+
+- Conveyors, jumps, ladders and event transitions (time gates, the Denadoro
+  ladder, the Heckran drop) are not modelled or in the exit tables.
+- Diagonal slides are not transcribed; diagonals are used only when no probe is
+  blocked.
+- World exits disabled by story are listed as the ROM default. Some DS rooms
+  still show a fade after `route` returns.
+- DS objects and chests are not modelled, so DS NPCs cost re-plans. SNES
+  ignores an object at the leader's exact position, a hidden follower seen in
+  0x1D.
+- Locked doors are tried twice, then excluded.
+- On SNES the live flood treats solid NPCs as walls, so an NPC standing in a
+  corridor can make `route` treat the room's far exits as unreachable. Wait or
+  walk around it with `nav`, then rerun `route`.
 
 ## Replaying a recorded route
 

@@ -259,9 +259,12 @@ def test_reload_starts_a_child_session_from_the_frozen_bytes(
         "frozen": "saved",
         "sha256": frozen["sha256"],
     }
+    assert "nav_rom" not in child.record
     running["record"] = None
+    parent.record["nav_rom"] = str(tmp_path / "snes.sfc")
     harness.reload(parent, "saved", tmp_path / "child-2", 1)
     assert events[-1] == "launch child-2"
+    assert harness.load(tmp_path / "child-2").record["nav_rom"] == str(tmp_path / "snes.sfc")
     (parent.root / "frozen" / "saved.srm").write_bytes(b"tampered")
     with pytest.raises(SessionError, match="no longer matches"):
         harness.reload(parent, "saved", tmp_path / "child-3", 1)
@@ -301,11 +304,14 @@ def test_where_reads_map_tuple_and_field_position(
         memory[DS_OBJECT + 0x18 : DS_OBJECT + 0x1D] = bytes([0x77, 0x00, 19, 45, 0])
         memory[0x745DC + 0x58 + 0x26 : 0x745DC + 0x58 + 0x2A] = bytes([128, 19, 0, 46])
         memory.extend(bytes(0x1DEE10 - len(memory)))
-        memory[0x1DEE04:0x1DEE06] = (46 * 8).to_bytes(2, "little")
-        memory[0x1DEE08:0x1DEE0A] = (37 * 8).to_bytes(2, "little")
+        memory[0x1DE283:0x1DE287] = (46 * 8 | 37 * 8 << 16).to_bytes(4, "little")
+        memory[0x1DEE04:0x1DEE06] = b"\x00\x00"  # the moving member record is not read
     session = _session(tmp_path, name, build(1))
     _use(monkeypatch, FakeGame(memory))
     result = harness.where(session)
     assert result["field_xy"] == [19.5, 46.0]
     assert result["world_xy"] == ([35.0, 36.0] if name == "snes" else [46.0, 37.0])
     assert result["map"] == ("0x1f1" if name == "snes" else "0x77")
+    if name == "ds":  # not filled in yet (just after arrival) or on a field map
+        memory[0x1DE283:0x1DE287] = bytes(4)
+        assert harness.where(session)["world_xy"] is None

@@ -88,9 +88,9 @@ def build_parser(
     parser = argparse.ArgumentParser(
         prog="ct-convert",
         description=(
-            "Chrono Trigger save conversion tooling. Use auto-snes-to-ds for the "
-            "standard migration workflow; use snes-to-ds when you need to supply "
-            "a template manually."
+            "Chrono Trigger save conversion tooling. Use snes-to-ds or ds-to-snes "
+            "with your own destination template; auto-snes-to-ds also needs the "
+            "curated catalog's save files, which are not distributed."
         ),
     )
     parser.add_argument(
@@ -102,7 +102,7 @@ def build_parser(
     snes_to_ds = add_resolution_args(
         subparsers.add_parser(
             "snes-to-ds",
-            help="Manual workflow: convert one SNES slot into one chosen DS template slot.",
+            help="Convert one SNES slot into one chosen DS template slot.",
         )
     )
     snes_to_ds.add_argument("--snes", required=True, help="Path to a raw Chrono Trigger SNES save.")
@@ -357,8 +357,8 @@ def build_parser(
         subparsers.add_parser(
             "auto-snes-to-ds",
             help=(
-                "Primary workflow: auto-pick the best curated DS template and "
-                "convert one SNES slot."
+                "Auto-pick the best curated DS template and convert one SNES "
+                "slot; needs the catalog's local save files."
             ),
         )
     )

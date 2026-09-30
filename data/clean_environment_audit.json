@@ -1,0 +1,779 @@
+{
+  "version": 1,
+  "date": "2026-09-30",
+  "task": "CT-024",
+  "criterion": "Installation and documented commands reproduce in a clean environment",
+  "commit": "56ba9c8",
+  "doc_line_basis": "README.md, operator-guide.md and release-scenarios.md line numbers at the audited commit",
+  "platform": {
+    "os": "macOS 27.0 (26A428)",
+    "arch": "arm64"
+  },
+  "tools": {
+    "uv": "0.12.3",
+    "python_project": "3.13.13 (from .python-version)",
+    "python_wheel_venv": "3.13.13"
+  },
+  "environments": {
+    "clean_clone": "git clone of master into /tmp; no local-data payloads. Save arguments pointed read-only at another checkout's local-data.",
+    "payload_workdir": "/tmp directory whose local-data symlinks to the main checkout's ignored local-data, for commands that resolve catalog or manifest paths from the working directory; runs the clone's installed ct-convert.",
+    "uv_tool": "uv tool install . with UV_TOOL_DIR and UV_TOOL_BIN_DIR under /tmp.",
+    "wheel_venv": "Fresh uv venv outside the checkout with only the built wheel installed."
+  },
+  "save_pair": "Default Lucca native pair from data/default_profile_transport_cases.json unless noted; experimental pairs from the named manifest cases.",
+  "requires_local_payload_not_run": [],
+  "not_verified": [
+    "Gameplay loading of any output; no emulator or ROM was used.",
+    "A clean environment on another OS or without the uv-managed Python cache.",
+    "--sidecar off/required variants and --decision/--decisions-file flows (commands not given in the docs).",
+    "Runtime harness commands (runtime_cli), which need ROMs and emulators and are outside README/operator guide."
+  ],
+  "result_counts": {
+    "match": 65,
+    "fixed": 3,
+    "clarified": 2
+  },
+  "commands": [
+    {
+      "id": "readme_uv_sync",
+      "doc": "README.md",
+      "lines": "34",
+      "environment": "clean_clone",
+      "command": "uv sync",
+      "exit_code": 0,
+      "documented_expectation": "installs the project; Python 3.13+ (README 30)",
+      "result": "match",
+      "notes": "uv selected CPython 3.13.13 from .python-version."
+    },
+    {
+      "id": "readme_help",
+      "doc": "README.md",
+      "lines": "35",
+      "environment": "clean_clone",
+      "command": "uv run ct-convert --help",
+      "exit_code": 0,
+      "documented_expectation": "prints CLI help",
+      "result": "fixed",
+      "notes": "Help called auto-snes-to-ds the standard/primary workflow, but it needs catalog save payloads a clean install lacks (see og_auto_dry_clone). Help text now matches the docs."
+    },
+    {
+      "id": "readme_forward_dry",
+      "doc": "README.md",
+      "lines": "37-40",
+      "environment": "clean_clone",
+      "command": "uv run ct-convert snes-to-ds --snes local-data/runtime-probe/lucca-growth-armor-20260929/snes-n1/frozen/preexchange.srm --snes-slot 1 --ds-template local-data/runtime-probe/lucca-growth-armor-20260929/ds-n1/frozen/preexchange.sav --ds-slot 1 --target-profile chrono_trigger.ds.default --dry-run",
+      "exit_code": 0,
+      "documented_expectation": "prints the plan; writes no save",
+      "result": "match"
+    },
+    {
+      "id": "readme_forward_write",
+      "doc": "README.md",
+      "lines": "43-44",
+      "environment": "clean_clone",
+      "command": "same as readme_forward_dry with --out $OUT/converted.sav --json-report $OUT/converted.report.json",
+      "exit_code": 0,
+      "documented_expectation": "writes converted save and report",
+      "result": "match"
+    },
+    {
+      "id": "readme_forward_noprofile_dry",
+      "doc": "README.md",
+      "lines": "45-46",
+      "environment": "clean_clone",
+      "command": "readme_forward_dry without --target-profile, with --json-report",
+      "exit_code": 0,
+      "documented_expectation": "manual forward default is chrono_trigger.ds.safe_v1",
+      "result": "match",
+      "notes": "meta.target_profile = chrono_trigger.ds.safe_v1."
+    },
+    {
+      "id": "readme_reverse_dry",
+      "doc": "README.md",
+      "lines": "53-56",
+      "environment": "clean_clone",
+      "command": "uv run ct-convert ds-to-snes --ds $OUT/converted.sav --ds-slot 1 --snes-template local-data/runtime-probe/lucca-growth-armor-20260929/snes-n1/frozen/preexchange.srm --snes-slot 1 --dry-run",
+      "exit_code": 0,
+      "documented_expectation": "prints the reverse plan",
+      "result": "match"
+    },
+    {
+      "id": "readme_reverse_dsv_input",
+      "doc": "README.md",
+      "lines": "59-60",
+      "environment": "clean_clone",
+      "command": "readme_reverse_dry with --ds $OUT/result.dsv (forward --output-dsv export)",
+      "exit_code": 0,
+      "documented_expectation": "reverse input must be raw DS bytes",
+      "result": "fixed",
+      "notes": "Not rejected: the DS adapter reads the raw image at the start of the file and ignores the footer; the plan equals the raw-input plan. README, operator guide and release scenarios now say reverse does not detect wrappers."
+    },
+    {
+      "id": "readme_uv_tool_install",
+      "doc": "README.md",
+      "lines": "61",
+      "environment": "clean_clone",
+      "command": "UV_TOOL_DIR=$TMP/tools UV_TOOL_BIN_DIR=$TMP/bin uv tool install .",
+      "exit_code": 0,
+      "documented_expectation": "isolated ct-convert install",
+      "result": "match",
+      "notes": "Tool dirs redirected to /tmp to avoid touching the user's tool environment."
+    },
+    {
+      "id": "readme_tool_help",
+      "doc": "README.md",
+      "lines": "61",
+      "environment": "uv_tool",
+      "command": "ct-convert --help",
+      "exit_code": 0,
+      "documented_expectation": "runs directly",
+      "result": "match"
+    },
+    {
+      "id": "readme_tool_version",
+      "doc": "README.md",
+      "lines": "61",
+      "environment": "uv_tool",
+      "command": "ct-convert --version",
+      "exit_code": 0,
+      "documented_expectation": "prints ct-convert 0.1.0",
+      "result": "match"
+    },
+    {
+      "id": "og_forward_dry",
+      "doc": "docs/implementation/operator-guide.md",
+      "lines": "31-35",
+      "environment": "clean_clone",
+      "command": "snes-to-ds Lucca pair, --target-profile chrono_trigger.ds.default --dry-run --json-report forward.report.json",
+      "exit_code": 0,
+      "documented_expectation": "dry run writes only the JSON report",
+      "result": "match"
+    },
+    {
+      "id": "og_reverse_dry",
+      "doc": "docs/implementation/operator-guide.md",
+      "lines": "37-41",
+      "environment": "clean_clone",
+      "command": "ds-to-snes Lucca pair, --target-profile chrono_trigger.snes.default --dry-run --json-report reverse.report.json",
+      "exit_code": 0,
+      "documented_expectation": "dry run writes only the JSON report",
+      "result": "match"
+    },
+    {
+      "id": "og_forward_write",
+      "doc": "docs/implementation/operator-guide.md",
+      "lines": "45-46",
+      "environment": "clean_clone",
+      "command": "og_forward_dry with --out result.sav",
+      "exit_code": 0,
+      "documented_expectation": "writes result.sav",
+      "result": "match"
+    },
+    {
+      "id": "og_reverse_write",
+      "doc": "docs/implementation/operator-guide.md",
+      "lines": "45-46,111-112",
+      "environment": "clean_clone",
+      "command": "og_reverse_dry with --out result.srm",
+      "exit_code": 0,
+      "documented_expectation": "writes result.srm and result.srm.saveconv.sidecar.json when values are lost",
+      "result": "match",
+      "notes": "Sidecar written (8 captures); sidecar_written true."
+    },
+    {
+      "id": "og_reverse_noprofile_dry",
+      "doc": "docs/implementation/operator-guide.md",
+      "lines": "57",
+      "environment": "clean_clone",
+      "command": "og_reverse_dry without --target-profile",
+      "exit_code": 0,
+      "documented_expectation": "reverse default is chrono_trigger.snes.default",
+      "result": "match"
+    },
+    {
+      "id": "og_sidecar_return",
+      "doc": "docs/implementation/operator-guide.md",
+      "lines": "116-130",
+      "environment": "clean_clone",
+      "command": "snes-to-ds --snes $OUT/result.srm (sidecar beside it) onto the Lucca DS template, ds.default, --out",
+      "exit_code": 0,
+      "documented_expectation": "discovers <source>.saveconv.sidecar.json and restores bound entries",
+      "result": "match",
+      "notes": "sidecar.input.origin = discovered, status applied; 8 restorations 'restored'."
+    },
+    {
+      "id": "og_report_fields",
+      "doc": "docs/implementation/operator-guide.md",
+      "lines": "155-211",
+      "environment": "clean_clone",
+      "command": "inspection of the reports above",
+      "exit_code": null,
+      "documented_expectation": "status, meta, outcome_summary (resolution_status, preservation_posture keys, continuation_status), sidecar_recommendation, sidecar, sidecar_written, issues/assumptions/losses/warnings, byte_diff_summary, template_compatibility (classification, source_band, target_band, reasons), template_band_validation",
+      "result": "fixed",
+      "notes": "All named fields present. Two wording gaps fixed: meta slots are zero-based (CLI 1 -> 0); template_band_validation is present as null on dry runs and reverse runs, not absent."
+    },
+    {
+      "id": "og_validate_catalog_clone",
+      "doc": "docs/implementation/operator-guide.md",
+      "lines": "222,262,270",
+      "environment": "clean_clone",
+      "command": "uv run ct-convert validate-ds-template-catalog",
+      "exit_code": 1,
+      "documented_expectation": "nonzero when catalog entries are missing",
+      "result": "match",
+      "notes": "25/25 missing in a clean clone; exit 1 as documented."
+    },
+    {
+      "id": "og_validate_catalog_root",
+      "doc": "docs/implementation/operator-guide.md",
+      "lines": "265",
+      "environment": "clean_clone",
+      "command": "uv run ct-convert validate-ds-template-catalog --root <main checkout>",
+      "exit_code": 0,
+      "documented_expectation": "validates local payloads",
+      "result": "match",
+      "notes": "25/25 ok."
+    },
+    {
+      "id": "og_validate_catalog_root_excl",
+      "doc": "docs/implementation/operator-guide.md",
+      "lines": "267",
+      "environment": "clean_clone",
+      "command": "validate-ds-template-catalog --root <main checkout> --exclude-supporting-only",
+      "exit_code": 0,
+      "documented_expectation": "subset validation",
+      "result": "match",
+      "notes": "21/21 ok."
+    },
+    {
+      "id": "og_auto_dry_clone",
+      "doc": "docs/implementation/operator-guide.md",
+      "lines": "216-225",
+      "environment": "clean_clone",
+      "command": "uv run ct-convert auto-snes-to-ds --snes local-data/runtime-probe/lucca-growth-armor-20260929/snes-n1/frozen/preexchange.srm --snes-slot 1 --dry-run --json-report auto.report.json",
+      "exit_code": 2,
+      "documented_expectation": "requires local catalog save payloads",
+      "result": "clarified",
+      "notes": "Exit 2 with a raw missing-file error. Documented requirement holds; guide now states the working-directory resolution and exit code."
+    },
+    {
+      "id": "og_auto_dry_payloads",
+      "doc": "docs/implementation/operator-guide.md",
+      "lines": "223-230",
+      "environment": "payload_workdir",
+      "command": "same as og_auto_dry_clone",
+      "exit_code": 0,
+      "documented_expectation": "reports selected template, family, party match, spawn policy",
+      "result": "match",
+      "notes": "template_selection has template_id, family_id, party_match, spawn_profile_id, spawn_safety."
+    },
+    {
+      "id": "og_auto_write_payloads",
+      "doc": "docs/implementation/operator-guide.md",
+      "lines": "228-233",
+      "environment": "payload_workdir",
+      "command": "auto-snes-to-ds ... --out auto.sav",
+      "exit_code": 2,
+      "documented_expectation": "unknown/risky best choice needs --allow-untrusted-template for a real write",
+      "result": "match",
+      "notes": "Exit 2, override required for dethguild_slot1 (compatibility unknown)."
+    },
+    {
+      "id": "og_rank_clone",
+      "doc": "docs/implementation/operator-guide.md",
+      "lines": "241",
+      "environment": "clean_clone",
+      "command": "uv run ct-convert rank-ds-templates --snes local-data/runtime-probe/lucca-growth-armor-20260929/snes-n1/frozen/preexchange.srm --snes-slot 1 --top 3",
+      "exit_code": 0,
+      "documented_expectation": "JSON with source, source_party, source_band, ranked_templates",
+      "result": "match",
+      "notes": "Ranking reads catalog metadata only; works without payloads."
+    },
+    {
+      "id": "og_rank_payloads",
+      "doc": "docs/implementation/operator-guide.md",
+      "lines": "241-248",
+      "environment": "payload_workdir",
+      "command": "same as og_rank_clone",
+      "exit_code": 0,
+      "documented_expectation": "candidates expose reasons, policy, selection_summary, recommended command, party match, family, spawn profile",
+      "result": "match"
+    },
+    {
+      "id": "og_rank_payloads_excl",
+      "doc": "docs/implementation/operator-guide.md",
+      "lines": "244",
+      "environment": "payload_workdir",
+      "command": "og_rank_payloads with --exclude-supporting-only",
+      "exit_code": 0,
+      "documented_expectation": "hides supporting candidates",
+      "result": "match"
+    },
+    {
+      "id": "og_batch_payloads",
+      "doc": "docs/implementation/operator-guide.md",
+      "lines": "282-291",
+      "environment": "payload_workdir",
+      "command": "ct-convert batch-auto-snes-to-ds --manifest local-data/saves/chrono-trigger-snes/public-archives/fixtures.manifest.json --dry-run --out-report batch.auto-snes-to-ds.report.json",
+      "exit_code": 1,
+      "documented_expectation": "writes one aggregate report with per-slot entries",
+      "result": "clarified",
+      "notes": "Exit 1: 2 of 6 slots have invalid checksums, report still written. Exit status and --template-root were undocumented; now documented."
+    },
+    {
+      "id": "og_batch_summary",
+      "doc": "docs/implementation/operator-guide.md",
+      "lines": "301-306",
+      "environment": "payload_workdir",
+      "command": "ct-convert summarize-batch-auto-snes-to-ds batch.auto-snes-to-ds.report.json",
+      "exit_code": 0,
+      "documented_expectation": "groups source bands, templates, families, compatibility, continuation, blocked groups, risk entries",
+      "result": "match"
+    },
+    {
+      "id": "og_output_dsv",
+      "doc": "docs/implementation/operator-guide.md",
+      "lines": "312-313",
+      "environment": "clean_clone",
+      "command": "snes-to-ds Lucca pair --output-dsv --out result.dsv",
+      "exit_code": 0,
+      "documented_expectation": "DeSmuME .dsv output",
+      "result": "match",
+      "notes": "65536 raw bytes + 40-byte footer."
+    },
+    {
+      "id": "og_dsv_template_dry",
+      "doc": "docs/implementation/operator-guide.md",
+      "lines": "313-315",
+      "environment": "clean_clone",
+      "command": "snes-to-ds --ds-template result.dsv --template-dsv --output-raw --dry-run",
+      "exit_code": 0,
+      "documented_expectation": "flags accepted; raw output format",
+      "result": "match",
+      "notes": "meta.target_format = ds-raw."
+    },
+    {
+      "id": "og_ds_to_snes_report",
+      "doc": "docs/implementation/operator-guide.md",
+      "lines": "323-328",
+      "environment": "clean_clone",
+      "command": "uv run ct-convert ds-to-snes-report --ds local-data/runtime-probe/lucca-growth-armor-20260929/ds-n1/frozen/preexchange.sav --ds-slot 1 --json-report reverse-report.json",
+      "exit_code": 0,
+      "documented_expectation": "defaults to chrono_trigger.snes.report_v1",
+      "result": "match"
+    },
+    {
+      "id": "og_source_inventory_forward",
+      "doc": "docs/implementation/operator-guide.md",
+      "lines": "371-375",
+      "environment": "clean_clone",
+      "command": "snes-to-ds Lucca pair --target-profile chrono_trigger.ds.source_inventory --out --json-report",
+      "exit_code": 0,
+      "documented_expectation": "writes",
+      "result": "match"
+    },
+    {
+      "id": "og_source_inventory_reverse",
+      "doc": "docs/implementation/operator-guide.md",
+      "lines": "377-381",
+      "environment": "clean_clone",
+      "command": "ds-to-snes Lucca pair --target-profile chrono_trigger.snes.source_inventory --out --json-report",
+      "exit_code": 0,
+      "documented_expectation": "writes",
+      "result": "match"
+    },
+    {
+      "id": "og_cathedral_forward",
+      "doc": "docs/implementation/operator-guide.md",
+      "lines": "438-442",
+      "environment": "clean_clone",
+      "command": "--dry-run --json-report with the profile and pair from repeatable_transport_cases.json: snes-to-ds-cathedral_experimental-earned-items",
+      "exit_code": 0,
+      "documented_expectation": "admitted pair plans without error-level issues",
+      "result": "match",
+      "notes": "status warning, 0 losses."
+    },
+    {
+      "id": "og_cathedral_reverse",
+      "doc": "docs/implementation/operator-guide.md",
+      "lines": "444-448",
+      "environment": "clean_clone",
+      "command": "--dry-run --json-report with the profile and pair from repeatable_transport_cases.json: ds-to-snes-cathedral_experimental-native-post-organ",
+      "exit_code": 0,
+      "documented_expectation": "admitted pair plans without error-level issues",
+      "result": "match",
+      "notes": "status warning, 0 losses."
+    },
+    {
+      "id": "og_rescue_forward",
+      "doc": "docs/implementation/operator-guide.md",
+      "lines": "474-477",
+      "environment": "clean_clone",
+      "command": "--dry-run --json-report with the profile and pair from repeatable_transport_cases.json: snes-to-ds-rescue_experimental-post-farewell",
+      "exit_code": 0,
+      "documented_expectation": "admitted pair plans without error-level issues",
+      "result": "match",
+      "notes": "status warning, 0 losses."
+    },
+    {
+      "id": "og_rescue_reverse",
+      "doc": "docs/implementation/operator-guide.md",
+      "lines": "474-477",
+      "environment": "clean_clone",
+      "command": "--dry-run --json-report with the profile and pair from repeatable_transport_cases.json: ds-to-snes-rescue_experimental-native-post-farewell",
+      "exit_code": 0,
+      "documented_expectation": "admitted pair plans without error-level issues",
+      "result": "match",
+      "notes": "status warning, 0 losses."
+    },
+    {
+      "id": "og_cat_candy_forward",
+      "doc": "docs/implementation/operator-guide.md",
+      "lines": "492-496",
+      "environment": "clean_clone",
+      "command": "--dry-run --json-report with the profile and pair from cat_candy_transport_cases.json: cat-candy-snes-to-ds-native-source",
+      "exit_code": 0,
+      "documented_expectation": "admitted pair plans without error-level issues",
+      "result": "match",
+      "notes": "status warning, 0 losses."
+    },
+    {
+      "id": "og_cat_candy_reverse",
+      "doc": "docs/implementation/operator-guide.md",
+      "lines": "492-496",
+      "environment": "clean_clone",
+      "command": "--dry-run --json-report with the profile and pair from cat_candy_transport_cases.json: cat-candy-ds-to-snes-native-source",
+      "exit_code": 0,
+      "documented_expectation": "admitted pair plans without error-level issues",
+      "result": "match",
+      "notes": "status warning, 0 losses."
+    },
+    {
+      "id": "og_silver_forward",
+      "doc": "docs/implementation/operator-guide.md",
+      "lines": "511-514",
+      "environment": "clean_clone",
+      "command": "--dry-run --json-report with the profile and pair from silver_points_transport_cases.json: silver-points-snes200-to-ds190",
+      "exit_code": 0,
+      "documented_expectation": "admitted pair plans without error-level issues",
+      "result": "match",
+      "notes": "status warning, 0 losses."
+    },
+    {
+      "id": "og_silver_reverse",
+      "doc": "docs/implementation/operator-guide.md",
+      "lines": "511-514",
+      "environment": "clean_clone",
+      "command": "--dry-run --json-report with the profile and pair from silver_points_transport_cases.json: silver-points-ds200-to-snes190",
+      "exit_code": 0,
+      "documented_expectation": "admitted pair plans without error-level issues",
+      "result": "match",
+      "notes": "status warning, 0 losses."
+    },
+    {
+      "id": "og_household_forward",
+      "doc": "docs/implementation/operator-guide.md",
+      "lines": "530-538",
+      "environment": "clean_clone",
+      "command": "--dry-run --json-report with the profile and pair from household_transport_cases.json: household-snes-food200-to-ds-precat",
+      "exit_code": 0,
+      "documented_expectation": "admitted pair plans without error-level issues",
+      "result": "match",
+      "notes": "status warning, 0 losses."
+    },
+    {
+      "id": "og_household_reverse",
+      "doc": "docs/implementation/operator-guide.md",
+      "lines": "530-538",
+      "environment": "clean_clone",
+      "command": "--dry-run --json-report with the profile and pair from household_transport_cases.json: household-ds-food200-to-snes-pre80",
+      "exit_code": 0,
+      "documented_expectation": "admitted pair plans without error-level issues",
+      "result": "match",
+      "notes": "status warning, 0 losses."
+    },
+    {
+      "id": "og_cathedral_nonadmitted",
+      "doc": "docs/implementation/operator-guide.md",
+      "lines": "431-433",
+      "environment": "clean_clone",
+      "command": "snes-to-ds Lucca pair --target-profile chrono_trigger.ds.cathedral_experimental --dry-run",
+      "exit_code": 0,
+      "documented_expectation": "failed fingerprint is an error",
+      "result": "match",
+      "notes": "Report status error; dry run exits 0 with the plan."
+    },
+    {
+      "id": "og_cathedral_nonadmitted_write",
+      "doc": "docs/implementation/operator-guide.md",
+      "lines": "431-433",
+      "environment": "clean_clone",
+      "command": "og_cathedral_nonadmitted with --out",
+      "exit_code": 2,
+      "documented_expectation": "prevents output",
+      "result": "match",
+      "notes": "Exit 2; no file written."
+    },
+    {
+      "id": "og_transport_validation_clone",
+      "doc": "docs/implementation/operator-guide.md",
+      "lines": "554-557",
+      "environment": "clean_clone",
+      "command": "uv run python -m saveconv.games.chrono_trigger.transport_validation data/default_profile_transport_cases.json --output tv.json",
+      "exit_code": 1,
+      "documented_expectation": "paths resolve from the working directory; nonzero on failure",
+      "result": "match",
+      "notes": "Exit 1: payloads absent in a clean clone (per-case missing-file errors)."
+    },
+    {
+      "id": "og_transport_validation_payloads",
+      "doc": "docs/implementation/operator-guide.md",
+      "lines": "554-587",
+      "environment": "payload_workdir",
+      "command": "same manifest from the payload workdir",
+      "exit_code": 0,
+      "documented_expectation": "passes",
+      "result": "match",
+      "notes": "6/6 cases passed."
+    },
+    {
+      "id": "og_release_check_clone_default",
+      "doc": "docs/implementation/operator-guide.md",
+      "lines": "597-606",
+      "environment": "clean_clone",
+      "command": "uv run python -m saveconv.games.chrono_trigger.release_check --output release-check.json",
+      "exit_code": 0,
+      "documented_expectation": "missing payloads are unavailable, not failures; exit nonzero only on failures",
+      "result": "match",
+      "notes": "26 manifests / 319 cases unavailable; complete false; exit 0."
+    },
+    {
+      "id": "og_release_check_local",
+      "doc": "docs/implementation/operator-guide.md",
+      "lines": "597-611",
+      "environment": "clean_clone",
+      "command": "release_check --local-data <main checkout>/local-data --output release-check.json",
+      "exit_code": 0,
+      "documented_expectation": "pass/fail/unavailable per manifest; complete; unchecked_case_fields; provenance_case_fields",
+      "result": "match",
+      "notes": "26/26 manifests, 319/319 cases pass; complete true. Same command as release-scenarios.md 109-113."
+    },
+    {
+      "id": "og_inspect_ds",
+      "doc": "docs/implementation/operator-guide.md",
+      "lines": "631,639-646",
+      "environment": "clean_clone",
+      "command": "uv run ct-convert inspect-ds-raw local-data/runtime-probe/lucca-growth-armor-20260929/ds-n1/frozen/preexchange.sav",
+      "exit_code": 0,
+      "documented_expectation": "slots[].characters, progress.timer/world/position, exploration.progress_candidates",
+      "result": "match"
+    },
+    {
+      "id": "og_snapshot_ds",
+      "doc": "docs/implementation/operator-guide.md",
+      "lines": "627-632",
+      "environment": "clean_clone",
+      "command": "uv run ct-convert snapshot-ds-raw $OUT/example.sav (copy)",
+      "exit_code": 0,
+      "documented_expectation": "writes a JSON file next to the input without --out",
+      "result": "match",
+      "notes": "Wrote example.inspect.json beside the copy."
+    },
+    {
+      "id": "og_compare_ds",
+      "doc": "docs/implementation/operator-guide.md",
+      "lines": "633,648-661",
+      "environment": "clean_clone",
+      "command": "uv run ct-convert compare-ds-raw local-data/runtime-probe/lucca-growth-armor-20260929/ds-n1/frozen/preexchange.sav $OUT/result.sav",
+      "exit_code": 0,
+      "documented_expectation": "exploration.experiment_assessment.change_profile; slot_changes[*] hit fields",
+      "result": "match"
+    },
+    {
+      "id": "og_summarize_compare",
+      "doc": "docs/implementation/operator-guide.md",
+      "lines": "634",
+      "environment": "clean_clone",
+      "command": "uv run ct-convert summarize-ds-compare-reports example.compare.json",
+      "exit_code": 0,
+      "documented_expectation": "corpus rollup",
+      "result": "match"
+    },
+    {
+      "id": "og_index_corpus_clone",
+      "doc": "docs/implementation/operator-guide.md",
+      "lines": "635",
+      "environment": "clean_clone",
+      "command": "uv run ct-convert index-fixture-corpus local-data/saves",
+      "exit_code": 0,
+      "documented_expectation": "prints index JSON",
+      "result": "match"
+    },
+    {
+      "id": "og_index_corpus_payloads",
+      "doc": "docs/implementation/operator-guide.md",
+      "lines": "635",
+      "environment": "payload_workdir",
+      "command": "ct-convert index-fixture-corpus local-data/saves",
+      "exit_code": 0,
+      "documented_expectation": "prints index JSON",
+      "result": "match"
+    },
+    {
+      "id": "og_make_test_fast",
+      "doc": "docs/implementation/operator-guide.md",
+      "lines": "680",
+      "environment": "clean_clone",
+      "command": "make test-fast PYTEST_ARGS='tests/core/test_resolution.py -k continuation'",
+      "exit_code": 0,
+      "documented_expectation": "pytest --no-cov",
+      "result": "match",
+      "notes": "5 passed."
+    },
+    {
+      "id": "dev_ruff",
+      "doc": "README.md",
+      "lines": "72",
+      "environment": "clean_clone",
+      "command": "uv run ruff check src tests docs",
+      "exit_code": 0,
+      "documented_expectation": "passes",
+      "result": "match"
+    },
+    {
+      "id": "dev_basedpyright",
+      "doc": "README.md",
+      "lines": "73",
+      "environment": "clean_clone",
+      "command": "uv run basedpyright",
+      "exit_code": 0,
+      "documented_expectation": "passes",
+      "result": "match"
+    },
+    {
+      "id": "dev_xenon",
+      "doc": "README.md",
+      "lines": "74",
+      "environment": "clean_clone",
+      "command": "uv run xenon --max-absolute C --max-modules B --max-average A src tests",
+      "exit_code": 0,
+      "documented_expectation": "passes",
+      "result": "match"
+    },
+    {
+      "id": "dev_pytest",
+      "doc": "README.md",
+      "lines": "75",
+      "environment": "clean_clone",
+      "command": "uv run pytest -q",
+      "exit_code": 0,
+      "documented_expectation": "passes with 100% coverage",
+      "result": "match",
+      "notes": "1662 passed; coverage 100%."
+    },
+    {
+      "id": "wheel_build",
+      "doc": "task",
+      "lines": "-",
+      "environment": "clean_clone",
+      "command": "uv build",
+      "exit_code": 0,
+      "documented_expectation": "sdist and wheel",
+      "result": "match"
+    },
+    {
+      "id": "wheel_venv",
+      "doc": "task",
+      "lines": "-",
+      "environment": "wheel_venv",
+      "command": "uv venv --python 3.13 $TMP/venv",
+      "exit_code": 0,
+      "documented_expectation": "fresh venv outside the checkout",
+      "result": "match"
+    },
+    {
+      "id": "wheel_install",
+      "doc": "task",
+      "lines": "-",
+      "environment": "wheel_venv",
+      "command": "uv pip install --python $TMP/venv/bin/python saveconv-0.1.0-py3-none-any.whl",
+      "exit_code": 0,
+      "documented_expectation": "installs",
+      "result": "match",
+      "notes": "No runtime dependencies."
+    },
+    {
+      "id": "wheel_help",
+      "doc": "task",
+      "lines": "-",
+      "environment": "wheel_venv",
+      "command": "ct-convert --help",
+      "exit_code": 0,
+      "documented_expectation": "runs",
+      "result": "match"
+    },
+    {
+      "id": "wheel_forward_dry",
+      "doc": "task",
+      "lines": "-",
+      "environment": "wheel_venv",
+      "command": "snes-to-ds Lucca pair ds.default --dry-run --json-report",
+      "exit_code": 0,
+      "documented_expectation": "runs",
+      "result": "match"
+    },
+    {
+      "id": "wheel_forward_write",
+      "doc": "task",
+      "lines": "-",
+      "environment": "wheel_venv",
+      "command": "snes-to-ds Lucca pair ds.default --out --json-report",
+      "exit_code": 0,
+      "documented_expectation": "matches the checkout",
+      "result": "match",
+      "notes": "Output byte-identical to og_forward_write."
+    },
+    {
+      "id": "wheel_reverse_write",
+      "doc": "task",
+      "lines": "-",
+      "environment": "wheel_venv",
+      "command": "ds-to-snes Lucca pair (default profile) --out --json-report",
+      "exit_code": 0,
+      "documented_expectation": "matches the checkout",
+      "result": "match",
+      "notes": "Output byte-identical to og_reverse_write."
+    },
+    {
+      "id": "wheel_reverse_dry",
+      "doc": "task",
+      "lines": "-",
+      "environment": "wheel_venv",
+      "command": "ds-to-snes of the wheel's DS output --dry-run",
+      "exit_code": 0,
+      "documented_expectation": "runs",
+      "result": "match"
+    },
+    {
+      "id": "wheel_rank",
+      "doc": "task",
+      "lines": "-",
+      "environment": "wheel_venv",
+      "command": "rank-ds-templates --top 3",
+      "exit_code": 0,
+      "documented_expectation": "packaged catalog data loads",
+      "result": "match"
+    },
+    {
+      "id": "wheel_validate_catalog_root",
+      "doc": "task",
+      "lines": "-",
+      "environment": "wheel_venv",
+      "command": "validate-ds-template-catalog --root <main checkout>",
+      "exit_code": 0,
+      "documented_expectation": "packaged catalog validates",
+      "result": "match",
+      "notes": "25/25 ok."
+    }
+  ]
+}

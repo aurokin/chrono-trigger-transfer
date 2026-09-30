@@ -134,8 +134,10 @@ The remaining differences are save count, play time, one inventory entry moved
 into an earlier empty position, and names. Native full-width DS names such as
 `Ｃｒｏｎｏ` return as ASCII `Crono`. This follows the documented
 [round-trip invariant](roundtrip-invariants.md): DS → SNES narrows full-width
-ASCII, and the narrowed names render normally in the observed DS menus. The
-full-width bytes are not restored.
+ASCII, and the narrowed names render normally in the observed DS menus. That run
+used no sidecar, so the full-width bytes were not restored. A later played loop
+with a bound sidecar restored them byte-exactly; see the
+[sidecar round trip](sidecar-roundtrip-validation.md).
 
 The route replayed the native DS inputs frame-exactly through the
 [runtime harness](runtime-harness.md), using the native title/load inputs. At

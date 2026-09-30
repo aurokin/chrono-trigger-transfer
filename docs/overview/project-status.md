@@ -27,8 +27,14 @@ for exact profile selection.
 Both `source_inventory` profiles replace shared ordinary bag counts exactly,
 including removing consumed items, and reject uncertain raw inventory. They do
 not transport key/event history. Experimental profiles add only fingerprint-bound
-Cathedral/rescue checkpoints, same-stage cat/candy choices, or early-fair Silver
-Points. None admits arbitrary saves at the same chapter or map.
+Cathedral/rescue checkpoints, same-stage cat/candy choices, early-fair Silver
+Points, or recorded fair-household families (household gameplay acceptance is
+still pending). None admits arbitrary saves at the same chapter or map.
+
+Lossy real writes now emit a restoration sidecar next to the output. A return
+conversion restores a captured value only when the returning slot still holds
+the exported value and its play time, save count and EXP have not gone backwards;
+otherwise the played value wins and the report says why.
 
 ## Completed gameplay blocks
 
@@ -46,6 +52,7 @@ feature family or campaign is complete.
 | Silver Points | Native cap 200, extra capped award and spending; both direct conversions and actual returns in both platform orders | [Currency](../implementation/silver-points-transport-validation.md) |
 | Native Cat Food cap | Both platforms reach 200 and retain a further capped prize through separate saves/reloads | [Fair/household](../implementation/fair-history-validation.md) |
 | Early-party techniques and swords | Cyclone/Aura/Aura Whirl learning/use, native weapon controls, four actual returns, 34 save/reload pairs | [Early party](../implementation/early-party-runtime-validation.md) |
+| Sidecar name restoration | DS full-width names survive DS → SNES → DS with a bound sidecar, two DS saves/fresh reloads, stale/wrong-slot sidecars ignored | [Sidecar round trip](../implementation/sidecar-roundtrip-validation.md) |
 | Permanent strength and growth | One Crono item, boosted/unboosted native controls, weapon recomputation, levels 3/4, both direct routes and both actual returns, 32 save/reload pairs | [Strength boost](../implementation/character-boost-validation.md) |
 | Lucca growth and armor exchange | Purchased spare, Crono/Lucca armor exchange and swap back, Lucca level 3 → 4; native controls, both direct routes and both actual returns, 18 save/reload pairs | [Lucca and armor](../implementation/lucca-growth-armor-validation.md) |
 
@@ -55,8 +62,9 @@ re-execution of the recorded inputs. The boost record covers low-stat Crono only
 intentionally retain the item. Native food-cap results do not authorize Cat Food
 writes: only DS has the separately observed bounded population increase, and
 broader household acceptance remains open. Both cat/candy actual return orders
-are now played; after DS → SNES → DS, native full-width DS names return as ASCII,
-by the documented round-trip invariant.
+are now played. Without a sidecar, native full-width DS names return as ASCII
+after DS → SNES → DS; with the bound restoration sidecar they return byte-exactly,
+as a played loop confirmed.
 
 ## What remains
 

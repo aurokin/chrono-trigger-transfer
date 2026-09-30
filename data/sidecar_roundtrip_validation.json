@@ -1,0 +1,240 @@
+{
+ "version": 1,
+ "date": "2026-09-30",
+ "scope": "Played acceptance of restoration sidecars on one DS -> SNES -> DS loop from the native DS post-Marle save (cat/candy experimental profiles, slot 1 both platforms). Names and Epoch name are the only captured values on this family.",
+ "status": "Passed: sidecar written with eight name captures; game-written SNES save bound and restored all eight; DS output booted, rendered and re-saved the native full-width bytes through two normal saves and fresh reloads.",
+ "harness": {
+  "commit": "bcc274bdce73a4ba22065758713a8a3ac059ae43",
+  "dirty": false,
+  "ports": {
+   "snes": 55404,
+   "ds": 55405
+  },
+  "controls": "Ordinary input only via runtime_cli; normal in-game saves, rt freeze, fresh rt reload. No cheats, savestates, fast forward or save edits."
+ },
+ "inputs": {
+  "ds_native": {
+   "path": "local-data/runtime-probe/sidecar-roundtrip-20260930/inputs/ds-native-post-marle.sav",
+   "sha256": "09f564d51c75ba6ef4fc0612955a5dc0d21951516e45a49b90711edda78e6eca",
+   "origin": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-marle-game-saved.sav"
+  },
+  "snes_template": {
+   "path": "local-data/runtime-probe/sidecar-roundtrip-20260930/inputs/snes-post-marle-allslots-template.srm",
+   "sha256": "0e4078a7d1cb9dcb51eefbbd2199a2e8f370a590906a1a6098e91eba55ebb3b0",
+   "origin": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/post-marle-allslots-template.srm"
+  }
+ },
+ "steps": {
+  "forward": {
+   "command": "ct-convert ds-to-snes --ds-slot 1 --snes-slot 1 --target-profile chrono_trigger.snes.cat_candy_experimental --on-lossy warn --sidecar auto",
+   "declared_expectation": "Status warning; captures = full-width character names and Epoch name; no gold/save-count/time captures; SNES bytes equal the earlier production output 5bc7efd1.",
+   "output": {
+    "path": "local-data/runtime-probe/sidecar-roundtrip-20260930/conversions/forward.srm",
+    "sha256": "5bc7efd1a305662de7c39fc1417668d0efefda12d5dd386de318aa477e00231e"
+   },
+   "report": {
+    "path": "local-data/runtime-probe/sidecar-roundtrip-20260930/conversions/forward-report.json",
+    "sha256": "f9f1c193b274c1e03c92dab4a393979a688575720f25a2a46ec8266860ddd380"
+   },
+   "sidecar": {
+    "path": "local-data/runtime-probe/sidecar-roundtrip-20260930/conversions/forward.srm.saveconv.sidecar.json",
+    "sha256": "948200c7f8c61684bb8114a0f608a84d340c298489e909f1cdeeacdfd418a0ab"
+   },
+   "result": {
+    "status": "warning",
+    "equals_earlier_output": "local-data/runtime-probe/early-arc-20260928/cat-candy-converted/reverse.srm (5bc7efd1)",
+    "captures": [
+     "Crono (Ｃｒｏｎｏ)",
+     "Marle (Ｍａｒｌｅ)",
+     "Lucca (Ｌｕｃｃａ)",
+     "Robo (Ｒｏｂｏ)",
+     "Frog (Ｆｒｏｇ)",
+     "Ayla (Ａｙｌａ)",
+     "Magus (Ｍａｇｕｓ)",
+     "Epoch (Ｅｐｏｃｈ)"
+    ],
+    "lineage": {
+     "timer": 4917,
+     "save_count": 11,
+     "exp": {
+      "Crono": 364,
+      "Marle": 271,
+      "Lucca": 345,
+      "Robo": 1840,
+      "Frog": 533,
+      "Ayla": 11520,
+      "Magus": 97780
+     }
+    },
+    "preflight": {
+     "report": {
+      "path": "local-data/runtime-probe/sidecar-roundtrip-20260930/conversions/preflight-return-report.json",
+      "sha256": "6affc6a11cb2d0bc2e6e0e0519fed71755dc152b777328b9891f47a79dda12f5"
+     },
+     "result": "Dry-run return from the converter output with --sidecar-in: eight restored."
+    }
+   },
+   "met_expectation": true
+  },
+  "snes_play": {
+   "declared_expectation": "Slot 1 loads with all ten regions exact; immediate world-menu save advances save count 11 -> 12; fresh reload exact.",
+   "sessions": {
+    "snes-s1": "boot tokens: default title inputs, then up:4 none:12 up:4 none:20 (template load cursor on slot 3), a:2 none:180",
+    "snes-s2": "fresh reload with default boot inputs (cursor now slot 1)"
+   },
+   "boot_input": "all ten regions exact",
+   "save_tokens": "x:2 none:60 left:2 none:2 a:2 none:60 a:2 none:30 a:2 none:180 b:2 none:30 b:2 none:90 (screenshot showed Save # 12)",
+   "frozen": {
+    "path": "local-data/runtime-probe/sidecar-roundtrip-20260930/snes-s1/frozen/snes-immediate.srm",
+    "sha256": "87cfcf8ee9a15336b2036a1efccbaf2df01494158f5623a50748f4af91ac776c",
+    "save_count": 12
+   },
+   "reload": "all ten regions exact",
+   "vs_earlier_game_written_snes": "Differs from converted-immediate.srm (20aecc2e) only at slot 0x5AD and 0x5E3-0x5E4 (play time) and the checksum words 0x1FF0-0x1FF1.",
+   "walking": "None; the immediate save was used as the return source to keep it comparable with the no-sidecar control.",
+   "met_expectation": true
+  },
+  "return": {
+   "command": "ct-convert snes-to-ds --snes-slot 1 --ds-slot 1 --target-profile chrono_trigger.ds.cat_candy_experimental --on-lossy warn --sidecar auto --output-raw (sidecar copied beside the game-written source, discovered automatically)",
+   "declared_expectation": "Sidecar discovered and applied; eight restorations 'restored'; no captures; output differs from the no-sidecar return roundtrip-ds.sav only in names, Epoch name, play time and checksum.",
+   "source": {
+    "path": "local-data/runtime-probe/sidecar-roundtrip-20260930/conversions/snes-game-written.srm",
+    "sha256": "87cfcf8ee9a15336b2036a1efccbaf2df01494158f5623a50748f4af91ac776c"
+   },
+   "sidecar_in": {
+    "path": "local-data/runtime-probe/sidecar-roundtrip-20260930/conversions/snes-game-written.srm.saveconv.sidecar.json",
+    "sha256": "948200c7f8c61684bb8114a0f608a84d340c298489e909f1cdeeacdfd418a0ab"
+   },
+   "output": {
+    "path": "local-data/runtime-probe/sidecar-roundtrip-20260930/conversions/return-ds.sav",
+    "sha256": "357e0b767fe5e4041d362d4b1349fb7011713942951fa26842d56a8e0b57b43b"
+   },
+   "report": {
+    "path": "local-data/runtime-probe/sidecar-roundtrip-20260930/conversions/return-ds-report.json",
+    "sha256": "dcc72718e4be585844829305a51b46849312f336cfd4b131b3ffd39f6a526d2f"
+   },
+   "result": {
+    "status": "warning",
+    "sidecar_input": {
+     "origin": "discovered",
+     "status": "applied"
+    },
+    "restorations": {
+     "restored": [
+      "Crono",
+      "Marle",
+      "Lucca",
+      "Robo",
+      "Frog",
+      "Ayla",
+      "Magus",
+      "Epoch"
+     ]
+    },
+    "captures": [],
+    "sidecar_written": false,
+    "losses": [],
+    "assumptions": [
+     "timer 4921 s; sub-second precision lost"
+    ]
+   },
+   "file_diffs": {
+    "offsets": "file offsets; slot 1 begins at file 0x28",
+    "vs_no_sidecar_return": {
+     "reference": {
+      "path": "local-data/runtime-probe/cat-candy-ds-return-20260929/roundtrip-ds.sav",
+      "sha256": "41474d89ae4ae37b686f82c5a5d170f89eb6dab9503b813949144b9dd3a3afdc"
+     },
+     "different": [
+      "0x28-0x29 checksum",
+      "Slot names region 0xC98-0xD07 (file 0xCC0-0xD2F) and Epoch name 0xD08 (file 0xD30): full-width here, ASCII there",
+      "0xD74 and mirror 0x2210 play time 4921 vs 4924"
+     ]
+    },
+    "vs_ds_native": {
+     "different": [
+      "0x28 checksum",
+      "0xB34-0xB3A one inventory entry compacted (as before)",
+      "0xD70 save count 12 vs 11",
+      "0xD74 and 0x2210 play time 4921 vs 4917"
+     ],
+     "names_and_epoch_equal": true
+    }
+   },
+   "met_expectation": true
+  },
+  "ds_play": {
+   "declared_expectation": "Boot identity passes with names exact (full-width in RAM); only the eight known opaque character bytes differ; menus and dialogue print the names; normal saves keep native full-width bytes; fresh reloads match.",
+   "sessions": {
+    "ds-s1": "default DS boot, menu screenshot, world-menu save",
+    "ds-s2": "fresh reload with the native route boot inputs; rt replay of cat-candy-ds-return-20260929/s2-replay steps 12-236 (forest, gate, 1000 A.D., Leene Square telepod dialogue, world save)",
+    "ds-s3": "fresh reload with the native route boot inputs"
+   },
+   "screenshots": {
+    "menu": "local-data/runtime-probe/sidecar-roundtrip-20260930/ds-s1/screenshots/0001-game-260930-105137.png",
+    "dialogue": {
+     "path": "local-data/runtime-probe/sidecar-roundtrip-20260930/ds-dialogue-crono-name.png",
+     "sha256": "cb8ecc80aafebc6b354216d0b0d06ec84f8ca9300c6564c51623712cca51a438",
+     "text": "Marle: Well, Crono, are you ready to escort me home?",
+     "ram_names": "Captured names region during the dialogue equals the native full-width bytes (ds-s2/captures/dialogue-crono)"
+    }
+   },
+   "checkpoints": {
+    "immediate": {
+     "path": "local-data/runtime-probe/sidecar-roundtrip-20260930/ds-s1/frozen/ds-immediate.sav",
+     "sha256": "4a21f46943e3125f308f37c3c6bd9244f3337a8dfbc956a2137089a3cccb46e2",
+     "save_count": 13,
+     "vs_earlier_no_sidecar_checkpoint": "cat-candy-ds-return-20260929/s1-immediate/frozen/immediate.sav: differs only in checksum, names/Epoch name and play time (4947)."
+    },
+    "return_1000ad": {
+     "path": "local-data/runtime-probe/sidecar-roundtrip-20260930/ds-s2/frozen/ds-return-1000ad.sav",
+     "sha256": "f4874ccd15641982ce44a76e9e39a1208e63b61fd434aba0f4310a7477c973ff",
+     "save_count": 14,
+     "vs_earlier_no_sidecar_checkpoint": "cat-candy-ds-return-20260929/s2-replay/frozen/return-1000ad.sav: differs only in checksum, names/Epoch name and play time (5317 vs 5320); the replay stayed aligned."
+    }
+   },
+   "saved_name_bytes": "Both game-written DS saves hold names and Epoch name byte-identical to the DS native save (e.g. Ｃｒｏｎｏ 8262 8292 828F 828E 828F, Ｅｐｏｃｈ).",
+   "reloads": "All three DS boots: every mapped region exact except the eight known opaque character bytes, identical to the reviewed triples.",
+   "met_expectation": true
+  },
+  "negative_controls": {
+   "in_game_name_change": "Not performed: no cheap in-game rename path on either platform at this point. Played-value precedence rests on tests/games/chrono_trigger/directions/test_sidecar_roundtrip.py::test_played_change_keeps_played_value_per_field (7 tests passed on this commit).",
+   "stale_lineage": {
+    "source": "native SNES template slot 1 (older, not a continuation) with the sidecar placed beside it",
+    "report": {
+     "path": "local-data/runtime-probe/sidecar-roundtrip-20260930/negative/stale-lineage-report.json",
+     "sha256": "23b1bc33118db8b3dcac7ba01cbd8e89e5b100516415a03d0e2560a364548901"
+    },
+    "result": "Discovered sidecar ignored: source timer 4177 below exported 4917; no restorations (dry run)."
+   },
+   "wrong_slot": {
+    "source": "game-written SNES save read as slot 2",
+    "report": {
+     "path": "local-data/runtime-probe/sidecar-roundtrip-20260930/negative/wrong-slot-report.json",
+     "sha256": "e96ee6ed0a2593ad6a72c92b7743b7fb0aa1ec30b11143779890cb8c01d15947"
+    },
+    "result": "Discovered sidecar ignored: exported slot 1, not source slot 2; no restorations (dry run)."
+   }
+  }
+ },
+ "reload_validation": {
+  "manifest": "data/sidecar_roundtrip_reload_cases.json",
+  "report": "data/sidecar_roundtrip_reload_validation.json",
+  "cases": 5,
+  "passed": true,
+  "expectations": "Copied from reviewed cases in data/cat_candy_reload_cases.json at the same boundaries (SNES: none; DS: the eight character triples), not generated from this run.",
+  "curation_script": {
+   "path": "local-data/runtime-probe/sidecar-roundtrip-20260930/curate_reload.py",
+   "sha256": "5d40e036da5290e2c8c1d1dfa8bfc4d3d7a17a89ac13673829666a4d45398774"
+  }
+ },
+ "failed_attempts": [
+  "First rt replay --shot-range 130:194 produced no screenshots: the range indexes the replayed slice (0-based after --first), not the log. The dialogue screenshot was taken at the next stop instead; no inputs were repeated."
+ ],
+ "limits": [
+  "One save family, one slot pair and one direction order (DS -> SNES -> DS). SNES -> DS -> SNES sidecars and gold/save-count/time restoration were not played.",
+  "Only names were captured on this family; no played name change was exercised in-game.",
+  "The DS UI renders full-width and ASCII Latin names alike at this resolution; the byte comparison, not the screenshot, distinguishes them.",
+  "Lineage is a plausibility check; see the operator guide."
+ ]
+}

@@ -76,7 +76,9 @@ must be preserved or lost.
   trailing padding need not survive as identical bytes.
 - These tests do not recover sub-second time, DS-only items, unavailable party
   members, or source story state. Overflowing elapsed time returns only through
-  a bound sidecar. Sidecar restoration is unit-tested, not yet played natively. Silver Points and Cat
+  a bound sidecar. Sidecar restoration of full-width DS names passed a played
+  DS → SNES → DS loop ([sidecar round trip](sidecar-roundtrip-validation.md)); other
+  captured fields are unit-tested only. Silver Points and Cat
   Food remain outside the default resource contract; separate guarded
   [Silver Points profiles](silver-points-transport-validation.md) have bounded
   runtime acceptance.

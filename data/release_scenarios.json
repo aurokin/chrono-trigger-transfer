@@ -74,7 +74,9 @@
           "docs/implementation/reverse-representability.md",
           "docs/implementation/converted-gameplay-validation.md"
         ],
-        "data": ["data/converted_gameplay_validation.json"],
+        "data": [
+          "data/converted_gameplay_validation.json"
+        ],
         "offline_manifests": []
       }
     },
@@ -113,7 +115,9 @@
           "data/repeatable_transport_validation.json",
           "data/inventory_transport_evidence.json"
         ],
-        "offline_manifests": ["data/repeatable_transport_cases.json"]
+        "offline_manifests": [
+          "data/repeatable_transport_cases.json"
+        ]
       }
     },
     {
@@ -128,13 +132,19 @@
         "Crono/Marle character and technique state around Cyclone, Aura and Aura Whirl learning and use",
         "Crono sword exchanges, with the source-exact ordinary bag"
       ],
-      "template_owned": ["all event bytes, story, location and availability"],
-      "known_losses": ["same as source-exact-inventory"],
+      "template_owned": [
+        "all event bytes, story, location and availability"
+      ],
+      "known_losses": [
+        "same as source-exact-inventory"
+      ],
       "qualifications": [
         "Does not establish participant removal or revival, two-character equipment exchange, accessories, discounted MP, permanent boosts, later growth, magic unlocks, later characters or campaign transport."
       ],
       "evidence": {
-        "docs": ["docs/implementation/early-party-runtime-validation.md"],
+        "docs": [
+          "docs/implementation/early-party-runtime-validation.md"
+        ],
         "data": [
           "data/early_party_runtime_validation.json",
           "data/early_party_learning_controls.json",
@@ -159,13 +169,19 @@
       "transfers": [
         "one consumed strength item's effect on low-stat Crono through levels 3/4, with weapon recomputation"
       ],
-      "template_owned": ["story, location and availability"],
-      "known_losses": ["same as source-exact-inventory"],
+      "template_owned": [
+        "story, location and availability"
+      ],
+      "known_losses": [
+        "same as source-exact-inventory"
+      ],
       "qualifications": [
         "Low-stat Crono only; other stat items, characters, accessories, caps and later growth remain open; no new ownership follows."
       ],
       "evidence": {
-        "docs": ["docs/implementation/character-boost-validation.md"],
+        "docs": [
+          "docs/implementation/character-boost-validation.md"
+        ],
         "data": [
           "data/character_boost_runtime_validation.json",
           "data/character_boost_static_evidence.json",
@@ -190,13 +206,19 @@
         "Crono/Lucca armor exchange and swap back",
         "Lucca level 3 -> 4 growth"
       ],
-      "template_owned": ["story, location and availability"],
-      "known_losses": ["same as source-exact-inventory"],
+      "template_owned": [
+        "story, location and availability"
+      ],
+      "known_losses": [
+        "same as source-exact-inventory"
+      ],
       "qualifications": [
         "One exchange of two early armors between two characters and one Lucca level threshold; accessories, helmets, weapons, other characters and special-effect equipment remain open."
       ],
       "evidence": {
-        "docs": ["docs/implementation/lucca-growth-armor-validation.md"],
+        "docs": [
+          "docs/implementation/lucca-growth-armor-validation.md"
+        ],
         "data": [
           "data/lucca_growth_armor_runtime_validation.json",
           "data/lucca_growth_armor_static_evidence.json",
@@ -223,21 +245,27 @@
       "template_owned": [
         "other event bits, facing, secondary locations, key bytes, fair currency and trial choices"
       ],
-      "known_losses": ["none accepted: coupled losses reject output"],
+      "known_losses": [
+        "none accepted: coupled losses reject output"
+      ],
       "qualifications": [
         "Older pickup-inconsistent DS descendants are rejected.",
         "Changing an arbitrary byte can reject a save at the same visible chapter.",
         "No arbitrary roster, chapter, map or whole event-buffer transport."
       ],
       "evidence": {
-        "docs": ["docs/implementation/cathedral-checkpoint-validation.md"],
+        "docs": [
+          "docs/implementation/cathedral-checkpoint-validation.md"
+        ],
         "data": [
           "data/cathedral_profile_validation.json",
           "data/cathedral_checkpoint_model.json",
           "data/checkpoint_reference_provenance.json",
           "data/rescue_treasure_evidence.json"
         ],
-        "offline_manifests": ["data/repeatable_transport_cases.json"]
+        "offline_manifests": [
+          "data/repeatable_transport_cases.json"
+        ]
       }
     },
     {
@@ -255,14 +283,18 @@
       "template_owned": [
         "key items, fair/trial history, secondary location tuples and unrelated bits"
       ],
-      "known_losses": ["none accepted: coupled losses reject output"],
+      "known_losses": [
+        "none accepted: coupled losses reject output"
+      ],
       "qualifications": [
         "Preserved target secondary location/facing is the most uncertain assumption.",
         "Later 0x21 saves are validation outputs, not admitted sources.",
         "The 11-case offline validation report is kept in local-data only; the tracked manifests cover the rescue cases in repeatable_transport_cases.json and five reload cases."
       ],
       "evidence": {
-        "docs": ["docs/implementation/rescue-progression-evidence.md"],
+        "docs": [
+          "docs/implementation/rescue-progression-evidence.md"
+        ],
         "data": [
           "data/rescue_transport_validation.json",
           "data/runtime_reload_validation.json",
@@ -291,25 +323,31 @@
       ],
       "known_losses": [
         "whole-second time conversion",
-        "DS full-width names return as ASCII after DS -> SNES -> DS"
+        "DS full-width names return as ASCII after DS -> SNES -> DS unless the bound sidecar restores them (played: restored byte-exactly)"
       ],
       "qualifications": [
         "Reported losses reject output; cannot be combined with checkpoint profiles.",
         "Does not establish every fair choice, Silver Point or Cat Food capacity, household behavior, arbitrary post-Marle saves, regional equivalence or campaign transport."
       ],
       "evidence": {
-        "docs": ["docs/implementation/cat-candy-transport-validation.md"],
+        "docs": [
+          "docs/implementation/cat-candy-transport-validation.md",
+          "docs/implementation/sidecar-roundtrip-validation.md"
+        ],
         "data": [
           "data/cat_candy_transport_model.json",
           "data/cat_candy_transport_validation.json",
           "data/cat_candy_reload_validation.json",
           "data/cat_candy_ds_return_reload_validation.json",
-          "data/native_trial_controls.json"
+          "data/native_trial_controls.json",
+          "data/sidecar_roundtrip_validation.json",
+          "data/sidecar_roundtrip_reload_validation.json"
         ],
         "offline_manifests": [
           "data/cat_candy_transport_cases.json",
           "data/cat_candy_reload_cases.json",
-          "data/cat_candy_ds_return_reload_cases.json"
+          "data/cat_candy_ds_return_reload_cases.json",
+          "data/sidecar_roundtrip_reload_cases.json"
         ]
       }
     },
@@ -328,13 +366,17 @@
       "template_owned": [
         "trial choices (reported), Cat Food, cat population, prizes, keys, story and location"
       ],
-      "known_losses": ["none accepted: reported losses reject output"],
+      "known_losses": [
+        "none accepted: reported losses reject output"
+      ],
       "qualifications": [
         "Cannot be combined with cat/candy or checkpoint profiles.",
         "Arbitrary fair saves, suspended scenes and later campaign states are outside the contract."
       ],
       "evidence": {
-        "docs": ["docs/implementation/silver-points-transport-validation.md"],
+        "docs": [
+          "docs/implementation/silver-points-transport-validation.md"
+        ],
         "data": [
           "data/silver_points_transport_model.json",
           "data/silver_points_transport_validation.json",
@@ -358,7 +400,9 @@
         "data/fair_household_reload_cases.json",
         "data/early_arc_reload_cases.json"
       ],
-      "docs": ["docs/implementation/fair-history-validation.md"]
+      "docs": [
+        "docs/implementation/fair-history-validation.md"
+      ]
     }
   ],
   "unadvertised_profiles": [
@@ -377,24 +421,34 @@
     {
       "profile": "chrono_trigger.ds.household_experimental",
       "note": "Experimental all-or-nothing household transfer (events 53/5D/5E/5F) between the recorded native families in data/household_transport_model.json; gameplay acceptance pending, file-only offline cases only.",
-      "offline_manifests": ["data/household_transport_cases.json"]
+      "offline_manifests": [
+        "data/household_transport_cases.json"
+      ]
     },
     {
       "profile": "chrono_trigger.snes.household_experimental",
       "note": "Reverse counterpart of ds.household_experimental; gameplay acceptance pending, file-only offline cases only.",
-      "offline_manifests": ["data/household_transport_cases.json"]
+      "offline_manifests": [
+        "data/household_transport_cases.json"
+      ]
     }
   ],
   "excluded_boundaries": [
     {
       "id": "arbitrary-campaign-transport",
       "description": "General story/key/event/location transport, whole event-buffer copies and arbitrary roster/chapter/map writes.",
-      "sources": ["docs/overview/mapping-matrix.md", "plans/task-board.yaml"]
+      "sources": [
+        "docs/overview/mapping-matrix.md",
+        "plans/task-board.yaml"
+      ]
     },
     {
       "id": "same-chapter-saves",
       "description": "Saves at the same chapter, map or story counter as an admitted family are not admitted by that fact.",
-      "sources": ["docs/overview/project-status.md", "docs/overview/mapping-matrix.md"]
+      "sources": [
+        "docs/overview/project-status.md",
+        "docs/overview/mapping-matrix.md"
+      ]
     },
     {
       "id": "later-campaign",
@@ -416,22 +470,34 @@
     {
       "id": "open-character-families",
       "description": "All eleven character behavior families remain open, including HP accessories (native play has not reached Denadoro Mountains), other boosts and caps, other characters and later growth, participant changes and MP modifiers.",
-      "sources": ["docs/overview/project-status.md", "data/character_behavior_matrix.json"]
+      "sources": [
+        "docs/overview/project-status.md",
+        "data/character_behavior_matrix.json"
+      ]
     },
     {
       "id": "party-membership-changes",
       "description": "Default profiles only reorder the same active members; membership and availability stay template-owned.",
-      "sources": ["plans/task-board.yaml", "docs/overview/mapping-matrix.md"]
+      "sources": [
+        "plans/task-board.yaml",
+        "docs/overview/mapping-matrix.md"
+      ]
     },
     {
       "id": "ng-plus-endings-ds-exclusive",
       "description": "NG+, alternative endings and DS-exclusive persistence or restoration; DS-only features are reported as losses.",
-      "sources": ["docs/overview/roadmap.md", "plans/task-board.yaml"]
+      "sources": [
+        "docs/overview/roadmap.md",
+        "plans/task-board.yaml"
+      ]
     },
     {
       "id": "sidecar-restoration",
       "description": "Sidecar emission and restoration of unrepresentable state are not implemented.",
-      "sources": ["docs/implementation/operator-guide.md", "docs/overview/conversion-strategy.md"]
+      "sources": [
+        "docs/implementation/operator-guide.md",
+        "docs/overview/conversion-strategy.md"
+      ]
     },
     {
       "id": "other-versions-and-regions",
@@ -444,17 +510,26 @@
     {
       "id": "batch-writes-and-atomicity",
       "description": "Batch auto-migration is dry-run only; crash-atomic multi-file writes are not established.",
-      "sources": ["docs/implementation/operator-guide.md", "plans/task-board.yaml"]
+      "sources": [
+        "docs/implementation/operator-guide.md",
+        "plans/task-board.yaml"
+      ]
     },
     {
       "id": "other-platforms-and-games",
       "description": "Other games, Steam and other shipping platforms, savestate conversion, GUI and generalized plugin architecture.",
-      "sources": ["README.md", "docs/overview/roadmap.md"]
+      "sources": [
+        "README.md",
+        "docs/overview/roadmap.md"
+      ]
     },
     {
       "id": "offline-checks-as-gameplay-proof",
       "description": "Offline byte equality, including a passing release_check summary, is not gameplay certification.",
-      "sources": ["plans/task-board.yaml", "docs/implementation/evidence-guide.md"]
+      "sources": [
+        "plans/task-board.yaml",
+        "docs/implementation/evidence-guide.md"
+      ]
     }
   ]
 }

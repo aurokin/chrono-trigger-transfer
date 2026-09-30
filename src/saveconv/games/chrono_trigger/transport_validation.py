@@ -9,7 +9,8 @@ Optional case fields are checked against the decoded output: ``expected_first_tw
 ``expected_dual_group0`` (the transported 0xE0 bits of the first dual-tech mask),
 ``strength_contract`` (the named character's permanent strength baseline and Power Tab
 quantity, which must match in source and template and carry the source values into the
-output) and ``expected_household`` (output fair household events 53/5D/5E/5F). ``ancestry``
+output), ``expected_household`` (output fair household events 53/5D/5E/5F) and
+``expected_output_sha256`` (the whole output file, byte-exact). ``ancestry``
 is recorded provenance: its ``direct_case`` must name an opposite-direction case in the same
 manifest; the rest is copied to the report unverified.
 Only a JSON report is written; these checks do not establish emulator/gameplay behavior.
@@ -79,6 +80,7 @@ class TransportCase:
     expected_dual_group0: int | None = None
     strength_contract: StrengthContract | None = None
     expected_household: dict[str, int] | None = None
+    expected_output_sha256: str | None = None
     ancestry: dict[str, str] | None = None
 
 
@@ -107,14 +109,19 @@ def _exact(value: object, keys: tuple[str, ...], name: str) -> dict[str, object]
     return raw
 
 
+def _sha256(value: object) -> str:
+    digest = _text(value)
+    if len(digest) != 64 or any(char not in "0123456789abcdef" for char in digest):
+        raise ValueError("sha256 must be 64 lowercase hexadecimal characters")
+    return digest
+
+
 def _fixture(value: object) -> Fixture:
     raw = _object(value)
     slot = raw.get("slot")
     if type(slot) is not int or not 1 <= slot <= 3:
         raise ValueError("fixture slot must be one-based, from 1 through 3")
-    digest = _text(raw.get("sha256"))
-    if len(digest) != 64 or any(char not in "0123456789abcdef" for char in digest):
-        raise ValueError("fixture sha256 must be 64 lowercase hexadecimal characters")
+    digest = _sha256(raw.get("sha256"))
     return Fixture(Path(_text(raw.get("path"))), digest, slot - 1)
 
 
@@ -203,6 +210,7 @@ def _case(raw: dict[str, object]) -> TransportCase:
         _optional(raw, "expected_dual_group0", _dual_group0),
         _optional(raw, "strength_contract", _strength_contract),
         _optional(raw, "expected_household", _household),
+        _optional(raw, "expected_output_sha256", _sha256),
         _optional(raw, "ancestry", _ancestry),
     )
 
@@ -396,6 +404,9 @@ def check_output(
     undeclared = sorted(changed - allowed)
     counts = _ordinary_counts(decoded.slot, target_ds=target_ds)
     field_checks, actual_fields = _field_checks(case, (source, template), decoded)
+    output_sha256 = hashlib.sha256(output).hexdigest()
+    if case.expected_output_sha256 is not None:
+        field_checks["output_sha256"] = output_sha256 == case.expected_output_sha256
     checks = {
         "input_hashes": True,
         "output_size": len(output) == len(template),
@@ -407,7 +418,7 @@ def check_output(
     return {
         "passed": all(checks.values()),
         "checks": checks,
-        "output_sha256": hashlib.sha256(output).hexdigest(),
+        "output_sha256": output_sha256,
         "changed_byte_count": len(changed),
         "undeclared_changed_offsets": undeclared,
         "expected_ordinary_counts": case.expected_ordinary_counts,

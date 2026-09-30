@@ -1,0 +1,136 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "default-snes-to-ds-lucca-native",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-n1/frozen/preexchange.srm",
+        "sha256": "3cb0d2e0a309b6c7358af7d1db70f23760cc2068d91ea1010aadbc4424a2a50c",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n1/frozen/preexchange.sav",
+        "sha256": "4a46e87512d188538f1c9d5e3a42c0b8c1026c166d68c18372a32eaf0c0512b9",
+        "slot": 1
+      },
+      "profile": "chrono_trigger.ds.default",
+      "expected_ordinary_counts": {
+        "1": 1,
+        "92": 1,
+        "189": 6
+      },
+      "expected_output_sha256": "6325c5ad3c25b357eeab987e6af004e6811d0e67ca5173fcb33d81dda47b2b4d"
+    },
+    {
+      "id": "default-ds-to-snes-lucca-native",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/lucca-growth-armor-20260929/ds-n1/frozen/preexchange.sav",
+        "sha256": "4a46e87512d188538f1c9d5e3a42c0b8c1026c166d68c18372a32eaf0c0512b9",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/lucca-growth-armor-20260929/snes-n1/frozen/preexchange.srm",
+        "sha256": "3cb0d2e0a309b6c7358af7d1db70f23760cc2068d91ea1010aadbc4424a2a50c",
+        "slot": 1
+      },
+      "profile": "chrono_trigger.snes.default",
+      "expected_ordinary_counts": {
+        "1": 1,
+        "92": 1,
+        "189": 24
+      },
+      "expected_output_sha256": "22277d11a462fbe3de54bf98789053554be3d87a4dca019352617415cfa03fd8"
+    },
+    {
+      "id": "default-snes-to-ds-post-marle-native",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/marle-world.srm",
+        "sha256": "677a2b39471ebf35b2b3bbd162c4504baa8ad1f9ce82e13393be7b838e78448f",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-marle-game-saved.sav",
+        "sha256": "09f564d51c75ba6ef4fc0612955a5dc0d21951516e45a49b90711edda78e6eca",
+        "slot": 1
+      },
+      "profile": "chrono_trigger.ds.default",
+      "expected_ordinary_counts": {
+        "1": 1,
+        "189": 1,
+        "199": 3,
+        "200": 1
+      },
+      "expected_output_sha256": "4efa5f8e286300ee9b0baa784adcdb89dbcdc39b3faabbaf8ce3098f99bfcd92"
+    },
+    {
+      "id": "default-ds-to-snes-post-marle-native",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-marle-game-saved.sav",
+        "sha256": "09f564d51c75ba6ef4fc0612955a5dc0d21951516e45a49b90711edda78e6eca",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-converted-runtime/post-marle-allslots-template.srm",
+        "sha256": "0e4078a7d1cb9dcb51eefbbd2199a2e8f370a590906a1a6098e91eba55ebb3b0",
+        "slot": 1
+      },
+      "profile": "chrono_trigger.snes.default",
+      "expected_ordinary_counts": {
+        "1": 1,
+        "189": 4,
+        "199": 3
+      },
+      "expected_output_sha256": "6fc4fea196c396343c5fef9d264ecdb9fda7914dc1c63a33d9209b872c1e9895"
+    },
+    {
+      "id": "default-snes-to-ds-rescue-onto-pre-frog",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/rescue-transport-20260925/snes-post-rescue.srm",
+        "sha256": "28d0121636232da9aab0b02d58be8ed3c9decd0cf381409ce5574ed3551bdb08",
+        "slot": 2
+      },
+      "template": {
+        "path": "local-data/runtime-probe/character-fidelity-20260921/before.sav",
+        "sha256": "68d5349d1fa925a752c7dec0b481ea3c749dbb05bd3e137479f3a8e00fc1e66a",
+        "slot": 1
+      },
+      "profile": "chrono_trigger.ds.default",
+      "expected_ordinary_counts": {
+        "31": 1,
+        "149": 1,
+        "151": 1,
+        "189": 7,
+        "198": 7,
+        "199": 2
+      },
+      "expected_output_sha256": "afe8585025fa7f3592df6cf5f4fb952481b8db95dbff389472e3d445e0fcfe42"
+    },
+    {
+      "id": "default-ds-to-snes-rescue-onto-pre-frog",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/rescue-transport-20260925/ds-control/post-rescue.sav",
+        "sha256": "4d802120bfc870577c434661abcee0907c7b38bfc7b4803cf3b54cbac5f79ece",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/character-fidelity-20260921/story-snes-before.srm",
+        "sha256": "d1c79c29342ad3328e25123356bf19385219a1865ae3ef5705ab22d2fdd03f1e",
+        "slot": 2
+      },
+      "profile": "chrono_trigger.snes.default",
+      "expected_ordinary_counts": {
+        "151": 1,
+        "189": 2,
+        "199": 2,
+        "200": 1
+      },
+      "expected_output_sha256": "65e0ae2ca3a1e0cf26e72186d8acd04adcdd8934950b1fd644566671e3307616"
+    }
+  ]
+}

@@ -325,7 +325,10 @@ def port_is_free(port: int) -> bool:
 
 def _command_line(pid: int) -> str | None:
     result = subprocess.run(
-        ["ps", "-p", str(pid), "-o", "command="], capture_output=True, text=True
+        # -ww: unlimited width, or Linux ps truncates the config path it must show.
+        ["ps", "-ww", "-p", str(pid), "-o", "command="],
+        capture_output=True,
+        text=True,
     )
     return result.stdout.strip() if result.returncode == 0 else None
 

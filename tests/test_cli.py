@@ -16,10 +16,12 @@ from saveconv.cli import (
     build_parser,
     main,
 )
+from saveconv.cli_sidecar import SidecarInput, SidecarPaths
 from saveconv.core.errors import SaveconvError
 from saveconv.core.paths import _raise_for_existing_alias
 from saveconv.core.plans.conversion_plan import ConversionPlan, PlanMeta
 from saveconv.core.plans.report import ConversionReport
+from saveconv.core.policies.mismatch_policy import SidecarMode
 from saveconv.games.chrono_trigger.adapters.ds import (
     CAT_FOOD_OFFSET,
     CHAR_ACCESSORY_OFFSET,
@@ -966,9 +968,17 @@ def test_main_auto_snes_to_ds_skips_template_summary_when_report_lacks_template_
     out_path = tmp_path / "result.sav"
     _write_snes_fixture(snes_path)
 
-    def _mock_prepare(args: object) -> tuple[SnesToDsExecution, Path | None, Path | None]:
+    def _mock_prepare(
+        args: object,
+    ) -> tuple[SnesToDsExecution, Path | None, Path | None, SidecarPaths, SidecarInput]:
         del args
-        return _mock_execution(output_bytes=b"abc"), out_path, None
+        return (
+            _mock_execution(output_bytes=b"abc"),
+            out_path,
+            None,
+            SidecarPaths(mode=SidecarMode.AUTO),
+            SidecarInput(),
+        )
 
     monkeypatch.setattr("saveconv.cli._prepare_auto_snes_to_ds_execution", _mock_prepare)
 
@@ -1133,9 +1143,17 @@ def test_main_auto_snes_to_ds_skips_outcome_summary_when_helper_returns_none(
     out_path = tmp_path / "result.sav"
     _write_snes_fixture(snes_path)
 
-    def _mock_prepare(args: object) -> tuple[SnesToDsExecution, Path | None, Path | None]:
+    def _mock_prepare(
+        args: object,
+    ) -> tuple[SnesToDsExecution, Path | None, Path | None, SidecarPaths, SidecarInput]:
         del args
-        return _mock_execution(output_bytes=b"abc"), out_path, None
+        return (
+            _mock_execution(output_bytes=b"abc"),
+            out_path,
+            None,
+            SidecarPaths(mode=SidecarMode.AUTO),
+            SidecarInput(),
+        )
 
     def _no_outcome_summary(execution: object) -> None:
         del execution
@@ -1171,6 +1189,8 @@ def test_finalize_execution_output_requires_outside_dry_run() -> None:
             output_path=None,
             report_path=None,
             dry_run=False,
+            sidecar_paths=SidecarPaths(mode=SidecarMode.AUTO),
+            sidecar_input=SidecarInput(),
         )
 
 
@@ -1181,6 +1201,8 @@ def test_finalize_execution_output_requires_output_bytes() -> None:
             output_path=Path("result.sav"),
             report_path=None,
             dry_run=False,
+            sidecar_paths=SidecarPaths(mode=SidecarMode.AUTO),
+            sidecar_input=SidecarInput(),
         )
 
 
@@ -1193,8 +1215,16 @@ def test_main_auto_snes_to_ds_returns_error_when_finalize_fails(
     out_path = tmp_path / "result.sav"
     _write_snes_fixture(snes_path)
 
-    def _prepare_execution(_args: object) -> tuple[SnesToDsExecution, Path, None]:
-        return _mock_execution(output_bytes=b"abc"), out_path, None
+    def _prepare_execution(
+        _args: object,
+    ) -> tuple[SnesToDsExecution, Path, None, SidecarPaths, SidecarInput]:
+        return (
+            _mock_execution(output_bytes=b"abc"),
+            out_path,
+            None,
+            SidecarPaths(mode=SidecarMode.AUTO),
+            SidecarInput(),
+        )
 
     monkeypatch.setattr(
         "saveconv.cli._prepare_auto_snes_to_ds_execution",

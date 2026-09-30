@@ -15,7 +15,9 @@
     "losses",
     "decision_requests",
     "applied_decisions",
-    "preserved_target_features"
+    "preserved_target_features",
+    "sidecar_captures",
+    "sidecar_restorations"
   ],
   "properties": {
     "meta": {
@@ -400,6 +402,94 @@
           "target_value_preview": {}
         },
         "additionalProperties": true
+      }
+    },
+    "sidecar_captures": {
+      "description": "Values this plan cannot represent, bound to the value it exports; see conversion-sidecar.schema.json.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "field",
+          "original_value",
+          "exported_value",
+          "reason"
+        ],
+        "properties": {
+          "field": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Canonical field path."
+          },
+          "original_value": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "description": "Source value the destination could not hold."
+          },
+          "exported_value": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "description": "Value actually written to the destination; restoration requires the returning save to still hold it."
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "sidecar_restorations": {
+      "description": "Outcome of each bound sidecar entry offered to this return-trip plan.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "field",
+          "status",
+          "original_value",
+          "exported_value",
+          "returning_value",
+          "reason"
+        ],
+        "properties": {
+          "field": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "restored",
+              "played_value_kept",
+              "not_written",
+              "unrepresentable",
+              "unsupported_field"
+            ]
+          },
+          "original_value": {
+            "type": [
+              "string",
+              "integer"
+            ]
+          },
+          "exported_value": {
+            "type": [
+              "string",
+              "integer"
+            ]
+          },
+          "returning_value": {
+            "description": "Value decoded from the returning source save, or null when not inspected."
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
       }
     }
   },

@@ -48,8 +48,8 @@ Each field-group planner must end every non-trivial mapping in one explicit outc
 
 - Source meaning cannot be represented exactly in the target.
 - Warn by default.
-- Record losses in the report and recommend a sidecar where appropriate;
-  CLI sidecar emission and restoration are not implemented.
+- Record losses in the report. Planners also record restorable values as
+  sidecar captures (see [Sidecar Policy](#sidecar-policy)).
 - Allow `strict` mode to fail instead of continuing.
 
 ### `ambiguous`
@@ -141,26 +141,32 @@ Every conversion report must include:
 `mapped_fields`, `preserved_target_features`, and `blocked_field_groups`
 remain normative machine-readable diagnostics that explain the summary.
 `sidecar_recommendation` is a machine-readable hint derived from the plan.
-It does not mean a sidecar was written; current commands do not emit one.
+It does not mean a sidecar was written; `sidecar_written` and the `sidecar`
+report object record actual sidecar activity.
 
 ## Sidecar Policy
 
-The policy model exposes `auto`, `off` and `required`, and a helper can build a
-plan-derived manifest. Current CLI commands emit only saves and requested reports,
-not sidecar files. A recommendation or `required` setting is not proof of sidecar
-creation; unsupported required-sidecar losses can reject execution. Sidecar
-emission and restoration remain unfinished; keep original saves.
+A restoration sidecar is a bound record, not a second save. Planners emit
+`sidecar_captures` only for values they know how to write back: the source
+value and the value actually exported. On a return trip, a Chrono Trigger
+restoration step may replace the value of a write the return plan already owns
+with the captured source value, only when the returning save still holds the
+exported value. It never adds writes, so unowned bytes stay untouched; a changed
+played value wins. Each outcome is a `sidecar_restorations` plan entry.
 
-Recommended filename pattern:
+`auto` writes and reads sidecars. `required` additionally rejects any loss that
+no capture covers, and any sidecar that cannot be bound. `off` neither reads
+nor writes them. File naming, discovery and binding rules are in the
+[operator guide](operator-guide.md#restoration-sidecars):
 
 ```text
 result.sav
-result.saveconv.sidecar.json
+result.sav.saveconv.sidecar.json
 ```
 
-The existing, not yet CLI-wired [manifest builder](../../src/saveconv/core/sidecars/manifest.py) records game,
-formats, slots, recommendation, losses, relevant issues, applied decisions and
-preserved target features. Keep original saves for the full source state.
+The older [manifest module](../../src/saveconv/core/sidecars/manifest.py) derives
+only the report recommendation; it is not the sidecar file format. Keep original
+saves for the full source state.
 
 ## Chrono Trigger Rules
 
@@ -178,7 +184,8 @@ preserved target features. Keep original saves for the full source state.
 - Lost Sanctum, Arena, Dimensional Vortex and other DS-only state: `lossy`;
   a sidecar does not make it representable or restore it later.
 - Unrepresentable DS names: preserve each individual target name and report the
-  loss. Policy options do not authorize truncation in the name planner.
+  loss. Policy options do not authorize truncation in the name planner. A
+  sidecar can restore the DS name on return while the retained name is unchanged.
 - Unverified story/progress mapping: `blocked`.
 
 ## Working Rule For Agents

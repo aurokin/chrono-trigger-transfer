@@ -7,7 +7,7 @@ from itertools import pairwise
 from typing import Literal, cast
 
 from saveconv.core.errors import PlanResolutionError, SaveconvError
-from saveconv.core.plans.conversion_plan import AppliedDecision, ConversionPlan
+from saveconv.core.plans.conversion_plan import AppliedDecision, ConversionPlan, SidecarCapture
 from saveconv.core.plans.report import (
     ConversionReport,
     TargetTemplateCompatibilityBand,
@@ -34,6 +34,7 @@ from saveconv.games.chrono_trigger.ds_runtime_crosswalk import (
 )
 from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
 from saveconv.games.chrono_trigger.planners.profiled import build_profiled_plan
+from saveconv.games.chrono_trigger.planners.sidecar_restore import apply_sidecar_restoration
 from saveconv.games.chrono_trigger.template_compatibility import (
     ProgressionBand,
     RankedTemplateCandidate,
@@ -420,8 +421,13 @@ class SnesToDsDirection:
         dry_run: bool = False,
         input_wrapper_hint: InputWrapperHint = None,
         template_selection: TemplateSelectionPayload | None = None,
+        sidecar_entries: tuple[SidecarCapture, ...] = (),
     ) -> SnesToDsExecution:
-        """Run SNES-to-DS planning, resolution, and optional patch execution."""
+        """Run SNES-to-DS planning, resolution, and optional patch execution.
+
+        ``sidecar_entries`` must come from a sidecar already bound to this
+        return trip; each entry is restored only into an existing planned write.
+        """
 
         source_ir = _load_source_ir(self._snes_adapter, source_bytes, source_slot)
         template = _load_ds_template(
@@ -439,6 +445,8 @@ class SnesToDsDirection:
             profile=profile,
             policy=policy,
         )
+        if sidecar_entries:
+            plan = apply_sidecar_restoration(plan, source=source_ir, entries=sidecar_entries)
         resolved = resolve_conversion_plan(
             plan,
             policy=policy,

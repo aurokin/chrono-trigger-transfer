@@ -97,7 +97,7 @@ writes, and refresh the selected checksum. See the
 [conceptual flow](../appendices/pseudocode.md).
 
 Conversion choices, losses, preservation reasons and unresolved decisions belong
-in the plan/report, not in mutated parsed IR. Sidecar recommendations may describe
-future recovery data, but sidecar emission is not implemented. Extending confirmed
+in the plan/report, not in mutated parsed IR. Restoration sidecars carry only
+bound lost values for owned fields; they never give a field new meaning. Extending confirmed
 ownership therefore requires planner/profile evidence and tests, rather than
 silently broadening the meaning of a decoded field.

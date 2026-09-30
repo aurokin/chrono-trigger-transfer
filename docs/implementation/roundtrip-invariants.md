@@ -23,6 +23,16 @@ and
 | Party | Defaults reorder only the same active members at the template's active positions; inactive identities and holes remain unchanged. | The same restriction applies; membership and availability remain template-owned. |
 | Confirmed character and tech fields | Representable owned state survives the tested round trip; unsafe equipment or inconsistent tech state remains guarded. | Reverse planners own only the confirmed representable subset. This does not imply preservation of DS-only character state. |
 
+The rows above describe trips without a restoration sidecar. With a sidecar
+from the first hop, the return trip restores the source name, gold, save count
+or time for each field whose returning value still equals the exported value,
+provided the return profile writes that field. This covers DS full-width names,
+names either platform could not hold, and DS gold, save count and time above
+SNES limits. A field changed in play keeps the played value.
+[`test_sidecar_roundtrip.py`](../../tests/games/chrono_trigger/directions/test_sidecar_roundtrip.py)
+exercises both starting platforms and per-field played-change precedence; the
+[operator guide](operator-guide.md#restoration-sidecars) states the binding rules.
+
 The ordinary inventory test covers every shared ordinary ID with varied quantities,
 four consecutive transfers starting on either platform, and higher-count templates.
 Every output becomes the next input. Assertions inspect decoded output and actual
@@ -62,8 +72,9 @@ must be preserved or lost.
   or retain unusually large values during play.
 - The name invariant concerns decoded text. Alternate SNES glyph encodings and
   trailing padding need not survive as identical bytes.
-- These tests do not recover sub-second time, overflowing elapsed time, DS-only
-  items, unavailable party members, or source story state. Silver Points and Cat
+- These tests do not recover sub-second time, DS-only items, unavailable party
+  members, or source story state. Overflowing elapsed time returns only through
+  a bound sidecar. Sidecar restoration is unit-tested, not yet played natively. Silver Points and Cat
   Food remain outside the default resource contract; separate guarded
   [Silver Points profiles](silver-points-transport-validation.md) have bounded
   runtime acceptance.

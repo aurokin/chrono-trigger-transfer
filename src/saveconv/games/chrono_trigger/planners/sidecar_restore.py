@@ -1,0 +1,172 @@
+"""Return-trip restoration of sidecar values into already planned writes.
+
+Restoration never adds a write. It may only replace the value of a write that
+the returning plan already owns, and only when the returning save still holds
+the exact value that was exported. A differing value means the player changed
+the field on the other platform, so the played value wins.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+from dataclasses import replace
+from typing import cast
+
+from saveconv.core.plans.conversion_plan import (
+    ConversionPlan,
+    PatchWrite,
+    SidecarCapture,
+    SidecarRestoration,
+    SidecarRestorationStatus,
+    SidecarValue,
+)
+from saveconv.games.chrono_trigger.adapters.snes import (
+    CHARACTER_NAMES,
+    TIMER_MAX_SECONDS,
+    SnesAdapterError,
+    encode_snes_name,
+)
+from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
+
+_IrGetter = Callable[[ChronoTriggerIr], object]
+
+
+def _character_name(name: str) -> _IrGetter:
+    return lambda ir: cast(dict[str, str | None], ir.canonical["names"]["characters"])[name]
+
+
+def _timer_seconds(ir: ChronoTriggerIr) -> object:
+    timer = ir.canonical["progress"]["timer"]
+    return None if timer is None else timer.get("seconds")
+
+
+# Restorable field -> (returning-save value, plan write fields that carry it).
+_RESTORABLE: dict[str, tuple[_IrGetter, tuple[str, ...]]] = {
+    **{
+        f"canonical.names.characters.{name}": (
+            _character_name(name),
+            (f"canonical.names.characters.{name}",),
+        )
+        for name in CHARACTER_NAMES
+    },
+    "canonical.names.epoch": (
+        lambda ir: ir.canonical["names"]["epoch"],
+        ("canonical.names.epoch",),
+    ),
+    "canonical.resources.gold": (
+        lambda ir: ir.canonical["resources"]["gold"],
+        ("canonical.resources.gold",),
+    ),
+    "canonical.resources.save_count": (
+        lambda ir: ir.canonical["resources"]["save_count"],
+        ("canonical.resources.save_count",),
+    ),
+    "canonical.progress.timer": (
+        _timer_seconds,
+        ("canonical.progress.timer", "canonical.progress.timer_mirror"),
+    ),
+}
+
+_INTEGER_LIMITS = {
+    "u8": 0xFF,
+    "u16le": 0xFFFF,
+    "u24le": 0xFFFFFF,
+    "u32le": 0xFFFFFFFF,
+    "snes_timer": TIMER_MAX_SECONDS,
+}
+
+
+def _fits(write: PatchWrite, value: SidecarValue) -> bool:
+    """Return whether the target encoding of ``write`` can hold ``value``."""
+
+    if isinstance(value, str):
+        if write.encoding == "snes_text":
+            try:
+                encode_snes_name(value, length=write.length)
+            except SnesAdapterError:
+                return False
+            return True
+        if write.encoding in {"ds_name", "shift_jis"}:
+            try:
+                return len(value.encode("shift_jis")) <= write.length
+            except UnicodeEncodeError:
+                return False
+        return False
+    limit = _INTEGER_LIMITS.get(write.encoding)
+    return limit is not None and 0 <= value <= limit
+
+
+def _restore_entry(
+    plan: ConversionPlan,
+    source: ChronoTriggerIr,
+    entry: SidecarCapture,
+) -> tuple[tuple[PatchWrite, ...], SidecarRestoration]:
+    def outcome(
+        status: SidecarRestorationStatus, returning: object, reason: str
+    ) -> SidecarRestoration:
+        return SidecarRestoration(
+            field=entry.field,
+            status=status,
+            original_value=entry.original_value,
+            exported_value=entry.exported_value,
+            returning_value=returning,
+            reason=reason,
+        )
+
+    restorable = _RESTORABLE.get(entry.field)
+    if restorable is None:
+        return plan.writes, outcome("unsupported_field", None, "field is not restorable")
+    getter, write_fields = restorable
+    returning = getter(source)
+    if returning != entry.exported_value or type(returning) is not type(entry.exported_value):
+        return plan.writes, outcome(
+            "played_value_kept",
+            returning,
+            "returning save no longer holds the exported value; the played value wins",
+        )
+    targets = [write for write in plan.writes if write.field in write_fields]
+    if not targets:
+        return plan.writes, outcome(
+            "not_written",
+            returning,
+            "the returning plan does not write this field; target bytes stay unchanged",
+        )
+    if not all(_fits(write, entry.original_value) for write in targets):
+        return plan.writes, outcome(
+            "unrepresentable",
+            returning,
+            "the original value does not fit the target encoding",
+        )
+    writes = tuple(
+        replace(write, value_preview=entry.original_value)
+        if write.field in write_fields
+        else write
+        for write in plan.writes
+    )
+    return writes, outcome(
+        "restored",
+        returning,
+        "returning save still holds the exported value; original value restored",
+    )
+
+
+def apply_sidecar_restoration(
+    plan: ConversionPlan,
+    *,
+    source: ChronoTriggerIr,
+    entries: tuple[SidecarCapture, ...],
+) -> ConversionPlan:
+    """Offer bound sidecar entries to a return-trip plan and record each outcome.
+
+    Callers must first confirm that the sidecar belongs to this return trip
+    (game, platforms and exported slot); this function only decides per field.
+    """
+
+    restorations: list[SidecarRestoration] = []
+    for entry in entries:
+        writes, restoration = _restore_entry(plan, source, entry)
+        plan = replace(plan, writes=writes)
+        restorations.append(restoration)
+    return replace(
+        plan, sidecar_restorations=plan.sidecar_restorations + tuple(restorations)
+    )

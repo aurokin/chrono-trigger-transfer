@@ -10,6 +10,7 @@ from saveconv.core.plans.conversion_plan import (
     PlanIssue,
     PlanLoss,
     PreservedTargetFeature,
+    SidecarCapture,
 )
 from saveconv.core.policies.capability_profiles import CapabilityProfile
 from saveconv.core.policies.mismatch_policy import ConversionPolicy
@@ -98,6 +99,7 @@ class NamesPlanner:
         losses: list[PlanLoss] = []
         issues: list[PlanIssue] = []
         preserved: list[PreservedTargetFeature] = []
+        captures: list[SidecarCapture] = []
         for write in writes:
             problem = _ds_name_problem(cast(str, write.value_preview))
             if problem is None:
@@ -114,6 +116,10 @@ class NamesPlanner:
                     written_value=target_name,
                 )
             )
+            if target_name is not None:
+                captures.append(
+                    SidecarCapture(write.field, cast(str, write.value_preview), target_name, reason)
+                )
             issues.append(
                 PlanIssue(
                     field_group=self.field_group,
@@ -138,6 +144,7 @@ class NamesPlanner:
             losses=tuple(losses),
             issues=tuple(issues),
             preserved_target_features=tuple(preserved),
+            sidecar_captures=tuple(captures),
         )
 
 

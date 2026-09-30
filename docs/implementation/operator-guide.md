@@ -10,6 +10,7 @@ Read in order for a first conversion, or jump to:
 
 - [Preview and write](#preview-and-write): inputs, profiles and both directions.
 - [Read the report](#report-shape): losses, preservation and continuation labels.
+- [Restoration sidecars](#restoration-sidecars): lost values across return trips.
 - [Choose a catalog template](#rank-curated-ds-templates): optional forward automation.
 - [Source-exact inventory](#source-exact-ordinary-inventory-profiles) and
   [experimental checkpoints](#opt-in-cathedral-checkpoint-profiles): narrower contracts.
@@ -97,6 +98,40 @@ atomic across a process kill or power loss. Batch reports protect every manifest
 fixture and eligible catalog template, including fixtures that produce no SNES
 planning entry. Reverse reports also protect their decisions file. Offline
 transport validation rejects reports that alias its manifest or input saves.
+Sidecar paths below join the same alias check and staged commit.
+
+## Restoration sidecars
+
+`snes-to-ds`, `auto-snes-to-ds` and `ds-to-snes` keep values the destination
+cannot hold, so the return trip can put them back. Restorable values are
+character and Epoch names (unrepresentable names, and DS full-width text narrowed
+for SNES), plus DS gold, save count and time above the SNES limits. DS-only items,
+sub-second SNES time and other reported losses are not restorable.
+
+- A real write with such values also writes `<--out name>.saveconv.sidecar.json`,
+  e.g. `result.srm.saveconv.sidecar.json`
+  ([schema](../../schemas/conversion-sidecar.schema.json)). If that file already
+  exists, it is always replaced, even with an empty sidecar, so it cannot describe
+  an older output. Dry runs write no sidecar.
+- A return trip reads `--sidecar-in PATH`, or else
+  `<source name>.saveconv.sidecar.json` when present. The sidecar must name the
+  same game, the source platform as its export target, the destination platform
+  as its export source, and the source slot as its exported slot.
+- Each entry is restored only when the returning save still holds exactly the
+  exported value and the return plan already writes that field. If the player
+  changed the field, the played value wins. Profiles that do not write a field,
+  such as time under `safe_v1`, leave it unrestored.
+
+| `--sidecar` | Behavior |
+|---|---|
+| `auto` (default except `strict`) | Write and read as above. A discovered sidecar that is unreadable or bound elsewhere is ignored and reported; a bad `--sidecar-in` is an error. |
+| `required` (`strict` default) | As `auto`, but any unusable sidecar is an error, and so is any loss the sidecar cannot restore. |
+| `off` | Neither read nor write. Rejects `--sidecar-in`, and rejects a write when a sidecar already exists beside `--out`. |
+
+The report `sidecar` object lists `captures`, per-field `restorations`
+(`restored`, `played_value_kept`, `not_written`, `unrepresentable`,
+`unsupported_field`), the considered `input` and the written `output_path`.
+Keep original saves; a sidecar recovers only these fields.
 
 ## Report shape
 
@@ -109,7 +144,8 @@ High-value fields:
 - `status`: `ok`, `warning`, or `error`
 - `meta`: source/target format, target profile, source slot, target slot
 - `outcome_summary`: concise grouped summary of what transferred, what stayed preserved, what remains blocked, and the current continuation posture
-- `sidecar_recommendation`: whether the plan recommends a lossy sidecar, which filename suffix it expects, and which payload sections would be needed; sidecar emission is not implemented
+- `sidecar_recommendation`: whether the plan recommends a lossy sidecar, which filename suffix it expects, and which payload sections would be needed
+- `sidecar`, `sidecar_written`: restorable values captured, restorations applied, and sidecar files read or written; see [restoration sidecars](#restoration-sidecars)
 - diagnostics: detailed field-path and planner output for exact ownership, preserved template details, and blocked reasons
 - `issues`, `assumptions`, `losses`, `warnings`: why the run was not exact
 - `byte_diff_summary`: changed ranges for the emitted artifact
@@ -158,8 +194,8 @@ completed gameplay certification. Post-write `template_band_validation` can be
 band does not imply that DS parsing failed; the decoded map/position may simply
 fall outside the supported classification model.
 
-`sidecar_recommendation` does not mean a recovery sidecar was written. Review
-reported losses directly. For policy flags and decision bundles, see the
+`sidecar_recommendation` does not mean a sidecar was written; `sidecar_written`
+and `sidecar.output_path` do. Review reported losses directly. For policy flags and decision bundles, see the
 [mismatch policy](mismatch-policy.md).
 
 ## Catalog-assisted forward workflow

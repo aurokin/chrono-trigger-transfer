@@ -18,6 +18,14 @@ Classification = Literal[
 ]
 Severity = Literal["info", "warning", "error"]
 AppliedDecisionSource = Literal["interactive", "policy_default", "decision_file", "cli_override"]
+SidecarValue = str | int
+SidecarRestorationStatus = Literal[
+    "restored",
+    "played_value_kept",
+    "not_written",
+    "unrepresentable",
+    "unsupported_field",
+]
 
 
 @dataclass(frozen=True, slots=True)
@@ -161,6 +169,32 @@ class SidecarPlan:
 
 
 @dataclass(frozen=True, slots=True)
+class SidecarCapture:
+    """A source value the target cannot hold, paired with the value actually exported.
+
+    The exported value is the binding: a later return trip may restore
+    ``original_value`` only while the returning save still holds ``exported_value``.
+    """
+
+    field: str
+    original_value: SidecarValue
+    exported_value: SidecarValue
+    reason: str
+
+
+@dataclass(frozen=True, slots=True)
+class SidecarRestoration:
+    """Outcome of offering one sidecar entry to a return-trip plan."""
+
+    field: str
+    status: SidecarRestorationStatus
+    original_value: SidecarValue
+    exported_value: SidecarValue
+    returning_value: object
+    reason: str
+
+
+@dataclass(frozen=True, slots=True)
 class ConversionPlan:
     """Top-level conversion plan handed from planners to writers."""
 
@@ -177,6 +211,8 @@ class ConversionPlan:
     applied_decisions: tuple[AppliedDecision, ...] = ()
     preserved_target_features: tuple[PreservedTargetFeature, ...] = ()
     sidecar: SidecarPlan | None = None
+    sidecar_captures: tuple[SidecarCapture, ...] = ()
+    sidecar_restorations: tuple[SidecarRestoration, ...] = ()
 
     def mapped_fields(self) -> tuple[str, ...]:
         """Return the distinct fields written by this plan in first-seen order."""
@@ -205,6 +241,8 @@ class ConversionPlan:
                 item.to_dict() for item in self.preserved_target_features
             ],
             "sidecar": None if self.sidecar is None else asdict(self.sidecar),
+            "sidecar_captures": [asdict(item) for item in self.sidecar_captures],
+            "sidecar_restorations": [asdict(item) for item in self.sidecar_restorations],
         }
 
 

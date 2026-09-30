@@ -31,7 +31,7 @@ paths and checks on bytes outside the owned regions.
 | Planners | Emit explicit writes only when the profile, source confidence and coupled-state guards permit them | `tests/games/chrono_trigger/planners/` |
 | Writers | Apply only planned writes and required checksum changes to the selected slot | `tests/games/chrono_trigger/writers/` |
 | Directions | Exercise both complete pipelines, rejection paths, partial round trips and repeated transport | `tests/games/chrono_trigger/directions/` |
-| CLI | Validate files/options, preserve inputs, report decisions, reject unsupported sidecar requirements, and recover handled output failures | `tests/test_cli*.py` |
+| CLI | Validate files/options, preserve inputs, report decisions, write/discover/bind restoration sidecars, reject unsupported sidecar requirements, and recover handled output failures | `tests/test_cli*.py` |
 
 In particular:
 

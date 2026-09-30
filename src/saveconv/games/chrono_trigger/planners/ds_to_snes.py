@@ -11,6 +11,7 @@ from saveconv.core.plans.conversion_plan import (
     PlanIssue,
     PlanLoss,
     PreservedTargetFeature,
+    SidecarCapture,
 )
 from saveconv.core.plans.merge import merge_plans
 from saveconv.core.policies.capability_profiles import CapabilityProfile
@@ -105,21 +106,25 @@ class ReverseNamesPlanner:
         issues: list[PlanIssue] = []
         preserved: list[PreservedTargetFeature] = []
         assumptions: list[PlanAssumption] = []
+        captures: list[SidecarCapture] = []
         for field, original, index in fields:
             normalized = _normalize_full_width_name(original)
             try:
                 encode_snes_name(normalized)
             except SnesAdapterError as exc:
                 reason = f"name cannot be represented in SNES: {exc}; preserving target name"
+                retained = _retained_name(target, index)
                 losses.append(
                     PlanLoss(
                         field=field,
                         class_="lossy",
                         reason=reason,
                         source_value=original,
-                        written_value=_retained_name(target, index),
+                        written_value=retained,
                     )
                 )
+                if retained is not None:
+                    captures.append(SidecarCapture(field, original, retained, reason))
                 issues.append(
                     PlanIssue(
                         field_group=self.field_group,
@@ -139,15 +144,17 @@ class ReverseNamesPlanner:
                 )
                 continue
             if normalized != original:
+                reason = "full-width ASCII and ideographic spaces mapped to SNES-width text"
                 assumptions.append(
                     PlanAssumption(
                         field=field,
                         class_="derived",
-                        reason="full-width ASCII and ideographic spaces mapped to SNES-width text",
+                        reason=reason,
                         source_value=original,
                         chosen_value=normalized,
                     )
                 )
+                captures.append(SidecarCapture(field, original, normalized, reason))
             writes.append(
                 PatchWrite(
                     space="slot",
@@ -167,6 +174,7 @@ class ReverseNamesPlanner:
             issues=tuple(issues),
             preserved_target_features=tuple(preserved),
             assumptions=tuple(assumptions),
+            sidecar_captures=tuple(captures),
         )
 
 
@@ -227,6 +235,7 @@ class ReverseResourcesPlanner:
         writes: list[PatchWrite] = []
         issues: list[PlanIssue] = []
         losses: list[PlanLoss] = []
+        captures: list[SidecarCapture] = []
 
         gold = resources["gold"]
         if gold is not None:
@@ -253,6 +262,14 @@ class ReverseResourcesPlanner:
                         severity="warning",
                     )
                 )
+                captures.append(
+                    SidecarCapture(
+                        "canonical.resources.gold",
+                        gold,
+                        written_gold,
+                        "SNES gold is 24-bit and clamps large DS values",
+                    )
+                )
 
         save_count = resources["save_count"]
         if save_count is not None:
@@ -277,6 +294,14 @@ class ReverseResourcesPlanner:
                         source_value=save_count,
                         written_value=written_save_count,
                         severity="warning",
+                    )
+                )
+                captures.append(
+                    SidecarCapture(
+                        "canonical.resources.save_count",
+                        save_count,
+                        written_save_count,
+                        "SNES save count is one byte and clamps large DS values",
                     )
                 )
 
@@ -321,6 +346,7 @@ class ReverseResourcesPlanner:
             issues=tuple(issues),
             losses=tuple(losses),
             preserved_target_features=tuple(preserved_target_features),
+            sidecar_captures=tuple(captures),
         )
 
 
@@ -458,16 +484,21 @@ class ReverseProgressPlanner:
             ),
         )
         losses: tuple[PlanLoss, ...] = ()
+        captures: tuple[SidecarCapture, ...] = ()
         if timer_seconds != written_seconds:
+            reason = "SNES timer stores at most 99:59:59"
             losses = (
                 PlanLoss(
                     field="canonical.progress.timer",
                     class_="lossy",
-                    reason="SNES timer stores at most 99:59:59",
+                    reason=reason,
                     source_value=timer_seconds,
                     written_value=written_seconds,
                     severity="warning",
                 ),
+            )
+            captures = (
+                SidecarCapture("canonical.progress.timer", timer_seconds, written_seconds, reason),
             )
         issues: list[PlanIssue] = []
         if progress.get("world") is not None:
@@ -521,6 +552,7 @@ class ReverseProgressPlanner:
             assumptions=assumptions,
             losses=losses,
             issues=tuple(issues),
+            sidecar_captures=captures,
         )
 
 

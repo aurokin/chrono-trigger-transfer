@@ -18,6 +18,8 @@ from saveconv.core.plans.conversion_plan import (
     PlanMeta,
     PreservedTargetFeature,
     PreserveRegion,
+    SidecarCapture,
+    SidecarRestoration,
 )
 from saveconv.core.sidecars.manifest import derive_sidecar_recommendation
 from saveconv.core.types import ReportStatus
@@ -171,6 +173,15 @@ class SidecarRecommendationPayload(TypedDict):
     payload_keys: list[str]
 
 
+class SidecarInputPayload(TypedDict):
+    """Which sidecar file a return trip considered, and whether it was bound."""
+
+    path: str
+    origin: Literal["explicit", "discovered"]
+    status: Literal["applied", "ignored"]
+    reason: str | None
+
+
 @dataclass(frozen=True, slots=True)
 class ConversionReport:
     """Structured report describing a conversion attempt.
@@ -193,6 +204,10 @@ class ConversionReport:
     preserved_regions: tuple[str, ...] = ()
     sidecar_recommendation: SidecarRecommendationPayload | None = None
     sidecar_written: bool | None = None
+    sidecar_captures: tuple[SidecarCapture, ...] = ()
+    sidecar_restorations: tuple[SidecarRestoration, ...] = ()
+    sidecar_input: SidecarInputPayload | None = None
+    sidecar_output_path: str | None = None
     byte_diff_summary: dict[str, object] | None = None
     template_compatibility: TemplateCompatibilityPayload | None = None
     template_selection: TemplateSelectionPayload | None = None
@@ -234,6 +249,12 @@ class ConversionReport:
             "preserved_regions": list(self.preserved_regions),
             "sidecar_recommendation": self.sidecar_recommendation,
             "sidecar_written": self.sidecar_written,
+            "sidecar": {
+                "captures": [asdict(item) for item in self.sidecar_captures],
+                "restorations": [asdict(item) for item in self.sidecar_restorations],
+                "input": self.sidecar_input,
+                "output_path": self.sidecar_output_path,
+            },
             "byte_diff_summary": self.byte_diff_summary,
             "template_compatibility": self.template_compatibility,
             "template_selection": self.template_selection,
@@ -778,6 +799,8 @@ def build_conversion_report(
             derive_sidecar_recommendation(plan),
         ),
         sidecar_written=sidecar_written,
+        sidecar_captures=plan.sidecar_captures,
+        sidecar_restorations=plan.sidecar_restorations,
         byte_diff_summary=byte_diff_summary,
         template_compatibility=normalized_template_compatibility,
         template_selection=normalized_template_selection,

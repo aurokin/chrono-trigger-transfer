@@ -17,7 +17,8 @@
     "preserved_target_features",
     "blocked_field_groups",
     "warnings",
-    "sidecar_recommendation"
+    "sidecar_recommendation",
+    "sidecar"
   ],
   "properties": {
     "status": {
@@ -255,6 +256,149 @@
         "boolean",
         "null"
       ]
+    },
+    "sidecar": {
+      "description": "Restoration-sidecar activity. captures and restorations mirror the plan; input and output_path are filled by conversion commands.",
+      "type": "object",
+      "required": [
+        "captures",
+        "restorations",
+        "input",
+        "output_path"
+      ],
+      "properties": {
+        "captures": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "field",
+              "original_value",
+              "exported_value",
+              "reason"
+            ],
+            "properties": {
+              "field": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Canonical field path."
+              },
+              "original_value": {
+                "type": [
+                  "string",
+                  "integer"
+                ],
+                "description": "Source value the destination could not hold."
+              },
+              "exported_value": {
+                "type": [
+                  "string",
+                  "integer"
+                ],
+                "description": "Value actually written to the destination; restoration requires the returning save to still hold it."
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "restorations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "field",
+              "status",
+              "original_value",
+              "exported_value",
+              "returning_value",
+              "reason"
+            ],
+            "properties": {
+              "field": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "restored",
+                  "played_value_kept",
+                  "not_written",
+                  "unrepresentable",
+                  "unsupported_field"
+                ]
+              },
+              "original_value": {
+                "type": [
+                  "string",
+                  "integer"
+                ]
+              },
+              "exported_value": {
+                "type": [
+                  "string",
+                  "integer"
+                ]
+              },
+              "returning_value": {
+                "description": "Value decoded from the returning source save, or null when not inspected."
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "input": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "path",
+            "origin",
+            "status",
+            "reason"
+          ],
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "origin": {
+              "type": "string",
+              "enum": [
+                "explicit",
+                "discovered"
+              ]
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "applied",
+                "ignored"
+              ]
+            },
+            "reason": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "output_path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
     },
     "byte_diff_summary": {
       "type": [

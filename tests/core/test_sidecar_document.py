@@ -1,0 +1,140 @@
+from __future__ import annotations
+
+import json
+from dataclasses import replace
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+from saveconv.core.errors import PlanResolutionError
+from saveconv.core.plans.conversion_plan import (
+    ConversionPlan,
+    PlanLoss,
+    PlanMeta,
+    SidecarCapture,
+)
+from saveconv.core.plans.resolve import resolve_conversion_plan
+from saveconv.core.policies.mismatch_policy import SidecarMode, compatible_policy
+from saveconv.core.sidecars.document import (
+    SidecarError,
+    build_sidecar_document,
+    parse_sidecar_document,
+    sidecar_binding_problem,
+    sidecar_path_for,
+)
+
+_META = PlanMeta(
+    game="chrono-trigger",
+    source_format="ds-raw",
+    target_format="snes-raw",
+    target_profile="chrono_trigger.snes.default",
+    source_slot=0,
+    target_slot=1,
+)
+_ENTRY = SidecarCapture("canonical.resources.gold", 20_000_000, 0xFFFFFF, "clamped")
+
+
+def _payload() -> dict[str, Any]:
+    return build_sidecar_document(_META, (_ENTRY,)).to_dict()
+
+
+def test_sidecar_path_keeps_the_full_save_name() -> None:
+    assert sidecar_path_for(Path("out/result.srm")) == Path(
+        "out/result.srm.saveconv.sidecar.json"
+    )
+
+
+def test_document_round_trips_through_json_shape() -> None:
+    parsed = parse_sidecar_document(_payload())
+
+    assert parsed.entries == (_ENTRY,)
+    assert parsed.export.target_slot == 1
+    assert parsed.to_dict() == _payload()
+
+
+def test_build_requires_explicit_slots() -> None:
+    with pytest.raises(SidecarError, match="explicit source and target slots"):
+        build_sidecar_document(replace(_META, target_slot=None), ())
+
+
+def _mutated(path: tuple[str | int, ...], value: object) -> object:
+    payload = _payload()
+    container: Any = payload
+    for key in path[:-1]:
+        container = container[key]
+    container[path[-1]] = value
+    return payload
+
+
+@pytest.mark.parametrize(
+    ("payload", "message"),
+    [
+        ([], "document must be an object"),
+        (_mutated(("schema",), "other"), "schema must be"),
+        (_mutated(("schema_version",), 2), "unsupported sidecar schema_version"),
+        (_mutated(("export",), None), "export must be an object"),
+        (_mutated(("entries",), {}), "entries must be a list"),
+        (_mutated(("entries", 0), "gold"), r"entries\[\] must be an object"),
+        (_mutated(("entries", 0, "field"), ""), "field must be a non-empty string"),
+        (_mutated(("entries", 0, "original_value"), True), "must be a string or integer"),
+        (_mutated(("entries", 0, "exported_value"), 1.5), "must be a string or integer"),
+        (_mutated(("export", "target_slot"), -1), "0-based slot index"),
+        (_mutated(("export", "source_slot"), False), "0-based slot index"),
+        (_mutated(("export", "game"), 3), "export.game must be"),
+        (_mutated(("entries",), [_payload()["entries"][0]] * 2), "must not repeat a field"),
+    ],
+)
+def test_parse_rejects_malformed_documents(payload: object, message: str) -> None:
+    with pytest.raises(SidecarError, match=message):
+        parse_sidecar_document(payload)
+
+
+@pytest.mark.parametrize(
+    ("overrides", "message"),
+    [
+        ({}, None),
+        ({"game": "other"}, "written for game"),
+        ({"source_format": "ds-raw"}, "not a ds-raw source"),
+        ({"target_format": "snes-raw"}, "not snes-raw values"),
+        ({"source_slot": 0}, "exported slot 2, not source slot 1"),
+    ],
+)
+def test_binding_requires_the_exported_platform_slot_and_game(
+    overrides: dict[str, Any], message: str | None
+) -> None:
+    arguments: dict[str, Any] = {
+        "game": "chrono-trigger",
+        "source_format": "snes-raw",
+        "target_format": "ds-dsv",
+        "source_slot": 1,
+    } | overrides
+    problem = sidecar_binding_problem(parse_sidecar_document(_payload()), **arguments)
+
+    if message is None:
+        assert problem is None
+    else:
+        assert problem is not None
+        assert message in problem
+
+
+def test_required_sidecar_accepts_captured_losses_and_names_uncaptured_ones() -> None:
+    loss = PlanLoss(field=_ENTRY.field, class_="lossy", reason="clamped")
+    other = PlanLoss(field="canonical.inventory.native_items", class_="lossy", reason="ds-only")
+    policy = replace(compatible_policy(), sidecar=SidecarMode.REQUIRED)
+    captured = ConversionPlan(meta=_META, losses=(loss,), sidecar_captures=(_ENTRY,))
+
+    assert resolve_conversion_plan(captured, policy=policy) == captured
+    with pytest.raises(PlanResolutionError, match="native_items"):
+        resolve_conversion_plan(replace(captured, losses=(loss, other)), policy=policy)
+
+
+def test_document_matches_published_schema_keys() -> None:
+    schema = json.loads(Path("schemas/conversion-sidecar.schema.json").read_text(encoding="utf-8"))
+    payload = _payload()
+
+    assert set(schema["required"]) == set(payload)
+    assert schema["properties"]["schema"]["const"] == payload["schema"]
+    assert schema["properties"]["schema_version"]["const"] == payload["schema_version"]
+    assert set(schema["properties"]["export"]["required"]) == set(payload["export"])
+    assert set(schema["properties"]["entries"]["items"]["required"]) == set(payload["entries"][0])

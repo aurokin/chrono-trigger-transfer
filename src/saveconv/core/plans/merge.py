@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from itertools import chain
 
 from saveconv.core.plans.conversion_plan import ConversionPlan, PlanMeta, SidecarPlan
@@ -16,6 +17,12 @@ def _merge_sidecar(plans: tuple[ConversionPlan, ...]) -> SidecarPlan | None:
     raise ValueError("cannot merge plans with conflicting sidecar metadata")
 
 
+def _concat[T](
+    plans: tuple[ConversionPlan, ...], items: Callable[[ConversionPlan], tuple[T, ...]]
+) -> tuple[T, ...]:
+    return tuple(chain.from_iterable(items(plan) for plan in plans))
+
+
 def merge_plans(meta: PlanMeta, *plans: ConversionPlan) -> ConversionPlan:
     """Merge planner outputs that share the same plan meta."""
 
@@ -24,22 +31,18 @@ def merge_plans(meta: PlanMeta, *plans: ConversionPlan) -> ConversionPlan:
             raise ValueError("cannot merge plans with different meta")
     return ConversionPlan(
         meta=meta,
-        owned_field_groups=tuple(
-            dict.fromkeys(chain.from_iterable(plan.owned_field_groups for plan in plans))
-        ),
-        writes=tuple(chain.from_iterable(plan.writes for plan in plans)),
-        preserve_regions=tuple(chain.from_iterable(plan.preserve_regions for plan in plans)),
-        blocked_field_groups=tuple(
-            chain.from_iterable(plan.blocked_field_groups for plan in plans)
-        ),
-        warnings=tuple(chain.from_iterable(plan.warnings for plan in plans)),
-        issues=tuple(chain.from_iterable(plan.issues for plan in plans)),
-        assumptions=tuple(chain.from_iterable(plan.assumptions for plan in plans)),
-        losses=tuple(chain.from_iterable(plan.losses for plan in plans)),
-        decision_requests=tuple(chain.from_iterable(plan.decision_requests for plan in plans)),
-        applied_decisions=tuple(chain.from_iterable(plan.applied_decisions for plan in plans)),
-        preserved_target_features=tuple(
-            chain.from_iterable(plan.preserved_target_features for plan in plans)
-        ),
+        owned_field_groups=tuple(dict.fromkeys(_concat(plans, lambda p: p.owned_field_groups))),
+        writes=_concat(plans, lambda p: p.writes),
+        preserve_regions=_concat(plans, lambda p: p.preserve_regions),
+        blocked_field_groups=_concat(plans, lambda p: p.blocked_field_groups),
+        warnings=_concat(plans, lambda p: p.warnings),
+        issues=_concat(plans, lambda p: p.issues),
+        assumptions=_concat(plans, lambda p: p.assumptions),
+        losses=_concat(plans, lambda p: p.losses),
+        decision_requests=_concat(plans, lambda p: p.decision_requests),
+        applied_decisions=_concat(plans, lambda p: p.applied_decisions),
+        preserved_target_features=_concat(plans, lambda p: p.preserved_target_features),
         sidecar=_merge_sidecar(plans),
+        sidecar_captures=_concat(plans, lambda p: p.sidecar_captures),
+        sidecar_restorations=_concat(plans, lambda p: p.sidecar_restorations),
     )

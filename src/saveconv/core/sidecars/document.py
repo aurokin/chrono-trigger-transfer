@@ -1,0 +1,188 @@
+"""Restoration sidecar documents written beside lossy conversion outputs.
+
+A sidecar holds source values the destination could not represent, each bound
+to the value actually exported. It is only a hint for a later return trip:
+binding checks here decide whether a document belongs to that return trip, and
+game planners decide field by field whether the returning save still holds the
+exported value.
+"""
+
+from __future__ import annotations
+
+from dataclasses import asdict, dataclass
+from pathlib import Path
+from typing import cast
+
+from saveconv.core.errors import SaveconvError
+from saveconv.core.plans.conversion_plan import PlanMeta, SidecarCapture
+from saveconv.core.sidecars.manifest import DEFAULT_SIDECAR_FILENAME_SUFFIX
+
+SIDECAR_SCHEMA_ID = "saveconv.restoration-sidecar"
+SIDECAR_SCHEMA_VERSION = 1
+
+
+class SidecarError(SaveconvError):
+    """Raised when a sidecar document is malformed or bound to another export."""
+
+
+@dataclass(frozen=True, slots=True)
+class SidecarExport:
+    """Identity of the conversion that wrote the sidecar (0-based slots)."""
+
+    game: str
+    source_format: str
+    target_format: str
+    target_profile: str
+    source_slot: int
+    target_slot: int
+
+
+@dataclass(frozen=True, slots=True)
+class SidecarDocument:
+    """One parsed or newly built restoration sidecar."""
+
+    export: SidecarExport
+    entries: tuple[SidecarCapture, ...]
+
+    def to_dict(self) -> dict[str, object]:
+        """Serialize to the shape described by ``conversion-sidecar.schema.json``."""
+
+        return {
+            "schema": SIDECAR_SCHEMA_ID,
+            "schema_version": SIDECAR_SCHEMA_VERSION,
+            "export": asdict(self.export),
+            "entries": [asdict(entry) for entry in self.entries],
+        }
+
+
+def sidecar_path_for(save_path: Path) -> Path:
+    """Return the sidecar path paired with one save file (full name plus suffix)."""
+
+    return save_path.with_name(save_path.name + DEFAULT_SIDECAR_FILENAME_SUFFIX)
+
+
+def build_sidecar_document(
+    meta: PlanMeta, captures: tuple[SidecarCapture, ...]
+) -> SidecarDocument:
+    """Build a sidecar for one executed conversion whose meta names the output format."""
+
+    if meta.source_slot is None or meta.target_slot is None:
+        raise SidecarError("sidecar export requires explicit source and target slots")
+    return SidecarDocument(
+        export=SidecarExport(
+            game=meta.game,
+            source_format=meta.source_format,
+            target_format=meta.target_format,
+            target_profile=meta.target_profile,
+            source_slot=meta.source_slot,
+            target_slot=meta.target_slot,
+        ),
+        entries=captures,
+    )
+
+
+def _mapping(value: object, label: str) -> dict[str, object]:
+    if not isinstance(value, dict):
+        raise SidecarError(f"sidecar {label} must be an object")
+    return cast(dict[str, object], value)
+
+
+def _string(mapping: dict[str, object], key: str, label: str) -> str:
+    value = mapping.get(key)
+    if not isinstance(value, str) or not value:
+        raise SidecarError(f"sidecar {label}.{key} must be a non-empty string")
+    return value
+
+
+def _slot(mapping: dict[str, object], key: str) -> int:
+    value = mapping.get(key)
+    if type(value) is not int or value < 0:
+        raise SidecarError(f"sidecar export.{key} must be a 0-based slot index")
+    return value
+
+
+def _value(mapping: dict[str, object], key: str) -> str | int:
+    value = mapping.get(key)
+    if isinstance(value, str) or type(value) is int:
+        return value
+    raise SidecarError(f"sidecar entries[].{key} must be a string or integer")
+
+
+def _parse_entry(raw: object) -> SidecarCapture:
+    entry = _mapping(raw, "entries[]")
+    return SidecarCapture(
+        field=_string(entry, "field", "entries[]"),
+        original_value=_value(entry, "original_value"),
+        exported_value=_value(entry, "exported_value"),
+        reason=_string(entry, "reason", "entries[]"),
+    )
+
+
+def parse_sidecar_document(payload: object) -> SidecarDocument:
+    """Validate untrusted JSON and return a sidecar document."""
+
+    document = _mapping(payload, "document")
+    if document.get("schema") != SIDECAR_SCHEMA_ID:
+        raise SidecarError(f"sidecar schema must be {SIDECAR_SCHEMA_ID!r}")
+    version = document.get("schema_version")
+    if version != SIDECAR_SCHEMA_VERSION:
+        raise SidecarError(f"unsupported sidecar schema_version: {version!r}")
+    export = _mapping(document.get("export"), "export")
+    raw_entries = document.get("entries")
+    if not isinstance(raw_entries, list):
+        raise SidecarError("sidecar entries must be a list")
+    entries = tuple(_parse_entry(item) for item in cast(list[object], raw_entries))
+    fields = [entry.field for entry in entries]
+    if len(set(fields)) != len(fields):
+        raise SidecarError("sidecar entries must not repeat a field")
+    return SidecarDocument(
+        export=SidecarExport(
+            game=_string(export, "game", "export"),
+            source_format=_string(export, "source_format", "export"),
+            target_format=_string(export, "target_format", "export"),
+            target_profile=_string(export, "target_profile", "export"),
+            source_slot=_slot(export, "source_slot"),
+            target_slot=_slot(export, "target_slot"),
+        ),
+        entries=entries,
+    )
+
+
+def _platform(format_id: str) -> str:
+    """Collapse wrapper variants such as ``ds-raw``/``ds-dsv`` to their platform."""
+
+    return format_id.split("-", 1)[0]
+
+
+def sidecar_binding_problem(
+    document: SidecarDocument,
+    *,
+    game: str,
+    source_format: str,
+    target_format: str,
+    source_slot: int,
+) -> str | None:
+    """Return why a sidecar does not belong to this return trip, or ``None``.
+
+    A return trip reads the exported platform and slot, and writes back to the
+    platform the export came from.
+    """
+
+    export = document.export
+    if export.game != game:
+        return f"sidecar was written for game {export.game!r}"
+    if _platform(export.target_format) != _platform(source_format):
+        return (
+            f"sidecar describes a {export.target_format} export, not a "
+            f"{source_format} source"
+        )
+    if _platform(export.source_format) != _platform(target_format):
+        return (
+            f"sidecar restores {export.source_format} values, not {target_format} values"
+        )
+    if export.target_slot != source_slot:
+        return (
+            f"sidecar describes exported slot {export.target_slot + 1}, "
+            f"not source slot {source_slot + 1}"
+        )
+    return None

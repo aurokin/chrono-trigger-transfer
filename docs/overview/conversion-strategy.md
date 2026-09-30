@@ -75,9 +75,12 @@ certify that a battle, story event or subsequent save was tested.
 
 Names transfer only when representable; otherwise the individual target name
 stays and the loss is reported. Reverse conversion reports DS-only losses and
-range reductions. Reports can recommend sidecars, but CLI sidecar emission and later restoration
-of unrepresentable state are not implemented.
-See [reverse representability](../implementation/reverse-representability.md).
+range reductions. A real write also stores lost names, gold, save count and
+time in a restoration sidecar beside the output. A later return trip restores
+each value only into a write it already plans, and only while the returning save
+still holds the exported value; a value changed in play wins. DS-only items and
+other state remain lost. See the [operator guide](../implementation/operator-guide.md#restoration-sidecars)
+and [reverse representability](../implementation/reverse-representability.md).
 
 ## Preservation and validation
 

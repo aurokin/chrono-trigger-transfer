@@ -42,7 +42,11 @@ def add_resolution_args(parser: argparse.ArgumentParser) -> argparse.ArgumentPar
     parser.add_argument(
         "--sidecar",
         choices=[mode.value for mode in SidecarMode],
-        help="Override sidecar behavior for lossy runs.",
+        help=(
+            "Restoration-sidecar behavior: auto writes one beside --out when values are "
+            "lost and reads one beside the source; required also rejects losses a "
+            "sidecar cannot restore; off neither reads nor writes sidecars."
+        ),
         default=argparse.SUPPRESS,
     )
     parser.add_argument(
@@ -64,6 +68,16 @@ def add_resolution_args(parser: argparse.ArgumentParser) -> argparse.ArgumentPar
         default=argparse.SUPPRESS,
     )
     return parser
+
+
+def _add_sidecar_in_arg(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument(
+        "--sidecar-in",
+        help=(
+            "Restoration sidecar from the conversion that produced the source save. "
+            "Defaults to <source>.saveconv.sidecar.json when that file exists."
+        ),
+    )
 
 
 def build_parser(
@@ -156,6 +170,7 @@ def build_parser(
         action="store_true",
         help="Treat --ds-template as a DeSmuME .dsv wrapper if detection is ambiguous.",
     )
+    _add_sidecar_in_arg(snes_to_ds)
     snes_to_ds.set_defaults(handler=handlers["run_snes_to_ds"])
     ds_to_snes = add_resolution_args(
         subparsers.add_parser(
@@ -211,6 +226,7 @@ def build_parser(
         "--json-report",
         help="Optional path to write a machine-readable reverse conversion report JSON.",
     )
+    _add_sidecar_in_arg(ds_to_snes)
     ds_to_snes.set_defaults(handler=handlers["run_ds_to_snes"])
     ds_to_snes_report = add_resolution_args(
         subparsers.add_parser(
@@ -405,6 +421,7 @@ def build_parser(
         action="store_true",
         help="Wrap the selected raw template output as DeSmuME .dsv.",
     )
+    _add_sidecar_in_arg(auto_snes_to_ds)
     auto_snes_to_ds.set_defaults(handler=handlers["run_auto_snes_to_ds"])
     inspect_ds_raw = subparsers.add_parser(
         "inspect-ds-raw",

@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.invalid/conversion-sidecar.schema.json",
+  "title": "Chrono Trigger Restoration Sidecar",
+  "description": "Written beside a lossy conversion output as <output file name>.saveconv.sidecar.json. Each entry may be restored on a later return trip only while the returning save still holds exported_value in the exported slot.",
+  "type": "object",
+  "required": [
+    "schema",
+    "schema_version",
+    "export",
+    "entries"
+  ],
+  "properties": {
+    "schema": {
+      "const": "saveconv.restoration-sidecar"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "export": {
+      "type": "object",
+      "description": "Conversion that wrote this sidecar. Slots are 0-based.",
+      "required": [
+        "game",
+        "source_format",
+        "target_format",
+        "target_profile",
+        "source_slot",
+        "target_slot"
+      ],
+      "properties": {
+        "game": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_format": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target_format": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target_profile": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_slot": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "target_slot": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "field",
+          "original_value",
+          "exported_value",
+          "reason"
+        ],
+        "properties": {
+          "field": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Canonical field path."
+          },
+          "original_value": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "description": "Source value the destination could not hold."
+          },
+          "exported_value": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "description": "Value actually written to the destination; restoration requires the returning save to still hold it."
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

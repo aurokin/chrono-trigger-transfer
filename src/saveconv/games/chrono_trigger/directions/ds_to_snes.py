@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from itertools import pairwise
 
 from saveconv.core.errors import PlanResolutionError, SaveconvError
-from saveconv.core.plans.conversion_plan import AppliedDecision, ConversionPlan
+from saveconv.core.plans.conversion_plan import AppliedDecision, ConversionPlan, SidecarCapture
 from saveconv.core.plans.report import ConversionReport, build_conversion_report
 from saveconv.core.plans.resolve import resolve_conversion_plan
 from saveconv.core.policies.capability_profiles import CapabilityProfile, default_profiles
@@ -30,6 +30,7 @@ from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
 from saveconv.games.chrono_trigger.planners.ds_to_snes import (
     build_ds_to_snes_plan,
 )
+from saveconv.games.chrono_trigger.planners.sidecar_restore import apply_sidecar_restoration
 from saveconv.games.chrono_trigger.writers.snes_slot_writer import SnesSlotWriter
 
 
@@ -249,8 +250,13 @@ class DsToSnesDirection:
         supplied_decisions: tuple[AppliedDecision, ...] = (),
         cli_overrides: tuple[DecisionOverride, ...] = (),
         dry_run: bool = False,
+        sidecar_entries: tuple[SidecarCapture, ...] = (),
     ) -> DsToSnesExecution:
-        """Run DS->SNES planning, resolution, and optional patch execution."""
+        """Run DS->SNES planning, resolution, and optional patch execution.
+
+        ``sidecar_entries`` must come from a sidecar already bound to this
+        return trip; each entry is restored only into an existing planned write.
+        """
 
         validate_snes_slot_index(target_slot)
         source_ir = _load_source_ir(self._ds_adapter, source_bytes, source_slot)
@@ -267,6 +273,8 @@ class DsToSnesDirection:
             profile=profile,
             policy=policy,
         )
+        if sidecar_entries:
+            plan = apply_sidecar_restoration(plan, source=source_ir, entries=sidecar_entries)
         resolved = resolve_conversion_plan(
             plan,
             policy=policy,

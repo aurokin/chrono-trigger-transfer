@@ -15,6 +15,14 @@ from typing import Any, Literal, cast
 
 from saveconv.cli_parser import add_resolution_args as add_resolution_args
 from saveconv.cli_parser import build_parser as _build_parser
+from saveconv.cli_sidecar import (
+    SidecarInput,
+    SidecarPaths,
+    annotate_report,
+    load_sidecar_input,
+    locate_sidecars,
+    sidecar_file,
+)
 from saveconv.core.errors import SaveconvError
 from saveconv.core.fixtures import (
     index_fixture_corpus,
@@ -61,6 +69,7 @@ from saveconv.games.chrono_trigger.batch_auto import (
 from saveconv.games.chrono_trigger.catalog_validation import validate_ds_template_catalog
 from saveconv.games.chrono_trigger.directions.ds_to_snes import (
     DsToSnesDirection,
+    DsToSnesDirectionSpec,
     get_write_target_profile,
 )
 from saveconv.games.chrono_trigger.directions.ds_to_snes import (
@@ -68,6 +77,7 @@ from saveconv.games.chrono_trigger.directions.ds_to_snes import (
 )
 from saveconv.games.chrono_trigger.directions.snes_to_ds import (
     SnesToDsDirection,
+    SnesToDsDirectionSpec,
     SnesToDsExecution,
     get_target_profile,
 )
@@ -78,6 +88,9 @@ from saveconv.games.chrono_trigger.template_compatibility import (
     RankedTemplateCandidate,
     assess_template_selection_policy,
 )
+
+_FORWARD_SPEC = SnesToDsDirectionSpec()
+_REVERSE_SPEC = DsToSnesDirectionSpec()
 
 
 def _base_policy_from_name(name: str) -> ConversionPolicy:
@@ -221,12 +234,15 @@ def _finalize_execution_output(
     output_path: Path | None,
     report_path: Path | None,
     dry_run: bool,
+    sidecar_paths: SidecarPaths,
+    sidecar_input: SidecarInput,
 ) -> int:
     dynamic_execution = cast(Any, execution)
     plan = cast(ConversionPlan, dynamic_execution.plan)
     report = cast(ConversionReport, dynamic_execution.report)
     output_bytes = cast(bytes | None, dynamic_execution.output_bytes)
     if dry_run:
+        report = annotate_report(report, sidecar_input=sidecar_input, written=None, dry_run=True)
         if report_path is not None:
             pending_writes = _stage_pending_writes(((report_path, _json_bytes(report.to_dict())),))
             _commit_staged_writes(pending_writes)
@@ -237,6 +253,15 @@ def _finalize_execution_output(
     if output_bytes is None:
         raise SaveconvError("conversion did not produce output bytes")
     staged_items: list[tuple[Path, bytes]] = [(output_path, output_bytes)]
+    sidecar = sidecar_file(sidecar_paths, report)
+    if sidecar is not None:
+        staged_items.append(sidecar)
+    report = annotate_report(
+        report,
+        sidecar_input=sidecar_input,
+        written=None if sidecar is None else sidecar[0],
+        dry_run=False,
+    )
     if report_path is not None:
         staged_items.append((report_path, _json_bytes(report.to_dict())))
     pending_writes = _stage_pending_writes(staged_items)
@@ -375,6 +400,13 @@ def run_snes_to_ds(args: argparse.Namespace) -> int:
     direction = SnesToDsDirection()
     policy = build_policy_from_args(args)
     try:
+        sidecar_paths = locate_sidecars(
+            args,
+            mode=policy.sidecar,
+            source_path=snes_path,
+            output_path=output_path,
+            dry_run=args.dry_run,
+        )
         collision_paths: list[tuple[str, Path]] = [
             ("--snes", snes_path),
             ("--ds-template", template_path),
@@ -385,8 +417,14 @@ def run_snes_to_ds(args: argparse.Namespace) -> int:
             collision_paths.append(("--out", output_path))
         if report_path is not None:
             collision_paths.append(("--json-report", report_path))
-        _validate_distinct_paths(collision_paths)
+        _validate_distinct_paths(collision_paths + sidecar_paths.collision_paths())
         file_decisions, cli_decisions = load_decision_inputs_from_args(args)
+        sidecar_input = load_sidecar_input(
+            sidecar_paths,
+            source_format=_FORWARD_SPEC.source_format,
+            target_format=_FORWARD_SPEC.target_format,
+            source_slot=args.snes_slot - 1,
+        )
         execution = direction.execute_conversion(
             source_bytes=snes_path.read_bytes(),
             source_slot=args.snes_slot - 1,
@@ -399,6 +437,7 @@ def run_snes_to_ds(args: argparse.Namespace) -> int:
             output_wrapper=_selected_output_wrapper(args),
             dry_run=args.dry_run,
             input_wrapper_hint=_selected_input_wrapper_hint(args),
+            sidecar_entries=sidecar_input.entries,
         )
     except (OSError, SaveconvError) as exc:
         print(f"error: {exc}", file=sys.stderr)
@@ -409,6 +448,8 @@ def run_snes_to_ds(args: argparse.Namespace) -> int:
             output_path=output_path,
             report_path=report_path,
             dry_run=args.dry_run,
+            sidecar_paths=sidecar_paths,
+            sidecar_input=sidecar_input,
         )
         summary = _report_outcome_summary(execution)
         if result == 0 and summary is not None:
@@ -435,6 +476,13 @@ def run_ds_to_snes(args: argparse.Namespace) -> int:
     direction = DsToSnesDirection()
     policy = build_policy_from_args(args)
     try:
+        sidecar_paths = locate_sidecars(
+            args,
+            mode=policy.sidecar,
+            source_path=ds_path,
+            output_path=output_path,
+            dry_run=args.dry_run,
+        )
         collision_paths: list[tuple[str, Path]] = [
             ("--ds", ds_path),
             ("--snes-template", template_path),
@@ -445,8 +493,14 @@ def run_ds_to_snes(args: argparse.Namespace) -> int:
             collision_paths.append(("--out", output_path))
         if report_path is not None:
             collision_paths.append(("--json-report", report_path))
-        _validate_distinct_paths(collision_paths)
+        _validate_distinct_paths(collision_paths + sidecar_paths.collision_paths())
         file_decisions, cli_decisions = load_decision_inputs_from_args(args)
+        sidecar_input = load_sidecar_input(
+            sidecar_paths,
+            source_format=_REVERSE_SPEC.source_format,
+            target_format=_REVERSE_SPEC.target_format,
+            source_slot=args.ds_slot - 1,
+        )
         execution = direction.execute_conversion(
             source_bytes=ds_path.read_bytes(),
             source_slot=args.ds_slot - 1,
@@ -457,6 +511,7 @@ def run_ds_to_snes(args: argparse.Namespace) -> int:
             supplied_decisions=file_decisions,
             cli_overrides=cli_decisions,
             dry_run=args.dry_run,
+            sidecar_entries=sidecar_input.entries,
         )
     except (OSError, SaveconvError) as exc:
         print(f"error: {exc}", file=sys.stderr)
@@ -467,6 +522,8 @@ def run_ds_to_snes(args: argparse.Namespace) -> int:
             output_path=output_path,
             report_path=report_path,
             dry_run=args.dry_run,
+            sidecar_paths=sidecar_paths,
+            sidecar_input=sidecar_input,
         )
         summary = _report_outcome_summary(execution)
         if result == 0 and summary is not None:
@@ -696,7 +753,7 @@ def _report_outcome_summary(execution: object) -> str | None:
 
 def _prepare_auto_snes_to_ds_execution(
     args: argparse.Namespace,
-) -> tuple[SnesToDsExecution, Path | None, Path | None]:
+) -> tuple[SnesToDsExecution, Path | None, Path | None, SidecarPaths, SidecarInput]:
     snes_path = Path(args.snes)
     output_path = Path(args.out) if args.out is not None else None
     report_path = Path(args.json_report) if args.json_report is not None else None
@@ -705,6 +762,13 @@ def _prepare_auto_snes_to_ds_execution(
     )
     direction = SnesToDsDirection()
     policy = build_policy_from_args(args)
+    sidecar_paths = locate_sidecars(
+        args,
+        mode=policy.sidecar,
+        source_path=snes_path,
+        output_path=output_path,
+        dry_run=args.dry_run,
+    )
     collision_paths: list[tuple[str, Path]] = [("--snes", snes_path)]
     if decisions_path is not None:
         collision_paths.append(("--decisions-file", decisions_path))
@@ -712,8 +776,15 @@ def _prepare_auto_snes_to_ds_execution(
         collision_paths.append(("--out", output_path))
     if report_path is not None:
         collision_paths.append(("--json-report", report_path))
+    collision_paths.extend(sidecar_paths.collision_paths())
     _validate_distinct_paths(collision_paths)
     file_decisions, cli_decisions = load_decision_inputs_from_args(args)
+    sidecar_input = load_sidecar_input(
+        sidecar_paths,
+        source_format=_FORWARD_SPEC.source_format,
+        target_format=_FORWARD_SPEC.target_format,
+        source_slot=args.snes_slot - 1,
+    )
     source_bytes = snes_path.read_bytes()
     ranking = direction.rank_templates(
         source_bytes=source_bytes,
@@ -771,8 +842,9 @@ def _prepare_auto_snes_to_ds_execution(
             selected,
             override_used=override_used,
         ),
+        sidecar_entries=sidecar_input.entries,
     )
-    return execution, output_path, report_path
+    return execution, output_path, report_path, sidecar_paths, sidecar_input
 
 
 def run_auto_snes_to_ds(args: argparse.Namespace) -> int:
@@ -782,7 +854,9 @@ def run_auto_snes_to_ds(args: argparse.Namespace) -> int:
         print("error: --out is required unless --dry-run is used", file=sys.stderr)
         return 2
     try:
-        execution, output_path, report_path = _prepare_auto_snes_to_ds_execution(args)
+        execution, output_path, report_path, sidecar_paths, sidecar_input = (
+            _prepare_auto_snes_to_ds_execution(args)
+        )
     except (OSError, SaveconvError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
@@ -792,6 +866,8 @@ def run_auto_snes_to_ds(args: argparse.Namespace) -> int:
             output_path=output_path,
             report_path=report_path,
             dry_run=args.dry_run,
+            sidecar_paths=sidecar_paths,
+            sidecar_input=sidecar_input,
         )
         template_summary = _auto_template_summary(execution)
         outcome_summary = _report_outcome_summary(execution)

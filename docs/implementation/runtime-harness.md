@@ -52,8 +52,8 @@ rt stop local-data/runtime-probe/<exp>/ds-native-reload
 | `boot` | Presses the platform's recorded title/load sequence and captures memory. Fails unless names, gold and inventory (and SNES save count) equal the selected slot of `input.save`. `--boot-tokens "..."` substitutes another sequence, for example a recorded route's exact title inputs. |
 | `press` | Holds each `BUTTONS:FRAMES` token for exactly that many core frames. `shot` takes a screenshot. Buttons are `a b x y l r up down left right start select`; combine with `+`, and use `none` to wait. |
 | `shot` | Writes one new complete PNG, renamed with a sequence prefix so shots taken within the same second never overwrite each other, and prints its path. |
-| `read` | Reads core memory, taking a hex address and a size. It does not change state. |
-| `where` | Reads the map ID, location tuple and field position. SNES updates the world-map tuple live; DS refreshes it only on map changes and saves, so steer the DS world map with screenshots. |
+| `read` | Reads core memory, taking a hex address and a size of at most 2,048 bytes (a 4,096-byte DS read was never answered). It does not change state. |
+| `where` | Reads the map ID, saved location tuple, field position (tiles, field maps only) and live world position (world tiles, world maps only). DS world coordinates come from live pixel values at `01DEE04`/`01DEE08`, which matched saved tuples in two processes. |
 | `replay` | Steps the completed frame-exact steps of an action log (a harness `actions.jsonl` or an earlier step log), starting at `--first`, for `--count` steps, with screenshots after indexes in `--shot-range A:B`. Failed and non-step records are skipped. |
 | `capture` | Writes every platform region to `captures/LABEL/`, with addresses and hashes. DS pointers are resolved live and checked against main RAM. |
 | `freeze` | Flushes the save. Keeps a copy only if the selected slot's checksum is valid, its save count advanced by exactly one since the previous freeze (or since the input), the other slots are unchanged, and the file is stable. |

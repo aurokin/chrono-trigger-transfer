@@ -300,8 +300,12 @@ def test_where_reads_map_tuple_and_field_position(
     else:
         memory[DS_OBJECT + 0x18 : DS_OBJECT + 0x1D] = bytes([0x77, 0x00, 19, 45, 0])
         memory[0x745DC + 0x58 + 0x26 : 0x745DC + 0x58 + 0x2A] = bytes([128, 19, 0, 46])
+        memory.extend(bytes(0x1DEE10 - len(memory)))
+        memory[0x1DEE04:0x1DEE06] = (46 * 8).to_bytes(2, "little")
+        memory[0x1DEE08:0x1DEE0A] = (37 * 8).to_bytes(2, "little")
     session = _session(tmp_path, name, build(1))
     _use(monkeypatch, FakeGame(memory))
     result = harness.where(session)
     assert result["field_xy"] == [19.5, 46.0]
+    assert result["world_xy"] == ([35.0, 36.0] if name == "snes" else [46.0, 37.0])
     assert result["map"] == ("0x1f1" if name == "snes" else "0x77")

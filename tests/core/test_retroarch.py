@@ -234,7 +234,7 @@ def test_read_memory_rejects_error_or_short_replies(
         RetroArchClient(1).read_memory(0x2C53, 3)
 
 
-@pytest.mark.parametrize("address,size", [(-1, 1), (0x100000000, 1), (0, 0), (0, 4097)])
+@pytest.mark.parametrize("address,size", [(-1, 1), (0x100000000, 1), (0, 0), (0, 2049)])
 def test_read_memory_bounds_are_checked_before_io(address: int, size: int) -> None:
     with pytest.raises(ValueError, match="address"):
         RetroArchClient(1).read_memory(address, size)

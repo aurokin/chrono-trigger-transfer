@@ -101,8 +101,9 @@ class RetroArchClient:
 
     def read_memory(self, address: int, size: int) -> bytes:
         """Read ``size`` bytes of the core's exposed memory window, validating the reply."""
-        if not 0 <= address <= 0xFFFFFFFF or not 1 <= size <= 4096:
-            raise ValueError("address must fit uint32 and size must be 1..4096")
+        # Larger replies time out: a 4096-byte DS read was not answered, 2048 was.
+        if not 0 <= address <= 0xFFFFFFFF or not 1 <= size <= 2048:
+            raise ValueError("address must fit uint32 and size must be 1..2048")
         command = f"READ_CORE_MEMORY {address:x} {size}"
         reply = self.request(command)
         parts = reply.split()

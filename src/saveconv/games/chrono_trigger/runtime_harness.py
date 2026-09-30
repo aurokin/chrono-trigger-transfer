@@ -170,25 +170,32 @@ def _bases(platform: Platform, client: RetroArchClient) -> dict[str, int]:
 
 
 def where(session: Session) -> dict[str, object]:
-    """Read the map ID, saved location tuple and field actor position without input.
+    """Read the map ID, saved location tuple, field and world positions without input.
 
-    SNES updates the world-map tuple live. DS refreshes its tuple only on map
-    transitions and saves, so on the DS world map use screenshots to steer.
-    Field coordinates are in tiles; outside field maps they are not meaningful.
+    Field coordinates are in tiles and only meaningful on field maps. World
+    coordinates are in world tiles and only meaningful on a world map: SNES
+    reads its live tuple; DS reads live pixel coordinates at 01DEE04/01DEE08,
+    found by controlled moves and matched to saved tuples in two processes
+    (DS refreshes its saved tuple only on map changes and saves).
     """
     client = session.client()
     if session.platform == "snes":
         location = client.read_memory(0x100, 6)
         actor = client.read_memory(0x197, 1)[0]
         x, y = (client.read_memory(base + actor, 2) for base in (0x1800, 0x1880))
+        world = [float(location[2]), float(location[3])]
     else:
         game = _pointer(client, 0x708D4)
         location = client.read_memory(game + 0x18, 5)
         x, y = (client.read_memory(0x745DC + 0x58 + offset, 2) for offset in (0x26, 0x28))
+        world = [
+            int.from_bytes(client.read_memory(a, 2), "little") / 8 for a in (0x1DEE04, 0x1DEE08)
+        ]
     return {
         "map": hex(int.from_bytes(location[:2], "little")),
         "tuple": list(location[2:]),
         "field_xy": [int.from_bytes(x, "little") / 256, int.from_bytes(y, "little") / 256],
+        "world_xy": world,
     }
 
 

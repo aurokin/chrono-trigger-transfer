@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "date": "2026-09-30",
+  "task": "CT-021",
+  "scope": "Static consumer census of the fair household state in the inspected US SNES and DS games. Derived findings only; no gameplay, conversion or ownership change.",
+  "roms": {
+    "snes_sha256_prefix": "06d1c2b0",
+    "ds_sha256_prefix": "46df8e72"
+  },
+  "local_evidence": {
+    "census.json": {
+      "path": "local-data/runtime-probe/ct021-household-static-20260930/census.json",
+      "sha256": "919d4aaef6314e9b8449561bede6bd96a672a8f3ace1c456e8055c218e445bf9"
+    },
+    "consumer-pairs.json": {
+      "path": "local-data/runtime-probe/ct021-household-static-20260930/consumer-pairs.json",
+      "sha256": "6f9fc93015fa7ac2766365811876496b0a6f726df588e2ca3abb33574515885d"
+    },
+    "census.py": {
+      "path": "local-data/runtime-probe/ct021-household-static-20260930/census.py",
+      "sha256": "f88008b488c8ff853bad05dbde9eef02b3da32fae6fb8c11c6ce2ed4eafb19bc"
+    },
+    "compare.py": {
+      "path": "local-data/runtime-probe/ct021-household-static-20260930/compare.py",
+      "sha256": "3f6300f873a7561733372e075a1cbe800acd946c8657918c13ecd11f1742f79d"
+    },
+    "ds_native_scan.py": {
+      "path": "local-data/runtime-probe/ct021-household-static-20260930/ds_native_scan.py",
+      "sha256": "fe250f7eb8747597abb2c2ba42109cac0f179a743926cd1d00efc509c2613890"
+    },
+    "ds-native-candidates.json": {
+      "path": "local-data/runtime-probe/ct021-household-static-20260930/ds-native-candidates.json",
+      "sha256": "252382dba1210ecce2ef527a6e371a2b04efbca10baef2da1f057267f0bc2be3"
+    }
+  },
+  "bytes": {
+    "event_53": "extra cat count 0-16; nonzero only after 5D&80",
+    "event_5D": "bits 0-6 per-leader Poyozo dolls; bit 7 won cat that enables population updates",
+    "event_5E": "bits 0-6 per-leader clones; bit 0 also the revival Clone; bit 7 never read or written",
+    "event_5F": "Cat Food 0-200",
+    "slot_offsets": {
+      "snes": [
+        "0x656",
+        "0x660",
+        "0x661",
+        "0x662"
+      ],
+      "ds_slot_local": [
+        "0x27B",
+        "0x285",
+        "0x286",
+        "0x287"
+      ]
+    }
+  },
+  "consumers": {
+    "coverage": "Scripts decoded: SNES 99.8%, DS 99.9%; raw scan of the remainder found no further consumers.",
+    "writers": [
+      "Leene Square entry (map 05, script span 3A1-46F): randomized population/food update",
+      "Bekkler prizes (script 47): prize bits and food; DS additionally caches food in a saved scene variable",
+      "Clone pickup in Crono's room (script 144): clears 5E&01 and grants the Clone key"
+    ],
+    "readers": "33 consumer functions in 15 scripts, identical logic on both platforms: household cats/dolls/clones display in eight homes, bowl text, normal-ending parade cats (script 57)",
+    "story_coupling": "During the revival quest 5E&01 combines with 7C&01, 14F&01 and the Clone key to choose the Clone route (inferred meaning of 7C&01 from dialogue)"
+  },
+  "snes_ds_differences": [
+    "Game logic identical; the DS observation (1 cat, food 200->97) matches the shared formula",
+    "The shared random table (sha256 prefix 87263fd9) is indexed from different state; neither save is shown to carry the index, so a converted update is checkable only against the formula",
+    "DS saves fair scene-cached food; SNES does not"
+  ],
+  "proposed_guarded_profile": {
+    "status": "not implemented",
+    "rules": [
+      "Transfer 53/5D/5E/5F together or not at all",
+      "Reject out-of-range values (count>16, food>200, 5E&80, cats without 5D&80)",
+      "Reject prize bits for characters the target has not recruited; reject the won cat unless the target has two joined characters",
+      "Reject when either save has 7C&01, 14F&01 or the Clone key",
+      "Reject a target saved in a fair map (05, 1B2, 1B7)",
+      "Do not combine with the Silver Points profile initially"
+    ]
+  },
+  "recommended_protocol": {
+    "A_native_pairing": "From SNES native-growth-funded80, win the first cat, capture the entry draws, save/reload, re-enter; compare with DS native-growth (threshold 10); check house displays",
+    "B_converted_precat": "SNES native-food200-cap -> DS household-precat: only food 12->200; after reload bowl 200, entry no change, repeat 40-point win stays 200 and charges fee; reverse and actual returns",
+    "C_converted_wincat": "DS native-growth -> SNES native-pre80 expect (1,81,01,97) then first entry against the threshold-10 formula; SNES native-won-cat -> DS household-precat expect (0,81,01,32); actual returns",
+    "D_file_only": "Rejection cases for every guard"
+  },
+  "decision": {
+    "default_profiles": "Keep template-owned (confidence 0.9)",
+    "experimental_profile": "Supportable only after A-D pass (confidence 0.75); value mostly cosmetic"
+  },
+  "not_verified": [
+    "That no DS native code reads these bytes (heuristic scan, confidence about 0.6)",
+    "Whether DS saves the random-table position",
+    "NG+ treatment",
+    "Meaning of 7C&01",
+    "Every gameplay expectation above"
+  ]
+}

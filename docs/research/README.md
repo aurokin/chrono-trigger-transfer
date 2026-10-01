@@ -17,6 +17,7 @@ contains no separate active work queue.
 | Stage 1a story-history plan and admission traces | [Stage 1 plan](story-stage1-plan.md) | Reviewed plan for chest bits and Truce Inn NPC flags; not implemented |
 | Story/event transport census and proposed design | [Story transport design](story-transport-design.md) | Offline census of 13 matched native boundaries and a reviewed proposal; no story transport is implemented |
 | Meanings of DS-only bytes lost across SNES legs, and whether to carry them | [DS-only state](ds-only-state.md) | Static and save evidence from one chain; recommends an OR merge, nothing implemented |
+| Stage-2 prerequisite: what the undecoded SNES/DS tails and DS `0x2138`/`0x2166` are, and whether story transport must carry them | [Story stage 2 prerequisites](story-stage2-prereqs.md) | Static decode plus native saves; per-region verdicts, nothing implemented |
 | The origin of an old progression hypothesis | [DS/Steam gate alignment](ds-steam-gate-alignment.md) | Historical correlation; DS `0x0D41` now has joined-mask evidence |
 
 Current character interpretation lives in

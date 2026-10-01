@@ -1,0 +1,1168 @@
+{
+ "schema_version": 1,
+ "date": "2026-09-30",
+ "scope": "Stage-2 prerequisite for story transport (docs/research/story-transport-design.md, Stages and section 6): static decode of SNES 0x816..0x833, DS 0x43A..0x45B, DS 0x2138 and DS 0x2166, plus the DS 0x43F divergence and the Arris Dome secondary-Y anomaly. Offline: pinned ROMs and frozen native saves. Derived offsets, values, hashes and script byte patterns only; no payloads. Grants no write ownership.",
+ "design_doc": "docs/research/story-stage2-prereqs.md",
+ "address_convention": "Slot offsets are relative to the selected slot. DS game object = 0x02072088 (US); [0x020708D4] holds that pointer. ext = the DS 0x50-byte block game+0x2503, serialized to slot 0x2129..0x2178, so slot 0x2129+i = ext[i]. SNES addresses are CPU addresses; ROM offset = address - 0xC00000.",
+ "method": "Decoded the SNES save-region table and followed each region's RAM through the reference disassembly (local-data/references/dscotton-ct-disassembly, labels unverified), checking every cited instruction span against the pinned ROM. Mapped each DS slot byte through the serializer 0x0202CCA0 and loader 0x0202D7A0, then followed producers and consumers with Capstone 5.0.7. Found DS script writers by scanning all PS_BIN/Atel scripts for the DS-only opcodes and reading each hit in context. Correlated values across 33 census and campaign rows (27 distinct SNES and 26 distinct DS slots) and 26 distinct public-corpus DS slots.",
+ "sources": {
+  "snes_rom_sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9",
+  "ds_rom_sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5",
+  "census": "data/story_transport_census.json (paths and hashes of census saves)",
+  "builder": "local-data/runtime-probe/story-stage2-prereq-20260930/build_findings.py (ignored; needs the local ROMs)",
+  "campaign_save_sha256": {
+   "local-data/runtime-probe/campaign-denadoro-20260930/snes-01/frozen/office.srm#1": "335d30f053fa63f4ab9502932a3a19aa100133e48310c42dc3246098079443fc",
+   "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d02/frozen/office.sav#1": "c5fb9355ec4c4a2a464e2f7b26b2407ddc08fad58c252d8640ed5c8834b1932c",
+   "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s02/frozen/office-l7.srm#1": "5e1bd9a26c32d25862c59a4e7e10e2e2c22c4eb7e1d4406637c185aa9ffb4bab",
+   "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d04/frozen/office-l6.sav#1": "6233768ec7797a3110c842c0241603b1e47c14a647a2625d77f7ae93dce48afd",
+   "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s03/frozen/future-arrival.srm#1": "c553e5592618c52f60cf6878bf34ce8203f892dc1226acc6bd02180ccfd8263d",
+   "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d05/frozen/escape-2300.sav#1": "5d5b15c484ec3299ffaa3584667760a151d07869df2e651980e19991b374e3d1",
+   "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s04/frozen/arris-pre-guardian.srm#1": "a734a570184f65ba7548ddc66798b8e7a30490c3bebc66a113e85fec868b3d8e",
+   "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d06/frozen/arris-pre-guardian.sav#1": "7d72170a2b4106d91f538bbcba4e42d1fff3fa3c77c413f62b43564809035084",
+   "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d08/frozen/arris-pre-guardian2.sav#1": "0b3816163a35607896e1debdb919931495bca42d0a3933d01ab5c12645484f4e",
+   "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s05/frozen/arris-bikekey.srm#1": "f17f5495ed5543380fcd8cb0588fa4d329204563800315df05bdf882b74b08b3",
+   "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d09/frozen/arris-bikekey.sav#1": "0474447b0aeecb15a2ca0c248c0cbc904703d545ed2be12bae199fbdee081d7a",
+   "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s06/frozen/robo-joined.srm#1": "1d3658766ab8daab26b22441d57522cb463fc63f16fac666b2aaefd921606b87",
+   "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d10/frozen/robo-joined.sav#1": "496608448ba394e7d31d076a37e3d1da0542c6c4082f171ad560b831a54afb51",
+   "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s07/frozen/factory-b1.srm#1": "967eb7e6b3868007d9b79db3583405ed0ac8856b8c9cfcc4020903647ba3826f",
+   "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d11/frozen/factory-b1.sav#1": "2d33311c57e5847642ebab2528fb382aa47a49c941c91d9229cf7b91f8ccd32c",
+   "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s09/frozen/factory-b1-l13.srm#1": "c11679940f252cd4a3e2006483f8352739fc7ae90b9ee5d6e248a33cb7c75de4",
+   "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d12/frozen/factory-pre-core.sav#1": "d2ff02524fa32ea3c3125d43f0a8c5d75c3c3a7b990d0b366eebe230feb74e37",
+   "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s10/frozen/end-of-time-magic.srm#1": "a3bb439b75a31ca001901564936d927ba735d2b0071222d257f21de6afbb2689",
+   "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s12/frozen/end-of-time-spekkio.srm#1": "ea8a722b60f857ebc13f27a6080f88db9c11cd222a2611b934d90a158efab456"
+  }
+ },
+ "summary": {
+  "answer": "None of the four regions is hidden story progress in the SNES/DS shared sense. SNES 0x816..0x833 and DS 0x43C..0x459 are the same battle-menu cursor memory. DS 0x43A and 0x43B are serialized engine bytes that are 0 in every save examined. DS 0x45A..0x45B is never written or read. DS 0x2138 and 0x2166 are not undecoded tails: they are two bytes of a DS-only 80-byte script memory block (slot 0x2129..0x2178) that DS scripts drive with eight opcodes the SNES never uses. 0x2138 is an era-reached mask set at each gate-arrival map; 0x2166 holds DS menu reveal bits and script flags. Both are story-coupled on DS only and constant (0x06, 0x07) on every DS save from the 2300 A.D. arrival to the Factory.",
+  "stage2_verdict": "Inside the window from the 2300 A.D. arrival to the Factory, every studied byte may stay template-owned. The battle cursor bytes are always safe to leave. DS 0x2138/0x2166 (and the rest of the DS-only block) block any stage-2 delta that crosses a boundary where DS scripts write them (End of Time, 65,000,000 B.C., 12,000 B.C., the prison escape, later locations) until a derivation exists; such deltas must be rejected.",
+  "divergence_0x43F": "Explained: DS 0x43F / SNES 0x819 is Crono's saved tech-list code (byte +3 of his 4-byte battle cursor record). The platforms agree through the prison because both runs last chose the same tech (code 0x42, a Crono/Frog dual tech, inferred X-Strike); the DS run then used Cyclone (0x01) before the office save. The SNES run also changes to 0x01 after grinding with Cyclone (factory-b1-l13). Battle history, not story.",
+  "secondary_y": "Still unexplained at the producer level, but not a stage-2 issue. It occurs at the only DS field save in the data entered directly from the world map. Stage 2 admits world saves only, where the secondary tuple holds the last field exited and agrees across platforms apart from the known +1 X cases. It stays a stage-3 (field-save) question."
+ },
+ "findings": [
+  {
+   "region": "SNES 0x816..0x833 / DS 0x43C..0x459",
+   "runtime": "SNES RAM 7E2C7C..7E2C99 (save-region table entry 8); DS [0x020708E4]+0x273..0x290",
+   "meaning": "Battle-menu cursor memory. Seven 4-byte records indexed by character ID (Crono 0, Marle 1, Lucca 2, Robo 3, Frog 4, Ayla 5, Magus 6): +0 last command (0 Attack, 1 Tech, 2 Item), +1 tech-list scroll, +2 tech-list row, +3 tech code at the cursor. Bytes 28-29: the shared item-list scroll and position (SNES 95E6/95E5).",
+   "writers": "Battle teardown only, for active party members. SNES CFFC77..CFFCB5; DS overlay3 0x02157AE0..0x02157BF0. Byte +0 needs config bit 6, the rest config bit 7 (SNES slot 0x591 = 7E2991; DS slot 0xD7F = game+0x881). New game zeroes the block (SNES C295AA).",
+   "readers": "Battle init only. SNES CCE8D7..CCE933; DS overlay3 0x0215425C..0x021544E0. Both re-check the tech code against the freshly built tech list and reset the cursor when it no longer matches.",
+   "observed": "Config byte is 0xA0 on every SNES and DS save examined (bit 7 on, bit 6 off), so byte +0 is never written and stays 0. The block changes after battles, which is why it moves 'at story boundaries'. Codes seen: 0x01 Cyclone, 0x09 Aura, 0x11 Flame Toss, 0x39 Aura Whirl, 0x3C (dual 60), 0x42 (dual 66).",
+   "story_coupled": false,
+   "encoding": "Same record layout and same tech-code space on both platforms (codes match the DS tech-list registry numbering). Scroll/row and item-list bytes use platform-specific list layouts (DS shows a two-column grid); not mapped.",
+   "confidence": {
+    "confirmed": "region binding on both platforms, writers, readers, gating config bits, validation on read, new-game clear",
+    "inferred": "tech names behind 0x3C/0x42; that DS scroll/row encodings differ from SNES"
+   },
+   "stage2": "safe_template_owned",
+   "stage2_reason": "UI preference state. Rewritten at the end of every battle and validated on every read, so a stale value at worst places the tech cursor on another row or resets it. Never reject on a difference; exclude it from the story record and from any admission check."
+  },
+  {
+   "region": "DS 0x43A",
+   "runtime": "game+0x35 (byte after the tertiary location tuple)",
+   "meaning": "Undecoded engine byte. Overlay 0 (0x020FE03C) skips a routine when bit 7 is set; overlay 4 writes game+0x35 near sound/control code. No SNES counterpart in the slot.",
+   "observed": "0x00 in all 26 distinct census/campaign DS slots and all 26 public-corpus DS slots.",
+   "story_coupled": "not observed",
+   "confidence": {
+    "confirmed": "serializer/loader binding",
+    "inferred": "meaning unknown"
+   },
+   "stage2": "safe_template_owned_with_guard",
+   "stage2_reason": "Never seen non-zero, and the SNES has nothing to carry. Leave template-owned; reject if the DS template holds a non-zero value, as an unexplained state."
+  },
+  {
+   "region": "DS 0x43B",
+   "runtime": "DS-only memory [game+0x5000+0x32C]+0x2E110, outside the emulated 7E/7F banks",
+   "meaning": "DS-only flag. The only reader found outside the serializer is the last entry of the overlay 16 field/world-menu class table (0x0219BF38), which returns 1 when this byte is non-zero. Inferred: a menu-availability gate.",
+   "observed": "0x00 in every DS save examined.",
+   "story_coupled": "not observed",
+   "confidence": {
+    "confirmed": "binding and the overlay 16 predicate",
+    "inferred": "menu gate"
+   },
+   "stage2": "safe_template_owned_with_guard",
+   "stage2_reason": "As for 0x43A."
+  },
+  {
+   "region": "DS 0x45A..0x45B",
+   "runtime": "none",
+   "meaning": "Padding. The serializer writes 0x43C..0x459 and then the character records from 0x45C; the loader reads neither byte.",
+   "observed": "0x88 0x98 in 47 of 52 distinct DS slots; five late corpus slots hold other values.",
+   "story_coupled": false,
+   "confidence": {
+    "confirmed": "not written or read by the serializer and loader"
+   },
+   "stage2": "ignore",
+   "stage2_reason": "Buffer residue. Do not compare or hash it in any guard."
+  },
+  {
+   "region": "DS 0x2129..0x2178 (ext block)",
+   "runtime": "game+0x2503..0x2552, cleared at new game with the event buffer",
+   "meaning": "DS-only script memory. DS event opcodes 3A (store), 3D/78 (from locals), 3E/74 (to locals), 45 (set bit), 46 (clear bit) and 6E (compare and branch) address it by offset. On the SNES these eight opcodes are the invalid-opcode trap C05F6E, so no SNES script can produce or read this state.",
+   "story_coupled": "yes, on DS only",
+   "confidence": {
+    "confirmed": "handlers, dispatch-table entries, SNES trap entries, serializer/loader binding, new-game clear"
+   },
+   "stage2": "see 0x2129, 0x2138, 0x2166 and other_bytes"
+  },
+  {
+   "region": "DS 0x2138 = ext[0x0F]",
+   "meaning": "Era-reached mask: bit 0 End of Time, bit 1 600 A.D., bit 2 2300 A.D., bit 3 65,000,000 B.C., bit 4 12,000 B.C.",
+   "writers": "Opcode 45 as the first instruction after the object table of each gate-arrival map script: Truce Canyon portal (bit 1), Bangor Dome (bit 2), End of Time (bit 0), Mystic Mountains base (bit 3), Dark Ages portal (bit 4). See script_sites.",
+   "readers": "End of Time script (two opcode-6E tests of bit 0). ARM9 0x0204DEF0, called from overlay 13, copies bits 1-4 into another flag byte; its purpose is not traced.",
+   "observed": "00 in 1000 A.D.-only saves, 02 from the first 600 A.D. save, 06 from the 2300 A.D. arrival through the Factory. The corpus continues 07 (counter 0x4D), 0F (0x7E), 1F (0x9F onward). Monotone.",
+   "story_coupled": true,
+   "confidence": {
+    "confirmed": "opcode semantics; script bytes at the five maps; monotone native progression matching story order",
+    "inferred": "instruction alignment of the script hits (read from context, not from a full script decoder); what the overlay 13 consumer does"
+   },
+   "stage2": "template_owned_inside_window_else_reject",
+   "stage2_reason": "Identical (0x06) on every DS save from the 2300 A.D. arrival to the Factory, so a delta inside that window changes nothing. A SNES leg that reaches a new era leaves the DS template without the bit, and the bit is only set again if the DS player passes that arrival map. Reject a SNES -> DS delta whose source reaches an era the template's mask lacks, until a derivation from SNES story state is validated."
+  },
+  {
+   "region": "DS 0x2166 = ext[0x3D]",
+   "meaning": "DS-only reveal and script flags. Bits 0, 1 and 3 are ORed by the overlay 16 world/field menu for era views; bits 2, 4 and 5 are set by scripts (prison catwalks and End of Time, Blackbird, West Cape). The overlay 12 menu shows name 0x5D instead of six location-name IDs until bits 0-5 are set (inferred: a '???' placeholder). The prison catwalks script also tests bit 2.",
+   "observed": "00 in 1000 A.D.-only saves, 01 from 600 A.D., 07 from the 2300 A.D. arrival through the Factory. Corpus: 0F (0xA2), 1F (0xD2), 3F (0xD6). Monotone.",
+   "story_coupled": "partly (script flags at story locations; menu reveal bits)",
+   "confidence": {
+    "confirmed": "menu OR writes, menu reader, script set/test bytes",
+    "inferred": "placeholder meaning of name 0x5D; what the catwalk branch does"
+   },
+   "stage2": "template_owned_inside_window_else_reject",
+   "stage2_reason": "Constant 0x07 across the window. Outside it, a stale value is cosmetic for the menu bits (inferred) but unproven for the catwalk test. Use the same rule as 0x2138."
+  },
+  {
+   "region": "DS 0x2129 = ext[0]",
+   "meaning": "DS script mode byte (outside this task's list, but in the world-save test). Many scripts set and clear bits 1-5; opcode 45 on bits 1 or 2 has side effects; bit 1 gates the overlay 16 predicate; bit 7 is set at field saves.",
+   "observed": "Census and campaign world saves: 0x00. Four of eight public-corpus world saves (map 1F0 or 1F6, 0x204A=5) hold 0x01.",
+   "stage2": "keep_template_owned; adjust world-save test",
+   "stage2_reason": "The census rule '0x2129 = 0 at world saves' would reject those corpus world saves. Testing only bit 7 matches all observed world saves; bit 0's meaning is unknown (inferred)."
+  },
+  {
+   "region": "DS ext[0x0B..0x4F] other bytes",
+   "observed": "Zero in every census and campaign save. Late corpus slots (counter 0xD2 onward) fill 0x2133..0x215A, 0x2167 and 0x216D..0x2178.",
+   "stage2": "template_owned_inside_window_else_reject",
+   "stage2_reason": "Untouched in the window; late DS-only content owns them."
+  }
+ ],
+ "related_not_in_scope": {
+  "snes_0x803_0x815": "RAM 00:027E..027F and 00:0290..02A0 (reference labels: Epoch and Dactyl position and boarding state; unverified). Constant 00 00 / a0 00 a0 01 00... in every SNES save through the End of Time. Needs a decode before stage 2 reaches the Epoch.",
+  "new_pair_event_differences": "Robo joined (SNES s06 / DS d10, both 2300 A.D. world saves) also differ in the active party (SNES kept Lucca, DS kept Marle) and in history bytes 0x051, 0x054, 0x055, 0x0A4 (61/41), 0x150 (0D/0E) and the inn tuple. Not classified here."
+ },
+ "secondary_y_anomaly": {
+  "observation": "Arris Dome field saves: SNES secondary 1F2 (56,46) facing 1; DS secondary 1F2 (56,0) facing 1, with DS 0x2052..0x2055 = (448,352) = tile (56,44), 0x204A=3, 0x2050=2. DS world save after leaving Arris: primary 1F2 (56,45).",
+  "status": "unexplained",
+  "what_was_checked": "No DS game-object store to +0x2D (secondary Y) was found on the world-to-field path; the byte stores that exist belong to other objects. The DS loader restores the tuple unchanged. It is the only DS field save in all data whose secondary is a world map, so it is one instance.",
+  "inferred": "The DS returns from a field to the world using its working copies 0x2052..0x2055 rather than the secondary Y (the post-exit position 45 is next to the stored entrance 44).",
+  "stage2_consequence": "None for stage 2, which admits only world saves. At world saves the secondary tuple holds the last exited field and agrees across platforms except the known +1 X cases. Resolve in stage 3 with a field/world pair at one entrance."
+ },
+ "remaining_blockers": [
+  "A derive-or-reject rule for the DS-only ext block (0x2138, 0x2166 and the late bytes) at boundaries outside the 2300 A.D. -> Factory window; deriving needs native DS saves at End of Time, 65,000,000 B.C. and 12,000 B.C.",
+  "The world-save test must not require DS 0x2129 = 0 (corpus world saves hold 0x01).",
+  "SNES 0x803..0x815 (vehicle state) is undecoded; required before the Epoch.",
+  "Meanings of DS 0x43A, DS 0x43B and ext bit 0x2129&01 stay unknown; guard them as described.",
+  "Stage 2 still needs its gameplay protocol; this audit is static."
+ ],
+ "next_native_pairs": [
+  "DS End of Time with Spekkio's magic, matching SNES s10/s12: sets 0x2138 bit 0 and exercises the 0x1E0 tech overlap.",
+  "A SNES 2300 A.D. world save after the Bike Key, matching DS d09: the first world/world pair across the Arris boundary.",
+  "World saves after the Factory (R-Series) on both platforms, so Factory B1 is bracketed by world saves.",
+  "65,000,000 B.C. arrival (Mystic Mountains) on both: pins 0x2138 bit 3.",
+  "A field save and a world save at one world entrance on each platform: settles the secondary-Y question for stage 3."
+ ],
+ "limits": [
+  "Script writers were found by scanning bytes for the DS-only opcodes and checking each hit in context; there is no full Atel script decoder, so other writers may exist and a hit could be operand data. The 12 recorded sites are those read in context.",
+  "The overlay 13 consumer of 0x2138 and the overlay 0/4 users of 0x43A are located but not explained.",
+  "Map labels come from the mcred location list via the ARM9 map-to-script table; they are navigation labels.",
+  "The SNES reference disassembly's labels are not evidence; only the ROM bytes and instruction spans recorded below are.",
+  "No emulator was run. No converter code, profile or write mask changed."
+ ],
+ "verified_spans": [
+  {
+   "image": "snes",
+   "start": "0xfffa7b",
+   "end_exclusive": "0xfffaa3",
+   "rom_offset": "0x3ffa7b",
+   "bytes_sha256": "30dfb2fbcf65bb8a21f09a2f1048d0615cf9b5127b02db9e1a94ee66f453d12a",
+   "claim": "Save-region table, 8 x [addr16, bank, len16]: last region 7E2C7C+0x1E -> slot 0x816..0x833; 00:027E+2 -> 0x803; 00:0290+0x11 -> 0x805"
+  },
+  {
+   "image": "snes",
+   "start": "0xcffc77",
+   "end_exclusive": "0xcffcb5",
+   "rom_offset": "0xffc77",
+   "bytes_sha256": "9d90d9ea371307da6bbbb02d9ed6b560771b3a38b8291c6f1802b77bcfe02f70",
+   "claim": "Battle teardown: for each active party member (roster byte without bit 7), id*4 indexes 7E2C7C; +0 <- 9916 (command cursor) if A0D4; +1 <- A866, +2 <- A863, +3 <- A0D8 (tech-list scroll, row, tech code) if A0D5; then 2C98 <- 95E6, 2C99 <- 95E5 (item list) if A0D5"
+  },
+  {
+   "image": "snes",
+   "start": "0xcce39c",
+   "end_exclusive": "0xcce3ac",
+   "rom_offset": "0xce39c",
+   "bytes_sha256": "0d14f4b853f026dd213ae2a48e10c1e843c68f10f7197b9cb260f00df6c9e406",
+   "claim": "Battle init: A0D4 = 7E2991 & 0x40 (save command cursor), A0D5 = 7E2991 & 0x80 (save tech/item cursor); 7E2991 is slot 0x591"
+  },
+  {
+   "image": "snes",
+   "start": "0xcce8d7",
+   "end_exclusive": "0xcce933",
+   "rom_offset": "0xce8d7",
+   "bytes_sha256": "4bbdf09d9959729514451b9c74c61123b38f8a48a84d3eb39a052fab305b662c",
+   "claim": "Battle init restore: 9916 <- 2C7C+id*4 (bytes B9 7C 2C 9D 16 99, left as incbin by the reference disassembly); A0D8/A863/A866 <- +3/+2/+1; if the tech code no longer equals list 94D0 at the restored position, A863 and A866 are zeroed; 95E6/95E5 <- 2C98/2C99"
+  },
+  {
+   "image": "snes",
+   "start": "0xc295aa",
+   "end_exclusive": "0xc295b9",
+   "rom_offset": "0x295aa",
+   "bytes_sha256": "a9bfa9ceb4d3c5aeabafeabda421afa5c6af435437e077b94d32e61ad8ba9a65",
+   "claim": "New game: STZ 7E2C7C then MVN fills 7E2C7C..7E2C99 with zero"
+  },
+  {
+   "image": "snes",
+   "start": "0xc05d6e",
+   "end_exclusive": "0xc05f6e",
+   "rom_offset": "0x5d6e",
+   "bytes_sha256": "f1d4a0d5ec807cd1401d44aa43eb36c6086dcfdc65fd7d2b7ded17f2e35b4f8b",
+   "claim": "Event-command dispatch table: opcodes 3A, 3D, 3E, 45, 46, 6E, 74 and 78 all point to C05F6E"
+  },
+  {
+   "image": "snes",
+   "start": "0xc05f6e",
+   "end_exclusive": "0xc05f74",
+   "rom_offset": "0x5f6e",
+   "bytes_sha256": "47e1b84f8d77902b420670931bed33db7f10a3a288bdb0683b03476c59ae0148",
+   "claim": "C05F6E: LDX #1639; BRL field halt (invalid opcode trap)"
+  },
+  {
+   "image": "arm9",
+   "start": "0x202cd20",
+   "end_exclusive": "0x202cd3c",
+   "bytes_sha256": "3731ee75964adf8af394b4bff75906bf55be2bece62735c9388bbcb279b03dd2",
+   "claim": "Serializer: slot 0x43A <- game+0x35; slot 0x43B <- [game+0x5000+0x32C]+0x2E110 (DS-only memory beyond the emulated 7E/7F banks)"
+  },
+  {
+   "image": "arm9",
+   "start": "0x202cd70",
+   "end_exclusive": "0x202cd90",
+   "bytes_sha256": "d9d1e2004fda000327679c7c8c0c4c527be40da17bd09628bdde56e27329968c",
+   "claim": "Serializer: copy 0x1E bytes [0x020708E4]+0x273 -> slot 0x43C..0x459"
+  },
+  {
+   "image": "arm9",
+   "start": "0x202ce90",
+   "end_exclusive": "0x202cea8",
+   "bytes_sha256": "157c33b9d671215e01cd46e2e670c98975dfddf54955f185d790cffaabe523ff",
+   "claim": "Serializer: copy 0x50 bytes game+0x2503 -> slot 0x2129..0x2178"
+  },
+  {
+   "image": "arm9",
+   "start": "0x202cea8",
+   "end_exclusive": "0x202cec0",
+   "bytes_sha256": "80066e0226ff954ee0c746f1be88fda190a128007995c0b3730411dd0f38c997",
+   "claim": "Serializer: character records start at slot 0x45C (slot 0x45A..0x45B is never written)"
+  },
+  {
+   "image": "arm9",
+   "start": "0x202d820",
+   "end_exclusive": "0x202d83c",
+   "bytes_sha256": "d6f500a3c9411ff734348e2b37db7d9e2833a22b780ca833fddd12c12e3c6701",
+   "claim": "Loader: game+0x35 <- slot 0x43A; +0x2E110 <- slot 0x43B"
+  },
+  {
+   "image": "arm9",
+   "start": "0x202d91c",
+   "end_exclusive": "0x202d934",
+   "bytes_sha256": "dcb910c9002cdfed5b40a02942b85d3cf48a3dc0b267d04d61360b35d78b4cae",
+   "claim": "Loader: game+0x2503 <- slot 0x2129..0x2178 (0x50 bytes)"
+  },
+  {
+   "image": "arm9",
+   "start": "0x202d99c",
+   "end_exclusive": "0x202d9bc",
+   "bytes_sha256": "0ee8ece6a07dc5fb72760838af35a6c38cbc777d6f9fc301ed0d6264592b6ef5",
+   "claim": "Loader: [0x020708E4]+0x273 <- slot 0x43C..0x459 (0x1E bytes)"
+  },
+  {
+   "image": "arm9",
+   "start": "0x2029918",
+   "end_exclusive": "0x202992c",
+   "bytes_sha256": "04b639c6c567216f06d4b6be7986ea210a6ba127128a812244dc0b87c183a816",
+   "claim": "New game clears the 0x50-byte block game+0x2503 with the event buffer and locals"
+  },
+  {
+   "image": "overlay3",
+   "start": "0x2157ae0",
+   "end_exclusive": "0x2157bf0",
+   "bytes_sha256": "45f576ce340c996826265bfc29bc2827e4f0f551772bfffc830a3ba22d838446",
+   "claim": "Battle teardown (DS): per active member, [E4]+id*4+0x273 <- command cursor if config bit 6; +0x274/+0x275/+0x276 <- tech-list fields if bit 7; +0x28F/+0x290 <- item-list fields if bit 7. Config is [0x020708D0]+1 = game+0x881 = slot 0xD7F"
+  },
+  {
+   "image": "overlay3",
+   "start": "0x215425c",
+   "end_exclusive": "0x21544e0",
+   "bytes_sha256": "00653c9b41407797af90080fadd25d8c0356504a1f9bcec37254c0caa536cba8",
+   "claim": "Battle init restore (DS): same fields, with a compare of +0x276 against the rebuilt tech list that zeroes the restored cursor on mismatch"
+  },
+  {
+   "image": "overlay4",
+   "start": "0x213ee30",
+   "end_exclusive": "0x213f034",
+   "bytes_sha256": "bcb27f6556bbd33b2ac440aac08d4df27c2ef4122fa8445ce1c3c0bb82cac596",
+   "claim": "DS event-command dispatch table, opcodes 00..80 (opcode*4, Thumb handlers); entry 16 contains the recorded opcode-16 handler 0x02123D9C"
+  },
+  {
+   "image": "overlay4",
+   "start": "0x21276d0",
+   "end_exclusive": "0x21279ec",
+   "bytes_sha256": "ba88ba6f9d46950b1a95851d4661a6f706f00cd8d555f01de17edf2bee30502f",
+   "claim": "Thumb handlers on ext = game+0x2503: 3A ext[o2]=o1; 3D ext[o2]=local[o1]; 78 ext[o2..]=local word; 3E local[o2]=ext[o1]; 74 local word=ext[o1..]; 45 ext[o2]|=1<<o1 (o2==0 with o1 1 or 2 has side effects); 46 ext[o2]&=~(1<<o1); 6E test ext[o1] against o2 with operator o3 (==,!=,>,<,>=,<=,&,|) and jump o4"
+  },
+  {
+   "image": "arm9",
+   "start": "0x205510c",
+   "end_exclusive": "0x205511c",
+   "bytes_sha256": "e8e9814816e051741a8a6a82911a1ba67c993c373c99a13240e0b51f1874c932",
+   "claim": "Bit tables used by opcodes 45/46: clear masks FE..7F, set masks 01..80"
+  },
+  {
+   "image": "overlay16",
+   "start": "0x219d0c0",
+   "end_exclusive": "0x219d190",
+   "bytes_sha256": "2d61f48f806e1f52ed10de0fd0b7231b9a02ce02c75f5ab7fadf1a3d0dc25031",
+   "claim": "World/field menu (overlay 16): per-era branch ORs game+0x2540 (slot 0x2166) bits 0, 1 and 3"
+  },
+  {
+   "image": "overlay12",
+   "start": "0x2150588",
+   "end_exclusive": "0x21506d0",
+   "bytes_sha256": "8143ba2195e936fbb22131ab046069de00971d353928b169e7ba10c9206a807f",
+   "claim": "Menu (overlay 12): current map -> name pair from table 0x02158B98; name IDs 1D, 32, 5C, 4C, 54 and 2C are replaced by 5D unless game+0x2540 bit 0..5 is set"
+  },
+  {
+   "image": "arm9",
+   "start": "0x204def0",
+   "end_exclusive": "0x204df4c",
+   "bytes_sha256": "13c9b8e31d0e2243d27f02a410fc3cba282058777e2b7eff0a43b0cbc1b30e2e",
+   "claim": "Reader of game+0x2512 (slot 0x2138): bits 2,1,4,3 set bits 0,2,3,4 of [r0+0x5F]; only caller overlay13 0x0212F03C"
+  },
+  {
+   "image": "overlay16",
+   "start": "0x219bf38",
+   "end_exclusive": "0x219bf98",
+   "bytes_sha256": "ec1722866770456d4ece71dcfd10d7e28dccdc33a63afa94163d4b3e9fbe4191",
+   "claim": "Overlay 16 class-table predicate: returns 1 when DS memory +0x2E110 (slot 0x43B) is non-zero, when game+0x43 is zero, or when game+0x2503 bit 1 is set"
+  },
+  {
+   "image": "arm9",
+   "start": "0x202a46c",
+   "end_exclusive": "0x202a480",
+   "bytes_sha256": "fa2a85d85830e298104c6427fa42ce77589213751a4012c3e07308588faa1d22",
+   "claim": "Accessor: [game+0x5000+0x32C]+0x2E000+offset"
+  },
+  {
+   "image": "arm9",
+   "start": "0x2059e04",
+   "end_exclusive": "0x205c604",
+   "bytes_sha256": "a23f59579574d791f8875352a6cc5b5d9c79edcc7f0ff3780104e9624e80ea64",
+   "claim": "Map table: map*20+12 holds the Atel script resource number"
+  }
+ ],
+ "script_sites": [
+  {
+   "resource": "PS_BIN/Atel/Atel_0334.dat",
+   "resource_sha256": "4ba9da54738b3fb9c72e85671c229b038cfbde86b5b5584219d7216120534ea2",
+   "maps": [
+    "0x71"
+   ],
+   "offset": "0x221",
+   "bytes": "45 01 0f",
+   "effect": "set slot 0x2138 bit 1",
+   "map_label": "Truce Canyon portal (600 A.D. gate arrival)"
+  },
+  {
+   "resource": "PS_BIN/Atel/Atel_0001.dat",
+   "resource_sha256": "cf83fa9cd7ae7a8d1246b590a3a9f24375aac99f0e1c05ddcb52e67eba5f384c",
+   "maps": [
+    "0xd0"
+   ],
+   "offset": "0x1a1",
+   "bytes": "45 02 0f",
+   "effect": "set slot 0x2138 bit 2",
+   "map_label": "Bangor Dome (2300 A.D. gate arrival)"
+  },
+  {
+   "resource": "PS_BIN/Atel/Atel_0283.dat",
+   "resource_sha256": "cdb14f4ed8a8396cb38289e630983c7c7a4ded27a4dd4ffa927404a5df5eee41",
+   "maps": [
+    "0x1d0"
+   ],
+   "offset": "0x4fb",
+   "bytes": "45 00 0f",
+   "effect": "set slot 0x2138 bit 0",
+   "map_label": "End of Time"
+  },
+  {
+   "resource": "PS_BIN/Atel/Atel_0283.dat",
+   "resource_sha256": "cdb14f4ed8a8396cb38289e630983c7c7a4ded27a4dd4ffa927404a5df5eee41",
+   "maps": [
+    "0x1d0"
+   ],
+   "offset": "0x4fe",
+   "bytes": "6e 0f 01 06 09",
+   "effect": "test slot 0x2138 & 0x01",
+   "map_label": "End of Time"
+  },
+  {
+   "resource": "PS_BIN/Atel/Atel_0283.dat",
+   "resource_sha256": "cdb14f4ed8a8396cb38289e630983c7c7a4ded27a4dd4ffa927404a5df5eee41",
+   "maps": [
+    "0x1d0"
+   ],
+   "offset": "0x1a3a",
+   "bytes": "6e 0f 01 06 74",
+   "effect": "test slot 0x2138 & 0x01",
+   "map_label": "End of Time"
+  },
+  {
+   "resource": "PS_BIN/Atel/Atel_0364.dat",
+   "resource_sha256": "9bf4093e650708b7f86f6b187cdeace1d488659fa61e95fa0bb6b662f0466592",
+   "maps": [
+    "0x111"
+   ],
+   "offset": "0x221",
+   "bytes": "45 03 0f",
+   "effect": "set slot 0x2138 bit 3",
+   "map_label": "Mystic Mountains base (65,000,000 B.C. gate arrival)"
+  },
+  {
+   "resource": "PS_BIN/Atel/Atel_0062.dat",
+   "resource_sha256": "e3bde61e1f5596b3686ae9f904f07d5a11c4f2289ff3578cb26e522abfe12944",
+   "maps": [
+    "0x15f"
+   ],
+   "offset": "0x1c1",
+   "bytes": "45 04 0f",
+   "effect": "set slot 0x2138 bit 4",
+   "map_label": "Dark Ages portal (12,000 B.C. gate arrival)"
+  },
+  {
+   "resource": "PS_BIN/Atel/Atel_0409.dat",
+   "resource_sha256": "f24eb33f9ac408853e8be7bb74f1ae3e4c0ef338a412aeccddc4e48f8f40040a",
+   "maps": [
+    "0x1c"
+   ],
+   "offset": "0x337",
+   "bytes": "6e 3d 04 06 08",
+   "effect": "test slot 0x2166 & 0x04",
+   "map_label": "Prison catwalks"
+  },
+  {
+   "resource": "PS_BIN/Atel/Atel_0409.dat",
+   "resource_sha256": "f24eb33f9ac408853e8be7bb74f1ae3e4c0ef338a412aeccddc4e48f8f40040a",
+   "maps": [
+    "0x1c"
+   ],
+   "offset": "0x56d",
+   "bytes": "45 02 3d",
+   "effect": "set slot 0x2166 bit 2",
+   "map_label": "Prison catwalks"
+  },
+  {
+   "resource": "PS_BIN/Atel/Atel_0283.dat",
+   "resource_sha256": "cdb14f4ed8a8396cb38289e630983c7c7a4ded27a4dd4ffa927404a5df5eee41",
+   "maps": [
+    "0x1d0"
+   ],
+   "offset": "0x1532",
+   "bytes": "45 02 3d",
+   "effect": "set slot 0x2166 bit 2",
+   "map_label": "End of Time"
+  },
+  {
+   "resource": "PS_BIN/Atel/Atel_0264.dat",
+   "resource_sha256": "4e322d758162248b68c2d8afef9246992f6ca1f3c1c6691031dbd8d07d33e4e8",
+   "maps": [
+    "0x16e"
+   ],
+   "offset": "0xc8",
+   "bytes": "45 04 3d",
+   "effect": "set slot 0x2166 bit 4",
+   "map_label": "Blackbird"
+  },
+  {
+   "resource": "PS_BIN/Atel/Atel_0437.dat",
+   "resource_sha256": "cf80da111abb9c2d098069b776ffa42e73c365fa7acbf1d4b1e5f7b440906154",
+   "maps": [
+    "0x3f"
+   ],
+   "offset": "0x377",
+   "bytes": "45 05 3d",
+   "effect": "set slot 0x2166 bit 5",
+   "map_label": "West Cape"
+  }
+ ],
+ "observed_tails": [
+  {
+   "id": "fair_pre",
+   "snes_save": "local-data/runtime-probe/fair-history-20260927/snes-runtime/baseline.srm#1",
+   "snes_counter": "0x03",
+   "snes": {
+    "0x816_0x833": "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+    "0x803_0x815": "00 00 a0 00 a0 01 00 00 00 00 00 00 00 00 00 00 00 00 00"
+   },
+   "ds_save": "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav#1",
+   "ds_counter": "0x03",
+   "ds": {
+    "0x43A": "0x00",
+    "0x43B": "0x00",
+    "0x43C_0x459": "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+    "0x45A_0x45B": "88 98",
+    "0x2129": "0x00",
+    "0x2138": "0x00",
+    "0x2166": "0x00",
+    "ext_block_other_nonzero": {}
+   }
+  },
+  {
+   "id": "fair_check_first",
+   "snes_save": "local-data/runtime-probe/fair-history-next-20260927/snes-runtime/check-first.srm#1",
+   "snes_counter": "0x08",
+   "snes": {
+    "0x816_0x833": "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+    "0x803_0x815": "00 00 a0 00 a0 01 00 00 00 00 00 00 00 00 00 00 00 00 00"
+   },
+   "ds_save": "local-data/runtime-probe/fair-history-20260927/ds-runtime/check-first-game-saved.sav#1",
+   "ds_counter": "0x08",
+   "ds": {
+    "0x43A": "0x00",
+    "0x43B": "0x00",
+    "0x43C_0x459": "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+    "0x45A_0x45B": "88 98",
+    "0x2129": "0x00",
+    "0x2138": "0x00",
+    "0x2166": "0x00",
+    "ext_block_other_nonzero": {}
+   }
+  },
+  {
+   "id": "fair_silver_cap",
+   "snes_save": "local-data/runtime-probe/fair-resources-20260928/snes/silver-cap-game-saved.srm#1",
+   "snes_counter": "0x08",
+   "snes": {
+    "0x816_0x833": "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+    "0x803_0x815": "00 00 a0 00 a0 01 00 00 00 00 00 00 00 00 00 00 00 00 00"
+   },
+   "ds_save": "local-data/runtime-probe/fair-resources-20260928/ds/silver-cap-game-saved.sav#1",
+   "ds_counter": "0x08",
+   "ds": {
+    "0x43A": "0x00",
+    "0x43B": "0x00",
+    "0x43C_0x459": "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+    "0x45A_0x45B": "88 98",
+    "0x2129": "0x00",
+    "0x2138": "0x00",
+    "0x2166": "0x00",
+    "ext_block_other_nonzero": {}
+   }
+  },
+  {
+   "id": "fair_silver_spent",
+   "snes_save": "local-data/runtime-probe/fair-resources-20260928/snes/silver-spent-confirmed.srm#1",
+   "snes_counter": "0x08",
+   "snes": {
+    "0x816_0x833": "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+    "0x803_0x815": "00 00 a0 00 a0 01 00 00 00 00 00 00 00 00 00 00 00 00 00"
+   },
+   "ds_save": "local-data/runtime-probe/fair-resources-20260928/ds/silver-spent-game-saved.sav#1",
+   "ds_counter": "0x08",
+   "ds": {
+    "0x43A": "0x00",
+    "0x43B": "0x00",
+    "0x43C_0x459": "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+    "0x45A_0x45B": "88 98",
+    "0x2129": "0x00",
+    "0x2138": "0x00",
+    "0x2166": "0x00",
+    "ext_block_other_nonzero": {}
+   }
+  },
+  {
+   "id": "fair_household_entry",
+   "snes_save": "local-data/runtime-probe/ct021-native-pairing-20260930/snes-03/frozen/snes-entry2-saved.srm#1",
+   "snes_counter": "0x08",
+   "snes": {
+    "0x816_0x833": "00 00 00 01 00 00 02 39 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+    "0x803_0x815": "00 00 a0 00 a0 01 00 00 00 00 00 00 00 00 00 00 00 00 00"
+   },
+   "ds_save": "local-data/runtime-probe/ct021-native-pairing-20260930/ds-01/frozen/ds-entry1-saved.sav#1",
+   "ds_counter": "0x08",
+   "ds": {
+    "0x43A": "0x00",
+    "0x43B": "0x00",
+    "0x43C_0x459": "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+    "0x45A_0x45B": "88 98",
+    "0x2129": "0x00",
+    "0x2138": "0x00",
+    "0x2166": "0x00",
+    "ext_block_other_nonzero": {}
+   }
+  },
+  {
+   "id": "pre_frog_templates",
+   "snes_save": "local-data/runtime-probe/character-fidelity-20260921/story-snes-before.srm#2",
+   "snes_counter": "0x12",
+   "snes": {
+    "0x816_0x833": "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+    "0x803_0x815": "00 00 a0 00 a0 01 00 00 00 00 00 00 00 00 00 00 00 00 00"
+   },
+   "ds_save": "local-data/runtime-probe/character-fidelity-20260921/before.sav#1",
+   "ds_counter": "0x12",
+   "ds": {
+    "0x43A": "0x00",
+    "0x43B": "0x00",
+    "0x43C_0x459": "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+    "0x45A_0x45B": "88 98",
+    "0x2129": "0x00",
+    "0x2138": "0x02",
+    "0x2166": "0x01",
+    "ext_block_other_nonzero": {}
+   }
+  },
+  {
+   "id": "post_lucca",
+   "snes_save": "local-data/runtime-probe/early-arc-20260928/snes-runtime/lucca-world.srm#1",
+   "snes_counter": "0x12",
+   "snes": {
+    "0x816_0x833": "00 00 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+    "0x803_0x815": "00 00 a0 00 a0 01 00 00 00 00 00 00 00 00 00 00 00 00 00"
+   },
+   "ds_save": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-lucca-game-saved.sav#1",
+   "ds_counter": "0x12",
+   "ds": {
+    "0x43A": "0x00",
+    "0x43B": "0x00",
+    "0x43C_0x459": "00 00 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+    "0x45A_0x45B": "88 98",
+    "0x2129": "0x00",
+    "0x2138": "0x02",
+    "0x2166": "0x01",
+    "ext_block_other_nonzero": {}
+   }
+  },
+  {
+   "id": "lucca_l4",
+   "snes_save": "local-data/runtime-probe/lucca-growth-armor-20260929/inputs/snes-native-l4.srm#1",
+   "snes_counter": "0x12",
+   "snes": {
+    "0x816_0x833": "00 00 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+    "0x803_0x815": "00 00 a0 00 a0 01 00 00 00 00 00 00 00 00 00 00 00 00 00"
+   },
+   "ds_save": "local-data/runtime-probe/lucca-growth-armor-20260929/inputs/ds-native-l4.sav#1",
+   "ds_counter": "0x12",
+   "ds": {
+    "0x43A": "0x00",
+    "0x43B": "0x00",
+    "0x43C_0x459": "00 00 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+    "0x45A_0x45B": "88 98",
+    "0x2129": "0x00",
+    "0x2138": "0x02",
+    "0x2166": "0x01",
+    "ext_block_other_nonzero": {}
+   }
+  },
+  {
+   "id": "post_organ",
+   "snes_save": "local-data/runtime-probe/early-arc-20260928/snes-runtime/post-organ.srm#1",
+   "snes_counter": "0x15",
+   "snes": {
+    "0x816_0x833": "00 00 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+    "0x803_0x815": "00 00 a0 00 a0 01 00 00 00 00 00 00 00 00 00 00 00 00 00"
+   },
+   "ds_save": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-organ-game-saved.sav#1",
+   "ds_counter": "0x15",
+   "ds": {
+    "0x43A": "0x00",
+    "0x43B": "0x00",
+    "0x43C_0x459": "00 00 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+    "0x45A_0x45B": "88 98",
+    "0x2129": "0x00",
+    "0x2138": "0x02",
+    "0x2166": "0x01",
+    "ext_block_other_nonzero": {}
+   }
+  },
+  {
+   "id": "post_organ_older",
+   "snes_save": "local-data/runtime-probe/character-fidelity-20260921/story-snes-after.srm#2",
+   "snes_counter": "0x15",
+   "snes": {
+    "0x816_0x833": "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+    "0x803_0x815": "00 00 a0 00 a0 01 00 00 00 00 00 00 00 00 00 00 00 00 00"
+   },
+   "ds_save": "local-data/runtime-probe/rescue-transport-20260925/native-post-organ-reload/church-game-saved.sav#1",
+   "ds_counter": "0x15",
+   "ds": {
+    "0x43A": "0x00",
+    "0x43B": "0x00",
+    "0x43C_0x459": "00 00 00 01 00 00 00 00 00 00 00 11 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+    "0x45A_0x45B": "88 98",
+    "0x2129": "0x00",
+    "0x2138": "0x02",
+    "0x2166": "0x01",
+    "ext_block_other_nonzero": {}
+   }
+  },
+  {
+   "id": "post_rescue",
+   "snes_save": "local-data/runtime-probe/early-arc-20260928/snes-runtime/rescue-world.srm#1",
+   "snes_counter": "0x1C",
+   "snes": {
+    "0x816_0x833": "00 01 02 42 00 00 00 00 00 00 00 00 00 00 00 00 00 01 00 22 00 00 00 00 00 00 00 00 00 00",
+    "0x803_0x815": "00 00 a0 00 a0 01 00 00 00 00 00 00 00 00 00 00 00 00 00"
+   },
+   "ds_save": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-rescue-aligned-game-saved.sav#1",
+   "ds_counter": "0x1C",
+   "ds": {
+    "0x43A": "0x00",
+    "0x43B": "0x00",
+    "0x43C_0x459": "00 00 02 42 00 00 00 00 00 00 00 11 00 00 00 00 00 00 02 42 00 00 00 00 00 00 00 00 00 00",
+    "0x45A_0x45B": "88 98",
+    "0x2129": "0x00",
+    "0x2138": "0x02",
+    "0x2166": "0x01",
+    "ext_block_other_nonzero": {}
+   }
+  },
+  {
+   "id": "post_rescue_older",
+   "snes_save": "local-data/runtime-probe/rescue-transport-20260925/snes-post-rescue.srm#2",
+   "snes_counter": "0x1C",
+   "snes": {
+    "0x816_0x833": "00 01 02 3c 00 00 00 00 00 00 00 11 00 00 00 00 00 00 00 21 00 00 00 00 00 00 00 00 00 00",
+    "0x803_0x815": "00 00 a0 00 a0 01 00 00 00 00 00 00 00 00 00 00 00 00 00"
+   },
+   "ds_save": "local-data/runtime-probe/rescue-transport-20260925/ds-control/post-rescue.sav#1",
+   "ds_counter": "0x1C",
+   "ds": {
+    "0x43A": "0x00",
+    "0x43B": "0x00",
+    "0x43C_0x459": "00 00 02 42 00 00 00 00 00 00 00 11 00 00 00 00 00 00 00 21 00 00 00 00 00 00 00 00 00 01",
+    "0x45A_0x45B": "88 98",
+    "0x2129": "0x00",
+    "0x2138": "0x02",
+    "0x2166": "0x01",
+    "ext_block_other_nonzero": {}
+   }
+  },
+  {
+   "id": "post_marle",
+   "snes_save": "local-data/runtime-probe/early-arc-20260928/snes-runtime/marle-world.srm#1",
+   "snes_counter": "0x21",
+   "snes": {
+    "0x816_0x833": "00 01 02 42 00 00 00 00 00 00 00 00 00 00 00 00 00 01 00 22 00 00 00 00 00 00 00 00 00 00",
+    "0x803_0x815": "00 00 a0 00 a0 01 00 00 00 00 00 00 00 00 00 00 00 00 00"
+   },
+   "ds_save": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-marle-game-saved.sav#1",
+   "ds_counter": "0x21",
+   "ds": {
+    "0x43A": "0x00",
+    "0x43B": "0x00",
+    "0x43C_0x459": "00 00 02 42 00 00 00 00 00 00 00 11 00 00 00 00 00 00 02 42 00 00 00 00 00 00 00 00 00 00",
+    "0x45A_0x45B": "88 98",
+    "0x2129": "0x00",
+    "0x2138": "0x02",
+    "0x2166": "0x01",
+    "ext_block_other_nonzero": {}
+   }
+  },
+  {
+   "id": "ko_growth_start",
+   "snes_save": "local-data/runtime-probe/ko-growth-20260930/inputs/snes-native-start.srm#1",
+   "snes_counter": "0x21",
+   "snes": {
+    "0x816_0x833": "00 00 00 42 00 00 00 00 00 00 00 00 00 00 00 00 00 01 00 22 00 00 00 00 00 00 00 00 00 00",
+    "0x803_0x815": "00 00 a0 00 a0 01 00 00 00 00 00 00 00 00 00 00 00 00 00"
+   },
+   "ds_save": "local-data/runtime-probe/ko-growth-20260930/inputs/ds-native-start.sav#1",
+   "ds_counter": "0x21",
+   "ds": {
+    "0x43A": "0x00",
+    "0x43B": "0x00",
+    "0x43C_0x459": "00 00 00 42 00 00 00 00 00 00 00 11 00 00 00 00 00 00 02 42 00 00 00 00 00 00 00 00 00 00",
+    "0x45A_0x45B": "88 98",
+    "0x2129": "0x00",
+    "0x2138": "0x02",
+    "0x2166": "0x01",
+    "ext_block_other_nonzero": {}
+   }
+  },
+  {
+   "id": "return_1000",
+   "snes_save": "local-data/runtime-probe/early-arc-20260928/snes-runtime/return-1000-world.srm#1",
+   "snes_counter": "0x27",
+   "snes": {
+    "0x816_0x833": "00 00 00 42 00 00 00 00 00 00 00 00 00 00 00 00 00 01 00 22 00 00 00 00 00 00 00 00 00 00",
+    "0x803_0x815": "00 00 a0 00 a0 01 00 00 00 00 00 00 00 00 00 00 00 00 00"
+   },
+   "ds_save": "local-data/runtime-probe/early-arc-20260928/ds-runtime/return-1000ad-game-saved.sav#1",
+   "ds_counter": "0x27",
+   "ds": {
+    "0x43A": "0x00",
+    "0x43B": "0x00",
+    "0x43C_0x459": "00 00 00 42 00 00 00 00 00 00 00 11 00 00 00 00 00 00 02 42 00 00 00 00 00 00 00 00 00 00",
+    "0x45A_0x45B": "88 98",
+    "0x2129": "0x00",
+    "0x2138": "0x02",
+    "0x2166": "0x01",
+    "ext_block_other_nonzero": {}
+   }
+  },
+  {
+   "id": "prison_before_parcel",
+   "snes_save": "local-data/runtime-probe/early-arc-20260928/snes-runtime/prison-before-parcel.srm#1",
+   "snes_counter": "0x2D",
+   "snes": {
+    "0x816_0x833": "00 00 00 42 00 00 00 00 00 00 00 00 00 00 00 00 00 01 00 22 00 00 00 00 00 00 00 00 00 00",
+    "0x803_0x815": "00 00 a0 00 a0 01 00 00 00 00 00 00 00 00 00 00 00 00 00"
+   },
+   "ds_save": "local-data/runtime-probe/early-arc-20260928/ds-runtime/prison-before-parcel-game-saved.sav#1",
+   "ds_counter": "0x2D",
+   "ds": {
+    "0x43A": "0x00",
+    "0x43B": "0x00",
+    "0x43C_0x459": "00 00 00 42 00 00 00 00 00 00 00 11 00 00 00 00 00 00 02 42 00 00 00 00 00 00 00 00 00 00",
+    "0x45A_0x45B": "88 98",
+    "0x2129": "0x00",
+    "0x2138": "0x02",
+    "0x2166": "0x01",
+    "ext_block_other_nonzero": {}
+   }
+  },
+  {
+   "id": "prison_after_parcel",
+   "snes_save": "local-data/runtime-probe/early-arc-20260928/snes-runtime/prison-after-parcel.srm#1",
+   "snes_counter": "0x2D",
+   "snes": {
+    "0x816_0x833": "00 00 00 42 00 00 00 00 00 00 00 00 00 00 00 00 00 01 00 22 00 00 00 00 00 00 00 00 00 00",
+    "0x803_0x815": "00 00 a0 00 a0 01 00 00 00 00 00 00 00 00 00 00 00 00 00"
+   },
+   "ds_save": "local-data/runtime-probe/early-arc-20260928/ds-runtime/prison-after-parcel-game-saved.sav#1",
+   "ds_counter": "0x2D",
+   "ds": {
+    "0x43A": "0x00",
+    "0x43B": "0x00",
+    "0x43C_0x459": "00 00 00 42 00 00 00 00 00 00 00 11 00 00 00 00 00 00 02 42 00 00 00 00 00 00 00 00 00 00",
+    "0x45A_0x45B": "88 98",
+    "0x2129": "0x80",
+    "0x2138": "0x02",
+    "0x2166": "0x01",
+    "ext_block_other_nonzero": {}
+   }
+  },
+  {
+   "id": "office_l5_l6",
+   "snes_save": "local-data/runtime-probe/campaign-denadoro-20260930/snes-01/frozen/office.srm#1",
+   "snes_counter": "0x2E",
+   "snes": {
+    "0x816_0x833": "00 00 00 42 00 00 00 00 00 00 00 00 00 00 00 00 00 01 00 22 00 00 00 00 00 00 00 00 00 00",
+    "0x803_0x815": "00 00 a0 00 a0 01 00 00 00 00 00 00 00 00 00 00 00 00 00"
+   },
+   "ds_save": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d02/frozen/office.sav#1",
+   "ds_counter": "0x2E",
+   "ds": {
+    "0x43A": "0x00",
+    "0x43B": "0x00",
+    "0x43C_0x459": "00 00 00 01 00 00 00 00 00 00 00 11 00 00 00 00 00 00 02 42 00 00 00 00 00 00 00 00 00 03",
+    "0x45A_0x45B": "88 98",
+    "0x2129": "0x80",
+    "0x2138": "0x02",
+    "0x2166": "0x01",
+    "ext_block_other_nonzero": {}
+   }
+  },
+  {
+   "id": "office_l7_l6",
+   "snes_save": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s02/frozen/office-l7.srm#1",
+   "snes_counter": "0x2E",
+   "snes": {
+    "0x816_0x833": "00 00 00 42 00 00 00 00 00 00 00 00 00 00 00 00 00 01 00 22 00 00 00 00 00 00 00 00 00 02",
+    "0x803_0x815": "00 00 a0 00 a0 01 00 00 00 00 00 00 00 00 00 00 00 00 00"
+   },
+   "ds_save": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d04/frozen/office-l6.sav#1",
+   "ds_counter": "0x2E",
+   "ds": {
+    "0x43A": "0x00",
+    "0x43B": "0x00",
+    "0x43C_0x459": "00 00 00 01 00 00 00 00 00 00 00 11 00 00 00 00 00 00 02 42 00 00 00 00 00 00 00 00 00 02",
+    "0x45A_0x45B": "88 98",
+    "0x2129": "0x80",
+    "0x2138": "0x02",
+    "0x2166": "0x01",
+    "ext_block_other_nonzero": {}
+   }
+  },
+  {
+   "id": "future_arrival",
+   "snes_save": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s03/frozen/future-arrival.srm#1",
+   "snes_counter": "0x33",
+   "snes": {
+    "0x816_0x833": "00 00 00 42 00 00 00 00 00 00 00 00 00 00 00 00 00 01 00 22 00 00 00 00 00 00 00 00 00 00",
+    "0x803_0x815": "00 00 a0 00 a0 01 00 00 00 00 00 00 00 00 00 00 00 00 00"
+   },
+   "ds_save": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d05/frozen/escape-2300.sav#1",
+   "ds_counter": "0x33",
+   "ds": {
+    "0x43A": "0x00",
+    "0x43B": "0x00",
+    "0x43C_0x459": "00 00 00 01 00 00 00 00 00 00 00 11 00 00 00 00 00 00 02 42 00 00 00 00 00 00 00 00 00 00",
+    "0x45A_0x45B": "88 98",
+    "0x2129": "0x00",
+    "0x2138": "0x06",
+    "0x2166": "0x07",
+    "ext_block_other_nonzero": {}
+   }
+  },
+  {
+   "id": "arris_pre_guardian",
+   "snes_save": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s04/frozen/arris-pre-guardian.srm#1",
+   "snes_counter": "0x34",
+   "snes": {
+    "0x816_0x833": "00 00 00 42 00 00 00 00 00 00 00 00 00 00 00 00 00 01 00 22 00 00 00 00 00 00 00 00 00 00",
+    "0x803_0x815": "00 00 a0 00 a0 01 00 00 00 00 00 00 00 00 00 00 00 00 00"
+   },
+   "ds_save": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d06/frozen/arris-pre-guardian.sav#1",
+   "ds_counter": "0x34",
+   "ds": {
+    "0x43A": "0x00",
+    "0x43B": "0x00",
+    "0x43C_0x459": "00 00 00 01 00 00 00 00 00 00 00 11 00 00 00 00 00 00 02 42 00 00 00 00 00 00 00 00 00 02",
+    "0x45A_0x45B": "88 98",
+    "0x2129": "0x80",
+    "0x2138": "0x06",
+    "0x2166": "0x07",
+    "ext_block_other_nonzero": {}
+   }
+  },
+  {
+   "id": "arris_pre_guardian_ds2",
+   "snes_save": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s04/frozen/arris-pre-guardian.srm#1",
+   "snes_counter": "0x34",
+   "snes": {
+    "0x816_0x833": "00 00 00 42 00 00 00 00 00 00 00 00 00 00 00 00 00 01 00 22 00 00 00 00 00 00 00 00 00 00",
+    "0x803_0x815": "00 00 a0 00 a0 01 00 00 00 00 00 00 00 00 00 00 00 00 00"
+   },
+   "ds_save": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d08/frozen/arris-pre-guardian2.sav#1",
+   "ds_counter": "0x34",
+   "ds": {
+    "0x43A": "0x00",
+    "0x43B": "0x00",
+    "0x43C_0x459": "00 00 00 01 00 00 00 00 00 00 00 11 00 00 00 00 00 00 02 42 00 00 00 00 00 00 00 00 00 02",
+    "0x45A_0x45B": "88 98",
+    "0x2129": "0x80",
+    "0x2138": "0x06",
+    "0x2166": "0x07",
+    "ext_block_other_nonzero": {}
+   }
+  },
+  {
+   "id": "office",
+   "snes_save": "local-data/runtime-probe/campaign-denadoro-20260930/snes-01/frozen/office.srm#1",
+   "snes_counter": "0x2E",
+   "snes": {
+    "0x816_0x833": "00 00 00 42 00 00 00 00 00 00 00 00 00 00 00 00 00 01 00 22 00 00 00 00 00 00 00 00 00 00",
+    "0x803_0x815": "00 00 a0 00 a0 01 00 00 00 00 00 00 00 00 00 00 00 00 00"
+   },
+   "ds_save": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d02/frozen/office.sav#1",
+   "ds_counter": "0x2E",
+   "ds": {
+    "0x43A": "0x00",
+    "0x43B": "0x00",
+    "0x43C_0x459": "00 00 00 01 00 00 00 00 00 00 00 11 00 00 00 00 00 00 02 42 00 00 00 00 00 00 00 00 00 03",
+    "0x45A_0x45B": "88 98",
+    "0x2129": "0x80",
+    "0x2138": "0x02",
+    "0x2166": "0x01",
+    "ext_block_other_nonzero": {}
+   }
+  },
+  {
+   "id": "office_l",
+   "snes_save": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s02/frozen/office-l7.srm#1",
+   "snes_counter": "0x2E",
+   "snes": {
+    "0x816_0x833": "00 00 00 42 00 00 00 00 00 00 00 00 00 00 00 00 00 01 00 22 00 00 00 00 00 00 00 00 00 02",
+    "0x803_0x815": "00 00 a0 00 a0 01 00 00 00 00 00 00 00 00 00 00 00 00 00"
+   },
+   "ds_save": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d04/frozen/office-l6.sav#1",
+   "ds_counter": "0x2E",
+   "ds": {
+    "0x43A": "0x00",
+    "0x43B": "0x00",
+    "0x43C_0x459": "00 00 00 01 00 00 00 00 00 00 00 11 00 00 00 00 00 00 02 42 00 00 00 00 00 00 00 00 00 02",
+    "0x45A_0x45B": "88 98",
+    "0x2129": "0x80",
+    "0x2138": "0x02",
+    "0x2166": "0x01",
+    "ext_block_other_nonzero": {}
+   }
+  },
+  {
+   "id": "arrival",
+   "snes_save": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s03/frozen/future-arrival.srm#1",
+   "snes_counter": "0x33",
+   "snes": {
+    "0x816_0x833": "00 00 00 42 00 00 00 00 00 00 00 00 00 00 00 00 00 01 00 22 00 00 00 00 00 00 00 00 00 00",
+    "0x803_0x815": "00 00 a0 00 a0 01 00 00 00 00 00 00 00 00 00 00 00 00 00"
+   },
+   "ds_save": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d05/frozen/escape-2300.sav#1",
+   "ds_counter": "0x33",
+   "ds": {
+    "0x43A": "0x00",
+    "0x43B": "0x00",
+    "0x43C_0x459": "00 00 00 01 00 00 00 00 00 00 00 11 00 00 00 00 00 00 02 42 00 00 00 00 00 00 00 00 00 00",
+    "0x45A_0x45B": "88 98",
+    "0x2129": "0x00",
+    "0x2138": "0x06",
+    "0x2166": "0x07",
+    "ext_block_other_nonzero": {}
+   }
+  },
+  {
+   "id": "arris_pre",
+   "snes_save": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s04/frozen/arris-pre-guardian.srm#1",
+   "snes_counter": "0x34",
+   "snes": {
+    "0x816_0x833": "00 00 00 42 00 00 00 00 00 00 00 00 00 00 00 00 00 01 00 22 00 00 00 00 00 00 00 00 00 00",
+    "0x803_0x815": "00 00 a0 00 a0 01 00 00 00 00 00 00 00 00 00 00 00 00 00"
+   },
+   "ds_save": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d06/frozen/arris-pre-guardian.sav#1",
+   "ds_counter": "0x34",
+   "ds": {
+    "0x43A": "0x00",
+    "0x43B": "0x00",
+    "0x43C_0x459": "00 00 00 01 00 00 00 00 00 00 00 11 00 00 00 00 00 00 02 42 00 00 00 00 00 00 00 00 00 02",
+    "0x45A_0x45B": "88 98",
+    "0x2129": "0x80",
+    "0x2138": "0x06",
+    "0x2166": "0x07",
+    "ext_block_other_nonzero": {}
+   }
+  },
+  {
+   "id": "arris_pre2",
+   "ds_save": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d08/frozen/arris-pre-guardian2.sav#1",
+   "ds_counter": "0x34",
+   "ds": {
+    "0x43A": "0x00",
+    "0x43B": "0x00",
+    "0x43C_0x459": "00 00 00 01 00 00 00 00 00 00 00 11 00 00 00 00 00 00 02 42 00 00 00 00 00 00 00 00 00 02",
+    "0x45A_0x45B": "88 98",
+    "0x2129": "0x80",
+    "0x2138": "0x06",
+    "0x2166": "0x07",
+    "ext_block_other_nonzero": {}
+   }
+  },
+  {
+   "id": "bikekey",
+   "snes_save": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s05/frozen/arris-bikekey.srm#1",
+   "snes_counter": "0x37",
+   "snes": {
+    "0x816_0x833": "00 00 00 42 00 00 00 00 00 00 00 00 00 00 00 00 00 01 00 22 00 00 00 00 00 00 00 00 01 02",
+    "0x803_0x815": "00 00 a0 00 a0 01 00 00 00 00 00 00 00 00 00 00 00 00 00"
+   },
+   "ds_save": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d09/frozen/arris-bikekey.sav#1",
+   "ds_counter": "0x37",
+   "ds": {
+    "0x43A": "0x00",
+    "0x43B": "0x00",
+    "0x43C_0x459": "00 00 00 01 00 00 00 09 00 00 00 11 00 00 00 00 00 00 02 42 00 00 00 00 00 00 00 00 10 06",
+    "0x45A_0x45B": "88 98",
+    "0x2129": "0x00",
+    "0x2138": "0x06",
+    "0x2166": "0x07",
+    "ext_block_other_nonzero": {}
+   }
+  },
+  {
+   "id": "robo",
+   "snes_save": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s06/frozen/robo-joined.srm#1",
+   "snes_counter": "0x3C",
+   "snes": {
+    "0x816_0x833": "00 00 00 42 00 00 00 00 00 00 00 00 00 00 00 00 00 01 00 22 00 00 00 00 00 00 00 00 03 02",
+    "0x803_0x815": "00 00 a0 00 a0 01 00 00 00 00 00 00 00 00 00 00 00 00 00"
+   },
+   "ds_save": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d10/frozen/robo-joined.sav#1",
+   "ds_counter": "0x3C",
+   "ds": {
+    "0x43A": "0x00",
+    "0x43B": "0x00",
+    "0x43C_0x459": "00 00 00 01 00 00 00 09 00 00 00 11 00 00 00 00 00 00 02 42 00 00 00 00 00 00 00 00 f8 06",
+    "0x45A_0x45B": "88 98",
+    "0x2129": "0x00",
+    "0x2138": "0x06",
+    "0x2166": "0x07",
+    "ext_block_other_nonzero": {}
+   }
+  },
+  {
+   "id": "factory_b1",
+   "snes_save": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s07/frozen/factory-b1.srm#1",
+   "snes_counter": "0x3C",
+   "snes": {
+    "0x816_0x833": "00 00 00 42 00 00 00 00 00 00 00 00 00 00 00 00 00 01 00 22 00 00 00 00 00 00 00 00 03 02",
+    "0x803_0x815": "00 00 a0 00 a0 01 00 00 00 00 00 00 00 00 00 00 00 00 00"
+   },
+   "ds_save": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d11/frozen/factory-b1.sav#1",
+   "ds_counter": "0x3C",
+   "ds": {
+    "0x43A": "0x00",
+    "0x43B": "0x00",
+    "0x43C_0x459": "00 00 00 01 00 00 00 09 00 00 00 11 00 00 00 00 00 00 02 42 00 00 00 00 00 00 00 00 f8 06",
+    "0x45A_0x45B": "88 98",
+    "0x2129": "0x80",
+    "0x2138": "0x06",
+    "0x2166": "0x07",
+    "ext_block_other_nonzero": {}
+   }
+  },
+  {
+   "id": "factory_b1_l13",
+   "snes_save": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s09/frozen/factory-b1-l13.srm#1",
+   "snes_counter": "0x3C",
+   "snes": {
+    "0x816_0x833": "00 00 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00 01 00 22 00 00 00 00 00 00 00 00 02 02",
+    "0x803_0x815": "00 00 a0 00 a0 01 00 00 00 00 00 00 00 00 00 00 00 00 00"
+   },
+   "ds_save": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d12/frozen/factory-pre-core.sav#1",
+   "ds_counter": "0x3C",
+   "ds": {
+    "0x43A": "0x00",
+    "0x43B": "0x00",
+    "0x43C_0x459": "00 00 00 01 00 00 00 09 00 00 00 11 00 00 00 00 00 00 02 42 00 00 00 00 00 00 00 00 f8 06",
+    "0x45A_0x45B": "88 98",
+    "0x2129": "0x80",
+    "0x2138": "0x06",
+    "0x2166": "0x07",
+    "ext_block_other_nonzero": {}
+   }
+  },
+  {
+   "id": "eot_magic",
+   "snes_save": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s10/frozen/end-of-time-magic.srm#1",
+   "snes_counter": "0x4C",
+   "snes": {
+    "0x816_0x833": "00 00 00 01 00 00 00 00 00 00 00 11 00 00 00 00 00 01 00 22 00 00 00 00 00 00 00 00 02 02",
+    "0x803_0x815": "00 00 a0 00 a0 01 00 00 00 00 00 00 00 00 00 00 00 00 00"
+   }
+  },
+  {
+   "id": "eot_spekkio",
+   "snes_save": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s12/frozen/end-of-time-spekkio.srm#1",
+   "snes_counter": "0x4D",
+   "snes": {
+    "0x816_0x833": "00 00 00 01 00 00 00 00 00 00 00 11 00 00 00 00 00 01 00 22 00 00 00 00 00 00 00 00 02 02",
+    "0x803_0x815": "00 00 a0 00 a0 01 00 00 00 00 00 00 00 00 00 00 00 00 00"
+   }
+  }
+ ]
+}

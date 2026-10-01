@@ -8,9 +8,11 @@ ancestor: the admitted bits the source changed since then are merged into the
 template. Gameplay acceptance is pending; every failed check rejects the whole
 conversion.
 
-Profiles that also own ``story_crossing`` (stage 2a,
-docs/research/story-stage2-plan.md) replace the stage-1a scope with the
-crossing checks of ``story_crossing.py`` and add its key and location writes.
+Profiles that also own ``story_crossing`` (stages 2a and 2c,
+docs/research/story-stage2-plan.md and docs/research/story-stage2c-plan.md)
+replace the stage-1a scope with the window checks of ``story_crossing.py``,
+phrase nominated-only changes as unsupported in the hop's window, and add its
+key and location writes.
 """
 
 from __future__ import annotations
@@ -32,10 +34,13 @@ from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
 from saveconv.games.chrono_trigger.planners.player_state_guard import player_transfer_failure
 from saveconv.games.chrono_trigger.planners.story_crossing import (
     CROSSING_GROUP,
-    CROSSING_STORY_NOTE,
+    Window,
     accepted_key_entry,
     crossing_plan,
+    crossing_story_note,
     hop_failures,
+    hop_window,
+    nominated_failures,
     return_failures,
     scope_failure,
     stage_warning,
@@ -106,25 +111,29 @@ def apply_story_history(
     template = extract_story_record(template_slot, template_format)
     crossing = profile.can_write(CROSSING_GROUP)
     records = _record_failures(source, template)
-    if crossing:
-        records.extend(hop_failures(source, source_slot, template, template_slot))
+    # Crossing checks of the source and template alone; a return runs them with its ancestor.
+    pair = (("source", source, source_slot), ("template", template, template_slot))
     if baseline is None:
         reasons = [*_player(plan, target, profile), *records]
+        reasons.extend(hop_failures(pair) if crossing else [])
         reasons.extend(_anchor_failures(source, template, table))
         if reasons:
             return _rejected(plan, reasons)
         return replace(plan, warnings=(*plan.warnings, NO_SIDECAR_WARNING))
-    if isinstance(baseline, UnreadableSidecarStory):
-        unreadable = f"story ancestor unreadable: {baseline.reason}"
-        return _rejected(plan, [*_player(plan, target, profile), *records, unreadable])
-    ancestor = _ancestor(baseline, source_format)
+    ancestor = (
+        f"story ancestor unreadable: {baseline.reason}"
+        if isinstance(baseline, UnreadableSidecarStory)
+        else _ancestor(baseline, source_format)
+    )
     if isinstance(ancestor, str):
-        return _rejected(plan, [*_player(plan, target, profile), *records, ancestor])
+        hop = hop_failures(pair) if crossing else []
+        return _rejected(plan, [*_player(plan, target, profile), *records, *hop, ancestor])
+    assert isinstance(baseline, SidecarStory)  # only a readable sidecar yields an ancestor
     forked = settled_slot_sha256(template_slot, template_format) != baseline.origin_settled_sha256
     return _return_plan(
         plan,
         (ancestor, source, template),
-        template_slot,
+        (source_slot, template_slot),
         records=records,
         forked=forked,
         target=target,
@@ -136,7 +145,7 @@ def apply_story_history(
 def _return_plan(
     plan: ConversionPlan,
     hop: tuple[StoryRecord, StoryRecord, StoryRecord],
-    template_slot: bytes,
+    slots: tuple[bytes, bytes],
     *,
     records: list[str],
     forked: bool,
@@ -144,27 +153,43 @@ def _return_plan(
     profile: CapabilityProfile,
     table: AdmissionTable,
 ) -> ConversionPlan:
-    """Delta mode: run the return checks on (ancestor, source, template), then write."""
+    """Delta mode: run the return checks on (ancestor, source, template) and their
+    (source, template) slots, then write."""
 
     ancestor, source, template = hop
+    source_slot, template_slot = slots
     crossing = profile.can_write(CROSSING_GROUP)
+    window = hop_window(hop) if crossing else None
     # An accepted Bike Key gain replaces its key loss before the player guard runs.
     key_entry = (
-        accepted_key_entry(plan, ancestor, source, template, template_slot) if crossing else None
+        accepted_key_entry(plan, ancestor, source, template, template_slot, window)
+        if crossing
+        else None
     )
     guarded = without_bike_key_loss(plan, source.format_id, key_entry)
     reasons = [*_player(guarded, target, profile), *records]
+    if crossing:
+        reasons.extend(
+            hop_failures(
+                (
+                    ("ancestor", ancestor, None),
+                    ("source", source, source_slot),
+                    ("template", template, template_slot),
+                )
+            )
+        )
     if forked:
         reasons.append("template differs from the recorded origin (fork)")
-    reasons.extend(_delta_failures(ancestor, source, template, table, crossing=crossing))
+    reasons.extend(_delta_failures(hop, table, crossing=crossing, window=window))
     if crossing:
-        reasons.extend(return_failures(plan, ancestor, source, template, template_slot, key_entry))
+        reasons.extend(return_failures(plan, hop, template_slot, key_entry, window))
     if reasons:
         return _rejected(plan, reasons)
-    planned = _delta_plan(plan, ancestor, source, template, crossing=crossing)
-    if crossing:
-        return crossing_plan(planned, source, template, key_entry)
-    return planned
+    # A crossing hop without one window has failed W2 above, so no window means stage 1a.
+    planned = _delta_plan(plan, ancestor, source, template, window)
+    if window is None:
+        return planned
+    return crossing_plan(planned, source, template, key_entry)
 
 
 def _player(plan: ConversionPlan, target: ChronoTriggerIr, profile: CapabilityProfile) -> list[str]:
@@ -305,18 +330,35 @@ def _scope_failure(ancestor: StoryRecord, source: StoryRecord, table: AdmissionT
     return "outside stage 1a: " + ", ".join(changed)
 
 
-def _delta_failures(
+def _scope(
     ancestor: StoryRecord,
     source: StoryRecord,
-    template: StoryRecord,
     table: AdmissionTable,
     *,
     crossing: bool,
+    window: Window | None,
+) -> str | None:
+    """D3 for story_history profiles; D3' in the hop's window for crossing profiles. A
+    crossing hop without one window has already failed W2, so its scope is not judged."""
+
+    if not crossing:
+        return _scope_failure(ancestor, source, table)
+    return None if window is None else scope_failure(ancestor, source, table, window)
+
+
+def _delta_failures(
+    hop: tuple[StoryRecord, StoryRecord, StoryRecord],
+    table: AdmissionTable,
+    *,
+    crossing: bool,
+    window: Window | None,
 ) -> list[str]:
     """D3 scope (D3' for crossing profiles), D4 template-ancestor agreement, D5 admission and
-    D6 set-only for bitfield entries."""
+    D6 set-only for bitfield entries. In a crossing window a nominated-only change is named
+    as unsupported in that window, with the fallback."""
 
-    scope = (scope_failure if crossing else _scope_failure)(ancestor, source, table)
+    ancestor, source, template = hop
+    scope = _scope(ancestor, source, table, crossing=crossing, window=window)
     reasons = [] if scope is None else [scope]
     disagree = _compared_differences(template, ancestor, table)
     if disagree:
@@ -325,7 +367,9 @@ def _delta_failures(
     for index in differing_events(ancestor, source):
         before, after = ancestor.events[index], source.events[index]
         verdict, reason = table.change_verdict(index, before, after)
-        if verdict != "admitted":
+        if verdict == "nominated" and window is not None:
+            reasons.extend(nominated_failures(window, table, index, before ^ after))
+        elif verdict != "admitted":
             reasons.append(reason)
         if bits := before & ~after & table.admitted_bits(index, "bitfield"):
             cleared.append((index, bits))
@@ -347,10 +391,10 @@ def _delta_plan(
     ancestor: StoryRecord,
     source: StoryRecord,
     template: StoryRecord,
-    *,
-    crossing: bool,
+    window: Window | None,
 ) -> ConversionPlan:
-    """Own story_history and merge each admitted change the source made since the ancestor."""
+    """Own story_history and merge each admitted change the source made since the ancestor;
+    ``window`` is the crossing window of the hop, or None on a stage-1a return."""
 
     base = EVENTS_OFFSET[template.format_id]
     writes = tuple(
@@ -366,14 +410,14 @@ def _delta_plan(
         for index in differing_events(ancestor, source)
     )
     note = (
-        CROSSING_STORY_NOTE
-        if crossing
+        crossing_story_note(window)
+        if window is not None
         else "Story is preserved except admitted chest bits and Truce Inn flags "
         "carried from the story sidecar"
     )
     warning = (
-        stage_warning(len(writes))
-        if crossing
+        stage_warning(len(writes), window)
+        if window is not None
         else "Experimental story history, stage 1a (gameplay acceptance pending): "
         f"{len(writes)} event byte(s) gain admitted chest or Truce Inn flag bits set on "
         "the other platform. Counter, roster, keys, location, inn, fair and other events "
@@ -397,7 +441,8 @@ def _delta_plan(
 
 
 def _rejected(plan: ConversionPlan, reasons: list[str]) -> ConversionPlan:
-    reason = "; ".join(reasons)
+    # A route ban can fail on several records or entries; name it once.
+    reason = "; ".join(dict.fromkeys(reasons))
     return replace(
         plan,
         blocked_field_groups=(

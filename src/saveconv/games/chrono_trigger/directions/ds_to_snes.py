@@ -33,13 +33,13 @@ from saveconv.games.chrono_trigger.planners.ds_to_snes import (
     build_ds_to_snes_plan,
 )
 from saveconv.games.chrono_trigger.planners.sidecar_restore import apply_sidecar_restoration
+from saveconv.games.chrono_trigger.planners.story_crossing import report_stage
 from saveconv.games.chrono_trigger.planners.story_history import apply_story_history
 from saveconv.games.chrono_trigger.sidecar_lineage import lineage_markers
 from saveconv.games.chrono_trigger.story_report import (
     STORY_PLANNERS,
     build_story_export,
     build_story_report,
-    story_stage,
 )
 from saveconv.games.chrono_trigger.writers.snes_slot_writer import SnesSlotWriter
 
@@ -278,7 +278,7 @@ class DsToSnesDirection:
         return trip; each entry is restored only into an existing planned write.
         ``sidecar_story`` from the same sidecar feeds the ``story`` report section
         and, for story_history profiles only, the story-history delta planner
-        (with the stage-2a crossing for story_crossing profiles).
+        (with the stage-2a and 2c crossings for story_crossing profiles).
         """
 
         validate_snes_slot_index(target_slot)
@@ -315,13 +315,21 @@ class DsToSnesDirection:
             supplied_decisions=supplied_decisions,
             cli_overrides=cli_overrides,
         )
+        template_slot_bytes = target_file.slots[target_slot].data
         story = build_story_report(
             source_slot=source_slot_bytes,
             source_format="ds-raw",
-            template_slot=target_file.slots[target_slot].data,
+            template_slot=template_slot_bytes,
             template_format="snes-raw",
             baseline=sidecar_story,
-            stage=story_stage(profile),
+            stage=report_stage(
+                profile,
+                source_slot=source_slot_bytes,
+                source_format="ds-raw",
+                template_slot=template_slot_bytes,
+                template_format="snes-raw",
+                baseline=sidecar_story,
+            ),
             writes=tuple(write for write in resolved.writes if write.planner in STORY_PLANNERS),
         )
         if dry_run:

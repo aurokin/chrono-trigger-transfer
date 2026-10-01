@@ -16,7 +16,7 @@ from typing import TypedDict, cast
 
 import pytest
 
-from saveconv.core.plans.conversion_plan import ConversionPlan
+from saveconv.core.plans.conversion_plan import ConversionPlan, PatchWrite
 from saveconv.core.policies.mismatch_policy import compatible_policy
 from saveconv.core.sidecars.document import SidecarStory
 from saveconv.games.chrono_trigger.adapters import ds, snes
@@ -31,14 +31,22 @@ from saveconv.games.chrono_trigger.directions.snes_to_ds import (
 )
 from saveconv.games.chrono_trigger.inventory_layout import INVENTORY_LAYOUT
 from saveconv.games.chrono_trigger.inventory_state import inspect_inventory
+from saveconv.games.chrono_trigger.planners.story_crossing import (
+    WINDOW_2C,
+    crossing_plan,
+    hop_failures,
+    window_of,
+)
 from saveconv.games.chrono_trigger.planners.story_history import NO_SIDECAR_WARNING
 from saveconv.games.chrono_trigger.story_admission import load_admission_table
 from saveconv.games.chrono_trigger.story_report import (
     build_story_export,
     check_join,
     compute_delta,
+    differing_events,
 )
 from saveconv.games.chrono_trigger.story_state import (
+    EVENTS_OFFSET,
     EXCLUDED_EVENTS,
     WORLD_MAP_IDS,
     StoryFormat,
@@ -48,6 +56,8 @@ from saveconv.games.chrono_trigger.story_state import (
     settled_slot_sha256,
     world_save_problems,
 )
+from saveconv.games.chrono_trigger.writers.ds_slot_writer import DsSlotWriter
+from saveconv.games.chrono_trigger.writers.snes_slot_writer import SnesSlotWriter
 
 _REPO = Path(__file__).resolve().parents[3]
 _LOCAL_DATA = Path(os.environ.get("SAVECONV_LOCAL_DATA", _REPO / "local-data"))
@@ -165,6 +175,25 @@ _EXTRA_FILE_SHA256 = {
     ),
     "local-data/runtime-probe/story-history-20260930/conversions/N8/source.srm": (
         "34a87dba84400a491013ef6a6e79af7fc214452beb0d9f16860310b5c7165762"
+    ),
+    # Stage 2c replays (data/story_stage2c_admission_evidence.json, whole_slot_simulations).
+    "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s15/frozen/heckran-done.srm": (
+        "ec9484568ca2c75c4f6d374fb7cd51d8d3995eecd8a3ae61d014133bda75d689"
+    ),
+    "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s16/frozen/zenan-pre.srm": (
+        "1f8b40b2cfbe753349861212d012faa71a8e1ff532d59f8f205938aec219c9d6"
+    ),
+    "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s17/frozen/zombor-done.srm": (
+        "d1f03bbd2e4cfc7d3d43371dce90d6be32b3c0f630c9197e93585047616bae20"
+    ),
+    "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d19/frozen/heckran-done.sav": (
+        "b52abf4df1ee37b0436f1db516d5a6886b7eeae2f5844e5b8abcba988ada704a"
+    ),
+    "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d20/frozen/zenan-pre.sav": (
+        "cf04a1f847d9ece50c73d338ee2449a2ea9cc52698a09844a7d99a80bc7f4a2a"
+    ),
+    "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d21/frozen/zombor-done.sav": (
+        "543e28216277fbeca1d17c434f3c97738015982217a5faa9f4ebc28f5e67cec6"
     ),
 }
 
@@ -758,6 +787,167 @@ def test_stage_2a_rejects_the_robo_join_return() -> None:
     )
 
     error = _story_error(plan)
-    assert "outside the stage-2a window: source counter 0x3C is not a window value" in error
-    assert "outside stage 2a: roster, joined mask" in error
+    assert "outside the story-crossing windows: source counter 0x3C on map 0x1F2" in error
+    assert "not supported in the 2a window: roster, joined mask" in error
     assert _story_writes(plan) == []
+
+
+# Stage 2c (docs/research/story-stage2c-plan.md): Heckran to Zombor across the era change.
+
+_STAGE_2C = cast(
+    dict[str, dict[str, list[dict[str, object]]]],
+    json.loads((_REPO / "data/story_stage2c_admission_evidence.json").read_text(encoding="utf-8")),
+)
+_SIMULATIONS_2C = {str(case["case"]): case for case in _STAGE_2C["whole_slot_simulations"]["cases"]}
+# The six native window saves (slot 1); "S15all"/"S16all" templates are their all-slot copies.
+_SAVES_2C = {
+    "s15": f"{_DENADORO}/snes-agent/s15/frozen/heckran-done.srm#1",
+    "s16": f"{_DENADORO}/snes-agent/s16/frozen/zenan-pre.srm#1",
+    "s17": f"{_DENADORO}/snes-agent/s17/frozen/zombor-done.srm#1",
+    "d19": f"{_DENADORO}/ds-agent/d19/frozen/heckran-done.sav#1",
+    "d20": f"{_DENADORO}/ds-agent/d20/frozen/zenan-pre.sav#1",
+    "d21": f"{_DENADORO}/ds-agent/d21/frozen/zombor-done.sav#1",
+}
+_SOURCE_INVENTORY_PROFILES: dict[StoryFormat, str] = {
+    "ds-raw": "chrono_trigger.ds.source_inventory",
+    "snes-raw": "chrono_trigger.snes.source_inventory",
+}
+
+
+def _save_2c(name: str) -> str:
+    return _SAVES_2C[name.lower().removesuffix("all")]
+
+
+@pytest.mark.parametrize("name", sorted(_SAVES_2C))
+def test_native_2c_window_saves_pass_the_window_guards(name: str) -> None:
+    """W2, W3, W10, W11 and the world-save test hold on every native 2c window save."""
+
+    format_id, slot = _slot(_SAVES_2C[name])
+    record = extract_story_record(slot, format_id)
+
+    assert window_of(record) is WINDOW_2C
+    assert hop_failures((("source", record, slot),)) == []
+    assert world_save_problems(record) == ()
+
+
+def _proposed_events(
+    ancestor: StoryRecord, source: StoryRecord, template: StoryRecord
+) -> list[PatchWrite]:
+    """The simulation's event writes, built here rather than by the planner: the 2c story
+    masks of ``c = ancestor ^ source``, merged as ``(template & ~c) | (source & c)``;
+    unadmitted route changes are not written."""
+
+    base = EVENTS_OFFSET[template.format_id]
+    return [
+        PatchWrite(
+            "slot",
+            f"canonical.progress.story_state.events[0x{index:03X}]",
+            base + index,
+            1,
+            "u8",
+            "story_history",
+            (template.events[index] & ~bits) | (source.events[index] & bits),
+        )
+        for index in differing_events(ancestor, source)
+        if (
+            bits := (ancestor.events[index] ^ source.events[index])
+            & WINDOW_2C.story_masks.get(index, 0)
+        )
+    ]
+
+
+def _narrowest_counts(differing: list[int], rows: list[tuple[str, int, int]]) -> dict[str, int]:
+    """Count each differing offset once, under the narrowest evidence row whose range holds it
+    (the rows name byte classes; the "unclassified" row's range spans other rows)."""
+
+    counts = dict.fromkeys((name for name, _, _ in rows), 0)
+    for offset in differing:
+        holding = [row for row in rows if row[1] <= offset <= row[2]]
+        assert holding, f"0x{offset:X} lies in no simulation row"
+        counts[min(holding, key=lambda row: row[2] - row[1])[0]] += 1
+    return counts
+
+
+@pytest.mark.parametrize("case_id", sorted(_SIMULATIONS_2C))
+def test_stage_2c_write_set_leaves_the_simulated_differences(case_id: str) -> None:
+    """The plan's six simulations, as a write-set check rather than a run of the planner
+    (the native legs fail its guards): a source_inventory conversion plus the proposed 2c
+    writes (the window's event masks, ``crossing_plan``'s tuples and DS copies, no key) has
+    the recorded write offsets and leaves exactly the recorded differences from the native
+    counterpart, region by region."""
+
+    case = _SIMULATIONS_2C[case_id]
+    source, template, ancestor, native = (
+        _save_2c(str(case[key])) for key in ("source", "template", "ancestor", "native_counterpart")
+    )
+    plan, _, _ = _convert(source, template, dry_run=True, profiles=_SOURCE_INVENTORY_PROFILES)
+    template_format, template_slot = _slot(template)
+    records = (
+        _record(ancestor),
+        _record(source),
+        extract_story_record(template_slot, template_format),
+    )
+    events = _proposed_events(*records)
+    planned = crossing_plan(
+        replace(plan, writes=(*plan.writes, *events)), records[1], records[2], None
+    )
+
+    assert _crossing_writes(planned) == {
+        int(str(item["offset"]), 16) + step
+        for item in cast(list[dict[str, object]], case["crossing_writes"])
+        for step in range(cast(int, item["len"]))
+    }
+    raw, index = _file(template)
+    if template_format == "snes-raw":
+        output = snes.extract_slots(SnesSlotWriter().apply_plan(_all_slots(raw, index), planned))
+    else:
+        output = ds.extract_slots(DsSlotWriter().apply_plan(raw, planned))
+    _, native_slot = _slot(native)
+    differing = [
+        offset
+        for offset, (a, b) in enumerate(zip(output[index].data, native_slot, strict=True))
+        if a != b
+    ]
+    rows = [
+        (str(row["region"]), int(str(row["first"]), 16), int(str(row["last"]), 16))
+        for row in cast(list[dict[str, object]], case["differences_vs_native"])
+    ]
+    assert _narrowest_counts(differing, rows) == {
+        str(row["region"]): cast(int, row["bytes"])
+        for row in cast(list[dict[str, object]], case["differences_vs_native"])
+    }
+
+
+# Native returns (test 12): each 51 -> 57 or 51 -> 5A leg carries a route ban, so the real
+# converter rejects it; the native pairs do not anchor (A1).
+_NATIVE_RETURNS_2C = {
+    # source, ancestor (the source platform's 0x51 save), origin and the expected route reason
+    "snes-51-57": ("s16", "s15", "d19", "not supported in the 2c window: an inn rest (0x166)"),
+    "snes-51-5A": ("s17", "s15", "d19", "not supported in the 2c window: an inn rest (0x166)"),
+    "ds-51-57": ("d20", "d19", "s15", "not supported in the 2c window: chest 31 (0x004&80)"),
+    "ds-51-5A": ("d21", "d19", "s15", "not supported in the 2c window: chest 31 (0x004&80)"),
+}
+
+
+@pytest.mark.parametrize("case_id", sorted(_NATIVE_RETURNS_2C))
+def test_native_2c_returns_reject_with_their_route_ban(case_id: str) -> None:
+    *names, expected = _NATIVE_RETURNS_2C[case_id]
+    source, ancestor, origin = (_SAVES_2C[name] for name in names)
+    origin_format = "ds-raw" if origin.endswith(".sav#1") else "snes-raw"
+    baseline = replace(_baseline(ancestor, origin), profile_id=_CROSSING_PROFILES[origin_format])
+
+    plan, _, _ = _convert(source, origin, baseline, dry_run=True, profiles=_CROSSING_PROFILES)
+
+    assert expected in _story_error(plan)
+    assert _story_writes(plan) == []
+
+
+@pytest.mark.parametrize(("source", "template"), [("s15", "d19"), ("d19", "s15")])
+def test_native_2c_heckran_saves_do_not_anchor(source: str, template: str) -> None:
+    plan, _, _ = _convert(
+        _SAVES_2C[source], _SAVES_2C[template], dry_run=True, profiles=_CROSSING_PROFILES
+    )
+
+    error = _story_error(plan)
+    assert "not a first-hop pair: primary differs" in error
+    assert all(index in error for index in ("0x058", "0x0A4"))

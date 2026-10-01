@@ -37,13 +37,13 @@ from saveconv.games.chrono_trigger.ds_runtime_crosswalk import (
 from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
 from saveconv.games.chrono_trigger.planners.profiled import build_profiled_plan
 from saveconv.games.chrono_trigger.planners.sidecar_restore import apply_sidecar_restoration
+from saveconv.games.chrono_trigger.planners.story_crossing import report_stage
 from saveconv.games.chrono_trigger.planners.story_history import apply_story_history
 from saveconv.games.chrono_trigger.sidecar_lineage import lineage_markers
 from saveconv.games.chrono_trigger.story_report import (
     STORY_PLANNERS,
     build_story_export,
     build_story_report,
-    story_stage,
 )
 from saveconv.games.chrono_trigger.template_compatibility import (
     ProgressionBand,
@@ -449,7 +449,7 @@ class SnesToDsDirection:
         return trip; each entry is restored only into an existing planned write.
         ``sidecar_story`` from the same sidecar feeds the ``story`` report section
         and, for story_history profiles only, the story-history delta planner
-        (with the stage-2a crossing for story_crossing profiles).
+        (with the stage-2a and 2c crossings for story_crossing profiles).
         """
 
         source_ir = _load_source_ir(self._snes_adapter, source_bytes, source_slot)
@@ -487,13 +487,21 @@ class SnesToDsDirection:
             supplied_decisions=supplied_decisions,
             cli_overrides=cli_overrides,
         )
+        template_slot_bytes = template.raw_save.slots[target_slot].data
         story = build_story_report(
             source_slot=source_slot_bytes,
             source_format="snes-raw",
-            template_slot=template.raw_save.slots[target_slot].data,
+            template_slot=template_slot_bytes,
             template_format="ds-raw",
             baseline=sidecar_story,
-            stage=story_stage(profile),
+            stage=report_stage(
+                profile,
+                source_slot=source_slot_bytes,
+                source_format="snes-raw",
+                template_slot=template_slot_bytes,
+                template_format="ds-raw",
+                baseline=sidecar_story,
+            ),
             writes=tuple(write for write in resolved.writes if write.planner in STORY_PLANNERS),
         )
         template_compatibility = score_template_compatibility(

@@ -84,12 +84,13 @@ def _ds_slot(
 
 
 def test_records_align_events_locations_roster_and_mapped_keys_across_platforms() -> None:
-    events = {0x000: 0x33, 0x054: 0x0D, 0x1EE: 0xC1}
+    events = {0x000: 0x33, 0x054: 0x0D, 0x1EC: 0x01, 0x1EE: 0xC1}
     snes_record = extract_story_record(_snes_slot(events=events), "snes-raw")
     ds_record = extract_story_record(_ds_slot(events=events), "ds-raw")
 
     assert snes_record.events == ds_record.events
-    assert snes_record.events[0x1EE] == 0  # battle scratch is excluded
+    # Battle status and scratch are excluded: last battle lost (0x1EC) and 0x1EE.
+    assert snes_record.events[0x1EC] == snes_record.events[0x1EE] == 0
     assert snes_record.locations == ds_record.locations
     assert snes_record.locations[0].map_id == 0x1F1
     assert snes_record.roster == ds_record.roster == _ROSTER
@@ -213,14 +214,14 @@ def test_packaged_table_has_one_pickup_entry_per_chest_at_its_rule_bit() -> None
         if "chest_index" in entry
     }
 
-    assert (document["version"], _TABLE.version) == (3, 3)
+    assert (document["version"], _TABLE.version) == (4, 4)
     assert sorted(chests) == list(range(249))
     for chest, (index, mask) in chests.items():
         assert (index, mask) == (1 + (chest >> 3), 1 << (chest & 7))
         assert {entry.entry_class for entry in _TABLE.covering(index, mask)} == {"pickup"}
 
 
-def test_packaged_table_admits_exactly_the_stage_1a_and_2a_entries() -> None:
+def test_packaged_table_admits_exactly_the_stage_1a_2a_and_2c_entries() -> None:
     admitted = {
         (entry.index, entry.mask, entry.merge)
         for entry in _TABLE.entries
@@ -236,15 +237,22 @@ def test_packaged_table_admits_exactly_the_stage_1a_and_2a_entries() -> None:
         (0x0EC, 0x20, "bitfield"),
         (0x0EC, 0x40, "bitfield"),
     }
+    story_2c = {
+        (0x0A6, 0x01, "bitfield"),
+        (0x0A9, 0x1E, "bitfield"),
+        (0x19A, 0x01, "bitfield"),
+        (0x19A, 0x06, "bitfield"),
+    }
 
     assert (
         admitted
         == {(1 + (chest >> 3), 1 << (chest & 7), "bitfield") for chest in chests}
         | {(0x144, mask, "bitfield") for mask in (0x04, 0x08, 0x10, 0x20)}
         | story_2a
+        | story_2c
     )
     (counter,) = _TABLE.covering(0x000, 0xFF)
-    assert counter.observed == {0x33, 0x34, 0x37}
+    assert counter.observed == {0x33, 0x34, 0x37, 0x51, 0x57, 0x5A}
     assert _TABLE.admitted_bits(0x004) == 0x51
     assert _TABLE.admitted_bits(0x144) == 0x3C
     assert _TABLE.admitted_bits(0x054) == 0
@@ -265,7 +273,18 @@ def test_packaged_table_admits_exactly_the_stage_1a_and_2a_entries() -> None:
         (0x148, 0x0F),
         (0x150, 0x0F),
         (0x154, 0x0F),
+        (0x004, 0x80),
+        (0x166, 0x7D),
     } <= nominated
+
+
+def test_packaged_table_admits_the_2c_story_bits_as_one_entry_per_chain() -> None:
+    """Version 4: a partial Jerky chain is a value never observed, not an admitted change."""
+
+    assert {entry.entry_class for entry in _TABLE.covering(0x0A9, 0x1E)} == {"story"}
+    assert _TABLE.change_verdict(0x0A9, 0x00, 0x1E)[0] == "admitted"
+    assert _TABLE.change_verdict(0x0A9, 0x00, 0x0E)[0] == "value_not_observed"
+    assert _TABLE.admitted_bits(0x19A, "bitfield") == 0x07
 
 
 def test_packaged_table_entries_never_overlap_and_hold_prison_bytes() -> None:
@@ -533,6 +552,29 @@ def test_delta_against_the_ancestor_is_empty_admissible_or_rejected() -> None:
     arris = _return_report(_snes_slot(events={0x000: 0x33, 0x0A4: 0x61}), origin, baseline)
     assert arris["verdict"] == "admissible"
     assert [item["admission"] for item in arris["events"]] == ["admitted"]
+
+
+def test_a_lost_battle_flag_is_neither_joined_nor_part_of_the_delta() -> None:
+    """S0: 0x1EC (last battle lost) is excluded, even from a sidecar written before the
+    exclusion whose ancestor still holds the raw byte."""
+
+    lost = {0x000: 0x33, 0x1EC: 0x01}
+    join = check_join(
+        extract_story_record(_snes_slot(events=lost), "snes-raw"),
+        extract_story_record(_ds_slot(events={0x000: 0x33}), "ds-raw"),
+        _TABLE,
+    )
+    assert (join["verdict"], join["history"]) == ("story_equivalent", [])
+
+    origin = _ds_slot()
+    baseline = _story(origin, _snes_slot(events={0x000: 0x33}))
+    raw_events = bytearray(baseline.ancestor["events"])
+    raw_events[0x1EC] = 0x01
+    old_sidecar = replace(baseline, ancestor={**baseline.ancestor, "events": bytes(raw_events)})
+    for story in (baseline, old_sidecar):
+        for source_events in (lost, {0x000: 0x33}):
+            delta = _return_report(_snes_slot(events=source_events), origin, story)
+            assert (delta["verdict"], delta["events"]) == ("no_change", [])
 
 
 def test_delta_reports_fork_counter_and_world_save_failures() -> None:

@@ -71,6 +71,13 @@ part of each claim. Examples:
 - The accessory block covers one chest-acquired accessory between two characters.
 - The KO block never saves 0 HP: ordinary battles leave a KO'd member at 1 HP.
 - A later `0x21` rescue output is not an admitted source.
+- The story-crossing profiles also implement the stage 2c window (Heckran to
+  Zombor, counters `0x51`/`0x57`/`0x5A` across the 1000 A.D. → 600 A.D. era
+  change). It is unplayed until its
+  [gameplay gate](../research/story-stage2c-plan.md#3-gameplay-gate-2c) passes
+  and is not part of the stage 2a claim. It refuses its route bans (a skipped
+  Gold Helm, an inn rest, Guardia Kitchen chest 31); the fallback is an earlier
+  world save or a default profile.
 
 The rescue 11-case offline report under local data is the checker output of
 `repeatable_transport_cases.json`. Its IDs, inputs and expected counts match
@@ -97,9 +104,9 @@ Not advertised:
 
 ## Excluded boundaries
 
-- General story, key, event and location transport (beyond the unadvertised
-  stage 2a crossing); whole event-buffer copies; arbitrary roster, chapter or map
-  writes.
+- General story, key, event and location transport (beyond the stage 2a
+  crossing and the unplayed stage 2c window); whole event-buffer copies;
+  arbitrary roster, chapter or map writes.
 - Saves that merely share a chapter, map or story counter with an admitted family.
 - Later recruitment and travel; story and event transport across the prison
   escape and future eras (player state is covered only at the recorded 2300 A.D.

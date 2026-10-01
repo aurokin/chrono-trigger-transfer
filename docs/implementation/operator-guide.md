@@ -169,8 +169,10 @@ are computed and printed, and **nothing is written**. `writes` is
 a run without the section. Story, keys, roster and location still come from the
 template. Under the [story-history profiles](#experimental-story-history-stage-1a)
 `stage` is `1a` and `writes` lists the event bytes that planner wrote. Under the
-[story-crossing profiles](#experimental-story-crossing-stage-2a) `stage` is `2a`
-and `writes` also lists the key, location and DS world-copy writes. Each entry
+[story-crossing profiles](#experimental-story-crossing-stage-2a) `stage` names the
+window the hop resolves to, `2a` or `2c` (`2c` when the saves resolve to no single
+window, a hop the planner rejects), and `writes` also lists the key, location and
+DS world-copy writes. Each entry
 has `field`, slot `offset`, event `index` (`null` for non-event writes), and the
 `template` and `written` values. The checks below are unchanged.
 
@@ -200,9 +202,10 @@ has `field`, slot `offset`, event `index` (`null` for non-event writes), and the
   - `fields_changed` names roster, keys or location fields that moved.
   - `verdict` is `no_change`, `admissible` or `rejected`, with `reasons`. As
     `verdict_rule` states, it applies the design's general return rule under the
-    packaged admission table and no profile or stage scope. Under table version 3
-    a stage-2a change (counter or Arris Dome bits) can read `admissible` even when
-    the active profile rejects it; the plan's `story_history` issues are
+    packaged admission table and no profile or stage scope. Under table version 4
+    a stage-2a or 2c change (counter, Arris Dome, Truce Canyon pillar, Jerky
+    chain or Zenan Bridge bits) can read `admissible` even when the active
+    profile or the hop's window rejects it; the plan's `story_history` issues are
     authoritative for what is written.
   - `stage_1_scope` flags what the narrower stage 1 would forbid: a changed
     counter, roster, joined mask, keys or primary map, and non-history events.
@@ -219,11 +222,16 @@ Admission verdicts come from the
 [admission table](../../src/saveconv/data/story_admission_table.json): `admitted`,
 `nominated` (census or static evidence only), `value_not_observed`, `held` (the
 inferred prison bytes `0x190`, `0x191`, `0x199`), `scene` (never written) or
-`unlisted`. Table version 3 has one pickup entry per chest record. It admits the
+`unlisted`. Table version 4 has one pickup entry per chest record. It admits the
 stage 1a bits (chests 9, 24, 28, 30, 109, 110, 111, 208, 235 and 246 and the
-Truce Inn flags `0x144&04/08/10/20`) and the stage 2a entries: the story counter
-`0x000` (a value entry observed at `0x33`, `0x34` and `0x37`), `0x0A4&01`,
-`0x0A4&20`, `0x0A4&40` and `0x0EC&01/20/40`. `0x0A4&04` and `0x0EC&04` are held.
+Truce Inn flags `0x144&04/08/10/20`), the stage 2a entries `0x0A4&01`,
+`0x0A4&20`, `0x0A4&40` and `0x0EC&01/20/40`, the stage 2c bitfields `0x0A6&01`,
+`0x0A9&1E`, `0x19A&01` and `0x19A&06`, and the story counter `0x000` as a value
+entry observed at `0x33`, `0x34`, `0x37`, `0x51`, `0x57` and `0x5A`. `0x0A4&04`
+and `0x0EC&04` are held; chest 31 (`0x004&80`) and the inn tuple
+`0x166..0x16C` stay nominated. Events `0x1EC` (last battle lost) and `0x1EE`
+(battle-result scratch) are not part of the story record: they are read as 0,
+never compared and never written.
 Under default profiles the verdicts only describe what the story profiles would
 accept; the `delta` verdict applies no stage scope, so an Arris Dome change now
 reads `admissible` there.
@@ -742,9 +750,12 @@ group, so the [stage 1a](#experimental-story-history-stage-1a) sidecar rules,
 command availability and first-hop behavior apply unchanged. The stage 1a
 profiles keep their exact ownership.
 
-They move the first story step across platforms: the Bike Key boundary of the
-2300 A.D. window ([plan](../research/story-stage2-plan.md#2-stage-2a-implementation-plan)).
-On a return they write, from the source:
+They move story steps across platforms inside two windows: the Bike Key
+boundary of the 2300 A.D. window
+([plan](../research/story-stage2-plan.md#2-stage-2a-implementation-plan)) and,
+[below](#stage-2c-window-heckran-to-zombor), Heckran to Zombor. Each save of a
+hop must be a world save in the same window. In the 2300 A.D. window a return
+writes, from the source:
 
 - the story counter `0x000`, only as `0x33`, `0x34` or `0x37`;
 - the admitted Arris Dome bits `0x0A4&01/20/40` and rat password `0x0EC&01/20/40`,
@@ -765,15 +776,21 @@ and joined mask are never written.
 Every guard of stage 1a applies, with the stage 1a scope replaced. The whole
 conversion is also rejected when:
 
-- **window:** the ancestor, source or template counter is not `0x33`, `0x34` or
-  `0x37`, a primary map is not `0x1F2` (2300 A.D. world map), or the counter
-  fell. First hops are checked too, so the profiles refuse saves outside the
-  window;
+- **window:** the ancestor, source or template counter and primary map do not
+  form a window pair (`0x33`, `0x34` or `0x37` on `0x1F2`, the 2300 A.D. world
+  map, or a 2c pair; `outside the story-crossing windows: …`), the saves of the
+  hop fall in different windows (`crosses story-crossing windows: …`), or the
+  counter fell. First hops are checked too, so the profiles refuse saves outside
+  the windows;
 - **DS-only bytes:** on the DS save of the hop, `0x2129..0x2178` is not the
-  window value (`0x2138 = 06`, `0x2166 = 07`, all else 0) or `0x43A`/`0x43B`
-  is not 0;
-- **scope:** the roster or joined mask moved, or a changed event bit is not
-  admitted (`outside stage 2a: …`);
+  window value (`0x2138 = 06` in this window, `0x2166 = 07`, all else 0) or
+  `0x43A`/`0x43B` is not 0;
+- **scope:** the roster or joined mask moved, or a changed event bit lies
+  outside this window's story bits (`0x000`, `0x0A4`, `0x0EC`) and the admitted
+  chest and Truce Inn entries (`not supported in the 2a window: …`). A change
+  the table only nominates, such as an inn rest, is refused as
+  `not supported in the 2a window: …` with the fallback: convert a world save
+  made before it, or use a default profile;
 - **template:** the template differs from the ancestor on a changed event bit,
   in its keys, or in its primary location;
 - **magic access:** event `0x1E0` differs between ancestor, source and
@@ -784,7 +801,7 @@ conversion is also rejected when:
   handling of such a hole is unverified;
 - **two-way rule:** on the source, the template, the ancestor or the planned
   output, the Bike Key is held without counter `0x37` or the reverse, or the
-  Seed is held.
+  Seed or the Jerky is held.
 
 Loss stripping is exact. The ordinary player guard still rejects every loss
 except the one the Bike Key write replaces: `key_item[0x5006]` (DS source) or
@@ -800,8 +817,8 @@ User-facing risks, beyond those of stage 1a:
 - **SNES key position.** The Bike Key lands after the packed ordinary items, not
   in the hole the native game used; the game looks keys up by ID.
 - **Narrow window.** A closed-again console, a `0x0EC&10` memo state, the Seed
-  counters `0x35`/`0x36`, Robo's join (`0x3C`) and any save outside 2300 A.D.
-  are rejected.
+  counters `0x35`/`0x36`, Robo's join (`0x3C`) and any save outside the two
+  windows are rejected.
 - **Music.** The template song byte stays and may play the wrong track until
   the next map change (unverified).
 - **Static evidence.** Producers come from a decoder with undecoded spans that
@@ -809,6 +826,54 @@ User-facing risks, beyond those of stage 1a:
 
 See the [mapping matrix](../overview/mapping-matrix.md#experimental-story-crossing)
 and the [stage 2 evidence](../../data/story_stage2_admission_evidence.json).
+
+### Stage 2c window: Heckran to Zombor
+
+The same profiles also carry the 2c window, between world saves at counter
+`0x51` (1000 A.D. map `0x1F0`, after Heckran), `0x57` (600 A.D. map `0x1F1`, at
+the Zenan Bridge after the Jerky) and `0x5A` (600 A.D. map `0x1F1`, after
+Zombor) ([plan](../research/story-stage2c-plan.md#2-implementation-plan)). A
+return writes the counter, the Truce Canyon pillar bit `0x0A6&01`, the Jerky
+chain `0x0A9&1E`, the Zenan Bridge bits `0x19A&07` and the location, which
+moves the party between eras. No key moves. The DS world copies follow the
+written primary tile on both eras; the warning names the window and the bans
+below. Its gameplay gate has not run.
+
+Not supported in this window (the conversion is refused):
+
+- leaving the Zenan Bridge captain without taking the Gold Helm
+  (`not supported in the 2c window: the Gold Helm was not taken (0x19A&01)`);
+- resting at an inn during the played leg
+  (`not supported in the 2c window: an inn rest (0x166)`);
+- opening the Guardia Kitchen chest (chest 31,
+  `not supported in the 2c window: chest 31 (0x004&80)`);
+- saving at counter `0x54` (between the 600 A.D. arrival and the Jerky
+  handover), or while holding the Jerky;
+- mixing a save from the 2300 A.D. window with one from this window.
+
+Fallback: convert a world save made before the unsupported action, or use a
+default profile, which keeps the target's story and location.
+
+The 2300 A.D. guards apply per window, with these differences:
+
+- **DS-only bytes:** `0x2138` must be `07`.
+- **scope:** a changed story bit must be one of `0x000`, `0x0A6`, `0x0A9` and
+  `0x19A`, so an Arris Dome change, for example after a detour, is refused.
+- **keys:** any key change is refused; nothing is stripped from the losses.
+- **pinned story bits:** on the ancestor, source, template and planned output,
+  `0x51` requires `0x0A6&01`, `0x0A9&1E` and `0x19A&07` at `00`; `0x57` at
+  `01`, `1E` and `01`; `0x5A` at `01`, `1E` and `07`
+  (`story bits and counter disagree: …`). Partial bridge states and a partial
+  Jerky chain are refused.
+- **output pair:** the planned output's counter and the written primary map
+  must form a 2c pair (`planned output counter … is not a pair of the 2c
+  window`).
+
+Era-adjacent bytes stay with the target save: the current song, the DS
+minimap and area list, DS script locals and battle settings. Expect the world
+music to fade to the right track, and the DS minimap to lack areas first
+visited on the other platform. See the
+[stage 2c evidence](../../data/story_stage2c_admission_evidence.json).
 
 ## Offline inventory fixture validation
 

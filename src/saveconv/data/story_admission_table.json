@@ -1,13 +1,13 @@
 {
-  "version": 3,
-  "stage": "2a",
+  "version": 4,
+  "stage": "2c",
   "design_doc": "docs/research/story-transport-design.md",
   "stage_1_plan": "docs/research/story-stage1-plan.md",
   "census": "data/story_transport_census.json",
   "stage_1_evidence": "data/story_stage1_admission_evidence.json",
   "purpose": "Story-transport admission table (design section 5, item 4). Each entry names an event index, the bits it covers, its merge type and class, and the values native saves held under that mask.",
-  "method": "Stage 0 masks are the union of bits that changed at the index across the census matched pairs and consecutive chain steps, with observed values (byte & mask) across all 48 distinct native census saves. Version 2 replaces the census pickup guesses with one pickup entry per chest record (chest index i sets event 1 + (i >> 3), mask 1 << (i & 7), proven on both ROMs; observed 0x00 and the mask) and splits 0x144 into the four Truce Inn NPC flags. 0x1EE is excluded from the story record and therefore has no entry. Version 3 (stage 2a) admits the story counter 0x000 as a value entry observed at 0x33, 0x34 and 0x37 (census_observed keeps the census values), splits 0x0A4 and 0x0EC into their traced masks and nominates the stage-2b candidates.",
-  "admission_rule": "Native census evidence only nominates. An entry is admitted for writing only after a producer traced on both ROMs, or a matched native transition plus a converted gameplay acceptance that exercises it. Stage 1a admits chests 9, 24, 28, 30, 109, 110, 111, 208, 235 and 246 and 0x144&04/08/10/20, set-only, on a story_history return only. Stage 2a additionally admits the counter 0x000 (value), 0x0A4&01 (bitfield), 0x0A4&20 and 0x0A4&40 (value) and 0x0EC&01/20/40 (bitfield) on a story_crossing return only; 0x0A4&04 and 0x0EC&04 are held.",
+  "method": "Stage 0 masks are the union of bits that changed at the index across the census matched pairs and consecutive chain steps, with observed values (byte & mask) across all 48 distinct native census saves. Version 2 replaces the census pickup guesses with one pickup entry per chest record (chest index i sets event 1 + (i >> 3), mask 1 << (i & 7), proven on both ROMs; observed 0x00 and the mask) and splits 0x144 into the four Truce Inn NPC flags. 0x1EC (last battle lost) and 0x1EE (battle-result scratch) are excluded from the story record and therefore have no entry. Version 3 (stage 2a) admits the story counter 0x000 as a value entry observed at 0x33, 0x34 and 0x37 (census_observed keeps the census values), splits 0x0A4 and 0x0EC into their traced masks and nominates the stage-2b candidates. Version 4 (stage 2c) adds the counter values 0x51, 0x57 and 0x5A and the stage-2c story entries 0x0A6&01, 0x0A9&1E, 0x19A&01 and 0x19A&06.",
+  "admission_rule": "Native census evidence only nominates. An entry is admitted for writing only after a producer traced on both ROMs, or a matched native transition plus a converted gameplay acceptance that exercises it. Stage 1a admits chests 9, 24, 28, 30, 109, 110, 111, 208, 235 and 246 and 0x144&04/08/10/20, set-only, on a story_history return only. Stage 2a additionally admits the counter 0x000 (value), 0x0A4&01 (bitfield), 0x0A4&20 and 0x0A4&40 (value) and 0x0EC&01/20/40 (bitfield) on a story_crossing return only; 0x0A4&04 and 0x0EC&04 are held. Stage 2c additionally admits the counter values 0x51, 0x57 and 0x5A and 0x0A6&01, 0x0A9&1E, 0x19A&01 and 0x19A&06 (bitfield) on a story_crossing return only. Story-class entries are scoped per window by the window list in story_crossing.py (2a: 0x000, 0x0A4, 0x0EC; 2c: 0x000, 0x0A6, 0x0A9, 0x19A); pickup and history entries are global. Chest 31 (0x004&80) and the inn tuple 0x166..0x16C stay nominated.",
   "admission_values": {
     "admitted": "may be written by a story_history return trip (bitfield entries set-only; value entries only on a story_crossing return)",
     "nominated": "census or static evidence only; not admitted for writing",
@@ -25,10 +25,13 @@
       "observed": [
         "0x33",
         "0x34",
-        "0x37"
+        "0x37",
+        "0x51",
+        "0x57",
+        "0x5A"
       ],
       "meaning": "Story counter",
-      "evidence": "SetStoryline 0x34/0x35/0x37 in script 0x4 and 0x36 in script 0x7, identical on both ROMs; matched native steps 0x33->0x34->0x37 (data/story_stage2_admission_evidence.json#/window). Observed lists only the stage-2a window values; the stage-2a guard W2 limits writes to them",
+      "evidence": "SetStoryline 0x34/0x35/0x37 in script 0x4 and 0x36 in script 0x7, identical on both ROMs; matched native steps 0x33->0x34->0x37 (data/story_stage2_admission_evidence.json#/window). SetStoryline 0x51 in script 0x1AC and 0x57/0x5A in scripts 0x1D1/0x1D2, identical on both ROMs; matched native steps 0x51->0x57->0x5A (data/story_stage2c_admission_evidence.json#/window). Observed lists only the window values; the guard W2 limits each window's writes to its own values",
       "census_observed": [
         "0x03",
         "0x08",
@@ -3766,6 +3769,32 @@
       "evidence": "ds step office_grind->future_arrival; snes step office_grind->future_arrival"
     },
     {
+      "index": "0x0A6",
+      "mask": "0x01",
+      "merge": "bitfield",
+      "class": "story",
+      "admission": "admitted",
+      "observed": [
+        "0x00",
+        "0x01"
+      ],
+      "meaning": "Truce Canyon pillar (End of Time)",
+      "evidence": "5 sites, identical on both ROMs: writers 0x1C obj25 fn1 (map 0x008) and 0x14E obj1 fn7 (map 0x071), readers 0x11B; matched 0x51->0x57 on both (data/story_stage2c_admission_evidence.json#/script_traces)"
+    },
+    {
+      "index": "0x0A9",
+      "mask": "0x1E",
+      "merge": "bitfield",
+      "class": "story",
+      "admission": "admitted",
+      "observed": [
+        "0x00",
+        "0x1E"
+      ],
+      "meaning": "Jerky chain: captain 0x04, cook 0x08, Jerky 0x10, throne room 0x02",
+      "evidence": "43 sites, identical on both ROMs: writers 0xF0 obj15/16 fn0, 0xF3 obj10 fn1, 0x1D1/0x1D2 obj13 fn1; matched 0x51->0x57 on both. One entry, so a partial chain is value_not_observed (data/story_stage2c_admission_evidence.json#/script_traces)"
+    },
+    {
       "index": "0x0EC",
       "mask": "0x01",
       "merge": "bitfield",
@@ -4105,6 +4134,32 @@
       "evidence": "ds step office->office_grind; ds step office_grind->future_arrival; ds step prison_after_parcel->office; pair office_l5_l6; snes step office->office_grind; snes step office_grind->future_arrival; snes step prison_after_parcel->office; inferred from convergence only, so the design keeps it unadmitted"
     },
     {
+      "index": "0x19A",
+      "mask": "0x01",
+      "merge": "bitfield",
+      "class": "story",
+      "admission": "admitted",
+      "observed": [
+        "0x00",
+        "0x01"
+      ],
+      "meaning": "Zenan Bridge Gold Helm reward",
+      "evidence": "0x1D1/0x1D2 obj13 fn1, identical on both ROMs; matched 0x51->0x57 on both (data/story_stage2c_admission_evidence.json#/script_traces)"
+    },
+    {
+      "index": "0x19A",
+      "mask": "0x06",
+      "merge": "bitfield",
+      "class": "story",
+      "admission": "admitted",
+      "observed": [
+        "0x00",
+        "0x06"
+      ],
+      "meaning": "Zenan Bridge battles",
+      "evidence": "0x1D1/0x1D2 obj1 fn0, identical on both ROMs; matched 0x57->0x5A on both (an identical transition) (data/story_stage2c_admission_evidence.json#/script_traces)"
+    },
+    {
       "index": "0x19B",
       "mask": "0x80",
       "merge": "value",
@@ -4158,5 +4213,7 @@
     }
   ],
   "stage_2_plan": "docs/research/story-stage2-plan.md",
-  "stage_2_evidence": "data/story_stage2_admission_evidence.json"
+  "stage_2_evidence": "data/story_stage2_admission_evidence.json",
+  "stage_2c_plan": "docs/research/story-stage2c-plan.md",
+  "stage_2c_evidence": "data/story_stage2c_admission_evidence.json"
 }

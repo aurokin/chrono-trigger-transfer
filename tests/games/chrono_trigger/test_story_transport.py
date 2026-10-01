@@ -155,17 +155,22 @@ def test_world_save_test_names_each_failed_condition() -> None:
         "DS 0x2052 is 8, not 280",
         "DS 0x204A is 3, not 5",
         "DS 0x2050 is 2, not 0",
-        "DS 0x2129&80 is 128, not 0",
+        "DS 0x2129 is 128, not 0 or 1",
     )
 
 
-@pytest.mark.parametrize(("value", "passes"), [(0x00, True), (0x01, True), (0x81, False)])
-def test_ds_world_save_test_reads_only_bit_7_of_0x2129(value: int, passes: bool) -> None:
-    """Bit 7 is set at field saves; public-corpus world saves hold 0x01 (stage-2 prereqs)."""
+@pytest.mark.parametrize(
+    ("value", "passes"), [(0x00, True), (0x01, True), (0x06, False), (0x81, False)]
+)
+def test_ds_world_save_test_accepts_only_the_observed_0x2129_values(
+    value: int, passes: bool
+) -> None:
+    """Census world saves hold 0x00, public-corpus world saves 0x01; field saves set bit 7."""
 
     record = extract_story_record(_ds_slot(modes=(5, 0, value)), "ds-raw")
 
-    assert world_save_problems(record) == (() if passes else ("DS 0x2129&80 is 128, not 0",))
+    expected = () if passes else (f"DS 0x2129 is {value}, not 0 or 1",)
+    assert world_save_problems(record) == expected
 
 
 def _with(slot: bytes, offset: int, value: int) -> bytes:

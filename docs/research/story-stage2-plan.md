@@ -32,7 +32,10 @@ write ownership changed.
     `0x0A4&20` and `0x0A4&40`, and the rat password `0x0EC&01/20/40`.
   - **Non-event fields.**
     - Key gain: Bike Key only.
-    - The three location tuples, all on `0x1F2`.
+    - The three location tuples. Only the primary is validated (on `0x1F2`,
+      and on the template equal to the ancestor's); the secondary and tertiary
+      hold the last field (`0x0D6` at native window saves) and are copied
+      unchecked.
     - The DS world copies, derived from the primary tuple.
   - **Not written by 2a.** The roster and joined mask are never written;
     they must equal the ancestor's.
@@ -273,11 +276,11 @@ applies W2–W4 to anchors.
 | D7 | delta | `template[i] & c == ancestor[i] & c` for every changed event bit | `template and ancestor disagree at 0x…&…` |
 | W2 | both | **Window.** The ancestor, source and template counters are in `{0x33, 0x34, 0x37}`, the source counter is not below the ancestor's, and every primary map is `0x1F2` | `outside the stage-2a window: counter 0x… / map 0x…`, or `story counter fell from 0x… to 0x…` |
 | W3 | both | **DS-only block.** In every DS slot of the hop, `0x2129..0x2178` equals the window value and `0x43A`/`0x43B` are 0 | `DS-only script block differs from the window value at 0x…` |
-| W4 | both | **World-save test.** On DS, `0x2129 & 0x80 == 0` (fix). Everything else is unchanged | G3 wording |
+| W4 | both | **World-save test.** On DS, `0x2129` is `0x00` or `0x01`, the observed world-save values (fix; implementation review narrowed the planned bit-7 test). Everything else is unchanged | G3 wording |
 | W5 | delta | **Magic.** `0x1E0` is equal in the ancestor, source and template, and the tech plan's `canonical.techs.magic_access_mask` write equals the template byte | `magic access 0x1E0 must agree with the tech plan` |
 | W6 | delta | **Keys.** Template keys equal the ancestor's. Source keys equal the ancestor's plus at most one Bike Key (`0xD5`/`0x5006`, count 1). A free position exists | `key change not admitted: …` |
 | W8 | delta | **Location.** The template primary tuple equals the ancestor's | `template location differs from the ancestor` |
-| W10 | both | **Two-way rule.** On the source, the template and the planned output, holding the Bike Key ⇔ counter ≥ `0x37`. The Seed `D4`/`0x5005` is never held | `Bike Key and story counter disagree: …` |
+| W10 | both | **Two-way rule.** On the source, the template, the ancestor (delta) and the planned output, holding the Bike Key ⇔ counter ≥ `0x37`. The Seed `D4`/`0x5005` is never held | `Bike Key and story counter disagree: …` |
 
 ### Exact loss stripping (delta mode only)
 
@@ -312,7 +315,9 @@ W6 just accepted:
    For 1a this equals today's OR, because cleared bitfield bits are rejected.
 2. **Bike Key.**
    - **DS.** Write `(0x5006 u16, 1)` at the next empty key-region entry
-     (from `0xBB4`). The native DS used the next entry, index 2.
+     (from `0xBB4`). The native DS used the next entry, index 2. A full key
+     list, or an empty entry followed by a used one (a hole; the game's
+     handling is unverified), rejects under W6.
    - **SNES.** Replace the `source_inventory` writes `native_items[i].snes_id`
      and `.count` at the lowest index whose planned `snes_id` is 0 with
      `(0xD5, 1)`, under planner `story_crossing`. The writers reject
@@ -329,7 +334,7 @@ W6 just accepted:
 
 | File | Change |
 |---|---|
-| `story_state.py` | `DS_MODE_BYTES` becomes `(offset, mask, value)` with `(0x2129, 0x80, 0)`. `world_save_problems` masks the value. Export `LOCATION_OFFSETS` per format |
+| `story_state.py` | `DS_MODE_BYTES` becomes `(offset, allowed values)` with `(0x2129, (0x00, 0x01))`. Export `LOCATION_OFFSETS` per format |
 | `data/story_admission_table.json` | Version 3, as above |
 | `story_admission.py` | `admitted_bits(index, merge=None)`, so that D6 checks only bitfield entries |
 | `planners/story_history.py` | `STORY_PROFILE_SUFFIXES` (D0 and the foreign-return warning). D3 dispatches to `story_crossing` for crossing profiles. Add D7. D6 uses bitfield masks. The value-merge write |

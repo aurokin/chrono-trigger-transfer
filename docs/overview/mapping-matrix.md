@@ -50,7 +50,7 @@ with the [DS adapter](../../src/saveconv/games/chrono_trigger/adapters/ds.py) an
 | Consumable items | IDs `0xBD..0xCF` in flat arrays | `0x0B08`, 43 × 4B; shared IDs `0x4001..0x4013` | Implemented | Default merge; opt-in exact source ordinary counts |
 | Key items | IDs `0xD0..0xE7` in flat arrays | `0x0BB4`, 45 × 4B; shared IDs `0x5001..0x5018` | Implemented preservation; experimental exception | Includes barter materials; Pendant `D6` maps to `5007`; target key bytes preserved, except the Bike Key (`D5`/`5006`) gain the story-crossing profiles carry |
 | Play time | `0x5E3` (6 clock counters + overflow flag) | `0x0D4C` (u32le seconds) | Implemented | DS mirror at `0x21E8`; sub-second precision lost; SNES caps at `99:59:59` |
-| Map ID | `0x5F3` (u16le) | `0x0428` (u16le) | Read mapping; target preserved; experimental exception | Experimental coordinates require the recorded matching map; story-crossing profiles copy all three location tuples inside the 2300 A.D. window (map `0x1F2`); arbitrary map/era transport is unsupported |
+| Map ID | `0x5F3` (u16le) | `0x0428` (u16le) | Read mapping; target preserved; experimental exception | Experimental coordinates require the recorded matching map; story-crossing profiles copy all three location tuples inside the 2300 A.D. window (only the primary is validated, on map `0x1F2`; the secondary and tertiary are copied unchecked); arbitrary map/era transport is unsupported |
 | World / era | unresolved | `0x204A` is an independent u8 candidate | Blocked | Era interpretation remains unconfirmed; adjacent `0x204B` is separate |
 | X/Y position | `0x5F5` | `0x042A` packed `X | (Y << 8)` | Default preservation; experimental exception | Cathedral profiles write recorded `(25,35)`; rescue profiles write `(35,26)`; both require matching map `0x01F1` |
 | Story counter / event flags | counter `0x603`; event buffer `0x603..0x802` | counter `0x228`; event buffer `0x228..0x427` | Default preservation; experimental exceptions | Cathedral/rescue own recorded checkpoint/pickup bits; separate cat/candy and Silver Points profiles own their narrow histories/resource byte; story-history profiles set admitted chest and Truce Inn bits on a sidecar-backed return; story-crossing profiles also move the counter (`0x33`/`0x34`/`0x37`) and admitted Arris Dome bits; no whole-buffer mapping |
@@ -386,8 +386,8 @@ template are 2300 A.D. world saves (map `0x1F2`) at counter `0x33`, `0x34` or
 | Story counter | event `0x000` (`0x603`) | event `0x000` (`0x228`) | Value from the source; `0x33`, `0x34`, `0x37` only; never falls |
 | Arris Dome bits | `0x0A4&01/20/40`, `0x0EC&01/20/40` | same events | `&01` bits set-only; console toggles `0x0A4&20/40` are values |
 | Chests in the window | stage 1a `0x00E&E0`, `0x01B&01` | same | As stage 1a |
-| Bike Key | `D5` at the lowest bag index the ordinary plan leaves empty | `5006` in the next empty key entry from `0x0BB4` | Gain of one only; other keys stay with the template and must equal the ancestor's |
-| Location tuples | `0x5F3`, `0x5F8`, `0x5FD` | `0x428`, `0x42E`, `0x434` | All three copied from the source |
+| Bike Key | `D5` at the lowest bag index the ordinary plan leaves empty | `5006` in the next empty key entry from `0x0BB4`; a full or holed key list rejects | Gain of one only; other keys stay with the template and must equal the ancestor's |
+| Location tuples | `0x5F3`, `0x5F8`, `0x5FD` | `0x428`, `0x42E`, `0x434` | All three copied from the source; only the primary is validated (`0x1F2`, template equal to the ancestor); secondary and tertiary (the last field, e.g. `0x0D6`) are unchecked |
 | DS world copies | none | `0x2052..0x2055` | Primary X×8, Y×8 |
 
 The roster and joined mask are never written and must equal the ancestor's.

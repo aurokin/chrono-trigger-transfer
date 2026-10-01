@@ -259,8 +259,11 @@ def check_join(source: StoryRecord, template: StoryRecord, table: AdmissionTable
 
 
 VERDICT_RULE: Final[str] = (
-    "general return rule (design section 5, step 3): fork check, story counter, world "
-    "saves and admitted event changes; stage scopes are not applied, see stage_1_scope"
+    "general return rule (design section 5, step 3) under the packaged admission table "
+    "(admission_table_version; from version 3 it admits the stage-2a counter and Arris Dome "
+    "entries): fork check, story counter, world saves and admitted event changes. No profile "
+    "or stage scope is applied, so admissible does not mean the active profile writes the "
+    "change; see stage_1_scope and the plan's story_history issues"
 )
 
 

@@ -25,14 +25,15 @@ EXCLUDED_EVENTS: Final[frozenset[int]] = frozenset((0x1EE,))
 # Field-save latch, song latch and prison countdown: 0 in every census world save.
 WORLD_SAVE_ZERO_EVENTS: Final[tuple[int, ...]] = (0x1CF, 0x1ED, 0x197)
 WORLD_MAP_IDS: Final[range] = range(0x1F0, 0x200)
-# DS world working copies (entrance X*8, Y*8 as u16le) and mode bytes as (offset, mask,
-# value); the entrance copies follow the primary tile. Only bit 7 of 0x2129 is tested: it is
-# set at field saves, and public-corpus world saves hold 0x01 (story_stage2_prereq_findings).
+# DS world working copies (entrance X*8, Y*8 as u16le) and mode bytes with the values a
+# world save may hold; the entrance copies follow the primary tile. 0x2129 has bit 7 set at
+# field saves; census world saves hold 0x00 and public-corpus world saves 0x01
+# (story_stage2_prereq_findings), so exactly those two values pass.
 DS_ENTRANCE_OFFSET: Final[int] = 0x2052
-DS_MODE_BYTES: Final[tuple[tuple[int, int, int], ...]] = (
-    (0x204A, 0xFF, 5),
-    (0x2050, 0xFF, 0),
-    (0x2129, 0x80, 0),
+DS_MODE_BYTES: Final[tuple[tuple[int, tuple[int, ...]], ...]] = (
+    (0x204A, (5,)),
+    (0x2050, (0,)),
+    (0x2129, (0x00, 0x01)),
 )
 DS_WORLD_SIZE: Final[int] = 4 + len(DS_MODE_BYTES)
 
@@ -150,7 +151,7 @@ def _ds_world(slot: bytes) -> DsWorldState:
     return DsWorldState(
         int.from_bytes(slot[DS_ENTRANCE_OFFSET : DS_ENTRANCE_OFFSET + 2], "little"),
         int.from_bytes(slot[DS_ENTRANCE_OFFSET + 2 : DS_ENTRANCE_OFFSET + 4], "little"),
-        tuple(slot[offset] for offset, _, _ in DS_MODE_BYTES),
+        tuple(slot[offset] for offset, _ in DS_MODE_BYTES),
     )
 
 
@@ -216,17 +217,17 @@ def world_save_problems(record: StoryRecord) -> tuple[str, ...]:
     if world is None:
         return tuple(problems)
     expected = (
-        (f"0x{DS_ENTRANCE_OFFSET:X}", world.entrance_x8, primary.x * 8),
-        (f"0x{DS_ENTRANCE_OFFSET + 2:X}", world.entrance_y8, primary.y * 8),
+        (f"0x{DS_ENTRANCE_OFFSET:X}", world.entrance_x8, (primary.x * 8,)),
+        (f"0x{DS_ENTRANCE_OFFSET + 2:X}", world.entrance_y8, (primary.y * 8,)),
         *(
-            (f"0x{offset:X}" + ("" if mask == 0xFF else f"&{mask:02X}"), actual & mask, wanted)
-            for (offset, mask, wanted), actual in zip(DS_MODE_BYTES, world.modes, strict=True)
+            (f"0x{offset:X}", actual, allowed)
+            for (offset, allowed), actual in zip(DS_MODE_BYTES, world.modes, strict=True)
         ),
     )
     problems.extend(
-        f"DS {label} is {actual}, not {wanted}"
-        for label, actual, wanted in expected
-        if actual != wanted
+        f"DS {label} is {actual}, not {' or '.join(map(str, allowed))}"
+        for label, actual, allowed in expected
+        if actual not in allowed
     )
     return tuple(problems)
 

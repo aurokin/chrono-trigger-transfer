@@ -176,8 +176,8 @@ has `field`, slot `offset`, event `index` (`null` for non-event writes), and the
 
 - `world_save`: the per-platform world-save test for source and template. It
   requires a primary map in `0x1F0..0x1FF` and events `0x1CF`, `0x1ED` and
-  `0x197` at 0; DS also needs `0x204A=5`, `0x2050=0`, bit 7 of `0x2129` clear
-  (it is set at field saves; other bits may be set at world saves) and
+  `0x197` at 0; DS also needs `0x204A=5`, `0x2050=0`, `0x2129` equal to `0x00`
+  or `0x01` (the values observed at world saves; field saves set bit 7) and
   `0x2052..0x2055` equal to the primary X×8, Y×8. `problems` names each failed
   condition.
 - `join`: whether source and template are story-equivalent (first hop). The
@@ -199,8 +199,11 @@ has `field`, slot `offset`, event `index` (`null` for non-event writes), and the
     admission verdict.
   - `fields_changed` names roster, keys or location fields that moved.
   - `verdict` is `no_change`, `admissible` or `rejected`, with `reasons`. As
-    `verdict_rule` states, it applies the design's general return rule and no
-    stage scope.
+    `verdict_rule` states, it applies the design's general return rule under the
+    packaged admission table and no profile or stage scope. Under table version 3
+    a stage-2a change (counter or Arris Dome bits) can read `admissible` even when
+    the active profile rejects it; the plan's `story_history` issues are
+    authoritative for what is written.
   - `stage_1_scope` flags what the narrower stage 1 would forbid: a changed
     counter, roster, joined mask, keys or primary map, and non-history events.
     `within_scope` is true when none applies.
@@ -749,7 +752,10 @@ On a return they write, from the source:
 - the Bike Key gain: DS `0x5006` in the next empty key entry, or SNES `0xD5` at
   the lowest bag index the ordinary inventory leaves empty;
 - the primary, secondary and tertiary location tuples, and on DS the world
-  copies `0x2052..0x2055` (primary X×8, Y×8).
+  copies `0x2052..0x2055` (primary X×8, Y×8). Only the primary tuple is
+  validated (map `0x1F2`; on the template, equal to the ancestor's). The
+  secondary and tertiary tuples hold the last field (`0x0D6`, Arris Dome, at
+  native window saves) and are copied unchecked.
 
 Event bytes are merged as `(template & ~c) | (source & c)`, with `c` the bits
 the source changed since the ancestor; a console toggled back therefore
@@ -773,9 +779,12 @@ conversion is also rejected when:
 - **magic access:** event `0x1E0` differs between ancestor, source and
   template, or the tech plan would write another value there;
 - **keys:** the source keys are not the ancestor's plus at most one Bike Key
-  (count 1), or the template has no free position for it;
-- **two-way rule:** on the source, the template or the planned output, the Bike
-  Key is held without counter `0x37` or the reverse, or the Seed is held.
+  (count 1), or the template has no free position for it. A DS key list that is
+  full or has an empty entry before a used one is refused, because the game's
+  handling of such a hole is unverified;
+- **two-way rule:** on the source, the template, the ancestor or the planned
+  output, the Bike Key is held without counter `0x37` or the reverse, or the
+  Seed is held.
 
 Loss stripping is exact. The ordinary player guard still rejects every loss
 except the one the Bike Key write replaces: `key_item[0x5006]` (DS source) or

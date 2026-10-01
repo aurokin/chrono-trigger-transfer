@@ -33,6 +33,7 @@ from saveconv.games.chrono_trigger.planners.player_state_guard import player_tra
 from saveconv.games.chrono_trigger.planners.story_crossing import (
     CROSSING_GROUP,
     CROSSING_STORY_NOTE,
+    accepted_key_entry,
     crossing_plan,
     hop_failures,
     return_failures,
@@ -148,20 +149,21 @@ def _return_plan(
     ancestor, source, template = hop
     crossing = profile.can_write(CROSSING_GROUP)
     # An accepted Bike Key gain replaces its key loss before the player guard runs.
-    guarded = (
-        without_bike_key_loss(plan, ancestor, source, template, template_slot) if crossing else plan
+    key_entry = (
+        accepted_key_entry(plan, ancestor, source, template, template_slot) if crossing else None
     )
+    guarded = without_bike_key_loss(plan, source.format_id, key_entry)
     reasons = [*_player(guarded, target, profile), *records]
     if forked:
         reasons.append("template differs from the recorded origin (fork)")
     reasons.extend(_delta_failures(ancestor, source, template, table, crossing=crossing))
     if crossing:
-        reasons.extend(return_failures(plan, ancestor, source, template, template_slot))
+        reasons.extend(return_failures(plan, ancestor, source, template, template_slot, key_entry))
     if reasons:
         return _rejected(plan, reasons)
     planned = _delta_plan(plan, ancestor, source, template, crossing=crossing)
     if crossing:
-        return crossing_plan(planned, ancestor, source, template, template_slot)
+        return crossing_plan(planned, source, template, key_entry)
     return planned
 
 

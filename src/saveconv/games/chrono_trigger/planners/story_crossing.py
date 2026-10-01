@@ -55,10 +55,29 @@ DS_WINDOW_BYTES: Final[dict[int, int]] = {
     0x2166: 0x07,
 }
 _KEY_FEATURE: Final[str] = "canonical.inventory.key_item"
-# Template-preservation notes the location writes make obsolete.
-_LOCATION_NOTES: Final[tuple[str, ...]] = (
-    "canonical.progress.position",
-    "canonical.progress.world",
+# The (field, message) of each ordinary-plan note that the location writes make obsolete;
+# any other note on these fields stays.
+_LOCATION_NOTES: Final[frozenset[tuple[str, str]]] = frozenset(
+    {
+        (
+            "canonical.progress.position",
+            "position mapping not implemented; preserving target template value",
+        ),
+        (
+            "canonical.progress.world",
+            "world/map word still carries unresolved era semantics; preserving target",
+        ),
+        (
+            "canonical.progress.position",
+            "reverse SNES planning does not own position writes; keep spawn/location bytes "
+            "from the chosen SNES template",
+        ),
+        (
+            "canonical.progress.world",
+            "reverse SNES planning does not own map/world writes; keep world/map bytes from "
+            "the chosen SNES template until CT-012 evidence is strong enough",
+        ),
+    }
 )
 _LENGTHS: Final[dict[str, int]] = {"u8": 1, "u16le": 2}
 CROSSING_STORY_NOTE: Final[str] = (
@@ -173,19 +192,20 @@ def _key_entry(index: int) -> int:
 
 
 def _key_position(plan: ConversionPlan, template: StoryRecord, template_slot: bytes) -> int | None:
-    """Entry for a Bike Key: the next empty DS key entry, or the lowest SNES bag index whose
-    planned source-inventory ID is 0."""
+    """Entry for a Bike Key: the DS entry after the last key (None when the list is full or
+    has a hole), or the lowest SNES bag index whose planned source-inventory ID is 0."""
 
     if template.format_id == "ds-raw":
-        # ID (u16) and count are zero; the opaque fourth byte stays with the template.
-        return next(
-            (
-                index
-                for index in range(KEY_ITEMS_MAX)
-                if not any(template_slot[_key_entry(index) : _key_entry(index) + 3])
-            ),
-            None,
-        )
+        # An entry is used when its ID (u16) or count is set; the opaque fourth byte stays.
+        used = [
+            any(template_slot[_key_entry(index) : _key_entry(index) + 3])
+            for index in range(KEY_ITEMS_MAX)
+        ]
+        if all(used):
+            return None
+        first = used.index(False)
+        # How the game treats a hole in the key list is unverified: fail closed.
+        return None if any(used[first:]) else first
     planned = {w.field: w.value_preview for w in plan.writes if w.planner == "inventory"}
     return next(
         (
@@ -217,7 +237,10 @@ def key_failure(
             f"ancestor's {_describe(ancestor.keys)} plus one Bike Key"
         )
     if _key_position(plan, template, template_slot) is None:
-        return "key change not admitted: no free key position for the Bike Key"
+        return (
+            "key change not admitted: no free key position for the Bike Key "
+            "(a full or holed DS key list, or a full SNES bag)"
+        )
     return None
 
 
@@ -225,35 +248,37 @@ def _describe(keys: Sequence[tuple[int, int]]) -> str:
     return "[" + ", ".join(f"0x{item_id:X}x{count}" for item_id, count in keys) + "]"
 
 
-def _gains_bike_key(
+def accepted_key_entry(
     plan: ConversionPlan,
     ancestor: StoryRecord,
     source: StoryRecord,
     template: StoryRecord,
     template_slot: bytes,
-) -> bool:
-    return source.keys != ancestor.keys and (
-        key_failure(plan, ancestor, source, template, template_slot) is None
-    )
+) -> int | None:
+    """The template entry for an accepted Bike Key gain, or None when the source gains no key
+    or W6 rejects the gain. Returns compute this once; the loss strip, the W10 output check
+    and the key write all use it."""
+
+    if source.keys == ancestor.keys:
+        return None
+    if key_failure(plan, ancestor, source, template, template_slot) is not None:
+        return None
+    return _key_position(plan, template, template_slot)
 
 
 def without_bike_key_loss(
-    plan: ConversionPlan,
-    ancestor: StoryRecord,
-    source: StoryRecord,
-    template: StoryRecord,
-    template_slot: bytes,
+    plan: ConversionPlan, source_format: StoryFormat, key_entry: int | None
 ) -> ConversionPlan:
     """Drop the single source-inventory loss an accepted Bike Key gain replaces.
 
     Only a loss equal in every property to the one ``_key_losses`` reports for a Bike Key
     count of 1 is removed; every other loss stays, so the player guard still rejects it.
-    Returns only (delta mode) call this.
+    Returns only (delta mode) call this, with ``accepted_key_entry``.
     """
 
-    if not _gains_bike_key(plan, ancestor, source, template, template_slot):
+    if key_entry is None:
         return plan
-    key_id = BIKE_KEY if source.format_id == "ds-raw" else _SNES_BIKE_KEY
+    key_id = BIKE_KEY if source_format == "ds-raw" else _SNES_BIKE_KEY
     stripped = PlanLoss(
         field=f"{_KEY_FEATURE}[0x{key_id:X}]",
         class_="lossy",
@@ -271,10 +296,13 @@ def return_failures(
     source: StoryRecord,
     template: StoryRecord,
     template_slot: bytes,
+    key_entry: int | None,
 ) -> list[str]:
-    """W2 on the ancestor and the counter regression, D7, W5, W6, W8 and W10 on the output."""
+    """W2 on the ancestor and the counter regression, D7, W5, W6, W8, and W10 on the
+    ancestor and the planned output."""
 
     reasons = _window_failures((("ancestor", ancestor),))
+    reasons.extend(_two_way_failures("ancestor", ancestor.events[_COUNTER], _key_ids(ancestor)))
     before, after = ancestor.events[_COUNTER], source.events[_COUNTER]
     if after < before:
         reasons.append(f"story counter fell from 0x{before:02X} to 0x{after:02X}")
@@ -306,7 +334,7 @@ def return_failures(
         reasons.append("template location differs from the ancestor")
     changed = ancestor.events[_COUNTER] ^ source.events[_COUNTER]
     counter = (template.events[_COUNTER] & ~changed) | (source.events[_COUNTER] & changed)
-    gained = [BIKE_KEY] if _gains_bike_key(plan, ancestor, source, template, template_slot) else []
+    gained = [] if key_entry is None else [BIKE_KEY]
     reasons.extend(_two_way_failures("planned output", counter, [*_key_ids(template), *gained]))
     return reasons
 
@@ -359,11 +387,7 @@ def _location_writes(source: StoryRecord, template_format: StoryFormat) -> list[
 
 
 def crossing_plan(
-    plan: ConversionPlan,
-    ancestor: StoryRecord,
-    source: StoryRecord,
-    template: StoryRecord,
-    template_slot: bytes,
+    plan: ConversionPlan, source: StoryRecord, template: StoryRecord, key_entry: int | None
 ) -> ConversionPlan:
     """Add the Bike Key, location and DS world-copy writes of an accepted return.
 
@@ -375,13 +399,11 @@ def crossing_plan(
     features = [
         feature
         for feature in plan.preserved_target_features
-        if feature.field not in _LOCATION_NOTES
+        if (feature.field, feature.reason) not in _LOCATION_NOTES
     ]
     replaced: set[str] = set()
-    if _gains_bike_key(plan, ancestor, source, template, template_slot):
-        index = _key_position(plan, template, template_slot)
-        assert index is not None  # key_failure checked the position
-        key_writes = _bike_key_writes(template.format_id, index)
+    if key_entry is not None:
+        key_writes = _bike_key_writes(template.format_id, key_entry)
         replaced = {write.field for write in key_writes}
         writes.extend(key_writes)
         features = [feature for feature in features if feature.field != _KEY_FEATURE]
@@ -393,7 +415,7 @@ def crossing_plan(
                 "platform, carried by the story crossing",
             )
         )
-    stripped = without_bike_key_loss(plan, ancestor, source, template, template_slot)
+    stripped = without_bike_key_loss(plan, source.format_id, key_entry)
     return replace(
         stripped,
         owned_field_groups=(*plan.owned_field_groups, CROSSING_GROUP),
@@ -401,6 +423,8 @@ def crossing_plan(
             *(w for w in plan.writes if not (w.planner == "inventory" and w.field in replaced)),
             *writes,
         ),
-        issues=tuple(issue for issue in plan.issues if issue.field not in _LOCATION_NOTES),
+        issues=tuple(
+            issue for issue in plan.issues if (issue.field, issue.message) not in _LOCATION_NOTES
+        ),
         preserved_target_features=tuple(features),
     )

@@ -1089,7 +1089,7 @@
             },
             "verdict_rule": {
               "type": "string",
-              "description": "States that verdict applies the design's general return rule, not a stage scope."
+              "description": "States that verdict applies the design's general return rule under the packaged admission table, not the active profile's or a stage's scope; admissible does not mean the active profile writes the change."
             },
             "verdict": {
               "type": [

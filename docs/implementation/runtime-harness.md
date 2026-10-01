@@ -182,6 +182,17 @@ save.
 
 ## Evidence guarantees
 
+- **Sessions are evidence.** Keep every session directory: its saves, frozen
+  copies, captures, screenshots, `actions.jsonl`, logs and `session.json` are
+  what later analysis and retesting use instead of replaying the game. Never
+  delete one, including a session whose launch was refused or whose run was
+  abandoned; retry under a new session name and record why.
+- **One session per process.** Every command that reaches an emulator first
+  checks that the session's own recorded process is alive and is its RetroArch
+  (`require_own_process`). Ports are reused over time, so without this a
+  session whose launch was refused could drive another session's game while
+  logging the inputs to itself, as happened once on October 1. `reload` also
+  refuses a busy port before creating the child session.
 - **Isolation.** Every directory setting points inside the session, and bundled
   asset extraction, history and playlists are disabled. Pacing settings are
   pinned to the September 28–29 qualified values. Hotkeys are unbound: fast

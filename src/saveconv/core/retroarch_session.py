@@ -213,6 +213,13 @@ class Session:
         return self.root / PROCESS_FILE
 
     def client(self) -> RetroArchClient:
+        """A control client for this session's own running RetroArch.
+
+        Ports are shared between sessions over time. If this session's launch was
+        refused because another session still held the port, commands sent to the
+        port would drive that other game while being logged here.
+        """
+        require_own_process(self)
         return RetroArchClient(self.port)
 
 
@@ -367,6 +374,29 @@ def _process_record(session: Session) -> dict[str, object] | None:
 def owns_process(session: Session, pid: int) -> bool:
     command = _command_line(pid)
     return command is not None and str(session.config) in command
+
+
+# (config path, pid) pairs whose ownership ``ps`` already confirmed; a pid stays its
+# session's until it exits, which the cheap liveness check catches.
+_OWNED: set[tuple[str, int]] = set()
+
+
+def require_own_process(session: Session) -> None:
+    """Refuse control unless this session's recorded process is alive and its own."""
+    record = _process_record(session)
+    if record is None:
+        raise SessionError(
+            f"{session.root.name} has no running process; port {session.port} may belong "
+            "to another session"
+        )
+    pid = cast(int, record["pid"])
+    if not _alive(pid):
+        raise SessionError(f"{session.root.name}'s process {pid} has exited; reap it")
+    key = (str(session.config), pid)
+    if key not in _OWNED:
+        if not owns_process(session, pid):
+            raise SessionError(f"pid {pid} is not {session.root.name}'s RetroArch")
+        _OWNED.add(key)
 
 
 def process_state(session: Session) -> dict[str, object]:
@@ -634,14 +664,16 @@ def stop(session: Session, *, timeout: float = 10.0) -> dict[str, object]:
     if _alive(pid) and not owns_process(session, pid):
         raise SessionError(f"pid {pid} is alive but is not this session's RetroArch")
     control: list[str] = []
-    client = session.client()
-    for action in (client.save_files, client.pause, client.clear_input):
-        try:
-            action()
-        except RuntimeControlError as error:
-            control.append(str(error))
     if _alive(pid):
+        client = session.client()
+        for action in (client.save_files, client.pause, client.clear_input):
+            try:
+                action()
+            except RuntimeControlError as error:
+                control.append(str(error))
         os.kill(pid, signal.SIGTERM)
+    else:
+        control.append("process had already exited")
     exited = _wait_exit(pid, timeout)
     if not exited:
         raise SessionError(f"pid {pid} did not exit after SIGTERM")

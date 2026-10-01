@@ -28,6 +28,7 @@ from saveconv.core.retroarch_session import (
     frame_counter,
     launch,
     load_session,
+    port_is_free,
     process_state,
     sha256_file,
     step,
@@ -428,6 +429,9 @@ def reload(
         raise SessionError(f"frozen save {label} no longer matches its recorded hash")
     if process_state(parent)["record"] is not None:
         stop(parent)
+    # Refuse before creating the child, so a busy port leaves no half-made session.
+    if not port_is_free(parent.port):
+        raise SessionError(f"port {parent.port} is in use by another process; no session created")
     nav_rom = parent.record.get("nav_rom")
     child = new_session(
         root,

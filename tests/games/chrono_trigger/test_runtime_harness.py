@@ -249,6 +249,12 @@ def test_reload_starts_a_child_session_from_the_frozen_bytes(
     monkeypatch.setattr(harness, "stop", stop)
     monkeypatch.setattr(harness, "launch", launch)
     monkeypatch.setattr(harness, "boot", boot)
+    port_free = [True]
+
+    def free(_port: int) -> bool:
+        return port_free[0]
+
+    monkeypatch.setattr(harness, "port_is_free", free)
     result = harness.reload(parent, "saved", tmp_path / "child", 1)
     assert events == ["stop session", "launch child"]
     assert result["session"] == str((tmp_path / "child").resolve())
@@ -265,6 +271,11 @@ def test_reload_starts_a_child_session_from_the_frozen_bytes(
     harness.reload(parent, "saved", tmp_path / "child-2", 1)
     assert events[-1] == "launch child-2"
     assert harness.load(tmp_path / "child-2").record["nav_rom"] == str(tmp_path / "snes.sfc")
+    # Another process holding the port refuses before any child directory exists.
+    port_free[0] = False
+    with pytest.raises(SessionError, match="no session created"):
+        harness.reload(parent, "saved", tmp_path / "child-busy", 1)
+    assert not (tmp_path / "child-busy").exists()
     (parent.root / "frozen" / "saved.srm").write_bytes(b"tampered")
     with pytest.raises(SessionError, match="no longer matches"):
         harness.reload(parent, "saved", tmp_path / "child-3", 1)

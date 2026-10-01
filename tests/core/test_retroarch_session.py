@@ -327,6 +327,29 @@ def test_stop_terminates_only_the_owned_process(
         rs.stop(session)
 
 
+def test_client_refuses_a_session_without_its_own_live_process(
+    owned_process: tuple[Session, subprocess.Popen[bytes]],
+) -> None:
+    session, child = owned_process
+    # A refused launch leaves no record, while another session may hold the port.
+    record = session.process_file.read_text()
+    session.process_file.unlink()
+    with pytest.raises(SessionError, match="has no running process"):
+        session.client()
+    session.process_file.write_text(json.dumps({"pid": os.getpid(), "caffeinate_pid": 1}))
+    with pytest.raises(SessionError, match="is not session's RetroArch"):
+        session.client()
+    session.process_file.write_text(record)
+    assert session.client().port == session.port
+    assert session.client().port == session.port  # ownership is confirmed once per pid
+    child.kill()
+    child.wait()
+    with pytest.raises(SessionError, match="has exited"):
+        session.client()
+    outcome = rs.stop(session)
+    assert outcome["control_failures_before_stop"] == ["process had already exited"]
+
+
 def test_stop_refuses_a_foreign_live_pid(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     session = _session(tmp_path)
     session.process_file.write_text(json.dumps({"pid": os.getpid(), "caffeinate_pid": 1}))

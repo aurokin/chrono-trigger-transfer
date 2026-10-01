@@ -33,6 +33,7 @@ from saveconv.games.chrono_trigger.planners.ds_to_snes import (
     build_ds_to_snes_plan,
 )
 from saveconv.games.chrono_trigger.planners.sidecar_restore import apply_sidecar_restoration
+from saveconv.games.chrono_trigger.planners.story_history import apply_story_history
 from saveconv.games.chrono_trigger.sidecar_lineage import lineage_markers
 from saveconv.games.chrono_trigger.story_report import build_story_export, build_story_report
 from saveconv.games.chrono_trigger.writers.snes_slot_writer import SnesSlotWriter
@@ -270,8 +271,8 @@ class DsToSnesDirection:
 
         ``sidecar_entries`` must come from a sidecar already bound to this
         return trip; each entry is restored only into an existing planned write.
-        ``sidecar_story`` from the same sidecar only feeds the report-only
-        ``story`` section; it never changes the plan.
+        ``sidecar_story`` from the same sidecar feeds the ``story`` report section
+        and, for story_history profiles only, the story-history delta planner.
         """
 
         validate_snes_slot_index(target_slot)
@@ -282,13 +283,6 @@ class DsToSnesDirection:
             raise DsToSnesDirectionError("selected SNES target template slot is empty")
         target_ir = self._snes_adapter.extract_ir(target_file, target_slot)
         source_slot_bytes = extract_ds_slots(source_bytes)[source_slot].data
-        story = build_story_report(
-            source_slot=source_slot_bytes,
-            source_format="ds-raw",
-            template_slot=target_file.slots[target_slot].data,
-            template_format="snes-raw",
-            baseline=sidecar_story,
-        )
         plan = self.build_plan(
             source=source_ir,
             source_slot=source_slot,
@@ -297,6 +291,16 @@ class DsToSnesDirection:
             profile=profile,
             policy=policy,
         )
+        plan = apply_story_history(
+            plan,
+            source_slot=source_slot_bytes,
+            source_format="ds-raw",
+            template_slot=target_file.slots[target_slot].data,
+            template_format="snes-raw",
+            target=target_ir,
+            baseline=sidecar_story,
+            profile=profile,
+        )
         if sidecar_entries:
             plan = apply_sidecar_restoration(plan, source=source_ir, entries=sidecar_entries)
         resolved = resolve_conversion_plan(
@@ -304,6 +308,15 @@ class DsToSnesDirection:
             policy=policy,
             supplied_decisions=supplied_decisions,
             cli_overrides=cli_overrides,
+        )
+        story = build_story_report(
+            source_slot=source_slot_bytes,
+            source_format="ds-raw",
+            template_slot=target_file.slots[target_slot].data,
+            template_format="snes-raw",
+            baseline=sidecar_story,
+            stage="1a" if profile.can_write("story_history") else 0,
+            writes=tuple(write for write in resolved.writes if write.planner == "story_history"),
         )
         if dry_run:
             return DsToSnesExecution(
@@ -333,6 +346,7 @@ class DsToSnesDirection:
                 source_format="ds-raw",
                 output_slot=output_file.slots[target_slot].data,
                 output_format="snes-raw",
+                profile_id=profile.profile_id,
             ),
         )
 

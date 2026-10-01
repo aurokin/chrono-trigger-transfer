@@ -13,8 +13,9 @@ Read in order for a first conversion, or jump to:
 - [Restoration sidecars](#restoration-sidecars): lost values across return trips.
 - [Story transport report](#story-transport-report-stage-0): report-only story checks.
 - [Choose a catalog template](#rank-curated-ds-templates): optional forward automation.
-- [Source-exact inventory](#source-exact-ordinary-inventory-profiles) and
-  [experimental checkpoints](#opt-in-cathedral-checkpoint-profiles): narrower contracts.
+- [Source-exact inventory](#source-exact-ordinary-inventory-profiles),
+  [experimental checkpoints](#opt-in-cathedral-checkpoint-profiles) and
+  [experimental story history](#experimental-story-history-stage-1a): narrower contracts.
 - [Research and validation](#offline-inventory-fixture-validation): fixture checks and developer tools.
 
 ## Preview and write
@@ -155,10 +156,12 @@ these fields.
 Every `snes-to-ds`, `auto-snes-to-ds` and `ds-to-snes` report, dry runs
 included, has a `story` object. It is stage 0 of the
 [story-transport design](../research/story-transport-design.md#stages): checks
-are computed and printed, and **nothing is written**. `writes` is always
+are computed and printed, and **nothing is written**. `writes` is
 `none (stage 0)`, the plan gains no write, and output saves are byte-identical to
 a run without the section. Story, keys, roster and location still come from the
-template.
+template. Under the [story-history profiles](#experimental-story-history-stage-1a)
+`stage` is `1a` and `writes` lists the event bytes that planner wrote (`index`,
+`template` and `written` values); the checks below are unchanged.
 
 - `world_save`: the per-platform world-save test for source and template. It
   requires a primary map in `0x1F0..0x1FF` and events `0x1CF`, `0x1ED` and
@@ -199,20 +202,23 @@ template.
 
 Admission verdicts come from the
 [admission table](../../src/saveconv/data/story_admission_table.json): `admitted`,
-`nominated` (census evidence only), `value_not_observed`, `held` (the inferred
-prison bytes `0x190`, `0x191`, `0x199`), `scene` (never written) or `unlisted`. At
-stage 0 no entry is admitted, so any played event change reports `rejected`. That
-verdict only describes what a later stage would do.
+`nominated` (census or static evidence only), `value_not_observed`, `held` (the
+inferred prison bytes `0x190`, `0x191`, `0x199`), `scene` (never written) or
+`unlisted`. Table version 2 has one pickup entry per chest record and admits only
+the stage 1a bits: chests 9, 24, 28, 30, 109, 110, 111, 208, 235 and 246 and the
+Truce Inn flags `0x144&04/08/10/20`. Under default profiles the verdicts only
+describe what the story-history profiles would accept.
 
-A sidecar is still written only when the conversion captures restorable values or
-replaces an older sidecar. Its version 2 `story` object holds the output's story
-record (the ancestor), the source's full record (the origin) and the origin's
-settled-slot hash. The hash covers the whole slot except save count and timer,
-plus SNES `0x5AD` and the DS in-slot checksum, timer mirror and battle RNG index
-`0xD57`.
+Default profiles still write a sidecar only when the conversion captures
+restorable values or replaces an older sidecar. Story-history profiles always
+write one on a real write. Its version 2 `story` object holds the output's story
+record (the ancestor), the source's full record (the origin), the origin's
+settled-slot hash and the writing `profile_id`. The hash covers the whole slot
+except save count and timer, plus SNES `0x5AD` and the DS in-slot checksum, timer
+mirror and battle RNG index `0xD57`.
 
-Known stage-0 limitation: ancestor sidecars are not emitted on every write. A
-conversion with no restorable captures writes no sidecar, so it leaves no
+Known limitation for default profiles: ancestor sidecars are not emitted on every
+write. A conversion with no restorable captures writes no sidecar, so it leaves no
 ancestor. Its return trip then reports only the join, and the delta stays
 `no_ancestor`.
 
@@ -622,6 +628,78 @@ saved inside the fair, or an incomplete player-state transfer. It cannot be
 combined with checkpoint, cat/candy or Silver Points profiles; Silver Points and
 story stay with the template. See the
 [mapping matrix](../overview/mapping-matrix.md#experimental-household).
+
+## Experimental story history (stage 1a)
+
+`chrono_trigger.ds.story_history_experimental` and
+`chrono_trigger.snes.story_history_experimental` are experimental and unadvertised:
+no converted gameplay has exercised a story-history write yet (see the
+[stage 1a plan](../research/story-stage1-plan.md#3-gameplay-gate-the-entry-to-1b-and-stage-2)).
+They are the source-exact inventory profiles plus `story_history`, and are
+offered by `snes-to-ds` and `ds-to-snes` with an explicit template, not by
+`auto-snes-to-ds`. The only story bits they can write are the admitted chest bits
+(chests 9, 24, 28, 30, 109, 110, 111, 208, 235 and 246) and the Truce Inn
+(600 A.D.) NPC flags `0x144&04/08/10/20`. Counter, roster, joined mask, keys,
+location, inn, fair, tally and every other event stay with the template.
+
+A switch is two conversions with the same pair of saves:
+
+1. **First hop (anchor).** No story sidecar is located, so nothing story-related
+   is written. Source and template must be story-equivalent apart from nominated
+   history: equal roster, joined mask, keys and primary location tuple, both
+   world saves, and no other event difference. They must also be byte-equal on
+   every pickup byte (`0x001..0x020`, `0x1D3`) and on the admitted `0x144` bits.
+   The plan warns `no story sidecar: treated as a first hop`. The write always
+   emits `<--out name>.saveconv.sidecar.json` with the story ancestor and the
+   profile ID.
+2. **Return (delta).** Play on the other platform, make a world save, then convert
+   back with the other story-history profile onto the **same original save** as
+   template, with the sidecar beside the source or passed by `--sidecar-in`. The
+   bits the source set since the ancestor are OR-ed into the template; nothing is
+   cleared or copied as a whole byte. The location stays where the template was
+   saved.
+
+The whole conversion is rejected, with every reason in the report and CLI error,
+when:
+
+- the profile also owns checkpoint, cat/candy, Silver Points or household
+  transfer, or the ordinary player-state transfer is incomplete or lossy (for
+  example DS play time above the SNES limit);
+- either save fails the world-save test (a save-point or field save) or has an
+  unreadable key bag;
+- on a first hop, the pair is not story-equivalent, or differs in any pickup
+  byte or admitted flag in either direction;
+- on a return, the sidecar story is unreadable, was not written by a
+  story-history hop (another profile, or an older sidecar without `profile_id`),
+  or describes another platform; the template differs from the recorded origin
+  (a fork: any grinding, shopping or story change on the original save, or another
+  save); the source changed the counter, roster, joined mask, keys, primary map
+  or any story event; the template disagrees with the ancestor on a pickup byte or
+  admitted flag; any changed bit is not admitted (an inn rest, a fair choice, a
+  `0x1D3` pickup or any other chest); or an admitted bit was cleared.
+
+Sidecar rules for these profiles: `--sidecar off` is refused, and a located
+sidecar that does not bind (another game, platform, slot or an earlier lineage)
+or has no story record is an error instead of being ignored. Dry runs write no
+sidecar.
+
+User-facing risks:
+
+- **Lost sidecar.** A save that comes back without its sidecar is treated as a
+  first hop. If the player opened an admitted chest or set a Truce Inn flag on the
+  other platform, the pickup check rejects the conversion and asks for the
+  sidecar. If the player changed only non-admitted history, such as an inn rest or
+  a fair choice, that history is silently replaced by the template's; the
+  first-hop warning is the only signal. Keep each sidecar beside its save.
+- **Narrow returns.** Any return with an inn rest, a non-admitted chest, a
+  `0x1D3` pickup or a story step is rejected.
+- **Unverified writers.** Two SNES graphics stores (`C303F2`, `C304D3`) were not
+  resolved statically; stage 1a limits exposure to the ten admitted chests.
+- **DS-only state.** Minimap, bestiary and DS locals stay stale, as with every
+  profile.
+
+See the [mapping matrix](../overview/mapping-matrix.md#experimental-story-history)
+and the [stage 1a evidence](../../data/story_stage1_admission_evidence.json).
 
 ## Offline inventory fixture validation
 

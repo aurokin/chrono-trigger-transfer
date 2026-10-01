@@ -376,7 +376,12 @@ def build_parser(
     )
     auto_snes_to_ds.add_argument(
         "--target-profile",
-        choices=[profile.profile_id for profile in available_target_profiles()],
+        # Story-history profiles need a chosen template and its sidecar; never auto-select.
+        choices=[
+            profile.profile_id
+            for profile in available_target_profiles()
+            if not profile.can_write("story_history")
+        ],
         help=(
             "Maintenance/debug capability-profile override. Defaults to "
             "chrono_trigger.ds.default, which uses the standard migration write "

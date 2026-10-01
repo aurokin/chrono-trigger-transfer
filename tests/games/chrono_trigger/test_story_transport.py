@@ -2,10 +2,14 @@
 
 from __future__ import annotations
 
+import json
 from dataclasses import replace
+from importlib.resources import files
+from typing import cast
 
 import pytest
 
+from saveconv.core.plans.conversion_plan import PatchWrite
 from saveconv.core.sidecars.document import SidecarStory, UnreadableSidecarStory
 from saveconv.games.chrono_trigger.adapters import ds, snes
 from saveconv.games.chrono_trigger.inventory_layout import KEY_ITEMS_OFFSET
@@ -178,10 +182,59 @@ def test_settled_hash_ignores_only_re_save_fields(
     assert settled_slot_sha256(_with(slot, story_offset, 0x11), format_id) != settled
 
 
-def test_packaged_admission_table_nominates_only_and_holds_prison_bytes() -> None:
+def _table_document() -> dict[str, object]:
+    path = files("saveconv.data").joinpath("story_admission_table.json")
+    return cast(dict[str, object], json.loads(path.read_text(encoding="utf-8")))
+
+
+def test_packaged_table_has_one_pickup_entry_per_chest_at_its_rule_bit() -> None:
+    document = _table_document()
+    entries = cast(list[dict[str, object]], document["entries"])
+    chests = {
+        cast(int, entry["chest_index"]): (
+            int(cast(str, entry["index"]), 16),
+            int(cast(str, entry["mask"]), 16),
+        )
+        for entry in entries
+        if "chest_index" in entry
+    }
+
+    assert (document["version"], _TABLE.version) == (2, 2)
+    assert sorted(chests) == list(range(249))
+    for chest, (index, mask) in chests.items():
+        assert (index, mask) == (1 + (chest >> 3), 1 << (chest & 7))
+        assert {entry.entry_class for entry in _TABLE.covering(index, mask)} == {"pickup"}
+
+
+def test_packaged_table_admits_exactly_the_stage_1a_bits_as_bitfields() -> None:
+    admitted = {
+        (entry.index, entry.mask) for entry in _TABLE.entries if entry.admission == "admitted"
+    }
+    chests = (9, 24, 28, 30, 109, 110, 111, 208, 235, 246)
+
+    assert admitted == {(1 + (chest >> 3), 1 << (chest & 7)) for chest in chests} | {
+        (0x144, 0x04),
+        (0x144, 0x08),
+        (0x144, 0x10),
+        (0x144, 0x20),
+    }
+    assert all(
+        entry.merge == "bitfield" for entry in _TABLE.entries if entry.admission == "admitted"
+    )
+    assert _TABLE.admitted_bits(0x004) == 0x51
+    assert _TABLE.admitted_bits(0x144) == 0x3C
+    assert _TABLE.admitted_bits(0x054) == 0
+
+
+def test_packaged_table_entries_never_overlap_and_hold_prison_bytes() -> None:
+    for index in {entry.index for entry in _TABLE.entries}:
+        masks = [entry.mask for entry in _TABLE.entries if entry.index == index]
+        union = 0
+        for mask in masks:
+            assert not union & mask, f"0x{index:03X}"
+            union |= mask
     admissions = {(entry.index, entry.admission) for entry in _TABLE.entries}
 
-    assert not any(entry.admission == "admitted" for entry in _TABLE.entries)
     assert {(0x190, "held"), (0x191, "held"), (0x199, "held")} <= admissions
     assert {entry.index for entry in _TABLE.entries if entry.admission == "never"} == {
         0x0F3,
@@ -200,6 +253,7 @@ def _entry(mask: int, admission: str, observed: tuple[int, ...] = (0, 1)) -> Adm
                 {
                     "index": "0x010",
                     "mask": f"0x{mask:02X}",
+                    "merge": "value",
                     "class": "history",
                     "admission": admission,
                     "observed": [f"0x{value:02X}" for value in observed],
@@ -249,6 +303,13 @@ _MALFORMED_TABLES: list[tuple[object, str]] = [
     ({"version": 1, "entries": [{"observed": []}]}, "mask must be a hex string"),
     (
         {"version": 1, "entries": [{"observed": [], "mask": "0x1", "index": "0"}]},
+        "merge must be one of",
+    ),
+    (
+        {
+            "version": 1,
+            "entries": [{"observed": [], "mask": "0x1", "index": "0", "merge": "bitfield"}],
+        },
         "class must be one of",
     ),
 ]
@@ -338,6 +399,7 @@ def _story(source: bytes, output: bytes, source_format: StoryFormat = "ds-raw") 
         source_format=source_format,
         output_slot=output,
         output_format=output_format,
+        profile_id="chrono_trigger.snes.default",
     )
 
 
@@ -488,3 +550,30 @@ def test_story_export_records_the_written_ancestor_and_the_source_origin() -> No
     assert story.ancestor == record_regions(extract_story_record(output, "snes-raw"))
     assert story.origin == record_regions(extract_story_record(source, "ds-raw"))
     assert story.origin_settled_sha256 == settled_slot_sha256(source, "ds-raw")
+    assert story.profile_id == "chrono_trigger.snes.default"
+
+
+def test_stage_1a_report_lists_story_history_writes_against_the_template() -> None:
+    template = _ds_slot(events={0x004: 0x01})
+    write = PatchWrite(
+        space="slot",
+        field="canonical.progress.story_state.events[0x004]",
+        offset=0x228 + 0x004,
+        length=1,
+        encoding="u8",
+        planner="story_history",
+        value_preview=0x11,
+    )
+
+    report = build_story_report(
+        source_slot=_snes_slot(events={0x004: 0x11}),
+        source_format="snes-raw",
+        template_slot=template,
+        template_format="ds-raw",
+        baseline=None,
+        stage="1a",
+        writes=(write,),
+    )
+
+    assert report["stage"] == "1a"
+    assert report["writes"] == [{"index": "0x004", "template": "0x01", "written": "0x11"}]

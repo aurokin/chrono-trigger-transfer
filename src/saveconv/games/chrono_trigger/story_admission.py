@@ -2,9 +2,10 @@
 
 The table (``saveconv/data/story_admission_table.json``) lists event index, bit
 mask, merge type, class, admission state and the values native census saves
-held under that mask. Census evidence only nominates an entry; stage 0 admits
-none, and the inferred prison bytes ``0x190``, ``0x191`` and ``0x199`` are held.
-Stage 0 writes nothing, so the merge type is recorded in the data but not parsed.
+held under that mask. Census evidence only nominates an entry. Version 2 (stage
+1a, docs/research/story-stage1-plan.md) admits ten chest bits and the four Truce
+Inn NPC flags ``0x144&04/08/10/20``; the inferred prison bytes ``0x190``,
+``0x191`` and ``0x199`` stay held.
 """
 
 from __future__ import annotations
@@ -17,6 +18,7 @@ from importlib.resources import files
 from typing import Final, Literal, cast
 
 type EntryClass = Literal["story", "history", "pickup", "scene"]
+type Merge = Literal["value", "bitfield"]
 type Admission = Literal["admitted", "nominated", "held", "never"]
 # Ordered from writable to least writable; a change takes its worst entry's verdict.
 type ChangeVerdict = Literal[
@@ -29,6 +31,7 @@ _CLASSES: Final[dict[str, EntryClass]] = {
     "pickup": "pickup",
     "scene": "scene",
 }
+_MERGES: Final[dict[str, Merge]] = {"value": "value", "bitfield": "bitfield"}
 _ADMISSIONS: Final[dict[str, Admission]] = {
     "admitted": "admitted",
     "nominated": "nominated",
@@ -51,6 +54,7 @@ class AdmissionEntry:
 
     index: int
     mask: int
+    merge: Merge
     entry_class: EntryClass
     admission: Admission
     observed: frozenset[int]
@@ -111,6 +115,15 @@ class AdmissionTable:
                 covered |= entry.mask
         return bits & ~covered == 0
 
+    def admitted_bits(self, index: int) -> int:
+        """Return the union of admitted masks at event ``index`` (0 when none is admitted)."""
+
+        bits = 0
+        for entry in self.entries:
+            if entry.index == index and entry.admission == "admitted":
+                bits |= entry.mask
+        return bits
+
     def pickups(self) -> tuple[AdmissionEntry, ...]:
         """Return the pickup entries used by the join recency check."""
 
@@ -142,6 +155,7 @@ def _entry(raw: object) -> AdmissionEntry:
     return AdmissionEntry(
         index=_hex(entry, "index"),
         mask=mask,
+        merge=_choice(entry, "merge", _MERGES),
         entry_class=_choice(entry, "class", _CLASSES),
         admission=_choice(entry, "admission", _ADMISSIONS),
         observed=frozenset(

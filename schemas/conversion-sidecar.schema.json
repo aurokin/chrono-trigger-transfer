@@ -112,7 +112,7 @@
         "object",
         "null"
       ],
-      "description": "Story-transport baseline of the export. Stage 0 only reports from it; it never causes a write. A missing or malformed story does not invalidate the document: entries still restore and the report marks the delta unreadable.",
+      "description": "Story-transport baseline of the export. Default profiles only report from it. A story_history_experimental return uses it as the ancestor for set-only writes of admitted chest bits and Truce Inn flags. A missing or malformed story does not invalidate the document: entries still restore and the report marks the delta unreadable.",
       "required": [
         "ancestor",
         "origin",
@@ -139,6 +139,14 @@
           "type": "string",
           "pattern": "^[0-9a-f]{64}$",
           "description": "SHA-256 of the whole source slot with save count and timer cleared, plus SNES 0x5AD and the DS in-slot checksum, timer mirror and battle RNG index 0xD57. A return trip compares it with its template slot (fork check)."
+        },
+        "profile_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "description": "Capability profile of the conversion that wrote this export. Absent in older version 2 documents, which read as null. A story_history return requires a profile ID ending .story_history_experimental."
         }
       },
       "additionalProperties": false

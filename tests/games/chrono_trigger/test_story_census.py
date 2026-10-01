@@ -10,13 +10,25 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+from dataclasses import replace
 from pathlib import Path
 from typing import TypedDict, cast
 
 import pytest
 
+from saveconv.core.plans.conversion_plan import ConversionPlan
+from saveconv.core.policies.mismatch_policy import compatible_policy
 from saveconv.core.sidecars.document import SidecarStory
 from saveconv.games.chrono_trigger.adapters import ds, snes
+from saveconv.games.chrono_trigger.directions.ds_to_snes import (
+    DsToSnesDirection,
+    get_write_target_profile,
+)
+from saveconv.games.chrono_trigger.directions.snes_to_ds import (
+    SnesToDsDirection,
+    get_target_profile,
+)
+from saveconv.games.chrono_trigger.planners.story_history import NO_SIDECAR_WARNING
 from saveconv.games.chrono_trigger.story_admission import load_admission_table
 from saveconv.games.chrono_trigger.story_report import (
     build_story_export,
@@ -125,11 +137,28 @@ _EXTRA_FILE_SHA256 = {
     "local-data/runtime-probe/switch-chain-20260930/inputs/snes-allslots-template.srm": (
         "9d41e4a92bcd9d4f1dfde2540c8e8d03b90f4895fba3cd75109977311ae5cf8f"
     ),
+    # Stage 1a replays (data/story_stage1_admission_evidence.json, offline_simulation_1a).
+    "local-data/runtime-probe/accessory-effect-20260930/inputs/snes-native-start.srm": (
+        "cf4faee0b372a0e01f29fd5349bc0b9227d7807b2231666c1eb48e643ba4f489"
+    ),
+    "local-data/runtime-probe/accessory-effect-20260930/inputs/ds-native-start.sav": (
+        "ce69db4af7f1d1e717f24da7dace609f9f7c1194bd3a7800297badf8a82bbd9b"
+    ),
+    "local-data/runtime-probe/accessory-effect-20260930/snes-n1/frozen/acquired.srm": (
+        "39ee026f2391489fbbd30090b1ba23a369af488b2fd764600595c57e6115fd2f"
+    ),
+    "local-data/runtime-probe/accessory-effect-20260930/ds-n1/frozen/acquired.sav": (
+        "a0c916f9d94fb8b1a9e6ccf9d96718f0b44d4d081371b81437aa5dc95fb4e1e6"
+    ),
+    "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d09/frozen/arris-bikekey.sav": (
+        "0474447b0aeecb15a2ca0c248c0cbc904703d545ed2be12bae199fbdee081d7a"
+    ),
 }
 
 
-def _slot(reference: str) -> tuple[StoryFormat, bytes]:
-    """Read ``local-data/...#slot`` (slot 1 when omitted), skipping when absent."""
+def _file(reference: str) -> tuple[bytes, int]:
+    """Read the whole file of ``local-data/...#slot`` and the 0-based slot (slot 1 when
+    omitted), skipping when absent."""
 
     path, _, number = reference.partition("#")
     file = _LOCAL_DATA / Path(path).relative_to("local-data")
@@ -139,7 +168,14 @@ def _slot(reference: str) -> tuple[StoryFormat, bytes]:
     recorded = _SAVES.get(reference)
     expected = recorded["file_sha256"] if recorded is not None else _EXTRA_FILE_SHA256[path]
     assert hashlib.sha256(raw).hexdigest() == expected, reference
-    index = int(number or "1") - 1
+    return raw, int(number or "1") - 1
+
+
+def _slot(reference: str) -> tuple[StoryFormat, bytes]:
+    """Read the slot of ``local-data/...#slot`` (slot 1 when omitted), skipping when absent."""
+
+    raw, index = _file(reference)
+    path = reference.partition("#")[0]
     if path.endswith(".srm"):
         return "snes-raw", snes.extract_slots(raw)[index].data
     return "ds-raw", ds.extract_slots(raw)[index].data
@@ -216,8 +252,9 @@ def test_headline_world_pairs_join_only_modulo_their_nominated_history(pair_id: 
         join = check_join(left, right, _TABLE)
         assert join["equivalent_modulo_nominated_history"], join["reasons"]
         assert {int(item["index"], 16) for item in join["history"]} == expected
+        # The headline pairs differ only in nominated history (inn, fair, tally) even under
+        # the stage 1a table, so the strict verdict holds only without history.
         assert {item["admission"] for item in join["history"]} <= {"nominated"}
-        # Stage 0 admits nothing, so the strict verdict holds only without history.
         assert (join["verdict"] == "story_equivalent") == (not expected)
 
 
@@ -239,6 +276,7 @@ def _baseline(ancestor: str, origin: str) -> SidecarStory:
         source_format=origin_format,
         output_slot=ancestor_slot,
         output_format=ancestor_format,
+        profile_id="census",
     )
 
 
@@ -329,3 +367,161 @@ def test_re_save_only_sibling_template_keeps_the_origin_settled_hash() -> None:
     assert settled_slot_sha256(sibling, sibling_format) == settled_slot_sha256(
         origin, origin_format
     )
+
+
+# Stage 1a (docs/research/story-stage1-plan.md): full conversions with the story profiles.
+
+_STORY_PROFILES: dict[StoryFormat, str] = {
+    "ds-raw": "chrono_trigger.ds.story_history_experimental",
+    "snes-raw": "chrono_trigger.snes.story_history_experimental",
+}
+_ACCESSORY = "local-data/runtime-probe/accessory-effect-20260930"
+# Truce Canyon chest 28 (Power Glove): native start and acquired world saves per platform.
+_CHEST_28: dict[StoryFormat, tuple[str, str]] = {
+    "snes-raw": (
+        f"{_ACCESSORY}/inputs/snes-native-start.srm",
+        f"{_ACCESSORY}/snes-n1/frozen/acquired.srm",
+    ),
+    "ds-raw": (
+        f"{_ACCESSORY}/inputs/ds-native-start.sav",
+        f"{_ACCESSORY}/ds-n1/frozen/acquired.sav",
+    ),
+}
+_DENADORO = "local-data/runtime-probe/campaign-denadoro-20260930"
+
+
+def _all_slots(raw: bytes, slot: int) -> bytes:
+    """The SNES writer needs every slot checksum-valid: copy ``slot`` into all three."""
+
+    data = snes.extract_slots(raw)[slot].data
+    filled = bytearray(raw)
+    for index in range(snes.SLOT_COUNT):
+        filled[index * snes.SLOT_SIZE : (index + 1) * snes.SLOT_SIZE] = data
+    return snes.write_snes_checksums(bytes(filled))
+
+
+def _convert(
+    source: str,
+    template: str,
+    baseline: SidecarStory | None = None,
+    *,
+    dry_run: bool = False,
+) -> tuple[ConversionPlan, bytes | None, SidecarStory | None]:
+    """Run one story-profile conversion: the resolved plan, output file and export story."""
+
+    source_raw, source_slot = _file(source)
+    template_raw, template_slot = _file(template)
+    if template.partition("#")[0].endswith(".srm"):
+        template_raw = _all_slots(template_raw, template_slot)
+    if template.partition("#")[0].endswith(".sav"):
+        forward = SnesToDsDirection().execute_conversion(
+            source_bytes=source_raw,
+            source_slot=source_slot,
+            target_bytes=template_raw,
+            target_slot=template_slot,
+            profile=get_target_profile(_STORY_PROFILES["ds-raw"]),
+            policy=compatible_policy(),
+            output_wrapper="raw",
+            input_wrapper_hint="ds-raw",
+            dry_run=dry_run,
+            sidecar_story=baseline,
+        )
+        return forward.plan, forward.output_bytes, forward.export_story
+    reverse = DsToSnesDirection().execute_conversion(
+        source_bytes=source_raw,
+        source_slot=source_slot,
+        target_bytes=template_raw,
+        target_slot=template_slot,
+        profile=get_write_target_profile(_STORY_PROFILES["snes-raw"]),
+        policy=compatible_policy(),
+        dry_run=dry_run,
+        sidecar_story=baseline,
+    )
+    return reverse.plan, reverse.output_bytes, reverse.export_story
+
+
+def _story_writes(plan: ConversionPlan) -> list[tuple[int, object]]:
+    return [
+        (write.offset, write.value_preview)
+        for write in plan.writes
+        if write.planner == "story_history"
+    ]
+
+
+def _story_error(plan: ConversionPlan) -> str:
+    return "; ".join(issue.message for issue in plan.issues if issue.field_group == "story_history")
+
+
+@pytest.mark.parametrize("pair_id", _EQUIVALENT_PAIRS)
+@pytest.mark.parametrize("played", [0, 1])
+def test_stage_1a_anchor_passes_for_the_headline_world_pairs(pair_id: str, played: int) -> None:
+    source, template = _PAIR_SAVES[pair_id][played], _PAIR_SAVES[pair_id][1 - played]
+
+    plan, _, _ = _convert(source, template, dry_run=True)
+
+    assert not _story_error(plan)
+    assert _story_writes(plan) == []
+    assert NO_SIDECAR_WARNING in plan.warnings
+
+
+@pytest.mark.parametrize("origin_format", ["snes-raw", "ds-raw"])
+def test_stage_1a_chest_28_delta_reproduces_the_native_counterpart(
+    origin_format: StoryFormat,
+) -> None:
+    """Anchor the origin start onto the other start, play chest 28 there, return by delta."""
+
+    other: StoryFormat = "ds-raw" if origin_format == "snes-raw" else "snes-raw"
+    origin_start, origin_acquired = _CHEST_28[origin_format]
+    other_start, other_acquired = _CHEST_28[other]
+
+    anchor, _, export = _convert(origin_start, other_start)
+    assert _story_writes(anchor) == [] and NO_SIDECAR_WARNING in anchor.warnings
+    assert export is not None and export.profile_id == _STORY_PROFILES[other]
+    plan, output, _ = _convert(other_acquired, origin_start, export)
+
+    events = 0x603 if origin_format == "snes-raw" else 0x228
+    assert _story_writes(plan) == [(events + 0x004, 0x10)]
+    assert output is not None
+    slots = snes.extract_slots(output) if origin_format == "snes-raw" else ds.extract_slots(output)
+    returned = extract_story_record(slots[0].data, origin_format)
+    assert returned.events == _record(origin_acquired).events
+
+
+@pytest.mark.parametrize(
+    ("source", "template", "expected"),
+    [
+        (
+            f"{_DENADORO}/ds-agent/d09/frozen/arris-bikekey.sav",
+            f"{_DENADORO}/snes-agent/s03/frozen/future-arrival.srm#1",
+            ("outside stage 1a: counter", "0x000&3F is nominated only"),
+        ),
+        (
+            f"{_DENADORO}/ds-agent/d06/frozen/arris-pre-guardian.sav#1",
+            f"{_DENADORO}/snes-agent/s03/frozen/future-arrival.srm#1",
+            ("source fails the world-save test", "0x1CF&80 is a scene byte"),
+        ),
+        (
+            f"{_DENADORO}/ds-agent/d05/frozen/escape-2300.sav#1",
+            f"{_DENADORO}/snes-agent/s04/frozen/arris-pre-guardian.srm#1",
+            ("template differs from the recorded origin (fork)",),
+        ),
+    ],
+)
+def test_stage_1a_rejects_story_crossings_field_saves_and_forked_templates(
+    source: str, template: str, expected: tuple[str, ...]
+) -> None:
+    """Returns to the SNES 2300 A.D. arrival (s03) whose ancestor is the DS arrival (d05)."""
+
+    baseline = replace(
+        _baseline(
+            f"{_DENADORO}/ds-agent/d05/frozen/escape-2300.sav#1",
+            f"{_DENADORO}/snes-agent/s03/frozen/future-arrival.srm#1",
+        ),
+        profile_id=_STORY_PROFILES["ds-raw"],
+    )
+
+    plan, _, _ = _convert(source, template, baseline, dry_run=True)
+
+    for reason in expected:
+        assert reason in _story_error(plan)
+    assert _story_writes(plan) == []

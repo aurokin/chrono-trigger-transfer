@@ -3,7 +3,7 @@
 Defined in docs/research/story-transport-design.md (section 5) from the offsets in
 data/story_transport_census.json. The event buffers are index-aligned: SNES slot
 ``0x603+i`` and DS slot ``0x228+i`` hold event ``i``. Reading a record grants no
-write ownership; stage 0 only reports.
+write ownership; only the story_history planner writes, and only admitted bits.
 """
 
 from __future__ import annotations
@@ -67,6 +67,10 @@ _LAYOUTS: Final[dict[StoryFormat, _Layout]] = {
             (0xD57, 0xD58),
         ),
     ),
+}
+# Slot offset of event 0 on each platform.
+EVENTS_OFFSET: Final[dict[StoryFormat, int]] = {
+    format_id: layout.events for format_id, layout in _LAYOUTS.items()
 }
 _SLOT_SIZES: Final[dict[StoryFormat, int]] = {"snes-raw": snes.SLOT_SIZE, "ds-raw": ds.SLOT_SIZE}
 ROSTER_SIZE: Final[int] = 9

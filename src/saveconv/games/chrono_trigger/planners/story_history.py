@@ -1,0 +1,275 @@
+"""Opt-in story history, stage 1a: admitted chest bits and Truce Inn NPC flags.
+
+Implements docs/research/story-stage1-plan.md. Without a story sidecar the
+conversion is an anchor (first hop): it writes no story byte and requires the
+source and template to agree on every pickup byte and admitted flag. A return
+whose sidecar a story_history hop wrote is a delta against the recorded
+ancestor: the admitted bits the source set since then are OR-ed into the
+template. Gameplay acceptance is pending; every failed check rejects the whole
+conversion.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Iterable
+from dataclasses import replace
+from typing import Final
+
+from saveconv.core.plans.conversion_plan import (
+    BlockedFieldGroup,
+    ConversionPlan,
+    PatchWrite,
+    PlanIssue,
+    PreservedTargetFeature,
+)
+from saveconv.core.policies.capability_profiles import CapabilityProfile
+from saveconv.core.sidecars.document import SidecarStory, UnreadableSidecarStory
+from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
+from saveconv.games.chrono_trigger.planners.player_state_guard import player_transfer_failure
+from saveconv.games.chrono_trigger.story_admission import AdmissionTable, load_admission_table
+from saveconv.games.chrono_trigger.story_report import (
+    differing_events,
+    join_problems,
+    stage_1_scope,
+)
+from saveconv.games.chrono_trigger.story_state import (
+    EVENTS_OFFSET,
+    StoryFormat,
+    StoryRecord,
+    extract_story_record,
+    record_from_regions,
+    settled_slot_sha256,
+    world_save_problems,
+)
+
+# Chest bytes (chest index i sets event 1 + (i >> 3)) and the script pickup byte 0x1D3.
+PICKUP_EVENTS: Final[tuple[int, ...]] = (*range(0x001, 0x021), 0x1D3)
+STORY_PROFILE_SUFFIX: Final[str] = ".story_history_experimental"
+NO_SIDECAR_WARNING: Final[str] = (
+    "no story sidecar: treated as a first hop; no story history written"
+)
+_GROUP = "story_history"
+_STORY = "canonical.progress.story_state"
+_EXCLUSIVE_GROUPS = ("checkpoint", "fair_history", "silver_points", "household")
+
+
+def apply_story_history(
+    plan: ConversionPlan,
+    *,
+    source_slot: bytes,
+    source_format: StoryFormat,
+    template_slot: bytes,
+    template_format: StoryFormat,
+    target: ChronoTriggerIr,
+    baseline: SidecarStory | UnreadableSidecarStory | None,
+    profile: CapabilityProfile,
+) -> ConversionPlan:
+    """Check an anchor, or write the admitted delta of a return; reject on any failure."""
+
+    if not profile.can_write(_GROUP):
+        return plan
+    if profile.checkpoint_policy != "none" or any(map(profile.can_write, _EXCLUSIVE_GROUPS)):
+        return _rejected(
+            plan,
+            [
+                "story history cannot be combined with checkpoint, cat/candy, "
+                "Silver Points or household transfer"
+            ],
+        )
+    table = load_admission_table()
+    source = extract_story_record(source_slot, source_format)
+    template = extract_story_record(template_slot, template_format)
+    player = player_transfer_failure(plan, target, profile, "Story history")
+    reasons = [*([] if player is None else [player]), *_record_failures(source, template)]
+    if baseline is None:
+        reasons.extend(_anchor_failures(source, template, table))
+        if reasons:
+            return _rejected(plan, reasons)
+        return replace(plan, warnings=(*plan.warnings, NO_SIDECAR_WARNING))
+    if isinstance(baseline, UnreadableSidecarStory):
+        return _rejected(plan, [*reasons, f"story ancestor unreadable: {baseline.reason}"])
+    ancestor = _ancestor(baseline, source_format)
+    if isinstance(ancestor, str):
+        return _rejected(plan, [*reasons, ancestor])
+    if settled_slot_sha256(template_slot, template_format) != baseline.origin_settled_sha256:
+        reasons.append("template differs from the recorded origin (fork)")
+    reasons.extend(_delta_failures(ancestor, source, template, table))
+    if reasons:
+        return _rejected(plan, reasons)
+    return _delta_plan(plan, ancestor, source, template)
+
+
+def _bits(pairs: Iterable[tuple[int, int]]) -> str:
+    return ", ".join(f"0x{index:03X}&{mask:02X}" for index, mask in pairs)
+
+
+def _compared_masks(table: AdmissionTable) -> dict[int, int]:
+    """Whole pickup bytes plus every admitted bit; A2 and D4 compare these."""
+
+    masks = dict.fromkeys(PICKUP_EVENTS, 0xFF)
+    for entry in table.entries:
+        if entry.admission == "admitted":
+            masks[entry.index] = masks.get(entry.index, 0) | entry.mask
+    return masks
+
+
+def _compared_differences(
+    left: StoryRecord, right: StoryRecord, table: AdmissionTable
+) -> list[tuple[int, int]]:
+    return [
+        (index, bits)
+        for index, mask in sorted(_compared_masks(table).items())
+        if (bits := (left.events[index] ^ right.events[index]) & mask)
+    ]
+
+
+def _record_failures(source: StoryRecord, template: StoryRecord) -> list[str]:
+    reasons: list[str] = []
+    for label, record in (("source", source), ("template", template)):
+        problems = world_save_problems(record)
+        if problems:
+            reasons.append(f"{label} fails the world-save test: " + "; ".join(problems))
+        if record.inventory_errors:
+            reasons.append(f"{label} keys are unknown: {record.inventory_errors[0]}")
+    return reasons
+
+
+def _anchor_failures(
+    source: StoryRecord, template: StoryRecord, table: AdmissionTable
+) -> list[str]:
+    reasons: list[str] = []
+    join = join_problems(source, template, table)
+    if join:
+        reasons.append("not a first-hop pair: " + "; ".join(join))
+    differences = _compared_differences(source, template, table)
+    if differences:
+        reasons.append(
+            f"source and template differ at pickup or flag bits {_bits(differences)}; "
+            "if this save returns from the other platform, supply its story sidecar"
+        )
+    return reasons
+
+
+def _ancestor(baseline: SidecarStory, source_format: StoryFormat) -> StoryRecord | str:
+    """Decode the ancestor of a story_history sidecar (D0, D1), or say why it is unusable."""
+
+    if not (baseline.profile_id or "").endswith(STORY_PROFILE_SUFFIX):
+        return (
+            "story sidecar was not written by a story_history hop "
+            f"(profile {baseline.profile_id or 'not recorded'})"
+        )
+    try:
+        return record_from_regions(baseline.ancestor, source_format)
+    except ValueError:
+        return "story ancestor does not match the source platform"
+
+
+def _scope_failure(ancestor: StoryRecord, source: StoryRecord, table: AdmissionTable) -> str | None:
+    scope = stage_1_scope(ancestor, source, table)
+    if scope["within_scope"]:
+        return None
+    changed = [
+        label
+        for label, flag in (
+            ("counter", scope["counter_changed"]),
+            ("roster", scope["roster_changed"]),
+            ("joined mask", scope["joined_changed"]),
+            ("keys", scope["keys_changed"]),
+            ("primary map", scope["primary_map_changed"]),
+        )
+        if flag
+    ]
+    if scope["story_events_changed"]:
+        changed.append("story events " + ", ".join(scope["story_events_changed"]))
+    return "outside stage 1a: " + ", ".join(changed)
+
+
+def _delta_failures(
+    ancestor: StoryRecord, source: StoryRecord, template: StoryRecord, table: AdmissionTable
+) -> list[str]:
+    """D3 scope, D4 template-ancestor agreement, D5 admission and D6 set-only."""
+
+    scope = _scope_failure(ancestor, source, table)
+    reasons = [] if scope is None else [scope]
+    disagree = _compared_differences(template, ancestor, table)
+    if disagree:
+        reasons.append(f"template and ancestor disagree at pickup or flag bits {_bits(disagree)}")
+    cleared: list[tuple[int, int]] = []
+    for index in differing_events(ancestor, source):
+        before, after = ancestor.events[index], source.events[index]
+        verdict, reason = table.change_verdict(index, before, after)
+        if verdict != "admitted":
+            reasons.append(reason)
+        if bits := before & ~after & table.admitted_bits(index):
+            cleared.append((index, bits))
+    if cleared:
+        reasons.append(f"pickup or flag cleared: {_bits(cleared)}")
+    return reasons
+
+
+def _delta_plan(
+    plan: ConversionPlan,
+    ancestor: StoryRecord,
+    source: StoryRecord,
+    template: StoryRecord,
+) -> ConversionPlan:
+    """Own story_history and OR each admitted bit the source set since the ancestor."""
+
+    base = EVENTS_OFFSET[template.format_id]
+    writes = tuple(
+        PatchWrite(
+            space="slot",
+            field=f"{_STORY}.events[0x{index:03X}]",
+            offset=base + index,
+            length=1,
+            encoding="u8",
+            planner=_GROUP,
+            value_preview=template.events[index]
+            | (source.events[index] & (ancestor.events[index] ^ source.events[index])),
+        )
+        for index in differing_events(ancestor, source)
+    )
+    return replace(
+        plan,
+        owned_field_groups=(*plan.owned_field_groups, _GROUP),
+        writes=(*plan.writes, *writes),
+        issues=tuple(issue for issue in plan.issues if issue.field != _STORY),
+        preserved_target_features=(
+            *(feature for feature in plan.preserved_target_features if feature.field != _STORY),
+            PreservedTargetFeature(
+                field=f"{_STORY}.other_flags",
+                class_="preserve_target",
+                reason="Story is preserved except admitted chest bits and Truce Inn flags "
+                "carried from the story sidecar",
+            ),
+        ),
+        warnings=(
+            *plan.warnings,
+            "Experimental story history, stage 1a (gameplay acceptance pending): "
+            f"{len(writes)} event byte(s) gain admitted chest or Truce Inn flag bits set on "
+            "the other platform. Counter, roster, keys, location, inn, fair and other events "
+            "stay target-owned.",
+        ),
+    )
+
+
+def _rejected(plan: ConversionPlan, reasons: list[str]) -> ConversionPlan:
+    reason = "; ".join(reasons)
+    return replace(
+        plan,
+        blocked_field_groups=(
+            *plan.blocked_field_groups,
+            BlockedFieldGroup(group=_GROUP, reason=reason),
+        ),
+        issues=(
+            *plan.issues,
+            PlanIssue(
+                field_group=_GROUP,
+                field=_STORY,
+                classification="blocked",
+                severity="error",
+                message=reason,
+                default_action="blocked",
+            ),
+        ),
+    )

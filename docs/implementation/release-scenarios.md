@@ -91,6 +91,12 @@ Not advertised:
   party.
 - `snes.safe_v1` is a no-write scaffold.
 - `snes.report_v1` is the write-free report profile.
+- `ds.story_history_experimental` and `snes.story_history_experimental` (story
+  transport stage 1a) set admitted chest bits and Truce Inn NPC flags on a
+  sidecar-backed return and always write a sidecar. No converted gameplay has
+  exercised a story-history write, so they stay unadvertised until the
+  [stage 1a gameplay gate](../research/story-stage1-plan.md#3-gameplay-gate-the-entry-to-1b-and-stage-2)
+  passes. See the [operator guide](operator-guide.md#experimental-story-history-stage-1a).
 
 ## Excluded boundaries
 

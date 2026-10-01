@@ -676,7 +676,14 @@ when:
   save); the source changed the counter, roster, joined mask, keys, primary map
   or any story event; the template disagrees with the ancestor on a pickup byte or
   admitted flag; any changed bit is not admitted (an inn rest, a fair choice, a
-  `0x1D3` pickup or any other chest); or an admitted bit was cleared.
+  `0x1D3` pickup or any other chest); an admitted bit was cleared; or the
+  ancestor's key bag is unreadable.
+
+One case only warns, because it uses another profile and must not change that
+profile's output: a return with a default or `source_inventory` profile whose
+bound sidecar came from a story-history hop, when source and template differ in a
+pickup byte or admitted flag. The plan gets a `story_history` warning naming the
+bits; no story byte is written. Return with the matching story profile instead.
 
 Sidecar rules for these profiles: `--sidecar off` is refused, and a located
 sidecar that does not bind (another game, platform, slot or an earlier lineage)
@@ -691,6 +698,10 @@ User-facing risks:
   sidecar. If the player changed only non-admitted history, such as an inn rest or
   a fair choice, that history is silently replaced by the template's; the
   first-hop warning is the only signal. Keep each sidecar beside its save.
+- **Wrong return profile.** Returning from a story-history hop with a default
+  or `source_inventory` profile carries the chest's item in the bag but leaves
+  the chest closed in the template, so it can award the item again. Only a
+  warning reports this; return with the matching story profile.
 - **Narrow returns.** Any return with an inn rest, a non-admitted chest, a
   `0x1D3` pickup or a story step is rejected.
 - **Unverified writers.** Two SNES graphics stores (`C303F2`, `C304D3`) were not

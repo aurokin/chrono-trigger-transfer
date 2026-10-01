@@ -64,10 +64,16 @@ def apply_story_history(
     baseline: SidecarStory | UnreadableSidecarStory | None,
     profile: CapabilityProfile,
 ) -> ConversionPlan:
-    """Check an anchor, or write the admitted delta of a return; reject on any failure."""
+    """Check an anchor, or write the admitted delta of a return; reject on any failure.
+
+    Other profiles get the plan back unchanged, plus a warning when they return
+    from a story_history hop with pickup or flag bits they will not carry.
+    """
 
     if not profile.can_write(_GROUP):
-        return plan
+        return _foreign_return_warning(
+            plan, source_slot, source_format, template_slot, template_format, baseline
+        )
     if profile.checkpoint_policy != "none" or any(map(profile.can_write, _EXCLUSIVE_GROUPS)):
         return _rejected(
             plan,
@@ -97,6 +103,50 @@ def apply_story_history(
     if reasons:
         return _rejected(plan, reasons)
     return _delta_plan(plan, ancestor, source, template)
+
+
+def _foreign_return_warning(
+    plan: ConversionPlan,
+    source_slot: bytes,
+    source_format: StoryFormat,
+    template_slot: bytes,
+    template_format: StoryFormat,
+    baseline: SidecarStory | UnreadableSidecarStory | None,
+) -> ConversionPlan:
+    """Warn, without changing any write, when a non-story profile returns from a
+    story_history hop while source and template differ in pickup or flag bits: the
+    chest stays closed on the template although its item travels in the bag."""
+
+    if not isinstance(baseline, SidecarStory) or not (baseline.profile_id or "").endswith(
+        STORY_PROFILE_SUFFIX
+    ):
+        return plan
+    differences = _compared_differences(
+        extract_story_record(source_slot, source_format),
+        extract_story_record(template_slot, template_format),
+        load_admission_table(),
+    )
+    if not differences:
+        return plan
+    message = (
+        f"the story sidecar comes from a {baseline.profile_id} hop, but this profile "
+        f"does not write story history; pickup or flag bits {_bits(differences)} stay as "
+        "in the template, so a chest may award its item again. Return with the matching "
+        "story profile."
+    )
+    return replace(
+        plan,
+        issues=(
+            *plan.issues,
+            PlanIssue(
+                field_group=_GROUP,
+                field=_STORY,
+                classification="preserve_target",
+                severity="warning",
+                message=message,
+            ),
+        ),
+    )
 
 
 def _bits(pairs: Iterable[tuple[int, int]]) -> str:
@@ -159,9 +209,12 @@ def _ancestor(baseline: SidecarStory, source_format: StoryFormat) -> StoryRecord
             f"(profile {baseline.profile_id or 'not recorded'})"
         )
     try:
-        return record_from_regions(baseline.ancestor, source_format)
+        ancestor = record_from_regions(baseline.ancestor, source_format)
     except ValueError:
         return "story ancestor does not match the source platform"
+    if ancestor.inventory_errors:
+        return f"ancestor keys are unknown: {ancestor.inventory_errors[0]}"
+    return ancestor
 
 
 def _scope_failure(ancestor: StoryRecord, source: StoryRecord, table: AdmissionTable) -> str | None:

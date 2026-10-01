@@ -70,6 +70,17 @@ def add_resolution_args(parser: argparse.ArgumentParser) -> argparse.ArgumentPar
     return parser
 
 
+def _auto_profile_ids() -> list[str]:
+    """Forward profiles for catalog-selected templates. Story-history profiles need a
+    chosen template and its sidecar, so auto and batch commands never offer them."""
+
+    return [
+        profile.profile_id
+        for profile in available_target_profiles()
+        if not profile.can_write("story_history")
+    ]
+
+
 def _add_sidecar_in_arg(parser: argparse.ArgumentParser) -> None:
     parser.add_argument(
         "--sidecar-in",
@@ -331,7 +342,7 @@ def build_parser(
     )
     batch_auto.add_argument(
         "--target-profile",
-        choices=[profile.profile_id for profile in available_target_profiles()],
+        choices=_auto_profile_ids(),
         help=(
             "Capability-profile override. Defaults to chrono_trigger.ds.default, "
             "matching the standard auto migration surface."
@@ -376,12 +387,7 @@ def build_parser(
     )
     auto_snes_to_ds.add_argument(
         "--target-profile",
-        # Story-history profiles need a chosen template and its sidecar; never auto-select.
-        choices=[
-            profile.profile_id
-            for profile in available_target_profiles()
-            if not profile.can_write("story_history")
-        ],
+        choices=_auto_profile_ids(),
         help=(
             "Maintenance/debug capability-profile override. Defaults to "
             "chrono_trigger.ds.default, which uses the standard migration write "

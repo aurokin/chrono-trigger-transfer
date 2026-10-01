@@ -27,6 +27,7 @@ from saveconv.core.sidecars.document import (
 )
 from saveconv.games.chrono_trigger.adapters import ds, snes
 from saveconv.games.chrono_trigger.checkpoint_state import CATHEDRAL_CHECKPOINT_LAYOUTS
+from saveconv.games.chrono_trigger.inventory_state import inspect_inventory
 from saveconv.games.chrono_trigger.planners.ds_to_snes import build_ds_to_snes_plan
 from saveconv.games.chrono_trigger.planners.profiled import build_profiled_plan
 from saveconv.games.chrono_trigger.planners.story_history import (
@@ -85,6 +86,7 @@ def _slot_data(
     joined: int,
     key_count: int,
     entrance_x8: int | None,
+    tonics: int,
 ) -> bytearray:
     """A world save at (35,26) that passes the complete player-state plan (cf. test_cat_candy)."""
 
@@ -110,11 +112,15 @@ def _slot_data(
     data[bag_start:bag_end] = bytes(bag_end - bag_start)
     if fmt == "ds-raw":
         data[0xBB4:0xBB8] = bytes((7, 0x50, key_count, 0))
+        if tonics:
+            data[0xB08:0xB0C] = bytes((0x01, 0x40, tonics, 0))  # DS 0x4001 = SNES 0xBD
         data[0x2052:0x2054] = (35 * 8 if entrance_x8 is None else entrance_x8).to_bytes(2, "little")
         data[0x2054:0x2056] = (26 * 8).to_bytes(2, "little")
         data[0x204A], data[0x2050], data[0x2129] = 5, 0, 0
     else:
         data[0], data[0x100] = 0xD6, key_count
+        if tonics:
+            data[1], data[0x101] = 0xBD, tonics
     data[layout.story : layout.story + 512] = bytes(512)
     for index, value in (_COUNTER | events).items():
         data[layout.story + index] = value
@@ -134,6 +140,7 @@ def _save(
     joined: int = 0xE8,
     key_count: int = 1,
     entrance_x8: int | None = None,
+    tonics: int = 0,
 ) -> _Save:
     raw = bytearray([0xA5]) * (ds.MIN_FILE_SIZE if fmt == "ds-raw" else snes.FILE_SIZE)
     base = _slot_base(fmt, slot)
@@ -145,6 +152,7 @@ def _save(
         joined=joined,
         key_count=key_count,
         entrance_x8=entrance_x8,
+        tonics=tonics,
     )
     raw[base : base + len(data)] = data
     if fmt == "ds-raw":
@@ -435,6 +443,102 @@ def test_delta_writes_exactly_the_admitted_bits_set_since_the_ancestor(
     written = dict(expected)
     for index in range(512):
         assert output[base + index] == written.get(index, template.raw[base + index])
+
+
+@pytest.mark.parametrize("fmt", _FORMATS)
+def test_delta_carries_the_chest_bit_with_the_source_bag(fmt: StoryFormat) -> None:
+    """The chest item arrives in the bag and the chest arrives opened: no second award."""
+
+    origin = _save(fmt, _TEMPLATE_SLOT)
+    ancestor = _save(_other(fmt), _SOURCE_SLOT)
+    source = _save(_other(fmt), _SOURCE_SLOT, {0x004: 0x10}, tonics=3)
+
+    output = _write(_plan(source, origin, _baseline(origin, ancestor)), origin)
+
+    slots = ds.extract_slots(output) if fmt == "ds-raw" else snes.extract_slots(output)
+    slot = slots[_TEMPLATE_SLOT].data
+    bag = inspect_inventory(slot, fmt)
+    # Ordinary IDs read as the common SNES ID (0xBD) on both platforms.
+    assert [(item["item_id"], item["count"]) for item in bag["ordinary"]] == [(0xBD, 3)]
+    assert bag["errors"] == []
+    assert slot[EVENTS_OFFSET[fmt] + 0x004] == 0x10
+
+
+@pytest.mark.parametrize("fmt", _FORMATS)
+def test_story_history_requires_complete_source_exact_inventory_writes(fmt: StoryFormat) -> None:
+    template = _save(fmt, _TEMPLATE_SLOT)
+    source = _save(_other(fmt), _SOURCE_SLOT)
+    build = build_profiled_plan if fmt == "ds-raw" else build_ds_to_snes_plan
+    ordinary = build(
+        source=source.ir,
+        source_slot=_SOURCE_SLOT,
+        target=template.ir,
+        target_slot=_TEMPLATE_SLOT,
+        profile=_story_profile(fmt),
+        policy=compatible_policy(),
+    )
+    victim = next(write for write in ordinary.writes if write.planner == "inventory")
+    partial = replace(ordinary, writes=tuple(w for w in ordinary.writes if w is not victim))
+
+    rejected = apply_story_history(
+        partial,
+        source_slot=source.slot,
+        source_format=source.fmt,
+        template_slot=template.slot,
+        template_format=fmt,
+        target=template.ir,
+        baseline=None,
+        profile=_story_profile(fmt),
+    )
+
+    _assert_rejected(rejected, template, "History transport requires complete ordinary inventory")
+
+
+@pytest.mark.parametrize("fmt", _FORMATS)
+def test_delta_rejects_an_ancestor_with_unknown_keys(fmt: StoryFormat) -> None:
+    origin = _save(fmt, _TEMPLATE_SLOT)
+    ancestor = _save(_other(fmt), _SOURCE_SLOT)
+    baseline = _baseline(origin, ancestor)
+    broken = replace(baseline, ancestor={**baseline.ancestor, "inventory_errors": b"bad bag"})
+
+    plan = _plan(_save(_other(fmt), _SOURCE_SLOT), origin, broken)
+
+    _assert_rejected(plan, origin, "ancestor keys are unknown: bad bag")
+
+
+@pytest.mark.parametrize("fmt", _FORMATS)
+def test_non_story_return_from_a_story_hop_warns_about_uncarried_pickups(
+    fmt: StoryFormat,
+) -> None:
+    """Other profiles keep every write; only a warning names the chest left closed."""
+
+    origin = _save(fmt, _TEMPLATE_SLOT)
+    ancestor = _save(_other(fmt), _SOURCE_SLOT)
+    source = _save(_other(fmt), _SOURCE_SLOT, {0x004: 0x10})
+    profile = _plain_profile(fmt)
+    ordinary = _plan(source, origin, profile=profile)
+
+    def warned(baseline: SidecarStory | None, played: _Save = source) -> ConversionPlan:
+        return apply_story_history(
+            ordinary,
+            source_slot=played.slot,
+            source_format=played.fmt,
+            template_slot=origin.slot,
+            template_format=fmt,
+            target=origin.ir,
+            baseline=baseline,
+            profile=profile,
+        )
+
+    plan = warned(_baseline(origin, ancestor))
+    assert plan.writes == ordinary.writes
+    (issue,) = (i for i in plan.issues if i.field_group == "story_history")
+    assert issue.severity == "warning"
+    assert "pickup or flag bits 0x004&10 stay as in the template" in issue.message
+    assert "Return with the matching story profile" in issue.message
+    assert warned(_baseline(origin, ancestor, "chrono_trigger.ds.source_inventory")) == ordinary
+    assert warned(None) == ordinary
+    assert warned(_baseline(origin, ancestor), played=ancestor) == ordinary
 
 
 @pytest.mark.parametrize("fmt", _FORMATS)
@@ -787,6 +891,46 @@ def test_auto_snes_to_ds_does_not_offer_story_history_profiles(tmp_path: Path) -
             [
                 "auto-snes-to-ds",
                 "--snes", str(snes_path), "--snes-slot", "1", "--dry-run",
+                "--target-profile", "chrono_trigger.ds.story_history_experimental",
+            ]
+        )  # fmt: skip
+
+
+def test_cli_return_rejects_a_sidecar_from_a_source_inventory_hop(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """D0 against a sidecar the CLI actually wrote; an existing one forces the rewrite."""
+
+    snes_path, ds_path = _cli_pair(tmp_path)
+    hop = tmp_path / "hop.sav"
+    sidecar_path_for(hop).write_text("{}", encoding="utf-8")
+    code = main(
+        [
+            "snes-to-ds",
+            "--snes", str(snes_path), "--snes-slot", "1",
+            "--ds-template", str(ds_path), "--ds-slot", "3",
+            "--out", str(hop),
+            "--target-profile", "chrono_trigger.ds.source_inventory",
+        ]
+    )  # fmt: skip
+    assert code == 0
+    assert _sidecar(hop)["story"]["profile_id"] == "chrono_trigger.ds.source_inventory"
+
+    assert _cli_return(snes_path, hop) == 2
+    assert (
+        "story sidecar was not written by a story_history hop "
+        "(profile chrono_trigger.ds.source_inventory)"
+    ) in capsys.readouterr().err
+    assert not hop.with_name("back.srm").exists()
+
+
+def test_batch_auto_snes_to_ds_does_not_offer_story_history_profiles(tmp_path: Path) -> None:
+    with pytest.raises(SystemExit):
+        main(
+            [
+                "batch-auto-snes-to-ds",
+                "--manifest", str(tmp_path / "m.json"), "--dry-run",
+                "--out-report", str(tmp_path / "r.json"),
                 "--target-profile", "chrono_trigger.ds.story_history_experimental",
             ]
         )  # fmt: skip

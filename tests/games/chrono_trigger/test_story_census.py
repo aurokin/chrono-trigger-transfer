@@ -20,6 +20,7 @@ from saveconv.core.plans.conversion_plan import ConversionPlan
 from saveconv.core.policies.mismatch_policy import compatible_policy
 from saveconv.core.sidecars.document import SidecarStory
 from saveconv.games.chrono_trigger.adapters import ds, snes
+from saveconv.games.chrono_trigger.crosswalk import snes_to_ds_item
 from saveconv.games.chrono_trigger.directions.ds_to_snes import (
     DsToSnesDirection,
     get_write_target_profile,
@@ -28,6 +29,8 @@ from saveconv.games.chrono_trigger.directions.snes_to_ds import (
     SnesToDsDirection,
     get_target_profile,
 )
+from saveconv.games.chrono_trigger.inventory_layout import INVENTORY_LAYOUT
+from saveconv.games.chrono_trigger.inventory_state import inspect_inventory
 from saveconv.games.chrono_trigger.planners.story_history import NO_SIDECAR_WARNING
 from saveconv.games.chrono_trigger.story_admission import load_admission_table
 from saveconv.games.chrono_trigger.story_report import (
@@ -485,6 +488,130 @@ def test_stage_1a_chest_28_delta_reproduces_the_native_counterpart(
     slots = snes.extract_slots(output) if origin_format == "snes-raw" else ds.extract_slots(output)
     returned = extract_story_record(slots[0].data, origin_format)
     assert returned.events == _record(origin_acquired).events
+
+
+def _bag(slot: bytes, format_id: StoryFormat) -> dict[int, int]:
+    """Ordinary counts by common (SNES) item ID."""
+
+    return {
+        item["item_id"]: item["count"] for item in inspect_inventory(slot, format_id)["ordinary"]
+    }
+
+
+def _add_item(slot: bytearray, format_id: StoryFormat, item_id: int, gained: int) -> None:
+    """Add ``gained`` of an ordinary item (common SNES ID) to a decoded slot, as a pickup."""
+
+    held = {
+        item["item_id"]: item["index"]
+        for item in inspect_inventory(bytes(slot), format_id)["ordinary"]
+    }
+    if format_id == "snes-raw":
+        index = held.get(
+            item_id, next(i for i in range(256) if not slot[i] and not slot[0x100 + i])
+        )
+        slot[index], slot[0x100 + index] = item_id, slot[0x100 + index] + gained
+        return
+    shared = snes_to_ds_item(item_id)
+    assert shared is not None
+    base = next(base for category, base, _ in INVENTORY_LAYOUT if category == shared.category)
+    index = held.get(
+        item_id, next(i for i in range(64) if not any(slot[base + i * 4 : base + i * 4 + 3]))
+    )
+    offset = base + index * 4
+    slot[offset : offset + 2] = shared.ds_id.to_bytes(2, "little")
+    slot[offset + 2] += gained
+
+
+def _gains(format_id: StoryFormat, start: str, acquired: str) -> dict[int, int]:
+    """Ordinary items the native start -> acquired play added."""
+
+    _, start_slot = _slot(start)
+    _, acquired_slot = _slot(acquired)
+    before, after = _bag(start_slot, format_id), _bag(acquired_slot, format_id)
+    return {
+        item_id: count - before.get(item_id, 0)
+        for item_id, count in after.items()
+        if count > before.get(item_id, 0)
+    }
+
+
+def _played_on(output: bytes, format_id: StoryFormat, gains: dict[int, int]) -> bytes:
+    """Replay the native chest-28 pickup onto a converted output: set the chest bit and add
+    the items the native play added, then refresh the checksum."""
+
+    if format_id == "snes-raw":
+        slot = bytearray(snes.extract_slots(output)[0].data)
+        base = 0
+    else:
+        slot = bytearray(ds.extract_slots(output)[0].data)
+        base = ds.SLOT_BASE
+    slot[(0x603 if format_id == "snes-raw" else 0x228) + 0x004] |= 0x10
+    for item_id, gained in gains.items():
+        _add_item(slot, format_id, item_id, gained)
+    raw = bytearray(output)
+    raw[base : base + len(slot)] = slot
+    if format_id == "snes-raw":
+        return snes.write_snes_checksums(bytes(raw))
+    return ds.write_ds_slot_checksum(bytes(raw), 0)
+
+
+@pytest.mark.parametrize("origin_format", ["snes-raw", "ds-raw"])
+def test_stage_1a_chest_28_return_from_a_save_descended_from_the_anchor_output(
+    origin_format: StoryFormat,
+) -> None:
+    """The native pickup replayed onto the anchor's own output returns with the chest open,
+    as in the origin platform's native acquired save, and the source bag counted once."""
+
+    other: StoryFormat = "ds-raw" if origin_format == "snes-raw" else "snes-raw"
+    origin_start, origin_acquired = _CHEST_28[origin_format]
+    other_start, other_acquired = _CHEST_28[other]
+    _, output, export = _convert(origin_start, other_start)
+    assert output is not None and export is not None
+    gains = _gains(other, other_start, other_acquired)
+    assert gains.get(0x97) == 1  # the Power Glove from chest 28
+    played = _played_on(output, other, gains)
+    origin_raw, _ = _file(origin_start)
+    template = _all_slots(origin_raw, 0) if origin_format == "snes-raw" else origin_raw
+    if origin_format == "snes-raw":
+        execution = DsToSnesDirection().execute_conversion(
+            source_bytes=played,
+            source_slot=0,
+            target_bytes=template,
+            target_slot=0,
+            profile=get_write_target_profile(_STORY_PROFILES["snes-raw"]),
+            policy=compatible_policy(),
+            sidecar_story=export,
+        )
+        plan, returned = execution.plan, execution.output_bytes
+    else:
+        forward = SnesToDsDirection().execute_conversion(
+            source_bytes=played,
+            source_slot=0,
+            target_bytes=template,
+            target_slot=0,
+            profile=get_target_profile(_STORY_PROFILES["ds-raw"]),
+            policy=compatible_policy(),
+            output_wrapper="raw",
+            input_wrapper_hint="ds-raw",
+            sidecar_story=export,
+        )
+        plan, returned = forward.plan, forward.output_bytes
+
+    events = 0x603 if origin_format == "snes-raw" else 0x228
+    assert _story_writes(plan) == [(events + 0x004, 0x10)]
+    assert returned is not None
+    slots = (
+        snes.extract_slots(returned) if origin_format == "snes-raw" else ds.extract_slots(returned)
+    )
+    _, start_slot = _slot(origin_start)
+    expected = _bag(start_slot, origin_format)
+    for item_id, gained in gains.items():
+        expected[item_id] = expected.get(item_id, 0) + gained
+    returned_slot = slots[0].data
+    assert extract_story_record(returned_slot, origin_format).events == (
+        _record(origin_acquired).events
+    )
+    assert _bag(returned_slot, origin_format) == expected
 
 
 @pytest.mark.parametrize(

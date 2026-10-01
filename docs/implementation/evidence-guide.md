@@ -68,6 +68,9 @@ contain the publishable map and expectations.
 - [Native SNES campaign](native-campaign-snes.md): ordinary play from the prison
   to the Denadoro Silver Earring with a frozen, freshly reloaded save at each of
   seven story boundaries.
+- [Story crossing stage 2a](story-crossing-validation.md): story progress
+  through the Bike Key boundary carried across platforms in both directions,
+  with in-game checks and 13 rejected controls.
 - [Story history stage 1a](story-history-validation.md): chest and NPC-flag
   history carried across a switch and back in both directions, with no second
   pickup and all ten negative controls rejected.

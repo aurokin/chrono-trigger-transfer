@@ -1,0 +1,5238 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "story-crossing-ds-A2a",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/story-crossing-20260930/conversions/A1/A1-anchor.sav",
+        "sha256": "d68170a37f1e2ad22b8a715e15daf8ba1d12d86aa65db1598a91638edf89e5fd",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2a/captures/boot-0/events.bin",
+            "sha256": "15b1cf5f2e19730c5fca1068b4ce06789809daf6274d1deb017c357fc41ee607"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2a/captures/boot-0/locals.bin",
+            "sha256": "269e0c23758469c561b8d54d81c5555ed2b3deca894316351d270f3d849aedc8"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2a/captures/boot-0/location_primary.bin",
+            "sha256": "572da23a004a5025607e38147e7da194d46238e6d62383eab5d5821026867aed"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2a/captures/boot-0/location_secondary.bin",
+            "sha256": "d2821983852d29a9cccab0ee0295e697ebe86417e8cdfe00cf6a03b4d13fb7b8"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2a/captures/boot-0/location_tertiary.bin",
+            "sha256": "0a46c1cb3fcdaf943dd76a3506d3b236703c2060b198441a3707ae4dbd12def3"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2a/captures/boot-0/roster_joined.bin",
+            "sha256": "c5d484ae7f2b944d5d38d3afc2192e3aec7fb2a4a16736d2a51f1506db1d0f65"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2a/captures/boot-0/inventory.bin",
+            "sha256": "a86b4dc5f307cad9ea30b5535ab1332dd745e161617a90bd0b89034db9731e71"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2a/captures/boot-0/gold.bin",
+            "sha256": "ae3dca25edfc761169c7f13b9f6712dc2b906107a72964f2df6a8e9f909a0319"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2a/captures/boot-0/characters.bin",
+            "sha256": "85ae5b538bf48abf5dbaf84b3798ec6fea4fd5d256beae6b25399d9ae0014005"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2a/captures/boot-0/names.bin",
+            "sha256": "156144b92611aa364bfcb367107b383fe41192bfa3ebc06f1c2e1be31a0c2198"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2a/captures/boot-0/techs.bin",
+            "sha256": "5475632003d1fab2e8275a5e20ac3eca870e2572958e68967557915d415aa845"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "initial load of the Leg A anchor output",
+        "leg": "A",
+        "session": "local-data/runtime-probe/story-crossing-20260930/ds-A2a",
+        "parent": null
+      }
+    },
+    {
+      "id": "story-crossing-ds-A2b",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2a/frozen/immediate.sav",
+        "sha256": "e9700812e7d488fd27d278e3bdbedba45665d0034a8facc2634b17cf3324dc86",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2b/captures/boot-0/events.bin",
+            "sha256": "15b1cf5f2e19730c5fca1068b4ce06789809daf6274d1deb017c357fc41ee607"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2b/captures/boot-0/locals.bin",
+            "sha256": "269e0c23758469c561b8d54d81c5555ed2b3deca894316351d270f3d849aedc8"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2b/captures/boot-0/location_primary.bin",
+            "sha256": "572da23a004a5025607e38147e7da194d46238e6d62383eab5d5821026867aed"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2b/captures/boot-0/location_secondary.bin",
+            "sha256": "d2821983852d29a9cccab0ee0295e697ebe86417e8cdfe00cf6a03b4d13fb7b8"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2b/captures/boot-0/location_tertiary.bin",
+            "sha256": "0a46c1cb3fcdaf943dd76a3506d3b236703c2060b198441a3707ae4dbd12def3"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2b/captures/boot-0/roster_joined.bin",
+            "sha256": "c5d484ae7f2b944d5d38d3afc2192e3aec7fb2a4a16736d2a51f1506db1d0f65"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2b/captures/boot-0/inventory.bin",
+            "sha256": "a86b4dc5f307cad9ea30b5535ab1332dd745e161617a90bd0b89034db9731e71"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2b/captures/boot-0/gold.bin",
+            "sha256": "ae3dca25edfc761169c7f13b9f6712dc2b906107a72964f2df6a8e9f909a0319"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2b/captures/boot-0/characters.bin",
+            "sha256": "85ae5b538bf48abf5dbaf84b3798ec6fea4fd5d256beae6b25399d9ae0014005"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2b/captures/boot-0/names.bin",
+            "sha256": "156144b92611aa364bfcb367107b383fe41192bfa3ebc06f1c2e1be31a0c2198"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2b/captures/boot-0/techs.bin",
+            "sha256": "5475632003d1fab2e8275a5e20ac3eca870e2572958e68967557915d415aa845"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload (immediate after anchor)",
+        "leg": "A",
+        "session": "local-data/runtime-probe/story-crossing-20260930/ds-A2b",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-20260930/ds-A2a",
+          "frozen": "immediate",
+          "sha256": "e9700812e7d488fd27d278e3bdbedba45665d0034a8facc2634b17cf3324dc86"
+        }
+      }
+    },
+    {
+      "id": "story-crossing-ds-A2c",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2b/frozen/lab16-done.sav",
+        "sha256": "01b394c7b761f33e4aa74794a9eaa4619f8916234fb1ae7365493ec398519323",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2c/captures/boot-0/events.bin",
+            "sha256": "1518504f64018e0569c30c7af72f2e53f31c6dbf24646b58b56b20694917ae40"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2c/captures/boot-0/locals.bin",
+            "sha256": "66426430de3cc95f3027d2254ec99e18b587433d979d4a5dc1d3bc9930e4ba40"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2c/captures/boot-0/location_primary.bin",
+            "sha256": "a89dd25f3a12fe2b93799068c5511810b02734b33316053007dd1ea79743cb8f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2c/captures/boot-0/location_secondary.bin",
+            "sha256": "18c4cdeca07023a1058ad8b8cb947a15d102aa7cab01785ede7ec929ed6bf645"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2c/captures/boot-0/location_tertiary.bin",
+            "sha256": "29458487a29183035731aeba5e6c69090c7e21200a3dea194e32ac38575b4e3a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2c/captures/boot-0/roster_joined.bin",
+            "sha256": "c5d484ae7f2b944d5d38d3afc2192e3aec7fb2a4a16736d2a51f1506db1d0f65"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2c/captures/boot-0/inventory.bin",
+            "sha256": "e18adeda64d53895336d15763dc933cf431d778d0d27ebcd1b09db33abffb38c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2c/captures/boot-0/gold.bin",
+            "sha256": "275c381856549357c91e4c2dc5bbbe629043a86a69a8fb92843354cdf6bacc19"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2c/captures/boot-0/characters.bin",
+            "sha256": "f96dbff3782465de22b9651cf83f16ffcbb47ec33451dc9cd37de72a73e41694"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2c/captures/boot-0/names.bin",
+            "sha256": "156144b92611aa364bfcb367107b383fe41192bfa3ebc06f1c2e1be31a0c2198"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2c/captures/boot-0/techs.bin",
+            "sha256": "3ec142a1ecf99b937ecc4dfac7ea3d150f92ca6e1290f49652171a4acb6f08c2"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload (Lab 16 done, counter 33)",
+        "leg": "A",
+        "session": "local-data/runtime-probe/story-crossing-20260930/ds-A2c",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-20260930/ds-A2b",
+          "frozen": "lab16-done",
+          "sha256": "01b394c7b761f33e4aa74794a9eaa4619f8916234fb1ae7365493ec398519323"
+        }
+      }
+    },
+    {
+      "id": "story-crossing-ds-A2d",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2c/frozen/kept-34.sav",
+        "sha256": "96f058cf0ce941ea659b546f9551e43b55799dfc8214b5091d9abeeff75927c8",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2d/captures/boot-0/events.bin",
+            "sha256": "9833dfacab48acdc6f5902283e3930d2041bf68d8c2fb6b3b39cf45d6786378f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2d/captures/boot-0/locals.bin",
+            "sha256": "c098287465fd060a9e6d5bdf97a8c13549fb51544854c7ceccabb9c4253b06ee"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2d/captures/boot-0/location_primary.bin",
+            "sha256": "b1c7a65c7e14359a05ba192b4fbbe59573221fe9e622fe5c4495a2904e1e1ec7"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2d/captures/boot-0/location_secondary.bin",
+            "sha256": "cf471a6e22707a093092c89bfe05b692d94ce372951e201e9f0c1406c9163ce5"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2d/captures/boot-0/location_tertiary.bin",
+            "sha256": "1aaf1d07aaeaefcc63a40c3c7051902bdc8428927f35bdfd05f9e1d3034ad8cf"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2d/captures/boot-0/roster_joined.bin",
+            "sha256": "c5d484ae7f2b944d5d38d3afc2192e3aec7fb2a4a16736d2a51f1506db1d0f65"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2d/captures/boot-0/inventory.bin",
+            "sha256": "e18adeda64d53895336d15763dc933cf431d778d0d27ebcd1b09db33abffb38c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2d/captures/boot-0/gold.bin",
+            "sha256": "275c381856549357c91e4c2dc5bbbe629043a86a69a8fb92843354cdf6bacc19"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2d/captures/boot-0/characters.bin",
+            "sha256": "f96dbff3782465de22b9651cf83f16ffcbb47ec33451dc9cd37de72a73e41694"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2d/captures/boot-0/names.bin",
+            "sha256": "156144b92611aa364bfcb367107b383fe41192bfa3ebc06f1c2e1be31a0c2198"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2d/captures/boot-0/techs.bin",
+            "sha256": "3ec142a1ecf99b937ecc4dfac7ea3d150f92ca6e1290f49652171a4acb6f08c2"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload (kept-34 world save, N4 source)",
+        "leg": "A",
+        "session": "local-data/runtime-probe/story-crossing-20260930/ds-A2d",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-20260930/ds-A2c",
+          "frozen": "kept-34",
+          "sha256": "96f058cf0ce941ea659b546f9551e43b55799dfc8214b5091d9abeeff75927c8"
+        }
+      }
+    },
+    {
+      "id": "story-crossing-ds-A2g",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2f/frozen/seed-35.sav",
+        "sha256": "30e8772b49e74ed4e6820af6713bcb10e2934868aa9fb55d0a0991aa63dd3983",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2g/captures/boot-0/events.bin",
+            "sha256": "77bcbbc7d3a3c28a3d216e2f7e13dca39e2a5190b576639823355ece3106097d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2g/captures/boot-0/locals.bin",
+            "sha256": "c098287465fd060a9e6d5bdf97a8c13549fb51544854c7ceccabb9c4253b06ee"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2g/captures/boot-0/location_primary.bin",
+            "sha256": "b1c7a65c7e14359a05ba192b4fbbe59573221fe9e622fe5c4495a2904e1e1ec7"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2g/captures/boot-0/location_secondary.bin",
+            "sha256": "cf471a6e22707a093092c89bfe05b692d94ce372951e201e9f0c1406c9163ce5"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2g/captures/boot-0/location_tertiary.bin",
+            "sha256": "7c9eca1011297cd6e905b4ba41a14473d790d175e6bb763168fbca78031908ba"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2g/captures/boot-0/roster_joined.bin",
+            "sha256": "c5d484ae7f2b944d5d38d3afc2192e3aec7fb2a4a16736d2a51f1506db1d0f65"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2g/captures/boot-0/inventory.bin",
+            "sha256": "261f170e3bf86a78b05808e752400fb8a0ae1eca14d4587c859441f6bea7c03a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2g/captures/boot-0/gold.bin",
+            "sha256": "10a036a90075e0e8bf10b78af2d70cbf591e6d7ee0bad1149adc8060ff340a23"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2g/captures/boot-0/characters.bin",
+            "sha256": "f2f381aa324f363910253096fcdf3d1cecf726cb35ca8b93818471990389f4a7"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2g/captures/boot-0/names.bin",
+            "sha256": "156144b92611aa364bfcb367107b383fe41192bfa3ebc06f1c2e1be31a0c2198"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2g/captures/boot-0/techs.bin",
+            "sha256": "3ec142a1ecf99b937ecc4dfac7ea3d150f92ca6e1290f49652171a4acb6f08c2"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload (seed-35 world save, N3 source)",
+        "leg": "A",
+        "session": "local-data/runtime-probe/story-crossing-20260930/ds-A2g",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-20260930/ds-A2f",
+          "frozen": "seed-35",
+          "sha256": "30e8772b49e74ed4e6820af6713bcb10e2934868aa9fb55d0a0991aa63dd3983"
+        }
+      }
+    },
+    {
+      "id": "story-crossing-ds-A2h",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2g/frozen/played.sav",
+        "sha256": "8131ab4168f3637e927efe37abaf2830f3e7cc6e1e5f9c7ec2604ac5aec44744",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2h/captures/boot-0/events.bin",
+            "sha256": "52873c0f2847f8df65318fbf63f8cc8dc71f92fef580d7354b0e13c3dfd17c59"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2h/captures/boot-0/locals.bin",
+            "sha256": "c098287465fd060a9e6d5bdf97a8c13549fb51544854c7ceccabb9c4253b06ee"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2h/captures/boot-0/location_primary.bin",
+            "sha256": "b1c7a65c7e14359a05ba192b4fbbe59573221fe9e622fe5c4495a2904e1e1ec7"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2h/captures/boot-0/location_secondary.bin",
+            "sha256": "cf471a6e22707a093092c89bfe05b692d94ce372951e201e9f0c1406c9163ce5"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2h/captures/boot-0/location_tertiary.bin",
+            "sha256": "7c9eca1011297cd6e905b4ba41a14473d790d175e6bb763168fbca78031908ba"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2h/captures/boot-0/roster_joined.bin",
+            "sha256": "c5d484ae7f2b944d5d38d3afc2192e3aec7fb2a4a16736d2a51f1506db1d0f65"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2h/captures/boot-0/inventory.bin",
+            "sha256": "e2890d37ae0b060e25a08efcaa23705021ac2bdc237170cbaeaa5009b6da0e1a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2h/captures/boot-0/gold.bin",
+            "sha256": "75a3f2a6d7526abb739b11a6e8619d3e77448aaaee3cc236212aefb736f1a772"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2h/captures/boot-0/characters.bin",
+            "sha256": "3942d51700284efc6122097da668c483cb4466bce6e6312a22a85e7445d541c1"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2h/captures/boot-0/names.bin",
+            "sha256": "156144b92611aa364bfcb367107b383fe41192bfa3ebc06f1c2e1be31a0c2198"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2h/captures/boot-0/techs.bin",
+            "sha256": "3ec142a1ecf99b937ecc4dfac7ea3d150f92ca6e1290f49652171a4acb6f08c2"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload (Leg A source, counter 37)",
+        "leg": "A",
+        "session": "local-data/runtime-probe/story-crossing-20260930/ds-A2h",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-20260930/ds-A2g",
+          "frozen": "played",
+          "sha256": "8131ab4168f3637e927efe37abaf2830f3e7cc6e1e5f9c7ec2604ac5aec44744"
+        }
+      }
+    },
+    {
+      "id": "story-crossing-ds-A2i",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2h/frozen/N10-source.sav",
+        "sha256": "832b2fae6468adb968f49d70737f4839a354797600d16a66db73919b836376c6",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2i/captures/boot-0/events.bin",
+            "sha256": "d39d8513633f5f8abb361b5e486ec0503a842bf95b0da50f4ce8494bd61aa068"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2i/captures/boot-0/locals.bin",
+            "sha256": "90507d2047530d8c3e3abf762a56b3b15888ae11132b04796b92afb495735897"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2i/captures/boot-0/location_primary.bin",
+            "sha256": "a89dd25f3a12fe2b93799068c5511810b02734b33316053007dd1ea79743cb8f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2i/captures/boot-0/location_secondary.bin",
+            "sha256": "0f143076075d40d31936fd7f6b70f55badaf0123f2b7b5477a63cb606af1733f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2i/captures/boot-0/location_tertiary.bin",
+            "sha256": "29458487a29183035731aeba5e6c69090c7e21200a3dea194e32ac38575b4e3a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2i/captures/boot-0/roster_joined.bin",
+            "sha256": "c5d484ae7f2b944d5d38d3afc2192e3aec7fb2a4a16736d2a51f1506db1d0f65"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2i/captures/boot-0/inventory.bin",
+            "sha256": "e2890d37ae0b060e25a08efcaa23705021ac2bdc237170cbaeaa5009b6da0e1a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2i/captures/boot-0/gold.bin",
+            "sha256": "4c4c1fda611ab8d9b1890a69340cf2fbe4cf2ab30b3f0464c20bf163b689e8d2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2i/captures/boot-0/characters.bin",
+            "sha256": "2062f48efdaac43ec1738b32471829de2ef36ac3da6b0bd4c13bdd1bd25f0c4f"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2i/captures/boot-0/names.bin",
+            "sha256": "156144b92611aa364bfcb367107b383fe41192bfa3ebc06f1c2e1be31a0c2198"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-A2i/captures/boot-0/techs.bin",
+            "sha256": "3ec142a1ecf99b937ecc4dfac7ea3d150f92ca6e1290f49652171a4acb6f08c2"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload (N10 source, chest 112)",
+        "leg": "N10",
+        "session": "local-data/runtime-probe/story-crossing-20260930/ds-A2i",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-20260930/ds-A2h",
+          "frozen": "N10-source",
+          "sha256": "832b2fae6468adb968f49d70737f4839a354797600d16a66db73919b836376c6"
+        }
+      }
+    },
+    {
+      "id": "story-crossing-snes-A4a",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/story-crossing-20260930/conversions/A3/A3-return.srm",
+        "sha256": "75f0f5aca3a9511cc71cd233a6cd6866d70b84b67fa77a84e4253caf9b583e6d",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-A4a/captures/boot-0/location.bin",
+            "sha256": "e411ec6c096ed1e5bd59ab3c6f146a7c66a93db553c6d585745f4730c435a96a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-A4a/captures/boot-0/inventory.bin",
+            "sha256": "596ee140cb6f522d3fec6efbe812f952b328fabbf934f62157fba98381c63da3"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-A4a/captures/boot-0/characters.bin",
+            "sha256": "54888eec7a785e9d12378cbf6d89046854cee20cf2b44fb440cb9b05dab4a9f7"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-A4a/captures/boot-0/roster.bin",
+            "sha256": "e6698b12b72d879378fd08e9c85b8223d7e217583e7ad8f935baa26449493afa"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-A4a/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-A4a/captures/boot-0/events.bin",
+            "sha256": "6c5e53977964a4feca4b2b542ea858d8ada453f79b8c94010e310c2bb9d2a0c4"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-A4a/captures/boot-0/gold.bin",
+            "sha256": "b9dc8cf68fe3d8135fb4b2bc77f0d398bbb0d79f40dcbc1e6f2cd05a047c6628"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-A4a/captures/boot-0/names.bin",
+            "sha256": "98a5530c9355aedbf1469dcdcddc45b875c1c3b503669ed4d3c7d4d1ac1a081a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-A4a/captures/boot-0/techs.bin",
+            "sha256": "3ec142a1ecf99b937ecc4dfac7ea3d150f92ca6e1290f49652171a4acb6f08c2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-A4a/captures/boot-0/save_count.bin",
+            "sha256": "8f11b05da785e43e713d03774c6bd3405d99cd3024af334ffd68db663aa37034"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "initial load of the Leg A return output",
+        "leg": "A",
+        "session": "local-data/runtime-probe/story-crossing-20260930/snes-A4a",
+        "parent": null
+      }
+    },
+    {
+      "id": "story-crossing-snes-A4b",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/story-crossing-20260930/snes-A4a/frozen/immediate.srm",
+        "sha256": "79b8081d614d79856cad877a3497ba8864bb95245d08cf1c258a8650ad657780",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-A4b/captures/boot-0/location.bin",
+            "sha256": "e411ec6c096ed1e5bd59ab3c6f146a7c66a93db553c6d585745f4730c435a96a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-A4b/captures/boot-0/inventory.bin",
+            "sha256": "596ee140cb6f522d3fec6efbe812f952b328fabbf934f62157fba98381c63da3"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-A4b/captures/boot-0/characters.bin",
+            "sha256": "54888eec7a785e9d12378cbf6d89046854cee20cf2b44fb440cb9b05dab4a9f7"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-A4b/captures/boot-0/roster.bin",
+            "sha256": "e6698b12b72d879378fd08e9c85b8223d7e217583e7ad8f935baa26449493afa"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-A4b/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-A4b/captures/boot-0/events.bin",
+            "sha256": "6c5e53977964a4feca4b2b542ea858d8ada453f79b8c94010e310c2bb9d2a0c4"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-A4b/captures/boot-0/gold.bin",
+            "sha256": "b9dc8cf68fe3d8135fb4b2bc77f0d398bbb0d79f40dcbc1e6f2cd05a047c6628"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-A4b/captures/boot-0/names.bin",
+            "sha256": "98a5530c9355aedbf1469dcdcddc45b875c1c3b503669ed4d3c7d4d1ac1a081a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-A4b/captures/boot-0/techs.bin",
+            "sha256": "3ec142a1ecf99b937ecc4dfac7ea3d150f92ca6e1290f49652171a4acb6f08c2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-A4b/captures/boot-0/save_count.bin",
+            "sha256": "452ba1ddef80246c48be7690193c76c1d61185906be9401014fe14f1be64b74f"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload (immediate after return)",
+        "leg": "A",
+        "session": "local-data/runtime-probe/story-crossing-20260930/snes-A4b",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-20260930/snes-A4a",
+          "frozen": "immediate",
+          "sha256": "79b8081d614d79856cad877a3497ba8864bb95245d08cf1c258a8650ad657780"
+        }
+      }
+    },
+    {
+      "id": "story-crossing-snes-A4c",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/story-crossing-20260930/snes-A4b/frozen/pos-check.srm",
+        "sha256": "4dcad59a02bb5d63ae2697b537485f631d2e46d1a8434a765453cd9d8a93fe6f",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-A4c/captures/boot-0/location.bin",
+            "sha256": "31dc180569791f8a9e37433f2e41d31e8708285e85a9398dd7ee5b3b8f4da870"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-A4c/captures/boot-0/inventory.bin",
+            "sha256": "596ee140cb6f522d3fec6efbe812f952b328fabbf934f62157fba98381c63da3"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-A4c/captures/boot-0/characters.bin",
+            "sha256": "54888eec7a785e9d12378cbf6d89046854cee20cf2b44fb440cb9b05dab4a9f7"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-A4c/captures/boot-0/roster.bin",
+            "sha256": "e6698b12b72d879378fd08e9c85b8223d7e217583e7ad8f935baa26449493afa"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-A4c/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-A4c/captures/boot-0/events.bin",
+            "sha256": "6c5e53977964a4feca4b2b542ea858d8ada453f79b8c94010e310c2bb9d2a0c4"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-A4c/captures/boot-0/gold.bin",
+            "sha256": "b9dc8cf68fe3d8135fb4b2bc77f0d398bbb0d79f40dcbc1e6f2cd05a047c6628"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-A4c/captures/boot-0/names.bin",
+            "sha256": "98a5530c9355aedbf1469dcdcddc45b875c1c3b503669ed4d3c7d4d1ac1a081a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-A4c/captures/boot-0/techs.bin",
+            "sha256": "3ec142a1ecf99b937ecc4dfac7ea3d150f92ca6e1290f49652171a4acb6f08c2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-A4c/captures/boot-0/save_count.bin",
+            "sha256": "68aa2e2ee5dff96e3355e6c7ee373e3d6a4e17f75f9518d843709c0c9bc3e3d4"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload (position-check world save)",
+        "leg": "A",
+        "session": "local-data/runtime-probe/story-crossing-20260930/snes-A4c",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-20260930/snes-A4b",
+          "frozen": "pos-check",
+          "sha256": "4dcad59a02bb5d63ae2697b537485f631d2e46d1a8434a765453cd9d8a93fe6f"
+        }
+      }
+    },
+    {
+      "id": "story-crossing-snes-A4d",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/story-crossing-20260930/snes-A4b/frozen/pos-check.srm",
+        "sha256": "4dcad59a02bb5d63ae2697b537485f631d2e46d1a8434a765453cd9d8a93fe6f",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-A4d/captures/boot-0/location.bin",
+            "sha256": "31dc180569791f8a9e37433f2e41d31e8708285e85a9398dd7ee5b3b8f4da870"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-A4d/captures/boot-0/inventory.bin",
+            "sha256": "596ee140cb6f522d3fec6efbe812f952b328fabbf934f62157fba98381c63da3"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-A4d/captures/boot-0/characters.bin",
+            "sha256": "54888eec7a785e9d12378cbf6d89046854cee20cf2b44fb440cb9b05dab4a9f7"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-A4d/captures/boot-0/roster.bin",
+            "sha256": "e6698b12b72d879378fd08e9c85b8223d7e217583e7ad8f935baa26449493afa"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-A4d/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-A4d/captures/boot-0/events.bin",
+            "sha256": "6c5e53977964a4feca4b2b542ea858d8ada453f79b8c94010e310c2bb9d2a0c4"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-A4d/captures/boot-0/gold.bin",
+            "sha256": "b9dc8cf68fe3d8135fb4b2bc77f0d398bbb0d79f40dcbc1e6f2cd05a047c6628"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-A4d/captures/boot-0/names.bin",
+            "sha256": "98a5530c9355aedbf1469dcdcddc45b875c1c3b503669ed4d3c7d4d1ac1a081a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-A4d/captures/boot-0/techs.bin",
+            "sha256": "3ec142a1ecf99b937ecc4dfac7ea3d150f92ca6e1290f49652171a4acb6f08c2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-A4d/captures/boot-0/save_count.bin",
+            "sha256": "68aa2e2ee5dff96e3355e6c7ee373e3d6a4e17f75f9518d843709c0c9bc3e3d4"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload (position-check world save, second branch)",
+        "leg": "A",
+        "session": "local-data/runtime-probe/story-crossing-20260930/snes-A4d",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-20260930/snes-A4b",
+          "frozen": "pos-check",
+          "sha256": "4dcad59a02bb5d63ae2697b537485f631d2e46d1a8434a765453cd9d8a93fe6f"
+        }
+      }
+    },
+    {
+      "id": "story-crossing-snes-A4e",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/story-crossing-20260930/snes-A4d/frozen/C1-source.srm",
+        "sha256": "7fd5824fb021d74d1fc6a93e20ed480172058caae3a1c8a1cba7b6f97569acbf",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-A4e/captures/boot-0/location.bin",
+            "sha256": "113fed7dd4d96147942977ac621e9ef984234be32714398e4701885c617afdcc"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-A4e/captures/boot-0/inventory.bin",
+            "sha256": "4df489ca653d7c22feb263ceff075baa6e6be33848f9df5e4727590ca198b1b4"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-A4e/captures/boot-0/characters.bin",
+            "sha256": "5ee4b4e1f268d8711b151ae011a26746a930898d9b29e24bda194f7c963b310d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-A4e/captures/boot-0/roster.bin",
+            "sha256": "e6698b12b72d879378fd08e9c85b8223d7e217583e7ad8f935baa26449493afa"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-A4e/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-A4e/captures/boot-0/events.bin",
+            "sha256": "e9ab1e3a7e623f80554640dc80583bdb170f81a34461165a6d33f98f915b53ae"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-A4e/captures/boot-0/gold.bin",
+            "sha256": "2ff9449665b52e04f5b5f934381a6fd6ee0327956295169b6fc97eca040192da"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-A4e/captures/boot-0/names.bin",
+            "sha256": "98a5530c9355aedbf1469dcdcddc45b875c1c3b503669ed4d3c7d4d1ac1a081a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-A4e/captures/boot-0/techs.bin",
+            "sha256": "3ec142a1ecf99b937ecc4dfac7ea3d150f92ca6e1290f49652171a4acb6f08c2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-A4e/captures/boot-0/save_count.bin",
+            "sha256": "58f7b0780592032e4d8602a3e8690fb2c701b2e1dd546e703445aabd6469734d"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload (continuation source)",
+        "leg": "continuation",
+        "session": "local-data/runtime-probe/story-crossing-20260930/snes-A4e",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-20260930/snes-A4d",
+          "frozen": "C1-source",
+          "sha256": "7fd5824fb021d74d1fc6a93e20ed480172058caae3a1c8a1cba7b6f97569acbf"
+        }
+      }
+    },
+    {
+      "id": "story-crossing-snes-A4f",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/story-crossing-20260930/snes-A4d/frozen/C1-source.srm",
+        "sha256": "7fd5824fb021d74d1fc6a93e20ed480172058caae3a1c8a1cba7b6f97569acbf",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-A4f/captures/boot-0/location.bin",
+            "sha256": "113fed7dd4d96147942977ac621e9ef984234be32714398e4701885c617afdcc"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-A4f/captures/boot-0/inventory.bin",
+            "sha256": "4df489ca653d7c22feb263ceff075baa6e6be33848f9df5e4727590ca198b1b4"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-A4f/captures/boot-0/characters.bin",
+            "sha256": "5ee4b4e1f268d8711b151ae011a26746a930898d9b29e24bda194f7c963b310d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-A4f/captures/boot-0/roster.bin",
+            "sha256": "e6698b12b72d879378fd08e9c85b8223d7e217583e7ad8f935baa26449493afa"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-A4f/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-A4f/captures/boot-0/events.bin",
+            "sha256": "e9ab1e3a7e623f80554640dc80583bdb170f81a34461165a6d33f98f915b53ae"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-A4f/captures/boot-0/gold.bin",
+            "sha256": "2ff9449665b52e04f5b5f934381a6fd6ee0327956295169b6fc97eca040192da"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-A4f/captures/boot-0/names.bin",
+            "sha256": "98a5530c9355aedbf1469dcdcddc45b875c1c3b503669ed4d3c7d4d1ac1a081a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-A4f/captures/boot-0/techs.bin",
+            "sha256": "3ec142a1ecf99b937ecc4dfac7ea3d150f92ca6e1290f49652171a4acb6f08c2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-A4f/captures/boot-0/save_count.bin",
+            "sha256": "58f7b0780592032e4d8602a3e8690fb2c701b2e1dd546e703445aabd6469734d"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload (continuation source, abandoned band re-check)",
+        "leg": "continuation",
+        "session": "local-data/runtime-probe/story-crossing-20260930/snes-A4f",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-20260930/snes-A4d",
+          "frozen": "C1-source",
+          "sha256": "7fd5824fb021d74d1fc6a93e20ed480172058caae3a1c8a1cba7b6f97569acbf"
+        }
+      }
+    },
+    {
+      "id": "story-crossing-snes-B2a",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/story-crossing-20260930/conversions/B1/B1-anchor.srm",
+        "sha256": "e21d9fd4830c9e59e870a9ee91e7b9e7cff9c0f1c3c5c02ff2c68bbf20fc73cd",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-B2a/captures/boot-0/location.bin",
+            "sha256": "32d5a868d97cf558103c18a09a6b9014136b9e8b913745797065e7bb38532dc6"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-B2a/captures/boot-0/inventory.bin",
+            "sha256": "0b771f5d773c56a03ea750bc3444017784cc8098190b8e65534182d4e5a9f5e9"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-B2a/captures/boot-0/characters.bin",
+            "sha256": "01043af88d1f644c44817fd0105da85020dadecaaf488919666ef870393c753d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-B2a/captures/boot-0/roster.bin",
+            "sha256": "e6698b12b72d879378fd08e9c85b8223d7e217583e7ad8f935baa26449493afa"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-B2a/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-B2a/captures/boot-0/events.bin",
+            "sha256": "7127bcab129fc305933d6844106ddb452ea3b3ef44b4039978ffdba4f8f8b100"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-B2a/captures/boot-0/gold.bin",
+            "sha256": "9665948673a10edfa6857a505e9c2276e920a613e6ed684709d3e2c6c795b96c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-B2a/captures/boot-0/names.bin",
+            "sha256": "c5ee6abae92a2eeda5e5dcd57152a35d1762963f2146a05bcaed47c04fb46663"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-B2a/captures/boot-0/techs.bin",
+            "sha256": "89c4c55dbfc0f822fbe74f204975a01b9605305219d396191951801ad516fc64"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-B2a/captures/boot-0/save_count.bin",
+            "sha256": "4a64a107f0cb32536e5bce6c98c393db21cca7f4ea187ba8c4dca8b51d4ea80a"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "initial load of the Leg B anchor output",
+        "leg": "B",
+        "session": "local-data/runtime-probe/story-crossing-20260930/snes-B2a",
+        "parent": null
+      }
+    },
+    {
+      "id": "story-crossing-snes-B2b",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/story-crossing-20260930/snes-B2a/frozen/immediate.srm",
+        "sha256": "22e660ef8597981fff13d3fd36f995048c961c89183cc9242c7213e0a32f886d",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-B2b/captures/boot-0/location.bin",
+            "sha256": "32d5a868d97cf558103c18a09a6b9014136b9e8b913745797065e7bb38532dc6"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-B2b/captures/boot-0/inventory.bin",
+            "sha256": "0b771f5d773c56a03ea750bc3444017784cc8098190b8e65534182d4e5a9f5e9"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-B2b/captures/boot-0/characters.bin",
+            "sha256": "01043af88d1f644c44817fd0105da85020dadecaaf488919666ef870393c753d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-B2b/captures/boot-0/roster.bin",
+            "sha256": "e6698b12b72d879378fd08e9c85b8223d7e217583e7ad8f935baa26449493afa"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-B2b/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-B2b/captures/boot-0/events.bin",
+            "sha256": "7127bcab129fc305933d6844106ddb452ea3b3ef44b4039978ffdba4f8f8b100"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-B2b/captures/boot-0/gold.bin",
+            "sha256": "9665948673a10edfa6857a505e9c2276e920a613e6ed684709d3e2c6c795b96c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-B2b/captures/boot-0/names.bin",
+            "sha256": "c5ee6abae92a2eeda5e5dcd57152a35d1762963f2146a05bcaed47c04fb46663"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-B2b/captures/boot-0/techs.bin",
+            "sha256": "89c4c55dbfc0f822fbe74f204975a01b9605305219d396191951801ad516fc64"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-B2b/captures/boot-0/save_count.bin",
+            "sha256": "f299791cddd3d6664f6670842812ef6053eb6501bd6282a476bbbf3ee91e750c"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload (immediate after anchor, replayed)",
+        "leg": "B",
+        "session": "local-data/runtime-probe/story-crossing-20260930/snes-B2b",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-20260930/snes-B2a",
+          "frozen": "immediate",
+          "sha256": "22e660ef8597981fff13d3fd36f995048c961c89183cc9242c7213e0a32f886d"
+        }
+      }
+    },
+    {
+      "id": "story-crossing-snes-B2c",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/story-crossing-20260930/snes-B2b/frozen/B-ok.srm",
+        "sha256": "405bf94c19c4031f67a3de84197428da4897356d30f8208bbc9ee54f0fbe4014",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-B2c/captures/boot-0/location.bin",
+            "sha256": "d870c30e0ec51d0dc57ca41b6ed1b38f183ce2d4b28c878c046bd96a0c2b0ada"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-B2c/captures/boot-0/inventory.bin",
+            "sha256": "5867902d470fbaa3b8ff7f7fecafbf5152b745eb083ab3940f24a1bcea707fb7"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-B2c/captures/boot-0/characters.bin",
+            "sha256": "d81221368fdbf8631ffcd79d21205d6b2fb9ef31fa9476271691a7be67de4904"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-B2c/captures/boot-0/roster.bin",
+            "sha256": "e6698b12b72d879378fd08e9c85b8223d7e217583e7ad8f935baa26449493afa"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-B2c/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-B2c/captures/boot-0/events.bin",
+            "sha256": "04b2b86620c840a4a5cf8b87da6170207a41369e358235c0e25105b6530a0e8c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-B2c/captures/boot-0/gold.bin",
+            "sha256": "552541fcab97c032558a1792cd975e4be4c8f505dcf62eee1a9db6a945ffc892"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-B2c/captures/boot-0/names.bin",
+            "sha256": "c5ee6abae92a2eeda5e5dcd57152a35d1762963f2146a05bcaed47c04fb46663"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-B2c/captures/boot-0/techs.bin",
+            "sha256": "89c4c55dbfc0f822fbe74f204975a01b9605305219d396191951801ad516fc64"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-B2c/captures/boot-0/save_count.bin",
+            "sha256": "ab897fbdedfa502b2d839b6a56100887dccdc507555c282e59589e06300a62e2"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload (B-ok, replayed)",
+        "leg": "B",
+        "session": "local-data/runtime-probe/story-crossing-20260930/snes-B2c",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-20260930/snes-B2b",
+          "frozen": "B-ok",
+          "sha256": "405bf94c19c4031f67a3de84197428da4897356d30f8208bbc9ee54f0fbe4014"
+        }
+      }
+    },
+    {
+      "id": "story-crossing-snes-B2d",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/story-crossing-20260930/snes-B2c/frozen/lab16-done.srm",
+        "sha256": "71173db0623da8ffaad601ae77bcff5c1d954d869092803e2c1b25ca75b91572",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-B2d/captures/boot-0/location.bin",
+            "sha256": "ee1ec53c2068473872cfe589a7373dbe53fb89dd707179518692a74c6e7531e7"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-B2d/captures/boot-0/inventory.bin",
+            "sha256": "b8ce26d81bec4439366f26c9f97ef75529a7c9de749d75deaa55d2f5f4c555e6"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-B2d/captures/boot-0/characters.bin",
+            "sha256": "9f6a2e84ddb7640e1577ba0fe590515769efab38cefd36d456c8fac7e107e859"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-B2d/captures/boot-0/roster.bin",
+            "sha256": "e6698b12b72d879378fd08e9c85b8223d7e217583e7ad8f935baa26449493afa"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-B2d/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-B2d/captures/boot-0/events.bin",
+            "sha256": "029400ea904070d9e5ea8b0cd41145c947af0473cf62cb0ecc6a17e93234a91e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-B2d/captures/boot-0/gold.bin",
+            "sha256": "27fbf1e854293129a8e5bb272af99fc1198282031c2038ce59c0c29cc1d1b1bf"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-B2d/captures/boot-0/names.bin",
+            "sha256": "c5ee6abae92a2eeda5e5dcd57152a35d1762963f2146a05bcaed47c04fb46663"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-B2d/captures/boot-0/techs.bin",
+            "sha256": "5475632003d1fab2e8275a5e20ac3eca870e2572958e68967557915d415aa845"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-B2d/captures/boot-0/save_count.bin",
+            "sha256": "83891d7fe85c33e52c8b4e5814c92fb6a3b9467299200538a6babaa8b452d879"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload (Lab 16 done, counter 33)",
+        "leg": "B",
+        "session": "local-data/runtime-probe/story-crossing-20260930/snes-B2d",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-20260930/snes-B2c",
+          "frozen": "lab16-done",
+          "sha256": "71173db0623da8ffaad601ae77bcff5c1d954d869092803e2c1b25ca75b91572"
+        }
+      }
+    },
+    {
+      "id": "story-crossing-snes-B2f",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/story-crossing-20260930/snes-B2e/frozen/played.srm",
+        "sha256": "7046e16ef928e205428103b413a91721f77292b13603286696f25bbbd0c81ef8",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-B2f/captures/boot-0/location.bin",
+            "sha256": "18280ec83e85498411939038e65ac9bf5700c38cd202bc5c77686abce0a21bdd"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-B2f/captures/boot-0/inventory.bin",
+            "sha256": "d94f735f5b5a28311d060f5d2da97539de14d34b78e7f85168d8cc7324aeb566"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-B2f/captures/boot-0/characters.bin",
+            "sha256": "b93391cc7bff1f13597160558f40c2be57444fd659c38d21a38a9a9fb56c8d89"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-B2f/captures/boot-0/roster.bin",
+            "sha256": "e6698b12b72d879378fd08e9c85b8223d7e217583e7ad8f935baa26449493afa"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-B2f/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-B2f/captures/boot-0/events.bin",
+            "sha256": "077e3c48c7d3528dce3801ea479c1997609f0922c9db3950c55593a7abc5c476"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-B2f/captures/boot-0/gold.bin",
+            "sha256": "79df1525f85d81854c4467b56d278085b967b37d15462616a0beefcb4a742cb8"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-B2f/captures/boot-0/names.bin",
+            "sha256": "c5ee6abae92a2eeda5e5dcd57152a35d1762963f2146a05bcaed47c04fb46663"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-B2f/captures/boot-0/techs.bin",
+            "sha256": "3ec142a1ecf99b937ecc4dfac7ea3d150f92ca6e1290f49652171a4acb6f08c2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-B2f/captures/boot-0/save_count.bin",
+            "sha256": "7cb7c4547cf2653590d7a9ace60cc623d25148adfbc88a89aeb0ef88da7839ba"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload (Leg B source, counter 37)",
+        "leg": "B",
+        "session": "local-data/runtime-probe/story-crossing-20260930/snes-B2f",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-20260930/snes-B2e",
+          "frozen": "played",
+          "sha256": "7046e16ef928e205428103b413a91721f77292b13603286696f25bbbd0c81ef8"
+        }
+      }
+    },
+    {
+      "id": "story-crossing-snes-B2g",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/story-crossing-20260930/snes-B2e/frozen/played.srm",
+        "sha256": "7046e16ef928e205428103b413a91721f77292b13603286696f25bbbd0c81ef8",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-B2g/captures/boot-0/location.bin",
+            "sha256": "18280ec83e85498411939038e65ac9bf5700c38cd202bc5c77686abce0a21bdd"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-B2g/captures/boot-0/inventory.bin",
+            "sha256": "d94f735f5b5a28311d060f5d2da97539de14d34b78e7f85168d8cc7324aeb566"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-B2g/captures/boot-0/characters.bin",
+            "sha256": "b93391cc7bff1f13597160558f40c2be57444fd659c38d21a38a9a9fb56c8d89"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-B2g/captures/boot-0/roster.bin",
+            "sha256": "e6698b12b72d879378fd08e9c85b8223d7e217583e7ad8f935baa26449493afa"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-B2g/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-B2g/captures/boot-0/events.bin",
+            "sha256": "077e3c48c7d3528dce3801ea479c1997609f0922c9db3950c55593a7abc5c476"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-B2g/captures/boot-0/gold.bin",
+            "sha256": "79df1525f85d81854c4467b56d278085b967b37d15462616a0beefcb4a742cb8"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-B2g/captures/boot-0/names.bin",
+            "sha256": "c5ee6abae92a2eeda5e5dcd57152a35d1762963f2146a05bcaed47c04fb46663"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-B2g/captures/boot-0/techs.bin",
+            "sha256": "3ec142a1ecf99b937ecc4dfac7ea3d150f92ca6e1290f49652171a4acb6f08c2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-B2g/captures/boot-0/save_count.bin",
+            "sha256": "7cb7c4547cf2653590d7a9ace60cc623d25148adfbc88a89aeb0ef88da7839ba"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload (Leg B source; walkway control check, no save)",
+        "leg": "B",
+        "session": "local-data/runtime-probe/story-crossing-20260930/snes-B2g",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-20260930/snes-B2e",
+          "frozen": "played",
+          "sha256": "7046e16ef928e205428103b413a91721f77292b13603286696f25bbbd0c81ef8"
+        }
+      }
+    },
+    {
+      "id": "story-crossing-ds-B4a",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/story-crossing-20260930/conversions/B3/B3-return.sav",
+        "sha256": "aec3a1b30d4eea9f265faf4a3555f5a7e6003b9ede35c2806232445f4e77b16d",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-B4a/captures/boot-0/events.bin",
+            "sha256": "2e8ec62c3a116801f636dc0e6419dd854d8dc3fc978b3755884787bc4b2ec59a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-B4a/captures/boot-0/locals.bin",
+            "sha256": "269e0c23758469c561b8d54d81c5555ed2b3deca894316351d270f3d849aedc8"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-B4a/captures/boot-0/location_primary.bin",
+            "sha256": "b1c7a65c7e14359a05ba192b4fbbe59573221fe9e622fe5c4495a2904e1e1ec7"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-B4a/captures/boot-0/location_secondary.bin",
+            "sha256": "ea52a226942bf0341cb1956a7d78a971d1cbdf546df20169ee68df5067493494"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-B4a/captures/boot-0/location_tertiary.bin",
+            "sha256": "7c9eca1011297cd6e905b4ba41a14473d790d175e6bb763168fbca78031908ba"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-B4a/captures/boot-0/roster_joined.bin",
+            "sha256": "c5d484ae7f2b944d5d38d3afc2192e3aec7fb2a4a16736d2a51f1506db1d0f65"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-B4a/captures/boot-0/inventory.bin",
+            "sha256": "d39be6d43d6cf6f7d79a59b13fbcf428bf3a7df4470d3cf7d0ccb81f462d1f00"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-B4a/captures/boot-0/gold.bin",
+            "sha256": "3ccf8347fd36d972ef207a31fcd2d738aaea14cab5c28ec29d1e8a9c03c5c496"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-B4a/captures/boot-0/characters.bin",
+            "sha256": "aab5578afbd3626b71e652d9fb66a6f48936f888dda0529821ae5a8e4af18c20"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-B4a/captures/boot-0/names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-B4a/captures/boot-0/techs.bin",
+            "sha256": "3ec142a1ecf99b937ecc4dfac7ea3d150f92ca6e1290f49652171a4acb6f08c2"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "initial load of the Leg B return output",
+        "leg": "B",
+        "session": "local-data/runtime-probe/story-crossing-20260930/ds-B4a",
+        "parent": null
+      }
+    },
+    {
+      "id": "story-crossing-ds-B4b",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/story-crossing-20260930/ds-B4a/frozen/immediate.sav",
+        "sha256": "7cfe39c11aa4e4ebefe47a89b180c8b252b7bdff1474264b93bcdf6093b4e31e",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-B4b/captures/boot-0/events.bin",
+            "sha256": "2e8ec62c3a116801f636dc0e6419dd854d8dc3fc978b3755884787bc4b2ec59a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-B4b/captures/boot-0/locals.bin",
+            "sha256": "269e0c23758469c561b8d54d81c5555ed2b3deca894316351d270f3d849aedc8"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-B4b/captures/boot-0/location_primary.bin",
+            "sha256": "b1c7a65c7e14359a05ba192b4fbbe59573221fe9e622fe5c4495a2904e1e1ec7"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-B4b/captures/boot-0/location_secondary.bin",
+            "sha256": "ea52a226942bf0341cb1956a7d78a971d1cbdf546df20169ee68df5067493494"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-B4b/captures/boot-0/location_tertiary.bin",
+            "sha256": "7c9eca1011297cd6e905b4ba41a14473d790d175e6bb763168fbca78031908ba"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-B4b/captures/boot-0/roster_joined.bin",
+            "sha256": "c5d484ae7f2b944d5d38d3afc2192e3aec7fb2a4a16736d2a51f1506db1d0f65"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-B4b/captures/boot-0/inventory.bin",
+            "sha256": "d39be6d43d6cf6f7d79a59b13fbcf428bf3a7df4470d3cf7d0ccb81f462d1f00"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-B4b/captures/boot-0/gold.bin",
+            "sha256": "3ccf8347fd36d972ef207a31fcd2d738aaea14cab5c28ec29d1e8a9c03c5c496"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-B4b/captures/boot-0/characters.bin",
+            "sha256": "aab5578afbd3626b71e652d9fb66a6f48936f888dda0529821ae5a8e4af18c20"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-B4b/captures/boot-0/names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-B4b/captures/boot-0/techs.bin",
+            "sha256": "3ec142a1ecf99b937ecc4dfac7ea3d150f92ca6e1290f49652171a4acb6f08c2"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload (immediate after return)",
+        "leg": "B",
+        "session": "local-data/runtime-probe/story-crossing-20260930/ds-B4b",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-20260930/ds-B4a",
+          "frozen": "immediate",
+          "sha256": "7cfe39c11aa4e4ebefe47a89b180c8b252b7bdff1474264b93bcdf6093b4e31e"
+        }
+      }
+    },
+    {
+      "id": "story-crossing-ds-B4c",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/story-crossing-20260930/ds-B4b/frozen/pos-check.sav",
+        "sha256": "6f83ae840e65c499a697263fe41eb0c59d3eb5e99261a7e3c9171a8ce0d9b59b",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-B4c/captures/boot-0/events.bin",
+            "sha256": "2e8ec62c3a116801f636dc0e6419dd854d8dc3fc978b3755884787bc4b2ec59a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-B4c/captures/boot-0/locals.bin",
+            "sha256": "4d6ad7dc680d71eee86aa01a034dda34f23eacd2401543d0266cb20965901925"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-B4c/captures/boot-0/location_primary.bin",
+            "sha256": "b1c7a65c7e14359a05ba192b4fbbe59573221fe9e622fe5c4495a2904e1e1ec7"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-B4c/captures/boot-0/location_secondary.bin",
+            "sha256": "7630ce429ea1ec56fadd969fdd772d5931767f3eadf5e9065654b1e6bd61db6c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-B4c/captures/boot-0/location_tertiary.bin",
+            "sha256": "1aaf1d07aaeaefcc63a40c3c7051902bdc8428927f35bdfd05f9e1d3034ad8cf"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-B4c/captures/boot-0/roster_joined.bin",
+            "sha256": "c5d484ae7f2b944d5d38d3afc2192e3aec7fb2a4a16736d2a51f1506db1d0f65"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-B4c/captures/boot-0/inventory.bin",
+            "sha256": "d39be6d43d6cf6f7d79a59b13fbcf428bf3a7df4470d3cf7d0ccb81f462d1f00"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-B4c/captures/boot-0/gold.bin",
+            "sha256": "3ccf8347fd36d972ef207a31fcd2d738aaea14cab5c28ec29d1e8a9c03c5c496"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-B4c/captures/boot-0/characters.bin",
+            "sha256": "aab5578afbd3626b71e652d9fb66a6f48936f888dda0529821ae5a8e4af18c20"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-B4c/captures/boot-0/names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-B4c/captures/boot-0/techs.bin",
+            "sha256": "3ec142a1ecf99b937ecc4dfac7ea3d150f92ca6e1290f49652171a4acb6f08c2"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload (position-check world save)",
+        "leg": "B",
+        "session": "local-data/runtime-probe/story-crossing-20260930/ds-B4c",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-20260930/ds-B4b",
+          "frozen": "pos-check",
+          "sha256": "6f83ae840e65c499a697263fe41eb0c59d3eb5e99261a7e3c9171a8ce0d9b59b"
+        }
+      }
+    },
+    {
+      "id": "story-crossing-ds-C2a",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/story-crossing-20260930/conversions/C1/C1-return.sav",
+        "sha256": "1870cbd3a4030b6d6404a92d5991eb98a6b6e6b300e608a65a2c670dd662f2d0",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-C2a/captures/boot-0/events.bin",
+            "sha256": "52873c0f2847f8df65318fbf63f8cc8dc71f92fef580d7354b0e13c3dfd17c59"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-C2a/captures/boot-0/locals.bin",
+            "sha256": "c098287465fd060a9e6d5bdf97a8c13549fb51544854c7ceccabb9c4253b06ee"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-C2a/captures/boot-0/location_primary.bin",
+            "sha256": "0c855cec03dcf7f80d40198546b8296246b5b03382648b5451c397555f6da1ce"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-C2a/captures/boot-0/location_secondary.bin",
+            "sha256": "993cc54fba43a998f2522c4dde787b8be01f66a0487439e106eddd4668371353"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-C2a/captures/boot-0/location_tertiary.bin",
+            "sha256": "5e96f2478b2838a5fa315ccc05e078d41bff2a03d2ab3394498f98b06ce6ab51"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-C2a/captures/boot-0/roster_joined.bin",
+            "sha256": "c5d484ae7f2b944d5d38d3afc2192e3aec7fb2a4a16736d2a51f1506db1d0f65"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-C2a/captures/boot-0/inventory.bin",
+            "sha256": "39bc290a21e39e833f58eeb3f323763e87bf0f2bfe7bebe856694a0f8145bd7e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-C2a/captures/boot-0/gold.bin",
+            "sha256": "d7ef278abcab20c0951cf35ae8ddc042d2972b1e53d99285a2bdee3f1e8d6c09"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-C2a/captures/boot-0/characters.bin",
+            "sha256": "6548c7d6676025922b2a6c097751e14215aa9bf0404eb00627491f92df3dfb3f"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-C2a/captures/boot-0/names.bin",
+            "sha256": "156144b92611aa364bfcb367107b383fe41192bfa3ebc06f1c2e1be31a0c2198"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-C2a/captures/boot-0/techs.bin",
+            "sha256": "3ec142a1ecf99b937ecc4dfac7ea3d150f92ca6e1290f49652171a4acb6f08c2"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "initial load of the continuation SNES->DS output",
+        "leg": "continuation",
+        "session": "local-data/runtime-probe/story-crossing-20260930/ds-C2a",
+        "parent": null
+      }
+    },
+    {
+      "id": "story-crossing-ds-C2b",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/story-crossing-20260930/ds-C2a/frozen/immediate.sav",
+        "sha256": "dfee3897b61f81e8e38e19ca8e4bad453b5877a617e18c409c8094ab40651382",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-C2b/captures/boot-0/events.bin",
+            "sha256": "52873c0f2847f8df65318fbf63f8cc8dc71f92fef580d7354b0e13c3dfd17c59"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-C2b/captures/boot-0/locals.bin",
+            "sha256": "c098287465fd060a9e6d5bdf97a8c13549fb51544854c7ceccabb9c4253b06ee"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-C2b/captures/boot-0/location_primary.bin",
+            "sha256": "0c855cec03dcf7f80d40198546b8296246b5b03382648b5451c397555f6da1ce"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-C2b/captures/boot-0/location_secondary.bin",
+            "sha256": "993cc54fba43a998f2522c4dde787b8be01f66a0487439e106eddd4668371353"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-C2b/captures/boot-0/location_tertiary.bin",
+            "sha256": "5e96f2478b2838a5fa315ccc05e078d41bff2a03d2ab3394498f98b06ce6ab51"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-C2b/captures/boot-0/roster_joined.bin",
+            "sha256": "c5d484ae7f2b944d5d38d3afc2192e3aec7fb2a4a16736d2a51f1506db1d0f65"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-C2b/captures/boot-0/inventory.bin",
+            "sha256": "39bc290a21e39e833f58eeb3f323763e87bf0f2bfe7bebe856694a0f8145bd7e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-C2b/captures/boot-0/gold.bin",
+            "sha256": "d7ef278abcab20c0951cf35ae8ddc042d2972b1e53d99285a2bdee3f1e8d6c09"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-C2b/captures/boot-0/characters.bin",
+            "sha256": "6548c7d6676025922b2a6c097751e14215aa9bf0404eb00627491f92df3dfb3f"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-C2b/captures/boot-0/names.bin",
+            "sha256": "156144b92611aa364bfcb367107b383fe41192bfa3ebc06f1c2e1be31a0c2198"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-C2b/captures/boot-0/techs.bin",
+            "sha256": "3ec142a1ecf99b937ecc4dfac7ea3d150f92ca6e1290f49652171a4acb6f08c2"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload (immediate, C2 source)",
+        "leg": "continuation",
+        "session": "local-data/runtime-probe/story-crossing-20260930/ds-C2b",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-20260930/ds-C2a",
+          "frozen": "immediate",
+          "sha256": "dfee3897b61f81e8e38e19ca8e4bad453b5877a617e18c409c8094ab40651382"
+        }
+      }
+    },
+    {
+      "id": "story-crossing-ds-C2c",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/story-crossing-20260930/ds-C2b/frozen/pos-check.sav",
+        "sha256": "7c877728509441468c2cb9a6bf03eb90e3b745a2b4650d6e4a7ba88504dd0a6f",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-C2c/captures/boot-0/events.bin",
+            "sha256": "52873c0f2847f8df65318fbf63f8cc8dc71f92fef580d7354b0e13c3dfd17c59"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-C2c/captures/boot-0/locals.bin",
+            "sha256": "8230cb81b7156da2234dd6b1aa681fd694dc257d09981c20dd31c5ed77859827"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-C2c/captures/boot-0/location_primary.bin",
+            "sha256": "0c855cec03dcf7f80d40198546b8296246b5b03382648b5451c397555f6da1ce"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-C2c/captures/boot-0/location_secondary.bin",
+            "sha256": "c349fb1bb8674fedb071e019d74d77ab89e54ef70ed4a2d5a4e800584bcd9cca"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-C2c/captures/boot-0/location_tertiary.bin",
+            "sha256": "7e305646bba727cf590179de446b84d012baaad7d00201584572caaa86f768e1"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-C2c/captures/boot-0/roster_joined.bin",
+            "sha256": "c5d484ae7f2b944d5d38d3afc2192e3aec7fb2a4a16736d2a51f1506db1d0f65"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-C2c/captures/boot-0/inventory.bin",
+            "sha256": "39bc290a21e39e833f58eeb3f323763e87bf0f2bfe7bebe856694a0f8145bd7e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-C2c/captures/boot-0/gold.bin",
+            "sha256": "d7ef278abcab20c0951cf35ae8ddc042d2972b1e53d99285a2bdee3f1e8d6c09"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-C2c/captures/boot-0/characters.bin",
+            "sha256": "6548c7d6676025922b2a6c097751e14215aa9bf0404eb00627491f92df3dfb3f"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-C2c/captures/boot-0/names.bin",
+            "sha256": "156144b92611aa364bfcb367107b383fe41192bfa3ebc06f1c2e1be31a0c2198"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/ds-C2c/captures/boot-0/techs.bin",
+            "sha256": "3ec142a1ecf99b937ecc4dfac7ea3d150f92ca6e1290f49652171a4acb6f08c2"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload (position-check world save)",
+        "leg": "continuation",
+        "session": "local-data/runtime-probe/story-crossing-20260930/ds-C2c",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-20260930/ds-C2b",
+          "frozen": "pos-check",
+          "sha256": "7c877728509441468c2cb9a6bf03eb90e3b745a2b4650d6e4a7ba88504dd0a6f"
+        }
+      }
+    },
+    {
+      "id": "story-crossing-snes-C2c",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/story-crossing-20260930/conversions/C2/C2-return.srm",
+        "sha256": "1ede4830dade1fb20b6066f56a94e8df5b1f2f9295d0d3c0c816a545de16474e",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-C2c/captures/boot-0/location.bin",
+            "sha256": "113fed7dd4d96147942977ac621e9ef984234be32714398e4701885c617afdcc"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-C2c/captures/boot-0/inventory.bin",
+            "sha256": "14a1d96d93ffc5340124c9a364cc652631513680f4094564743ca01e2db7b76a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-C2c/captures/boot-0/characters.bin",
+            "sha256": "5ee4b4e1f268d8711b151ae011a26746a930898d9b29e24bda194f7c963b310d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-C2c/captures/boot-0/roster.bin",
+            "sha256": "e6698b12b72d879378fd08e9c85b8223d7e217583e7ad8f935baa26449493afa"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-C2c/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-C2c/captures/boot-0/events.bin",
+            "sha256": "e9ab1e3a7e623f80554640dc80583bdb170f81a34461165a6d33f98f915b53ae"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-C2c/captures/boot-0/gold.bin",
+            "sha256": "2ff9449665b52e04f5b5f934381a6fd6ee0327956295169b6fc97eca040192da"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-C2c/captures/boot-0/names.bin",
+            "sha256": "98a5530c9355aedbf1469dcdcddc45b875c1c3b503669ed4d3c7d4d1ac1a081a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-C2c/captures/boot-0/techs.bin",
+            "sha256": "3ec142a1ecf99b937ecc4dfac7ea3d150f92ca6e1290f49652171a4acb6f08c2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-C2c/captures/boot-0/save_count.bin",
+            "sha256": "77adfc95029e73b173f60e556f915b0cd8850848111358b1c370fb7c154e61fd"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "initial load of the continuation DS->SNES output",
+        "leg": "continuation",
+        "session": "local-data/runtime-probe/story-crossing-20260930/snes-C2c",
+        "parent": null
+      }
+    },
+    {
+      "id": "story-crossing-snes-C2d",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/story-crossing-20260930/snes-C2c/frozen/immediate.srm",
+        "sha256": "e3083af53504ff095b5a61603f8deec5cf9ccff6215ee4915928bc486adae714",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-C2d/captures/boot-0/location.bin",
+            "sha256": "113fed7dd4d96147942977ac621e9ef984234be32714398e4701885c617afdcc"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-C2d/captures/boot-0/inventory.bin",
+            "sha256": "14a1d96d93ffc5340124c9a364cc652631513680f4094564743ca01e2db7b76a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-C2d/captures/boot-0/characters.bin",
+            "sha256": "5ee4b4e1f268d8711b151ae011a26746a930898d9b29e24bda194f7c963b310d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-C2d/captures/boot-0/roster.bin",
+            "sha256": "e6698b12b72d879378fd08e9c85b8223d7e217583e7ad8f935baa26449493afa"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-C2d/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-C2d/captures/boot-0/events.bin",
+            "sha256": "e9ab1e3a7e623f80554640dc80583bdb170f81a34461165a6d33f98f915b53ae"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-C2d/captures/boot-0/gold.bin",
+            "sha256": "2ff9449665b52e04f5b5f934381a6fd6ee0327956295169b6fc97eca040192da"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-C2d/captures/boot-0/names.bin",
+            "sha256": "98a5530c9355aedbf1469dcdcddc45b875c1c3b503669ed4d3c7d4d1ac1a081a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-C2d/captures/boot-0/techs.bin",
+            "sha256": "3ec142a1ecf99b937ecc4dfac7ea3d150f92ca6e1290f49652171a4acb6f08c2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-C2d/captures/boot-0/save_count.bin",
+            "sha256": "bd4fc42a21f1f860a1030e6eba23d53ecab71bd19297ab6c074381d4ecee0018"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload (immediate after C2)",
+        "leg": "continuation",
+        "session": "local-data/runtime-probe/story-crossing-20260930/snes-C2d",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-20260930/snes-C2c",
+          "frozen": "immediate",
+          "sha256": "e3083af53504ff095b5a61603f8deec5cf9ccff6215ee4915928bc486adae714"
+        }
+      }
+    },
+    {
+      "id": "story-crossing-snes-C2e",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/story-crossing-20260930/snes-C2d/frozen/pos-check.srm",
+        "sha256": "1a65567ab0d868872d37853d4e657046cd91a2673020d806ee73005851a43a91",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-C2e/captures/boot-0/location.bin",
+            "sha256": "46cb3db6440ba165d912a2bc1df1481a4f5311cd751283692dc9a3a746fc4641"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-C2e/captures/boot-0/inventory.bin",
+            "sha256": "14a1d96d93ffc5340124c9a364cc652631513680f4094564743ca01e2db7b76a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-C2e/captures/boot-0/characters.bin",
+            "sha256": "5ee4b4e1f268d8711b151ae011a26746a930898d9b29e24bda194f7c963b310d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-C2e/captures/boot-0/roster.bin",
+            "sha256": "e6698b12b72d879378fd08e9c85b8223d7e217583e7ad8f935baa26449493afa"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-C2e/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-C2e/captures/boot-0/events.bin",
+            "sha256": "e9ab1e3a7e623f80554640dc80583bdb170f81a34461165a6d33f98f915b53ae"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-C2e/captures/boot-0/gold.bin",
+            "sha256": "2ff9449665b52e04f5b5f934381a6fd6ee0327956295169b6fc97eca040192da"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-C2e/captures/boot-0/names.bin",
+            "sha256": "98a5530c9355aedbf1469dcdcddc45b875c1c3b503669ed4d3c7d4d1ac1a081a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-C2e/captures/boot-0/techs.bin",
+            "sha256": "3ec142a1ecf99b937ecc4dfac7ea3d150f92ca6e1290f49652171a4acb6f08c2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-C2e/captures/boot-0/save_count.bin",
+            "sha256": "1f18d650d205d71d934c3646ff5fac1c096ba52eba4cf758b865364f4167d3cd"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload (position-check world save)",
+        "leg": "continuation",
+        "session": "local-data/runtime-probe/story-crossing-20260930/snes-C2e",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-20260930/snes-C2d",
+          "frozen": "pos-check",
+          "sha256": "1a65567ab0d868872d37853d4e657046cd91a2673020d806ee73005851a43a91"
+        }
+      }
+    },
+    {
+      "id": "story-crossing-snes-N8a",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/story-crossing-20260930/inputs/S-2300-allslots.srm",
+        "sha256": "9d41e4a92bcd9d4f1dfde2540c8e8d03b90f4895fba3cd75109977311ae5cf8f",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N8a/captures/boot-0/location.bin",
+            "sha256": "32d5a868d97cf558103c18a09a6b9014136b9e8b913745797065e7bb38532dc6"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N8a/captures/boot-0/inventory.bin",
+            "sha256": "cd14e5e7c08f958b24259f5b9605d943bf6230d84e530adfc2fb26165754e923"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N8a/captures/boot-0/characters.bin",
+            "sha256": "5f5a11537bd29e219164b73f8e4f8be7a70d5781b0a277c9c61b61b9eb5bd69b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N8a/captures/boot-0/roster.bin",
+            "sha256": "e6698b12b72d879378fd08e9c85b8223d7e217583e7ad8f935baa26449493afa"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N8a/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N8a/captures/boot-0/events.bin",
+            "sha256": "7127bcab129fc305933d6844106ddb452ea3b3ef44b4039978ffdba4f8f8b100"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N8a/captures/boot-0/gold.bin",
+            "sha256": "70938c47af2c0fce3af0478dde33c08848a186e718b29d3664e5345d59f921ed"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N8a/captures/boot-0/names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N8a/captures/boot-0/techs.bin",
+            "sha256": "5475632003d1fab2e8275a5e20ac3eca870e2572958e68967557915d415aa845"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N8a/captures/boot-0/save_count.bin",
+            "sha256": "83891d7fe85c33e52c8b4e5814c92fb6a3b9467299200538a6babaa8b452d879"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "initial load of input S-2300-all",
+        "leg": "N8",
+        "session": "local-data/runtime-probe/story-crossing-20260930/snes-N8a",
+        "parent": null
+      }
+    },
+    {
+      "id": "story-crossing-snes-N8b",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/story-crossing-20260930/snes-N8a/frozen/S-2300-prime.srm",
+        "sha256": "4a0d61de1a96996bedb95bd1a7773bdcde68b5872ba678a5e0ad2c6ddf0812fc",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N8b/captures/boot-0/location.bin",
+            "sha256": "a7aa86fab6e2ed77877caa4d2ef1c78d544b319ad4644f122b530db02e004fc0"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N8b/captures/boot-0/inventory.bin",
+            "sha256": "1b7c08b913638fc8d584579e9cd753b89138cedebebd8922df817300280ea3fd"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N8b/captures/boot-0/characters.bin",
+            "sha256": "4e92f00e686fb8f048bc892fe19b54a04912f9e4b642bbad21d82944feac4996"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N8b/captures/boot-0/roster.bin",
+            "sha256": "e6698b12b72d879378fd08e9c85b8223d7e217583e7ad8f935baa26449493afa"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N8b/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N8b/captures/boot-0/events.bin",
+            "sha256": "291e3953b30b093c120f2d42cbc7fcd4a39b1efe43254a54bcd6040609831cbc"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N8b/captures/boot-0/gold.bin",
+            "sha256": "e60525314ae23a028fda81a1cf417b90f1ed7c9e8771395d3adad620ae52a9e3"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N8b/captures/boot-0/names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N8b/captures/boot-0/techs.bin",
+            "sha256": "3ec142a1ecf99b937ecc4dfac7ea3d150f92ca6e1290f49652171a4acb6f08c2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N8b/captures/boot-0/save_count.bin",
+            "sha256": "2f0fd1e89b8de1d57292742ec380ea47066e307ad645f5bc3adad8a06ff58608"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload (N8 template S-2300-prime)",
+        "leg": "N8",
+        "session": "local-data/runtime-probe/story-crossing-20260930/snes-N8b",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-20260930/snes-N8a",
+          "frozen": "S-2300-prime",
+          "sha256": "4a0d61de1a96996bedb95bd1a7773bdcde68b5872ba678a5e0ad2c6ddf0812fc"
+        }
+      }
+    },
+    {
+      "id": "story-crossing-snes-N6a",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/story-crossing-20260930/snes-N8a/frozen/S-2300-prime.srm",
+        "sha256": "4a0d61de1a96996bedb95bd1a7773bdcde68b5872ba678a5e0ad2c6ddf0812fc",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N6a/captures/boot-0/location.bin",
+            "sha256": "a7aa86fab6e2ed77877caa4d2ef1c78d544b319ad4644f122b530db02e004fc0"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N6a/captures/boot-0/inventory.bin",
+            "sha256": "1b7c08b913638fc8d584579e9cd753b89138cedebebd8922df817300280ea3fd"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N6a/captures/boot-0/characters.bin",
+            "sha256": "4e92f00e686fb8f048bc892fe19b54a04912f9e4b642bbad21d82944feac4996"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N6a/captures/boot-0/roster.bin",
+            "sha256": "e6698b12b72d879378fd08e9c85b8223d7e217583e7ad8f935baa26449493afa"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N6a/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N6a/captures/boot-0/events.bin",
+            "sha256": "291e3953b30b093c120f2d42cbc7fcd4a39b1efe43254a54bcd6040609831cbc"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N6a/captures/boot-0/gold.bin",
+            "sha256": "e60525314ae23a028fda81a1cf417b90f1ed7c9e8771395d3adad620ae52a9e3"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N6a/captures/boot-0/names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N6a/captures/boot-0/techs.bin",
+            "sha256": "3ec142a1ecf99b937ecc4dfac7ea3d150f92ca6e1290f49652171a4acb6f08c2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N6a/captures/boot-0/save_count.bin",
+            "sha256": "2f0fd1e89b8de1d57292742ec380ea47066e307ad645f5bc3adad8a06ff58608"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload (S-2300-prime, N6 grinding start)",
+        "leg": "N6",
+        "session": "local-data/runtime-probe/story-crossing-20260930/snes-N6a",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-20260930/snes-N8a",
+          "frozen": "S-2300-prime",
+          "sha256": "4a0d61de1a96996bedb95bd1a7773bdcde68b5872ba678a5e0ad2c6ddf0812fc"
+        }
+      }
+    },
+    {
+      "id": "story-crossing-snes-N6b",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/story-crossing-20260930/snes-N6a/frozen/grind-5.srm",
+        "sha256": "63e48bbe5b75271121d0813546d31787d9661f38c0d6d9e59cca47959e96396f",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N6b/captures/boot-0/location.bin",
+            "sha256": "a7aa86fab6e2ed77877caa4d2ef1c78d544b319ad4644f122b530db02e004fc0"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N6b/captures/boot-0/inventory.bin",
+            "sha256": "12d7dc0a45ef9e46529570361038d097b86199d9292d3b181a3e34771a0c8b4a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N6b/captures/boot-0/characters.bin",
+            "sha256": "175a866b752de1d3b9f2ba8afddbaf98d773f2c2cf7b958430f9c4ff9758dcc6"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N6b/captures/boot-0/roster.bin",
+            "sha256": "e6698b12b72d879378fd08e9c85b8223d7e217583e7ad8f935baa26449493afa"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N6b/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N6b/captures/boot-0/events.bin",
+            "sha256": "291e3953b30b093c120f2d42cbc7fcd4a39b1efe43254a54bcd6040609831cbc"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N6b/captures/boot-0/gold.bin",
+            "sha256": "27bea7d8f2553c0ed4081cc731c5b541fe9ff5e085904d92ed4442095436f0b5"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N6b/captures/boot-0/names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N6b/captures/boot-0/techs.bin",
+            "sha256": "3ec142a1ecf99b937ecc4dfac7ea3d150f92ca6e1290f49652171a4acb6f08c2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N6b/captures/boot-0/save_count.bin",
+            "sha256": "7cb7c4547cf2653590d7a9ace60cc623d25148adfbc88a89aeb0ef88da7839ba"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload (N6 grind checkpoint)",
+        "leg": "N6",
+        "session": "local-data/runtime-probe/story-crossing-20260930/snes-N6b",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-20260930/snes-N6a",
+          "frozen": "grind-5",
+          "sha256": "63e48bbe5b75271121d0813546d31787d9661f38c0d6d9e59cca47959e96396f"
+        }
+      }
+    },
+    {
+      "id": "story-crossing-snes-N6c",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/story-crossing-20260930/snes-N6b/frozen/N6-source.srm",
+        "sha256": "ca861454cbf57134dc37f35c84fc9591062482af8c90af0d49c5ef0ed37a93de",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N6c/captures/boot-0/location.bin",
+            "sha256": "a7aa86fab6e2ed77877caa4d2ef1c78d544b319ad4644f122b530db02e004fc0"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N6c/captures/boot-0/inventory.bin",
+            "sha256": "7e6dca909e755f0bd32e425082578410df1788f8bf0d44cab64d6b3653db99f4"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N6c/captures/boot-0/characters.bin",
+            "sha256": "9a7aa037d071d8f6c85aad0de1b4c0c4cf368ba72ecfb7f7de1a4d714aa4bb73"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N6c/captures/boot-0/roster.bin",
+            "sha256": "e6698b12b72d879378fd08e9c85b8223d7e217583e7ad8f935baa26449493afa"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N6c/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N6c/captures/boot-0/events.bin",
+            "sha256": "291e3953b30b093c120f2d42cbc7fcd4a39b1efe43254a54bcd6040609831cbc"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N6c/captures/boot-0/gold.bin",
+            "sha256": "7b12aa814320d084d72037123cc9089df606f70263229f14800cfdcfcff728ad"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N6c/captures/boot-0/names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N6c/captures/boot-0/techs.bin",
+            "sha256": "9ba30dd3f535b36cbf5ab921668ae4efa79e25853583783b719140a6df05d496"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N6c/captures/boot-0/save_count.bin",
+            "sha256": "8f11b05da785e43e713d03774c6bd3405d99cd3024af334ffd68db663aa37034"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload (N6 source)",
+        "leg": "N6",
+        "session": "local-data/runtime-probe/story-crossing-20260930/snes-N6c",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-20260930/snes-N6b",
+          "frozen": "N6-source",
+          "sha256": "ca861454cbf57134dc37f35c84fc9591062482af8c90af0d49c5ef0ed37a93de"
+        }
+      }
+    },
+    {
+      "id": "story-crossing-snes-N2a",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/story-crossing-20260930/snes-C2e/frozen/N2-pre.srm",
+        "sha256": "34c25b5db734e56714ea0c6112ed7551b9e04cfb8b51a8b78f320b2dd54817ea",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N2a/captures/boot-0/location.bin",
+            "sha256": "31dc180569791f8a9e37433f2e41d31e8708285e85a9398dd7ee5b3b8f4da870"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N2a/captures/boot-0/inventory.bin",
+            "sha256": "8b9bf2d2d3387712f3d4170c0a97f47c4f21a641ee5861c9775969ff35923344"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N2a/captures/boot-0/characters.bin",
+            "sha256": "dc7dfb157067e07a7240e32401e217522cbe9aaf60c99001af21c9e35440d280"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N2a/captures/boot-0/roster.bin",
+            "sha256": "e6698b12b72d879378fd08e9c85b8223d7e217583e7ad8f935baa26449493afa"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N2a/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N2a/captures/boot-0/events.bin",
+            "sha256": "d350e06445a7683ea48d39b335fd148adcb15d030ead482a3e97a1cb42d43dad"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N2a/captures/boot-0/gold.bin",
+            "sha256": "7fe392be6bc0ad0e5e55b0db0bae2cea4b60bc6166425a0ee41f051e7d7b6705"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N2a/captures/boot-0/names.bin",
+            "sha256": "98a5530c9355aedbf1469dcdcddc45b875c1c3b503669ed4d3c7d4d1ac1a081a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N2a/captures/boot-0/techs.bin",
+            "sha256": "9ba30dd3f535b36cbf5ab921668ae4efa79e25853583783b719140a6df05d496"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N2a/captures/boot-0/save_count.bin",
+            "sha256": "9652595f37edd08c51dfa26567e6cd76e6fa2709c3e578478ca398d316837a7a"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload (N2 checkpoint at Arris, continuation lineage)",
+        "leg": "N2",
+        "session": "local-data/runtime-probe/story-crossing-20260930/snes-N2a",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-20260930/snes-C2e",
+          "frozen": "N2-pre",
+          "sha256": "34c25b5db734e56714ea0c6112ed7551b9e04cfb8b51a8b78f320b2dd54817ea"
+        }
+      }
+    },
+    {
+      "id": "story-crossing-snes-N2b",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/story-crossing-20260930/snes-N2a/frozen/N2-source.srm",
+        "sha256": "ecbe2ea4774d334065f0f4c52ec24c0d0fa282063355e8ce0fd162f62277bc15",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N2b/captures/boot-0/location.bin",
+            "sha256": "406c59b1b0ccdeceb8f256c09d6b13eb79e4d8af60039ab83150ed1aa698f011"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N2b/captures/boot-0/inventory.bin",
+            "sha256": "fe438c511c418cfc0d59cf92f4a0ad209a572922754fb68fe33e57223861fa09"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N2b/captures/boot-0/characters.bin",
+            "sha256": "a224fbea19aa1f94945bcfc3fbd7e9f1a54f78e6f6522bbcb91072f3f3ebaa9b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N2b/captures/boot-0/roster.bin",
+            "sha256": "b398b61ea65b99054b353d69681e00fabbf281bc1a995ac88bd754b593f10ec5"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N2b/captures/boot-0/joined.bin",
+            "sha256": "e596a8e5c49dd20a79bd0c1a7dd190a674507d1129785746fcc1c5e64cd8416c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N2b/captures/boot-0/events.bin",
+            "sha256": "c17cdf52989e9fd0fffda980295875e91420304919ff0c221089f9b26db0f797"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N2b/captures/boot-0/gold.bin",
+            "sha256": "2006a2d29b2cacbe778037a419f91fcf7772c859e95c9bbefbeef69acb8fb82f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N2b/captures/boot-0/names.bin",
+            "sha256": "8264f58bfb8410016aef16d8d810d296adf3b3791e5daae37dc9f682b4b3ef0d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N2b/captures/boot-0/techs.bin",
+            "sha256": "9ba30dd3f535b36cbf5ab921668ae4efa79e25853583783b719140a6df05d496"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/story-crossing-20260930/snes-N2b/captures/boot-0/save_count.bin",
+            "sha256": "ffe679bb831c95b67dc17819c63c5090d221aac6f4c7bf530f594ab43d21fa1e"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload (N2 source, Robo joined)",
+        "leg": "N2",
+        "session": "local-data/runtime-probe/story-crossing-20260930/snes-N2b",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-20260930/snes-N2a",
+          "frozen": "N2-source",
+          "sha256": "ecbe2ea4774d334065f0f4c52ec24c0d0fa282063355e8ce0fd162f62277bc15"
+        }
+      }
+    }
+  ]
+}

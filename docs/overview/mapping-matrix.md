@@ -397,7 +397,8 @@ and in the tech plan), SNES `0x803..0x815`, music, battle cursor, DS locals,
 minimap and registries. The Bike Key must be held exactly from counter `0x37`
 on, and the Seed never, on the source, template and planned output. The only
 player loss a crossing removes is the Bike Key loss its write replaces. The
-stage 2a gameplay gate has not run.
+stage 2a gameplay gate passed in both directions
+([validation](../implementation/story-crossing-validation.md)).
 
 ## DS → SNES boundary
 

@@ -735,9 +735,9 @@ and the [stage 1a evidence](../../data/story_stage1_admission_evidence.json).
 ## Experimental story crossing (stage 2a)
 
 `chrono_trigger.ds.story_crossing_experimental` and
-`chrono_trigger.snes.story_crossing_experimental` are experimental and
-unadvertised: their [gameplay gate](../research/story-stage2-plan.md#gameplay-gate-2a)
-has not run. They are the story-history profiles plus the `story_crossing` field
+`chrono_trigger.snes.story_crossing_experimental` are experimental. The stage 2a
+gameplay gate passed in both directions
+([validation](story-crossing-validation.md)). They are the story-history profiles plus the `story_crossing` field
 group, so the [stage 1a](#experimental-story-history-stage-1a) sidecar rules,
 command availability and first-hop behavior apply unchanged. The stage 1a
 profiles keep their exact ownership.

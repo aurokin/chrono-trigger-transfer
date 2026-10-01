@@ -54,6 +54,7 @@ usage remains in the [operator guide](operator-guide.md).
 | Rescue checkpoint | `ds.rescue_experimental` / `snes.rescue_experimental` | Recorded post-farewell, pre-Marle `0x1C` sources at `(35,26)`; original pre-Frog targets | Counter `0x1C`, farewell/latch/conveyor/puzzle bits, pickups, roster, joined mask, X/Y | None accepted | [Rescue](rescue-progression-evidence.md) |
 | Cat/candy history | `ds.cat_candy_experimental` / `snes.cat_candy_experimental` | Four exact reviewed post-Marle fingerprints, as source and as target | Two cat-history bits and the candy complaint/testimony bits | Whole-second time; DS full-width names return as ASCII unless the bound sidecar restores them; other losses reject | [Cat/candy](cat-candy-transport-validation.md) |
 | Fair household | `ds.household_experimental` / `snes.household_experimental` | Six recorded native early-fair world-save families and their immediate game-written saves | Cat count, prize dolls/won cat, clones and Cat Food (events `53/5D/5E/5F`) as one unit | None accepted; failed guards reject output | [Household](household-transport-validation.md) |
+| Story crossing (stage 2a) | `ds.story_crossing_experimental` / `snes.story_crossing_experimental` | World saves in the 2300 A.D. window (counter 33/34/37) returning onto the same original save, bound to a story sidecar | Story counter, Arris Dome and rat-password bits, the Bike Key and location across the Bike Key boundary, plus the stage 1a history | None accepted; out-of-window, regression, fork, partial crossing or foreign sidecar rejects | [Story crossing](story-crossing-validation.md) |
 | Story history (stage 1a) | `ds.story_history_experimental` / `snes.story_history_experimental` | A world-save return onto the same original save, bound to a sidecar written by the story-history first hop | Admitted chest bits and Truce Inn NPC flags set on the other platform; no story byte on the first hop | None accepted; any other story change, cleared bit, fork or foreign sidecar rejects | [Story history](story-history-validation.md) |
 | Silver Points | `ds.silver_points_experimental` / `snes.silver_points_experimental` | Reviewed story `08`, map `1F0` world saves; balance 0–200; matching household bytes | Silver Points byte | None accepted | [Currency](silver-points-transport-validation.md) |
 
@@ -93,10 +94,6 @@ Not advertised:
   party.
 - `snes.safe_v1` is a no-write scaffold.
 - `snes.report_v1` is the write-free report profile.
-- `ds.story_crossing_experimental` / `snes.story_crossing_experimental` (story
-  transport stage 2a: the Bike Key boundary in the 2300 A.D. window) are
-  implemented but unplayed; they stay unadvertised until their
-  [gameplay gate](../research/story-stage2-plan.md#gameplay-gate-2a) passes.
 
 ## Excluded boundaries
 

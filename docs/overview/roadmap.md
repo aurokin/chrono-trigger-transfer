@@ -64,7 +64,8 @@ research dependency sketch, not a verified walkthrough or automatic classifier.
    progress passes at the 2300 A.D. arrival; switches that carry story progress
    need the staged story transport in
    [the design proposal](../research/story-transport-design.md); stage 1a (chest
-   and NPC-flag history) passed gameplay, and boundary crossings (stage 2) remain.
+   and NPC-flag history) and stage 2a (the Bike Key boundary) passed gameplay;
+   stage 2c (Heckran to Zombor) is planned and later windows remain.
 
 Each new family needs native producers/consumers, explicit coupled player/key/
 event/location ownership, unchanged unowned bytes, immediate save/reload and

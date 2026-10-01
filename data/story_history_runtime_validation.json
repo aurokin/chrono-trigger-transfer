@@ -1,0 +1,474 @@
+{
+  "version": 1,
+  "date": "2026-09-30",
+  "task": "story transport stage 1a gameplay gate (docs/research/story-stage1-plan.md section 3)",
+  "scope": "Ordinary-input runtime play through the runtime harness on ports 55402 (SNES) and 55403 (DS); normal in-game saves, rt freeze, fresh rt reload. No cheats, savestates, fast forward or memory/save writes.",
+  "converter": {
+    "commit_at_start": "b540c29",
+    "commit_after_b1": "840d5ec",
+    "note": "840d5ec (merged during B1) changed only the offline transport checker, release_check, tests and docs; the converter was unchanged."
+  },
+  "declarations_log": {
+    "path": "local-data/runtime-probe/story-history-20260930/declarations.log",
+    "sha256": "60ff95c8342c79227c0369420ce5d66700a0d99bcd378232fe85206939dbf04c"
+  },
+  "battle_mode": "Wait. SNES settings bytes slot+0x590..0x592 = 80 A0 01 in all three SNES inputs (the switch-chain block's confirmed Wait value). DS Config screen on ds-B2b showed Battle Mode WAIT (D-Marle lineage); the D-2300 lineage was confirmed Wait by the future-arrival block's ds-config-check.",
+  "inputs": {
+    "S-Marle": {
+      "path": "local-data/runtime-probe/story-history-20260930/inputs/S-Marle.srm",
+      "sha256": "677a2b39471ebf35b2b3bbd162c4504baa8ad1f9ce82e13393be7b838e78448f"
+    },
+    "D-Marle": {
+      "path": "local-data/runtime-probe/story-history-20260930/inputs/D-Marle.sav",
+      "sha256": "09f564d51c75ba6ef4fc0612955a5dc0d21951516e45a49b90711edda78e6eca"
+    },
+    "S-2300": {
+      "path": "local-data/runtime-probe/story-history-20260930/inputs/S-2300.srm",
+      "sha256": "c553e5592618c52f60cf6878bf34ce8203f892dc1226acc6bd02180ccfd8263d"
+    },
+    "D-2300": {
+      "path": "local-data/runtime-probe/story-history-20260930/inputs/D-2300.sav",
+      "sha256": "5d5b15c484ec3299ffaa3584667760a151d07869df2e651980e19991b374e3d1"
+    },
+    "S-1000": {
+      "path": "local-data/runtime-probe/story-history-20260930/inputs/S-1000.srm",
+      "sha256": "99d8913c1902159bf35a45bcd4cebade86da4dd18dbf9a1379de4cc245019e57"
+    }
+  },
+  "snes_all_slot_templates": {
+    "S-Marle": {
+      "path": "local-data/runtime-probe/story-history-20260930/inputs/S-Marle-allslots.srm",
+      "sha256": "9ee4df276ee35f2ff8c230dc73c80fecd77cf2f17c0cbcb77f251afeef91ba7d",
+      "built_in": "snes-tmpl-marle",
+      "method": "ordinary world-menu saves to slots 2, 3, 1 without moving; every slot's settled hash equals the input slot 1 settled hash"
+    },
+    "S-2300": {
+      "path": "local-data/runtime-probe/story-history-20260930/inputs/S-2300-allslots.srm",
+      "sha256": "9d41e4a92bcd9d4f1dfde2540c8e8d03b90f4895fba3cd75109977311ae5cf8f",
+      "built_in": "snes-tmpl-S-2300",
+      "method": "ordinary world-menu saves to slots 2, 3, 1 without moving; every slot's settled hash equals the input slot 1 settled hash"
+    },
+    "S-1000": {
+      "path": "local-data/runtime-probe/story-history-20260930/inputs/S-1000-allslots.srm",
+      "sha256": "9d8fe16aea680dd435d410a9563659267da69b7bfa8c268e4936a0b395c52962",
+      "built_in": "snes-tmpl-S-1000",
+      "method": "ordinary world-menu saves to slots 2, 3, 1 without moving; every slot's settled hash equals the input slot 1 settled hash"
+    }
+  },
+  "legs": {
+    "B": {
+      "direction": "SNES -> DS -> SNES",
+      "anchor": {
+        "output": {
+          "path": "local-data/runtime-probe/story-history-20260930/conversions/B1/B1-anchor.sav",
+          "sha256": "4efa5f8e286300ee9b0baa784adcdb89dbcdc39b3faabbaf8ce3098f99bfcd92"
+        },
+        "sidecar": {
+          "path": "local-data/runtime-probe/story-history-20260930/conversions/B1/B1-anchor.sav.saveconv.sidecar.json",
+          "sha256": "2bf8b52fa077cabb86c75449434c1d91090c09d8d02e2db64c1ddad81b1ff2ba"
+        },
+        "report": {
+          "path": "local-data/runtime-probe/story-history-20260930/conversions/B1/report.json",
+          "sha256": "5243ab54c70b673e0e5641ef5de9690a9e966824ad9a67841bf81ce2d6c6471f"
+        },
+        "result": "status warning; W1 'no story sidecar: treated as a first hop; no story history written'; story.writes []; output events equal D-Marle's; sidecar story.profile_id chrono_trigger.ds.story_history_experimental",
+        "transport_case": "story-history-legB-anchor-snes-to-ds"
+      },
+      "ds_play": {
+        "immediate": {
+          "path": "local-data/runtime-probe/story-history-20260930/ds-B2a/frozen/immediate.sav",
+          "sha256": "7c80d1d8303a345ca3575b04dd21967775721576d80f1a11c5ca3dfea7e9072b"
+        },
+        "played": {
+          "path": "local-data/runtime-probe/story-history-20260930/ds-B2b/frozen/played.sav",
+          "sha256": "f7aed311cda68b8556e568fd4151734d6181f657de910cf14d946d2c466e54ec",
+          "events": {
+            "counter_000": "21",
+            "e004": "10",
+            "e00E": "00",
+            "e00F": "00",
+            "e01B": "00",
+            "e144": "28",
+            "primary": [
+              "0x1f1",
+              56,
+              28,
+              1
+            ],
+            "save_count": 13,
+            "gold": 3779,
+            "bag": {
+              "power_glove": 1,
+              "lode_sword": 0,
+              "lode_bow": 0,
+              "berserker": 0,
+              "chest112_item": 0
+            },
+            "equipped": {
+              "Frog.accessory": "power_glove"
+            }
+          }
+        },
+        "steps": [
+          "Truce Inn 1F (0x74): talked once to obj16 at (22,26) from (21,26) facing right: 'Oh, praise be! They found Queen Leene wandering up in the canyon. She'd been missing for so long, I'd feared the worst.' / 'She must be back at the castle by now, getting some much-needed rest.' (DS text of the SNES 'What a relief!' line); capture after-obj16: 0x144 = 08",
+          "obj17 not talked to; no inn rest",
+          "Truce Canyon (0x70): one ambush battle (fight.py), then chest 28 at (17,15): 'Obtained Power Glove!'; capture after-chest: 0x004 = 10, 0x144 = 28, Power Glove bag 1",
+          "world save on 0x1F1 (56,28); vs immediate only 0x004 00->10 and 0x144 00->28"
+        ],
+        "declaration_miss": "The plan declared 0x144 00->08. The game also set 0x144&20 after the obj16 talk (traced producer obj16 fn3; 0x28 matches the older native DS family). Both bits are admitted; the return declaration was amended to 00->28 before the conversion ran."
+      },
+      "return": {
+        "output": {
+          "path": "local-data/runtime-probe/story-history-20260930/conversions/B3/B3-return.srm",
+          "sha256": "f31fc90609767105a97d04fa8825e5927cd4668af6da5c4d0680aac92d1d0331"
+        },
+        "sidecar_used": {
+          "path": "local-data/runtime-probe/story-history-20260930/conversions/B1/B1-anchor.sav.saveconv.sidecar.json",
+          "sha256": "2bf8b52fa077cabb86c75449434c1d91090c09d8d02e2db64c1ddad81b1ff2ba"
+        },
+        "sidecar_written": {
+          "path": "local-data/runtime-probe/story-history-20260930/conversions/B3/B3-return.srm.saveconv.sidecar.json",
+          "sha256": "ca5ea05a12fa0aa7eef9b73461dcc00056a1f47794b3134fa6b040566903a954"
+        },
+        "report": {
+          "path": "local-data/runtime-probe/story-history-20260930/conversions/B3/report.json",
+          "sha256": "f85f7effba55804b0d0df593ce73af1f914400437ac4e351c5d4686dd2079591"
+        },
+        "story_writes": [
+          [
+            "0x004",
+            "0x00",
+            "0x10"
+          ],
+          [
+            "0x144",
+            "0x00",
+            "0x28"
+          ]
+        ],
+        "result": "delta admissible; fork check passed (settled 72ddf589 both); only these two event bytes differ from the template slot; slots 2 and 3 unchanged; Power Glove bag 1; counter 0x21; location (35,26) from the template",
+        "transport_case": "story-history-legB-return-ds-to-snes"
+      },
+      "snes_checks": {
+        "immediate": {
+          "path": "local-data/runtime-probe/story-history-20260930/snes-B4a/frozen/immediate.srm",
+          "sha256": "43924dac22c5104f0ab208f601f37f68a180694ac176ca068d477ac937f7783e"
+        },
+        "checked": {
+          "path": "local-data/runtime-probe/story-history-20260930/snes-B4b/frozen/checked.srm",
+          "sha256": "96669c0d4986da71e340ac771b59b372ae6836e725c1c4beea3538e91de77e59",
+          "events": {
+            "counter_000": "21",
+            "e004": "10",
+            "e00E": "00",
+            "e00F": "00",
+            "e01B": "00",
+            "e144": "28",
+            "primary": [
+              "0x1f1",
+              55,
+              27,
+              1
+            ],
+            "save_count": 15,
+            "gold": 3939,
+            "bag": {
+              "power_glove": 1,
+              "lode_sword": 0,
+              "lode_bow": 0,
+              "berserker": 0,
+              "chest112_item": 0
+            },
+            "equipped": {
+              "Frog.accessory": "power_glove"
+            }
+          }
+        },
+        "obj16_first_talk": "'The Queen has been through a lot! She's babbling about the oddest thing.' (screenshot snes-B4b/screenshots/0006); 0x144 stays 28. Natively (snes-ctl) this line is the repeat line after a first 'What a relief!' talk.",
+        "obj17": "'Everyone was worried! The King freaked when the Queen took off.' / 'We all thought Magus had grabbed her. Thank goodness she's safe!' (0009, 0010); 0x144 stays 28. The plan's control expectation ('What a relief!') missed: natively with 0x144 = 0, obj17 says 'What a relief! They finally found Queen Leene wandering up in the mountains!' / 'She must be glad to be home!' and sets &04 then &20 (snes-ctl). obj17's lines also depend on the carried flags.",
+        "obj19_position": "with 0x144&20 carried, obj19 stood at (19.5,27); natively with 0x144 = 0 it stood at (14.5,30) on DS and (14.5,30) on SNES (snes-ctl), consistent with the traced obj19 fn0 read of &20",
+        "chest28": "drawn open (screens 0017, 0019; chest28-open-zoom.png vs the native closed drawing snes-ctl 0022, chest28-closed-zoom.png). A from (17,16) facing up gave no message and no award: captures before-chest-a and after-chest-a equal in bag, gold and events.",
+        "power_glove_total": "bag 1 before and after the A press; Crono, Marle and Lucca equip none; Frog's unjoined default record holds one, unchanged from every input",
+        "other": "counter 0x21, roster and keys unchanged; one Guardia Forest and one canyon battle on the way"
+      }
+    },
+    "A": {
+      "direction": "DS -> SNES -> DS",
+      "anchor": {
+        "output": {
+          "path": "local-data/runtime-probe/story-history-20260930/conversions/A1/A1-anchor.srm",
+          "sha256": "e21d9fd4830c9e59e870a9ee91e7b9e7cff9c0f1c3c5c02ff2c68bbf20fc73cd"
+        },
+        "sidecar": {
+          "path": "local-data/runtime-probe/story-history-20260930/conversions/A1/A1-anchor.srm.saveconv.sidecar.json",
+          "sha256": "93c43d589aee1231d96084628832f39b383aabaadcf82fa4475ed92cabe66875"
+        },
+        "report": {
+          "path": "local-data/runtime-probe/story-history-20260930/conversions/A1/report.json",
+          "sha256": "0f7a4784ff2b533744f4ab16cc568f3f13ed6eb04e18827806f0dfa8ef318b9f"
+        },
+        "result": "status warning; W1; story.writes []; output events equal S-2300's (SNES keeps its own 0x051/0x054/0x055/inn bytes); output byte-identical to the ds-switch-chain block's leg 1 source_inventory output (e21d9fd4)",
+        "transport_case": "story-history-legA-anchor-ds-to-snes"
+      },
+      "snes_play": {
+        "immediate": {
+          "path": "local-data/runtime-probe/story-history-20260930/snes-A2a/frozen/immediate.srm",
+          "sha256": "22e660ef8597981fff13d3fd36f995048c961c89183cc9242c7213e0a32f886d"
+        },
+        "b_ok": {
+          "path": "local-data/runtime-probe/story-history-20260930/snes-A2b/frozen/B-ok.srm",
+          "sha256": "405bf94c19c4031f67a3de84197428da4897356d30f8208bbc9ee54f0fbe4014",
+          "events": {
+            "counter_000": "33",
+            "e004": "01",
+            "e00E": "A0",
+            "e00F": "00",
+            "e01B": "00",
+            "e144": "00",
+            "primary": [
+              "0x1f2",
+              33,
+              47,
+              1
+            ],
+            "save_count": 19,
+            "gold": 4519,
+            "bag": {
+              "power_glove": 0,
+              "lode_sword": 1,
+              "lode_bow": 0,
+              "berserker": 1,
+              "chest112_item": 3
+            },
+            "equipped": {
+              "Frog.accessory": "power_glove"
+            }
+          }
+        },
+        "steps": [
+          "Lab 16 West: chest 109 'Got 1 Lode Sword!' (0x00E 00->20)",
+          "one battle at (15,49)",
+          "chest 111 'Got 1 Berserker!' (0x00E -> A0)",
+          "chest 110 left closed; no Arris Dome; world save at 0x1F2 (33,47); vs immediate only 0x00E 00->A0"
+        ]
+      },
+      "return": {
+        "output": {
+          "path": "local-data/runtime-probe/story-history-20260930/conversions/A3/A3-return.sav",
+          "sha256": "b0810e374838826a6693913beb210ff415b57eb439ad68012c4d8c885303548f"
+        },
+        "sidecar_used": {
+          "path": "local-data/runtime-probe/story-history-20260930/conversions/A1/A1-anchor.srm.saveconv.sidecar.json",
+          "sha256": "93c43d589aee1231d96084628832f39b383aabaadcf82fa4475ed92cabe66875"
+        },
+        "report": {
+          "path": "local-data/runtime-probe/story-history-20260930/conversions/A3/report.json",
+          "sha256": "dd32b44eacf67c561287d1e5d2ea9e70ae5ea4bb8c7418286d4cdc604073fb62"
+        },
+        "story_writes": [
+          [
+            "0x00E",
+            "0x00",
+            "0xA0"
+          ]
+        ],
+        "result": "delta admissible; fork check passed; only 0x00E differs from D-2300; location (27,55) from the template",
+        "transport_case": "story-history-legA-return-snes-to-ds"
+      },
+      "ds_checks": {
+        "immediate": {
+          "path": "local-data/runtime-probe/story-history-20260930/ds-A4a/frozen/immediate.sav",
+          "sha256": "8c77205dfec4498717c752dfd6e39f8ee3d81be255015ff06b43c63ee9b26f3b"
+        },
+        "checked": {
+          "path": "local-data/runtime-probe/story-history-20260930/ds-A4b/frozen/checked.sav",
+          "sha256": "107926b3f4e726606eb16d6cba09e80598ec179b1227c9b4229922244b1ac5e5",
+          "events": {
+            "counter_000": "33",
+            "e004": "01",
+            "e00E": "E0",
+            "e00F": "00",
+            "e01B": "00",
+            "e144": "00",
+            "primary": [
+              "0x1f2",
+              33,
+              47,
+              1
+            ],
+            "save_count": 21,
+            "gold": 4599,
+            "bag": {
+              "power_glove": 0,
+              "lode_sword": 1,
+              "lode_bow": 1,
+              "berserker": 1,
+              "chest112_item": 4
+            },
+            "equipped": {
+              "Frog.accessory": "power_glove"
+            }
+          }
+        },
+        "chest109": "'It's empty!' (ds-A4b/screenshots/0001); captures before-109/after-109 equal",
+        "chest111": "'It's empty!' (0006) after one battle at (15,49); captures before-111/after-111 equal",
+        "chest110": "'Obtained Silver Bow!' (0007; DS name, crosswalk SNES 0x13 Lode Bow), 0x00E A0->E0; a second A said 'It's empty!' (0008)",
+        "counts": "Lode Sword 1, Lode Bow 1, Berserker 1; party restarted at D-2300's (27,55)",
+        "note": "a Lab 16 rat stole a Potion on arrival (message seen)"
+      }
+    },
+    "mirror": "The plan specifies no separate mirror of Leg B; Leg A is the opposite direction (DS origin)."
+  },
+  "controls": [
+    {
+      "id": "N1",
+      "expected": "D2 fork",
+      "exit_code": 2,
+      "output_written": false,
+      "error": "error: cannot apply conversion plan with error-level issues: canonical.progress.story_state: template differs from the recorded origin (fork)",
+      "source": {
+        "path": "local-data/runtime-probe/story-history-20260930/conversions/N1/source.sav",
+        "sha256": "f7aed311cda68b8556e568fd4151734d6181f657de910cf14d946d2c466e54ec"
+      },
+      "note": "template S-Marle' = all-slot template + one Guardia Forest battle + world save (snes-N1a/frozen/S-Marle-prime.srm)"
+    },
+    {
+      "id": "N2",
+      "expected": "D2 fork",
+      "exit_code": 2,
+      "output_written": false,
+      "error": "error: cannot apply conversion plan with error-level issues: canonical.progress.story_state: Story history requires loss-free player transfer, including play time; template differs from the recorded origin (fork)",
+      "source": {
+        "path": "local-data/runtime-probe/story-history-20260930/conversions/N2/source.sav",
+        "sha256": "f7aed311cda68b8556e568fd4151734d6181f657de910cf14d946d2c466e54ec"
+      },
+      "note": "template = S-1000 all-slot template; the player-state guard also rejects (active party differs, a reported loss)"
+    },
+    {
+      "id": "N3",
+      "expected": "A2 at 0x004 with A1 'template holds pickups the source lacks: 0x004&10'",
+      "exit_code": 2,
+      "output_written": false,
+      "error": "error: cannot apply conversion plan with error-level issues: canonical.progress.story_state: not a first-hop pair: primary differs; template holds pickups the source lacks: 0x004&10; source and template differ at pickup or flag bits 0x004&10; if this save returns from the other platform, supply its story sidecar",
+      "source": {
+        "path": "local-data/runtime-probe/story-history-20260930/conversions/N3/source.srm",
+        "sha256": "677a2b39471ebf35b2b3bbd162c4504baa8ad1f9ce82e13393be7b838e78448f"
+      },
+      "note": "template D-Marle-28 (ds-N3a/frozen/D-Marle-28.sav). A1 also says 'primary differs': DS world-menu saves recorded facing 0 whether the party walked down or up into (35,26); D-Marle's facing 1 was not reproducible"
+    },
+    {
+      "id": "N4",
+      "expected": "G3 source fails the world-save test (fallback adds D3 counter)",
+      "exit_code": 2,
+      "output_written": false,
+      "error": "error: cannot apply conversion plan with error-level issues: canonical.progress.story_state: source fails the world-save test: primary map 0x0D6 is not a world map (0x1F0..0x1FF); event 0x1CF is 0x80, not 0; outside stage 1a: counter, primary map, story events 0x000, 0x1CF; 0x000&3F is nominated only; not admitted for writing; 0x1CF&80 is a scene byte and is never written",
+      "source": {
+        "path": "local-data/runtime-probe/story-history-20260930/conversions/N4/source.srm",
+        "sha256": "c131cc27d2a0ea58c46d4e6b61db1b1cee880b81c56283b0754a8b075d486b5a"
+      },
+      "note": "fallback: Arris Dome save-point save after Doan (snes-N8d/frozen/N4-arris-savepoint.srm). The preferred save point without a story change was not established: none is known in 600 A.D. or in 2300 A.D. before Arris Dome"
+    },
+    {
+      "id": "N5a",
+      "expected": "CLI refuses binding (platform/lineage)",
+      "exit_code": 2,
+      "output_written": false,
+      "error": "error: sidecar local-data/runtime-probe/story-history-20260930/conversions/A1/A1-anchor.srm.saveconv.sidecar.json cannot be used: sidecar describes a snes-raw export, not a ds-raw source",
+      "source": {
+        "path": "local-data/runtime-probe/story-history-20260930/conversions/N5a/source.sav",
+        "sha256": "f7aed311cda68b8556e568fd4151734d6181f657de910cf14d946d2c466e54ec"
+      },
+      "note": "--sidecar-in = Leg A anchor sidecar"
+    },
+    {
+      "id": "N5b",
+      "expected": "C2",
+      "exit_code": 2,
+      "output_written": false,
+      "error": "error: story_history needs the located sidecar to bind with a story ancestor: local-data/runtime-probe/story-history-20260930/conversions/N5b/source.sav.saveconv.sidecar.json: sidecar describes a snes-raw export, not a ds-raw source",
+      "source": {
+        "path": "local-data/runtime-probe/story-history-20260930/conversions/N5b/source.sav",
+        "sha256": "f7aed311cda68b8556e568fd4151734d6181f657de910cf14d946d2c466e54ec"
+      },
+      "note": "Leg A anchor sidecar copied beside the source as source.sav.saveconv.sidecar.json"
+    },
+    {
+      "id": "N6",
+      "expected": "D0",
+      "exit_code": 2,
+      "output_written": false,
+      "error": "error: cannot apply conversion plan with error-level issues: canonical.progress.story_state: story sidecar was not written by a story_history hop (profile chrono_trigger.ds.source_inventory)",
+      "source": {
+        "path": "local-data/runtime-probe/story-history-20260930/conversions/N6/source.sav",
+        "sha256": "f7aed311cda68b8556e568fd4151734d6181f657de910cf14d946d2c466e54ec"
+      },
+      "note": "a plain source_inventory hop writes no sidecar (conversions/N6-hop, output byte-equal to B1-anchor.sav); the live sidecar came from the same hop rerun over a stale '{}' sidecar, which a default profile replaces (conversions/N6b)"
+    },
+    {
+      "id": "N7",
+      "expected": "D5 '0x00F&01 is nominated only'",
+      "exit_code": 2,
+      "output_written": false,
+      "error": "error: cannot apply conversion plan with error-level issues: canonical.progress.story_state: 0x00F&01 is nominated only; not admitted for writing",
+      "source": {
+        "path": "local-data/runtime-probe/story-history-20260930/conversions/N7/source.srm",
+        "sha256": "981c1cd49cc93628fabf9fc87ea8974ac82d2557a8d75185ded3681f83d302ea"
+      },
+      "note": "source = B-ok + Lab 16 East chest 112 'Got 1 Ether!' + world save (snes-A2c/frozen/N7.srm)"
+    },
+    {
+      "id": "N8",
+      "expected": "D3 counter, D5 0x000&3F",
+      "exit_code": 2,
+      "output_written": false,
+      "error": "error: cannot apply conversion plan with error-level issues: canonical.progress.story_state: outside stage 1a: counter, story events 0x000; 0x000&3F is nominated only; not admitted for writing",
+      "source": {
+        "path": "local-data/runtime-probe/story-history-20260930/conversions/N8/source.srm",
+        "sha256": "34a87dba84400a491013ef6a6e79af7fc214452beb0d9f16860310b5c7165762"
+      },
+      "note": "source = B-ok + Arris Dome Doan scene (0x000 33->34) + world save (snes-N8e/frozen/N8.srm)"
+    },
+    {
+      "id": "N9",
+      "expected": "A2 at 0x004, 0x144 (A1 adds primary differs)",
+      "exit_code": 2,
+      "output_written": false,
+      "error": "error: cannot apply conversion plan with error-level issues: canonical.progress.story_state: not a first-hop pair: primary differs; source and template differ at pickup or flag bits 0x004&10, 0x144&28; if this save returns from the other platform, supply its story sidecar",
+      "source": {
+        "path": "local-data/runtime-probe/story-history-20260930/conversions/N9/source.sav",
+        "sha256": "f7aed311cda68b8556e568fd4151734d6181f657de910cf14d946d2c466e54ec"
+      },
+      "note": "Leg B return with no --sidecar-in and none beside the source"
+    },
+    {
+      "id": "N10",
+      "expected": "unit tests",
+      "note": "a cleared admitted bit is not reachable natively; covered by tests/games/chrono_trigger/planners/test_story_history.py::test_cleared_admitted_bit_rejects_in_both_modes"
+    }
+  ],
+  "native_dialogue_control": {
+    "session": "snes-ctl (S-Marle all-slot template; stopped without an in-game save; save hash unchanged)",
+    "results": [
+      "obj17 first talk: 'What a relief!...' / 'She must be glad to be home!'; 0x144 00->04, then 24 when the talk closed",
+      "obj17 second talk: 'The Queen has been through a lot! She's babbling about the oddest thing.'",
+      "obj16 then gave no dialogue on five A presses from (21.25-21.5,27) facing right (unexplained)",
+      "chest 28 seen closed from (14,12.8)"
+    ]
+  },
+  "failed_attempts": [
+    "B2: the DS world-menu save tokens ran right after rt route returned; the game made no save and rt freeze refused (count 12). Saved step by step instead.",
+    "N7: fight.py ran 200 A pulses in the Lab 16 West encounter without an award; a second run won (57 pulses). The same happened in every B-ok replay (deterministic).",
+    "N3 retry: walking up into (35,26) still saved facing 0 (D-Marle-28b, kept as evidence only).",
+    "N8 attempt 1 (snes-N8a): after each win rt nav/route read a stale leader slot (where said (20,16.9) while obj2 stayed at (7.75,24)) and walked back into the respawning encounter; the sixth battle left Crono and Lucca KO'd. Stopped without saving.",
+    "N8 attempt 2 (snes-N8b): after a manual walk-off, rt route 0xd6 still chose 0xd4#0 and re-entered the encounter. Stopped without saving.",
+    "N8 attempt 3 (snes-N8c): Shadows in Lab 16 East (physical-immune) KO'd Crono; holding L+R did not flee in Wait mode with the menu open. Stopped without saving.",
+    "N8 attempt 4 (snes-N8d) followed N7's path and reached Arris Dome; the Mutant battle ended without an EXP award, as in N7.",
+    "The plan's obj17 control expectation and the 0x144 00->08 declaration missed (see legs.B).",
+    "An API rate limit stopped the agent during N7's fight.py lab4; sessions stayed paused and were resumed."
+  ],
+  "offline_checks": {
+    "transport": "data/story_history_transport_cases.json: 4 cases (2 anchors, 2 sidecar-bound returns), all pass with expected_output_sha256 equal to the played files",
+    "reload": "data/story_history_reload_cases.json: 27 cases, all pass (data/story_history_reload_validation.json): 270 of 279 regions exact; 9 DS character regions differ only by the eight reviewed triples. The N4 save-point reload (snes-N8e) is excluded: its location region differs in bytes 12-14 (secondary tuple), as the campaign recorded for save-point saves.",
+    "not_checked_offline": "the CLI-only story_history rules (C1-C3, mandatory sidecar) are covered by the live controls N5b, N6 and N9, not by the checker"
+  }
+}

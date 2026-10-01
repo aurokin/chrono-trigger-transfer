@@ -364,9 +364,10 @@ joined mask, key, primary map or story-event change. Any non-admitted change
 (inn tuple, fair bytes, `0x1D3`, other chests) or cleared admitted bit rejects
 the whole conversion, as do combination with checkpoint, cat/candy, Silver
 Points or household ownership and any incomplete or lossy player-state plan.
-Location, inn, fair and every other event stay with the template. No converted
-gameplay has exercised these writes; the profiles are unadvertised until the
-plan's gameplay gate passes.
+Location, inn, fair and every other event stay with the template. The stage 1a
+gameplay gate passed in both directions ([validation](../implementation/story-history-validation.md)):
+returned chests read as already open with no second pickup, and the Truce Inn
+NPC continues its dialogue.
 
 ## DS → SNES boundary
 

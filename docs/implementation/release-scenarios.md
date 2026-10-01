@@ -53,6 +53,7 @@ usage remains in the [operator guide](operator-guide.md).
 | Rescue checkpoint | `ds.rescue_experimental` / `snes.rescue_experimental` | Recorded post-farewell, pre-Marle `0x1C` sources at `(35,26)`; original pre-Frog targets | Counter `0x1C`, farewell/latch/conveyor/puzzle bits, pickups, roster, joined mask, X/Y | None accepted | [Rescue](rescue-progression-evidence.md) |
 | Cat/candy history | `ds.cat_candy_experimental` / `snes.cat_candy_experimental` | Four exact reviewed post-Marle fingerprints, as source and as target | Two cat-history bits and the candy complaint/testimony bits | Whole-second time; DS full-width names return as ASCII unless the bound sidecar restores them; other losses reject | [Cat/candy](cat-candy-transport-validation.md) |
 | Fair household | `ds.household_experimental` / `snes.household_experimental` | Six recorded native early-fair world-save families and their immediate game-written saves | Cat count, prize dolls/won cat, clones and Cat Food (events `53/5D/5E/5F`) as one unit | None accepted; failed guards reject output | [Household](household-transport-validation.md) |
+| Story history (stage 1a) | `ds.story_history_experimental` / `snes.story_history_experimental` | A world-save return onto the same original save, bound to a sidecar written by the story-history first hop | Admitted chest bits and Truce Inn NPC flags set on the other platform; no story byte on the first hop | None accepted; any other story change, cleared bit, fork or foreign sidecar rejects | [Story history](story-history-validation.md) |
 | Silver Points | `ds.silver_points_experimental` / `snes.silver_points_experimental` | Reviewed story `08`, map `1F0` world saves; balance 0–200; matching household bytes | Silver Points byte | None accepted | [Currency](silver-points-transport-validation.md) |
 
 All profile IDs above carry the `chrono_trigger.` prefix. Every experimental
@@ -91,12 +92,6 @@ Not advertised:
   party.
 - `snes.safe_v1` is a no-write scaffold.
 - `snes.report_v1` is the write-free report profile.
-- `ds.story_history_experimental` and `snes.story_history_experimental` (story
-  transport stage 1a) set admitted chest bits and Truce Inn NPC flags on a
-  sidecar-backed return and always write a sidecar. No converted gameplay has
-  exercised a story-history write, so they stay unadvertised until the
-  [stage 1a gameplay gate](../research/story-stage1-plan.md#3-gameplay-gate-the-entry-to-1b-and-stage-2)
-  passes. See the [operator guide](operator-guide.md#experimental-story-history-stage-1a).
 
 ## Excluded boundaries
 

@@ -723,6 +723,45 @@
       }
     },
     {
+      "id": "story-history-1a",
+      "evidence_level": "bounded experimental story-history exchange",
+      "profiles": {
+        "snes-to-ds": "chrono_trigger.ds.story_history_experimental",
+        "ds-to-snes": "chrono_trigger.snes.story_history_experimental"
+      },
+      "admitted_saves": "A world-save return onto the same original save, bound to a sidecar written by a story_history first hop; story-equivalent pairs for the first hop.",
+      "transfers": [
+        "complete loss-free source-exact player state",
+        "admitted chest bits and Truce Inn NPC flags 0x144&04/08/10/20 set on the other platform (set-only)"
+      ],
+      "template_owned": [
+        "location, story counter, roster, keys, inn tuple, fair bytes and every non-admitted event"
+      ],
+      "known_losses": [
+        "none accepted: any other story change, cleared bit, fork, foreign or other-profile sidecar rejects output"
+      ],
+      "qualifications": [
+        "Only chests 28, 109, 110 and 111 and the 0x144 bits were played; chests 9, 24, 30, 208, 235 and 246 are admitted but unplayed.",
+        "A return that includes an inn rest, a non-admitted chest or a story step is rejected.",
+        "Cannot be combined with checkpoint, cat/candy, Silver Points or household profiles."
+      ],
+      "evidence": {
+        "docs": [
+          "docs/implementation/story-history-validation.md",
+          "docs/research/story-stage1-plan.md"
+        ],
+        "data": [
+          "data/story_history_runtime_validation.json",
+          "data/story_history_reload_validation.json",
+          "data/story_stage1_admission_evidence.json"
+        ],
+        "offline_manifests": [
+          "data/story_history_transport_cases.json",
+          "data/story_history_reload_cases.json"
+        ]
+      }
+    },
+    {
       "id": "silver-points",
       "evidence_level": "bounded experimental currency exchange",
       "profiles": {
@@ -792,14 +831,6 @@
     {
       "profile": "chrono_trigger.snes.report_v1",
       "note": "Write-free template-free ds-to-snes-report profile; does not preview ds-to-snes writes."
-    },
-    {
-      "profile": "chrono_trigger.ds.story_history_experimental",
-      "note": "Story transport stage 1a: sets admitted chest bits and Truce Inn NPC flags (0x144&04/08/10/20) on a return whose story sidecar a story_history hop wrote; the first hop writes no story. No converted gameplay yet; unadvertised until the stage 1a gameplay gate in docs/research/story-stage1-plan.md passes."
-    },
-    {
-      "profile": "chrono_trigger.snes.story_history_experimental",
-      "note": "Story transport stage 1a: sets admitted chest bits and Truce Inn NPC flags (0x144&04/08/10/20) on a return whose story sidecar a story_history hop wrote; the first hop writes no story. No converted gameplay yet; unadvertised until the stage 1a gameplay gate in docs/research/story-stage1-plan.md passes."
     }
   ],
   "excluded_boundaries": [

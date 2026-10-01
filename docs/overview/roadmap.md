@@ -61,7 +61,8 @@ research dependency sketch, not a verified walkthrough or automatic classifier.
    game-written outputs as subsequent inputs. A six-switch chain without story
    progress passes at the 2300 A.D. arrival; switches that carry story progress
    need the staged story transport in
-   [the design proposal](../research/story-transport-design.md).
+   [the design proposal](../research/story-transport-design.md); stage 1a (chest
+   and NPC-flag history) passed gameplay, and boundary crossings (stage 2) remain.
 
 Each new family needs native producers/consumers, explicit coupled player/key/
 event/location ownership, unchanged unowned bytes, immediate save/reload and

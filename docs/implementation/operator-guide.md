@@ -632,9 +632,10 @@ story stay with the template. See the
 ## Experimental story history (stage 1a)
 
 `chrono_trigger.ds.story_history_experimental` and
-`chrono_trigger.snes.story_history_experimental` are experimental and unadvertised:
-no converted gameplay has exercised a story-history write yet (see the
-[stage 1a plan](../research/story-stage1-plan.md#3-gameplay-gate-the-entry-to-1b-and-stage-2)).
+`chrono_trigger.snes.story_history_experimental` are experimental. The stage 1a
+gameplay gate passed in both directions
+([validation](story-history-validation.md)): chests 28, 109, 110 and 111 and
+the `0x144` bits were played; the other admitted chests are unplayed.
 They are the source-exact inventory profiles plus `story_history`, and are
 offered by `snes-to-ds` and `ds-to-snes` with an explicit template, not by
 `auto-snes-to-ds`. The only story bits they can write are the admitted chest bits

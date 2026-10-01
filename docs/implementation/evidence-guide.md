@@ -58,6 +58,9 @@ contain the publishable map and expectations.
 - [DS-first six-switch chain](ds-switch-chain-validation.md): six switches
   starting on DS; the sidecar restores full-width names on every return hop and
   player state never drifts.
+- [Story history stage 1a](story-history-validation.md): chest and NPC-flag
+  history carried across a switch and back in both directions, with no second
+  pickup and all ten negative controls rejected.
 - [Slash use after conversion](tech-use-validation.md): a learned but unused
   damage technique used in battle on every route, with declared MP cost and
   damage.

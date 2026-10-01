@@ -24,6 +24,7 @@ TILES: dict[str, tuple[int, int, int, int | None, bool]] = {
     "/": (1 << 2, 0, 1 << 3, None, False),  # whole tile uses the alternate part
     "q": (0x18 << 2, 0, 1, None, False),  # left half solid, right half walkable
     "d": (2 << 2, 0, 1, None, False),  # diagonal split: primary part walkable
+    "L": (field.LADDER_SHAPE << 2, 0, 1, None, False),
 }
 
 
@@ -300,3 +301,25 @@ def test_world_render_marks_the_centre() -> None:
 @pytest.mark.parametrize("speed,frames", [(0x10, 4), (0x20, 2), (0x80, 1)])
 def test_lattice_moves_are_four_pixels(speed: int, frames: int) -> None:
     assert field.lattice_frames(replace(grid_from(ROOM), speed=speed)) == frames
+
+
+def test_moves_that_slide_inside_their_own_cell_are_extended() -> None:
+    """Truce Canyon 0x70: entering the one-tile ladder column, a corner slide spent the
+    whole move inside the start's 4 px cell, so some start offsets found no path."""
+    rows = ["################", "#..............#", "#######.########", "#######.########"]
+    rows += ["#..............#", "#..............#", "################"]
+    goal = {(7, 1): (0, 0xFF, 0, 0xFF)}
+    assert field.plan(grid_from(rows), (0x880, 0x4A0, 1), goal) is not None
+
+
+def test_ds_climbs_ladders_at_the_snes_speed() -> None:
+    """Truce Canyon 0x70 column 8: the DS leader moved 0x10 per frame on the ladder."""
+    rows = ["#####", "#E..#", "##L##", "##L##", "#...#", "#####"]
+    ds = grid_from(rows, speed=0x20)
+    assert ds.frame(*canon(2, 4), 0, -1, 1) == (0x280, 0x498, 1)  # edge still in row 4
+    assert ds.frame(0x280, 0x470, 0, -1, 1) == (0x280, 0x460, 1)  # edge enters the ladder
+    assert ds.frame(0x280, 0x1F0, 0, 1, 1) == (0x280, 0x200, 1)  # centre enters it
+    assert replace(ds, speed=0x10).frame(0x280, 0x470, 0, -1, 1) == (0x280, 0x460, 1)
+    start = (*canon(2, 4), 1)
+    assert field.plan(ds, start, {(3, 1): (0, 0xFF, 0, 0xFF)}) is not None
+    assert 0 in field.explore(ds, start)

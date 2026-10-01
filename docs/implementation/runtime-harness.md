@@ -86,24 +86,32 @@ rt route $S 0x47 [--tile 3 10] [--dry-run] [--max-hops 12]
   (`where` world_xy), and `nav` walks without entering.
 - **`nav`** plans a hybrid A* over the corner-probe and slide rules, holds each
   direction for the predicted frames, then re-reads the position. A run that ends
-  off its prediction waits 30 frames and re-plans. A move that fails twice on an
+  off its prediction, or a move that never started (the DS input lock after
+  arrival), waits 30 frames and re-plans. A move that fails twice on an
   unchanged grid is blocked. If no path exists, it tries suspected closed doors:
   one-tile walls between walkable tiles, which open when walked into. If a path
   exists only without objects, it waits 45 frames for NPCs. `--adjacent` stands
   beside the tile and faces it; press A yourself. Results: `arrived`,
-  `exit-taken`, `map-change`, `teleport`, `stopped` (no movement three times:
-  dialogue, battle or cutscene), `unreachable`, `stuck` or `planned`.
+  `exit-taken`, `map-change`, `teleport`, `stopped` (no movement three times, or
+  planes no longer walkable under the leader: dialogue, battle or cutscene),
+  `unreachable`, `stuck` or `planned`. SNES battles zero the planes, so a failed
+  plan there is `stopped`, not `unreachable`.
 - **`route`** floods the live grid to find the exits this room reaches, then runs
   a shortest-hop search over (map, arrival tile). Other rooms are flooded on ROM
   planes as loaded, and world maps on the live world grid once visited. It walks
   one exit per hop. On a world map it walks the 2x2 exit and presses A once the
   matched-exit variable is set. A room flooded live is reused only for the same
-  arrival tile. `--tile` walks like `nav`, in world tiles on a world map. It stops with `no-route`, `nav-failed`,
-  `unexpected-map` or `max-hops`, and caches nothing across runs.
+  arrival tile. `--tile` walks like `nav`, in world tiles on a world map. A world
+  `--tile` counts as reached only from an arrival whose world region holds it, so
+  600 A.D. world (35, 30), cut off north of Guardia Forest, is reached through
+  0x77. It stops with `no-route`, `nav-failed`, `unexpected-map` or `max-hops`,
+  and caches nothing across runs. After a transition onto a world map it waits
+  until the world position equals the arrival tuple and the world buffers no
+  longer hold the field planes (DS: 16 frames later).
 
 | Data | SNES (WRAM offset) | DS (main RAM) |
 |---|---|---|
-| Map id, live tuple | `0100`, `0102` | `1DE100`, `1DE102` |
+| Map id, live tuple | `0100`, `0102` | game object (pointer `708D4`) + `18`/`1A`, as `where`; the `1DE100` mirror goes stale |
 | Planes: P1 at row +C0; P2, P3, exit, chest at +00/+40/+80/+C0 | `3000`, `7000` rows of 256 | `1D1000`, `1D5000` |
 | Width/height masks | `1D1E` | `75BF6` (0 read as 3F) |
 | Leader | slot `0197`, x/y `1800`/`1880` + slot | actor = `7213A` / 2, x/y `745DC` + 58·actor + 26/28 |
@@ -111,7 +119,7 @@ rt route $S 0x47 [--tile 3 10] [--dry-run] [--max-hops 12]
 | Solid objects | count `12000`, `0F00`, `1100` bit 7, `1B01` bit 0 | not modelled |
 | World blocks, properties | `5800`, `7000` | `1D3800`, `1D5000` |
 | World leader pixels, matched exit | `0283`/`0285`, `1B32` | `1DE283`/`1DE285`, `1DFB32` |
-| Walk speed per frame | 0x10 | 0x20, input lands one frame late |
+| Walk speed per frame | 0x10 | 0x20, input lands one frame late; 0x10 on ladders (P1 shape 0x1E) |
 
 Validated on September 30. On SNES (office save), `nav` crossed 0x1D,
 including its double door. `route` went 0x1D → 0x48 → 0x48 (same-map stairs) →
@@ -119,15 +127,24 @@ including its double door. `route` went 0x1D → 0x48 → 0x48 (same-map stairs)
 save), `route` from world 0x1F1
 entered 0x77 and walked to a tile, then went 0x77 → 0x1F1 → 0x78. The
 research toolkit this code came from also reported runs in 0x0C, 0x0D, 0x0E,
-0x1C and world 0x1F0; they were not rerun with this code. Offline, the decoders matched all 1,042 toolkit exits and
+0x1C and world 0x1F0; they were not rerun with this code. Later on September 30
+(tech-use and accessory start saves, both platforms): `route 0x1F1 --tile 35 30`
+from the canyon went 0x70 → 0x1F1 → 0x77 → 0x1F1 (35, 30); DS woke upstairs in
+the Truce inn (0x75, mirror on 0x74) and routed 0x75 → 0x74 → 0x1F1;
+`route 0x70 --tile 17 16` climbed the Truce Canyon rope ladder with no re-plans
+after the canyon ambush had stopped the first walk. Offline, the decoders matched all 1,042 toolkit exits and
 its plane rebuilds, and route search reproduced its chains. The unit tests check
 a transcription of the game's movement rules against synthetic grids and a fake
 emulator that moves by the same model; they do not replay recorded game behavior.
 
 Limits:
 
-- Conveyors, jumps, ladders and event transitions (time gates, the Denadoro
-  ladder, the Heckran drop) are not modelled or in the exit tables.
+- Conveyors, jumps and event transitions (time gates, the Denadoro ladder, the
+  Heckran drop) are not modelled or in the exit tables. Ladders are modelled
+  only by the DS speed cap on P1 shape 0x1E, measured on the 0x70 rope ladder;
+  81 maps hold that shape and the others are unchecked. Near
+  a ladder top the DS also pulls the leader toward the ladder's centre; that is
+  not modelled.
 - Diagonal slides are not transcribed; diagonals are used only when no probe is
   blocked.
 - World exits disabled by story are listed as the ROM default. Some DS rooms

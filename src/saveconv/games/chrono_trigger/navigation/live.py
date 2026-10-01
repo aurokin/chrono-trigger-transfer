@@ -2,7 +2,10 @@
 
 SNES addresses are WRAM offsets (7E0000 = 0, 7F0000 = 0x10000). The DS port keeps the
 SNES tile-plane buffers with the same 256-byte rows at 0x1D1000 (7E3000) and 0x1D5000
-(7E7000), and mirrors SNES low WRAM 7E0000 + a at 0x1DE000 + a.
+(7E7000), and mirrors SNES low WRAM 7E0000 + a at 0x1DE000 + a. Its copy of the map word
+7E0100 goes stale: waking upstairs in the 600 A.D. Truce inn (0x75) left it on 0x74 and
+taking the inn's stairs left its tuple at (14, 28). DS map and tuple therefore come from
+the game object's location, as ``rt where`` reads them.
 """
 
 from __future__ import annotations
@@ -20,6 +23,7 @@ from saveconv.games.chrono_trigger.navigation.world import (
     World,
 )
 from saveconv.games.chrono_trigger.navigation.world import render as render_world
+from saveconv.games.chrono_trigger.runtime_harness import DS_POINTER_WINDOW
 
 READ_CHUNK = 2048
 WORLD_MAPS = range(0x1F0, 0x1F8)
@@ -30,7 +34,7 @@ Position = tuple[int, int, int, int]  # map, x, y, walk level
 
 @dataclass(frozen=True)
 class Layout:
-    map_word: int  # map id word; the live location tuple (tile x, y) follows it
+    map_word: int  # map id word, the location tuple (tile x, y) follows; DS: object offset
     tile_rows: int  # 7E3000 rows: P1 at +0xC0
     block_rows: int  # 7E7000 rows: P2 +0, P3 +0x40, exit +0x80, chest +0xC0
     masks: int  # width/height masks ($1D1E/$1D1F)
@@ -39,10 +43,13 @@ class Layout:
     world_xy: int  # leader pixel x word; y word follows 2 bytes later
     world_trigger: int  # matched world exit ($1B32), 0xFFFF when none
     speed: int  # field walking units per frame
+    location_base: int | None = None  # pointer that ``map_word`` is relative to
 
 
 SNES = Layout(0x100, 0x3000, 0x7000, 0x1D1E, 0x5800, 0x7000, 0x283, 0x1B32, 0x10)
-DS = Layout(0x1DE100, 0x1D1000, 0x1D5000, 0x75BF6, 0x1D3800, 0x1D5000, 0x1DE283, 0x1DFB32, 0x20)
+DS = Layout(
+    0x18, 0x1D1000, 0x1D5000, 0x75BF6, 0x1D3800, 0x1D5000, 0x1DE283, 0x1DFB32, 0x20, 0x708D4
+)
 
 SNES_LEADER_SLOT = 0x197  # party object slots at 0x197/0x199/0x19B
 SNES_OBJECT_X, SNES_OBJECT_Y = 0x1800, 0x1880
@@ -87,12 +94,20 @@ class Driver:
             step(self.session, "none:1")
             self.log.append("none:1")
 
+    def _location(self) -> int:
+        """Address of the map id word: SNES 7E0100, DS the game object's location."""
+        base = self.layout.location_base
+        if base is None:
+            return self.layout.map_word
+        pointer = int.from_bytes(self.read(base, 4), "little")
+        return pointer - DS_POINTER_WINDOW.start + self.layout.map_word
+
     def map_id(self) -> int:
-        return self.word(self.layout.map_word) & 0x1FF
+        return self.word(self._location()) & 0x1FF
 
     def arrival_tile(self) -> tuple[int, int]:
         """The live location tuple the game records on map changes."""
-        tile = self.read(self.layout.map_word + 2, 2)
+        tile = self.read(self._location() + 2, 2)
         return tile[0], tile[1]
 
     def state(self) -> Position:

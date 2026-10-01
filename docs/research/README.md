@@ -14,6 +14,7 @@ contains no separate active work queue.
 | Source-side corroboration | [SNES ROM cross-reference](snes-rom-cross-ref.md) | Links current inventory, character and location evidence |
 | Named RAM search seeds | [Action Replay code findings](action-replay-codes.md) | Historical US-code labels; ROM/runtime findings take precedence |
 | Early overlay addresses and unsuccessful searches | [NDS ROM investigation](nds-rom-analysis.md) | Historical findings; later character and story evidence supersedes its discovery questions |
+| Stage 1a story-history plan and admission traces | [Stage 1 plan](story-stage1-plan.md) | Reviewed plan for chest bits and Truce Inn NPC flags; not implemented |
 | Story/event transport census and proposed design | [Story transport design](story-transport-design.md) | Offline census of 13 matched native boundaries and a reviewed proposal; no story transport is implemented |
 | The origin of an old progression hypothesis | [DS/Steam gate alignment](ds-steam-gate-alignment.md) | Historical correlation; DS `0x0D41` now has joined-mask evidence |
 

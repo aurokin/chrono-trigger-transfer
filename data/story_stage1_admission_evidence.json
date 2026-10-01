@@ -1,0 +1,6911 @@
+{
+  "version": 2,
+  "date": "2026-09-30",
+  "purpose": "Stage-1 story-transport admission evidence: producers and consumers traced statically on both ROMs for history and pickup entries, and the entries admitted for stage 1a (history-only delta) and those deferred to 1b. Derived findings, addresses and hashes only; no ROM, script or save payloads. Not write authorization until stage 1 is implemented and its gameplay gate passes.",
+  "design_doc": "docs/research/story-transport-design.md",
+  "plan": "docs/research/story-stage1-plan.md",
+  "admission_table": "src/saveconv/data/story_admission_table.json",
+  "admission_rule": "An entry is admitted for writing with EITHER a producer traced on both ROMs, OR a matched native transition plus a converted gameplay acceptance that exercises it.",
+  "scope": "Offline only. No emulator was run and no tracked source changed.",
+  "sources": {
+    "snes_rom": {
+      "path": "local-data/roms/chrono-trigger/snes/Chrono Trigger (USA) [SNES].sfc",
+      "sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9"
+    },
+    "ds_rom": {
+      "path": "local-data/roms/chrono-trigger/ds/Chrono Trigger (USA) (En,Fr) [NDS].nds",
+      "sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5",
+      "arm9_decompressed_sha256": "4c5b89f97ef65ff14f0da9b3b27412857f875e8b2f9bd4b29233ce2379dddfb5",
+      "overlay0_decompressed_sha256": "f28b63604ddbc61bd1c781b169d08119a5c9ddc6dec70c1ba52dafdb87166f0a",
+      "overlay4_decompressed_sha256": "017e0056c8c3165b21283f0d262526d6fe9b9297b696822473d20be7da6e5304"
+    },
+    "snes_disassembly_reference": "local-data/references/dscotton-ct-disassembly (commit eeae27acdb6565e96d1d796a3d60792c250c0aa1, as cited by data/rescue_treasure_evidence.json)",
+    "script_tooling": {
+      "reused": "local-data/runtime-probe/ct021-household-static-20260930/{snes_extract,ds_extract,snes_decode,ds_decode,listing,snes_text}.py (SNES event scripts from pointer table 0x3CF9F0 and location table 0x360000; DS PS_BIN/Atel/Atel_NNNN.dat)",
+      "census_extension": "Every decoded command of every object function on both ROMs; event-buffer access ops 0x16 IfEventMem (operand bit7 of the operator selects page 0x100), 0x18 IfStorylineLt, 0x1C, 0x53/0x54, 0x55 GetStoryline, 0x56, 0x58/0x59, 0x5A SetStoryline, 0x65/0x66 Set/ClearEventBit (operand bit7 selects page 0x100), SNES absolute 0x48..0x4E into 7F0000..7F01FF. DS absolute ops 0x48..0x4D are table-indexed and stay unresolved. Scratch scripts were not retained (task restricted outputs to two files); this description and the hashes below reproduce them.",
+      "coverage": {
+        "snes": {
+          "function_spans": 23669,
+          "undecoded_spans": 43,
+          "event_accesses": 7771
+        },
+        "ds": {
+          "function_spans": 32998,
+          "undecoded_spans": 25,
+          "event_accesses": 9799
+        }
+      },
+      "map_binding_check": "DS ARM9 table 0x02059E04 + map*20 + 12 (Atel resource u16) equals the SNES location table event ID (0x360000 + map*14 + 8) for all 512 shared maps 0x000..0x1FF; DS maps >= 0x200 are DS-only."
+    }
+  },
+  "chest_rule": {
+    "verdict": "PROVEN on both ROMs for the 249 shared chest records. Chest index i maps to event byte 1 + (i >> 3) and mask 1 << (i & 7) on both platforms. Indices run 0..248, so chest bits occupy event bytes 0x001..0x020 (0x020 holds only chest 248 in bit 0x01).",
+    "formula": "event[1 + ((i >> 3) & 0x3F)] & (1 << (i & 7))",
+    "producers": {
+      "snes": {
+        "pickup": "C01E22..C01E4B (Player_TryOpenTreasureChest tail): i = (recordPtr - [1D06]) / 4; X = (i >> 3) & 3F; mask = 00:FF20[i & 7]; LDA 7F0001,X; BIT; BNE already-open (C01E8D, message 2, no award); else ORA; STA 7F0001,X; award reads record word at F50002+X (bit15 gold = word*2; bit14 no award; else item id & 01FF).",
+        "bytes_C01E22": "8a 38 ed 06 1d 4a 4a 85 d9 4a 4a 4a 29 3f 00 aa e2 20 a5 d9 29 07 a8 b9 20 ff 85 d9 bf 01 00 7f 24 d9 d0 47 05 d9 9f 01 00 7f",
+        "mask_table_00FF20": "01 02 04 08 10 20 40 80 fe fd fb f7 ef df bf 7f",
+        "range_sha256": {
+          "C01E22..C01E90": "b2085caf31a1e8ff0f662cc97a76a1ee86d1173661f79fe7327c3fc89bf900a5"
+        }
+      },
+      "ds": {
+        "pickup": "Overlay0 Thumb 02102452..0210258A: same index arithmetic, mask helper 0x0202E7AC (table 0x02055114 = 1,2,4..128), already-open branch 02102580 skips the award (instruction facts in data/rescue_treasure_evidence.json).",
+        "range_sha256": {
+          "02102452..0210258A": "7150bfd96c1241b0dea8259541316859ea9ebba32167587e0a9fe899c2b6c905"
+        }
+      }
+    },
+    "consumers": {
+      "snes": {
+        "render": "Map_BuildTreasureGrid C0A712 / Map_IsTreasureOpened C0A7BC..C0A7E8 (same index, mask table and 7F0001+X read; opened chests drawn open)",
+        "range_sha256": {
+          "C0A712..C0A7E9": "a12dc8ebf5d2f689b969c67f14c4ce487b87f3df8d930163d6fa5e5dec188440"
+        }
+      },
+      "ds": {
+        "render": "Overlay4 ARM 021307F4..0213099C via lookup helpers 0213EDFC/0213EE10",
+        "range_sha256": {
+          "02130834..02130998": "124b0fadfe2fb13763f26b83faf44ba7ec4caa5458f85e05fd8533d992eb7d9b",
+          "0213EDFC..0213EE20": "390fdae824cf0ea1127015f12412630669a133851026b2fe3abd804c93d6e9f6"
+        }
+      },
+      "scripts": "No event-script command on either ROM writes event bytes 0x001..0x020 once misdecodes are resolved: (1) DS script 0x14E (map 0x071, Truce Canyon Portal) @0x2F6 \"66 0A 18\" is not ClearEventBit 0x018: the jump at 0x2A7 (16 DB 05 00 47) lands at 0x2F2, where the real command is IfEventMem 0x146&01 with jump operand 0x66 (16 46 01 86 66), followed by RemoveObject 0x18/0x1A/0x1C; SNES has the same structure at 0x2F1 with operand 0x67. (2) Raw \"65 10 04\"/\"66 10 04\" in script 0x1A6 (map 0x029) are operand bytes of CallObjectFnWait 04 08 65/66 followed by GotoForward 10 04, decoded identically on both ROMs. (3) Read-only hits on 0x033/0x036 (scripts 0x21, 0x52, 0x284) use undefined operators and are data decoded as code. All 43 SNES and 25 DS undecoded spans were raw-scanned for 65/66, 56, 58/59 and absolute writes into 0x001..0x020 and 0x144; only the two script-0x1A6 operand patterns matched."
+    },
+    "tables": {
+      "snes_map_index": {
+        "address": "F5F000..F5F402",
+        "entries": 513,
+        "sha256": "70cad908bca0730e0969113c269eea69b111aa071abfb0515589b18256c8d5cb"
+      },
+      "ds_map_index": {
+        "address": "overlay4 02140B04..02140F06",
+        "entries": 513,
+        "sha256": "d8adb2c8fdf94a34dea12dc07d0c2288a5154c91bc1d3f72f4ef003639ed6ac1"
+      },
+      "snes_records": {
+        "address": "F5F402..F5F7E6",
+        "records": 249,
+        "sha256": "1ed363564a0252e856af494bf3b5575e7a8c8f1d2d699c8d5f2da6b9841de97c"
+      },
+      "ds_records": {
+        "address": "overlay4 0214157C..02141960",
+        "records": 249,
+        "sha256": "f2d73c210d59768945b7f29f131d89105fe7b627a129ae0d64c6732c11b5198f"
+      },
+      "comparison": {
+        "map_index_ranges_equal": "513/513 (SNES pointer - 0xF402)/4 equals the DS start index for every map",
+        "tiles_equal": "249/249",
+        "rewards": "44 identical words (gold, weapon IDs below 0x100 and placeholders), 205 item rewards equal under saveconv crosswalk.snes_to_ds_item, 0 differ"
+      }
+    },
+    "not_admitted_records": {
+      "chest_indices": [
+        0,
+        1,
+        25,
+        180,
+        183,
+        247,
+        248
+      ],
+      "reason": "Placeholder records: chest 0 (Load Screen, word FFFF), chest 1 (word EFFF), and records at tile (0,0) whose awards are script-driven; keep nominated."
+    },
+    "limits": [
+      "Static only. Converted chest behaviour beyond chest 28 (native) and the Cathedral checkpoint pickups 0x004&40/0x01E&08 (converted gameplay) is not demonstrated.",
+      "No exhaustive search for other DS native writers of the chest bytes (DS-only systems); only the two traced DS consumers are verified.",
+      "DS-only maps (>= 0x201) have no records in this table; DS-exclusive treasure is script-driven and outside the rule.",
+      "SNES C303F2/C304D3 (Gfx_ScaleImage) output base unresolved; see clear_risk_resolution."
+    ],
+    "reclassified_census_entries": [
+      {
+        "chest_index": 9,
+        "map": "0x1e",
+        "map_name": "Prison Torture Storage Room",
+        "tile": [
+          11,
+          6
+        ],
+        "event": "0x002",
+        "mask": "0x02",
+        "reward_relation": "crosswalk",
+        "reward": "Bronze Helm",
+        "previous": "0x002&02 prison-area pickup (identity not traced)"
+      },
+      {
+        "chest_index": 24,
+        "map": "0x48",
+        "map_name": "Prison Stairwells",
+        "tile": [
+          36,
+          6
+        ],
+        "event": "0x004",
+        "mask": "0x01",
+        "reward_relation": "crosswalk",
+        "reward": "Mid Tonic",
+        "previous": "0x004&01 prison-area pickup (identity not traced)"
+      },
+      {
+        "chest_index": 28,
+        "map": "0x70",
+        "map_name": "Truce Canyon",
+        "tile": [
+          17,
+          15
+        ],
+        "event": "0x004",
+        "mask": "0x10",
+        "reward_relation": "crosswalk",
+        "reward": "Power Glove",
+        "previous": "Power Glove chest; data/accessory_effect_static_evidence.json"
+      },
+      {
+        "chest_index": 30,
+        "map": "0x7a",
+        "map_name": "Guardia Queen's Chamber (Middle Ages)",
+        "tile": [
+          36,
+          43
+        ],
+        "event": "0x004",
+        "mask": "0x40",
+        "reward_relation": "crosswalk",
+        "reward": "Ether",
+        "previous": "0x004&40 Queen chamber Ether"
+      },
+      {
+        "chest_index": 109,
+        "map": "0xd4",
+        "map_name": "Lab 16 West",
+        "tile": [
+          24,
+          37
+        ],
+        "event": "0x00E",
+        "mask": "0x20",
+        "reward_relation": "identical",
+        "reward": "Lode Sword",
+        "previous": "0x00E&E0 \"undecoded\" history"
+      },
+      {
+        "chest_index": 110,
+        "map": "0xd4",
+        "map_name": "Lab 16 West",
+        "tile": [
+          13,
+          14
+        ],
+        "event": "0x00E",
+        "mask": "0x40",
+        "reward_relation": "identical",
+        "reward": "Lode Bow",
+        "previous": "0x00E&E0"
+      },
+      {
+        "chest_index": 111,
+        "map": "0xd4",
+        "map_name": "Lab 16 West",
+        "tile": [
+          24,
+          48
+        ],
+        "event": "0x00E",
+        "mask": "0x80",
+        "reward_relation": "crosswalk",
+        "reward": "Berserker",
+        "previous": "0x00E&E0"
+      },
+      {
+        "chest_index": 119,
+        "map": "0xdf",
+        "map_name": "Lab 32 West Entrance",
+        "tile": [
+          42,
+          28
+        ],
+        "event": "0x00F",
+        "mask": "0x80",
+        "reward_relation": "crosswalk",
+        "reward": "Mid Tonic",
+        "previous": "0x00F&80 \"undecoded\", class story"
+      },
+      {
+        "chest_index": 208,
+        "map": "0x158",
+        "map_name": "Arris Dome Food Locker",
+        "tile": [
+          4,
+          4
+        ],
+        "event": "0x01B",
+        "mask": "0x01",
+        "reward_relation": "crosswalk",
+        "reward": "Mid Ether",
+        "previous": "0x01B&01 \"undecoded\" history"
+      },
+      {
+        "chest_index": 235,
+        "map": "0x1d4",
+        "map_name": "Guardia Queen's Tower (Middle Ages)",
+        "tile": [
+          13,
+          28
+        ],
+        "event": "0x01E",
+        "mask": "0x08",
+        "reward_relation": "crosswalk",
+        "previous": "0x01E&08 Queen tower Potion/Tonic"
+      },
+      {
+        "chest_index": 246,
+        "map": "0x1e9",
+        "map_name": "Guardia Prison Tower",
+        "tile": [
+          13,
+          28
+        ],
+        "event": "0x01F",
+        "mask": "0x40",
+        "reward_relation": "crosswalk",
+        "previous": "0x01F&40 \"undecoded\" history"
+      }
+    ],
+    "matched_native_transitions": [
+      {
+        "chest": 28,
+        "event": "0x004&10",
+        "snes": "accessory-effect-20260930 inputs/snes-native-start.srm#1 -> snes-n1/frozen/acquired.srm#1",
+        "ds": "inputs/ds-native-start.sav#1 -> ds-n1/frozen/acquired.sav#1",
+        "only_event_change": "0x004 00 -> 10 on both (0x1EE aside)"
+      },
+      {
+        "chests": [
+          109,
+          110,
+          111
+        ],
+        "event": "0x00E&E0",
+        "transition": "census future_arrival -> arris_pre_guardian, both platforms (with counter 33 -> 34)"
+      },
+      {
+        "chest": 208,
+        "event": "0x01B&01",
+        "transition": "SNES s04 -> s05 and DS d06/d08 -> d09 (with counter 34 -> 37)"
+      },
+      {
+        "chest": 246,
+        "event": "0x01F&40",
+        "transition": "census office_grind -> future_arrival, both platforms"
+      },
+      {
+        "chests": [
+          9,
+          24
+        ],
+        "event": "0x002&02, 0x004&01",
+        "transition": "census prison -> office chain, both platforms"
+      }
+    ],
+    "converted_gameplay": "0x004&40 (chest 30) and 0x01E&08 (chest 235) by the Cathedral checkpoint profiles (data/rescue_treasure_evidence.json); chest 28 by the accessory block with source-exact inventory (bit native, not written by the converter).",
+    "all_records": [
+      [
+        0,
+        "0x0",
+        47,
+        47,
+        "0x001",
+        "0x01",
+        "identical"
+      ],
+      [
+        1,
+        "0xc",
+        49,
+        18,
+        "0x001",
+        "0x02",
+        "identical"
+      ],
+      [
+        2,
+        "0xd",
+        11,
+        23,
+        "0x001",
+        "0x04",
+        "crosswalk"
+      ],
+      [
+        3,
+        "0xe",
+        41,
+        8,
+        "0x001",
+        "0x08",
+        "identical"
+      ],
+      [
+        4,
+        "0x16",
+        18,
+        43,
+        "0x001",
+        "0x10",
+        "crosswalk"
+      ],
+      [
+        5,
+        "0x17",
+        36,
+        43,
+        "0x001",
+        "0x20",
+        "crosswalk"
+      ],
+      [
+        6,
+        "0x1a",
+        30,
+        37,
+        "0x001",
+        "0x40",
+        "crosswalk"
+      ],
+      [
+        7,
+        "0x1a",
+        26,
+        39,
+        "0x001",
+        "0x80",
+        "crosswalk"
+      ],
+      [
+        8,
+        "0x1a",
+        27,
+        39,
+        "0x002",
+        "0x01",
+        "crosswalk"
+      ],
+      [
+        9,
+        "0x1e",
+        11,
+        6,
+        "0x002",
+        "0x02",
+        "crosswalk"
+      ],
+      [
+        10,
+        "0x2a",
+        3,
+        22,
+        "0x002",
+        "0x04",
+        "crosswalk"
+      ],
+      [
+        11,
+        "0x2f",
+        12,
+        11,
+        "0x002",
+        "0x08",
+        "crosswalk"
+      ],
+      [
+        12,
+        "0x30",
+        23,
+        19,
+        "0x002",
+        "0x10",
+        "crosswalk"
+      ],
+      [
+        13,
+        "0x31",
+        19,
+        53,
+        "0x002",
+        "0x20",
+        "crosswalk"
+      ],
+      [
+        14,
+        "0x31",
+        12,
+        37,
+        "0x002",
+        "0x40",
+        "crosswalk"
+      ],
+      [
+        15,
+        "0x33",
+        45,
+        44,
+        "0x002",
+        "0x80",
+        "crosswalk"
+      ],
+      [
+        16,
+        "0x47",
+        47,
+        32,
+        "0x003",
+        "0x01",
+        "crosswalk"
+      ],
+      [
+        17,
+        "0x47",
+        44,
+        54,
+        "0x003",
+        "0x02",
+        "crosswalk"
+      ],
+      [
+        18,
+        "0x47",
+        48,
+        53,
+        "0x003",
+        "0x04",
+        "crosswalk"
+      ],
+      [
+        19,
+        "0x47",
+        51,
+        53,
+        "0x003",
+        "0x08",
+        "crosswalk"
+      ],
+      [
+        20,
+        "0x47",
+        8,
+        31,
+        "0x003",
+        "0x10",
+        "identical"
+      ],
+      [
+        21,
+        "0x47",
+        14,
+        32,
+        "0x003",
+        "0x20",
+        "identical"
+      ],
+      [
+        22,
+        "0x47",
+        14,
+        6,
+        "0x003",
+        "0x40",
+        "crosswalk"
+      ],
+      [
+        23,
+        "0x47",
+        49,
+        53,
+        "0x003",
+        "0x80",
+        "crosswalk"
+      ],
+      [
+        24,
+        "0x48",
+        36,
+        6,
+        "0x004",
+        "0x01",
+        "crosswalk"
+      ],
+      [
+        25,
+        "0x6d",
+        0,
+        0,
+        "0x004",
+        "0x02",
+        "identical"
+      ],
+      [
+        26,
+        "0x6e",
+        13,
+        7,
+        "0x004",
+        "0x04",
+        "crosswalk"
+      ],
+      [
+        27,
+        "0x70",
+        6,
+        5,
+        "0x004",
+        "0x08",
+        "crosswalk"
+      ],
+      [
+        28,
+        "0x70",
+        17,
+        15,
+        "0x004",
+        "0x10",
+        "crosswalk"
+      ],
+      [
+        29,
+        "0x79",
+        18,
+        43,
+        "0x004",
+        "0x20",
+        "crosswalk"
+      ],
+      [
+        30,
+        "0x7a",
+        36,
+        43,
+        "0x004",
+        "0x40",
+        "crosswalk"
+      ],
+      [
+        31,
+        "0x7b",
+        5,
+        26,
+        "0x004",
+        "0x80",
+        "crosswalk"
+      ],
+      [
+        32,
+        "0x7d",
+        3,
+        26,
+        "0x005",
+        "0x01",
+        "crosswalk"
+      ],
+      [
+        33,
+        "0x82",
+        34,
+        8,
+        "0x005",
+        "0x02",
+        "identical"
+      ],
+      [
+        34,
+        "0x82",
+        35,
+        42,
+        "0x005",
+        "0x04",
+        "crosswalk"
+      ],
+      [
+        35,
+        "0x82",
+        37,
+        42,
+        "0x005",
+        "0x08",
+        "crosswalk"
+      ],
+      [
+        36,
+        "0x83",
+        16,
+        7,
+        "0x005",
+        "0x10",
+        "crosswalk"
+      ],
+      [
+        37,
+        "0x83",
+        17,
+        7,
+        "0x005",
+        "0x20",
+        "crosswalk"
+      ],
+      [
+        38,
+        "0x83",
+        26,
+        19,
+        "0x005",
+        "0x40",
+        "identical"
+      ],
+      [
+        39,
+        "0x83",
+        4,
+        32,
+        "0x005",
+        "0x80",
+        "crosswalk"
+      ],
+      [
+        40,
+        "0x8c",
+        13,
+        37,
+        "0x006",
+        "0x01",
+        "crosswalk"
+      ],
+      [
+        41,
+        "0x8c",
+        12,
+        24,
+        "0x006",
+        "0x02",
+        "crosswalk"
+      ],
+      [
+        42,
+        "0x8d",
+        11,
+        4,
+        "0x006",
+        "0x04",
+        "crosswalk"
+      ],
+      [
+        43,
+        "0x8e",
+        10,
+        15,
+        "0x006",
+        "0x08",
+        "identical"
+      ],
+      [
+        44,
+        "0x8e",
+        2,
+        54,
+        "0x006",
+        "0x10",
+        "crosswalk"
+      ],
+      [
+        45,
+        "0x8e",
+        18,
+        60,
+        "0x006",
+        "0x20",
+        "identical"
+      ],
+      [
+        46,
+        "0x8f",
+        2,
+        15,
+        "0x006",
+        "0x40",
+        "crosswalk"
+      ],
+      [
+        47,
+        "0x8f",
+        3,
+        2,
+        "0x006",
+        "0x80",
+        "crosswalk"
+      ],
+      [
+        48,
+        "0x8f",
+        27,
+        12,
+        "0x007",
+        "0x01",
+        "crosswalk"
+      ],
+      [
+        49,
+        "0x90",
+        37,
+        42,
+        "0x007",
+        "0x02",
+        "crosswalk"
+      ],
+      [
+        50,
+        "0x90",
+        50,
+        58,
+        "0x007",
+        "0x04",
+        "crosswalk"
+      ],
+      [
+        51,
+        "0x90",
+        57,
+        27,
+        "0x007",
+        "0x08",
+        "identical"
+      ],
+      [
+        52,
+        "0x90",
+        59,
+        7,
+        "0x007",
+        "0x10",
+        "crosswalk"
+      ],
+      [
+        53,
+        "0x90",
+        33,
+        10,
+        "0x007",
+        "0x20",
+        "crosswalk"
+      ],
+      [
+        54,
+        "0x91",
+        5,
+        7,
+        "0x007",
+        "0x40",
+        "crosswalk"
+      ],
+      [
+        55,
+        "0x91",
+        16,
+        25,
+        "0x007",
+        "0x80",
+        "identical"
+      ],
+      [
+        56,
+        "0x92",
+        1,
+        18,
+        "0x008",
+        "0x01",
+        "crosswalk"
+      ],
+      [
+        57,
+        "0x92",
+        17,
+        11,
+        "0x008",
+        "0x02",
+        "crosswalk"
+      ],
+      [
+        58,
+        "0x92",
+        20,
+        10,
+        "0x008",
+        "0x04",
+        "crosswalk"
+      ],
+      [
+        59,
+        "0x92",
+        23,
+        24,
+        "0x008",
+        "0x08",
+        "crosswalk"
+      ],
+      [
+        60,
+        "0x93",
+        47,
+        9,
+        "0x008",
+        "0x10",
+        "identical"
+      ],
+      [
+        61,
+        "0x95",
+        60,
+        18,
+        "0x008",
+        "0x20",
+        "crosswalk"
+      ],
+      [
+        62,
+        "0x9e",
+        50,
+        56,
+        "0x008",
+        "0x40",
+        "crosswalk"
+      ],
+      [
+        63,
+        "0x9e",
+        50,
+        55,
+        "0x008",
+        "0x80",
+        "crosswalk"
+      ],
+      [
+        64,
+        "0xa0",
+        5,
+        11,
+        "0x009",
+        "0x01",
+        "crosswalk"
+      ],
+      [
+        65,
+        "0xa0",
+        19,
+        8,
+        "0x009",
+        "0x02",
+        "crosswalk"
+      ],
+      [
+        66,
+        "0xa0",
+        25,
+        24,
+        "0x009",
+        "0x04",
+        "crosswalk"
+      ],
+      [
+        67,
+        "0xa0",
+        7,
+        21,
+        "0x009",
+        "0x08",
+        "crosswalk"
+      ],
+      [
+        68,
+        "0xa1",
+        8,
+        8,
+        "0x009",
+        "0x10",
+        "crosswalk"
+      ],
+      [
+        69,
+        "0xa1",
+        18,
+        7,
+        "0x009",
+        "0x20",
+        "identical"
+      ],
+      [
+        70,
+        "0xa1",
+        28,
+        16,
+        "0x009",
+        "0x40",
+        "crosswalk"
+      ],
+      [
+        71,
+        "0xa1",
+        26,
+        26,
+        "0x009",
+        "0x80",
+        "crosswalk"
+      ],
+      [
+        72,
+        "0xa1",
+        8,
+        27,
+        "0x00A",
+        "0x01",
+        "crosswalk"
+      ],
+      [
+        73,
+        "0xa1",
+        7,
+        20,
+        "0x00A",
+        "0x02",
+        "crosswalk"
+      ],
+      [
+        74,
+        "0xa1",
+        18,
+        16,
+        "0x00A",
+        "0x04",
+        "crosswalk"
+      ],
+      [
+        75,
+        "0xa7",
+        30,
+        23,
+        "0x00A",
+        "0x08",
+        "crosswalk"
+      ],
+      [
+        76,
+        "0xa7",
+        34,
+        7,
+        "0x00A",
+        "0x10",
+        "identical"
+      ],
+      [
+        77,
+        "0xa9",
+        12,
+        34,
+        "0x00A",
+        "0x20",
+        "crosswalk"
+      ],
+      [
+        78,
+        "0xa9",
+        4,
+        34,
+        "0x00A",
+        "0x40",
+        "crosswalk"
+      ],
+      [
+        79,
+        "0xaa",
+        42,
+        6,
+        "0x00A",
+        "0x80",
+        "crosswalk"
+      ],
+      [
+        80,
+        "0xab",
+        33,
+        28,
+        "0x00B",
+        "0x01",
+        "crosswalk"
+      ],
+      [
+        81,
+        "0xae",
+        46,
+        48,
+        "0x00B",
+        "0x02",
+        "crosswalk"
+      ],
+      [
+        82,
+        "0xae",
+        60,
+        48,
+        "0x00B",
+        "0x04",
+        "crosswalk"
+      ],
+      [
+        83,
+        "0xaf",
+        55,
+        9,
+        "0x00B",
+        "0x08",
+        "crosswalk"
+      ],
+      [
+        84,
+        "0xb3",
+        2,
+        34,
+        "0x00B",
+        "0x10",
+        "crosswalk"
+      ],
+      [
+        85,
+        "0xb3",
+        7,
+        44,
+        "0x00B",
+        "0x20",
+        "crosswalk"
+      ],
+      [
+        86,
+        "0xb3",
+        8,
+        44,
+        "0x00B",
+        "0x40",
+        "crosswalk"
+      ],
+      [
+        87,
+        "0xb3",
+        9,
+        44,
+        "0x00B",
+        "0x80",
+        "identical"
+      ],
+      [
+        88,
+        "0xb4",
+        44,
+        9,
+        "0x00C",
+        "0x01",
+        "crosswalk"
+      ],
+      [
+        89,
+        "0xb4",
+        46,
+        9,
+        "0x00C",
+        "0x02",
+        "crosswalk"
+      ],
+      [
+        90,
+        "0xc3",
+        15,
+        50,
+        "0x00C",
+        "0x04",
+        "crosswalk"
+      ],
+      [
+        91,
+        "0xc3",
+        43,
+        29,
+        "0x00C",
+        "0x08",
+        "crosswalk"
+      ],
+      [
+        92,
+        "0xc4",
+        28,
+        25,
+        "0x00C",
+        "0x10",
+        "crosswalk"
+      ],
+      [
+        93,
+        "0xc4",
+        6,
+        16,
+        "0x00C",
+        "0x20",
+        "crosswalk"
+      ],
+      [
+        94,
+        "0xc4",
+        29,
+        52,
+        "0x00C",
+        "0x40",
+        "crosswalk"
+      ],
+      [
+        95,
+        "0xc4",
+        7,
+        51,
+        "0x00C",
+        "0x80",
+        "crosswalk"
+      ],
+      [
+        96,
+        "0xc6",
+        12,
+        9,
+        "0x00D",
+        "0x01",
+        "crosswalk"
+      ],
+      [
+        97,
+        "0xc8",
+        36,
+        7,
+        "0x00D",
+        "0x02",
+        "identical"
+      ],
+      [
+        98,
+        "0xc8",
+        43,
+        7,
+        "0x00D",
+        "0x04",
+        "crosswalk"
+      ],
+      [
+        99,
+        "0xc9",
+        24,
+        22,
+        "0x00D",
+        "0x08",
+        "crosswalk"
+      ],
+      [
+        100,
+        "0xc9",
+        25,
+        22,
+        "0x00D",
+        "0x10",
+        "crosswalk"
+      ],
+      [
+        101,
+        "0xc9",
+        26,
+        22,
+        "0x00D",
+        "0x20",
+        "crosswalk"
+      ],
+      [
+        102,
+        "0xcb",
+        52,
+        8,
+        "0x00D",
+        "0x40",
+        "crosswalk"
+      ],
+      [
+        103,
+        "0xcb",
+        58,
+        8,
+        "0x00D",
+        "0x80",
+        "crosswalk"
+      ],
+      [
+        104,
+        "0xd1",
+        53,
+        7,
+        "0x00E",
+        "0x01",
+        "crosswalk"
+      ],
+      [
+        105,
+        "0xd1",
+        55,
+        5,
+        "0x00E",
+        "0x02",
+        "crosswalk"
+      ],
+      [
+        106,
+        "0xd1",
+        57,
+        5,
+        "0x00E",
+        "0x04",
+        "crosswalk"
+      ],
+      [
+        107,
+        "0xd3",
+        7,
+        21,
+        "0x00E",
+        "0x08",
+        "crosswalk"
+      ],
+      [
+        108,
+        "0xd3",
+        8,
+        21,
+        "0x00E",
+        "0x10",
+        "crosswalk"
+      ],
+      [
+        109,
+        "0xd4",
+        24,
+        37,
+        "0x00E",
+        "0x20",
+        "identical"
+      ],
+      [
+        110,
+        "0xd4",
+        13,
+        14,
+        "0x00E",
+        "0x40",
+        "identical"
+      ],
+      [
+        111,
+        "0xd4",
+        24,
+        48,
+        "0x00E",
+        "0x80",
+        "crosswalk"
+      ],
+      [
+        112,
+        "0xd5",
+        33,
+        54,
+        "0x00F",
+        "0x01",
+        "crosswalk"
+      ],
+      [
+        113,
+        "0xd7",
+        26,
+        26,
+        "0x00F",
+        "0x02",
+        "crosswalk"
+      ],
+      [
+        114,
+        "0xdc",
+        6,
+        37,
+        "0x00F",
+        "0x04",
+        "crosswalk"
+      ],
+      [
+        115,
+        "0xdc",
+        7,
+        37,
+        "0x00F",
+        "0x08",
+        "crosswalk"
+      ],
+      [
+        116,
+        "0xdc",
+        8,
+        37,
+        "0x00F",
+        "0x10",
+        "crosswalk"
+      ],
+      [
+        117,
+        "0xdc",
+        9,
+        37,
+        "0x00F",
+        "0x20",
+        "crosswalk"
+      ],
+      [
+        118,
+        "0xde",
+        54,
+        39,
+        "0x00F",
+        "0x40",
+        "crosswalk"
+      ],
+      [
+        119,
+        "0xdf",
+        42,
+        28,
+        "0x00F",
+        "0x80",
+        "crosswalk"
+      ],
+      [
+        120,
+        "0xe0",
+        35,
+        11,
+        "0x010",
+        "0x01",
+        "crosswalk"
+      ],
+      [
+        121,
+        "0xe5",
+        34,
+        6,
+        "0x010",
+        "0x02",
+        "crosswalk"
+      ],
+      [
+        122,
+        "0xe6",
+        27,
+        49,
+        "0x010",
+        "0x04",
+        "identical"
+      ],
+      [
+        123,
+        "0xe6",
+        9,
+        47,
+        "0x010",
+        "0x08",
+        "crosswalk"
+      ],
+      [
+        124,
+        "0xe7",
+        35,
+        8,
+        "0x010",
+        "0x10",
+        "crosswalk"
+      ],
+      [
+        125,
+        "0xe7",
+        6,
+        22,
+        "0x010",
+        "0x20",
+        "identical"
+      ],
+      [
+        126,
+        "0xe7",
+        20,
+        28,
+        "0x010",
+        "0x40",
+        "crosswalk"
+      ],
+      [
+        127,
+        "0xe7",
+        43,
+        2,
+        "0x010",
+        "0x80",
+        "crosswalk"
+      ],
+      [
+        128,
+        "0xe9",
+        19,
+        40,
+        "0x011",
+        "0x01",
+        "crosswalk"
+      ],
+      [
+        129,
+        "0xe9",
+        19,
+        41,
+        "0x011",
+        "0x02",
+        "crosswalk"
+      ],
+      [
+        130,
+        "0xea",
+        41,
+        40,
+        "0x011",
+        "0x04",
+        "identical"
+      ],
+      [
+        131,
+        "0xeb",
+        46,
+        21,
+        "0x011",
+        "0x08",
+        "identical"
+      ],
+      [
+        132,
+        "0xec",
+        27,
+        5,
+        "0x011",
+        "0x10",
+        "identical"
+      ],
+      [
+        133,
+        "0xec",
+        34,
+        5,
+        "0x011",
+        "0x20",
+        "crosswalk"
+      ],
+      [
+        134,
+        "0xec",
+        27,
+        34,
+        "0x011",
+        "0x40",
+        "identical"
+      ],
+      [
+        135,
+        "0xf5",
+        1,
+        43,
+        "0x011",
+        "0x80",
+        "crosswalk"
+      ],
+      [
+        136,
+        "0xf5",
+        7,
+        37,
+        "0x012",
+        "0x01",
+        "crosswalk"
+      ],
+      [
+        137,
+        "0xf5",
+        25,
+        3,
+        "0x012",
+        "0x02",
+        "crosswalk"
+      ],
+      [
+        138,
+        "0xf6",
+        59,
+        17,
+        "0x012",
+        "0x04",
+        "crosswalk"
+      ],
+      [
+        139,
+        "0x100",
+        20,
+        27,
+        "0x012",
+        "0x08",
+        "crosswalk"
+      ],
+      [
+        140,
+        "0x100",
+        25,
+        6,
+        "0x012",
+        "0x10",
+        "crosswalk"
+      ],
+      [
+        141,
+        "0x100",
+        25,
+        7,
+        "0x012",
+        "0x20",
+        "crosswalk"
+      ],
+      [
+        142,
+        "0x100",
+        4,
+        33,
+        "0x012",
+        "0x40",
+        "crosswalk"
+      ],
+      [
+        143,
+        "0x101",
+        55,
+        5,
+        "0x012",
+        "0x80",
+        "crosswalk"
+      ],
+      [
+        144,
+        "0x101",
+        60,
+        7,
+        "0x013",
+        "0x01",
+        "identical"
+      ],
+      [
+        145,
+        "0x102",
+        61,
+        20,
+        "0x013",
+        "0x02",
+        "crosswalk"
+      ],
+      [
+        146,
+        "0x102",
+        61,
+        22,
+        "0x013",
+        "0x04",
+        "crosswalk"
+      ],
+      [
+        147,
+        "0x103",
+        62,
+        40,
+        "0x013",
+        "0x08",
+        "identical"
+      ],
+      [
+        148,
+        "0x103",
+        62,
+        41,
+        "0x013",
+        "0x10",
+        "crosswalk"
+      ],
+      [
+        149,
+        "0x104",
+        33,
+        36,
+        "0x013",
+        "0x20",
+        "identical"
+      ],
+      [
+        150,
+        "0x108",
+        15,
+        20,
+        "0x013",
+        "0x40",
+        "identical"
+      ],
+      [
+        151,
+        "0x108",
+        21,
+        12,
+        "0x013",
+        "0x80",
+        "identical"
+      ],
+      [
+        152,
+        "0x108",
+        29,
+        18,
+        "0x014",
+        "0x01",
+        "identical"
+      ],
+      [
+        153,
+        "0x10c",
+        19,
+        30,
+        "0x014",
+        "0x02",
+        "crosswalk"
+      ],
+      [
+        154,
+        "0x10c",
+        27,
+        31,
+        "0x014",
+        "0x04",
+        "crosswalk"
+      ],
+      [
+        155,
+        "0x10c",
+        2,
+        41,
+        "0x014",
+        "0x08",
+        "identical"
+      ],
+      [
+        156,
+        "0x10c",
+        45,
+        44,
+        "0x014",
+        "0x10",
+        "crosswalk"
+      ],
+      [
+        157,
+        "0x112",
+        4,
+        8,
+        "0x014",
+        "0x20",
+        "crosswalk"
+      ],
+      [
+        158,
+        "0x11a",
+        19,
+        9,
+        "0x014",
+        "0x40",
+        "crosswalk"
+      ],
+      [
+        159,
+        "0x11a",
+        21,
+        13,
+        "0x014",
+        "0x80",
+        "crosswalk"
+      ],
+      [
+        160,
+        "0x11a",
+        32,
+        3,
+        "0x015",
+        "0x01",
+        "crosswalk"
+      ],
+      [
+        161,
+        "0x11a",
+        1,
+        43,
+        "0x015",
+        "0x02",
+        "crosswalk"
+      ],
+      [
+        162,
+        "0x11a",
+        11,
+        46,
+        "0x015",
+        "0x04",
+        "crosswalk"
+      ],
+      [
+        163,
+        "0x11a",
+        34,
+        46,
+        "0x015",
+        "0x08",
+        "crosswalk"
+      ],
+      [
+        164,
+        "0x11a",
+        33,
+        23,
+        "0x015",
+        "0x10",
+        "crosswalk"
+      ],
+      [
+        165,
+        "0x11a",
+        43,
+        22,
+        "0x015",
+        "0x20",
+        "crosswalk"
+      ],
+      [
+        166,
+        "0x11a",
+        51,
+        45,
+        "0x015",
+        "0x40",
+        "crosswalk"
+      ],
+      [
+        167,
+        "0x11d",
+        27,
+        55,
+        "0x015",
+        "0x80",
+        "crosswalk"
+      ],
+      [
+        168,
+        "0x11d",
+        34,
+        41,
+        "0x016",
+        "0x01",
+        "crosswalk"
+      ],
+      [
+        169,
+        "0x11d",
+        37,
+        54,
+        "0x016",
+        "0x02",
+        "crosswalk"
+      ],
+      [
+        170,
+        "0x11e",
+        35,
+        12,
+        "0x016",
+        "0x04",
+        "crosswalk"
+      ],
+      [
+        171,
+        "0x11e",
+        17,
+        16,
+        "0x016",
+        "0x08",
+        "crosswalk"
+      ],
+      [
+        172,
+        "0x11e",
+        3,
+        23,
+        "0x016",
+        "0x10",
+        "crosswalk"
+      ],
+      [
+        173,
+        "0x11f",
+        21,
+        42,
+        "0x016",
+        "0x20",
+        "crosswalk"
+      ],
+      [
+        174,
+        "0x11f",
+        8,
+        53,
+        "0x016",
+        "0x40",
+        "crosswalk"
+      ],
+      [
+        175,
+        "0x125",
+        10,
+        5,
+        "0x016",
+        "0x80",
+        "crosswalk"
+      ],
+      [
+        176,
+        "0x125",
+        13,
+        47,
+        "0x017",
+        "0x01",
+        "crosswalk"
+      ],
+      [
+        177,
+        "0x126",
+        29,
+        39,
+        "0x017",
+        "0x02",
+        "crosswalk"
+      ],
+      [
+        178,
+        "0x129",
+        44,
+        8,
+        "0x017",
+        "0x04",
+        "crosswalk"
+      ],
+      [
+        179,
+        "0x129",
+        54,
+        8,
+        "0x017",
+        "0x08",
+        "crosswalk"
+      ],
+      [
+        180,
+        "0x12c",
+        0,
+        0,
+        "0x017",
+        "0x10",
+        "identical"
+      ],
+      [
+        181,
+        "0x12e",
+        53,
+        39,
+        "0x017",
+        "0x20",
+        "crosswalk"
+      ],
+      [
+        182,
+        "0x12e",
+        49,
+        12,
+        "0x017",
+        "0x40",
+        "crosswalk"
+      ],
+      [
+        183,
+        "0x12f",
+        0,
+        0,
+        "0x017",
+        "0x80",
+        "identical"
+      ],
+      [
+        184,
+        "0x131",
+        25,
+        41,
+        "0x018",
+        "0x01",
+        "crosswalk"
+      ],
+      [
+        185,
+        "0x131",
+        36,
+        41,
+        "0x018",
+        "0x02",
+        "crosswalk"
+      ],
+      [
+        186,
+        "0x131",
+        14,
+        50,
+        "0x018",
+        "0x04",
+        "crosswalk"
+      ],
+      [
+        187,
+        "0x131",
+        19,
+        56,
+        "0x018",
+        "0x08",
+        "crosswalk"
+      ],
+      [
+        188,
+        "0x139",
+        27,
+        19,
+        "0x018",
+        "0x10",
+        "crosswalk"
+      ],
+      [
+        189,
+        "0x139",
+        2,
+        8,
+        "0x018",
+        "0x20",
+        "identical"
+      ],
+      [
+        190,
+        "0x13a",
+        50,
+        17,
+        "0x018",
+        "0x40",
+        "crosswalk"
+      ],
+      [
+        191,
+        "0x13b",
+        2,
+        7,
+        "0x018",
+        "0x80",
+        "crosswalk"
+      ],
+      [
+        192,
+        "0x13b",
+        2,
+        16,
+        "0x019",
+        "0x01",
+        "crosswalk"
+      ],
+      [
+        193,
+        "0x13b",
+        2,
+        27,
+        "0x019",
+        "0x02",
+        "crosswalk"
+      ],
+      [
+        194,
+        "0x13b",
+        13,
+        7,
+        "0x019",
+        "0x04",
+        "crosswalk"
+      ],
+      [
+        195,
+        "0x13b",
+        13,
+        16,
+        "0x019",
+        "0x08",
+        "crosswalk"
+      ],
+      [
+        196,
+        "0x13b",
+        13,
+        27,
+        "0x019",
+        "0x10",
+        "crosswalk"
+      ],
+      [
+        197,
+        "0x13c",
+        16,
+        53,
+        "0x019",
+        "0x20",
+        "crosswalk"
+      ],
+      [
+        198,
+        "0x13d",
+        2,
+        6,
+        "0x019",
+        "0x40",
+        "crosswalk"
+      ],
+      [
+        199,
+        "0x13e",
+        43,
+        4,
+        "0x019",
+        "0x80",
+        "crosswalk"
+      ],
+      [
+        200,
+        "0x13f",
+        51,
+        35,
+        "0x01A",
+        "0x01",
+        "crosswalk"
+      ],
+      [
+        201,
+        "0x13f",
+        61,
+        60,
+        "0x01A",
+        "0x02",
+        "crosswalk"
+      ],
+      [
+        202,
+        "0x142",
+        3,
+        58,
+        "0x01A",
+        "0x04",
+        "crosswalk"
+      ],
+      [
+        203,
+        "0x142",
+        19,
+        15,
+        "0x01A",
+        "0x08",
+        "crosswalk"
+      ],
+      [
+        204,
+        "0x142",
+        14,
+        15,
+        "0x01A",
+        "0x10",
+        "crosswalk"
+      ],
+      [
+        205,
+        "0x145",
+        3,
+        16,
+        "0x01A",
+        "0x20",
+        "crosswalk"
+      ],
+      [
+        206,
+        "0x145",
+        1,
+        6,
+        "0x01A",
+        "0x40",
+        "crosswalk"
+      ],
+      [
+        207,
+        "0x145",
+        14,
+        6,
+        "0x01A",
+        "0x80",
+        "crosswalk"
+      ],
+      [
+        208,
+        "0x158",
+        4,
+        4,
+        "0x01B",
+        "0x01",
+        "crosswalk"
+      ],
+      [
+        209,
+        "0x188",
+        53,
+        43,
+        "0x01B",
+        "0x02",
+        "crosswalk"
+      ],
+      [
+        210,
+        "0x188",
+        56,
+        3,
+        "0x01B",
+        "0x04",
+        "crosswalk"
+      ],
+      [
+        211,
+        "0x188",
+        55,
+        9,
+        "0x01B",
+        "0x08",
+        "crosswalk"
+      ],
+      [
+        212,
+        "0x188",
+        5,
+        3,
+        "0x01B",
+        "0x10",
+        "crosswalk"
+      ],
+      [
+        213,
+        "0x188",
+        19,
+        13,
+        "0x01B",
+        "0x20",
+        "crosswalk"
+      ],
+      [
+        214,
+        "0x189",
+        26,
+        56,
+        "0x01B",
+        "0x40",
+        "crosswalk"
+      ],
+      [
+        215,
+        "0x189",
+        27,
+        38,
+        "0x01B",
+        "0x80",
+        "crosswalk"
+      ],
+      [
+        216,
+        "0x189",
+        3,
+        43,
+        "0x01C",
+        "0x01",
+        "crosswalk"
+      ],
+      [
+        217,
+        "0x189",
+        7,
+        31,
+        "0x01C",
+        "0x02",
+        "crosswalk"
+      ],
+      [
+        218,
+        "0x189",
+        4,
+        30,
+        "0x01C",
+        "0x04",
+        "crosswalk"
+      ],
+      [
+        219,
+        "0x18a",
+        33,
+        52,
+        "0x01C",
+        "0x08",
+        "crosswalk"
+      ],
+      [
+        220,
+        "0x18b",
+        50,
+        20,
+        "0x01C",
+        "0x10",
+        "crosswalk"
+      ],
+      [
+        221,
+        "0x18b",
+        37,
+        14,
+        "0x01C",
+        "0x20",
+        "crosswalk"
+      ],
+      [
+        222,
+        "0x195",
+        37,
+        32,
+        "0x01C",
+        "0x40",
+        "crosswalk"
+      ],
+      [
+        223,
+        "0x195",
+        30,
+        16,
+        "0x01C",
+        "0x80",
+        "identical"
+      ],
+      [
+        224,
+        "0x196",
+        11,
+        51,
+        "0x01D",
+        "0x01",
+        "identical"
+      ],
+      [
+        225,
+        "0x196",
+        43,
+        10,
+        "0x01D",
+        "0x02",
+        "crosswalk"
+      ],
+      [
+        226,
+        "0x197",
+        5,
+        23,
+        "0x01D",
+        "0x04",
+        "identical"
+      ],
+      [
+        227,
+        "0x197",
+        13,
+        56,
+        "0x01D",
+        "0x08",
+        "identical"
+      ],
+      [
+        228,
+        "0x197",
+        34,
+        36,
+        "0x01D",
+        "0x10",
+        "identical"
+      ],
+      [
+        229,
+        "0x197",
+        24,
+        61,
+        "0x01D",
+        "0x20",
+        "identical"
+      ],
+      [
+        230,
+        "0x19d",
+        18,
+        5,
+        "0x01D",
+        "0x40",
+        "crosswalk"
+      ],
+      [
+        231,
+        "0x1b5",
+        41,
+        40,
+        "0x01D",
+        "0x80",
+        "crosswalk"
+      ],
+      [
+        232,
+        "0x1b8",
+        56,
+        16,
+        "0x01E",
+        "0x01",
+        "crosswalk"
+      ],
+      [
+        233,
+        "0x1b8",
+        54,
+        14,
+        "0x01E",
+        "0x02",
+        "crosswalk"
+      ],
+      [
+        234,
+        "0x1b8",
+        54,
+        13,
+        "0x01E",
+        "0x04",
+        "crosswalk"
+      ],
+      [
+        235,
+        "0x1d4",
+        13,
+        28,
+        "0x01E",
+        "0x08",
+        "crosswalk"
+      ],
+      [
+        236,
+        "0x1d5",
+        27,
+        30,
+        "0x01E",
+        "0x10",
+        "crosswalk"
+      ],
+      [
+        237,
+        "0x1d6",
+        42,
+        6,
+        "0x01E",
+        "0x20",
+        "crosswalk"
+      ],
+      [
+        238,
+        "0x1d7",
+        2,
+        11,
+        "0x01E",
+        "0x40",
+        "crosswalk"
+      ],
+      [
+        239,
+        "0x1d7",
+        6,
+        9,
+        "0x01E",
+        "0x80",
+        "crosswalk"
+      ],
+      [
+        240,
+        "0x1d7",
+        25,
+        9,
+        "0x01F",
+        "0x01",
+        "crosswalk"
+      ],
+      [
+        241,
+        "0x1d7",
+        29,
+        11,
+        "0x01F",
+        "0x02",
+        "crosswalk"
+      ],
+      [
+        242,
+        "0x1e0",
+        13,
+        28,
+        "0x01F",
+        "0x04",
+        "identical"
+      ],
+      [
+        243,
+        "0x1e6",
+        13,
+        28,
+        "0x01F",
+        "0x08",
+        "crosswalk"
+      ],
+      [
+        244,
+        "0x1e7",
+        13,
+        28,
+        "0x01F",
+        "0x10",
+        "crosswalk"
+      ],
+      [
+        245,
+        "0x1e8",
+        13,
+        28,
+        "0x01F",
+        "0x20",
+        "crosswalk"
+      ],
+      [
+        246,
+        "0x1e9",
+        13,
+        28,
+        "0x01F",
+        "0x40",
+        "crosswalk"
+      ],
+      [
+        247,
+        "0x1ea",
+        0,
+        0,
+        "0x01F",
+        "0x80",
+        "identical"
+      ],
+      [
+        248,
+        "0x1ef",
+        0,
+        0,
+        "0x020",
+        "0x01",
+        "identical"
+      ]
+    ],
+    "all_records_columns": [
+      "chest_index",
+      "map",
+      "tile_x",
+      "tile_y",
+      "event",
+      "mask",
+      "reward_relation"
+    ],
+    "clear_risk_resolution": {
+      "ds_script_0x14E_0x018": "Resolved: misdecode (see consumers.scripts). Chests 184..191 (event 0x018) have no script writer.",
+      "snes_c3_C300EA_C30116": "Resolved: ScreenFx_Request (C30077) sets DB to 7E or 7F and stores into the HDMA scanline table at base $0356; all ten $0356 assignments in bank C0 (C02242..C0256F) load 0x17C8 or 0x1AC8, so the stores land at 7F17C8+/7F1AC8+, not event memory. The TreasureChestStatusFlags label is the disassembler naming absolute $0001.",
+      "snes_c3_C303F2_C304D3": "Unresolved: Gfx_ScaleImage writes 32-byte bitplane rows through output cursor $2F (MVN 7F,7F); the routine has no in-bank entry (entered from RAM code), so the output base is not established statically. Each pass also stores $0000,Y before $0001,Y, so a hit on the event buffer would rewrite the story counter and whole chest bytes, not single bits. A runtime PC/write trace at C303D7 would settle it.",
+      "ds_table_indexed_ops": "Resolved by pairing every decoded DS absolute op (0x48..0x4D, table index + offset) with the SNES op at the same script/object/function position: DS tables 0x3D and 0x3E correspond to SNES pages 7F00 and 7F01 (the event buffer); all other tables map elsewhere (7E01.., 7E2x, 7F04.., 7F05, 7F15). Every DS op on tables 0x3D/0x3E (28; 9 writes) targets 0x0AB, 0x0F4, 0x1CD/0x1CE, 0x1F1 or 0x1F6. None writes 0x001..0x020 or 0x144. 139 of 658 DS functions with absolute ops did not pair one-to-one; the table mapping is per-table, so their 0x3D/0x3E uses are included in the 28.",
+      "consequence_for_1a": "Two graphics stores remain unresolved, so 1a admits only chests seen in matched native transitions or converted gameplay (stage_1a.admitted_chests); the general rule is admitted in 1b after a runtime trace of C303D7/C303F2 or an explicit risk acceptance."
+    }
+  },
+  "area_2300": {
+    "question": "Which chests and NPC/dialogue flags can a stage-1 test set between the 2300 A.D. arrival world save (counter 0x33, world 0x1F2 at (27,55)) and Arris Dome without changing the counter, roster, keys or primary map?",
+    "native_saves": {
+      "snes": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s03/frozen/future-arrival.srm",
+        "slot": 1,
+        "sha256": "c553e5592618c52f60cf6878bf34ce8203f892dc1226acc6bd02180ccfd8263d",
+        "identical_file": "local-data/runtime-probe/future-arrival-20260930/inputs/snes-native-start.srm"
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d05/frozen/escape-2300.sav",
+        "slot": 1,
+        "sha256": "5d5b15c484ec3299ffaa3584667760a151d07869df2e651980e19991b374e3d1",
+        "identical_file": "local-data/runtime-probe/future-arrival-20260930/inputs/ds-native-start.sav"
+      },
+      "chest_bytes": "0x00E = 0x00 and 0x00F = 0x00 on both (chests 109..112 unopened)",
+      "event_differences": [
+        "0x051 01/03",
+        "0x054 0D/0E",
+        "0x055 84/B4",
+        "0x166..0x16C 00000000/75270C01"
+      ]
+    },
+    "maps": [
+      {
+        "map": "0x0D0",
+        "name": "Bangor Dome",
+        "script": "0x001",
+        "event_writes": "Only the time-gate arrival scene (obj11 fn1, obj12 fn0): 0x05B (transient), 0x0A5&01 (DS decoded; SNES raw-scanned inside an undecoded span), SNES raw scan also shows 0x0A6&02 and 0x0A8&08. No NPC flag.",
+        "chests": []
+      },
+      {
+        "map": "0x0D2",
+        "name": "Trann Dome",
+        "script": "0x003",
+        "event_writes": "None. obj8 fn1 writes WRAM 7E0110 (SNES 4A 10 01 00) / DS table 05 offset 00, not the event buffer.",
+        "chests": []
+      },
+      {
+        "map": "0x0D4",
+        "name": "Lab 16 West",
+        "script": "0x08B",
+        "event_writes": "None besides the engine chest bits",
+        "chests": [
+          {
+            "chest_index": 109,
+            "map": "0xd4",
+            "map_name": "Lab 16 West",
+            "tile": [
+              24,
+              37
+            ],
+            "event": "0x00E",
+            "mask": "0x20",
+            "reward_relation": "identical",
+            "reward": "Lode Sword"
+          },
+          {
+            "chest_index": 110,
+            "map": "0xd4",
+            "map_name": "Lab 16 West",
+            "tile": [
+              13,
+              14
+            ],
+            "event": "0x00E",
+            "mask": "0x40",
+            "reward_relation": "identical",
+            "reward": "Lode Bow"
+          },
+          {
+            "chest_index": 111,
+            "map": "0xd4",
+            "map_name": "Lab 16 West",
+            "tile": [
+              24,
+              48
+            ],
+            "event": "0x00E",
+            "mask": "0x80",
+            "reward_relation": "crosswalk",
+            "reward": "Berserker"
+          }
+        ]
+      },
+      {
+        "map": "0x0D5",
+        "name": "Lab 16 East",
+        "script": "0x08C",
+        "event_writes": "None besides the engine chest bits",
+        "chests": [
+          {
+            "chest_index": 112,
+            "map": "0xd5",
+            "map_name": "Lab 16 East",
+            "tile": [
+              33,
+              54
+            ],
+            "event": "0x00F",
+            "mask": "0x01",
+            "reward_relation": "crosswalk",
+            "reward": "Ether"
+          }
+        ]
+      },
+      {
+        "map": "0x0D1/0x0D3",
+        "name": "Bangor/Trann Dome Sealed Rooms",
+        "event_writes": "0x0D5 bits (sealed doors)",
+        "chests": [
+          {
+            "chest_index": 104,
+            "map": "0xd1",
+            "map_name": "Bangor Dome Sealed Room",
+            "tile": [
+              53,
+              7
+            ],
+            "event": "0x00E",
+            "mask": "0x01",
+            "reward_relation": "crosswalk"
+          },
+          {
+            "chest_index": 105,
+            "map": "0xd1",
+            "map_name": "Bangor Dome Sealed Room",
+            "tile": [
+              55,
+              5
+            ],
+            "event": "0x00E",
+            "mask": "0x02",
+            "reward_relation": "crosswalk"
+          },
+          {
+            "chest_index": 106,
+            "map": "0xd1",
+            "map_name": "Bangor Dome Sealed Room",
+            "tile": [
+              57,
+              5
+            ],
+            "event": "0x00E",
+            "mask": "0x04",
+            "reward_relation": "crosswalk"
+          },
+          {
+            "chest_index": 107,
+            "map": "0xd3",
+            "map_name": "Trann Dome Sealed Room",
+            "tile": [
+              7,
+              21
+            ],
+            "event": "0x00E",
+            "mask": "0x08",
+            "reward_relation": "crosswalk"
+          },
+          {
+            "chest_index": 108,
+            "map": "0xd3",
+            "map_name": "Trann Dome Sealed Room",
+            "tile": [
+              8,
+              21
+            ],
+            "event": "0x00E",
+            "mask": "0x10",
+            "reward_relation": "crosswalk"
+          }
+        ],
+        "reachable": "No: Pendant-sealed doors, opened later in the story (not traced here)."
+      },
+      {
+        "map": "0x0D6",
+        "name": "Arris Dome",
+        "script": "0x004",
+        "event_writes": "obj14 fn0 (Doan) is a coordinate trigger guarded by IfStorylineLt 0x34 that ends in SetStoryline 0x34 (SNES @0x627, DS @0x633). Entering Arris Dome therefore changes the counter: outside stage 1.",
+        "chests": [
+          {
+            "chest_index": 113,
+            "map": "0xd7",
+            "map_name": "Arris Dome Infestation",
+            "tile": [
+              26,
+              26
+            ],
+            "event": "0x00F",
+            "mask": "0x02",
+            "reward_relation": "crosswalk",
+            "reward": "Mid Ether"
+          },
+          {
+            "chest_index": 208,
+            "map": "0x158",
+            "map_name": "Arris Dome Food Locker",
+            "tile": [
+              4,
+              4
+            ],
+            "event": "0x01B",
+            "mask": "0x01",
+            "reward_relation": "crosswalk",
+            "reward": "Mid Ether"
+          }
+        ]
+      },
+      {
+        "map": "0x1F2",
+        "name": "2300 A.D. world (script 0x018)",
+        "event_writes": "None",
+        "chests": []
+      }
+    ],
+    "verdict": "Chests 109, 110, 111 (0x00E&20/40/80) and 112 (0x00F&01) are reachable at counter 0x33 with no story write. No persistent NPC or dialogue flag is written by any script reachable in this window on either ROM, so the stage-1 NPC-flag requirement cannot be met at the 2300 A.D. arrival.",
+    "limits": [
+      "Bangor Dome has two SNES undecoded spans (raw-scanned); DS absolute writes are unresolved; a hidden writer would be missed."
+    ]
+  },
+  "traces": {
+    "inn_return_tuple": {
+      "entries": [
+        "0x166",
+        "0x168",
+        "0x16A",
+        "0x16C"
+      ],
+      "summary": "Exactly three producers on both ROMs, with identical operand bytes: Crono's Room (map 0x002, script 0x144, obj11 fn1) writes 01/09/03/03; Truce Inn present (map 0x00C, script 0x145, obj8 fn1) writes 0C/38/08/01; Truce Inn 600 A.D. (map 0x074, script 0x151, obj10 fn1) writes 75/27/0C/01. Each producer also sets its own bit of 0x152 (bits 2/0/1) and enters the sleep map 0x10F. The only reader is script 0x169 (map 0x10F) obj0 fn0, which loads the tuple and runs ChangeLocationFromMem only while event 0x152 > 0 (IfEventMem 0x152 op2 0x00). Each destination map clears its 0x152 bit on init (scripts 0x143, 0x145, 0x152). 0x152 is 0 in all 48 census saves.",
+      "semantics": "The saved tuple is only read after a producer has rewritten it in the same rest, so a settled save never consumes a stale tuple. Value merge as a unit; valid tuples (00 00 00 00), (01 09 03 03), (0C 38 08 01), (75 27 0C 01). High bytes 0x167/0x169/0x16B/0x16D are never touched.",
+      "native_observations": "Census tuples: 00000000, 0C380801, 75270C01. DS 600 A.D. and 1000 A.D. inn rests in data/early_arc_native_controls.json#/inn_return_tuple_evidence.",
+      "producers": {
+        "0x166": [
+          {
+            "platform": "snes",
+            "script": "0x144",
+            "maps": [
+              "0x2"
+            ],
+            "map_names": [
+              "Crono's Room"
+            ],
+            "object_function": [
+              [
+                11,
+                1
+              ]
+            ],
+            "function_span": [
+              "0x7f2",
+              "0x815"
+            ],
+            "function_span_sha256": "91ebb9ccde00c4557dd3025883163854e8cf8690bdb5d8f6ecf21bf7cf4db486",
+            "offset": "0x7fe",
+            "bytes": "56 01 66 01",
+            "effect": "write = 01"
+          },
+          {
+            "platform": "snes",
+            "script": "0x145",
+            "maps": [
+              "0xc"
+            ],
+            "map_names": [
+              "Truce Inn (Present)"
+            ],
+            "object_function": [
+              [
+                8,
+                1
+              ],
+              [
+                8,
+                2
+              ]
+            ],
+            "function_span": [
+              "0x4b8",
+              "0x4ee"
+            ],
+            "function_span_sha256": "38c4e94fd034b9318e0eb6be9956e93d762141f6faf90e8a7b2acd1923296db4",
+            "offset": "0x4cb",
+            "bytes": "56 0c 66 01",
+            "effect": "write = 0C"
+          },
+          {
+            "platform": "snes",
+            "script": "0x151",
+            "maps": [
+              "0x74"
+            ],
+            "map_names": [
+              "Truce Inn 1F (Middle Ages)"
+            ],
+            "object_function": [
+              [
+                10,
+                1
+              ]
+            ],
+            "function_span": [
+              "0x327",
+              "0x364"
+            ],
+            "function_span_sha256": "23b23d597af068ff0397f6b67043bbdea26a01f8d8697977117ccd322ef9ee63",
+            "offset": "0x343",
+            "bytes": "56 75 66 01",
+            "effect": "write = 75"
+          },
+          {
+            "platform": "ds",
+            "script": "0x144",
+            "maps": [
+              "0x2"
+            ],
+            "map_names": [
+              "Crono's Room"
+            ],
+            "object_function": [
+              [
+                11,
+                1
+              ]
+            ],
+            "function_span": [
+              "0x818",
+              "0x840"
+            ],
+            "function_span_sha256": "af7293332ea6b9a7ce494bd75904bea266e95c85148a3e4400369cc88475ee17",
+            "offset": "0x828",
+            "bytes": "56 01 66 01",
+            "effect": "write = 01"
+          },
+          {
+            "platform": "ds",
+            "script": "0x145",
+            "maps": [
+              "0xc"
+            ],
+            "map_names": [
+              "Truce Inn (Present)"
+            ],
+            "object_function": [
+              [
+                8,
+                1
+              ],
+              [
+                8,
+                2
+              ]
+            ],
+            "function_span": [
+              "0x4af",
+              "0x4ec"
+            ],
+            "function_span_sha256": "36f0aeb1cb3ed30af8ab46a41b4a9ddfbd5fc13c3eba9d2b8593a5fcded37ff9",
+            "offset": "0x4c6",
+            "bytes": "56 0c 66 01",
+            "effect": "write = 0C"
+          },
+          {
+            "platform": "ds",
+            "script": "0x151",
+            "maps": [
+              "0x74"
+            ],
+            "map_names": [
+              "Truce Inn 1F (Middle Ages)"
+            ],
+            "object_function": [
+              [
+                10,
+                1
+              ]
+            ],
+            "function_span": [
+              "0x325",
+              "0x365"
+            ],
+            "function_span_sha256": "5f7e8b3373b0ae94094b0b9d94d9ad57b676098c43a59caf9fde80b90458edf7",
+            "offset": "0x342",
+            "bytes": "56 75 66 01",
+            "effect": "write = 75"
+          }
+        ],
+        "0x168": [
+          {
+            "platform": "snes",
+            "script": "0x144",
+            "maps": [
+              "0x2"
+            ],
+            "map_names": [
+              "Crono's Room"
+            ],
+            "object_function": [
+              [
+                11,
+                1
+              ]
+            ],
+            "function_span": [
+              "0x7f2",
+              "0x815"
+            ],
+            "function_span_sha256": "91ebb9ccde00c4557dd3025883163854e8cf8690bdb5d8f6ecf21bf7cf4db486",
+            "offset": "0x802",
+            "bytes": "56 09 68 01",
+            "effect": "write = 09"
+          },
+          {
+            "platform": "snes",
+            "script": "0x145",
+            "maps": [
+              "0xc"
+            ],
+            "map_names": [
+              "Truce Inn (Present)"
+            ],
+            "object_function": [
+              [
+                8,
+                1
+              ],
+              [
+                8,
+                2
+              ]
+            ],
+            "function_span": [
+              "0x4b8",
+              "0x4ee"
+            ],
+            "function_span_sha256": "38c4e94fd034b9318e0eb6be9956e93d762141f6faf90e8a7b2acd1923296db4",
+            "offset": "0x4cf",
+            "bytes": "56 38 68 01",
+            "effect": "write = 38"
+          },
+          {
+            "platform": "snes",
+            "script": "0x151",
+            "maps": [
+              "0x74"
+            ],
+            "map_names": [
+              "Truce Inn 1F (Middle Ages)"
+            ],
+            "object_function": [
+              [
+                10,
+                1
+              ]
+            ],
+            "function_span": [
+              "0x327",
+              "0x364"
+            ],
+            "function_span_sha256": "23b23d597af068ff0397f6b67043bbdea26a01f8d8697977117ccd322ef9ee63",
+            "offset": "0x347",
+            "bytes": "56 27 68 01",
+            "effect": "write = 27"
+          },
+          {
+            "platform": "ds",
+            "script": "0x144",
+            "maps": [
+              "0x2"
+            ],
+            "map_names": [
+              "Crono's Room"
+            ],
+            "object_function": [
+              [
+                11,
+                1
+              ]
+            ],
+            "function_span": [
+              "0x818",
+              "0x840"
+            ],
+            "function_span_sha256": "af7293332ea6b9a7ce494bd75904bea266e95c85148a3e4400369cc88475ee17",
+            "offset": "0x82c",
+            "bytes": "56 09 68 01",
+            "effect": "write = 09"
+          },
+          {
+            "platform": "ds",
+            "script": "0x145",
+            "maps": [
+              "0xc"
+            ],
+            "map_names": [
+              "Truce Inn (Present)"
+            ],
+            "object_function": [
+              [
+                8,
+                1
+              ],
+              [
+                8,
+                2
+              ]
+            ],
+            "function_span": [
+              "0x4af",
+              "0x4ec"
+            ],
+            "function_span_sha256": "36f0aeb1cb3ed30af8ab46a41b4a9ddfbd5fc13c3eba9d2b8593a5fcded37ff9",
+            "offset": "0x4ca",
+            "bytes": "56 38 68 01",
+            "effect": "write = 38"
+          },
+          {
+            "platform": "ds",
+            "script": "0x151",
+            "maps": [
+              "0x74"
+            ],
+            "map_names": [
+              "Truce Inn 1F (Middle Ages)"
+            ],
+            "object_function": [
+              [
+                10,
+                1
+              ]
+            ],
+            "function_span": [
+              "0x325",
+              "0x365"
+            ],
+            "function_span_sha256": "5f7e8b3373b0ae94094b0b9d94d9ad57b676098c43a59caf9fde80b90458edf7",
+            "offset": "0x346",
+            "bytes": "56 27 68 01",
+            "effect": "write = 27"
+          }
+        ],
+        "0x16a": [
+          {
+            "platform": "snes",
+            "script": "0x144",
+            "maps": [
+              "0x2"
+            ],
+            "map_names": [
+              "Crono's Room"
+            ],
+            "object_function": [
+              [
+                11,
+                1
+              ]
+            ],
+            "function_span": [
+              "0x7f2",
+              "0x815"
+            ],
+            "function_span_sha256": "91ebb9ccde00c4557dd3025883163854e8cf8690bdb5d8f6ecf21bf7cf4db486",
+            "offset": "0x806",
+            "bytes": "56 03 6a 01",
+            "effect": "write = 03"
+          },
+          {
+            "platform": "snes",
+            "script": "0x145",
+            "maps": [
+              "0xc"
+            ],
+            "map_names": [
+              "Truce Inn (Present)"
+            ],
+            "object_function": [
+              [
+                8,
+                1
+              ],
+              [
+                8,
+                2
+              ]
+            ],
+            "function_span": [
+              "0x4b8",
+              "0x4ee"
+            ],
+            "function_span_sha256": "38c4e94fd034b9318e0eb6be9956e93d762141f6faf90e8a7b2acd1923296db4",
+            "offset": "0x4d3",
+            "bytes": "56 08 6a 01",
+            "effect": "write = 08"
+          },
+          {
+            "platform": "snes",
+            "script": "0x151",
+            "maps": [
+              "0x74"
+            ],
+            "map_names": [
+              "Truce Inn 1F (Middle Ages)"
+            ],
+            "object_function": [
+              [
+                10,
+                1
+              ]
+            ],
+            "function_span": [
+              "0x327",
+              "0x364"
+            ],
+            "function_span_sha256": "23b23d597af068ff0397f6b67043bbdea26a01f8d8697977117ccd322ef9ee63",
+            "offset": "0x34b",
+            "bytes": "56 0c 6a 01",
+            "effect": "write = 0C"
+          },
+          {
+            "platform": "ds",
+            "script": "0x144",
+            "maps": [
+              "0x2"
+            ],
+            "map_names": [
+              "Crono's Room"
+            ],
+            "object_function": [
+              [
+                11,
+                1
+              ]
+            ],
+            "function_span": [
+              "0x818",
+              "0x840"
+            ],
+            "function_span_sha256": "af7293332ea6b9a7ce494bd75904bea266e95c85148a3e4400369cc88475ee17",
+            "offset": "0x830",
+            "bytes": "56 03 6a 01",
+            "effect": "write = 03"
+          },
+          {
+            "platform": "ds",
+            "script": "0x145",
+            "maps": [
+              "0xc"
+            ],
+            "map_names": [
+              "Truce Inn (Present)"
+            ],
+            "object_function": [
+              [
+                8,
+                1
+              ],
+              [
+                8,
+                2
+              ]
+            ],
+            "function_span": [
+              "0x4af",
+              "0x4ec"
+            ],
+            "function_span_sha256": "36f0aeb1cb3ed30af8ab46a41b4a9ddfbd5fc13c3eba9d2b8593a5fcded37ff9",
+            "offset": "0x4ce",
+            "bytes": "56 08 6a 01",
+            "effect": "write = 08"
+          },
+          {
+            "platform": "ds",
+            "script": "0x151",
+            "maps": [
+              "0x74"
+            ],
+            "map_names": [
+              "Truce Inn 1F (Middle Ages)"
+            ],
+            "object_function": [
+              [
+                10,
+                1
+              ]
+            ],
+            "function_span": [
+              "0x325",
+              "0x365"
+            ],
+            "function_span_sha256": "5f7e8b3373b0ae94094b0b9d94d9ad57b676098c43a59caf9fde80b90458edf7",
+            "offset": "0x34a",
+            "bytes": "56 0c 6a 01",
+            "effect": "write = 0C"
+          }
+        ],
+        "0x16c": [
+          {
+            "platform": "snes",
+            "script": "0x144",
+            "maps": [
+              "0x2"
+            ],
+            "map_names": [
+              "Crono's Room"
+            ],
+            "object_function": [
+              [
+                11,
+                1
+              ]
+            ],
+            "function_span": [
+              "0x7f2",
+              "0x815"
+            ],
+            "function_span_sha256": "91ebb9ccde00c4557dd3025883163854e8cf8690bdb5d8f6ecf21bf7cf4db486",
+            "offset": "0x80a",
+            "bytes": "56 03 6c 01",
+            "effect": "write = 03"
+          },
+          {
+            "platform": "snes",
+            "script": "0x145",
+            "maps": [
+              "0xc"
+            ],
+            "map_names": [
+              "Truce Inn (Present)"
+            ],
+            "object_function": [
+              [
+                8,
+                1
+              ],
+              [
+                8,
+                2
+              ]
+            ],
+            "function_span": [
+              "0x4b8",
+              "0x4ee"
+            ],
+            "function_span_sha256": "38c4e94fd034b9318e0eb6be9956e93d762141f6faf90e8a7b2acd1923296db4",
+            "offset": "0x4d7",
+            "bytes": "56 01 6c 01",
+            "effect": "write = 01"
+          },
+          {
+            "platform": "snes",
+            "script": "0x151",
+            "maps": [
+              "0x74"
+            ],
+            "map_names": [
+              "Truce Inn 1F (Middle Ages)"
+            ],
+            "object_function": [
+              [
+                10,
+                1
+              ]
+            ],
+            "function_span": [
+              "0x327",
+              "0x364"
+            ],
+            "function_span_sha256": "23b23d597af068ff0397f6b67043bbdea26a01f8d8697977117ccd322ef9ee63",
+            "offset": "0x34f",
+            "bytes": "56 01 6c 01",
+            "effect": "write = 01"
+          },
+          {
+            "platform": "ds",
+            "script": "0x144",
+            "maps": [
+              "0x2"
+            ],
+            "map_names": [
+              "Crono's Room"
+            ],
+            "object_function": [
+              [
+                11,
+                1
+              ]
+            ],
+            "function_span": [
+              "0x818",
+              "0x840"
+            ],
+            "function_span_sha256": "af7293332ea6b9a7ce494bd75904bea266e95c85148a3e4400369cc88475ee17",
+            "offset": "0x834",
+            "bytes": "56 03 6c 01",
+            "effect": "write = 03"
+          },
+          {
+            "platform": "ds",
+            "script": "0x145",
+            "maps": [
+              "0xc"
+            ],
+            "map_names": [
+              "Truce Inn (Present)"
+            ],
+            "object_function": [
+              [
+                8,
+                1
+              ],
+              [
+                8,
+                2
+              ]
+            ],
+            "function_span": [
+              "0x4af",
+              "0x4ec"
+            ],
+            "function_span_sha256": "36f0aeb1cb3ed30af8ab46a41b4a9ddfbd5fc13c3eba9d2b8593a5fcded37ff9",
+            "offset": "0x4d2",
+            "bytes": "56 01 6c 01",
+            "effect": "write = 01"
+          },
+          {
+            "platform": "ds",
+            "script": "0x151",
+            "maps": [
+              "0x74"
+            ],
+            "map_names": [
+              "Truce Inn 1F (Middle Ages)"
+            ],
+            "object_function": [
+              [
+                10,
+                1
+              ]
+            ],
+            "function_span": [
+              "0x325",
+              "0x365"
+            ],
+            "function_span_sha256": "5f7e8b3373b0ae94094b0b9d94d9ad57b676098c43a59caf9fde80b90458edf7",
+            "offset": "0x34e",
+            "bytes": "56 01 6c 01",
+            "effect": "write = 01"
+          }
+        ]
+      },
+      "consumers": {
+        "0x166": [
+          [
+            "ds",
+            "0x169"
+          ],
+          [
+            "snes",
+            "0x169"
+          ]
+        ],
+        "0x168": [
+          [
+            "ds",
+            "0x169"
+          ],
+          [
+            "snes",
+            "0x169"
+          ]
+        ],
+        "0x16a": [
+          [
+            "ds",
+            "0x169"
+          ],
+          [
+            "snes",
+            "0x169"
+          ]
+        ],
+        "0x16c": [
+          [
+            "ds",
+            "0x169"
+          ],
+          [
+            "snes",
+            "0x169"
+          ]
+        ]
+      },
+      "pending_gate_0x152": {
+        "writers": [
+          {
+            "platform": "snes",
+            "script": "0x143",
+            "maps": [
+              "0x1"
+            ],
+            "map_names": [
+              "Crono's Kitchen"
+            ],
+            "object_function": [
+              [
+                0,
+                0
+              ]
+            ],
+            "function_span": [
+              "0x201",
+              "0x2be"
+            ],
+            "function_span_sha256": "77bfaeca7d53783b4a0d59a5217e37982ffb55fad1024ccaf749b7fe57f1892c",
+            "offset": "0x26e",
+            "bytes": "66 82 52",
+            "effect": "clrbit bit2"
+          },
+          {
+            "platform": "snes",
+            "script": "0x144",
+            "maps": [
+              "0x2"
+            ],
+            "map_names": [
+              "Crono's Room"
+            ],
+            "object_function": [
+              [
+                11,
+                1
+              ]
+            ],
+            "function_span": [
+              "0x7f2",
+              "0x815"
+            ],
+            "function_span_sha256": "91ebb9ccde00c4557dd3025883163854e8cf8690bdb5d8f6ecf21bf7cf4db486",
+            "offset": "0x7fb",
+            "bytes": "65 82 52",
+            "effect": "setbit bit2"
+          },
+          {
+            "platform": "snes",
+            "script": "0x145",
+            "maps": [
+              "0xc"
+            ],
+            "map_names": [
+              "Truce Inn (Present)"
+            ],
+            "object_function": [
+              [
+                0,
+                0
+              ]
+            ],
+            "function_span": [
+              "0x241",
+              "0x2ce"
+            ],
+            "function_span_sha256": "8dee856d1667e5fd61b8bd886ebe46821e88b5aac2245fb3d51bced89c5a87ee",
+            "offset": "0x2a7",
+            "bytes": "66 80 52",
+            "effect": "clrbit bit0"
+          },
+          {
+            "platform": "snes",
+            "script": "0x145",
+            "maps": [
+              "0xc"
+            ],
+            "map_names": [
+              "Truce Inn (Present)"
+            ],
+            "object_function": [
+              [
+                8,
+                1
+              ],
+              [
+                8,
+                2
+              ]
+            ],
+            "function_span": [
+              "0x4b8",
+              "0x4ee"
+            ],
+            "function_span_sha256": "38c4e94fd034b9318e0eb6be9956e93d762141f6faf90e8a7b2acd1923296db4",
+            "offset": "0x4c8",
+            "bytes": "65 80 52",
+            "effect": "setbit bit0"
+          },
+          {
+            "platform": "snes",
+            "script": "0x151",
+            "maps": [
+              "0x74"
+            ],
+            "map_names": [
+              "Truce Inn 1F (Middle Ages)"
+            ],
+            "object_function": [
+              [
+                10,
+                1
+              ]
+            ],
+            "function_span": [
+              "0x327",
+              "0x364"
+            ],
+            "function_span_sha256": "23b23d597af068ff0397f6b67043bbdea26a01f8d8697977117ccd322ef9ee63",
+            "offset": "0x340",
+            "bytes": "65 81 52",
+            "effect": "setbit bit1"
+          },
+          {
+            "platform": "snes",
+            "script": "0x152",
+            "maps": [
+              "0x75"
+            ],
+            "map_names": [
+              "Truce Inn 2F (Middle Ages)"
+            ],
+            "object_function": [
+              [
+                0,
+                0
+              ]
+            ],
+            "function_span": [
+              "0x1a1",
+              "0x226"
+            ],
+            "function_span_sha256": "58ba7f6e63548424d516ec884572582514f5f426dab3a4e7c8019e852e453679",
+            "offset": "0x200",
+            "bytes": "66 81 52",
+            "effect": "clrbit bit1"
+          },
+          {
+            "platform": "ds",
+            "script": "0x143",
+            "maps": [
+              "0x1"
+            ],
+            "map_names": [
+              "Crono's Kitchen"
+            ],
+            "object_function": [
+              [
+                0,
+                0
+              ]
+            ],
+            "function_span": [
+              "0x201",
+              "0x2be"
+            ],
+            "function_span_sha256": "38e6ff72f3931c367fe1cfee692828d0d2d4f9c0bfa71fe62f1a7c6575350912",
+            "offset": "0x272",
+            "bytes": "66 82 52",
+            "effect": "clrbit bit2"
+          },
+          {
+            "platform": "ds",
+            "script": "0x144",
+            "maps": [
+              "0x2"
+            ],
+            "map_names": [
+              "Crono's Room"
+            ],
+            "object_function": [
+              [
+                11,
+                1
+              ]
+            ],
+            "function_span": [
+              "0x818",
+              "0x840"
+            ],
+            "function_span_sha256": "af7293332ea6b9a7ce494bd75904bea266e95c85148a3e4400369cc88475ee17",
+            "offset": "0x825",
+            "bytes": "65 82 52",
+            "effect": "setbit bit2"
+          },
+          {
+            "platform": "ds",
+            "script": "0x145",
+            "maps": [
+              "0xc"
+            ],
+            "map_names": [
+              "Truce Inn (Present)"
+            ],
+            "object_function": [
+              [
+                0,
+                0
+              ]
+            ],
+            "function_span": [
+              "0x241",
+              "0x2cd"
+            ],
+            "function_span_sha256": "f19fea0204b16383bd640666edec71e04b5a7a4c62d5538e893e9e9c42b49e69",
+            "offset": "0x2ac",
+            "bytes": "66 80 52",
+            "effect": "clrbit bit0"
+          },
+          {
+            "platform": "ds",
+            "script": "0x145",
+            "maps": [
+              "0xc"
+            ],
+            "map_names": [
+              "Truce Inn (Present)"
+            ],
+            "object_function": [
+              [
+                8,
+                1
+              ],
+              [
+                8,
+                2
+              ]
+            ],
+            "function_span": [
+              "0x4af",
+              "0x4ec"
+            ],
+            "function_span_sha256": "36f0aeb1cb3ed30af8ab46a41b4a9ddfbd5fc13c3eba9d2b8593a5fcded37ff9",
+            "offset": "0x4c3",
+            "bytes": "65 80 52",
+            "effect": "setbit bit0"
+          },
+          {
+            "platform": "ds",
+            "script": "0x151",
+            "maps": [
+              "0x74"
+            ],
+            "map_names": [
+              "Truce Inn 1F (Middle Ages)"
+            ],
+            "object_function": [
+              [
+                10,
+                1
+              ]
+            ],
+            "function_span": [
+              "0x325",
+              "0x365"
+            ],
+            "function_span_sha256": "5f7e8b3373b0ae94094b0b9d94d9ad57b676098c43a59caf9fde80b90458edf7",
+            "offset": "0x33f",
+            "bytes": "65 81 52",
+            "effect": "setbit bit1"
+          },
+          {
+            "platform": "ds",
+            "script": "0x152",
+            "maps": [
+              "0x75"
+            ],
+            "map_names": [
+              "Truce Inn 2F (Middle Ages)"
+            ],
+            "object_function": [
+              [
+                0,
+                0
+              ]
+            ],
+            "function_span": [
+              "0x1a1",
+              "0x224"
+            ],
+            "function_span_sha256": "b95cd4af4ee2c4cf27b7ea4ff4107a1d0da529faf4a12045dda13fc9f6bdb5ac",
+            "offset": "0x1fe",
+            "bytes": "66 81 52",
+            "effect": "clrbit bit1"
+          }
+        ],
+        "readers": [
+          [
+            "ds",
+            "0x143"
+          ],
+          [
+            "ds",
+            "0x145"
+          ],
+          [
+            "ds",
+            "0x152"
+          ],
+          [
+            "ds",
+            "0x169"
+          ],
+          [
+            "snes",
+            "0x143"
+          ],
+          [
+            "snes",
+            "0x145"
+          ],
+          [
+            "snes",
+            "0x152"
+          ],
+          [
+            "snes",
+            "0x169"
+          ]
+        ]
+      }
+    },
+    "truce_inn_600_npc_flags": {
+      "entries": [
+        "0x144&04",
+        "0x144&08",
+        "0x144&10",
+        "0x144&20"
+      ],
+      "summary": "Script 0x151 (map 0x074, Truce Inn 1F, Middle Ages) on both ROMs: NPC obj17 fn1 sets 0x144&04 and NPC obj16 fn1 sets 0x144&08 on the first talk while the counter is below 0x2B (\"What a relief! They finally found Queen Leene...\"); obj16 fn0 loads (0x144 >> 2) & 3 into local 07, so the next talk, also after a reload, says \"The Queen has been through a lot!\". obj16 fn3 sets 0x144&20 and obj19 fn1 sets 0x144&10; obj19 fn0 reads 0x144&20 to place an NPC. Bits 2..5 have no other reader or writer on either ROM. Bit 0 (Truce Mayor's Manor 2F, cleared on map init), bit 1 (sleep-scene dream flag, script 0x169) and bit 7 (Last Village hut, set and cleared) are excluded.",
+      "native_observations": "0x144 = 0x28 (bits 3 and 5) in the older DS template family (census pairs pre_frog_templates, post_organ_older, post_rescue_older); 0 in every headline save.",
+      "producers": [
+        {
+          "platform": "snes",
+          "script": "0x147",
+          "maps": [
+            "0xe"
+          ],
+          "map_names": [
+            "Truce Mayor's Manor 2F"
+          ],
+          "object_function": [
+            [
+              0,
+              0
+            ]
+          ],
+          "function_span": [
+            "0x181",
+            "0x1ad"
+          ],
+          "function_span_sha256": "464d40a6001869f0f64c608863fe30547eb40863db697a1a2fe4ae084dc10c85",
+          "offset": "0x1a1",
+          "bytes": "66 80 44",
+          "effect": "clrbit bit0"
+        },
+        {
+          "platform": "snes",
+          "script": "0x147",
+          "maps": [
+            "0xe"
+          ],
+          "map_names": [
+            "Truce Mayor's Manor 2F"
+          ],
+          "object_function": [
+            [
+              9,
+              1
+            ]
+          ],
+          "function_span": [
+            "0x21d",
+            "0x249"
+          ],
+          "function_span_sha256": "5a65616e433577df149e6005e2b4e517f8fd45c0c0d00f403fdddb5c29bde06e",
+          "offset": "0x230",
+          "bytes": "65 80 44",
+          "effect": "setbit bit0"
+        },
+        {
+          "platform": "snes",
+          "script": "0x151",
+          "maps": [
+            "0x74"
+          ],
+          "map_names": [
+            "Truce Inn 1F (Middle Ages)"
+          ],
+          "object_function": [
+            [
+              16,
+              1
+            ]
+          ],
+          "function_span": [
+            "0x433",
+            "0x49f"
+          ],
+          "function_span_sha256": "acee169b4b104d8d06481f78011b65078a1925546425761a9b518ed57bc19336",
+          "offset": "0x449",
+          "bytes": "65 83 44",
+          "effect": "setbit bit3"
+        },
+        {
+          "platform": "snes",
+          "script": "0x151",
+          "maps": [
+            "0x74"
+          ],
+          "map_names": [
+            "Truce Inn 1F (Middle Ages)"
+          ],
+          "object_function": [
+            [
+              16,
+              3
+            ],
+            [
+              16,
+              4
+            ]
+          ],
+          "function_span": [
+            "0x4a0",
+            "0x4cb"
+          ],
+          "function_span_sha256": "14c39e81db1da1a3109bfe36e517efcd7d4432c4dc65593e329a6c9e1f60a54c",
+          "offset": "0x4b8",
+          "bytes": "65 85 44",
+          "effect": "setbit bit5"
+        },
+        {
+          "platform": "snes",
+          "script": "0x151",
+          "maps": [
+            "0x74"
+          ],
+          "map_names": [
+            "Truce Inn 1F (Middle Ages)"
+          ],
+          "object_function": [
+            [
+              17,
+              1
+            ],
+            [
+              17,
+              4
+            ]
+          ],
+          "function_span": [
+            "0x4e8",
+            "0x554"
+          ],
+          "function_span_sha256": "2a56bcaa36d6b02c386bcf5ee4035d712528a21df576e691b00e50affb549f74",
+          "offset": "0x4fe",
+          "bytes": "65 82 44",
+          "effect": "setbit bit2"
+        },
+        {
+          "platform": "snes",
+          "script": "0x151",
+          "maps": [
+            "0x74"
+          ],
+          "map_names": [
+            "Truce Inn 1F (Middle Ages)"
+          ],
+          "object_function": [
+            [
+              19,
+              1
+            ]
+          ],
+          "function_span": [
+            "0x572",
+            "0x5c2"
+          ],
+          "function_span_sha256": "641c449b3b994e49314f44684874fe5450d19dbdfbfd26a052d0b42380c7391c",
+          "offset": "0x5ac",
+          "bytes": "65 84 44",
+          "effect": "setbit bit4"
+        },
+        {
+          "platform": "snes",
+          "script": "0x169",
+          "maps": [
+            "0x10f"
+          ],
+          "map_names": [
+            "Special Purpose Area"
+          ],
+          "object_function": [
+            [
+              0,
+              0
+            ]
+          ],
+          "function_span": [
+            "0x161",
+            "0x32c"
+          ],
+          "function_span_sha256": "4e076a6a8e19ea0f7dfc68e6ed818fe4c5cc0d92ab8b513d02d2e6ca95dd4f0f",
+          "offset": "0x2e5",
+          "bytes": "65 81 44",
+          "effect": "setbit bit1"
+        },
+        {
+          "platform": "snes",
+          "script": "0x193",
+          "maps": [
+            "0x1a9"
+          ],
+          "map_names": [
+            "Last Village Empty Hut"
+          ],
+          "object_function": [
+            [
+              0,
+              0
+            ]
+          ],
+          "function_span": [
+            "0x1a1",
+            "0x26b"
+          ],
+          "function_span_sha256": "31780693c90a32ea1a5d61e545b2ac9451cd354406e989f113b9b8def5a4662b",
+          "offset": "0x22d",
+          "bytes": "66 87 44",
+          "effect": "clrbit bit7"
+        },
+        {
+          "platform": "snes",
+          "script": "0x193",
+          "maps": [
+            "0x1a9"
+          ],
+          "map_names": [
+            "Last Village Empty Hut"
+          ],
+          "object_function": [
+            [
+              0,
+              0
+            ]
+          ],
+          "function_span": [
+            "0x1a1",
+            "0x26b"
+          ],
+          "function_span_sha256": "31780693c90a32ea1a5d61e545b2ac9451cd354406e989f113b9b8def5a4662b",
+          "offset": "0x25c",
+          "bytes": "65 87 44",
+          "effect": "setbit bit7"
+        },
+        {
+          "platform": "ds",
+          "script": "0x147",
+          "maps": [
+            "0xe"
+          ],
+          "map_names": [
+            "Truce Mayor's Manor 2F"
+          ],
+          "object_function": [
+            [
+              0,
+              0
+            ]
+          ],
+          "function_span": [
+            "0x1c1",
+            "0x1ea"
+          ],
+          "function_span_sha256": "8a89148919e21e1c5b7d59a88ccc5088e9549f0c6e9bcbc5e8dc032f811cb6ac",
+          "offset": "0x1de",
+          "bytes": "66 80 44",
+          "effect": "clrbit bit0"
+        },
+        {
+          "platform": "ds",
+          "script": "0x147",
+          "maps": [
+            "0xe"
+          ],
+          "map_names": [
+            "Truce Mayor's Manor 2F"
+          ],
+          "object_function": [
+            [
+              9,
+              1
+            ]
+          ],
+          "function_span": [
+            "0x260",
+            "0x292"
+          ],
+          "function_span_sha256": "0a060b3a39d9ef37f072bcc1788db4458f77f4621a6d1f0a3f6c28f8f0aefbaf",
+          "offset": "0x275",
+          "bytes": "65 80 44",
+          "effect": "setbit bit0"
+        },
+        {
+          "platform": "ds",
+          "script": "0x151",
+          "maps": [
+            "0x74"
+          ],
+          "map_names": [
+            "Truce Inn 1F (Middle Ages)"
+          ],
+          "object_function": [
+            [
+              16,
+              1
+            ]
+          ],
+          "function_span": [
+            "0x43e",
+            "0x4b3"
+          ],
+          "function_span_sha256": "921db66979ab6e780882651c24ae8789ec62d5ff21fc5b039796cc57ef968cab",
+          "offset": "0x455",
+          "bytes": "65 83 44",
+          "effect": "setbit bit3"
+        },
+        {
+          "platform": "ds",
+          "script": "0x151",
+          "maps": [
+            "0x74"
+          ],
+          "map_names": [
+            "Truce Inn 1F (Middle Ages)"
+          ],
+          "object_function": [
+            [
+              16,
+              3
+            ],
+            [
+              16,
+              4
+            ]
+          ],
+          "function_span": [
+            "0x4b4",
+            "0x4e2"
+          ],
+          "function_span_sha256": "511f9c187c8e9b531b0219f77bda502a07deec93e4844f174d9d77b9b28da059",
+          "offset": "0x4cd",
+          "bytes": "65 85 44",
+          "effect": "setbit bit5"
+        },
+        {
+          "platform": "ds",
+          "script": "0x151",
+          "maps": [
+            "0x74"
+          ],
+          "map_names": [
+            "Truce Inn 1F (Middle Ages)"
+          ],
+          "object_function": [
+            [
+              17,
+              1
+            ],
+            [
+              17,
+              4
+            ]
+          ],
+          "function_span": [
+            "0x4ff",
+            "0x574"
+          ],
+          "function_span_sha256": "6425a20e56450e7c19801429187214d7366b06225a51ddcc59bc5b1aac10f0bb",
+          "offset": "0x516",
+          "bytes": "65 82 44",
+          "effect": "setbit bit2"
+        },
+        {
+          "platform": "ds",
+          "script": "0x151",
+          "maps": [
+            "0x74"
+          ],
+          "map_names": [
+            "Truce Inn 1F (Middle Ages)"
+          ],
+          "object_function": [
+            [
+              19,
+              1
+            ]
+          ],
+          "function_span": [
+            "0x592",
+            "0x5e9"
+          ],
+          "function_span_sha256": "2e5281072be7a884617742a44c99da9f1365ec1b3ef5179be4674e0733e97de6",
+          "offset": "0x5d1",
+          "bytes": "65 84 44",
+          "effect": "setbit bit4"
+        },
+        {
+          "platform": "ds",
+          "script": "0x169",
+          "maps": [
+            "0x10f"
+          ],
+          "map_names": [
+            "Special Purpose Area"
+          ],
+          "object_function": [
+            [
+              0,
+              0
+            ]
+          ],
+          "function_span": [
+            "0x161",
+            "0x331"
+          ],
+          "function_span_sha256": "3f0f22aab40932dc16c7c8a9762d10f622bdde9b1d0a9f449367688adcb26f5e",
+          "offset": "0x2e2",
+          "bytes": "65 81 44",
+          "effect": "setbit bit1"
+        },
+        {
+          "platform": "ds",
+          "script": "0x193",
+          "maps": [
+            "0x1a9"
+          ],
+          "map_names": [
+            "Last Village Empty Hut"
+          ],
+          "object_function": [
+            [
+              0,
+              0
+            ]
+          ],
+          "function_span": [
+            "0x1a1",
+            "0x267"
+          ],
+          "function_span_sha256": "5b8a92064781e81d4405e680609cffee24e2084fb3954ee04f1347be9a8577f7",
+          "offset": "0x228",
+          "bytes": "66 87 44",
+          "effect": "clrbit bit7"
+        },
+        {
+          "platform": "ds",
+          "script": "0x193",
+          "maps": [
+            "0x1a9"
+          ],
+          "map_names": [
+            "Last Village Empty Hut"
+          ],
+          "object_function": [
+            [
+              0,
+              0
+            ]
+          ],
+          "function_span": [
+            "0x1a1",
+            "0x267"
+          ],
+          "function_span_sha256": "5b8a92064781e81d4405e680609cffee24e2084fb3954ee04f1347be9a8577f7",
+          "offset": "0x257",
+          "bytes": "65 87 44",
+          "effect": "setbit bit7"
+        }
+      ],
+      "consumers": [
+        [
+          "ds",
+          "0x147"
+        ],
+        [
+          "ds",
+          "0x151"
+        ],
+        [
+          "ds",
+          "0x169"
+        ],
+        [
+          "ds",
+          "0x193"
+        ],
+        [
+          "snes",
+          "0x147"
+        ],
+        [
+          "snes",
+          "0x151"
+        ],
+        [
+          "snes",
+          "0x169"
+        ],
+        [
+          "snes",
+          "0x193"
+        ]
+      ]
+    },
+    "script_pickups_1d3": {
+      "summary": "Eight script pickups, one bit each, set once in the pickup object's activate function and read by the same object: 0x01 Porre Market 600, 0x02 Giant's Claw Lair Entrance, 0x04 Guardia Forest (Present), 0x08 Guardia Forest (Middle Ages) Power Tab, 0x10/0x20 Porre Elder's House 600, 0x40 Ancient Tyrano Lair Traps, 0x80 Giant's Claw Caverns. Identical producers on both ROMs. DS-only map 0x274 (Atel 0x274) also reads 0x1D3&04 three times after battles; bit 0x04 therefore has a DS-only consumer and stays nominated.",
+      "producers": [
+        {
+          "platform": "snes",
+          "script": "0x71",
+          "maps": [
+            "0x13"
+          ],
+          "map_names": [
+            "Guardia Forest (Present)"
+          ],
+          "object_function": [
+            [
+              41,
+              1
+            ]
+          ],
+          "function_span": [
+            "0xa14",
+            "0xa2a"
+          ],
+          "function_span_sha256": "33ad533b3f6c22568f2e44334537c6b04149611bffd26330afc622f0e8f3864b",
+          "offset": "0xa16",
+          "bytes": "65 82 d3",
+          "effect": "setbit bit2"
+        },
+        {
+          "platform": "snes",
+          "script": "0x74",
+          "maps": [
+            "0x77"
+          ],
+          "map_names": [
+            "Guardia Forest (Middle Ages)"
+          ],
+          "object_function": [
+            [
+              63,
+              1
+            ]
+          ],
+          "function_span": [
+            "0x1081",
+            "0x1097"
+          ],
+          "function_span_sha256": "b4b9dbcd73c7be66f95591ba19198f6d0594c2e658735cb7e43fe00310404951",
+          "offset": "0x1083",
+          "bytes": "65 83 d3",
+          "effect": "setbit bit3"
+        },
+        {
+          "platform": "snes",
+          "script": "0x7e",
+          "maps": [
+            "0x9a"
+          ],
+          "map_names": [
+            "Porre Elder's House (Middle Ages)"
+          ],
+          "object_function": [
+            [
+              13,
+              1
+            ]
+          ],
+          "function_span": [
+            "0x2f9",
+            "0x34b"
+          ],
+          "function_span_sha256": "e22d61bbde8ffd10567b6c42ffac6f13a374095e686f9605aacb133a5e18a607",
+          "offset": "0x317",
+          "bytes": "65 84 d3",
+          "effect": "setbit bit4"
+        },
+        {
+          "platform": "snes",
+          "script": "0x7e",
+          "maps": [
+            "0x9a"
+          ],
+          "map_names": [
+            "Porre Elder's House (Middle Ages)"
+          ],
+          "object_function": [
+            [
+              14,
+              1
+            ]
+          ],
+          "function_span": [
+            "0x359",
+            "0x3ab"
+          ],
+          "function_span_sha256": "268333967a1def02dc9677aab9c222a192a1ef5ecc575d319b0c5ea5b756a4d3",
+          "offset": "0x377",
+          "bytes": "65 85 d3",
+          "effect": "setbit bit5"
+        },
+        {
+          "platform": "snes",
+          "script": "0x80",
+          "maps": [
+            "0x9d"
+          ],
+          "map_names": [
+            "Porre Market (Middle Ages)"
+          ],
+          "object_function": [
+            [
+              12,
+              1
+            ]
+          ],
+          "function_span": [
+            "0x22a",
+            "0x240"
+          ],
+          "function_span_sha256": "96fa1fc70802c2e0ff09e7e5ff811a0cb224643ceb01a8d22bd5d195bd7fc58d",
+          "offset": "0x22c",
+          "bytes": "65 80 d3",
+          "effect": "setbit bit0"
+        },
+        {
+          "platform": "snes",
+          "script": "0x81",
+          "maps": [
+            "0x128"
+          ],
+          "map_names": [
+            "Giant's Claw Lair Entrance"
+          ],
+          "object_function": [
+            [
+              11,
+              1
+            ]
+          ],
+          "function_span": [
+            "0x2b9",
+            "0x2cf"
+          ],
+          "function_span_sha256": "152df497751ce8248d0966ecc06399ec61db10cf980a88509a4fe99b97ee2c54",
+          "offset": "0x2bb",
+          "bytes": "65 81 d3",
+          "effect": "setbit bit1"
+        },
+        {
+          "platform": "snes",
+          "script": "0x84",
+          "maps": [
+            "0xc4"
+          ],
+          "map_names": [
+            "Giant's Claw Caverns"
+          ],
+          "object_function": [
+            [
+              13,
+              1
+            ]
+          ],
+          "function_span": [
+            "0x2f8",
+            "0x30e"
+          ],
+          "function_span_sha256": "7a3a132729a1748e6ed8625e8a1ca1658f87300db46d24851a34eaff5cb785ea",
+          "offset": "0x2fa",
+          "bytes": "65 87 d3",
+          "effect": "setbit bit7"
+        },
+        {
+          "platform": "snes",
+          "script": "0x88",
+          "maps": [
+            "0x6e"
+          ],
+          "map_names": [
+            "Ancient Tyrano Lair Traps"
+          ],
+          "object_function": [
+            [
+              21,
+              1
+            ]
+          ],
+          "function_span": [
+            "0x6bd",
+            "0x6d3"
+          ],
+          "function_span_sha256": "d0e4d20230d44376d22581da7965e0fd228855656ed32a1e6772f22c18937667",
+          "offset": "0x6bf",
+          "bytes": "65 86 d3",
+          "effect": "setbit bit6"
+        },
+        {
+          "platform": "ds",
+          "script": "0x71",
+          "maps": [
+            "0x13"
+          ],
+          "map_names": [
+            "Guardia Forest (Present)"
+          ],
+          "object_function": [
+            [
+              41,
+              1
+            ]
+          ],
+          "function_span": [
+            "0xa2c",
+            "0xa44"
+          ],
+          "function_span_sha256": "4d6121a69ff6a604fa8435c1a4a07da25b385182f969ce1029fb873ee02f5756",
+          "offset": "0xa2e",
+          "bytes": "65 82 d3",
+          "effect": "setbit bit2"
+        },
+        {
+          "platform": "ds",
+          "script": "0x74",
+          "maps": [
+            "0x77"
+          ],
+          "map_names": [
+            "Guardia Forest (Middle Ages)"
+          ],
+          "object_function": [
+            [
+              63,
+              1
+            ]
+          ],
+          "function_span": [
+            "0x10a6",
+            "0x10be"
+          ],
+          "function_span_sha256": "92d02e66c98cd676b66491b1ff0845abb4e4ec3f87e77bdb6d09d8eb792ae930",
+          "offset": "0x10a8",
+          "bytes": "65 83 d3",
+          "effect": "setbit bit3"
+        },
+        {
+          "platform": "ds",
+          "script": "0x7e",
+          "maps": [
+            "0x9a"
+          ],
+          "map_names": [
+            "Porre Elder's House (Middle Ages)"
+          ],
+          "object_function": [
+            [
+              13,
+              1
+            ]
+          ],
+          "function_span": [
+            "0x307",
+            "0x361"
+          ],
+          "function_span_sha256": "e35d7b9e8020789c39d11374d8f3e5b636f646d19895c629ccaf25581aa27ad1",
+          "offset": "0x328",
+          "bytes": "65 84 d3",
+          "effect": "setbit bit4"
+        },
+        {
+          "platform": "ds",
+          "script": "0x7e",
+          "maps": [
+            "0x9a"
+          ],
+          "map_names": [
+            "Porre Elder's House (Middle Ages)"
+          ],
+          "object_function": [
+            [
+              14,
+              1
+            ]
+          ],
+          "function_span": [
+            "0x36f",
+            "0x3c9"
+          ],
+          "function_span_sha256": "506581a82a428fd4ad18d28712a1431aa2ea1ff3434d3f4196aea45039c07504",
+          "offset": "0x390",
+          "bytes": "65 85 d3",
+          "effect": "setbit bit5"
+        },
+        {
+          "platform": "ds",
+          "script": "0x80",
+          "maps": [
+            "0x9d"
+          ],
+          "map_names": [
+            "Porre Market (Middle Ages)"
+          ],
+          "object_function": [
+            [
+              12,
+              1
+            ]
+          ],
+          "function_span": [
+            "0x22b",
+            "0x243"
+          ],
+          "function_span_sha256": "202c864766ae1b55022017acf702bf3680b873b393a8d376c29173c6e8cd8916",
+          "offset": "0x22d",
+          "bytes": "65 80 d3",
+          "effect": "setbit bit0"
+        },
+        {
+          "platform": "ds",
+          "script": "0x81",
+          "maps": [
+            "0x128"
+          ],
+          "map_names": [
+            "Giant's Claw Lair Entrance"
+          ],
+          "object_function": [
+            [
+              11,
+              1
+            ]
+          ],
+          "function_span": [
+            "0x2ba",
+            "0x2d2"
+          ],
+          "function_span_sha256": "33d1c52f37143cb9d9b6612cabc0dfafa3bfd7754c2d6e19c00c2f68d18e5494",
+          "offset": "0x2bc",
+          "bytes": "65 81 d3",
+          "effect": "setbit bit1"
+        },
+        {
+          "platform": "ds",
+          "script": "0x84",
+          "maps": [
+            "0xc4"
+          ],
+          "map_names": [
+            "Giant's Claw Caverns"
+          ],
+          "object_function": [
+            [
+              13,
+              1
+            ]
+          ],
+          "function_span": [
+            "0x2fb",
+            "0x313"
+          ],
+          "function_span_sha256": "b12da69f9850a26e2879963d881d67dd66325b29a3ff398ed5cb7a774b9523d8",
+          "offset": "0x2fd",
+          "bytes": "65 87 d3",
+          "effect": "setbit bit7"
+        },
+        {
+          "platform": "ds",
+          "script": "0x88",
+          "maps": [
+            "0x6e"
+          ],
+          "map_names": [
+            "Ancient Tyrano Lair Traps"
+          ],
+          "object_function": [
+            [
+              21,
+              1
+            ]
+          ],
+          "function_span": [
+            "0x6de",
+            "0x6f6"
+          ],
+          "function_span_sha256": "5e115db78f885ea733a8598807d808e4fb90e890b77bc75c11aaf3b6199599cd",
+          "offset": "0x6e0",
+          "bytes": "65 86 d3",
+          "effect": "setbit bit6"
+        }
+      ],
+      "consumers": [
+        [
+          "ds",
+          "0x274"
+        ],
+        [
+          "ds",
+          "0x71"
+        ],
+        [
+          "ds",
+          "0x74"
+        ],
+        [
+          "ds",
+          "0x7e"
+        ],
+        [
+          "ds",
+          "0x80"
+        ],
+        [
+          "ds",
+          "0x81"
+        ],
+        [
+          "ds",
+          "0x84"
+        ],
+        [
+          "ds",
+          "0x88"
+        ],
+        [
+          "snes",
+          "0x71"
+        ],
+        [
+          "snes",
+          "0x74"
+        ],
+        [
+          "snes",
+          "0x7e"
+        ],
+        [
+          "snes",
+          "0x80"
+        ],
+        [
+          "snes",
+          "0x81"
+        ],
+        [
+          "snes",
+          "0x84"
+        ],
+        [
+          "snes",
+          "0x88"
+        ]
+      ]
+    },
+    "trial_tally": {
+      "entries": [
+        "0x051"
+      ],
+      "summary": "Single producer on both ROMs: Courtroom (map 0x01B, script 0x01F) obj16 fn0 MemToEventMem8 local 07 -> 0x051, local 07 counting guilty votes of 7 jurors (0..7; data/fair_history_evidence.json). Readers only Prison Supervisor's Office (script 0x19A, tests < 4) and Prison Cells (script 0x1BC, values 0..3), identical on both ROMs.",
+      "producers": [
+        {
+          "platform": "snes",
+          "script": "0x1f",
+          "maps": [
+            "0x1b"
+          ],
+          "map_names": [
+            "Courtroom"
+          ],
+          "object_function": [
+            [
+              16,
+              0
+            ]
+          ],
+          "function_span": [
+            "0x655",
+            "0x8cc"
+          ],
+          "function_span_sha256": "ee66545223b6a7416240e9009a8d204276589c2a0fb0aecad9ad9790b33d5524",
+          "offset": "0x870",
+          "bytes": "58 07 51 00",
+          "effect": "write = L07"
+        },
+        {
+          "platform": "ds",
+          "script": "0x1f",
+          "maps": [
+            "0x1b"
+          ],
+          "map_names": [
+            "Courtroom"
+          ],
+          "object_function": [
+            [
+              16,
+              0
+            ]
+          ],
+          "function_span": [
+            "0x643",
+            "0x8e3"
+          ],
+          "function_span_sha256": "52f4861c5c6bc8c8acf953a6fa6eac1dc2922601ddd2f45da688adca2f9aae23",
+          "offset": "0x882",
+          "bytes": "58 07 51 00",
+          "effect": "write = L07"
+        }
+      ],
+      "consumers": [
+        [
+          "ds",
+          "0x19a"
+        ],
+        [
+          "ds",
+          "0x1bc"
+        ],
+        [
+          "snes",
+          "0x19a"
+        ],
+        [
+          "snes",
+          "0x1bc"
+        ]
+      ]
+    },
+    "script_sha256": {
+      "snes": {
+        "0x1": "4fbfe8a81f335d71df15df45988a0967edb63cf06bfa8891988cb2d64a603e35",
+        "0x2": "926b4cdb5b7aa085d0212b5219a4b2d1e944024fd2f3ed0c25e11daa43f8570c",
+        "0x3": "65c161c83dc1c7d4b6149c0fb010a07326b3671f6aa3ea43356f0f7770d72126",
+        "0x102": "8e1c835a5c39872e39331b444db2cdbbbaa1d55465a283177c7d0f55605d4ca5",
+        "0x8b": "62ea1dd3ba80a59b1d579508fc050c262627f5153c64aaaebae3cb7fe1b26147",
+        "0x8c": "d9e1dad149cbcd4d61a95af19fe9a68e00dd1935d81b4c015f3ddd3ec9bb75e8",
+        "0x4": "2ce946fde6c856cffb4fd47c67cddb446f57763e5932411b0b9f8a85e8c41d89",
+        "0x151": "81914b7b8442fe1630b69acb5f324c182802328c22665b29b36db38da458af4c",
+        "0x145": "6889ee2926966509a7a99027a843c9436fe79cfbe492a9dc17d2da20bcf18c04",
+        "0x144": "0305b6b739d3d23fd391903d08798f9a73749daee3dde7e51e03966f176de150",
+        "0x169": "9bab137ba8a648a7b33b9a33370b82eae361d6825b00b29cd779a768ebe7c947",
+        "0x1f": "23ea8d20b0e7e62fbf6574d5964cb9dc0eca0e960958c19001ec7e5e27a7a623",
+        "0x19a": "80cf3d66129a561fc19857093adc0da2ded1486bb21218a2e6546ab551e42e60",
+        "0x1bc": "d85f024a0c92b1378a91aec1665f123585a3928ae70f2e0a469bdb7e7374c898",
+        "0x71": "3aab0594f6dd1fc0b96c821eeb80908e5814ad462b823d75505a28079af37da4",
+        "0x74": "3f5e938517f60713d18a6dec7c69b1d4dcaaabb11405b36743dcc402019df839",
+        "0x7e": "2a32a29821ed1b99ca2c21acab93e74dd4eb1286e956e63267391f4a6ead449e",
+        "0x80": "ebc598d6082a55c115f3044f7d27b17413b735d0935bfdd675e2f67c4f7cd26c",
+        "0x81": "c1a29ac4302be2caadb8933c8c0d57ed47ebe01bf0723666d1b3048f329e3fe7",
+        "0x84": "208a2439563fac29cc97628080768ec83b5ad4f06beeb3f525d72dbe4a10df48",
+        "0x88": "fd16b875cfdb37d0c47ba84ed78640fe4022203449cf9ba06955fb840bf5fc47",
+        "0x152": "e24e9f5d70e61982aa443ef3a499aac85ec98b582aab5d321b0636b9345d46d6",
+        "0x143": "e1b3b9cc775cd9ef6a6276c45818fce615b893f039052982bc8cc8a0f0f5c316",
+        "0x147": "39b574c53b923933af449781b5cde2e584a2da2f57c49d44e06d9dd07f523186",
+        "0x193": "1173ead4362470615e671b286bb1c6f63be088fb09a20a9313572ed9129c058d",
+        "0x18": "677f388b18abcec1617d4e0065e376ebe441e2dd482002b9e2c5848ffc57d36a"
+      },
+      "ds": {
+        "0x1": "cf83fa9cd7ae7a8d1246b590a3a9f24375aac99f0e1c05ddcb52e67eba5f384c",
+        "0x2": "e1b50a76025958bcaddf0ed7a0da94ef49a4692f380b212e57e40910251c69d7",
+        "0x3": "8045f07183cb9d4de7fd8740173f958e72855e022409cd8eb45ad36a176b3d53",
+        "0x102": "012f6190f257fd395141ed56446343d219e4e3ef20beecbd6a30bd0b58ddeed4",
+        "0x8b": "00051503173c671dc2df573659e15fdc25c16c5f346e76f3ae8a401990e88d9f",
+        "0x8c": "15403f70c9d74ea20297661a2ea8eb70e35ed6ff3b68338acc3d51c8b5b912c9",
+        "0x4": "531aaeeebbe1fea8860f49a993844a2325dc79991977553ff6491f005f424232",
+        "0x151": "912938221f504cfbfe6c49b63254214217fc97ffd2226f192e4aabf33412b706",
+        "0x145": "6d8b26f4b8aae732fbe861300debd2e7f9975e920c8b3534135110f3aa90d653",
+        "0x144": "3de2c54899dbce5d6e6586d6702a831381e3b4511f999633d7c22959cb34482d",
+        "0x169": "244de764b38f85f575f24a10fae8e55deca931812266fb03b944c28763f55e6d",
+        "0x1f": "37624bee05d51c932838eba80e72c5d9d635ec9da0e6bdb934e656a91d4b9311",
+        "0x19a": "b1782af04bb66632e256c26441be14b4f150cd3490219c105b50493ccbed1e02",
+        "0x1bc": "64bb8beaf43180815f30ee7faa7b64ca378df7239c08ab58f1350a1064dd4833",
+        "0x71": "a095e1751b2a24d1addddc4cca7475b7d4d92b537584d8177290bfd0e8ec51bb",
+        "0x74": "d66868875780e552ccd83f5d117d8937d73e5b1db5dd29a81314d604a3f2a6ad",
+        "0x7e": "ff9364f8baf3fa5e4ae16b55cfd98d54bade7ac8ec2abca061fe19ae0b11a1fa",
+        "0x80": "84ae3605369ec260e6ba0c498aabf68c90e65d1732b16bff9ff6086edc65bf3a",
+        "0x81": "cf4bea7c17c70c82a1b41865e7bdaa4cd0d57e5af5bfe5d98a3305c8790e7f6c",
+        "0x84": "a78728142b043f5a6a9aea93148e639789e64ea9ac0e381108b445f4d4912431",
+        "0x88": "54d4504ed6ca22adc12a58b4f5aed4421d64dd12a3b80521886b07ad3ead941a",
+        "0x152": "164090b8d4585a924e2fb16af13a618513c6d07438b45441f2797fadb8ab3ad4",
+        "0x143": "45c0c7b1241d71e2c9f22acad2374e80de889be097ec99b2630344ffe6e3e562",
+        "0x147": "3eef320541c89ee39f0f0b3eb67b07b705ace1f97c60c1e1bc74a0554c99c71b",
+        "0x193": "23c3c629df619bf7a7bb81ee9e1540343c791dc5a5b41c803df837ff1009f7dd",
+        "0x18": "677f388b18abcec1617d4e0065e376ebe441e2dd482002b9e2c5848ffc57d36a"
+      }
+    }
+  },
+  "proposed_admitted_entries": {
+    "table_version": 2,
+    "chest_rule": {
+      "entries": "One pickup entry per chest index i in 0..248 except the placeholder records above: index 1 + (i >> 3), mask 1 << (i & 7), merge bitfield (set-only), class pickup, observed [0x00, mask], admission admitted. 242 entries.",
+      "replaces": [
+        "0x002&02",
+        "0x004&01",
+        "0x004&40",
+        "0x00E&E0",
+        "0x00F&80",
+        "0x01B&01",
+        "0x01E&08",
+        "0x01F&40"
+      ],
+      "evidence": "#/chest_rule"
+    },
+    "entries": [
+      {
+        "index": "0x051",
+        "mask": "0xFF",
+        "merge": "value",
+        "class": "history",
+        "observed": [
+          "0x00",
+          "0x01",
+          "0x02",
+          "0x03",
+          "0x04",
+          "0x05",
+          "0x06",
+          "0x07"
+        ],
+        "basis": "producer traced on both ROMs",
+        "evidence": "#/traces/trial_tally"
+      },
+      {
+        "index": "0x054",
+        "mask": "0x03",
+        "merge": "value",
+        "class": "history",
+        "observed": [
+          "0x00",
+          "0x01",
+          "0x02"
+        ],
+        "basis": "matched native transitions plus converted gameplay acceptance (cat/candy profiles, data/cat_candy_transport_validation.json)",
+        "evidence": "docs/implementation/cat-candy-transport-validation.md"
+      },
+      {
+        "index": "0x055",
+        "mask": "0x30",
+        "merge": "value",
+        "class": "history",
+        "observed": [
+          "0x00",
+          "0x10",
+          "0x30"
+        ],
+        "basis": "matched native transitions plus converted gameplay acceptance (cat/candy profiles)",
+        "evidence": "docs/implementation/cat-candy-transport-validation.md"
+      },
+      {
+        "index": "0x144",
+        "mask": "0x04",
+        "merge": "bitfield",
+        "class": "history",
+        "observed": [
+          "0x00",
+          "0x04"
+        ],
+        "basis": "producer traced on both ROMs",
+        "evidence": "#/traces/truce_inn_600_npc_flags"
+      },
+      {
+        "index": "0x144",
+        "mask": "0x08",
+        "merge": "bitfield",
+        "class": "history",
+        "observed": [
+          "0x00",
+          "0x08"
+        ],
+        "basis": "producer traced on both ROMs",
+        "evidence": "#/traces/truce_inn_600_npc_flags"
+      },
+      {
+        "index": "0x144",
+        "mask": "0x10",
+        "merge": "bitfield",
+        "class": "history",
+        "observed": [
+          "0x00",
+          "0x10"
+        ],
+        "basis": "producer traced on both ROMs",
+        "evidence": "#/traces/truce_inn_600_npc_flags"
+      },
+      {
+        "index": "0x144",
+        "mask": "0x20",
+        "merge": "bitfield",
+        "class": "history",
+        "observed": [
+          "0x00",
+          "0x20"
+        ],
+        "basis": "producer traced on both ROMs",
+        "evidence": "#/traces/truce_inn_600_npc_flags"
+      },
+      {
+        "index": "0x166",
+        "mask": "0xFF",
+        "merge": "value",
+        "class": "history",
+        "observed": [
+          "0x00",
+          "0x01",
+          "0x0C",
+          "0x75"
+        ],
+        "basis": "producers traced on both ROMs",
+        "evidence": "#/traces/inn_return_tuple"
+      },
+      {
+        "index": "0x168",
+        "mask": "0xFF",
+        "merge": "value",
+        "class": "history",
+        "observed": [
+          "0x00",
+          "0x09",
+          "0x38",
+          "0x27"
+        ],
+        "basis": "producers traced on both ROMs",
+        "evidence": "#/traces/inn_return_tuple"
+      },
+      {
+        "index": "0x16A",
+        "mask": "0xFF",
+        "merge": "value",
+        "class": "history",
+        "observed": [
+          "0x00",
+          "0x03",
+          "0x08",
+          "0x0C"
+        ],
+        "basis": "producers traced on both ROMs",
+        "evidence": "#/traces/inn_return_tuple"
+      },
+      {
+        "index": "0x16C",
+        "mask": "0xFF",
+        "merge": "value",
+        "class": "history",
+        "observed": [
+          "0x00",
+          "0x01",
+          "0x03"
+        ],
+        "basis": "producers traced on both ROMs",
+        "evidence": "#/traces/inn_return_tuple"
+      },
+      {
+        "index": "0x1D3",
+        "mask": "0x01",
+        "merge": "bitfield",
+        "class": "pickup",
+        "observed": [
+          "0x00",
+          "0x01"
+        ],
+        "basis": "producer traced on both ROMs",
+        "evidence": "#/traces/script_pickups_1d3"
+      },
+      {
+        "index": "0x1D3",
+        "mask": "0x02",
+        "merge": "bitfield",
+        "class": "pickup",
+        "observed": [
+          "0x00",
+          "0x02"
+        ],
+        "basis": "producer traced on both ROMs",
+        "evidence": "#/traces/script_pickups_1d3"
+      },
+      {
+        "index": "0x1D3",
+        "mask": "0x08",
+        "merge": "bitfield",
+        "class": "pickup",
+        "observed": [
+          "0x00",
+          "0x08"
+        ],
+        "basis": "producer traced on both ROMs; also converted gameplay via the Cathedral profiles",
+        "evidence": "#/traces/script_pickups_1d3"
+      },
+      {
+        "index": "0x1D3",
+        "mask": "0x10",
+        "merge": "bitfield",
+        "class": "pickup",
+        "observed": [
+          "0x00",
+          "0x10"
+        ],
+        "basis": "producer traced on both ROMs",
+        "evidence": "#/traces/script_pickups_1d3"
+      },
+      {
+        "index": "0x1D3",
+        "mask": "0x20",
+        "merge": "bitfield",
+        "class": "pickup",
+        "observed": [
+          "0x00",
+          "0x20"
+        ],
+        "basis": "producer traced on both ROMs",
+        "evidence": "#/traces/script_pickups_1d3"
+      },
+      {
+        "index": "0x1D3",
+        "mask": "0x40",
+        "merge": "bitfield",
+        "class": "pickup",
+        "observed": [
+          "0x00",
+          "0x40"
+        ],
+        "basis": "producer traced on both ROMs",
+        "evidence": "#/traces/script_pickups_1d3"
+      },
+      {
+        "index": "0x1D3",
+        "mask": "0x80",
+        "merge": "bitfield",
+        "class": "pickup",
+        "observed": [
+          "0x00",
+          "0x80"
+        ],
+        "basis": "producer traced on both ROMs",
+        "evidence": "#/traces/script_pickups_1d3"
+      }
+    ],
+    "tuple_constraint": "After merging, 0x166/0x168/0x16A/0x16C must be one of the four valid tuples, and 0x152 must be 0 in source and template.",
+    "kept_nominated_after_split": [
+      {
+        "index": "0x054",
+        "mask": "0x04",
+        "observed": [
+          "0x00",
+          "0x04"
+        ],
+        "reason": "lunch bit: no converted acceptance; read by the courtroom"
+      },
+      {
+        "index": "0x055",
+        "mask": "0x4F",
+        "observed": [
+          "0x00",
+          "0x03",
+          "0x04",
+          "0x05",
+          "0x0C",
+          "0x4D"
+        ],
+        "reason": "other Pendant/Marle choices: no converted acceptance"
+      },
+      {
+        "index": "0x1D3",
+        "mask": "0x04",
+        "reason": "DS-only consumer at DS map 0x274"
+      }
+    ],
+    "unchanged": "All other entries keep their stage-0 admission (story entries nominated, 0x190/0x191/0x199 held, scene bytes never). 0x052 and 0x05F stay nominated (owned by the Silver Points and household profiles; not needed by stage 1).",
+    "status": "Superseded by stage_1a and deferred_to_1b; kept as the full-1b target."
+  },
+  "offline_simulation": {
+    "method": "Stage-0 functions check_join and compute_delta (saveconv.games.chrono_trigger.story_report) run against a scratch v2 table built from the proposal above; merge per entry type (value: (template & ~m) | (source & m); bitfield: template | (source & changed & m)).",
+    "joins": [
+      {
+        "pair": "fair_pre",
+        "headline": true,
+        "direction": "snes->ds",
+        "verdict": "story_equivalent",
+        "writes": [],
+        "reasons": []
+      },
+      {
+        "pair": "fair_pre",
+        "headline": true,
+        "direction": "ds->snes",
+        "verdict": "story_equivalent",
+        "writes": [],
+        "reasons": []
+      },
+      {
+        "pair": "fair_check_first",
+        "headline": true,
+        "direction": "snes->ds",
+        "verdict": "story_equivalent",
+        "writes": [],
+        "reasons": []
+      },
+      {
+        "pair": "fair_check_first",
+        "headline": true,
+        "direction": "ds->snes",
+        "verdict": "story_equivalent",
+        "writes": [],
+        "reasons": []
+      },
+      {
+        "pair": "fair_silver_cap",
+        "headline": true,
+        "direction": "snes->ds",
+        "verdict": "not_equivalent",
+        "writes": [
+          "0x054",
+          "0x055",
+          "0x166",
+          "0x168",
+          "0x16A",
+          "0x16C"
+        ],
+        "reasons": [
+          "history differs at unadmitted entries: 0x054, 0x055"
+        ]
+      },
+      {
+        "pair": "fair_silver_cap",
+        "headline": true,
+        "direction": "ds->snes",
+        "verdict": "not_equivalent",
+        "writes": [
+          "0x054",
+          "0x055",
+          "0x166",
+          "0x168",
+          "0x16A",
+          "0x16C"
+        ],
+        "reasons": [
+          "history differs at unadmitted entries: 0x054, 0x055"
+        ]
+      },
+      {
+        "pair": "fair_silver_spent",
+        "headline": false,
+        "direction": "snes->ds",
+        "verdict": "not_equivalent",
+        "writes": [
+          "0x054",
+          "0x055",
+          "0x166",
+          "0x168",
+          "0x16A",
+          "0x16C"
+        ],
+        "reasons": [
+          "history differs at unadmitted entries: 0x054, 0x055"
+        ]
+      },
+      {
+        "pair": "fair_silver_spent",
+        "headline": false,
+        "direction": "ds->snes",
+        "verdict": "not_equivalent",
+        "writes": [
+          "0x054",
+          "0x055",
+          "0x166",
+          "0x168",
+          "0x16A",
+          "0x16C"
+        ],
+        "reasons": [
+          "history differs at unadmitted entries: 0x054, 0x055"
+        ]
+      },
+      {
+        "pair": "fair_household_entry",
+        "headline": false,
+        "direction": "snes->ds",
+        "verdict": "not_equivalent",
+        "writes": [
+          "0x055",
+          "0x05F",
+          "0x166",
+          "0x168",
+          "0x16A",
+          "0x16C"
+        ],
+        "reasons": [
+          "history differs at unadmitted entries: 0x055, 0x05F"
+        ]
+      },
+      {
+        "pair": "fair_household_entry",
+        "headline": false,
+        "direction": "ds->snes",
+        "verdict": "not_equivalent",
+        "writes": [
+          "0x055",
+          "0x05F",
+          "0x166",
+          "0x168",
+          "0x16A",
+          "0x16C"
+        ],
+        "reasons": [
+          "history differs at unadmitted entries: 0x055, 0x05F"
+        ]
+      },
+      {
+        "pair": "pre_frog_templates",
+        "headline": false,
+        "direction": "snes->ds",
+        "verdict": "not_equivalent",
+        "writes": [
+          "0x004",
+          "0x01E",
+          "0x052",
+          "0x055",
+          "0x056",
+          "0x144",
+          "0x1D3"
+        ],
+        "reasons": [
+          "primary differs",
+          "history differs at unadmitted entries: 0x052, 0x055, 0x056"
+        ]
+      },
+      {
+        "pair": "pre_frog_templates",
+        "headline": false,
+        "direction": "ds->snes",
+        "verdict": "not_equivalent",
+        "writes": [
+          "0x004",
+          "0x01E",
+          "0x052",
+          "0x055",
+          "0x056",
+          "0x144",
+          "0x1D3"
+        ],
+        "reasons": [
+          "primary differs",
+          "template holds pickups the source lacks: 0x004&40, 0x01E&08, 0x1D3&08",
+          "history differs at unadmitted entries: 0x052, 0x055, 0x056"
+        ]
+      },
+      {
+        "pair": "post_lucca",
+        "headline": true,
+        "direction": "snes->ds",
+        "verdict": "story_equivalent",
+        "writes": [
+          "0x054",
+          "0x055"
+        ],
+        "reasons": []
+      },
+      {
+        "pair": "post_lucca",
+        "headline": true,
+        "direction": "ds->snes",
+        "verdict": "story_equivalent",
+        "writes": [
+          "0x054",
+          "0x055"
+        ],
+        "reasons": []
+      },
+      {
+        "pair": "lucca_l4",
+        "headline": false,
+        "direction": "snes->ds",
+        "verdict": "story_equivalent",
+        "writes": [
+          "0x054",
+          "0x055",
+          "0x166",
+          "0x168",
+          "0x16A",
+          "0x16C"
+        ],
+        "reasons": []
+      },
+      {
+        "pair": "lucca_l4",
+        "headline": false,
+        "direction": "ds->snes",
+        "verdict": "story_equivalent",
+        "writes": [
+          "0x054",
+          "0x055",
+          "0x166",
+          "0x168",
+          "0x16A",
+          "0x16C"
+        ],
+        "reasons": []
+      },
+      {
+        "pair": "post_organ",
+        "headline": true,
+        "direction": "snes->ds",
+        "verdict": "story_equivalent",
+        "writes": [
+          "0x054",
+          "0x055",
+          "0x166",
+          "0x168",
+          "0x16A",
+          "0x16C"
+        ],
+        "reasons": []
+      },
+      {
+        "pair": "post_organ",
+        "headline": true,
+        "direction": "ds->snes",
+        "verdict": "story_equivalent",
+        "writes": [
+          "0x054",
+          "0x055",
+          "0x166",
+          "0x168",
+          "0x16A",
+          "0x16C"
+        ],
+        "reasons": []
+      },
+      {
+        "pair": "post_organ_older",
+        "headline": false,
+        "direction": "snes->ds",
+        "verdict": "not_equivalent",
+        "writes": [
+          "0x004",
+          "0x01E",
+          "0x052",
+          "0x055",
+          "0x056",
+          "0x144",
+          "0x1D3"
+        ],
+        "reasons": [
+          "primary differs",
+          "events differ outside history entries: 0x0FF",
+          "history differs at unadmitted entries: 0x052, 0x055, 0x056"
+        ]
+      },
+      {
+        "pair": "post_organ_older",
+        "headline": false,
+        "direction": "ds->snes",
+        "verdict": "not_equivalent",
+        "writes": [
+          "0x004",
+          "0x01E",
+          "0x052",
+          "0x055",
+          "0x056",
+          "0x144",
+          "0x1D3"
+        ],
+        "reasons": [
+          "primary differs",
+          "events differ outside history entries: 0x0FF",
+          "template holds pickups the source lacks: 0x004&40, 0x01E&08, 0x1D3&08"
+        ]
+      },
+      {
+        "pair": "post_rescue",
+        "headline": true,
+        "direction": "snes->ds",
+        "verdict": "story_equivalent",
+        "writes": [
+          "0x054",
+          "0x055",
+          "0x166",
+          "0x168",
+          "0x16A",
+          "0x16C"
+        ],
+        "reasons": []
+      },
+      {
+        "pair": "post_rescue",
+        "headline": true,
+        "direction": "ds->snes",
+        "verdict": "story_equivalent",
+        "writes": [
+          "0x054",
+          "0x055",
+          "0x166",
+          "0x168",
+          "0x16A",
+          "0x16C"
+        ],
+        "reasons": []
+      },
+      {
+        "pair": "post_rescue_older",
+        "headline": false,
+        "direction": "snes->ds",
+        "verdict": "not_equivalent",
+        "writes": [
+          "0x004",
+          "0x01E",
+          "0x052",
+          "0x055",
+          "0x056",
+          "0x144",
+          "0x1D3"
+        ],
+        "reasons": [
+          "events differ outside history entries: 0x0F3",
+          "history differs at unadmitted entries: 0x052, 0x055, 0x056"
+        ]
+      },
+      {
+        "pair": "post_rescue_older",
+        "headline": false,
+        "direction": "ds->snes",
+        "verdict": "not_equivalent",
+        "writes": [
+          "0x004",
+          "0x01E",
+          "0x052",
+          "0x055",
+          "0x056",
+          "0x144",
+          "0x1D3"
+        ],
+        "reasons": [
+          "events differ outside history entries: 0x0F3",
+          "template holds pickups the source lacks: 0x004&40, 0x01E&08, 0x1D3&08",
+          "history differs at unadmitted entries: 0x052, 0x055, 0x056"
+        ]
+      },
+      {
+        "pair": "post_marle",
+        "headline": true,
+        "direction": "snes->ds",
+        "verdict": "story_equivalent",
+        "writes": [
+          "0x054",
+          "0x055",
+          "0x166",
+          "0x168",
+          "0x16A",
+          "0x16C"
+        ],
+        "reasons": []
+      },
+      {
+        "pair": "post_marle",
+        "headline": true,
+        "direction": "ds->snes",
+        "verdict": "story_equivalent",
+        "writes": [
+          "0x054",
+          "0x055",
+          "0x166",
+          "0x168",
+          "0x16A",
+          "0x16C"
+        ],
+        "reasons": []
+      },
+      {
+        "pair": "ko_growth_start",
+        "headline": false,
+        "direction": "snes->ds",
+        "verdict": "story_equivalent",
+        "writes": [
+          "0x054",
+          "0x055",
+          "0x166",
+          "0x168",
+          "0x16A",
+          "0x16C"
+        ],
+        "reasons": []
+      },
+      {
+        "pair": "ko_growth_start",
+        "headline": false,
+        "direction": "ds->snes",
+        "verdict": "story_equivalent",
+        "writes": [
+          "0x054",
+          "0x055",
+          "0x166",
+          "0x168",
+          "0x16A",
+          "0x16C"
+        ],
+        "reasons": []
+      },
+      {
+        "pair": "return_1000",
+        "headline": true,
+        "direction": "snes->ds",
+        "verdict": "story_equivalent",
+        "writes": [
+          "0x054",
+          "0x055",
+          "0x166",
+          "0x168",
+          "0x16A",
+          "0x16C"
+        ],
+        "reasons": []
+      },
+      {
+        "pair": "return_1000",
+        "headline": true,
+        "direction": "ds->snes",
+        "verdict": "story_equivalent",
+        "writes": [
+          "0x054",
+          "0x055",
+          "0x166",
+          "0x168",
+          "0x16A",
+          "0x16C"
+        ],
+        "reasons": []
+      },
+      {
+        "pair": "prison_before_parcel",
+        "headline": true,
+        "direction": "snes->ds",
+        "verdict": "not_equivalent",
+        "writes": [
+          "0x051",
+          "0x054",
+          "0x055",
+          "0x166",
+          "0x168",
+          "0x16A",
+          "0x16C"
+        ],
+        "reasons": [
+          "source fails the world-save test",
+          "template fails the world-save test",
+          "primary differs"
+        ]
+      },
+      {
+        "pair": "prison_before_parcel",
+        "headline": true,
+        "direction": "ds->snes",
+        "verdict": "not_equivalent",
+        "writes": [
+          "0x051",
+          "0x054",
+          "0x055",
+          "0x166",
+          "0x168",
+          "0x16A",
+          "0x16C"
+        ],
+        "reasons": [
+          "source fails the world-save test",
+          "template fails the world-save test",
+          "primary differs"
+        ]
+      },
+      {
+        "pair": "prison_after_parcel",
+        "headline": true,
+        "direction": "snes->ds",
+        "verdict": "not_equivalent",
+        "writes": [
+          "0x051",
+          "0x054",
+          "0x055",
+          "0x166",
+          "0x168",
+          "0x16A",
+          "0x16C"
+        ],
+        "reasons": [
+          "source fails the world-save test",
+          "template fails the world-save test",
+          "primary differs"
+        ]
+      },
+      {
+        "pair": "prison_after_parcel",
+        "headline": true,
+        "direction": "ds->snes",
+        "verdict": "not_equivalent",
+        "writes": [
+          "0x051",
+          "0x054",
+          "0x055",
+          "0x166",
+          "0x168",
+          "0x16A",
+          "0x16C"
+        ],
+        "reasons": [
+          "source fails the world-save test",
+          "template fails the world-save test",
+          "primary differs"
+        ]
+      },
+      {
+        "pair": "office_l5_l6",
+        "headline": true,
+        "direction": "snes->ds",
+        "verdict": "not_equivalent",
+        "writes": [
+          "0x002",
+          "0x004",
+          "0x051",
+          "0x054",
+          "0x055",
+          "0x166",
+          "0x168",
+          "0x16A",
+          "0x16C"
+        ],
+        "reasons": [
+          "source fails the world-save test",
+          "template fails the world-save test",
+          "events differ outside history entries: 0x190, 0x191, 0x199"
+        ]
+      },
+      {
+        "pair": "office_l5_l6",
+        "headline": true,
+        "direction": "ds->snes",
+        "verdict": "not_equivalent",
+        "writes": [
+          "0x002",
+          "0x004",
+          "0x051",
+          "0x054",
+          "0x055",
+          "0x166",
+          "0x168",
+          "0x16A",
+          "0x16C"
+        ],
+        "reasons": [
+          "source fails the world-save test",
+          "template fails the world-save test",
+          "events differ outside history entries: 0x190, 0x191, 0x199"
+        ]
+      },
+      {
+        "pair": "office_l7_l6",
+        "headline": false,
+        "direction": "snes->ds",
+        "verdict": "not_equivalent",
+        "writes": [
+          "0x051",
+          "0x054",
+          "0x055",
+          "0x166",
+          "0x168",
+          "0x16A",
+          "0x16C"
+        ],
+        "reasons": [
+          "source fails the world-save test",
+          "template fails the world-save test"
+        ]
+      },
+      {
+        "pair": "office_l7_l6",
+        "headline": false,
+        "direction": "ds->snes",
+        "verdict": "not_equivalent",
+        "writes": [
+          "0x051",
+          "0x054",
+          "0x055",
+          "0x166",
+          "0x168",
+          "0x16A",
+          "0x16C"
+        ],
+        "reasons": [
+          "source fails the world-save test",
+          "template fails the world-save test"
+        ]
+      },
+      {
+        "pair": "future_arrival",
+        "headline": true,
+        "direction": "snes->ds",
+        "verdict": "story_equivalent",
+        "writes": [
+          "0x051",
+          "0x054",
+          "0x055",
+          "0x166",
+          "0x168",
+          "0x16A",
+          "0x16C"
+        ],
+        "reasons": []
+      },
+      {
+        "pair": "future_arrival",
+        "headline": true,
+        "direction": "ds->snes",
+        "verdict": "story_equivalent",
+        "writes": [
+          "0x051",
+          "0x054",
+          "0x055",
+          "0x166",
+          "0x168",
+          "0x16A",
+          "0x16C"
+        ],
+        "reasons": []
+      },
+      {
+        "pair": "arris_pre_guardian",
+        "headline": true,
+        "direction": "snes->ds",
+        "verdict": "not_equivalent",
+        "writes": [
+          "0x051",
+          "0x054",
+          "0x055",
+          "0x166",
+          "0x168",
+          "0x16A",
+          "0x16C"
+        ],
+        "reasons": [
+          "source fails the world-save test",
+          "template fails the world-save test",
+          "primary differs"
+        ]
+      },
+      {
+        "pair": "arris_pre_guardian",
+        "headline": true,
+        "direction": "ds->snes",
+        "verdict": "not_equivalent",
+        "writes": [
+          "0x051",
+          "0x054",
+          "0x055",
+          "0x166",
+          "0x168",
+          "0x16A",
+          "0x16C"
+        ],
+        "reasons": [
+          "source fails the world-save test",
+          "template fails the world-save test",
+          "primary differs"
+        ]
+      },
+      {
+        "pair": "arris_pre_guardian_ds2",
+        "headline": false,
+        "direction": "snes->ds",
+        "verdict": "not_equivalent",
+        "writes": [
+          "0x051",
+          "0x054",
+          "0x055",
+          "0x166",
+          "0x168",
+          "0x16A",
+          "0x16C"
+        ],
+        "reasons": [
+          "source fails the world-save test",
+          "template fails the world-save test",
+          "primary differs"
+        ]
+      },
+      {
+        "pair": "arris_pre_guardian_ds2",
+        "headline": false,
+        "direction": "ds->snes",
+        "verdict": "not_equivalent",
+        "writes": [
+          "0x051",
+          "0x054",
+          "0x055",
+          "0x166",
+          "0x168",
+          "0x16A",
+          "0x16C"
+        ],
+        "reasons": [
+          "source fails the world-save test",
+          "template fails the world-save test",
+          "primary differs"
+        ]
+      }
+    ],
+    "joins_summary": "All eight headline world-save pairs except fair_silver_cap become story_equivalent in both directions (fair_pre, fair_check_first, post_lucca, post_organ, post_rescue, post_marle, return_1000, future_arrival). The join writes exactly 0x054, 0x055 and 0x166..0x16C (plus 0x051 at future_arrival). fair_silver_cap fails on 0x054&04 and 0x055&4F (nominated). Field-save, prison and older-template pairs stay rejected.",
+    "returns": [
+      {
+        "case": "chest28 snes->ds->snes (ancestor=DS start)",
+        "verdict": "admissible",
+        "fork": true,
+        "changes": [
+          [
+            "0x004",
+            "0x00",
+            "0x10",
+            "admitted"
+          ]
+        ],
+        "scope": {
+          "counter_changed": false,
+          "roster_changed": false,
+          "joined_changed": false,
+          "keys_changed": false,
+          "primary_map_changed": false,
+          "story_events_changed": [],
+          "within_scope": true
+        },
+        "reasons": [],
+        "writes": [
+          [
+            "0x4",
+            "0x0",
+            "0x10"
+          ]
+        ],
+        "predicted_vs_native": []
+      },
+      {
+        "case": "chest28 ds->snes->ds (ancestor=SNES start)",
+        "verdict": "admissible",
+        "fork": true,
+        "changes": [
+          [
+            "0x004",
+            "0x00",
+            "0x10",
+            "admitted"
+          ]
+        ],
+        "scope": {
+          "counter_changed": false,
+          "roster_changed": false,
+          "joined_changed": false,
+          "keys_changed": false,
+          "primary_map_changed": false,
+          "story_events_changed": [],
+          "within_scope": true
+        },
+        "reasons": [],
+        "writes": [
+          [
+            "0x4",
+            "0x0",
+            "0x10"
+          ]
+        ],
+        "predicted_vs_native": []
+      },
+      {
+        "case": "2300 story crossing d05->d09 onto s03 (expect reject)",
+        "verdict": "rejected",
+        "fork": true,
+        "changes": [
+          [
+            "0x000",
+            "0x33",
+            "0x37",
+            "nominated"
+          ],
+          [
+            "0x00E",
+            "0x00",
+            "0xE0",
+            "admitted"
+          ],
+          [
+            "0x01B",
+            "0x00",
+            "0x01",
+            "admitted"
+          ],
+          [
+            "0x0A4",
+            "0x00",
+            "0x41",
+            "value_not_observed"
+          ],
+          [
+            "0x0EC",
+            "0x00",
+            "0x61",
+            "nominated"
+          ]
+        ],
+        "scope": {
+          "counter_changed": true,
+          "roster_changed": false,
+          "joined_changed": false,
+          "keys_changed": true,
+          "primary_map_changed": false,
+          "story_events_changed": [
+            "0x000",
+            "0x0A4",
+            "0x0EC"
+          ],
+          "within_scope": false
+        },
+        "reasons": [
+          "0x000&3F is nominated only; not admitted for writing",
+          "0x0A4&61 value 0x41 was never observed natively",
+          "0x0EC&61 is nominated only; not admitted for writing"
+        ],
+        "writes": [
+          [
+            "0x0",
+            "0x33",
+            "0x37"
+          ],
+          [
+            "0xe",
+            "0x0",
+            "0xe0"
+          ],
+          [
+            "0x1b",
+            "0x0",
+            "0x1"
+          ],
+          [
+            "0xa4",
+            "0x0",
+            "0x41"
+          ],
+          [
+            "0xec",
+            "0x0",
+            "0x61"
+          ]
+        ]
+      },
+      {
+        "case": "field-save source d06 onto s03 (expect reject)",
+        "verdict": "rejected",
+        "fork": true,
+        "changes": [
+          [
+            "0x000",
+            "0x33",
+            "0x34",
+            "nominated"
+          ],
+          [
+            "0x00E",
+            "0x00",
+            "0xE0",
+            "admitted"
+          ],
+          [
+            "0x1CF",
+            "0x00",
+            "0x80",
+            "scene"
+          ]
+        ],
+        "scope": {
+          "counter_changed": true,
+          "roster_changed": false,
+          "joined_changed": false,
+          "keys_changed": false,
+          "primary_map_changed": true,
+          "story_events_changed": [
+            "0x000",
+            "0x1CF"
+          ],
+          "within_scope": false
+        },
+        "reasons": [
+          "0x000&3F is nominated only; not admitted for writing",
+          "0x1CF&80 is a scene byte and is never written",
+          "source fails the world-save test"
+        ],
+        "writes": [
+          [
+            "0x0",
+            "0x33",
+            "0x34"
+          ],
+          [
+            "0xe",
+            "0x0",
+            "0xe0"
+          ],
+          [
+            "0x1cf",
+            "0x0",
+            "0x80"
+          ]
+        ]
+      },
+      {
+        "case": "forked template s04 (expect reject)",
+        "verdict": "rejected",
+        "fork": false,
+        "changes": [],
+        "scope": {
+          "counter_changed": false,
+          "roster_changed": false,
+          "joined_changed": false,
+          "keys_changed": false,
+          "primary_map_changed": false,
+          "story_events_changed": [],
+          "within_scope": true
+        },
+        "reasons": [
+          "template differs from the recorded origin (fork)",
+          "template fails the world-save test"
+        ],
+        "writes": []
+      }
+    ],
+    "returns_summary": "Chest 28: a delta with ancestor = the other platform's native start and source = that platform's native acquired save, applied to the origin start, reproduces the origin platform's native acquired event buffer exactly in both directions (write 0x004 00 -> 10). DS d05 -> d09 (counter 33 -> 37), DS d06 (Arris field save) and an SNES s04 template are each rejected.",
+    "status": "Full-1b preview with the earlier proposal; not the 1a rule."
+  },
+  "side_findings": [
+    "DS d09 (campaign-denadoro ds-agent/d09/frozen/arris-bikekey.sav, counter 0x37) is a 2300 A.D. world save at (56,45); its SNES counterpart s05 is a field save. They differ in 0x0A4 (DS 41, SNES 61: bit 0x20, the Arris Dome Auxiliary Console flag written by script 0x006 obj8 fn1) besides the known history and scene bytes.",
+    "Census entries 0x00E, 0x00F&80, 0x01B and 0x01F, listed as undecoded or story, are chest bits (see reclassified_census_entries)."
+  ],
+  "limits": [
+    "Static evidence only; no converted gameplay exercises a stage-1 write yet.",
+    "Map names come from the local mcred save-editor location list (navigation labels only).",
+    "Script census: 43 SNES and 25 DS undecoded spans were raw-scanned only; native code other than the chest routines and the C3 stores was not searched."
+  ],
+  "revision": "Revised after plan review: stage 1 narrowed to stage 1a (admitted chest bits and 0x144 flags, delta only, sidecar from a story_history hop required). Inn tuple, 0x051, 0x1D3 and the fair bytes move to 1b.",
+  "stage_1a": {
+    "scope": "History-only delta. Writes only admitted chest bits and 0x144 NPC flags, OR-merged (set-only), on a return whose sidecar was written by a story_history hop. The first hop (anchor) writes no story byte. Counter, roster, joined mask, keys, primary map and every non-admitted event stay template-owned.",
+    "admitted_chests": [
+      {
+        "chest_index": 9,
+        "map": "0x1e",
+        "map_name": "Prison Torture Storage Room",
+        "tile": [
+          11,
+          6
+        ],
+        "event": "0x002",
+        "mask": "0x02",
+        "evidence": "matched native: DS prison_after_parcel->office and SNES office->office_grind (census) set 0x002&02 on both platforms"
+      },
+      {
+        "chest_index": 24,
+        "map": "0x48",
+        "map_name": "Prison Stairwells",
+        "tile": [
+          36,
+          6
+        ],
+        "event": "0x004",
+        "mask": "0x01",
+        "evidence": "matched native: same steps set 0x004&01 on both platforms"
+      },
+      {
+        "chest_index": 28,
+        "map": "0x70",
+        "map_name": "Truce Canyon",
+        "tile": [
+          17,
+          15
+        ],
+        "event": "0x004",
+        "mask": "0x10",
+        "evidence": "matched native: accessory-effect start->acquired on both platforms changes only 0x004 00->10; offline delta reproduces the counterpart exactly in both directions"
+      },
+      {
+        "chest_index": 30,
+        "map": "0x7a",
+        "map_name": "Guardia Queen's Chamber (Middle Ages)",
+        "tile": [
+          36,
+          43
+        ],
+        "event": "0x004",
+        "mask": "0x40",
+        "evidence": "converted gameplay: Cathedral checkpoint profiles copy 0x004&40 and the castle runtime showed the chest empty without award (data/rescue_treasure_evidence.json)"
+      },
+      {
+        "chest_index": 109,
+        "map": "0xd4",
+        "map_name": "Lab 16 West",
+        "tile": [
+          24,
+          37
+        ],
+        "event": "0x00E",
+        "mask": "0x20",
+        "evidence": "matched native: census future_arrival->arris_pre_guardian sets 0x00E&E0 on both platforms"
+      },
+      {
+        "chest_index": 110,
+        "map": "0xd4",
+        "map_name": "Lab 16 West",
+        "tile": [
+          13,
+          14
+        ],
+        "event": "0x00E",
+        "mask": "0x40",
+        "evidence": "as chest 109"
+      },
+      {
+        "chest_index": 111,
+        "map": "0xd4",
+        "map_name": "Lab 16 West",
+        "tile": [
+          24,
+          48
+        ],
+        "event": "0x00E",
+        "mask": "0x80",
+        "evidence": "as chest 109"
+      },
+      {
+        "chest_index": 208,
+        "map": "0x158",
+        "map_name": "Arris Dome Food Locker",
+        "tile": [
+          4,
+          4
+        ],
+        "event": "0x01B",
+        "mask": "0x01",
+        "evidence": "matched native: SNES s04->s05 and DS d06/d08->d09 set 0x01B&01"
+      },
+      {
+        "chest_index": 235,
+        "map": "0x1d4",
+        "map_name": "Guardia Queen's Tower (Middle Ages)",
+        "tile": [
+          13,
+          28
+        ],
+        "event": "0x01E",
+        "mask": "0x08",
+        "evidence": "converted gameplay: Cathedral checkpoint profiles copy 0x01E&08; native DS-derived castle control awarded once then repeat gave nothing (data/rescue_treasure_evidence.json)"
+      },
+      {
+        "chest_index": 246,
+        "map": "0x1e9",
+        "map_name": "Guardia Prison Tower",
+        "tile": [
+          13,
+          28
+        ],
+        "event": "0x01F",
+        "mask": "0x40",
+        "evidence": "matched native: census office_grind->future_arrival sets 0x01F&40 on both platforms"
+      }
+    ],
+    "admitted_flags": [
+      {
+        "index": "0x144",
+        "mask": "0x04",
+        "merge": "bitfield",
+        "class": "history",
+        "observed": [
+          "0x00",
+          "0x04"
+        ],
+        "evidence": "#/traces/truce_inn_600_npc_flags (producer traced on both ROMs; consumers only script 0x151)"
+      },
+      {
+        "index": "0x144",
+        "mask": "0x08",
+        "merge": "bitfield",
+        "class": "history",
+        "observed": [
+          "0x00",
+          "0x08"
+        ],
+        "evidence": "#/traces/truce_inn_600_npc_flags (producer traced on both ROMs; consumers only script 0x151)"
+      },
+      {
+        "index": "0x144",
+        "mask": "0x10",
+        "merge": "bitfield",
+        "class": "history",
+        "observed": [
+          "0x00",
+          "0x10"
+        ],
+        "evidence": "#/traces/truce_inn_600_npc_flags (producer traced on both ROMs; consumers only script 0x151)"
+      },
+      {
+        "index": "0x144",
+        "mask": "0x20",
+        "merge": "bitfield",
+        "class": "history",
+        "observed": [
+          "0x00",
+          "0x20"
+        ],
+        "evidence": "#/traces/truce_inn_600_npc_flags (producer traced on both ROMs; consumers only script 0x151)"
+      }
+    ],
+    "all_other_chests": "One pickup entry per remaining chest index (239 entries incl. 7 placeholders), admission nominated; changes reject.",
+    "replaced_stage0_entries": [
+      "0x002&02",
+      "0x004&01",
+      "0x004&40",
+      "0x00E&E0",
+      "0x00F&80",
+      "0x01B&01",
+      "0x01E&08",
+      "0x01F&40"
+    ],
+    "anchor_rule": "First hop (no sidecar): source and template pass the world-save test; equivalent_modulo_nominated_history (roster, joined, keys, primary tuple equal; events equal outside non-held nominated history/pickup entries; template not ahead on pickups); pickup bytes 0x001..0x020 and 0x1D3 byte-equal; admitted 0x144 bits equal. No story write.",
+    "delta_rule": "Return: sidecar story produced by a story_history profile; fork check; world-save test; stage-1 scope; template equals ancestor on pickup bytes 0x001..0x020, 0x1D3 and admitted 0x144 bits; every changed bit admitted, set-only. Write template | (source & changed & mask)."
+  },
+  "deferred_to_1b": {
+    "entries": [
+      {
+        "entries": "0x166/0x168/0x16A/0x16C inn tuple",
+        "evidence": "#/traces/inn_return_tuple",
+        "needs": "value-unit merge, tuple validation, 0x152 guard, join write"
+      },
+      {
+        "entries": "0x051 tally",
+        "evidence": "#/traces/trial_tally",
+        "needs": "value merge, join write"
+      },
+      {
+        "entries": "0x054&03, 0x055&30",
+        "evidence": "cat/candy acceptance",
+        "needs": "value merge, join write"
+      },
+      {
+        "entries": "0x1D3 bits (&04 DS-only reader)",
+        "evidence": "#/traces/script_pickups_1d3",
+        "needs": "1b admission and a pickup gameplay check"
+      },
+      {
+        "entries": "remaining 232 chest-rule entries",
+        "evidence": "#/chest_rule",
+        "needs": "runtime trace of SNES C303D7/C303F2/C304D3 or explicit risk acceptance"
+      }
+    ],
+    "join_requirements_for_1b": "Every bitfield entry set-only (template | source) and template-ahead rejected for every bitfield class, not only pickups (story_report.check_join L211-217 checks pickups only).",
+    "cost_of_deferral": "Until 1b no join exists: the first hop writes no history, so the census headline pairs stay not_equivalent (they differ in 0x051/0x054/0x055/inn) and each platform keeps its own fair, tally and inn history. An inn rest, fair choice or 0x1D3 pickup made on platform B is rejected on return (unadmitted), so a user who rests at an inn on B cannot return with the story profile until 1b."
+  },
+  "offline_simulation_1a": {
+    "method": "Scratch 1a table (10 admitted chests, 0x144&04/08/10/20, other chests nominated, everything else as stage 0); anchor rule and delta rule as in stage_1a.",
+    "anchors": [
+      {
+        "pair": "fair_pre",
+        "headline": true,
+        "direction": "snes->ds",
+        "anchor": "anchor_ok",
+        "reasons": [],
+        "join_verdict_1a": "story_equivalent"
+      },
+      {
+        "pair": "fair_pre",
+        "headline": true,
+        "direction": "ds->snes",
+        "anchor": "anchor_ok",
+        "reasons": [],
+        "join_verdict_1a": "story_equivalent"
+      },
+      {
+        "pair": "fair_check_first",
+        "headline": true,
+        "direction": "snes->ds",
+        "anchor": "anchor_ok",
+        "reasons": [],
+        "join_verdict_1a": "story_equivalent"
+      },
+      {
+        "pair": "fair_check_first",
+        "headline": true,
+        "direction": "ds->snes",
+        "anchor": "anchor_ok",
+        "reasons": [],
+        "join_verdict_1a": "story_equivalent"
+      },
+      {
+        "pair": "fair_silver_cap",
+        "headline": true,
+        "direction": "snes->ds",
+        "anchor": "anchor_ok",
+        "reasons": [],
+        "join_verdict_1a": "not_equivalent"
+      },
+      {
+        "pair": "fair_silver_cap",
+        "headline": true,
+        "direction": "ds->snes",
+        "anchor": "anchor_ok",
+        "reasons": [],
+        "join_verdict_1a": "not_equivalent"
+      },
+      {
+        "pair": "fair_silver_spent",
+        "headline": false,
+        "direction": "snes->ds",
+        "anchor": "anchor_ok",
+        "reasons": [],
+        "join_verdict_1a": "not_equivalent"
+      },
+      {
+        "pair": "fair_silver_spent",
+        "headline": false,
+        "direction": "ds->snes",
+        "anchor": "anchor_ok",
+        "reasons": [],
+        "join_verdict_1a": "not_equivalent"
+      },
+      {
+        "pair": "fair_household_entry",
+        "headline": false,
+        "direction": "snes->ds",
+        "anchor": "anchor_ok",
+        "reasons": [],
+        "join_verdict_1a": "not_equivalent"
+      },
+      {
+        "pair": "fair_household_entry",
+        "headline": false,
+        "direction": "ds->snes",
+        "anchor": "anchor_ok",
+        "reasons": [],
+        "join_verdict_1a": "not_equivalent"
+      },
+      {
+        "pair": "pre_frog_templates",
+        "headline": false,
+        "direction": "snes->ds",
+        "anchor": "rejected",
+        "reasons": [
+          "primary differs",
+          "history differs at unadmitted entries: 0x052, 0x055, 0x056, 0x1D3",
+          "pickup bytes differ: 0x004, 0x01E, 0x1D3"
+        ],
+        "join_verdict_1a": "not_equivalent"
+      },
+      {
+        "pair": "pre_frog_templates",
+        "headline": false,
+        "direction": "ds->snes",
+        "anchor": "rejected",
+        "reasons": [
+          "primary differs",
+          "template holds pickups the source lacks: 0x004&40, 0x01E&08, 0x1D3&08",
+          "history differs at unadmitted entries: 0x052, 0x055, 0x056, 0x1D3"
+        ],
+        "join_verdict_1a": "not_equivalent"
+      },
+      {
+        "pair": "post_lucca",
+        "headline": true,
+        "direction": "snes->ds",
+        "anchor": "anchor_ok",
+        "reasons": [],
+        "join_verdict_1a": "not_equivalent"
+      },
+      {
+        "pair": "post_lucca",
+        "headline": true,
+        "direction": "ds->snes",
+        "anchor": "anchor_ok",
+        "reasons": [],
+        "join_verdict_1a": "not_equivalent"
+      },
+      {
+        "pair": "lucca_l4",
+        "headline": false,
+        "direction": "snes->ds",
+        "anchor": "anchor_ok",
+        "reasons": [],
+        "join_verdict_1a": "not_equivalent"
+      },
+      {
+        "pair": "lucca_l4",
+        "headline": false,
+        "direction": "ds->snes",
+        "anchor": "anchor_ok",
+        "reasons": [],
+        "join_verdict_1a": "not_equivalent"
+      },
+      {
+        "pair": "post_organ",
+        "headline": true,
+        "direction": "snes->ds",
+        "anchor": "anchor_ok",
+        "reasons": [],
+        "join_verdict_1a": "not_equivalent"
+      },
+      {
+        "pair": "post_organ",
+        "headline": true,
+        "direction": "ds->snes",
+        "anchor": "anchor_ok",
+        "reasons": [],
+        "join_verdict_1a": "not_equivalent"
+      },
+      {
+        "pair": "post_organ_older",
+        "headline": false,
+        "direction": "snes->ds",
+        "anchor": "rejected",
+        "reasons": [
+          "primary differs",
+          "events differ outside history entries: 0x0FF",
+          "history differs at unadmitted entries: 0x052, 0x055, 0x056, 0x1D3"
+        ],
+        "join_verdict_1a": "not_equivalent"
+      },
+      {
+        "pair": "post_organ_older",
+        "headline": false,
+        "direction": "ds->snes",
+        "anchor": "rejected",
+        "reasons": [
+          "primary differs",
+          "events differ outside history entries: 0x0FF",
+          "template holds pickups the source lacks: 0x004&40, 0x01E&08, 0x1D3&08"
+        ],
+        "join_verdict_1a": "not_equivalent"
+      },
+      {
+        "pair": "post_rescue",
+        "headline": true,
+        "direction": "snes->ds",
+        "anchor": "anchor_ok",
+        "reasons": [],
+        "join_verdict_1a": "not_equivalent"
+      },
+      {
+        "pair": "post_rescue",
+        "headline": true,
+        "direction": "ds->snes",
+        "anchor": "anchor_ok",
+        "reasons": [],
+        "join_verdict_1a": "not_equivalent"
+      },
+      {
+        "pair": "post_rescue_older",
+        "headline": false,
+        "direction": "snes->ds",
+        "anchor": "rejected",
+        "reasons": [
+          "events differ outside history entries: 0x0F3",
+          "history differs at unadmitted entries: 0x052, 0x055, 0x056, 0x1D3",
+          "pickup bytes differ: 0x004, 0x01E, 0x1D3"
+        ],
+        "join_verdict_1a": "not_equivalent"
+      },
+      {
+        "pair": "post_rescue_older",
+        "headline": false,
+        "direction": "ds->snes",
+        "anchor": "rejected",
+        "reasons": [
+          "events differ outside history entries: 0x0F3",
+          "template holds pickups the source lacks: 0x004&40, 0x01E&08, 0x1D3&08",
+          "history differs at unadmitted entries: 0x052, 0x055, 0x056, 0x1D3"
+        ],
+        "join_verdict_1a": "not_equivalent"
+      },
+      {
+        "pair": "post_marle",
+        "headline": true,
+        "direction": "snes->ds",
+        "anchor": "anchor_ok",
+        "reasons": [],
+        "join_verdict_1a": "not_equivalent"
+      },
+      {
+        "pair": "post_marle",
+        "headline": true,
+        "direction": "ds->snes",
+        "anchor": "anchor_ok",
+        "reasons": [],
+        "join_verdict_1a": "not_equivalent"
+      },
+      {
+        "pair": "ko_growth_start",
+        "headline": false,
+        "direction": "snes->ds",
+        "anchor": "anchor_ok",
+        "reasons": [],
+        "join_verdict_1a": "not_equivalent"
+      },
+      {
+        "pair": "ko_growth_start",
+        "headline": false,
+        "direction": "ds->snes",
+        "anchor": "anchor_ok",
+        "reasons": [],
+        "join_verdict_1a": "not_equivalent"
+      },
+      {
+        "pair": "return_1000",
+        "headline": true,
+        "direction": "snes->ds",
+        "anchor": "anchor_ok",
+        "reasons": [],
+        "join_verdict_1a": "not_equivalent"
+      },
+      {
+        "pair": "return_1000",
+        "headline": true,
+        "direction": "ds->snes",
+        "anchor": "anchor_ok",
+        "reasons": [],
+        "join_verdict_1a": "not_equivalent"
+      },
+      {
+        "pair": "prison_before_parcel",
+        "headline": true,
+        "direction": "snes->ds",
+        "anchor": "rejected",
+        "reasons": [
+          "source fails the world-save test",
+          "template fails the world-save test",
+          "primary differs"
+        ],
+        "join_verdict_1a": "not_equivalent"
+      },
+      {
+        "pair": "prison_before_parcel",
+        "headline": true,
+        "direction": "ds->snes",
+        "anchor": "rejected",
+        "reasons": [
+          "source fails the world-save test",
+          "template fails the world-save test",
+          "primary differs"
+        ],
+        "join_verdict_1a": "not_equivalent"
+      },
+      {
+        "pair": "prison_after_parcel",
+        "headline": true,
+        "direction": "snes->ds",
+        "anchor": "rejected",
+        "reasons": [
+          "source fails the world-save test",
+          "template fails the world-save test",
+          "primary differs"
+        ],
+        "join_verdict_1a": "not_equivalent"
+      },
+      {
+        "pair": "prison_after_parcel",
+        "headline": true,
+        "direction": "ds->snes",
+        "anchor": "rejected",
+        "reasons": [
+          "source fails the world-save test",
+          "template fails the world-save test",
+          "primary differs"
+        ],
+        "join_verdict_1a": "not_equivalent"
+      },
+      {
+        "pair": "office_l5_l6",
+        "headline": true,
+        "direction": "snes->ds",
+        "anchor": "rejected",
+        "reasons": [
+          "source fails the world-save test",
+          "template fails the world-save test",
+          "events differ outside history entries: 0x190, 0x191, 0x199"
+        ],
+        "join_verdict_1a": "not_equivalent"
+      },
+      {
+        "pair": "office_l5_l6",
+        "headline": true,
+        "direction": "ds->snes",
+        "anchor": "rejected",
+        "reasons": [
+          "source fails the world-save test",
+          "template fails the world-save test",
+          "events differ outside history entries: 0x190, 0x191, 0x199"
+        ],
+        "join_verdict_1a": "not_equivalent"
+      },
+      {
+        "pair": "office_l7_l6",
+        "headline": false,
+        "direction": "snes->ds",
+        "anchor": "rejected",
+        "reasons": [
+          "source fails the world-save test",
+          "template fails the world-save test",
+          "history differs at unadmitted entries: 0x051, 0x054, 0x055, 0x166, 0x168, 0x16A, 0x16C"
+        ],
+        "join_verdict_1a": "not_equivalent"
+      },
+      {
+        "pair": "office_l7_l6",
+        "headline": false,
+        "direction": "ds->snes",
+        "anchor": "rejected",
+        "reasons": [
+          "source fails the world-save test",
+          "template fails the world-save test",
+          "history differs at unadmitted entries: 0x051, 0x054, 0x055, 0x166, 0x168, 0x16A, 0x16C"
+        ],
+        "join_verdict_1a": "not_equivalent"
+      },
+      {
+        "pair": "future_arrival",
+        "headline": true,
+        "direction": "snes->ds",
+        "anchor": "anchor_ok",
+        "reasons": [],
+        "join_verdict_1a": "not_equivalent"
+      },
+      {
+        "pair": "future_arrival",
+        "headline": true,
+        "direction": "ds->snes",
+        "anchor": "anchor_ok",
+        "reasons": [],
+        "join_verdict_1a": "not_equivalent"
+      },
+      {
+        "pair": "arris_pre_guardian",
+        "headline": true,
+        "direction": "snes->ds",
+        "anchor": "rejected",
+        "reasons": [
+          "source fails the world-save test",
+          "template fails the world-save test",
+          "primary differs"
+        ],
+        "join_verdict_1a": "not_equivalent"
+      },
+      {
+        "pair": "arris_pre_guardian",
+        "headline": true,
+        "direction": "ds->snes",
+        "anchor": "rejected",
+        "reasons": [
+          "source fails the world-save test",
+          "template fails the world-save test",
+          "primary differs"
+        ],
+        "join_verdict_1a": "not_equivalent"
+      },
+      {
+        "pair": "arris_pre_guardian_ds2",
+        "headline": false,
+        "direction": "snes->ds",
+        "anchor": "rejected",
+        "reasons": [
+          "source fails the world-save test",
+          "template fails the world-save test",
+          "primary differs"
+        ],
+        "join_verdict_1a": "not_equivalent"
+      },
+      {
+        "pair": "arris_pre_guardian_ds2",
+        "headline": false,
+        "direction": "ds->snes",
+        "anchor": "rejected",
+        "reasons": [
+          "source fails the world-save test",
+          "template fails the world-save test",
+          "primary differs"
+        ],
+        "join_verdict_1a": "not_equivalent"
+      }
+    ],
+    "anchors_summary": "Anchor passes for every census world-save pair with matched story (fair_pre, fair_check_first, fair_silver_cap/spent, fair_household_entry, post_lucca, lucca_l4, post_organ, post_rescue, post_marle, ko_growth_start, return_1000, future_arrival) in both directions; field-save, prison and older-template pairs reject. The 1a join verdict stays not_equivalent for all but fair_pre and fair_check_first.",
+    "returns": [
+      {
+        "case": "chest 28 SNES->DS->SNES",
+        "verdict": "admissible",
+        "fork": true,
+        "template_equals_ancestor_on_pickups": true,
+        "changes": [
+          [
+            "0x004",
+            "0x00",
+            "0x10",
+            "admitted"
+          ]
+        ],
+        "reasons": [],
+        "writes": [
+          [
+            "0x004",
+            "0x00",
+            "0x10"
+          ]
+        ],
+        "predicted_vs_native": []
+      },
+      {
+        "case": "chest 28 DS->SNES->DS",
+        "verdict": "admissible",
+        "fork": true,
+        "template_equals_ancestor_on_pickups": true,
+        "changes": [
+          [
+            "0x004",
+            "0x00",
+            "0x10",
+            "admitted"
+          ]
+        ],
+        "reasons": [],
+        "writes": [
+          [
+            "0x004",
+            "0x00",
+            "0x10"
+          ]
+        ],
+        "predicted_vs_native": []
+      },
+      {
+        "case": "story crossing d05->d09 onto s03",
+        "verdict": "rejected",
+        "fork": true,
+        "template_equals_ancestor_on_pickups": true,
+        "changes": [
+          [
+            "0x000",
+            "0x33",
+            "0x37",
+            "nominated"
+          ],
+          [
+            "0x00E",
+            "0x00",
+            "0xE0",
+            "admitted"
+          ],
+          [
+            "0x01B",
+            "0x00",
+            "0x01",
+            "admitted"
+          ],
+          [
+            "0x0A4",
+            "0x00",
+            "0x41",
+            "value_not_observed"
+          ],
+          [
+            "0x0EC",
+            "0x00",
+            "0x61",
+            "nominated"
+          ]
+        ],
+        "reasons": [
+          "0x000&3F is nominated only; not admitted for writing",
+          "0x0A4&61 value 0x41 was never observed natively",
+          "0x0EC&61 is nominated only; not admitted for writing"
+        ],
+        "writes": []
+      },
+      {
+        "case": "field-save source d06 onto s03",
+        "verdict": "rejected",
+        "fork": true,
+        "template_equals_ancestor_on_pickups": true,
+        "changes": [
+          [
+            "0x000",
+            "0x33",
+            "0x34",
+            "nominated"
+          ],
+          [
+            "0x00E",
+            "0x00",
+            "0xE0",
+            "admitted"
+          ],
+          [
+            "0x1CF",
+            "0x00",
+            "0x80",
+            "scene"
+          ]
+        ],
+        "reasons": [
+          "0x000&3F is nominated only; not admitted for writing",
+          "0x1CF&80 is a scene byte and is never written",
+          "source fails the world-save test"
+        ],
+        "writes": []
+      },
+      {
+        "case": "forked template s04",
+        "verdict": "rejected",
+        "fork": false,
+        "template_equals_ancestor_on_pickups": false,
+        "changes": [],
+        "reasons": [
+          "template differs from the recorded origin (fork)",
+          "template fails the world-save test"
+        ],
+        "writes": []
+      }
+    ],
+    "returns_summary": "Chest 28 deltas reproduce the native counterpart exactly in both directions; d05->d09 (counter), d06 (field save) and an s04 template (fork) reject."
+  }
+}

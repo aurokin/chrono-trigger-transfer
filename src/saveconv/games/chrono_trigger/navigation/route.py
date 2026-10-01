@@ -6,6 +6,10 @@ over (map, arrival tile) states using the ROM exit tables. Other field rooms are
 on the ROM planes as the loader leaves them (doors opened later count as closed); world
 maps use the live world grid once visited in this run. Rooms flooded live during the run
 take precedence. Nothing is cached across runs, so story changes never go stale.
+
+A ``tile`` on a world map is reached only from an arrival whose world region contains
+it, so a tile cut off on the same map (north of Guardia Forest in 600 A.D.) is reached
+through the rooms that connect the regions.
 """
 
 from __future__ import annotations
@@ -73,6 +77,7 @@ def format_chain(chain: list[Hop]) -> list[str]:
 class _Dijkstra:
     router: Router
     doors: bool
+    tile: Tile | None
     best: dict[State, int] = field(default_factory=dict[State, int])
     previous: dict[State, tuple[State | None, int]] = field(
         default_factory=dict[State, tuple[State | None, int]]
@@ -86,7 +91,7 @@ class _Dijkstra:
             cost, state = heapq.heappop(self.heap)
             if cost > self.best[state]:
                 continue
-            if state[0] == dest:
+            if state[0] == dest and self.router.reaches(dest, (state[1], state[2]), self.tile):
                 return self._chain(state, start_map)
             self._expand(state, cost)
         return None
@@ -141,9 +146,29 @@ class Router:
         return self._exits[m]
 
     def search(
-        self, start_map: int, reachable: Room, dest: int, doors: bool = False
+        self,
+        start_map: int,
+        reachable: Room,
+        dest: int,
+        doors: bool = False,
+        tile: Tile | None = None,
     ) -> list[Hop] | None:
-        return _Dijkstra(self, doors).run(start_map, reachable, dest)
+        return _Dijkstra(self, doors, tile).run(start_map, reachable, dest)
+
+    def reaches(self, m: int, start: Tile, tile: Tile | None) -> bool:
+        """Whether ``tile`` is walkable from ``start`` on a world map visited in this run.
+
+        Field maps and unvisited world maps are assumed to reach every tile.
+        """
+        world = self.worlds.get(m)
+        return tile is None or world is None or tile in distances(world, start)
+
+    def _at_goal(self, m: int, tile: Tile | None) -> bool:
+        if m not in WORLD_MAPS:
+            return True
+        _, px, py = self.driver.world_position()
+        self.worlds[m] = self.driver.world()
+        return self.reaches(m, (px >> 3, py >> 3), tile)
 
     def known_room(self, m: int, arrival: Tile, doors: bool) -> Room | None:
         room = self._explored(m, arrival)
@@ -194,12 +219,12 @@ class Router:
         arrival: Tile | None = None
         for _ in range(max_hops + 1):
             position = self.driver.state() if dry_run else settle(self.driver)
-            if position[0] == dest:
+            if position[0] == dest and self._at_goal(dest, tile):
                 return self._arrived(position, tile, dry_run, hops)
             if position[0] in WORLD_MAPS:
-                hop, arrival = self._world_hop(position[0], dest, dry_run), None
+                hop, arrival = self._world_hop(position[0], dest, tile, dry_run), None
             else:
-                hop, arrival = self._field_hop(position, arrival, dest, dry_run)
+                hop, arrival = self._field_hop(position, arrival, dest, tile, dry_run)
             hops.append(hop)
             if hop["result"] != "continue":
                 return {"result": hop["result"], "hops": hops, "inputs": self.driver.log}
@@ -225,24 +250,29 @@ class Router:
         return grid, position, reach
 
     def _field_chain(
-        self, position: Position, arrival: Tile | None, dest: int
+        self, position: Position, arrival: Tile | None, dest: int, tile: Tile | None
     ) -> tuple[list[Hop] | None, Room]:
         grid, position, reach = self._flood_live(position)
         m = position[0]
         if reach:  # an empty flood is a bad read; never remember it
             key = arrival or (position[1] >> 8, position[2] >> 8)
             self.rooms.setdefault(m, {})[key] = reach
-        chain = self.search(m, reach, dest)
+        chain = self.search(m, reach, dest, tile=tile)
         if chain is None:  # retry assuming suspected closed doors can be pushed open
             opened = replace(grid, doors=door_tiles(grid, set()))
-            chain = self.search(m, explore(opened, position[1:]), dest, doors=True)
+            chain = self.search(m, explore(opened, position[1:]), dest, True, tile)
         return chain, reach
 
     def _field_hop(
-        self, position: Position, arrival: Tile | None, dest: int, dry_run: bool
+        self,
+        position: Position,
+        arrival: Tile | None,
+        dest: int,
+        tile: Tile | None,
+        dry_run: bool,
     ) -> tuple[dict[str, object], Tile | None]:
         m = position[0]
-        chain, reach = self._field_chain(position, arrival, dest)
+        chain, reach = self._field_chain(position, arrival, dest, tile)
         if chain is None:
             return {"result": "no-route", "map": hex(m), "reachable_exits": sorted(reach)}, None
         index = chain[0][1]
@@ -263,11 +293,11 @@ class Router:
             return {"result": "unexpected-map", **info}, None
         return {"result": "continue", **info}, (target.dest_x, target.dest_y)
 
-    def _world_hop(self, m: int, dest: int, dry_run: bool) -> dict[str, object]:
+    def _world_hop(self, m: int, dest: int, tile: Tile | None, dry_run: bool) -> dict[str, object]:
         _, px, py = self.driver.world_position()
         world = self.worlds[m] = self.driver.world()
         reach = world_room(self.exits(m), world, (px >> 3, py >> 3), self.parity)
-        chain = self.search(m, reach, dest)
+        chain = self.search(m, reach, dest, tile=tile)
         if chain is None:
             return {"result": "no-route", "map": hex(m), "reachable_exits": sorted(reach)}
         index = chain[0][1]

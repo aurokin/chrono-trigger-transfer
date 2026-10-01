@@ -32,6 +32,7 @@ from saveconv.games.chrono_trigger.navigation.world import (
     HEIGHT,
     WIDTH,
     Step,
+    World,
     step_runs,
 )
 from saveconv.games.chrono_trigger.navigation.world import plan as world_plan
@@ -39,6 +40,9 @@ from saveconv.games.chrono_trigger.navigation.world import plan as world_plan
 EXIT_RESULTS = frozenset({"exit-taken", "map-change", "teleport"})
 STALL_TOLERANCE = 0x20  # raw units a run may end away from its prediction
 STOPPED_HINT = "no movement three times: dialogue, battle, cutscene or an unmodelled obstacle"
+# SNES battles zero the planes where the leader stands (seen in Truce Canyon 0x70), so a
+# failed plan is only trusted while the leader's own spot is still walkable.
+CLEARED_HINT = "the collision planes no longer hold the leader's spot: a battle or cutscene"
 
 Leaving = tuple[int, int, int]  # map, x, y the walk is leaving from
 
@@ -71,6 +75,11 @@ class _Settler:
     last: Position | None = None
     last_grid: tuple[bytes, bytes] | None = None
     waited: bool = False
+    field_world: World | None = None  # world buffers as a field map left them
+
+    def __post_init__(self) -> None:
+        if self.leaving is not None and self.leaving[0] not in WORLD_MAPS:
+            self.field_world = self.driver.world()
 
     def poll(self) -> Position | None:
         position, valid = self._read()
@@ -80,10 +89,12 @@ class _Settler:
             return self._wait(position)
         if self.leaving is not None and not self.waited:
             return self._fade_in()
-        if position[0] in WORLD_MAPS:
-            return position
+        # The DS map id switches when the exit is taken, while the world position still
+        # holds the previous walk for some frames (0x74 -> world read (51, 38), not (50, 38)).
         if self.leaving is not None and not self._on_arrival_tile(position):
             return self._wait(None)
+        if position[0] in WORLD_MAPS:
+            return position if self._world_loaded() else self._wait(position)
         return position if self._walkable(position) else self._wait(position)
 
     def _fade_in(self) -> None:
@@ -111,8 +122,15 @@ class _Settler:
         return abs(position[1] - self.leaving[1]) + abs(position[2] - self.leaving[2]) > 0x300
 
     def _on_arrival_tile(self, position: Position) -> bool:
+        """Field leaders may rest a tile off the tuple; world positions must equal it."""
         tx, ty = self.driver.arrival_tile()
-        return abs((position[1] >> 8) - tx) <= 1 and abs((position[2] >> 8) - ty) <= 1
+        slack = 0 if position[0] in WORLD_MAPS else 1
+        return abs((position[1] >> 8) - tx) <= slack and abs((position[2] >> 8) - ty) <= slack
+
+    def _world_loaded(self) -> bool:
+        """The world buffers still hold the field planes for some frames after the world
+        position is placed (DS 0x70 -> world 0x1F1: 16 frames), so wait for them to change."""
+        return self.field_world is None or self.driver.world() != self.field_world
 
     def _walkable(self, position: Position) -> bool:
         """The planes and leader must describe a walkable spot twice in a row."""
@@ -182,6 +200,9 @@ class FieldWalk:
                 return self.report("map-change", position)
             planned, moves = self._plan(grid, position)
             if moves is None:
+                _, x, y, level = position
+                if grid.passes(x, y, grid.level_at(x, y, level or 1)) is None:
+                    return self.report("stopped", position, hint=CLEARED_HINT)
                 if self._wait_for_objects(grid, position):
                     continue
                 return self.report("unreachable", position)
@@ -232,7 +253,11 @@ class FieldWalk:
             stop = self._interrupted(grid, now)
             if stop is not None:
                 return stop
-            if max(abs(now[1] - expected[0]), abs(now[2] - expected[1])) > STALL_TOLERANCE:
+            # A one-frame DS move (0x20) that never happened, as during the input lock
+            # after arrival, is within the tolerance yet must still wait like a stall.
+            idle = now[1:3] == before[1:3] and expected[:2] != before[1:3]
+            off = max(abs(now[1] - expected[0]), abs(now[2] - expected[1]))
+            if idle or off > STALL_TOLERANCE:
                 self._stall(grid, now, dx, dy)
                 return None
         return self._finish(grid, now)

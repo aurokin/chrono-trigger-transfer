@@ -5,6 +5,8 @@ y-0x70..y; each walking frame probes its leading corners (C08AB5..C08E20) and th
 must pass (C09C5C). Per tile ``i = ty * 256 + tx`` the planes hold:
 
 - ``p1[i]`` (7E30C0): bits 2-7 split shape; whole tile, diagonal (tables C09BF5) or quadrant.
+  Shape 0x1E marks ladders (Truce Canyon 0x70 column 8): the DS climbs them at the SNES
+  walking speed 0x10 instead of its own 0x20, measured live; the SNES keeps 0x10.
 - ``blk[i]`` (7E7000): P2; bit 4 touch trigger, bits 0-3 conveyor (not modelled).
 - ``blk[i + 0x40]`` (7E7040): P3; walk level in bits 0-1 (0 solid, 1/2 floors, 3 joins
   both) and bridge bit 2 for the primary part, bits 3-4 and 5 for the alternate part.
@@ -25,6 +27,8 @@ PLAN_LIMIT = 60000
 DOOR_COST = 25
 TRIGGER_COST = 2
 INFINITY = 1 << 30
+LADDER_SHAPE = 0x1E
+LADDER_SPEED = 0x10
 
 Tile = tuple[int, int]
 Point = tuple[int, int, int]  # x, y, walk level
@@ -216,10 +220,21 @@ class Grid:
             return None if self.probe(edge, up - HALF, level) else self.apply(nx, up, level)
         return None if self.probe(back, up - HALF, level) else self.apply(x, up, level)
 
-    def _vertical(self, x: int, y: int, dy: int, level: int) -> Point | None:
+    def step_speed(self, x: int, y: int, dx: int, dy: int) -> int:
+        """Units per frame of a step: a vertical step whose centre or leading edge would
+        enter a ladder tile is capped at LADDER_SPEED (DS, measured in 0x70)."""
+        if dx or self.speed <= LADDER_SPEED:
+            return self.speed
         ny = y + dy * self.speed
         edge = ny if dy > 0 else ny - HALF
-        old = edge - dy * self.speed
+        shapes = (self.p1[self.idx(x, ny)] >> 2, self.p1[self.idx(x, edge)] >> 2)
+        return LADDER_SPEED if LADDER_SHAPE in shapes else self.speed
+
+    def _vertical(self, x: int, y: int, dy: int, level: int) -> Point | None:
+        speed = self.step_speed(x, y, 0, dy)
+        ny = y + dy * speed
+        edge = ny if dy > 0 else ny - HALF
+        old = edge - dy * speed
         if self.object_hit(x, edge):
             return None
         left = self.probe(x - HALF, edge, level)
@@ -307,8 +322,20 @@ def _cell(point: Point) -> Cell:
 
 
 def lattice_frames(grid: Grid) -> int:
-    """Frames per planner move: 0x40 units (4 px)."""
+    """Frames per planner move: 0x40 units (4 px) at full walking speed."""
     return max(1, 0x40 // grid.speed)
+
+
+def _move(grid: Grid, node: Point, dx: int, dy: int, goals: Goals | None) -> tuple[Point, int, str]:
+    """One planner move of ``lattice_frames``, doubled when it ends in the node's own 4 px
+    cell: a corner slide or a slow ladder can spend a whole move there, and the search
+    would drop the result as a costlier copy of the node itself."""
+    frames = lattice_frames(grid)
+    point, used, status = simulate(grid, node, dx, dy, frames, goals)
+    if status == "ok" and _cell(point) == _cell(node):
+        point, more, status = simulate(grid, point, dx, dy, frames, goals)
+        used += more
+    return point, used, status
 
 
 @dataclass
@@ -346,11 +373,10 @@ class _Search:
         return None
 
     def _expand(self, node: Point, cost: int) -> list[Move] | None:
-        frames = lattice_frames(self.grid)
         for dx, dy in self.directions:
             if (node[0] >> 8, node[1] >> 8, dx, dy) in self.blocked:
                 continue
-            nxt, used, status = simulate(self.grid, node, dx, dy, frames, self.goals)
+            nxt, used, status = _move(self.grid, node, dx, dy, self.goals)
             if used == 0 or status == "exit":
                 continue
             if status == "goal":
@@ -400,7 +426,6 @@ def plan(
 
 def explore(grid: Grid, start: Point, limit: int = PLAN_LIMIT) -> dict[int, int]:
     """Uniform-cost flood from ``start``: {exit index: walking frames} for every exit reached."""
-    frames = lattice_frames(grid)
     best = {_cell(start): 0}
     heap = [(0, start)]
     found: dict[int, int] = {}
@@ -411,7 +436,7 @@ def explore(grid: Grid, start: Point, limit: int = PLAN_LIMIT) -> dict[int, int]
             continue
         expanded += 1
         for dx, dy in DIRS:
-            nxt, used, status = simulate(grid, node, dx, dy, frames)
+            nxt, used, status = _move(grid, node, dx, dy, None)
             if used:
                 _visit(grid, nxt, cost + used, status == "exit", best, heap, found)
     return found

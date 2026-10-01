@@ -54,6 +54,7 @@ DEST = ["################", "#..............#", "#..............#", "###########
 DOOR = ["################", "#....D........E#", "################"]
 SEALED = ["#####", "#...#", "#####"]
 WORLD = 0x1F0
+DS_GAME = 0x100000  # the fake DS game object (pointer at 0x708D4); location at +0x18
 
 
 @dataclass
@@ -82,7 +83,12 @@ class FakeEmu:
     world_frames: int = 0
     last_frames: int = 0
     dropped: int = 0  # walking frames the game swallows (input lag the model misses)
+    world_planes: tuple[bytes, bytes] = (bytes(BLOCKS_SIZE), bytes(PROPS_SIZE))
     opening: tuple[int, int] | None = None
+
+    def __post_init__(self) -> None:
+        if self.ds:
+            self.put(0x708D4, (0x2000000 + DS_GAME).to_bytes(4, "little"))
 
     @property
     def layout(self) -> live.Layout:
@@ -102,12 +108,18 @@ class FakeEmu:
         return int.from_bytes(self.memory[address : address + 2], "little")
 
     @property
+    def map_address(self) -> int:
+        return DS_GAME + 0x18 if self.ds else live.SNES.map_word
+
+    @property
     def map_id(self) -> int:
-        return self.word(self.layout.map_word)
+        return self.word(self.map_address)
 
     def enter(self, map_id: int, tx: int, ty: int) -> None:
-        self.put(self.layout.map_word, map_id.to_bytes(2, "little") + bytes([tx, ty]))
-        if map_id >= WORLD:
+        self.put(self.map_address, map_id.to_bytes(2, "little") + bytes([tx, ty]))
+        if map_id >= WORLD:  # the world buffers share memory with the field planes
+            self.put(self.layout.world_blocks, self.world_planes[0])
+            self.put(self.layout.world_props, self.world_planes[1])
             self.put(self.layout.world_xy, (tx * 8).to_bytes(2, "little"))
             self.put(self.layout.world_xy + 2, (ty * 8).to_bytes(2, "little"))
             self.put(self.layout.world_trigger, b"\xff\xff")
@@ -198,7 +210,7 @@ class FakeEmu:
         if self.world_frames % 8:
             return
         tile = (tile[0] + dx, tile[1] + dy)
-        self.put(self.layout.map_word + 2, bytes(tile))
+        self.put(self.map_address + 2, bytes(tile))
         self.put(self.layout.world_xy, (tile[0] * 8).to_bytes(2, "little"))
         self.put(self.layout.world_xy + 2, (tile[1] * 8).to_bytes(2, "little"))
         trigger = b"\x00\x00" if tile in self.world_exits else b"\xff\xff"
@@ -364,6 +376,43 @@ def test_a_stall_followed_by_a_map_change_reports_it(
     assert walk.navigate(driver, (10, 1))["result"] == "map-change"
 
 
+def test_a_one_frame_move_ignored_after_arrival_waits_out_the_input_lock(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """DS arrival in 0x70 beside its exit: right:1 taps during the lock never moved."""
+    emu = _emu(ROOM, ds=True)
+    emu.place(0xEF0, canon(14, 5)[1])
+    emu.frozen = True
+
+    def unlock(fake: FakeEmu) -> None:
+        if fake.frame > 30:
+            fake.frozen = False
+
+    emu.hooks.append(unlock)
+    emu.grids[0x11] = grid_from(HALL, 0x20)
+    emu.field_exits[(0x10, 0)] = (0x11, 2, 1)
+    driver, _ = _driver(tmp_path, monkeypatch, emu)
+    result = walk.navigate(driver, (15, 5))
+    assert result["result"] == "exit-taken" and "none:30" in driver.log
+
+
+def test_a_battle_that_clears_the_planes_is_not_reported_unreachable(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Truce Canyon's ambush: the party stops and the battle zeroes the collision planes."""
+    emu = _emu(ROOM)
+
+    def battle(fake: FakeEmu) -> None:
+        if fake.frame > 4 and not fake.frozen:
+            fake.frozen = True
+            fake.write_grid(Grid(15, 15, bytes(0x1000), bytes(0x1000), SLOPES))
+
+    emu.hooks.append(battle)
+    driver, _ = _driver(tmp_path, monkeypatch, emu)
+    result = walk.navigate(driver, (10, 1))
+    assert result["result"] == "stopped" and result["hint"] == walk.CLEARED_HINT
+
+
 def test_unreachable_goals_are_reported(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     emu = _emu(SEALED)
     driver, _ = _driver(tmp_path, monkeypatch, emu)
@@ -437,6 +486,16 @@ def test_ds_grid_defaults_masks_ignores_chests_and_derives_levels(
     assert driver.state()[3] == 2
 
 
+def test_ds_map_and_tuple_come_from_the_game_object_not_the_stale_mirror(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Waking upstairs in the Truce inn (0x75) left the 1DE100 mirror on 0x74 (14, 28)."""
+    emu = _emu(ROOM, ds=True, start=(3, 3))
+    emu.put(0x1DE100, bytes([0x74, 0, 14, 28]))
+    driver, _ = _driver(tmp_path, monkeypatch, emu)
+    assert driver.map_id() == 0x10 and driver.arrival_tile() == (3, 3)
+
+
 def test_settle_waits_out_transitions_and_gives_up(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -455,11 +514,30 @@ def test_settle_waits_out_transitions_and_gives_up(
 
 def _world_emu(ds: bool, start: tuple[int, int] = (20, 20)) -> FakeEmu:
     emu = FakeEmu(ds, {0x12: grid_from(DEST, 0x20 if ds else 0x10)})
-    emu.put(emu.layout.world_blocks, bytes(BLOCKS_SIZE))
-    emu.put(emu.layout.world_props, bytes(PROPS_SIZE))
     emu.world_exits[(31, 20 if ds else 21)] = (0x12, 2, 2)
     emu.enter(WORLD, *start)
     return emu
+
+
+def test_settle_on_a_world_map_waits_for_the_arrival_tile(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """DS reached world (50, 38) from 0x74 while the world position still read (51, 38),
+    and from 0x70 while the world buffers still held the canyon's planes."""
+    emu = _world_emu(True, start=(51, 38))
+    emu.put(emu.map_address + 2, bytes([50, 38]))
+    emu.put(emu.layout.world_props, b"\x11" * PROPS_SIZE)
+
+    def placed(fake: FakeEmu) -> None:
+        if fake.frame > 100:
+            fake.put(fake.layout.world_xy, (50 * 8).to_bytes(2, "little"))
+        if fake.frame > 140:
+            fake.put(fake.layout.world_props, fake.world_planes[1])
+
+    emu.hooks.append(placed)
+    driver, _ = _driver(tmp_path, monkeypatch, emu)
+    assert walk.settle(driver, leaving=(0x74, 0, 0)) == (WORLD, 50 << 8, 38 << 8, 0)
+    assert emu.frame > 140
 
 
 @pytest.mark.parametrize("ds", [False, True])
@@ -485,11 +563,13 @@ def test_world_exit_needs_a_completed_step_to_register(
 
 
 def _block_world(emu: FakeEmu, blocks: list[tuple[int, int]]) -> None:
-    props = bytearray(PROPS_SIZE)
+    props, grid = bytearray(PROPS_SIZE), bytearray(BLOCKS_SIZE)
     props[2] = props[3] = 0x33
-    emu.put(emu.layout.world_props, bytes(props))
     for bx, by in blocks:
-        emu.put(emu.layout.world_blocks + by * 0x60 + bx, b"\x01")
+        grid[by * 0x60 + bx] = 1
+    emu.world_planes = (bytes(grid), bytes(props))
+    emu.put(emu.layout.world_blocks, emu.world_planes[0])
+    emu.put(emu.layout.world_props, emu.world_planes[1])
 
 
 def test_stepping_off_an_exit_uses_the_first_free_direction(
@@ -526,6 +606,26 @@ def test_route_to_a_world_tile_walks_the_world(
     nav = cast(dict[str, object], result["nav"])
     assert result["result"] == "arrived" and nav["result"] == "arrived"
     assert nav["tile"] == [24, 22]
+
+
+def test_route_to_a_cut_off_world_tile_goes_through_a_connecting_room(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Like world (35, 30) north of Guardia Forest: same map, reached only via a room."""
+    _tables(monkeypatch)
+    monkeypatch.setitem(EXITS, WORLD, (Exit(30, 20, 2, 2, 0x11, 1, 1),))
+    monkeypatch.setitem(EXITS, 0x11, (Exit(14, 1, 1, 1, WORLD, 46, 20),))
+    emu = _world_emu(False)
+    _block_world(emu, [(bx, by) for bx in (20, 30) for by in range(0x40)])  # x 40-41, 60-61
+    emu.world_exits = {(31, 21): (0x11, 1, 1)}
+    emu.grids[0x11] = grid_from(HALL)
+    emu.field_exits[(0x11, 0)] = (WORLD, 46, 20)
+    driver, _ = _driver(tmp_path, monkeypatch, emu)
+    result = route_module.Router(driver, b"").route(WORLD, tile=(50, 20))
+    hops = cast(list[dict[str, object]], result["hops"])
+    assert hops[0]["chain"] == ["0x1f0#0->0x11(1,1)", "0x11#0->0x1f0(46,20)"]
+    nav = cast(dict[str, object], result["nav"])
+    assert nav["result"] == "arrived" and nav["tile"] == [50, 20]
 
 
 def test_world_nav_reports_no_entry_when_a_is_ignored(

@@ -44,6 +44,7 @@ CHECKED_FIELDS: dict[Kind, frozenset[str]] = {
             "strength_contract",
             "expected_household",
             "expected_output_sha256",
+            "sidecar",
         )
     ),
     "reload": frozenset(("id", "format", "save", "regions", "evidence")),
@@ -78,6 +79,9 @@ def _relocated_cases(path: Path, kind: Kind, local_data: Path) -> tuple[Case, ..
                 case,
                 source=replace(case.source, path=_relocate(case.source.path, local_data)),
                 template=replace(case.template, path=_relocate(case.template.path, local_data)),
+                sidecar=None
+                if case.sidecar is None
+                else replace(case.sidecar, path=_relocate(case.sidecar.path, local_data)),
             )
             for case in transport_validation.load_cases(path)
         )
@@ -101,7 +105,7 @@ def _relocated_cases(path: Path, kind: Kind, local_data: Path) -> tuple[Case, ..
 
 def _payloads(case: Case) -> tuple[Path, ...]:
     if isinstance(case, transport_validation.TransportCase):
-        return (case.source.path, case.template.path)
+        return transport_validation.payload_paths(case)
     return (case.save.path, *(region.artifact.path for region in case.regions))
 
 

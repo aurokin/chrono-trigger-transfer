@@ -8,7 +8,8 @@ from typing import cast
 
 import pytest
 
-from saveconv.core.plans.conversion_plan import ConversionPlan, PatchWrite, PlanMeta
+from saveconv.core.plans.conversion_plan import ConversionPlan, PatchWrite, PlanMeta, SidecarCapture
+from saveconv.core.sidecars.document import build_sidecar_document
 from saveconv.games.chrono_trigger import transport_validation as validation
 from saveconv.games.chrono_trigger.adapters import ds, snes
 
@@ -40,6 +41,18 @@ def _fixtures(tmp_path: Path) -> tuple[validation.Fixture, validation.Fixture]:
         path.write_bytes(payload)
         fixtures.append(validation.Fixture(path, hashlib.sha256(payload).hexdigest(), 1))
     return fixtures[0], fixtures[1]
+
+
+def _sidecar(tmp_path: Path, *, exported_slot: int = 1) -> validation.SidecarFixture:
+    """A SNES->DS export sidecar recording gold 5 exported as 0 into DS slot ``exported_slot``."""
+    meta = PlanMeta("chrono-trigger", "snes-raw", "ds-raw", "test", 1, exported_slot)
+    capture = SidecarCapture("canonical.resources.gold", 5, 0, "test")
+    payload = json.dumps(
+        build_sidecar_document(meta, (capture,), {"canonical.progress.timer": 0}).to_dict()
+    ).encode()
+    path = tmp_path / "test.sav.saveconv.sidecar.json"
+    path.write_bytes(payload)
+    return validation.SidecarFixture(path, hashlib.sha256(payload).hexdigest())
 
 
 _ZERO_TECHS = validation.TechState(learned_count=0, single_mask=0, total_tp=0, next_tech_tp=0)
@@ -93,6 +106,9 @@ def _manifest(case: validation.TransportCase) -> dict[str, object]:
         "expected_household": case.expected_household,
         "expected_output_sha256": case.expected_output_sha256,
         "ancestry": case.ancestry,
+        "sidecar": None
+        if case.sidecar is None
+        else {"path": str(case.sidecar.path), "sha256": case.sidecar.sha256},
     }
     return {
         "id": case.case_id,
@@ -282,6 +298,8 @@ def test_rejects_bad_manifest(tmp_path: Path, replacement: object, message: str)
         ("ancestry", {"direct_case": ""}, "nonempty string"),
         ("ancestry", {"direct_case": "absent"}, "opposite-direction"),
         ("ancestry", {"direct_case": "forward"}, "opposite-direction"),
+        ("sidecar", {"path": "x.json"}, "exactly these keys"),
+        ("sidecar", {"path": "x.json", "sha256": "abc"}, "hexadecimal"),
     ],
 )
 def test_rejects_invalid_case_fields(
@@ -310,18 +328,22 @@ def test_duplicate_case_and_unwritable_report(
     assert "cannot write validation report" in capsys.readouterr().out
 
 
-@pytest.mark.parametrize("input_kind", ["manifest", "source", "template"])
+@pytest.mark.parametrize("input_kind", ["manifest", "source", "template", "sidecar"])
 def test_report_cannot_overwrite_inputs(
     tmp_path: Path,
     capsys: pytest.CaptureFixture[str],
     input_kind: str,
 ) -> None:
-    case = _cases(tmp_path)[0]
+    case = replace(_cases(tmp_path)[1], sidecar=_sidecar(tmp_path), ancestry=None)
+    assert case.sidecar is not None
     manifest = tmp_path / "cases.json"
     manifest.write_text(json.dumps({"version": 1, "cases": [_manifest(case)]}))
-    target = {"manifest": manifest, "source": case.source.path, "template": case.template.path}[
-        input_kind
-    ]
+    target = {
+        "manifest": manifest,
+        "source": case.source.path,
+        "template": case.template.path,
+        "sidecar": case.sidecar.path,
+    }[input_kind]
     before = target.read_bytes()
     assert validation.main([str(manifest), "--output", str(target)]) == 1
     assert target.read_bytes() == before
@@ -445,3 +467,38 @@ def test_output_hash_expectation_is_byte_exact(tmp_path: Path) -> None:
 
     assert passed(digest)
     assert not passed("0" * 64)
+
+
+def test_declared_sidecar_is_bound_and_applied(tmp_path: Path) -> None:
+    reverse = _cases(tmp_path)[1]
+    case = replace(reverse, sidecar=_sidecar(tmp_path), ancestry=None)
+    manifest = tmp_path / "cases.json"
+    manifest.write_text(json.dumps({"version": 1, "cases": [_manifest(case)]}))
+    assert validation.load_cases(manifest) == (case,)
+    result = validation.run_case(case)
+    assert result["passed"] is True
+    assert result["sidecar"] == {
+        "binding": "applied",
+        "restorations": {"canonical.resources.gold": "restored"},
+    }
+    assert cast(dict[str, object], result["inputs"])["sidecar"] == {
+        "path": str(tmp_path / "test.sav.saveconv.sidecar.json"),
+        "sha256": cast(validation.SidecarFixture, case.sidecar).sha256,
+    }
+    assert result["output_sha256"] != validation.run_case(reverse)["output_sha256"]
+
+
+@pytest.mark.parametrize(
+    "failure, message",
+    [("hash", "SHA-256 mismatch"), ("unbound", "cannot be used: sidecar describes exported slot")],
+)
+def test_declared_sidecar_failures_fail_the_case(
+    tmp_path: Path, failure: str, message: str
+) -> None:
+    sidecar = _sidecar(tmp_path, exported_slot=0 if failure == "unbound" else 1)
+    if failure == "hash":
+        sidecar = replace(sidecar, sha256="0" * 64)
+    result = validation.run_case(replace(_cases(tmp_path)[1], sidecar=sidecar))
+    assert result["passed"] is False
+    assert message in str(result["error"])
+    assert "sidecar" not in result

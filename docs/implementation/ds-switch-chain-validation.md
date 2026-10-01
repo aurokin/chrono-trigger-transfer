@@ -119,10 +119,10 @@ segment.
   output and immediate save. Re-running conversions 2, 4 and 6 with
   `--sidecar-in` reproduced the played bytes.
 - **Checks.** All six conversions pass the offline checker
-  ([cases](../../data/ds_switch_chain_transport_cases.json)). The three
-  DS → SNES cases are byte-exact. The SNES → DS cases pin no output hash because
-  the checker reads no sidecar; without one, those outputs differ only in the
-  names, the Epoch name and the checksum. The
+  ([cases](../../data/ds_switch_chain_transport_cases.json)). All six are
+  byte-exact against the played files. The SNES → DS cases declare the previous
+  conversion's sidecar, which the checker binds as `--sidecar-in` does; without
+  it, those outputs differ only in the names, the Epoch name and the checksum. The
   [reload manifest](../../data/ds_switch_chain_reload_cases.json) has 12 fresh
   reloads and 6 initial loads. All
   [pass](../../data/ds_switch_chain_reload_validation.json): 180 of 189 regions

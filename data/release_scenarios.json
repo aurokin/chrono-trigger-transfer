@@ -508,7 +508,7 @@
         "DS-only slot bytes changed in DS play revert at the next SNES -> DS hop"
       ],
       "qualifications": [
-        "One save family, one segment type, one order starting on DS; only name captures exercised; SNES -> DS transport cases pin no output hash because the offline checker reads no sidecar."
+        "One save family, one segment type, one order starting on DS; only name captures exercised."
       ],
       "evidence": {
         "docs": [

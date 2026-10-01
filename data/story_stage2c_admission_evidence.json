@@ -1,0 +1,4136 @@
+{
+ "version": 1,
+ "date": "2026-10-01",
+ "purpose": "Stage-2c story transport plan: boundary crossings at world saves from Heckran (counter 0x51, 1000 A.D. world 0x1F0) through the Zenan Bridge (0x57) to Zombor (0x5A), both on the 600 A.D. world 0x1F1. Records the admitted masks, both-ROM producers and readers limited to them, the counter readers that separate window values, the two-way structure of the Jerky chain and the bridge, whole-slot simulations against native counterparts, the era-change location evidence, the 0x1EC decision, the guards, the code plan and the gameplay gate. Offline plan: no emulator was run, no tracked source changed, and nothing here grants write ownership.",
+ "plan": "docs/research/story-stage2c-plan.md",
+ "stage_2a_plan": "docs/research/story-stage2-plan.md",
+ "stage_2a_evidence": "data/story_stage2_admission_evidence.json",
+ "census": "data/story_transport_census_denadoro.json",
+ "admission_table": "src/saveconv/data/story_admission_table.json (version 3 today; this file proposes version 4)",
+ "admission_rule": "Native evidence only nominates. An entry is admitted for writing after a producer traced on both ROMs, or a matched native transition plus a converted gameplay acceptance that exercises it. Chest bits keep the stage-1a chest rule and stay nominated without 1b chest evidence.",
+ "sources": {
+  "snes_rom_sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9",
+  "ds_rom_sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5",
+  "script_tooling": "local-data/runtime-probe/ct021-household-static-20260930/ (snes_extract, ds_extract, snes_decode, ds_decode)",
+  "operator_semantics": "IfEventMem (op 0x16) operators from the SNES handler C06467 table: 0 ==, 1 !=, 2 >, 3 <, 4 >=, 5 <=, 6 & != 0, 7 | != 0; IfStorylineLt (op 0x18) runs its block when the counter is below the operand",
+  "builder": "local-data/runtime-probe/story-stage2c-plan-20261001/ (trace2c.py, readers2c.py, reader1ec.py, slotsim2c.py, guards2c.py, allslots.py, build_evidence.py)",
+  "map_labels": "mcred-chrono-trigger-save-editor location list (navigation labels only)"
+ },
+ "window": {
+  "definition": "world saves whose (story counter, primary world map) is (0x51, 0x1F0), (0x57, 0x1F1) or (0x5A, 0x1F1); every save of a hop must resolve to this one window",
+  "recorded_counters": [
+   "0x51",
+   "0x57",
+   "0x5A"
+  ],
+  "counters_set_inside_window_but_never_saved": [
+   "0x54 (SetStoryline in script 0x14E obj0 fn0, Truce Canyon Portal 0x071: the 600 A.D. arrival)"
+  ],
+  "counter_producers": [
+   {
+    "value": "0x5D",
+    "script": "0x22",
+    "map": [
+     "0x091"
+    ],
+    "obj_fn": "0/0"
+   },
+   {
+    "value": "0x54",
+    "script": "0x14E",
+    "map": [
+     "0x071"
+    ],
+    "obj_fn": "0/0"
+   },
+   {
+    "value": "0x4E",
+    "script": "0x1A1",
+    "map": [
+     "0x024"
+    ],
+    "obj_fn": "0/0"
+   },
+   {
+    "value": "0x51",
+    "script": "0x1AC",
+    "map": [
+     "0x02F"
+    ],
+    "obj_fn": "0/0"
+   },
+   {
+    "value": "0x5A",
+    "script": "0x1D1",
+    "map": [
+     "0x086"
+    ],
+    "obj_fn": "1/0"
+   },
+   {
+    "value": "0x57",
+    "script": "0x1D1",
+    "map": [
+     "0x086"
+    ],
+    "obj_fn": "21/3"
+   },
+   {
+    "value": "0x5A",
+    "script": "0x1D2",
+    "map": [
+     "0x087"
+    ],
+    "obj_fn": "1/0"
+   },
+   {
+    "value": "0x57",
+    "script": "0x1D2",
+    "map": [
+     "0x087"
+    ],
+    "obj_fn": "21/3"
+   }
+  ],
+  "counter_producers_identical_on_both_roms": true,
+  "constant_across_window": [
+   "roster 00 01 02 82 81 03 80 80 80",
+   "joined 0xF8",
+   "keys 0x5006 0x5007 0x5008 (Bike Key, Gate Key, Pendant)",
+   "event 0x1E0 = 0x47",
+   "DS 0x2129..0x2178: 0x2138 = 07, 0x2166 = 07, rest 0 (0x2129 = 0 at world saves)",
+   "DS 0x43A/0x43B = 0",
+   "DS join bytes 0xD5A..0xD5B 1F 03, 0x20AE 1F, 0xD6F 03, 0x20AC 08",
+   "SNES 0x803..0x815 constant",
+   "DS world mode bytes 0x204A = 5, 0x2050 = 0 on both eras"
+  ],
+  "world_saves": {
+   "snes": [
+    {
+     "label": "heckran-done",
+     "save": "s15",
+     "counter": "0x51",
+     "primary": [
+      "0x1F0",
+      44,
+      50,
+      2
+     ],
+     "secondary": [
+      "0x02F",
+      54,
+      14,
+      1
+     ],
+     "tertiary": [
+      "0x02F",
+      52,
+      33,
+      0
+     ],
+     "events": {
+      "0x0A6": "0x00",
+      "0x0A9": "0x00",
+      "0x19A": "0x40",
+      "0x004": "0x01"
+     },
+     "song_0x5AE": "0x43",
+     "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s15/frozen/heckran-done.srm#1",
+     "sha256": "ec9484568ca2c75c4f6d374fb7cd51d8d3995eecd8a3ae61d014133bda75d689",
+     "roster": "00 01 02 82 81 03 80 80 80",
+     "joined": "0xF8",
+     "keys_ds_ids": [
+      "0x5006",
+      "0x5007",
+      "0x5008"
+     ],
+     "event_0x1E0": "0x47",
+     "ds_script_block_or_snes_0x803": "00 00 a0 00 a0 01 00..."
+    },
+    {
+     "label": "zenan-pre",
+     "save": "s16",
+     "counter": "0x57",
+     "primary": [
+      "0x1F1",
+      31,
+      57,
+      2
+     ],
+     "secondary": [
+      "0x074",
+      13,
+      30,
+      0
+     ],
+     "tertiary": [
+      "0x074",
+      5,
+      23,
+      10
+     ],
+     "events": {
+      "0x0A6": "0x01",
+      "0x0A9": "0x1E",
+      "0x19A": "0x41",
+      "0x004": "0x01"
+     },
+     "song_0x5AE": "0x02",
+     "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s16/frozen/zenan-pre.srm#1",
+     "sha256": "1f8b40b2cfbe753349861212d012faa71a8e1ff532d59f8f205938aec219c9d6",
+     "roster": "00 01 02 82 81 03 80 80 80",
+     "joined": "0xF8",
+     "keys_ds_ids": [
+      "0x5006",
+      "0x5007",
+      "0x5008"
+     ],
+     "event_0x1E0": "0x47",
+     "ds_script_block_or_snes_0x803": "00 00 a0 00 a0 01 00..."
+    },
+    {
+     "label": "zombor-done",
+     "save": "s17",
+     "counter": "0x5A",
+     "primary": [
+      "0x1F1",
+      52,
+      74,
+      3
+     ],
+     "secondary": [
+      "0x08B",
+      55,
+      30,
+      0
+     ],
+     "tertiary": [
+      "0x08B",
+      56,
+      28,
+      4
+     ],
+     "events": {
+      "0x0A6": "0x01",
+      "0x0A9": "0x1E",
+      "0x19A": "0x47",
+      "0x004": "0x01"
+     },
+     "song_0x5AE": "0x02",
+     "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s17/frozen/zombor-done.srm#1",
+     "sha256": "d1f03bbd2e4cfc7d3d43371dce90d6be32b3c0f630c9197e93585047616bae20",
+     "roster": "00 01 02 82 81 03 80 80 80",
+     "joined": "0xF8",
+     "keys_ds_ids": [
+      "0x5006",
+      "0x5007",
+      "0x5008"
+     ],
+     "event_0x1E0": "0x47",
+     "ds_script_block_or_snes_0x803": "00 00 a0 00 a0 01 00..."
+    }
+   ],
+   "ds": [
+    {
+     "label": "heckran-done",
+     "save": "d19",
+     "counter": "0x51",
+     "primary": [
+      "0x1F0",
+      46,
+      53,
+      2
+     ],
+     "secondary": [
+      "0x02F",
+      54,
+      14,
+      1
+     ],
+     "tertiary": [
+      "0x02F",
+      52,
+      33,
+      0
+     ],
+     "events": {
+      "0x0A6": "0x00",
+      "0x0A9": "0x00",
+      "0x19A": "0x40",
+      "0x004": "0x01"
+     },
+     "ds_world_0x2052_0x2055": [
+      368,
+      424
+     ],
+     "ds_modes": [
+      "0x05",
+      "0x00",
+      "0x00"
+     ],
+     "ds_0x2082": "0x1E",
+     "ds_music_0xD58": "0x43",
+     "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d19/frozen/heckran-done.sav#1",
+     "sha256": "b52abf4df1ee37b0436f1db516d5a6886b7eeae2f5844e5b8abcba988ada704a",
+     "roster": "00 01 02 82 81 03 80 80 80",
+     "joined": "0xF8",
+     "keys_ds_ids": [
+      "0x5006",
+      "0x5007",
+      "0x5008"
+     ],
+     "event_0x1E0": "0x47",
+     "ds_script_block_or_snes_0x803": "0x2138 = 07, 0x2166 = 07, rest 0"
+    },
+    {
+     "label": "zenan-pre",
+     "save": "d20",
+     "counter": "0x57",
+     "primary": [
+      "0x1F1",
+      33,
+      57,
+      0
+     ],
+     "secondary": [
+      "0x087",
+      63,
+      9,
+      2
+     ],
+     "tertiary": [
+      "0x087",
+      62,
+      9,
+      2
+     ],
+     "events": {
+      "0x0A6": "0x01",
+      "0x0A9": "0x1E",
+      "0x19A": "0x41",
+      "0x004": "0x81"
+     },
+     "ds_world_0x2052_0x2055": [
+      264,
+      456
+     ],
+     "ds_modes": [
+      "0x05",
+      "0x00",
+      "0x00"
+     ],
+     "ds_0x2082": "0x02",
+     "ds_music_0xD58": "0x45",
+     "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d20/frozen/zenan-pre.sav#1",
+     "sha256": "cf04a1f847d9ece50c73d338ee2449a2ea9cc52698a09844a7d99a80bc7f4a2a",
+     "roster": "00 01 02 82 81 03 80 80 80",
+     "joined": "0xF8",
+     "keys_ds_ids": [
+      "0x5006",
+      "0x5007",
+      "0x5008"
+     ],
+     "event_0x1E0": "0x47",
+     "ds_script_block_or_snes_0x803": "0x2138 = 07, 0x2166 = 07, rest 0"
+    },
+    {
+     "label": "zombor-done",
+     "save": "d21",
+     "counter": "0x5A",
+     "primary": [
+      "0x1F1",
+      31,
+      65,
+      1
+     ],
+     "secondary": [
+      "0x087",
+      0,
+      9,
+      3
+     ],
+     "tertiary": [
+      "0x087",
+      62,
+      9,
+      2
+     ],
+     "events": {
+      "0x0A6": "0x01",
+      "0x0A9": "0x1E",
+      "0x19A": "0x47",
+      "0x004": "0x81"
+     },
+     "ds_world_0x2052_0x2055": [
+      248,
+      520
+     ],
+     "ds_modes": [
+      "0x05",
+      "0x00",
+      "0x00"
+     ],
+     "ds_0x2082": "0x02",
+     "ds_music_0xD58": "0x0C",
+     "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d21/frozen/zombor-done.sav#1",
+     "sha256": "543e28216277fbeca1d17c434f3c97738015982217a5faa9f4ebc28f5e67cec6",
+     "roster": "00 01 02 82 81 03 80 80 80",
+     "joined": "0xF8",
+     "keys_ds_ids": [
+      "0x5006",
+      "0x5007",
+      "0x5008"
+     ],
+     "event_0x1E0": "0x47",
+     "ds_script_block_or_snes_0x803": "0x2138 = 07, 0x2166 = 07, rest 0"
+    }
+   ]
+  },
+  "field_saves_adjacent": {
+   "heckran-pre (0x4E, Heckran Cave save point)": {
+    "snes": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s13/frozen/heckran-pre.srm",
+    "ds": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d16/frozen/heckran-pre.sav"
+   }
+  }
+ },
+ "native_steps": {
+  "snes": [
+   {
+    "from": "heckran-done",
+    "to": "zenan-pre",
+    "events": {
+     "0x000": "51->57",
+     "0x0A6": "00->01",
+     "0x0A9": "00->1E",
+     "0x19A": "40->41",
+     "0x166..0x16C": "inn tuple 00->75/27/0C/01 (SNES rested at an inn; nominated history)",
+     "0x1EE": "scratch"
+    }
+   },
+   {
+    "from": "zenan-pre",
+    "to": "zombor-done",
+    "events": {
+     "0x000": "57->5A",
+     "0x19A": "41->47",
+     "0x1EE": "scratch"
+    }
+   }
+  ],
+  "ds": [
+   {
+    "from": "heckran-done",
+    "to": "zenan-pre",
+    "events": {
+     "0x000": "51->57",
+     "0x004": "01->81 (chest 31, Guardia Kitchen 600 A.D.; nominated pickup)",
+     "0x0A6": "00->01",
+     "0x0A9": "00->1E",
+     "0x19A": "40->41",
+     "0x1EE": "scratch"
+    }
+   },
+   {
+    "from": "zenan-pre",
+    "to": "zombor-done",
+    "events": {
+     "0x000": "57->5A",
+     "0x19A": "41->47",
+     "0x1EE": "scratch"
+    }
+   }
+  ],
+  "shared_after_route_history": "identical: 0x000, 0x0A6&01, 0x0A9&1E, 0x19A&01 at Zenan; 0x000, 0x19A&06 at Zombor"
+ },
+ "script_traces": {
+  "method": "Every object function of every script on both ROMs decoded; accesses (set, clear, test, read, write, absolute 7F0000/table 0x3D-0x3E reads) on the admitted masks compared by kind, bits, script and object function. Undecoded spans raw-scanned for 65/66 on the admitted masks, 16 tests of these indices or 0x000, and 5A/18 with values 0x4E..0x5D.",
+  "per_mask": {
+   "0x0A6&01": {
+    "snes_sites": 5,
+    "ds_sites": 5,
+    "identical": true,
+    "snes_only": [],
+    "ds_only": [],
+    "site_counts": [
+     [
+      "setbit",
+      "0x01",
+      "0x14E",
+      "1/7",
+      1
+     ],
+     [
+      "setbit",
+      "0x01",
+      "0x1C",
+      "25/1",
+      1
+     ],
+     [
+      "test op6 01",
+      "0x01",
+      "0x11B",
+      "0/1",
+      1
+     ],
+     [
+      "test op6 01",
+      "0x01",
+      "0x11B",
+      "18/0",
+      1
+     ],
+     [
+      "test op6 01",
+      "0x01",
+      "0x11B",
+      "19/0",
+      1
+     ]
+    ]
+   },
+   "0x0A9&1E": {
+    "snes_sites": 43,
+    "ds_sites": 43,
+    "identical": true,
+    "snes_only": [],
+    "ds_only": [],
+    "site_counts": [
+     [
+      "setbit",
+      "0x02",
+      "0xF0",
+      "16/0",
+      1
+     ],
+     [
+      "setbit",
+      "0x04",
+      "0x1D1",
+      "13/1",
+      1
+     ],
+     [
+      "setbit",
+      "0x04",
+      "0x1D2",
+      "13/1",
+      1
+     ],
+     [
+      "setbit",
+      "0x08",
+      "0xF3",
+      "10/1",
+      1
+     ],
+     [
+      "setbit",
+      "0x10",
+      "0xF0",
+      "15/0",
+      1
+     ],
+     [
+      "test op6 02",
+      "0x02",
+      "0xF0",
+      "16/0",
+      1
+     ],
+     [
+      "test op6 04",
+      "0x04",
+      "0xF3",
+      "10/1",
+      1
+     ],
+     [
+      "test op6 08",
+      "0x08",
+      "0xF0",
+      "15/0",
+      1
+     ],
+     [
+      "test op6 08",
+      "0x08",
+      "0xF3",
+      "10/1",
+      1
+     ],
+     [
+      "test op6 08",
+      "0x08",
+      "0xF3",
+      "11/1",
+      1
+     ],
+     [
+      "test op6 08",
+      "0x08",
+      "0xF3",
+      "12/1",
+      1
+     ],
+     [
+      "test op6 08",
+      "0x08",
+      "0xF3",
+      "13/1",
+      1
+     ],
+     [
+      "test op6 10",
+      "0x10",
+      "0x1D1",
+      "0/0",
+      1
+     ],
+     [
+      "test op6 10",
+      "0x10",
+      "0x1D1",
+      "1/0",
+      1
+     ],
+     [
+      "test op6 10",
+      "0x10",
+      "0x1D1",
+      "13/0",
+      1
+     ],
+     [
+      "test op6 10",
+      "0x10",
+      "0x1D1",
+      "13/1",
+      1
+     ],
+     [
+      "test op6 10",
+      "0x10",
+      "0x1D1",
+      "14/0",
+      1
+     ],
+     [
+      "test op6 10",
+      "0x10",
+      "0x1D1",
+      "14/1",
+      1
+     ],
+     [
+      "test op6 10",
+      "0x10",
+      "0x1D1",
+      "15/0",
+      1
+     ],
+     [
+      "test op6 10",
+      "0x10",
+      "0x1D1",
+      "15/1",
+      1
+     ],
+     [
+      "test op6 10",
+      "0x10",
+      "0x1D1",
+      "16/0",
+      1
+     ],
+     [
+      "test op6 10",
+      "0x10",
+      "0x1D1",
+      "17/0",
+      1
+     ],
+     [
+      "test op6 10",
+      "0x10",
+      "0x1D1",
+      "17/1",
+      1
+     ],
+     [
+      "test op6 10",
+      "0x10",
+      "0x1D1",
+      "18/0",
+      1
+     ],
+     [
+      "test op6 10",
+      "0x10",
+      "0x1D1",
+      "18/1",
+      1
+     ],
+     [
+      "test op6 10",
+      "0x10",
+      "0x1D1",
+      "21/0",
+      1
+     ],
+     [
+      "test op6 10",
+      "0x10",
+      "0x1D1",
+      "21/1",
+      1
+     ],
+     [
+      "test op6 10",
+      "0x10",
+      "0x1D2",
+      "0/0",
+      1
+     ],
+     [
+      "test op6 10",
+      "0x10",
+      "0x1D2",
+      "1/0",
+      1
+     ],
+     [
+      "test op6 10",
+      "0x10",
+      "0x1D2",
+      "13/0",
+      1
+     ],
+     [
+      "test op6 10",
+      "0x10",
+      "0x1D2",
+      "13/1",
+      1
+     ],
+     [
+      "test op6 10",
+      "0x10",
+      "0x1D2",
+      "14/0",
+      1
+     ],
+     [
+      "test op6 10",
+      "0x10",
+      "0x1D2",
+      "14/1",
+      1
+     ],
+     [
+      "test op6 10",
+      "0x10",
+      "0x1D2",
+      "15/0",
+      1
+     ],
+     [
+      "test op6 10",
+      "0x10",
+      "0x1D2",
+      "15/1",
+      1
+     ],
+     [
+      "test op6 10",
+      "0x10",
+      "0x1D2",
+      "16/0",
+      1
+     ],
+     [
+      "test op6 10",
+      "0x10",
+      "0x1D2",
+      "17/0",
+      1
+     ],
+     [
+      "test op6 10",
+      "0x10",
+      "0x1D2",
+      "17/1",
+      1
+     ],
+     [
+      "test op6 10",
+      "0x10",
+      "0x1D2",
+      "18/0",
+      1
+     ],
+     [
+      "test op6 10",
+      "0x10",
+      "0x1D2",
+      "18/1",
+      1
+     ],
+     [
+      "test op6 10",
+      "0x10",
+      "0x1D2",
+      "21/0",
+      1
+     ],
+     [
+      "test op6 10",
+      "0x10",
+      "0x1D2",
+      "21/1",
+      1
+     ],
+     [
+      "test op6 10",
+      "0x10",
+      "0xF0",
+      "15/0",
+      1
+     ]
+    ]
+   },
+   "0x19A&07": {
+    "snes_sites": 32,
+    "ds_sites": 32,
+    "identical": true,
+    "snes_only": [],
+    "ds_only": [],
+    "site_counts": [
+     [
+      "setbit",
+      "0x01",
+      "0x1D1",
+      "13/1",
+      1
+     ],
+     [
+      "setbit",
+      "0x01",
+      "0x1D2",
+      "13/1",
+      1
+     ],
+     [
+      "setbit",
+      "0x02",
+      "0x1D1",
+      "1/0",
+      1
+     ],
+     [
+      "setbit",
+      "0x02",
+      "0x1D2",
+      "1/0",
+      1
+     ],
+     [
+      "setbit",
+      "0x04",
+      "0x1D1",
+      "1/0",
+      1
+     ],
+     [
+      "setbit",
+      "0x04",
+      "0x1D2",
+      "1/0",
+      1
+     ],
+     [
+      "test op6 01",
+      "0x01",
+      "0x1D1",
+      "13/1",
+      1
+     ],
+     [
+      "test op6 01",
+      "0x01",
+      "0x1D2",
+      "13/1",
+      1
+     ],
+     [
+      "test op6 02",
+      "0x02",
+      "0x1D1",
+      "1/0",
+      1
+     ],
+     [
+      "test op6 02",
+      "0x02",
+      "0x1D1",
+      "10/0",
+      1
+     ],
+     [
+      "test op6 02",
+      "0x02",
+      "0x1D1",
+      "19/0",
+      1
+     ],
+     [
+      "test op6 02",
+      "0x02",
+      "0x1D1",
+      "20/0",
+      1
+     ],
+     [
+      "test op6 02",
+      "0x02",
+      "0x1D1",
+      "21/0",
+      1
+     ],
+     [
+      "test op6 02",
+      "0x02",
+      "0x1D1",
+      "22/0",
+      1
+     ],
+     [
+      "test op6 02",
+      "0x02",
+      "0x1D1",
+      "23/0",
+      1
+     ],
+     [
+      "test op6 02",
+      "0x02",
+      "0x1D2",
+      "1/0",
+      1
+     ],
+     [
+      "test op6 02",
+      "0x02",
+      "0x1D2",
+      "10/0",
+      1
+     ],
+     [
+      "test op6 02",
+      "0x02",
+      "0x1D2",
+      "19/0",
+      1
+     ],
+     [
+      "test op6 02",
+      "0x02",
+      "0x1D2",
+      "20/0",
+      1
+     ],
+     [
+      "test op6 02",
+      "0x02",
+      "0x1D2",
+      "21/0",
+      1
+     ],
+     [
+      "test op6 02",
+      "0x02",
+      "0x1D2",
+      "22/0",
+      1
+     ],
+     [
+      "test op6 02",
+      "0x02",
+      "0x1D2",
+      "23/0",
+      1
+     ],
+     [
+      "test op6 04",
+      "0x04",
+      "0x1D1",
+      "1/0",
+      1
+     ],
+     [
+      "test op6 04",
+      "0x04",
+      "0x1D1",
+      "10/0",
+      1
+     ],
+     [
+      "test op6 04",
+      "0x04",
+      "0x1D1",
+      "21/0",
+      1
+     ],
+     [
+      "test op6 04",
+      "0x04",
+      "0x1D1",
+      "22/0",
+      1
+     ],
+     [
+      "test op6 04",
+      "0x04",
+      "0x1D1",
+      "23/0",
+      1
+     ],
+     [
+      "test op6 04",
+      "0x04",
+      "0x1D2",
+      "1/0",
+      1
+     ],
+     [
+      "test op6 04",
+      "0x04",
+      "0x1D2",
+      "10/0",
+      1
+     ],
+     [
+      "test op6 04",
+      "0x04",
+      "0x1D2",
+      "21/0",
+      1
+     ],
+     [
+      "test op6 04",
+      "0x04",
+      "0x1D2",
+      "22/0",
+      1
+     ],
+     [
+      "test op6 04",
+      "0x04",
+      "0x1D2",
+      "23/0",
+      1
+     ]
+    ]
+   },
+   "0x004&80": {
+    "snes_sites": 0,
+    "ds_sites": 0,
+    "identical": true,
+    "snes_only": [],
+    "ds_only": [],
+    "site_counts": []
+   }
+  },
+  "writers_snes": {
+   "0x0A6&01": [
+    {
+     "kind": "setbit",
+     "bits": "0x01",
+     "script": "0x1C",
+     "locs": [
+      "0x008"
+     ],
+     "objfn": "25/1",
+     "offset": "0xb7b",
+     "bytes": "65 00 a6"
+    },
+    {
+     "kind": "setbit",
+     "bits": "0x01",
+     "script": "0x14E",
+     "locs": [
+      "0x071"
+     ],
+     "objfn": "1/7",
+     "offset": "0x47b",
+     "bytes": "65 00 a6"
+    }
+   ],
+   "0x0A9&1E": [
+    {
+     "kind": "setbit",
+     "bits": "0x10",
+     "script": "0xF0",
+     "locs": [
+      "0x078"
+     ],
+     "objfn": "15/0",
+     "offset": "0x9e8",
+     "bytes": "65 04 a9"
+    },
+    {
+     "kind": "setbit",
+     "bits": "0x02",
+     "script": "0xF0",
+     "locs": [
+      "0x078"
+     ],
+     "objfn": "16/0",
+     "offset": "0xa60",
+     "bytes": "65 01 a9"
+    },
+    {
+     "kind": "setbit",
+     "bits": "0x08",
+     "script": "0xF3",
+     "locs": [
+      "0x07B"
+     ],
+     "objfn": "10/1",
+     "offset": "0x4a6",
+     "bytes": "65 03 a9"
+    },
+    {
+     "kind": "setbit",
+     "bits": "0x04",
+     "script": "0x1D1",
+     "locs": [
+      "0x086"
+     ],
+     "objfn": "13/1",
+     "offset": "0x7e9",
+     "bytes": "65 02 a9"
+    },
+    {
+     "kind": "setbit",
+     "bits": "0x04",
+     "script": "0x1D2",
+     "locs": [
+      "0x087"
+     ],
+     "objfn": "13/1",
+     "offset": "0x7e9",
+     "bytes": "65 02 a9"
+    }
+   ],
+   "0x19A&07": [
+    {
+     "kind": "setbit",
+     "bits": "0x04",
+     "script": "0x1D1",
+     "locs": [
+      "0x086"
+     ],
+     "objfn": "1/0",
+     "offset": "0x4dd",
+     "bytes": "65 82 9a"
+    },
+    {
+     "kind": "setbit",
+     "bits": "0x02",
+     "script": "0x1D1",
+     "locs": [
+      "0x086"
+     ],
+     "objfn": "1/0",
+     "offset": "0x4fd",
+     "bytes": "65 81 9a"
+    },
+    {
+     "kind": "setbit",
+     "bits": "0x01",
+     "script": "0x1D1",
+     "locs": [
+      "0x086"
+     ],
+     "objfn": "13/1",
+     "offset": "0x7d5",
+     "bytes": "65 80 9a"
+    },
+    {
+     "kind": "setbit",
+     "bits": "0x04",
+     "script": "0x1D2",
+     "locs": [
+      "0x087"
+     ],
+     "objfn": "1/0",
+     "offset": "0x4dd",
+     "bytes": "65 82 9a"
+    },
+    {
+     "kind": "setbit",
+     "bits": "0x02",
+     "script": "0x1D2",
+     "locs": [
+      "0x087"
+     ],
+     "objfn": "1/0",
+     "offset": "0x4fd",
+     "bytes": "65 81 9a"
+    },
+    {
+     "kind": "setbit",
+     "bits": "0x01",
+     "script": "0x1D2",
+     "locs": [
+      "0x087"
+     ],
+     "objfn": "13/1",
+     "offset": "0x7d5",
+     "bytes": "65 80 9a"
+    }
+   ],
+   "0x004&80": []
+  },
+  "involved_scripts": [
+   "0x1C",
+   "0x22",
+   "0xF0",
+   "0xF3",
+   "0x11B",
+   "0x14E",
+   "0x1A1",
+   "0x1AC",
+   "0x1D1",
+   "0x1D2"
+  ],
+  "undecoded_spans_with_raw_hits": {
+   "snes": [
+    {
+     "script": "0x1",
+     "locs": [
+      "0x0D0"
+     ],
+     "span": "0x3DD..0x49B",
+     "objfn": "12/0",
+     "error": "unknown",
+     "raw_hits": [
+      [
+       "0x46c",
+       "16 04 02 48 04"
+      ]
+     ]
+    },
+    {
+     "script": "0x1C",
+     "locs": [
+      "0x008"
+     ],
+     "span": "0x403..0x475",
+     "objfn": "1/0",
+     "error": "unknown",
+     "raw_hits": [
+      [
+       "0x446",
+       "16 00 27 03 23"
+      ],
+      [
+       "0x468",
+       "5a 5a"
+      ]
+     ]
+    },
+    {
+     "script": "0x1C",
+     "locs": [
+      "0x008"
+     ],
+     "span": "0x62B..0x69E",
+     "objfn": "11/1",
+     "error": "unknown",
+     "raw_hits": []
+    },
+    {
+     "script": "0x25",
+     "locs": [
+      "0x0A3"
+     ],
+     "span": "0x3A1..0x477",
+     "objfn": "0/0",
+     "error": "unknown",
+     "raw_hits": [
+      [
+       "0x3a9",
+       "16 00 84 00 c9"
+      ]
+     ]
+    },
+    {
+     "script": "0x3A",
+     "locs": [
+      "0x133"
+     ],
+     "span": "0x181..0x30B",
+     "objfn": "0/0",
+     "error": "unknown",
+     "raw_hits": [
+      [
+       "0x1ca",
+       "16 00 a8 00 70"
+      ]
+     ]
+    },
+    {
+     "script": "0x59",
+     "locs": [
+      "0x057"
+     ],
+     "span": "0xC1..0x272",
+     "objfn": "0/0",
+     "error": "unknown",
+     "raw_hits": [
+      [
+       "0xed",
+       "5a 5a"
+      ],
+      [
+       "0xf1",
+       "5a 5a"
+      ]
+     ]
+    },
+    {
+     "script": "0x11B",
+     "locs": [
+      "0x1D0"
+     ],
+     "span": "0x13D9..0x1437",
+     "objfn": "31/1",
+     "error": "unknown",
+     "raw_hits": []
+    },
+    {
+     "script": "0x11B",
+     "locs": [
+      "0x1D0"
+     ],
+     "span": "0x1518..0x1580",
+     "objfn": "33/1",
+     "error": "unknown",
+     "raw_hits": []
+    },
+    {
+     "script": "0x14E",
+     "locs": [
+      "0x071"
+     ],
+     "span": "0x221..0x3AC",
+     "objfn": "0/0",
+     "error": "unknown",
+     "raw_hits": [
+      [
+       "0x254",
+       "5a 54"
+      ]
+     ]
+    }
+   ],
+   "ds": [
+    {
+     "script": "0x126",
+     "locs": [],
+     "span": "0x441..0x6BC",
+     "objfn": "8/0",
+     "error": "overrun",
+     "raw_hits": [
+      [
+       "0x4ce",
+       "18 4f"
+      ]
+     ]
+    }
+   ]
+  },
+  "raw_hit_dispositions": {
+   "snes 0x1C 0x468 \"5a 5a\"": "operand: DS decodes the same function as 65 00 5a (SetEventBit 0x05A&01) then 5a 27 (SetStoryline 0x27)",
+   "snes 0x59 0xED/0xF1 \"5a 5a\"": "operand bytes of DrawGeometry (fe 01 37 37 1a 1a 37 37 5a 5a ...) on the DS decode",
+   "snes 0x14E 0x254 \"5a 54\"": "real SetStoryline 0x54; the DS decodes the function fully and has the same site",
+   "other hits": "tests of 0x000 against 0x27, 0x84, 0xA8 and of 0x004&02 or 0x4F thresholds: they do not separate 0x51/0x57/0x5A"
+  },
+  "script_sha256": {
+   "snes:0x1C": "96b629cfdee29ae80fbfe1c1e3261de820d7f6ae2cc7dcb153ff462d3616eaea",
+   "snes:0x22": "1a7b307ee4fed877e0404c8d40f30ec608ed4571d8a75c755801219dfb5977f8",
+   "snes:0xF0": "16a522c5dea543d573bdc214f404b3d97e5610869daa4d0b049618e6a115a536",
+   "snes:0xF3": "acac6f07d397c5fe90e3daf8f66cb99f6a9420662013f714d006d289715fc8b6",
+   "snes:0x11B": "871ec5bb33c9914cb46a92fefe1bc710b4b3bf1b9b5f859f7f87616a01c98bf6",
+   "snes:0x14E": "8c83fff0738780148e02f90ed107d0af9a73c4fa586259ebb705bcc274047dae",
+   "snes:0x1A1": "dd566c2e55b9831d96c69431cb04547d7bb10a3eb4cdb2637a37cdf58ea01520",
+   "snes:0x1AC": "2450f1653038a5225088f494fd68063e034ac538e6be1474967f8480d808af14",
+   "snes:0x1D1": "9dd78e87a892362eb4718d3221a9b148c62f6795ed5298c097c3e3dc85c70d63",
+   "snes:0x1D2": "9dd78e87a892362eb4718d3221a9b148c62f6795ed5298c097c3e3dc85c70d63",
+   "ds:0x1C": "a6e33412bbe0f62879af5ce2a25e3b050e8c8084224eec3fb71a0c384b92107b",
+   "ds:0x22": "98a21298ca037b9abcb124b19093d158bcb1839456a74fe95063742bdddca787",
+   "ds:0xF0": "62aae0e182650594179c2751651bde63cd6d3260c7990cbdba3b7e43a3dc4a39",
+   "ds:0xF3": "99d516539c2987be4d69b8ea1beacd0ff987417894778fa8200bed4ecbd5022f",
+   "ds:0x11B": "cdb14f4ed8a8396cb38289e630983c7c7a4ded27a4dd4ffa927404a5df5eee41",
+   "ds:0x14E": "4ba9da54738b3fb9c72e85671c229b038cfbde86b5b5584219d7216120534ea2",
+   "ds:0x1A1": "a6c291d8537bcf67548290f35e27a32126612a30cadbbb0668e102fb3360bc68",
+   "ds:0x1AC": "afec6b544477adbe75f597b74c8036db55a31c885d59d4821b9e679f944673e1",
+   "ds:0x1D1": "131ae31ceb4d80be6df81037cf750e3299366c9a9d4087978d081e4763e80960",
+   "ds:0x1D2": "a7f92848f916e95df3f36c589a13894fe5ca6b9dcbc0865659fb041e76bd28a6"
+  },
+  "static_structure": {
+   "0x0A9&04": "set by the Knight Captain fallback path (0x1D1/0x1D2 obj13 fn1 @0x7E9) on the first talk, before the Jerky",
+   "0x0A9&08": "set by the cook (0xF3 obj10 fn1 @0x4A6) only when 0x0A9&04 is set and the counter is at least 0x54",
+   "0x0A9&10": "set in the throne room (0xF0 obj15 fn0 @0x9E8) with AddItem 0xDB (Jerky) only when 0x0A9&08 is set and &10 clear",
+   "0x0A9&02": "set by the throne-room scene (0xF0 obj16 fn0 @0xA60) at counter >= 0x54; not shown to be mandatory",
+   "counter_0x57": "the captain (obj13 fn1) runs the give branch only when 0x0A9&10 is set and the counter is below 0x57: on Yes, RemoveItem 0xDB (Jerky) and obj21 fn3 sets the counter to 0x57",
+   "0x19A&01": "Gold Helm reward: offered by obj13 fn1 only when 0x57 <= counter < 0x5A and &01 is clear; Yes runs AddItem 0x80 and sets &01. Optional: a public-corpus slot at 0xD6 holds 0x19A&06 without &01",
+   "0x19A&06 and counter_0x5A": "obj1 fn0 sets the counter to 0x5A first, then &04 after the first bridge fights and &02 after the second, then starts the Zombor battle; a 0x5A save with &06 partial is a mid-sequence state",
+   "0x0A6&01": "set by the Telepod Exhibit (0x1C obj25 fn1, map 0x008) and the Truce Canyon Portal (0x14E obj1 fn7, map 0x071); read three times by the End of Time script 0x11B (the Truce Canyon pillar)",
+   "jerky": "SNES 0xDB / DS 0x500C: granted at 0x0A9&10, removed at counter 0x57; never held at a window save; the only native or corpus holder is a 0xD6 corpus slot"
+  }
+ },
+ "story_counter_readers": {
+  "selection": "IfStorylineLt and IfEventMem 0x000 tests whose outcome differs among 0x51, 0x57 and 0x5A, plus every GetStoryline",
+  "window_readers": [
+   [
+    "0x150",
+    "IfStorylineLt 0x54",
+    [
+     true,
+     false,
+     false
+    ],
+    [
+     "0x073"
+    ],
+    4
+   ],
+   [
+    "0x1D1",
+    "IfStorylineLt 0x54",
+    [
+     true,
+     false,
+     false
+    ],
+    [
+     "0x086"
+    ],
+    1
+   ],
+   [
+    "0x1D1",
+    "IfStorylineLt 0x57",
+    [
+     true,
+     false,
+     false
+    ],
+    [
+     "0x086"
+    ],
+    5
+   ],
+   [
+    "0x1D1",
+    "IfStorylineLt 0x5A",
+    [
+     true,
+     true,
+     false
+    ],
+    [
+     "0x086"
+    ],
+    9
+   ],
+   [
+    "0x1D2",
+    "IfStorylineLt 0x54",
+    [
+     true,
+     false,
+     false
+    ],
+    [
+     "0x087"
+    ],
+    1
+   ],
+   [
+    "0x1D2",
+    "IfStorylineLt 0x57",
+    [
+     true,
+     false,
+     false
+    ],
+    [
+     "0x087"
+    ],
+    5
+   ],
+   [
+    "0x1D2",
+    "IfStorylineLt 0x5A",
+    [
+     true,
+     true,
+     false
+    ],
+    [
+     "0x087"
+    ],
+    9
+   ],
+   [
+    "0x74",
+    "test op5 51",
+    [
+     true,
+     false,
+     false
+    ],
+    [
+     "0x077"
+    ],
+    8
+   ],
+   [
+    "0x8",
+    "test op3 54",
+    [
+     true,
+     false,
+     false
+    ],
+    [
+     "0x00B"
+    ],
+    1
+   ],
+   [
+    "0x8",
+    "test op4 54",
+    [
+     false,
+     true,
+     true
+    ],
+    [
+     "0x00B"
+    ],
+    1
+   ],
+   [
+    "0x9",
+    "test op3 54",
+    [
+     true,
+     false,
+     false
+    ],
+    [
+     "0x052"
+    ],
+    1
+   ],
+   [
+    "0x9",
+    "test op4 54",
+    [
+     false,
+     true,
+     true
+    ],
+    [
+     "0x052"
+    ],
+    1
+   ],
+   [
+    "0xF0",
+    "IfStorylineLt 0x54",
+    [
+     true,
+     false,
+     false
+    ],
+    [
+     "0x078"
+    ],
+    19
+   ],
+   [
+    "0xF1",
+    "IfStorylineLt 0x54",
+    [
+     true,
+     false,
+     false
+    ],
+    [
+     "0x079"
+    ],
+    5
+   ],
+   [
+    "0xF2",
+    "IfStorylineLt 0x54",
+    [
+     true,
+     false,
+     false
+    ],
+    [
+     "0x07A"
+    ],
+    3
+   ],
+   [
+    "0xF3",
+    "IfStorylineLt 0x54",
+    [
+     true,
+     false,
+     false
+    ],
+    [
+     "0x07B"
+    ],
+    20
+   ],
+   [
+    "0xF4",
+    "IfStorylineLt 0x54",
+    [
+     true,
+     false,
+     false
+    ],
+    [
+     "0x07C"
+    ],
+    15
+   ]
+  ],
+  "window_readers_identical_on_both_roms": true,
+  "getstoryline": [
+   [
+    "0x14E",
+    [
+     "0x071"
+    ],
+    1
+   ],
+   [
+    "0x15B",
+    [
+     "0x0E2"
+    ],
+    1
+   ],
+   [
+    "0x169",
+    [
+     "0x10F"
+    ],
+    1
+   ],
+   [
+    "0x16B",
+    [
+     "0x110"
+    ],
+    1
+   ],
+   [
+    "0x16C",
+    [
+     "0x111"
+    ],
+    1
+   ],
+   [
+    "0x16E",
+    [
+     "0x113"
+    ],
+    1
+   ],
+   [
+    "0x172",
+    [
+     "0x117"
+    ],
+    1
+   ],
+   [
+    "0x17E",
+    [
+     "0x127"
+    ],
+    1
+   ],
+   [
+    "0x192",
+    [
+     "0x1A8"
+    ],
+    1
+   ],
+   [
+    "0x193",
+    [
+     "0x1A9"
+    ],
+    2
+   ]
+  ],
+  "getstoryline_ds_only": "script 0x11B obj33 fn1 (End of Time): a decoder artifact. The DS listing reads ac 55 c1 8b as 6E-operand + GetStoryline; the same bytes stand at the same place in the SNES function, whose span is undecoded. The two ROMs hold identical bytes there",
+  "consequence": "every window reader is in Guardia Castle 600 A.D. (0x078-0x07C), Truce Smithy 0x073, Guardia Forest 600 A.D. 0x077, the Zenan Bridge maps 0x086/0x087 or the Ending Selector (unreachable); the gate checks the castle and bridge branches"
+ },
+ "whole_slot_simulations": {
+  "method": "Convert the native source with the current source_inventory profile onto the other platform's save (CLI, --sidecar off; SNES templates as all-slot copies), apply the proposed crossing writes (0x000 and the admitted masks 0x0A6&01, 0x0A9&1E, 0x19A&07 with the value merge, the three tuples, the DS world copies; no key write), then diff every slot byte against the native counterpart. Unadmitted changes (inn tuple, chest 31) are not written. Script: slotsim2c.py.",
+  "cases": [
+   {
+    "case": "2c-snes-to-ds-51-5A",
+    "direction": "snes-to-ds",
+    "source": "s17",
+    "template": "d19",
+    "ancestor": "s15",
+    "native_counterpart": "d21",
+    "note": "Heckran -> Zombor in one conversion; counterpart d21 (world save)",
+    "crossing_writes": [
+     {
+      "offset": "0x228",
+      "len": 1,
+      "what": "event 0x000"
+     },
+     {
+      "offset": "0x2ce",
+      "len": 1,
+      "what": "event 0x0A6"
+     },
+     {
+      "offset": "0x2d1",
+      "len": 1,
+      "what": "event 0x0A9"
+     },
+     {
+      "offset": "0x3c2",
+      "len": 1,
+      "what": "event 0x19A"
+     },
+     {
+      "offset": "0x428",
+      "len": 5,
+      "what": "location tuple 0"
+     },
+     {
+      "offset": "0x42e",
+      "len": 5,
+      "what": "location tuple 1"
+     },
+     {
+      "offset": "0x434",
+      "len": 5,
+      "what": "location tuple 2"
+     },
+     {
+      "offset": "0x2052",
+      "len": 4,
+      "what": "DS world copies"
+     }
+    ],
+    "differences_vs_native": [
+     {
+      "region": "checksum",
+      "class": "derived",
+      "bytes": 2,
+      "first": "0x0",
+      "last": "0x1",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "DS locals",
+      "class": "template",
+      "bytes": 15,
+      "first": "0x3a",
+      "last": "0x58",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "events",
+      "class": "story/history",
+      "bytes": 2,
+      "first": "0x22c",
+      "last": "0x416",
+      "written_by_crossing": 0,
+      "events": [
+       "0x004:01/81",
+       "0x1EE:01/41"
+      ]
+     },
+     {
+      "region": "location",
+      "class": "story",
+      "bytes": 11,
+      "first": "0x42a",
+      "last": "0x438",
+      "written_by_crossing": 11,
+      "events": []
+     },
+     {
+      "region": "tails/battle cursor",
+      "class": "template",
+      "bytes": 4,
+      "first": "0x43d",
+      "last": "0x443",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "characters",
+      "class": "player",
+      "bytes": 97,
+      "first": "0x464",
+      "last": "0x628",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "inventory",
+      "class": "player",
+      "bytes": 24,
+      "first": "0x704",
+      "last": "0xb22",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "techs",
+      "class": "player",
+      "bytes": 1,
+      "first": "0xc7c",
+      "last": "0xc7c",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "names",
+      "class": "player",
+      "bytes": 64,
+      "first": "0xc98",
+      "last": "0xd01",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "epoch name+",
+      "class": "player",
+      "bytes": 10,
+      "first": "0xd08",
+      "last": "0xd11",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "unclassified",
+      "class": "?",
+      "bytes": 2,
+      "first": "0xd42",
+      "last": "0x2082",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "money",
+      "class": "player",
+      "bytes": 2,
+      "first": "0xd44",
+      "last": "0xd45",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "timer",
+      "class": "player",
+      "bytes": 2,
+      "first": "0xd4c",
+      "last": "0xd4d",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "battle RNG",
+      "class": "template (re-save)",
+      "bytes": 1,
+      "first": "0xd57",
+      "last": "0xd57",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "music",
+      "class": "template",
+      "bytes": 1,
+      "first": "0xd58",
+      "last": "0xd58",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "minimap",
+      "class": "template",
+      "bytes": 3,
+      "first": "0xfba",
+      "last": "0xfce",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "world copies",
+      "class": "story (derived)",
+      "bytes": 3,
+      "first": "0x2052",
+      "last": "0x2054",
+      "written_by_crossing": 3,
+      "events": []
+     },
+     {
+      "region": "area registry",
+      "class": "template",
+      "bytes": 1,
+      "first": "0x209f",
+      "last": "0x209f",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "item registry",
+      "class": "template",
+      "bytes": 3,
+      "first": "0x20de",
+      "last": "0x20f1",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "bestiary",
+      "class": "template",
+      "bytes": 4,
+      "first": "0x20fc",
+      "last": "0x210f",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "timer mirror",
+      "class": "player",
+      "bytes": 2,
+      "first": "0x21e8",
+      "last": "0x21e9",
+      "written_by_crossing": 0,
+      "events": []
+     }
+    ]
+   },
+   {
+    "case": "2c-ds-to-snes-51-5A",
+    "direction": "ds-to-snes",
+    "source": "d21",
+    "template": "S15all",
+    "ancestor": "d19",
+    "native_counterpart": "s17",
+    "note": "Heckran -> Zombor in one conversion; counterpart s17 (world save)",
+    "crossing_writes": [
+     {
+      "offset": "0x603",
+      "len": 1,
+      "what": "event 0x000"
+     },
+     {
+      "offset": "0x6a9",
+      "len": 1,
+      "what": "event 0x0A6"
+     },
+     {
+      "offset": "0x6ac",
+      "len": 1,
+      "what": "event 0x0A9"
+     },
+     {
+      "offset": "0x79d",
+      "len": 1,
+      "what": "event 0x19A"
+     },
+     {
+      "offset": "0x5f3",
+      "len": 5,
+      "what": "location tuple 0"
+     },
+     {
+      "offset": "0x5f8",
+      "len": 5,
+      "what": "location tuple 1"
+     },
+     {
+      "offset": "0x5fd",
+      "len": 5,
+      "what": "location tuple 2"
+     }
+    ],
+    "differences_vs_native": [
+     {
+      "region": "inventory",
+      "class": "player",
+      "bytes": 39,
+      "first": "0x0",
+      "last": "0x116",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "characters",
+      "class": "player",
+      "bytes": 97,
+      "first": "0x203",
+      "last": "0x37f",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "techs",
+      "class": "player",
+      "bytes": 1,
+      "first": "0x444",
+      "last": "0x444",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "unclassified",
+      "class": "?",
+      "bytes": 1,
+      "first": "0x589",
+      "last": "0x589",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "RNG",
+      "class": "template (re-save)",
+      "bytes": 1,
+      "first": "0x5ad",
+      "last": "0x5ad",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "song",
+      "class": "template",
+      "bytes": 1,
+      "first": "0x5ae",
+      "last": "0x5ae",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "names",
+      "class": "player",
+      "bytes": 8,
+      "first": "0x5b0",
+      "last": "0x5be",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "gold",
+      "class": "player",
+      "bytes": 2,
+      "first": "0x5e0",
+      "last": "0x5e1",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "time",
+      "class": "player",
+      "bytes": 5,
+      "first": "0x5e3",
+      "last": "0x5e7",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "location",
+      "class": "story",
+      "bytes": 11,
+      "first": "0x5f5",
+      "last": "0x601",
+      "written_by_crossing": 11,
+      "events": []
+     },
+     {
+      "region": "events",
+      "class": "story/history",
+      "bytes": 5,
+      "first": "0x769",
+      "last": "0x7f1",
+      "written_by_crossing": 0,
+      "events": [
+       "0x166:00/75",
+       "0x168:00/27",
+       "0x16A:00/0C",
+       "0x16C:00/01",
+       "0x1EE:01/41"
+      ]
+     },
+     {
+      "region": "battle cursor",
+      "class": "template",
+      "bytes": 2,
+      "first": "0x832",
+      "last": "0x833",
+      "written_by_crossing": 0,
+      "events": []
+     }
+    ]
+   },
+   {
+    "case": "2c-snes-to-ds-51-57",
+    "direction": "snes-to-ds",
+    "source": "s16",
+    "template": "d19",
+    "ancestor": "s15",
+    "native_counterpart": "d20",
+    "note": "Heckran -> Zenan pre; SNES leg rested at the Truce Inn (0x166..0x16C, not admitted: a real return rejects under D5)",
+    "crossing_writes": [
+     {
+      "offset": "0x228",
+      "len": 1,
+      "what": "event 0x000"
+     },
+     {
+      "offset": "0x2ce",
+      "len": 1,
+      "what": "event 0x0A6"
+     },
+     {
+      "offset": "0x2d1",
+      "len": 1,
+      "what": "event 0x0A9"
+     },
+     {
+      "offset": "0x3c2",
+      "len": 1,
+      "what": "event 0x19A"
+     },
+     {
+      "offset": "0x428",
+      "len": 5,
+      "what": "location tuple 0"
+     },
+     {
+      "offset": "0x42e",
+      "len": 5,
+      "what": "location tuple 1"
+     },
+     {
+      "offset": "0x434",
+      "len": 5,
+      "what": "location tuple 2"
+     },
+     {
+      "offset": "0x2052",
+      "len": 4,
+      "what": "DS world copies"
+     }
+    ],
+    "differences_vs_native": [
+     {
+      "region": "checksum",
+      "class": "derived",
+      "bytes": 2,
+      "first": "0x0",
+      "last": "0x1",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "DS locals",
+      "class": "template",
+      "bytes": 5,
+      "first": "0x28",
+      "last": "0x226",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "events",
+      "class": "story/history",
+      "bytes": 2,
+      "first": "0x22c",
+      "last": "0x416",
+      "written_by_crossing": 0,
+      "events": [
+       "0x004:01/81",
+       "0x1EE:01/00"
+      ]
+     },
+     {
+      "region": "location",
+      "class": "story",
+      "bytes": 10,
+      "first": "0x42a",
+      "last": "0x438",
+      "written_by_crossing": 10,
+      "events": []
+     },
+     {
+      "region": "characters",
+      "class": "player",
+      "bytes": 81,
+      "first": "0x464",
+      "last": "0x617",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "inventory",
+      "class": "player",
+      "bytes": 26,
+      "first": "0x704",
+      "last": "0xb26",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "techs",
+      "class": "player",
+      "bytes": 1,
+      "first": "0xc7c",
+      "last": "0xc7c",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "names",
+      "class": "player",
+      "bytes": 64,
+      "first": "0xc98",
+      "last": "0xd01",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "epoch name+",
+      "class": "player",
+      "bytes": 10,
+      "first": "0xd08",
+      "last": "0xd11",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "unclassified",
+      "class": "?",
+      "bytes": 2,
+      "first": "0xd42",
+      "last": "0x2082",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "money",
+      "class": "player",
+      "bytes": 2,
+      "first": "0xd44",
+      "last": "0xd45",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "timer",
+      "class": "player",
+      "bytes": 2,
+      "first": "0xd4c",
+      "last": "0xd4d",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "battle RNG",
+      "class": "template (re-save)",
+      "bytes": 1,
+      "first": "0xd57",
+      "last": "0xd57",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "music",
+      "class": "template",
+      "bytes": 1,
+      "first": "0xd58",
+      "last": "0xd58",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "minimap",
+      "class": "template",
+      "bytes": 3,
+      "first": "0xfba",
+      "last": "0xfce",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "world copies",
+      "class": "story (derived)",
+      "bytes": 2,
+      "first": "0x2052",
+      "last": "0x2053",
+      "written_by_crossing": 2,
+      "events": []
+     },
+     {
+      "region": "area registry",
+      "class": "template",
+      "bytes": 1,
+      "first": "0x209f",
+      "last": "0x209f",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "item registry",
+      "class": "template",
+      "bytes": 3,
+      "first": "0x20de",
+      "last": "0x20f1",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "bestiary",
+      "class": "template",
+      "bytes": 1,
+      "first": "0x20fc",
+      "last": "0x20fc",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "timer mirror",
+      "class": "player",
+      "bytes": 2,
+      "first": "0x21e8",
+      "last": "0x21e9",
+      "written_by_crossing": 0,
+      "events": []
+     }
+    ]
+   },
+   {
+    "case": "2c-ds-to-snes-51-57",
+    "direction": "ds-to-snes",
+    "source": "d20",
+    "template": "S15all",
+    "ancestor": "d19",
+    "native_counterpart": "s16",
+    "note": "Heckran -> Zenan pre; DS leg opened chest 31 (0x004&80, nominated: a real return rejects under D5)",
+    "crossing_writes": [
+     {
+      "offset": "0x603",
+      "len": 1,
+      "what": "event 0x000"
+     },
+     {
+      "offset": "0x6a9",
+      "len": 1,
+      "what": "event 0x0A6"
+     },
+     {
+      "offset": "0x6ac",
+      "len": 1,
+      "what": "event 0x0A9"
+     },
+     {
+      "offset": "0x79d",
+      "len": 1,
+      "what": "event 0x19A"
+     },
+     {
+      "offset": "0x5f3",
+      "len": 5,
+      "what": "location tuple 0"
+     },
+     {
+      "offset": "0x5f8",
+      "len": 5,
+      "what": "location tuple 1"
+     },
+     {
+      "offset": "0x5fd",
+      "len": 5,
+      "what": "location tuple 2"
+     }
+    ],
+    "differences_vs_native": [
+     {
+      "region": "inventory",
+      "class": "player",
+      "bytes": 30,
+      "first": "0x2",
+      "last": "0x116",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "characters",
+      "class": "player",
+      "bytes": 81,
+      "first": "0x203",
+      "last": "0x36c",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "techs",
+      "class": "player",
+      "bytes": 1,
+      "first": "0x444",
+      "last": "0x444",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "unclassified",
+      "class": "?",
+      "bytes": 1,
+      "first": "0x589",
+      "last": "0x589",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "RNG",
+      "class": "template (re-save)",
+      "bytes": 1,
+      "first": "0x5ad",
+      "last": "0x5ad",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "song",
+      "class": "template",
+      "bytes": 1,
+      "first": "0x5ae",
+      "last": "0x5ae",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "names",
+      "class": "player",
+      "bytes": 8,
+      "first": "0x5b0",
+      "last": "0x5be",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "gold",
+      "class": "player",
+      "bytes": 2,
+      "first": "0x5e0",
+      "last": "0x5e1",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "time",
+      "class": "player",
+      "bytes": 4,
+      "first": "0x5e3",
+      "last": "0x5e6",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "location",
+      "class": "story",
+      "bytes": 10,
+      "first": "0x5f5",
+      "last": "0x601",
+      "written_by_crossing": 10,
+      "events": []
+     },
+     {
+      "region": "events",
+      "class": "story/history",
+      "bytes": 5,
+      "first": "0x769",
+      "last": "0x7f1",
+      "written_by_crossing": 0,
+      "events": [
+       "0x166:00/75",
+       "0x168:00/27",
+       "0x16A:00/0C",
+       "0x16C:00/01",
+       "0x1EE:01/44"
+      ]
+     }
+    ]
+   },
+   {
+    "case": "2c-snes-to-ds-57-5A",
+    "direction": "snes-to-ds",
+    "source": "s17",
+    "template": "d20",
+    "ancestor": "s16",
+    "native_counterpart": "d21",
+    "note": "Zenan pre -> Zombor; counterpart d21",
+    "crossing_writes": [
+     {
+      "offset": "0x228",
+      "len": 1,
+      "what": "event 0x000"
+     },
+     {
+      "offset": "0x3c2",
+      "len": 1,
+      "what": "event 0x19A"
+     },
+     {
+      "offset": "0x428",
+      "len": 5,
+      "what": "location tuple 0"
+     },
+     {
+      "offset": "0x42e",
+      "len": 5,
+      "what": "location tuple 1"
+     },
+     {
+      "offset": "0x434",
+      "len": 5,
+      "what": "location tuple 2"
+     },
+     {
+      "offset": "0x2052",
+      "len": 4,
+      "what": "DS world copies"
+     }
+    ],
+    "differences_vs_native": [
+     {
+      "region": "checksum",
+      "class": "derived",
+      "bytes": 2,
+      "first": "0x0",
+      "last": "0x1",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "DS locals",
+      "class": "template",
+      "bytes": 18,
+      "first": "0x28",
+      "last": "0x226",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "events",
+      "class": "story/history",
+      "bytes": 1,
+      "first": "0x416",
+      "last": "0x416",
+      "written_by_crossing": 0,
+      "events": [
+       "0x1EE:00/41"
+      ]
+     },
+     {
+      "region": "location",
+      "class": "story",
+      "bytes": 11,
+      "first": "0x42a",
+      "last": "0x438",
+      "written_by_crossing": 11,
+      "events": []
+     },
+     {
+      "region": "tails/battle cursor",
+      "class": "template",
+      "bytes": 4,
+      "first": "0x43d",
+      "last": "0x443",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "characters",
+      "class": "player",
+      "bytes": 97,
+      "first": "0x464",
+      "last": "0x628",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "inventory",
+      "class": "player",
+      "bytes": 24,
+      "first": "0x704",
+      "last": "0xb22",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "techs",
+      "class": "player",
+      "bytes": 1,
+      "first": "0xc7c",
+      "last": "0xc7c",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "names",
+      "class": "player",
+      "bytes": 64,
+      "first": "0xc98",
+      "last": "0xd01",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "epoch name+",
+      "class": "player",
+      "bytes": 10,
+      "first": "0xd08",
+      "last": "0xd11",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "unclassified",
+      "class": "?",
+      "bytes": 1,
+      "first": "0xd42",
+      "last": "0xd42",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "money",
+      "class": "player",
+      "bytes": 2,
+      "first": "0xd44",
+      "last": "0xd45",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "timer",
+      "class": "player",
+      "bytes": 2,
+      "first": "0xd4c",
+      "last": "0xd4d",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "battle RNG",
+      "class": "template (re-save)",
+      "bytes": 1,
+      "first": "0xd57",
+      "last": "0xd57",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "music",
+      "class": "template",
+      "bytes": 1,
+      "first": "0xd58",
+      "last": "0xd58",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "world copies",
+      "class": "story (derived)",
+      "bytes": 3,
+      "first": "0x2052",
+      "last": "0x2054",
+      "written_by_crossing": 3,
+      "events": []
+     },
+     {
+      "region": "bestiary",
+      "class": "template",
+      "bytes": 3,
+      "first": "0x20fe",
+      "last": "0x210f",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "timer mirror",
+      "class": "player",
+      "bytes": 2,
+      "first": "0x21e8",
+      "last": "0x21e9",
+      "written_by_crossing": 0,
+      "events": []
+     }
+    ]
+   },
+   {
+    "case": "2c-ds-to-snes-57-5A",
+    "direction": "ds-to-snes",
+    "source": "d21",
+    "template": "S16all",
+    "ancestor": "d20",
+    "native_counterpart": "s17",
+    "note": "Zenan pre -> Zombor; counterpart s17",
+    "crossing_writes": [
+     {
+      "offset": "0x603",
+      "len": 1,
+      "what": "event 0x000"
+     },
+     {
+      "offset": "0x79d",
+      "len": 1,
+      "what": "event 0x19A"
+     },
+     {
+      "offset": "0x5f3",
+      "len": 5,
+      "what": "location tuple 0"
+     },
+     {
+      "offset": "0x5f8",
+      "len": 5,
+      "what": "location tuple 1"
+     },
+     {
+      "offset": "0x5fd",
+      "len": 5,
+      "what": "location tuple 2"
+     }
+    ],
+    "differences_vs_native": [
+     {
+      "region": "inventory",
+      "class": "player",
+      "bytes": 39,
+      "first": "0x0",
+      "last": "0x116",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "characters",
+      "class": "player",
+      "bytes": 97,
+      "first": "0x203",
+      "last": "0x37f",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "techs",
+      "class": "player",
+      "bytes": 1,
+      "first": "0x444",
+      "last": "0x444",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "RNG",
+      "class": "template (re-save)",
+      "bytes": 1,
+      "first": "0x5ad",
+      "last": "0x5ad",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "names",
+      "class": "player",
+      "bytes": 8,
+      "first": "0x5b0",
+      "last": "0x5be",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "gold",
+      "class": "player",
+      "bytes": 2,
+      "first": "0x5e0",
+      "last": "0x5e1",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "time",
+      "class": "player",
+      "bytes": 5,
+      "first": "0x5e3",
+      "last": "0x5e7",
+      "written_by_crossing": 0,
+      "events": []
+     },
+     {
+      "region": "location",
+      "class": "story",
+      "bytes": 11,
+      "first": "0x5f5",
+      "last": "0x601",
+      "written_by_crossing": 11,
+      "events": []
+     },
+     {
+      "region": "events",
+      "class": "story/history",
+      "bytes": 1,
+      "first": "0x7f1",
+      "last": "0x7f1",
+      "written_by_crossing": 0,
+      "events": [
+       "0x1EE:44/41"
+      ]
+     },
+     {
+      "region": "battle cursor",
+      "class": "template",
+      "bytes": 2,
+      "first": "0x832",
+      "last": "0x833",
+      "written_by_crossing": 0,
+      "events": []
+     }
+    ]
+   }
+  ],
+  "summary": "In all six cases the written events, tuples and DS world copies leave no story difference except route history (inn tuple on the SNES route, chest 31 on the DS route) and 0x1EE. Every other difference is player state or template-owned: DS locals, music 0xD58, minimap, area/item registries, bestiary, battle cursor, RNG, SNES song 0x5AE, battle-start settings SNES 0x589 / DS 0xD42, and DS 0x2082 (world-map current song). No difference is unclassified. The real converter would reject the 51->57 and 51->5A natives (D5 on the inn tuple or chest 31; D4 on the diverged Factory chests)."
+ },
+ "location_evidence": {
+  "exit_table": "SNES exit records (bank E5): Zenan Bridge 0x087 east (63,6..13) -> 0x1F1 (31,56) and west (0,7..12) -> 0x1F1 (31,65); Truce Inn 0x074 (13,30) -> (50,38); Sandorino 0x08B (55,30) -> (36,71); Denadoro Entrance 0x091 -> (53,73)",
+  "heckran_vortex": "no exit record from Heckran Cave to the world: script 0x1AC obj3 fn1 ChangeLocation 0x1F0 (55,50) on both ROMs (SNES e0 f0 05 37 32, DS e0 f0 01 02 37 32)",
+  "native_saves_at_exits": "d21 at (31,65) with secondary (0x087,0,9,3): the west exit. d20 at (33,57) two tiles from the east exit, secondary (0x087,63,9,2). No SNES Zenan exit save exists (s16 left the inn, s17 Sandorino)",
+  "era_change": "the primary map id is written from the source tuple, so the world map follows the source era. DS 0x2052..0x2055 = primary X*8, Y*8 on both eras (d19, d20, d21, d22); DS mode bytes 0x204A = 5, 0x2050 = 0 on both eras. Template-owned bytes that follow the era natively: SNES 0x5AE and DS 0xD58 (current song: 0x43 at Heckran, 0x02/0x45 in 600 A.D.), DS 0x2082, DS minimap, area registry and saved locals",
+  "secondary_readers": "unchanged from 2a: only DS map-number checks against 0x81, 0x198, 0x1B7 and 0x1F0-0x1F8 read the secondary before the next field entry; window natives hold 0x02F, 0x074, 0x087, 0x08B"
+ },
+ "ds_0x2082": {
+  "status": "offline static trace of the US DS ROM by a delegated reviewer; not checked at runtime",
+  "mapping": "the serializer copies 0x52 bytes from the world-map struct at RAM 0x020FCBD8 to slot 0x204A (call 0x0202CE5C..0x0202CE68, routine 0x0202D22C; loader 0x0202D8E8..0x0202D8F4 the other way). Byte +0x38 is copied at 0x0202D334/0x0202D338, so slot 0x2082 = RAM 0x020FCC10. Slot 0x2083 (+0x39) is never copied (pad residue)",
+  "meaning": "world-map current-music byte (the song id last requested on the world map). Inferred from its writers and its only reader",
+  "writers": "overlay 2 world bridge 0x02101370 copies world WRAM $02AE into the struct (0x02101538); $02AE is written by six overlay-2 sites (0x02107084, 0x0210FFEC, 0x02110020, 0x0211020C, 0x021103F4, 0x02110880) and overlay 5 0x0213756C, each together with a play-song command; 0x0210FF30 picks $29AE (slot 0xD58) when event 0x1ED is set, otherwise a per-region table",
+  "readers": "the bridge 0x0210173C copies the struct back to $02AE on world-map entry (0x02101952); the only reader of $02AE is the music controller 0x0211054C (object 0x02110320), which compares it with the region song and, on a mismatch, fades out, waits 0x3C frames and plays the region song",
+  "consequence_for_2c": "a stale 1000 A.D. value on a 600 A.D. world save should make the controller fade and play the 600 A.D. song: cosmetic (inferred). Template-owned; the gate records the music on reload",
+  "not_confirmed": [
+   "whether 0x0210FF30 runs at world-map init before any compare (dispatcher 0x02109FA8 not mapped)",
+   "whether field scripts reach $02AE through generic memory opcodes",
+   "song names; why prison and Heckran saves hold 0x01"
+  ]
+ },
+ "event_0x1EC": {
+  "decision": "exclude from the story record like 0x1EE: never written, never compared, never a reason to reject; the template value stays",
+  "script_writers": "none on either ROM (decoded spans and a raw scan of undecoded spans)",
+  "engine_writers": "SNES battle code C1813F (01, lost) and C1817A (00) at the end of Battle_Main; DS battle writer not traced",
+  "script_readers": [
+   {
+    "plat": "snes",
+    "script": "0x6f",
+    "locs": [
+     "0x6"
+    ],
+    "objfn": [
+     [
+      0,
+      0
+     ]
+    ],
+    "fn": [
+     "0x121",
+     "0x1bb"
+    ],
+    "offset": "0x16c",
+    "bytes": "16 ec 01 80 13",
+    "battle_before": "0x154"
+   },
+   {
+    "plat": "snes",
+    "script": "0xcc",
+    "locs": [
+     "0x14c"
+    ],
+    "objfn": [
+     [
+      10,
+      3
+     ],
+     [
+      10,
+      4
+     ],
+     [
+      10,
+      5
+     ]
+    ],
+    "fn": [
+     "0x2d7",
+     "0x37e"
+    ],
+    "offset": "0x32f",
+    "bytes": "16 ec 00 80 08",
+    "battle_before": null
+   },
+   {
+    "plat": "snes",
+    "script": "0xcc",
+    "locs": [
+     "0x14c"
+    ],
+    "objfn": [
+     [
+      10,
+      3
+     ],
+     [
+      10,
+      4
+     ],
+     [
+      10,
+      5
+     ]
+    ],
+    "fn": [
+     "0x2d7",
+     "0x37e"
+    ],
+    "offset": "0x35c",
+    "bytes": "16 ec 00 80 04",
+    "battle_before": null
+   },
+   {
+    "plat": "snes",
+    "script": "0xd5",
+    "locs": [
+     "0x169"
+    ],
+    "objfn": [
+     [
+      8,
+      1
+     ]
+    ],
+    "fn": [
+     "0x278",
+     "0x32c"
+    ],
+    "offset": "0x2e1",
+    "bytes": "16 ec 00 80 03",
+    "battle_before": null
+   },
+   {
+    "plat": "snes",
+    "script": "0xfd",
+    "locs": [
+     "0xac"
+    ],
+    "objfn": [
+     [
+      9,
+      1
+     ]
+    ],
+    "fn": [
+     "0x4e9",
+     "0x701"
+    ],
+    "offset": "0x589",
+    "bytes": "48 ec 01 7f 19",
+    "battle_before": "0x583"
+   },
+   {
+    "plat": "snes",
+    "script": "0x11c",
+    "locs": [
+     "0x1d1"
+    ],
+    "objfn": [
+     [
+      0,
+      3
+     ]
+    ],
+    "fn": [
+     "0x2c8",
+     "0x390"
+    ],
+    "offset": "0x2d2",
+    "bytes": "48 ec 01 7f 15",
+    "battle_before": "0x2cf"
+   },
+   {
+    "plat": "snes",
+    "script": "0x11e",
+    "locs": [
+     "0x1d3"
+    ],
+    "objfn": [
+     [
+      0,
+      3
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      0,
+      5
+     ]
+    ],
+    "fn": [
+     "0x3ec",
+     "0x4af"
+    ],
+    "offset": "0x41a",
+    "bytes": "48 ec 01 7f 0b",
+    "battle_before": "0x417"
+   },
+   {
+    "plat": "snes",
+    "script": "0x11e",
+    "locs": [
+     "0x1d3"
+    ],
+    "objfn": [
+     [
+      10,
+      0
+     ]
+    ],
+    "fn": [
+     "0xf77",
+     "0x103f"
+    ],
+    "offset": "0xfb8",
+    "bytes": "48 ec 01 7f 0b",
+    "battle_before": "0xfb5"
+   },
+   {
+    "plat": "snes",
+    "script": "0x126",
+    "locs": [
+     "0x1db"
+    ],
+    "objfn": [
+     [
+      8,
+      0
+     ]
+    ],
+    "fn": [
+     "0x447",
+     "0x687"
+    ],
+    "offset": "0x4d8",
+    "bytes": "48 ec 01 7f 06",
+    "battle_before": "0x4d5"
+   },
+   {
+    "plat": "snes",
+    "script": "0x12a",
+    "locs": [
+     "0x1df"
+    ],
+    "objfn": [
+     [
+      0,
+      0
+     ]
+    ],
+    "fn": [
+     "0x161",
+     "0x1bf"
+    ],
+    "offset": "0x190",
+    "bytes": "48 ec 01 7f 06",
+    "battle_before": "0x18d"
+   },
+   {
+    "plat": "ds",
+    "script": "0x6f",
+    "locs": [],
+    "objfn": [
+     [
+      0,
+      0
+     ]
+    ],
+    "fn": [
+     "0x121",
+     "0x1bd"
+    ],
+    "offset": "0x16b",
+    "bytes": "16 ec 01 80 14",
+    "battle_before": "0x153"
+   },
+   {
+    "plat": "ds",
+    "script": "0xcc",
+    "locs": [],
+    "objfn": [
+     [
+      10,
+      3
+     ],
+     [
+      10,
+      4
+     ],
+     [
+      10,
+      5
+     ]
+    ],
+    "fn": [
+     "0x2d4",
+     "0x383"
+    ],
+    "offset": "0x332",
+    "bytes": "16 ec 00 80 08",
+    "battle_before": null
+   },
+   {
+    "plat": "ds",
+    "script": "0xcc",
+    "locs": [],
+    "objfn": [
+     [
+      10,
+      3
+     ],
+     [
+      10,
+      4
+     ],
+     [
+      10,
+      5
+     ]
+    ],
+    "fn": [
+     "0x2d4",
+     "0x383"
+    ],
+    "offset": "0x35f",
+    "bytes": "16 ec 00 80 04",
+    "battle_before": null
+   },
+   {
+    "plat": "ds",
+    "script": "0xd5",
+    "locs": [],
+    "objfn": [
+     [
+      8,
+      1
+     ]
+    ],
+    "fn": [
+     "0x277",
+     "0x334"
+    ],
+    "offset": "0x2e2",
+    "bytes": "16 ec 00 80 03",
+    "battle_before": null
+   },
+   {
+    "plat": "ds",
+    "script": "0xfd",
+    "locs": [],
+    "objfn": [
+     [
+      9,
+      1
+     ]
+    ],
+    "fn": [
+     "0x4ea",
+     "0x71f"
+    ],
+    "offset": "0x591",
+    "bytes": "48 3e ec 19",
+    "battle_before": "0x58b"
+   },
+   {
+    "plat": "ds",
+    "script": "0x11c",
+    "locs": [],
+    "objfn": [
+     [
+      0,
+      3
+     ]
+    ],
+    "fn": [
+     "0x2c3",
+     "0x39a"
+    ],
+    "offset": "0x2d0",
+    "bytes": "48 3e ec 15",
+    "battle_before": "0x2cd"
+   },
+   {
+    "plat": "ds",
+    "script": "0x11e",
+    "locs": [],
+    "objfn": [
+     [
+      0,
+      3
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      0,
+      5
+     ]
+    ],
+    "fn": [
+     "0x401",
+     "0x4c7"
+    ],
+    "offset": "0x42f",
+    "bytes": "48 3e ec 0b",
+    "battle_before": "0x42c"
+   },
+   {
+    "plat": "ds",
+    "script": "0x11e",
+    "locs": [],
+    "objfn": [
+     [
+      10,
+      0
+     ]
+    ],
+    "fn": [
+     "0x100c",
+     "0x10d6"
+    ],
+    "offset": "0x104e",
+    "bytes": "48 3e ec 0b",
+    "battle_before": "0x104b"
+   },
+   {
+    "plat": "ds",
+    "script": "0x126",
+    "locs": [],
+    "objfn": [
+     [
+      8,
+      0
+     ]
+    ],
+    "fn": [
+     "0x441",
+     "0x6bc"
+    ],
+    "offset": "0x4e4",
+    "bytes": "48 3e ec 06",
+    "battle_before": "0x4e1"
+   },
+   {
+    "plat": "ds",
+    "script": "0x12a",
+    "locs": [],
+    "objfn": [
+     [
+      0,
+      0
+     ]
+    ],
+    "fn": [
+     "0x161",
+     "0x1bd"
+    ],
+    "offset": "0x18d",
+    "bytes": "48 3e ec 06",
+    "battle_before": "0x18a"
+   },
+   {
+    "plat": "ds",
+    "script": "0x250",
+    "locs": [],
+    "objfn": [
+     [
+      0,
+      0
+     ]
+    ],
+    "fn": [
+     "0x241",
+     "0x479"
+    ],
+    "offset": "0x355",
+    "bytes": "16 ec 01 80 0f",
+    "battle_before": "0x352"
+   }
+  ],
+  "script_reader_summary": "shared scripts 0x6F (Gato's Exhibit 0x006), 0xFD (0x0AC), 0x11C (Spekkio 0x1D1), 0x11E x2 (0x1D3), 0x126 (0x1DB), 0x12A (0x1DF) and DS-only 0x250 read it in the same object function directly after a StartBattle; 0xCC x2 (0x14C) and 0xD5 (0x169) read it in a sibling function of a map whose script starts its own battle (12,000 B.C. Zeal Palace; chaining not followed)",
+  "engine_readers_snes": "Field_ResumeFromHandoff C00289 (called only after JSL Battle_Main at C018A7), Field_RestoreObjsAfterBattle C0072E (inside that path) and Field_RestoreMusicState_Entry C01BF2 (called from the battle module CD043E): all run after the battle rewrote the byte",
+  "why_not_transport": "every reader consumes a value the preceding battle wrote; the saved value is template-owned under every non-story profile already; the DS battle writer is untraced",
+  "observed": "native: 01 only at DS d13 (lost optional Spekkio fight, End of Time field save); corpus: 01 in two DS slots, one a 1000 A.D. world save at 0x4E",
+  "compatibility": "story_report.differing_events skips EXCLUDED_EVENTS, so sidecars written before the change (ancestor events holding a raw 0x1EC) stay usable"
+ },
+ "admission_table_v4": {
+  "status": "proposal; the packaged table stays version 3 until the code lands",
+  "admitted_in_2c": [
+   {
+    "index": "0x000",
+    "mask": "0xFF",
+    "merge": "value",
+    "class": "story",
+    "observed": [
+     "0x33",
+     "0x34",
+     "0x37",
+     "0x51",
+     "0x57",
+     "0x5A"
+    ],
+    "evidence": "SetStoryline 0x51 (0x1AC), 0x57 and 0x5A (0x1D1/0x1D2), identical on both ROMs; matched native steps 51->57->5A; W2 limits writes to window values"
+   },
+   {
+    "index": "0x0A6",
+    "mask": "0x01",
+    "merge": "bitfield",
+    "class": "story",
+    "observed": [
+     "0x00",
+     "0x01"
+    ],
+    "evidence": "5 sites, identical on both ROMs (writers 0x1C obj25 fn1, 0x14E obj1 fn7; readers 0x11B); matched 51->57 on both"
+   },
+   {
+    "index": "0x0A9",
+    "mask": "0x1E",
+    "merge": "bitfield",
+    "class": "story",
+    "observed": [
+     "0x00",
+     "0x1E"
+    ],
+    "evidence": "43 sites, identical on both ROMs (writers 0xF0 obj15/16 fn0, 0xF3 obj10 fn1, 0x1D1/0x1D2 obj13 fn1); matched 51->57 on both. One entry, so a partial chain is value_not_observed"
+   },
+   {
+    "index": "0x19A",
+    "mask": "0x01",
+    "merge": "bitfield",
+    "class": "story",
+    "observed": [
+     "0x00",
+     "0x01"
+    ],
+    "evidence": "Gold Helm flag, 0x1D1/0x1D2 obj13 fn1, identical; matched 51->57 on both"
+   },
+   {
+    "index": "0x19A",
+    "mask": "0x06",
+    "merge": "bitfield",
+    "class": "story",
+    "observed": [
+     "0x00",
+     "0x06"
+    ],
+    "evidence": "bridge sequence, 0x1D1/0x1D2 obj1 fn0, identical; matched 57->5A on both (identical transition)"
+   }
+  ],
+  "not_admitted": [
+   {
+    "index": "0x004",
+    "mask": "0x80",
+    "admission": "nominated",
+    "reason": "chest 31 (Guardia Kitchen 600 A.D.), DS route only; stays with the other 1b chests"
+   },
+   {
+    "index": "0x166..0x16C",
+    "admission": "nominated",
+    "reason": "inn tuple; value-unit merge deferred to 1b"
+   },
+   {
+    "index": "0x1EC",
+    "admission": "no entry",
+    "reason": "excluded from the story record with 0x1EE"
+   }
+  ],
+  "window_scope": {
+   "2a": [
+    "0x000",
+    "0x0A4&01/20/40",
+    "0x0EC&01/20/40"
+   ],
+   "2c": [
+    "0x000",
+    "0x0A6&01",
+    "0x0A9&1E",
+    "0x19A&01",
+    "0x19A&06"
+   ],
+   "global": "pickup and history entries (1a)",
+   "rule": "D3' checks changed story bits against the hop window's masks; the table keeps admission and evidence, the window list in story_crossing.py keeps the scope",
+   "native_support": "no native or corpus save holds 0x0A6&01, 0x0A9&1E or 0x19A&07 below counter 0x51"
+  }
+ },
+ "guards_2c": {
+  "carried": [
+   "G1",
+   "G2",
+   "G3 (world-save test)",
+   "A1/A2/W1",
+   "D0",
+   "D1",
+   "D2",
+   "D3' (generic message)",
+   "D4",
+   "D5",
+   "D6",
+   "D7",
+   "W4",
+   "W5",
+   "W8"
+  ],
+  "generalized": {
+   "W2": "window list: ancestor, source and template each resolve to a window by (counter, primary map); all resolve to the same window; no counter regression",
+   "W3": "DS-only bytes equal the window value: 2a 0x2138 = 06, 2c 0x2138 = 07; 0x2166 = 07; rest of 0x2129..0x2178 0 (0x2129 by W4); 0x43A/0x43B 0",
+   "W6": "template keys = ancestor; source = ancestor plus the window key gain (2a: at most one Bike Key; 2c: none)",
+   "W10": "Bike Key <=> counter >= 0x37; the Seed and the Jerky are never held; on ancestor, source, template and planned output",
+   "D3'": "scope per window: changed event bits lie in the hop window story masks or in global pickup/history entries; roster and joined equal the ancestor"
+  },
+  "new": {
+   "W11": "pinned story bits per 2c counter, on ancestor, source, template and planned output: 0x51 -> 0x0A6&01 = 00, 0x0A9&1E = 00, 0x19A&07 = 00; 0x57 -> 01, 1E, 01; 0x5A -> 01, 1E, 07",
+   "L1": "planned output: (merged counter, source primary map) is a pair of the hop window. Redundant with W2, D2 and W8 along an honest lineage; it fires when ancestor and source share a counter and the template differs (brute force over window values: the only cases), e.g. ancestor/source 0x51 on 0x1F0, template 0x57 -> output 0x57 on 0x1F0; unit test 9 asserts it directly"
+  },
+  "evaluation_on_saves": {
+   "accepted_by_a_window": [
+    "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d05/frozen/escape-2300.sav#1",
+    "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d09/frozen/arris-bikekey.sav#1",
+    "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d19/frozen/heckran-done.sav#1",
+    "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d20/frozen/zenan-pre.sav#1",
+    "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d21/frozen/zombor-done.sav#1",
+    "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s03/frozen/future-arrival.srm#1",
+    "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s15/frozen/heckran-done.srm#1",
+    "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s16/frozen/zenan-pre.srm#1",
+    "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s17/frozen/zombor-done.srm#1"
+   ],
+   "note": "all six native 2c window saves pass W2/W3/W10/W11 and the world-save test; no other native or public-corpus slot falls in the 2c window",
+   "aligned_anchor_simulation": {
+    "snes_to_ds": [],
+    "ds_to_snes": [],
+    "remaining_event_differences": [
+     "0x051",
+     "0x054",
+     "0x055",
+     "0x166",
+     "0x168",
+     "0x16A",
+     "0x16C"
+    ]
+   }
+  }
+ },
+ "two_way_rules": {
+  "stage_2c": "W10 and W11 on every record of the hop and on the planned output",
+  "synthetic_controls": [
+   "0x57 without 0x0A9&10",
+   "0x57 with 0x0A6&01 clear",
+   "0x5A with 0x19A&06 = 04",
+   "0x5A or 0x57 with 0x19A&01 clear (helm skipped: documented false rejection)",
+   "counter 51->57 with no bits",
+   "0x51 with 0x19A&06 set",
+   "Jerky held at 0x51 or 0x57",
+   "Bike Key missing at 0x51"
+  ]
+ },
+ "gameplay_gate_2c": {
+  "alignment": "The native Heckran pair does not join: primary (44,50,2) vs (46,53,2), 0x058&20 and 0x0A4&20 differ (route story bits), and DS holds chests 128-130 and 147-148 the SNES lacks. The SNES replays from s13 (if R1 passes) or s12 to Heckran with a 2300 A.D. detour: Arris left console toggled closed (0x0A4 61->41), Factory Crane Room console (0x058&20) and chests 128, 129, 130, 147, 148; then Medina, Heckran Cave and Heckran as natively; world save at (46,53) facing 2. Offline, s15 patched with these bytes joins d19 in both directions (modulo nominated fair history and the inn tuple).",
+  "inputs": {
+   "s13": {
+    "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s13/frozen/heckran-pre.srm",
+    "sha256": "5cb77cd34c09bb78765d3ee587e6b1e831372eb4c1832661c6a7c82a7b0bf86b"
+   },
+   "s15": {
+    "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s15/frozen/heckran-done.srm",
+    "sha256": "ec9484568ca2c75c4f6d374fb7cd51d8d3995eecd8a3ae61d014133bda75d689"
+   },
+   "s16": {
+    "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s16/frozen/zenan-pre.srm",
+    "sha256": "1f8b40b2cfbe753349861212d012faa71a8e1ff532d59f8f205938aec219c9d6"
+   },
+   "s17": {
+    "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s17/frozen/zombor-done.srm",
+    "sha256": "d1f03bbd2e4cfc7d3d43371dce90d6be32b3c0f630c9197e93585047616bae20"
+   },
+   "s12": {
+    "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s12/frozen/end-of-time-spekkio.srm",
+    "sha256": "ea8a722b60f857ebc13f27a6080f88db9c11cd222a2611b934d90a158efab456"
+   },
+   "d16": {
+    "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d16/frozen/heckran-pre.sav",
+    "sha256": "c82e52080c2402211077debacdbc93c9a23d5852c8749d92709a4ebbae670fbd"
+   },
+   "d19": {
+    "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d19/frozen/heckran-done.sav",
+    "sha256": "b52abf4df1ee37b0436f1db516d5a6886b7eeae2f5844e5b8abcba988ada704a"
+   },
+   "d20": {
+    "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d20/frozen/zenan-pre.sav",
+    "sha256": "cf04a1f847d9ece50c73d338ee2449a2ea9cc52698a09844a7d99a80bc7f4a2a"
+   },
+   "d21": {
+    "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d21/frozen/zombor-done.sav",
+    "sha256": "543e28216277fbeca1d17c434f3c97738015982217a5faa9f4ebc28f5e67cec6"
+   },
+   "d22": {
+    "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d22/frozen/silver-earring.sav",
+    "sha256": "113674422326f741fde00cebd4af41c5f533a0dc624ab3199e8cb2054dfdd6d8"
+   }
+  },
+  "legs": {
+   "A": "era-change hop first: anchor S-Heck-aligned -> DS onto d19; DS plays 51->57; DS -> SNES onto S-Heck-aligned-all (era-change checks, stop on failure); SNES plays 57->5A; SNES -> DS onto the DS game-written save",
+   "B": "era-change hop first: anchor d19 -> SNES onto S-Heck-aligned-all; SNES plays 51->57; SNES -> DS onto d19 (era-change checks, stop on failure); DS plays 57->5A; DS -> SNES onto the SNES game-written save",
+   "continuation": "after each leg one battle and a world save, convert back: empty story delta; then a no-play return: empty delta",
+   "C": "one-conversion 51->5A: fresh anchor S-Heck-aligned -> DS; DS plays 51->5A; DS -> SNES onto S-Heck-aligned-all; era-change checks against S-Zombor; 51->5A stays ungated until Leg C passes"
+  },
+  "checks": [
+   "position check at the written tile; DS world copies; walk into the Zenan Bridge and out: land on (31,56) east or (31,65) west",
+   "castle: cook and throne room do not grant a second Jerky; Jerky absent from key items; Gold Helm in the bag",
+   "captain: post-Jerky line; no Jerky prompt; helm line 4D when taken",
+   "after 0x5A: the bridge crosses with no fight; no Zombor",
+   "world map era and music on reload; DS 0x2082 and the save-file screen; native re-save values"
+  ],
+  "negative_controls": [
+   "N1 Heckran-pre field save (0x4E): G3 + W2",
+   "N2 Denadoro Entrance 0x5D world save: W2",
+   "N3 0x54 world save after arrival (and a Jerky-held copy): W2 + W10",
+   "N4 older save onto an updated template: D2",
+   "N5 counter regression via lineage: C2",
+   "N6 synthetic 0x5A with 0x19A&06 = 04: W11",
+   "N7 synthetic DS 0x2138 = 06: W3",
+   "N8 forked template: D2",
+   "N9 chest 31 opened: \"not supported in the 2c window: chest 31\"",
+   "N10 inn rest: \"not supported in the 2c window: an inn rest\"",
+   "N11 1a profile: D3",
+   "N12 lost sidecar: A1",
+   "N13 helm skipped at 0x57: \"not supported in the 2c window: the Gold Helm was not taken\" (W11)",
+   "N14 cross-window: unit test 2 only, sole reason \"crosses story-crossing windows: ancestor 2a, source 2c\" (a played version cannot pin one reason)"
+  ],
+  "reachability_first": {
+   "R1": "s13 (0x4E, Heckran Cave save point): walk 0x031 save point -> exit (39,35) -> 0x030 -> exit (36,28) -> world (85,57) -> Medina Portal (116,47) -> End of Time; exit table supports it, water currents unverified; else start from s12",
+   "R2": "End of Time 2300 A.D. pillar -> Factory entrance 0x0E4 -> Crane Room 0x0E7: re-entry after the Factory story unverified; on failure use the long fallback (both platforms replay from s03/d05)"
+  },
+  "why_not_s15": "after the vortex only the Leene Square Telepod gate is reachable, and its 600 A.D. arrival sets 0x54 (inferred from the route)",
+  "era_change_checks": [
+   "position (RAM, screenshot, DS copies; Zenan in and out -> (31,56) or (31,65))",
+   "file-select location text on both platforms names the 600 A.D. location",
+   "world music on reload (fade or not)",
+   "DS minimap on the world map and in the first field",
+   "one non-Zenan 600 A.D. map: Guardia Forest 0x077 (<= 0x51 readers) and the castle",
+   "native re-save diff against S-Zenan/D-Zenan (or S-Zombor/D-Zombor): SNES 0x5AE, 0x589; DS 0xD58, 0x2082, 0xD42, minimap, area registry, locals; each difference explained as route, discovery history or transient state"
+  ],
+  "P1_required": "required: inside the 2c gate on a copy of Leg A's DS 0x57 lineage, lose Spekkio at the End of Time with a RAM watch on events base (pointer at 0x020708D4) + 0x1EC (expect 01), world-save at 0x57 without another battle, convert DS -> SNES with the anchor sidecar: passes, nothing written at 0x1EC; then a won battle shows 00"
+ },
+ "limits": [
+  "One native route per platform; both took the Gold Helm and walked the full Jerky chain; no native world save at 0x54.",
+  "Producers come from a decoder with undecoded spans; those in the involved scripts were raw-scanned only.",
+  "The 0x1EC readers in 0xCC and 0xD5 read it in a sibling function; their battle chaining was not followed. The DS battle writer is untraced.",
+  "No converted gameplay has yet changed era. Template-owned era-adjacent bytes (song, DS 0x2082, DS locals, minimap) are observed, not owned.",
+  "The aligned anchor exists only as an offline patch until the SNES replay is played."
+ ],
+ "revision": "revised after the plan review, 2026-10-01: era-change classification and gate checks, Leg C, window-scoped story masks, separate change S0 for 0x1EC with required control P1, route-ban messages, 0x0A9&02 settled, step-0 reachability, L1 unit test, N14 pinned to the unit test",
+ "snes_0x589": {
+  "classification": "battle-start settings, template-owned",
+  "ram": "7E2989 (EventCommandD8Settings)",
+  "writers": "EventCmd_StartBattle C03A95 (from the D8 operand); field code clears it at C00C5E",
+  "readers": "battle code (bank C1) and the field battle-return path",
+  "values": "s15 0x93 (after Heckran), 0x00 at s13/s16/s17/s19; DS twin 0xD42: d19 0x93, d21 0x83, d20/d22 0x00"
+ },
+ "era_adjacent_regions": {
+  "comparison": {
+   "ds_locals_0x28_0x227": {
+    "d19_vs_d20": {
+     "bytes": 5,
+     "offsets": [
+      "0x28",
+      "0x3a",
+      "0x3c",
+      "0x3e",
+      "0x226"
+     ],
+     "values": [
+      [
+       0,
+       128
+      ],
+      [
+       54,
+       62
+      ],
+      [
+       14,
+       9
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       3,
+       0
+      ]
+     ],
+     "only_bits_gained": false
+    },
+    "d20_vs_d21": {
+     "bytes": 18,
+     "offsets": [
+      "0x28",
+      "0x3a",
+      "0x3c",
+      "0x3e",
+      "0x40",
+      "0x42",
+      "0x44",
+      "0x46",
+      "0x48",
+      "0x4a",
+      "0x4c",
+      "0x4e",
+      "0x50",
+      "0x52",
+      "0x54",
+      "0x56",
+      "0x58",
+      "0x226"
+     ],
+     "values": [
+      [
+       128,
+       0
+      ],
+      [
+       62,
+       1
+      ],
+      [
+       9,
+       8
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       0,
+       11
+      ],
+      [
+       0,
+       11
+      ],
+      [
+       0,
+       8
+      ],
+      [
+       0,
+       16
+      ],
+      [
+       0,
+       8
+      ],
+      [
+       0,
+       16
+      ],
+      [
+       0,
+       8
+      ],
+      [
+       0,
+       16
+      ]
+     ],
+     "only_bits_gained": false
+    },
+    "d21_vs_d22": {
+     "bytes": 17,
+     "offsets": [
+      "0x3a",
+      "0x3c",
+      "0x3e",
+      "0x40",
+      "0x42",
+      "0x44",
+      "0x46",
+      "0x48",
+      "0x4a",
+      "0x4c",
+      "0x4e",
+      "0x50",
+      "0x52",
+      "0x54",
+      "0x56",
+      "0x58",
+      "0x226"
+     ],
+     "values": [
+      [
+       1,
+       21
+      ],
+      [
+       8,
+       30
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       11,
+       1
+      ],
+      [
+       11,
+       0
+      ],
+      [
+       8,
+       0
+      ],
+      [
+       16,
+       0
+      ],
+      [
+       8,
+       0
+      ],
+      [
+       16,
+       0
+      ],
+      [
+       8,
+       0
+      ],
+      [
+       16,
+       0
+      ],
+      [
+       11,
+       0
+      ]
+     ],
+     "only_bits_gained": false
+    }
+   },
+   "minimap_0xD8A_0x2049": {
+    "d19_vs_d20": {
+     "bytes": 3,
+     "offsets": [
+      "0xfba",
+      "0xfcd",
+      "0xfce"
+     ],
+     "values": [
+      [
+       2,
+       14
+      ],
+      [
+       12,
+       60
+      ],
+      [
+       30,
+       62
+      ]
+     ],
+     "only_bits_gained": true
+    },
+    "d20_vs_d21": {
+     "bytes": 0,
+     "offsets": [],
+     "values": [],
+     "only_bits_gained": true
+    },
+    "d21_vs_d22": {
+     "bytes": 26,
+     "offsets": [
+      "0x1022",
+      "0x1023",
+      "0x1024",
+      "0x1025",
+      "0x1032",
+      "0x1033",
+      "0x103c",
+      "0x103d",
+      "0x1045",
+      "0x1046",
+      "0x1047",
+      "0x1048",
+      "0x1049",
+      "0x1050",
+      "0x1051",
+      "0x1052",
+      "0x1053",
+      "0x1054",
+      "0x1055",
+      "0x1056",
+      "0x105e",
+      "0x105f",
+      "0x1060",
+      "0x1080",
+      "0x1081",
+      "0x1085"
+     ],
+     "values": [
+      [
+       0,
+       236
+      ],
+      [
+       0,
+       252
+      ],
+      [
+       0,
+       156
+      ],
+      [
+       0,
+       31
+      ],
+      [
+       0,
+       238
+      ],
+      [
+       0,
+       250
+      ],
+      [
+       0,
+       230
+      ],
+      [
+       0,
+       118
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       15
+      ],
+      [
+       0,
+       31
+      ],
+      [
+       0,
+       241
+      ]
+     ],
+     "only_bits_gained": true
+    }
+   },
+   "area_registry_0x209C_0x20AB": {
+    "d19_vs_d20": {
+     "bytes": 1,
+     "offsets": [
+      "0x209f"
+     ],
+     "values": [
+      [
+       3,
+       7
+      ]
+     ],
+     "only_bits_gained": true
+    },
+    "d20_vs_d21": {
+     "bytes": 0,
+     "offsets": [],
+     "values": [],
+     "only_bits_gained": true
+    },
+    "d21_vs_d22": {
+     "bytes": 1,
+     "offsets": [
+      "0x209f"
+     ],
+     "values": [
+      [
+       7,
+       143
+      ]
+     ],
+     "only_bits_gained": true
+    }
+   },
+   "world_struct_0x204A_0x209B": {
+    "d19_vs_d20": {
+     "bytes": 3,
+     "offsets": [
+      "0x2052",
+      "0x2054",
+      "0x2082"
+     ],
+     "values": [
+      [
+       112,
+       8
+      ],
+      [
+       168,
+       200
+      ],
+      [
+       30,
+       2
+      ]
+     ],
+     "only_bits_gained": false
+    },
+    "d20_vs_d21": {
+     "bytes": 4,
+     "offsets": [
+      "0x2052",
+      "0x2053",
+      "0x2054",
+      "0x2055"
+     ],
+     "values": [
+      [
+       8,
+       248
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       200,
+       8
+      ],
+      [
+       1,
+       2
+      ]
+     ],
+     "only_bits_gained": false
+    },
+    "d21_vs_d22": {
+     "bytes": 3,
+     "offsets": [
+      "0x2052",
+      "0x2053",
+      "0x2054"
+     ],
+     "values": [
+      [
+       248,
+       168
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       8,
+       72
+      ]
+     ],
+     "only_bits_gained": false
+    }
+   },
+   "music_0xD58": {
+    "d19_vs_d20": {
+     "bytes": 1,
+     "offsets": [
+      "0xd58"
+     ],
+     "values": [
+      [
+       67,
+       69
+      ]
+     ],
+     "only_bits_gained": false
+    },
+    "d20_vs_d21": {
+     "bytes": 1,
+     "offsets": [
+      "0xd58"
+     ],
+     "values": [
+      [
+       69,
+       12
+      ]
+     ],
+     "only_bits_gained": false
+    },
+    "d21_vs_d22": {
+     "bytes": 1,
+     "offsets": [
+      "0xd58"
+     ],
+     "values": [
+      [
+       12,
+       47
+      ]
+     ],
+     "only_bits_gained": true
+    }
+   },
+   "battle_settings_0xD42": {
+    "d19_vs_d20": {
+     "bytes": 1,
+     "offsets": [
+      "0xd42"
+     ],
+     "values": [
+      [
+       147,
+       0
+      ]
+     ],
+     "only_bits_gained": false
+    },
+    "d20_vs_d21": {
+     "bytes": 1,
+     "offsets": [
+      "0xd42"
+     ],
+     "values": [
+      [
+       0,
+       131
+      ]
+     ],
+     "only_bits_gained": true
+    },
+    "d21_vs_d22": {
+     "bytes": 1,
+     "offsets": [
+      "0xd42"
+     ],
+     "values": [
+      [
+       131,
+       0
+      ]
+     ],
+     "only_bits_gained": false
+    }
+   }
+  },
+  "reading": "minimap and area registry only gain bits (discovery history; d20 = d21); DS locals differ between every pair of native 600 A.D. saves (transient scene state, no era-constant value); music and battle-settings bytes follow the last song and battle",
+  "song_choice_before_0x2082_compare": {
+   "status": "offline static trace of the DS ROM (overlay 2 is the SNES C2 world-map engine at the same addresses) by a delegated reviewer; not run",
+   "order_confirmed": "mode runner copies the world struct (holding slot 0x2082) to WRAM $02AE at 0x0202EC34, then starts the engine at 0x0210F530 (0x0202EC38); the song selector 0x0210FF30 (= SNES C2:2F0F; stores at C2:2F2B/C2:2F37) is reached through dispatcher 0x02109FA8 from world-script opcode 0x34 (handler 0x021069B8); the music controller is object routine 0x2F94 (object dispatcher 0x02109C00, compare 0x0211054C), spawned by world-script opcode 0x35 (handler 0x02106AA8 -> 0x0211944C)",
+   "script_order": "in the SNES ROM every '34 0F 2F' (call selector) precedes a '35 94 2F' (spawn controller): C38BB6/C38C31, C39806/C3986F, C39F8B/C3A005, C3A639/C3A6A3, C3AC8B/C3AD05, C3BA59/C3BA9B, C3BFB9/C3BFF9; one extra spawn at C3C8DA has no selector before it",
+   "inferred": "the selector overwrites $02AE with the region song before the controller first compares, so a stale 0x2082 never reaches the compare: the region song plays with no fade. With event 0x1ED set both paths use $29AE (slot 0xD58 / SNES 0x5AE); 0x1ED is 0 at every world save",
+   "not_confirmed": [
+    "branches between the two opcodes (scripts are LZ-compressed)",
+    "that the DS world scripts hold the same bytes",
+    "which world map uses the C3C8DA script"
+   ],
+   "file_select": "confirmed: the DS file-select summary readers (0x02146E38, near 0x02148AC0 and 0x02147CF4) read slot 0xD7F, 0x428 (u16 map, ldrh at 0x02146F20), 0xC98..0xD5B, 0x228, 0x41E, 0x2166 and the character records; none reads 0x204A..0x209B. Inferred: the location text comes from the primary map 0x428, which the crossing writes. SNES not traced"
+  },
+  "gate": "era-change checks after every era-change hop: position, file-select location text (both platforms), world music, DS minimap, one non-Zenan 600 A.D. map (Guardia Forest 0x077 and the castle), and a diff of the native re-save against the native 600 A.D. reference"
+ },
+ "static_structure_0x0A9_02": "mandatory (static, one inferred step): throne-room object 16 function-0 loop plays textbox 0x93 and sets 0x0A9&02 at counter >= 0x54 when clear; no startup branch removes the object; the Jerky trigger (object 15, leader x = 42) is in the same map, so &10 follows a throne-room visit that sets &02. Inferred: the loop runs on map entry before the leader reaches x = 42",
+ "window_scope": {
+  "2a": [
+   "0x000",
+   "0x0A4&01/20/40",
+   "0x0EC&01/20/40"
+  ],
+  "2c": [
+   "0x000",
+   "0x0A6&01",
+   "0x0A9&1E",
+   "0x19A&01",
+   "0x19A&06"
+  ],
+  "global": "pickup and history entries (1a)",
+  "rule": "D3' checks changed story bits against the hop window's masks; the table keeps admission and evidence, the window list in story_crossing.py keeps the scope",
+  "native_support": "no native or corpus save holds 0x0A6&01, 0x0A9&1E or 0x19A&07 below counter 0x51"
+ },
+ "route_bans_2c": [
+  {
+   "ban": "Gold Helm skipped",
+   "guard": "W11 0x19A&01",
+   "message": "not supported in the 2c window: the Gold Helm was not taken (0x19A&01). Take the helm from the Zenan Bridge captain before saving, or convert with a default profile (story stays with the target)"
+  },
+  {
+   "ban": "inn rest during the leg",
+   "guard": "D5 0x166..0x16C (nominated)",
+   "message": "not supported in the 2c window: an inn rest (0x166). Convert a world save made before the rest, or use a default profile"
+  },
+  {
+   "ban": "Guardia Kitchen chest 31",
+   "guard": "D5 0x004&80 (nominated)",
+   "message": "not supported in the 2c window: chest 31 (0x004&80). Convert a world save made before opening it, or use a default profile"
+  },
+  {
+   "ban": "any other nominated change",
+   "guard": "D5",
+   "message": "not supported in the <window> window: 0x...&.. (nominated only), with the same fallback"
+  }
+ ],
+ "change_S0": {
+  "what": "EXCLUDED_EVENTS = {0x1EC, 0x1EE}; table method text; tests",
+  "why_separate": "changes stage-1a verdicts (a 1a return whose leg lost an optional battle now passes)",
+  "order": "lands before 2c",
+  "control_P1": "required: inside the 2c gate on a copy of Leg A's DS 0x57 lineage, lose Spekkio at the End of Time with a RAM watch on events base (pointer at 0x020708D4) + 0x1EC (expect 01), world-save at 0x57 without another battle, convert DS -> SNES with the anchor sidecar: passes, nothing written at 0x1EC; then a won battle shows 00"
+ }
+}

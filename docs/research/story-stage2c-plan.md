@@ -627,7 +627,7 @@ The water currents of `0x031` are not in the exit table. `s12` (End of Time,
 `0x4D`) is the fallback. It reaches the 2300 A.D. pillar directly but replays
 Medina.
 
-**R1 and R2 results (October 1, offline-free reachability probe, no saves made;
+**R1 and R2 results (October 1, live reachability probe, no saves made;
 `local-data/runtime-probe/story-stage2c-reach-20261001/`).** Both pass, so step 0
 starts from `s13`.
 

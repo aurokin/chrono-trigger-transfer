@@ -21,8 +21,9 @@ It follows the completed early-party and permanent-strength blocks. Choose its
 exact behavior, native starting saves and stopping point before running it.
 Naturally acquired HP accessories are deferred: the only ordinary earring chests
 are at Denadoro Mountains (600 A.D.) and the Arris Dome sealed room (2300 A.D.).
-Native SNES and DS campaigns are advancing toward Denadoro; both have passed the
-prison escape and frozen their 2300 A.D. arrival. New runtime
+The native SNES campaign has reached the Silver Earring; the DS campaign is
+advancing through 1000 A.D. The HP-accessory block's SNES native control is in
+progress. New runtime
 work uses the [runtime harness](../implementation/runtime-harness.md). The
 [character behavior matrix](../../data/character_behavior_matrix.json) retains
 all eleven families and their individual acceptance requirements; a small scenario

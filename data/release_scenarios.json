@@ -817,6 +817,16 @@
         "docs/implementation/household-native-pairing-validation.md",
         "docs/implementation/household-extension-validation.md"
       ]
+    },
+    {
+      "id": "native-campaign-snes",
+      "note": "Native SNES campaign from the prison to the Denadoro Silver Earring: seven story-boundary saves and pre-boss saves with fresh reloads. Save-point reloads declare their own exact location triples (bytes 12-14), following the early-arc precedent; this is an open finding, not a normalization rule.",
+      "offline_manifests": [
+        "data/native_campaign_snes_reload_cases.json"
+      ],
+      "docs": [
+        "docs/implementation/native-campaign-snes.md"
+      ]
     }
   ],
   "unadvertised_profiles": [

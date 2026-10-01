@@ -58,6 +58,9 @@ contain the publishable map and expectations.
 - [DS-first six-switch chain](ds-switch-chain-validation.md): six switches
   starting on DS; the sidecar restores full-width names on every return hop and
   player state never drifts.
+- [Native SNES campaign](native-campaign-snes.md): ordinary play from the prison
+  to the Denadoro Silver Earring with a frozen, freshly reloaded save at each of
+  seven story boundaries.
 - [Story history stage 1a](story-history-validation.md): chest and NPC-flag
   history carried across a switch and back in both directions, with no second
   pickup and all ten negative controls rejected.

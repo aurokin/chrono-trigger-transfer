@@ -1,0 +1,2543 @@
+{
+  "version": 1,
+  "scope": "offline captured-byte comparisons; no emulator operation or gameplay validation",
+  "passed": true,
+  "cases": [
+    {
+      "id": "native-campaign-snes-pre-boss-office-l7",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s02/frozen/office-l7.srm",
+        "sha256": "5e1bd9a26c32d25862c59a4e7e10e2e2c22c4eb7e1d4406637c185aa9ffb4bab",
+        "slot": 1
+      },
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s03",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s02",
+          "frozen": "office-l7",
+          "sha256": "5e1bd9a26c32d25862c59a4e7e10e2e2c22c4eb7e1d4406637c185aa9ffb4bab"
+        }
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s03/captures/boot-0/location.bin",
+            "sha256": "3ce09436457340cc9443934a0988a6af626b7102cecd9cc98b43fc6bd7de3fd0"
+          },
+          "expected_differences": [
+            {
+              "offset": 12,
+              "saved": 10,
+              "runtime": 13
+            },
+            {
+              "offset": 13,
+              "saved": 21,
+              "runtime": 10
+            },
+            {
+              "offset": 14,
+              "saved": 10,
+              "runtime": 3
+            }
+          ],
+          "passed": true,
+          "status": "observed_differences",
+          "actual_differences": [
+            {
+              "offset": 12,
+              "saved": 10,
+              "runtime": 13
+            },
+            {
+              "offset": 13,
+              "saved": 21,
+              "runtime": 10
+            },
+            {
+              "offset": 14,
+              "saved": 10,
+              "runtime": 3
+            }
+          ]
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s03/captures/boot-0/inventory.bin",
+            "sha256": "03ffd1a50d89140b9fbd59f509f538838a6473210f7fc7fff0912f81fbf80691"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s03/captures/boot-0/characters.bin",
+            "sha256": "ea0804afa4a15b3c5bcfb36012c929a463f274bf51a5957b26f4861cfa140213"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s03/captures/boot-0/roster.bin",
+            "sha256": "cd9e859d6b22da991edc405e5864b203730b0b9e4b2baf463120ec2f5604c73c"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s03/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s03/captures/boot-0/events.bin",
+            "sha256": "4bce79225634d2dcc30bf5375bc6f29e72fb0f7b0a2b9687eeb64e55c19e7370"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s03/captures/boot-0/gold.bin",
+            "sha256": "2dbed3ec19d85020831da05cfdf3b1773bde796e9f5ea86607c5de1a65a3c1e1"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s03/captures/boot-0/names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s03/captures/boot-0/techs.bin",
+            "sha256": "5475632003d1fab2e8275a5e20ac3eca870e2572958e68967557915d415aa845"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s03/captures/boot-0/save_count.bin",
+            "sha256": "c555eab45d08845ae9f10d452a99bfcb06f74a50b988fe7e48dd323789b88ee3"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "native-campaign-snes-b1-future-arrival",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s03/frozen/future-arrival.srm",
+        "sha256": "c553e5592618c52f60cf6878bf34ce8203f892dc1226acc6bd02180ccfd8263d",
+        "slot": 1
+      },
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s04",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s03",
+          "frozen": "future-arrival",
+          "sha256": "c553e5592618c52f60cf6878bf34ce8203f892dc1226acc6bd02180ccfd8263d"
+        }
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s04/captures/boot-0/location.bin",
+            "sha256": "32d5a868d97cf558103c18a09a6b9014136b9e8b913745797065e7bb38532dc6"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s04/captures/boot-0/inventory.bin",
+            "sha256": "cd14e5e7c08f958b24259f5b9605d943bf6230d84e530adfc2fb26165754e923"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s04/captures/boot-0/characters.bin",
+            "sha256": "5f5a11537bd29e219164b73f8e4f8be7a70d5781b0a277c9c61b61b9eb5bd69b"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s04/captures/boot-0/roster.bin",
+            "sha256": "e6698b12b72d879378fd08e9c85b8223d7e217583e7ad8f935baa26449493afa"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s04/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s04/captures/boot-0/events.bin",
+            "sha256": "7127bcab129fc305933d6844106ddb452ea3b3ef44b4039978ffdba4f8f8b100"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s04/captures/boot-0/gold.bin",
+            "sha256": "70938c47af2c0fce3af0478dde33c08848a186e718b29d3664e5345d59f921ed"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s04/captures/boot-0/names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s04/captures/boot-0/techs.bin",
+            "sha256": "5475632003d1fab2e8275a5e20ac3eca870e2572958e68967557915d415aa845"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s04/captures/boot-0/save_count.bin",
+            "sha256": "4a64a107f0cb32536e5bce6c98c393db21cca7f4ea187ba8c4dca8b51d4ea80a"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "native-campaign-snes-pre-boss-arris-pre-guardian",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s04/frozen/arris-pre-guardian.srm",
+        "sha256": "a734a570184f65ba7548ddc66798b8e7a30490c3bebc66a113e85fec868b3d8e",
+        "slot": 1
+      },
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s05",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s04",
+          "frozen": "arris-pre-guardian",
+          "sha256": "a734a570184f65ba7548ddc66798b8e7a30490c3bebc66a113e85fec868b3d8e"
+        }
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s05/captures/boot-0/location.bin",
+            "sha256": "a4855fa15616446d31f6d22ff38f4831f9f71dfcbc1b8c05af2d7b42950d2244"
+          },
+          "expected_differences": [
+            {
+              "offset": 12,
+              "saved": 50,
+              "runtime": 38
+            },
+            {
+              "offset": 13,
+              "saved": 29,
+              "runtime": 9
+            },
+            {
+              "offset": 14,
+              "saved": 4,
+              "runtime": 2
+            }
+          ],
+          "passed": true,
+          "status": "observed_differences",
+          "actual_differences": [
+            {
+              "offset": 12,
+              "saved": 50,
+              "runtime": 38
+            },
+            {
+              "offset": 13,
+              "saved": 29,
+              "runtime": 9
+            },
+            {
+              "offset": 14,
+              "saved": 4,
+              "runtime": 2
+            }
+          ]
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s05/captures/boot-0/inventory.bin",
+            "sha256": "bccd38c4cabae65073c1a512601edc6fe5b7ee6d2d8244d7ff0bb6274a9fcd4a"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s05/captures/boot-0/characters.bin",
+            "sha256": "f3998cce6795be1b3293a88934ca8af73293d5752af321b14da8358eda09b3ea"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s05/captures/boot-0/roster.bin",
+            "sha256": "e6698b12b72d879378fd08e9c85b8223d7e217583e7ad8f935baa26449493afa"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s05/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s05/captures/boot-0/events.bin",
+            "sha256": "d73ef791b69f5cf2b14035056bd9c1d38775591eb42408326e2e596e54724425"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s05/captures/boot-0/gold.bin",
+            "sha256": "91fb6f2810bd43ad1dcfe0c56bd7de151992cb8b980d2a8bfe5cd4210c1f952c"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s05/captures/boot-0/names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s05/captures/boot-0/techs.bin",
+            "sha256": "3ec142a1ecf99b937ecc4dfac7ea3d150f92ca6e1290f49652171a4acb6f08c2"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s05/captures/boot-0/save_count.bin",
+            "sha256": "f299791cddd3d6664f6670842812ef6053eb6501bd6282a476bbbf3ee91e750c"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "native-campaign-snes-b2-arris-bikekey",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s05/frozen/arris-bikekey.srm",
+        "sha256": "f17f5495ed5543380fcd8cb0588fa4d329204563800315df05bdf882b74b08b3",
+        "slot": 1
+      },
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s06",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s05",
+          "frozen": "arris-bikekey",
+          "sha256": "f17f5495ed5543380fcd8cb0588fa4d329204563800315df05bdf882b74b08b3"
+        }
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s06/captures/boot-0/location.bin",
+            "sha256": "f6b476522138013eb9e6e8ad7927369ba6a87d78507595a7afd4216424079921"
+          },
+          "expected_differences": [
+            {
+              "offset": 12,
+              "saved": 48,
+              "runtime": 38
+            },
+            {
+              "offset": 13,
+              "saved": 13,
+              "runtime": 9
+            },
+            {
+              "offset": 14,
+              "saved": 0,
+              "runtime": 2
+            }
+          ],
+          "passed": true,
+          "status": "observed_differences",
+          "actual_differences": [
+            {
+              "offset": 12,
+              "saved": 48,
+              "runtime": 38
+            },
+            {
+              "offset": 13,
+              "saved": 13,
+              "runtime": 9
+            },
+            {
+              "offset": 14,
+              "saved": 0,
+              "runtime": 2
+            }
+          ]
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s06/captures/boot-0/inventory.bin",
+            "sha256": "4ac65365a2ca2bbf5673831ab3d9a39dad598bd7012caf2d6f6d7f0a714fe97e"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s06/captures/boot-0/characters.bin",
+            "sha256": "58665c139ccf07de166f9a9458284e5fdf6c85f093e3a4ee8a8d0c113777b519"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s06/captures/boot-0/roster.bin",
+            "sha256": "e6698b12b72d879378fd08e9c85b8223d7e217583e7ad8f935baa26449493afa"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s06/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s06/captures/boot-0/events.bin",
+            "sha256": "d61b77f2000882c7ecbf1df4e3a3bfc8744c5bf2e794f5491a0731f46358c9f0"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s06/captures/boot-0/gold.bin",
+            "sha256": "974bc34db768d83bad380e66fe13966e2fbd9f01a51afd3af543705db63dbcab"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s06/captures/boot-0/names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s06/captures/boot-0/techs.bin",
+            "sha256": "3ec142a1ecf99b937ecc4dfac7ea3d150f92ca6e1290f49652171a4acb6f08c2"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s06/captures/boot-0/save_count.bin",
+            "sha256": "ab897fbdedfa502b2d839b6a56100887dccdc507555c282e59589e06300a62e2"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "native-campaign-snes-b3-robo-joined",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s06/frozen/robo-joined.srm",
+        "sha256": "1d3658766ab8daab26b22441d57522cb463fc63f16fac666b2aaefd921606b87",
+        "slot": 1
+      },
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s07",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s06",
+          "frozen": "robo-joined",
+          "sha256": "1d3658766ab8daab26b22441d57522cb463fc63f16fac666b2aaefd921606b87"
+        }
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s07/captures/boot-0/location.bin",
+            "sha256": "79da07b5d8a1f47eea4851d82f4efd134455df5bc3bf16a1f02b5918beb8243d"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s07/captures/boot-0/inventory.bin",
+            "sha256": "eb08ebb5f0cff038585674e8b5373646a34fda46e7600411407392f19639af3d"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s07/captures/boot-0/characters.bin",
+            "sha256": "2ad5bb5e182ea38bbcbeb011d348dd91383219fd0effd3e3e435a2f907616f4d"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s07/captures/boot-0/roster.bin",
+            "sha256": "b398b61ea65b99054b353d69681e00fabbf281bc1a995ac88bd754b593f10ec5"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s07/captures/boot-0/joined.bin",
+            "sha256": "e596a8e5c49dd20a79bd0c1a7dd190a674507d1129785746fcc1c5e64cd8416c"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s07/captures/boot-0/events.bin",
+            "sha256": "1e5547230212322afc17b6c8d83e2d3a9ab8e20a89f886982cbacd2524d744f1"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s07/captures/boot-0/gold.bin",
+            "sha256": "6141587c6ceb53878fb4c7bf81e5cfe1902f2a9192d561c0401af1e7ed6cc4b6"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s07/captures/boot-0/names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s07/captures/boot-0/techs.bin",
+            "sha256": "3ec142a1ecf99b937ecc4dfac7ea3d150f92ca6e1290f49652171a4acb6f08c2"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s07/captures/boot-0/save_count.bin",
+            "sha256": "83891d7fe85c33e52c8b4e5814c92fb6a3b9467299200538a6babaa8b452d879"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "native-campaign-snes-pre-boss-factory-b1",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s07/frozen/factory-b1.srm",
+        "sha256": "967eb7e6b3868007d9b79db3583405ed0ac8856b8c9cfcc4020903647ba3826f",
+        "slot": 1
+      },
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s08",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s07",
+          "frozen": "factory-b1",
+          "sha256": "967eb7e6b3868007d9b79db3583405ed0ac8856b8c9cfcc4020903647ba3826f"
+        }
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s08/captures/boot-0/location.bin",
+            "sha256": "6ded2377b2e7474eea64da3da50ddcb414346a104d9c48176d7898232ce63943"
+          },
+          "expected_differences": [
+            {
+              "offset": 12,
+              "saved": 34,
+              "runtime": 32
+            },
+            {
+              "offset": 13,
+              "saved": 7,
+              "runtime": 22
+            },
+            {
+              "offset": 14,
+              "saved": 0,
+              "runtime": 2
+            }
+          ],
+          "passed": true,
+          "status": "observed_differences",
+          "actual_differences": [
+            {
+              "offset": 12,
+              "saved": 34,
+              "runtime": 32
+            },
+            {
+              "offset": 13,
+              "saved": 7,
+              "runtime": 22
+            },
+            {
+              "offset": 14,
+              "saved": 0,
+              "runtime": 2
+            }
+          ]
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s08/captures/boot-0/inventory.bin",
+            "sha256": "374db3fe25b7634e0425097d9d3844725b7f344b1e64d9f05f0d9e1ed419508c"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s08/captures/boot-0/characters.bin",
+            "sha256": "f8e0cc8ec3360a3a281e91c6248c645c1a444523f881b13558778697765761a5"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s08/captures/boot-0/roster.bin",
+            "sha256": "b398b61ea65b99054b353d69681e00fabbf281bc1a995ac88bd754b593f10ec5"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s08/captures/boot-0/joined.bin",
+            "sha256": "e596a8e5c49dd20a79bd0c1a7dd190a674507d1129785746fcc1c5e64cd8416c"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s08/captures/boot-0/events.bin",
+            "sha256": "f10289c8008488d86f2ddb529d074e5f1287f0a2a7d06150b5db317386a72834"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s08/captures/boot-0/gold.bin",
+            "sha256": "509fe45bcbfe913cf231c4cb3bf212c4a9c5c8eaa65572a523eae35508e0aa82"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s08/captures/boot-0/names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s08/captures/boot-0/techs.bin",
+            "sha256": "1ee7fdfc35fe739711bb8b79a85e1b99204c28fc592b132d745b6aef236b7be2"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s08/captures/boot-0/save_count.bin",
+            "sha256": "2f0fd1e89b8de1d57292742ec380ea47066e307ad645f5bc3adad8a06ff58608"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "native-campaign-snes-pre-boss-factory-b1-l13",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s09/frozen/factory-b1-l13.srm",
+        "sha256": "c11679940f252cd4a3e2006483f8352739fc7ae90b9ee5d6e248a33cb7c75de4",
+        "slot": 1
+      },
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s10",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s09",
+          "frozen": "factory-b1-l13",
+          "sha256": "c11679940f252cd4a3e2006483f8352739fc7ae90b9ee5d6e248a33cb7c75de4"
+        }
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s10/captures/boot-0/location.bin",
+            "sha256": "6ded2377b2e7474eea64da3da50ddcb414346a104d9c48176d7898232ce63943"
+          },
+          "expected_differences": [
+            {
+              "offset": 12,
+              "saved": 34,
+              "runtime": 32
+            },
+            {
+              "offset": 13,
+              "saved": 7,
+              "runtime": 22
+            },
+            {
+              "offset": 14,
+              "saved": 0,
+              "runtime": 2
+            }
+          ],
+          "passed": true,
+          "status": "observed_differences",
+          "actual_differences": [
+            {
+              "offset": 12,
+              "saved": 34,
+              "runtime": 32
+            },
+            {
+              "offset": 13,
+              "saved": 7,
+              "runtime": 22
+            },
+            {
+              "offset": 14,
+              "saved": 0,
+              "runtime": 2
+            }
+          ]
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s10/captures/boot-0/inventory.bin",
+            "sha256": "d45b8b7f5105512010c8fbeefea540ef4c9de74abdbf17d08420107683e5c454"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s10/captures/boot-0/characters.bin",
+            "sha256": "e5c6f34c84111073d7e213ba034e6c6fb9a8013b3a64da70420bf2e4c43c8a9f"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s10/captures/boot-0/roster.bin",
+            "sha256": "b398b61ea65b99054b353d69681e00fabbf281bc1a995ac88bd754b593f10ec5"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s10/captures/boot-0/joined.bin",
+            "sha256": "e596a8e5c49dd20a79bd0c1a7dd190a674507d1129785746fcc1c5e64cd8416c"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s10/captures/boot-0/events.bin",
+            "sha256": "f10289c8008488d86f2ddb529d074e5f1287f0a2a7d06150b5db317386a72834"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s10/captures/boot-0/gold.bin",
+            "sha256": "40f05f0c80be1285254e78e7079ddc968e10bafbb5c82e5b02f6630695fe070c"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s10/captures/boot-0/names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s10/captures/boot-0/techs.bin",
+            "sha256": "1ee7fdfc35fe739711bb8b79a85e1b99204c28fc592b132d745b6aef236b7be2"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s10/captures/boot-0/save_count.bin",
+            "sha256": "7cb7c4547cf2653590d7a9ace60cc623d25148adfbc88a89aeb0ef88da7839ba"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "native-campaign-snes-superseded-end-of-time-magic",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s10/frozen/end-of-time-magic.srm",
+        "sha256": "a3bb439b75a31ca001901564936d927ba735d2b0071222d257f21de6afbb2689",
+        "slot": 1
+      },
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s11",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s10",
+          "frozen": "end-of-time-magic",
+          "sha256": "a3bb439b75a31ca001901564936d927ba735d2b0071222d257f21de6afbb2689"
+        }
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s11/captures/boot-0/location.bin",
+            "sha256": "604cf3591fa0abb24e730a25ff67a6add44379265488b0aa2e9eb10da2d2a7bf"
+          },
+          "expected_differences": [
+            {
+              "offset": 12,
+              "saved": 31,
+              "runtime": 24
+            },
+            {
+              "offset": 13,
+              "saved": 16,
+              "runtime": 22
+            }
+          ],
+          "passed": true,
+          "status": "observed_differences",
+          "actual_differences": [
+            {
+              "offset": 12,
+              "saved": 31,
+              "runtime": 24
+            },
+            {
+              "offset": 13,
+              "saved": 16,
+              "runtime": 22
+            }
+          ]
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s11/captures/boot-0/inventory.bin",
+            "sha256": "9ad75f00b60374175eb911b78bbe3ece854794f3b0afaba986c1b057554cd749"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s11/captures/boot-0/characters.bin",
+            "sha256": "c11a92aa0c5ce1ddc4b9d4a0a7ef88c56e58b157418fcc00f16bd0de9022bd3d"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s11/captures/boot-0/roster.bin",
+            "sha256": "58cc3d6594115120495d8aa186c5297aa60f7c4066533ca53564539c84302b30"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s11/captures/boot-0/joined.bin",
+            "sha256": "e596a8e5c49dd20a79bd0c1a7dd190a674507d1129785746fcc1c5e64cd8416c"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s11/captures/boot-0/events.bin",
+            "sha256": "fc7bdb4e09d180011c8425dad9ffc15a6010a993a64d8d0f8b10678760744572"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s11/captures/boot-0/gold.bin",
+            "sha256": "67301109c64f3a42704a75fbd42edbd050bf21d1b12fd19d3e9d317b6eae3151"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s11/captures/boot-0/names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s11/captures/boot-0/techs.bin",
+            "sha256": "1ee7fdfc35fe739711bb8b79a85e1b99204c28fc592b132d745b6aef236b7be2"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s11/captures/boot-0/save_count.bin",
+            "sha256": "8f11b05da785e43e713d03774c6bd3405d99cd3024af334ffd68db663aa37034"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "native-campaign-snes-b4-end-of-time-spekkio",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s12/frozen/end-of-time-spekkio.srm",
+        "sha256": "ea8a722b60f857ebc13f27a6080f88db9c11cd222a2611b934d90a158efab456",
+        "slot": 1
+      },
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s13",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s12",
+          "frozen": "end-of-time-spekkio",
+          "sha256": "ea8a722b60f857ebc13f27a6080f88db9c11cd222a2611b934d90a158efab456"
+        }
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s13/captures/boot-0/location.bin",
+            "sha256": "604cf3591fa0abb24e730a25ff67a6add44379265488b0aa2e9eb10da2d2a7bf"
+          },
+          "expected_differences": [
+            {
+              "offset": 12,
+              "saved": 31,
+              "runtime": 24
+            },
+            {
+              "offset": 13,
+              "saved": 16,
+              "runtime": 22
+            }
+          ],
+          "passed": true,
+          "status": "observed_differences",
+          "actual_differences": [
+            {
+              "offset": 12,
+              "saved": 31,
+              "runtime": 24
+            },
+            {
+              "offset": 13,
+              "saved": 16,
+              "runtime": 22
+            }
+          ]
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s13/captures/boot-0/inventory.bin",
+            "sha256": "9ad75f00b60374175eb911b78bbe3ece854794f3b0afaba986c1b057554cd749"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s13/captures/boot-0/characters.bin",
+            "sha256": "c78c3010ce5930df3decfbaca7fd0f41a1c920f3e9d46207735110793d5085af"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s13/captures/boot-0/roster.bin",
+            "sha256": "58cc3d6594115120495d8aa186c5297aa60f7c4066533ca53564539c84302b30"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s13/captures/boot-0/joined.bin",
+            "sha256": "e596a8e5c49dd20a79bd0c1a7dd190a674507d1129785746fcc1c5e64cd8416c"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s13/captures/boot-0/events.bin",
+            "sha256": "9f2957e18fbeb70f677c8f820bd4476fe48c167cfb00470718fca82dd7667c55"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s13/captures/boot-0/gold.bin",
+            "sha256": "67301109c64f3a42704a75fbd42edbd050bf21d1b12fd19d3e9d317b6eae3151"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s13/captures/boot-0/names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s13/captures/boot-0/techs.bin",
+            "sha256": "1c215224c211e2275d14db7d723efc31db92affb38e2f6341023119cc37a1483"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s13/captures/boot-0/save_count.bin",
+            "sha256": "452ba1ddef80246c48be7690193c76c1d61185906be9401014fe14f1be64b74f"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "native-campaign-snes-pre-boss-heckran-pre",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s13/frozen/heckran-pre.srm",
+        "sha256": "5cb77cd34c09bb78765d3ee587e6b1e831372eb4c1832661c6a7c82a7b0bf86b",
+        "slot": 1
+      },
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s14",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s13",
+          "frozen": "heckran-pre",
+          "sha256": "5cb77cd34c09bb78765d3ee587e6b1e831372eb4c1832661c6a7c82a7b0bf86b"
+        }
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s14/captures/boot-0/location.bin",
+            "sha256": "d62558cffc90d0fc4fea283b11d711461c8625832cd14e5a5d393feac19f4ae2"
+          },
+          "expected_differences": [
+            {
+              "offset": 12,
+              "saved": 5,
+              "runtime": 22
+            },
+            {
+              "offset": 13,
+              "saved": 48,
+              "runtime": 37
+            },
+            {
+              "offset": 14,
+              "saved": 3,
+              "runtime": 2
+            }
+          ],
+          "passed": true,
+          "status": "observed_differences",
+          "actual_differences": [
+            {
+              "offset": 12,
+              "saved": 5,
+              "runtime": 22
+            },
+            {
+              "offset": 13,
+              "saved": 48,
+              "runtime": 37
+            },
+            {
+              "offset": 14,
+              "saved": 3,
+              "runtime": 2
+            }
+          ]
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s14/captures/boot-0/inventory.bin",
+            "sha256": "142dfdfe5fea7603941efd3611dbcbc1cd1f8108d9976b075e0a46e2676eb671"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s14/captures/boot-0/characters.bin",
+            "sha256": "8763e44ac25ef9a560fcc34f1e5860c38ef0103f45830718a8d2a1bfdd0d3b1b"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s14/captures/boot-0/roster.bin",
+            "sha256": "58cc3d6594115120495d8aa186c5297aa60f7c4066533ca53564539c84302b30"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s14/captures/boot-0/joined.bin",
+            "sha256": "e596a8e5c49dd20a79bd0c1a7dd190a674507d1129785746fcc1c5e64cd8416c"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s14/captures/boot-0/events.bin",
+            "sha256": "241040a5aeb879262215aaf2bf78af5adb5fc098b420f274e78d552488fa35f0"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s14/captures/boot-0/gold.bin",
+            "sha256": "be24ed0b6a9d048d58229921cc8b0e58bf1a7aa5dc364925b595009f546e0f69"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s14/captures/boot-0/names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s14/captures/boot-0/techs.bin",
+            "sha256": "d957172b9398e2bd63bf9e38ea82f39d90a90bca88a058548690316b9ad492ff"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s14/captures/boot-0/save_count.bin",
+            "sha256": "68aa2e2ee5dff96e3355e6c7ee373e3d6a4e17f75f9518d843709c0c9bc3e3d4"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "native-campaign-snes-b5-heckran-done",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s15/frozen/heckran-done.srm",
+        "sha256": "ec9484568ca2c75c4f6d374fb7cd51d8d3995eecd8a3ae61d014133bda75d689",
+        "slot": 1
+      },
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s16",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s15",
+          "frozen": "heckran-done",
+          "sha256": "ec9484568ca2c75c4f6d374fb7cd51d8d3995eecd8a3ae61d014133bda75d689"
+        }
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s16/captures/boot-0/location.bin",
+            "sha256": "56b4688a849d939060b735f03d19730b445611016e6f4aea16213085cb427f47"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s16/captures/boot-0/inventory.bin",
+            "sha256": "03fb60be77eddff32a7b384baa93575b960b91e4cbda6908972130a6a5a591f8"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s16/captures/boot-0/characters.bin",
+            "sha256": "e029ebd52f0cc6d5a210afe2cc3b665987a4685b26b64ec4e4be1c94c5785caf"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s16/captures/boot-0/roster.bin",
+            "sha256": "58cc3d6594115120495d8aa186c5297aa60f7c4066533ca53564539c84302b30"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s16/captures/boot-0/joined.bin",
+            "sha256": "e596a8e5c49dd20a79bd0c1a7dd190a674507d1129785746fcc1c5e64cd8416c"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s16/captures/boot-0/events.bin",
+            "sha256": "7ca08d2962f80d878e275c2a62855f501a93408dc128baf33426197d93131f7b"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s16/captures/boot-0/gold.bin",
+            "sha256": "569ce05e63f043b76f9771653ef27d471f83fb2a3f9644af75987ed446b8bce4"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s16/captures/boot-0/names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s16/captures/boot-0/techs.bin",
+            "sha256": "d957172b9398e2bd63bf9e38ea82f39d90a90bca88a058548690316b9ad492ff"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s16/captures/boot-0/save_count.bin",
+            "sha256": "58f7b0780592032e4d8602a3e8690fb2c701b2e1dd546e703445aabd6469734d"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "native-campaign-snes-pre-boss-zenan-pre",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s16/frozen/zenan-pre.srm",
+        "sha256": "1f8b40b2cfbe753349861212d012faa71a8e1ff532d59f8f205938aec219c9d6",
+        "slot": 1
+      },
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s17",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s16",
+          "frozen": "zenan-pre",
+          "sha256": "1f8b40b2cfbe753349861212d012faa71a8e1ff532d59f8f205938aec219c9d6"
+        }
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s17/captures/boot-0/location.bin",
+            "sha256": "73cf16461c529c35ee93cea5cf9f0556ad887dee3f4aa62e27e771782ec24ce5"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s17/captures/boot-0/inventory.bin",
+            "sha256": "07717ac47fbaaea42f4e75c53a9da78172f3a32ab7f4a1bb7a55e22ac1c2c0f8"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s17/captures/boot-0/characters.bin",
+            "sha256": "3694d3b2b454a700170cb8e4de882cccfb1d8be8af32ebd07deaddca0a40b960"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s17/captures/boot-0/roster.bin",
+            "sha256": "58cc3d6594115120495d8aa186c5297aa60f7c4066533ca53564539c84302b30"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s17/captures/boot-0/joined.bin",
+            "sha256": "e596a8e5c49dd20a79bd0c1a7dd190a674507d1129785746fcc1c5e64cd8416c"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s17/captures/boot-0/events.bin",
+            "sha256": "54354d8d6ca371e6ae22739a5e58b63c0ea70a2a58cabcaab254508a1b54e71d"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s17/captures/boot-0/gold.bin",
+            "sha256": "cd375d2f2a81788877cd3e145a587b21f81777235a3742bc97f7d9b474a18862"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s17/captures/boot-0/names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s17/captures/boot-0/techs.bin",
+            "sha256": "d957172b9398e2bd63bf9e38ea82f39d90a90bca88a058548690316b9ad492ff"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s17/captures/boot-0/save_count.bin",
+            "sha256": "77adfc95029e73b173f60e556f915b0cd8850848111358b1c370fb7c154e61fd"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "native-campaign-snes-b6-zombor-done",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s17/frozen/zombor-done.srm",
+        "sha256": "d1f03bbd2e4cfc7d3d43371dce90d6be32b3c0f630c9197e93585047616bae20",
+        "slot": 1
+      },
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s18",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s17",
+          "frozen": "zombor-done",
+          "sha256": "d1f03bbd2e4cfc7d3d43371dce90d6be32b3c0f630c9197e93585047616bae20"
+        }
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s18/captures/boot-0/location.bin",
+            "sha256": "466dcef1fb18210e66773cc9332c55340d78dc30d585e6c53b168a4db8d2d7c5"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s18/captures/boot-0/inventory.bin",
+            "sha256": "35f39fd4b231cfb98b7a42222ef68af659d10a227ea3e45b4ae109e7d806dcaf"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s18/captures/boot-0/characters.bin",
+            "sha256": "7f10c7d98684e6334bf1b324282e5403f4c9ba4acd9b588d249c4ad6946b46fc"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s18/captures/boot-0/roster.bin",
+            "sha256": "58cc3d6594115120495d8aa186c5297aa60f7c4066533ca53564539c84302b30"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s18/captures/boot-0/joined.bin",
+            "sha256": "e596a8e5c49dd20a79bd0c1a7dd190a674507d1129785746fcc1c5e64cd8416c"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s18/captures/boot-0/events.bin",
+            "sha256": "c47414482e25f19588a46a26a17e58ff6d2a4d1a0096bda721f4eeb1ce746550"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s18/captures/boot-0/gold.bin",
+            "sha256": "9707028ef5b742d1f316f185622f8cd9397c332e9511c5ce72e50fc79f341d00"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s18/captures/boot-0/names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s18/captures/boot-0/techs.bin",
+            "sha256": "d957172b9398e2bd63bf9e38ea82f39d90a90bca88a058548690316b9ad492ff"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s18/captures/boot-0/save_count.bin",
+            "sha256": "bd4fc42a21f1f860a1030e6eba23d53ecab71bd19297ab6c074381d4ecee0018"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "native-campaign-snes-b7-silver-earring",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s19/frozen/silver-earring.srm",
+        "sha256": "1be3030e52cc2da7c88500c0f921fa99c8b8d38e69cae1deee5ce9ec02f36c42",
+        "slot": 1
+      },
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s20",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s19",
+          "frozen": "silver-earring",
+          "sha256": "1be3030e52cc2da7c88500c0f921fa99c8b8d38e69cae1deee5ce9ec02f36c42"
+        }
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s20/captures/boot-0/location.bin",
+            "sha256": "1f806f34a32309054f5eef0cc915ced12de5eb5385fa185911b287af22f21f61"
+          },
+          "expected_differences": [
+            {
+              "offset": 12,
+              "saved": 60,
+              "runtime": 59
+            },
+            {
+              "offset": 13,
+              "saved": 2,
+              "runtime": 10
+            },
+            {
+              "offset": 14,
+              "saved": 1,
+              "runtime": 2
+            }
+          ],
+          "passed": true,
+          "status": "observed_differences",
+          "actual_differences": [
+            {
+              "offset": 12,
+              "saved": 60,
+              "runtime": 59
+            },
+            {
+              "offset": 13,
+              "saved": 2,
+              "runtime": 10
+            },
+            {
+              "offset": 14,
+              "saved": 1,
+              "runtime": 2
+            }
+          ]
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s20/captures/boot-0/inventory.bin",
+            "sha256": "c4a0bf7ff2c851752355fd1abb4528ffaa65ad7b869ff2419388e09d854cddcb"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s20/captures/boot-0/characters.bin",
+            "sha256": "45574aeb8f844a436addbf7f998ec0efa722a41d65b28fdcc99e231df0020bc5"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s20/captures/boot-0/roster.bin",
+            "sha256": "58cc3d6594115120495d8aa186c5297aa60f7c4066533ca53564539c84302b30"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s20/captures/boot-0/joined.bin",
+            "sha256": "e596a8e5c49dd20a79bd0c1a7dd190a674507d1129785746fcc1c5e64cd8416c"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s20/captures/boot-0/events.bin",
+            "sha256": "76a61dbe865ae53445a420ac5655bf3bc78fd2356effa490f9f96310172e09a2"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s20/captures/boot-0/gold.bin",
+            "sha256": "cfd18b75d3b5a6826d8c1ca601731490715a22d53d05e4ba0a8cf04c0d7c724e"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s20/captures/boot-0/names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s20/captures/boot-0/techs.bin",
+            "sha256": "d957172b9398e2bd63bf9e38ea82f39d90a90bca88a058548690316b9ad492ff"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s20/captures/boot-0/save_count.bin",
+            "sha256": "1f18d650d205d71d934c3646ff5fac1c096ba52eba4cf758b865364f4167d3cd"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,728 @@
+{
+  "version": 1,
+  "scope": "SNES native campaign from the Guardia prison office (save 15) to the Denadoro Silver Earring; ordinary input only",
+  "platform": "snes",
+  "port": 55397,
+  "start_save": {
+    "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-01/frozen/office.srm",
+    "sha256": "335d30f053fa63f4ab9502932a3a19aa100133e48310c42dc3246098079443fc",
+    "save_count": 15
+  },
+  "battle_mode": "Wait (already set on the start save)",
+  "reload_manifest": "data/native_campaign_snes_reload_cases.json",
+  "reload_report": "data/native_campaign_snes_reload_validation.json",
+  "saves": [
+    {
+      "boundary": null,
+      "label": "office-l7",
+      "description": "Supervisor's Office save point before Dragon Tank (pre-boss)",
+      "save": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s02/frozen/office-l7.srm",
+        "sha256": "5e1bd9a26c32d25862c59a4e7e10e2e2c22c4eb7e1d4406637c185aa9ffb4bab",
+        "slot": 1,
+        "save_count": 16,
+        "baseline_sha256": "335d30f053fa63f4ab9502932a3a19aa100133e48310c42dc3246098079443fc",
+        "inputs": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s02/frozen/office-l7-inputs.jsonl"
+      },
+      "story_counter_7F0000": "0x2E",
+      "location_after_reload": {
+        "map": "0x01D",
+        "x": 13,
+        "y": 10
+      },
+      "active_party": [
+        "Crono",
+        "Lucca"
+      ],
+      "levels_recruited": {
+        "Crono": 7,
+        "Marle": 6,
+        "Lucca": 7
+      },
+      "reload": {
+        "session": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s03",
+        "case": "native-campaign-snes-pre-boss-office-l7",
+        "passed": true,
+        "location_status": "observed_differences",
+        "location_expected_differences": [
+          {
+            "offset": 12,
+            "saved": 10,
+            "runtime": 13
+          },
+          {
+            "offset": 13,
+            "saved": 21,
+            "runtime": 10
+          },
+          {
+            "offset": 14,
+            "saved": 10,
+            "runtime": 3
+          }
+        ]
+      }
+    },
+    {
+      "boundary": 1,
+      "label": "future-arrival",
+      "description": "Prison escape complete; 2300 A.D. world outside Bangor Dome",
+      "save": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s03/frozen/future-arrival.srm",
+        "sha256": "c553e5592618c52f60cf6878bf34ce8203f892dc1226acc6bd02180ccfd8263d",
+        "slot": 1,
+        "save_count": 17,
+        "baseline_sha256": "5e1bd9a26c32d25862c59a4e7e10e2e2c22c4eb7e1d4406637c185aa9ffb4bab",
+        "inputs": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s03/frozen/future-arrival-inputs.jsonl"
+      },
+      "story_counter_7F0000": "0x33",
+      "location_after_reload": {
+        "map": "0x1F2",
+        "x": 27,
+        "y": 55
+      },
+      "active_party": [
+        "Crono",
+        "Lucca",
+        "Marle"
+      ],
+      "levels_recruited": {
+        "Crono": 7,
+        "Marle": 6,
+        "Lucca": 7
+      },
+      "reload": {
+        "session": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s04",
+        "case": "native-campaign-snes-b1-future-arrival",
+        "passed": true,
+        "location_status": "exact",
+        "location_expected_differences": []
+      }
+    },
+    {
+      "boundary": null,
+      "label": "arris-pre-guardian",
+      "description": "Arris Dome save point before the Guardian (pre-boss)",
+      "save": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s04/frozen/arris-pre-guardian.srm",
+        "sha256": "a734a570184f65ba7548ddc66798b8e7a30490c3bebc66a113e85fec868b3d8e",
+        "slot": 1,
+        "save_count": 18,
+        "baseline_sha256": "c553e5592618c52f60cf6878bf34ce8203f892dc1226acc6bd02180ccfd8263d",
+        "inputs": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s04/frozen/arris-pre-guardian-inputs.jsonl"
+      },
+      "story_counter_7F0000": "0x34",
+      "location_after_reload": {
+        "map": "0x0D6",
+        "x": 38,
+        "y": 9
+      },
+      "active_party": [
+        "Crono",
+        "Lucca",
+        "Marle"
+      ],
+      "levels_recruited": {
+        "Crono": 7,
+        "Marle": 7,
+        "Lucca": 7
+      },
+      "reload": {
+        "session": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s05",
+        "case": "native-campaign-snes-pre-boss-arris-pre-guardian",
+        "passed": true,
+        "location_status": "observed_differences",
+        "location_expected_differences": [
+          {
+            "offset": 12,
+            "saved": 50,
+            "runtime": 38
+          },
+          {
+            "offset": 13,
+            "saved": 29,
+            "runtime": 9
+          },
+          {
+            "offset": 14,
+            "saved": 4,
+            "runtime": 2
+          }
+        ]
+      }
+    },
+    {
+      "boundary": 2,
+      "label": "arris-bikekey",
+      "description": "Guardian, Seed, rat, console, Command Central, Bike Key; Arris save point",
+      "save": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s05/frozen/arris-bikekey.srm",
+        "sha256": "f17f5495ed5543380fcd8cb0588fa4d329204563800315df05bdf882b74b08b3",
+        "slot": 1,
+        "save_count": 19,
+        "baseline_sha256": "a734a570184f65ba7548ddc66798b8e7a30490c3bebc66a113e85fec868b3d8e",
+        "inputs": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s05/frozen/arris-bikekey-inputs.jsonl"
+      },
+      "story_counter_7F0000": "0x37",
+      "location_after_reload": {
+        "map": "0x0D6",
+        "x": 38,
+        "y": 9
+      },
+      "active_party": [
+        "Crono",
+        "Lucca",
+        "Marle"
+      ],
+      "levels_recruited": {
+        "Crono": 9,
+        "Marle": 8,
+        "Lucca": 9
+      },
+      "reload": {
+        "session": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s06",
+        "case": "native-campaign-snes-b2-arris-bikekey",
+        "passed": true,
+        "location_status": "observed_differences",
+        "location_expected_differences": [
+          {
+            "offset": 12,
+            "saved": 48,
+            "runtime": 38
+          },
+          {
+            "offset": 13,
+            "saved": 13,
+            "runtime": 9
+          },
+          {
+            "offset": 14,
+            "saved": 0,
+            "runtime": 2
+          }
+        ]
+      }
+    },
+    {
+      "boundary": 3,
+      "label": "robo-joined",
+      "description": "Robo joined at Proto Dome; 2300 world outside Proto Dome",
+      "save": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s06/frozen/robo-joined.srm",
+        "sha256": "1d3658766ab8daab26b22441d57522cb463fc63f16fac666b2aaefd921606b87",
+        "slot": 1,
+        "save_count": 20,
+        "baseline_sha256": "f17f5495ed5543380fcd8cb0588fa4d329204563800315df05bdf882b74b08b3",
+        "inputs": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s06/frozen/robo-joined-inputs.jsonl"
+      },
+      "story_counter_7F0000": "0x3C",
+      "location_after_reload": {
+        "map": "0x1F2",
+        "x": 114,
+        "y": 52
+      },
+      "active_party": [
+        "Crono",
+        "Robo",
+        "Lucca"
+      ],
+      "levels_recruited": {
+        "Crono": 9,
+        "Marle": 9,
+        "Lucca": 9,
+        "Robo": 10
+      },
+      "reload": {
+        "session": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s07",
+        "case": "native-campaign-snes-b3-robo-joined",
+        "passed": true,
+        "location_status": "exact",
+        "location_expected_differences": []
+      }
+    },
+    {
+      "boundary": null,
+      "label": "factory-b1",
+      "description": "Factory B1 save point, hatch open, B2 Robo console flag set (pre-boss)",
+      "save": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s07/frozen/factory-b1.srm",
+        "sha256": "967eb7e6b3868007d9b79db3583405ed0ac8856b8c9cfcc4020903647ba3826f",
+        "slot": 1,
+        "save_count": 21,
+        "baseline_sha256": "1d3658766ab8daab26b22441d57522cb463fc63f16fac666b2aaefd921606b87",
+        "inputs": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s07/frozen/factory-b1-inputs.jsonl"
+      },
+      "story_counter_7F0000": "0x3C",
+      "location_after_reload": {
+        "map": "0x0E5",
+        "x": 32,
+        "y": 22
+      },
+      "active_party": [
+        "Crono",
+        "Robo",
+        "Lucca"
+      ],
+      "levels_recruited": {
+        "Crono": 10,
+        "Marle": 10,
+        "Lucca": 10,
+        "Robo": 11
+      },
+      "reload": {
+        "session": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s08",
+        "case": "native-campaign-snes-pre-boss-factory-b1",
+        "passed": true,
+        "location_status": "observed_differences",
+        "location_expected_differences": [
+          {
+            "offset": 12,
+            "saved": 34,
+            "runtime": 32
+          },
+          {
+            "offset": 13,
+            "saved": 7,
+            "runtime": 22
+          },
+          {
+            "offset": 14,
+            "saved": 0,
+            "runtime": 2
+          }
+        ]
+      }
+    },
+    {
+      "boundary": null,
+      "label": "factory-b1-l13",
+      "description": "Factory B1 save point after grinding to L13 (pre-boss)",
+      "save": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s09/frozen/factory-b1-l13.srm",
+        "sha256": "c11679940f252cd4a3e2006483f8352739fc7ae90b9ee5d6e248a33cb7c75de4",
+        "slot": 1,
+        "save_count": 22,
+        "baseline_sha256": "967eb7e6b3868007d9b79db3583405ed0ac8856b8c9cfcc4020903647ba3826f",
+        "inputs": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s09/frozen/factory-b1-l13-inputs.jsonl"
+      },
+      "story_counter_7F0000": "0x3C",
+      "location_after_reload": {
+        "map": "0x0E5",
+        "x": 32,
+        "y": 22
+      },
+      "active_party": [
+        "Crono",
+        "Robo",
+        "Lucca"
+      ],
+      "levels_recruited": {
+        "Crono": 13,
+        "Marle": 12,
+        "Lucca": 13,
+        "Robo": 13
+      },
+      "reload": {
+        "session": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s10",
+        "case": "native-campaign-snes-pre-boss-factory-b1-l13",
+        "passed": true,
+        "location_status": "observed_differences",
+        "location_expected_differences": [
+          {
+            "offset": 12,
+            "saved": 34,
+            "runtime": 32
+          },
+          {
+            "offset": 13,
+            "saved": 7,
+            "runtime": 22
+          },
+          {
+            "offset": 14,
+            "saved": 0,
+            "runtime": 2
+          }
+        ]
+      }
+    },
+    {
+      "boundary": null,
+      "label": "end-of-time-magic",
+      "description": "Superseded: R-Series won, End of Time save point, magic NOT yet granted",
+      "save": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s10/frozen/end-of-time-magic.srm",
+        "sha256": "a3bb439b75a31ca001901564936d927ba735d2b0071222d257f21de6afbb2689",
+        "slot": 1,
+        "save_count": 23,
+        "baseline_sha256": "c11679940f252cd4a3e2006483f8352739fc7ae90b9ee5d6e248a33cb7c75de4",
+        "inputs": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s10/frozen/end-of-time-magic-inputs.jsonl"
+      },
+      "story_counter_7F0000": "0x4C",
+      "location_after_reload": {
+        "map": "0x1D0",
+        "x": 24,
+        "y": 22
+      },
+      "active_party": [
+        "Crono",
+        "Marle",
+        "Lucca"
+      ],
+      "levels_recruited": {
+        "Crono": 13,
+        "Marle": 12,
+        "Lucca": 13,
+        "Robo": 13
+      },
+      "reload": {
+        "session": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s11",
+        "case": "native-campaign-snes-superseded-end-of-time-magic",
+        "passed": true,
+        "location_status": "observed_differences",
+        "location_expected_differences": [
+          {
+            "offset": 12,
+            "saved": 31,
+            "runtime": 24
+          },
+          {
+            "offset": 13,
+            "saved": 16,
+            "runtime": 22
+          }
+        ]
+      }
+    },
+    {
+      "boundary": 4,
+      "label": "end-of-time-spekkio",
+      "description": "R-Series won, gate, Spekkio magic granted; End of Time save point",
+      "save": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s12/frozen/end-of-time-spekkio.srm",
+        "sha256": "ea8a722b60f857ebc13f27a6080f88db9c11cd222a2611b934d90a158efab456",
+        "slot": 1,
+        "save_count": 24,
+        "baseline_sha256": "a3bb439b75a31ca001901564936d927ba735d2b0071222d257f21de6afbb2689",
+        "inputs": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s12/frozen/end-of-time-spekkio-inputs.jsonl"
+      },
+      "story_counter_7F0000": "0x4D",
+      "location_after_reload": {
+        "map": "0x1D0",
+        "x": 24,
+        "y": 22
+      },
+      "active_party": [
+        "Crono",
+        "Marle",
+        "Lucca"
+      ],
+      "levels_recruited": {
+        "Crono": 13,
+        "Marle": 12,
+        "Lucca": 13,
+        "Robo": 13
+      },
+      "reload": {
+        "session": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s13",
+        "case": "native-campaign-snes-b4-end-of-time-spekkio",
+        "passed": true,
+        "location_status": "observed_differences",
+        "location_expected_differences": [
+          {
+            "offset": 12,
+            "saved": 31,
+            "runtime": 24
+          },
+          {
+            "offset": 13,
+            "saved": 16,
+            "runtime": 22
+          }
+        ]
+      }
+    },
+    {
+      "boundary": null,
+      "label": "heckran-pre",
+      "description": "Heckran Cave save point before Heckran (pre-boss)",
+      "save": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s13/frozen/heckran-pre.srm",
+        "sha256": "5cb77cd34c09bb78765d3ee587e6b1e831372eb4c1832661c6a7c82a7b0bf86b",
+        "slot": 1,
+        "save_count": 25,
+        "baseline_sha256": "ea8a722b60f857ebc13f27a6080f88db9c11cd222a2611b934d90a158efab456",
+        "inputs": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s13/frozen/heckran-pre-inputs.jsonl"
+      },
+      "story_counter_7F0000": "0x4E",
+      "location_after_reload": {
+        "map": "0x031",
+        "x": 22,
+        "y": 37
+      },
+      "active_party": [
+        "Crono",
+        "Marle",
+        "Lucca"
+      ],
+      "levels_recruited": {
+        "Crono": 14,
+        "Marle": 13,
+        "Lucca": 14,
+        "Robo": 14
+      },
+      "reload": {
+        "session": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s14",
+        "case": "native-campaign-snes-pre-boss-heckran-pre",
+        "passed": true,
+        "location_status": "observed_differences",
+        "location_expected_differences": [
+          {
+            "offset": 12,
+            "saved": 5,
+            "runtime": 22
+          },
+          {
+            "offset": 13,
+            "saved": 48,
+            "runtime": 37
+          },
+          {
+            "offset": 14,
+            "saved": 3,
+            "runtime": 2
+          }
+        ]
+      }
+    },
+    {
+      "boundary": 5,
+      "label": "heckran-done",
+      "description": "Heckran defeated; 1000 A.D. world after the vortex",
+      "save": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s15/frozen/heckran-done.srm",
+        "sha256": "ec9484568ca2c75c4f6d374fb7cd51d8d3995eecd8a3ae61d014133bda75d689",
+        "slot": 1,
+        "save_count": 26,
+        "baseline_sha256": "5cb77cd34c09bb78765d3ee587e6b1e831372eb4c1832661c6a7c82a7b0bf86b",
+        "inputs": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s15/frozen/heckran-done-inputs.jsonl"
+      },
+      "story_counter_7F0000": "0x51",
+      "location_after_reload": {
+        "map": "0x1F0",
+        "x": 44,
+        "y": 50
+      },
+      "active_party": [
+        "Crono",
+        "Marle",
+        "Lucca"
+      ],
+      "levels_recruited": {
+        "Crono": 14,
+        "Marle": 13,
+        "Lucca": 14,
+        "Robo": 14
+      },
+      "reload": {
+        "session": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s16",
+        "case": "native-campaign-snes-b5-heckran-done",
+        "passed": true,
+        "location_status": "exact",
+        "location_expected_differences": []
+      }
+    },
+    {
+      "boundary": null,
+      "label": "zenan-pre",
+      "description": "600 A.D. world at Zenan Bridge; Jerky given, Gold Helm (pre-boss)",
+      "save": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s16/frozen/zenan-pre.srm",
+        "sha256": "1f8b40b2cfbe753349861212d012faa71a8e1ff532d59f8f205938aec219c9d6",
+        "slot": 1,
+        "save_count": 27,
+        "baseline_sha256": "ec9484568ca2c75c4f6d374fb7cd51d8d3995eecd8a3ae61d014133bda75d689",
+        "inputs": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s16/frozen/zenan-pre-inputs.jsonl"
+      },
+      "story_counter_7F0000": "0x57",
+      "location_after_reload": {
+        "map": "0x1F1",
+        "x": 31,
+        "y": 57
+      },
+      "active_party": [
+        "Crono",
+        "Marle",
+        "Lucca"
+      ],
+      "levels_recruited": {
+        "Crono": 14,
+        "Marle": 13,
+        "Lucca": 14,
+        "Robo": 14
+      },
+      "reload": {
+        "session": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s17",
+        "case": "native-campaign-snes-pre-boss-zenan-pre",
+        "passed": true,
+        "location_status": "exact",
+        "location_expected_differences": []
+      }
+    },
+    {
+      "boundary": 6,
+      "label": "zombor-done",
+      "description": "Zenan Bridge crossed, Zombor defeated; 600 A.D. world near Denadoro",
+      "save": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s17/frozen/zombor-done.srm",
+        "sha256": "d1f03bbd2e4cfc7d3d43371dce90d6be32b3c0f630c9197e93585047616bae20",
+        "slot": 1,
+        "save_count": 28,
+        "baseline_sha256": "1f8b40b2cfbe753349861212d012faa71a8e1ff532d59f8f205938aec219c9d6",
+        "inputs": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s17/frozen/zombor-done-inputs.jsonl"
+      },
+      "story_counter_7F0000": "0x5A",
+      "location_after_reload": {
+        "map": "0x1F1",
+        "x": 52,
+        "y": 74
+      },
+      "active_party": [
+        "Crono",
+        "Marle",
+        "Lucca"
+      ],
+      "levels_recruited": {
+        "Crono": 14,
+        "Marle": 14,
+        "Lucca": 14,
+        "Robo": 14
+      },
+      "reload": {
+        "session": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s18",
+        "case": "native-campaign-snes-b6-zombor-done",
+        "passed": true,
+        "location_status": "exact",
+        "location_expected_differences": []
+      }
+    },
+    {
+      "boundary": 7,
+      "label": "silver-earring",
+      "description": "Silver Earring chest opened on Denadoro North Face; West Face save point",
+      "save": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s19/frozen/silver-earring.srm",
+        "sha256": "1be3030e52cc2da7c88500c0f921fa99c8b8d38e69cae1deee5ce9ec02f36c42",
+        "slot": 1,
+        "save_count": 29,
+        "baseline_sha256": "d1f03bbd2e4cfc7d3d43371dce90d6be32b3c0f630c9197e93585047616bae20",
+        "inputs": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s19/frozen/silver-earring-inputs.jsonl"
+      },
+      "story_counter_7F0000": "0x5D",
+      "location_after_reload": {
+        "map": "0x095",
+        "x": 59,
+        "y": 10
+      },
+      "active_party": [
+        "Crono",
+        "Marle",
+        "Lucca"
+      ],
+      "levels_recruited": {
+        "Crono": 15,
+        "Marle": 14,
+        "Lucca": 15,
+        "Robo": 15
+      },
+      "reload": {
+        "session": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s20",
+        "case": "native-campaign-snes-b7-silver-earring",
+        "passed": true,
+        "location_status": "observed_differences",
+        "location_expected_differences": [
+          {
+            "offset": 12,
+            "saved": 60,
+            "runtime": 59
+          },
+          {
+            "offset": 13,
+            "saved": 2,
+            "runtime": 10
+          },
+          {
+            "offset": 14,
+            "saved": 1,
+            "runtime": 2
+          }
+        ]
+      }
+    }
+  ],
+  "failed_attempts": [
+    {
+      "session": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s01",
+      "what": "Lode Sword detour",
+      "result": "abandoned: 0x47 cell gates barred"
+    },
+    {
+      "session": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s01",
+      "what": "Dragon Tank at L6",
+      "result": "lost (wipe); Mid Tonics exhausted, menu-row calibration bug"
+    },
+    {
+      "session": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s08",
+      "what": "R-Series at L11 with Crono+Lucca only",
+      "result": "lost; reloaded factory-b1, grinded to L13"
+    },
+    {
+      "session": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s11",
+      "what": "Spekkio",
+      "result": "magic missing (laps not done); after laps an extra A accepted Spekkio's optional fight -> wipe"
+    },
+    {
+      "session": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s14",
+      "what": "Heckran",
+      "result": "lost at 67/2100 HP (heal threshold too low)"
+    },
+    {
+      "session": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s18",
+      "what": "Denadoro Lower East Face",
+      "result": "abandoned: driver target/heal loops used all Mid Tonics and Revives; fled"
+    }
+  ],
+  "ram_addresses": {
+    "7EA62D": "battle target slot (enemies by battle record index; party slot for party-target items)",
+    "7E5E2D+i*0x80": "battle records (party 0-2, enemies 3+); +3 HP, +5 max HP; stale after battle end",
+    "7E1580": "battle item list, 5-byte records (id, flags, ?, count, ?)",
+    "7E95E5/7E95E6": "battle item cursor visible row / top row (list keeps its scroll)",
+    "command hand": "brightness box x=4/50/96, y=168/180/192 (Att/Tech/Item) or y=16/28/40 when the window is drawn at the top",
+    "7F0000": "story counter (0x4D after Spekkio, 0x51 Heckran, 0x54 600 A.D. arrival, 0x57 Jerky, 0x5A Zombor)",
+    "7F00EC bit 0x40": "Arris rafters rat caught",
+    "7F00A4 bit 0x40": "Arris 0xD8 right door open",
+    "7F0058 bit 0": "Factory B2 Robo console done (B3 wall at x=46 opens on map load)",
+    "7F0212/14/16/18": "Factory B3 password step vars (X,A,B,Y); success 7F01D0 bit 0",
+    "7F0212-021A, 7F021C": "Spekkio lap checkpoint counters and completed-lap count",
+    "7F00A6": "End of Time pillar enables (bit0 Truce Canyon/Telepod)",
+    "7F00A9 bits 0x04/0x08/0x10": "Zenan captain talked / cook scene / Jerky handed",
+    "events byte 7 mask 0x04": "Silver Earring chest (index 50), observed 0x00->0x04"
+  },
+  "tools": {
+    "bt.py": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/bt.py",
+    "chase2.py": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/chase2.py",
+    "chase3.py": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/chase3.py",
+    "pw.py": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/pw.py",
+    "talk.py": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/talk.py",
+    "track.py": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/track.py",
+    "objs.py": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/objs.py",
+    "env.sh": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/env.sh",
+    "nav/": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/nav/",
+    "rat-research/": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/rat-research/"
+  },
+  "limits": [
+    "location bytes 12-14 (third tuple) differ on every save-point save; declared as exact per-case triples following data/early_arc_reload_cases.json early-arc-native-snes-hq-arrival",
+    "rt nav/route do not model water currents (Heckran river, Denadoro falls)",
+    "battle records stay populated after a battle, so HP-based in-battle checks can misfire"
+  ]
+}

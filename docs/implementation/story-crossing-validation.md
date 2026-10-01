@@ -1,6 +1,6 @@
 # Story crossing stage 2a: gameplay gate — October 1, 2026
 
-[Evidence guide](evidence-guide.md) · [Stage 2a plan](../research/story-stage2-plan.md#gameplay-gate-2a) · [Operator guide](operator-guide.md#experimental-story-crossing-stage-2a) · [Stage 1a gate](story-history-validation.md)
+[Evidence guide](evidence-guide.md) · [Stage 2a plan](../research/story-stage2-plan.md#gameplay-gate-2a) · [Operator guide](operator-guide.md#experimental-story-crossing-stages-2a-and-2b) · [Stage 1a gate](story-history-validation.md)
 
 The gate passed with one plan miss about the Arris Dome passages. Both legs played
 the counter from `0x33` to `0x37` on one platform and returned it in one

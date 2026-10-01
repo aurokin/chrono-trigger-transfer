@@ -817,9 +817,10 @@
         "none accepted: out-of-window, regression, fork, partial crossing, foreign or other-profile sidecar rejects output"
       ],
       "qualifications": [
-        "One window and one boundary (the Bike Key); Robo's join, the Factory and later eras are outside it.",
+        "One window and one boundary (the Bike Key); the Factory and later eras are outside it.",
         "The Seed world save at counter 0x35 and counters outside the crossing windows reject; a hop that mixes windows rejects.",
         "The same profiles also implement the stage 2c window (Heckran to Zombor, counters 0x51/0x57/0x5A across the 1000 A.D. to 600 A.D. era change, docs/research/story-stage2c-plan.md). It is unplayed until its gameplay gate passes and is not part of this scenario; its route bans (a skipped Gold Helm, an inn rest, Guardia Kitchen chest 31) reject, with an earlier world save or a default profile as the fallback.",
+        "2b unplayed until its gate: the same profiles extend the 2300 A.D. window to Robo's join (counter 0x3C, docs/research/story-stage2b-plan.md). A return from 0x37 carries the roster, the joined mask and, on DS, Robo's name-entry and Extras bits; it is not part of this scenario. Its route bans (entering the Factory, a Proto Dome swap after the join, meeting Johnny without racing or winning the race, Lab 32 chest 119, the Bike Key and the join in one conversion) reject, with an earlier world save or a default profile as the fallback.",
         "Cannot be combined with checkpoint, cat/candy, Silver Points or household profiles."
       ],
       "evidence": {

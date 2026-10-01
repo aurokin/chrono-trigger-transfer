@@ -8,11 +8,11 @@ ancestor: the admitted bits the source changed since then are merged into the
 template. Gameplay acceptance is pending; every failed check rejects the whole
 conversion.
 
-Profiles that also own ``story_crossing`` (stages 2a and 2c,
-docs/research/story-stage2-plan.md and docs/research/story-stage2c-plan.md)
-replace the stage-1a scope with the window checks of ``story_crossing.py``,
-phrase nominated-only changes as unsupported in the hop's window, and add its
-key and location writes.
+Profiles that also own ``story_crossing`` (stages 2b and 2c,
+docs/research/story-stage2-plan.md, docs/research/story-stage2b-plan.md and
+docs/research/story-stage2c-plan.md) replace the stage-1a scope with the window
+checks of ``story_crossing.py``, phrase nominated-only changes as unsupported in
+the hop's window, and add its key, location and Robo's-join writes.
 """
 
 from __future__ import annotations
@@ -35,16 +35,19 @@ from saveconv.games.chrono_trigger.planners.player_state_guard import player_tra
 from saveconv.games.chrono_trigger.planners.story_crossing import (
     CROSSING_GROUP,
     Window,
+    accepted_join,
     accepted_key_entry,
     crossing_plan,
     crossing_story_note,
     hop_failures,
     hop_window,
+    join_plan,
     nominated_failures,
     return_failures,
     scope_failure,
     stage_warning,
     without_bike_key_loss,
+    without_join_loss,
 )
 from saveconv.games.chrono_trigger.story_admission import AdmissionTable, load_admission_table
 from saveconv.games.chrono_trigger.story_report import (
@@ -160,13 +163,17 @@ def _return_plan(
     source_slot, template_slot = slots
     crossing = profile.can_write(CROSSING_GROUP)
     window = hop_window(hop) if crossing else None
-    # An accepted Bike Key gain replaces its key loss before the player guard runs.
+    # An accepted Bike Key gain replaces its key loss, and an accepted Robo's join its party
+    # membership loss, before the player guard runs.
     key_entry = (
         accepted_key_entry(plan, ancestor, source, template, template_slot, window)
         if crossing
         else None
     )
-    guarded = without_bike_key_loss(plan, source.format_id, key_entry)
+    join = accepted_join(plan, hop, window)
+    guarded = without_join_loss(
+        without_bike_key_loss(plan, source.format_id, key_entry), source, template, join
+    )
     reasons = [*_player(guarded, target, profile), *records]
     if crossing:
         reasons.extend(
@@ -189,7 +196,8 @@ def _return_plan(
     planned = _delta_plan(plan, ancestor, source, template, window)
     if window is None:
         return planned
-    return crossing_plan(planned, source, template, key_entry)
+    crossed = crossing_plan(planned, source, template, key_entry)
+    return join_plan(crossed, source, template, template_slot, target) if join else crossed
 
 
 def _player(plan: ConversionPlan, target: ChronoTriggerIr, profile: CapabilityProfile) -> list[str]:
@@ -247,7 +255,7 @@ def _bits(pairs: Iterable[tuple[int, int]]) -> str:
 
 def _compared_masks(table: AdmissionTable) -> dict[int, int]:
     """Whole pickup bytes plus every admitted pickup or history bit; A2 and D4 compare these.
-    Admitted story bits (stage 2a) are compared by the join (A1) and by D7 instead."""
+    Admitted story bits (stages 2a to 2c) are compared by the join (A1) and by D7 instead."""
 
     masks = dict.fromkeys(PICKUP_EVENTS, 0xFF)
     for entry in table.entries:

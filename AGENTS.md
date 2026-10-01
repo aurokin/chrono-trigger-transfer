@@ -7,7 +7,7 @@
 - Patch only one selected slot in a target template; preserve unowned bytes.
 - Both directions transfer confirmed characters, guarded tech state, inventory, names, resources, and time; default party writes only reorder the same active members.
 - Default profiles preserve story/location progression and party availability.
-- Experimental profiles own only recorded Cathedral/rescue, cat/candy, Silver Points or household families, or admitted story-history bits on a sidecar-backed return; the story-crossing profiles also carry the stage-2a Bike Key boundary (counter, Arris Dome bits, Bike Key, location) inside the 2300 A.D. window and, unplayed until its gate, the stage-2c Heckran-to-Zombor window (counter, Truce Canyon pillar, Jerky chain and Zenan Bridge bits, location across the 1000 -> 600 A.D. era change; no key); see `docs/overview/mapping-matrix.md`.
+- Experimental profiles own only recorded Cathedral/rescue, cat/candy, Silver Points or household families, or admitted story-history bits on a sidecar-backed return; the story-crossing profiles also carry the stage-2a Bike Key boundary (counter, Arris Dome bits, Bike Key, location) inside the 2300 A.D. window and, unplayed until their gates, the stage-2b Robo's join in that window (counter 0x3C, Proto Dome and race bits, recorded roster, joined mask, DS join bytes) and the stage-2c Heckran-to-Zombor window (counter, Truce Canyon pillar, Jerky chain and Zenan Bridge bits, location across the 1000 -> 600 A.D. era change; no key); see `docs/overview/mapping-matrix.md`.
 - Keep multi-game support out of scope.
 
 ## First Read

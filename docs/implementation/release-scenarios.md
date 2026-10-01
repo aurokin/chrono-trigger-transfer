@@ -78,6 +78,14 @@ part of each claim. Examples:
   and is not part of the stage 2a claim. It refuses its route bans (a skipped
   Gold Helm, an inn rest, Guardia Kitchen chest 31); the fallback is an earlier
   world save or a default profile.
+- The same profiles extend the 2300 A.D. window to Robo's join (stage 2b,
+  counter `0x3C`): a return from `0x37` carries the roster, the joined mask and,
+  on DS, Robo's name-entry and Extras bits. 2b is unplayed until its
+  [gameplay gate](../research/story-stage2b-plan.md#9-gameplay-gate-2b) passes
+  and is not part of the stage 2a claim. It refuses its route bans (entering the
+  Factory, a Proto Dome swap after the join, meeting Johnny without racing or
+  winning the race, Lab 32 chest 119, the Bike Key and the join in one
+  conversion); the fallback is an earlier world save or a default profile.
 
 The rescue 11-case offline report under local data is the checker output of
 `repeatable_transport_cases.json`. Its IDs, inputs and expected counts match

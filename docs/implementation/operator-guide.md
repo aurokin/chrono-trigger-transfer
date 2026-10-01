@@ -16,7 +16,7 @@ Read in order for a first conversion, or jump to:
 - [Source-exact inventory](#source-exact-ordinary-inventory-profiles),
   [experimental checkpoints](#opt-in-cathedral-checkpoint-profiles) and
   [experimental story history](#experimental-story-history-stage-1a) and
-  [story crossing](#experimental-story-crossing-stage-2a): narrower contracts.
+  [story crossing](#experimental-story-crossing-stages-2a-and-2b): narrower contracts.
 - [Research and validation](#offline-inventory-fixture-validation): fixture checks and developer tools.
 
 ## Preview and write
@@ -169,10 +169,12 @@ are computed and printed, and **nothing is written**. `writes` is
 a run without the section. Story, keys, roster and location still come from the
 template. Under the [story-history profiles](#experimental-story-history-stage-1a)
 `stage` is `1a` and `writes` lists the event bytes that planner wrote. Under the
-[story-crossing profiles](#experimental-story-crossing-stage-2a) `stage` names the
-window the hop resolves to, `2a` or `2c` (`2c` when the saves resolve to no single
-window, a hop the planner rejects), and `writes` also lists the key, location and
-DS world-copy writes. Each entry
+[story-crossing profiles](#experimental-story-crossing-stages-2a-and-2b) `stage` names the
+window the hop resolves to, `2b` (the 2300 A.D. window, reported as `2a` by
+earlier versions) or `2c` (`2c` when the saves resolve to no single window, a hop
+the planner rejects), and `writes` also lists the key, location and DS
+world-copy writes and, on Robo's join, the roster, joined-mask and DS join-byte
+writes. Each entry
 has `field`, slot `offset`, event `index` (`null` for non-event writes), and the
 `template` and `written` values. The checks below are unchanged.
 
@@ -222,13 +224,15 @@ Admission verdicts come from the
 [admission table](../../src/saveconv/data/story_admission_table.json): `admitted`,
 `nominated` (census or static evidence only), `value_not_observed`, `held` (the
 inferred prison bytes `0x190`, `0x191`, `0x199`), `scene` (never written) or
-`unlisted`. Table version 4 has one pickup entry per chest record. It admits the
+`unlisted`. Table version 5 has one pickup entry per chest record. It admits the
 stage 1a bits (chests 9, 24, 28, 30, 109, 110, 111, 208, 235 and 246 and the
 Truce Inn flags `0x144&04/08/10/20`), the stage 2a entries `0x0A4&01`,
-`0x0A4&20`, `0x0A4&40` and `0x0EC&01/20/40`, the stage 2c bitfields `0x0A6&01`,
-`0x0A9&1E`, `0x19A&01` and `0x19A&06`, and the story counter `0x000` as a value
-entry observed at `0x33`, `0x34`, `0x37`, `0x51`, `0x57` and `0x5A`. `0x0A4&04`
-and `0x0EC&04` are held; chest 31 (`0x004&80`) and the inn tuple
+`0x0A4&20`, `0x0A4&40` and `0x0EC&01/20/40`, the stage 2b entries `0x148&0F`,
+`0x150&03`, `0x154&0F` (values) and `0x150&04`, `0x150&08` (bitfields), the
+stage 2c bitfields `0x0A6&01`, `0x0A9&1E`, `0x19A&01` and `0x19A&06`, and the
+story counter `0x000` as a value entry observed at `0x33`, `0x34`, `0x37`,
+`0x3C`, `0x51`, `0x57` and `0x5A`. `0x0A4&04` and `0x0EC&04` are held; chest 31
+(`0x004&80`), chest 119 (`0x00F&80`), the Factory entries and the inn tuple
 `0x166..0x16C` stay nominated. Events `0x1EC` (last battle lost) and `0x1EE`
 (battle-result scratch) are not part of the story record: they are read as 0,
 never compared and never written.
@@ -740,24 +744,26 @@ User-facing risks:
 See the [mapping matrix](../overview/mapping-matrix.md#experimental-story-history)
 and the [stage 1a evidence](../../data/story_stage1_admission_evidence.json).
 
-## Experimental story crossing (stage 2a)
+## Experimental story crossing (stages 2a and 2b)
 
 `chrono_trigger.ds.story_crossing_experimental` and
 `chrono_trigger.snes.story_crossing_experimental` are experimental. The stage 2a
 gameplay gate passed in both directions
-([validation](story-crossing-validation.md)). They are the story-history profiles plus the `story_crossing` field
+([validation](story-crossing-validation.md)); stage 2b,
+[Robo's join](#stage-2b-robos-join), is unplayed until its gate. They are the story-history profiles plus the `story_crossing` field
 group, so the [stage 1a](#experimental-story-history-stage-1a) sidecar rules,
 command availability and first-hop behavior apply unchanged. The stage 1a
 profiles keep their exact ownership.
 
-They move story steps across platforms inside two windows: the Bike Key
-boundary of the 2300 A.D. window
-([plan](../research/story-stage2-plan.md#2-stage-2a-implementation-plan)) and,
+They move story steps across platforms inside two windows: the 2300 A.D.
+window, labelled 2b, from the Bike Key boundary
+([plan](../research/story-stage2-plan.md#2-stage-2a-implementation-plan)) through
+[Robo's join](#stage-2b-robos-join), and,
 [below](#stage-2c-window-heckran-to-zombor), Heckran to Zombor. Each save of a
 hop must be a world save in the same window. In the 2300 A.D. window a return
 writes, from the source:
 
-- the story counter `0x000`, only as `0x33`, `0x34` or `0x37`;
+- the story counter `0x000`, only as `0x33`, `0x34`, `0x37` or `0x3C`;
 - the admitted Arris Dome bits `0x0A4&01/20/40` and rat password `0x0EC&01/20/40`,
   plus the stage 1a chests (109–111 and 208 are the ones in this window);
 - the Bike Key gain: DS `0x5006` in the next empty key entry, or SNES `0xD5` at
@@ -771,26 +777,26 @@ writes, from the source:
 Event bytes are merged as `(template & ~c) | (source & c)`, with `c` the bits
 the source changed since the ancestor; a console toggled back therefore
 travels, while a cleared chest or rat-password bit still rejects. The roster
-and joined mask are never written.
+and joined mask are written only on Robo's join.
 
 Every guard of stage 1a applies, with the stage 1a scope replaced. The whole
 conversion is also rejected when:
 
 - **window:** the ancestor, source or template counter and primary map do not
-  form a window pair (`0x33`, `0x34` or `0x37` on `0x1F2`, the 2300 A.D. world
-  map, or a 2c pair; `outside the story-crossing windows: …`), the saves of the
+  form a window pair (`0x33`, `0x34`, `0x37` or `0x3C` on `0x1F2`, the 2300 A.D.
+  world map, or a 2c pair; `outside the story-crossing windows: …`), the saves of the
   hop fall in different windows (`crosses story-crossing windows: …`), or the
   counter fell. First hops are checked too, so the profiles refuse saves outside
   the windows;
 - **DS-only bytes:** on the DS save of the hop, `0x2129..0x2178` is not the
   window value (`0x2138 = 06` in this window, `0x2166 = 07`, all else 0) or
   `0x43A`/`0x43B` is not 0;
-- **scope:** the roster or joined mask moved, or a changed event bit lies
-  outside this window's story bits (`0x000`, `0x0A4`, `0x0EC`) and the admitted
-  chest and Truce Inn entries (`not supported in the 2a window: …`). A change
-  the table only nominates, such as an inn rest, is refused as
-  `not supported in the 2a window: …` with the fallback: convert a world save
-  made before it, or use a default profile;
+- **scope:** the roster or joined mask moved outside Robo's join, or a changed
+  event bit lies outside this window's story bits (`0x000`, `0x0A4`, `0x0EC`,
+  `0x148`, `0x150`, `0x154`) and the admitted chest and Truce Inn entries
+  (`not supported in the 2b window: …`). A change the table only nominates, such
+  as an inn rest, is refused as `not supported in the 2b window: …` with the
+  fallback: convert a world save made before it, or use a default profile;
 - **template:** the template differs from the ancestor on a changed event bit,
   in its keys, or in its primary location;
 - **magic access:** event `0x1E0` differs between ancestor, source and
@@ -817,8 +823,8 @@ User-facing risks, beyond those of stage 1a:
 - **SNES key position.** The Bike Key lands after the packed ordinary items, not
   in the hole the native game used; the game looks keys up by ID.
 - **Narrow window.** A closed-again console, a `0x0EC&10` memo state, the Seed
-  counters `0x35`/`0x36`, Robo's join (`0x3C`) and any save outside the two
-  windows are rejected.
+  counters `0x35`/`0x36`, the [2b route bans](#stage-2b-robos-join) and any save
+  outside the two windows are rejected.
 - **Music.** The template song byte stays and may play the wrong track until
   the next map change (unverified).
 - **Static evidence.** Producers come from a decoder with undecoded spans that
@@ -826,6 +832,69 @@ User-facing risks, beyond those of stage 1a:
 
 See the [mapping matrix](../overview/mapping-matrix.md#experimental-story-crossing)
 and the [stage 2 evidence](../../data/story_stage2_admission_evidence.json).
+
+### Stage 2b: Robo's join
+
+The 2300 A.D. window also reaches counter `0x3C`: a world save after Robo
+joined at Proto Dome, normally at its exit (114,51)
+([plan](../research/story-stage2b-plan.md)). Its gameplay gate has not run.
+
+A return whose ancestor stands at `0x37` and whose source at `0x3C` is a join
+hop. It writes, from the source:
+
+- the counter `0x3C`, the Proto Dome bits `0x148&0F` and `0x150` (who stayed
+  behind, `0x150&03`: `01` Marle, `02` Lucca; the two battles `0x150&04/08`) and
+  the race result `0x154&0F`;
+- the roster `canonical.party.roster[0..8]`, copied from the source, and the
+  joined mask `F8`;
+- on DS output only, Robo's bit `0x08` in the name-entry mask `0xD5A` and the
+  Extras unlock byte `0x20AE` (other bits stay as in the template), and the DS
+  Extras tech list re-derived with Robo joined;
+- the location, as in the rest of the window.
+
+Robo's record travels with the ordinary character writes; the join itself does
+not change it. The membership loss the ordinary party plan reports for Robo in
+and the stay-behind member out is the only loss a join removes, and only when
+its values are exactly the source's and template's active members. SNES has no
+other join bytes.
+
+Join rules (each refused conversion names its rule):
+
+- **one boundary per conversion:** from `0x33` or `0x34` straight to `0x3C`
+  (the Bike Key and the join in one conversion) is refused. Convert a world
+  save at `0x37` first, then the join;
+- **recorded rosters only:** every save of the hop, and the output, must hold a
+  roster the games were seen to write. Before the join the active party is
+  Crono, Marle and Lucca in any order, with reserve `81 82 80 80 80 80`. After
+  it the active party is Crono, Robo and the member who came along, in any
+  order, with reserve `82 01` or `01 82` (Marle stayed) or `02 81` (Lucca
+  stayed), then `80`s (`roster is not a recorded layout for …`). Both platforms
+  were recorded with both choices;
+- **consistent party bytes:** the joined mask is `E8` before `0x3C` and `F8` at
+  it, and `0x150&03` names Marle or Lucca exactly at `0x3C`
+  (`joined mask and story counter disagree: …`,
+  `party choice and story counter disagree: …`);
+- **template party:** the template's roster and joined mask equal the ancestor's
+  (`template party differs from the ancestor`);
+- **party plan:** the ordinary party plan kept the template party for any
+  other reason than the membership change, such as an unconfirmed source party
+  (`party plan preserved the target: …`); the reverse planner blocks such a
+  party, and the player guard refuses that.
+
+Not supported in the 2b window (the conversion is refused):
+
+- a Proto Dome swap, or any other reserve or joined-mask change, after the join
+  (`a party change at counter 0x3C (a Proto Dome swap)`);
+- meeting Johnny without racing, or winning the race
+  (`Johnny's race was won or not run (0x154)`);
+- entering the Factory (`entering the Factory (0x058)`);
+- opening Lab 32 chest 119 (`0x00F&80 (nominated only)`);
+- the Bike Key and Robo's join in one conversion.
+
+Fallback: convert a world save made before the unsupported action (for the
+join, one at `0x37` after the race), or use a default profile, which keeps the
+target's story, party and location. A save that went through a checkpoint
+profile may lack Frog's bit in `0xD5A`/`0x20AE`; the join adds only Robo's.
 
 ### Stage 2c window: Heckran to Zombor
 

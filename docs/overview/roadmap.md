@@ -65,8 +65,8 @@ research dependency sketch, not a verified walkthrough or automatic classifier.
    need the staged story transport in
    [the design proposal](../research/story-transport-design.md); stage 1a (chest
    and NPC-flag history) and stage 2a (the Bike Key boundary) passed gameplay;
-   stage 2c (Heckran to Zombor) is implemented and awaits its gameplay gate;
-   later windows remain.
+   stage 2b (Robo's join) and stage 2c (Heckran to Zombor) are implemented and
+   await their gameplay gates; the Factory and later windows remain.
 
 Each new family needs native producers/consumers, explicit coupled player/key/
 event/location ownership, unchanged unowned bytes, immediate save/reload and

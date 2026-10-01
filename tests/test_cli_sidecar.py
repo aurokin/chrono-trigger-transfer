@@ -165,6 +165,50 @@ def test_round_trip_writes_discovers_and_restores_sidecar(tmp_path: Path) -> Non
     assert not (tmp_path / "back.sav.saveconv.sidecar.json").exists()
 
 
+def test_written_sidecar_carries_the_story_baseline_and_the_return_reports_a_delta(
+    tmp_path: Path,
+) -> None:
+    export_report_path = tmp_path / "export.report.json"
+    _, played = _export(tmp_path, "--json-report", str(export_report_path))
+    sidecar = _json(tmp_path / "played.srm.saveconv.sidecar.json")
+    assert sidecar["schema_version"] == 2
+    assert set(sidecar["story"]["ancestor"]) == {"events", "locations", "roster", "joined", "keys"}
+    assert "ds_world" in sidecar["story"]["origin"]
+    export_story = _json(export_report_path)["story"]
+    assert export_story["writes"] == "none (stage 0)"
+    assert export_story["governing_check"] == "join"
+
+    _, _, back_report = _return(tmp_path, played, "2")
+
+    story = _json(back_report)["story"]
+    assert story["governing_check"] == "delta"
+    assert story["delta"]["status"] == "computed"
+    assert story["delta"]["events"] == []
+    # The return template is not the export's source, so the fork check fails.
+    assert story["delta"]["fork_check"]["passed"] is False
+    assert story["delta"]["verdict"] == "rejected"
+
+
+def test_version_1_sidecar_restores_exactly_as_a_version_2_sidecar(tmp_path: Path) -> None:
+    _, played = _export(tmp_path)
+    sidecar_path = tmp_path / "played.srm.saveconv.sidecar.json"
+    _, back, report_path = _return(tmp_path, played, "2")
+    with_story = (back.read_bytes(), _json(report_path))
+    version_1 = _json(sidecar_path)
+    del version_1["story"]
+    version_1["schema_version"] = 1
+    sidecar_path.write_text(json.dumps(version_1), encoding="utf-8")
+
+    code, back, report_path = _return(tmp_path, played, "2")
+
+    assert code == 0
+    report = _json(report_path)
+    assert back.read_bytes() == with_story[0]
+    assert report["sidecar"] == with_story[1]["sidecar"]
+    assert report["sidecar"]["input"]["status"] == "applied"
+    assert report["story"]["delta"]["status"] == "no_ancestor"
+
+
 def test_stale_sidecar_beside_an_overwritten_source_is_not_restored(tmp_path: Path) -> None:
     _, played = _export(tmp_path)
     # A new playthrough replaces the exported save. Its Frog matches the exported

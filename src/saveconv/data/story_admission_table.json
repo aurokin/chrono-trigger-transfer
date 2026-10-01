@@ -1,0 +1,615 @@
+{
+  "version": 1,
+  "stage": 0,
+  "design_doc": "docs/research/story-transport-design.md",
+  "census": "data/story_transport_census.json",
+  "purpose": "Story-transport admission table (design section 5, item 4). Each entry names an event index, the bits it covers, its merge type and class, and the values native saves held under that mask.",
+  "method": "Masks are the union of bits that changed at the index across the census matched pairs and consecutive chain steps; pickup bytes are split per chest bit. Observed values are (byte & mask) across all 48 distinct native census saves. 0x1EE is excluded from the story record and therefore has no entry.",
+  "admission_rule": "Native census evidence only nominates. An entry is admitted for writing only after a producer traced on both ROMs, or a matched native transition plus a converted gameplay acceptance that exercises it. Stage 0 writes nothing; no entry is admitted yet.",
+  "admission_values": {
+    "admitted": "may be written by the stage that admits it",
+    "nominated": "census evidence only; not admitted for writing",
+    "held": "kept unadmitted by the design (inferred from convergence only)",
+    "never": "scene byte; never written, pinned to 0 by the world-save test"
+  },
+  "observation_saves": 48,
+  "entries": [
+    {
+      "index": "0x000",
+      "mask": "0x3F",
+      "merge": "value",
+      "class": "story",
+      "admission": "nominated",
+      "observed": [
+        "0x03",
+        "0x08",
+        "0x12",
+        "0x15",
+        "0x1C",
+        "0x21",
+        "0x27",
+        "0x2D",
+        "0x2E",
+        "0x33",
+        "0x34",
+        "0x37",
+        "0x3C"
+      ],
+      "meaning": "Story counter",
+      "evidence": "ds step future_arrival->arris_pre_guardian; ds step office_grind->future_arrival; ds step post_lucca->post_organ; ds step post_marle->return_1000; ds step post_rescue->post_marle; ds step pre_yakra->post_rescue; ds step prison_after_parcel->office; ds step return_1000->prison_before_parcel; snes step arris_bikekey->robo_joined; snes step arris_pre_guardian->arris_bikekey; snes step cathedral_prepared->post_organ; snes step future_arrival->arris_pre_guardian; snes step hq_arrival->post_rescue; snes step office_grind->future_arrival; snes step post_marle->return_1000; snes step post_rescue->post_marle; snes step prison_after_parcel->office; snes step return_1000->prison_before_parcel"
+    },
+    {
+      "index": "0x002",
+      "mask": "0x02",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x02"
+      ],
+      "meaning": "Prison-area pickup bit 0x02; set before the office save on DS and between the two office saves on SNES",
+      "evidence": "ds step prison_after_parcel->office; pair office_l5_l6; snes step office->office_grind"
+    },
+    {
+      "index": "0x004",
+      "mask": "0x01",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x01"
+      ],
+      "meaning": "Chest bits: 0x40 Queen chamber Ether (ROM-traced); 0x01 prison-area pickup with the same timing as 0x002&02 (identity not traced)",
+      "evidence": "ds step prison_after_parcel->office; pair office_l5_l6; pair post_organ_older; pair post_rescue_older; pair pre_frog_templates; snes step office->office_grind"
+    },
+    {
+      "index": "0x004",
+      "mask": "0x40",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x40"
+      ],
+      "meaning": "Chest bits: 0x40 Queen chamber Ether (ROM-traced); 0x01 prison-area pickup with the same timing as 0x002&02 (identity not traced)",
+      "evidence": "ds step prison_after_parcel->office; pair office_l5_l6; pair post_organ_older; pair post_rescue_older; pair pre_frog_templates; snes step office->office_grind"
+    },
+    {
+      "index": "0x00E",
+      "mask": "0xE0",
+      "merge": "value",
+      "class": "history",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0xE0"
+      ],
+      "meaning": "Undecoded; changes identically on both platforms where both were observed",
+      "evidence": "ds step future_arrival->arris_pre_guardian; snes step future_arrival->arris_pre_guardian"
+    },
+    {
+      "index": "0x00F",
+      "mask": "0x80",
+      "merge": "value",
+      "class": "story",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x80"
+      ],
+      "meaning": "Undecoded; new at the SNES-only Bike Key -> Robo joined step (no DS pair)",
+      "evidence": "snes step arris_bikekey->robo_joined"
+    },
+    {
+      "index": "0x01B",
+      "mask": "0x01",
+      "merge": "value",
+      "class": "history",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x01"
+      ],
+      "meaning": "Undecoded; changes identically on both platforms where both were observed",
+      "evidence": "snes step arris_pre_guardian->arris_bikekey"
+    },
+    {
+      "index": "0x01E",
+      "mask": "0x08",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x08"
+      ],
+      "meaning": "Queen tower Potion/Tonic chest (0x08)",
+      "evidence": "pair post_organ_older; pair post_rescue_older; pair pre_frog_templates"
+    },
+    {
+      "index": "0x01F",
+      "mask": "0x40",
+      "merge": "value",
+      "class": "history",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x40"
+      ],
+      "meaning": "Undecoded; changes identically on both platforms where both were observed",
+      "evidence": "ds step office_grind->future_arrival; snes step office_grind->future_arrival"
+    },
+    {
+      "index": "0x051",
+      "mask": "0x03",
+      "merge": "value",
+      "class": "history",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x01",
+        "0x03"
+      ],
+      "meaning": "Trial guilty-vote tally; affects prison dialogue and the Ether parcel",
+      "evidence": "ds step return_1000->prison_before_parcel; pair arris_pre_guardian; pair arris_pre_guardian_ds2; pair future_arrival; pair office_l5_l6; pair office_l7_l6; pair prison_after_parcel; pair prison_before_parcel; snes step return_1000->prison_before_parcel"
+    },
+    {
+      "index": "0x052",
+      "mask": "0x0F",
+      "merge": "value",
+      "class": "history",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x05",
+        "0x08",
+        "0x0E",
+        "0x0F"
+      ],
+      "meaning": "Silver Points (silver_points_experimental owns it)",
+      "evidence": "pair post_organ_older; pair post_rescue_older; pair pre_frog_templates; silver_points_experimental owns this byte today"
+    },
+    {
+      "index": "0x054",
+      "mask": "0x07",
+      "merge": "value",
+      "class": "history",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x01",
+        "0x05",
+        "0x06"
+      ],
+      "meaning": "Fair cat/lunch interactions (0x01/0x02/0x04)",
+      "evidence": "pair arris_pre_guardian; pair arris_pre_guardian_ds2; pair fair_silver_cap; pair fair_silver_spent; pair future_arrival; pair ko_growth_start; pair lucca_l4; pair office_l5_l6; pair office_l7_l6; pair post_lucca; pair post_marle; pair post_organ; pair post_rescue; pair prison_after_parcel; pair prison_before_parcel; pair return_1000; cat/candy experimental profiles own 0x054&03 today"
+    },
+    {
+      "index": "0x055",
+      "mask": "0x7F",
+      "merge": "value",
+      "class": "history",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x04",
+        "0x0C",
+        "0x15",
+        "0x33",
+        "0x34",
+        "0x5D"
+      ],
+      "meaning": "Fair Pendant/Marle/candy choices",
+      "evidence": "pair arris_pre_guardian; pair arris_pre_guardian_ds2; pair fair_household_entry; pair fair_silver_cap; pair fair_silver_spent; pair future_arrival; pair ko_growth_start; pair lucca_l4; pair office_l5_l6; pair office_l7_l6; pair post_lucca; pair post_marle; pair post_organ; pair post_organ_older; pair post_rescue; pair post_rescue_older; pair pre_frog_templates; pair prison_after_parcel; pair prison_before_parcel; pair return_1000; cat/candy experimental profiles own 0x055&30 today"
+    },
+    {
+      "index": "0x056",
+      "mask": "0x02",
+      "merge": "value",
+      "class": "history",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x02"
+      ],
+      "meaning": "Telepod exhibit interaction branch",
+      "evidence": "pair post_organ_older; pair post_rescue_older; pair pre_frog_templates"
+    },
+    {
+      "index": "0x059",
+      "mask": "0x10",
+      "merge": "value",
+      "class": "story",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x10"
+      ],
+      "meaning": "Undecoded",
+      "evidence": "ds step return_1000->prison_before_parcel; snes step return_1000->prison_before_parcel"
+    },
+    {
+      "index": "0x05A",
+      "mask": "0x01",
+      "merge": "value",
+      "class": "story",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x01"
+      ],
+      "meaning": "Undecoded; changes identically on both platforms where both were observed",
+      "evidence": "ds step office_grind->future_arrival; ds step post_marle->return_1000; snes step office_grind->future_arrival; snes step post_marle->return_1000"
+    },
+    {
+      "index": "0x05F",
+      "mask": "0x51",
+      "merge": "value",
+      "class": "history",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x11",
+        "0x40"
+      ],
+      "meaning": "Cat Food",
+      "evidence": "pair fair_household_entry; household experimental profiles own this byte today"
+    },
+    {
+      "index": "0x0A1",
+      "mask": "0x20",
+      "merge": "value",
+      "class": "story",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x20"
+      ],
+      "meaning": "Undecoded",
+      "evidence": "ds step pre_yakra->post_rescue; snes step hq_arrival->post_rescue"
+    },
+    {
+      "index": "0x0A2",
+      "mask": "0x18",
+      "merge": "value",
+      "class": "story",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x18"
+      ],
+      "meaning": "Undecoded; changes identically on both platforms where both were observed",
+      "evidence": "ds step office_grind->future_arrival; snes step office_grind->future_arrival"
+    },
+    {
+      "index": "0x0A4",
+      "mask": "0x61",
+      "merge": "value",
+      "class": "story",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x61"
+      ],
+      "meaning": "Undecoded; changes identically on both platforms where both were observed",
+      "evidence": "snes step arris_pre_guardian->arris_bikekey"
+    },
+    {
+      "index": "0x0A5",
+      "mask": "0x01",
+      "merge": "value",
+      "class": "story",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x01"
+      ],
+      "meaning": "Undecoded; changes identically on both platforms where both were observed",
+      "evidence": "ds step office_grind->future_arrival; snes step office_grind->future_arrival"
+    },
+    {
+      "index": "0x0EC",
+      "mask": "0x61",
+      "merge": "value",
+      "class": "story",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x61"
+      ],
+      "meaning": "Undecoded; changes identically on both platforms where both were observed",
+      "evidence": "snes step arris_pre_guardian->arris_bikekey"
+    },
+    {
+      "index": "0x0F3",
+      "mask": "0x08",
+      "merge": "value",
+      "class": "scene",
+      "admission": "never",
+      "observed": [
+        "0x00",
+        "0x08"
+      ],
+      "meaning": "Royal Guard Hall encounter latch 0x08, set by the save-point menu path and cleared by Headquarters init",
+      "evidence": "pair post_rescue_older"
+    },
+    {
+      "index": "0x0FE",
+      "mask": "0x08",
+      "merge": "value",
+      "class": "story",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x08"
+      ],
+      "meaning": "Undecoded",
+      "evidence": "ds step post_organ->pre_yakra; snes step hq_arrival->post_rescue"
+    },
+    {
+      "index": "0x0FF",
+      "mask": "0x16",
+      "merge": "value",
+      "class": "story",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x10",
+        "0x16"
+      ],
+      "meaning": "Cathedral organ 0x10 and Headquarters puzzle 0x02/0x04",
+      "evidence": "ds step post_lucca->post_organ; ds step post_organ->pre_yakra; pair post_organ_older; snes step cathedral_prepared->post_organ; snes step hq_arrival->post_rescue"
+    },
+    {
+      "index": "0x144",
+      "mask": "0x28",
+      "merge": "value",
+      "class": "history",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x28"
+      ],
+      "meaning": "Truce Inn (600 A.D.) NPC dialogue branches",
+      "evidence": "pair post_organ_older; pair post_rescue_older; pair pre_frog_templates"
+    },
+    {
+      "index": "0x148",
+      "mask": "0x0F",
+      "merge": "value",
+      "class": "story",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x0F"
+      ],
+      "meaning": "Undecoded; new at the SNES-only Bike Key -> Robo joined step (no DS pair)",
+      "evidence": "snes step arris_bikekey->robo_joined"
+    },
+    {
+      "index": "0x150",
+      "mask": "0x0D",
+      "merge": "value",
+      "class": "story",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x0D"
+      ],
+      "meaning": "Undecoded; new at the SNES-only Bike Key -> Robo joined step (no DS pair)",
+      "evidence": "snes step arris_bikekey->robo_joined"
+    },
+    {
+      "index": "0x154",
+      "mask": "0x09",
+      "merge": "value",
+      "class": "story",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x09"
+      ],
+      "meaning": "Undecoded; new at the SNES-only Bike Key -> Robo joined step (no DS pair)",
+      "evidence": "snes step arris_bikekey->robo_joined"
+    },
+    {
+      "index": "0x166",
+      "mask": "0x7D",
+      "merge": "value",
+      "class": "history",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x0C",
+        "0x75"
+      ],
+      "meaning": "Inn return tuple (map low byte), written by the same inn script bytes on both platforms",
+      "evidence": "ds step post_lucca->post_organ; pair arris_pre_guardian; pair arris_pre_guardian_ds2; pair fair_household_entry; pair fair_silver_cap; pair fair_silver_spent; pair future_arrival; pair ko_growth_start; pair lucca_l4; pair office_l5_l6; pair office_l7_l6; pair post_marle; pair post_organ; pair post_rescue; pair prison_after_parcel; pair prison_before_parcel; pair return_1000"
+    },
+    {
+      "index": "0x168",
+      "mask": "0x3F",
+      "merge": "value",
+      "class": "history",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x27",
+        "0x38"
+      ],
+      "meaning": "Inn return tuple X",
+      "evidence": "ds step post_lucca->post_organ; pair arris_pre_guardian; pair arris_pre_guardian_ds2; pair fair_household_entry; pair fair_silver_cap; pair fair_silver_spent; pair future_arrival; pair ko_growth_start; pair lucca_l4; pair office_l5_l6; pair office_l7_l6; pair post_marle; pair post_organ; pair post_rescue; pair prison_after_parcel; pair prison_before_parcel; pair return_1000"
+    },
+    {
+      "index": "0x16A",
+      "mask": "0x0C",
+      "merge": "value",
+      "class": "history",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x08",
+        "0x0C"
+      ],
+      "meaning": "Inn return tuple Y",
+      "evidence": "ds step post_lucca->post_organ; pair arris_pre_guardian; pair arris_pre_guardian_ds2; pair fair_household_entry; pair fair_silver_cap; pair fair_silver_spent; pair future_arrival; pair ko_growth_start; pair lucca_l4; pair office_l5_l6; pair office_l7_l6; pair post_marle; pair post_organ; pair post_rescue; pair prison_after_parcel; pair prison_before_parcel; pair return_1000"
+    },
+    {
+      "index": "0x16C",
+      "mask": "0x01",
+      "merge": "value",
+      "class": "history",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x01"
+      ],
+      "meaning": "Inn return tuple facing",
+      "evidence": "ds step post_lucca->post_organ; pair arris_pre_guardian; pair arris_pre_guardian_ds2; pair fair_household_entry; pair fair_silver_cap; pair fair_silver_spent; pair future_arrival; pair ko_growth_start; pair lucca_l4; pair office_l5_l6; pair office_l7_l6; pair post_marle; pair post_organ; pair post_rescue; pair prison_after_parcel; pair prison_before_parcel; pair return_1000"
+    },
+    {
+      "index": "0x190",
+      "mask": "0x77",
+      "merge": "value",
+      "class": "history",
+      "admission": "held",
+      "observed": [
+        "0x00",
+        "0x03",
+        "0x27",
+        "0x37",
+        "0x77"
+      ],
+      "meaning": "Prison-arc state bits; values differ mid-escape and converge after both runs explored the prison",
+      "evidence": "ds step office->office_grind; ds step prison_after_parcel->office; ds step return_1000->prison_before_parcel; pair office_l5_l6; snes step office->office_grind; snes step prison_after_parcel->office; snes step return_1000->prison_before_parcel; inferred from convergence only, so the design keeps it unadmitted"
+    },
+    {
+      "index": "0x191",
+      "mask": "0xCF",
+      "merge": "value",
+      "class": "history",
+      "admission": "held",
+      "observed": [
+        "0x00",
+        "0xC5",
+        "0xC6",
+        "0xCD"
+      ],
+      "meaning": "Prison-arc state bits; same convergence as 0x190",
+      "evidence": "ds step office->office_grind; ds step prison_after_parcel->office; pair office_l5_l6; snes step office->office_grind; snes step prison_after_parcel->office; inferred from convergence only, so the design keeps it unadmitted"
+    },
+    {
+      "index": "0x192",
+      "mask": "0x18",
+      "merge": "value",
+      "class": "story",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x10",
+        "0x18"
+      ],
+      "meaning": "Undecoded; changes identically on both platforms where both were observed",
+      "evidence": "ds step prison_after_parcel->office; ds step return_1000->prison_before_parcel; snes step prison_after_parcel->office; snes step return_1000->prison_before_parcel"
+    },
+    {
+      "index": "0x197",
+      "mask": "0x03",
+      "merge": "value",
+      "class": "scene",
+      "admission": "never",
+      "observed": [
+        "0x00",
+        "0x02",
+        "0x03"
+      ],
+      "meaning": "Prison cell wait countdown (3 -> 0 after boot on DS)",
+      "evidence": "ds step prison_after_parcel->office; ds step return_1000->prison_before_parcel; pair prison_after_parcel; snes step prison_after_parcel->office; snes step prison_before_parcel->prison_after_parcel; snes step return_1000->prison_before_parcel"
+    },
+    {
+      "index": "0x198",
+      "mask": "0x1F",
+      "merge": "value",
+      "class": "story",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x13",
+        "0x1F"
+      ],
+      "meaning": "Undecoded; changes identically on both platforms where both were observed",
+      "evidence": "ds step office_grind->future_arrival; ds step prison_after_parcel->office; snes step office_grind->future_arrival; snes step prison_after_parcel->office"
+    },
+    {
+      "index": "0x199",
+      "mask": "0x2E",
+      "merge": "value",
+      "class": "history",
+      "admission": "held",
+      "observed": [
+        "0x00",
+        "0x20",
+        "0x22",
+        "0x2A",
+        "0x2E"
+      ],
+      "meaning": "Prison-arc state bits; same convergence as 0x190",
+      "evidence": "ds step office->office_grind; ds step office_grind->future_arrival; ds step prison_after_parcel->office; pair office_l5_l6; snes step office->office_grind; snes step office_grind->future_arrival; snes step prison_after_parcel->office; inferred from convergence only, so the design keeps it unadmitted"
+    },
+    {
+      "index": "0x19B",
+      "mask": "0x80",
+      "merge": "value",
+      "class": "story",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x80"
+      ],
+      "meaning": "Undecoded; changes identically on both platforms where both were observed",
+      "evidence": "ds step prison_before_parcel->prison_after_parcel; snes step prison_before_parcel->prison_after_parcel"
+    },
+    {
+      "index": "0x1CF",
+      "mask": "0x80",
+      "merge": "value",
+      "class": "scene",
+      "admission": "never",
+      "observed": [
+        "0x00",
+        "0x80"
+      ],
+      "meaning": "Field-save transient: set in field saves, clear in world saves, cleared by a native reload",
+      "evidence": "ds step future_arrival->arris_pre_guardian; ds step office_grind->future_arrival; ds step post_organ->pre_yakra; ds step pre_yakra->post_rescue; ds step return_1000->prison_before_parcel; snes step arris_bikekey->robo_joined; snes step future_arrival->arris_pre_guardian; snes step hq_arrival->post_rescue; snes step office_grind->future_arrival; snes step post_organ->hq_arrival; snes step return_1000->prison_before_parcel"
+    },
+    {
+      "index": "0x1D3",
+      "mask": "0x08",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x08"
+      ],
+      "meaning": "Guardia Forest Power Tab pickup 0x08",
+      "evidence": "pair post_organ_older; pair post_rescue_older; pair pre_frog_templates"
+    },
+    {
+      "index": "0x1ED",
+      "mask": "0x01",
+      "merge": "value",
+      "class": "scene",
+      "admission": "never",
+      "observed": [
+        "0x00",
+        "0x01"
+      ],
+      "meaning": "Song latch",
+      "evidence": "ds step office_grind->future_arrival; ds step prison_after_parcel->office; snes step arris_bikekey->robo_joined; snes step arris_pre_guardian->arris_bikekey; snes step office_grind->future_arrival; snes step prison_after_parcel->office"
+    }
+  ]
+}

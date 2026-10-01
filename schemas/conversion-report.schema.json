@@ -683,6 +683,333 @@
         }
       },
       "additionalProperties": false
+    },
+    "story": {
+      "description": "Report-only story-transport checks (stage 0 of docs/research/story-transport-design.md). Present on snes-to-ds, auto-snes-to-ds and ds-to-snes runs, dry runs included. Nothing here adds a plan write.",
+      "type": [
+        "object",
+        "null"
+      ],
+      "required": [
+        "stage",
+        "writes",
+        "admission_table_version",
+        "governing_check",
+        "world_save",
+        "join",
+        "delta"
+      ],
+      "properties": {
+        "stage": {
+          "const": 0
+        },
+        "writes": {
+          "const": "none (stage 0)"
+        },
+        "admission_table_version": {
+          "type": "integer"
+        },
+        "governing_check": {
+          "type": "string",
+          "enum": [
+            "join",
+            "delta"
+          ],
+          "description": "delta when a bound sidecar supplied a story ancestor, otherwise join (first hop)."
+        },
+        "world_save": {
+          "type": "object",
+          "required": [
+            "source",
+            "template"
+          ],
+          "properties": {
+            "source": {
+              "type": "object",
+              "required": [
+                "format",
+                "passed",
+                "problems"
+              ],
+              "properties": {
+                "format": {
+                  "type": "string",
+                  "enum": [
+                    "snes-raw",
+                    "ds-raw"
+                  ]
+                },
+                "passed": {
+                  "type": "boolean"
+                },
+                "problems": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "additionalProperties": false
+            },
+            "template": {
+              "type": "object",
+              "required": [
+                "format",
+                "passed",
+                "problems"
+              ],
+              "properties": {
+                "format": {
+                  "type": "string",
+                  "enum": [
+                    "snes-raw",
+                    "ds-raw"
+                  ]
+                },
+                "passed": {
+                  "type": "boolean"
+                },
+                "problems": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "join": {
+          "type": "object",
+          "required": [
+            "verdict",
+            "reasons",
+            "history"
+          ],
+          "properties": {
+            "verdict": {
+              "type": "string",
+              "enum": [
+                "story_equivalent",
+                "not_equivalent"
+              ]
+            },
+            "reasons": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "history": {
+              "type": "array",
+              "description": "Event bytes that differ only in history or pickup entries; a join would write the source values.",
+              "items": {
+                "type": "object",
+                "required": [
+                  "index",
+                  "source",
+                  "template",
+                  "admission",
+                  "reason"
+                ],
+                "properties": {
+                  "index": {
+                    "type": "string",
+                    "pattern": "^0x[0-9A-F]{3}$"
+                  },
+                  "source": {
+                    "type": "string",
+                    "pattern": "^0x[0-9A-F]{2}$"
+                  },
+                  "template": {
+                    "type": "string",
+                    "pattern": "^0x[0-9A-F]{2}$"
+                  },
+                  "admission": {
+                    "type": "string",
+                    "enum": [
+                      "admitted",
+                      "nominated",
+                      "value_not_observed",
+                      "held",
+                      "scene",
+                      "unlisted"
+                    ],
+                    "description": "Admission-table verdict for writing the new value; the least writable overlapping entry wins."
+                  },
+                  "reason": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "delta": {
+          "type": "object",
+          "required": [
+            "status",
+            "reason",
+            "fork_check",
+            "story_counter",
+            "events",
+            "fields_changed",
+            "verdict",
+            "reasons"
+          ],
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "no_ancestor",
+                "unreadable",
+                "computed"
+              ]
+            },
+            "reason": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "fork_check": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "required": [
+                "passed",
+                "template_settled_sha256",
+                "origin_settled_sha256"
+              ],
+              "properties": {
+                "passed": {
+                  "type": "boolean"
+                },
+                "template_settled_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "origin_settled_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              },
+              "additionalProperties": false
+            },
+            "story_counter": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "required": [
+                "ancestor",
+                "source",
+                "passed"
+              ],
+              "properties": {
+                "ancestor": {
+                  "type": "integer"
+                },
+                "source": {
+                  "type": "integer"
+                },
+                "passed": {
+                  "type": "boolean"
+                }
+              },
+              "additionalProperties": false
+            },
+            "events": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "index",
+                  "ancestor",
+                  "source",
+                  "changed_bits",
+                  "admission",
+                  "reason"
+                ],
+                "properties": {
+                  "index": {
+                    "type": "string",
+                    "pattern": "^0x[0-9A-F]{3}$"
+                  },
+                  "ancestor": {
+                    "type": "string",
+                    "pattern": "^0x[0-9A-F]{2}$"
+                  },
+                  "source": {
+                    "type": "string",
+                    "pattern": "^0x[0-9A-F]{2}$"
+                  },
+                  "changed_bits": {
+                    "type": "string",
+                    "pattern": "^0x[0-9A-F]{2}$"
+                  },
+                  "admission": {
+                    "type": "string",
+                    "enum": [
+                      "admitted",
+                      "nominated",
+                      "value_not_observed",
+                      "held",
+                      "scene",
+                      "unlisted"
+                    ],
+                    "description": "Admission-table verdict for writing the new value; the least writable overlapping entry wins."
+                  },
+                  "reason": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "fields_changed": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "roster",
+                  "joined",
+                  "keys",
+                  "primary",
+                  "secondary",
+                  "tertiary",
+                  "ds_world"
+                ]
+              }
+            },
+            "verdict": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "no_change",
+                "admissible",
+                "rejected",
+                null
+              ]
+            },
+            "reasons": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
     }
   },
   "additionalProperties": false,

@@ -21,6 +21,7 @@ from saveconv.core.policies.mismatch_policy import SidecarMode
 from saveconv.core.sidecars.document import (
     SidecarDocument,
     SidecarError,
+    SidecarStory,
     build_sidecar_document,
     parse_sidecar_document,
     sidecar_binding_problem,
@@ -53,10 +54,12 @@ class SidecarPaths:
 
 @dataclass(frozen=True, slots=True)
 class SidecarInput:
-    """Entries from a sidecar bound to this return trip, plus its report record."""
+    """Entries and story records from a sidecar bound to this return trip, plus its report."""
 
     entries: tuple[SidecarCapture, ...] = ()
     report: SidecarInputPayload | None = None
+    # Story ancestor/origin (schema version 2); only the report-only story section reads it.
+    story: SidecarStory | None = None
 
 
 def locate_sidecars(
@@ -139,7 +142,9 @@ def load_sidecar_input(
             raise SaveconvError(f"sidecar {path} cannot be used: {problem}")
         return SidecarInput(report=_input_record(paths, path, "ignored", problem))
     return SidecarInput(
-        entries=document.entries, report=_input_record(paths, path, "applied", None)
+        entries=document.entries,
+        report=_input_record(paths, path, "applied", None),
+        story=document.story,
     )
 
 
@@ -174,12 +179,17 @@ def _refuse_stale_pairing(path: Path, meta: PlanMeta, lineage: Mapping[str, int]
 
 
 def sidecar_file(
-    paths: SidecarPaths, report: ConversionReport, lineage: Mapping[str, int]
+    paths: SidecarPaths,
+    report: ConversionReport,
+    lineage: Mapping[str, int],
+    story: SidecarStory | None = None,
 ) -> tuple[Path, bytes] | None:
     """Return the sidecar to stage with a real write, if any.
 
     Outside ``off``, a sidecar is written when the plan captured values, or to
     supersede an older sidecar that would otherwise describe a previous output.
+    A written sidecar also carries ``story``: the output's story record (the
+    ancestor), the source's record (the origin) and the origin settled-slot hash.
     """
 
     path = paths.output_path
@@ -190,7 +200,7 @@ def sidecar_file(
         return None
     if not report.sidecar_captures and not path.exists():
         return None
-    document = build_sidecar_document(report.meta, report.sidecar_captures, lineage)
+    document = build_sidecar_document(report.meta, report.sidecar_captures, lineage, story)
     payload = json.dumps(document.to_dict(), ensure_ascii=False, indent=2) + "\n"
     return path, payload.encode("utf-8")
 

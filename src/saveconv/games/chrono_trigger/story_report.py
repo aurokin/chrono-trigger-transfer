@@ -1,0 +1,322 @@
+"""Stage-0 story-transport report: world-save test, join check and sidecar delta.
+
+Implements the report-only stage of docs/research/story-transport-design.md. It
+reads the source and template slots and, when a bound sidecar carries one, the
+recorded story ancestor. It never adds a plan write: ``writes`` is always
+``"none (stage 0)"``.
+
+- The **join** (first hop) asks whether source and template are story-equivalent:
+  equal events outside unheld history and pickup entries, equal roster, joined
+  mask, keys and primary tuple, both world saves, and no template pickup bit the
+  source lacks.
+- The **delta** (return trip) lists event indices where the source differs from
+  the sidecar ancestor, each with its admission verdict, plus the fork check
+  (template settled-slot hash against the recorded origin) and the story counter.
+"""
+
+from __future__ import annotations
+
+from typing import Final, Literal, TypedDict
+
+from saveconv.core.sidecars.document import SidecarStory
+from saveconv.games.chrono_trigger.story_admission import (
+    AdmissionTable,
+    ChangeVerdict,
+    load_admission_table,
+)
+from saveconv.games.chrono_trigger.story_state import (
+    EVENT_COUNT,
+    EXCLUDED_EVENTS,
+    StoryFormat,
+    StoryRecord,
+    extract_story_record,
+    record_from_regions,
+    record_regions,
+    settled_slot_sha256,
+    world_save_problems,
+)
+
+STAGE: Final[int] = 0
+STAGE_WRITES: Final[str] = "none (stage 0)"
+_STORY_COUNTER: Final[int] = 0x000
+
+
+class WorldSavePayload(TypedDict):
+    format: StoryFormat
+    passed: bool
+    problems: list[str]
+
+
+class WorldSavesPayload(TypedDict):
+    source: WorldSavePayload
+    template: WorldSavePayload
+
+
+class HistoryDifferencePayload(TypedDict):
+    index: str
+    source: str
+    template: str
+    admission: ChangeVerdict
+    reason: str
+
+
+class JoinPayload(TypedDict):
+    verdict: Literal["story_equivalent", "not_equivalent"]
+    reasons: list[str]
+    history: list[HistoryDifferencePayload]
+
+
+class EventChangePayload(TypedDict):
+    index: str
+    ancestor: str
+    source: str
+    changed_bits: str
+    admission: ChangeVerdict
+    reason: str
+
+
+class ForkCheckPayload(TypedDict):
+    passed: bool
+    template_settled_sha256: str
+    origin_settled_sha256: str
+
+
+class StoryCounterPayload(TypedDict):
+    ancestor: int
+    source: int
+    passed: bool
+
+
+class DeltaPayload(TypedDict):
+    status: Literal["no_ancestor", "unreadable", "computed"]
+    reason: str | None
+    fork_check: ForkCheckPayload | None
+    story_counter: StoryCounterPayload | None
+    events: list[EventChangePayload]
+    fields_changed: list[str]
+    verdict: Literal["no_change", "admissible", "rejected"] | None
+    reasons: list[str]
+
+
+class StoryReportPayload(TypedDict):
+    stage: int
+    writes: str
+    admission_table_version: int
+    governing_check: Literal["join", "delta"]
+    world_save: WorldSavesPayload
+    join: JoinPayload
+    delta: DeltaPayload
+
+
+def _event(index: int) -> str:
+    return f"0x{index:03X}"
+
+
+def _byte(value: int) -> str:
+    return f"0x{value:02X}"
+
+
+def _world_save(record: StoryRecord) -> WorldSavePayload:
+    problems = world_save_problems(record)
+    return {"format": record.format_id, "passed": not problems, "problems": list(problems)}
+
+
+def _differing_events(left: StoryRecord, right: StoryRecord) -> list[int]:
+    return [
+        index
+        for index in range(EVENT_COUNT)
+        if index not in EXCLUDED_EVENTS and left.events[index] != right.events[index]
+    ]
+
+
+def _field_differences(left: StoryRecord, right: StoryRecord) -> list[str]:
+    """Name the non-event story fields that differ (formats must match for ``ds_world``)."""
+
+    fields = {
+        "roster": (left.roster, right.roster),
+        "joined": (left.joined, right.joined),
+        "keys": (left.keys, right.keys),
+        "primary": (left.locations[0], right.locations[0]),
+        "secondary": (left.locations[1], right.locations[1]),
+        "tertiary": (left.locations[2], right.locations[2]),
+        "ds_world": (left.ds_world, right.ds_world),
+    }
+    return [name for name, (a, b) in fields.items() if a != b]
+
+
+def check_join(source: StoryRecord, template: StoryRecord, table: AdmissionTable) -> JoinPayload:
+    """Check story equivalence of a source and a template on the other platform."""
+
+    reasons = [
+        f"{label} fails the world-save test"
+        for label, record in (("source", source), ("template", template))
+        if world_save_problems(record)
+    ]
+    reasons.extend(
+        f"{name} differs"
+        for name in _field_differences(source, template)
+        if name in ("roster", "joined", "keys", "primary")
+    )
+    history: list[HistoryDifferencePayload] = []
+    outside: list[str] = []
+    for index in _differing_events(source, template):
+        before, after = template.events[index], source.events[index]
+        if not table.is_history(index, before ^ after):
+            outside.append(_event(index))
+            continue
+        admission, reason = table.change_verdict(index, before, after)
+        history.append(
+            {
+                "index": _event(index),
+                "source": _byte(after),
+                "template": _byte(before),
+                "admission": admission,
+                "reason": reason,
+            }
+        )
+    if outside:
+        reasons.append("events differ outside history entries: " + ", ".join(outside))
+    ahead = [
+        f"{_event(entry.index)}&{entry.mask:02X}"
+        for entry in table.pickups()
+        if template.events[entry.index] & entry.mask & ~source.events[entry.index]
+    ]
+    if ahead:
+        reasons.append("template holds pickups the source lacks: " + ", ".join(ahead))
+    return {
+        "verdict": "not_equivalent" if reasons else "story_equivalent",
+        "reasons": reasons,
+        "history": history,
+    }
+
+
+def _no_delta(status: Literal["no_ancestor", "unreadable"], reason: str) -> DeltaPayload:
+    """A missing ancestor leaves the join governing; an unreadable one rejects the return."""
+
+    unreadable = status == "unreadable"
+    return {
+        "status": status,
+        "reason": reason,
+        "fork_check": None,
+        "story_counter": None,
+        "events": [],
+        "fields_changed": [],
+        "verdict": "rejected" if unreadable else None,
+        "reasons": [reason] if unreadable else [],
+    }
+
+
+def _event_changes(
+    ancestor: StoryRecord, source: StoryRecord, table: AdmissionTable
+) -> list[EventChangePayload]:
+    changes: list[EventChangePayload] = []
+    for index in _differing_events(ancestor, source):
+        before, after = ancestor.events[index], source.events[index]
+        admission, reason = table.change_verdict(index, before, after)
+        changes.append(
+            {
+                "index": _event(index),
+                "ancestor": _byte(before),
+                "source": _byte(after),
+                "changed_bits": _byte(before ^ after),
+                "admission": admission,
+                "reason": reason,
+            }
+        )
+    return changes
+
+
+def compute_delta(
+    source: StoryRecord,
+    template_slot: bytes,
+    template: StoryRecord,
+    baseline: SidecarStory | None,
+    table: AdmissionTable,
+) -> DeltaPayload:
+    """Compare a returning source with the ancestor its bound sidecar recorded."""
+
+    if baseline is None:
+        return _no_delta("no_ancestor", "no bound sidecar records a story ancestor")
+    try:
+        ancestor = record_from_regions(baseline.ancestor, source.format_id)
+        record_from_regions(baseline.origin, template.format_id)
+    except ValueError as exc:
+        return _no_delta("unreadable", str(exc))
+    template_hash = settled_slot_sha256(template_slot, template.format_id)
+    fork_passed = template_hash == baseline.origin_settled_sha256
+    counter = (ancestor.events[_STORY_COUNTER], source.events[_STORY_COUNTER])
+    events = _event_changes(ancestor, source, table)
+    fields_changed = _field_differences(ancestor, source)
+    reasons = [item["reason"] for item in events if item["admission"] != "admitted"]
+    if not fork_passed:
+        reasons.insert(0, "template differs from the recorded origin (fork)")
+    if counter[1] < counter[0]:
+        reasons.append(f"story counter fell from {_byte(counter[0])} to {_byte(counter[1])}")
+    reasons.extend(
+        f"{label} fails the world-save test"
+        for label, record in (("source", source), ("template", template))
+        if world_save_problems(record)
+    )
+    if reasons:
+        verdict: Literal["no_change", "admissible", "rejected"] = "rejected"
+    else:
+        verdict = "admissible" if events or fields_changed else "no_change"
+    return {
+        "status": "computed",
+        "reason": None,
+        "fork_check": {
+            "passed": fork_passed,
+            "template_settled_sha256": template_hash,
+            "origin_settled_sha256": baseline.origin_settled_sha256,
+        },
+        "story_counter": {
+            "ancestor": counter[0],
+            "source": counter[1],
+            "passed": counter[1] >= counter[0],
+        },
+        "events": events,
+        "fields_changed": fields_changed,
+        "verdict": verdict,
+        "reasons": reasons,
+    }
+
+
+def build_story_report(
+    *,
+    source_slot: bytes,
+    source_format: StoryFormat,
+    template_slot: bytes,
+    template_format: StoryFormat,
+    baseline: SidecarStory | None,
+) -> StoryReportPayload:
+    """Build the report-only ``story`` section for one conversion."""
+
+    table = load_admission_table()
+    source = extract_story_record(source_slot, source_format)
+    template = extract_story_record(template_slot, template_format)
+    delta = compute_delta(source, template_slot, template, baseline, table)
+    return {
+        "stage": STAGE,
+        "writes": STAGE_WRITES,
+        "admission_table_version": table.version,
+        "governing_check": "join" if baseline is None else "delta",
+        "world_save": {"source": _world_save(source), "template": _world_save(template)},
+        "join": check_join(source, template, table),
+        "delta": delta,
+    }
+
+
+def build_story_export(
+    *,
+    source_slot: bytes,
+    source_format: StoryFormat,
+    output_slot: bytes,
+    output_format: StoryFormat,
+) -> SidecarStory:
+    """Return the sidecar story for a written output: ancestor, origin and origin hash."""
+
+    return SidecarStory(
+        ancestor=record_regions(extract_story_record(output_slot, output_format)),
+        origin=record_regions(extract_story_record(source_slot, source_format)),
+        origin_settled_sha256=settled_slot_sha256(source_slot, source_format),
+    )

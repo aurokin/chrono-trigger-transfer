@@ -63,6 +63,8 @@ _LAYOUTS: Final[dict[StoryFormat, _Layout]] = {
             (ds.SAVE_COUNT_OFFSET, ds.SAVE_COUNT_OFFSET + 4),
             (ds.TIMER_OFFSET, ds.TIMER_OFFSET + 4),
             (ds.TIMER_MIRROR_OFFSET, ds.TIMER_MIRROR_OFFSET + 4),
+            # Saved battle RNG-table index (file-format-ds.md), the DS analogue of SNES 0x5AD.
+            (0xD57, 0xD58),
         ),
     ),
 }
@@ -95,8 +97,11 @@ class StoryRecord:
 
     ``locations`` are the primary, secondary and tertiary tuples. ``keys`` is the
     key multiset as sorted ``(DS key ID, count)`` pairs; SNES IDs ``0xD0..0xE7``
-    map to DS ``0x5001..0x5018``. ``ds_world`` is ``None`` on SNES. DS saved
-    locals, minimap, music and bestiary regions are not part of the record.
+    map to DS ``0x5001..0x5018``. ``inventory_errors`` lists bag entries the
+    decoder rejected (DS-only, duplicate or out-of-range items); while any exist
+    the key multiset is incomplete and must not be compared. ``ds_world`` is
+    ``None`` on SNES. DS saved locals, minimap, music and bestiary regions are
+    not part of the record.
     """
 
     format_id: StoryFormat
@@ -106,22 +111,26 @@ class StoryRecord:
     joined: int
     keys: tuple[tuple[int, int], ...]
     ds_world: DsWorldState | None
+    inventory_errors: tuple[str, ...] = ()
 
 
 def _location(data: bytes) -> Location:
     return Location(int.from_bytes(data[:2], "little"), data[2], data[3], data[4])
 
 
-def _keys(slot: bytes, format_id: StoryFormat) -> tuple[tuple[int, int], ...]:
+def _keys(
+    slot: bytes, format_id: StoryFormat
+) -> tuple[tuple[tuple[int, int], ...], tuple[str, ...]]:
+    inventory = inspect_inventory(slot, format_id)
     pairs: list[tuple[int, int]] = []
-    for key in inspect_inventory(slot, format_id)["keys"]:
+    for key in inventory["keys"]:
         item_id = key["item_id"]
         if format_id == "snes-raw":
             shared = snes_to_ds_item(item_id)
             assert shared is not None  # inspect_inventory keeps only crosswalked keys
             item_id = shared.ds_id
         pairs.append((item_id, key["count"]))
-    return tuple(sorted(pairs))
+    return tuple(sorted(pairs)), tuple(inventory["errors"])
 
 
 def _ds_world(slot: bytes) -> DsWorldState:
@@ -149,14 +158,16 @@ def extract_story_record(slot: bytes, format_id: StoryFormat) -> StoryRecord:
     primary, secondary, tertiary = (
         _location(slot[offset : offset + _LOCATION_SIZE]) for offset in layout.locations
     )
+    keys, inventory_errors = _keys(slot, format_id)
     return StoryRecord(
         format_id=format_id,
         events=bytes(events),
         locations=(primary, secondary, tertiary),
         roster=slot[layout.roster : layout.roster + ROSTER_SIZE],
         joined=slot[layout.joined],
-        keys=_keys(slot, format_id),
+        keys=keys,
         ds_world=_ds_world(slot) if format_id == "ds-raw" else None,
+        inventory_errors=inventory_errors,
     )
 
 
@@ -164,8 +175,9 @@ def settled_slot_sha256(slot: bytes, format_id: StoryFormat) -> str:
     """Hash a whole slot except bytes a re-save alone changes.
 
     SNES clears save count, timer and ``0x5AD``; DS clears its in-slot checksum,
-    save count, timer and timer mirror. Grinding, shopping or any story change
-    still changes the hash; a re-save-only sibling does not.
+    save count, timer, timer mirror and the battle RNG index ``0xD57``.
+    Grinding, shopping or any story change still changes the hash; a
+    re-save-only sibling does not.
     """
 
     layout = _check_slot(slot, format_id)
@@ -221,6 +233,8 @@ def record_regions(record: StoryRecord) -> dict[str, bytes]:
             item_id.to_bytes(2, "little") + bytes((count,)) for item_id, count in record.keys
         ),
     }
+    if record.inventory_errors:
+        regions["inventory_errors"] = "\n".join(record.inventory_errors).encode("utf-8")
     if record.ds_world is not None:
         world = record.ds_world
         regions["ds_world"] = (
@@ -247,7 +261,7 @@ def record_from_regions(regions: Mapping[str, bytes], format_id: StoryFormat) ->
     """Decode regions written by :func:`record_regions`; raise ``ValueError`` if malformed."""
 
     sizes = _region_sizes(format_id)
-    if set(regions) != {*sizes, "keys"}:
+    if set(regions) - {"inventory_errors"} != {*sizes, "keys"}:
         raise ValueError(f"{format_id} story record regions must be {sorted({*sizes, 'keys'})}")
     for name, size in sizes.items():
         if len(regions[name]) != size:
@@ -277,5 +291,8 @@ def record_from_regions(regions: Mapping[str, bytes], format_id: StoryFormat) ->
             int.from_bytes(world[:2], "little"),
             int.from_bytes(world[2:4], "little"),
             tuple(world[4:]),
+        ),
+        inventory_errors=tuple(
+            regions.get("inventory_errors", b"").decode("utf-8", "replace").splitlines()
         ),
     )

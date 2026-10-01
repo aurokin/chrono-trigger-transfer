@@ -22,6 +22,7 @@ from saveconv.core.sidecars.document import (
     SidecarDocument,
     SidecarError,
     SidecarStory,
+    UnreadableSidecarStory,
     build_sidecar_document,
     parse_sidecar_document,
     sidecar_binding_problem,
@@ -59,7 +60,7 @@ class SidecarInput:
     entries: tuple[SidecarCapture, ...] = ()
     report: SidecarInputPayload | None = None
     # Story ancestor/origin (schema version 2); only the report-only story section reads it.
-    story: SidecarStory | None = None
+    story: SidecarStory | UnreadableSidecarStory | None = None
 
 
 def locate_sidecars(

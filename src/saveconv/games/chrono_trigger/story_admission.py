@@ -4,6 +4,7 @@ The table (``saveconv/data/story_admission_table.json``) lists event index, bit
 mask, merge type, class, admission state and the values native census saves
 held under that mask. Census evidence only nominates an entry; stage 0 admits
 none, and the inferred prison bytes ``0x190``, ``0x191`` and ``0x199`` are held.
+Stage 0 writes nothing, so the merge type is recorded in the data but not parsed.
 """
 
 from __future__ import annotations
@@ -16,7 +17,6 @@ from importlib.resources import files
 from typing import Final, Literal, cast
 
 type EntryClass = Literal["story", "history", "pickup", "scene"]
-type Merge = Literal["value", "bitfield"]
 type Admission = Literal["admitted", "nominated", "held", "never"]
 # Ordered from writable to least writable; a change takes its worst entry's verdict.
 type ChangeVerdict = Literal[
@@ -29,7 +29,6 @@ _CLASSES: Final[dict[str, EntryClass]] = {
     "pickup": "pickup",
     "scene": "scene",
 }
-_MERGES: Final[dict[str, Merge]] = {"value": "value", "bitfield": "bitfield"}
 _ADMISSIONS: Final[dict[str, Admission]] = {
     "admitted": "admitted",
     "nominated": "nominated",
@@ -52,7 +51,6 @@ class AdmissionEntry:
 
     index: int
     mask: int
-    merge: Merge
     entry_class: EntryClass
     admission: Admission
     observed: frozenset[int]
@@ -79,7 +77,6 @@ class AdmissionTable:
     """Parsed admission table; entries for one index may split its bits."""
 
     version: int
-    stage: int
     entries: tuple[AdmissionEntry, ...]
 
     def covering(self, index: int, bits: int) -> tuple[AdmissionEntry, ...]:
@@ -104,8 +101,9 @@ class AdmissionTable:
         verdicts = [entry.verdict(after) for entry in entries]
         return max(verdicts, key=lambda item: _SEVERITY.index(item[0]))
 
-    def is_history(self, index: int, bits: int) -> bool:
-        """Whether ``bits`` of ``index`` lie wholly in unheld history or pickup entries."""
+    def is_nominated_history(self, index: int, bits: int) -> bool:
+        """Whether ``bits`` of ``index`` lie wholly in history or pickup entries that are
+        admitted or nominated (not held). This is wider than admitted history."""
 
         covered = 0
         for entry in self.covering(index, bits):
@@ -144,7 +142,6 @@ def _entry(raw: object) -> AdmissionEntry:
     return AdmissionEntry(
         index=_hex(entry, "index"),
         mask=mask,
-        merge=_choice(entry, "merge", _MERGES),
         entry_class=_choice(entry, "class", _CLASSES),
         admission=_choice(entry, "admission", _ADMISSIONS),
         observed=frozenset(
@@ -159,12 +156,11 @@ def parse_admission_table(payload: object) -> AdmissionTable:
     if not isinstance(payload, dict):
         raise ValueError("admission table must be an object")
     table = cast(dict[str, object], payload)
-    version, stage, entries = table.get("version"), table.get("stage"), table.get("entries")
-    if type(version) is not int or type(stage) is not int or not isinstance(entries, list):
-        raise ValueError("admission table needs integer version and stage and an entries list")
+    version, entries = table.get("version"), table.get("entries")
+    if type(version) is not int or not isinstance(entries, list):
+        raise ValueError("admission table needs an integer version and an entries list")
     return AdmissionTable(
         version=version,
-        stage=stage,
         entries=tuple(_entry(item) for item in cast(list[object], entries)),
     )
 

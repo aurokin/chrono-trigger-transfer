@@ -165,18 +165,37 @@ template.
   `0x197` at 0; DS also needs `0x204A=5`, `0x2050=0`, `0x2129=0` and
   `0x2052..0x2055` equal to the primary X×8, Y×8. `problems` names each failed
   condition.
-- `join`: whether source and template are story-equivalent (first hop). The two
-  must have equal events outside history and pickup entries, equal roster, joined
-  mask, keys and primary tuple, and both pass the world-save test. The template
-  must hold no pickup bit the source lacks. `history` lists the differing history
-  bytes a join would carry, each with its admission verdict.
-- `delta`: computed only when a bound sidecar carries a story ancestor
-  (`governing_check: delta`). `fork_check` compares the template's settled-slot
-  hash with the recorded origin. `story_counter` checks that event `0x000` did
-  not fall. `events` lists each index that differs from the ancestor, with its
-  bits and admission verdict. `fields_changed` names roster, keys or location
-  fields that moved. `verdict` is `no_change`, `admissible` or `rejected`, with
-  `reasons`. Without an ancestor, `status` is `no_ancestor`.
+- `join`: whether source and template are story-equivalent (first hop). The
+  `verdict` follows the design. The two saves must have equal events outside
+  *admitted* history and pickup entries. They also need equal roster, joined
+  mask, keys and primary tuple, and both must pass the world-save test. The
+  template must hold no pickup bit the source lacks. A differing history byte that
+  is only nominated therefore makes the pair `not_equivalent` at stage 0.
+  `equivalent_modulo_nominated_history` repeats the check with nominated history
+  set aside. It is informational only and never authorizes a write. `history`
+  lists the differing history bytes a join would carry, each with its admission
+  verdict.
+- `delta`: computed when a bound sidecar carries a story ancestor
+  (`governing_check: delta`).
+  - `fork_check` compares the template's settled-slot hash with the recorded
+    origin.
+  - `story_counter` checks that event `0x000` did not fall.
+  - `events` lists each index that differs from the ancestor, with its bits and
+    admission verdict.
+  - `fields_changed` names roster, keys or location fields that moved.
+  - `verdict` is `no_change`, `admissible` or `rejected`, with `reasons`. As
+    `verdict_rule` states, it applies the design's general return rule and no
+    stage scope.
+  - `stage_1_scope` flags what the narrower stage 1 would forbid: a changed
+    counter, roster, joined mask, keys or primary map, and non-history events.
+    `within_scope` is true when none applies.
+
+  Without an ancestor, `status` is `no_ancestor`. A sidecar story that is
+  missing, malformed or undecodable gives `unreadable` and `rejected`; field
+  restoration from that sidecar still proceeds.
+- A bag the decoder cannot fully read leaves the key multiset unknown, so the
+  join and delta report `keys are unknown` instead of comparing keys. This
+  covers DS-only, duplicate or out-of-range items.
 
 Admission verdicts come from the
 [admission table](../../src/saveconv/data/story_admission_table.json): `admitted`,
@@ -189,8 +208,13 @@ A sidecar is still written only when the conversion captures restorable values o
 replaces an older sidecar. Its version 2 `story` object holds the output's story
 record (the ancestor), the source's full record (the origin) and the origin's
 settled-slot hash. The hash covers the whole slot except save count and timer,
-plus SNES `0x5AD` and the DS in-slot checksum and timer mirror. A conversion with
-no captures leaves no ancestor, so its return trip reports only the join.
+plus SNES `0x5AD` and the DS in-slot checksum, timer mirror and battle RNG index
+`0xD57`.
+
+Known stage-0 limitation: ancestor sidecars are not emitted on every write. A
+conversion with no restorable captures writes no sidecar, so it leaves no
+ancestor. Its return trip then reports only the join, and the delta stays
+`no_ancestor`.
 
 ## Report shape
 

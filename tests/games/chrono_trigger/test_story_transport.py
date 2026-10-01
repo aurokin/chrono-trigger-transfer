@@ -6,7 +6,7 @@ from dataclasses import replace
 
 import pytest
 
-from saveconv.core.sidecars.document import SidecarStory
+from saveconv.core.sidecars.document import SidecarStory, UnreadableSidecarStory
 from saveconv.games.chrono_trigger.adapters import ds, snes
 from saveconv.games.chrono_trigger.inventory_layout import KEY_ITEMS_OFFSET
 from saveconv.games.chrono_trigger.story_admission import (
@@ -16,6 +16,7 @@ from saveconv.games.chrono_trigger.story_admission import (
     parse_admission_table,
 )
 from saveconv.games.chrono_trigger.story_report import (
+    DeltaPayload,
     build_story_export,
     build_story_report,
     check_join,
@@ -164,7 +165,7 @@ def _with(slot: bytes, offset: int, value: int) -> bytes:
     ("format_id", "slot", "resave_offsets", "story_offset"),
     [
         ("snes-raw", _snes_slot(), (0x59C, 0x5AD, 0x5E3, 0x5E9), 0x5E0),
-        ("ds-raw", _ds_slot(), (0x0, 0x3, 0xD48, 0xD4C, 0x21E8), 0xD44),
+        ("ds-raw", _ds_slot(), (0x0, 0x3, 0xD48, 0xD4C, 0xD57, 0x21E8), 0xD44),
     ],
 )
 def test_settled_hash_ignores_only_re_save_fields(
@@ -180,7 +181,6 @@ def test_settled_hash_ignores_only_re_save_fields(
 def test_packaged_admission_table_nominates_only_and_holds_prison_bytes() -> None:
     admissions = {(entry.index, entry.admission) for entry in _TABLE.entries}
 
-    assert _TABLE.stage == 0
     assert not any(entry.admission == "admitted" for entry in _TABLE.entries)
     assert {(0x190, "held"), (0x191, "held"), (0x199, "held")} <= admissions
     assert {entry.index for entry in _TABLE.entries if entry.admission == "never"} == {
@@ -196,12 +196,10 @@ def _entry(mask: int, admission: str, observed: tuple[int, ...] = (0, 1)) -> Adm
     table = parse_admission_table(
         {
             "version": 1,
-            "stage": 0,
             "entries": [
                 {
                     "index": "0x010",
                     "mask": f"0x{mask:02X}",
-                    "merge": "value",
                     "class": "history",
                     "admission": admission,
                     "observed": [f"0x{value:02X}" for value in observed],
@@ -225,33 +223,33 @@ def _entry(mask: int, admission: str, observed: tuple[int, ...] = (0, 1)) -> Adm
 def test_change_verdict_applies_admission_and_observed_values(
     admission: str, after: int, verdict: str
 ) -> None:
-    table = AdmissionTable(1, 0, (_entry(0x03, admission),))
+    table = AdmissionTable(1, (_entry(0x03, admission),))
 
     assert table.change_verdict(0x010, 0, after)[0] == verdict
 
 
 def test_change_verdict_reports_unlisted_bits_and_takes_the_worst_entry() -> None:
     table = AdmissionTable(
-        1, 0, (_entry(0x01, "admitted"), replace(_entry(0x02, "held"), observed=frozenset((2,))))
+        1, (_entry(0x01, "admitted"), replace(_entry(0x02, "held"), observed=frozenset((2,))))
     )
 
     assert table.change_verdict(0x011, 0, 1) == ("unlisted", "0x011 bits 0x01 have no entry")
     assert table.change_verdict(0x010, 0, 0x04)[0] == "unlisted"
     assert table.change_verdict(0x010, 0, 0x01)[0] == "admitted"
     assert table.change_verdict(0x010, 0, 0x03)[0] == "held"
-    assert not table.is_history(0x010, 0x03)
-    assert table.is_history(0x010, 0x01)
+    assert not table.is_nominated_history(0x010, 0x03)
+    assert table.is_nominated_history(0x010, 0x01)
 
 
 _MALFORMED_TABLES: list[tuple[object, str]] = [
     ([], "table must be an object"),
-    ({"version": 1, "stage": 0}, "entries list"),
-    ({"version": 1, "stage": 0, "entries": [1]}, "entry must be an object"),
-    ({"version": 1, "stage": 0, "entries": [{"observed": {}}]}, "observed must be a list"),
-    ({"version": 1, "stage": 0, "entries": [{"observed": []}]}, "mask must be a hex string"),
+    ({"version": 1}, "entries list"),
+    ({"version": 1, "entries": [1]}, "entry must be an object"),
+    ({"version": 1, "entries": [{"observed": {}}]}, "observed must be a list"),
+    ({"version": 1, "entries": [{"observed": []}]}, "mask must be a hex string"),
     (
-        {"version": 1, "stage": 0, "entries": [{"observed": [], "mask": "0x1", "index": "0"}]},
-        "merge must be one of",
+        {"version": 1, "entries": [{"observed": [], "mask": "0x1", "index": "0"}]},
+        "class must be one of",
     ),
 ]
 
@@ -262,19 +260,30 @@ def test_admission_table_parser_rejects_malformed_documents(payload: object, mes
         parse_admission_table(payload)
 
 
-def test_join_is_story_equivalent_modulo_history_and_lists_its_writes() -> None:
+def test_join_needs_admitted_history_and_reports_nominated_history_separately() -> None:
     source = extract_story_record(_snes_slot(events={0x054: 0x0D, 0x1D3: 0x08}), "snes-raw")
     template = extract_story_record(_ds_slot(events={0x054: 0x0E}), "ds-raw")
 
     join = check_join(source, template, _TABLE)
 
-    assert join["verdict"] == "story_equivalent"
-    assert join["reasons"] == []
+    assert join["verdict"] == "not_equivalent"
+    assert join["equivalent_modulo_nominated_history"] is True
+    assert join["reasons"] == ["history differs at unadmitted entries: 0x054, 0x1D3"]
     assert [(item["index"], item["source"], item["template"]) for item in join["history"]] == [
         ("0x054", "0x0D", "0x0E"),
         ("0x1D3", "0x08", "0x00"),
     ]
     assert {item["admission"] for item in join["history"]} == {"nominated"}
+
+    admitted = AdmissionTable(
+        1,
+        tuple(
+            replace(entry, admission="admitted") if entry.index in (0x054, 0x1D3) else entry
+            for entry in _TABLE.entries
+        ),
+    )
+    strict = check_join(source, template, admitted)
+    assert (strict["verdict"], strict["reasons"]) == ("story_equivalent", [])
 
 
 def test_join_rejects_story_progress_fields_recency_and_field_saves() -> None:
@@ -292,6 +301,33 @@ def test_join_rejects_story_progress_fields_recency_and_field_saves() -> None:
         "primary differs",
         "events differ outside history entries: 0x000",
         "template holds pickups the source lacks: 0x1D3&08",
+        "history differs at unadmitted entries: 0x1D3",
+    ]
+    assert join["equivalent_modulo_nominated_history"] is False
+
+
+def _duplicate_key(slot: bytes, format_id: StoryFormat) -> bytes:
+    changed = bytearray(slot)
+    if format_id == "snes-raw":
+        changed[1], changed[0x101] = 0xD0, 1
+    else:
+        changed[KEY_ITEMS_OFFSET + 4 : KEY_ITEMS_OFFSET + 7] = bytes((0x01, 0x50, 1))
+    return bytes(changed)
+
+
+def test_undecodable_keys_are_surfaced_and_block_the_join() -> None:
+    source = extract_story_record(_duplicate_key(_snes_slot(), "snes-raw"), "snes-raw")
+    template = extract_story_record(_duplicate_key(_ds_slot(), "ds-raw"), "ds-raw")
+
+    assert source.keys == template.keys == ((0x5001, 1),)
+    assert len(source.inventory_errors) == 1
+    assert "duplicate item ID" in source.inventory_errors[0]
+    assert record_from_regions(record_regions(template), "ds-raw") == template
+    join = check_join(source, template, _TABLE)
+    assert join["verdict"] == "not_equivalent"
+    assert join["reasons"] == [
+        f"source keys are unknown: {source.inventory_errors[0]}",
+        f"template keys are unknown: {template.inventory_errors[0]}",
     ]
 
 
@@ -323,7 +359,9 @@ def test_report_without_an_ancestor_governs_by_join_and_writes_nothing() -> None
     assert report["delta"]["verdict"] is None
 
 
-def _return_report(source: bytes, template: bytes, baseline: SidecarStory) -> dict[str, object]:
+def _return_report(
+    source: bytes, template: bytes, baseline: SidecarStory | UnreadableSidecarStory
+) -> DeltaPayload:
     report = build_story_report(
         source_slot=source,
         source_format="snes-raw",
@@ -332,7 +370,7 @@ def _return_report(source: bytes, template: bytes, baseline: SidecarStory) -> di
         baseline=baseline,
     )
     assert report["governing_check"] == "delta"
-    return dict(report["delta"])
+    return report["delta"]
 
 
 def test_delta_against_the_ancestor_is_empty_admissible_or_rejected() -> None:
@@ -347,9 +385,32 @@ def test_delta_against_the_ancestor_is_empty_admissible_or_rejected() -> None:
         "origin_settled_sha256": baseline.origin_settled_sha256,
     }
     assert unchanged["story_counter"] == {"ancestor": 0x33, "source": 0x33, "passed": True}
+    assert "general return rule" in str(unchanged["verdict_rule"])
+    assert unchanged["stage_1_scope"] == {
+        "counter_changed": False,
+        "roster_changed": False,
+        "joined_changed": False,
+        "keys_changed": False,
+        "primary_map_changed": False,
+        "story_events_changed": [],
+        "within_scope": True,
+    }
 
     moved = _return_report(_snes_slot(x=40, events={0x000: 0x33}), origin, baseline)
     assert (moved["verdict"], moved["fields_changed"]) == ("admissible", ["primary"])
+    assert moved["stage_1_scope"] == unchanged["stage_1_scope"]
+
+    progressed = _snes_slot(map_id=0x1F2, roster=bytes(9), events={0x000: 0x34, 0x054: 0x01})
+    scope = _return_report(progressed, origin, baseline)["stage_1_scope"]
+    assert scope == {
+        "counter_changed": True,
+        "roster_changed": True,
+        "joined_changed": False,
+        "keys_changed": False,
+        "primary_map_changed": True,
+        "story_events_changed": ["0x000"],
+        "within_scope": False,
+    }
 
     played = _snes_slot(events={0x000: 0x33, 0x0A4: 0x61})
     changed = _return_report(played, origin, baseline)
@@ -381,6 +442,31 @@ def test_delta_reports_fork_counter_and_world_save_failures() -> None:
         "template fails the world-save test",
     ]
     assert delta["verdict"] == "rejected"
+
+
+def test_delta_rejects_undecodable_keys_on_source_template_or_ancestor() -> None:
+    origin = _duplicate_key(_ds_slot(), "ds-raw")
+    exported = _duplicate_key(_snes_slot(), "snes-raw")
+    baseline = _story(origin, exported)
+
+    delta = _return_report(exported, origin, baseline)
+
+    assert delta["verdict"] == "rejected"
+    assert [reason.split(":")[0] for reason in delta["reasons"]] == [
+        "source keys are unknown",
+        "template keys are unknown",
+        "ancestor keys are unknown",
+    ]
+
+
+def test_delta_reports_an_unreadable_sidecar_story() -> None:
+    delta = _return_report(_snes_slot(), _ds_slot(), UnreadableSidecarStory("bad story"))
+
+    assert (delta["status"], delta["verdict"], delta["reasons"]) == (
+        "unreadable",
+        "rejected",
+        ["bad story"],
+    )
 
 
 def test_delta_reports_an_unreadable_ancestor_record() -> None:

@@ -785,6 +785,7 @@
           "type": "object",
           "required": [
             "verdict",
+            "equivalent_modulo_nominated_history",
             "reasons",
             "history"
           ],
@@ -794,7 +795,12 @@
               "enum": [
                 "story_equivalent",
                 "not_equivalent"
-              ]
+              ],
+              "description": "Design verdict: events must be equal outside admitted history entries."
+            },
+            "equivalent_modulo_nominated_history": {
+              "type": "boolean",
+              "description": "Informational only: the same check with nominated history set aside. Never authorizes a write."
             },
             "reasons": {
               "type": "array",
@@ -858,6 +864,8 @@
             "story_counter",
             "events",
             "fields_changed",
+            "stage_1_scope",
+            "verdict_rule",
             "verdict",
             "reasons"
           ],
@@ -986,6 +994,54 @@
                   "ds_world"
                 ]
               }
+            },
+            "stage_1_scope": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "description": "What stage 1 (history-only delta) would forbid; within_scope is true when none applies.",
+              "required": [
+                "counter_changed",
+                "roster_changed",
+                "joined_changed",
+                "keys_changed",
+                "primary_map_changed",
+                "story_events_changed",
+                "within_scope"
+              ],
+              "properties": {
+                "counter_changed": {
+                  "type": "boolean"
+                },
+                "roster_changed": {
+                  "type": "boolean"
+                },
+                "joined_changed": {
+                  "type": "boolean"
+                },
+                "keys_changed": {
+                  "type": "boolean"
+                },
+                "primary_map_changed": {
+                  "type": "boolean"
+                },
+                "story_events_changed": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^0x[0-9A-F]{3}$"
+                  }
+                },
+                "within_scope": {
+                  "type": "boolean"
+                }
+              },
+              "additionalProperties": false
+            },
+            "verdict_rule": {
+              "type": "string",
+              "description": "States that verdict applies the design's general return rule, not a stage scope."
             },
             "verdict": {
               "type": [

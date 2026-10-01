@@ -112,7 +112,7 @@
         "object",
         "null"
       ],
-      "description": "Story-transport baseline of the export. Stage 0 only reports from it; it never causes a write.",
+      "description": "Story-transport baseline of the export. Stage 0 only reports from it; it never causes a write. A missing or malformed story does not invalidate the document: entries still restore and the report marks the delta unreadable.",
       "required": [
         "ancestor",
         "origin",
@@ -125,7 +125,7 @@
             "type": "string",
             "pattern": "^([0-9a-f]{2})*$"
           },
-          "description": "Story record exactly as written to the exported slot. Named byte regions, each a lower-case hex string: events (512 bytes; 0x1EE stored as 0), locations (primary, secondary, tertiary, each map u16le, X, Y, facing), roster (9), joined (1), keys (per key, DS key ID u16le then count, sorted by ID) and, on DS only, ds_world (0x2052..0x2055, then 0x204A, 0x2050, 0x2129)."
+          "description": "Story record exactly as written to the exported slot. Named byte regions, each a lower-case hex string: events (512 bytes; 0x1EE stored as 0), locations (primary, secondary, tertiary, each map u16le, X, Y, facing), roster (9), joined (1), keys (per key, DS key ID u16le then count, sorted by ID) and, on DS only, ds_world (0x2052..0x2055, then 0x204A, 0x2050, 0x2129). inventory_errors (UTF-8, one per line) is present only when the bag could not be fully decoded, so the key multiset is unknown."
         },
         "origin": {
           "type": "object",
@@ -133,12 +133,12 @@
             "type": "string",
             "pattern": "^([0-9a-f]{2})*$"
           },
-          "description": "The conversion source's full story record. Named byte regions, each a lower-case hex string: events (512 bytes; 0x1EE stored as 0), locations (primary, secondary, tertiary, each map u16le, X, Y, facing), roster (9), joined (1), keys (per key, DS key ID u16le then count, sorted by ID) and, on DS only, ds_world (0x2052..0x2055, then 0x204A, 0x2050, 0x2129)."
+          "description": "The conversion source's full story record. Named byte regions, each a lower-case hex string: events (512 bytes; 0x1EE stored as 0), locations (primary, secondary, tertiary, each map u16le, X, Y, facing), roster (9), joined (1), keys (per key, DS key ID u16le then count, sorted by ID) and, on DS only, ds_world (0x2052..0x2055, then 0x204A, 0x2050, 0x2129). inventory_errors (UTF-8, one per line) is present only when the bag could not be fully decoded, so the key multiset is unknown."
         },
         "origin_settled_sha256": {
           "type": "string",
           "pattern": "^[0-9a-f]{64}$",
-          "description": "SHA-256 of the whole source slot with save count and timer cleared, plus SNES 0x5AD and the DS in-slot checksum and timer mirror. A return trip compares it with its template slot (fork check)."
+          "description": "SHA-256 of the whole source slot with save count and timer cleared, plus SNES 0x5AD and the DS in-slot checksum, timer mirror and battle RNG index 0xD57. A return trip compares it with its template slot (fork check)."
         }
       },
       "additionalProperties": false

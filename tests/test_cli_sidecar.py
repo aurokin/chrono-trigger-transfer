@@ -209,6 +209,27 @@ def test_version_1_sidecar_restores_exactly_as_a_version_2_sidecar(tmp_path: Pat
     assert report["story"]["delta"]["status"] == "no_ancestor"
 
 
+def test_malformed_story_still_restores_fields_and_reports_an_unreadable_delta(
+    tmp_path: Path,
+) -> None:
+    _, played = _export(tmp_path)
+    sidecar_path = tmp_path / "played.srm.saveconv.sidecar.json"
+    document = _json(sidecar_path)
+    document["story"]["origin_settled_sha256"] = "not-a-digest"
+    sidecar_path.write_text(json.dumps(document), encoding="utf-8")
+
+    code, back, report_path = _return(tmp_path, played, "2", "--sidecar", "required")
+
+    assert code == 0
+    assert _ds_canonical(back)["names"]["characters"]["Frog"] == FULL_WIDTH_FROG
+    report = _json(report_path)
+    assert report["sidecar"]["input"]["status"] == "applied"
+    assert {item["status"] for item in report["sidecar"]["restorations"]} == {"restored"}
+    delta = report["story"]["delta"]
+    assert (delta["status"], delta["verdict"]) == ("unreadable", "rejected")
+    assert "SHA-256 hex digest" in delta["reason"]
+
+
 def test_stale_sidecar_beside_an_overwritten_source_is_not_restored(tmp_path: Path) -> None:
     _, played = _export(tmp_path)
     # A new playthrough replaces the exported save. Its Frog matches the exported

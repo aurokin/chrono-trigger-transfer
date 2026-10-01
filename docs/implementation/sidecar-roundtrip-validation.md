@@ -69,7 +69,9 @@ the whole source slot except save count, timer and other re-save-only bytes.
 Return trips use `story` only for the report-only
 [story section](operator-guide.md#story-transport-report-stage-0). It computes
 the delta against the ancestor and the fork check against the origin hash. Field
-restoration is unchanged.
+restoration is unchanged. A missing or malformed `story` never invalidates the
+sidecar: its entries still bind and restore, and the report marks the delta
+`unreadable`.
 
 The played loop above used version 1 sidecars. Version 1 documents still load.
 They bind and restore exactly as before and simply provide no story ancestor.

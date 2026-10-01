@@ -12,7 +12,7 @@ from saveconv.core.plans.resolve import resolve_conversion_plan
 from saveconv.core.policies.capability_profiles import CapabilityProfile, default_profiles
 from saveconv.core.policies.decisions import DecisionOverride
 from saveconv.core.policies.mismatch_policy import ConversionPolicy
-from saveconv.core.sidecars.document import SidecarStory
+from saveconv.core.sidecars.document import SidecarStory, UnreadableSidecarStory
 from saveconv.games.chrono_trigger.adapters.ds import (
     DsSaveAdapter,
     DsSaveFile,
@@ -264,7 +264,7 @@ class DsToSnesDirection:
         cli_overrides: tuple[DecisionOverride, ...] = (),
         dry_run: bool = False,
         sidecar_entries: tuple[SidecarCapture, ...] = (),
-        sidecar_story: SidecarStory | None = None,
+        sidecar_story: SidecarStory | UnreadableSidecarStory | None = None,
     ) -> DsToSnesExecution:
         """Run DS->SNES planning, resolution, and optional patch execution.
 

@@ -16,7 +16,8 @@ Schema version 2 adds a ``story`` object: the story record exactly as written
 to the exported slot (the ancestor), the source's full story record (the
 origin) and a hash of the origin slot without its re-save-only fields. Records
 are named byte regions whose meaning the game defines. Version 1 documents still
-load, with no story.
+load, with no story. A missing or malformed version 2 story never discards the
+restorable entries: the document loads with an :class:`UnreadableSidecarStory`.
 """
 
 from __future__ import annotations
@@ -76,13 +77,20 @@ class SidecarStory:
 
 
 @dataclass(frozen=True, slots=True)
+class UnreadableSidecarStory:
+    """A version 2 story that failed validation; ``reason`` says why."""
+
+    reason: str
+
+
+@dataclass(frozen=True, slots=True)
 class SidecarDocument:
     """One parsed or newly built restoration sidecar."""
 
     export: SidecarExport
     entries: tuple[SidecarCapture, ...]
     lineage: Mapping[str, int] = field(default_factory=dict[str, int])
-    story: SidecarStory | None = None
+    story: SidecarStory | UnreadableSidecarStory | None = None
 
     def to_dict(self) -> dict[str, object]:
         """Serialize to the shape described by ``conversion-sidecar.schema.json``."""
@@ -93,7 +101,7 @@ class SidecarDocument:
             "export": asdict(self.export),
             "lineage": dict(self.lineage),
             "entries": [asdict(entry) for entry in self.entries],
-            "story": None if self.story is None else self.story.to_dict(),
+            "story": self.story.to_dict() if isinstance(self.story, SidecarStory) else None,
         }
 
 
@@ -179,9 +187,19 @@ def _parse_record(raw: object, label: str) -> dict[str, bytes]:
     return regions
 
 
-def _parse_story(raw: object) -> SidecarStory | None:
+def _parse_story(document: dict[str, object]) -> SidecarStory | UnreadableSidecarStory | None:
+    if "story" not in document:
+        return UnreadableSidecarStory("sidecar schema_version 2 requires story")
+    raw = document["story"]
     if raw is None:
         return None
+    try:
+        return _parse_story_object(raw)
+    except SidecarError as exc:
+        return UnreadableSidecarStory(str(exc))
+
+
+def _parse_story_object(raw: object) -> SidecarStory:
     story = _mapping(raw, "story")
     digest = _string(story, "origin_settled_sha256", "story")
     if len(digest) != 64 or any(char not in "0123456789abcdef" for char in digest):
@@ -214,8 +232,6 @@ def parse_sidecar_document(payload: object) -> SidecarDocument:
         raise SidecarError(f"unsupported sidecar schema_version: {version!r}")
     if version == 1 and "story" in document:
         raise SidecarError("sidecar schema_version 1 has no story")
-    if version > 1 and "story" not in document:
-        raise SidecarError(f"sidecar schema_version {version} requires story")
     export = _mapping(document.get("export"), "export")
     raw_entries = document.get("entries")
     if not isinstance(raw_entries, list):
@@ -235,7 +251,7 @@ def parse_sidecar_document(payload: object) -> SidecarDocument:
         ),
         entries=entries,
         lineage=_parse_lineage(document.get("lineage")),
-        story=_parse_story(document.get("story")),
+        story=None if version == 1 else _parse_story(document),
     )
 
 

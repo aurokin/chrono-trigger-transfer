@@ -34,10 +34,11 @@ from saveconv.games.chrono_trigger.story_state import (
     world_save_problems,
 )
 
-_LOCAL_DATA = Path(os.environ.get("SAVECONV_LOCAL_DATA", "local-data"))
+_REPO = Path(__file__).resolve().parents[3]
+_LOCAL_DATA = Path(os.environ.get("SAVECONV_LOCAL_DATA", _REPO / "local-data"))
 _CENSUS = cast(
     dict[str, object],
-    json.loads(Path("data/story_transport_census.json").read_text(encoding="utf-8")),
+    json.loads((_REPO / "data/story_transport_census.json").read_text(encoding="utf-8")),
 )
 _TABLE = load_admission_table()
 
@@ -66,6 +67,65 @@ _PAIR_SAVES = {str(pair["id"]): (str(pair["snes_save"]), str(pair["ds_save"])) f
 # Shared-transition boundary names that are not pair ids.
 _PAIR_SAVES["office"] = _PAIR_SAVES["office_l5_l6"]
 _PAIR_SAVES["office_grind"] = _PAIR_SAVES["office_l7_l6"]
+# Files the hop and sibling checks read that the census ``saves`` list does not hash.
+# Recorded from the frozen payloads; where a transport manifest lists the same file
+# (future_arrival_transport_cases.json) its hash agrees.
+_EXTRA_FILE_SHA256 = {
+    "local-data/runtime-probe/future-arrival-20260930/conversions/direct-ds-to-snes.srm": (
+        "e21d9fd4830c9e59e870a9ee91e7b9e7cff9c0f1c3c5c02ff2c68bbf20fc73cd"
+    ),
+    "local-data/runtime-probe/future-arrival-20260930/conversions/direct-snes-to-ds.sav": (
+        "5954d425cbfdc1156e647c9fb3d7a51c773213f66016f2158dbdac5d5e292a8c"
+    ),
+    "local-data/runtime-probe/future-arrival-20260930/conversions/return-to-ds.sav": (
+        "c346c00cc63959533fdc7680336ba33d6e4fad26831b37e3925afe070f7894bc"
+    ),
+    "local-data/runtime-probe/future-arrival-20260930/conversions/return-to-snes.srm": (
+        "84b5e13a3bc89b7b6a30783a370a03b610a58c83e240f5a85c686a75c1379d6d"
+    ),
+    "local-data/runtime-probe/future-arrival-20260930/ds-d1/frozen/immediate.sav": (
+        "f53a68f8433d59ff0e2e6299a1bf4579e1f6250185f47250eb917fdae1fd8b9b"
+    ),
+    "local-data/runtime-probe/future-arrival-20260930/ds-d2/frozen/continued.sav": (
+        "4a8b1550b44d0d88b205d78e32ae9eaebc02c6eebc56184069c3d39fff606ec7"
+    ),
+    "local-data/runtime-probe/future-arrival-20260930/inputs/ds-native-start.sav": (
+        "5d5b15c484ec3299ffaa3584667760a151d07869df2e651980e19991b374e3d1"
+    ),
+    "local-data/runtime-probe/future-arrival-20260930/inputs/snes-allslots-template.srm": (
+        "9d41e4a92bcd9d4f1dfde2540c8e8d03b90f4895fba3cd75109977311ae5cf8f"
+    ),
+    "local-data/runtime-probe/future-arrival-20260930/inputs/snes-native-start.srm": (
+        "c553e5592618c52f60cf6878bf34ce8203f892dc1226acc6bd02180ccfd8263d"
+    ),
+    "local-data/runtime-probe/future-arrival-20260930/snes-d1/frozen/immediate.srm": (
+        "22e660ef8597981fff13d3fd36f995048c961c89183cc9242c7213e0a32f886d"
+    ),
+    "local-data/runtime-probe/future-arrival-20260930/snes-d2/frozen/continued.srm": (
+        "be5ec5ea262cf4746b1f4d5801e786cce8eaba7d8577abafd5ed147012b502bc"
+    ),
+    "local-data/runtime-probe/switch-chain-20260930/conversions/leg1-source.srm": (
+        "c553e5592618c52f60cf6878bf34ce8203f892dc1226acc6bd02180ccfd8263d"
+    ),
+    "local-data/runtime-probe/switch-chain-20260930/conversions/leg1.sav": (
+        "5954d425cbfdc1156e647c9fb3d7a51c773213f66016f2158dbdac5d5e292a8c"
+    ),
+    "local-data/runtime-probe/switch-chain-20260930/conversions/leg2.srm": (
+        "63f1e4e05c6ec0f9078467665f4abe954c6a164d0ad77c4e9de5ed8568b730e2"
+    ),
+    "local-data/runtime-probe/switch-chain-20260930/ds-l1a/frozen/immediate.sav": (
+        "f53a68f8433d59ff0e2e6299a1bf4579e1f6250185f47250eb917fdae1fd8b9b"
+    ),
+    "local-data/runtime-probe/switch-chain-20260930/ds-l1b/frozen/final.sav": (
+        "8ba606f3e198120cbca0a5dc8d1bd9989747a703e0cc1f78ebb2680820df8795"
+    ),
+    "local-data/runtime-probe/switch-chain-20260930/inputs/ds-native-start.sav": (
+        "5d5b15c484ec3299ffaa3584667760a151d07869df2e651980e19991b374e3d1"
+    ),
+    "local-data/runtime-probe/switch-chain-20260930/inputs/snes-allslots-template.srm": (
+        "9d41e4a92bcd9d4f1dfde2540c8e8d03b90f4895fba3cd75109977311ae5cf8f"
+    ),
+}
 
 
 def _slot(reference: str) -> tuple[StoryFormat, bytes]:
@@ -77,8 +137,8 @@ def _slot(reference: str) -> tuple[StoryFormat, bytes]:
         pytest.skip(f"local data absent: {path}")
     raw = file.read_bytes()
     recorded = _SAVES.get(reference)
-    if recorded is not None:
-        assert hashlib.sha256(raw).hexdigest() == recorded["file_sha256"], reference
+    expected = recorded["file_sha256"] if recorded is not None else _EXTRA_FILE_SHA256[path]
+    assert hashlib.sha256(raw).hexdigest() == expected, reference
     index = int(number or "1") - 1
     if path.endswith(".srm"):
         return "snes-raw", snes.extract_slots(raw)[index].data
@@ -143,7 +203,7 @@ _NOT_EQUIVALENT_PAIRS = (
 
 
 @pytest.mark.parametrize("pair_id", _EQUIVALENT_PAIRS)
-def test_headline_world_pairs_join_modulo_their_census_history(pair_id: str) -> None:
+def test_headline_world_pairs_join_only_modulo_their_nominated_history(pair_id: str) -> None:
     snes_reference, ds_reference = _PAIR_SAVES[pair_id]
     pair = next(item for item in _PAIRS if item["id"] == pair_id)
     expected = {
@@ -154,9 +214,11 @@ def test_headline_world_pairs_join_modulo_their_census_history(pair_id: str) -> 
 
     for left, right in ((source, template), (template, source)):
         join = check_join(left, right, _TABLE)
-        assert join["verdict"] == "story_equivalent", join["reasons"]
+        assert join["equivalent_modulo_nominated_history"], join["reasons"]
         assert {int(item["index"], 16) for item in join["history"]} == expected
         assert {item["admission"] for item in join["history"]} <= {"nominated"}
+        # Stage 0 admits nothing, so the strict verdict holds only without history.
+        assert (join["verdict"] == "story_equivalent") == (not expected)
 
 
 @pytest.mark.parametrize("pair_id", _NOT_EQUIVALENT_PAIRS)
@@ -166,6 +228,7 @@ def test_field_save_and_prison_pairs_do_not_join(pair_id: str) -> None:
     join = check_join(_record(snes_reference), _record(ds_reference), _TABLE)
 
     assert join["verdict"] == "not_equivalent"
+    assert not join["equivalent_modulo_nominated_history"]
 
 
 def _baseline(ancestor: str, origin: str) -> SidecarStory:
@@ -238,7 +301,8 @@ def test_converter_written_hops_join_and_return_with_an_empty_delta(hop_id: str)
     ancestor = str(hop["ancestor_converter_output"])
 
     join = check_join(_record(origin), _record(first_template), _TABLE)
-    assert join["verdict"] == "story_equivalent", join["reasons"]
+    assert join["equivalent_modulo_nominated_history"], join["reasons"]
+    assert join["verdict"] == "not_equivalent"
     assert {int(item["index"], 16) for item in join["history"]} == _JOIN_WRITES
     assert not world_save_problems(_record(ancestor))
 
@@ -250,6 +314,7 @@ def test_converter_written_hops_join_and_return_with_an_empty_delta(hop_id: str)
         assert delta["fork_check"] is not None and delta["fork_check"]["passed"]
         assert delta["events"] == []
         assert not {"roster", "joined", "keys"} & set(delta["fields_changed"])
+        assert delta["stage_1_scope"] is not None and delta["stage_1_scope"]["within_scope"]
     # With an empty delta the predicted return is the template's own story, as returned.
     returned = _record(str(hop["actual_return"]))
     assert record_regions(returned)["events"] == record_regions(_record(origin))["events"]

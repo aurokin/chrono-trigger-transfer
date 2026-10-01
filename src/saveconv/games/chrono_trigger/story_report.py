@@ -6,7 +6,7 @@ recorded story ancestor. It never adds a plan write: ``writes`` is always
 ``"none (stage 0)"``.
 
 - The **join** (first hop) asks whether source and template are story-equivalent:
-  equal events outside unheld history and pickup entries, equal roster, joined
+  equal events outside admitted history and pickup entries, equal roster, joined
   mask, keys and primary tuple, both world saves, and no template pickup bit the
   source lacks.
 - The **delta** (return trip) lists event indices where the source differs from
@@ -18,7 +18,7 @@ from __future__ import annotations
 
 from typing import Final, Literal, TypedDict
 
-from saveconv.core.sidecars.document import SidecarStory
+from saveconv.core.sidecars.document import SidecarStory, UnreadableSidecarStory
 from saveconv.games.chrono_trigger.story_admission import (
     AdmissionTable,
     ChangeVerdict,
@@ -62,6 +62,7 @@ class HistoryDifferencePayload(TypedDict):
 
 class JoinPayload(TypedDict):
     verdict: Literal["story_equivalent", "not_equivalent"]
+    equivalent_modulo_nominated_history: bool
     reasons: list[str]
     history: list[HistoryDifferencePayload]
 
@@ -87,6 +88,16 @@ class StoryCounterPayload(TypedDict):
     passed: bool
 
 
+class StageOneScopePayload(TypedDict):
+    counter_changed: bool
+    roster_changed: bool
+    joined_changed: bool
+    keys_changed: bool
+    primary_map_changed: bool
+    story_events_changed: list[str]
+    within_scope: bool
+
+
 class DeltaPayload(TypedDict):
     status: Literal["no_ancestor", "unreadable", "computed"]
     reason: str | None
@@ -94,6 +105,8 @@ class DeltaPayload(TypedDict):
     story_counter: StoryCounterPayload | None
     events: list[EventChangePayload]
     fields_changed: list[str]
+    stage_1_scope: StageOneScopePayload | None
+    verdict_rule: str
     verdict: Literal["no_change", "admissible", "rejected"] | None
     reasons: list[str]
 
@@ -144,14 +157,42 @@ def _field_differences(left: StoryRecord, right: StoryRecord) -> list[str]:
     return [name for name, (a, b) in fields.items() if a != b]
 
 
-def check_join(source: StoryRecord, template: StoryRecord, table: AdmissionTable) -> JoinPayload:
-    """Check story equivalence of a source and a template on the other platform."""
+def _record_problems(*labelled: tuple[str, StoryRecord]) -> list[str]:
+    """World-save failures, and key multisets the inventory decoder could not read."""
 
-    reasons = [
-        f"{label} fails the world-save test"
-        for label, record in (("source", source), ("template", template))
-        if world_save_problems(record)
-    ]
+    problems: list[str] = []
+    for label, record in labelled:
+        if world_save_problems(record):
+            problems.append(f"{label} fails the world-save test")
+        if record.inventory_errors:
+            problems.append(f"{label} keys are unknown: {record.inventory_errors[0]}")
+    return problems
+
+
+def _history_difference(
+    table: AdmissionTable, index: int, source: int, template: int
+) -> HistoryDifferencePayload:
+    admission, reason = table.change_verdict(index, template, source)
+    return {
+        "index": _event(index),
+        "source": _byte(source),
+        "template": _byte(template),
+        "admission": admission,
+        "reason": reason,
+    }
+
+
+def check_join(source: StoryRecord, template: StoryRecord, table: AdmissionTable) -> JoinPayload:
+    """Check story equivalence of a source and a template on the other platform.
+
+    ``verdict`` follows the design: events must be equal outside *admitted*
+    history entries, so a differing history byte that is only nominated keeps
+    the pair ``not_equivalent``. ``equivalent_modulo_nominated_history`` is the
+    informational check that also sets nominated history aside; it never
+    authorizes a write.
+    """
+
+    reasons = _record_problems(("source", source), ("template", template))
     reasons.extend(
         f"{name} differs"
         for name in _field_differences(source, template)
@@ -161,19 +202,10 @@ def check_join(source: StoryRecord, template: StoryRecord, table: AdmissionTable
     outside: list[str] = []
     for index in _differing_events(source, template):
         before, after = template.events[index], source.events[index]
-        if not table.is_history(index, before ^ after):
+        if table.is_nominated_history(index, before ^ after):
+            history.append(_history_difference(table, index, after, before))
+        else:
             outside.append(_event(index))
-            continue
-        admission, reason = table.change_verdict(index, before, after)
-        history.append(
-            {
-                "index": _event(index),
-                "source": _byte(after),
-                "template": _byte(before),
-                "admission": admission,
-                "reason": reason,
-            }
-        )
     if outside:
         reasons.append("events differ outside history entries: " + ", ".join(outside))
     ahead = [
@@ -183,11 +215,22 @@ def check_join(source: StoryRecord, template: StoryRecord, table: AdmissionTable
     ]
     if ahead:
         reasons.append("template holds pickups the source lacks: " + ", ".join(ahead))
+    modulo_nominated = not reasons
+    unadmitted = [item["index"] for item in history if item["admission"] != "admitted"]
+    if unadmitted:
+        reasons.append("history differs at unadmitted entries: " + ", ".join(unadmitted))
     return {
         "verdict": "not_equivalent" if reasons else "story_equivalent",
+        "equivalent_modulo_nominated_history": modulo_nominated,
         "reasons": reasons,
         "history": history,
     }
+
+
+VERDICT_RULE: Final[str] = (
+    "general return rule (design section 5, step 3): fork check, story counter, world "
+    "saves and admitted event changes; stage scopes are not applied, see stage_1_scope"
+)
 
 
 def _no_delta(status: Literal["no_ancestor", "unreadable"], reason: str) -> DeltaPayload:
@@ -201,6 +244,8 @@ def _no_delta(status: Literal["no_ancestor", "unreadable"], reason: str) -> Delt
         "story_counter": None,
         "events": [],
         "fields_changed": [],
+        "stage_1_scope": None,
+        "verdict_rule": VERDICT_RULE,
         "verdict": "rejected" if unreadable else None,
         "reasons": [reason] if unreadable else [],
     }
@@ -226,17 +271,49 @@ def _event_changes(
     return changes
 
 
+def _stage_1_scope(
+    ancestor: StoryRecord, source: StoryRecord, table: AdmissionTable
+) -> StageOneScopePayload:
+    """Stage 1 allows only history and pickup changes; these flags name what exceeds it."""
+
+    fields = set(_field_differences(ancestor, source))
+    story_events = [
+        _event(index)
+        for index in _differing_events(ancestor, source)
+        if not table.is_nominated_history(index, ancestor.events[index] ^ source.events[index])
+    ]
+    counter = ancestor.events[_STORY_COUNTER] != source.events[_STORY_COUNTER]
+    primary_map = ancestor.locations[0].map_id != source.locations[0].map_id
+    return {
+        "counter_changed": counter,
+        "roster_changed": "roster" in fields,
+        "joined_changed": "joined" in fields,
+        "keys_changed": "keys" in fields,
+        "primary_map_changed": primary_map,
+        "story_events_changed": story_events,
+        "within_scope": not (
+            counter or primary_map or story_events or fields & {"roster", "joined", "keys"}
+        ),
+    }
+
+
 def compute_delta(
     source: StoryRecord,
     template_slot: bytes,
     template: StoryRecord,
-    baseline: SidecarStory | None,
+    baseline: SidecarStory | UnreadableSidecarStory | None,
     table: AdmissionTable,
 ) -> DeltaPayload:
-    """Compare a returning source with the ancestor its bound sidecar recorded."""
+    """Compare a returning source with the ancestor its bound sidecar recorded.
+
+    ``verdict`` applies the general return rule (``VERDICT_RULE``); it is not
+    scoped to any stage. ``stage_1_scope`` flags what the narrower stage 1 forbids.
+    """
 
     if baseline is None:
         return _no_delta("no_ancestor", "no bound sidecar records a story ancestor")
+    if isinstance(baseline, UnreadableSidecarStory):
+        return _no_delta("unreadable", baseline.reason)
     try:
         ancestor = record_from_regions(baseline.ancestor, source.format_id)
         record_from_regions(baseline.origin, template.format_id)
@@ -252,11 +329,9 @@ def compute_delta(
         reasons.insert(0, "template differs from the recorded origin (fork)")
     if counter[1] < counter[0]:
         reasons.append(f"story counter fell from {_byte(counter[0])} to {_byte(counter[1])}")
-    reasons.extend(
-        f"{label} fails the world-save test"
-        for label, record in (("source", source), ("template", template))
-        if world_save_problems(record)
-    )
+    reasons.extend(_record_problems(("source", source), ("template", template)))
+    if ancestor.inventory_errors:
+        reasons.append(f"ancestor keys are unknown: {ancestor.inventory_errors[0]}")
     if reasons:
         verdict: Literal["no_change", "admissible", "rejected"] = "rejected"
     else:
@@ -276,6 +351,8 @@ def compute_delta(
         },
         "events": events,
         "fields_changed": fields_changed,
+        "stage_1_scope": _stage_1_scope(ancestor, source, table),
+        "verdict_rule": VERDICT_RULE,
         "verdict": verdict,
         "reasons": reasons,
     }
@@ -287,7 +364,7 @@ def build_story_report(
     source_format: StoryFormat,
     template_slot: bytes,
     template_format: StoryFormat,
-    baseline: SidecarStory | None,
+    baseline: SidecarStory | UnreadableSidecarStory | None,
 ) -> StoryReportPayload:
     """Build the report-only ``story`` section for one conversion."""
 

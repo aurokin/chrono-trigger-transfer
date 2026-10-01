@@ -19,6 +19,7 @@ from saveconv.core.policies.mismatch_policy import SidecarMode, compatible_polic
 from saveconv.core.sidecars.document import (
     SidecarError,
     SidecarStory,
+    UnreadableSidecarStory,
     build_sidecar_document,
     parse_sidecar_document,
     sidecar_binding_problem,
@@ -108,13 +109,6 @@ def _mutated(path: tuple[str | int, ...], value: object) -> object:
         (_mutated(("schema_version",), 3), "unsupported sidecar schema_version"),
         (_mutated(("schema_version",), True), "unsupported sidecar schema_version"),
         (_mutated(("schema_version",), 1), "schema_version 1 has no story"),
-        ({k: v for k, v in _payload().items() if k != "story"}, "schema_version 2 requires story"),
-        (_mutated(("story",), []), "story must be an object"),
-        (_mutated(("story", "ancestor"), None), "story.ancestor must be an object"),
-        (_mutated(("story", "origin", "events"), 1), "story.origin.events must be a hex string"),
-        (_mutated(("story", "origin", "events"), "xyz"), "origin.events must be a hex string"),
-        (_mutated(("story", "origin_settled_sha256"), "ab"), "SHA-256 hex digest"),
-        (_mutated(("story", "origin_settled_sha256"), "AB" * 32), "SHA-256 hex digest"),
         (_mutated(("export",), None), "export must be an object"),
         (_mutated(("entries",), {}), "entries must be a list"),
         (_mutated(("entries", 0), "gold"), r"entries\[\] must be an object"),
@@ -214,3 +208,25 @@ def test_document_matches_published_schema_keys() -> None:
     assert set(story["required"]) == set(payload["story"])
     assert set(schema["properties"]["export"]["required"]) == set(payload["export"])
     assert set(schema["properties"]["entries"]["items"]["required"]) == set(payload["entries"][0])
+
+
+@pytest.mark.parametrize(
+    ("payload", "message"),
+    [
+        ({k: v for k, v in _payload().items() if k != "story"}, "schema_version 2 requires story"),
+        (_mutated(("story",), []), "story must be an object"),
+        (_mutated(("story", "ancestor"), None), "story.ancestor must be an object"),
+        (_mutated(("story", "origin", "events"), 1), "story.origin.events must be a hex string"),
+        (_mutated(("story", "origin", "events"), "xyz"), "origin.events must be a hex string"),
+        (_mutated(("story", "origin_settled_sha256"), "ab"), "SHA-256 hex digest"),
+        (_mutated(("story", "origin_settled_sha256"), "AB" * 32), "SHA-256 hex digest"),
+    ],
+)
+def test_malformed_story_keeps_the_restorable_entries(payload: object, message: str) -> None:
+    parsed = parse_sidecar_document(payload)
+
+    assert isinstance(parsed.story, UnreadableSidecarStory)
+    assert message in parsed.story.reason
+    assert parsed.entries == (_ENTRY,)
+    assert parsed.lineage == _LINEAGE
+    assert parsed.to_dict()["story"] is None

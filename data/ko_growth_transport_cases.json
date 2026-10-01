@@ -35,7 +35,7 @@
         }
       ],
       "expected_dual_group0": 128,
-      "expected_output_sha256": "5d0301de08824a8375141c080cb32629bab58b0a285532d97eb8820d83e3b05b"
+      "expected_output_sha256": "f516cc9c44e4b4b1dd6b0264eab3e20ee08486526c37d49c3eef69231f0cdfee"
     },
     {
       "id": "ko-growth-native-ds-to-snes",
@@ -149,12 +149,42 @@
         }
       ],
       "expected_dual_group0": 128,
-      "expected_output_sha256": "8fd8751b0fe51b5dfc370d15911e4bbfc00077104f7fa4b86216d3b15e892391",
+      "expected_output_sha256": "bfad35546c2bfa55513afc50288a2b929e953e097c208965567cb99e982b21f3",
       "ancestry": {
         "kind": "actual-game-written-return",
         "direct_case": "ko-growth-native-ds-to-snes",
         "source_kind": "actual-game-written-direct-growth-endpoint",
         "source_reload_case": "ko-growth-snes-d4"
+      }
+    }
+  ],
+  "output_revisions": [
+    {
+      "date": "2026-09-30",
+      "reason": "After the recorded gameplay, SNES -> DS conversion began setting the DS Extras (Dojo) tech-list registry bits (slot 0x20BB..0x20C9) that the game's own rule derives from the output's learned tech masks and joined mask, OR-ed with the template's registry (docs/research/ds-only-state.md). An independent byte comparison against the previous outputs found only added registry bits and the slot checksum; no bit was cleared. Played saves recorded from the previous outputs stay as historical evidence.",
+      "cases": {
+        "ko-growth-native-snes-to-ds": {
+          "previous_expected_output_sha256": "5d0301de08824a8375141c080cb32629bab58b0a285532d97eb8820d83e3b05b",
+          "expected_output_sha256": "f516cc9c44e4b4b1dd6b0264eab3e20ee08486526c37d49c3eef69231f0cdfee",
+          "added_registry_bits": [
+            1,
+            8,
+            9,
+            17,
+            56
+          ]
+        },
+        "ko-growth-played-snes-return-to-ds": {
+          "previous_expected_output_sha256": "8fd8751b0fe51b5dfc370d15911e4bbfc00077104f7fa4b86216d3b15e892391",
+          "expected_output_sha256": "bfad35546c2bfa55513afc50288a2b929e953e097c208965567cb99e982b21f3",
+          "added_registry_bits": [
+            1,
+            8,
+            9,
+            17,
+            56
+          ]
+        }
       }
     }
   ]

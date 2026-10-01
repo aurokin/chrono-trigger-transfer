@@ -74,7 +74,14 @@ The default profiles transfer current/base/effective HP, MP, level, total and
 remaining EXP, growth baselines, base/current stats, and supported equipment; see
 [character validation](character-fidelity-validation.md).
 Learned techs, TP, and magic access transfer together when confirmed and all
-loadouts are representable. Under the default profiles, story/location progression comes from the template;
+loadouts are representable. When SNES → DS conversion transfers them, it also
+owns the DS Extras (Dojo) tech-list registry (slot `0x20BB`, 15 bytes). It writes
+the template's bits OR the bits the game derives from the tech masks it already
+owns and the output's joined mask, and never clears a bit. Every DS profile that
+owns `characters` does this: `default`, `safe_v2`, `source_inventory` and the
+Cathedral, rescue, cat/candy, Silver Points, household and story-history
+experimental profiles. `safe_v1` and plans that preserve template techs leave
+the registry alone. Under the default profiles, story/location progression comes from the template;
 default forward inventory merging also retains template-only items. The opt-in
 source inventory policy below removes ordinary items absent from the source.
 
@@ -739,6 +746,21 @@ output. `expected_first_two_characters` lists Crono's and Marle's
 object with exactly those keys. `expected_output_sha256` is the lowercase
 SHA-256 of the whole output file; record it only after checking the output's
 protected regions independently, because it fingerprints every written byte.
+A manifest may also carry a top-level `output_revisions` list. It records when
+and why pinned outputs changed, with the previous hashes. It is provenance only:
+neither the checker nor `release_check` reads or validates it.
+
+On September 30, 2026 the DS tech-list registry write changed 22 SNES → DS
+transport outputs, only by added registry bits plus the slot checksum. The 12
+pinned cases were repinned and their `output_revisions` list the added bits.
+These 10 changed cases have no pinned hash, so the manifests record no change:
+`native-snes-post-cyclone-to-ds`, `native-snes-equipped-post-cyclone-to-ds` and
+`native-snes-equipped-post-aura-to-ds` (early-party learning);
+`native-snes-equipped-pre-aura-to-ds`, `played-snes-cyclone-return-to-ds` and
+`played-snes-aura-return-to-ds` (early-party runtime);
+`future-arrival-native-snes-to-ds`; `household-snes-food200-to-ds-precat` and
+`household-snes-won-cat-to-ds-precat`; and `marle-growth-played-snes-return-to-ds`.
+Played saves made from the earlier outputs remain historical evidence.
 `strength_contract` names a `character`, and records `source_baseline`,
 `template_baseline`, `source_item_quantity` and `template_item_quantity` for the
 permanent strength baseline and Power Tab count. Both inputs must match it, and

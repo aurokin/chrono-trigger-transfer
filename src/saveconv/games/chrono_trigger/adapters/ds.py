@@ -97,6 +97,10 @@ TECH_TRIPLE_MASKS_OFFSET: Final[int] = 0x0C85
 MAGIC_ACCESS_OFFSET: Final[int] = 0x0408
 CHAR_TOTAL_TP_OFFSET: Final[int] = 0x20
 CHAR_NEXT_TECH_TP_OFFSET: Final[int] = 0x3C
+# Extras (Dojo) tech-list registry and joined-member mask: data/ds_only_state_findings.json.
+TECH_REGISTRY_OFFSET: Final[int] = 0x20BB
+TECH_REGISTRY_SIZE: Final[int] = 15
+JOINED_MASK_OFFSET: Final[int] = 0x0D41
 
 NAME_OFFSET: Final[int] = 0x0C98
 NAME_STRIDE: Final[int] = 16
@@ -282,6 +286,10 @@ class DsSaveAdapter:
             "silver_points_checkpoint": build_silver_points_state(slot.data, self.format_id),
             "household_state": build_household_state(slot.data, self.format_id),
             "inventory_validation": inspect_inventory(slot.data, self.format_id),
+            "tech_registry": list(
+                slot.data[TECH_REGISTRY_OFFSET : TECH_REGISTRY_OFFSET + TECH_REGISTRY_SIZE]
+            ),
+            "joined_mask": slot.data[JOINED_MASK_OFFSET],
         }
         meta: MetaDict = {
             "game": "chrono-trigger",

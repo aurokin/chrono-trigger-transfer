@@ -23,7 +23,7 @@
         "198": 7,
         "199": 2
       },
-      "expected_output_sha256": "8ace547ff57f3897f8243f300b28823ee04eb954e9b4641dafe6297b4dc20e25"
+      "expected_output_sha256": "45b68bb68ac9c443d8d8890531b5c59ad5e99e5158c986af203b77100cfde333"
     },
     {
       "id": "snes-to-ds-cathedral_experimental-earned-items",
@@ -47,7 +47,7 @@
         "198": 7,
         "199": 2
       },
-      "expected_output_sha256": "e28659aa1182885001446c79ee7086384462bab6bfe8c268385011cad5a42c52"
+      "expected_output_sha256": "0dc67ddbb5dcf02dbf74a3b4c0baa351873dedf8a88df628cb3b1f917deba981"
     },
     {
       "id": "ds-to-snes-source_inventory-earned-items",
@@ -165,7 +165,7 @@
         "198": 7,
         "199": 2
       },
-      "expected_output_sha256": "6f2e7783cf8b5562fc8bced568f3b24f8c1b2827abc2cc9cc43022fd01d98e84"
+      "expected_output_sha256": "b6ce7905fbbae2ef7222213e12f680dd4d906805c8efd82e17e7c0d743e28138"
     },
     {
       "id": "ds-to-snes-cathedral_experimental-corrected-treasure-return",
@@ -213,7 +213,7 @@
         "198": 7,
         "199": 2
       },
-      "expected_output_sha256": "b42df8956976a1c3ca94bc031c11cc3a64726bac72e1f7866aeaa265aa9d66b7"
+      "expected_output_sha256": "7207924200d8f7d0b5fa42bd9a92ac0278a645fa3ca226e47e481a393035a835"
     },
     {
       "id": "ds-to-snes-rescue_experimental-native-post-farewell",
@@ -260,6 +260,68 @@
         "199": 2
       },
       "expected_output_sha256": "63d0fc8aec6e65e4f313384e13e2611953b9891fc43f5333efcab044891c1e23"
+    }
+  ],
+  "output_revisions": [
+    {
+      "date": "2026-09-30",
+      "reason": "After the recorded gameplay, SNES -> DS conversion began setting the DS Extras (Dojo) tech-list registry bits (slot 0x20BB..0x20C9) that the game's own rule derives from the output's learned tech masks and joined mask, OR-ed with the template's registry (docs/research/ds-only-state.md). An independent byte comparison against the previous outputs found only added registry bits and the slot checksum; no bit was cleared. Played saves recorded from the previous outputs stay as historical evidence.",
+      "cases": {
+        "snes-to-ds-source_inventory-earned-items": {
+          "previous_expected_output_sha256": "8ace547ff57f3897f8243f300b28823ee04eb954e9b4641dafe6297b4dc20e25",
+          "expected_output_sha256": "45b68bb68ac9c443d8d8890531b5c59ad5e99e5158c986af203b77100cfde333",
+          "added_registry_bits": [
+            1,
+            8,
+            9,
+            16,
+            56,
+            59
+          ]
+        },
+        "snes-to-ds-cathedral_experimental-earned-items": {
+          "previous_expected_output_sha256": "e28659aa1182885001446c79ee7086384462bab6bfe8c268385011cad5a42c52",
+          "expected_output_sha256": "0dc67ddbb5dcf02dbf74a3b4c0baa351873dedf8a88df628cb3b1f917deba981",
+          "added_registry_bits": [
+            1,
+            8,
+            9,
+            16,
+            32,
+            56,
+            59
+          ]
+        },
+        "snes-to-ds-source_inventory-consumed-shelter": {
+          "previous_expected_output_sha256": "6f2e7783cf8b5562fc8bced568f3b24f8c1b2827abc2cc9cc43022fd01d98e84",
+          "expected_output_sha256": "b6ce7905fbbae2ef7222213e12f680dd4d906805c8efd82e17e7c0d743e28138",
+          "added_registry_bits": [
+            1,
+            8,
+            9,
+            16,
+            32,
+            56,
+            59
+          ]
+        },
+        "snes-to-ds-rescue_experimental-post-farewell": {
+          "previous_expected_output_sha256": "b42df8956976a1c3ca94bc031c11cc3a64726bac72e1f7866aeaa265aa9d66b7",
+          "expected_output_sha256": "7207924200d8f7d0b5fa42bd9a92ac0278a645fa3ca226e47e481a393035a835",
+          "added_registry_bits": [
+            1,
+            8,
+            9,
+            16,
+            17,
+            32,
+            33,
+            56,
+            59,
+            65
+          ]
+        }
+      }
     }
   ]
 }

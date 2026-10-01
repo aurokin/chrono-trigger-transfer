@@ -2,12 +2,13 @@
 
 [Research index](README.md) · [DS-origin switch chain](../implementation/ds-switch-chain-validation.md) · [Findings data](../../data/ds_only_state_findings.json)
 
-Status: research finding, September 30, 2026. Offline only: no emulator was
-run, and no tracked source, profile or write mask changed. The evidence is the
-DS-origin chain's frozen saves plus static analysis of the pinned US DS ROM
-(ARM9 and overlays 0, 9, 12, 16 and 18). The SNES ROM's enemy-name table names
-the bestiary identities. The data file records offsets, values, hashes and 33
-verified instruction or table spans. It holds no payloads.
+Status: research finding, September 30, 2026, first made offline: chain saves
+plus static analysis of the pinned US DS ROM (ARM9 and overlays 0, 9, 12, 16
+and 18). The SNES ROM's enemy-name table names the bestiary identities. The
+data file records offsets, values, hashes and 33 verified instruction or table
+spans. It holds no payloads. Later the same day the tech-list registry was
+implemented as an SNES → DS planner write and checked in game
+([update](#tech-list-update)). The other regions still have no write owner.
 
 ## Answers first
 
@@ -30,6 +31,33 @@ the tech learned on that leg. The only other DS-leg changes outside the slot
 are in a file-global block: bytes `0x7828/0x7829` (its checksum),
 `0x7998` and `0x799C`. Their meaning is unknown, and they are outside slot
 transport.
+
+<a id="tech-list-update"></a>**Update, September 30, 2026: tech list confirmed, fixed and verified in game.**
+The registry is the title-screen Extras **Dojo** list, which loads one save
+file. Entry numbers are registry bits plus one, and "Techs learned" is
+floor(100 × bits / 120).
+
+- **Before.** Booting the previous conversion 6 showed Aura (009), Hypnowave
+  (018) and Aura Whirl (dual 057) as `???`, at 5%. The in-game Techs menu still
+  listed all three. A native save with those bits
+  (`ko-growth-20260930/inputs/ds-native-start.sav`, 11 bits) named them, at 9%.
+- **No self-repair.** The gap survived opening the Techs menu, a world-map save
+  and a fresh reload. Leg 6's own battles and save had not restored it either.
+  Statically, the setter's other callers are the learn and join paths, plus
+  five overlay 9 calls for bits 111–115 gated on item-registry entries
+  (probably the Rock triples; inferred). A newly learned tech re-registers that
+  character's singles or that dual group.
+- **Fix.** Whenever SNES → DS conversion transports tech state, it now ORs the
+  derived bits into the template's registry (`planners/tech_registry.py`).
+  Across the 23 native DS census saves, the derived set equals the stored
+  registry.
+- **After.** The branch's converter reconverted leg 6 (output SHA-256
+  `7c3226ca…`, equal to the repinned case). That output names all three at 7%,
+  which is the native rule for its 9 bits.
+
+Screenshot paths and hashes are in the findings file under
+`tech_list_runtime_check`. The sessions are under ignored
+`local-data/runtime-probe/ds-techlist-20260930/`.
 
 **Recommendation.** Extend the sidecar for the history bitsets with a monotone
 OR, and derive the tech-list registry from the transported tech masks. Do not
@@ -183,10 +211,13 @@ tech-registry inconsistency remains either way.
   established.
 - No setter has exhaustive caller coverage. The overlay 9 registry readers are
   located by call site only.
-- Nothing was merged or played back. A merge profile would need the usual
+- No history bitset was merged or played back; only the tech-list derivation
+  was implemented and checked in game. A merge profile would need the usual
   [promotion evidence](README.md#promotion-boundary): focused preservation
   checks and a native reload showing the merged bits in the minimap, Extras
   and bestiary screens.
 - The builder, `local-data/runtime-probe/ds-only-state-20260930/build_findings.py`,
   and its disassembly helpers stay under ignored `local-data/`. They need the
-  local ROMs.
+  local ROMs. The builder's hand-written text predates the tech-list update,
+  which was edited into the tracked findings file directly
+  (`tech_list_runtime_check`, `scope`, `limits`).

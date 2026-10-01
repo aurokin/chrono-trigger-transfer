@@ -7,7 +7,9 @@ from typing import cast
 
 import pytest
 
+from saveconv.core.plans.conversion_plan import PlanMeta
 from saveconv.core.policies.capability_profiles import default_profiles
+from saveconv.core.sidecars.document import build_sidecar_document
 from saveconv.games.chrono_trigger import release_check
 from saveconv.games.chrono_trigger.adapters import ds, snes
 
@@ -188,6 +190,31 @@ def test_missing_payloads_alone_do_not_fail_the_run(tmp_path: Path) -> None:
         "manifests": {"pass": 1, "fail": 0, "unavailable": 1},
         "cases": {"pass": 1, "fail": 0, "unavailable": 1},
     }
+
+
+def test_transport_sidecar_is_relocated_checked_and_required(tmp_path: Path) -> None:
+    layout = Layout(tmp_path)
+    meta = PlanMeta("chrono-trigger", "ds-raw", "snes-raw", "test", 0, 0)
+    document = build_sidecar_document(meta, (), {"canonical.progress.timer": 0})
+    sidecar = json.dumps(document.to_dict()).encode()
+    layout.manifest(
+        "sidecar_transport_cases.json",
+        [
+            layout.transport("bound", sidecar=layout.payload("source.srm.sidecar.json", sidecar)),
+            layout.transport("absent", sidecar=layout.payload("absent.json", sidecar, write=False)),
+        ],
+    )
+    summary = _by_name(release_check.build_summary(layout.data, layout.local))
+    manifest = summary["sidecar_transport_cases.json"]
+    assert manifest["unchecked_case_fields"] == []
+    assert manifest["cases"] == [
+        {"id": "bound", "status": "pass"},
+        {
+            "id": "absent",
+            "status": "unavailable",
+            "missing_payloads": [str(layout.local / "absent.json")],
+        },
+    ]
 
 
 @pytest.mark.parametrize("target", ["manifest", "payload"])

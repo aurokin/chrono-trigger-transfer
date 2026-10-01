@@ -10,7 +10,9 @@ Optional case fields are checked against the decoded output: ``expected_first_tw
 ``strength_contract`` (the named character's permanent strength baseline and Power Tab
 quantity, which must match in source and template and carry the source values into the
 output), ``expected_household`` (output fair household events 53/5D/5E/5F) and
-``expected_output_sha256`` (the whole output file, byte-exact). ``ancestry``
+``expected_output_sha256`` (the whole output file, byte-exact). ``sidecar`` is a
+``{path, sha256}`` restoration sidecar bound and applied exactly as ``ct-convert --sidecar-in``
+does; a declared sidecar that does not bind fails the case. ``ancestry``
 is recorded provenance: its ``direct_case`` must name an opposite-direction case in the same
 manifest; the rest is copied to the report unverified.
 Only a JSON report is written; these checks do not establish emulator/gameplay behavior.
@@ -27,10 +29,11 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Literal, TypedDict, cast
 
+from saveconv.cli_sidecar import SidecarInput, SidecarPaths, load_sidecar_input
 from saveconv.core.errors import SaveconvError
 from saveconv.core.paths import validate_distinct_paths
 from saveconv.core.plans.conversion_plan import ConversionPlan
-from saveconv.core.policies.mismatch_policy import compatible_policy
+from saveconv.core.policies.mismatch_policy import SidecarMode, compatible_policy
 from saveconv.games.chrono_trigger.adapters import ds, snes
 from saveconv.games.chrono_trigger.crosswalk import ds_to_snes_shared_item, snes_to_ds_item
 from saveconv.games.chrono_trigger.directions import ds_to_snes, snes_to_ds
@@ -69,6 +72,12 @@ class Fixture:
 
 
 @dataclass(frozen=True)
+class SidecarFixture:
+    path: Path
+    sha256: str
+
+
+@dataclass(frozen=True)
 class TransportCase:
     case_id: str
     direction: Literal["snes-to-ds", "ds-to-snes"]
@@ -82,6 +91,7 @@ class TransportCase:
     expected_household: dict[str, int] | None = None
     expected_output_sha256: str | None = None
     ancestry: dict[str, str] | None = None
+    sidecar: SidecarFixture | None = None
 
 
 def _object(value: object) -> dict[str, object]:
@@ -123,6 +133,11 @@ def _fixture(value: object) -> Fixture:
         raise ValueError("fixture slot must be one-based, from 1 through 3")
     digest = _sha256(raw.get("sha256"))
     return Fixture(Path(_text(raw.get("path"))), digest, slot - 1)
+
+
+def _sidecar(value: object) -> SidecarFixture:
+    raw = _exact(value, ("path", "sha256"), "sidecar")
+    return SidecarFixture(Path(_text(raw["path"])), _sha256(raw["sha256"]))
 
 
 def _counts(value: object) -> dict[str, int]:
@@ -212,6 +227,7 @@ def _case(raw: dict[str, object]) -> TransportCase:
         _optional(raw, "expected_household", _household),
         _optional(raw, "expected_output_sha256", _sha256),
         _optional(raw, "ancestry", _ancestry),
+        _optional(raw, "sidecar", _sidecar),
     )
 
 
@@ -240,7 +256,13 @@ def load_cases(path: Path) -> tuple[TransportCase, ...]:
     return tuple(cases)
 
 
-def _read_fixture(fixture: Fixture) -> bytes:
+def payload_paths(case: TransportCase) -> tuple[Path, ...]:
+    """Every file the case reads: source, template and any declared sidecar."""
+    sidecar = () if case.sidecar is None else (case.sidecar.path,)
+    return (case.source.path, case.template.path, *sidecar)
+
+
+def _read_fixture(fixture: Fixture | SidecarFixture) -> bytes:
     payload = fixture.path.read_bytes()
     actual = hashlib.sha256(payload).hexdigest()
     if actual != fixture.sha256:
@@ -428,44 +450,92 @@ def check_output(
     }
 
 
+def _bind_sidecar(
+    case: TransportCase,
+    direction: snes_to_ds.SnesToDsDirection | ds_to_snes.DsToSnesDirection,
+    spec: snes_to_ds.SnesToDsDirectionSpec | ds_to_snes.DsToSnesDirectionSpec,
+    source: bytes,
+    mode: SidecarMode,
+) -> SidecarInput:
+    """Bind the declared sidecar as ``--sidecar-in`` does; one that does not bind raises."""
+    if case.sidecar is None:
+        return SidecarInput()
+    _read_fixture(case.sidecar)
+    return load_sidecar_input(
+        SidecarPaths(mode=mode, input_path=case.sidecar.path, input_origin="explicit"),
+        source_format=spec.source_format,
+        target_format=spec.target_format,
+        source_slot=case.source.slot,
+        source_lineage=lambda: direction.source_lineage(source, case.source.slot),
+    )
+
+
+def _convert(
+    case: TransportCase, source: bytes, template: bytes
+) -> tuple[bytes | None, ConversionPlan, SidecarInput]:
+    policy = compatible_policy()
+    if case.direction == "snes-to-ds":
+        forward = snes_to_ds.SnesToDsDirection()
+        sidecar = _bind_sidecar(
+            case, forward, snes_to_ds.SnesToDsDirectionSpec(), source, policy.sidecar
+        )
+        execution = forward.execute_conversion(
+            source_bytes=source,
+            source_slot=case.source.slot,
+            target_bytes=template,
+            target_slot=case.template.slot,
+            profile=snes_to_ds.get_target_profile(case.profile),
+            policy=policy,
+            output_wrapper="raw",
+            input_wrapper_hint="ds-raw",
+            sidecar_entries=sidecar.entries,
+            sidecar_story=sidecar.story,
+        )
+    else:
+        reverse = ds_to_snes.DsToSnesDirection()
+        sidecar = _bind_sidecar(
+            case, reverse, ds_to_snes.DsToSnesDirectionSpec(), source, policy.sidecar
+        )
+        execution = reverse.execute_conversion(
+            source_bytes=source,
+            source_slot=case.source.slot,
+            target_bytes=template,
+            target_slot=case.template.slot,
+            profile=ds_to_snes.get_write_target_profile(case.profile),
+            policy=policy,
+            sidecar_entries=sidecar.entries,
+            sidecar_story=sidecar.story,
+        )
+    return execution.output_bytes, execution.plan, sidecar
+
+
 def run_case(case: TransportCase) -> dict[str, object]:
     """Run one conversion in memory and compare independently declared expectations."""
+    inputs: dict[str, object] = {
+        name: {"path": str(fixture.path), "sha256": fixture.sha256, "slot": fixture.slot + 1}
+        for name, fixture in (("source", case.source), ("template", case.template))
+    }
+    if case.sidecar is not None:
+        inputs["sidecar"] = {"path": str(case.sidecar.path), "sha256": case.sidecar.sha256}
     result: dict[str, object] = {
         "id": case.case_id,
         "direction": case.direction,
         "profile": case.profile,
-        "inputs": {
-            name: {"path": str(fixture.path), "sha256": fixture.sha256, "slot": fixture.slot + 1}
-            for name, fixture in (("source", case.source), ("template", case.template))
-        },
+        "inputs": inputs,
     }
     if case.ancestry is not None:
         result["ancestry"] = case.ancestry
     try:
         source = _read_fixture(case.source)
         template = _read_fixture(case.template)
-        if case.direction == "snes-to-ds":
-            execution = snes_to_ds.SnesToDsDirection().execute_conversion(
-                source_bytes=source,
-                source_slot=case.source.slot,
-                target_bytes=template,
-                target_slot=case.template.slot,
-                profile=snes_to_ds.get_target_profile(case.profile),
-                policy=compatible_policy(),
-                output_wrapper="raw",
-                input_wrapper_hint="ds-raw",
-            )
-        else:
-            execution = ds_to_snes.DsToSnesDirection().execute_conversion(
-                source_bytes=source,
-                source_slot=case.source.slot,
-                target_bytes=template,
-                target_slot=case.template.slot,
-                profile=ds_to_snes.get_write_target_profile(case.profile),
-                policy=compatible_policy(),
-            )
-        assert execution.output_bytes is not None
-        result.update(check_output(case, source, template, execution.output_bytes, execution.plan))
+        output, plan, sidecar = _convert(case, source, template)
+        assert output is not None
+        if sidecar.report is not None:
+            result["sidecar"] = {
+                "binding": sidecar.report["status"],
+                "restorations": {item.field: item.status for item in plan.sidecar_restorations},
+            }
+        result.update(check_output(case, source, template, output, plan))
     except (OSError, ValueError, SaveconvError) as exc:
         result.update(passed=False, error=str(exc))
     return result
@@ -485,10 +555,8 @@ def main(argv: list[str] | None = None) -> int:
         validate_distinct_paths((("manifest", args.cases), ("report output", output)))
         cases = load_cases(args.cases)
         for case in cases:
-            for fixture in (case.source, case.template):
-                validate_distinct_paths(
-                    (("input fixture", fixture.path), ("report output", output))
-                )
+            for path in payload_paths(case):
+                validate_distinct_paths((("input fixture", path), ("report output", output)))
         results = [run_case(case) for case in cases]
         report.update(cases=results, passed=all(result["passed"] for result in results))
     except SaveconvError as exc:

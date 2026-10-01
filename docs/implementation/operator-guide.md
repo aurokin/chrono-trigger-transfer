@@ -741,8 +741,10 @@ protected regions independently, because it fingerprints every written byte.
 `strength_contract` names a `character`, and records `source_baseline`,
 `template_baseline`, `source_item_quantity` and `template_item_quantity` for the
 permanent strength baseline and Power Tab count. Both inputs must match it, and
-the output must carry the source values. `ancestry` is provenance: its
-`direct_case` must name an opposite-direction case in the same manifest; the
+the output must carry the source values. `sidecar` is a `{path, sha256}`
+restoration sidecar; the case binds and applies it as `--sidecar-in` does, reports
+its binding and per-entry restorations, and fails if it does not bind.
+`ancestry` is provenance: its `direct_case` must name an opposite-direction case in the same manifest; the
 optional `kind`, `source_kind`, `source_reload_case` and `endpoint` strings are
 copied into the report unverified.
 

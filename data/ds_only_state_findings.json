@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "date": "2026-09-30",
- "scope": "Meaning and transport classification of the DS-only slot bytes that DS legs changed in the DS-origin six-switch chain (0x0D7C, 0x124A, 0x20A1, 0x20B5, 0x20BD, 0x20FD, 0x2104) and the file-global bytes changed outside the slot. Offline: chain saves plus static ARM9/overlay analysis. Derived offsets, values and hashes only; no payloads. Not write authorization.",
+ "scope": "Meaning and transport classification of the DS-only slot bytes that DS legs changed in the DS-origin six-switch chain (0x0D7C, 0x124A, 0x20A1, 0x20B5, 0x20BD, 0x20FD, 0x2104) and the file-global bytes changed outside the slot. Offline: chain saves plus static ARM9/overlay analysis. Derived offsets, values and hashes only; no payloads. These findings alone grant no write ownership. The tech-list registry derivation was later implemented as a planner-owned SNES -> DS write (planners/tech_registry.py) and checked in game; see tech_list_runtime_check. The other regions remain unowned.",
  "design_doc": "docs/research/ds-only-state.md",
  "address_convention": "Slot offsets are relative to the visible slot (absolute = 0x28 + slot*0x2800 + offset). game+X is the serializer's game object (0x02072088 in the US ROM). Bits are 1 << (index & 7) in byte index >> 3 unless stated.",
  "method": "Diffed each DS leg's conversion, immediate and final saves and the next SNES -> DS conversion over the whole 64 KiB file. Mapped each changed slot byte to its game-object field through the serializer at 0x0202CCA0, then followed producers and consumers with Capstone 5.0.7 on the pinned ROM. Bestiary identities were named from the SNES ROM enemy-name table.",
@@ -439,7 +439,7 @@
   "Map names (0xD4 Lab 16 west, 0xD2 Trann Dome) are inferred from the route and location tuples, not from a ROM name table.",
   "The music title for request 51 and the exact encounter-versus-defeat timing of bestiary registration are not established.",
   "Tech and item registry readers in overlay 9 were located by call sites only. Exhaustive caller coverage is not claimed for any setter.",
-  "No converter code, profile or write mask changed. Nothing here was played back after a merge."
+  "The original analysis changed no converter code, profile or write mask. The tech-list registry derivation was implemented afterwards (tech_list_runtime_check); no history-bitset merge was implemented or played back."
  ],
  "verified_spans": [
   {
@@ -673,5 +673,110 @@
    "bytes_sha256": "aaa513cb9e69027909a35d84cde98360007ac770607b5bce7ab4b39cbb7605ec",
    "claim": "Shop item row 19 contains DS IDs 0x4001 and 0x4002 (Tonic, Potion)"
   }
- ]
+ ],
+ "tech_list_runtime_check": {
+  "date": "2026-09-30",
+  "harness": "runtime_cli, DS port 55399, ordinary input only; title > Extras > load file 1 > Dojo",
+  "screen": "The tech-list registry is the title-screen Extras Dojo list. Entry number = registry bit + 1 (single 009 = bit 8, 018 = bit 17; dual 057 = bit 56). \"Techs learned\" is floor(100 * registry bits / 120): 6 bits 5%, 9 bits 7%, 11 bits 9%.",
+  "saves": {
+   "previous_conversion_6": {
+    "path": "local-data/runtime-probe/ds-switch-chain-20260930/conversions/leg6.sav",
+    "sha256": "4494c1337664c3ec8606c4ea39c138e02ed733cc1f6ce021dc4aaa93911636b6",
+    "registry_bits": [
+     0,
+     16,
+     32,
+     33,
+     59,
+     65
+    ]
+   },
+   "native_comparison": {
+    "path": "local-data/runtime-probe/ko-growth-20260930/inputs/ds-native-start.sav",
+    "sha256": "ce69db4af7f1d1e717f24da7dace609f9f7c1194bd3a7800297badf8a82bbd9b",
+    "registry_bits": [
+     0,
+     1,
+     8,
+     9,
+     16,
+     17,
+     32,
+     33,
+     56,
+     59,
+     65
+    ]
+   },
+   "new_conversion_6": {
+    "path": "local-data/runtime-probe/ds-techlist-20260930/leg6-branch.sav",
+    "sha256": "7c3226ca3193038b9aa0811f8ae40a50e8107ab6a7dec3b567bbd7a1a1f0a3d4",
+    "converter_commit": "ff43cc5cf8bbde145cb4f669b2d979e8f4636699",
+    "command": "ct-convert snes-to-ds, source conversions/leg6-source.srm slot 1 (sha256 264b3493...) with its sidecar, template inputs/ds-native-start.sav slot 1, profile chrono_trigger.ds.source_inventory; equals the repinned ds-switch-chain-leg6-snes-to-ds output",
+    "registry_bits": [
+     0,
+     8,
+     16,
+     17,
+     32,
+     33,
+     56,
+     59,
+     65
+    ]
+   }
+  },
+  "previous_output_persistence": "On the previous conversion 6 the RAM registry (main RAM 0x7451D) stayed 01 00 01 00 03 00 00 08 02 after opening the in-game Techs menu, a world-map save (frozen leg6-a/frozen/menu-viewed-save.sav, sha256 25db820f83d08e79db7338445901902c12a5c405b03492fb467648a418cd0775, count 28) and a fresh reload (leg6-b). The chain's leg 6 final save, after battles and a save, also lacked bits 8, 17 and 56.",
+  "result": "Previous output: Aura, Hypnowave and Aura Whirl shown as ??? at 5% while the Techs menu lists them. New output: all three named at 7%, the percentage the native rule gives for its 9 bits (native comparison: same three named, 11 bits, 9%). The new output's registry equals the derived set; the percentage differs from the native comparison only because that save has learned two more techs.",
+  "screenshots": {
+   "local-data/runtime-probe/ds-techlist-20260930/leg6-a/screenshots/0010-game-260930-214026.png": {
+    "sha256": "217073d2da3e4218fa65686efc97b31aaf72aa86612a68c7f6d29dda60f880ed",
+    "shows": "previous conversion 6: Dojo single list, Techs learned 5%"
+   },
+   "local-data/runtime-probe/ds-techlist-20260930/leg6-a/screenshots/0012-game-260930-214043.png": {
+    "sha256": "f9e341b59ed4a6edc375a53ab4fd77e171579703c8aaff898693a38d69c0ffe0",
+    "shows": "previous conversion 6: 009 Aura shown as ???"
+   },
+   "local-data/runtime-probe/ds-techlist-20260930/leg6-a/screenshots/0013-game-260930-214057.png": {
+    "sha256": "e587422cad2e1484e6a70d3d5a3eea156565fbfe10d8ae8e487be69cd762fba4",
+    "shows": "previous conversion 6: 017 Flamethrower named, 018 Hypnowave ???"
+   },
+   "local-data/runtime-probe/ds-techlist-20260930/leg6-a/screenshots/0014-game-260930-214103.png": {
+    "sha256": "9429e8196a2e0b1e9a62c8d078e898d03d9da1ef05453d463ac13fb90791fd7b",
+    "shows": "previous conversion 6: dual 057 Aura Whirl ???"
+   },
+   "local-data/runtime-probe/ds-techlist-20260930/native-a/screenshots/0001-game-260930-214525.png": {
+    "sha256": "4a463c2ea9abfd080b9fb429d947447d9afe2c63cdf3635ed731f6aa7282eefa",
+    "shows": "native: Techs learned 9% (11 registry bits)"
+   },
+   "local-data/runtime-probe/ds-techlist-20260930/native-a/screenshots/0002-game-260930-214535.png": {
+    "sha256": "19bff93c6926e76423087b6da0b8ed85c62e17853572c82008e2c236e525687f",
+    "shows": "native: 009 Aura named"
+   },
+   "local-data/runtime-probe/ds-techlist-20260930/native-a/screenshots/0003-game-260930-214540.png": {
+    "sha256": "bfeeae1b5ed6cb13dd75bc604b4d569f6a4f3c4661b4af58a6d2d38a4c04be82",
+    "shows": "native: 018 Hypnowave named"
+   },
+   "local-data/runtime-probe/ds-techlist-20260930/native-a/screenshots/0004-game-260930-214541.png": {
+    "sha256": "132bc7f976338fdb5ecebf62e67511f15c189b8c1e033928a078a75bdb3d337a",
+    "shows": "native: dual 057 Aura Whirl named"
+   },
+   "local-data/runtime-probe/ds-techlist-20260930/branch-a/screenshots/0001-game-260930-215957.png": {
+    "sha256": "c7ac6120f73d67659927b1f5ef4dc38178450c956ea2582d76a8773d1f7c3fc9",
+    "shows": "new conversion 6: Techs learned 7% (9 registry bits)"
+   },
+   "local-data/runtime-probe/ds-techlist-20260930/branch-a/screenshots/0002-game-260930-220007.png": {
+    "sha256": "14b98d7b3038843661f8bd309a2122855d5bdb0d006ed5a8b07525c9de9562d3",
+    "shows": "new conversion 6: 009 Aura named"
+   },
+   "local-data/runtime-probe/ds-techlist-20260930/branch-a/screenshots/0003-game-260930-220013.png": {
+    "sha256": "aa252f6271969f4d9e2271fb52cc42e4ec0959c1b6da9fd72e41f6e92407624a",
+    "shows": "new conversion 6: 018 Hypnowave named"
+   },
+   "local-data/runtime-probe/ds-techlist-20260930/branch-a/screenshots/0004-game-260930-220014.png": {
+    "sha256": "7d6a47484df02b02b2ad44c664bb21a0a405b6044eaa9a3e0dda84cfb639ecbb",
+    "shows": "new conversion 6: dual 057 Aura Whirl named"
+   }
+  }
+ }
 }

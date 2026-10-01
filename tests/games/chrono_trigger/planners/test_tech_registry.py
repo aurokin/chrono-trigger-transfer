@@ -129,7 +129,7 @@ def _census_ds_slots() -> list[tuple[str, bytes]]:
     return slots
 
 
-def test_derived_registry_is_a_subset_of_every_native_ds_census_registry() -> None:
+def test_derived_registry_equals_every_native_ds_census_registry() -> None:
     slots = _census_ds_slots()
     if not slots:
         pytest.skip("no census DS saves in local data")
@@ -141,4 +141,4 @@ def test_derived_registry_is_a_subset_of_every_native_ds_census_registry() -> No
             slot[ds.JOINED_MASK_OFFSET],
         )
         native = slot[ds.TECH_REGISTRY_OFFSET : ds.TECH_REGISTRY_OFFSET + 15]
-        assert _bits(derived) <= _bits(native), key
+        assert derived == native, key

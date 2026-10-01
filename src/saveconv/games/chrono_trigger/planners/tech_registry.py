@@ -57,7 +57,10 @@ def derive_tech_registry(
 def apply_tech_registry(plan: ConversionPlan, *, target: object) -> ConversionPlan:
     """Add registry writes for a DS plan that transports learned tech masks.
 
-    Runs after every planner so a joined mask written by a checkpoint counts.
+    Runs last in ``build_profiled_plan``, after the checkpoint and household
+    passes, so a checkpoint's joined mask counts. Story history and sidecar
+    restoration run later in the direction and write neither the masks nor the
+    joined mask ``0x0D41``; a later pass that ever writes either must re-run this.
     Plans that preserve the template's techs are returned unchanged.
     """
 

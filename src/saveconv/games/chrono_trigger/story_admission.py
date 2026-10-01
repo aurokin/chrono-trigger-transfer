@@ -12,8 +12,9 @@ the Arris Dome masks ``0x0A4&01/20/40`` and ``0x0EC&01/20/40``. Version 4 (stage
 ``0x57`` and ``0x5A`` and the bitfields ``0x0A6&01``, ``0x0A9&1E``, ``0x19A&01``
 and ``0x19A&06``. Version 5 (stage 2b, docs/research/story-stage2b-plan.md) adds
 the counter value ``0x3C``, the value entries ``0x148&0F``, ``0x150&03`` and
-``0x154&0F`` and the bitfields ``0x150&04`` and ``0x150&08``. The table holds
-admission and evidence only; which window may change a story entry is set by the
+``0x154&0F`` and the bitfields ``0x150&04`` and ``0x150&08``. Version 6 (change
+S1 of the same plan) admits chest 119, ``0x00F&80``, for every story profile.
+The table holds admission and evidence only; which window may change a story entry is set by the
 window list in ``planners/story_crossing.py``.
 """
 

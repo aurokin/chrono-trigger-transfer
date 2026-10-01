@@ -243,8 +243,8 @@ def stage_warning(event_bytes: int, window: Window) -> str:
             "Extras bits). Otherwise the roster and joined mask stay target-owned, as do the "
             "inn, fair and other events. Not supported in the 2b window: entering the Factory, "
             "a Proto Dome swap after the join, meeting Johnny without racing or winning the "
-            "race, opening Lab 32 chest 119, or the Bike Key and Robo's join in one "
-            "conversion; convert a world save made before them, or use a default profile."
+            "race, or the Bike Key and Robo's join in one conversion; convert a world "
+            "save made before them, or use a default profile."
         )
     return (
         "Experimental story crossing, stage 2c (gameplay acceptance pending): "

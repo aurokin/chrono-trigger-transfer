@@ -2002,6 +2002,27 @@ def test_a_race_lost_before_the_join_travels_at_0x37(fmt: StoryFormat) -> None:
     write_checked(plan, template)
 
 
+@pytest.mark.parametrize("fmt", FORMATS)
+@pytest.mark.parametrize("crossing", [False, True])
+def test_s1_carries_chest_119_on_a_return_at_0x37(fmt: StoryFormat, crossing: bool) -> None:
+    """Change S1 and control P2: chest 119 (Lab 32) opened on the other platform travels on a
+    stage 1a return and on a crossing return alike."""
+
+    template = _before_join(fmt, TEMPLATE_SLOT)
+    profile = _CROSSING[fmt] if crossing else _HISTORY[fmt]
+
+    plan, _ = _return(
+        fmt,
+        _before_join(other(fmt), SOURCE_SLOT, {0x00F: 0x80}),
+        ancestor=_before_join(other(fmt), SOURCE_SLOT),
+        template=template,
+        profile=profile,
+    )
+
+    assert _event_writes(fmt, {0x00F: 0x80})[0] in _story_writes(plan)
+    write_checked(plan, template)
+
+
 # J7 and J8.
 
 _SOURCE_PRESERVES = {

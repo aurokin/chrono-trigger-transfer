@@ -84,8 +84,8 @@ part of each claim. Examples:
   [gameplay gate](../research/story-stage2b-plan.md#9-gameplay-gate-2b) passes
   and is not part of the stage 2a claim. It refuses its route bans (entering the
   Factory, a Proto Dome swap after the join, meeting Johnny without racing or
-  winning the race, Lab 32 chest 119, the Bike Key and the join in one
-  conversion); the fallback is an earlier world save or a default profile.
+  winning the race, the Bike Key and the join in one conversion); the fallback
+  is an earlier world save or a default profile.
 
 The rescue 11-case offline report under local data is the checker output of
 `repeatable_transport_cases.json`. Its IDs, inputs and expected counts match

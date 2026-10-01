@@ -224,16 +224,16 @@ Admission verdicts come from the
 [admission table](../../src/saveconv/data/story_admission_table.json): `admitted`,
 `nominated` (census or static evidence only), `value_not_observed`, `held` (the
 inferred prison bytes `0x190`, `0x191`, `0x199`), `scene` (never written) or
-`unlisted`. Table version 5 has one pickup entry per chest record. It admits the
+`unlisted`. Table version 6 has one pickup entry per chest record. It admits the
 stage 1a bits (chests 9, 24, 28, 30, 109, 110, 111, 208, 235 and 246 and the
-Truce Inn flags `0x144&04/08/10/20`), the stage 2a entries `0x0A4&01`,
-`0x0A4&20`, `0x0A4&40` and `0x0EC&01/20/40`, the stage 2b entries `0x148&0F`,
-`0x150&03`, `0x154&0F` (values) and `0x150&04`, `0x150&08` (bitfields), the
-stage 2c bitfields `0x0A6&01`, `0x0A9&1E`, `0x19A&01` and `0x19A&06`, and the
-story counter `0x000` as a value entry observed at `0x33`, `0x34`, `0x37`,
-`0x3C`, `0x51`, `0x57` and `0x5A`. `0x0A4&04` and `0x0EC&04` are held; chest 31
-(`0x004&80`), chest 119 (`0x00F&80`), the Factory entries and the inn tuple
-`0x166..0x16C` stay nominated. Events `0x1EC` (last battle lost) and `0x1EE`
+Truce Inn flags `0x144&04/08/10/20`), chest 119 (change S1 of the stage 2b
+plan), the stage 2a entries `0x0A4&01`, `0x0A4&20`, `0x0A4&40` and
+`0x0EC&01/20/40`, the stage 2b entries `0x148&0F`, `0x150&03`, `0x154&0F`
+(values) and `0x150&04`, `0x150&08` (bitfields), the stage 2c bitfields
+`0x0A6&01`, `0x0A9&1E`, `0x19A&01` and `0x19A&06`, and the story counter
+`0x000` as a value entry observed at `0x33`, `0x34`, `0x37`, `0x3C`, `0x51`,
+`0x57` and `0x5A`. `0x0A4&04` and `0x0EC&04` are held; chest 31 (`0x004&80`),
+the Factory entries and the inn tuple `0x166..0x16C` stay nominated. Events `0x1EC` (last battle lost) and `0x1EE`
 (battle-result scratch) are not part of the story record: they are read as 0,
 never compared and never written.
 Under default profiles the verdicts only describe what the story profiles would
@@ -670,7 +670,7 @@ the `0x144` bits were played; the other admitted chests are unplayed.
 They are the source-exact inventory profiles plus `story_history`, and are
 offered by `snes-to-ds` and `ds-to-snes` with an explicit template, not by
 `auto-snes-to-ds`. The only story bits they can write are the admitted chest bits
-(chests 9, 24, 28, 30, 109, 110, 111, 208, 235 and 246) and the Truce Inn
+(chests 9, 24, 28, 30, 109, 110, 111, 119, 208, 235 and 246) and the Truce Inn
 (600 A.D.) NPC flags `0x144&04/08/10/20`. Counter, roster, joined mask, keys,
 location, inn, fair, tally and every other event stay with the template.
 
@@ -765,7 +765,7 @@ writes, from the source:
 
 - the story counter `0x000`, only as `0x33`, `0x34`, `0x37` or `0x3C`;
 - the admitted Arris Dome bits `0x0A4&01/20/40` and rat password `0x0EC&01/20/40`,
-  plus the stage 1a chests (109–111 and 208 are the ones in this window);
+  plus the stage 1a chests (109–111, 119 and 208 are the ones in this window);
 - the Bike Key gain: DS `0x5006` in the next empty key entry, or SNES `0xD5` at
   the lowest bag index the ordinary inventory leaves empty;
 - the primary, secondary and tertiary location tuples, and on DS the world
@@ -888,7 +888,6 @@ Not supported in the 2b window (the conversion is refused):
 - meeting Johnny without racing, or winning the race
   (`Johnny's race was won or not run (0x154)`);
 - entering the Factory (`entering the Factory (0x058)`);
-- opening Lab 32 chest 119 (`0x00F&80 (nominated only)`);
 - the Bike Key and Robo's join in one conversion.
 
 Fallback: convert a world save made before the unsupported action (for the

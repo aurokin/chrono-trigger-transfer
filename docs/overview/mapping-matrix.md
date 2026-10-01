@@ -348,6 +348,7 @@ event bits that the [admission table](../../src/saveconv/data/story_admission_ta
 | Chests 9, 24 | Prison storage room, prison stairwells | `0x002&02`, `0x004&01` |
 | Chests 28, 30 | Truce Canyon (Power Glove), Queen's chamber 600 | `0x004&10`, `0x004&40` |
 | Chests 109, 110, 111 | Lab 16 West | `0x00E&20/40/80` |
+| Chest 119 (change S1, stage 2b plan) | Lab 32 West Entrance | `0x00F&80` |
 | Chest 208 | Arris Dome food locker | `0x01B&01` |
 | Chest 235 | Queen's tower 600 | `0x01E&08` |
 | Chest 246 | Guardia prison tower | `0x01F&40` |
@@ -401,7 +402,7 @@ Robo's join: 2300 A.D. world saves (map `0x1F2`) at counter `0x33`, `0x34`,
 | Roster | `0x580..0x588` | `0xD38..0xD40` | Join hop only (`0x37` to `0x3C`): copied from the source, which must hold a recorded layout (any active order; reserve `82 01` or `01 82` with Marle staying, `02 81` with Lucca staying); otherwise target-owned and equal to the ancestor's |
 | Joined mask | `0x5AF` | `0xD41` | Join hop only: `F8`; `E8` before `0x3C` on every save |
 | DS join bytes | none | `0xD5A`, `0x20AE` | Join hop only: template value OR `0x08` (Robo); DS tech registry re-derived with `F8` |
-| Chests in the window | stage 1a `0x00E&E0`, `0x01B&01` | same | As stage 1a |
+| Chests in the window | stage 1a `0x00E&E0`, `0x00F&80`, `0x01B&01` | same | As stage 1a |
 | Bike Key | `D5` at the lowest bag index the ordinary plan leaves empty | `5006` in the next empty key entry from `0x0BB4`; a full or holed key list rejects | Gain of one only; other keys stay with the template and must equal the ancestor's |
 | Location tuples | `0x5F3`, `0x5F8`, `0x5FD` | `0x428`, `0x42E`, `0x434` | All three copied from the source; only the primary is validated (`0x1F2`, template equal to the ancestor); secondary and tertiary (the last field, e.g. `0x0D6`) are unchecked |
 | DS world copies | none | `0x2052..0x2055` | Primary X×8, Y×8 |
@@ -419,8 +420,8 @@ minimap and registries. The Bike Key must be held exactly from counter `0x37`
 on, and the Seed never, on the source, template and planned output. The only
 player loss a crossing removes is the Bike Key loss its write replaces, plus
 the membership loss on a join. Route bans (entering the Factory, a Proto Dome
-swap, meeting Johnny without racing or winning the race, chest 119, the Bike
-Key and the join in one conversion) are refused as `not supported in the 2b
+swap, meeting Johnny without racing or winning the race, the Bike Key and the
+join in one conversion) are refused as `not supported in the 2b
 window` with the fallback to an earlier world save or a default profile. The
 stage 2a gameplay gate passed in both directions
 ([validation](../implementation/story-crossing-validation.md)); the 2b gate has

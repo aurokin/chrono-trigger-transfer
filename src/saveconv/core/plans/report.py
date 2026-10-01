@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from collections.abc import Mapping
 from dataclasses import asdict, dataclass
 from importlib.resources import files
 from typing import Literal, TypedDict, cast
@@ -214,6 +215,8 @@ class ConversionReport:
     template_band_validation: TemplateBandValidationPayload | None = None
     runtime_crosswalk_validation: dict[str, object] | None = None
     outcome_summary: OutcomeSummaryPayload | None = None
+    # Report-only story-transport checks (join, delta, admission); never plan writes.
+    story: Mapping[str, object] | None = None
 
     def to_dict(self) -> dict[str, object]:
         """Serialize to a schema-shaped dictionary."""
@@ -260,6 +263,7 @@ class ConversionReport:
             "template_selection": self.template_selection,
             "template_band_validation": self.template_band_validation,
             "runtime_crosswalk_validation": self.runtime_crosswalk_validation,
+            "story": None if self.story is None else dict(self.story),
         }
 
 
@@ -764,6 +768,7 @@ def build_conversion_report(
     template_selection: object | None = None,
     template_band_validation: object | None = None,
     runtime_crosswalk_validation: dict[str, object] | None = None,
+    story: Mapping[str, object] | None = None,
 ) -> ConversionReport:
     """Build a conversion report directly from one resolved conversion plan."""
 
@@ -806,6 +811,7 @@ def build_conversion_report(
         template_selection=normalized_template_selection,
         template_band_validation=normalized_template_band_validation,
         runtime_crosswalk_validation=runtime_crosswalk_validation,
+        story=story,
         outcome_summary=_build_outcome_summary(
             mapped_fields=plan.mapped_fields(),
             unresolved_decision_requests=plan.decision_requests,

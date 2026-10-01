@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://local.invalid/conversion-sidecar.schema.json",
   "title": "Chrono Trigger Restoration Sidecar",
-  "description": "Written beside a lossy conversion output as <output file name>.saveconv.sidecar.json. Each entry may be restored on a later return trip only while the returning save still holds exported_value in the exported slot.",
+  "description": "Written beside a lossy conversion output as <output file name>.saveconv.sidecar.json. Each entry may be restored on a later return trip only while the returning save still holds exported_value in the exported slot. Version 2 adds the story records of the export; version 1 documents still load and restore unchanged.",
   "type": "object",
   "required": [
     "schema",
@@ -16,7 +16,11 @@
       "const": "saveconv.restoration-sidecar"
     },
     "schema_version": {
-      "const": 1
+      "enum": [
+        1,
+        2
+      ],
+      "description": "Writers emit 2. Version 1 has no story; version 2 requires it."
     },
     "export": {
       "type": "object",
@@ -102,7 +106,66 @@
         },
         "additionalProperties": false
       }
+    },
+    "story": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "Story-transport baseline of the export. Stage 0 only reports from it; it never causes a write. A missing or malformed story does not invalidate the document: entries still restore and the report marks the delta unreadable.",
+      "required": [
+        "ancestor",
+        "origin",
+        "origin_settled_sha256"
+      ],
+      "properties": {
+        "ancestor": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^([0-9a-f]{2})*$"
+          },
+          "description": "Story record exactly as written to the exported slot. Named byte regions, each a lower-case hex string: events (512 bytes; 0x1EE stored as 0), locations (primary, secondary, tertiary, each map u16le, X, Y, facing), roster (9), joined (1), keys (per key, DS key ID u16le then count, sorted by ID) and, on DS only, ds_world (0x2052..0x2055, then 0x204A, 0x2050, 0x2129). inventory_errors (UTF-8, one per line) is present only when the bag could not be fully decoded, so the key multiset is unknown."
+        },
+        "origin": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^([0-9a-f]{2})*$"
+          },
+          "description": "The conversion source's full story record. Named byte regions, each a lower-case hex string: events (512 bytes; 0x1EE stored as 0), locations (primary, secondary, tertiary, each map u16le, X, Y, facing), roster (9), joined (1), keys (per key, DS key ID u16le then count, sorted by ID) and, on DS only, ds_world (0x2052..0x2055, then 0x204A, 0x2050, 0x2129). inventory_errors (UTF-8, one per line) is present only when the bag could not be fully decoded, so the key multiset is unknown."
+        },
+        "origin_settled_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "SHA-256 of the whole source slot with save count and timer cleared, plus SNES 0x5AD and the DS in-slot checksum, timer mirror and battle RNG index 0xD57. A return trip compares it with its template slot (fork check)."
+        }
+      },
+      "additionalProperties": false
     }
   },
-  "additionalProperties": false
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "const": 2
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "story"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "story"
+          ]
+        }
+      }
+    }
+  ]
 }

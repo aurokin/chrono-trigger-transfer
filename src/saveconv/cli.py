@@ -47,6 +47,7 @@ from saveconv.core.policies.mismatch_policy import (
     permissive_policy,
     strict_policy,
 )
+from saveconv.core.sidecars.document import SidecarStory
 from saveconv.games.chrono_trigger.adapters.ds_analysis import (
     build_ds_raw_diff_report,
     build_ds_raw_inspection_report,
@@ -254,7 +255,8 @@ def _finalize_execution_output(
         raise SaveconvError("conversion did not produce output bytes")
     staged_items: list[tuple[Path, bytes]] = [(output_path, output_bytes)]
     export_lineage = cast(dict[str, int], dynamic_execution.export_lineage)
-    sidecar = sidecar_file(sidecar_paths, report, export_lineage)
+    export_story = cast(SidecarStory | None, dynamic_execution.export_story)
+    sidecar = sidecar_file(sidecar_paths, report, export_lineage, export_story)
     if sidecar is not None:
         staged_items.append(sidecar)
     report = annotate_report(
@@ -441,6 +443,7 @@ def run_snes_to_ds(args: argparse.Namespace) -> int:
             dry_run=args.dry_run,
             input_wrapper_hint=_selected_input_wrapper_hint(args),
             sidecar_entries=sidecar_input.entries,
+            sidecar_story=sidecar_input.story,
         )
     except (OSError, SaveconvError) as exc:
         print(f"error: {exc}", file=sys.stderr)
@@ -517,6 +520,7 @@ def run_ds_to_snes(args: argparse.Namespace) -> int:
             cli_overrides=cli_decisions,
             dry_run=args.dry_run,
             sidecar_entries=sidecar_input.entries,
+            sidecar_story=sidecar_input.story,
         )
     except (OSError, SaveconvError) as exc:
         print(f"error: {exc}", file=sys.stderr)
@@ -849,6 +853,7 @@ def _prepare_auto_snes_to_ds_execution(
             override_used=override_used,
         ),
         sidecar_entries=sidecar_input.entries,
+        sidecar_story=sidecar_input.story,
     )
     return execution, output_path, report_path, sidecar_paths, sidecar_input
 

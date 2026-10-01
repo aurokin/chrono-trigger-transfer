@@ -11,6 +11,13 @@ count and total EXP) read from the exported slot. A returning save that plays on
 from the export can only raise them, so any decrease shows the sidecar belongs
 to a different or overwritten save. This is plausibility, not cryptographic
 proof; the per-field value check still applies.
+
+Schema version 2 adds a ``story`` object: the story record exactly as written
+to the exported slot (the ancestor), the source's full story record (the
+origin) and a hash of the origin slot without its re-save-only fields. Records
+are named byte regions whose meaning the game defines. Version 1 documents still
+load, with no story. A missing or malformed version 2 story never discards the
+restorable entries: the document loads with an :class:`UnreadableSidecarStory`.
 """
 
 from __future__ import annotations
@@ -25,7 +32,8 @@ from saveconv.core.plans.conversion_plan import PlanMeta, SidecarCapture
 from saveconv.core.sidecars.manifest import DEFAULT_SIDECAR_FILENAME_SUFFIX
 
 SIDECAR_SCHEMA_ID = "saveconv.restoration-sidecar"
-SIDECAR_SCHEMA_VERSION = 1
+SIDECAR_SCHEMA_VERSION = 2
+_READABLE_SCHEMA_VERSIONS = frozenset((1, SIDECAR_SCHEMA_VERSION))
 
 
 class SidecarError(SaveconvError):
@@ -45,12 +53,44 @@ class SidecarExport:
 
 
 @dataclass(frozen=True, slots=True)
+class SidecarStory:
+    """Story records bound to one export (schema version 2).
+
+    ``ancestor`` is the record as written to the exported slot, ``origin`` the
+    source slot's record, and ``origin_settled_sha256`` the source slot hash
+    without save count, timer and other re-save-only bytes. Both records map
+    game-defined region names to raw bytes.
+    """
+
+    ancestor: Mapping[str, bytes]
+    origin: Mapping[str, bytes]
+    origin_settled_sha256: str
+
+    def to_dict(self) -> dict[str, object]:
+        """Serialize records as lower-case hex strings."""
+
+        return {
+            "ancestor": {name: data.hex() for name, data in self.ancestor.items()},
+            "origin": {name: data.hex() for name, data in self.origin.items()},
+            "origin_settled_sha256": self.origin_settled_sha256,
+        }
+
+
+@dataclass(frozen=True, slots=True)
+class UnreadableSidecarStory:
+    """A version 2 story that failed validation; ``reason`` says why."""
+
+    reason: str
+
+
+@dataclass(frozen=True, slots=True)
 class SidecarDocument:
     """One parsed or newly built restoration sidecar."""
 
     export: SidecarExport
     entries: tuple[SidecarCapture, ...]
     lineage: Mapping[str, int] = field(default_factory=dict[str, int])
+    story: SidecarStory | UnreadableSidecarStory | None = None
 
     def to_dict(self) -> dict[str, object]:
         """Serialize to the shape described by ``conversion-sidecar.schema.json``."""
@@ -61,6 +101,7 @@ class SidecarDocument:
             "export": asdict(self.export),
             "lineage": dict(self.lineage),
             "entries": [asdict(entry) for entry in self.entries],
+            "story": self.story.to_dict() if isinstance(self.story, SidecarStory) else None,
         }
 
 
@@ -74,6 +115,7 @@ def build_sidecar_document(
     meta: PlanMeta,
     captures: tuple[SidecarCapture, ...],
     lineage: Mapping[str, int],
+    story: SidecarStory | None = None,
 ) -> SidecarDocument:
     """Build a sidecar for one executed conversion whose meta names the output format.
 
@@ -93,6 +135,7 @@ def build_sidecar_document(
         ),
         entries=captures,
         lineage=dict(lineage),
+        story=story,
     )
 
 
@@ -131,6 +174,43 @@ def _parse_lineage(raw: object) -> dict[str, int]:
     return cast(dict[str, int], lineage)
 
 
+def _parse_record(raw: object, label: str) -> dict[str, bytes]:
+    record = _mapping(raw, label)
+    regions: dict[str, bytes] = {}
+    for name, value in record.items():
+        if not isinstance(value, str):
+            raise SidecarError(f"sidecar {label}.{name} must be a hex string")
+        try:
+            regions[name] = bytes.fromhex(value)
+        except ValueError as exc:
+            raise SidecarError(f"sidecar {label}.{name} must be a hex string") from exc
+    return regions
+
+
+def _parse_story(document: dict[str, object]) -> SidecarStory | UnreadableSidecarStory | None:
+    if "story" not in document:
+        return UnreadableSidecarStory("sidecar schema_version 2 requires story")
+    raw = document["story"]
+    if raw is None:
+        return None
+    try:
+        return _parse_story_object(raw)
+    except SidecarError as exc:
+        return UnreadableSidecarStory(str(exc))
+
+
+def _parse_story_object(raw: object) -> SidecarStory:
+    story = _mapping(raw, "story")
+    digest = _string(story, "origin_settled_sha256", "story")
+    if len(digest) != 64 or any(char not in "0123456789abcdef" for char in digest):
+        raise SidecarError("sidecar story.origin_settled_sha256 must be a SHA-256 hex digest")
+    return SidecarStory(
+        ancestor=_parse_record(story.get("ancestor"), "story.ancestor"),
+        origin=_parse_record(story.get("origin"), "story.origin"),
+        origin_settled_sha256=digest,
+    )
+
+
 def _parse_entry(raw: object) -> SidecarCapture:
     entry = _mapping(raw, "entries[]")
     return SidecarCapture(
@@ -148,8 +228,10 @@ def parse_sidecar_document(payload: object) -> SidecarDocument:
     if document.get("schema") != SIDECAR_SCHEMA_ID:
         raise SidecarError(f"sidecar schema must be {SIDECAR_SCHEMA_ID!r}")
     version = document.get("schema_version")
-    if version != SIDECAR_SCHEMA_VERSION:
+    if type(version) is not int or version not in _READABLE_SCHEMA_VERSIONS:
         raise SidecarError(f"unsupported sidecar schema_version: {version!r}")
+    if version == 1 and "story" in document:
+        raise SidecarError("sidecar schema_version 1 has no story")
     export = _mapping(document.get("export"), "export")
     raw_entries = document.get("entries")
     if not isinstance(raw_entries, list):
@@ -169,6 +251,7 @@ def parse_sidecar_document(payload: object) -> SidecarDocument:
         ),
         entries=entries,
         lineage=_parse_lineage(document.get("lineage")),
+        story=None if version == 1 else _parse_story(document),
     )
 
 

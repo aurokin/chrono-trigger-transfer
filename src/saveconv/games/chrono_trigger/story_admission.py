@@ -1,0 +1,173 @@
+"""Story-transport admission table and per-change admission verdicts.
+
+The table (``saveconv/data/story_admission_table.json``) lists event index, bit
+mask, merge type, class, admission state and the values native census saves
+held under that mask. Census evidence only nominates an entry; stage 0 admits
+none, and the inferred prison bytes ``0x190``, ``0x191`` and ``0x199`` are held.
+Stage 0 writes nothing, so the merge type is recorded in the data but not parsed.
+"""
+
+from __future__ import annotations
+
+import json
+from collections.abc import Mapping
+from dataclasses import dataclass
+from functools import cache
+from importlib.resources import files
+from typing import Final, Literal, cast
+
+type EntryClass = Literal["story", "history", "pickup", "scene"]
+type Admission = Literal["admitted", "nominated", "held", "never"]
+# Ordered from writable to least writable; a change takes its worst entry's verdict.
+type ChangeVerdict = Literal[
+    "admitted", "nominated", "value_not_observed", "held", "scene", "unlisted"
+]
+
+_CLASSES: Final[dict[str, EntryClass]] = {
+    "story": "story",
+    "history": "history",
+    "pickup": "pickup",
+    "scene": "scene",
+}
+_ADMISSIONS: Final[dict[str, Admission]] = {
+    "admitted": "admitted",
+    "nominated": "nominated",
+    "held": "held",
+    "never": "never",
+}
+_SEVERITY: Final[tuple[ChangeVerdict, ...]] = (
+    "admitted",
+    "nominated",
+    "value_not_observed",
+    "held",
+    "scene",
+    "unlisted",
+)
+
+
+@dataclass(frozen=True, slots=True)
+class AdmissionEntry:
+    """One admission-table row: the bits ``mask`` of event ``index``."""
+
+    index: int
+    mask: int
+    entry_class: EntryClass
+    admission: Admission
+    observed: frozenset[int]
+
+    def verdict(self, value: int) -> tuple[ChangeVerdict, str]:
+        """Judge writing ``value`` (masked here) under this entry."""
+
+        label = f"0x{self.index:03X}&{self.mask:02X}"
+        if self.admission == "never":
+            return "scene", f"{label} is a scene byte and is never written"
+        if self.admission == "held":
+            return "held", f"{label} stays unadmitted (inferred from convergence only)"
+        if value & self.mask not in self.observed:
+            return "value_not_observed", (
+                f"{label} value 0x{value & self.mask:02X} was never observed natively"
+            )
+        if self.admission == "nominated":
+            return "nominated", f"{label} is nominated only; not admitted for writing"
+        return "admitted", f"{label} is admitted"
+
+
+@dataclass(frozen=True, slots=True)
+class AdmissionTable:
+    """Parsed admission table; entries for one index may split its bits."""
+
+    version: int
+    entries: tuple[AdmissionEntry, ...]
+
+    def covering(self, index: int, bits: int) -> tuple[AdmissionEntry, ...]:
+        """Return entries for ``index`` whose mask overlaps ``bits``."""
+
+        return tuple(entry for entry in self.entries if entry.index == index and entry.mask & bits)
+
+    def change_verdict(self, index: int, before: int, after: int) -> tuple[ChangeVerdict, str]:
+        """Judge changing event ``index`` from ``before`` to ``after``.
+
+        Every changed bit must fall under an entry, and each overlapping entry must
+        accept the new value; the least writable outcome wins.
+        """
+
+        changed = before ^ after
+        entries = self.covering(index, changed)
+        covered = 0
+        for entry in entries:
+            covered |= entry.mask
+        if changed & ~covered:
+            return "unlisted", f"0x{index:03X} bits 0x{changed & ~covered:02X} have no entry"
+        verdicts = [entry.verdict(after) for entry in entries]
+        return max(verdicts, key=lambda item: _SEVERITY.index(item[0]))
+
+    def is_nominated_history(self, index: int, bits: int) -> bool:
+        """Whether ``bits`` of ``index`` lie wholly in history or pickup entries that are
+        admitted or nominated (not held). This is wider than admitted history."""
+
+        covered = 0
+        for entry in self.covering(index, bits):
+            if entry.entry_class in ("history", "pickup") and entry.admission != "held":
+                covered |= entry.mask
+        return bits & ~covered == 0
+
+    def pickups(self) -> tuple[AdmissionEntry, ...]:
+        """Return the pickup entries used by the join recency check."""
+
+        return tuple(entry for entry in self.entries if entry.entry_class == "pickup")
+
+
+def _hex(raw: Mapping[str, object], key: str) -> int:
+    value = raw.get(key)
+    if not isinstance(value, str):
+        raise ValueError(f"admission entry {key} must be a hex string")
+    return int(value, 16)
+
+
+def _choice[T: str](raw: Mapping[str, object], key: str, options: Mapping[str, T]) -> T:
+    value = raw.get(key)
+    if not isinstance(value, str) or value not in options:
+        raise ValueError(f"admission entry {key} must be one of {sorted(options)}")
+    return options[value]
+
+
+def _entry(raw: object) -> AdmissionEntry:
+    if not isinstance(raw, dict):
+        raise ValueError("admission entry must be an object")
+    entry = cast(dict[str, object], raw)
+    observed = entry.get("observed")
+    if not isinstance(observed, list):
+        raise ValueError("admission entry observed must be a list")
+    mask = _hex(entry, "mask")
+    return AdmissionEntry(
+        index=_hex(entry, "index"),
+        mask=mask,
+        entry_class=_choice(entry, "class", _CLASSES),
+        admission=_choice(entry, "admission", _ADMISSIONS),
+        observed=frozenset(
+            _hex({"observed": value}, "observed") & mask for value in cast(list[object], observed)
+        ),
+    )
+
+
+def parse_admission_table(payload: object) -> AdmissionTable:
+    """Validate an admission-table document."""
+
+    if not isinstance(payload, dict):
+        raise ValueError("admission table must be an object")
+    table = cast(dict[str, object], payload)
+    version, entries = table.get("version"), table.get("entries")
+    if type(version) is not int or not isinstance(entries, list):
+        raise ValueError("admission table needs an integer version and an entries list")
+    return AdmissionTable(
+        version=version,
+        entries=tuple(_entry(item) for item in cast(list[object], entries)),
+    )
+
+
+@cache
+def load_admission_table() -> AdmissionTable:
+    """Load the packaged admission table."""
+
+    data_path = files("saveconv.data").joinpath("story_admission_table.json")
+    return parse_admission_table(json.loads(data_path.read_text(encoding="utf-8")))

@@ -11,6 +11,7 @@ Read in order for a first conversion, or jump to:
 - [Preview and write](#preview-and-write): inputs, profiles and both directions.
 - [Read the report](#report-shape): losses, preservation and continuation labels.
 - [Restoration sidecars](#restoration-sidecars): lost values across return trips.
+- [Story transport report](#story-transport-report-stage-0): report-only story checks.
 - [Choose a catalog template](#rank-curated-ds-templates): optional forward automation.
 - [Source-exact inventory](#source-exact-ordinary-inventory-profiles) and
   [experimental checkpoints](#opt-in-cathedral-checkpoint-profiles): narrower contracts.
@@ -113,7 +114,9 @@ sub-second SNES time and other reported losses are not restorable.
   e.g. `result.srm.saveconv.sidecar.json`
   ([schema](../../schemas/conversion-sidecar.schema.json)). If that file already
   exists, it is always replaced, even with an empty sidecar, so it cannot describe
-  an older output. Dry runs write no sidecar.
+  an older output. Dry runs write no sidecar. Sidecars are written as schema
+  version 2, which adds the [story baseline](#story-transport-report-stage-0);
+  version 1 sidecars still load and restore unchanged.
 - A return trip reads `--sidecar-in PATH`, or else
   `<source name>.saveconv.sidecar.json` when present. A `.dsv` export's sidecar
   describes the raw save inside it; pass it with `--sidecar-in` when the
@@ -147,6 +150,72 @@ The report `sidecar` object lists `captures`, per-field `restorations`
 `entries` a real write would store. Keep original saves; a sidecar recovers only
 these fields.
 
+## Story transport report (stage 0)
+
+Every `snes-to-ds`, `auto-snes-to-ds` and `ds-to-snes` report, dry runs
+included, has a `story` object. It is stage 0 of the
+[story-transport design](../research/story-transport-design.md#stages): checks
+are computed and printed, and **nothing is written**. `writes` is always
+`none (stage 0)`, the plan gains no write, and output saves are byte-identical to
+a run without the section. Story, keys, roster and location still come from the
+template.
+
+- `world_save`: the per-platform world-save test for source and template. It
+  requires a primary map in `0x1F0..0x1FF` and events `0x1CF`, `0x1ED` and
+  `0x197` at 0; DS also needs `0x204A=5`, `0x2050=0`, `0x2129=0` and
+  `0x2052..0x2055` equal to the primary X×8, Y×8. `problems` names each failed
+  condition.
+- `join`: whether source and template are story-equivalent (first hop). The
+  `verdict` follows the design. The two saves must have equal events outside
+  *admitted* history and pickup entries. They also need equal roster, joined
+  mask, keys and primary tuple, and both must pass the world-save test. The
+  template must hold no pickup bit the source lacks. A differing history byte that
+  is only nominated therefore makes the pair `not_equivalent` at stage 0.
+  `equivalent_modulo_nominated_history` repeats the check with nominated history
+  set aside. It is informational only and never authorizes a write. `history`
+  lists the differing history bytes a join would carry, each with its admission
+  verdict.
+- `delta`: computed when a bound sidecar carries a story ancestor
+  (`governing_check: delta`).
+  - `fork_check` compares the template's settled-slot hash with the recorded
+    origin.
+  - `story_counter` checks that event `0x000` did not fall.
+  - `events` lists each index that differs from the ancestor, with its bits and
+    admission verdict.
+  - `fields_changed` names roster, keys or location fields that moved.
+  - `verdict` is `no_change`, `admissible` or `rejected`, with `reasons`. As
+    `verdict_rule` states, it applies the design's general return rule and no
+    stage scope.
+  - `stage_1_scope` flags what the narrower stage 1 would forbid: a changed
+    counter, roster, joined mask, keys or primary map, and non-history events.
+    `within_scope` is true when none applies.
+
+  Without an ancestor, `status` is `no_ancestor`. A sidecar story that is
+  missing, malformed or undecodable gives `unreadable` and `rejected`; field
+  restoration from that sidecar still proceeds.
+- A bag the decoder cannot fully read leaves the key multiset unknown, so the
+  join and delta report `keys are unknown` instead of comparing keys. This
+  covers DS-only, duplicate or out-of-range items.
+
+Admission verdicts come from the
+[admission table](../../src/saveconv/data/story_admission_table.json): `admitted`,
+`nominated` (census evidence only), `value_not_observed`, `held` (the inferred
+prison bytes `0x190`, `0x191`, `0x199`), `scene` (never written) or `unlisted`. At
+stage 0 no entry is admitted, so any played event change reports `rejected`. That
+verdict only describes what a later stage would do.
+
+A sidecar is still written only when the conversion captures restorable values or
+replaces an older sidecar. Its version 2 `story` object holds the output's story
+record (the ancestor), the source's full record (the origin) and the origin's
+settled-slot hash. The hash covers the whole slot except save count and timer,
+plus SNES `0x5AD` and the DS in-slot checksum, timer mirror and battle RNG index
+`0xD57`.
+
+Known stage-0 limitation: ancestor sidecars are not emitted on every write. A
+conversion with no restorable captures writes no sidecar, so it leaves no
+ancestor. Its return trip then reports only the join, and the delta stays
+`no_ancestor`.
+
 ## Report shape
 
 `--json-report` writes the machine-readable conversion report described by:
@@ -161,6 +230,7 @@ High-value fields:
 - `outcome_summary`: concise grouped summary of what transferred, what stayed preserved, what remains blocked, and the current continuation posture
 - `sidecar_recommendation`: whether the plan recommends a lossy sidecar, which filename suffix it expects, and which payload sections would be needed
 - `sidecar`, `sidecar_written`: restorable values captured, restorations applied, and sidecar files read or written; see [restoration sidecars](#restoration-sidecars)
+- `story`: report-only story checks (world-save test, join, delta and admission verdicts); see [story transport report](#story-transport-report-stage-0)
 - diagnostics: detailed field-path and planner output for exact ownership, preserved template details, and blocked reasons
 - `issues`, `assumptions`, `losses`, `warnings`: why the run was not exact
 - `byte_diff_summary`: changed ranges for the emitted artifact

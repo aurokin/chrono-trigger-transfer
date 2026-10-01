@@ -12,10 +12,12 @@ from saveconv.core.plans.resolve import resolve_conversion_plan
 from saveconv.core.policies.capability_profiles import CapabilityProfile, default_profiles
 from saveconv.core.policies.decisions import DecisionOverride
 from saveconv.core.policies.mismatch_policy import ConversionPolicy
+from saveconv.core.sidecars.document import SidecarStory, UnreadableSidecarStory
 from saveconv.games.chrono_trigger.adapters.ds import (
     DsSaveAdapter,
     DsSaveFile,
 )
+from saveconv.games.chrono_trigger.adapters.ds import extract_slots as extract_ds_slots
 from saveconv.games.chrono_trigger.adapters.ds import (
     validate_slot_index as validate_ds_slot_index,
 )
@@ -32,6 +34,7 @@ from saveconv.games.chrono_trigger.planners.ds_to_snes import (
 )
 from saveconv.games.chrono_trigger.planners.sidecar_restore import apply_sidecar_restoration
 from saveconv.games.chrono_trigger.sidecar_lineage import lineage_markers
+from saveconv.games.chrono_trigger.story_report import build_story_export, build_story_report
 from saveconv.games.chrono_trigger.writers.snes_slot_writer import SnesSlotWriter
 
 
@@ -58,6 +61,8 @@ class DsToSnesExecution:
     output_bytes: bytes | None = None
     # Lineage markers of the written target slot; empty on dry runs.
     export_lineage: dict[str, int] = field(default_factory=dict[str, int])
+    # Story ancestor/origin records for the next sidecar; ``None`` on dry runs.
+    export_story: SidecarStory | None = None
 
 
 def get_default_target_profile() -> CapabilityProfile:
@@ -259,11 +264,14 @@ class DsToSnesDirection:
         cli_overrides: tuple[DecisionOverride, ...] = (),
         dry_run: bool = False,
         sidecar_entries: tuple[SidecarCapture, ...] = (),
+        sidecar_story: SidecarStory | UnreadableSidecarStory | None = None,
     ) -> DsToSnesExecution:
         """Run DS->SNES planning, resolution, and optional patch execution.
 
         ``sidecar_entries`` must come from a sidecar already bound to this
         return trip; each entry is restored only into an existing planned write.
+        ``sidecar_story`` from the same sidecar only feeds the report-only
+        ``story`` section; it never changes the plan.
         """
 
         validate_snes_slot_index(target_slot)
@@ -273,6 +281,14 @@ class DsToSnesDirection:
         if is_empty_slot(target_file.slots[target_slot].data):
             raise DsToSnesDirectionError("selected SNES target template slot is empty")
         target_ir = self._snes_adapter.extract_ir(target_file, target_slot)
+        source_slot_bytes = extract_ds_slots(source_bytes)[source_slot].data
+        story = build_story_report(
+            source_slot=source_slot_bytes,
+            source_format="ds-raw",
+            template_slot=target_file.slots[target_slot].data,
+            template_format="snes-raw",
+            baseline=sidecar_story,
+        )
         plan = self.build_plan(
             source=source_ir,
             source_slot=source_slot,
@@ -292,7 +308,7 @@ class DsToSnesDirection:
         if dry_run:
             return DsToSnesExecution(
                 plan=resolved,
-                report=build_conversion_report(resolved),
+                report=build_conversion_report(resolved, story=story),
             )
         if resolved.decision_requests:
             unresolved_ids = ", ".join(item.decision_id for item in resolved.decision_requests)
@@ -303,15 +319,21 @@ class DsToSnesDirection:
         report = build_conversion_report(
             resolved,
             byte_diff_summary=_build_byte_diff_summary(target_bytes, output_bytes),
+            story=story,
         )
-        output_ir = self._snes_adapter.extract_ir(
-            self._snes_adapter.parse(output_bytes), target_slot
-        )
+        output_file = self._snes_adapter.parse(output_bytes)
+        output_ir = self._snes_adapter.extract_ir(output_file, target_slot)
         return DsToSnesExecution(
             plan=resolved,
             report=report,
             output_bytes=output_bytes,
             export_lineage=lineage_markers(output_ir),
+            export_story=build_story_export(
+                source_slot=source_slot_bytes,
+                source_format="ds-raw",
+                output_slot=output_file.slots[target_slot].data,
+                output_format="snes-raw",
+            ),
         )
 
     def execute(

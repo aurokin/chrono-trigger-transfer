@@ -53,6 +53,32 @@ uv run python -m saveconv.games.chrono_trigger.runtime_validation \
   data/sidecar_roundtrip_reload_cases.json --output local-data/sidecar-roundtrip-reload-report.json
 ```
 
+## Schema version 2
+
+Sidecars are now written as schema version 2. Version 2 adds a `story` object
+holding three things:
+
+- the story record as written to the exported slot (the ancestor);
+- the conversion source's full story record (the origin);
+- the origin's settled-slot hash.
+
+A record is a set of named byte regions: events, locations, roster, joined mask,
+keys and, on DS, the world copies and mode bytes. The settled-slot hash covers
+the whole source slot except save count, timer and other re-save-only bytes.
+
+Return trips use `story` only for the report-only
+[story section](operator-guide.md#story-transport-report-stage-0). It computes
+the delta against the ancestor and the fork check against the origin hash. Field
+restoration is unchanged. A missing or malformed `story` never invalidates the
+sidecar: its entries still bind and restore, and the report marks the delta
+`unreadable`.
+
+The played loop above used version 1 sidecars. Version 1 documents still load.
+They bind and restore exactly as before and simply provide no story ancestor.
+[`test_cli_sidecar.py`](../../tests/test_cli_sidecar.py) checks that a return
+with a version 1 sidecar writes the same bytes and restorations as one with
+version 2.
+
 ## Limits
 
 - This is one save family, one slot pair and one direction order. SNES → DS → SNES

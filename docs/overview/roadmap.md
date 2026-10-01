@@ -58,7 +58,10 @@ research dependency sketch, not a verified walkthrough or automatic classifier.
 4. Cover contrasting optional quests, treasure and recruitment histories before
    a final approach and ordinary ending trajectory.
 5. Replay repeated platform switches across the shared campaign, using actual
-   game-written outputs as subsequent inputs.
+   game-written outputs as subsequent inputs. A six-switch chain without story
+   progress passes at the 2300 A.D. arrival; switches that carry story progress
+   need the staged story transport in
+   [the design proposal](../research/story-transport-design.md).
 
 Each new family needs native producers/consumers, explicit coupled player/key/
 event/location ownership, unchanged unowned bytes, immediate save/reload and

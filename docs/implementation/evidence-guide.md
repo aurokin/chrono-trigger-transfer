@@ -52,6 +52,9 @@ contain the publishable map and expectations.
 - [Power Tab under a Power Glove](stat-item-validation.md): an unused stat item
   consumed after conversion on a character wearing a strength accessory; the
   SNES use check reads base power, the DS check effective power.
+- [Six-switch chain](switch-chain-validation.md): six consecutive platform
+  switches of game-written saves with play on every leg; player state never
+  drifts, while events and location revert to each template.
 - [Slash use after conversion](tech-use-validation.md): a learned but unused
   damage technique used in battle on every route, with declared MP cost and
   damage.

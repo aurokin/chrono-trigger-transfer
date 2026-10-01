@@ -1,0 +1,962 @@
+{
+ "version": 1,
+ "date": "2026-09-30",
+ "task": "first multi-leg repeated-switch chain: six consecutive conversions with play on each platform",
+ "scope": "Six conversions SNES->DS->SNES->DS->SNES->DS->SNES from the native SNES 2300 A.D. world save; each conversion input is the previous leg's game-written, frozen world save; each leg made an immediate save and a final save after one Lab 16 encounter plus one purchase or item use, each frozen and reloaded in a fresh process. Player state only; story, location, keys and events stay template-owned.",
+ "chain_interpretation": "Assumption: 'Six legs ... SNES -> DS -> SNES -> DS -> SNES -> DS' lists each leg's source platform; every leg starts with a conversion, so the played destinations are DS, SNES, DS, SNES, DS, SNES (six switches).",
+ "static_contract": {
+  "path": "data/switch_chain_static_evidence.json",
+  "sha256": "b566aad458dd61f6e715459cab4af6360eacb9dc64a0d473f0faacb1dbd52e5c"
+ },
+ "declaration_log": {
+  "path": "local-data/runtime-probe/switch-chain-20260930/declarations.log",
+  "entries": [
+   "2026-09-30T23:59:43Z static contract v1 data/switch_chain_static_evidence.json sha256 b566aad458dd61f6e715459cab4af6360eacb9dc64a0d473f0faacb1dbd52e5c (before any conversion or play); ledger.py 12054e164cf37eea chain.py 1a76569a22185536 check.py b8aef05a8d4549c9",
+   "2026-10-01T00:01:48Z leg 1 declaration declarations/leg1.json sha256 75d344479104b57aeb9aebe47040b884bd3461eddceae135b5e2d805b30363f2 (before leg 1 segment play)",
+   "2026-10-01T00:09:07Z leg 2 declaration declarations/leg2.json sha256 16567d6f2a833e9bdd8c66829a6d7eadb01474b1c045e4db3116fb9b1bd2bfea (before leg 2 segment play; from measured leg 1 final via leg2.srm)",
+   "2026-10-01T00:15:22Z leg 3 declaration declarations/leg3.json sha256 980319cf142c746fd36d62c94d691d1cc860a559dee95fdd7cc82c9167424322 (before leg 3 segment play; from measured leg 2 final via leg3.sav)",
+   "2026-10-01T00:20:43Z leg 4 declaration declarations/leg4.json sha256 4d80be0fd16e72076a9b5876ad1e440f836d09635f6c6410e7b7d1dc708f8c3c (before leg 4 segment play; from measured leg 3 final via leg4.srm)",
+   "2026-10-01T00:28:41Z leg 5 declaration declarations/leg5.json sha256 edf702310687e9331ea03df2c51d62626c59026eb7fef937bfd72af0bcab6c98 (before leg 5 segment play; from measured leg 4 final via leg5.sav)",
+   "2026-10-01T00:33:22Z leg 6 declaration declarations/leg6.json sha256 11c7082d81d421099afb554f9f806fecdad04903c541f3df392d4049d43c289c (before leg 6 segment play; from measured leg 5 final via leg6.srm)"
+  ],
+  "order": "static contract before any conversion or play; each leg's declaration (running ledger from the measured previous final plus the contract's segment) after its conversion and immediate checkpoint and before its segment play"
+ },
+ "method": {
+  "harness": "saveconv.games.chrono_trigger.runtime_cli; sessions record commits 59d85fc (legs 1-2), 89b50a4 (leg 3 play, snes-l2c) and 95ccf96 (from ds-l3c on). The coordinator merged navigation fixes (95ccf96) during leg 3; git diff 59d85fc..95ccf96 -- src touches only src/saveconv/games/chrono_trigger/navigation/ (converter unchanged). Shell-driven, ordinary input only, normal world-menu saves, rt freeze, fresh-process rt reload; no cheats, savestates, fast forward or save edits.",
+  "ports": {
+   "snes": 55402,
+   "ds": 55403
+  },
+  "battle_mode": "Wait on both platforms, no Config change. SNES settings bytes slot+0x590..0x592 = 80 A0 01 in the template, every SNES conversion and every SNES checkpoint. DS Config shows Battle Mode WAIT (ds-config-check booted the leg 5 final save, viewed the menu, stopped without saving; save hash unchanged). Battles ran from fight.py.",
+  "helpers": {
+   "bootcheck.py": "e56c7eabb3f9892276c248bf8d81348d74c8d5a2f220afa29212f1c0b6401dd3",
+   "build_cases.py": "f3aab64b11d6936f3d2bd88f3855b3cc0bea9dadbc86f387c7310e4b8ad8a2d5",
+   "build_contract.py": "3f2a96fa88d82757874c77daffbb03f9187d3643c3e864e9917589f296654eb8",
+   "build_runtime.py": "8fdea193705d7f28659970c2ff5024637f9af3f2e4f5e219e52aacc3149fb868",
+   "capstate.py": "5ebb94dec9c01b4d8eece7519b163e8b1cd8e46c9f5cc14e48ac149f26f87c0b",
+   "chain.py": "1a76569a2218553699ff4343d262e358cbc6e7e45a8ed7612f1a79978bc9a8de",
+   "check.py": "f37a74a7460ff095aa4703b170660623a1eb377f8285a42e6a8a0a4f4bb7c4c1",
+   "dspos.py": "b56b983e10443315321751140902fc542dbd4cbad95b5cbcbbb0a1c982da9a20",
+   "fight.py": "49cf1378e35d7d2d4a492a4c6783435ca0dde67e5e0bf97f9fead52789dce6e6",
+   "ledger.py": "96c249019099adaa97b591d5c64731db5d43b1bfdc822bdfaf0867ef2328032d",
+   "save.py": "39000ece06e3899924f6adb683a68c447b5a7ad7bd44262bedebba4b2a2a1b11",
+   "state.py": "bc313798d8f76d16bc4556c74bbefe1648e3108d7875e3b10124390ed3698ccf",
+   "ckpt.sh": "af4a13034a608c5d5ec7b270760044082a286904a6a0a41e318e15d7c60afbca",
+   "convert.sh": "3d3d7a82783638c94d5957e4cb93ee80b07bfd03e208d6881a8bfdcc02bfa3f8",
+   "env.sh": "3a328b7d08a4ace9c4b1cf98e90b822a08a4e4bc40a1c523955c09aeca071f4f",
+   "ds-save-tokens.txt": "e66fb836141558cf8684d557a2c388aef1d2477d8143d264dba7e5c56a792f32",
+   "snes-save-tokens.txt": "4d042a9a8b5194f70f693ef241b824258e7aefbaa055a8d08d143b8c94b7263c"
+  },
+  "conversion_commands": {
+   "snes-to-ds": "uv run ct-convert snes-to-ds --snes SRC --snes-slot 1 --ds-template inputs/ds-native-start.sav --ds-slot 1 --target-profile chrono_trigger.ds.source_inventory --out conversions/legN.sav --json-report conversions/legN.report.json",
+   "ds-to-snes": "uv run ct-convert ds-to-snes --ds SRC --ds-slot 1 --snes-template inputs/snes-allslots-template.srm --snes-slot 1 --target-profile chrono_trigger.snes.source_inventory --out conversions/legN.srm --json-report conversions/legN.report.json",
+   "source_handling": "SRC is a byte copy of the previous leg's frozen game-written save placed in conversions/ (legN-source.*); any sidecar written by the previous conversion is copied beside it so default discovery (--sidecar auto) can bind."
+  },
+  "route": {
+   "lab16_ds": "rt route 0xD4 --tile 5 46; rt nav 6 41; rt nav 2 36; right:12 down:4 (on leg 5 the encounter began during the nav)",
+   "lab16_snes": "rt route 0xD4 --tile 5 46; rt nav 6 41; rt nav 3 37; right-walk tokens along y 37 to x 8, then left:24 (leg 2 nav; replayed on legs 4 and 6)",
+   "shop": "rt route 0xD2 --tile 26 40; rt nav 18 39; down, left, A at the entrance merchant; Buy; Potion row 1 (DS) / Tonic row 4 (SNES); quantity 1",
+   "item_use": "field menu: SNES X, right, A (Item), down x3 to Tonic, A, target, A; DS X, right, A (Inventory), Potion/Ether, A, A (Use), target, A",
+   "save": "rt route 0x1F2 to the world map, then the recorded world-menu save tokens (save.py)"
+  },
+  "screenshots": {
+   "ds_leg1_battle_start": "local-data/runtime-probe/switch-chain-20260930/ds-l1b/screenshots/0005-game-260930-180319.png",
+   "ds_leg1_shop_names_and_funds": "local-data/runtime-probe/switch-chain-20260930/ds-l1b/screenshots/0012-game-260930-180625.png",
+   "ds_leg1_after_purchase": "local-data/runtime-probe/switch-chain-20260930/ds-l1b/screenshots/0015-game-260930-180646.png",
+   "snes_leg2_battle_start": "local-data/runtime-probe/switch-chain-20260930/snes-l2b/screenshots/0004-game-260930-181037.png",
+   "snes_leg2_tonic_on_crono": "local-data/runtime-probe/switch-chain-20260930/snes-l2b/screenshots/0014-game-260930-181246.png",
+   "ds_leg3_potion_on_marle_level7": "local-data/runtime-probe/switch-chain-20260930/ds-l3b/screenshots/0010-game-260930-181832.png",
+   "snes_leg4_shop_level8_attack_defense": "local-data/runtime-probe/switch-chain-20260930/snes-l4b/screenshots/0015-game-260930-182551.png",
+   "snes_leg4_after_purchase": "local-data/runtime-probe/switch-chain-20260930/snes-l4b/screenshots/0019-game-260930-182617.png",
+   "ds_leg5_after_ether": "local-data/runtime-probe/switch-chain-20260930/ds-l5b/screenshots/0007-game-260930-183121.png",
+   "snes_leg6_tonic_on_lucca": "local-data/runtime-probe/switch-chain-20260930/snes-l6b/screenshots/0008-game-260930-183605.png",
+   "ds_config_wait": "local-data/runtime-probe/switch-chain-20260930/ds-config-check/screenshots/0002-game-260930-183951.png"
+  }
+ },
+ "legs": [
+  {
+   "leg": 1,
+   "conversion": "snes-to-ds",
+   "played_on": "ds",
+   "segment": "Lab 16 west Crater encounter; buy one Potion (10 G) from the Trann Dome entrance merchant",
+   "source": {
+    "path": "local-data/runtime-probe/switch-chain-20260930/conversions/leg1-source.srm",
+    "sha256": "c553e5592618c52f60cf6878bf34ce8203f892dc1226acc6bd02180ccfd8263d"
+   },
+   "output": {
+    "path": "local-data/runtime-probe/switch-chain-20260930/conversions/leg1.sav",
+    "sha256": "5954d425cbfdc1156e647c9fb3d7a51c773213f66016f2158dbdac5d5e292a8c"
+   },
+   "report": {
+    "path": "local-data/runtime-probe/switch-chain-20260930/conversions/leg1.report.json",
+    "status": "warning",
+    "losses": [],
+    "assumptions": [
+     "canonical.progress.timer"
+    ],
+    "sidecar_captures": [],
+    "sidecar_restorations": [],
+    "sidecar_written": false
+   },
+   "declaration": {
+    "path": "local-data/runtime-probe/switch-chain-20260930/declarations/leg1.json",
+    "sha256": "75d344479104b57aeb9aebe47040b884bd3461eddceae135b5e2d805b30363f2",
+    "events": [
+     "Crono learns technique 2 (single mask C0)"
+    ]
+   },
+   "sessions": {
+    "initial_load": "local-data/runtime-probe/switch-chain-20260930/ds-l1a",
+    "immediate_reload_and_play": "local-data/runtime-probe/switch-chain-20260930/ds-l1b",
+    "final_reload": "local-data/runtime-probe/switch-chain-20260930/ds-l1c"
+   },
+   "checkpoints": {
+    "immediate": {
+     "path": "local-data/runtime-probe/switch-chain-20260930/ds-l1a/frozen/immediate.sav",
+     "sha256": "f53a68f8433d59ff0e2e6299a1bf4579e1f6250185f47250eb917fdae1fd8b9b",
+     "save_count": 18
+    },
+    "final": {
+     "path": "local-data/runtime-probe/switch-chain-20260930/ds-l1b/frozen/final.sav",
+     "sha256": "8ba606f3e198120cbca0a5dc8d1bd9989747a703e0cc1f78ebb2680820df8795",
+     "save_count": 19
+    }
+   },
+   "drift": {
+    "conversion_vs_previous_final": [],
+    "immediate_vs_conversion": [],
+    "final_vs_declared_running_ledger": [
+     ".characters.Lucca.current_hp: 56 != expected 73"
+    ]
+   },
+   "bag_order": {
+    "output": [
+     [
+      1,
+      1
+     ],
+     [
+      91,
+      1
+     ],
+     [
+      189,
+      3
+     ],
+     [
+      192,
+      5
+     ],
+     [
+      199,
+      2
+     ],
+     [
+      200,
+      1
+     ],
+     [
+      214,
+      1
+     ],
+     [
+      215,
+      1
+     ]
+    ],
+    "matches_declared": true,
+    "changed_from_source": true
+   },
+   "time": {
+    "conversion": {
+     "source": {
+      "seconds": 7024,
+      "snes_frames": 7
+     },
+     "output": {
+      "seconds": 7024,
+      "ds_mirror_seconds": 7024
+     },
+     "seconds_equal": true,
+     "rule_ok": true
+    },
+    "immediate": {
+     "converted": {
+      "seconds": 7024,
+      "ds_mirror_seconds": 7024
+     },
+     "saved": {
+      "seconds": 7050,
+      "ds_mirror_seconds": 7050
+     },
+     "advanced": 26
+    },
+    "final": {
+     "immediate": {
+      "seconds": 7050,
+      "ds_mirror_seconds": 7050
+     },
+     "saved": {
+      "seconds": 7190,
+      "ds_mirror_seconds": 7190
+     },
+     "advanced": 140
+    }
+   },
+   "template_owned": {
+    "conversion_equals_template": true,
+    "immediate_equals_conversion": true,
+    "final_event_0x1ee": "17",
+    "final_position": {
+     "x": 24,
+     "y": 69
+    }
+   }
+  },
+  {
+   "leg": 2,
+   "conversion": "ds-to-snes",
+   "played_on": "snes",
+   "segment": "Lab 16 west Crater encounter; use one Tonic on Crono from the field menu",
+   "source": {
+    "path": "local-data/runtime-probe/switch-chain-20260930/ds-l1b/frozen/final.sav",
+    "sha256": "8ba606f3e198120cbca0a5dc8d1bd9989747a703e0cc1f78ebb2680820df8795"
+   },
+   "output": {
+    "path": "local-data/runtime-probe/switch-chain-20260930/conversions/leg2.srm",
+    "sha256": "63f1e4e05c6ec0f9078467665f4abe954c6a164d0ad77c4e9de5ed8568b730e2"
+   },
+   "report": {
+    "path": "local-data/runtime-probe/switch-chain-20260930/conversions/leg2.report.json",
+    "status": "warning",
+    "losses": [],
+    "assumptions": [
+     "canonical.progress.timer"
+    ],
+    "sidecar_captures": [],
+    "sidecar_restorations": [],
+    "sidecar_written": false
+   },
+   "declaration": {
+    "path": "local-data/runtime-probe/switch-chain-20260930/declarations/leg2.json",
+    "sha256": "16567d6f2a833e9bdd8c66829a6d7eadb01474b1c045e4db3116fb9b1bd2bfea",
+    "events": [
+     "Crono current_hp 102 -> 148 (cap 148)"
+    ]
+   },
+   "sessions": {
+    "initial_load": "local-data/runtime-probe/switch-chain-20260930/snes-l2a",
+    "immediate_reload_and_play": "local-data/runtime-probe/switch-chain-20260930/snes-l2b",
+    "final_reload": "local-data/runtime-probe/switch-chain-20260930/snes-l2c"
+   },
+   "checkpoints": {
+    "immediate": {
+     "path": "local-data/runtime-probe/switch-chain-20260930/snes-l2a/frozen/immediate.srm",
+     "sha256": "4fe6329f2727d2f001300b7285fc7a3f0804e58e86aff29906abc18453312791",
+     "save_count": 20
+    },
+    "final": {
+     "path": "local-data/runtime-probe/switch-chain-20260930/snes-l2b/frozen/final.srm",
+     "sha256": "7c8f7d25f07a44f9477865a5f358cc0fe1f0ea8bc60c5678691b8c789bf924d3",
+     "save_count": 21
+    }
+   },
+   "drift": {
+    "conversion_vs_previous_final": [],
+    "immediate_vs_conversion": [],
+    "final_vs_declared_running_ledger": []
+   },
+   "bag_order": {
+    "output": [
+     [
+      214,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      91,
+      1
+     ],
+     [
+      189,
+      4
+     ],
+     [
+      192,
+      6
+     ],
+     [
+      215,
+      1
+     ],
+     [
+      199,
+      2
+     ],
+     [
+      200,
+      1
+     ]
+    ],
+    "matches_declared": true,
+    "changed_from_source": true
+   },
+   "time": {
+    "conversion": {
+     "source": {
+      "seconds": 7190,
+      "ds_mirror_seconds": 7190
+     },
+     "output": {
+      "seconds": 7190,
+      "snes_frames": 0
+     },
+     "seconds_equal": true,
+     "rule_ok": true
+    },
+    "immediate": {
+     "converted": {
+      "seconds": 7190,
+      "snes_frames": 0
+     },
+     "saved": {
+      "seconds": 7195,
+      "snes_frames": 39
+     },
+     "advanced": 5
+    },
+    "final": {
+     "immediate": {
+      "seconds": 7195,
+      "snes_frames": 39
+     },
+     "saved": {
+      "seconds": 7294,
+      "snes_frames": 36
+     },
+     "advanced": 99
+    }
+   },
+   "template_owned": {
+    "conversion_equals_template": true,
+    "immediate_equals_conversion": true,
+    "final_event_0x1ee": "17",
+    "final_position": {
+     "x": 33,
+     "y": 47
+    }
+   }
+  },
+  {
+   "leg": 3,
+   "conversion": "snes-to-ds",
+   "played_on": "ds",
+   "segment": "Lab 16 west Crater encounter (Marle 6 -> 7, Frog 7 -> 8); use one Potion on Marle from the field menu",
+   "source": {
+    "path": "local-data/runtime-probe/switch-chain-20260930/snes-l2b/frozen/final.srm",
+    "sha256": "7c8f7d25f07a44f9477865a5f358cc0fe1f0ea8bc60c5678691b8c789bf924d3"
+   },
+   "output": {
+    "path": "local-data/runtime-probe/switch-chain-20260930/conversions/leg3.sav",
+    "sha256": "e1dd89adedfb4adfa64fada5646a4d7c6bf08cba496a2a7b72a3fa08971603c0"
+   },
+   "report": {
+    "path": "local-data/runtime-probe/switch-chain-20260930/conversions/leg3.report.json",
+    "status": "warning",
+    "losses": [],
+    "assumptions": [
+     "canonical.progress.timer"
+    ],
+    "sidecar_captures": [],
+    "sidecar_restorations": [],
+    "sidecar_written": false
+   },
+   "declaration": {
+    "path": "local-data/runtime-probe/switch-chain-20260930/declarations/leg3.json",
+    "sha256": "980319cf142c746fd36d62c94d691d1cc860a559dee95fdd7cc82c9167424322",
+    "events": [
+     "Frog level 7 -> 8",
+     "Marle level 6 -> 7",
+     "Marle current_hp >= 96 -> 131 (cap)"
+    ]
+   },
+   "sessions": {
+    "initial_load": "local-data/runtime-probe/switch-chain-20260930/ds-l3a",
+    "immediate_reload_and_play": "local-data/runtime-probe/switch-chain-20260930/ds-l3b",
+    "final_reload": "local-data/runtime-probe/switch-chain-20260930/ds-l3c"
+   },
+   "checkpoints": {
+    "immediate": {
+     "path": "local-data/runtime-probe/switch-chain-20260930/ds-l3a/frozen/immediate.sav",
+     "sha256": "3d6bff0025fa2223ad8890cc474b0014b3caa68a352d487584e8bf3924db6282",
+     "save_count": 22
+    },
+    "final": {
+     "path": "local-data/runtime-probe/switch-chain-20260930/ds-l3b/frozen/final.sav",
+     "sha256": "c3f284b6d3fa8f4bbe99bbf503e90ee096b9528ac376d263503319ae9ea63e98",
+     "save_count": 23
+    }
+   },
+   "drift": {
+    "conversion_vs_previous_final": [],
+    "immediate_vs_conversion": [],
+    "final_vs_declared_running_ledger": [
+     ".characters.Frog.next_level_exp: 400 != expected 393",
+     ".characters.Lucca.current_hp: 40 != expected 56"
+    ]
+   },
+   "bag_order": {
+    "output": [
+     [
+      1,
+      1
+     ],
+     [
+      91,
+      1
+     ],
+     [
+      189,
+      3
+     ],
+     [
+      192,
+      7
+     ],
+     [
+      199,
+      2
+     ],
+     [
+      200,
+      1
+     ],
+     [
+      214,
+      1
+     ],
+     [
+      215,
+      1
+     ]
+    ],
+    "matches_declared": true,
+    "changed_from_source": true
+   },
+   "time": {
+    "conversion": {
+     "source": {
+      "seconds": 7294,
+      "snes_frames": 36
+     },
+     "output": {
+      "seconds": 7294,
+      "ds_mirror_seconds": 7294
+     },
+     "seconds_equal": true,
+     "rule_ok": true
+    },
+    "immediate": {
+     "converted": {
+      "seconds": 7294,
+      "ds_mirror_seconds": 7294
+     },
+     "saved": {
+      "seconds": 7320,
+      "ds_mirror_seconds": 7320
+     },
+     "advanced": 26
+    },
+    "final": {
+     "immediate": {
+      "seconds": 7320,
+      "ds_mirror_seconds": 7320
+     },
+     "saved": {
+      "seconds": 7439,
+      "ds_mirror_seconds": 7439
+     },
+     "advanced": 119
+    }
+   },
+   "template_owned": {
+    "conversion_equals_template": true,
+    "immediate_equals_conversion": true,
+    "final_event_0x1ee": "17",
+    "final_position": {
+     "x": 33,
+     "y": 47
+    }
+   }
+  },
+  {
+   "leg": 4,
+   "conversion": "ds-to-snes",
+   "played_on": "snes",
+   "segment": "Lab 16 west Crater encounter (Crono and Lucca 7 -> 8); buy one Tonic (10 G) from the Trann Dome entrance merchant",
+   "source": {
+    "path": "local-data/runtime-probe/switch-chain-20260930/ds-l3b/frozen/final.sav",
+    "sha256": "c3f284b6d3fa8f4bbe99bbf503e90ee096b9528ac376d263503319ae9ea63e98"
+   },
+   "output": {
+    "path": "local-data/runtime-probe/switch-chain-20260930/conversions/leg4.srm",
+    "sha256": "8fe3ec84c07135026d930883350e2e429f8ba82d5e6ed4907e674f380cf723e1"
+   },
+   "report": {
+    "path": "local-data/runtime-probe/switch-chain-20260930/conversions/leg4.report.json",
+    "status": "warning",
+    "losses": [],
+    "assumptions": [
+     "canonical.progress.timer"
+    ],
+    "sidecar_captures": [],
+    "sidecar_restorations": [],
+    "sidecar_written": false
+   },
+   "declaration": {
+    "path": "local-data/runtime-probe/switch-chain-20260930/declarations/leg4.json",
+    "sha256": "4d80be0fd16e72076a9b5876ad1e440f836d09635f6c6410e7b7d1dc708f8c3c",
+    "events": [
+     "Crono level 7 -> 8",
+     "Lucca level 7 -> 8"
+    ]
+   },
+   "sessions": {
+    "initial_load": "local-data/runtime-probe/switch-chain-20260930/snes-l4a",
+    "immediate_reload_and_play": "local-data/runtime-probe/switch-chain-20260930/snes-l4b",
+    "final_reload": "local-data/runtime-probe/switch-chain-20260930/snes-l4c"
+   },
+   "checkpoints": {
+    "immediate": {
+     "path": "local-data/runtime-probe/switch-chain-20260930/snes-l4a/frozen/immediate.srm",
+     "sha256": "d8d262d71904073058d76ca8d991382d95af6d6e222662cf68d280db64b6b6da",
+     "save_count": 24
+    },
+    "final": {
+     "path": "local-data/runtime-probe/switch-chain-20260930/snes-l4b/frozen/final.srm",
+     "sha256": "a90857b4e5de17c4b6f62943d3ba7ec06dbee0d44789711028f396936ff9a318",
+     "save_count": 25
+    }
+   },
+   "drift": {
+    "conversion_vs_previous_final": [],
+    "immediate_vs_conversion": [],
+    "final_vs_declared_running_ledger": []
+   },
+   "bag_order": {
+    "output": [
+     [
+      214,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      91,
+      1
+     ],
+     [
+      189,
+      2
+     ],
+     [
+      192,
+      8
+     ],
+     [
+      215,
+      1
+     ],
+     [
+      199,
+      2
+     ],
+     [
+      200,
+      1
+     ]
+    ],
+    "matches_declared": true,
+    "changed_from_source": true
+   },
+   "time": {
+    "conversion": {
+     "source": {
+      "seconds": 7439,
+      "ds_mirror_seconds": 7439
+     },
+     "output": {
+      "seconds": 7439,
+      "snes_frames": 0
+     },
+     "seconds_equal": true,
+     "rule_ok": true
+    },
+    "immediate": {
+     "converted": {
+      "seconds": 7439,
+      "snes_frames": 0
+     },
+     "saved": {
+      "seconds": 7444,
+      "snes_frames": 39
+     },
+     "advanced": 5
+    },
+    "final": {
+     "immediate": {
+      "seconds": 7444,
+      "snes_frames": 39
+     },
+     "saved": {
+      "seconds": 7586,
+      "snes_frames": 58
+     },
+     "advanced": 142
+    }
+   },
+   "template_owned": {
+    "conversion_equals_template": true,
+    "immediate_equals_conversion": true,
+    "final_event_0x1ee": "17",
+    "final_position": {
+     "x": 24,
+     "y": 69
+    }
+   }
+  },
+  {
+   "leg": 5,
+   "conversion": "snes-to-ds",
+   "played_on": "ds",
+   "segment": "Lab 16 west Crater encounter; use one Ether on Crono from the field menu",
+   "source": {
+    "path": "local-data/runtime-probe/switch-chain-20260930/snes-l4b/frozen/final.srm",
+    "sha256": "a90857b4e5de17c4b6f62943d3ba7ec06dbee0d44789711028f396936ff9a318"
+   },
+   "output": {
+    "path": "local-data/runtime-probe/switch-chain-20260930/conversions/leg5.sav",
+    "sha256": "7dafae20891b3cb886abcbcc188166fd45dde59611146a1216aef6a6dd2d18b9"
+   },
+   "report": {
+    "path": "local-data/runtime-probe/switch-chain-20260930/conversions/leg5.report.json",
+    "status": "warning",
+    "losses": [],
+    "assumptions": [
+     "canonical.progress.timer"
+    ],
+    "sidecar_captures": [],
+    "sidecar_restorations": [],
+    "sidecar_written": false
+   },
+   "declaration": {
+    "path": "local-data/runtime-probe/switch-chain-20260930/declarations/leg5.json",
+    "sha256": "edf702310687e9331ea03df2c51d62626c59026eb7fef937bfd72af0bcab6c98",
+    "events": [
+     "Crono current_mp 18 -> 22 (cap 22)"
+    ]
+   },
+   "sessions": {
+    "initial_load": "local-data/runtime-probe/switch-chain-20260930/ds-l5a",
+    "immediate_reload_and_play": "local-data/runtime-probe/switch-chain-20260930/ds-l5b",
+    "final_reload": "local-data/runtime-probe/switch-chain-20260930/ds-l5c"
+   },
+   "checkpoints": {
+    "immediate": {
+     "path": "local-data/runtime-probe/switch-chain-20260930/ds-l5a/frozen/immediate.sav",
+     "sha256": "41e88af0e9168e24dd81b5d990dec22a4b549ac19fd10ea81d7b5d11a73e3f6b",
+     "save_count": 26
+    },
+    "final": {
+     "path": "local-data/runtime-probe/switch-chain-20260930/ds-l5b/frozen/final.sav",
+     "sha256": "7a74e2c976f35504323fb10931e2b3eb808b28e43945a06b3746acc9867f511e",
+     "save_count": 27
+    }
+   },
+   "drift": {
+    "conversion_vs_previous_final": [],
+    "immediate_vs_conversion": [],
+    "final_vs_declared_running_ledger": [
+     ".characters.Lucca.current_hp: 23 != expected 40"
+    ]
+   },
+   "bag_order": {
+    "output": [
+     [
+      1,
+      1
+     ],
+     [
+      91,
+      1
+     ],
+     [
+      189,
+      3
+     ],
+     [
+      192,
+      9
+     ],
+     [
+      199,
+      2
+     ],
+     [
+      200,
+      1
+     ],
+     [
+      214,
+      1
+     ],
+     [
+      215,
+      1
+     ]
+    ],
+    "matches_declared": true,
+    "changed_from_source": true
+   },
+   "time": {
+    "conversion": {
+     "source": {
+      "seconds": 7586,
+      "snes_frames": 58
+     },
+     "output": {
+      "seconds": 7586,
+      "ds_mirror_seconds": 7586
+     },
+     "seconds_equal": true,
+     "rule_ok": true
+    },
+    "immediate": {
+     "converted": {
+      "seconds": 7586,
+      "ds_mirror_seconds": 7586
+     },
+     "saved": {
+      "seconds": 7612,
+      "ds_mirror_seconds": 7612
+     },
+     "advanced": 26
+    },
+    "final": {
+     "immediate": {
+      "seconds": 7612,
+      "ds_mirror_seconds": 7612
+     },
+     "saved": {
+      "seconds": 7730,
+      "ds_mirror_seconds": 7730
+     },
+     "advanced": 118
+    }
+   },
+   "template_owned": {
+    "conversion_equals_template": true,
+    "immediate_equals_conversion": true,
+    "final_event_0x1ee": "17",
+    "final_position": {
+     "x": 33,
+     "y": 47
+    }
+   }
+  },
+  {
+   "leg": 6,
+   "conversion": "ds-to-snes",
+   "played_on": "snes",
+   "segment": "Lab 16 west Crater encounter; use one Tonic on Lucca from the field menu",
+   "source": {
+    "path": "local-data/runtime-probe/switch-chain-20260930/ds-l5b/frozen/final.sav",
+    "sha256": "7a74e2c976f35504323fb10931e2b3eb808b28e43945a06b3746acc9867f511e"
+   },
+   "output": {
+    "path": "local-data/runtime-probe/switch-chain-20260930/conversions/leg6.srm",
+    "sha256": "789cf48409c45e3cebd8299ea7a9b6bab1afbf5942174e57a806268aac212074"
+   },
+   "report": {
+    "path": "local-data/runtime-probe/switch-chain-20260930/conversions/leg6.report.json",
+    "status": "warning",
+    "losses": [],
+    "assumptions": [
+     "canonical.progress.timer"
+    ],
+    "sidecar_captures": [],
+    "sidecar_restorations": [],
+    "sidecar_written": false
+   },
+   "declaration": {
+    "path": "local-data/runtime-probe/switch-chain-20260930/declarations/leg6.json",
+    "sha256": "11c7082d81d421099afb554f9f806fecdad04903c541f3df392d4049d43c289c",
+    "events": [
+     "Lucca current_hp 23 -> 73 (cap 153)"
+    ]
+   },
+   "sessions": {
+    "initial_load": "local-data/runtime-probe/switch-chain-20260930/snes-l6a",
+    "immediate_reload_and_play": "local-data/runtime-probe/switch-chain-20260930/snes-l6b",
+    "final_reload": "local-data/runtime-probe/switch-chain-20260930/snes-l6c"
+   },
+   "checkpoints": {
+    "immediate": {
+     "path": "local-data/runtime-probe/switch-chain-20260930/snes-l6a/frozen/immediate.srm",
+     "sha256": "5a0e7fd59ae5796ec0b4bcbf4a8af98122e9bfbb95eaa451e64ee4a47e3f85dd",
+     "save_count": 28
+    },
+    "final": {
+     "path": "local-data/runtime-probe/switch-chain-20260930/snes-l6b/frozen/final.srm",
+     "sha256": "e9dbc0afcbb997f6eef09a65828dfb45da74e5cca071510071e1d9d1b0106fbb",
+     "save_count": 29
+    }
+   },
+   "drift": {
+    "conversion_vs_previous_final": [],
+    "immediate_vs_conversion": [],
+    "final_vs_declared_running_ledger": []
+   },
+   "bag_order": {
+    "output": [
+     [
+      214,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      91,
+      1
+     ],
+     [
+      189,
+      3
+     ],
+     [
+      192,
+      9
+     ],
+     [
+      215,
+      1
+     ],
+     [
+      199,
+      2
+     ],
+     [
+      200,
+      1
+     ]
+    ],
+    "matches_declared": true,
+    "changed_from_source": true
+   },
+   "time": {
+    "conversion": {
+     "source": {
+      "seconds": 7730,
+      "ds_mirror_seconds": 7730
+     },
+     "output": {
+      "seconds": 7730,
+      "snes_frames": 0
+     },
+     "seconds_equal": true,
+     "rule_ok": true
+    },
+    "immediate": {
+     "converted": {
+      "seconds": 7730,
+      "snes_frames": 0
+     },
+     "saved": {
+      "seconds": 7735,
+      "snes_frames": 39
+     },
+     "advanced": 5
+    },
+    "final": {
+     "immediate": {
+      "seconds": 7735,
+      "snes_frames": 39
+     },
+     "saved": {
+      "seconds": 7831,
+      "snes_frames": 29
+     },
+     "advanced": 96
+    }
+   },
+   "template_owned": {
+    "conversion_equals_template": true,
+    "immediate_equals_conversion": true,
+    "final_event_0x1ee": "17",
+    "final_position": {
+     "x": 33,
+     "y": 47
+    }
+   }
+  }
+ ],
+ "summary": {
+  "transport_drift": "none: every conversion output equals the previous leg's measured final save in every player ledger field (all seven characters incl. equipment, baselines, stats, max HP/MP; techniques; names and Epoch name; gold; save count; bag counts; keys); every immediate save equals its conversion except save count +1",
+  "running_ledger": "legs 2, 4 and 6 (SNES) match their declarations exactly; legs 1, 3 and 5 (DS) differ only by battle damage to Lucca and, from leg 3, Frog's EXP countdown (see segment_prediction_misses)",
+  "expected_losses_observed": [
+   "bag order: native SNES order [214,189,192,1,199,215,200,91] became the DS layout [1,91,189,192,199,200,214,215] at leg 1 and template key slots + DS order [214,1,91,189,192,215,199,200] at leg 2; both orders then held unchanged on every later leg",
+   "event byte 0x1EE: each leg's Lab 16 visit set C1 -> 17 and every conversion reverted it to C1; every conversion's event buffer, location, roster and Silver Points equal its template's",
+   "location: every conversion restarted at world (27,55); the played saves were at (24,69) after Trann or (33,47) after Lab 16",
+   "SNES sub-second time: 7, 36 and 58 frames dropped at legs 1, 3 and 5; frame byte written 0 at legs 2, 4 and 6"
+  ],
+  "segment_prediction_misses": [
+   "battle damage: Lucca took 17, 16 and 17 HP in the three DS battles (legs 1, 3, 5; 73 -> 56 -> 40 -> 23); no member took damage in the SNES battles. The contract expected no damage and carried measured values, as declared.",
+   "reserve level-up: Frog (joined, inactive) reached level 8 at leg 3 with countdown 400 = EXP_TO_NEXT[8], not the predicted 393; the 7-EXP overflow is not deducted for the reserve member. Level, EXP (+48 per encounter), max HP 164, max MP 23 and all recomputed stats matched; the 7-point offset then carried exactly through legs 4-6 (352, 304, 256)."
+  ],
+  "growth_and_techniques": "Crono learned Slash on leg 1 (DS; single mask C0, countdown 0); Marle 6 -> 7 on leg 3 (DS) and Crono and Lucca 7 -> 8 on leg 4 (SNES), each with the declared EXP countdown, max HP/MP, base/current stats, attack and defense. Level-ups left current HP/MP unchanged on both platforms.",
+  "names": "All seven names (blank Crono, '   ca' Lucca, others default) and 'Epoch' are identical on all 18 chain saves (6 conversion outputs, 12 game-written checkpoints). No conversion captured anything, so no sidecar was written or read on any leg; the sidecar restore path was not exercised by this chain.",
+  "time": "Whole seconds were exact at every conversion; the game clock never went backward: 7024 s (+7 frames) at the native start to 7831 s (+29 frames) after leg 6, and the 12 played increments (26, 140, 5, 99, 26, 119, 5, 142, 26, 118, 5, 96) sum to the 807 s difference. Only the 101 dropped SNES frames (about 1.7 s) were lost. Immediate saves advanced deterministically: +26 s on DS, +5 s with frame byte 39 on SNES.",
+  "save_count": "17 at the native start, +1 per game save, carried exactly by every conversion: 29 after leg 6",
+  "determinism": "The leg 1 output and immediate save are byte-identical to the future-arrival direct SNES->DS output (5954d425) and its ds-d1 immediate save (f53a68f8)."
+ },
+ "conversion_validation": {
+  "manifest": "data/switch_chain_transport_cases.json",
+  "report": {
+   "path": "local-data/runtime-probe/switch-chain-20260930/transport-report.json",
+   "sha256": "846add2b6c553ec4c16661f2d5216d8320d0b523bbc7085317919ada1a57f603"
+  },
+  "passed": true,
+  "note": "Each case pins expected_output_sha256 of the CLI output that was played; ancestry links each leg to the previous one."
+ },
+ "reload_validation": {
+  "manifest": "data/switch_chain_reload_cases.json",
+  "report": "data/switch_chain_reload_validation.json",
+  "passed": true,
+  "cases": 18,
+  "fresh_reload_pairs": 12,
+  "initial_loads": 6,
+  "regions": 189,
+  "exact": 180,
+  "expected_differences": "9 DS character regions with the eight reviewed triples copied exactly from data/future_arrival_reload_cases.json; no other region differed"
+ },
+ "failed_attempts": [
+  "Leg 1 (DS): the future-arrival manual walk tokens after rt nav (6,41) left the party blocked at (2.5,40.5); rt nav (2,36) then reached the encounter.",
+  "Leg 2 and leg 6 (SNES): in the Item list the first A press on Tonic did not open the target window; a second 4-frame A did. Nothing was used twice (counts checked).",
+  "Leg 4 (SNES): about five walking patterns in the crater clearing did not start the encounter; replaying leg 2's recorded right-walk tokens from (3.9,38) and then left:24 did. The trigger point is still not identified.",
+  "Leg 5 (DS): the encounter began during rt nav (2,36) (nav reported stopped); the following scripted right/down presses landed in the Wait-mode battle menu without choosing a command."
+ ],
+ "limits": [
+  "One save family and one short segment type at the 2300 A.D. arrival; six switches in one order starting on SNES.",
+  "The SNES lineage's names fit both platforms, so no sidecar was produced; DS-origin full-width names over several switches were not exercised.",
+  "Player-state profiles only; every conversion reverts events, location, keys and availability to its template.",
+  "Only Crono, Marle and Lucca fought; Frog's reserve EXP formula and the reserve level-up countdown rule are observations, not traced code.",
+  "Damage and drop probability are not claimed; the Ether dropped in all six battles."
+ ]
+}

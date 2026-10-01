@@ -454,6 +454,41 @@
       }
     },
     {
+      "id": "switch-chain-2300-six-switches",
+      "evidence_level": "bounded gameplay block complete",
+      "profiles": {
+        "snes-to-ds": "chrono_trigger.ds.source_inventory",
+        "ds-to-snes": "chrono_trigger.snes.source_inventory"
+      },
+      "admitted_saves": "Source-exact inventory rules; the recorded native SNES 2300 A.D. world save and its game-written chain saves; SNES templates need all three slots valid.",
+      "transfers": [
+        "player state through six consecutive switches with play on each leg: Slash, Marle 6 -> 7, Crono and Lucca 7 -> 8, purchases and item use"
+      ],
+      "template_owned": [
+        "story, location, keys, events (including 0x1EE) and availability; bag order follows each platform's layout"
+      ],
+      "known_losses": [
+        "same as source-exact-inventory"
+      ],
+      "qualifications": [
+        "One save family, one segment type, one order starting on SNES; no story progress between legs; no sidecar was produced, so name restoration over several switches is untested."
+      ],
+      "evidence": {
+        "docs": [
+          "docs/implementation/switch-chain-validation.md"
+        ],
+        "data": [
+          "data/switch_chain_runtime_validation.json",
+          "data/switch_chain_static_evidence.json",
+          "data/switch_chain_reload_validation.json"
+        ],
+        "offline_manifests": [
+          "data/switch_chain_transport_cases.json",
+          "data/switch_chain_reload_cases.json"
+        ]
+      }
+    },
+    {
       "id": "power-glove-accessory-exchange",
       "evidence_level": "bounded gameplay block complete",
       "profiles": {

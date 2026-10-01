@@ -1,0 +1,3898 @@
+{
+ "version": 1,
+ "date": "2026-09-30",
+ "task": "first multi-leg repeated-switch chain (six conversions, alternating platforms)",
+ "scope": "Player-state ledger across six consecutive conversions SNES->DS->SNES->DS->SNES->DS->SNES, each input the previous leg's actual game-written frozen save, starting from the native SNES 2300 A.D. world save. Each leg: convert, immediate world save + freeze + fresh reload, one short declared segment (one Lab 16 encounter plus one purchase or item use), world save + freeze + fresh reload. No story, location, key or event ownership is added.",
+ "chain_interpretation": "Assumption: 'Six legs ... SNES -> DS -> SNES -> DS -> SNES -> DS' lists each leg's source platform; every leg starts with a conversion, so the played destinations are DS, SNES, DS, SNES, DS, SNES (six switches).",
+ "roms": [
+  {
+   "path": "local-data/roms/chrono-trigger/snes/Chrono Trigger (USA) [SNES].sfc",
+   "sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9"
+  },
+  {
+   "path": "local-data/roms/chrono-trigger/ds/Chrono Trigger (USA) (En,Fr) [NDS].nds",
+   "sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5"
+  }
+ ],
+ "inputs": {
+  "snes_native_start": {
+   "path": "local-data/runtime-probe/switch-chain-20260930/inputs/snes-native-start.srm",
+   "sha256": "c553e5592618c52f60cf6878bf34ce8203f892dc1226acc6bd02180ccfd8263d",
+   "copied_from": "local-data/runtime-probe/future-arrival-20260930/inputs/snes-native-start.srm",
+   "save_count": 17
+  },
+  "ds_template": {
+   "path": "local-data/runtime-probe/switch-chain-20260930/inputs/ds-native-start.sav",
+   "sha256": "5d5b15c484ec3299ffaa3584667760a151d07869df2e651980e19991b374e3d1",
+   "copied_from": "local-data/runtime-probe/future-arrival-20260930/inputs/ds-native-start.sav",
+   "slot": 1
+  },
+  "snes_template": {
+   "path": "local-data/runtime-probe/switch-chain-20260930/inputs/snes-allslots-template.srm",
+   "sha256": "9d41e4a92bcd9d4f1dfde2540c8e8d03b90f4895fba3cd75109977311ae5cf8f",
+   "copied_from": "local-data/runtime-probe/future-arrival-20260930/inputs/snes-allslots-template.srm",
+   "slot": 1,
+   "construction": "future-arrival block: isolated session booted the native SNES save and made ordinary world-menu saves to slots 2, 3, 1 (all checksums valid); reused unchanged"
+  }
+ },
+ "conversion_commands": {
+  "snes-to-ds": "uv run ct-convert snes-to-ds --snes SRC --snes-slot 1 --ds-template inputs/ds-native-start.sav --ds-slot 1 --target-profile chrono_trigger.ds.source_inventory --out conversions/legN.sav --json-report conversions/legN.report.json",
+  "ds-to-snes": "uv run ct-convert ds-to-snes --ds SRC --ds-slot 1 --snes-template inputs/snes-allslots-template.srm --snes-slot 1 --target-profile chrono_trigger.snes.source_inventory --out conversions/legN.srm --json-report conversions/legN.report.json",
+  "source_handling": "SRC is a byte copy of the previous leg's frozen game-written save placed in conversions/ (legN-source.*); any sidecar written by the previous conversion is copied beside it so default discovery (--sidecar auto) can bind."
+ },
+ "ledger": {
+  "decoder": {
+   "path": "local-data/runtime-probe/switch-chain-20260930/ledger.py",
+   "sha256": "12054e164cf37eeacd721f059654c7dc6aa91142380a2173d8c2c15d9467f428"
+  },
+  "rules": {
+   "path": "local-data/runtime-probe/switch-chain-20260930/chain.py",
+   "sha256": "1a76569a2218553699ff4343d262e358cbc6e7e45a8ed7612f1a79978bc9a8de"
+  },
+  "numbering": "SNES item numbering on both platforms (DS IDs mapped with crosswalk.ds_to_snes_shared_item)",
+  "fields": "all seven character records (level, EXP, countdowns, TP, current/max HP/MP, base max HP, baselines, base and current stats, attack, defense, equipment), technique counts and single/dual/triple masks, magic access, seven names and the Epoch name, gold, save count, ordinary bag counts, key IDs, bag order"
+ },
+ "invariants_after_every_leg": [
+  "cumulative EXP, level, EXP countdown, TP and technique countdown of every character equal the running expectation",
+  "gold and every ordinary bag count equal the running expectation",
+  "max HP/MP, base max HP, stat baselines, base and current stats, attack, defense and equipment equal the running expectation",
+  "technique counts and single/dual/triple masks equal the running expectation",
+  "all seven names and the Epoch name equal the native SNES names on every leg",
+  "save count equals the running expectation (conversion carries it; +1 per game save)",
+  "each conversion output equals the previous leg's measured final save in every player ledger field"
+ ],
+ "running_ledger_rule": "Expected final of leg N = apply(segment N) to the measured leg N-1 final (leg 1: the native start). Values the rules cannot determine (current HP/MP after a level-up unless an item use caps them; a non-Crono attack after a power change) are '<recorded>' and carried from measurement.",
+ "time_rule": {
+  "unit": "whole seconds (canonical timer); SNES frame byte slot+0x5E3 and DS mirror slot+0x21E8 tracked separately",
+  "conversion": "output seconds equal the source seconds exactly",
+  "snes_to_ds_legs": "legs 1, 3, 5: the SNES frame counter (sub-second) is dropped; DS timer and mirror both equal the source seconds",
+  "ds_to_snes_legs": "legs 2, 4, 6: SNES frame byte written 0 (the source has none)",
+  "play": "each game-written save's seconds are at least the previous checkpoint's and grow by roughly the played core frames / 60; the exact amount is recorded, not predicted",
+  "chain": "the chain's clock never goes backward; its only loss is up to 59 frames at legs 1, 3 and 5"
+ },
+ "names_and_sidecars": {
+  "expected_names": {
+   "Crono": "",
+   "Marle": "Marle",
+   "Lucca": "   ca",
+   "Robo": "Robo",
+   "Frog": "Frog",
+   "Ayla": "Ayla",
+   "Magus": "Magus"
+  },
+  "expected_epoch_name": "Epoch",
+  "rule": "All SNES-lineage names (blank Crono, '   ca' Lucca, others default) and 'Epoch' fit both encodings, and no DS gold, save count or time exceeds SNES limits, so no conversion should capture anything: no sidecar is expected on any leg and names should equal the native SNES names on every leg without restoration. The default --sidecar auto is used and any sidecar that does appear is carried beside the next source."
+ },
+ "known_losses_expected": [
+  {
+   "what": "event byte 0x1EE",
+   "expected": "each leg's Lab 16 visit sets it C1 -> 17; every conversion reverts it to the template's C1 (events template-owned). The whole 512-byte event buffer of each conversion output equals its template's."
+  },
+  {
+   "what": "location",
+   "expected": "every conversion output is at the template's world 0x1F2 (27,55), not where the previous leg saved"
+  },
+  {
+   "what": "SNES sub-second time",
+   "expected": "dropped at legs 1, 3, 5; written 0 at legs 2, 4, 6"
+  },
+  {
+   "what": "bag order",
+   "expected": "not preserved across platforms: DS legs hold [1, 91, 189, 192, 199, 200, 214, 215]; SNES legs after a return hold template key positions filled in DS order, [214, 1, 91, 189, 192, 215, 199, 200], not the native SNES order [214, 189, 192, 1, 199, 215, 200, 91]. Expected stable from leg 2 on."
+  },
+  {
+   "what": "SNES template-owned bytes",
+   "expected": "all-slot template's undecoded 0x5AD and other non-ledger bytes come from the template"
+  },
+  {
+   "what": "DS reload opaque bytes",
+   "expected": "fresh DS reloads differ from the save only by the eight reviewed character triples (runtime-only; not drift)"
+  }
+ ],
+ "drift_checks": "After every checkpoint the decoded ledger is diffed against the expectation, field by field: bag order, equipment, names, time, save count, max HP/MP, stat baselines and every other ledger field. Any difference is recorded as a finding, not fixed.",
+ "segment_rules": {
+  "encounter": "Three Craters and a Meat Eater in Lab 16 west (future-arrival amendment 1): each active member +64 EXP and +4 TP, +165 G, one Ether (dropped on all four future-arrival continuations; drop probability not claimed). No damage expected (none in four earlier plays); any damage is recorded and carried.",
+  "reserve_exp": "joined reserve {'Frog': 48} per encounter, no TP (observed on both platforms in the future-arrival native continuations; formula not claimed). Frog's level-up at leg 3 is predicted with the active-member rules; reserve growth has not been observed.",
+  "tables": {
+   "exp_to_next_CC2632": [
+    0,
+    20,
+    40,
+    70,
+    110,
+    160,
+    220,
+    300,
+    400,
+    520,
+    650,
+    790
+   ],
+   "hp_CC258A": {
+    "Crono": [
+     [
+      10,
+      13
+     ],
+     [
+      21,
+      15
+     ],
+     [
+      48,
+      21
+     ],
+     [
+      99,
+      10
+     ]
+    ],
+    "Marle": [
+     [
+      12,
+      11
+     ],
+     [
+      23,
+      14
+     ],
+     [
+      99,
+      18
+     ]
+    ],
+    "Lucca": [
+     [
+      12,
+      13
+     ],
+     [
+      24,
+      15
+     ],
+     [
+      32,
+      16
+     ],
+     [
+      99,
+      18
+     ]
+    ],
+    "Frog": [
+     [
+      10,
+      12
+     ],
+     [
+      21,
+      14
+     ],
+     [
+      29,
+      19
+     ],
+     [
+      99,
+      20
+     ]
+    ]
+   },
+   "mp_CC25C2": {
+    "Crono": [
+     [
+      34,
+      2
+     ],
+     [
+      99,
+      1
+     ]
+    ],
+    "Marle": [
+     [
+      33,
+      2
+     ],
+     [
+      99,
+      1
+     ]
+    ],
+    "Lucca": [
+     [
+      36,
+      2
+     ],
+     [
+      99,
+      1
+     ]
+    ],
+    "Frog": [
+     [
+      31,
+      2
+     ],
+     [
+      99,
+      1
+     ]
+    ]
+   },
+   "stat_growth_CC25FA": {
+    "Crono": [
+     140,
+     165,
+     0,
+     30,
+     38,
+     42,
+     160
+    ],
+    "Marle": [
+     30,
+     70,
+     0,
+     30,
+     36,
+     90,
+     172
+    ],
+    "Lucca": [
+     28,
+     80,
+     0,
+     42,
+     32,
+     100,
+     168
+    ],
+    "Frog": [
+     130,
+     160,
+     0,
+     32,
+     42,
+     52,
+     163
+    ]
+   }
+  },
+  "level_up": "countdown = EXP_TO_NEXT[new level] - overflow; max HP/MP by bracket; base = baseline + floor(rate * (level - 1) / 100) for power, stamina, hit, evade, magic, magic defense (speed not recomputed); current stats move with base; defense moves with stamina; Crono attack = floor((5*7 + 12*power)/9) (Marle-growth contract).",
+  "techniques": "Crono's TP countdown 3 -> learns Slash (count 2, single mask C0) at leg 1; his next technique is magic-gated so the countdown stays 0, as Lucca's already does. Marle's countdown falls 41 -> 17 with no learn.",
+  "items": "Tonic/Potion restores 50 HP, Ether 10 MP, capped at the maximum; Tonic/Potion costs 10 G at the Trann Dome entrance merchant on both platforms (future-arrival).",
+  "validation": "chain.py reproduces both future-arrival native continuations (start + encounter + purchase) in every ledger field except the Enertron's HP/MP refill, time and template-owned fields."
+ },
+ "start_state": {
+  "characters": {
+   "Crono": {
+    "level": 7,
+    "exp": 682,
+    "next_level_exp": 238,
+    "total_tp": 90,
+    "next_tech_tp": 3,
+    "current_hp": 102,
+    "max_hp": 148,
+    "base_max_hp": 148,
+    "current_mp": 18,
+    "max_mp": 20,
+    "stats": {
+     "baseline_power": 5,
+     "baseline_stamina": 8,
+     "baseline_hit": 8,
+     "baseline_evade": 8,
+     "baseline_magic": 5,
+     "baseline_magdef": 2,
+     "base_power": 13,
+     "base_stamina": 17,
+     "base_speed": 12,
+     "base_magic": 7,
+     "base_hit": 9,
+     "base_evade": 10,
+     "base_magdef": 11,
+     "current_power": 13,
+     "current_stamina": 17,
+     "current_speed": 13,
+     "current_magic": 7,
+     "current_hit": 9,
+     "current_evade": 10,
+     "current_magdef": 11,
+     "current_attack": 21,
+     "current_defense": 36
+    },
+    "equipment": {
+     "weapon": 2,
+     "helmet": 124,
+     "armor": 93,
+     "accessory": 149
+    }
+   },
+   "Marle": {
+    "level": 6,
+    "exp": 514,
+    "next_level_exp": 130,
+    "total_tp": 16,
+    "next_tech_tp": 41,
+    "current_hp": 96,
+    "max_hp": 120,
+    "base_max_hp": 120,
+    "current_mp": 20,
+    "max_mp": 22,
+    "stats": {
+     "baseline_power": 2,
+     "baseline_stamina": 6,
+     "baseline_hit": 8,
+     "baseline_evade": 6,
+     "baseline_magic": 8,
+     "baseline_magdef": 8,
+     "base_power": 3,
+     "base_stamina": 9,
+     "base_speed": 8,
+     "base_magic": 12,
+     "base_hit": 9,
+     "base_evade": 7,
+     "base_magdef": 16,
+     "current_power": 3,
+     "current_stamina": 9,
+     "current_speed": 8,
+     "current_magic": 12,
+     "current_hit": 11,
+     "current_evade": 7,
+     "current_magdef": 16,
+     "current_attack": 9,
+     "current_defense": 17
+    },
+    "equipment": {
+     "weapon": 17,
+     "helmet": 124,
+     "armor": 91,
+     "accessory": 150
+    }
+   },
+   "Lucca": {
+    "level": 7,
+    "exp": 670,
+    "next_level_exp": 250,
+    "total_tp": 78,
+    "next_tech_tp": 0,
+    "current_hp": 73,
+    "max_hp": 140,
+    "base_max_hp": 140,
+    "current_mp": 22,
+    "max_mp": 24,
+    "stats": {
+     "baseline_power": 2,
+     "baseline_stamina": 6,
+     "baseline_hit": 8,
+     "baseline_evade": 7,
+     "baseline_magic": 8,
+     "baseline_magdef": 7,
+     "base_power": 3,
+     "base_stamina": 10,
+     "base_speed": 6,
+     "base_magic": 14,
+     "base_hit": 10,
+     "base_evade": 8,
+     "base_magdef": 17,
+     "current_power": 3,
+     "current_stamina": 10,
+     "current_speed": 6,
+     "current_magic": 14,
+     "current_hit": 10,
+     "current_evade": 8,
+     "current_magdef": 17,
+     "current_attack": 10,
+     "current_defense": 23
+    },
+    "equipment": {
+     "weapon": 31,
+     "helmet": 124,
+     "armor": 92,
+     "accessory": 164
+    }
+   },
+   "Robo": {
+    "level": 10,
+    "exp": 1840,
+    "next_level_exp": 650,
+    "total_tp": 0,
+    "next_tech_tp": 5,
+    "current_hp": 235,
+    "max_hp": 235,
+    "base_max_hp": 235,
+    "current_mp": 24,
+    "max_mp": 24,
+    "stats": {
+     "baseline_power": 7,
+     "baseline_stamina": 10,
+     "baseline_hit": 7,
+     "baseline_evade": 7,
+     "baseline_magic": 3,
+     "baseline_magdef": 1,
+     "base_power": 21,
+     "base_stamina": 26,
+     "base_speed": 6,
+     "base_magic": 7,
+     "base_hit": 9,
+     "base_evade": 8,
+     "base_magdef": 12,
+     "current_power": 21,
+     "current_stamina": 28,
+     "current_speed": 6,
+     "current_magic": 7,
+     "current_hit": 9,
+     "current_evade": 8,
+     "current_magdef": 12,
+     "current_attack": 39,
+     "current_defense": 74
+    },
+    "equipment": {
+     "weapon": 46,
+     "helmet": 126,
+     "armor": 96,
+     "accessory": 152
+    }
+   },
+   "Frog": {
+    "level": 7,
+    "exp": 785,
+    "next_level_exp": 137,
+    "total_tp": 52,
+    "next_tech_tp": 0,
+    "current_hp": 65,
+    "max_hp": 152,
+    "base_max_hp": 152,
+    "current_mp": 3,
+    "max_mp": 21,
+    "stats": {
+     "baseline_power": 4,
+     "baseline_stamina": 8,
+     "baseline_hit": 8,
+     "baseline_evade": 8,
+     "baseline_magic": 6,
+     "baseline_magdef": 3,
+     "base_power": 11,
+     "base_stamina": 17,
+     "base_speed": 11,
+     "base_magic": 9,
+     "base_hit": 9,
+     "base_evade": 10,
+     "base_magdef": 12,
+     "current_power": 13,
+     "current_stamina": 17,
+     "current_speed": 11,
+     "current_magic": 9,
+     "current_hit": 9,
+     "current_evade": 10,
+     "current_magdef": 12,
+     "current_attack": 20,
+     "current_defense": 41
+    },
+    "equipment": {
+     "weapon": 59,
+     "helmet": 125,
+     "armor": 93,
+     "accessory": 151
+    }
+   },
+   "Ayla": {
+    "level": 18,
+    "exp": 11520,
+    "next_level_exp": 2050,
+    "total_tp": 0,
+    "next_tech_tp": 10,
+    "current_hp": 335,
+    "max_hp": 335,
+    "base_max_hp": 335,
+    "current_mp": 38,
+    "max_mp": 38,
+    "stats": {
+     "baseline_power": 10,
+     "baseline_stamina": 9,
+     "baseline_hit": 10,
+     "baseline_evade": 12,
+     "baseline_magic": 3,
+     "baseline_magdef": 1,
+     "base_power": 35,
+     "base_stamina": 38,
+     "base_speed": 13,
+     "base_magic": 8,
+     "base_hit": 22,
+     "base_evade": 25,
+     "base_magdef": 26,
+     "current_power": 39,
+     "current_stamina": 38,
+     "current_speed": 13,
+     "current_magic": 8,
+     "current_hit": 22,
+     "current_evade": 25,
+     "current_magdef": 26,
+     "current_attack": 76,
+     "current_defense": 103
+    },
+    "equipment": {
+     "weapon": 68,
+     "helmet": 129,
+     "armor": 98,
+     "accessory": 172
+    }
+   },
+   "Magus": {
+    "level": 37,
+    "exp": 97780,
+    "next_level_exp": 9200,
+    "total_tp": 400,
+    "next_tech_tp": 400,
+    "current_hp": 650,
+    "max_hp": 650,
+    "base_max_hp": 650,
+    "current_mp": 84,
+    "max_mp": 84,
+    "stats": {
+     "baseline_power": 8,
+     "baseline_stamina": 7,
+     "baseline_hit": 12,
+     "baseline_evade": 10,
+     "baseline_magic": 10,
+     "baseline_magdef": 9,
+     "base_power": 51,
+     "base_stamina": 43,
+     "base_speed": 12,
+     "base_magic": 50,
+     "base_hit": 20,
+     "base_evade": 33,
+     "base_magdef": 72,
+     "current_power": 51,
+     "current_stamina": 43,
+     "current_speed": 12,
+     "current_magic": 50,
+     "current_hit": 20,
+     "current_evade": 33,
+     "current_magdef": 72,
+     "current_attack": 134,
+     "current_defense": 148
+    },
+    "equipment": {
+     "weapon": 75,
+     "helmet": 135,
+     "armor": 111,
+     "accessory": 154
+    }
+   }
+  },
+  "techs": {
+   "counts": [
+    1,
+    1,
+    2,
+    2,
+    2,
+    0,
+    3
+   ],
+   "single_masks": [
+    128,
+    128,
+    192,
+    192,
+    192,
+    0,
+    224
+   ],
+   "dual_masks": [
+    128,
+    128,
+    0,
+    128,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "triple_masks": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "magic_access_mask": 0
+  },
+  "names": {
+   "Crono": "",
+   "Marle": "Marle",
+   "Lucca": "   ca",
+   "Robo": "Robo",
+   "Frog": "Frog",
+   "Ayla": "Ayla",
+   "Magus": "Magus"
+  },
+  "epoch_name": "Epoch",
+  "gold": 5382,
+  "save_count": 17,
+  "bag_counts": {
+   "1": 1,
+   "91": 1,
+   "189": 3,
+   "192": 5,
+   "199": 2,
+   "200": 1
+  },
+  "keys": [
+   214,
+   215
+  ],
+  "bag": [
+   [
+    214,
+    1
+   ],
+   [
+    189,
+    3
+   ],
+   [
+    192,
+    5
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    199,
+    2
+   ],
+   [
+    215,
+    1
+   ],
+   [
+    200,
+    1
+   ],
+   [
+    91,
+    1
+   ]
+  ],
+  "time": {
+   "seconds": 7024,
+   "snes_frames": 7
+  },
+  "template_owned": {
+   "silver_points": 5,
+   "party_active": [
+    "Crono",
+    "Lucca",
+    "Marle"
+   ],
+   "world": {
+    "map_id": 498
+   },
+   "position": {
+    "x": 27,
+    "y": 55
+   },
+   "event_0x1ee": "C1",
+   "events_sha_prefix": "7127bcab129fc305"
+  }
+ },
+ "legs": [
+  {
+   "leg": 1,
+   "conversion": "snes-to-ds",
+   "source": "native SNES 2300 A.D. world save (inputs/snes-native-start.srm)",
+   "template": "inputs/ds-native-start.sav slot 1",
+   "played_on": "ds",
+   "segment": "Lab 16 west Crater encounter; buy one Potion (10 G) from the Trann Dome entrance merchant",
+   "actions": [
+    {
+     "kind": "encounter",
+     "exp": 64,
+     "tp": 4,
+     "gold": 165,
+     "drops": {
+      "192": 1
+     }
+    },
+    {
+     "kind": "purchase",
+     "item": "189",
+     "price": 10
+    }
+   ],
+   "checkpoints": [
+    "converted output (offline)",
+    "immediate world save + freeze + fresh reload",
+    "final world save after the segment + freeze + fresh reload"
+   ],
+   "expected_conversion_output": {
+    "rule": "player ledger equals the previous leg's measured final save; save count unchanged; bag in this platform's declared order",
+    "save_count": 17,
+    "gold": 5382,
+    "bag": [
+     [
+      1,
+      1
+     ],
+     [
+      91,
+      1
+     ],
+     [
+      189,
+      3
+     ],
+     [
+      192,
+      5
+     ],
+     [
+      199,
+      2
+     ],
+     [
+      200,
+      1
+     ],
+     [
+      214,
+      1
+     ],
+     [
+      215,
+      1
+     ]
+    ]
+   },
+   "expected_immediate": {
+    "rule": "equals the converted output except save count +1 and play time",
+    "save_count": 18
+   },
+   "declared_deltas": {
+    "gold": 155,
+    "bag_counts": {
+     "189": 1,
+     "192": 1
+    },
+    "characters_after": {
+     "Crono": {
+      "exp": 746,
+      "next_level_exp": 174,
+      "total_tp": 94,
+      "next_tech_tp": 0
+     },
+     "Marle": {
+      "exp": 578,
+      "next_level_exp": 66,
+      "total_tp": 20,
+      "next_tech_tp": 37
+     },
+     "Lucca": {
+      "exp": 734,
+      "next_level_exp": 186,
+      "total_tp": 82
+     },
+     "Frog": {
+      "exp": 833,
+      "next_level_exp": 89
+     }
+    },
+    "events": [
+     "Crono learns technique 2 (single mask C0)"
+    ],
+    "save_count": 2
+   },
+   "predicted_final": {
+    "characters": {
+     "Crono": {
+      "level": 7,
+      "exp": 746,
+      "next_level_exp": 174,
+      "total_tp": 94,
+      "next_tech_tp": 0,
+      "current_hp": 102,
+      "max_hp": 148,
+      "base_max_hp": 148,
+      "current_mp": 18,
+      "max_mp": 20,
+      "stats": {
+       "baseline_power": 5,
+       "baseline_stamina": 8,
+       "baseline_hit": 8,
+       "baseline_evade": 8,
+       "baseline_magic": 5,
+       "baseline_magdef": 2,
+       "base_power": 13,
+       "base_stamina": 17,
+       "base_speed": 12,
+       "base_magic": 7,
+       "base_hit": 9,
+       "base_evade": 10,
+       "base_magdef": 11,
+       "current_power": 13,
+       "current_stamina": 17,
+       "current_speed": 13,
+       "current_magic": 7,
+       "current_hit": 9,
+       "current_evade": 10,
+       "current_magdef": 11,
+       "current_attack": 21,
+       "current_defense": 36
+      },
+      "equipment": {
+       "weapon": 2,
+       "helmet": 124,
+       "armor": 93,
+       "accessory": 149
+      }
+     },
+     "Marle": {
+      "level": 6,
+      "exp": 578,
+      "next_level_exp": 66,
+      "total_tp": 20,
+      "next_tech_tp": 37,
+      "current_hp": 96,
+      "max_hp": 120,
+      "base_max_hp": 120,
+      "current_mp": 20,
+      "max_mp": 22,
+      "stats": {
+       "baseline_power": 2,
+       "baseline_stamina": 6,
+       "baseline_hit": 8,
+       "baseline_evade": 6,
+       "baseline_magic": 8,
+       "baseline_magdef": 8,
+       "base_power": 3,
+       "base_stamina": 9,
+       "base_speed": 8,
+       "base_magic": 12,
+       "base_hit": 9,
+       "base_evade": 7,
+       "base_magdef": 16,
+       "current_power": 3,
+       "current_stamina": 9,
+       "current_speed": 8,
+       "current_magic": 12,
+       "current_hit": 11,
+       "current_evade": 7,
+       "current_magdef": 16,
+       "current_attack": 9,
+       "current_defense": 17
+      },
+      "equipment": {
+       "weapon": 17,
+       "helmet": 124,
+       "armor": 91,
+       "accessory": 150
+      }
+     },
+     "Lucca": {
+      "level": 7,
+      "exp": 734,
+      "next_level_exp": 186,
+      "total_tp": 82,
+      "next_tech_tp": 0,
+      "current_hp": 73,
+      "max_hp": 140,
+      "base_max_hp": 140,
+      "current_mp": 22,
+      "max_mp": 24,
+      "stats": {
+       "baseline_power": 2,
+       "baseline_stamina": 6,
+       "baseline_hit": 8,
+       "baseline_evade": 7,
+       "baseline_magic": 8,
+       "baseline_magdef": 7,
+       "base_power": 3,
+       "base_stamina": 10,
+       "base_speed": 6,
+       "base_magic": 14,
+       "base_hit": 10,
+       "base_evade": 8,
+       "base_magdef": 17,
+       "current_power": 3,
+       "current_stamina": 10,
+       "current_speed": 6,
+       "current_magic": 14,
+       "current_hit": 10,
+       "current_evade": 8,
+       "current_magdef": 17,
+       "current_attack": 10,
+       "current_defense": 23
+      },
+      "equipment": {
+       "weapon": 31,
+       "helmet": 124,
+       "armor": 92,
+       "accessory": 164
+      }
+     },
+     "Robo": {
+      "level": 10,
+      "exp": 1840,
+      "next_level_exp": 650,
+      "total_tp": 0,
+      "next_tech_tp": 5,
+      "current_hp": 235,
+      "max_hp": 235,
+      "base_max_hp": 235,
+      "current_mp": 24,
+      "max_mp": 24,
+      "stats": {
+       "baseline_power": 7,
+       "baseline_stamina": 10,
+       "baseline_hit": 7,
+       "baseline_evade": 7,
+       "baseline_magic": 3,
+       "baseline_magdef": 1,
+       "base_power": 21,
+       "base_stamina": 26,
+       "base_speed": 6,
+       "base_magic": 7,
+       "base_hit": 9,
+       "base_evade": 8,
+       "base_magdef": 12,
+       "current_power": 21,
+       "current_stamina": 28,
+       "current_speed": 6,
+       "current_magic": 7,
+       "current_hit": 9,
+       "current_evade": 8,
+       "current_magdef": 12,
+       "current_attack": 39,
+       "current_defense": 74
+      },
+      "equipment": {
+       "weapon": 46,
+       "helmet": 126,
+       "armor": 96,
+       "accessory": 152
+      }
+     },
+     "Frog": {
+      "level": 7,
+      "exp": 833,
+      "next_level_exp": 89,
+      "total_tp": 52,
+      "next_tech_tp": 0,
+      "current_hp": 65,
+      "max_hp": 152,
+      "base_max_hp": 152,
+      "current_mp": 3,
+      "max_mp": 21,
+      "stats": {
+       "baseline_power": 4,
+       "baseline_stamina": 8,
+       "baseline_hit": 8,
+       "baseline_evade": 8,
+       "baseline_magic": 6,
+       "baseline_magdef": 3,
+       "base_power": 11,
+       "base_stamina": 17,
+       "base_speed": 11,
+       "base_magic": 9,
+       "base_hit": 9,
+       "base_evade": 10,
+       "base_magdef": 12,
+       "current_power": 13,
+       "current_stamina": 17,
+       "current_speed": 11,
+       "current_magic": 9,
+       "current_hit": 9,
+       "current_evade": 10,
+       "current_magdef": 12,
+       "current_attack": 20,
+       "current_defense": 41
+      },
+      "equipment": {
+       "weapon": 59,
+       "helmet": 125,
+       "armor": 93,
+       "accessory": 151
+      }
+     },
+     "Ayla": {
+      "level": 18,
+      "exp": 11520,
+      "next_level_exp": 2050,
+      "total_tp": 0,
+      "next_tech_tp": 10,
+      "current_hp": 335,
+      "max_hp": 335,
+      "base_max_hp": 335,
+      "current_mp": 38,
+      "max_mp": 38,
+      "stats": {
+       "baseline_power": 10,
+       "baseline_stamina": 9,
+       "baseline_hit": 10,
+       "baseline_evade": 12,
+       "baseline_magic": 3,
+       "baseline_magdef": 1,
+       "base_power": 35,
+       "base_stamina": 38,
+       "base_speed": 13,
+       "base_magic": 8,
+       "base_hit": 22,
+       "base_evade": 25,
+       "base_magdef": 26,
+       "current_power": 39,
+       "current_stamina": 38,
+       "current_speed": 13,
+       "current_magic": 8,
+       "current_hit": 22,
+       "current_evade": 25,
+       "current_magdef": 26,
+       "current_attack": 76,
+       "current_defense": 103
+      },
+      "equipment": {
+       "weapon": 68,
+       "helmet": 129,
+       "armor": 98,
+       "accessory": 172
+      }
+     },
+     "Magus": {
+      "level": 37,
+      "exp": 97780,
+      "next_level_exp": 9200,
+      "total_tp": 400,
+      "next_tech_tp": 400,
+      "current_hp": 650,
+      "max_hp": 650,
+      "base_max_hp": 650,
+      "current_mp": 84,
+      "max_mp": 84,
+      "stats": {
+       "baseline_power": 8,
+       "baseline_stamina": 7,
+       "baseline_hit": 12,
+       "baseline_evade": 10,
+       "baseline_magic": 10,
+       "baseline_magdef": 9,
+       "base_power": 51,
+       "base_stamina": 43,
+       "base_speed": 12,
+       "base_magic": 50,
+       "base_hit": 20,
+       "base_evade": 33,
+       "base_magdef": 72,
+       "current_power": 51,
+       "current_stamina": 43,
+       "current_speed": 12,
+       "current_magic": 50,
+       "current_hit": 20,
+       "current_evade": 33,
+       "current_magdef": 72,
+       "current_attack": 134,
+       "current_defense": 148
+      },
+      "equipment": {
+       "weapon": 75,
+       "helmet": 135,
+       "armor": 111,
+       "accessory": 154
+      }
+     }
+    },
+    "techs": {
+     "counts": [
+      2,
+      1,
+      2,
+      2,
+      2,
+      0,
+      3
+     ],
+     "single_masks": [
+      192,
+      128,
+      192,
+      192,
+      192,
+      0,
+      224
+     ],
+     "dual_masks": [
+      128,
+      128,
+      0,
+      128,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "triple_masks": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "magic_access_mask": 0
+    },
+    "names": {
+     "Crono": "",
+     "Marle": "Marle",
+     "Lucca": "   ca",
+     "Robo": "Robo",
+     "Frog": "Frog",
+     "Ayla": "Ayla",
+     "Magus": "Magus"
+    },
+    "epoch_name": "Epoch",
+    "gold": 5537,
+    "save_count": 19,
+    "bag_counts": {
+     "1": 1,
+     "91": 1,
+     "189": 4,
+     "192": 6,
+     "199": 2,
+     "200": 1
+    },
+    "keys": [
+     214,
+     215
+    ],
+    "bag": [
+     [
+      1,
+      1
+     ],
+     [
+      91,
+      1
+     ],
+     [
+      189,
+      4
+     ],
+     [
+      192,
+      6
+     ],
+     [
+      199,
+      2
+     ],
+     [
+      200,
+      1
+     ],
+     [
+      214,
+      1
+     ],
+     [
+      215,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "leg": 2,
+   "conversion": "ds-to-snes",
+   "source": "leg 1 final game-written world save, frozen",
+   "template": "inputs/snes-allslots-template.srm slot 1",
+   "played_on": "snes",
+   "segment": "Lab 16 west Crater encounter; use one Tonic on Crono from the field menu",
+   "actions": [
+    {
+     "kind": "encounter",
+     "exp": 64,
+     "tp": 4,
+     "gold": 165,
+     "drops": {
+      "192": 1
+     }
+    },
+    {
+     "kind": "use",
+     "item": "189",
+     "target": "Crono",
+     "field": "current_hp",
+     "amount": 50
+    }
+   ],
+   "checkpoints": [
+    "converted output (offline)",
+    "immediate world save + freeze + fresh reload",
+    "final world save after the segment + freeze + fresh reload"
+   ],
+   "expected_conversion_output": {
+    "rule": "player ledger equals the previous leg's measured final save; save count unchanged; bag in this platform's declared order",
+    "save_count": 19,
+    "gold": 5537,
+    "bag": [
+     [
+      214,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      91,
+      1
+     ],
+     [
+      189,
+      4
+     ],
+     [
+      192,
+      6
+     ],
+     [
+      215,
+      1
+     ],
+     [
+      199,
+      2
+     ],
+     [
+      200,
+      1
+     ]
+    ]
+   },
+   "expected_immediate": {
+    "rule": "equals the converted output except save count +1 and play time",
+    "save_count": 20
+   },
+   "declared_deltas": {
+    "gold": 165,
+    "bag_counts": {
+     "189": -1,
+     "192": 1
+    },
+    "characters_after": {
+     "Crono": {
+      "exp": 810,
+      "next_level_exp": 110,
+      "total_tp": 98,
+      "current_hp": 148
+     },
+     "Marle": {
+      "exp": 642,
+      "next_level_exp": 2,
+      "total_tp": 24,
+      "next_tech_tp": 33
+     },
+     "Lucca": {
+      "exp": 798,
+      "next_level_exp": 122,
+      "total_tp": 86
+     },
+     "Frog": {
+      "exp": 881,
+      "next_level_exp": 41
+     }
+    },
+    "events": [
+     "Crono current_hp 102 -> 148 (cap 148)"
+    ],
+    "save_count": 2
+   },
+   "predicted_final": {
+    "characters": {
+     "Crono": {
+      "level": 7,
+      "exp": 810,
+      "next_level_exp": 110,
+      "total_tp": 98,
+      "next_tech_tp": 0,
+      "current_hp": 148,
+      "max_hp": 148,
+      "base_max_hp": 148,
+      "current_mp": 18,
+      "max_mp": 20,
+      "stats": {
+       "baseline_power": 5,
+       "baseline_stamina": 8,
+       "baseline_hit": 8,
+       "baseline_evade": 8,
+       "baseline_magic": 5,
+       "baseline_magdef": 2,
+       "base_power": 13,
+       "base_stamina": 17,
+       "base_speed": 12,
+       "base_magic": 7,
+       "base_hit": 9,
+       "base_evade": 10,
+       "base_magdef": 11,
+       "current_power": 13,
+       "current_stamina": 17,
+       "current_speed": 13,
+       "current_magic": 7,
+       "current_hit": 9,
+       "current_evade": 10,
+       "current_magdef": 11,
+       "current_attack": 21,
+       "current_defense": 36
+      },
+      "equipment": {
+       "weapon": 2,
+       "helmet": 124,
+       "armor": 93,
+       "accessory": 149
+      }
+     },
+     "Marle": {
+      "level": 6,
+      "exp": 642,
+      "next_level_exp": 2,
+      "total_tp": 24,
+      "next_tech_tp": 33,
+      "current_hp": 96,
+      "max_hp": 120,
+      "base_max_hp": 120,
+      "current_mp": 20,
+      "max_mp": 22,
+      "stats": {
+       "baseline_power": 2,
+       "baseline_stamina": 6,
+       "baseline_hit": 8,
+       "baseline_evade": 6,
+       "baseline_magic": 8,
+       "baseline_magdef": 8,
+       "base_power": 3,
+       "base_stamina": 9,
+       "base_speed": 8,
+       "base_magic": 12,
+       "base_hit": 9,
+       "base_evade": 7,
+       "base_magdef": 16,
+       "current_power": 3,
+       "current_stamina": 9,
+       "current_speed": 8,
+       "current_magic": 12,
+       "current_hit": 11,
+       "current_evade": 7,
+       "current_magdef": 16,
+       "current_attack": 9,
+       "current_defense": 17
+      },
+      "equipment": {
+       "weapon": 17,
+       "helmet": 124,
+       "armor": 91,
+       "accessory": 150
+      }
+     },
+     "Lucca": {
+      "level": 7,
+      "exp": 798,
+      "next_level_exp": 122,
+      "total_tp": 86,
+      "next_tech_tp": 0,
+      "current_hp": 73,
+      "max_hp": 140,
+      "base_max_hp": 140,
+      "current_mp": 22,
+      "max_mp": 24,
+      "stats": {
+       "baseline_power": 2,
+       "baseline_stamina": 6,
+       "baseline_hit": 8,
+       "baseline_evade": 7,
+       "baseline_magic": 8,
+       "baseline_magdef": 7,
+       "base_power": 3,
+       "base_stamina": 10,
+       "base_speed": 6,
+       "base_magic": 14,
+       "base_hit": 10,
+       "base_evade": 8,
+       "base_magdef": 17,
+       "current_power": 3,
+       "current_stamina": 10,
+       "current_speed": 6,
+       "current_magic": 14,
+       "current_hit": 10,
+       "current_evade": 8,
+       "current_magdef": 17,
+       "current_attack": 10,
+       "current_defense": 23
+      },
+      "equipment": {
+       "weapon": 31,
+       "helmet": 124,
+       "armor": 92,
+       "accessory": 164
+      }
+     },
+     "Robo": {
+      "level": 10,
+      "exp": 1840,
+      "next_level_exp": 650,
+      "total_tp": 0,
+      "next_tech_tp": 5,
+      "current_hp": 235,
+      "max_hp": 235,
+      "base_max_hp": 235,
+      "current_mp": 24,
+      "max_mp": 24,
+      "stats": {
+       "baseline_power": 7,
+       "baseline_stamina": 10,
+       "baseline_hit": 7,
+       "baseline_evade": 7,
+       "baseline_magic": 3,
+       "baseline_magdef": 1,
+       "base_power": 21,
+       "base_stamina": 26,
+       "base_speed": 6,
+       "base_magic": 7,
+       "base_hit": 9,
+       "base_evade": 8,
+       "base_magdef": 12,
+       "current_power": 21,
+       "current_stamina": 28,
+       "current_speed": 6,
+       "current_magic": 7,
+       "current_hit": 9,
+       "current_evade": 8,
+       "current_magdef": 12,
+       "current_attack": 39,
+       "current_defense": 74
+      },
+      "equipment": {
+       "weapon": 46,
+       "helmet": 126,
+       "armor": 96,
+       "accessory": 152
+      }
+     },
+     "Frog": {
+      "level": 7,
+      "exp": 881,
+      "next_level_exp": 41,
+      "total_tp": 52,
+      "next_tech_tp": 0,
+      "current_hp": 65,
+      "max_hp": 152,
+      "base_max_hp": 152,
+      "current_mp": 3,
+      "max_mp": 21,
+      "stats": {
+       "baseline_power": 4,
+       "baseline_stamina": 8,
+       "baseline_hit": 8,
+       "baseline_evade": 8,
+       "baseline_magic": 6,
+       "baseline_magdef": 3,
+       "base_power": 11,
+       "base_stamina": 17,
+       "base_speed": 11,
+       "base_magic": 9,
+       "base_hit": 9,
+       "base_evade": 10,
+       "base_magdef": 12,
+       "current_power": 13,
+       "current_stamina": 17,
+       "current_speed": 11,
+       "current_magic": 9,
+       "current_hit": 9,
+       "current_evade": 10,
+       "current_magdef": 12,
+       "current_attack": 20,
+       "current_defense": 41
+      },
+      "equipment": {
+       "weapon": 59,
+       "helmet": 125,
+       "armor": 93,
+       "accessory": 151
+      }
+     },
+     "Ayla": {
+      "level": 18,
+      "exp": 11520,
+      "next_level_exp": 2050,
+      "total_tp": 0,
+      "next_tech_tp": 10,
+      "current_hp": 335,
+      "max_hp": 335,
+      "base_max_hp": 335,
+      "current_mp": 38,
+      "max_mp": 38,
+      "stats": {
+       "baseline_power": 10,
+       "baseline_stamina": 9,
+       "baseline_hit": 10,
+       "baseline_evade": 12,
+       "baseline_magic": 3,
+       "baseline_magdef": 1,
+       "base_power": 35,
+       "base_stamina": 38,
+       "base_speed": 13,
+       "base_magic": 8,
+       "base_hit": 22,
+       "base_evade": 25,
+       "base_magdef": 26,
+       "current_power": 39,
+       "current_stamina": 38,
+       "current_speed": 13,
+       "current_magic": 8,
+       "current_hit": 22,
+       "current_evade": 25,
+       "current_magdef": 26,
+       "current_attack": 76,
+       "current_defense": 103
+      },
+      "equipment": {
+       "weapon": 68,
+       "helmet": 129,
+       "armor": 98,
+       "accessory": 172
+      }
+     },
+     "Magus": {
+      "level": 37,
+      "exp": 97780,
+      "next_level_exp": 9200,
+      "total_tp": 400,
+      "next_tech_tp": 400,
+      "current_hp": 650,
+      "max_hp": 650,
+      "base_max_hp": 650,
+      "current_mp": 84,
+      "max_mp": 84,
+      "stats": {
+       "baseline_power": 8,
+       "baseline_stamina": 7,
+       "baseline_hit": 12,
+       "baseline_evade": 10,
+       "baseline_magic": 10,
+       "baseline_magdef": 9,
+       "base_power": 51,
+       "base_stamina": 43,
+       "base_speed": 12,
+       "base_magic": 50,
+       "base_hit": 20,
+       "base_evade": 33,
+       "base_magdef": 72,
+       "current_power": 51,
+       "current_stamina": 43,
+       "current_speed": 12,
+       "current_magic": 50,
+       "current_hit": 20,
+       "current_evade": 33,
+       "current_magdef": 72,
+       "current_attack": 134,
+       "current_defense": 148
+      },
+      "equipment": {
+       "weapon": 75,
+       "helmet": 135,
+       "armor": 111,
+       "accessory": 154
+      }
+     }
+    },
+    "techs": {
+     "counts": [
+      2,
+      1,
+      2,
+      2,
+      2,
+      0,
+      3
+     ],
+     "single_masks": [
+      192,
+      128,
+      192,
+      192,
+      192,
+      0,
+      224
+     ],
+     "dual_masks": [
+      128,
+      128,
+      0,
+      128,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "triple_masks": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "magic_access_mask": 0
+    },
+    "names": {
+     "Crono": "",
+     "Marle": "Marle",
+     "Lucca": "   ca",
+     "Robo": "Robo",
+     "Frog": "Frog",
+     "Ayla": "Ayla",
+     "Magus": "Magus"
+    },
+    "epoch_name": "Epoch",
+    "gold": 5702,
+    "save_count": 21,
+    "bag_counts": {
+     "1": 1,
+     "91": 1,
+     "189": 3,
+     "192": 7,
+     "199": 2,
+     "200": 1
+    },
+    "keys": [
+     214,
+     215
+    ],
+    "bag": [
+     [
+      214,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      91,
+      1
+     ],
+     [
+      189,
+      3
+     ],
+     [
+      192,
+      7
+     ],
+     [
+      215,
+      1
+     ],
+     [
+      199,
+      2
+     ],
+     [
+      200,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "leg": 3,
+   "conversion": "snes-to-ds",
+   "source": "leg 2 final game-written world save, frozen",
+   "template": "inputs/ds-native-start.sav slot 1",
+   "played_on": "ds",
+   "segment": "Lab 16 west Crater encounter (Marle 6 -> 7, Frog 7 -> 8); use one Potion on Marle from the field menu",
+   "actions": [
+    {
+     "kind": "encounter",
+     "exp": 64,
+     "tp": 4,
+     "gold": 165,
+     "drops": {
+      "192": 1
+     }
+    },
+    {
+     "kind": "use",
+     "item": "189",
+     "target": "Marle",
+     "field": "current_hp",
+     "amount": 50
+    }
+   ],
+   "checkpoints": [
+    "converted output (offline)",
+    "immediate world save + freeze + fresh reload",
+    "final world save after the segment + freeze + fresh reload"
+   ],
+   "expected_conversion_output": {
+    "rule": "player ledger equals the previous leg's measured final save; save count unchanged; bag in this platform's declared order",
+    "save_count": 21,
+    "gold": 5702,
+    "bag": [
+     [
+      1,
+      1
+     ],
+     [
+      91,
+      1
+     ],
+     [
+      189,
+      3
+     ],
+     [
+      192,
+      7
+     ],
+     [
+      199,
+      2
+     ],
+     [
+      200,
+      1
+     ],
+     [
+      214,
+      1
+     ],
+     [
+      215,
+      1
+     ]
+    ]
+   },
+   "expected_immediate": {
+    "rule": "equals the converted output except save count +1 and play time",
+    "save_count": 22
+   },
+   "declared_deltas": {
+    "gold": 165,
+    "bag_counts": {
+     "189": -1,
+     "192": 1
+    },
+    "characters_after": {
+     "Crono": {
+      "exp": 874,
+      "next_level_exp": 46,
+      "total_tp": 102
+     },
+     "Marle": {
+      "level": 7,
+      "exp": 706,
+      "next_level_exp": 238,
+      "total_tp": 28,
+      "next_tech_tp": 29,
+      "current_hp": 131,
+      "max_hp": 131,
+      "current_mp": "<recorded>",
+      "max_mp": 24,
+      "stats": {
+       "base_stamina": 10,
+       "base_magic": 13,
+       "base_evade": 8,
+       "base_magdef": 18,
+       "current_stamina": 10,
+       "current_magic": 13,
+       "current_evade": 8,
+       "current_magdef": 18,
+       "current_defense": 18
+      }
+     },
+     "Lucca": {
+      "exp": 862,
+      "next_level_exp": 58,
+      "total_tp": 90
+     },
+     "Frog": {
+      "level": 8,
+      "exp": 929,
+      "next_level_exp": 393,
+      "current_hp": "<recorded>",
+      "max_hp": 164,
+      "current_mp": "<recorded>",
+      "max_mp": 23,
+      "stats": {
+       "base_power": 13,
+       "base_stamina": 19,
+       "base_hit": 10,
+       "base_magdef": 14,
+       "current_power": 15,
+       "current_stamina": 19,
+       "current_hit": 10,
+       "current_magdef": 14,
+       "current_attack": "<recorded>",
+       "current_defense": 43
+      }
+     }
+    },
+    "events": [
+     "Frog level 7 -> 8",
+     "Marle level 6 -> 7",
+     "Marle current_hp >= 96 -> 131 (cap)"
+    ],
+    "save_count": 2
+   },
+   "predicted_final": {
+    "characters": {
+     "Crono": {
+      "level": 7,
+      "exp": 874,
+      "next_level_exp": 46,
+      "total_tp": 102,
+      "next_tech_tp": 0,
+      "current_hp": 148,
+      "max_hp": 148,
+      "base_max_hp": 148,
+      "current_mp": 18,
+      "max_mp": 20,
+      "stats": {
+       "baseline_power": 5,
+       "baseline_stamina": 8,
+       "baseline_hit": 8,
+       "baseline_evade": 8,
+       "baseline_magic": 5,
+       "baseline_magdef": 2,
+       "base_power": 13,
+       "base_stamina": 17,
+       "base_speed": 12,
+       "base_magic": 7,
+       "base_hit": 9,
+       "base_evade": 10,
+       "base_magdef": 11,
+       "current_power": 13,
+       "current_stamina": 17,
+       "current_speed": 13,
+       "current_magic": 7,
+       "current_hit": 9,
+       "current_evade": 10,
+       "current_magdef": 11,
+       "current_attack": 21,
+       "current_defense": 36
+      },
+      "equipment": {
+       "weapon": 2,
+       "helmet": 124,
+       "armor": 93,
+       "accessory": 149
+      }
+     },
+     "Marle": {
+      "level": 7,
+      "exp": 706,
+      "next_level_exp": 238,
+      "total_tp": 28,
+      "next_tech_tp": 29,
+      "current_hp": 131,
+      "max_hp": 131,
+      "base_max_hp": 131,
+      "current_mp": "<recorded>",
+      "max_mp": 24,
+      "stats": {
+       "baseline_power": 2,
+       "baseline_stamina": 6,
+       "baseline_hit": 8,
+       "baseline_evade": 6,
+       "baseline_magic": 8,
+       "baseline_magdef": 8,
+       "base_power": 3,
+       "base_stamina": 10,
+       "base_speed": 8,
+       "base_magic": 13,
+       "base_hit": 9,
+       "base_evade": 8,
+       "base_magdef": 18,
+       "current_power": 3,
+       "current_stamina": 10,
+       "current_speed": 8,
+       "current_magic": 13,
+       "current_hit": 11,
+       "current_evade": 8,
+       "current_magdef": 18,
+       "current_attack": 9,
+       "current_defense": 18
+      },
+      "equipment": {
+       "weapon": 17,
+       "helmet": 124,
+       "armor": 91,
+       "accessory": 150
+      }
+     },
+     "Lucca": {
+      "level": 7,
+      "exp": 862,
+      "next_level_exp": 58,
+      "total_tp": 90,
+      "next_tech_tp": 0,
+      "current_hp": 73,
+      "max_hp": 140,
+      "base_max_hp": 140,
+      "current_mp": 22,
+      "max_mp": 24,
+      "stats": {
+       "baseline_power": 2,
+       "baseline_stamina": 6,
+       "baseline_hit": 8,
+       "baseline_evade": 7,
+       "baseline_magic": 8,
+       "baseline_magdef": 7,
+       "base_power": 3,
+       "base_stamina": 10,
+       "base_speed": 6,
+       "base_magic": 14,
+       "base_hit": 10,
+       "base_evade": 8,
+       "base_magdef": 17,
+       "current_power": 3,
+       "current_stamina": 10,
+       "current_speed": 6,
+       "current_magic": 14,
+       "current_hit": 10,
+       "current_evade": 8,
+       "current_magdef": 17,
+       "current_attack": 10,
+       "current_defense": 23
+      },
+      "equipment": {
+       "weapon": 31,
+       "helmet": 124,
+       "armor": 92,
+       "accessory": 164
+      }
+     },
+     "Robo": {
+      "level": 10,
+      "exp": 1840,
+      "next_level_exp": 650,
+      "total_tp": 0,
+      "next_tech_tp": 5,
+      "current_hp": 235,
+      "max_hp": 235,
+      "base_max_hp": 235,
+      "current_mp": 24,
+      "max_mp": 24,
+      "stats": {
+       "baseline_power": 7,
+       "baseline_stamina": 10,
+       "baseline_hit": 7,
+       "baseline_evade": 7,
+       "baseline_magic": 3,
+       "baseline_magdef": 1,
+       "base_power": 21,
+       "base_stamina": 26,
+       "base_speed": 6,
+       "base_magic": 7,
+       "base_hit": 9,
+       "base_evade": 8,
+       "base_magdef": 12,
+       "current_power": 21,
+       "current_stamina": 28,
+       "current_speed": 6,
+       "current_magic": 7,
+       "current_hit": 9,
+       "current_evade": 8,
+       "current_magdef": 12,
+       "current_attack": 39,
+       "current_defense": 74
+      },
+      "equipment": {
+       "weapon": 46,
+       "helmet": 126,
+       "armor": 96,
+       "accessory": 152
+      }
+     },
+     "Frog": {
+      "level": 8,
+      "exp": 929,
+      "next_level_exp": 393,
+      "total_tp": 52,
+      "next_tech_tp": 0,
+      "current_hp": "<recorded>",
+      "max_hp": 164,
+      "base_max_hp": 164,
+      "current_mp": "<recorded>",
+      "max_mp": 23,
+      "stats": {
+       "baseline_power": 4,
+       "baseline_stamina": 8,
+       "baseline_hit": 8,
+       "baseline_evade": 8,
+       "baseline_magic": 6,
+       "baseline_magdef": 3,
+       "base_power": 13,
+       "base_stamina": 19,
+       "base_speed": 11,
+       "base_magic": 9,
+       "base_hit": 10,
+       "base_evade": 10,
+       "base_magdef": 14,
+       "current_power": 15,
+       "current_stamina": 19,
+       "current_speed": 11,
+       "current_magic": 9,
+       "current_hit": 10,
+       "current_evade": 10,
+       "current_magdef": 14,
+       "current_attack": "<recorded>",
+       "current_defense": 43
+      },
+      "equipment": {
+       "weapon": 59,
+       "helmet": 125,
+       "armor": 93,
+       "accessory": 151
+      }
+     },
+     "Ayla": {
+      "level": 18,
+      "exp": 11520,
+      "next_level_exp": 2050,
+      "total_tp": 0,
+      "next_tech_tp": 10,
+      "current_hp": 335,
+      "max_hp": 335,
+      "base_max_hp": 335,
+      "current_mp": 38,
+      "max_mp": 38,
+      "stats": {
+       "baseline_power": 10,
+       "baseline_stamina": 9,
+       "baseline_hit": 10,
+       "baseline_evade": 12,
+       "baseline_magic": 3,
+       "baseline_magdef": 1,
+       "base_power": 35,
+       "base_stamina": 38,
+       "base_speed": 13,
+       "base_magic": 8,
+       "base_hit": 22,
+       "base_evade": 25,
+       "base_magdef": 26,
+       "current_power": 39,
+       "current_stamina": 38,
+       "current_speed": 13,
+       "current_magic": 8,
+       "current_hit": 22,
+       "current_evade": 25,
+       "current_magdef": 26,
+       "current_attack": 76,
+       "current_defense": 103
+      },
+      "equipment": {
+       "weapon": 68,
+       "helmet": 129,
+       "armor": 98,
+       "accessory": 172
+      }
+     },
+     "Magus": {
+      "level": 37,
+      "exp": 97780,
+      "next_level_exp": 9200,
+      "total_tp": 400,
+      "next_tech_tp": 400,
+      "current_hp": 650,
+      "max_hp": 650,
+      "base_max_hp": 650,
+      "current_mp": 84,
+      "max_mp": 84,
+      "stats": {
+       "baseline_power": 8,
+       "baseline_stamina": 7,
+       "baseline_hit": 12,
+       "baseline_evade": 10,
+       "baseline_magic": 10,
+       "baseline_magdef": 9,
+       "base_power": 51,
+       "base_stamina": 43,
+       "base_speed": 12,
+       "base_magic": 50,
+       "base_hit": 20,
+       "base_evade": 33,
+       "base_magdef": 72,
+       "current_power": 51,
+       "current_stamina": 43,
+       "current_speed": 12,
+       "current_magic": 50,
+       "current_hit": 20,
+       "current_evade": 33,
+       "current_magdef": 72,
+       "current_attack": 134,
+       "current_defense": 148
+      },
+      "equipment": {
+       "weapon": 75,
+       "helmet": 135,
+       "armor": 111,
+       "accessory": 154
+      }
+     }
+    },
+    "techs": {
+     "counts": [
+      2,
+      1,
+      2,
+      2,
+      2,
+      0,
+      3
+     ],
+     "single_masks": [
+      192,
+      128,
+      192,
+      192,
+      192,
+      0,
+      224
+     ],
+     "dual_masks": [
+      128,
+      128,
+      0,
+      128,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "triple_masks": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "magic_access_mask": 0
+    },
+    "names": {
+     "Crono": "",
+     "Marle": "Marle",
+     "Lucca": "   ca",
+     "Robo": "Robo",
+     "Frog": "Frog",
+     "Ayla": "Ayla",
+     "Magus": "Magus"
+    },
+    "epoch_name": "Epoch",
+    "gold": 5867,
+    "save_count": 23,
+    "bag_counts": {
+     "1": 1,
+     "91": 1,
+     "189": 2,
+     "192": 8,
+     "199": 2,
+     "200": 1
+    },
+    "keys": [
+     214,
+     215
+    ],
+    "bag": [
+     [
+      1,
+      1
+     ],
+     [
+      91,
+      1
+     ],
+     [
+      189,
+      2
+     ],
+     [
+      192,
+      8
+     ],
+     [
+      199,
+      2
+     ],
+     [
+      200,
+      1
+     ],
+     [
+      214,
+      1
+     ],
+     [
+      215,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "leg": 4,
+   "conversion": "ds-to-snes",
+   "source": "leg 3 final game-written world save, frozen",
+   "template": "inputs/snes-allslots-template.srm slot 1",
+   "played_on": "snes",
+   "segment": "Lab 16 west Crater encounter (Crono and Lucca 7 -> 8); buy one Tonic (10 G) from the Trann Dome entrance merchant",
+   "actions": [
+    {
+     "kind": "encounter",
+     "exp": 64,
+     "tp": 4,
+     "gold": 165,
+     "drops": {
+      "192": 1
+     }
+    },
+    {
+     "kind": "purchase",
+     "item": "189",
+     "price": 10
+    }
+   ],
+   "checkpoints": [
+    "converted output (offline)",
+    "immediate world save + freeze + fresh reload",
+    "final world save after the segment + freeze + fresh reload"
+   ],
+   "expected_conversion_output": {
+    "rule": "player ledger equals the previous leg's measured final save; save count unchanged; bag in this platform's declared order",
+    "save_count": 23,
+    "gold": 5867,
+    "bag": [
+     [
+      214,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      91,
+      1
+     ],
+     [
+      189,
+      2
+     ],
+     [
+      192,
+      8
+     ],
+     [
+      215,
+      1
+     ],
+     [
+      199,
+      2
+     ],
+     [
+      200,
+      1
+     ]
+    ]
+   },
+   "expected_immediate": {
+    "rule": "equals the converted output except save count +1 and play time",
+    "save_count": 24
+   },
+   "declared_deltas": {
+    "gold": 155,
+    "bag_counts": {
+     "189": 1,
+     "192": 1
+    },
+    "characters_after": {
+     "Crono": {
+      "level": 8,
+      "exp": 938,
+      "next_level_exp": 382,
+      "total_tp": 106,
+      "current_hp": "<recorded>",
+      "max_hp": 161,
+      "current_mp": "<recorded>",
+      "max_mp": 22,
+      "stats": {
+       "base_power": 14,
+       "base_stamina": 19,
+       "base_hit": 10,
+       "base_magdef": 13,
+       "current_power": 14,
+       "current_stamina": 19,
+       "current_hit": 10,
+       "current_magdef": 13,
+       "current_attack": 22,
+       "current_defense": 38
+      }
+     },
+     "Marle": {
+      "exp": 770,
+      "next_level_exp": 174,
+      "total_tp": 32,
+      "next_tech_tp": 25
+     },
+     "Lucca": {
+      "level": 8,
+      "exp": 926,
+      "next_level_exp": 394,
+      "total_tp": 94,
+      "current_hp": "<recorded>",
+      "max_hp": 153,
+      "current_mp": "<recorded>",
+      "max_mp": 26,
+      "stats": {
+       "base_stamina": 11,
+       "base_magic": 15,
+       "base_evade": 9,
+       "base_magdef": 18,
+       "current_stamina": 11,
+       "current_magic": 15,
+       "current_evade": 9,
+       "current_magdef": 18,
+       "current_defense": 24
+      }
+     },
+     "Frog": {
+      "exp": 977,
+      "next_level_exp": 345
+     }
+    },
+    "events": [
+     "Crono level 7 -> 8",
+     "Lucca level 7 -> 8"
+    ],
+    "save_count": 2
+   },
+   "predicted_final": {
+    "characters": {
+     "Crono": {
+      "level": 8,
+      "exp": 938,
+      "next_level_exp": 382,
+      "total_tp": 106,
+      "next_tech_tp": 0,
+      "current_hp": "<recorded>",
+      "max_hp": 161,
+      "base_max_hp": 161,
+      "current_mp": "<recorded>",
+      "max_mp": 22,
+      "stats": {
+       "baseline_power": 5,
+       "baseline_stamina": 8,
+       "baseline_hit": 8,
+       "baseline_evade": 8,
+       "baseline_magic": 5,
+       "baseline_magdef": 2,
+       "base_power": 14,
+       "base_stamina": 19,
+       "base_speed": 12,
+       "base_magic": 7,
+       "base_hit": 10,
+       "base_evade": 10,
+       "base_magdef": 13,
+       "current_power": 14,
+       "current_stamina": 19,
+       "current_speed": 13,
+       "current_magic": 7,
+       "current_hit": 10,
+       "current_evade": 10,
+       "current_magdef": 13,
+       "current_attack": 22,
+       "current_defense": 38
+      },
+      "equipment": {
+       "weapon": 2,
+       "helmet": 124,
+       "armor": 93,
+       "accessory": 149
+      }
+     },
+     "Marle": {
+      "level": 7,
+      "exp": 770,
+      "next_level_exp": 174,
+      "total_tp": 32,
+      "next_tech_tp": 25,
+      "current_hp": 131,
+      "max_hp": 131,
+      "base_max_hp": 131,
+      "current_mp": "<recorded>",
+      "max_mp": 24,
+      "stats": {
+       "baseline_power": 2,
+       "baseline_stamina": 6,
+       "baseline_hit": 8,
+       "baseline_evade": 6,
+       "baseline_magic": 8,
+       "baseline_magdef": 8,
+       "base_power": 3,
+       "base_stamina": 10,
+       "base_speed": 8,
+       "base_magic": 13,
+       "base_hit": 9,
+       "base_evade": 8,
+       "base_magdef": 18,
+       "current_power": 3,
+       "current_stamina": 10,
+       "current_speed": 8,
+       "current_magic": 13,
+       "current_hit": 11,
+       "current_evade": 8,
+       "current_magdef": 18,
+       "current_attack": 9,
+       "current_defense": 18
+      },
+      "equipment": {
+       "weapon": 17,
+       "helmet": 124,
+       "armor": 91,
+       "accessory": 150
+      }
+     },
+     "Lucca": {
+      "level": 8,
+      "exp": 926,
+      "next_level_exp": 394,
+      "total_tp": 94,
+      "next_tech_tp": 0,
+      "current_hp": "<recorded>",
+      "max_hp": 153,
+      "base_max_hp": 153,
+      "current_mp": "<recorded>",
+      "max_mp": 26,
+      "stats": {
+       "baseline_power": 2,
+       "baseline_stamina": 6,
+       "baseline_hit": 8,
+       "baseline_evade": 7,
+       "baseline_magic": 8,
+       "baseline_magdef": 7,
+       "base_power": 3,
+       "base_stamina": 11,
+       "base_speed": 6,
+       "base_magic": 15,
+       "base_hit": 10,
+       "base_evade": 9,
+       "base_magdef": 18,
+       "current_power": 3,
+       "current_stamina": 11,
+       "current_speed": 6,
+       "current_magic": 15,
+       "current_hit": 10,
+       "current_evade": 9,
+       "current_magdef": 18,
+       "current_attack": 10,
+       "current_defense": 24
+      },
+      "equipment": {
+       "weapon": 31,
+       "helmet": 124,
+       "armor": 92,
+       "accessory": 164
+      }
+     },
+     "Robo": {
+      "level": 10,
+      "exp": 1840,
+      "next_level_exp": 650,
+      "total_tp": 0,
+      "next_tech_tp": 5,
+      "current_hp": 235,
+      "max_hp": 235,
+      "base_max_hp": 235,
+      "current_mp": 24,
+      "max_mp": 24,
+      "stats": {
+       "baseline_power": 7,
+       "baseline_stamina": 10,
+       "baseline_hit": 7,
+       "baseline_evade": 7,
+       "baseline_magic": 3,
+       "baseline_magdef": 1,
+       "base_power": 21,
+       "base_stamina": 26,
+       "base_speed": 6,
+       "base_magic": 7,
+       "base_hit": 9,
+       "base_evade": 8,
+       "base_magdef": 12,
+       "current_power": 21,
+       "current_stamina": 28,
+       "current_speed": 6,
+       "current_magic": 7,
+       "current_hit": 9,
+       "current_evade": 8,
+       "current_magdef": 12,
+       "current_attack": 39,
+       "current_defense": 74
+      },
+      "equipment": {
+       "weapon": 46,
+       "helmet": 126,
+       "armor": 96,
+       "accessory": 152
+      }
+     },
+     "Frog": {
+      "level": 8,
+      "exp": 977,
+      "next_level_exp": 345,
+      "total_tp": 52,
+      "next_tech_tp": 0,
+      "current_hp": "<recorded>",
+      "max_hp": 164,
+      "base_max_hp": 164,
+      "current_mp": "<recorded>",
+      "max_mp": 23,
+      "stats": {
+       "baseline_power": 4,
+       "baseline_stamina": 8,
+       "baseline_hit": 8,
+       "baseline_evade": 8,
+       "baseline_magic": 6,
+       "baseline_magdef": 3,
+       "base_power": 13,
+       "base_stamina": 19,
+       "base_speed": 11,
+       "base_magic": 9,
+       "base_hit": 10,
+       "base_evade": 10,
+       "base_magdef": 14,
+       "current_power": 15,
+       "current_stamina": 19,
+       "current_speed": 11,
+       "current_magic": 9,
+       "current_hit": 10,
+       "current_evade": 10,
+       "current_magdef": 14,
+       "current_attack": "<recorded>",
+       "current_defense": 43
+      },
+      "equipment": {
+       "weapon": 59,
+       "helmet": 125,
+       "armor": 93,
+       "accessory": 151
+      }
+     },
+     "Ayla": {
+      "level": 18,
+      "exp": 11520,
+      "next_level_exp": 2050,
+      "total_tp": 0,
+      "next_tech_tp": 10,
+      "current_hp": 335,
+      "max_hp": 335,
+      "base_max_hp": 335,
+      "current_mp": 38,
+      "max_mp": 38,
+      "stats": {
+       "baseline_power": 10,
+       "baseline_stamina": 9,
+       "baseline_hit": 10,
+       "baseline_evade": 12,
+       "baseline_magic": 3,
+       "baseline_magdef": 1,
+       "base_power": 35,
+       "base_stamina": 38,
+       "base_speed": 13,
+       "base_magic": 8,
+       "base_hit": 22,
+       "base_evade": 25,
+       "base_magdef": 26,
+       "current_power": 39,
+       "current_stamina": 38,
+       "current_speed": 13,
+       "current_magic": 8,
+       "current_hit": 22,
+       "current_evade": 25,
+       "current_magdef": 26,
+       "current_attack": 76,
+       "current_defense": 103
+      },
+      "equipment": {
+       "weapon": 68,
+       "helmet": 129,
+       "armor": 98,
+       "accessory": 172
+      }
+     },
+     "Magus": {
+      "level": 37,
+      "exp": 97780,
+      "next_level_exp": 9200,
+      "total_tp": 400,
+      "next_tech_tp": 400,
+      "current_hp": 650,
+      "max_hp": 650,
+      "base_max_hp": 650,
+      "current_mp": 84,
+      "max_mp": 84,
+      "stats": {
+       "baseline_power": 8,
+       "baseline_stamina": 7,
+       "baseline_hit": 12,
+       "baseline_evade": 10,
+       "baseline_magic": 10,
+       "baseline_magdef": 9,
+       "base_power": 51,
+       "base_stamina": 43,
+       "base_speed": 12,
+       "base_magic": 50,
+       "base_hit": 20,
+       "base_evade": 33,
+       "base_magdef": 72,
+       "current_power": 51,
+       "current_stamina": 43,
+       "current_speed": 12,
+       "current_magic": 50,
+       "current_hit": 20,
+       "current_evade": 33,
+       "current_magdef": 72,
+       "current_attack": 134,
+       "current_defense": 148
+      },
+      "equipment": {
+       "weapon": 75,
+       "helmet": 135,
+       "armor": 111,
+       "accessory": 154
+      }
+     }
+    },
+    "techs": {
+     "counts": [
+      2,
+      1,
+      2,
+      2,
+      2,
+      0,
+      3
+     ],
+     "single_masks": [
+      192,
+      128,
+      192,
+      192,
+      192,
+      0,
+      224
+     ],
+     "dual_masks": [
+      128,
+      128,
+      0,
+      128,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "triple_masks": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "magic_access_mask": 0
+    },
+    "names": {
+     "Crono": "",
+     "Marle": "Marle",
+     "Lucca": "   ca",
+     "Robo": "Robo",
+     "Frog": "Frog",
+     "Ayla": "Ayla",
+     "Magus": "Magus"
+    },
+    "epoch_name": "Epoch",
+    "gold": 6022,
+    "save_count": 25,
+    "bag_counts": {
+     "1": 1,
+     "91": 1,
+     "189": 3,
+     "192": 9,
+     "199": 2,
+     "200": 1
+    },
+    "keys": [
+     214,
+     215
+    ],
+    "bag": [
+     [
+      214,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      91,
+      1
+     ],
+     [
+      189,
+      3
+     ],
+     [
+      192,
+      9
+     ],
+     [
+      215,
+      1
+     ],
+     [
+      199,
+      2
+     ],
+     [
+      200,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "leg": 5,
+   "conversion": "snes-to-ds",
+   "source": "leg 4 final game-written world save, frozen",
+   "template": "inputs/ds-native-start.sav slot 1",
+   "played_on": "ds",
+   "segment": "Lab 16 west Crater encounter; use one Ether on Crono from the field menu",
+   "actions": [
+    {
+     "kind": "encounter",
+     "exp": 64,
+     "tp": 4,
+     "gold": 165,
+     "drops": {
+      "192": 1
+     }
+    },
+    {
+     "kind": "use",
+     "item": "192",
+     "target": "Crono",
+     "field": "current_mp",
+     "amount": 10
+    }
+   ],
+   "checkpoints": [
+    "converted output (offline)",
+    "immediate world save + freeze + fresh reload",
+    "final world save after the segment + freeze + fresh reload"
+   ],
+   "expected_conversion_output": {
+    "rule": "player ledger equals the previous leg's measured final save; save count unchanged; bag in this platform's declared order",
+    "save_count": 25,
+    "gold": 6022,
+    "bag": [
+     [
+      1,
+      1
+     ],
+     [
+      91,
+      1
+     ],
+     [
+      189,
+      3
+     ],
+     [
+      192,
+      9
+     ],
+     [
+      199,
+      2
+     ],
+     [
+      200,
+      1
+     ],
+     [
+      214,
+      1
+     ],
+     [
+      215,
+      1
+     ]
+    ]
+   },
+   "expected_immediate": {
+    "rule": "equals the converted output except save count +1 and play time",
+    "save_count": 26
+   },
+   "declared_deltas": {
+    "gold": 165,
+    "bag_counts": {},
+    "characters_after": {
+     "Crono": {
+      "exp": 1002,
+      "next_level_exp": 318,
+      "total_tp": 110,
+      "current_mp": 22
+     },
+     "Marle": {
+      "exp": 834,
+      "next_level_exp": 110,
+      "total_tp": 36,
+      "next_tech_tp": 21
+     },
+     "Lucca": {
+      "exp": 990,
+      "next_level_exp": 330,
+      "total_tp": 98
+     },
+     "Frog": {
+      "exp": 1025,
+      "next_level_exp": 297
+     }
+    },
+    "events": [
+     "Crono current_mp >= 18 -> 22 (cap)"
+    ],
+    "save_count": 2
+   },
+   "predicted_final": {
+    "characters": {
+     "Crono": {
+      "level": 8,
+      "exp": 1002,
+      "next_level_exp": 318,
+      "total_tp": 110,
+      "next_tech_tp": 0,
+      "current_hp": "<recorded>",
+      "max_hp": 161,
+      "base_max_hp": 161,
+      "current_mp": 22,
+      "max_mp": 22,
+      "stats": {
+       "baseline_power": 5,
+       "baseline_stamina": 8,
+       "baseline_hit": 8,
+       "baseline_evade": 8,
+       "baseline_magic": 5,
+       "baseline_magdef": 2,
+       "base_power": 14,
+       "base_stamina": 19,
+       "base_speed": 12,
+       "base_magic": 7,
+       "base_hit": 10,
+       "base_evade": 10,
+       "base_magdef": 13,
+       "current_power": 14,
+       "current_stamina": 19,
+       "current_speed": 13,
+       "current_magic": 7,
+       "current_hit": 10,
+       "current_evade": 10,
+       "current_magdef": 13,
+       "current_attack": 22,
+       "current_defense": 38
+      },
+      "equipment": {
+       "weapon": 2,
+       "helmet": 124,
+       "armor": 93,
+       "accessory": 149
+      }
+     },
+     "Marle": {
+      "level": 7,
+      "exp": 834,
+      "next_level_exp": 110,
+      "total_tp": 36,
+      "next_tech_tp": 21,
+      "current_hp": 131,
+      "max_hp": 131,
+      "base_max_hp": 131,
+      "current_mp": "<recorded>",
+      "max_mp": 24,
+      "stats": {
+       "baseline_power": 2,
+       "baseline_stamina": 6,
+       "baseline_hit": 8,
+       "baseline_evade": 6,
+       "baseline_magic": 8,
+       "baseline_magdef": 8,
+       "base_power": 3,
+       "base_stamina": 10,
+       "base_speed": 8,
+       "base_magic": 13,
+       "base_hit": 9,
+       "base_evade": 8,
+       "base_magdef": 18,
+       "current_power": 3,
+       "current_stamina": 10,
+       "current_speed": 8,
+       "current_magic": 13,
+       "current_hit": 11,
+       "current_evade": 8,
+       "current_magdef": 18,
+       "current_attack": 9,
+       "current_defense": 18
+      },
+      "equipment": {
+       "weapon": 17,
+       "helmet": 124,
+       "armor": 91,
+       "accessory": 150
+      }
+     },
+     "Lucca": {
+      "level": 8,
+      "exp": 990,
+      "next_level_exp": 330,
+      "total_tp": 98,
+      "next_tech_tp": 0,
+      "current_hp": "<recorded>",
+      "max_hp": 153,
+      "base_max_hp": 153,
+      "current_mp": "<recorded>",
+      "max_mp": 26,
+      "stats": {
+       "baseline_power": 2,
+       "baseline_stamina": 6,
+       "baseline_hit": 8,
+       "baseline_evade": 7,
+       "baseline_magic": 8,
+       "baseline_magdef": 7,
+       "base_power": 3,
+       "base_stamina": 11,
+       "base_speed": 6,
+       "base_magic": 15,
+       "base_hit": 10,
+       "base_evade": 9,
+       "base_magdef": 18,
+       "current_power": 3,
+       "current_stamina": 11,
+       "current_speed": 6,
+       "current_magic": 15,
+       "current_hit": 10,
+       "current_evade": 9,
+       "current_magdef": 18,
+       "current_attack": 10,
+       "current_defense": 24
+      },
+      "equipment": {
+       "weapon": 31,
+       "helmet": 124,
+       "armor": 92,
+       "accessory": 164
+      }
+     },
+     "Robo": {
+      "level": 10,
+      "exp": 1840,
+      "next_level_exp": 650,
+      "total_tp": 0,
+      "next_tech_tp": 5,
+      "current_hp": 235,
+      "max_hp": 235,
+      "base_max_hp": 235,
+      "current_mp": 24,
+      "max_mp": 24,
+      "stats": {
+       "baseline_power": 7,
+       "baseline_stamina": 10,
+       "baseline_hit": 7,
+       "baseline_evade": 7,
+       "baseline_magic": 3,
+       "baseline_magdef": 1,
+       "base_power": 21,
+       "base_stamina": 26,
+       "base_speed": 6,
+       "base_magic": 7,
+       "base_hit": 9,
+       "base_evade": 8,
+       "base_magdef": 12,
+       "current_power": 21,
+       "current_stamina": 28,
+       "current_speed": 6,
+       "current_magic": 7,
+       "current_hit": 9,
+       "current_evade": 8,
+       "current_magdef": 12,
+       "current_attack": 39,
+       "current_defense": 74
+      },
+      "equipment": {
+       "weapon": 46,
+       "helmet": 126,
+       "armor": 96,
+       "accessory": 152
+      }
+     },
+     "Frog": {
+      "level": 8,
+      "exp": 1025,
+      "next_level_exp": 297,
+      "total_tp": 52,
+      "next_tech_tp": 0,
+      "current_hp": "<recorded>",
+      "max_hp": 164,
+      "base_max_hp": 164,
+      "current_mp": "<recorded>",
+      "max_mp": 23,
+      "stats": {
+       "baseline_power": 4,
+       "baseline_stamina": 8,
+       "baseline_hit": 8,
+       "baseline_evade": 8,
+       "baseline_magic": 6,
+       "baseline_magdef": 3,
+       "base_power": 13,
+       "base_stamina": 19,
+       "base_speed": 11,
+       "base_magic": 9,
+       "base_hit": 10,
+       "base_evade": 10,
+       "base_magdef": 14,
+       "current_power": 15,
+       "current_stamina": 19,
+       "current_speed": 11,
+       "current_magic": 9,
+       "current_hit": 10,
+       "current_evade": 10,
+       "current_magdef": 14,
+       "current_attack": "<recorded>",
+       "current_defense": 43
+      },
+      "equipment": {
+       "weapon": 59,
+       "helmet": 125,
+       "armor": 93,
+       "accessory": 151
+      }
+     },
+     "Ayla": {
+      "level": 18,
+      "exp": 11520,
+      "next_level_exp": 2050,
+      "total_tp": 0,
+      "next_tech_tp": 10,
+      "current_hp": 335,
+      "max_hp": 335,
+      "base_max_hp": 335,
+      "current_mp": 38,
+      "max_mp": 38,
+      "stats": {
+       "baseline_power": 10,
+       "baseline_stamina": 9,
+       "baseline_hit": 10,
+       "baseline_evade": 12,
+       "baseline_magic": 3,
+       "baseline_magdef": 1,
+       "base_power": 35,
+       "base_stamina": 38,
+       "base_speed": 13,
+       "base_magic": 8,
+       "base_hit": 22,
+       "base_evade": 25,
+       "base_magdef": 26,
+       "current_power": 39,
+       "current_stamina": 38,
+       "current_speed": 13,
+       "current_magic": 8,
+       "current_hit": 22,
+       "current_evade": 25,
+       "current_magdef": 26,
+       "current_attack": 76,
+       "current_defense": 103
+      },
+      "equipment": {
+       "weapon": 68,
+       "helmet": 129,
+       "armor": 98,
+       "accessory": 172
+      }
+     },
+     "Magus": {
+      "level": 37,
+      "exp": 97780,
+      "next_level_exp": 9200,
+      "total_tp": 400,
+      "next_tech_tp": 400,
+      "current_hp": 650,
+      "max_hp": 650,
+      "base_max_hp": 650,
+      "current_mp": 84,
+      "max_mp": 84,
+      "stats": {
+       "baseline_power": 8,
+       "baseline_stamina": 7,
+       "baseline_hit": 12,
+       "baseline_evade": 10,
+       "baseline_magic": 10,
+       "baseline_magdef": 9,
+       "base_power": 51,
+       "base_stamina": 43,
+       "base_speed": 12,
+       "base_magic": 50,
+       "base_hit": 20,
+       "base_evade": 33,
+       "base_magdef": 72,
+       "current_power": 51,
+       "current_stamina": 43,
+       "current_speed": 12,
+       "current_magic": 50,
+       "current_hit": 20,
+       "current_evade": 33,
+       "current_magdef": 72,
+       "current_attack": 134,
+       "current_defense": 148
+      },
+      "equipment": {
+       "weapon": 75,
+       "helmet": 135,
+       "armor": 111,
+       "accessory": 154
+      }
+     }
+    },
+    "techs": {
+     "counts": [
+      2,
+      1,
+      2,
+      2,
+      2,
+      0,
+      3
+     ],
+     "single_masks": [
+      192,
+      128,
+      192,
+      192,
+      192,
+      0,
+      224
+     ],
+     "dual_masks": [
+      128,
+      128,
+      0,
+      128,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "triple_masks": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "magic_access_mask": 0
+    },
+    "names": {
+     "Crono": "",
+     "Marle": "Marle",
+     "Lucca": "   ca",
+     "Robo": "Robo",
+     "Frog": "Frog",
+     "Ayla": "Ayla",
+     "Magus": "Magus"
+    },
+    "epoch_name": "Epoch",
+    "gold": 6187,
+    "save_count": 27,
+    "bag_counts": {
+     "1": 1,
+     "91": 1,
+     "189": 3,
+     "192": 9,
+     "199": 2,
+     "200": 1
+    },
+    "keys": [
+     214,
+     215
+    ],
+    "bag": [
+     [
+      1,
+      1
+     ],
+     [
+      91,
+      1
+     ],
+     [
+      189,
+      3
+     ],
+     [
+      192,
+      9
+     ],
+     [
+      199,
+      2
+     ],
+     [
+      200,
+      1
+     ],
+     [
+      214,
+      1
+     ],
+     [
+      215,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "leg": 6,
+   "conversion": "ds-to-snes",
+   "source": "leg 5 final game-written world save, frozen",
+   "template": "inputs/snes-allslots-template.srm slot 1",
+   "played_on": "snes",
+   "segment": "Lab 16 west Crater encounter; use one Tonic on Lucca from the field menu",
+   "actions": [
+    {
+     "kind": "encounter",
+     "exp": 64,
+     "tp": 4,
+     "gold": 165,
+     "drops": {
+      "192": 1
+     }
+    },
+    {
+     "kind": "use",
+     "item": "189",
+     "target": "Lucca",
+     "field": "current_hp",
+     "amount": 50
+    }
+   ],
+   "checkpoints": [
+    "converted output (offline)",
+    "immediate world save + freeze + fresh reload",
+    "final world save after the segment + freeze + fresh reload"
+   ],
+   "expected_conversion_output": {
+    "rule": "player ledger equals the previous leg's measured final save; save count unchanged; bag in this platform's declared order",
+    "save_count": 27,
+    "gold": 6187,
+    "bag": [
+     [
+      214,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      91,
+      1
+     ],
+     [
+      189,
+      3
+     ],
+     [
+      192,
+      9
+     ],
+     [
+      215,
+      1
+     ],
+     [
+      199,
+      2
+     ],
+     [
+      200,
+      1
+     ]
+    ]
+   },
+   "expected_immediate": {
+    "rule": "equals the converted output except save count +1 and play time",
+    "save_count": 28
+   },
+   "declared_deltas": {
+    "gold": 165,
+    "bag_counts": {
+     "189": -1,
+     "192": 1
+    },
+    "characters_after": {
+     "Crono": {
+      "exp": 1066,
+      "next_level_exp": 254,
+      "total_tp": 114
+     },
+     "Marle": {
+      "exp": 898,
+      "next_level_exp": 46,
+      "total_tp": 40,
+      "next_tech_tp": 17
+     },
+     "Lucca": {
+      "exp": 1054,
+      "next_level_exp": 266,
+      "total_tp": 102
+     },
+     "Frog": {
+      "exp": 1073,
+      "next_level_exp": 249
+     }
+    },
+    "events": [],
+    "save_count": 2
+   },
+   "predicted_final": {
+    "characters": {
+     "Crono": {
+      "level": 8,
+      "exp": 1066,
+      "next_level_exp": 254,
+      "total_tp": 114,
+      "next_tech_tp": 0,
+      "current_hp": "<recorded>",
+      "max_hp": 161,
+      "base_max_hp": 161,
+      "current_mp": 22,
+      "max_mp": 22,
+      "stats": {
+       "baseline_power": 5,
+       "baseline_stamina": 8,
+       "baseline_hit": 8,
+       "baseline_evade": 8,
+       "baseline_magic": 5,
+       "baseline_magdef": 2,
+       "base_power": 14,
+       "base_stamina": 19,
+       "base_speed": 12,
+       "base_magic": 7,
+       "base_hit": 10,
+       "base_evade": 10,
+       "base_magdef": 13,
+       "current_power": 14,
+       "current_stamina": 19,
+       "current_speed": 13,
+       "current_magic": 7,
+       "current_hit": 10,
+       "current_evade": 10,
+       "current_magdef": 13,
+       "current_attack": 22,
+       "current_defense": 38
+      },
+      "equipment": {
+       "weapon": 2,
+       "helmet": 124,
+       "armor": 93,
+       "accessory": 149
+      }
+     },
+     "Marle": {
+      "level": 7,
+      "exp": 898,
+      "next_level_exp": 46,
+      "total_tp": 40,
+      "next_tech_tp": 17,
+      "current_hp": 131,
+      "max_hp": 131,
+      "base_max_hp": 131,
+      "current_mp": "<recorded>",
+      "max_mp": 24,
+      "stats": {
+       "baseline_power": 2,
+       "baseline_stamina": 6,
+       "baseline_hit": 8,
+       "baseline_evade": 6,
+       "baseline_magic": 8,
+       "baseline_magdef": 8,
+       "base_power": 3,
+       "base_stamina": 10,
+       "base_speed": 8,
+       "base_magic": 13,
+       "base_hit": 9,
+       "base_evade": 8,
+       "base_magdef": 18,
+       "current_power": 3,
+       "current_stamina": 10,
+       "current_speed": 8,
+       "current_magic": 13,
+       "current_hit": 11,
+       "current_evade": 8,
+       "current_magdef": 18,
+       "current_attack": 9,
+       "current_defense": 18
+      },
+      "equipment": {
+       "weapon": 17,
+       "helmet": 124,
+       "armor": 91,
+       "accessory": 150
+      }
+     },
+     "Lucca": {
+      "level": 8,
+      "exp": 1054,
+      "next_level_exp": 266,
+      "total_tp": 102,
+      "next_tech_tp": 0,
+      "current_hp": "<recorded>",
+      "max_hp": 153,
+      "base_max_hp": 153,
+      "current_mp": "<recorded>",
+      "max_mp": 26,
+      "stats": {
+       "baseline_power": 2,
+       "baseline_stamina": 6,
+       "baseline_hit": 8,
+       "baseline_evade": 7,
+       "baseline_magic": 8,
+       "baseline_magdef": 7,
+       "base_power": 3,
+       "base_stamina": 11,
+       "base_speed": 6,
+       "base_magic": 15,
+       "base_hit": 10,
+       "base_evade": 9,
+       "base_magdef": 18,
+       "current_power": 3,
+       "current_stamina": 11,
+       "current_speed": 6,
+       "current_magic": 15,
+       "current_hit": 10,
+       "current_evade": 9,
+       "current_magdef": 18,
+       "current_attack": 10,
+       "current_defense": 24
+      },
+      "equipment": {
+       "weapon": 31,
+       "helmet": 124,
+       "armor": 92,
+       "accessory": 164
+      }
+     },
+     "Robo": {
+      "level": 10,
+      "exp": 1840,
+      "next_level_exp": 650,
+      "total_tp": 0,
+      "next_tech_tp": 5,
+      "current_hp": 235,
+      "max_hp": 235,
+      "base_max_hp": 235,
+      "current_mp": 24,
+      "max_mp": 24,
+      "stats": {
+       "baseline_power": 7,
+       "baseline_stamina": 10,
+       "baseline_hit": 7,
+       "baseline_evade": 7,
+       "baseline_magic": 3,
+       "baseline_magdef": 1,
+       "base_power": 21,
+       "base_stamina": 26,
+       "base_speed": 6,
+       "base_magic": 7,
+       "base_hit": 9,
+       "base_evade": 8,
+       "base_magdef": 12,
+       "current_power": 21,
+       "current_stamina": 28,
+       "current_speed": 6,
+       "current_magic": 7,
+       "current_hit": 9,
+       "current_evade": 8,
+       "current_magdef": 12,
+       "current_attack": 39,
+       "current_defense": 74
+      },
+      "equipment": {
+       "weapon": 46,
+       "helmet": 126,
+       "armor": 96,
+       "accessory": 152
+      }
+     },
+     "Frog": {
+      "level": 8,
+      "exp": 1073,
+      "next_level_exp": 249,
+      "total_tp": 52,
+      "next_tech_tp": 0,
+      "current_hp": "<recorded>",
+      "max_hp": 164,
+      "base_max_hp": 164,
+      "current_mp": "<recorded>",
+      "max_mp": 23,
+      "stats": {
+       "baseline_power": 4,
+       "baseline_stamina": 8,
+       "baseline_hit": 8,
+       "baseline_evade": 8,
+       "baseline_magic": 6,
+       "baseline_magdef": 3,
+       "base_power": 13,
+       "base_stamina": 19,
+       "base_speed": 11,
+       "base_magic": 9,
+       "base_hit": 10,
+       "base_evade": 10,
+       "base_magdef": 14,
+       "current_power": 15,
+       "current_stamina": 19,
+       "current_speed": 11,
+       "current_magic": 9,
+       "current_hit": 10,
+       "current_evade": 10,
+       "current_magdef": 14,
+       "current_attack": "<recorded>",
+       "current_defense": 43
+      },
+      "equipment": {
+       "weapon": 59,
+       "helmet": 125,
+       "armor": 93,
+       "accessory": 151
+      }
+     },
+     "Ayla": {
+      "level": 18,
+      "exp": 11520,
+      "next_level_exp": 2050,
+      "total_tp": 0,
+      "next_tech_tp": 10,
+      "current_hp": 335,
+      "max_hp": 335,
+      "base_max_hp": 335,
+      "current_mp": 38,
+      "max_mp": 38,
+      "stats": {
+       "baseline_power": 10,
+       "baseline_stamina": 9,
+       "baseline_hit": 10,
+       "baseline_evade": 12,
+       "baseline_magic": 3,
+       "baseline_magdef": 1,
+       "base_power": 35,
+       "base_stamina": 38,
+       "base_speed": 13,
+       "base_magic": 8,
+       "base_hit": 22,
+       "base_evade": 25,
+       "base_magdef": 26,
+       "current_power": 39,
+       "current_stamina": 38,
+       "current_speed": 13,
+       "current_magic": 8,
+       "current_hit": 22,
+       "current_evade": 25,
+       "current_magdef": 26,
+       "current_attack": 76,
+       "current_defense": 103
+      },
+      "equipment": {
+       "weapon": 68,
+       "helmet": 129,
+       "armor": 98,
+       "accessory": 172
+      }
+     },
+     "Magus": {
+      "level": 37,
+      "exp": 97780,
+      "next_level_exp": 9200,
+      "total_tp": 400,
+      "next_tech_tp": 400,
+      "current_hp": 650,
+      "max_hp": 650,
+      "base_max_hp": 650,
+      "current_mp": 84,
+      "max_mp": 84,
+      "stats": {
+       "baseline_power": 8,
+       "baseline_stamina": 7,
+       "baseline_hit": 12,
+       "baseline_evade": 10,
+       "baseline_magic": 10,
+       "baseline_magdef": 9,
+       "base_power": 51,
+       "base_stamina": 43,
+       "base_speed": 12,
+       "base_magic": 50,
+       "base_hit": 20,
+       "base_evade": 33,
+       "base_magdef": 72,
+       "current_power": 51,
+       "current_stamina": 43,
+       "current_speed": 12,
+       "current_magic": 50,
+       "current_hit": 20,
+       "current_evade": 33,
+       "current_magdef": 72,
+       "current_attack": 134,
+       "current_defense": 148
+      },
+      "equipment": {
+       "weapon": 75,
+       "helmet": 135,
+       "armor": 111,
+       "accessory": 154
+      }
+     }
+    },
+    "techs": {
+     "counts": [
+      2,
+      1,
+      2,
+      2,
+      2,
+      0,
+      3
+     ],
+     "single_masks": [
+      192,
+      128,
+      192,
+      192,
+      192,
+      0,
+      224
+     ],
+     "dual_masks": [
+      128,
+      128,
+      0,
+      128,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "triple_masks": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "magic_access_mask": 0
+    },
+    "names": {
+     "Crono": "",
+     "Marle": "Marle",
+     "Lucca": "   ca",
+     "Robo": "Robo",
+     "Frog": "Frog",
+     "Ayla": "Ayla",
+     "Magus": "Magus"
+    },
+    "epoch_name": "Epoch",
+    "gold": 6352,
+    "save_count": 29,
+    "bag_counts": {
+     "1": 1,
+     "91": 1,
+     "189": 2,
+     "192": 10,
+     "199": 2,
+     "200": 1
+    },
+    "keys": [
+     214,
+     215
+    ],
+    "bag": [
+     [
+      214,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      91,
+      1
+     ],
+     [
+      189,
+      2
+     ],
+     [
+      192,
+      10
+     ],
+     [
+      215,
+      1
+     ],
+     [
+      199,
+      2
+     ],
+     [
+      200,
+      1
+     ]
+    ]
+   }
+  }
+ ],
+ "not_claimed": [
+  "damage, drop probability, turn order",
+  "reserve-member EXP formula",
+  "story, events, location, keys or availability transport",
+  "exact play-time increments"
+ ]
+}

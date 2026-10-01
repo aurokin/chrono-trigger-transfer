@@ -1,0 +1,1610 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "hp-accessory-snes-n1",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/hp-accessory-20261001/inputs/snes-native-start.srm",
+        "sha256": "1be3030e52cc2da7c88500c0f921fa99c8b8d38e69cae1deee5ce9ec02f36c42",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n1/captures/boot-0/location.bin",
+            "sha256": "1f806f34a32309054f5eef0cc915ced12de5eb5385fa185911b287af22f21f61"
+          },
+          "expected_differences": [
+            {
+              "offset": 12,
+              "saved": 60,
+              "runtime": 59
+            },
+            {
+              "offset": 13,
+              "saved": 2,
+              "runtime": 10
+            },
+            {
+              "offset": 14,
+              "saved": 1,
+              "runtime": 2
+            }
+          ]
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n1/captures/boot-0/inventory.bin",
+            "sha256": "c4a0bf7ff2c851752355fd1abb4528ffaa65ad7b869ff2419388e09d854cddcb"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n1/captures/boot-0/characters.bin",
+            "sha256": "45574aeb8f844a436addbf7f998ec0efa722a41d65b28fdcc99e231df0020bc5"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n1/captures/boot-0/roster.bin",
+            "sha256": "58cc3d6594115120495d8aa186c5297aa60f7c4066533ca53564539c84302b30"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n1/captures/boot-0/joined.bin",
+            "sha256": "e596a8e5c49dd20a79bd0c1a7dd190a674507d1129785746fcc1c5e64cd8416c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n1/captures/boot-0/events.bin",
+            "sha256": "76a61dbe865ae53445a420ac5655bf3bc78fd2356effa490f9f96310172e09a2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n1/captures/boot-0/gold.bin",
+            "sha256": "cfd18b75d3b5a6826d8c1ca601731490715a22d53d05e4ba0a8cf04c0d7c724e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n1/captures/boot-0/names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n1/captures/boot-0/techs.bin",
+            "sha256": "d957172b9398e2bd63bf9e38ea82f39d90a90bca88a058548690316b9ad492ff"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n1/captures/boot-0/save_count.bin",
+            "sha256": "1f18d650d205d71d934c3646ff5fac1c096ba52eba4cf758b865364f4167d3cd"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "initial load of the campaign silver-earring save",
+        "session": "local-data/runtime-probe/hp-accessory-20261001/snes-n1",
+        "parent": null,
+        "location_note": "Location triples are fixture-specific observations, not normalization rules: the save was made after re-entering the 0x95 save-point room, so the saved tuple is the room-entry tuple and the reloaded tuple is the standing position. Open finding."
+      }
+    },
+    {
+      "id": "hp-accessory-snes-n2",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n1/frozen/pre.srm",
+        "sha256": "1c5679c540f5c56629176e2495f556fb02d5aaf79113fca11772b370457975c0",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n2/captures/boot-0/location.bin",
+            "sha256": "3531f97054f7df590a7855d61cfd4d52fdfa2a74634749d862a3177e38dbcb1b"
+          },
+          "expected_differences": [
+            {
+              "offset": 12,
+              "saved": 60,
+              "runtime": 59
+            },
+            {
+              "offset": 13,
+              "saved": 2,
+              "runtime": 10
+            }
+          ]
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n2/captures/boot-0/inventory.bin",
+            "sha256": "cf4a7f1d0d401e85395b247df4746deceea9a9c9133edb6129b1151ac1857ca6"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n2/captures/boot-0/characters.bin",
+            "sha256": "efbe9fea0e7e3c0d047e449ce920f956bd4adab8b6637a48daf8f67e47704794"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n2/captures/boot-0/roster.bin",
+            "sha256": "58cc3d6594115120495d8aa186c5297aa60f7c4066533ca53564539c84302b30"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n2/captures/boot-0/joined.bin",
+            "sha256": "e596a8e5c49dd20a79bd0c1a7dd190a674507d1129785746fcc1c5e64cd8416c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n2/captures/boot-0/events.bin",
+            "sha256": "76a61dbe865ae53445a420ac5655bf3bc78fd2356effa490f9f96310172e09a2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n2/captures/boot-0/gold.bin",
+            "sha256": "99b7ecd87d55fb961255806ea2975c7f3207fe4c9d3caa430f3839a8f0c54fd4"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n2/captures/boot-0/names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n2/captures/boot-0/techs.bin",
+            "sha256": "c27c031c9caa1489dd5c6d5c375d8e24db2dee3213387a7a6bf740861aee202f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n2/captures/boot-0/save_count.bin",
+            "sha256": "9652595f37edd08c51dfa26567e6cd76e6fa2709c3e578478ca398d316837a7a"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/hp-accessory-20261001/snes-n2",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/hp-accessory-20261001/snes-n1",
+          "frozen": "pre",
+          "sha256": "1c5679c540f5c56629176e2495f556fb02d5aaf79113fca11772b370457975c0"
+        },
+        "location_note": "Location triples are fixture-specific observations, not normalization rules: the save was made after re-entering the 0x95 save-point room, so the saved tuple is the room-entry tuple and the reloaded tuple is the standing position. Open finding."
+      }
+    },
+    {
+      "id": "hp-accessory-snes-n3",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n2/frozen/equip.srm",
+        "sha256": "a85f6cf29a525cbf1607ec7f4ab69bb28ddaadac7bf927c4d5515844580ebea2",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n3/captures/boot-0/location.bin",
+            "sha256": "3531f97054f7df590a7855d61cfd4d52fdfa2a74634749d862a3177e38dbcb1b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n3/captures/boot-0/inventory.bin",
+            "sha256": "b2ea7b9c34cd6f3769e3bc66773c8a9fcbd0646b8278e2e6ede12f842942da66"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n3/captures/boot-0/characters.bin",
+            "sha256": "a08dccd339cb7a8aa0830c7151bbe459527522bf5c7d63c9fb915531b35a8c38"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n3/captures/boot-0/roster.bin",
+            "sha256": "58cc3d6594115120495d8aa186c5297aa60f7c4066533ca53564539c84302b30"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n3/captures/boot-0/joined.bin",
+            "sha256": "e596a8e5c49dd20a79bd0c1a7dd190a674507d1129785746fcc1c5e64cd8416c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n3/captures/boot-0/events.bin",
+            "sha256": "76a61dbe865ae53445a420ac5655bf3bc78fd2356effa490f9f96310172e09a2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n3/captures/boot-0/gold.bin",
+            "sha256": "99b7ecd87d55fb961255806ea2975c7f3207fe4c9d3caa430f3839a8f0c54fd4"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n3/captures/boot-0/names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n3/captures/boot-0/techs.bin",
+            "sha256": "c27c031c9caa1489dd5c6d5c375d8e24db2dee3213387a7a6bf740861aee202f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n3/captures/boot-0/save_count.bin",
+            "sha256": "ffe679bb831c95b67dc17819c63c5090d221aac6f4c7bf530f594ab43d21fa1e"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/hp-accessory-20261001/snes-n3",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/hp-accessory-20261001/snes-n2",
+          "frozen": "equip",
+          "sha256": "a85f6cf29a525cbf1607ec7f4ab69bb28ddaadac7bf927c4d5515844580ebea2"
+        }
+      }
+    },
+    {
+      "id": "hp-accessory-snes-n4",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n3/frozen/healed.srm",
+        "sha256": "6bf21d49c1c7440dda70ed6b467fbe76c2621b1de5ae92daca8e4d7af800b5e0",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n4/captures/boot-0/location.bin",
+            "sha256": "3531f97054f7df590a7855d61cfd4d52fdfa2a74634749d862a3177e38dbcb1b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n4/captures/boot-0/inventory.bin",
+            "sha256": "66f9681fbc478a16eba3695cd36880e4bca1c0a9ebeed0523265bd569fbb3f21"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n4/captures/boot-0/characters.bin",
+            "sha256": "1713b844482c8e320e20e8e776b86bd18184ddee9386af1328925afc6d12371a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n4/captures/boot-0/roster.bin",
+            "sha256": "58cc3d6594115120495d8aa186c5297aa60f7c4066533ca53564539c84302b30"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n4/captures/boot-0/joined.bin",
+            "sha256": "e596a8e5c49dd20a79bd0c1a7dd190a674507d1129785746fcc1c5e64cd8416c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n4/captures/boot-0/events.bin",
+            "sha256": "76a61dbe865ae53445a420ac5655bf3bc78fd2356effa490f9f96310172e09a2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n4/captures/boot-0/gold.bin",
+            "sha256": "99b7ecd87d55fb961255806ea2975c7f3207fe4c9d3caa430f3839a8f0c54fd4"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n4/captures/boot-0/names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n4/captures/boot-0/techs.bin",
+            "sha256": "c27c031c9caa1489dd5c6d5c375d8e24db2dee3213387a7a6bf740861aee202f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n4/captures/boot-0/save_count.bin",
+            "sha256": "36a9e7f1c95b82ffb99743e0c5c4ce95d83c9a430aac59f84ef3cbfab6145068"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/hp-accessory-20261001/snes-n4",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/hp-accessory-20261001/snes-n3",
+          "frozen": "healed",
+          "sha256": "6bf21d49c1c7440dda70ed6b467fbe76c2621b1de5ae92daca8e4d7af800b5e0"
+        }
+      }
+    },
+    {
+      "id": "hp-accessory-snes-n5",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n4/frozen/removed.srm",
+        "sha256": "05669263ee3caf45b97ae2ffe93caa51172d9d3365d8827f3fe7cb749f76b732",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n5/captures/boot-0/location.bin",
+            "sha256": "3531f97054f7df590a7855d61cfd4d52fdfa2a74634749d862a3177e38dbcb1b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n5/captures/boot-0/inventory.bin",
+            "sha256": "ce0dd971a573fddbf877d7e0b0609b783c5d0350688d5197f6258962a905c0f5"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n5/captures/boot-0/characters.bin",
+            "sha256": "cf1f31f120efcc8ec3b13ee2d0a0cba7d8b9afab4293c225de1f9f57ceac8b38"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n5/captures/boot-0/roster.bin",
+            "sha256": "58cc3d6594115120495d8aa186c5297aa60f7c4066533ca53564539c84302b30"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n5/captures/boot-0/joined.bin",
+            "sha256": "e596a8e5c49dd20a79bd0c1a7dd190a674507d1129785746fcc1c5e64cd8416c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n5/captures/boot-0/events.bin",
+            "sha256": "76a61dbe865ae53445a420ac5655bf3bc78fd2356effa490f9f96310172e09a2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n5/captures/boot-0/gold.bin",
+            "sha256": "99b7ecd87d55fb961255806ea2975c7f3207fe4c9d3caa430f3839a8f0c54fd4"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n5/captures/boot-0/names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n5/captures/boot-0/techs.bin",
+            "sha256": "c27c031c9caa1489dd5c6d5c375d8e24db2dee3213387a7a6bf740861aee202f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n5/captures/boot-0/save_count.bin",
+            "sha256": "bb7208bc9b5d7c04f1236a82a0093a5e33f40423d5ba8d4266f7092c3ba43b62"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/hp-accessory-20261001/snes-n5",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/hp-accessory-20261001/snes-n4",
+          "frozen": "removed",
+          "sha256": "05669263ee3caf45b97ae2ffe93caa51172d9d3365d8827f3fe7cb749f76b732"
+        }
+      }
+    },
+    {
+      "id": "hp-accessory-snes-n6",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n5/frozen/reequip.srm",
+        "sha256": "659e714a28245992391c342ab74b73231bdc81966c0623f9e560e90eff805ab8",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n6/captures/boot-0/location.bin",
+            "sha256": "3531f97054f7df590a7855d61cfd4d52fdfa2a74634749d862a3177e38dbcb1b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n6/captures/boot-0/inventory.bin",
+            "sha256": "66f9681fbc478a16eba3695cd36880e4bca1c0a9ebeed0523265bd569fbb3f21"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n6/captures/boot-0/characters.bin",
+            "sha256": "a0ec1abb10e9447fb0f9bd7d111074238c91c55628de2abbe5b5bd97be2fa6ba"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n6/captures/boot-0/roster.bin",
+            "sha256": "58cc3d6594115120495d8aa186c5297aa60f7c4066533ca53564539c84302b30"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n6/captures/boot-0/joined.bin",
+            "sha256": "e596a8e5c49dd20a79bd0c1a7dd190a674507d1129785746fcc1c5e64cd8416c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n6/captures/boot-0/events.bin",
+            "sha256": "76a61dbe865ae53445a420ac5655bf3bc78fd2356effa490f9f96310172e09a2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n6/captures/boot-0/gold.bin",
+            "sha256": "99b7ecd87d55fb961255806ea2975c7f3207fe4c9d3caa430f3839a8f0c54fd4"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n6/captures/boot-0/names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n6/captures/boot-0/techs.bin",
+            "sha256": "c27c031c9caa1489dd5c6d5c375d8e24db2dee3213387a7a6bf740861aee202f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n6/captures/boot-0/save_count.bin",
+            "sha256": "8a331fdde7032f33a71e1b2e257d80166e348e00fcb17914f48bdb57a1c63007"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/hp-accessory-20261001/snes-n6",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/hp-accessory-20261001/snes-n5",
+          "frozen": "reequip",
+          "sha256": "659e714a28245992391c342ab74b73231bdc81966c0623f9e560e90eff805ab8"
+        }
+      }
+    },
+    {
+      "id": "hp-accessory-snes-n7",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n6/frozen/restored.srm",
+        "sha256": "71447301958a4af358711f13e6d8c2e956c653342d4af6fa291bea02877c42dc",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n7/captures/boot-0/location.bin",
+            "sha256": "3531f97054f7df590a7855d61cfd4d52fdfa2a74634749d862a3177e38dbcb1b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n7/captures/boot-0/inventory.bin",
+            "sha256": "3771f7b11e09402cc27dc33f5c7dc99e7e91e5825f1a3279a2acd0e98257b639"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n7/captures/boot-0/characters.bin",
+            "sha256": "dc545bde2d9e2364c2e3a3cc2a65ab67aa7557110d386ac69dd3a1bf387c80a0"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n7/captures/boot-0/roster.bin",
+            "sha256": "58cc3d6594115120495d8aa186c5297aa60f7c4066533ca53564539c84302b30"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n7/captures/boot-0/joined.bin",
+            "sha256": "e596a8e5c49dd20a79bd0c1a7dd190a674507d1129785746fcc1c5e64cd8416c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n7/captures/boot-0/events.bin",
+            "sha256": "76a61dbe865ae53445a420ac5655bf3bc78fd2356effa490f9f96310172e09a2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n7/captures/boot-0/gold.bin",
+            "sha256": "99b7ecd87d55fb961255806ea2975c7f3207fe4c9d3caa430f3839a8f0c54fd4"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n7/captures/boot-0/names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n7/captures/boot-0/techs.bin",
+            "sha256": "c27c031c9caa1489dd5c6d5c375d8e24db2dee3213387a7a6bf740861aee202f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n7/captures/boot-0/save_count.bin",
+            "sha256": "334359b90efed75da5f0ada1d5e6b256f4a6bd0aee7eb39c0f90182a021ffc8b"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/hp-accessory-20261001/snes-n7",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/hp-accessory-20261001/snes-n6",
+          "frozen": "restored",
+          "sha256": "71447301958a4af358711f13e6d8c2e956c653342d4af6fa291bea02877c42dc"
+        }
+      }
+    },
+    {
+      "id": "hp-accessory-snes-n8",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n7/frozen/levelup.srm",
+        "sha256": "41a312a4cd06505593b2864c1d8c72ababb4eae414a9affe8cea7b6165ff53cd",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n8/captures/boot-0/location.bin",
+            "sha256": "3531f97054f7df590a7855d61cfd4d52fdfa2a74634749d862a3177e38dbcb1b"
+          },
+          "expected_differences": [
+            {
+              "offset": 12,
+              "saved": 60,
+              "runtime": 59
+            },
+            {
+              "offset": 13,
+              "saved": 2,
+              "runtime": 10
+            }
+          ]
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n8/captures/boot-0/inventory.bin",
+            "sha256": "907241e2685f66778665d6ffc499d76aaccd5dfbc06c5a062a6d9487ae652443"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n8/captures/boot-0/characters.bin",
+            "sha256": "b3c75bfab4545ee28e8e83bc0fe2b7f9d178870ba952b118f397b277ec126fd9"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n8/captures/boot-0/roster.bin",
+            "sha256": "58cc3d6594115120495d8aa186c5297aa60f7c4066533ca53564539c84302b30"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n8/captures/boot-0/joined.bin",
+            "sha256": "e596a8e5c49dd20a79bd0c1a7dd190a674507d1129785746fcc1c5e64cd8416c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n8/captures/boot-0/events.bin",
+            "sha256": "76a61dbe865ae53445a420ac5655bf3bc78fd2356effa490f9f96310172e09a2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n8/captures/boot-0/gold.bin",
+            "sha256": "d42e9255b4cca9bb05091416b411c3a28510de4369cb45101e4c14b6a427510e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n8/captures/boot-0/names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n8/captures/boot-0/techs.bin",
+            "sha256": "4c58a4fbc768e4b364921447f12130815aca542ea85b40050db56d157ece6b87"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n8/captures/boot-0/save_count.bin",
+            "sha256": "09fc96082d34c2dfc1295d92073b5ea1dc8ef8da95f14dfded011ffb96d3e54b"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/hp-accessory-20261001/snes-n8",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/hp-accessory-20261001/snes-n7",
+          "frozen": "levelup",
+          "sha256": "41a312a4cd06505593b2864c1d8c72ababb4eae414a9affe8cea7b6165ff53cd"
+        },
+        "location_note": "Location triples are fixture-specific observations, not normalization rules: the save was made after re-entering the 0x95 save-point room, so the saved tuple is the room-entry tuple and the reloaded tuple is the standing position. Open finding."
+      }
+    },
+    {
+      "id": "hp-accessory-snes-n9",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n8/frozen/post.srm",
+        "sha256": "ceab595be12fcf4c5ca6ca9940ed2c89a3d0d024699fff089a7e0f9750775c9e",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n9/captures/boot-0/location.bin",
+            "sha256": "3531f97054f7df590a7855d61cfd4d52fdfa2a74634749d862a3177e38dbcb1b"
+          },
+          "expected_differences": [
+            {
+              "offset": 12,
+              "saved": 60,
+              "runtime": 59
+            },
+            {
+              "offset": 13,
+              "saved": 2,
+              "runtime": 10
+            }
+          ]
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n9/captures/boot-0/inventory.bin",
+            "sha256": "5252e38a8098fcf33ccbf62eeecb5a9e40b710f0a25bc01257376ce65ae489dd"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n9/captures/boot-0/characters.bin",
+            "sha256": "8a04349cda7627d312b212693e828e2b46d1dbca5fe61d0e86921e5e14f19e13"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n9/captures/boot-0/roster.bin",
+            "sha256": "58cc3d6594115120495d8aa186c5297aa60f7c4066533ca53564539c84302b30"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n9/captures/boot-0/joined.bin",
+            "sha256": "e596a8e5c49dd20a79bd0c1a7dd190a674507d1129785746fcc1c5e64cd8416c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n9/captures/boot-0/events.bin",
+            "sha256": "76a61dbe865ae53445a420ac5655bf3bc78fd2356effa490f9f96310172e09a2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n9/captures/boot-0/gold.bin",
+            "sha256": "0ad099f585d1c465383d363015a5dac5ea8150ed3e662ab2a1c254705f15b2a5"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n9/captures/boot-0/names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n9/captures/boot-0/techs.bin",
+            "sha256": "4c58a4fbc768e4b364921447f12130815aca542ea85b40050db56d157ece6b87"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n9/captures/boot-0/save_count.bin",
+            "sha256": "bbf3f11cb5b43e700273a78d12de55e4a7eab741ed2abf13787a4d2dc832b8ec"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/hp-accessory-20261001/snes-n9",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/hp-accessory-20261001/snes-n8",
+          "frozen": "post",
+          "sha256": "ceab595be12fcf4c5ca6ca9940ed2c89a3d0d024699fff089a7e0f9750775c9e"
+        },
+        "location_note": "Location triples are fixture-specific observations, not normalization rules: the save was made after re-entering the 0x95 save-point room, so the saved tuple is the room-entry tuple and the reloaded tuple is the standing position. Open finding."
+      }
+    },
+    {
+      "id": "hp-accessory-snes-n10",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n9/frozen/removed-low.srm",
+        "sha256": "6de432ae1aecd78c4d9bb157174c8d43de76d61751ca860d3fd616bb7cc34a45",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n10/captures/boot-0/location.bin",
+            "sha256": "3531f97054f7df590a7855d61cfd4d52fdfa2a74634749d862a3177e38dbcb1b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n10/captures/boot-0/inventory.bin",
+            "sha256": "a3ebe854ac31934a5560338d44785521306c9fd79a366baa1b2bae2ab244e30b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n10/captures/boot-0/characters.bin",
+            "sha256": "5903718e50fff25a7a2f3cfafe59c152dddf84e6468c174f7c4316fd4ee0f8d0"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n10/captures/boot-0/roster.bin",
+            "sha256": "58cc3d6594115120495d8aa186c5297aa60f7c4066533ca53564539c84302b30"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n10/captures/boot-0/joined.bin",
+            "sha256": "e596a8e5c49dd20a79bd0c1a7dd190a674507d1129785746fcc1c5e64cd8416c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n10/captures/boot-0/events.bin",
+            "sha256": "76a61dbe865ae53445a420ac5655bf3bc78fd2356effa490f9f96310172e09a2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n10/captures/boot-0/gold.bin",
+            "sha256": "0ad099f585d1c465383d363015a5dac5ea8150ed3e662ab2a1c254705f15b2a5"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n10/captures/boot-0/names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n10/captures/boot-0/techs.bin",
+            "sha256": "4c58a4fbc768e4b364921447f12130815aca542ea85b40050db56d157ece6b87"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n10/captures/boot-0/save_count.bin",
+            "sha256": "951dcee3a7a4f3aac67ec76a2ce4469cc76df650f134bf2572bf60a65c982338"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/hp-accessory-20261001/snes-n10",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/hp-accessory-20261001/snes-n9",
+          "frozen": "removed-low",
+          "sha256": "6de432ae1aecd78c4d9bb157174c8d43de76d61751ca860d3fd616bb7cc34a45"
+        }
+      }
+    },
+    {
+      "id": "hp-accessory-snes-n11",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n10/frozen/final.srm",
+        "sha256": "cccc6f80a73fe539a0b9f9003c5d3f0255eda54b6aabdde5e7456341385aa10a",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n11/captures/boot-0/location.bin",
+            "sha256": "3531f97054f7df590a7855d61cfd4d52fdfa2a74634749d862a3177e38dbcb1b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n11/captures/boot-0/inventory.bin",
+            "sha256": "3ab6acd44f682db1c1166dfbf80b17e3cd881195cc440e60d1df597dbdcc7c53"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n11/captures/boot-0/characters.bin",
+            "sha256": "0404ef1f53f125f4e532c166d3751a6ce0dc6a2157d04fd5b135722a7442c4a9"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n11/captures/boot-0/roster.bin",
+            "sha256": "58cc3d6594115120495d8aa186c5297aa60f7c4066533ca53564539c84302b30"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n11/captures/boot-0/joined.bin",
+            "sha256": "e596a8e5c49dd20a79bd0c1a7dd190a674507d1129785746fcc1c5e64cd8416c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n11/captures/boot-0/events.bin",
+            "sha256": "76a61dbe865ae53445a420ac5655bf3bc78fd2356effa490f9f96310172e09a2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n11/captures/boot-0/gold.bin",
+            "sha256": "0ad099f585d1c465383d363015a5dac5ea8150ed3e662ab2a1c254705f15b2a5"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n11/captures/boot-0/names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n11/captures/boot-0/techs.bin",
+            "sha256": "4c58a4fbc768e4b364921447f12130815aca542ea85b40050db56d157ece6b87"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n11/captures/boot-0/save_count.bin",
+            "sha256": "265fda17a34611b1533d8a281ff680dc5791b0ce0a11c25b35e11c8e75685509"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/hp-accessory-20261001/snes-n11",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/hp-accessory-20261001/snes-n10",
+          "frozen": "final",
+          "sha256": "cccc6f80a73fe539a0b9f9003c5d3f0255eda54b6aabdde5e7456341385aa10a"
+        }
+      }
+    },
+    {
+      "id": "hp-accessory-snes-template",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n2/frozen/equip.srm",
+        "sha256": "a85f6cf29a525cbf1607ec7f4ab69bb28ddaadac7bf927c4d5515844580ebea2",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-template/captures/boot-0/location.bin",
+            "sha256": "3531f97054f7df590a7855d61cfd4d52fdfa2a74634749d862a3177e38dbcb1b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-template/captures/boot-0/inventory.bin",
+            "sha256": "b2ea7b9c34cd6f3769e3bc66773c8a9fcbd0646b8278e2e6ede12f842942da66"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-template/captures/boot-0/characters.bin",
+            "sha256": "a08dccd339cb7a8aa0830c7151bbe459527522bf5c7d63c9fb915531b35a8c38"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-template/captures/boot-0/roster.bin",
+            "sha256": "58cc3d6594115120495d8aa186c5297aa60f7c4066533ca53564539c84302b30"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-template/captures/boot-0/joined.bin",
+            "sha256": "e596a8e5c49dd20a79bd0c1a7dd190a674507d1129785746fcc1c5e64cd8416c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-template/captures/boot-0/events.bin",
+            "sha256": "76a61dbe865ae53445a420ac5655bf3bc78fd2356effa490f9f96310172e09a2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-template/captures/boot-0/gold.bin",
+            "sha256": "99b7ecd87d55fb961255806ea2975c7f3207fe4c9d3caa430f3839a8f0c54fd4"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-template/captures/boot-0/names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-template/captures/boot-0/techs.bin",
+            "sha256": "c27c031c9caa1489dd5c6d5c375d8e24db2dee3213387a7a6bf740861aee202f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-template/captures/boot-0/save_count.bin",
+            "sha256": "ffe679bb831c95b67dc17819c63c5090d221aac6f4c7bf530f594ab43d21fa1e"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "initial load of the native equip save used to build the all-slot template",
+        "session": "local-data/runtime-probe/hp-accessory-20261001/snes-template",
+        "parent": null
+      }
+    }
+  ]
+}

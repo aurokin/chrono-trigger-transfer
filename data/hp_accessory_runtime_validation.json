@@ -1,0 +1,656 @@
+{
+  "version": 1,
+  "date": "2026-10-01",
+  "task": "CT-023",
+  "status": "DRAFT, phase 1 only: native SNES control complete; DS native control, both direct conversions and both actual returns (phase 2) are not yet played. The family stays open.",
+  "scope": "Silver Earring (SNES A0) on Crono in an ordinary native SNES save obtained by the Denadoro campaign: equip, Tonic healing, removal at full and below base, re-equip, Shelter restore, one level-up while equipped, no double application, each with a normal save and a fresh reload. No DS play, conversion or Gold Earring is claimed.",
+  "static_contract": "data/hp_accessory_static_evidence.json (not edited: its status says runtime acceptance is recorded separately)",
+  "method": {
+    "harness": "saveconv.games.chrono_trigger.runtime_cli; snes-n1 at commit 50d703d, later sessions at 11d001e (clean; the intervening commit changed no src/). Shell-driven, no computer use; ordinary input only; no cheats, savestates, fast forward, memory or save writes. Every checkpoint: in-game save at the 0x95 West Face save point (slot 1), rt freeze, fresh-process rt reload.",
+    "ports": {
+      "snes": 55398,
+      "ds": "55399 reserved, unused in phase 1"
+    },
+    "battle_mode": "Wait: SNES settings bytes slot+0x590..0x592 = 80 A0 01 in the start save and every checkpoint (no Config change). Battles ran from scripts (bt.py, copied from the campaign: screenshot-detected command menus, RAM-verified targets, item heals only below 60 HP; no heal fired).",
+    "declarations": {
+      "path": "local-data/runtime-probe/hp-accessory-20261001/declarations.jsonl",
+      "sha256": "55884005d4e236ab6ff879a7af756b14476dd85e430c7c95fd2917da52fd8e62",
+      "rule": "Each entry was appended before the action it predicts; D00 was written after the harness boot of snes-n1 but before any other input."
+    },
+    "helpers": {
+      "bt.py": "c96d7c1aa8ec73cb98ad5da0e2ade2ad67cb4935f71ad2662c9c68d1ab10ff8c",
+      "build_runtime.py": "429890586897825a1ea46caa943494f89a136cbe22f65c8cd500c8613432f574",
+      "check_predictions.py": "bbc5c176ba95b195bc402ef5008d6ccee13ff6c49115cf68f3aae9a94157a416",
+      "ckpt.sh": "febe90b71d2da94f08420c0451ed22c8015a6e363aa7eb929daaba0547f4ed0b",
+      "curate_reload.py": "beff26333c8045a31dce067b667ea4a45760ed99adae74b4988c5fd4fbf384de",
+      "declare.py": "50b6b69c10a5dafffef5f5516083046ed27110ea639b09c2f0e34f0771a70476",
+      "env.sh": "5c9ac8d228653552753c36625970398a55bb8937b9d7a2fc30c4fd02bfdc25c5",
+      "flush_template.py": "1bc7945b550dde6cb68d47d9fc1242cd2520052fd2f5051f067e929b59d3fc41",
+      "hp.py": "7f33626a46f5c9ae4ba212c1146dfa217eb31999f13078ab4c466e5579b2f8a0",
+      "pngpix.py": "a53a138d8e3e78c8ba7362385328b88fc4cdff9a689115c3d276ababbf9c6f82",
+      "save.sh": "0d4ea276815c008a7e0bdc988f0f5ce1b8af0467a922cf96eee51cc7ea036d91",
+      "snes-save-tokens.txt": "5dd255383273886a645f9958ee4bb00bf6fdb1f44ac81d6558bb01b7af834180",
+      "state.py": "e9a8f4cfc23135d8994d790e5f993c04abc6da85089a913767b8999d0fbc4bf3"
+    },
+    "recorded_inputs": {
+      "save_point_save": "x:4 none:60 left:4 none:12 a:4 none:60 a:4 none:40 a:4 none:180 b:4 none:30 b:4 none:90",
+      "equip_accessory": "x:4 none:60 a:4 none:40 a:4 none:40 down:4 none:12 down:4 none:12 down:4 none:20 a:4 none:40 down:4 none:30 a:4 none:40 b:4 none:30 b:4 none:30 b:4 none:60 (second list entry; list = Berserker, then Silver Earring or Bandana)",
+      "item_on_crono": "x:4 none:60 right:4 none:20 a:4 none:60 [down to the item] a:4 none:60 a:4 none:60 a:4 ... (the first A on the list did not open the party panel in either use; a second A did)"
+    }
+  },
+  "start": {
+    "path": "local-data/runtime-probe/hp-accessory-20261001/inputs/snes-native-start.srm",
+    "sha256": "1be3030e52cc2da7c88500c0f921fa99c8b8d38e69cae1deee5ce9ec02f36c42",
+    "save_count": 29,
+    "slot": 1,
+    "origin": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s19/frozen/silver-earring.srm (read-only copy)",
+    "state": "Crono L15 262/262 Bandana; Marle L14 214/214; Lucca L15 250/250; Silver Earring x1 in the bag; 0x95 West Face save point"
+  },
+  "derived_values": {
+    "rule": "silver(b) = min(999, b + floor(b/4)) (contract R1)",
+    "silver(262)": 327,
+    "silver(277)": 346,
+    "Crono_growth": "+15 per level for 11-21 (contract basis); 70 + 9*13 + 5*15 = 262 reproduces the start save",
+    "note": "The contract's expected rows are nominal (Crono L11 base 202). This save's Crono is L15, so values were re-derived from R1 and declared before play."
+  },
+  "checkpoints": [
+    {
+      "label": "pre",
+      "test": "N1",
+      "session": "local-data/runtime-probe/hp-accessory-20261001/snes-n1",
+      "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n1/frozen/pre.srm",
+      "sha256": "1c5679c540f5c56629176e2495f556fb02d5aaf79113fca11772b370457975c0",
+      "save_count": 30,
+      "prediction_check": {
+        "passed": true,
+        "Crono": {
+          "level": 15,
+          "exp": 7874,
+          "tnl": 166,
+          "current": 239,
+          "base": 262,
+          "effective": 262,
+          "accessory": "0x95",
+          "mp": [
+            36,
+            36
+          ]
+        }
+      },
+      "reload": {
+        "session": "local-data/runtime-probe/hp-accessory-20261001/snes-n2",
+        "passed": true,
+        "exact_regions": 9,
+        "regions": 10,
+        "declared_fixture_specific_differences": {
+          "location": [
+            {
+              "offset": 12,
+              "saved": 60,
+              "runtime": 59
+            },
+            {
+              "offset": 13,
+              "saved": 2,
+              "runtime": 10
+            }
+          ]
+        }
+      }
+    },
+    {
+      "label": "equip",
+      "test": "T1",
+      "session": "local-data/runtime-probe/hp-accessory-20261001/snes-n2",
+      "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n2/frozen/equip.srm",
+      "sha256": "a85f6cf29a525cbf1607ec7f4ab69bb28ddaadac7bf927c4d5515844580ebea2",
+      "save_count": 31,
+      "prediction_check": {
+        "passed": true,
+        "Crono": {
+          "level": 15,
+          "exp": 7874,
+          "tnl": 166,
+          "current": 239,
+          "base": 262,
+          "effective": 327,
+          "accessory": "0xa0",
+          "mp": [
+            36,
+            36
+          ]
+        }
+      },
+      "reload": {
+        "session": "local-data/runtime-probe/hp-accessory-20261001/snes-n3",
+        "passed": true,
+        "exact_regions": 10,
+        "regions": 10,
+        "declared_fixture_specific_differences": {}
+      },
+      "menu_screenshot": "local-data/runtime-probe/hp-accessory-20261001/snes-n2/screenshots/0005-game-261001-032408.png"
+    },
+    {
+      "label": "healed",
+      "test": "T2",
+      "session": "local-data/runtime-probe/hp-accessory-20261001/snes-n3",
+      "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n3/frozen/healed.srm",
+      "sha256": "6bf21d49c1c7440dda70ed6b467fbe76c2621b1de5ae92daca8e4d7af800b5e0",
+      "save_count": 32,
+      "prediction_check": {
+        "passed": true,
+        "Crono": {
+          "level": 15,
+          "exp": 7874,
+          "tnl": 166,
+          "current": 327,
+          "base": 262,
+          "effective": 327,
+          "accessory": "0xa0",
+          "mp": [
+            36,
+            36
+          ]
+        }
+      },
+      "reload": {
+        "session": "local-data/runtime-probe/hp-accessory-20261001/snes-n4",
+        "passed": true,
+        "exact_regions": 10,
+        "regions": 10,
+        "declared_fixture_specific_differences": {}
+      },
+      "menu_screenshot": "local-data/runtime-probe/hp-accessory-20261001/snes-n3/screenshots/0005-game-261001-032622.png"
+    },
+    {
+      "label": "removed",
+      "test": "T3",
+      "session": "local-data/runtime-probe/hp-accessory-20261001/snes-n4",
+      "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n4/frozen/removed.srm",
+      "sha256": "05669263ee3caf45b97ae2ffe93caa51172d9d3365d8827f3fe7cb749f76b732",
+      "save_count": 33,
+      "prediction_check": {
+        "passed": true,
+        "Crono": {
+          "level": 15,
+          "exp": 7874,
+          "tnl": 166,
+          "current": 262,
+          "base": 262,
+          "effective": 262,
+          "accessory": "0x95",
+          "mp": [
+            36,
+            36
+          ]
+        }
+      },
+      "reload": {
+        "session": "local-data/runtime-probe/hp-accessory-20261001/snes-n5",
+        "passed": true,
+        "exact_regions": 10,
+        "regions": 10,
+        "declared_fixture_specific_differences": {}
+      },
+      "menu_screenshot": "local-data/runtime-probe/hp-accessory-20261001/snes-n4/screenshots/0002-game-261001-032734.png"
+    },
+    {
+      "label": "reequip",
+      "test": "T5",
+      "session": "local-data/runtime-probe/hp-accessory-20261001/snes-n5",
+      "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n5/frozen/reequip.srm",
+      "sha256": "659e714a28245992391c342ab74b73231bdc81966c0623f9e560e90eff805ab8",
+      "save_count": 34,
+      "prediction_check": {
+        "passed": true,
+        "Crono": {
+          "level": 15,
+          "exp": 7874,
+          "tnl": 166,
+          "current": 262,
+          "base": 262,
+          "effective": 327,
+          "accessory": "0xa0",
+          "mp": [
+            36,
+            36
+          ]
+        }
+      },
+      "reload": {
+        "session": "local-data/runtime-probe/hp-accessory-20261001/snes-n6",
+        "passed": true,
+        "exact_regions": 10,
+        "regions": 10,
+        "declared_fixture_specific_differences": {}
+      },
+      "menu_screenshot": "local-data/runtime-probe/hp-accessory-20261001/snes-n5/screenshots/0002-game-261001-032828.png"
+    },
+    {
+      "label": "restored",
+      "test": "T6",
+      "session": "local-data/runtime-probe/hp-accessory-20261001/snes-n6",
+      "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n6/frozen/restored.srm",
+      "sha256": "71447301958a4af358711f13e6d8c2e956c653342d4af6fa291bea02877c42dc",
+      "save_count": 35,
+      "prediction_check": {
+        "passed": true,
+        "Crono": {
+          "level": 15,
+          "exp": 7874,
+          "tnl": 166,
+          "current": 327,
+          "base": 262,
+          "effective": 327,
+          "accessory": "0xa0",
+          "mp": [
+            36,
+            36
+          ]
+        }
+      },
+      "reload": {
+        "session": "local-data/runtime-probe/hp-accessory-20261001/snes-n7",
+        "passed": true,
+        "exact_regions": 10,
+        "regions": 10,
+        "declared_fixture_specific_differences": {}
+      },
+      "menu_screenshot": "local-data/runtime-probe/hp-accessory-20261001/snes-n6/screenshots/0003-game-261001-032946.png"
+    },
+    {
+      "label": "levelup",
+      "test": "T7",
+      "session": "local-data/runtime-probe/hp-accessory-20261001/snes-n7",
+      "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n7/frozen/levelup.srm",
+      "sha256": "41a312a4cd06505593b2864c1d8c72ababb4eae414a9affe8cea7b6165ff53cd",
+      "save_count": 36,
+      "prediction_check": {
+        "passed": true,
+        "Crono": {
+          "level": 16,
+          "exp": 8141,
+          "tnl": 1539,
+          "current": 244,
+          "base": 277,
+          "effective": 346,
+          "accessory": "0xa0",
+          "mp": [
+            36,
+            38
+          ]
+        }
+      },
+      "reload": {
+        "session": "local-data/runtime-probe/hp-accessory-20261001/snes-n8",
+        "passed": true,
+        "exact_regions": 9,
+        "regions": 10,
+        "declared_fixture_specific_differences": {
+          "location": [
+            {
+              "offset": 12,
+              "saved": 60,
+              "runtime": 59
+            },
+            {
+              "offset": 13,
+              "saved": 2,
+              "runtime": 10
+            }
+          ]
+        }
+      },
+      "menu_screenshot": "local-data/runtime-probe/hp-accessory-20261001/snes-n7/screenshots/0416-game-261001-033720.png"
+    },
+    {
+      "label": "post",
+      "test": "T8",
+      "session": "local-data/runtime-probe/hp-accessory-20261001/snes-n8",
+      "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n8/frozen/post.srm",
+      "sha256": "ceab595be12fcf4c5ca6ca9940ed2c89a3d0d024699fff089a7e0f9750775c9e",
+      "save_count": 37,
+      "prediction_check": {
+        "passed": true,
+        "Crono": {
+          "level": 16,
+          "exp": 8222,
+          "tnl": 1458,
+          "current": 244,
+          "base": 277,
+          "effective": 346,
+          "accessory": "0xa0",
+          "mp": [
+            36,
+            38
+          ]
+        }
+      },
+      "reload": {
+        "session": "local-data/runtime-probe/hp-accessory-20261001/snes-n9",
+        "passed": true,
+        "exact_regions": 9,
+        "regions": 10,
+        "declared_fixture_specific_differences": {
+          "location": [
+            {
+              "offset": 12,
+              "saved": 60,
+              "runtime": 59
+            },
+            {
+              "offset": 13,
+              "saved": 2,
+              "runtime": 10
+            }
+          ]
+        }
+      }
+    },
+    {
+      "label": "removed-low",
+      "test": "T4",
+      "session": "local-data/runtime-probe/hp-accessory-20261001/snes-n9",
+      "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n9/frozen/removed-low.srm",
+      "sha256": "6de432ae1aecd78c4d9bb157174c8d43de76d61751ca860d3fd616bb7cc34a45",
+      "save_count": 38,
+      "prediction_check": {
+        "passed": true,
+        "Crono": {
+          "level": 16,
+          "exp": 8222,
+          "tnl": 1458,
+          "current": 244,
+          "base": 277,
+          "effective": 277,
+          "accessory": "0x95",
+          "mp": [
+            36,
+            38
+          ]
+        }
+      },
+      "reload": {
+        "session": "local-data/runtime-probe/hp-accessory-20261001/snes-n10",
+        "passed": true,
+        "exact_regions": 10,
+        "regions": 10,
+        "declared_fixture_specific_differences": {}
+      },
+      "menu_screenshot": "local-data/runtime-probe/hp-accessory-20261001/snes-n9/screenshots/0001-game-261001-034419.png"
+    },
+    {
+      "label": "final",
+      "test": "F1",
+      "session": "local-data/runtime-probe/hp-accessory-20261001/snes-n10",
+      "path": "local-data/runtime-probe/hp-accessory-20261001/snes-n10/frozen/final.srm",
+      "sha256": "cccc6f80a73fe539a0b9f9003c5d3f0255eda54b6aabdde5e7456341385aa10a",
+      "save_count": 39,
+      "prediction_check": {
+        "passed": true,
+        "Crono": {
+          "level": 16,
+          "exp": 8222,
+          "tnl": 1458,
+          "current": 346,
+          "base": 277,
+          "effective": 346,
+          "accessory": "0xa0",
+          "mp": [
+            38,
+            38
+          ]
+        }
+      },
+      "reload": {
+        "session": "local-data/runtime-probe/hp-accessory-20261001/snes-n11",
+        "passed": true,
+        "exact_regions": 10,
+        "regions": 10,
+        "declared_fixture_specific_differences": {}
+      }
+    }
+  ],
+  "initial_load": {
+    "session": "local-data/runtime-probe/hp-accessory-20261001/snes-n1",
+    "passed": true,
+    "exact_regions": 9,
+    "regions": 10,
+    "declared_fixture_specific_differences": {
+      "location": [
+        {
+          "offset": 12,
+          "saved": 60,
+          "runtime": 59
+        },
+        {
+          "offset": 13,
+          "saved": 2,
+          "runtime": 10
+        },
+        {
+          "offset": 14,
+          "saved": 1,
+          "runtime": 2
+        }
+      ]
+    }
+  },
+  "t_tests": {
+    "T1": {
+      "result": "pass",
+      "observed": "Crono base 262, effective 239 -> 327, current 239 unchanged; Bandana x1 to bag, earring 0. Equip preview and main menu show HP 239/327."
+    },
+    "T2": {
+      "result": "pass",
+      "observed": "Tonic 1: 239 -> 289; Tonic 2: 289 -> 327 (healed 38 of 50). Tonics 21 -> 19. Menu 327/327."
+    },
+    "T3": {
+      "result": "pass",
+      "observed": "Bandana re-equipped at 327/327: effective 262, current 262 (clamped by 65). Preview showed 327/262 before confirming."
+    },
+    "T4": {
+      "result": "pass",
+      "observed": "At L16, current 244 < base 277: removal gave effective 277, current 244 unchanged. Menu 244/277."
+    },
+    "T5": {
+      "result": "pass",
+      "observed": "Re-equip at 262/262: effective 327, current 262. Menu 262/327."
+    },
+    "T6": {
+      "result": "pass",
+      "observed": "Shelter at the save point: Crono 262 -> 327 (= silver(base)); Marle 214 -> 228, Lucca 146 -> 250 (their own effective max); MP full. Shelters 4 -> 3. Repeated after the level-up (F1): Crono 244 -> 346, Lucca 190 -> 265."
+    },
+    "T7": {
+      "result": "pass on every saved value; one RAM sub-prediction of the contract failed",
+      "observed": {
+        "battle_end_current": 244,
+        "before_menu": {
+          "level": 16,
+          "current": 244,
+          "base": 277,
+          "effective": 1029
+        },
+        "after_menu": {
+          "level": 16,
+          "current": 244,
+          "base": 277,
+          "effective": 346
+        },
+        "current_unchanged_by_level_up": true,
+        "base_grew_by_15": true,
+        "after_menu_effective_is_silver_new_base": true,
+        "contract_plus3F_stays_327_before_menu": false,
+        "in_battle_battle_record_plus05": "327 during the levelling battle; 277 after the level-up result was applied, before the battle ended; 346 in the next battle"
+      },
+      "saved": "levelup save: Crono L16 base 277, effective 346, current 244 (the battle-end value; the later Bellbird battle did no damage to Crono). Lucca L16 base 265 (+15)."
+    },
+    "T8": {
+      "result": "pass",
+      "observed": "Two menu open/close cycles and one non-levelling battle: base 277 and effective 346 at every menu read and in the post save; battle record max 346."
+    },
+    "T9": {
+      "result": "not applicable to the native control; phase 2"
+    }
+  },
+  "failed_predictions": [
+    {
+      "id": "T7-ram-plus3F",
+      "declared_by": "contract R8 / expected step 6 / D3 (SNES '+3F stays <old effective> until the next menu entry')",
+      "declared": 327,
+      "observed": 1029,
+      "detail": "Right after the levelling battle, before any menu, Crono's record +3F..+40 read 05 04 (1029), not the stale 327. The agent's own T7 declaration had expected a battle-only value from O1; the contract value is scored as failed. Menu entry then wrote 346 (= silver(277)), and every saved +3F was correct, so the saved-value predictions hold.",
+      "consequence": "None for saves or the converter: the field is only transiently wrong in RAM. RAM checks of +3F must be taken after menu entry."
+    }
+  ],
+  "findings": [
+    {
+      "id": "O1-battle-writeback",
+      "detail": "After every SNES battle (with and without the earring, levelling or not) the record bytes +3D and +3F..+40 hold battle-time values until menu entry: +3F..+40 = 05 04 for Crono and 04 04 for Marle and Lucca; Crono +3D read 1A instead of 2B. This matches the static note that battle code uses +3F..+40 for other data (data/character_runtime_static_evidence.json). Menu entry (C299B2) recomputed +3D and +3F every time it was checked. Base +05 was restored to the unboosted value after every battle (R2)."
+    },
+    {
+      "id": "O2-current-above-base",
+      "detail": "After battles with the earring, the record held current 327 above base 262 with no clamp; only removal clamps (R4)."
+    },
+    {
+      "id": "O3-save-point-location",
+      "detail": "Four of twelve loads differ in the location region: the initial load (bytes 12-14: saved 60,2,1 vs runtime 59,10,2) and the reloads of pre, levelup and post (bytes 12-13: 60,2 vs 59,10). Each of those saves was made after the party re-entered 0x95 from 0x94, so the RAM tuple held the room-entry tuple (60,2,1) while the party stood at (59,10). Saves made without leaving the room after a load reloaded exactly (7 cases). At the coordinator's direction, and following the campaign record (11d001e) and the early-arc precedent (early-arc-native-snes-hq-arrival), each of the four cases declares its own exact triples in the reload manifest as fixture-specific observations, not normalization rules (no masks or ranges). The behavior remains an open finding."
+    },
+    {
+      "id": "O4-menu",
+      "detail": "The equip preview shows the boosted maximum before confirming (239/327 on equip; 327/262 on removal, i.e. current is clamped only on confirm)."
+    }
+  ],
+  "failed_attempts": [
+    {
+      "attempt": "snes-n2 first T1 save",
+      "what": "save.sh token file missed one A (slot select); the dialog was cancelled by B and no save was written (Save # stayed 30). Fixed tokens: x:4 none:60 left:4 none:12 a:4 none:60 a:4 none:40 a:4 none:180 b:4 none:30 b:4 none:90"
+    },
+    {
+      "attempt": "P1 template declaration",
+      "what": "The declared save counts were listed ambiguously; a correction (P1a) was appended before the flush. Observed by slot: 34, 32, 33."
+    }
+  ],
+  "battles": "Six battles: three before the equip (Bellbirds x2, Free Lancers + Bellbird; Crono 262 -> 239), the levelling Free Lancer battle (Crono 327 -> 244, L16, Lucca L16, Fire Sword learned), and two Bellbird battles with no damage to Crono. Marle reached L15 (base 214 -> 228) in the third battle. No item was used in battle.",
+  "snes_writer_template": {
+    "path": "local-data/runtime-probe/hp-accessory-20261001/inputs/snes-equip-allslots-template.srm",
+    "sha256": "bac04250a119c80267e9b77e4f7430388260e307f6956d6038a232a19b5cbdca",
+    "built_from": "local-data/runtime-probe/hp-accessory-20261001/snes-n2/frozen/equip.srm",
+    "method": "Isolated session snes-template booted the native T1 equip save (boot exact) and, without moving, made ordinary save-point saves to slot 2, slot 3, then slot 1 (save counts 32, 33, 34; last-saved slot byte 1FE0 = 0). Flushed with flush_template.py; all three checksums valid. Each slot equals the equip slot except the save count, the clock counters 0x5E3-0x5E4 and the checksum.",
+    "save_counts_by_slot": [
+      34,
+      32,
+      33
+    ],
+    "checksums_valid": true
+  },
+  "phase2_plan": {
+    "inputs_needed": "The DS campaign's ordinary earring save (300C in the bag), normally saved, frozen and freshly reloaded by that campaign, with its sha256, save count and location.",
+    "ds_native_control": "Port 55399. Same declared sequence as phase 1 (pre, T1 equip, T2 Tonics, T3, T5, T6 Shelter, T7 level-up, T8, T4, final), each with a normal save, rt freeze and fresh rt reload. DS record = main RAM 0x072914 + id*0x60: current +0A, base +10, effective +08, accessory +38 (300C). Re-derive every value from the DS save's own base with silver(b) and declare it before play. T7: read +0A/+10/+08 before and after reward processing (contract: +08 committed during reward processing).",
+    "direct_snes_to_ds": [
+      {
+        "source": "local-data/runtime-probe/hp-accessory-20261001/snes-n2/frozen/equip.srm",
+        "template": "DS native T1 equip save, slot 1",
+        "profile": "chrono_trigger.ds.source_inventory",
+        "expect_immediate": "Crono +0A 239, +10 262, +08 327, +38 300C; Bandana (3001) x1 and no earring in the bag",
+        "then": "Shelter at the DS save point -> +0A 327; save; freeze; reload; T3 removal -> 262/262; save; reload"
+      },
+      {
+        "source": "local-data/runtime-probe/hp-accessory-20261001/snes-n6/frozen/restored.srm",
+        "template": "DS native T6 restored save, slot 1",
+        "profile": "chrono_trigger.ds.source_inventory",
+        "expect_immediate": "Crono 327/262/327",
+        "then": "Shelter -> 327 (T9: effective unchanged before and after); save; reload"
+      }
+    ],
+    "direct_ds_to_snes": [
+      {
+        "source": "DS native T1 equip save",
+        "template": "local-data/runtime-probe/hp-accessory-20261001/inputs/snes-equip-allslots-template.srm (all slots valid), slot 1",
+        "profile": "chrono_trigger.snes.source_inventory",
+        "expect_immediate": "Crono +03 = DS current, +05 = DS base, +3F = silver(DS base), +2A A0",
+        "then": "menu screen check; Shelter -> +03 = silver(base); save; freeze; reload; T3 removal; save; reload"
+      },
+      {
+        "source": "DS native T6 restored save",
+        "template": "local-data/runtime-probe/hp-accessory-20261001/inputs/snes-equip-allslots-template.srm, slot 1",
+        "profile": "chrono_trigger.snes.source_inventory",
+        "expect_immediate": "current = effective = silver(DS base)",
+        "then": "Shelter; save; reload"
+      }
+    ],
+    "actual_returns": [
+      {
+        "source": "the game-written DS save of direct SNES->DS after the Shelter",
+        "template": "local-data/runtime-probe/hp-accessory-20261001/inputs/snes-equip-allslots-template.srm, slot 1",
+        "profile": "chrono_trigger.snes.source_inventory",
+        "compare": "immediate save equals SNES native restored (71447301...) in all decoded Crono/Marle/Lucca fields; then T3 removal equals SNES native removed (262/262/262)"
+      },
+      {
+        "source": "the game-written SNES save of direct DS->SNES after the Shelter",
+        "template": "DS native T1 equip save, slot 1",
+        "profile": "chrono_trigger.ds.source_inventory",
+        "compare": "immediate equals DS native restored; then T3 removal equals DS native removed"
+      }
+    ],
+    "offline": "Record data/hp_accessory_transport_cases.json with source, template and output sha256 for all four conversions and reproduce each byte for byte with the offline checker before play.",
+    "converter_note": "The converter copies the effective-max field (SNES +3F <-> DS +08) rather than recomputing it (planners/characters.py, planners/reverse_characters.py). For native saves both equal silver(base), so T9 predicts silver(base) on the destination before and after the restore; a mismatch would be a converter finding (contract D1).",
+    "reload_expectations": {
+      "snes": "exact in every region; save-point location differences recorded as findings unless a reviewed manifest declares them",
+      "ds_characters_expected_differences": [
+        {
+          "offset": 7,
+          "saved": 104,
+          "runtime": 0
+        },
+        {
+          "offset": 26,
+          "saved": 153,
+          "runtime": 0
+        },
+        {
+          "offset": 27,
+          "saved": 119,
+          "runtime": 0
+        },
+        {
+          "offset": 94,
+          "saved": 104,
+          "runtime": 0
+        },
+        {
+          "offset": 95,
+          "saved": 85,
+          "runtime": 0
+        },
+        {
+          "offset": 103,
+          "saved": 134,
+          "runtime": 0
+        },
+        {
+          "offset": 122,
+          "saved": 146,
+          "runtime": 0
+        },
+        {
+          "offset": 123,
+          "saved": 23,
+          "runtime": 0
+        }
+      ],
+      "ds_rule": "Copy exactly the eight triples above from data/ko_growth_reload_cases.json; never widen masks; any other DS difference, including location_tertiary or locals at a save point, is a finding."
+    }
+  },
+  "reload_validation": {
+    "cases": "data/hp_accessory_reload_cases.json",
+    "report": "data/hp_accessory_reload_validation.json",
+    "summary": "12 SNES cases (10 normal-save reloads, 2 initial loads); 116 of 120 regions exact; the 4 location regions match their per-case declared triples (finding O3); the report passes."
+  },
+  "limits": [
+    "One wearer (Crono), one Silver Earring, bases 262 and 277; the Gold Earring and near-cap bases are not exercised.",
+    "Shelter only; no inn (event F8/F9) was used. Tonics only; no Mid Tonic, Elixir or MegaElixir.",
+    "SNES only. DS behaviour, both conversions and both returns are phase 2.",
+    "Current HP after battles is route-specific and was not predicted."
+  ]
+}

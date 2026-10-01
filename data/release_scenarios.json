@@ -827,6 +827,16 @@
       "docs": [
         "docs/implementation/native-campaign-snes.md"
       ]
+    },
+    {
+      "id": "hp-accessory-snes-native",
+      "note": "Phase 1 of the HP-accessory block: native SNES Silver Earring equip, healing, removal clamping, re-equip and growth while equipped, with normal saves and fresh reloads. Conversions and the DS native control are pending the DS campaign. Save-point reloads declare their own location triples as in the campaign record.",
+      "offline_manifests": [
+        "data/hp_accessory_reload_cases.json"
+      ],
+      "docs": [
+        "docs/implementation/hp-accessory-validation.md"
+      ]
     }
   ],
   "unadvertised_profiles": [

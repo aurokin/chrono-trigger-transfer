@@ -1,0 +1,677 @@
+{
+ "schema_version": 1,
+ "date": "2026-09-30",
+ "scope": "Meaning and transport classification of the DS-only slot bytes that DS legs changed in the DS-origin six-switch chain (0x0D7C, 0x124A, 0x20A1, 0x20B5, 0x20BD, 0x20FD, 0x2104) and the file-global bytes changed outside the slot. Offline: chain saves plus static ARM9/overlay analysis. Derived offsets, values and hashes only; no payloads. Not write authorization.",
+ "design_doc": "docs/research/ds-only-state.md",
+ "address_convention": "Slot offsets are relative to the visible slot (absolute = 0x28 + slot*0x2800 + offset). game+X is the serializer's game object (0x02072088 in the US ROM). Bits are 1 << (index & 7) in byte index >> 3 unless stated.",
+ "method": "Diffed each DS leg's conversion, immediate and final saves and the next SNES -> DS conversion over the whole 64 KiB file. Mapped each changed slot byte to its game-object field through the serializer at 0x0202CCA0, then followed producers and consumers with Capstone 5.0.7 on the pinned ROM. Bestiary identities were named from the SNES ROM enemy-name table.",
+ "sources": {
+  "ds_rom": {
+   "path": "local-data/roms/chrono-trigger/ds/Chrono Trigger (USA) (En,Fr) [NDS].nds",
+   "sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5"
+  },
+  "snes_rom": {
+   "path": "local-data/roms/chrono-trigger/snes/Chrono Trigger (USA) [SNES].sfc",
+   "sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9",
+   "enemy_name_table": "0x0C6500, 11 bytes per entry",
+   "names": {
+    "34": "Octopod",
+    "39": "Meat Eater",
+    "91": "Crater"
+   }
+  },
+  "images": {
+   "arm9": {
+    "base": "0x2000000",
+    "size": 416024,
+    "sha256": "4c5b89f97ef65ff14f0da9b3b27412857f875e8b2f9bd4b29233ce2379dddfb5"
+   },
+   "overlay0": {
+    "base": "0x20fd800",
+    "size": 111616,
+    "sha256": "f28b63604ddbc61bd1c781b169d08119a5c9ddc6dec70c1ba52dafdb87166f0a"
+   },
+   "overlay12": {
+    "base": "0x21216e0",
+    "size": 231168,
+    "sha256": "5aed67a043d5ecce33c384cc4d0b508d756549c95bfb27849bcecd70721098d8"
+   },
+   "overlay16": {
+    "base": "0x2198020",
+    "size": 36256,
+    "sha256": "84ed86c1757aa7ecfff7ae1f0c03b4490526613a7e96c7e9a924035bf2817290"
+   },
+   "overlay18": {
+    "base": "0x2198020",
+    "size": 32896,
+    "sha256": "a967d0a87e4d7424cb45c2419f2bafa9b1b15e33cd610dc43c2920ad34c8a663"
+   }
+  },
+  "chain_saves": {
+   "template": {
+    "path": "local-data/runtime-probe/ds-switch-chain-20260930/inputs/ds-native-start.sav",
+    "sha256": "5d5b15c484ec3299ffaa3584667760a151d07869df2e651980e19991b374e3d1"
+   },
+   "conversion_2": {
+    "path": "local-data/runtime-probe/ds-switch-chain-20260930/conversions/leg2.sav",
+    "sha256": "bc9524ad791a10ba3d8e24a40468927a172bdbadf9ef589f5bd48cd8451bfd7c"
+   },
+   "leg2_immediate": {
+    "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l2a/frozen/immediate.sav",
+    "sha256": "3f1adb5e7937947bf2d6b1f0a93f6f2fab631c37a54bf83aac5928fcbef94c0e"
+   },
+   "leg2_final": {
+    "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l2b/frozen/final.sav",
+    "sha256": "fee304632c50aae397f1a1bb9413d95d9d38b05a218b7bf9d48b7beab11a5137"
+   },
+   "conversion_4": {
+    "path": "local-data/runtime-probe/ds-switch-chain-20260930/conversions/leg4.sav",
+    "sha256": "e5c6e947c2dfbdc59ab4a6a8540a3c200889ee4f4217e9973b01e2ad0122f1d7"
+   },
+   "leg4_immediate": {
+    "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l4a/frozen/immediate.sav",
+    "sha256": "2afff00650d397da43a229721822885228f81f8d882bfb8695375fb9fd1b4e9f"
+   },
+   "leg4_final": {
+    "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l4b/frozen/final.sav",
+    "sha256": "d9833268539a006f7b2eb4ef1fc4f40dbd05ddb48c81ac275f52c52b197a5ab6"
+   },
+   "conversion_6": {
+    "path": "local-data/runtime-probe/ds-switch-chain-20260930/conversions/leg6.sav",
+    "sha256": "4494c1337664c3ec8606c4ea39c138e02ed733cc1f6ce021dc4aaa93911636b6"
+   },
+   "leg6_immediate": {
+    "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l6a/frozen/immediate.sav",
+    "sha256": "93e6e2a18fa33234e6834dccc3d659788cd511d8d62411dcd775f26892b0116f"
+   },
+   "leg6_final": {
+    "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l6b/frozen/final.sav",
+    "sha256": "76a9a867d7f22ee3d76349d934305f92c617c0fe57c591a9d8d6ce56eb7d21dd"
+   }
+  },
+  "chain_record": "data/ds_switch_chain_runtime_validation.json",
+  "builder": "local-data/runtime-probe/ds-only-state-20260930/build_findings.py"
+ },
+ "observed_values": {
+  "0x0D7C": {
+   "template": "0x01",
+   "leg2": {
+    "conversion": "0x01",
+    "immediate": "0x01",
+    "final": "0x01",
+    "next_conversion": "0x01"
+   },
+   "leg4": {
+    "conversion": "0x01",
+    "immediate": "0x01",
+    "final": "0x13",
+    "next_conversion": "0x01"
+   },
+   "leg6": {
+    "conversion": "0x01",
+    "immediate": "0x01",
+    "final": "0x01"
+   }
+  },
+  "0x124A": {
+   "template": "0x00",
+   "leg2": {
+    "conversion": "0x00",
+    "immediate": "0x00",
+    "final": "0xF0",
+    "next_conversion": "0x00"
+   },
+   "leg4": {
+    "conversion": "0x00",
+    "immediate": "0x00",
+    "final": "0xF0",
+    "next_conversion": "0x00"
+   },
+   "leg6": {
+    "conversion": "0x00",
+    "immediate": "0x00",
+    "final": "0xF0"
+   }
+  },
+  "0x20A1": {
+   "template": "0x10",
+   "leg2": {
+    "conversion": "0x10",
+    "immediate": "0x10",
+    "final": "0x50",
+    "next_conversion": "0x10"
+   },
+   "leg4": {
+    "conversion": "0x10",
+    "immediate": "0x10",
+    "final": "0x70",
+    "next_conversion": "0x10"
+   },
+   "leg6": {
+    "conversion": "0x10",
+    "immediate": "0x10",
+    "final": "0x50"
+   }
+  },
+  "0x20B5": {
+   "template": "0x00",
+   "leg2": {
+    "conversion": "0x00",
+    "immediate": "0x00",
+    "final": "0x02",
+    "next_conversion": "0x00"
+   },
+   "leg4": {
+    "conversion": "0x00",
+    "immediate": "0x00",
+    "final": "0x02",
+    "next_conversion": "0x00"
+   },
+   "leg6": {
+    "conversion": "0x00",
+    "immediate": "0x00",
+    "final": "0x02"
+   }
+  },
+  "0x20BD": {
+   "template": "0x01",
+   "leg2": {
+    "conversion": "0x01",
+    "immediate": "0x01",
+    "final": "0x01",
+    "next_conversion": "0x01"
+   },
+   "leg4": {
+    "conversion": "0x01",
+    "immediate": "0x01",
+    "final": "0x03",
+    "next_conversion": "0x01"
+   },
+   "leg6": {
+    "conversion": "0x01",
+    "immediate": "0x01",
+    "final": "0x01"
+   }
+  },
+  "0x20FD": {
+   "template": "0x00",
+   "leg2": {
+    "conversion": "0x00",
+    "immediate": "0x00",
+    "final": "0x80",
+    "next_conversion": "0x00"
+   },
+   "leg4": {
+    "conversion": "0x00",
+    "immediate": "0x00",
+    "final": "0x80",
+    "next_conversion": "0x00"
+   },
+   "leg6": {
+    "conversion": "0x00",
+    "immediate": "0x00",
+    "final": "0x80"
+   }
+  },
+  "0x2104": {
+   "template": "0x00",
+   "leg2": {
+    "conversion": "0x00",
+    "immediate": "0x00",
+    "final": "0x08",
+    "next_conversion": "0x00"
+   },
+   "leg4": {
+    "conversion": "0x00",
+    "immediate": "0x00",
+    "final": "0x08",
+    "next_conversion": "0x00"
+   },
+   "leg6": {
+    "conversion": "0x00",
+    "immediate": "0x00",
+    "final": "0x08"
+   }
+  }
+ },
+ "outside_slot_differences": {
+  "leg2": {
+   "conversion_to_immediate": [],
+   "conversion_to_final": [
+    "0x7828",
+    "0x7829",
+    "0x7998",
+    "0x799c"
+   ]
+  },
+  "leg4": {
+   "conversion_to_immediate": [],
+   "conversion_to_final": [
+    "0x7828",
+    "0x7829",
+    "0x7998",
+    "0x799c"
+   ]
+  },
+  "leg6": {
+   "conversion_to_immediate": [],
+   "conversion_to_final": [
+    "0x7828",
+    "0x7829",
+    "0x7998",
+    "0x799c"
+   ]
+  }
+ },
+ "summary": {
+  "answer": "All five bytes named in the chain record are DS-only history: one minimap discovery byte, one area-registry byte, one music-history byte and two bestiary bytes. Leg 4's extra bytes are a tech-list registry bit (Lucca's Hypno Wave, not the shop) and the last-opened shop ID. No SNES save field holds any of them, and their bit meanings are fixed by ROM tables, so a SNES leg cannot change what a captured bit means.",
+  "classification_counts": {
+   "safe_monotone_history": 5,
+   "coupled_derivable": 1,
+   "transient": 1,
+   "unknown_file_global": 1
+  },
+  "recommendation": "Extend the sidecar for the history bitsets only, as a new planner-owned write family rather than through the existing restoration path. Capture the DS source's bitset regions at DS -> SNES. At SNES -> DS, when the sidecar binds by the existing lineage check, write template OR captured for each region. Additionally OR the tech-list registry bits derived from the transported tech masks by the game's own producer rule. Do not carry the shop ID, the file-global block, scene locals, location or world working copies."
+ },
+ "findings": [
+  {
+   "slot_offset": "0x124A",
+   "observed": "0x00 -> 0xF0 on every DS leg; template value at every following SNES -> DS conversion",
+   "runtime_binding": "game+0x1676 inside the 0x12C0-byte minimap buffer game+0x11B6 (slot 0xD8A..0x2049)",
+   "meaning": "Minimap discovery mask: record 101, column 4, rows 4-7. Record 101 is the single record of map 0xD4, computed with the same prefix-count rule that reproduces the recorded map 0x77 -> record 48 binding.",
+   "map_identity": "Map 0xD4 is the Lab 16 west field map: the leg 2 and leg 6 final saves hold 0xD4 in the secondary and tertiary location tuples after the Lab 16 encounter.",
+   "confidence": {
+    "confirmed": "slot-to-record binding, record index of map 0xD4, byte-wide OR producer and renderer (data/post_marle_minimap_evidence.json)",
+    "inferred": "map 0xD4 is Lab 16 west (route plus location tuples, not a ROM name lookup)"
+   },
+   "snes_equivalent": "none; the SNES has no minimap",
+   "classification": "safe_monotone_history",
+   "notes": "Exploring Lab 16 on SNES legs revealed nothing. That missed history is unrecoverable, but it never contradicts a captured bit."
+  },
+  {
+   "slot_offset": "0x20A1",
+   "observed": "0x10 -> 0x50 on legs 2 and 6 (bit 46); 0x10 -> 0x70 on leg 4 (bits 45 and 46); template value at every following conversion",
+   "runtime_binding": "game+0x247B, byte 5 of the 16-byte area registry game+0x2476 (slot 0x209C..0x20AB)",
+   "meaning": "Visited-area registry. Overlay 16 map setup (cFieldMenu/cWorldMenu) looks up the current map in a 121-row table of (bit, map) and sets that bit. Bit 46 is map 0xD4 (Lab 16 west) and bit 45 is map 0xD2, visited only on leg 4, the shop leg. New-game init sets one default bit per era range (0, 21, 44, 63, 75, 82, 91), which are the starts of the era ranges the menu consumer enumerates.",
+   "confidence": {
+    "confirmed": "serializer binding, setter, reader, map-to-bit table, era ranges, default bits",
+    "inferred": "the menu presents it as a per-era area list; map 0xD2 is the Trann Dome area where leg 4 shopped"
+   },
+   "snes_equivalent": "none",
+   "classification": "safe_monotone_history",
+   "notes": "Only the current map's row is set, so areas visited only on SNES legs stay unregistered."
+  },
+  {
+   "slot_offset": "0x20B5",
+   "observed": "0x00 -> 0x02 on every DS leg; template value at every following conversion",
+   "runtime_binding": "game+0x248F, byte 3 of the 9-byte music-request history game+0x248C (slot 0x20B2..0x20BA)",
+   "meaning": "Music-request history bit 25, which the request table maps from request ID 51. The cOmakeMusic (Extras music) menu reads the same array.",
+   "confidence": {
+    "confirmed": "binding, table index 25 = request 51, setter and menu reader (data/post_marle_history_bitsets.json)",
+    "inferred": "request 51 is the track played on this route: D58 holds 51 at the leg 2 and leg 6 final saves; the title is not identified"
+   },
+   "snes_equivalent": "none",
+   "classification": "safe_monotone_history",
+   "notes": "Request history does not prove that audible playback succeeded."
+  },
+  {
+   "slot_offset": "0x20FD",
+   "observed": "0x00 -> 0x80 on every DS leg; template value at every following conversion",
+   "runtime_binding": "game+0x24D7, byte 4 of the bestiary bitset game+0x24D3 (slot 0x20F9..0x2128)",
+   "meaning": "Monster-encyclopedia registration of identity 39, Meat Eater. Identity 39 is index 39 of the SNES enemy-name table and takes the ordinary (one-bit) setter path.",
+   "confidence": {
+    "confirmed": "bit arithmetic, ordinary dispatcher path, SNES name at index 39, Meat Eater in every leg's encounter",
+    "inferred": "registration timing (encounter or defeat) is still open; both apply here"
+   },
+   "snes_equivalent": "none; the SNES keeps no bestiary",
+   "classification": "coupled_history",
+   "carry": "Safe to carry by monotone OR. Enemies met only on SNES legs cannot be registered because no SNES record exists."
+  },
+  {
+   "slot_offset": "0x2104",
+   "observed": "0x00 -> 0x08 on every DS leg; template value at every following conversion",
+   "runtime_binding": "game+0x24DE, byte 11 of the bestiary bitset game+0x24D3",
+   "meaning": "Monster-encyclopedia registration of identity 91, Crater (SNES enemy-name index 91), ordinary setter path.",
+   "confidence": {
+    "confirmed": "as for 0x20FD",
+    "inferred": "as for 0x20FD"
+   },
+   "snes_equivalent": "none",
+   "classification": "coupled_history",
+   "carry": "Same as 0x20FD."
+  },
+  {
+   "slot_offset": "0x20BD",
+   "observed": "0x01 -> 0x03 on leg 4 only; template value at conversion 6 although Lucca still knows Hypno Wave",
+   "runtime_binding": "game+0x2497, byte 2 of the 15-byte tech-list registry game+0x2495 (slot 0x20BB..0x20C9)",
+   "meaning": "Tech-list registry bit 17 = Lucca (character 2), second single tech: Hypno Wave, learned on leg 4. This is the tech learned on that leg; the shop visit does not set it. The learned-mask setters tail-call producers that set single bit char*8+j (only for joined members), dual bit 56+3*group+j and triple bit 101+group. Joining also registers a member's techs.",
+   "confidence": {
+    "confirmed": "binding, producer rule, and the template's registry matching its joined members' learned masks",
+    "inferred": "the reader is the cOmakeSkill (Extras tech) list; the readers are in overlay 9 but were not traced"
+   },
+   "snes_equivalent": "derivable: the converter already transports learned masks, but nothing updates this registry",
+   "classification": "coupled_derivable",
+   "observed_inconsistency": "Marle learned Aura and Aura Whirl on SNES leg 3. Conversion 4 and every later DS save hold her single mask 0x80 and dual group 0 bit 0x80, but registry bits 8 and 56 are clear. Leg 6 also lost bit 17 while Lucca's mask still holds Hypno Wave.",
+   "carry": "OR the registry bits derived from the output's learned masks and joined mask, using the game's rule. This needs no sidecar, and OR-ing captured bits adds nothing beyond it in this chain."
+  },
+  {
+   "slot_offset": "0x0D7C",
+   "observed": "0x01 -> 0x13 on leg 4 only; template value at conversion 6",
+   "runtime_binding": "game+0x11B4 = config/menu block game+0x1194 (slot 0xD5C..0xD7D) offset +0x20",
+   "meaning": "Last script-requested shop ID. Menu request type 7 stores the request's high byte there and selects menu mode 0xC. That mode's object copies it once at init and uses it to index the 0x28-byte shop rows of table 0x02157664. Row 0x13 lists Tonic (0x4001) and Potion (0x4002), the Trann Dome merchant's goods.",
+   "confidence": {
+    "confirmed": "write path, mode-0xC init read, row indexing",
+    "inferred": "mode 0xC is the shop screen; no other reader was found, but the reader search was not exhaustive"
+   },
+   "snes_equivalent": "none saved",
+   "classification": "transient",
+   "carry": "Do not carry: it is rewritten before every read."
+  },
+  {
+   "file_offsets": [
+    "0x7828",
+    "0x7829",
+    "0x7998",
+    "0x799C"
+   ],
+   "observed": "Changed between each DS leg's immediate and final save (not by the immediate save). The conversions keep the template file's bytes.",
+   "binding": "File-global block 0x7828..0x7FFF (0x7D8 bytes, own byte-sum checksum at 0x7828, Shift_JIS signature 'Chrono Trigger secret save data'), the fifth entry of the ARM9 backup block table. 0x7828/0x7829 are that checksum.",
+   "meaning": "unknown. 0x7998 and 0x799C changed 0x000FD42C -> 0x000FD458 and 0x02270CE4 -> 0x02270C54; 0x02270C54 looks like a main-RAM address. Across 346 local DS files with this block only five value pairs occur, which suggests a session or environment value rather than player history (inferred).",
+   "classification": "unknown_file_global",
+   "carry": "Out of scope for slot transport: the writer keeps the template's file-global bytes by design. Not a sidecar candidate until its meaning is known."
+  }
+ ],
+ "related_unexercised": [
+  {
+   "slot_range": "0x20CA..0x20F5",
+   "binding": "44-byte item registry game+0x24A4 (setter 0x0202DEC8; cOmakeItem readers in overlay 9)",
+   "status": "Unchanged in this chain. Joining registers equipped items. Other producers were not traced. Likely coupled to items obtained on SNES legs in the same way as the tech registry (inferred)."
+  },
+  {
+   "slot_range": "0x20AC..0x20B1, 0x20F6..0x20F8",
+   "binding": "unlabelled scalars in the same structured copy",
+   "status": "Unknown. Exclude from any merge."
+  }
+ ],
+ "not_ds_only_history": "The DS legs also changed scene locals (0x36, 0x38, 0x226), event 0x1EE (slot 0x416), location tuples 0x42A..0x438, D57/D58, world working copies 0x2052..0x2055, and the timer plus mirror. These belong to story/location/scene ownership or are already transported (timer). They are outside this note.",
+ "recommendation": {
+  "extend_sidecar": "yes, for the monotone history bitsets; derive the tech registry",
+  "regions": [
+   {
+    "name": "minimap discovery",
+    "slot_range": "0xD8A..0x2049",
+    "merge": "template | captured",
+    "precondition": "Confirm statically that every writer to game+0x11B6..0x2475 only ORs bits. Only the record path of map 0x77 is traced."
+   },
+   {
+    "name": "area registry",
+    "slot_range": "0x209C..0x20AB",
+    "merge": "template | captured"
+   },
+   {
+    "name": "music-request history",
+    "slot_range": "0x20B2..0x20BA",
+    "merge": "template | captured"
+   },
+   {
+    "name": "bestiary",
+    "slot_range": "0x20F9..0x2128",
+    "merge": "template | captured",
+    "note": "Special-alias identities set several bits; copying game-written bits keeps that behaviour."
+   },
+   {
+    "name": "tech-list registry",
+    "slot_range": "0x20BB..0x20C9",
+    "merge": "template | captured | derived(output learned masks, output joined mask)"
+   }
+  ],
+  "guard": [
+   "SNES -> DS only, and only when the sidecar binds by the existing game, platform, exported-slot and lineage checks; otherwise write nothing new (current behaviour).",
+   "Capture the raw region bytes from the DS source at DS -> SNES. Every key (map, area, request, enemy, character tech) is a fixed ROM-table index, so the SNES leg cannot change a captured bit's meaning; no played-value check is needed.",
+   "Use OR, never replacement. OR keeps everything the template already contributes today and adds the player's own history, so it can only grow the set. Replacing the bytes would erase newer bits when the template is a later save of the same playthrough.",
+   "Unknown scalars in the structured copy, scene locals, location, the shop ID and the file-global block stay template-owned."
+  ],
+  "architecture_note": "apply_sidecar_restoration never adds a write; it only replaces values of writes the plan already owns. These regions have no owning write, so the change needs a new planner and capability-profile write family (DS history merge) applied after restoration, with its own report entries.",
+  "no_code_alternative": "Using the latest DS save of the same playthrough as the SNES -> DS template would already keep every bitset, because unowned bytes come from the template. The chain deliberately reused the native start. The tech-registry inconsistency would remain in either case."
+ },
+ "limits": [
+  "One chain, one route (2300 A.D., Lab 16 west and the Trann Dome merchant). Single-leg evidence per changed bit.",
+  "Map names (0xD4 Lab 16 west, 0xD2 Trann Dome) are inferred from the route and location tuples, not from a ROM name table.",
+  "The music title for request 51 and the exact encounter-versus-defeat timing of bestiary registration are not established.",
+  "Tech and item registry readers in overlay 9 were located by call sites only. Exhaustive caller coverage is not claimed for any setter.",
+  "No converter code, profile or write mask changed. Nothing here was played back after a merge."
+ ],
+ "verified_spans": [
+  {
+   "image": "arm9",
+   "start": "0x2058614",
+   "end_exclusive": "0x2058640",
+   "bytes_sha256": "9dbeda8bc7589e4dbc07808b9c0c2cc89b65f01cb842be75f92804fe0e1bdc28",
+   "claim": "Backup block table: signatures, offsets 0x0/0x28/0x2828/0x5028/0x7828 and lengths; last block 0x7D8 bytes"
+  },
+  {
+   "image": "arm9",
+   "start": "0x2058640",
+   "end_exclusive": "0x2058660",
+   "bytes_sha256": "eb069348fd63fa6c0e3ee7dc03563d0c8eacfb60f706fa1d255119313d15e581",
+   "claim": "Global block signature text (Shift_JIS 'Chrono Trigger secret save data')"
+  },
+  {
+   "image": "arm9",
+   "start": "0x202cbe4",
+   "end_exclusive": "0x202cc4c",
+   "bytes_sha256": "4a8782a37f614317dd4e21410af078466ac1c5635e57a28dc10d667798e75467",
+   "claim": "Init clears 16 bytes at game+0x2476 and sets bits from the 0xFF-terminated list at 0x0205511C"
+  },
+  {
+   "image": "arm9",
+   "start": "0x205511c",
+   "end_exclusive": "0x2055124",
+   "bytes_sha256": "665b15d3f5771c8a82e68c56ed45474a42bc632233988c5ab433cc0491860b66",
+   "claim": "Default location-registry bits 0,21,44,63,75,82,91"
+  },
+  {
+   "image": "arm9",
+   "start": "0x202cc50",
+   "end_exclusive": "0x202cca0",
+   "bytes_sha256": "2feca5e6a4e9daa3d292c20fba72bb1c8ce7d903d23617561bd943afe78facc7",
+   "claim": "Setter ORs 1<<(i&7) into game+0x2476+(i>>3); reader tests the same bit"
+  },
+  {
+   "image": "arm9",
+   "start": "0x202ce38",
+   "end_exclusive": "0x202ce5c",
+   "bytes_sha256": "5ac1ca0698e1a64c1053de9102ea055e1be18d7aca06c9965d8bddde163b1058",
+   "claim": "Serializer copies 16 bytes game+0x2476 -> slot+0x209C"
+  },
+  {
+   "image": "overlay16",
+   "start": "0x2199d2c",
+   "end_exclusive": "0x2199df8",
+   "bytes_sha256": "ac6304985964c1d55c0c192c119c1fc174645fc13d3eeb9bb7beed0e56e12d8e",
+   "claim": "Map setup loops 121 rows of table 0x0219E6E0 (bit, map); when the row's map equals the current map and the bit is clear (three rows have extra gates), it calls setter 0x0202CC50"
+  },
+  {
+   "image": "overlay16",
+   "start": "0x219e6e0",
+   "end_exclusive": "0x219e8c4",
+   "bytes_sha256": "77bcb9f1da5f6c156753aba64174441894d4325be69e071b21d5cb7c88f4379d",
+   "claim": "Location table: bit 45 <- map 0xD2, bit 46 <- map 0xD4"
+  },
+  {
+   "image": "overlay16",
+   "start": "0x219d97c",
+   "end_exclusive": "0x219d9d0",
+   "bytes_sha256": "162aa0dfc8487bb9fcfb34a35bf987d859a68dd9311ca5006be4e7679dceb424",
+   "claim": "Menu consumer reads per-era bit ranges from 0x0219E1B0 and tests each bit with reader 0x0202CC78"
+  },
+  {
+   "image": "overlay16",
+   "start": "0x219e1b0",
+   "end_exclusive": "0x219e1b9",
+   "bytes_sha256": "64e16837a6dcf3037413db6a1540c7a2fc7736d66cc90a05d1a5b813fb82a81e",
+   "claim": "Era bit ranges 0,21,44,63,75,82,91,98"
+  },
+  {
+   "image": "arm9",
+   "start": "0x202cedc",
+   "end_exclusive": "0x202cef8",
+   "bytes_sha256": "0b4053c07d9e6e53b889daef3ffdb46e515b345167eabe548e4462ec534c2652",
+   "claim": "Serializer copies 0x12C0 bytes game+0x11B6 -> slot+0xD8A (minimap discovery)"
+  },
+  {
+   "image": "overlay16",
+   "start": "0x2199eec",
+   "end_exclusive": "0x2199ff4",
+   "bytes_sha256": "326c3a911ae5894e5756faa9f748f9a93f858cff38bca9414d838d96131f94fb",
+   "claim": "Record selector: prefix count over map table 0x0219EFB4, 12-byte stride from 0x0207323E"
+  },
+  {
+   "image": "overlay16",
+   "start": "0x219efb4",
+   "end_exclusive": "0x219f7b4",
+   "bytes_sha256": "99e4346fb2fbb0b6b37b8048f603034db52202a327ac8cac54b46e9be87464be",
+   "claim": "Per-map minimap metadata (u16 +6 nonzero = has record; byte +5 = record count)"
+  },
+  {
+   "image": "arm9",
+   "start": "0x202ce7c",
+   "end_exclusive": "0x202ce90",
+   "bytes_sha256": "27e0b72fc72d0763ca19e81dcac87014a7c25be5eccd920b2d0074b9358912c7",
+   "claim": "Serializer copies the structured region game+0x2486 -> slot+0x20AC"
+  },
+  {
+   "image": "arm9",
+   "start": "0x202cf40",
+   "end_exclusive": "0x202cff8",
+   "bytes_sha256": "829fe90c32ef965da690f372959c5ffd8941fba03f0c63349415edd0ca14c709",
+   "claim": "Structured copy fields: +0..1, +2..5, +6..0xE (music), +0xF..0x1D (techs), +0x1E..0x49 (items), +0x4A..0x4C, +0x4D..0x7C (bestiary)"
+  },
+  {
+   "image": "arm9",
+   "start": "0x202dd1c",
+   "end_exclusive": "0x202ddd4",
+   "bytes_sha256": "c1182905bde6635dcee755e5e6be3358fd2b92a2fe6129a54aa33d46c56c2055",
+   "claim": "Music request ID -> table index -> bit in 9-byte array game+0x248C (slot 0x20B2)"
+  },
+  {
+   "image": "arm9",
+   "start": "0x20558d4",
+   "end_exclusive": "0x20559ec",
+   "bytes_sha256": "04ef5c0941e1c64accf4b4b5f42e853783340a1c2ac1941e32d52f88e905ddb3",
+   "claim": "Music table: index 25 is request ID 51"
+  },
+  {
+   "image": "arm9",
+   "start": "0x202de24",
+   "end_exclusive": "0x202dec8",
+   "bytes_sha256": "ac96598af1fd630ba43f03fc30ed5b03faa8c8e97e860b58e073c65143392704",
+   "claim": "Tech registry setter/reader: 15-byte bitset game+0x2495 (slot 0x20BB)"
+  },
+  {
+   "image": "arm9",
+   "start": "0x202c6f0",
+   "end_exclusive": "0x202c798",
+   "bytes_sha256": "8e2f855f3c147a192e18b36459c79339000eb249da1bacb8568ad4ec7ff2c509",
+   "claim": "Learned single/dual/triple mask setters tail-call the registry producers"
+  },
+  {
+   "image": "arm9",
+   "start": "0x202c798",
+   "end_exclusive": "0x202c874",
+   "bytes_sha256": "e86674718ca556fba0b41d84d48802e5efb74726de3a035d73714c62eb228a03",
+   "claim": "Producers: single mask bit j (MSB first) -> registry char*8+j only if the joined bit is set; dual group g upper bit j -> 56+3g+j; triple group g bit 7 -> 101+g"
+  },
+  {
+   "image": "arm9",
+   "start": "0x202a754",
+   "end_exclusive": "0x202a7ec",
+   "bytes_sha256": "dc6c63353aa82fefa144c95d040942754eca8ff437311266f314427c15b22308",
+   "claim": "On join: register four equipped items (item registry 0x0202DEC8) and the member's techs"
+  },
+  {
+   "image": "arm9",
+   "start": "0x202dec8",
+   "end_exclusive": "0x202df1c",
+   "bytes_sha256": "f4419cfe3cbbf70e08b6f7b6e3088b30d0bc235a15a4ecb51e0978fb0dfdef29",
+   "claim": "Item registry setter: 44-byte bitset game+0x24A4 (slot 0x20CA)"
+  },
+  {
+   "image": "arm9",
+   "start": "0x202e048",
+   "end_exclusive": "0x202e140",
+   "bytes_sha256": "0ced42c64badf3e35b7cc682b509da58925f0d418f8dd5c518a9c3001196585f",
+   "claim": "Bestiary dispatcher range checks: identities 0x27 (39) and 0x5B (91) fall through to the ordinary setter 0x0202E4D0"
+  },
+  {
+   "image": "arm9",
+   "start": "0x202e4d0",
+   "end_exclusive": "0x202e4f8",
+   "bytes_sha256": "f5a5352471450b36ce418180ac8457fb9eee1f900f43a0ec7d1d615663555efc",
+   "claim": "Ordinary bestiary setter ORs 1<<(id&7) into game+0x24D3+(id>>3) (slot 0x20F9)"
+  },
+  {
+   "image": "arm9",
+   "start": "0x2029760",
+   "end_exclusive": "0x20297a0",
+   "bytes_sha256": "21e768e581e326e7f797f62b0332231b45b5ddb10ac57a4f19aa91970ecbdb1f",
+   "claim": "Pointer table: [0x020708DC] = game+0x1194"
+  },
+  {
+   "image": "arm9",
+   "start": "0x202ce24",
+   "end_exclusive": "0x202ce38",
+   "bytes_sha256": "37d3428cd03fb5f2ed400d86b202914663caa153599fbc2d8728f47a5023b724",
+   "claim": "Serializer calls 0x0202D178 with slot+0xD5C, game+0x1194"
+  },
+  {
+   "image": "arm9",
+   "start": "0x202d178",
+   "end_exclusive": "0x202d22c",
+   "bytes_sha256": "397eb5af3291aae592b4bbf06f63d7a4f509675895d9241b1b3bf37a708d19fb",
+   "claim": "Copies 0x22 bytes game+0x1194 -> slot 0xD5C..0xD7D"
+  },
+  {
+   "image": "arm9",
+   "start": "0x202ca9c",
+   "end_exclusive": "0x202cb00",
+   "bytes_sha256": "544875486b26b185bc3014bd80a54dfe268559ddd4641a586c50104c8029f5fc",
+   "claim": "Init of the 0x22-byte menu/config block"
+  },
+  {
+   "image": "overlay0",
+   "start": "0x20fd8d4",
+   "end_exclusive": "0x20fd988",
+   "bytes_sha256": "22bafcc6eaa3051f0a64be274c3005a1f20da7b4232f234db2adaa331f9c9bf8",
+   "claim": "Menu-request handler: request type 7 stores (arg>>8) at config+0x20 and sets menu mode 0xC"
+  },
+  {
+   "image": "overlay12",
+   "start": "0x21216e0",
+   "end_exclusive": "0x21218e4",
+   "bytes_sha256": "5b81566058cdb923d03eb280f8c00e9f5b0613e86bdfefccac860fd19a9484d3",
+   "claim": "Menu-mode dispatcher: mode 0xC constructs the 0x7398-byte object at 0x02126AE0"
+  },
+  {
+   "image": "overlay12",
+   "start": "0x21270a8",
+   "end_exclusive": "0x21270b8",
+   "bytes_sha256": "2301ac1911f5e4bdb7ab9f7b8f773bf11c52a3dd4a3ad784428d15e084d20606",
+   "claim": "Mode-0xC object init copies config+0x20 to object+0x7360 (Thumb)"
+  },
+  {
+   "image": "overlay12",
+   "start": "0x21282dc",
+   "end_exclusive": "0x21282f0",
+   "bytes_sha256": "1fd153e2c470dbef58171af44ba71edcf72cec214638e997d13d493d53310ec6",
+   "claim": "object+0x7360 indexes the 0x28-byte rows of item table 0x02157664 (Thumb)"
+  },
+  {
+   "image": "overlay12",
+   "start": "0x215795c",
+   "end_exclusive": "0x2157984",
+   "bytes_sha256": "aaa513cb9e69027909a35d84cde98360007ac770607b5bce7ab4b39cbb7605ec",
+   "claim": "Shop item row 19 contains DS IDs 0x4001 and 0x4002 (Tonic, Potion)"
+  }
+ ]
+}

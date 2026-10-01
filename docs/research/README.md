@@ -16,6 +16,7 @@ contains no separate active work queue.
 | Early overlay addresses and unsuccessful searches | [NDS ROM investigation](nds-rom-analysis.md) | Historical findings; later character and story evidence supersedes its discovery questions |
 | Stage 1a story-history plan and admission traces | [Stage 1 plan](story-stage1-plan.md) | Reviewed plan for chest bits and Truce Inn NPC flags; not implemented |
 | Story/event transport census and proposed design | [Story transport design](story-transport-design.md) | Offline census of 13 matched native boundaries and a reviewed proposal; no story transport is implemented |
+| Meanings of DS-only bytes lost across SNES legs, and whether to carry them | [DS-only state](ds-only-state.md) | Static and save evidence from one chain; recommends an OR merge, nothing implemented |
 | The origin of an old progression hypothesis | [DS/Steam gate alignment](ds-steam-gate-alignment.md) | Historical correlation; DS `0x0D41` now has joined-mask evidence |
 
 Current character interpretation lives in

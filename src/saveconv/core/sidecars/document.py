@@ -14,8 +14,10 @@ proof; the per-field value check still applies.
 
 Schema version 2 adds a ``story`` object: the story record exactly as written
 to the exported slot (the ancestor), the source's full story record (the
-origin) and a hash of the origin slot without its re-save-only fields. Records
-are named byte regions whose meaning the game defines. Version 1 documents still
+origin), a hash of the origin slot without its re-save-only fields and the
+profile that wrote the export. Records are named byte regions whose meaning the
+game defines; an older version 2 story without ``profile_id`` reads as ``None``.
+Version 1 documents still
 load, with no story. A missing or malformed version 2 story never discards the
 restorable entries: the document loads with an :class:`UnreadableSidecarStory`.
 """
@@ -59,12 +61,14 @@ class SidecarStory:
     ``ancestor`` is the record as written to the exported slot, ``origin`` the
     source slot's record, and ``origin_settled_sha256`` the source slot hash
     without save count, timer and other re-save-only bytes. Both records map
-    game-defined region names to raw bytes.
+    game-defined region names to raw bytes. ``profile_id`` names the capability
+    profile of the export; it is ``None`` when the document predates it.
     """
 
     ancestor: Mapping[str, bytes]
     origin: Mapping[str, bytes]
     origin_settled_sha256: str
+    profile_id: str | None = None
 
     def to_dict(self) -> dict[str, object]:
         """Serialize records as lower-case hex strings."""
@@ -73,6 +77,7 @@ class SidecarStory:
             "ancestor": {name: data.hex() for name, data in self.ancestor.items()},
             "origin": {name: data.hex() for name, data in self.origin.items()},
             "origin_settled_sha256": self.origin_settled_sha256,
+            "profile_id": self.profile_id,
         }
 
 
@@ -204,10 +209,12 @@ def _parse_story_object(raw: object) -> SidecarStory:
     digest = _string(story, "origin_settled_sha256", "story")
     if len(digest) != 64 or any(char not in "0123456789abcdef" for char in digest):
         raise SidecarError("sidecar story.origin_settled_sha256 must be a SHA-256 hex digest")
+    profile_id = None if story.get("profile_id") is None else _string(story, "profile_id", "story")
     return SidecarStory(
         ancestor=_parse_record(story.get("ancestor"), "story.ancestor"),
         origin=_parse_record(story.get("origin"), "story.origin"),
         origin_settled_sha256=digest,
+        profile_id=profile_id,
     )
 
 

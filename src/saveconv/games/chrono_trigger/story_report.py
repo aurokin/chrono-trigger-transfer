@@ -1,9 +1,10 @@
-"""Stage-0 story-transport report: world-save test, join check and sidecar delta.
+"""Story-transport report: world-save test, join check and sidecar delta.
 
-Implements the report-only stage of docs/research/story-transport-design.md. It
-reads the source and template slots and, when a bound sidecar carries one, the
-recorded story ancestor. It never adds a plan write: ``writes`` is always
-``"none (stage 0)"``.
+Implements the report of docs/research/story-transport-design.md. It reads the
+source and template slots and, when a bound sidecar carries one, the recorded
+story ancestor. It never adds a plan write. Default profiles report stage 0 with
+``writes`` ``"none (stage 0)"``; story_history profiles report stage ``"1a"``
+and list the writes their planner added (docs/research/story-stage1-plan.md).
 
 - The **join** (first hop) asks whether source and template are story-equivalent:
   equal events outside admitted history and pickup entries, equal roster, joined
@@ -16,8 +17,10 @@ recorded story ancestor. It never adds a plan write: ``writes`` is always
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from typing import Final, Literal, TypedDict
 
+from saveconv.core.plans.conversion_plan import PatchWrite
 from saveconv.core.sidecars.document import SidecarStory, UnreadableSidecarStory
 from saveconv.games.chrono_trigger.story_admission import (
     AdmissionTable,
@@ -26,6 +29,7 @@ from saveconv.games.chrono_trigger.story_admission import (
 )
 from saveconv.games.chrono_trigger.story_state import (
     EVENT_COUNT,
+    EVENTS_OFFSET,
     EXCLUDED_EVENTS,
     StoryFormat,
     StoryRecord,
@@ -36,7 +40,8 @@ from saveconv.games.chrono_trigger.story_state import (
     world_save_problems,
 )
 
-STAGE: Final[int] = 0
+type StoryStage = Literal[0, "1a"]
+
 STAGE_WRITES: Final[str] = "none (stage 0)"
 _STORY_COUNTER: Final[int] = 0x000
 
@@ -111,9 +116,15 @@ class DeltaPayload(TypedDict):
     reasons: list[str]
 
 
+class StoryWritePayload(TypedDict):
+    index: str
+    template: str
+    written: str
+
+
 class StoryReportPayload(TypedDict):
-    stage: int
-    writes: str
+    stage: StoryStage
+    writes: str | list[StoryWritePayload]
     admission_table_version: int
     governing_check: Literal["join", "delta"]
     world_save: WorldSavesPayload
@@ -134,7 +145,9 @@ def _world_save(record: StoryRecord) -> WorldSavePayload:
     return {"format": record.format_id, "passed": not problems, "problems": list(problems)}
 
 
-def _differing_events(left: StoryRecord, right: StoryRecord) -> list[int]:
+def differing_events(left: StoryRecord, right: StoryRecord) -> list[int]:
+    """Event indices whose bytes differ, excluding battle scratch."""
+
     return [
         index
         for index in range(EVENT_COUNT)
@@ -157,7 +170,7 @@ def _field_differences(left: StoryRecord, right: StoryRecord) -> list[str]:
     return [name for name, (a, b) in fields.items() if a != b]
 
 
-def _record_problems(*labelled: tuple[str, StoryRecord]) -> list[str]:
+def record_problems(*labelled: tuple[str, StoryRecord]) -> list[str]:
     """World-save failures, and key multisets the inventory decoder could not read."""
 
     problems: list[str] = []
@@ -182,6 +195,32 @@ def _history_difference(
     }
 
 
+def join_problems(source: StoryRecord, template: StoryRecord, table: AdmissionTable) -> list[str]:
+    """Why a pair is not story-equivalent modulo nominated history, besides world-save and
+    key problems: story fields, events outside history entries and template-ahead pickups."""
+
+    reasons = [
+        f"{name} differs"
+        for name in _field_differences(source, template)
+        if name in ("roster", "joined", "keys", "primary")
+    ]
+    outside = [
+        _event(index)
+        for index in differing_events(source, template)
+        if not table.is_nominated_history(index, source.events[index] ^ template.events[index])
+    ]
+    if outside:
+        reasons.append("events differ outside history entries: " + ", ".join(outside))
+    ahead = [
+        f"{_event(entry.index)}&{entry.mask:02X}"
+        for entry in table.pickups()
+        if template.events[entry.index] & entry.mask & ~source.events[entry.index]
+    ]
+    if ahead:
+        reasons.append("template holds pickups the source lacks: " + ", ".join(ahead))
+    return reasons
+
+
 def check_join(source: StoryRecord, template: StoryRecord, table: AdmissionTable) -> JoinPayload:
     """Check story equivalence of a source and a template on the other platform.
 
@@ -192,29 +231,13 @@ def check_join(source: StoryRecord, template: StoryRecord, table: AdmissionTable
     authorizes a write.
     """
 
-    reasons = _record_problems(("source", source), ("template", template))
-    reasons.extend(
-        f"{name} differs"
-        for name in _field_differences(source, template)
-        if name in ("roster", "joined", "keys", "primary")
-    )
-    history: list[HistoryDifferencePayload] = []
-    outside: list[str] = []
-    for index in _differing_events(source, template):
-        before, after = template.events[index], source.events[index]
-        if table.is_nominated_history(index, before ^ after):
-            history.append(_history_difference(table, index, after, before))
-        else:
-            outside.append(_event(index))
-    if outside:
-        reasons.append("events differ outside history entries: " + ", ".join(outside))
-    ahead = [
-        f"{_event(entry.index)}&{entry.mask:02X}"
-        for entry in table.pickups()
-        if template.events[entry.index] & entry.mask & ~source.events[entry.index]
+    reasons = record_problems(("source", source), ("template", template))
+    reasons.extend(join_problems(source, template, table))
+    history = [
+        _history_difference(table, index, source.events[index], template.events[index])
+        for index in differing_events(source, template)
+        if table.is_nominated_history(index, source.events[index] ^ template.events[index])
     ]
-    if ahead:
-        reasons.append("template holds pickups the source lacks: " + ", ".join(ahead))
     modulo_nominated = not reasons
     unadmitted = [item["index"] for item in history if item["admission"] != "admitted"]
     if unadmitted:
@@ -255,7 +278,7 @@ def _event_changes(
     ancestor: StoryRecord, source: StoryRecord, table: AdmissionTable
 ) -> list[EventChangePayload]:
     changes: list[EventChangePayload] = []
-    for index in _differing_events(ancestor, source):
+    for index in differing_events(ancestor, source):
         before, after = ancestor.events[index], source.events[index]
         admission, reason = table.change_verdict(index, before, after)
         changes.append(
@@ -271,7 +294,7 @@ def _event_changes(
     return changes
 
 
-def _stage_1_scope(
+def stage_1_scope(
     ancestor: StoryRecord, source: StoryRecord, table: AdmissionTable
 ) -> StageOneScopePayload:
     """Stage 1 allows only history and pickup changes; these flags name what exceeds it."""
@@ -279,7 +302,7 @@ def _stage_1_scope(
     fields = set(_field_differences(ancestor, source))
     story_events = [
         _event(index)
-        for index in _differing_events(ancestor, source)
+        for index in differing_events(ancestor, source)
         if not table.is_nominated_history(index, ancestor.events[index] ^ source.events[index])
     ]
     counter = ancestor.events[_STORY_COUNTER] != source.events[_STORY_COUNTER]
@@ -329,7 +352,7 @@ def compute_delta(
         reasons.insert(0, "template differs from the recorded origin (fork)")
     if counter[1] < counter[0]:
         reasons.append(f"story counter fell from {_byte(counter[0])} to {_byte(counter[1])}")
-    reasons.extend(_record_problems(("source", source), ("template", template)))
+    reasons.extend(record_problems(("source", source), ("template", template)))
     if ancestor.inventory_errors:
         reasons.append(f"ancestor keys are unknown: {ancestor.inventory_errors[0]}")
     if reasons:
@@ -351,11 +374,29 @@ def compute_delta(
         },
         "events": events,
         "fields_changed": fields_changed,
-        "stage_1_scope": _stage_1_scope(ancestor, source, table),
+        "stage_1_scope": stage_1_scope(ancestor, source, table),
         "verdict_rule": VERDICT_RULE,
         "verdict": verdict,
         "reasons": reasons,
     }
+
+
+def _written(
+    writes: Sequence[PatchWrite], template_slot: bytes, template_format: StoryFormat
+) -> list[StoryWritePayload]:
+    base = EVENTS_OFFSET[template_format]
+    payload: list[StoryWritePayload] = []
+    for write in writes:
+        value = write.value_preview
+        assert isinstance(value, int)  # story_history writes are u8 event bytes
+        payload.append(
+            {
+                "index": _event(write.offset - base),
+                "template": _byte(template_slot[write.offset]),
+                "written": _byte(value),
+            }
+        )
+    return payload
 
 
 def build_story_report(
@@ -365,16 +406,22 @@ def build_story_report(
     template_slot: bytes,
     template_format: StoryFormat,
     baseline: SidecarStory | UnreadableSidecarStory | None,
+    stage: StoryStage = 0,
+    writes: Sequence[PatchWrite] = (),
 ) -> StoryReportPayload:
-    """Build the report-only ``story`` section for one conversion."""
+    """Build the ``story`` section for one conversion.
+
+    ``writes`` are the plan's ``story_history`` writes; they are listed only at
+    stage ``"1a"``.
+    """
 
     table = load_admission_table()
     source = extract_story_record(source_slot, source_format)
     template = extract_story_record(template_slot, template_format)
     delta = compute_delta(source, template_slot, template, baseline, table)
     return {
-        "stage": STAGE,
-        "writes": STAGE_WRITES,
+        "stage": stage,
+        "writes": STAGE_WRITES if stage == 0 else _written(writes, template_slot, template_format),
         "admission_table_version": table.version,
         "governing_check": "join" if baseline is None else "delta",
         "world_save": {"source": _world_save(source), "template": _world_save(template)},
@@ -389,11 +436,14 @@ def build_story_export(
     source_format: StoryFormat,
     output_slot: bytes,
     output_format: StoryFormat,
+    profile_id: str,
 ) -> SidecarStory:
-    """Return the sidecar story for a written output: ancestor, origin and origin hash."""
+    """Return the sidecar story for a written output: ancestor, origin, origin hash and the
+    writing profile."""
 
     return SidecarStory(
         ancestor=record_regions(extract_story_record(output_slot, output_format)),
         origin=record_regions(extract_story_record(source_slot, source_format)),
         origin_settled_sha256=settled_slot_sha256(source_slot, source_format),
+        profile_id=profile_id,
     )

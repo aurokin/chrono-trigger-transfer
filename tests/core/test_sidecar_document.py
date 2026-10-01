@@ -42,6 +42,7 @@ _STORY = SidecarStory(
     ancestor={"events": bytes((0x33, 0)), "keys": b""},
     origin={"events": bytes((0x33, 1)), "keys": b"\x01\x50\x01"},
     origin_settled_sha256="ab" * 32,
+    profile_id="chrono_trigger.snes.story_history_experimental",
 )
 
 
@@ -68,6 +69,7 @@ def test_document_round_trips_through_json_shape() -> None:
         "ancestor": {"events": "3300", "keys": ""},
         "origin": {"events": "3301", "keys": "015001"},
         "origin_settled_sha256": "ab" * 32,
+        "profile_id": "chrono_trigger.snes.story_history_experimental",
     }
 
 
@@ -85,6 +87,16 @@ def test_version_1_documents_load_without_story() -> None:
 
 def test_version_2_story_may_be_null() -> None:
     assert parse_sidecar_document(_mutated(("story",), None)).story is None
+
+
+def test_version_2_story_without_a_profile_reads_as_none() -> None:
+    payload: Any = _payload()
+    del payload["story"]["profile_id"]
+
+    story = parse_sidecar_document(payload).story
+
+    assert story == replace(_STORY, profile_id=None)
+    assert parse_sidecar_document(_mutated(("story", "profile_id"), None)).story == story
 
 
 def test_build_requires_explicit_slots() -> None:
@@ -205,7 +217,8 @@ def test_document_matches_published_schema_keys() -> None:
     assert schema["properties"]["schema"]["const"] == payload["schema"]
     assert payload["schema_version"] == max(schema["properties"]["schema_version"]["enum"])
     story = schema["properties"]["story"]
-    assert set(story["required"]) == set(payload["story"])
+    assert set(story["required"]) | {"profile_id"} == set(story["properties"])
+    assert set(story["properties"]) == set(payload["story"])
     assert set(schema["properties"]["export"]["required"]) == set(payload["export"])
     assert set(schema["properties"]["entries"]["items"]["required"]) == set(payload["entries"][0])
 
@@ -220,6 +233,8 @@ def test_document_matches_published_schema_keys() -> None:
         (_mutated(("story", "origin", "events"), "xyz"), "origin.events must be a hex string"),
         (_mutated(("story", "origin_settled_sha256"), "ab"), "SHA-256 hex digest"),
         (_mutated(("story", "origin_settled_sha256"), "AB" * 32), "SHA-256 hex digest"),
+        (_mutated(("story", "profile_id"), ""), "story.profile_id must be a non-empty string"),
+        (_mutated(("story", "profile_id"), 1), "story.profile_id must be a non-empty string"),
     ],
 )
 def test_malformed_story_keeps_the_restorable_entries(payload: object, message: str) -> None:

@@ -53,7 +53,7 @@ with the [DS adapter](../../src/saveconv/games/chrono_trigger/adapters/ds.py) an
 | Map ID | `0x5F3` (u16le) | `0x0428` (u16le) | Read mapping; target preserved | Experimental coordinates require the recorded matching map; arbitrary map/era transport is unsupported |
 | World / era | unresolved | `0x204A` is an independent u8 candidate | Blocked | Era interpretation remains unconfirmed; adjacent `0x204B` is separate |
 | X/Y position | `0x5F5` | `0x042A` packed `X | (Y << 8)` | Default preservation; experimental exception | Cathedral profiles write recorded `(25,35)`; rescue profiles write `(35,26)`; both require matching map `0x01F1` |
-| Story counter / event flags | counter `0x603`; event buffer `0x603..0x802` | counter `0x228`; event buffer `0x228..0x427` | Default preservation; experimental exceptions | Cathedral/rescue own recorded checkpoint/pickup bits; separate cat/candy and Silver Points profiles own their narrow histories/resource byte; no whole-buffer mapping |
+| Story counter / event flags | counter `0x603`; event buffer `0x603..0x802` | counter `0x228`; event buffer `0x228..0x427` | Default preservation; experimental exceptions | Cathedral/rescue own recorded checkpoint/pickup bits; separate cat/candy and Silver Points profiles own their narrow histories/resource byte; story-history profiles set admitted chest and Truce Inn bits on a sidecar-backed return; no whole-buffer mapping |
 | Learned counts | `0x0430`, 7 bytes | `0x0C68`, 7 bytes | Implemented | Counts 0..8 must agree with single masks |
 | Single-tech masks | `0x0437`, 7 bytes | `0x0C6F`, 7 bytes | Implemented | Eight MSB-first learned bits per character |
 | Dual-tech masks | `0x043E`, 15 bytes | `0x0C76`, 15 bytes | Implemented | Own upper three bits; preserve lower five |
@@ -331,6 +331,42 @@ formula, a repeat 40-point prize at the food cap and 17 fresh reloads
 immediate game-written saves remain admitted sources. First prizes, the Clone
 exchange, population 16, a converted empty-bowl branch (observed natively only) and ending consumers remain
 unverified.
+
+## Experimental story history
+
+`chrono_trigger.ds.story_history_experimental` and
+`chrono_trigger.snes.story_history_experimental` (story transport stage 1a;
+[plan](../research/story-stage1-plan.md),
+[evidence](../../data/story_stage1_admission_evidence.json)) add one
+`story_history` group to the source-exact inventory profile. They own only the
+event bits that the [admission table](../../src/saveconv/data/story_admission_table.json)
+(version 2) admits, and write them set-only, by OR:
+
+| Admitted bits | Meaning | Event (SNES `0x603+i`, DS `0x228+i`) |
+|---|---|---|
+| Chests 9, 24 | Prison storage room, prison stairwells | `0x002&02`, `0x004&01` |
+| Chests 28, 30 | Truce Canyon (Power Glove), Queen's chamber 600 | `0x004&10`, `0x004&40` |
+| Chests 109, 110, 111 | Lab 16 West | `0x00E&20/40/80` |
+| Chest 208 | Arris Dome food locker | `0x01B&01` |
+| Chest 235 | Queen's tower 600 | `0x01E&08` |
+| Chest 246 | Guardia prison tower | `0x01F&40` |
+| Truce Inn NPC flags | Script `0x151` dialogue branches | `0x144&04/08/10/20` |
+
+A first hop (no story sidecar) writes no story byte and requires a
+story-equivalent pair: both world saves, equal roster, joined mask, keys and
+primary tuple, no other event difference, and byte-equal pickup bytes
+(`0x001..0x020`, `0x1D3`) and admitted `0x144` bits. A return writes
+`template | (source & changed)` for each event byte whose admitted bits the source
+set since the ancestor recorded by a story-history sidecar. It requires the
+template to equal the recorded origin (settled-slot hash), the template to equal
+the ancestor on every pickup byte and admitted flag, and no counter, roster,
+joined mask, key, primary map or story-event change. Any non-admitted change
+(inn tuple, fair bytes, `0x1D3`, other chests) or cleared admitted bit rejects
+the whole conversion, as do combination with checkpoint, cat/candy, Silver
+Points or household ownership and any incomplete or lossy player-state plan.
+Location, inn, fair and every other event stay with the template. No converted
+gameplay has exercised these writes; the profiles are unadvertised until the
+plan's gameplay gate passes.
 
 ## DS → SNES boundary
 

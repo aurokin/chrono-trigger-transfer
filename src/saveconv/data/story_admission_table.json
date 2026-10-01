@@ -1,14 +1,16 @@
 {
-  "version": 1,
-  "stage": 0,
+  "version": 2,
+  "stage": "1a",
   "design_doc": "docs/research/story-transport-design.md",
+  "stage_1_plan": "docs/research/story-stage1-plan.md",
   "census": "data/story_transport_census.json",
+  "stage_1_evidence": "data/story_stage1_admission_evidence.json",
   "purpose": "Story-transport admission table (design section 5, item 4). Each entry names an event index, the bits it covers, its merge type and class, and the values native saves held under that mask.",
-  "method": "Masks are the union of bits that changed at the index across the census matched pairs and consecutive chain steps; pickup bytes are split per chest bit. Observed values are (byte & mask) across all 48 distinct native census saves. 0x1EE is excluded from the story record and therefore has no entry.",
-  "admission_rule": "Native census evidence only nominates. An entry is admitted for writing only after a producer traced on both ROMs, or a matched native transition plus a converted gameplay acceptance that exercises it. Stage 0 writes nothing; no entry is admitted yet.",
+  "method": "Stage 0 masks are the union of bits that changed at the index across the census matched pairs and consecutive chain steps, with observed values (byte & mask) across all 48 distinct native census saves. Version 2 replaces the census pickup guesses with one pickup entry per chest record (chest index i sets event 1 + (i >> 3), mask 1 << (i & 7), proven on both ROMs; observed 0x00 and the mask) and splits 0x144 into the four Truce Inn NPC flags. 0x1EE is excluded from the story record and therefore has no entry.",
+  "admission_rule": "Native census evidence only nominates. An entry is admitted for writing only after a producer traced on both ROMs, or a matched native transition plus a converted gameplay acceptance that exercises it. Stage 1a admits chests 9, 24, 28, 30, 109, 110, 111, 208, 235 and 246 and 0x144&04/08/10/20, set-only, on a story_history return only.",
   "admission_values": {
-    "admitted": "may be written by the stage that admits it",
-    "nominated": "census evidence only; not admitted for writing",
+    "admitted": "may be written (set-only) by a story_history return trip",
+    "nominated": "census or static evidence only; not admitted for writing",
     "held": "kept unadmitted by the design (inferred from convergence only)",
     "never": "scene byte; never written, pinned to 0 by the world-save test"
   },
@@ -39,7 +41,21 @@
       "evidence": "ds step future_arrival->arris_pre_guardian; ds step office_grind->future_arrival; ds step post_lucca->post_organ; ds step post_marle->return_1000; ds step post_rescue->post_marle; ds step pre_yakra->post_rescue; ds step prison_after_parcel->office; ds step return_1000->prison_before_parcel; snes step arris_bikekey->robo_joined; snes step arris_pre_guardian->arris_bikekey; snes step cathedral_prepared->post_organ; snes step future_arrival->arris_pre_guardian; snes step hq_arrival->post_rescue; snes step office_grind->future_arrival; snes step post_marle->return_1000; snes step post_rescue->post_marle; snes step prison_after_parcel->office; snes step return_1000->prison_before_parcel"
     },
     {
-      "index": "0x002",
+      "index": "0x001",
+      "mask": "0x01",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x01"
+      ],
+      "chest_index": 0,
+      "meaning": "Chest 0: map 0x000, tile (47,47)",
+      "evidence": "chest rule; placeholder record (script-driven award), kept nominated (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x001",
       "mask": "0x02",
       "merge": "bitfield",
       "class": "pickup",
@@ -48,76 +64,26 @@
         "0x00",
         "0x02"
       ],
-      "meaning": "Prison-area pickup bit 0x02; set before the office save on DS and between the two office saves on SNES",
-      "evidence": "ds step prison_after_parcel->office; pair office_l5_l6; snes step office->office_grind"
+      "chest_index": 1,
+      "meaning": "Chest 1: map 0x00C, tile (49,18)",
+      "evidence": "chest rule; placeholder record (script-driven award), kept nominated (data/story_stage1_admission_evidence.json#/chest_rule)"
     },
     {
-      "index": "0x004",
-      "mask": "0x01",
+      "index": "0x001",
+      "mask": "0x04",
       "merge": "bitfield",
       "class": "pickup",
       "admission": "nominated",
       "observed": [
         "0x00",
-        "0x01"
+        "0x04"
       ],
-      "meaning": "Chest bits: 0x40 Queen chamber Ether (ROM-traced); 0x01 prison-area pickup with the same timing as 0x002&02 (identity not traced)",
-      "evidence": "ds step prison_after_parcel->office; pair office_l5_l6; pair post_organ_older; pair post_rescue_older; pair pre_frog_templates; snes step office->office_grind"
+      "chest_index": 2,
+      "meaning": "Chest 2: map 0x00D, tile (11,23)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
     },
     {
-      "index": "0x004",
-      "mask": "0x40",
-      "merge": "bitfield",
-      "class": "pickup",
-      "admission": "nominated",
-      "observed": [
-        "0x00",
-        "0x40"
-      ],
-      "meaning": "Chest bits: 0x40 Queen chamber Ether (ROM-traced); 0x01 prison-area pickup with the same timing as 0x002&02 (identity not traced)",
-      "evidence": "ds step prison_after_parcel->office; pair office_l5_l6; pair post_organ_older; pair post_rescue_older; pair pre_frog_templates; snes step office->office_grind"
-    },
-    {
-      "index": "0x00E",
-      "mask": "0xE0",
-      "merge": "value",
-      "class": "history",
-      "admission": "nominated",
-      "observed": [
-        "0x00",
-        "0xE0"
-      ],
-      "meaning": "Undecoded; changes identically on both platforms where both were observed",
-      "evidence": "ds step future_arrival->arris_pre_guardian; snes step future_arrival->arris_pre_guardian"
-    },
-    {
-      "index": "0x00F",
-      "mask": "0x80",
-      "merge": "value",
-      "class": "story",
-      "admission": "nominated",
-      "observed": [
-        "0x00",
-        "0x80"
-      ],
-      "meaning": "Undecoded; new at the SNES-only Bike Key -> Robo joined step (no DS pair)",
-      "evidence": "snes step arris_bikekey->robo_joined"
-    },
-    {
-      "index": "0x01B",
-      "mask": "0x01",
-      "merge": "value",
-      "class": "history",
-      "admission": "nominated",
-      "observed": [
-        "0x00",
-        "0x01"
-      ],
-      "meaning": "Undecoded; changes identically on both platforms where both were observed",
-      "evidence": "snes step arris_pre_guardian->arris_bikekey"
-    },
-    {
-      "index": "0x01E",
+      "index": "0x001",
       "mask": "0x08",
       "merge": "bitfield",
       "class": "pickup",
@@ -126,21 +92,3439 @@
         "0x00",
         "0x08"
       ],
-      "meaning": "Queen tower Potion/Tonic chest (0x08)",
-      "evidence": "pair post_organ_older; pair post_rescue_older; pair pre_frog_templates"
+      "chest_index": 3,
+      "meaning": "Chest 3: map 0x00E, tile (41,8)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
     },
     {
-      "index": "0x01F",
+      "index": "0x001",
+      "mask": "0x10",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x10"
+      ],
+      "chest_index": 4,
+      "meaning": "Chest 4: map 0x016, tile (18,43)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x001",
+      "mask": "0x20",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x20"
+      ],
+      "chest_index": 5,
+      "meaning": "Chest 5: map 0x017, tile (36,43)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x001",
       "mask": "0x40",
-      "merge": "value",
-      "class": "history",
+      "merge": "bitfield",
+      "class": "pickup",
       "admission": "nominated",
       "observed": [
         "0x00",
         "0x40"
       ],
-      "meaning": "Undecoded; changes identically on both platforms where both were observed",
-      "evidence": "ds step office_grind->future_arrival; snes step office_grind->future_arrival"
+      "chest_index": 6,
+      "meaning": "Chest 6: map 0x01A, tile (30,37)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x001",
+      "mask": "0x80",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x80"
+      ],
+      "chest_index": 7,
+      "meaning": "Chest 7: map 0x01A, tile (26,39)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x002",
+      "mask": "0x01",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x01"
+      ],
+      "chest_index": 8,
+      "meaning": "Chest 8: map 0x01A, tile (27,39)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x002",
+      "mask": "0x02",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "admitted",
+      "observed": [
+        "0x00",
+        "0x02"
+      ],
+      "chest_index": 9,
+      "meaning": "Chest 9: map 0x01E Prison Torture Storage Room, tile (11,6)",
+      "evidence": "matched native: DS prison_after_parcel->office and SNES office->office_grind (census) set 0x002&02 on both platforms (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x002",
+      "mask": "0x04",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x04"
+      ],
+      "chest_index": 10,
+      "meaning": "Chest 10: map 0x02A, tile (3,22)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x002",
+      "mask": "0x08",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x08"
+      ],
+      "chest_index": 11,
+      "meaning": "Chest 11: map 0x02F, tile (12,11)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x002",
+      "mask": "0x10",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x10"
+      ],
+      "chest_index": 12,
+      "meaning": "Chest 12: map 0x030, tile (23,19)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x002",
+      "mask": "0x20",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x20"
+      ],
+      "chest_index": 13,
+      "meaning": "Chest 13: map 0x031, tile (19,53)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x002",
+      "mask": "0x40",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x40"
+      ],
+      "chest_index": 14,
+      "meaning": "Chest 14: map 0x031, tile (12,37)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x002",
+      "mask": "0x80",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x80"
+      ],
+      "chest_index": 15,
+      "meaning": "Chest 15: map 0x033, tile (45,44)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x003",
+      "mask": "0x01",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x01"
+      ],
+      "chest_index": 16,
+      "meaning": "Chest 16: map 0x047, tile (47,32)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x003",
+      "mask": "0x02",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x02"
+      ],
+      "chest_index": 17,
+      "meaning": "Chest 17: map 0x047, tile (44,54)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x003",
+      "mask": "0x04",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x04"
+      ],
+      "chest_index": 18,
+      "meaning": "Chest 18: map 0x047, tile (48,53)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x003",
+      "mask": "0x08",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x08"
+      ],
+      "chest_index": 19,
+      "meaning": "Chest 19: map 0x047, tile (51,53)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x003",
+      "mask": "0x10",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x10"
+      ],
+      "chest_index": 20,
+      "meaning": "Chest 20: map 0x047, tile (8,31)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x003",
+      "mask": "0x20",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x20"
+      ],
+      "chest_index": 21,
+      "meaning": "Chest 21: map 0x047, tile (14,32)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x003",
+      "mask": "0x40",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x40"
+      ],
+      "chest_index": 22,
+      "meaning": "Chest 22: map 0x047, tile (14,6)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x003",
+      "mask": "0x80",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x80"
+      ],
+      "chest_index": 23,
+      "meaning": "Chest 23: map 0x047, tile (49,53)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x004",
+      "mask": "0x01",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "admitted",
+      "observed": [
+        "0x00",
+        "0x01"
+      ],
+      "chest_index": 24,
+      "meaning": "Chest 24: map 0x048 Prison Stairwells, tile (36,6)",
+      "evidence": "matched native: same steps set 0x004&01 on both platforms (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x004",
+      "mask": "0x02",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x02"
+      ],
+      "chest_index": 25,
+      "meaning": "Chest 25: map 0x06D, tile (0,0)",
+      "evidence": "chest rule; placeholder record (script-driven award), kept nominated (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x004",
+      "mask": "0x04",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x04"
+      ],
+      "chest_index": 26,
+      "meaning": "Chest 26: map 0x06E, tile (13,7)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x004",
+      "mask": "0x08",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x08"
+      ],
+      "chest_index": 27,
+      "meaning": "Chest 27: map 0x070, tile (6,5)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x004",
+      "mask": "0x10",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "admitted",
+      "observed": [
+        "0x00",
+        "0x10"
+      ],
+      "chest_index": 28,
+      "meaning": "Chest 28: map 0x070 Truce Canyon, tile (17,15)",
+      "evidence": "matched native: accessory-effect start->acquired on both platforms changes only 0x004 00->10; offline delta reproduces the counterpart exactly in both directions (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x004",
+      "mask": "0x20",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x20"
+      ],
+      "chest_index": 29,
+      "meaning": "Chest 29: map 0x079, tile (18,43)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x004",
+      "mask": "0x40",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "admitted",
+      "observed": [
+        "0x00",
+        "0x40"
+      ],
+      "chest_index": 30,
+      "meaning": "Chest 30: map 0x07A Guardia Queen's Chamber (Middle Ages), tile (36,43)",
+      "evidence": "converted gameplay: Cathedral checkpoint profiles copy 0x004&40 and the castle runtime showed the chest empty without award (data/rescue_treasure_evidence.json) (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x004",
+      "mask": "0x80",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x80"
+      ],
+      "chest_index": 31,
+      "meaning": "Chest 31: map 0x07B, tile (5,26)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x005",
+      "mask": "0x01",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x01"
+      ],
+      "chest_index": 32,
+      "meaning": "Chest 32: map 0x07D, tile (3,26)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x005",
+      "mask": "0x02",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x02"
+      ],
+      "chest_index": 33,
+      "meaning": "Chest 33: map 0x082, tile (34,8)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x005",
+      "mask": "0x04",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x04"
+      ],
+      "chest_index": 34,
+      "meaning": "Chest 34: map 0x082, tile (35,42)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x005",
+      "mask": "0x08",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x08"
+      ],
+      "chest_index": 35,
+      "meaning": "Chest 35: map 0x082, tile (37,42)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x005",
+      "mask": "0x10",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x10"
+      ],
+      "chest_index": 36,
+      "meaning": "Chest 36: map 0x083, tile (16,7)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x005",
+      "mask": "0x20",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x20"
+      ],
+      "chest_index": 37,
+      "meaning": "Chest 37: map 0x083, tile (17,7)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x005",
+      "mask": "0x40",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x40"
+      ],
+      "chest_index": 38,
+      "meaning": "Chest 38: map 0x083, tile (26,19)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x005",
+      "mask": "0x80",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x80"
+      ],
+      "chest_index": 39,
+      "meaning": "Chest 39: map 0x083, tile (4,32)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x006",
+      "mask": "0x01",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x01"
+      ],
+      "chest_index": 40,
+      "meaning": "Chest 40: map 0x08C, tile (13,37)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x006",
+      "mask": "0x02",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x02"
+      ],
+      "chest_index": 41,
+      "meaning": "Chest 41: map 0x08C, tile (12,24)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x006",
+      "mask": "0x04",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x04"
+      ],
+      "chest_index": 42,
+      "meaning": "Chest 42: map 0x08D, tile (11,4)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x006",
+      "mask": "0x08",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x08"
+      ],
+      "chest_index": 43,
+      "meaning": "Chest 43: map 0x08E, tile (10,15)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x006",
+      "mask": "0x10",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x10"
+      ],
+      "chest_index": 44,
+      "meaning": "Chest 44: map 0x08E, tile (2,54)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x006",
+      "mask": "0x20",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x20"
+      ],
+      "chest_index": 45,
+      "meaning": "Chest 45: map 0x08E, tile (18,60)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x006",
+      "mask": "0x40",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x40"
+      ],
+      "chest_index": 46,
+      "meaning": "Chest 46: map 0x08F, tile (2,15)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x006",
+      "mask": "0x80",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x80"
+      ],
+      "chest_index": 47,
+      "meaning": "Chest 47: map 0x08F, tile (3,2)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x007",
+      "mask": "0x01",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x01"
+      ],
+      "chest_index": 48,
+      "meaning": "Chest 48: map 0x08F, tile (27,12)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x007",
+      "mask": "0x02",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x02"
+      ],
+      "chest_index": 49,
+      "meaning": "Chest 49: map 0x090, tile (37,42)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x007",
+      "mask": "0x04",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x04"
+      ],
+      "chest_index": 50,
+      "meaning": "Chest 50: map 0x090, tile (50,58)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x007",
+      "mask": "0x08",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x08"
+      ],
+      "chest_index": 51,
+      "meaning": "Chest 51: map 0x090, tile (57,27)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x007",
+      "mask": "0x10",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x10"
+      ],
+      "chest_index": 52,
+      "meaning": "Chest 52: map 0x090, tile (59,7)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x007",
+      "mask": "0x20",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x20"
+      ],
+      "chest_index": 53,
+      "meaning": "Chest 53: map 0x090, tile (33,10)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x007",
+      "mask": "0x40",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x40"
+      ],
+      "chest_index": 54,
+      "meaning": "Chest 54: map 0x091, tile (5,7)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x007",
+      "mask": "0x80",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x80"
+      ],
+      "chest_index": 55,
+      "meaning": "Chest 55: map 0x091, tile (16,25)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x008",
+      "mask": "0x01",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x01"
+      ],
+      "chest_index": 56,
+      "meaning": "Chest 56: map 0x092, tile (1,18)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x008",
+      "mask": "0x02",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x02"
+      ],
+      "chest_index": 57,
+      "meaning": "Chest 57: map 0x092, tile (17,11)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x008",
+      "mask": "0x04",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x04"
+      ],
+      "chest_index": 58,
+      "meaning": "Chest 58: map 0x092, tile (20,10)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x008",
+      "mask": "0x08",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x08"
+      ],
+      "chest_index": 59,
+      "meaning": "Chest 59: map 0x092, tile (23,24)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x008",
+      "mask": "0x10",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x10"
+      ],
+      "chest_index": 60,
+      "meaning": "Chest 60: map 0x093, tile (47,9)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x008",
+      "mask": "0x20",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x20"
+      ],
+      "chest_index": 61,
+      "meaning": "Chest 61: map 0x095, tile (60,18)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x008",
+      "mask": "0x40",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x40"
+      ],
+      "chest_index": 62,
+      "meaning": "Chest 62: map 0x09E, tile (50,56)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x008",
+      "mask": "0x80",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x80"
+      ],
+      "chest_index": 63,
+      "meaning": "Chest 63: map 0x09E, tile (50,55)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x009",
+      "mask": "0x01",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x01"
+      ],
+      "chest_index": 64,
+      "meaning": "Chest 64: map 0x0A0, tile (5,11)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x009",
+      "mask": "0x02",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x02"
+      ],
+      "chest_index": 65,
+      "meaning": "Chest 65: map 0x0A0, tile (19,8)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x009",
+      "mask": "0x04",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x04"
+      ],
+      "chest_index": 66,
+      "meaning": "Chest 66: map 0x0A0, tile (25,24)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x009",
+      "mask": "0x08",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x08"
+      ],
+      "chest_index": 67,
+      "meaning": "Chest 67: map 0x0A0, tile (7,21)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x009",
+      "mask": "0x10",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x10"
+      ],
+      "chest_index": 68,
+      "meaning": "Chest 68: map 0x0A1, tile (8,8)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x009",
+      "mask": "0x20",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x20"
+      ],
+      "chest_index": 69,
+      "meaning": "Chest 69: map 0x0A1, tile (18,7)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x009",
+      "mask": "0x40",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x40"
+      ],
+      "chest_index": 70,
+      "meaning": "Chest 70: map 0x0A1, tile (28,16)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x009",
+      "mask": "0x80",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x80"
+      ],
+      "chest_index": 71,
+      "meaning": "Chest 71: map 0x0A1, tile (26,26)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x00A",
+      "mask": "0x01",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x01"
+      ],
+      "chest_index": 72,
+      "meaning": "Chest 72: map 0x0A1, tile (8,27)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x00A",
+      "mask": "0x02",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x02"
+      ],
+      "chest_index": 73,
+      "meaning": "Chest 73: map 0x0A1, tile (7,20)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x00A",
+      "mask": "0x04",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x04"
+      ],
+      "chest_index": 74,
+      "meaning": "Chest 74: map 0x0A1, tile (18,16)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x00A",
+      "mask": "0x08",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x08"
+      ],
+      "chest_index": 75,
+      "meaning": "Chest 75: map 0x0A7, tile (30,23)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x00A",
+      "mask": "0x10",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x10"
+      ],
+      "chest_index": 76,
+      "meaning": "Chest 76: map 0x0A7, tile (34,7)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x00A",
+      "mask": "0x20",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x20"
+      ],
+      "chest_index": 77,
+      "meaning": "Chest 77: map 0x0A9, tile (12,34)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x00A",
+      "mask": "0x40",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x40"
+      ],
+      "chest_index": 78,
+      "meaning": "Chest 78: map 0x0A9, tile (4,34)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x00A",
+      "mask": "0x80",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x80"
+      ],
+      "chest_index": 79,
+      "meaning": "Chest 79: map 0x0AA, tile (42,6)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x00B",
+      "mask": "0x01",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x01"
+      ],
+      "chest_index": 80,
+      "meaning": "Chest 80: map 0x0AB, tile (33,28)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x00B",
+      "mask": "0x02",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x02"
+      ],
+      "chest_index": 81,
+      "meaning": "Chest 81: map 0x0AE, tile (46,48)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x00B",
+      "mask": "0x04",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x04"
+      ],
+      "chest_index": 82,
+      "meaning": "Chest 82: map 0x0AE, tile (60,48)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x00B",
+      "mask": "0x08",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x08"
+      ],
+      "chest_index": 83,
+      "meaning": "Chest 83: map 0x0AF, tile (55,9)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x00B",
+      "mask": "0x10",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x10"
+      ],
+      "chest_index": 84,
+      "meaning": "Chest 84: map 0x0B3, tile (2,34)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x00B",
+      "mask": "0x20",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x20"
+      ],
+      "chest_index": 85,
+      "meaning": "Chest 85: map 0x0B3, tile (7,44)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x00B",
+      "mask": "0x40",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x40"
+      ],
+      "chest_index": 86,
+      "meaning": "Chest 86: map 0x0B3, tile (8,44)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x00B",
+      "mask": "0x80",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x80"
+      ],
+      "chest_index": 87,
+      "meaning": "Chest 87: map 0x0B3, tile (9,44)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x00C",
+      "mask": "0x01",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x01"
+      ],
+      "chest_index": 88,
+      "meaning": "Chest 88: map 0x0B4, tile (44,9)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x00C",
+      "mask": "0x02",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x02"
+      ],
+      "chest_index": 89,
+      "meaning": "Chest 89: map 0x0B4, tile (46,9)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x00C",
+      "mask": "0x04",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x04"
+      ],
+      "chest_index": 90,
+      "meaning": "Chest 90: map 0x0C3, tile (15,50)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x00C",
+      "mask": "0x08",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x08"
+      ],
+      "chest_index": 91,
+      "meaning": "Chest 91: map 0x0C3, tile (43,29)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x00C",
+      "mask": "0x10",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x10"
+      ],
+      "chest_index": 92,
+      "meaning": "Chest 92: map 0x0C4, tile (28,25)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x00C",
+      "mask": "0x20",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x20"
+      ],
+      "chest_index": 93,
+      "meaning": "Chest 93: map 0x0C4, tile (6,16)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x00C",
+      "mask": "0x40",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x40"
+      ],
+      "chest_index": 94,
+      "meaning": "Chest 94: map 0x0C4, tile (29,52)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x00C",
+      "mask": "0x80",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x80"
+      ],
+      "chest_index": 95,
+      "meaning": "Chest 95: map 0x0C4, tile (7,51)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x00D",
+      "mask": "0x01",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x01"
+      ],
+      "chest_index": 96,
+      "meaning": "Chest 96: map 0x0C6, tile (12,9)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x00D",
+      "mask": "0x02",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x02"
+      ],
+      "chest_index": 97,
+      "meaning": "Chest 97: map 0x0C8, tile (36,7)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x00D",
+      "mask": "0x04",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x04"
+      ],
+      "chest_index": 98,
+      "meaning": "Chest 98: map 0x0C8, tile (43,7)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x00D",
+      "mask": "0x08",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x08"
+      ],
+      "chest_index": 99,
+      "meaning": "Chest 99: map 0x0C9, tile (24,22)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x00D",
+      "mask": "0x10",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x10"
+      ],
+      "chest_index": 100,
+      "meaning": "Chest 100: map 0x0C9, tile (25,22)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x00D",
+      "mask": "0x20",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x20"
+      ],
+      "chest_index": 101,
+      "meaning": "Chest 101: map 0x0C9, tile (26,22)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x00D",
+      "mask": "0x40",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x40"
+      ],
+      "chest_index": 102,
+      "meaning": "Chest 102: map 0x0CB, tile (52,8)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x00D",
+      "mask": "0x80",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x80"
+      ],
+      "chest_index": 103,
+      "meaning": "Chest 103: map 0x0CB, tile (58,8)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x00E",
+      "mask": "0x01",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x01"
+      ],
+      "chest_index": 104,
+      "meaning": "Chest 104: map 0x0D1, tile (53,7)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x00E",
+      "mask": "0x02",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x02"
+      ],
+      "chest_index": 105,
+      "meaning": "Chest 105: map 0x0D1, tile (55,5)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x00E",
+      "mask": "0x04",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x04"
+      ],
+      "chest_index": 106,
+      "meaning": "Chest 106: map 0x0D1, tile (57,5)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x00E",
+      "mask": "0x08",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x08"
+      ],
+      "chest_index": 107,
+      "meaning": "Chest 107: map 0x0D3, tile (7,21)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x00E",
+      "mask": "0x10",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x10"
+      ],
+      "chest_index": 108,
+      "meaning": "Chest 108: map 0x0D3, tile (8,21)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x00E",
+      "mask": "0x20",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "admitted",
+      "observed": [
+        "0x00",
+        "0x20"
+      ],
+      "chest_index": 109,
+      "meaning": "Chest 109: map 0x0D4 Lab 16 West, tile (24,37)",
+      "evidence": "matched native: census future_arrival->arris_pre_guardian sets 0x00E&E0 on both platforms (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x00E",
+      "mask": "0x40",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "admitted",
+      "observed": [
+        "0x00",
+        "0x40"
+      ],
+      "chest_index": 110,
+      "meaning": "Chest 110: map 0x0D4 Lab 16 West, tile (13,14)",
+      "evidence": "as chest 109 (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x00E",
+      "mask": "0x80",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "admitted",
+      "observed": [
+        "0x00",
+        "0x80"
+      ],
+      "chest_index": 111,
+      "meaning": "Chest 111: map 0x0D4 Lab 16 West, tile (24,48)",
+      "evidence": "as chest 109 (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x00F",
+      "mask": "0x01",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x01"
+      ],
+      "chest_index": 112,
+      "meaning": "Chest 112: map 0x0D5, tile (33,54)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x00F",
+      "mask": "0x02",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x02"
+      ],
+      "chest_index": 113,
+      "meaning": "Chest 113: map 0x0D7, tile (26,26)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x00F",
+      "mask": "0x04",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x04"
+      ],
+      "chest_index": 114,
+      "meaning": "Chest 114: map 0x0DC, tile (6,37)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x00F",
+      "mask": "0x08",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x08"
+      ],
+      "chest_index": 115,
+      "meaning": "Chest 115: map 0x0DC, tile (7,37)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x00F",
+      "mask": "0x10",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x10"
+      ],
+      "chest_index": 116,
+      "meaning": "Chest 116: map 0x0DC, tile (8,37)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x00F",
+      "mask": "0x20",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x20"
+      ],
+      "chest_index": 117,
+      "meaning": "Chest 117: map 0x0DC, tile (9,37)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x00F",
+      "mask": "0x40",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x40"
+      ],
+      "chest_index": 118,
+      "meaning": "Chest 118: map 0x0DE, tile (54,39)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x00F",
+      "mask": "0x80",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x80"
+      ],
+      "chest_index": 119,
+      "meaning": "Chest 119: map 0x0DF Lab 32 West Entrance, tile (42,28)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x010",
+      "mask": "0x01",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x01"
+      ],
+      "chest_index": 120,
+      "meaning": "Chest 120: map 0x0E0, tile (35,11)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x010",
+      "mask": "0x02",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x02"
+      ],
+      "chest_index": 121,
+      "meaning": "Chest 121: map 0x0E5, tile (34,6)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x010",
+      "mask": "0x04",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x04"
+      ],
+      "chest_index": 122,
+      "meaning": "Chest 122: map 0x0E6, tile (27,49)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x010",
+      "mask": "0x08",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x08"
+      ],
+      "chest_index": 123,
+      "meaning": "Chest 123: map 0x0E6, tile (9,47)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x010",
+      "mask": "0x10",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x10"
+      ],
+      "chest_index": 124,
+      "meaning": "Chest 124: map 0x0E7, tile (35,8)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x010",
+      "mask": "0x20",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x20"
+      ],
+      "chest_index": 125,
+      "meaning": "Chest 125: map 0x0E7, tile (6,22)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x010",
+      "mask": "0x40",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x40"
+      ],
+      "chest_index": 126,
+      "meaning": "Chest 126: map 0x0E7, tile (20,28)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x010",
+      "mask": "0x80",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x80"
+      ],
+      "chest_index": 127,
+      "meaning": "Chest 127: map 0x0E7, tile (43,2)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x011",
+      "mask": "0x01",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x01"
+      ],
+      "chest_index": 128,
+      "meaning": "Chest 128: map 0x0E9, tile (19,40)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x011",
+      "mask": "0x02",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x02"
+      ],
+      "chest_index": 129,
+      "meaning": "Chest 129: map 0x0E9, tile (19,41)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x011",
+      "mask": "0x04",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x04"
+      ],
+      "chest_index": 130,
+      "meaning": "Chest 130: map 0x0EA, tile (41,40)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x011",
+      "mask": "0x08",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x08"
+      ],
+      "chest_index": 131,
+      "meaning": "Chest 131: map 0x0EB, tile (46,21)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x011",
+      "mask": "0x10",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x10"
+      ],
+      "chest_index": 132,
+      "meaning": "Chest 132: map 0x0EC, tile (27,5)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x011",
+      "mask": "0x20",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x20"
+      ],
+      "chest_index": 133,
+      "meaning": "Chest 133: map 0x0EC, tile (34,5)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x011",
+      "mask": "0x40",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x40"
+      ],
+      "chest_index": 134,
+      "meaning": "Chest 134: map 0x0EC, tile (27,34)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x011",
+      "mask": "0x80",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x80"
+      ],
+      "chest_index": 135,
+      "meaning": "Chest 135: map 0x0F5, tile (1,43)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x012",
+      "mask": "0x01",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x01"
+      ],
+      "chest_index": 136,
+      "meaning": "Chest 136: map 0x0F5, tile (7,37)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x012",
+      "mask": "0x02",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x02"
+      ],
+      "chest_index": 137,
+      "meaning": "Chest 137: map 0x0F5, tile (25,3)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x012",
+      "mask": "0x04",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x04"
+      ],
+      "chest_index": 138,
+      "meaning": "Chest 138: map 0x0F6, tile (59,17)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x012",
+      "mask": "0x08",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x08"
+      ],
+      "chest_index": 139,
+      "meaning": "Chest 139: map 0x100, tile (20,27)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x012",
+      "mask": "0x10",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x10"
+      ],
+      "chest_index": 140,
+      "meaning": "Chest 140: map 0x100, tile (25,6)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x012",
+      "mask": "0x20",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x20"
+      ],
+      "chest_index": 141,
+      "meaning": "Chest 141: map 0x100, tile (25,7)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x012",
+      "mask": "0x40",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x40"
+      ],
+      "chest_index": 142,
+      "meaning": "Chest 142: map 0x100, tile (4,33)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x012",
+      "mask": "0x80",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x80"
+      ],
+      "chest_index": 143,
+      "meaning": "Chest 143: map 0x101, tile (55,5)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x013",
+      "mask": "0x01",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x01"
+      ],
+      "chest_index": 144,
+      "meaning": "Chest 144: map 0x101, tile (60,7)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x013",
+      "mask": "0x02",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x02"
+      ],
+      "chest_index": 145,
+      "meaning": "Chest 145: map 0x102, tile (61,20)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x013",
+      "mask": "0x04",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x04"
+      ],
+      "chest_index": 146,
+      "meaning": "Chest 146: map 0x102, tile (61,22)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x013",
+      "mask": "0x08",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x08"
+      ],
+      "chest_index": 147,
+      "meaning": "Chest 147: map 0x103, tile (62,40)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x013",
+      "mask": "0x10",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x10"
+      ],
+      "chest_index": 148,
+      "meaning": "Chest 148: map 0x103, tile (62,41)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x013",
+      "mask": "0x20",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x20"
+      ],
+      "chest_index": 149,
+      "meaning": "Chest 149: map 0x104, tile (33,36)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x013",
+      "mask": "0x40",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x40"
+      ],
+      "chest_index": 150,
+      "meaning": "Chest 150: map 0x108, tile (15,20)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x013",
+      "mask": "0x80",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x80"
+      ],
+      "chest_index": 151,
+      "meaning": "Chest 151: map 0x108, tile (21,12)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x014",
+      "mask": "0x01",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x01"
+      ],
+      "chest_index": 152,
+      "meaning": "Chest 152: map 0x108, tile (29,18)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x014",
+      "mask": "0x02",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x02"
+      ],
+      "chest_index": 153,
+      "meaning": "Chest 153: map 0x10C, tile (19,30)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x014",
+      "mask": "0x04",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x04"
+      ],
+      "chest_index": 154,
+      "meaning": "Chest 154: map 0x10C, tile (27,31)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x014",
+      "mask": "0x08",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x08"
+      ],
+      "chest_index": 155,
+      "meaning": "Chest 155: map 0x10C, tile (2,41)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x014",
+      "mask": "0x10",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x10"
+      ],
+      "chest_index": 156,
+      "meaning": "Chest 156: map 0x10C, tile (45,44)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x014",
+      "mask": "0x20",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x20"
+      ],
+      "chest_index": 157,
+      "meaning": "Chest 157: map 0x112, tile (4,8)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x014",
+      "mask": "0x40",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x40"
+      ],
+      "chest_index": 158,
+      "meaning": "Chest 158: map 0x11A, tile (19,9)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x014",
+      "mask": "0x80",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x80"
+      ],
+      "chest_index": 159,
+      "meaning": "Chest 159: map 0x11A, tile (21,13)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x015",
+      "mask": "0x01",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x01"
+      ],
+      "chest_index": 160,
+      "meaning": "Chest 160: map 0x11A, tile (32,3)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x015",
+      "mask": "0x02",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x02"
+      ],
+      "chest_index": 161,
+      "meaning": "Chest 161: map 0x11A, tile (1,43)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x015",
+      "mask": "0x04",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x04"
+      ],
+      "chest_index": 162,
+      "meaning": "Chest 162: map 0x11A, tile (11,46)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x015",
+      "mask": "0x08",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x08"
+      ],
+      "chest_index": 163,
+      "meaning": "Chest 163: map 0x11A, tile (34,46)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x015",
+      "mask": "0x10",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x10"
+      ],
+      "chest_index": 164,
+      "meaning": "Chest 164: map 0x11A, tile (33,23)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x015",
+      "mask": "0x20",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x20"
+      ],
+      "chest_index": 165,
+      "meaning": "Chest 165: map 0x11A, tile (43,22)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x015",
+      "mask": "0x40",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x40"
+      ],
+      "chest_index": 166,
+      "meaning": "Chest 166: map 0x11A, tile (51,45)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x015",
+      "mask": "0x80",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x80"
+      ],
+      "chest_index": 167,
+      "meaning": "Chest 167: map 0x11D, tile (27,55)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x016",
+      "mask": "0x01",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x01"
+      ],
+      "chest_index": 168,
+      "meaning": "Chest 168: map 0x11D, tile (34,41)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x016",
+      "mask": "0x02",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x02"
+      ],
+      "chest_index": 169,
+      "meaning": "Chest 169: map 0x11D, tile (37,54)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x016",
+      "mask": "0x04",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x04"
+      ],
+      "chest_index": 170,
+      "meaning": "Chest 170: map 0x11E, tile (35,12)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x016",
+      "mask": "0x08",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x08"
+      ],
+      "chest_index": 171,
+      "meaning": "Chest 171: map 0x11E, tile (17,16)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x016",
+      "mask": "0x10",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x10"
+      ],
+      "chest_index": 172,
+      "meaning": "Chest 172: map 0x11E, tile (3,23)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x016",
+      "mask": "0x20",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x20"
+      ],
+      "chest_index": 173,
+      "meaning": "Chest 173: map 0x11F, tile (21,42)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x016",
+      "mask": "0x40",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x40"
+      ],
+      "chest_index": 174,
+      "meaning": "Chest 174: map 0x11F, tile (8,53)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x016",
+      "mask": "0x80",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x80"
+      ],
+      "chest_index": 175,
+      "meaning": "Chest 175: map 0x125, tile (10,5)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x017",
+      "mask": "0x01",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x01"
+      ],
+      "chest_index": 176,
+      "meaning": "Chest 176: map 0x125, tile (13,47)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x017",
+      "mask": "0x02",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x02"
+      ],
+      "chest_index": 177,
+      "meaning": "Chest 177: map 0x126, tile (29,39)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x017",
+      "mask": "0x04",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x04"
+      ],
+      "chest_index": 178,
+      "meaning": "Chest 178: map 0x129, tile (44,8)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x017",
+      "mask": "0x08",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x08"
+      ],
+      "chest_index": 179,
+      "meaning": "Chest 179: map 0x129, tile (54,8)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x017",
+      "mask": "0x10",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x10"
+      ],
+      "chest_index": 180,
+      "meaning": "Chest 180: map 0x12C, tile (0,0)",
+      "evidence": "chest rule; placeholder record (script-driven award), kept nominated (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x017",
+      "mask": "0x20",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x20"
+      ],
+      "chest_index": 181,
+      "meaning": "Chest 181: map 0x12E, tile (53,39)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x017",
+      "mask": "0x40",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x40"
+      ],
+      "chest_index": 182,
+      "meaning": "Chest 182: map 0x12E, tile (49,12)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x017",
+      "mask": "0x80",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x80"
+      ],
+      "chest_index": 183,
+      "meaning": "Chest 183: map 0x12F, tile (0,0)",
+      "evidence": "chest rule; placeholder record (script-driven award), kept nominated (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x018",
+      "mask": "0x01",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x01"
+      ],
+      "chest_index": 184,
+      "meaning": "Chest 184: map 0x131, tile (25,41)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x018",
+      "mask": "0x02",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x02"
+      ],
+      "chest_index": 185,
+      "meaning": "Chest 185: map 0x131, tile (36,41)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x018",
+      "mask": "0x04",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x04"
+      ],
+      "chest_index": 186,
+      "meaning": "Chest 186: map 0x131, tile (14,50)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x018",
+      "mask": "0x08",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x08"
+      ],
+      "chest_index": 187,
+      "meaning": "Chest 187: map 0x131, tile (19,56)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x018",
+      "mask": "0x10",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x10"
+      ],
+      "chest_index": 188,
+      "meaning": "Chest 188: map 0x139, tile (27,19)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x018",
+      "mask": "0x20",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x20"
+      ],
+      "chest_index": 189,
+      "meaning": "Chest 189: map 0x139, tile (2,8)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x018",
+      "mask": "0x40",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x40"
+      ],
+      "chest_index": 190,
+      "meaning": "Chest 190: map 0x13A, tile (50,17)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x018",
+      "mask": "0x80",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x80"
+      ],
+      "chest_index": 191,
+      "meaning": "Chest 191: map 0x13B, tile (2,7)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x019",
+      "mask": "0x01",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x01"
+      ],
+      "chest_index": 192,
+      "meaning": "Chest 192: map 0x13B, tile (2,16)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x019",
+      "mask": "0x02",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x02"
+      ],
+      "chest_index": 193,
+      "meaning": "Chest 193: map 0x13B, tile (2,27)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x019",
+      "mask": "0x04",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x04"
+      ],
+      "chest_index": 194,
+      "meaning": "Chest 194: map 0x13B, tile (13,7)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x019",
+      "mask": "0x08",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x08"
+      ],
+      "chest_index": 195,
+      "meaning": "Chest 195: map 0x13B, tile (13,16)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x019",
+      "mask": "0x10",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x10"
+      ],
+      "chest_index": 196,
+      "meaning": "Chest 196: map 0x13B, tile (13,27)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x019",
+      "mask": "0x20",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x20"
+      ],
+      "chest_index": 197,
+      "meaning": "Chest 197: map 0x13C, tile (16,53)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x019",
+      "mask": "0x40",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x40"
+      ],
+      "chest_index": 198,
+      "meaning": "Chest 198: map 0x13D, tile (2,6)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x019",
+      "mask": "0x80",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x80"
+      ],
+      "chest_index": 199,
+      "meaning": "Chest 199: map 0x13E, tile (43,4)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x01A",
+      "mask": "0x01",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x01"
+      ],
+      "chest_index": 200,
+      "meaning": "Chest 200: map 0x13F, tile (51,35)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x01A",
+      "mask": "0x02",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x02"
+      ],
+      "chest_index": 201,
+      "meaning": "Chest 201: map 0x13F, tile (61,60)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x01A",
+      "mask": "0x04",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x04"
+      ],
+      "chest_index": 202,
+      "meaning": "Chest 202: map 0x142, tile (3,58)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x01A",
+      "mask": "0x08",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x08"
+      ],
+      "chest_index": 203,
+      "meaning": "Chest 203: map 0x142, tile (19,15)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x01A",
+      "mask": "0x10",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x10"
+      ],
+      "chest_index": 204,
+      "meaning": "Chest 204: map 0x142, tile (14,15)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x01A",
+      "mask": "0x20",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x20"
+      ],
+      "chest_index": 205,
+      "meaning": "Chest 205: map 0x145, tile (3,16)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x01A",
+      "mask": "0x40",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x40"
+      ],
+      "chest_index": 206,
+      "meaning": "Chest 206: map 0x145, tile (1,6)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x01A",
+      "mask": "0x80",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x80"
+      ],
+      "chest_index": 207,
+      "meaning": "Chest 207: map 0x145, tile (14,6)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x01B",
+      "mask": "0x01",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "admitted",
+      "observed": [
+        "0x00",
+        "0x01"
+      ],
+      "chest_index": 208,
+      "meaning": "Chest 208: map 0x158 Arris Dome Food Locker, tile (4,4)",
+      "evidence": "matched native: SNES s04->s05 and DS d06/d08->d09 set 0x01B&01 (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x01B",
+      "mask": "0x02",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x02"
+      ],
+      "chest_index": 209,
+      "meaning": "Chest 209: map 0x188, tile (53,43)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x01B",
+      "mask": "0x04",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x04"
+      ],
+      "chest_index": 210,
+      "meaning": "Chest 210: map 0x188, tile (56,3)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x01B",
+      "mask": "0x08",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x08"
+      ],
+      "chest_index": 211,
+      "meaning": "Chest 211: map 0x188, tile (55,9)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x01B",
+      "mask": "0x10",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x10"
+      ],
+      "chest_index": 212,
+      "meaning": "Chest 212: map 0x188, tile (5,3)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x01B",
+      "mask": "0x20",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x20"
+      ],
+      "chest_index": 213,
+      "meaning": "Chest 213: map 0x188, tile (19,13)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x01B",
+      "mask": "0x40",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x40"
+      ],
+      "chest_index": 214,
+      "meaning": "Chest 214: map 0x189, tile (26,56)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x01B",
+      "mask": "0x80",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x80"
+      ],
+      "chest_index": 215,
+      "meaning": "Chest 215: map 0x189, tile (27,38)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x01C",
+      "mask": "0x01",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x01"
+      ],
+      "chest_index": 216,
+      "meaning": "Chest 216: map 0x189, tile (3,43)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x01C",
+      "mask": "0x02",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x02"
+      ],
+      "chest_index": 217,
+      "meaning": "Chest 217: map 0x189, tile (7,31)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x01C",
+      "mask": "0x04",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x04"
+      ],
+      "chest_index": 218,
+      "meaning": "Chest 218: map 0x189, tile (4,30)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x01C",
+      "mask": "0x08",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x08"
+      ],
+      "chest_index": 219,
+      "meaning": "Chest 219: map 0x18A, tile (33,52)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x01C",
+      "mask": "0x10",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x10"
+      ],
+      "chest_index": 220,
+      "meaning": "Chest 220: map 0x18B, tile (50,20)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x01C",
+      "mask": "0x20",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x20"
+      ],
+      "chest_index": 221,
+      "meaning": "Chest 221: map 0x18B, tile (37,14)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x01C",
+      "mask": "0x40",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x40"
+      ],
+      "chest_index": 222,
+      "meaning": "Chest 222: map 0x195, tile (37,32)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x01C",
+      "mask": "0x80",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x80"
+      ],
+      "chest_index": 223,
+      "meaning": "Chest 223: map 0x195, tile (30,16)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x01D",
+      "mask": "0x01",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x01"
+      ],
+      "chest_index": 224,
+      "meaning": "Chest 224: map 0x196, tile (11,51)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x01D",
+      "mask": "0x02",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x02"
+      ],
+      "chest_index": 225,
+      "meaning": "Chest 225: map 0x196, tile (43,10)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x01D",
+      "mask": "0x04",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x04"
+      ],
+      "chest_index": 226,
+      "meaning": "Chest 226: map 0x197, tile (5,23)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x01D",
+      "mask": "0x08",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x08"
+      ],
+      "chest_index": 227,
+      "meaning": "Chest 227: map 0x197, tile (13,56)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x01D",
+      "mask": "0x10",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x10"
+      ],
+      "chest_index": 228,
+      "meaning": "Chest 228: map 0x197, tile (34,36)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x01D",
+      "mask": "0x20",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x20"
+      ],
+      "chest_index": 229,
+      "meaning": "Chest 229: map 0x197, tile (24,61)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x01D",
+      "mask": "0x40",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x40"
+      ],
+      "chest_index": 230,
+      "meaning": "Chest 230: map 0x19D, tile (18,5)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x01D",
+      "mask": "0x80",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x80"
+      ],
+      "chest_index": 231,
+      "meaning": "Chest 231: map 0x1B5, tile (41,40)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x01E",
+      "mask": "0x01",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x01"
+      ],
+      "chest_index": 232,
+      "meaning": "Chest 232: map 0x1B8, tile (56,16)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x01E",
+      "mask": "0x02",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x02"
+      ],
+      "chest_index": 233,
+      "meaning": "Chest 233: map 0x1B8, tile (54,14)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x01E",
+      "mask": "0x04",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x04"
+      ],
+      "chest_index": 234,
+      "meaning": "Chest 234: map 0x1B8, tile (54,13)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x01E",
+      "mask": "0x08",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "admitted",
+      "observed": [
+        "0x00",
+        "0x08"
+      ],
+      "chest_index": 235,
+      "meaning": "Chest 235: map 0x1D4 Guardia Queen's Tower (Middle Ages), tile (13,28)",
+      "evidence": "converted gameplay: Cathedral checkpoint profiles copy 0x01E&08; native DS-derived castle control awarded once then repeat gave nothing (data/rescue_treasure_evidence.json) (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x01E",
+      "mask": "0x10",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x10"
+      ],
+      "chest_index": 236,
+      "meaning": "Chest 236: map 0x1D5, tile (27,30)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x01E",
+      "mask": "0x20",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x20"
+      ],
+      "chest_index": 237,
+      "meaning": "Chest 237: map 0x1D6, tile (42,6)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x01E",
+      "mask": "0x40",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x40"
+      ],
+      "chest_index": 238,
+      "meaning": "Chest 238: map 0x1D7, tile (2,11)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x01E",
+      "mask": "0x80",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x80"
+      ],
+      "chest_index": 239,
+      "meaning": "Chest 239: map 0x1D7, tile (6,9)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x01F",
+      "mask": "0x01",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x01"
+      ],
+      "chest_index": 240,
+      "meaning": "Chest 240: map 0x1D7, tile (25,9)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x01F",
+      "mask": "0x02",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x02"
+      ],
+      "chest_index": 241,
+      "meaning": "Chest 241: map 0x1D7, tile (29,11)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x01F",
+      "mask": "0x04",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x04"
+      ],
+      "chest_index": 242,
+      "meaning": "Chest 242: map 0x1E0, tile (13,28)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x01F",
+      "mask": "0x08",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x08"
+      ],
+      "chest_index": 243,
+      "meaning": "Chest 243: map 0x1E6, tile (13,28)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x01F",
+      "mask": "0x10",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x10"
+      ],
+      "chest_index": 244,
+      "meaning": "Chest 244: map 0x1E7, tile (13,28)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x01F",
+      "mask": "0x20",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x20"
+      ],
+      "chest_index": 245,
+      "meaning": "Chest 245: map 0x1E8, tile (13,28)",
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x01F",
+      "mask": "0x40",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "admitted",
+      "observed": [
+        "0x00",
+        "0x40"
+      ],
+      "chest_index": 246,
+      "meaning": "Chest 246: map 0x1E9 Guardia Prison Tower, tile (13,28)",
+      "evidence": "matched native: census office_grind->future_arrival sets 0x01F&40 on both platforms (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x01F",
+      "mask": "0x80",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x80"
+      ],
+      "chest_index": 247,
+      "meaning": "Chest 247: map 0x1EA, tile (0,0)",
+      "evidence": "chest rule; placeholder record (script-driven award), kept nominated (data/story_stage1_admission_evidence.json#/chest_rule)"
+    },
+    {
+      "index": "0x020",
+      "mask": "0x01",
+      "merge": "bitfield",
+      "class": "pickup",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x01"
+      ],
+      "chest_index": 248,
+      "meaning": "Chest 248: map 0x1EF, tile (0,0)",
+      "evidence": "chest rule; placeholder record (script-driven award), kept nominated (data/story_stage1_admission_evidence.json#/chest_rule)"
     },
     {
       "index": "0x051",
@@ -365,16 +3749,55 @@
     },
     {
       "index": "0x144",
-      "mask": "0x28",
-      "merge": "value",
+      "mask": "0x04",
+      "merge": "bitfield",
       "class": "history",
-      "admission": "nominated",
+      "admission": "admitted",
       "observed": [
         "0x00",
-        "0x28"
+        "0x04"
       ],
-      "meaning": "Truce Inn (600 A.D.) NPC dialogue branches",
-      "evidence": "pair post_organ_older; pair post_rescue_older; pair pre_frog_templates"
+      "meaning": "Truce Inn (600 A.D.) NPC dialogue flag set by script 0x151",
+      "evidence": "data/story_stage1_admission_evidence.json#/traces/truce_inn_600_npc_flags (producer traced on both ROMs; consumers only script 0x151)"
+    },
+    {
+      "index": "0x144",
+      "mask": "0x08",
+      "merge": "bitfield",
+      "class": "history",
+      "admission": "admitted",
+      "observed": [
+        "0x00",
+        "0x08"
+      ],
+      "meaning": "Truce Inn (600 A.D.) NPC dialogue flag set by script 0x151",
+      "evidence": "data/story_stage1_admission_evidence.json#/traces/truce_inn_600_npc_flags (producer traced on both ROMs; consumers only script 0x151)"
+    },
+    {
+      "index": "0x144",
+      "mask": "0x10",
+      "merge": "bitfield",
+      "class": "history",
+      "admission": "admitted",
+      "observed": [
+        "0x00",
+        "0x10"
+      ],
+      "meaning": "Truce Inn (600 A.D.) NPC dialogue flag set by script 0x151",
+      "evidence": "data/story_stage1_admission_evidence.json#/traces/truce_inn_600_npc_flags (producer traced on both ROMs; consumers only script 0x151)"
+    },
+    {
+      "index": "0x144",
+      "mask": "0x20",
+      "merge": "bitfield",
+      "class": "history",
+      "admission": "admitted",
+      "observed": [
+        "0x00",
+        "0x20"
+      ],
+      "meaning": "Truce Inn (600 A.D.) NPC dialogue flag set by script 0x151",
+      "evidence": "data/story_stage1_admission_evidence.json#/traces/truce_inn_600_npc_flags (producer traced on both ROMs; consumers only script 0x151)"
     },
     {
       "index": "0x148",

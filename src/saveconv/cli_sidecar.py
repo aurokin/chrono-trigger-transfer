@@ -59,7 +59,8 @@ class SidecarInput:
 
     entries: tuple[SidecarCapture, ...] = ()
     report: SidecarInputPayload | None = None
-    # Story ancestor/origin (schema version 2); only the report-only story section reads it.
+    # Story ancestor/origin (schema version 2): the story report reads it, and the
+    # story_history planner uses it as the return ancestor.
     story: SidecarStory | UnreadableSidecarStory | None = None
 
 
@@ -184,13 +185,16 @@ def sidecar_file(
     report: ConversionReport,
     lineage: Mapping[str, int],
     story: SidecarStory | None = None,
+    *,
+    require_story: bool = False,
 ) -> tuple[Path, bytes] | None:
     """Return the sidecar to stage with a real write, if any.
 
-    Outside ``off``, a sidecar is written when the plan captured values, or to
-    supersede an older sidecar that would otherwise describe a previous output.
-    A written sidecar also carries ``story``: the output's story record (the
-    ancestor), the source's record (the origin) and the origin settled-slot hash.
+    Outside ``off``, a sidecar is written when the plan captured values, when
+    ``require_story`` asks for one (story_history profiles), or to supersede an
+    older sidecar that would otherwise describe a previous output. A written
+    sidecar also carries ``story``: the output's story record (the ancestor), the
+    source's record (the origin), the origin settled-slot hash and the profile.
     """
 
     path = paths.output_path
@@ -199,7 +203,7 @@ def sidecar_file(
     if paths.mode is SidecarMode.OFF:
         _refuse_stale_pairing(path, report.meta, lineage)
         return None
-    if not report.sidecar_captures and not path.exists():
+    if not report.sidecar_captures and not require_story and not path.exists():
         return None
     document = build_sidecar_document(report.meta, report.sidecar_captures, lineage, story)
     payload = json.dumps(document.to_dict(), ensure_ascii=False, indent=2) + "\n"

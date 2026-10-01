@@ -254,6 +254,28 @@ CHRONO_TRIGGER_SNES_HOUSEHOLD_EXPERIMENTAL = replace(
 )
 
 
+CHRONO_TRIGGER_DS_STORY_HISTORY_EXPERIMENTAL = replace(
+    CHRONO_TRIGGER_DS_SOURCE_INVENTORY,
+    profile_id="chrono_trigger.ds.story_history_experimental",
+    write_enabled_field_groups=CHRONO_TRIGGER_DS_SOURCE_INVENTORY.write_enabled_field_groups
+    | {"story_history"},
+    description=(
+        "Experimental story history, stage 1a: on a return with its story sidecar, "
+        "carries admitted chest bits and Truce Inn NPC flags opened on the other platform. "
+        "The first hop writes no story. Counter, roster, keys, location, inn, fair and "
+        "other events stay target-owned. Gameplay acceptance pending."
+    ),
+)
+
+CHRONO_TRIGGER_SNES_STORY_HISTORY_EXPERIMENTAL = replace(
+    CHRONO_TRIGGER_SNES_SOURCE_INVENTORY,
+    profile_id="chrono_trigger.snes.story_history_experimental",
+    write_enabled_field_groups=CHRONO_TRIGGER_SNES_SOURCE_INVENTORY.write_enabled_field_groups
+    | {"story_history"},
+    description=CHRONO_TRIGGER_DS_STORY_HISTORY_EXPERIMENTAL.description,
+)
+
+
 def default_profiles() -> tuple[CapabilityProfile, ...]:
     """Return the built-in capability profiles shipped by the package."""
 
@@ -267,6 +289,7 @@ def default_profiles() -> tuple[CapabilityProfile, ...]:
         CHRONO_TRIGGER_DS_CAT_CANDY_EXPERIMENTAL,
         CHRONO_TRIGGER_DS_SILVER_POINTS_EXPERIMENTAL,
         CHRONO_TRIGGER_DS_HOUSEHOLD_EXPERIMENTAL,
+        CHRONO_TRIGGER_DS_STORY_HISTORY_EXPERIMENTAL,
         CHRONO_TRIGGER_SNES_DEFAULT,
         CHRONO_TRIGGER_SNES_SAFE_V1,
         CHRONO_TRIGGER_SNES_SOURCE_INVENTORY,
@@ -275,5 +298,6 @@ def default_profiles() -> tuple[CapabilityProfile, ...]:
         CHRONO_TRIGGER_SNES_CAT_CANDY_EXPERIMENTAL,
         CHRONO_TRIGGER_SNES_SILVER_POINTS_EXPERIMENTAL,
         CHRONO_TRIGGER_SNES_HOUSEHOLD_EXPERIMENTAL,
+        CHRONO_TRIGGER_SNES_STORY_HISTORY_EXPERIMENTAL,
         CHRONO_TRIGGER_SNES_REPORT_V1,
     )

@@ -792,6 +792,14 @@
     {
       "profile": "chrono_trigger.snes.report_v1",
       "note": "Write-free template-free ds-to-snes-report profile; does not preview ds-to-snes writes."
+    },
+    {
+      "profile": "chrono_trigger.ds.story_history_experimental",
+      "note": "Story transport stage 1a: sets admitted chest bits and Truce Inn NPC flags (0x144&04/08/10/20) on a return whose story sidecar a story_history hop wrote; the first hop writes no story. No converted gameplay yet; unadvertised until the stage 1a gameplay gate in docs/research/story-stage1-plan.md passes."
+    },
+    {
+      "profile": "chrono_trigger.snes.story_history_experimental",
+      "note": "Story transport stage 1a: sets admitted chest bits and Truce Inn NPC flags (0x144&04/08/10/20) on a return whose story sidecar a story_history hop wrote; the first hop writes no story. No converted gameplay yet; unadvertised until the stage 1a gameplay gate in docs/research/story-stage1-plan.md passes."
     }
   ],
   "excluded_boundaries": [

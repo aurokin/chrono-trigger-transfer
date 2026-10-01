@@ -40,7 +40,7 @@ from saveconv.games.chrono_trigger.planners.story_crossing import (
     crossing_story_note,
     hop_failures,
     hop_window,
-    nominated_failure,
+    nominated_failures,
     return_failures,
     scope_failure,
     stage_warning,
@@ -111,24 +111,24 @@ def apply_story_history(
     template = extract_story_record(template_slot, template_format)
     crossing = profile.can_write(CROSSING_GROUP)
     records = _record_failures(source, template)
-    # Crossing checks of the source and template alone; a return reruns them with its ancestor.
-    pair = (
-        hop_failures((("source", source, source_slot), ("template", template, template_slot)))
-        if crossing
-        else []
-    )
+    # Crossing checks of the source and template alone; a return runs them with its ancestor.
+    pair = (("source", source, source_slot), ("template", template, template_slot))
     if baseline is None:
-        reasons = [*_player(plan, target, profile), *records, *pair]
+        reasons = [*_player(plan, target, profile), *records]
+        reasons.extend(hop_failures(pair) if crossing else [])
         reasons.extend(_anchor_failures(source, template, table))
         if reasons:
             return _rejected(plan, reasons)
         return replace(plan, warnings=(*plan.warnings, NO_SIDECAR_WARNING))
-    if isinstance(baseline, UnreadableSidecarStory):
-        unreadable = f"story ancestor unreadable: {baseline.reason}"
-        return _rejected(plan, [*_player(plan, target, profile), *records, *pair, unreadable])
-    ancestor = _ancestor(baseline, source_format)
+    ancestor = (
+        f"story ancestor unreadable: {baseline.reason}"
+        if isinstance(baseline, UnreadableSidecarStory)
+        else _ancestor(baseline, source_format)
+    )
     if isinstance(ancestor, str):
-        return _rejected(plan, [*_player(plan, target, profile), *records, *pair, ancestor])
+        hop = hop_failures(pair) if crossing else []
+        return _rejected(plan, [*_player(plan, target, profile), *records, *hop, ancestor])
+    assert isinstance(baseline, SidecarStory)  # only a readable sidecar yields an ancestor
     forked = settled_slot_sha256(template_slot, template_format) != baseline.origin_settled_sha256
     return _return_plan(
         plan,
@@ -368,8 +368,8 @@ def _delta_failures(
         before, after = ancestor.events[index], source.events[index]
         verdict, reason = table.change_verdict(index, before, after)
         if verdict == "nominated" and window is not None:
-            reason = nominated_failure(window, table, index, before ^ after)
-        if verdict != "admitted":
+            reasons.extend(nominated_failures(window, table, index, before ^ after))
+        elif verdict != "admitted":
             reasons.append(reason)
         if bits := before & ~after & table.admitted_bits(index, "bitfield"):
             cleared.append((index, bits))

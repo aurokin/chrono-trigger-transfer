@@ -4,8 +4,11 @@
 from __future__ import annotations
 
 import hashlib
+import json
+import re
 from collections.abc import Callable
 from dataclasses import replace
+from pathlib import Path
 from typing import cast
 
 import pytest
@@ -53,6 +56,7 @@ from saveconv.games.chrono_trigger.planners.story_crossing import (
     WINDOW_2A,
     WINDOW_2C,
     key_failure,
+    report_stage,
     return_failures,
 )
 from saveconv.games.chrono_trigger.planners.story_history import (
@@ -822,12 +826,139 @@ def test_either_story_profile_accepts_the_other_ones_sidecar(
     write_checked(plan, template)
 
 
+# The published report schema, checked with a minimal validator for the keywords its story
+# section uses (the repository has no JSON Schema dependency); an unknown keyword fails.
+
+_REPORT_SCHEMA = cast(
+    dict[str, object],
+    json.loads(Path("schemas/conversion-report.schema.json").read_text(encoding="utf-8")),
+)
+_STORY_SCHEMA = cast(
+    dict[str, object], cast(dict[str, object], _REPORT_SCHEMA["properties"])["story"]
+)
+_KEYWORDS = frozenset(
+    (
+        "type",
+        "required",
+        "properties",
+        "additionalProperties",
+        "enum",
+        "const",
+        "oneOf",
+        "items",
+        "pattern",
+        "description",
+    )
+)
+_JSON_TYPES: dict[str, Callable[[object], bool]] = {
+    "object": lambda value: isinstance(value, dict),
+    "array": lambda value: isinstance(value, list),
+    "string": lambda value: isinstance(value, str),
+    "integer": lambda value: isinstance(value, int) and not isinstance(value, bool),
+    "boolean": lambda value: isinstance(value, bool),
+    "null": lambda value: value is None,
+}
+
+
+def _object_errors(value: dict[str, object], schema: dict[str, object], path: str) -> list[str]:
+    properties = cast(dict[str, dict[str, object]], schema.get("properties", {}))
+    errors = [
+        f"{path}: missing {key}"
+        for key in cast(list[str], schema.get("required", []))
+        if key not in value
+    ]
+    extra = schema.get("additionalProperties", True)
+    for key, item in value.items():
+        if key in properties:
+            errors += _schema_errors(item, properties[key], f"{path}.{key}")
+        elif extra is False:
+            errors.append(f"{path}: unexpected {key}")
+        elif isinstance(extra, dict):
+            errors += _schema_errors(item, cast(dict[str, object], extra), f"{path}.{key}")
+    return errors
+
+
+def _scalar_error(value: object, schema: dict[str, object], path: str) -> str | None:
+    """The type, const, enum and pattern checks."""
+
+    types = schema.get("type")
+    names = [types] if isinstance(types, str) else cast(list[str], types or [])
+    if names and not any(_JSON_TYPES[name](value) for name in names):
+        return f"{path}: {value!r} is not {names}"
+    if "const" in schema and value != schema["const"]:
+        return f"{path}: {value!r} is not {schema['const']!r}"
+    if "enum" in schema and value not in cast(list[object], schema["enum"]):
+        return f"{path}: {value!r} is not one of {schema['enum']}"
+    pattern = schema.get("pattern")
+    if isinstance(pattern, str) and isinstance(value, str) and not re.search(pattern, value):
+        return f"{path}: {value!r} does not match {pattern}"
+    return None
+
+
+def _schema_errors(value: object, schema: dict[str, object], path: str) -> list[str]:
+    assert set(schema) <= _KEYWORDS, f"{path}: unsupported keywords {set(schema) - _KEYWORDS}"
+    if "oneOf" in schema:
+        branches = cast(list[dict[str, object]], schema["oneOf"])
+        matches = sum(not _schema_errors(value, branch, path) for branch in branches)
+        return [] if matches == 1 else [f"{path}: matches {matches} oneOf branches"]
+    scalar = _scalar_error(value, schema, path)
+    if scalar is not None:
+        return [scalar]
+    if isinstance(value, dict):
+        return _object_errors(cast(dict[str, object], value), schema, path)
+    if isinstance(value, list) and "items" in schema:
+        items = cast(dict[str, object], schema["items"])
+        return [
+            error
+            for number, item in enumerate(cast(list[object], value))
+            for error in _schema_errors(item, items, f"{path}[{number}]")
+        ]
+    return []
+
+
+def _story_schema_errors(story: object) -> list[str]:
+    """Validate a report's story section in its JSON form against the published schema."""
+
+    return _schema_errors(json.loads(json.dumps(story)), _STORY_SCHEMA, "story")
+
+
+def test_the_minimal_validator_rejects_what_the_schema_forbids() -> None:
+    schema: dict[str, object] = {
+        "type": "object",
+        "required": ["stage"],
+        "additionalProperties": False,
+        "properties": {
+            "stage": {"enum": [0, "2a"]},
+            "writes": {
+                "oneOf": [{"const": "none"}, {"type": "array", "items": {"type": "integer"}}]
+            },
+            "offset": {"type": "string", "pattern": "^0x"},
+            "rest": {"type": "object", "additionalProperties": {"type": ["string", "null"]}},
+        },
+    }
+
+    assert _schema_errors({"stage": "2a", "writes": [1], "rest": {"a": None}}, schema, "s") == []
+    assert _schema_errors(
+        {"stage": "2c", "writes": [True], "offset": "12", "rest": {"a": 1}, "other": 1},
+        schema,
+        "s",
+    ) == [
+        "s.stage: '2c' is not one of [0, '2a']",
+        "s.writes: matches 0 oneOf branches",
+        "s.offset: '12' does not match ^0x",
+        "s.rest.a: 1 is not ['string', 'null']",
+        "s: unexpected other",
+    ]
+    assert _schema_errors({}, schema, "s") == ["s: missing stage"]
+    assert _schema_errors("none", {"const": "other"}, "s") == ["s: 'none' is not 'other'"]
+
+
 # A full synthetic chain through both directions.
 
 
-def test_direction_chain_reports_stage_2c_and_writes_the_2a_crossing() -> None:
-    """Anchor SNES -> DS, play 33 -> 37 on the DS output, return DS -> SNES. Crossing
-    profiles report stage 2c, the stage of their latest window."""
+def test_direction_chain_reports_stage_2a_and_writes_the_crossing() -> None:
+    """Anchor SNES -> DS, play 33 -> 37 on the DS output, return DS -> SNES. A 2a hop reports
+    stage 2a, and both story sections validate against the published report schema."""
 
     snes_origin = _window("snes-raw", SOURCE_SLOT)
     ds_template = _window("ds-raw", TEMPLATE_SLOT)
@@ -842,7 +973,8 @@ def test_direction_chain_reports_stage_2c_and_writes_the_2a_crossing() -> None:
         input_wrapper_hint="ds-raw",
     )
     assert anchor.output_bytes is not None and anchor.export_story is not None
-    assert cast(StoryReportPayload, anchor.report.story)["stage"] == "2c"
+    assert cast(StoryReportPayload, anchor.report.story)["stage"] == "2a"
+    assert _story_schema_errors(anchor.report.story) == []
     played = bytearray(anchor.output_bytes)
     played_slot = _played("ds-raw").slot
     base = slot_base("ds-raw", TEMPLATE_SLOT)
@@ -860,7 +992,8 @@ def test_direction_chain_reports_stage_2c_and_writes_the_2a_crossing() -> None:
     )
 
     story = cast(StoryReportPayload, back.report.story)
-    assert story["stage"] == "2c"
+    assert story["stage"] == "2a"
+    assert _story_schema_errors(story) == []
     writes = story["writes"]
     assert isinstance(writes, list)
     assert {
@@ -1416,3 +1549,85 @@ def test_crossing_profiles_rephrase_nominated_changes_and_the_1a_profile_does_no
     )
 
     assert_rejected(plan, template, expected)
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+def test_every_nominated_entry_a_change_touches_is_named(fmt: StoryFormat) -> None:
+    """0x004 = 0x82 opens chests 25 and 31: the chest-31 ban and the generic text both show."""
+
+    template = _window_2c(fmt, TEMPLATE_SLOT)
+
+    plan, _ = _return_2c(fmt, _window_2c(other(fmt), SOURCE_SLOT, {0x004: 0x82}, counter=0x57))
+
+    assert_rejected(
+        plan,
+        template,
+        "not supported in the 2c window: 0x004&02 (nominated only)",
+        f"not supported in the 2c window: {CHEST_31_BAN}",
+    )
+
+
+# The report stage names the hop's window.
+
+
+@pytest.mark.parametrize(
+    ("source_counter", "template_counter", "stage"),
+    [(0x57, 0x57, "2c"), (0x51, 0x37, "2c"), (0x37, 0x37, "2a")],
+)
+def test_crossing_reports_name_the_hop_window_and_match_the_schema(
+    source_counter: int, template_counter: int, stage: str
+) -> None:
+    """A 2c anchor reports 2c, a 2a anchor 2a; a hop that mixes windows, which the planner
+    rejects, reports 2c."""
+
+    def make(fmt: StoryFormat, slot: int, counter: int) -> Save:
+        if counter == 0x37:
+            return _window(fmt, slot, counter=0x37, keys=_KEYS_2C)
+        return _window_2c(fmt, slot, counter=counter)
+
+    source = make("snes-raw", SOURCE_SLOT, source_counter)
+    template = make("ds-raw", TEMPLATE_SLOT, template_counter)
+    story = (
+        SnesToDsDirection()
+        .execute_conversion(
+            source_bytes=source.raw,
+            source_slot=SOURCE_SLOT,
+            target_bytes=template.raw,
+            target_slot=TEMPLATE_SLOT,
+            profile=get_target_profile("chrono_trigger.ds.story_crossing_experimental"),
+            policy=compatible_policy(),
+            output_wrapper="raw",
+            input_wrapper_hint="ds-raw",
+            dry_run=True,
+        )
+        .report.story
+    )
+
+    assert cast(StoryReportPayload, story)["stage"] == stage
+    assert _story_schema_errors(story) == []
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+def test_report_stage_reads_the_ancestor_and_ignores_an_unusable_one(fmt: StoryFormat) -> None:
+    template_2c = _window_2c(fmt, TEMPLATE_SLOT, counter=0x57)
+    source_2a = _window(other(fmt), SOURCE_SLOT, counter=0x37, keys=_KEYS_2C)
+
+    def stage(profile: CapabilityProfile, template: Save, baseline: SidecarStory | None) -> object:
+        return report_stage(
+            profile,
+            source_slot=source_2a.slot,
+            source_format=source_2a.fmt,
+            template_slot=template.slot,
+            template_format=fmt,
+            baseline=baseline,
+        )
+
+    two_c = story_baseline(template_2c, _window_2c(other(fmt), SOURCE_SLOT), _CROSSING_ID)
+    two_a = story_baseline(template_2c, _window(other(fmt), SOURCE_SLOT), _CROSSING_ID)
+    unusable = replace(two_c, ancestor={"events": bytes(512)})
+
+    assert stage(_HISTORY[fmt], template_2c, two_c) == "1a"
+    assert stage(_CROSSING[fmt], template_2c, None) == "2c"
+    assert stage(_CROSSING[fmt], template_2c, unusable) == "2c"
+    assert stage(_CROSSING[fmt], _window(fmt, TEMPLATE_SLOT), two_a) == "2a"
+    assert stage(_CROSSING[fmt], _window(fmt, TEMPLATE_SLOT), two_c) == "2c"

@@ -701,10 +701,12 @@
       ],
       "properties": {
         "stage": {
+          "description": "0 (report only), 1a (story history), or for story-crossing profiles the window the hop resolves to (2a or 2c; 2c when no single window resolves, a hop the planner rejects).",
           "enum": [
             0,
             "1a",
-            "2a"
+            "2a",
+            "2c"
           ]
         },
         "writes": {
@@ -714,7 +716,7 @@
             },
             {
               "type": "array",
-              "description": "Stages 1a and 2a: the story_history writes (one per event byte) and, at stage 2a, the story_crossing key, location and DS world-copy writes.",
+              "description": "Stages 1a, 2a and 2c: the story_history writes (one per event byte) and, at stages 2a and 2c, the story_crossing key, location and DS world-copy writes.",
               "items": {
                 "type": "object",
                 "required": [

@@ -833,8 +833,9 @@ def test_native_2c_window_saves_pass_the_window_guards(name: str) -> None:
 def _proposed_events(
     ancestor: StoryRecord, source: StoryRecord, template: StoryRecord
 ) -> list[PatchWrite]:
-    """The simulation's event writes: the 2c story masks of ``c = ancestor ^ source``, merged
-    as ``(template & ~c) | (source & c)``; unadmitted route changes are not written."""
+    """The simulation's event writes, built here rather than by the planner: the 2c story
+    masks of ``c = ancestor ^ source``, merged as ``(template & ~c) | (source & c)``;
+    unadmitted route changes are not written."""
 
     base = EVENTS_OFFSET[template.format_id]
     return [
@@ -868,10 +869,12 @@ def _narrowest_counts(differing: list[int], rows: list[tuple[str, int, int]]) ->
 
 
 @pytest.mark.parametrize("case_id", sorted(_SIMULATIONS_2C))
-def test_stage_2c_writes_reproduce_the_whole_slot_simulation(case_id: str) -> None:
-    """The plan's six simulations: a source_inventory conversion plus the proposed 2c writes
-    (the window's event masks, ``crossing_plan``'s tuples and DS copies, no key) leave exactly
-    the recorded differences from the native counterpart, region by region."""
+def test_stage_2c_write_set_leaves_the_simulated_differences(case_id: str) -> None:
+    """The plan's six simulations, as a write-set check rather than a run of the planner
+    (the native legs fail its guards): a source_inventory conversion plus the proposed 2c
+    writes (the window's event masks, ``crossing_plan``'s tuples and DS copies, no key) has
+    the recorded write offsets and leaves exactly the recorded differences from the native
+    counterpart, region by region."""
 
     case = _SIMULATIONS_2C[case_id]
     source, template, ancestor, native = (

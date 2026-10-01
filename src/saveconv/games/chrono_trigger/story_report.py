@@ -5,8 +5,9 @@ source and template slots and, when a bound sidecar carries one, the recorded
 story ancestor. It never adds a plan write. Default profiles report stage 0 with
 ``writes`` ``"none (stage 0)"``; story_history profiles report stage ``"1a"``
 and list the writes their planner added (docs/research/story-stage1-plan.md);
-story_crossing profiles report stage ``"2c"`` (the 2a and 2c windows,
-docs/research/story-stage2-plan.md and docs/research/story-stage2c-plan.md) and
+story_crossing profiles report the stage of the window the hop resolves to,
+``"2a"`` or ``"2c"`` (``planners/story_crossing.report_stage``;
+docs/research/story-stage2-plan.md and docs/research/story-stage2c-plan.md), and
 also list the key and location writes.
 
 - The **join** (first hop) asks whether source and template are story-equivalent:
@@ -394,11 +395,9 @@ def compute_delta(
 
 
 def story_stage(profile: CapabilityProfile) -> StoryStage:
-    """The story stage a profile reports: 2c for crossing (its windows are 2a and 2c), 1a
-    for story history, else 0."""
+    """The story stage of a profile without ``story_crossing``: 1a for story history, else 0.
+    Crossing reports name the hop's window (``planners/story_crossing.report_stage``)."""
 
-    if profile.can_write("story_crossing"):
-        return "2c"
     return "1a" if profile.can_write("story_history") else 0
 
 

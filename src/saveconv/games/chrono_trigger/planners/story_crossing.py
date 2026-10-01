@@ -15,6 +15,7 @@ whole conversion on any failure listed here.
 from __future__ import annotations
 
 from collections.abc import Iterable, Mapping, Sequence
+from contextlib import suppress
 from dataclasses import replace
 from typing import Final, Literal, NamedTuple
 
@@ -24,6 +25,8 @@ from saveconv.core.plans.conversion_plan import (
     PlanLoss,
     PreservedTargetFeature,
 )
+from saveconv.core.policies.capability_profiles import CapabilityProfile
+from saveconv.core.sidecars.document import SidecarStory, UnreadableSidecarStory
 from saveconv.games.chrono_trigger.inventory_layout import (
     INVENTORY_ENTRY_SIZE,
     KEY_ITEMS_MAX,
@@ -31,12 +34,14 @@ from saveconv.games.chrono_trigger.inventory_layout import (
 )
 from saveconv.games.chrono_trigger.planners.source_inventory import KEY_LOSS_REASON
 from saveconv.games.chrono_trigger.story_admission import AdmissionTable
-from saveconv.games.chrono_trigger.story_report import differing_events
+from saveconv.games.chrono_trigger.story_report import StoryStage, differing_events, story_stage
 from saveconv.games.chrono_trigger.story_state import (
     DS_ENTRANCE_OFFSET,
     LOCATION_OFFSETS,
     StoryFormat,
     StoryRecord,
+    extract_story_record,
+    record_from_regions,
 )
 
 CROSSING_GROUP: Final[str] = "story_crossing"
@@ -343,22 +348,53 @@ def scope_failure(
     return _unsupported(window, ", ".join(changed)) if changed else None
 
 
-def nominated_failure(window: Window, table: AdmissionTable, index: int, changed: int) -> str:
-    """D5 on a crossing profile, for a change whose worst entry is only nominated: the route
-    ban it is, or the generic text, with the fallback."""
+def nominated_failures(
+    window: Window, table: AdmissionTable, index: int, changed: int
+) -> list[str]:
+    """D5 on a crossing profile, for a change whose worst entry is only nominated: every
+    nominated entry the change touches, each as the route ban it is or the generic text,
+    with the fallback. The inn tuple is one ban."""
 
     if index in _INN_TUPLE:
-        return _unsupported(window, INN_BAN)
-    mask = next(
-        entry.mask for entry in table.covering(index, changed) if entry.admission == "nominated"
-    )
-    if (index, mask) == _CHEST_31:
-        return _unsupported(window, CHEST_31_BAN)
-    return _unsupported(
-        window,
-        f"0x{index:03X}&{mask:02X} (nominated only). Convert a world save made before this "
-        "change, or use a default profile",
-    )
+        return [_unsupported(window, INN_BAN)]
+    return [
+        _unsupported(window, CHEST_31_BAN)
+        if (index, entry.mask) == _CHEST_31
+        else _unsupported(
+            window,
+            f"0x{index:03X}&{entry.mask:02X} (nominated only). Convert a world save made "
+            "before this change, or use a default profile",
+        )
+        for entry in table.covering(index, changed)
+        if entry.admission == "nominated"
+    ]
+
+
+def report_stage(
+    profile: CapabilityProfile,
+    *,
+    source_slot: bytes,
+    source_format: StoryFormat,
+    template_slot: bytes,
+    template_format: StoryFormat,
+    baseline: SidecarStory | UnreadableSidecarStory | None,
+) -> StoryStage:
+    """The ``stage`` a story report names. Crossing profiles name the window the hop resolves
+    to (its ancestor, when the sidecar holds a readable one, source and template): "2a" or
+    "2c". A crossing hop without one window, which W2 rejects, names "2c", the latest window
+    the profiles implement. Other profiles report ``story_stage``."""
+
+    if not profile.can_write(CROSSING_GROUP):
+        return story_stage(profile)
+    records = [
+        extract_story_record(source_slot, source_format),
+        extract_story_record(template_slot, template_format),
+    ]
+    if isinstance(baseline, SidecarStory):
+        with suppress(ValueError):
+            records.append(record_from_regions(baseline.ancestor, source_format))
+    window = hop_window(records)
+    return "2c" if window is None else window.stage
 
 
 def _key_entry(index: int) -> int:

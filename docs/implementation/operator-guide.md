@@ -169,9 +169,10 @@ are computed and printed, and **nothing is written**. `writes` is
 a run without the section. Story, keys, roster and location still come from the
 template. Under the [story-history profiles](#experimental-story-history-stage-1a)
 `stage` is `1a` and `writes` lists the event bytes that planner wrote. Under the
-[story-crossing profiles](#experimental-story-crossing-stage-2a) `stage` is `2c`
-(the profiles cover the 2a and 2c windows) and `writes` also lists the key,
-location and DS world-copy writes. Each entry
+[story-crossing profiles](#experimental-story-crossing-stage-2a) `stage` names the
+window the hop resolves to, `2a` or `2c` (`2c` when the saves resolve to no single
+window, a hop the planner rejects), and `writes` also lists the key, location and
+DS world-copy writes. Each entry
 has `field`, slot `offset`, event `index` (`null` for non-event writes), and the
 `template` and `written` values. The checks below are unchanged.
 

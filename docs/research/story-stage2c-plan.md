@@ -620,22 +620,40 @@ gives a path out:
 
 1. Underground River `0x031` exit (39,35) → Cave Entrance `0x030`;
 2. `0x030` exit (36,28) → the world at (85,57) on the Medina side;
-3. on to the Medina Portal (world (116,47)) and the End of Time pillar, which
-   needs counter `0x4D` or more.
+3. on to the Imps' house `0x024` wardrobe, the End of Time gate, which needs
+   counter `0x4D` or more.
 
-The water currents of `0x031` are not in the exit table, so the walk out is
-unverified. `s12` (End of Time, `0x4D`) is the fallback. It reaches the 2300
-A.D. pillar directly but replays Medina.
+The water currents of `0x031` are not in the exit table. `s12` (End of Time,
+`0x4D`) is the fallback. It reaches the 2300 A.D. pillar directly but replays
+Medina.
+
+**R1 and R2 results (October 1, offline-free reachability probe, no saves made;
+`local-data/runtime-probe/story-stage2c-reach-20261001/`).** Both pass, so step 0
+starts from `s13`.
+
+- R1: two eastward currents in `0x031` block plain and `nav` input but not a
+  held-B dash: dash left under the ledge from (20,58.5) to (13,57.9), then left
+  and up to the stairs near x=6 (5.5,48.7). The rest is `nav`/`route` with no
+  battles: `0x031` (3,48) → `0x02F` → `0x031` (17,60) → bridge (39,36) →
+  `0x030` → world (85,57) → world exit (112,48) → `0x024` (12,10).
+- Correction: the End of Time gate is not a world "Medina Portal" but the
+  wardrobe in the Imps' house `0x024`: stand at (7,6), face up, press A. It
+  lands on `0x1D0` (14,8) with the counter still `0x4E`.
+- R2: the Proto Dome pillar (13.3,10.25, facing up, A then Yes) reaches `0x0E3`;
+  `route` goes through `0x0E2` and the world to the Factory entrance `0x0E4`
+  (10,24). The right elevator still works after the Factory story without Robo
+  (stand at (15,7), push up, A) and reaches the Crane Room `0x0E7` (46.5,6.19)
+  with `0x058` = 05 and `0x0A4` = 61. The Arris console toggle, the Crane Room
+  console, the chests and the Heckran rematch were not tested.
 
 **First gate actions (reachability, before any declared hop):**
 
 1. **R1.** From a copy of `s13`, walk from the save point to the `0x031` exit
-   at (39,35), and on to the Medina Portal. Record whether the currents allow
-   it. If not, use `s12` from here on.
+   at (39,35), and on to the End of Time wardrobe in `0x024`. Passed on October 1
+   (see above).
 2. **R2.** Through the End of Time 2300 A.D. pillar, reach the Factory
-   entrance (`0x0E4`), and enter as far as the Crane Room (`0x0E7`). Record
-   whether the Factory can be re-entered after its story. If not, stop step 0
-   and use the long fallback below.
+   entrance (`0x0E4`), and enter as far as the Crane Room (`0x0E7`). Passed
+   on October 1 (see above).
 
 **Alignment replay**, from `s13` or `s12` as R1 decided:
 

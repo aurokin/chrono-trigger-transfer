@@ -1,0 +1,481 @@
+{
+  "version": 1,
+  "date": "2026-10-01",
+  "purpose": "Stage-2b story transport plan: Robo's join (counter 0x37 -> 0x3C) inside the extended 2300 A.D. window, with exact party-loss stripping, the DS join bytes and tech-registry re-derivation. The Factory is excluded.",
+  "plan": "docs/research/story-stage2b-plan.md",
+  "stage_2a_plan": "docs/research/story-stage2-plan.md",
+  "stage_2a_evidence": "data/story_stage2_admission_evidence.json",
+  "stage_2c_plan": "docs/research/story-stage2c-plan.md",
+  "census": "data/story_transport_census_denadoro.json",
+  "admission_table": "src/saveconv/data/story_admission_table.json (version 4 today; this file proposes version 5 and change S1)",
+  "admission_rule": "Native evidence only nominates. An entry is admitted for writing after a producer traced on both ROMs, or a matched native transition plus a converted gameplay acceptance that exercises it.",
+  "sources": {
+    "snes_rom_sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9",
+    "ds_rom_sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5",
+    "script_tooling": "local-data/runtime-probe/ct021-household-static-20260930/ (listing.py, snes_decode, ds_decode)",
+    "scratch": "local-data/runtime-probe/story-stage2b-plan-20261001/ (census.py, robo_record.py, n2_replay.py, dry-run plans; ignored)"
+  },
+  "saves": {
+    "root": "local-data/runtime-probe/",
+    "rows": [
+      {
+        "label": "s05",
+        "path": "campaign-denadoro-20260930/snes-agent/s05/frozen/arris-bikekey.srm",
+        "sha256_prefix": "f17f5495ed554338",
+        "counter": "0x37",
+        "save": "field 0x0D6 (38,9)",
+        "roster": "00 02 01 81 82 80 80 80 80",
+        "joined": "0xE8",
+        "0x148": "0x00",
+        "0x150": "0x00",
+        "0x154": "0x00",
+        "0x00F": "0x00"
+      },
+      {
+        "label": "d09",
+        "path": "campaign-denadoro-20260930/ds-agent/d09/frozen/arris-bikekey.sav",
+        "sha256_prefix": "0474447b0aeecb15",
+        "counter": "0x37",
+        "save": "world 0x1F2 (56,45)",
+        "roster": "00 02 01 81 82 80 80 80 80",
+        "joined": "0xE8",
+        "0x148": "0x00",
+        "0x150": "0x00",
+        "0x154": "0x00",
+        "0x00F": "0x00",
+        "ds": {
+          "0xD5A": "0x17",
+          "0xD5B": "0x03",
+          "0xD6F": "0x04",
+          "0x20AC": "0x00",
+          "0x20AE": "0x17",
+          "0x216B": "0x00",
+          "tech_registry": "010103000300000902000000000000"
+        }
+      },
+      {
+        "label": "s06",
+        "path": "campaign-denadoro-20260930/snes-agent/s06/frozen/robo-joined.srm",
+        "sha256_prefix": "1d3658766ab8daab",
+        "counter": "0x3C",
+        "save": "world 0x1F2 (114,52)",
+        "roster": "00 03 02 82 01 80 80 80 80",
+        "joined": "0xF8",
+        "0x148": "0x0F",
+        "0x150": "0x0D",
+        "0x154": "0x09",
+        "0x00F": "0x80",
+        "choice": "Marle stayed"
+      },
+      {
+        "label": "d10",
+        "path": "campaign-denadoro-20260930/ds-agent/d10/frozen/robo-joined.sav",
+        "sha256_prefix": "496608448ba394e7",
+        "counter": "0x3C",
+        "save": "world 0x1F2 (114,51)",
+        "roster": "00 03 01 02 81 80 80 80 80",
+        "joined": "0xF8",
+        "0x148": "0x0F",
+        "0x150": "0x0E",
+        "0x154": "0x09",
+        "0x00F": "0x80",
+        "choice": "Lucca stayed",
+        "ds": {
+          "0xD5A": "0x1F",
+          "0xD5B": "0x03",
+          "0xD6F": "0x03",
+          "0x20AC": "0x08",
+          "0x20AE": "0x1F",
+          "0x216B": "0x00",
+          "tech_registry": "030103030300000902000000000000"
+        }
+      },
+      {
+        "label": "N2-source",
+        "path": "story-crossing-20260930/snes-N2a/frozen/N2-source.srm",
+        "sha256_prefix": "ecbe2ea4774d3340",
+        "counter": "0x3C",
+        "save": "world 0x1F2 (114,51)",
+        "roster": "00 03 02 82 01 80 80 80 80",
+        "joined": "0xF8",
+        "0x148": "0x0F",
+        "0x150": "0x05",
+        "0x154": "0x09",
+        "0x00F": "0x00",
+        "choice": "Marle stayed; obj19 battle (0x150&08) skipped; chest 119 not opened",
+        "lineage": "2a gate C2 return -> snes-C2c -> snes-C2d -> N2-pre (34c25b5db734e567) -> N2-source"
+      },
+      {
+        "label": "Factory",
+        "paths": [
+          "campaign-denadoro-20260930/snes-agent/s07/frozen/factory-b1.srm (967eb7e6b3868007)",
+          "campaign-denadoro-20260930/snes-agent/s09/frozen/factory-b1-l13.srm",
+          "campaign-denadoro-20260930/ds-agent/d11/frozen/factory-b1.sav (2d33311c57e58476)",
+          "campaign-denadoro-20260930/ds-agent/d12/frozen/factory-pre-core.sav (d2ff02524fa32ea3)"
+        ],
+        "counter": "0x3C",
+        "save": "field 0x0E5 (32,22), all four",
+        "factory_bits": {
+          "s07": {
+            "0x058": "0x05",
+            "0x05C": "0x20",
+            "0x010": "0x0E"
+          },
+          "d11": {
+            "0x058": "0x04"
+          },
+          "d12": {
+            "0x058": "0x25",
+            "0x05C": "0x20",
+            "0x010": "0x0E"
+          }
+        }
+      }
+    ],
+    "constant_on_every_0x37_0x3C_save": "keys (0x5006 Bike Key, 0x5007, 0x5008); 0x1E0 = 0; DS-only block 0x2138 = 06, 0x2166 = 07, 0x216B = 0, rest 0; 0x43A/0x43B = 0",
+    "no_factory_world_save": "Every Factory save on both platforms is a field save at 0x0E5; neither campaign has a world save between the Factory and the End of Time"
+  },
+  "n2_replay": {
+    "what": "The 2a gate's played control N2: an SNES join on a converted lineage, rejected then by the 2a scope. Its delta against the C2 sidecar ancestor is exactly the 2b set.",
+    "sidecar": "story-crossing-20260930/conversions/C2/C2-return.srm.saveconv.sidecar.json (39903fe0d9dbc5f2), profile chrono_trigger.snes.story_crossing_experimental",
+    "template": "story-crossing-20260930/ds-C2a/frozen/immediate.sav (dfee3897b61f81e8), the C2 origin; roster and joined equal the ancestor's; location (0x1F2,33,47) equal",
+    "changed_events": {
+      "0x000": "37->3C",
+      "0x148": "00->0F",
+      "0x150": "00->05",
+      "0x154": "00->09"
+    },
+    "roster": "00 02 01 81 82 80 80 80 80 -> 00 03 02 82 01 80 80 80 80",
+    "joined": "E8 -> F8",
+    "keys_changed": false,
+    "ordinary_plan_losses": [
+      {
+        "field": "canonical.party.active",
+        "class": "lossy",
+        "reason": "active party membership differs or contains duplicates; preserve target because reserve roster and joined flags are not owned",
+        "source_value": [
+          "Crono",
+          "Robo",
+          "Lucca"
+        ],
+        "written_value": [
+          "Crono",
+          "Lucca",
+          "Marle"
+        ],
+        "severity": null
+      }
+    ],
+    "ordinary_plan_registry_writes": {
+      "0x20BC": "0x03"
+    },
+    "registry_rederived_with_F8": "030303030300000902000000000000 (byte 3 gains 0x03)"
+  },
+  "script_traces": {
+    "sites": "0x148 27/27, 0x150 26/26, 0x154 26/26 identical by kind, bits, script and object function (data/story_stage2_admission_evidence.json#/script_traces/per_event); SetStoryline 0x3C only in 0x15B obj8 fn5 on both ROMs",
+    "join": {
+      "script": "0x15B (map 0x0E2 Proto Dome) obj8 fn5",
+      "snes": "OpenNameEntry C8 C3 @0xD4E; choice OpC0 4D; Marle stays: ClearEventBit 0x150&02, SetEventBit &01, AddPartyMember 03, 02 @0xDBB; Lucca stays: ClearEventBit &01, SetEventBit &02, AddPartyMember 03, 01 @0xDCF; SetStoryline 3C @0xDDE",
+      "ds": "OpenNameEntry C8 C3 @0xD85; same choice branches @0xDF8 and @0xE0D; SetStoryline 3C @0xE1C"
+    },
+    "swap": {
+      "what": "after the join the stay-behind member waits in Proto Dome and offers a swap",
+      "snes": "obj2 fn1 @0x533 (IfEventMem 0x150&01; on Yes ClearEventBit &01, SetEventBit &02, RemovePartyMember 02, AddPartyMember 01, ChangeLocation 0x0E2); obj3 fn1 @0x76B (the mirror for Lucca)",
+      "ds": "obj2 fn1 @0x531, obj3 fn1 @0x77D, same operations"
+    },
+    "battles_0x150_04_08": "obj15 fn0 (SNES @0xFB0) StartBattle then SetEventBit 0x150&04; obj19 fn0 (@0x1081/@0x10BE) StartBattle then SetEventBit &08; obj0 fn0 removes those enemy objects when the bit is set. N2 skipped the obj19 battle.",
+    "clear_0x150_03": "obj0 fn0 @0x305: GetStoryline, IfMemCmpImm8 0x0E 0x42; then ClearEventBit 0x150&01/&02, RemovePartyMember 03 and re-adds Marle and Lucca. Inferred: the clear happens at Proto Dome map init at counter 0x42 (operator semantics from the decoder, not runtime)",
+    "race_0x154": "0x159 (map 0x0DF Lab 32) obj8 fn1: SetEventBit &01 after Johnny's scene (SNES @0x3D1, DS @0x3DC); mounting sets &02/&04/&08 (@0x3DF..0x3E5) then Mode7Scene FF 09 (race) on both ROMs; 0x15A (0x0E1) init clears &02 and obj9 fn1 sets it; 0x169 (0x10F) init clears &04. Observed: 09 after a lost race (s06, d10, N2); 01 seen in the 2a gate (A4c, not saved); won race unobserved",
+    "ds_movie_bit": "0x20AC&08 appears with the race (d09 -> d10); inferred from the DS handler of Mode7Scene 09, not traced"
+  },
+  "robo_record": {
+    "join_diff": {
+      "snes": "Robo block 0x2F0..0x33F identical in s05 and s06",
+      "ds": "Robo block 0x57C..0x5DB identical in d09 and d10"
+    },
+    "planned_writes": "36 canonical.characters.Robo.* fields written by the characters planner in both directions (s06 onto d09; d10 onto snes-A4b pos-check 4dcad59a02bb5d63); no character loss or preserve feature",
+    "unwritten_bytes": {
+      "ds": "block offsets 0x00-0x07, 0x1A-0x1B, 0x24-0x31, 0x4D-0x5F: equal in template d09 and counterpart d10; unchanged d10 -> d12 after growth",
+      "snes": "block offsets 0x00-0x02, 0x19-0x26, 0x31, 0x41-0x4F: equal in template and counterpart s06; 0x41..0x4E are FF until the character's first battle (Robo FF at s06, filled by s07; Ayla and Magus FF)"
+    },
+    "techs_before_join": "Robo tech count 2 and single mask 0xC0 on both platforms at 0x37",
+    "guard": "one assertion before the roster write: every newly active member has its full canonical.characters.<name> write set",
+    "snes_0x41_0x4E": "FF until a character first battles; unwritten by the planner; gate Leg B step 4 changes Robo equipment on DS after an SNES battle, converts back and checks attack, defense and damage on SNES"
+  },
+  "ds_join_bytes": {
+    "observed_d09_d10": {
+      "0xD5A": "17 -> 1F",
+      "0xD5B": "03 -> 03",
+      "0x20AE": "17 -> 1F",
+      "0xD6F": "04 -> 03",
+      "0x20AC": "00 -> 08",
+      "tech_registry_byte_3": "00 -> 03"
+    },
+    "rule": {
+      "0xD5A": "|= 0x08: setter 0x0202A994 runs only from the name-entry screen (bit c; 8/9 for Crono/Marle); the join opens Robo name entry (OpenNameEntry C8 C3)",
+      "0x20AE": "|= 0x08: join routine 0x0202A70C calls 0x0202DC5C(game, char); bit 3 for Robo observed d09 -> d10; char-to-bit mapping inferred",
+      "0xD6F": "template-owned",
+      "0x20AC": "template-owned",
+      "item_registry_0x20CA": "template-owned",
+      "tech_registry": "apply_tech_registry made idempotent (drops its own earlier ds_tech_registry writes) and re-run; asserts any write touching 0xD41 is the single 1-byte joined write"
+    },
+    "registry_check": "s06 onto d09: first pass with E8 gives 030103000300000902000000000000; with F8 030103030300000902000000000000 = native d10",
+    "gate_0x216B": "the DS join routine skips its writes when 0x216B is non-zero; W3 already pins it to 0",
+    "field_names": [
+      "canonical.party.roster[i]",
+      "canonical.party.joined_mask",
+      "canonical.party.ds_name_entry_mask",
+      "canonical.party.ds_extras_unlock[0]"
+    ],
+    "rev_joined_counterexamples": {
+      "converter_outputs": "20 DS slots with joined E8 and 0xD5A = 0x20AE = 0x07 (Frog bit 0x10 missing), e.g. runtime-probe/repeatable-transport-20260925/*.sav; the checkpoint planner writes canonical.party.joined_mask = E8 without the DS bytes",
+      "late_public": "0x20AE = 0x7F on late corpus slots (Extras paths)",
+      "consistent": "375 other readable DS slots in local-data satisfy the rev(joined) observation",
+      "checkpoint_profile_saves": "2b ORs only 0x08; Frog bits stay missing (not repaired, not rejected); pre-existing checkpoint gap"
+    }
+  },
+  "window": {
+    "decision": "extend the 2300 A.D. window: pairs 0x33, 0x34, 0x37, 0x3C on 0x1F2, labelled 2b; a separate window cannot carry the join because the join hop's ancestor is at 0x37",
+    "w12": "a source at 0x3C with an ancestor below 0x3C needs the ancestor at 0x37",
+    "story_masks": {
+      "0x000": "0xFF",
+      "0x0A4": "0x61",
+      "0x0EC": "0x61",
+      "0x148": "0x0F",
+      "0x150": "0x0F",
+      "0x154": "0x0F"
+    },
+    "factory": "excluded until native world-save pairs at 0x3C after Factory progress exist on both platforms; entering the Factory sets 0x058&04 at 0x0E4 (route ban)"
+  },
+  "admission_table_v5": {
+    "status": "proposal; the packaged table stays version 4 until the code lands",
+    "admitted": [
+      {
+        "index": "0x000",
+        "mask": "0xFF",
+        "merge": "value",
+        "adds": "0x3C"
+      },
+      {
+        "index": "0x148",
+        "mask": "0x0F",
+        "merge": "value",
+        "class": "story",
+        "observed": [
+          "0x00",
+          "0x0F"
+        ]
+      },
+      {
+        "index": "0x150",
+        "mask": "0x03",
+        "merge": "value",
+        "class": "story",
+        "observed": [
+          "0x00",
+          "0x01",
+          "0x02"
+        ]
+      },
+      {
+        "index": "0x150",
+        "mask": "0x04",
+        "merge": "bitfield",
+        "class": "story",
+        "observed": [
+          "0x00",
+          "0x04"
+        ]
+      },
+      {
+        "index": "0x150",
+        "mask": "0x08",
+        "merge": "bitfield",
+        "class": "story",
+        "observed": [
+          "0x00",
+          "0x08"
+        ]
+      },
+      {
+        "index": "0x154",
+        "mask": "0x0F",
+        "merge": "value",
+        "class": "story",
+        "observed": [
+          "0x00",
+          "0x09"
+        ]
+      }
+    ],
+    "change_S1": {
+      "index": "0x00F",
+      "mask": "0x80",
+      "chest_index": 119,
+      "merge": "bitfield",
+      "class": "pickup",
+      "why_separate": "pickup entries are global, so the stage-1a profiles would also carry it",
+      "control": "P2"
+    },
+    "stay_nominated": [
+      "0x058&25",
+      "0x05C&20",
+      "0x010 chests 120-127",
+      "0x011/0x013 Factory detour chests",
+      "0x058&20 Crane Room console"
+    ]
+  },
+  "guards_2b": {
+    "carried": [
+      "G1-G3",
+      "A1/A2/W1",
+      "D0-D7",
+      "W2-W6",
+      "W8",
+      "W10",
+      "W11",
+      "L1"
+    ],
+    "changed_or_new": {
+      "W2": "the 2300 A.D. window gains (0x3C, 0x1F2)",
+      "W11": "33/34/37: 0x148&0F = 00; 3C: 0x148&0F = 0F and 0x154&0F = 09",
+      "W12": "join hops start at 0x37",
+      "J1": "joined F8 <=> counter 0x3C (else E8), on every record and the planned output",
+      "J2": "0x150&03 in {01,02} <=> counter 0x3C; never 03",
+      "J3": "pinned layout: positions 0-2 a permutation of the layout active set, 3-8 equal the layout reserve; layouts pre-join and (0x3C, platform, choice) where recorded",
+      "J5": "template roster and joined equal the ancestor's",
+      "J6": "reserve positions 3-8 and the joined mask change only on a join hop; active order is left to D3prime (which today rejects any roster change, including a reorder, in the 2a window: story_crossing.scope_failure)",
+      "J7": "on a join hop a canonical.party.active preserve feature with a non-membership reason rejects; needed for party.py (SNES -> DS) only, because ds_to_snes.py returns blocked_plan, which the player guard rejects",
+      "R1": "one assertion before the roster write: every newly active member has its full canonical.characters.<name> write set",
+      "J8": "on a join hop the target platform has a recorded layout for the source choice"
+    },
+    "two_way_rules_narrowed": "the census rule 0x150&03 in {01,02} <=> 0x3C <= counter < 0x4C is narrowed to the window (counter 0x3C); 0x150&03 clears at counter 0x42 (inferred) while Robo stays joined",
+    "synthetic_partial_joins": [
+      "F8 at 0x37",
+      "0x3C with E8",
+      "F8 with 0x150&03 = 0",
+      "0x150&03 = 03",
+      "Marle active with 0x150&03 = 01",
+      "0x3C without Robo active",
+      "counter-only 37 -> 3C",
+      "reserve slip 00 03 02 82 01 04 80 80 80"
+    ]
+  },
+  "loss_stripping": {
+    "mode": "delta only, on an accepted join hop; player_transfer_failure unchanged on a copy without the stripped loss",
+    "match": {
+      "field": "canonical.party.active",
+      "class_": "lossy",
+      "reason": "party_state.MEMBERSHIP_REASON (exact text)",
+      "source_value": "names of the source record's active roster IDs in order",
+      "written_value": "names of the template record's active roster IDs in order",
+      "severity": null,
+      "membership": "set(source) = set(template) - {member named by 0x150&03} | {Robo}"
+    },
+    "never_stripped": [
+      "unconfirmed target party (written_value None)",
+      "unknown target positions",
+      "a membership loss whose values do not match the records",
+      "anchors, 37 -> 37 and 3C -> 3C hops",
+      "any non-party loss"
+    ],
+    "preserve_paths": "party.py emits an info preserve feature and no loss for an unconfirmed source, more than three members or an unmapped name (J7 rejects); ds_to_snes.py returns blocked_plan for the same cases (player guard rejects)",
+    "required_test": "unconfirmed target party plus a valid Robo gain still rejects"
+  },
+  "route_bans_2b": [
+    "entering the Factory (0x058&04 and later Factory bits)",
+    "a Proto Dome swap or party reorder at 0x3C (J6)",
+    "Johnny met without racing (0x154 = 01)",
+    "a won race (0x154 unobserved)",
+    "chest 119 until change S1",
+    "the Bike Key and the join in one conversion (W12)"
+  ],
+  "gameplay_gate_2b": {
+    "inputs": {
+      "S37": "story-crossing-20260930/snes-C2d/frozen/pos-check.srm (1a65567ab0d86887)",
+      "D37": "story-crossing-20260930/ds-C2b/frozen/pos-check.sav (7c87772850944146)",
+      "anchors_offline": "S37 -> DS onto D37 and D37 -> SNES onto S37 pass today with W1 only"
+    },
+    "P0": "after step 0: offline replay of N2 onto the C2 origin, writing the DS Marle layout from step 0",
+    "leg_A": "anchor S37 -> D37; DS: chest 119, race lost, world save at 0x37; DS -> SNES; SNES: both Proto Dome battles, Lucca stays, world save at (114,51) without a battle; SNES -> DS (the join); DS: battle with Rocket Punch, world save; DS -> SNES (empty delta); SNES no play -> DS (empty delta); step 5 also diffs S37 vs the SNES join world save (no join bytes); step 9 plays on DS without conversion through the Factory, R-Series, 0x42 rejoin and End of Time exchange, comparing rosters with d11/d12/d13",
+    "leg_B": "the mirror: SNES race and chest 119, DS join with Marle staying, DS -> SNES, SNES battle check with Robo's FF cache bytes, continuation; equipment step: after the SNES battle convert to DS, change Robo weapon and armor, convert back, check attack/defense/damage on SNES; play-on on SNES to the End of Time compared with s07/s09/s12",
+    "join_checks": "party menu and status (level, HP, equipment), a battle with Rocket Punch and Cure Beam, tech menu, Proto Dome (no repair scene, the swap offer declined, won battles absent), Lab 32 (no forced race), DS title-screen Extras tech list shows Robo's techs; 0xD5A/0x20AE offline; swap round trip on the receiving platform equals the step-0 game-made swaps; the game-written roster equals the step-0 layout",
+    "controls": [
+      "N1 partial join (synthetic): J1/J3, J2",
+      "N1b reserve slip (synthetic): J3",
+      "N2a mismatched choice, two lineages: anchor s06 -> d10, A1 roster/0x150/primary",
+      "N2b played Proto Dome swap: J6",
+      "N3 join without 0x3C (synthetic): J1, J2, J3, W11",
+      "N4 unconfirmed target party: unit test",
+      "N5 Factory entered (played): route ban",
+      "N6 Johnny met, no race (played): 0x154 ban",
+      "N7 lost sidecar: A1, no strip",
+      "N8 1a profile: D3",
+      "N9 Bike Key and join in one hop: unit test W12",
+      "P2 S1 on the 1a profile: passes"
+    ],
+    "step_0": "first action, no conversion: DS-M (D37 copy, Marle stays) and SNES-L (S37 copy, Lucca stays) world saves at (114,51); byte-compare DS-M vs s06/N2 and SNES-L vs d10; then swap, world save, swap back, world save on each as game-made swap references"
+  },
+  "risks": [
+    "a recorded layout per (platform, choice) may not be the whole story: later roster scripts (swap, 0x42 rejoin, End of Time exchange) on a converted roster; the swap round trip and play-on test it",
+    "DS join-routine side effects left template-owned: item registry, 0x20AC&08, 0xD6F; inherited checkpoint gaps in 0xD5A/0x20AE (Frog)",
+    "route bans narrow real use",
+    "SNES 0x41..0x4E stay FF on a DS -> SNES join (native pre-battle state)",
+    "decoder-only readings of the swap, battles, race and the 0x42 threshold"
+  ],
+  "limits": [
+    "One native route per platform plus one converted-lineage SNES join (N2); no DS join on a converted lineage yet.",
+    "Producers come from the ct021 decoders; no runtime trace.",
+    "No Factory world save exists.",
+    "No same-choice roster exists on both platforms; step 0 must record DS Marle-stayed and SNES Lucca-stayed."
+  ],
+  "revision": "revised after the plan review, 2026-10-01: target-platform pinned roster layouts (J3/J8) instead of a cross-platform roster copy; step 0 records the missing layouts; J6 narrowed to reserve and joined; DS join bytes from the traced routines (per member); SNES whole-slot join diff; idempotent tech-registry re-run; equipment step for SNES 0x41..0x4E; play-on through the End of Time exchange; reverse planner blocks; R1 reduced to an assertion",
+  "roster_layouts": {
+    "scan": "every readable slot under local-data (roster_scan.py): Proto Dome choices exist only as SNES Marle-stayed (s06, s07, s09, N2 and copies) and DS Lucca-stayed (d10-d12 and copies)",
+    "recorded": {
+      "pre_join": {
+        "active": "00 02 01",
+        "reserve": "81 82 80 80 80 80",
+        "platforms": [
+          "snes",
+          "ds"
+        ]
+      },
+      "snes_marle_stayed": {
+        "active": "00 03 02",
+        "reserve": "82 01 80 80 80 80"
+      },
+      "ds_lucca_stayed": {
+        "active": "00 03 01",
+        "reserve": "02 81 80 80 80 80"
+      }
+    },
+    "missing": [
+      "ds_marle_stayed",
+      "snes_lucca_stayed"
+    ],
+    "cross_platform_equivalence": "unresolved offline; gate step 0 records and byte-compares the missing layouts (DS-M vs s06/N2, SNES-L vs d10)",
+    "static_attempt": "join script AddPartyMember 03 then the kept member (identical sites); a by-hand model of the documented SNES Party_AddActiveCharacter behaviour did not reproduce either observed layout, so it is not used",
+    "rule": "J3: source positions 0-2 a permutation of the layout active set, positions 3-8 equal to the layout reserve (checkpoint.py pinned-tuple style); write: the target platform layout for the choice with the source active order; J8 rejects when the target layout is unrecorded",
+    "slip": "source roster 00 03 02 82 01 04 80 80 80 (live Frog in reserve) fails J3"
+  },
+  "snes_join_diff": {
+    "pair": "N2-pre (34c25b5db734e567, 0x37 world) -> N2-source (ecbe2ea4774d3340, 0x3C world), one lineage",
+    "changed": {
+      "story": "roster 0x581-0x584, joined 0x5AF, events 0x000/0x148/0x150/0x154 (and excluded 0x1EE), location",
+      "player": "characters (43 bytes), inventory 0x10C, gold, time, save count, RNG 0x5AD",
+      "names": "0x5C6 00 -> FF (Robo name entry; names planner)"
+    },
+    "unchanged": [
+      "0x45C..0x57F",
+      "0x589..0x59B",
+      "0x59D..0x5AC",
+      "0x5EA..0x5F2",
+      "0x602",
+      "0x803..0x815",
+      "battle cursor 0x816..0x833",
+      "tail 0x834..0x9FF"
+    ],
+    "conclusion": "SNES has no join bytes outside the roster and joined mask; Leg A step 5 repeats the diff on a declared play"
+  }
+}

@@ -1,0 +1,2891 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "native-campaign-ds-pre-boss-office",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d02/frozen/office.sav",
+        "sha256": "c5fb9355ec4c4a2a464e2f7b26b2407ddc08fad58c252d8640ed5c8834b1932c",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d03/captures/boot-0/events.bin",
+            "sha256": "7c3f404c76932cfeb01005589f6b4f4a7d8034402bc028d67a61b3cca570f582"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d03/captures/boot-0/locals.bin",
+            "sha256": "dcb4600343e314b32b4710702fe01b75e481369e866a2ba137f934676f37cf48"
+          },
+          "expected_differences": [
+            {
+              "offset": 22,
+              "saved": 1,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d03/captures/boot-0/location_primary.bin",
+            "sha256": "cca13edfefdb77e897176eb4dd8a7dbe63c59d9c09a5c7a7b95d384286877005"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d03/captures/boot-0/location_secondary.bin",
+            "sha256": "2bb3fde1508a6da0c5d7ba17d885e59dd1e92486879d22559f932c976b92977c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d03/captures/boot-0/location_tertiary.bin",
+            "sha256": "cca13edfefdb77e897176eb4dd8a7dbe63c59d9c09a5c7a7b95d384286877005"
+          },
+          "expected_differences": [
+            {
+              "offset": 2,
+              "saved": 10,
+              "runtime": 13
+            },
+            {
+              "offset": 3,
+              "saved": 21,
+              "runtime": 10
+            },
+            {
+              "offset": 4,
+              "saved": 10,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d03/captures/boot-0/roster_joined.bin",
+            "sha256": "2add5f49eff2fb9b5be706b199bca90182acca522aefee83678fe4f425f5fa6d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d03/captures/boot-0/inventory.bin",
+            "sha256": "f1279d247b0113a1e20e6070a217e4ec960b6810545c9df50c70b291d0aab670"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d03/captures/boot-0/gold.bin",
+            "sha256": "b6e22ae0c234bb08b4d663d90fcd7a08037895acf74fb5aeb86fba338127ba69"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d03/captures/boot-0/characters.bin",
+            "sha256": "1fba6276595d791b7b670896f45f35af5be1112f03c080bb1bdfe50ef26f5118"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d03/captures/boot-0/names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d03/captures/boot-0/techs.bin",
+            "sha256": "89c4c55dbfc0f822fbe74f204975a01b9605305219d396191951801ad516fc64"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d03",
+        "parent": {
+          "session": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d02",
+          "frozen": "office",
+          "sha256": "c5fb9355ec4c4a2a464e2f7b26b2407ddc08fad58c252d8640ed5c8834b1932c"
+        },
+        "character_differences": "eight opaque triples copied exactly from data/ko_growth_reload_cases.json",
+        "limits": "Non-character differences are exact per-case triples recorded as fixture-specific observations, not normalization rules; open finding (no reviewed manifest declares the same triples)."
+      }
+    },
+    {
+      "id": "native-campaign-ds-pre-boss-office-l6",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d04/frozen/office-l6.sav",
+        "sha256": "6233768ec7797a3110c842c0241603b1e47c14a647a2625d77f7ae93dce48afd",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d05/captures/boot-0/events.bin",
+            "sha256": "1bd61d6b3fba76e1e08cb0b541cd8aa367549ee5a2e9683c8b603757383a5906"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d05/captures/boot-0/locals.bin",
+            "sha256": "dcb4600343e314b32b4710702fe01b75e481369e866a2ba137f934676f37cf48"
+          },
+          "expected_differences": [
+            {
+              "offset": 22,
+              "saved": 1,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d05/captures/boot-0/location_primary.bin",
+            "sha256": "efbbcbb10ebda4636f448bff08c0d32a48ee0d8a760e308a621b4dad2ed1be31"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d05/captures/boot-0/location_secondary.bin",
+            "sha256": "81d51cf37bde3f6236e6d1ddc3db69103b0d23d0d14eab557bda6f1b1e72e4a3"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d05/captures/boot-0/location_tertiary.bin",
+            "sha256": "efbbcbb10ebda4636f448bff08c0d32a48ee0d8a760e308a621b4dad2ed1be31"
+          },
+          "expected_differences": [
+            {
+              "offset": 2,
+              "saved": 10,
+              "runtime": 13
+            },
+            {
+              "offset": 3,
+              "saved": 21,
+              "runtime": 10
+            },
+            {
+              "offset": 4,
+              "saved": 10,
+              "runtime": 3
+            }
+          ]
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d05/captures/boot-0/roster_joined.bin",
+            "sha256": "2add5f49eff2fb9b5be706b199bca90182acca522aefee83678fe4f425f5fa6d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d05/captures/boot-0/inventory.bin",
+            "sha256": "1a7d99067c2e1bac2c6f90e1dda7443400c8e63bdf9d904c122c81d6b455d2fd"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d05/captures/boot-0/gold.bin",
+            "sha256": "b6b2ae11ecde8da962dcd3762e3467879f8c1af39dc74b72da259658c2666460"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d05/captures/boot-0/characters.bin",
+            "sha256": "2583b037a7a2f34057ff428307075416f072d227357996911b1c65074948b1b4"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d05/captures/boot-0/names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d05/captures/boot-0/techs.bin",
+            "sha256": "89c4c55dbfc0f822fbe74f204975a01b9605305219d396191951801ad516fc64"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d05",
+        "parent": {
+          "session": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d04",
+          "frozen": "office-l6",
+          "sha256": "6233768ec7797a3110c842c0241603b1e47c14a647a2625d77f7ae93dce48afd"
+        },
+        "character_differences": "eight opaque triples copied exactly from data/ko_growth_reload_cases.json",
+        "limits": "Non-character differences are exact per-case triples recorded as fixture-specific observations, not normalization rules; open finding (no reviewed manifest declares the same triples)."
+      }
+    },
+    {
+      "id": "native-campaign-ds-b1-escape-2300",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d05/frozen/escape-2300.sav",
+        "sha256": "5d5b15c484ec3299ffaa3584667760a151d07869df2e651980e19991b374e3d1",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d06/captures/boot-0/events.bin",
+            "sha256": "15b1cf5f2e19730c5fca1068b4ce06789809daf6274d1deb017c357fc41ee607"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d06/captures/boot-0/locals.bin",
+            "sha256": "269e0c23758469c561b8d54d81c5555ed2b3deca894316351d270f3d849aedc8"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d06/captures/boot-0/location_primary.bin",
+            "sha256": "572da23a004a5025607e38147e7da194d46238e6d62383eab5d5821026867aed"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d06/captures/boot-0/location_secondary.bin",
+            "sha256": "d2821983852d29a9cccab0ee0295e697ebe86417e8cdfe00cf6a03b4d13fb7b8"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d06/captures/boot-0/location_tertiary.bin",
+            "sha256": "0a46c1cb3fcdaf943dd76a3506d3b236703c2060b198441a3707ae4dbd12def3"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d06/captures/boot-0/roster_joined.bin",
+            "sha256": "c5d484ae7f2b944d5d38d3afc2192e3aec7fb2a4a16736d2a51f1506db1d0f65"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d06/captures/boot-0/inventory.bin",
+            "sha256": "dde719886e499be7b0879178fb3d298c8b385d69a3534476d1fb5c6e176c4d50"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d06/captures/boot-0/gold.bin",
+            "sha256": "0a68f9a52b3fd6de4cd2bd3e3b22395d6a481ff2ab41bf4158246c816153a564"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d06/captures/boot-0/characters.bin",
+            "sha256": "21f6a878b41cff3288d9cbbac88d9ca740a759927a61536e7afca11a3d191b7a"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d06/captures/boot-0/names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d06/captures/boot-0/techs.bin",
+            "sha256": "89c4c55dbfc0f822fbe74f204975a01b9605305219d396191951801ad516fc64"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d06",
+        "parent": {
+          "session": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d05",
+          "frozen": "escape-2300",
+          "sha256": "5d5b15c484ec3299ffaa3584667760a151d07869df2e651980e19991b374e3d1"
+        },
+        "character_differences": "eight opaque triples copied exactly from data/ko_growth_reload_cases.json"
+      }
+    },
+    {
+      "id": "native-campaign-ds-pre-boss-arris-pre-guardian",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d06/frozen/arris-pre-guardian.sav",
+        "sha256": "7d72170a2b4106d91f538bbcba4e42d1fff3fa3c77c413f62b43564809035084",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d07/captures/boot-0/events.bin",
+            "sha256": "9833dfacab48acdc6f5902283e3930d2041bf68d8c2fb6b3b39cf45d6786378f"
+          },
+          "expected_differences": [
+            {
+              "offset": 463,
+              "saved": 128,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d07/captures/boot-0/locals.bin",
+            "sha256": "1b010df9568f8ae6cd53f9a8c189ac26c2da8efd4874d92c9b55b537e53572e2"
+          },
+          "expected_differences": [
+            {
+              "offset": 510,
+              "saved": 3,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d07/captures/boot-0/location_primary.bin",
+            "sha256": "1a932fadfb616730def38211494976404b0c5dbdcc4cc50b02da5723975b409e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d07/captures/boot-0/location_secondary.bin",
+            "sha256": "35f88fac01710846cf5beb43452672918e038293e0fe989c79ce0b47687b1509"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d07/captures/boot-0/location_tertiary.bin",
+            "sha256": "1a932fadfb616730def38211494976404b0c5dbdcc4cc50b02da5723975b409e"
+          },
+          "expected_differences": [
+            {
+              "offset": 2,
+              "saved": 50,
+              "runtime": 38
+            },
+            {
+              "offset": 3,
+              "saved": 29,
+              "runtime": 10
+            },
+            {
+              "offset": 4,
+              "saved": 4,
+              "runtime": 1
+            }
+          ]
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d07/captures/boot-0/roster_joined.bin",
+            "sha256": "c5d484ae7f2b944d5d38d3afc2192e3aec7fb2a4a16736d2a51f1506db1d0f65"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d07/captures/boot-0/inventory.bin",
+            "sha256": "6f7cf2aa0003dd5e155be9a83516aedbedb1d4572a3bba49fd6cfda0031cdf06"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d07/captures/boot-0/gold.bin",
+            "sha256": "6855b5c2b40b54d75fd440a0a03aa931fbdecc3cad86beef3eb94653289cd3a5"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d07/captures/boot-0/characters.bin",
+            "sha256": "e85125c6d3fa9c31170d6c6fd31c1e5939df5d024a7d785d1c1ea208a7a191f1"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d07/captures/boot-0/names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d07/captures/boot-0/techs.bin",
+            "sha256": "d03a2f14caa76a9073418e87bcf85c428f96f130e8c4c5abf6c29a6947c11dfb"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d07",
+        "parent": {
+          "session": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d06",
+          "frozen": "arris-pre-guardian",
+          "sha256": "7d72170a2b4106d91f538bbcba4e42d1fff3fa3c77c413f62b43564809035084"
+        },
+        "character_differences": "eight opaque triples copied exactly from data/ko_growth_reload_cases.json",
+        "limits": "Non-character differences are exact per-case triples recorded as fixture-specific observations, not normalization rules; open finding (no reviewed manifest declares the same triples)."
+      }
+    },
+    {
+      "id": "native-campaign-ds-pre-boss-arris-pre-guardian2",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d08/frozen/arris-pre-guardian2.sav",
+        "sha256": "0b3816163a35607896e1debdb919931495bca42d0a3933d01ab5c12645484f4e",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d09/captures/boot-0/events.bin",
+            "sha256": "f884e7e4affc95efc907bdc24d538b35ebe97686334ef185b0a097a80cdad6b2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d09/captures/boot-0/locals.bin",
+            "sha256": "56ff0b3417ac7a91c7ad64bbb22ef9be3520980d0d341476f77ff4f8f4948f7d"
+          },
+          "expected_differences": [
+            {
+              "offset": 510,
+              "saved": 3,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d09/captures/boot-0/location_primary.bin",
+            "sha256": "9ec95c1d738605cd3faf1b769136ca719cf56ea7eab679832e1114824867bb1b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d09/captures/boot-0/location_secondary.bin",
+            "sha256": "35f88fac01710846cf5beb43452672918e038293e0fe989c79ce0b47687b1509"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d09/captures/boot-0/location_tertiary.bin",
+            "sha256": "9ec95c1d738605cd3faf1b769136ca719cf56ea7eab679832e1114824867bb1b"
+          },
+          "expected_differences": [
+            {
+              "offset": 2,
+              "saved": 50,
+              "runtime": 38
+            },
+            {
+              "offset": 3,
+              "saved": 29,
+              "runtime": 9
+            },
+            {
+              "offset": 4,
+              "saved": 4,
+              "runtime": 1
+            }
+          ]
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d09/captures/boot-0/roster_joined.bin",
+            "sha256": "c5d484ae7f2b944d5d38d3afc2192e3aec7fb2a4a16736d2a51f1506db1d0f65"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d09/captures/boot-0/inventory.bin",
+            "sha256": "6f7cf2aa0003dd5e155be9a83516aedbedb1d4572a3bba49fd6cfda0031cdf06"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d09/captures/boot-0/gold.bin",
+            "sha256": "3fbf037cb6bcb6178ea17e51a1766736cbcb464e4bc6991e76c0961d313c9446"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d09/captures/boot-0/characters.bin",
+            "sha256": "2b0ad64d8fead176370daa4dcc3733cc946e54432eb773b9f78b6468b6666212"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d09/captures/boot-0/names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d09/captures/boot-0/techs.bin",
+            "sha256": "d03a2f14caa76a9073418e87bcf85c428f96f130e8c4c5abf6c29a6947c11dfb"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d09",
+        "parent": {
+          "session": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d08",
+          "frozen": "arris-pre-guardian2",
+          "sha256": "0b3816163a35607896e1debdb919931495bca42d0a3933d01ab5c12645484f4e"
+        },
+        "character_differences": "eight opaque triples copied exactly from data/ko_growth_reload_cases.json",
+        "limits": "Non-character differences are exact per-case triples recorded as fixture-specific observations, not normalization rules; open finding (no reviewed manifest declares the same triples)."
+      }
+    },
+    {
+      "id": "native-campaign-ds-b2-arris-bikekey",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d09/frozen/arris-bikekey.sav",
+        "sha256": "0474447b0aeecb15a2ca0c248c0cbc904703d545ed2be12bae199fbdee081d7a",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d10/captures/boot-0/events.bin",
+            "sha256": "52873c0f2847f8df65318fbf63f8cc8dc71f92fef580d7354b0e13c3dfd17c59"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d10/captures/boot-0/locals.bin",
+            "sha256": "2b9c7e03df7f3c13b9fc00f9d4c2e2c96a979f215d00939fd54bbf6ec13f127e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d10/captures/boot-0/location_primary.bin",
+            "sha256": "b1c7a65c7e14359a05ba192b4fbbe59573221fe9e622fe5c4495a2904e1e1ec7"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d10/captures/boot-0/location_secondary.bin",
+            "sha256": "7630ce429ea1ec56fadd969fdd772d5931767f3eadf5e9065654b1e6bd61db6c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d10/captures/boot-0/location_tertiary.bin",
+            "sha256": "7c9eca1011297cd6e905b4ba41a14473d790d175e6bb763168fbca78031908ba"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d10/captures/boot-0/roster_joined.bin",
+            "sha256": "c5d484ae7f2b944d5d38d3afc2192e3aec7fb2a4a16736d2a51f1506db1d0f65"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d10/captures/boot-0/inventory.bin",
+            "sha256": "7221e01e80310d0118e268275f26fae87831250f71fd55f3a65491bc9d6020ca"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d10/captures/boot-0/gold.bin",
+            "sha256": "99dd70508a10b0156c917c9b7ca40577ec4494202cab80210954d89b212182aa"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d10/captures/boot-0/characters.bin",
+            "sha256": "b545293da45697139e2b5212c6f2b467baaa348f7570dc24c1597877ae7549a1"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d10/captures/boot-0/names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d10/captures/boot-0/techs.bin",
+            "sha256": "5475632003d1fab2e8275a5e20ac3eca870e2572958e68967557915d415aa845"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d10",
+        "parent": {
+          "session": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d09",
+          "frozen": "arris-bikekey",
+          "sha256": "0474447b0aeecb15a2ca0c248c0cbc904703d545ed2be12bae199fbdee081d7a"
+        },
+        "character_differences": "eight opaque triples copied exactly from data/ko_growth_reload_cases.json"
+      }
+    },
+    {
+      "id": "native-campaign-ds-b3-robo-joined",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d10/frozen/robo-joined.sav",
+        "sha256": "496608448ba394e7d31d076a37e3d1da0542c6c4082f171ad560b831a54afb51",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d11/captures/boot-0/events.bin",
+            "sha256": "b1d041394e048ea34f666e9e1ce66158fcbce82936a6d98988a7d232e7465b0f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d11/captures/boot-0/locals.bin",
+            "sha256": "ca9ff185bb4c950937361ed8659ea5258c4b2720deaba789800b230b80cfb413"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d11/captures/boot-0/location_primary.bin",
+            "sha256": "c0ee2ac1872daf0735b4657404d66c3c89bd8dd5ba7a2d36b91165d06931c74b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d11/captures/boot-0/location_secondary.bin",
+            "sha256": "ffb9090a352547967e893c45d2d241bfcb1594db48ffddc686e41402539ba47c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d11/captures/boot-0/location_tertiary.bin",
+            "sha256": "af1b8a598a254bb99ca18eebd7ece713452a72e54151fdd567a0de5470e0481a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d11/captures/boot-0/roster_joined.bin",
+            "sha256": "e704120fb646d7cff6e1566feed1fe52c5d96c9ed30fe774087845b693fc28dd"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d11/captures/boot-0/inventory.bin",
+            "sha256": "1349e2f575e85351b843432562bad52f054c544b8c6262b67782a4183068a498"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d11/captures/boot-0/gold.bin",
+            "sha256": "2688e48b1a82cf1973bd7474f1e5800046b5285fa1e2ed2594a04f266e84a265"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d11/captures/boot-0/characters.bin",
+            "sha256": "ebfaf2e05ac02be3110c8646a2d1abaf293d43cb73680489f3bba5df76c0acbe"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d11/captures/boot-0/names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d11/captures/boot-0/techs.bin",
+            "sha256": "3ec142a1ecf99b937ecc4dfac7ea3d150f92ca6e1290f49652171a4acb6f08c2"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d11",
+        "parent": {
+          "session": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d10",
+          "frozen": "robo-joined",
+          "sha256": "496608448ba394e7d31d076a37e3d1da0542c6c4082f171ad560b831a54afb51"
+        },
+        "character_differences": "eight opaque triples copied exactly from data/ko_growth_reload_cases.json"
+      }
+    },
+    {
+      "id": "native-campaign-ds-pre-boss-factory-b1",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d11/frozen/factory-b1.sav",
+        "sha256": "2d33311c57e5847642ebab2528fb382aa47a49c941c91d9229cf7b91f8ccd32c",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d12/captures/boot-0/events.bin",
+            "sha256": "6166cbbb912f837eeba58c9ce47c878d7e825b4c7077ca64ef4ffd1dde8f01d8"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d12/captures/boot-0/locals.bin",
+            "sha256": "063e859b834cb3b6182b5098932a2e3cc907e06c18db7ae280364d24ee76992c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d12/captures/boot-0/location_primary.bin",
+            "sha256": "9ff33fa88e59d0256c464b08ce1cf320dc59b44f742f12f20d258532292efbcc"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d12/captures/boot-0/location_secondary.bin",
+            "sha256": "d95fdbd910ecf5f2aefcb075f1b4dbe48c0e18ab90cded612088bfa14a7f81b3"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d12/captures/boot-0/location_tertiary.bin",
+            "sha256": "9ff33fa88e59d0256c464b08ce1cf320dc59b44f742f12f20d258532292efbcc"
+          },
+          "expected_differences": [
+            {
+              "offset": 3,
+              "saved": 17,
+              "runtime": 22
+            }
+          ]
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d12/captures/boot-0/roster_joined.bin",
+            "sha256": "e704120fb646d7cff6e1566feed1fe52c5d96c9ed30fe774087845b693fc28dd"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d12/captures/boot-0/inventory.bin",
+            "sha256": "1349e2f575e85351b843432562bad52f054c544b8c6262b67782a4183068a498"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d12/captures/boot-0/gold.bin",
+            "sha256": "7a8e66d1438da4335042d05ae854132566bb4a0f420985eaae72ab02c1459346"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d12/captures/boot-0/characters.bin",
+            "sha256": "7333685453af1aa26e019b83f053fb1128e484ffffeec7b084798e0457231670"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d12/captures/boot-0/names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d12/captures/boot-0/techs.bin",
+            "sha256": "bcdc9edd445fc008fd0ce8d12bd9a9728e3ab8c5377d9d40dfa136dd0b565a1e"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d12",
+        "parent": {
+          "session": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d11",
+          "frozen": "factory-b1",
+          "sha256": "2d33311c57e5847642ebab2528fb382aa47a49c941c91d9229cf7b91f8ccd32c"
+        },
+        "character_differences": "eight opaque triples copied exactly from data/ko_growth_reload_cases.json",
+        "limits": "Non-character differences are exact per-case triples recorded as fixture-specific observations, not normalization rules; open finding (no reviewed manifest declares the same triples)."
+      }
+    },
+    {
+      "id": "native-campaign-ds-pre-boss-factory-pre-core",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d12/frozen/factory-pre-core.sav",
+        "sha256": "d2ff02524fa32ea3c3125d43f0a8c5d75c3c3a7b990d0b366eebe230feb74e37",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d13/captures/boot-0/events.bin",
+            "sha256": "721f264e641bc9d86fa17e09f189f20926c1416aae72f73b1cfab43c12a9e238"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d13/captures/boot-0/locals.bin",
+            "sha256": "063e859b834cb3b6182b5098932a2e3cc907e06c18db7ae280364d24ee76992c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d13/captures/boot-0/location_primary.bin",
+            "sha256": "9ff33fa88e59d0256c464b08ce1cf320dc59b44f742f12f20d258532292efbcc"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d13/captures/boot-0/location_secondary.bin",
+            "sha256": "d95fdbd910ecf5f2aefcb075f1b4dbe48c0e18ab90cded612088bfa14a7f81b3"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d13/captures/boot-0/location_tertiary.bin",
+            "sha256": "9ff33fa88e59d0256c464b08ce1cf320dc59b44f742f12f20d258532292efbcc"
+          },
+          "expected_differences": [
+            {
+              "offset": 3,
+              "saved": 17,
+              "runtime": 22
+            }
+          ]
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d13/captures/boot-0/roster_joined.bin",
+            "sha256": "e704120fb646d7cff6e1566feed1fe52c5d96c9ed30fe774087845b693fc28dd"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d13/captures/boot-0/inventory.bin",
+            "sha256": "f80deba172738e4513f47589f3a5da2e766b80169b9b7c81d802a54a3d36f059"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d13/captures/boot-0/gold.bin",
+            "sha256": "efc59d63c390fb870e2a27cd183f38c80f2f3ba773d1260751c3939b631935e0"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d13/captures/boot-0/characters.bin",
+            "sha256": "9c2363af5c8e2bce2c572037928f5a0b99ad617449988d85dc47f8cfda255cc2"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d13/captures/boot-0/names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d13/captures/boot-0/techs.bin",
+            "sha256": "ba60f69c6fd4943ea607e8b1c91c93bd9317efe2eb44c905ee35ade34820cefa"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d13",
+        "parent": {
+          "session": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d12",
+          "frozen": "factory-pre-core",
+          "sha256": "d2ff02524fa32ea3c3125d43f0a8c5d75c3c3a7b990d0b366eebe230feb74e37"
+        },
+        "character_differences": "eight opaque triples copied exactly from data/ko_growth_reload_cases.json",
+        "limits": "Non-character differences are exact per-case triples recorded as fixture-specific observations, not normalization rules; open finding (no reviewed manifest declares the same triples)."
+      }
+    },
+    {
+      "id": "native-campaign-ds-b4-eot-magic",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d13/frozen/eot-magic.sav",
+        "sha256": "e0717478410f6d2d843f13df1cecf2f70149259e803cf07257ea2afd91bea6cb",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d14/captures/boot-0/events.bin",
+            "sha256": "56ee982aec317a79d759bcf809f14eb436a81cc3fb1d8fd99d90c3bdd8180360"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d14/captures/boot-0/locals.bin",
+            "sha256": "b407b2722428eb11aaef3ea010530ee1ac6ccf435eb9b00f11557e91f9d57b7b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d14/captures/boot-0/location_primary.bin",
+            "sha256": "56054e8ecb440ec7382c49880f27d9762e5a1ee50d7027e616660e6408d36e9b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d14/captures/boot-0/location_secondary.bin",
+            "sha256": "86fdc7691965e77c1e0408d92c011bfad7d375c1a2cdfe1b9d6fa133afb07206"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d14/captures/boot-0/location_tertiary.bin",
+            "sha256": "56054e8ecb440ec7382c49880f27d9762e5a1ee50d7027e616660e6408d36e9b"
+          },
+          "expected_differences": [
+            {
+              "offset": 2,
+              "saved": 31,
+              "runtime": 24
+            },
+            {
+              "offset": 3,
+              "saved": 16,
+              "runtime": 22
+            },
+            {
+              "offset": 4,
+              "saved": 1,
+              "runtime": 2
+            }
+          ]
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d14/captures/boot-0/roster_joined.bin",
+            "sha256": "2ac7975eb58ffd29479b4d1a651ec32205221a7305fef95a188e6976481f88fe"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d14/captures/boot-0/inventory.bin",
+            "sha256": "f80deba172738e4513f47589f3a5da2e766b80169b9b7c81d802a54a3d36f059"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d14/captures/boot-0/gold.bin",
+            "sha256": "7b4bfe87d4d8828ea08548d598bf5a8f28c78afc7397705af8a650e0412f1dce"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d14/captures/boot-0/characters.bin",
+            "sha256": "e16d400747e887ef2f12faf433e5647cbbdf4fbf0457f7acc88ae3ac8492c12b"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d14/captures/boot-0/names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d14/captures/boot-0/techs.bin",
+            "sha256": "25aecdd2d97290343afabf225781b06b2eb870538c49b3b5a044e0d8bd4debde"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d14",
+        "parent": {
+          "session": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d13",
+          "frozen": "eot-magic",
+          "sha256": "e0717478410f6d2d843f13df1cecf2f70149259e803cf07257ea2afd91bea6cb"
+        },
+        "character_differences": "eight opaque triples copied exactly from data/ko_growth_reload_cases.json",
+        "limits": "Non-character differences are exact per-case triples recorded as fixture-specific observations, not normalization rules; open finding (no reviewed manifest declares the same triples)."
+      }
+    },
+    {
+      "id": "native-campaign-ds-pre-boss-heckran-pre",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d16/frozen/heckran-pre.sav",
+        "sha256": "c82e52080c2402211077debacdbc93c9a23d5852c8749d92709a4ebbae670fbd",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d17/captures/boot-0/events.bin",
+            "sha256": "77caabd3efc1006423b6bcbe7056a03dc60deb50d5b960ae34e83bf39cec35cd"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d17/captures/boot-0/locals.bin",
+            "sha256": "e33748fd87a2799efc438ca78136028d92c049ed9e5a83ee30a3b7b07f06b574"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d17/captures/boot-0/location_primary.bin",
+            "sha256": "fc6f9cecd0a7e0fb59ad896b9979dbaa87d23dfba2ceb70517954529ebcbc8d4"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d17/captures/boot-0/location_secondary.bin",
+            "sha256": "974f8a10c05e36a75c749f6d3e144e109f161bd80ea86b18ea19b2deab641ff1"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d17/captures/boot-0/location_tertiary.bin",
+            "sha256": "fc6f9cecd0a7e0fb59ad896b9979dbaa87d23dfba2ceb70517954529ebcbc8d4"
+          },
+          "expected_differences": [
+            {
+              "offset": 2,
+              "saved": 5,
+              "runtime": 22
+            },
+            {
+              "offset": 3,
+              "saved": 48,
+              "runtime": 37
+            }
+          ]
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d17/captures/boot-0/roster_joined.bin",
+            "sha256": "2ac7975eb58ffd29479b4d1a651ec32205221a7305fef95a188e6976481f88fe"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d17/captures/boot-0/inventory.bin",
+            "sha256": "ea0db1207715fd7c9295df84e3340fc050bb9de3dbcb7a9f6a1207a13e15b0f7"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d17/captures/boot-0/gold.bin",
+            "sha256": "05a06f2dd04543343b7e45b60ab9c3c8c0322059c95b41d41b629cc8b851bf98"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d17/captures/boot-0/characters.bin",
+            "sha256": "67fc84833f828b5ffbdf6c76516586ca86632b993aef4c58d7fadc9d05c18c57"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d17/captures/boot-0/names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d17/captures/boot-0/techs.bin",
+            "sha256": "d3e638ed84a23d16068835b85a24c0455895ef4cc2fd071d13c8c97639c913da"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d17",
+        "parent": {
+          "session": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d16",
+          "frozen": "heckran-pre",
+          "sha256": "c82e52080c2402211077debacdbc93c9a23d5852c8749d92709a4ebbae670fbd"
+        },
+        "character_differences": "eight opaque triples copied exactly from data/ko_growth_reload_cases.json",
+        "limits": "Non-character differences are exact per-case triples recorded as fixture-specific observations, not normalization rules; open finding (no reviewed manifest declares the same triples)."
+      }
+    },
+    {
+      "id": "native-campaign-ds-b5-heckran-done",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d19/frozen/heckran-done.sav",
+        "sha256": "b52abf4df1ee37b0436f1db516d5a6886b7eeae2f5844e5b8abcba988ada704a",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d20/captures/boot-0/events.bin",
+            "sha256": "7d4be04043b19675a87dae8610a35e7f8689447b116d207ae5f30e0d75627690"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d20/captures/boot-0/locals.bin",
+            "sha256": "f7fe4d41f3f6cac3f902dcb3b511d744481b672dc2691b9c128f730387b9807e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d20/captures/boot-0/location_primary.bin",
+            "sha256": "32ca5da408fbeb113b95386735c5f4db6f5474a8b2ce9a0ea43efd80d93f2f29"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d20/captures/boot-0/location_secondary.bin",
+            "sha256": "bdf2b6504809d157f14379b01df3f20635d650d2561a0596a317adf14ac1697c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d20/captures/boot-0/location_tertiary.bin",
+            "sha256": "48a8acd7bd5f46d01f77fcd86129620ce0b63930854782d3283bd6576cc76523"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d20/captures/boot-0/roster_joined.bin",
+            "sha256": "2ac7975eb58ffd29479b4d1a651ec32205221a7305fef95a188e6976481f88fe"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d20/captures/boot-0/inventory.bin",
+            "sha256": "9538f636afe5fcb8bbbb10edff2f1dd773eff31b1d581e29ace988e6c1c0b1c5"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d20/captures/boot-0/gold.bin",
+            "sha256": "c3dabc83c44ea35a0e2ebcadc5c1d6ab46a16301deb336fad8b6d6173e1c9939"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d20/captures/boot-0/characters.bin",
+            "sha256": "c64009266a496adcdd2988950cffef74a44df99b0a225c52a0254ae9879cb44f"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d20/captures/boot-0/names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d20/captures/boot-0/techs.bin",
+            "sha256": "d3e638ed84a23d16068835b85a24c0455895ef4cc2fd071d13c8c97639c913da"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d20",
+        "parent": {
+          "session": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d19",
+          "frozen": "heckran-done",
+          "sha256": "b52abf4df1ee37b0436f1db516d5a6886b7eeae2f5844e5b8abcba988ada704a"
+        },
+        "character_differences": "eight opaque triples copied exactly from data/ko_growth_reload_cases.json"
+      }
+    },
+    {
+      "id": "native-campaign-ds-pre-boss-zenan-pre",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d20/frozen/zenan-pre.sav",
+        "sha256": "cf04a1f847d9ece50c73d338ee2449a2ea9cc52698a09844a7d99a80bc7f4a2a",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d21/captures/boot-0/events.bin",
+            "sha256": "b77cfd46318cd931eefe94f49b68ab920fb7f1507fc00d66b4fdd6b15487bc3a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d21/captures/boot-0/locals.bin",
+            "sha256": "e59d4cf35a68588b9b7f1dbc86049c9c1d472a21ac614bfdc3cb777624d6a475"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d21/captures/boot-0/location_primary.bin",
+            "sha256": "2dffb36eeec5a7a37dee7173bc01dc025f8850c7f74e04c4ca79c29f797c4245"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d21/captures/boot-0/location_secondary.bin",
+            "sha256": "3b5ddaab351aeacb858040c1e27d69d542ee3d471261b9aecce2cc79353bb374"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d21/captures/boot-0/location_tertiary.bin",
+            "sha256": "1b8c1177bc5076cb5e913bce9d331e4cc368a16095429ef298878f6bb61ccdeb"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d21/captures/boot-0/roster_joined.bin",
+            "sha256": "2ac7975eb58ffd29479b4d1a651ec32205221a7305fef95a188e6976481f88fe"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d21/captures/boot-0/inventory.bin",
+            "sha256": "b3b24176d3f9b098cf638d6dbcbe5b559ad0150a39e9eef741653d746ea32b9d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d21/captures/boot-0/gold.bin",
+            "sha256": "c3dabc83c44ea35a0e2ebcadc5c1d6ab46a16301deb336fad8b6d6173e1c9939"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d21/captures/boot-0/characters.bin",
+            "sha256": "38620f6a9563f6c05538f99dd7d37cd69d73dd752f1547e428867fccd9f769cc"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d21/captures/boot-0/names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d21/captures/boot-0/techs.bin",
+            "sha256": "d3e638ed84a23d16068835b85a24c0455895ef4cc2fd071d13c8c97639c913da"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d21",
+        "parent": {
+          "session": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d20",
+          "frozen": "zenan-pre",
+          "sha256": "cf04a1f847d9ece50c73d338ee2449a2ea9cc52698a09844a7d99a80bc7f4a2a"
+        },
+        "character_differences": "eight opaque triples copied exactly from data/ko_growth_reload_cases.json"
+      }
+    },
+    {
+      "id": "native-campaign-ds-b6-zombor-done",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d21/frozen/zombor-done.sav",
+        "sha256": "543e28216277fbeca1d17c434f3c97738015982217a5faa9f4ebc28f5e67cec6",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d22/captures/boot-0/events.bin",
+            "sha256": "9602c1b75aa363f375b9f9a754379f3e8453e22cada3be36ae98d3dea3a8e9a0"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d22/captures/boot-0/locals.bin",
+            "sha256": "ae2ab5ab5c788e0a300f101212c650bd4f83478020bb973a499ee62a7b8b9838"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d22/captures/boot-0/location_primary.bin",
+            "sha256": "113895c3a04f21e0e30e2d85e51a7f03215e4942d70d9d6a643eb1543543e305"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d22/captures/boot-0/location_secondary.bin",
+            "sha256": "13ca333f175f672206ec7675c2d87bb9871fea128ab5e80987de01a2d92872e9"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d22/captures/boot-0/location_tertiary.bin",
+            "sha256": "1b8c1177bc5076cb5e913bce9d331e4cc368a16095429ef298878f6bb61ccdeb"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d22/captures/boot-0/roster_joined.bin",
+            "sha256": "2ac7975eb58ffd29479b4d1a651ec32205221a7305fef95a188e6976481f88fe"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d22/captures/boot-0/inventory.bin",
+            "sha256": "bdf5aab4ac49cc334e5c6895dcd1cd2d07204bb7d9fe0695666c2ac326ee2496"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d22/captures/boot-0/gold.bin",
+            "sha256": "51dd6795d36a894b05872af4b43e8d2e700037109479be0a522c14fa931da24a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d22/captures/boot-0/characters.bin",
+            "sha256": "b0c26bed46d176a95b08bf2e8d12f2c70705e2ccb02b61fdc3914ec41ed4a50e"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d22/captures/boot-0/names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d22/captures/boot-0/techs.bin",
+            "sha256": "d3e638ed84a23d16068835b85a24c0455895ef4cc2fd071d13c8c97639c913da"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d22",
+        "parent": {
+          "session": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d21",
+          "frozen": "zombor-done",
+          "sha256": "543e28216277fbeca1d17c434f3c97738015982217a5faa9f4ebc28f5e67cec6"
+        },
+        "character_differences": "eight opaque triples copied exactly from data/ko_growth_reload_cases.json"
+      }
+    },
+    {
+      "id": "native-campaign-ds-b7-silver-earring",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d22/frozen/silver-earring.sav",
+        "sha256": "113674422326f741fde00cebd4af41c5f533a0dc624ab3199e8cb2054dfdd6d8",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d23/captures/boot-0/events.bin",
+            "sha256": "370c4664197ccd7163ad432a8e3ae86b220a0401df9d6b36e81dfdfb0f83fb19"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d23/captures/boot-0/locals.bin",
+            "sha256": "9b5796c59c4f5a0580d06065a943a8951b2b2cb3329a6cb0712f2e0c58deafbe"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d23/captures/boot-0/location_primary.bin",
+            "sha256": "15b69cd4f32a77ae0fe7944f3f2ca2a7fc3ad9d1c3dfae2a6468f30d8475599d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d23/captures/boot-0/location_secondary.bin",
+            "sha256": "fbb0344174b2ef2367fa0e2dab33df9b0e17e3ff3dc4da192f44b7015c2b293d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d23/captures/boot-0/location_tertiary.bin",
+            "sha256": "868e10f35603322744bb7698e6aedd02945c3e560ce8867437fee1768de7eeb2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d23/captures/boot-0/roster_joined.bin",
+            "sha256": "2ac7975eb58ffd29479b4d1a651ec32205221a7305fef95a188e6976481f88fe"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d23/captures/boot-0/inventory.bin",
+            "sha256": "9b3bf923b9e3fad67bf1f04bb1aede96a3a3823d3f906bb881b50b9ffa46ade8"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d23/captures/boot-0/gold.bin",
+            "sha256": "891123345186d493ece86e23e0bdfd9dc26ea30abe9b1f6270dbe51f425519de"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d23/captures/boot-0/characters.bin",
+            "sha256": "b0d1b8b5abf1634c1a36860669cb5094cac85962b284c36fae385159c21518e8"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d23/captures/boot-0/names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d23/captures/boot-0/techs.bin",
+            "sha256": "d3e638ed84a23d16068835b85a24c0455895ef4cc2fd071d13c8c97639c913da"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d23",
+        "parent": {
+          "session": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d22",
+          "frozen": "silver-earring",
+          "sha256": "113674422326f741fde00cebd4af41c5f533a0dc624ab3199e8cb2054dfdd6d8"
+        },
+        "character_differences": "eight opaque triples copied exactly from data/ko_growth_reload_cases.json"
+      }
+    }
+  ]
+}

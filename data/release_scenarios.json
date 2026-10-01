@@ -837,6 +837,16 @@
       "docs": [
         "docs/implementation/hp-accessory-validation.md"
       ]
+    },
+    {
+      "id": "native-campaign-ds",
+      "note": "Native DS campaign from the prison to the Denadoro Silver Earring: seven story-boundary saves and pre-boss saves with fresh reloads. Beyond the eight reviewed character triples, save-point reloads declare their own exact location, locals and (once) event 0x1CF triples; these are open findings, not normalization rules.",
+      "offline_manifests": [
+        "data/native_campaign_ds_reload_cases.json"
+      ],
+      "docs": [
+        "docs/implementation/native-campaign-ds.md"
+      ]
     }
   ],
   "unadvertised_profiles": [

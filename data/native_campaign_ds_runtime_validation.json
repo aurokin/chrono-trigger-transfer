@@ -1,0 +1,798 @@
+{
+  "version": 1,
+  "scope": "DS native campaign from the Guardia prison (after the parcel) to the Denadoro Silver Earring; ordinary input only",
+  "platform": "ds",
+  "port": 55396,
+  "start_save": {
+    "path": "local-data/runtime-probe/campaign-denadoro-20260930/inputs/ds-native-prison-after-parcel.sav",
+    "sha256": "8cc40ddbd9daccc51371ad15cd72bbcd9f74f4dcc7e806948d82183424820af7"
+  },
+  "battle_mode": "Wait (already set on the start save; Battle Cursor Memory ACTIONS)",
+  "reload_manifest": "data/native_campaign_ds_reload_cases.json",
+  "reload_report": "data/native_campaign_ds_reload_validation.json",
+  "saves": [
+    {
+      "boundary": null,
+      "label": "office",
+      "description": "Supervisor's Office save point before the Dragon Tank, L5 (pre-boss)",
+      "save": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d02/frozen/office.sav",
+        "sha256": "c5fb9355ec4c4a2a464e2f7b26b2407ddc08fad58c252d8640ed5c8834b1932c",
+        "slot": 1,
+        "save_count": 15,
+        "baseline_sha256": "8cc40ddbd9daccc51371ad15cd72bbcd9f74f4dcc7e806948d82183424820af7",
+        "inputs": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d02/frozen/office-inputs.jsonl"
+      },
+      "story_counter_events_byte_0": "0x2E",
+      "location_after_reload": {
+        "map": "0x01D",
+        "x": 13,
+        "y": 10
+      },
+      "active_party": [
+        "Crono",
+        "Lucca"
+      ],
+      "levels_recruited": {
+        "Crono": 5,
+        "Marle": 5,
+        "Lucca": 5
+      },
+      "reload": {
+        "session": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d03",
+        "case": "native-campaign-ds-pre-boss-office",
+        "passed": true,
+        "non_character_status": "observed_differences",
+        "non_character_expected_differences": {
+          "locals": [
+            {
+              "offset": 22,
+              "saved": 1,
+              "runtime": 0
+            }
+          ],
+          "location_tertiary": [
+            {
+              "offset": 2,
+              "saved": 10,
+              "runtime": 13
+            },
+            {
+              "offset": 3,
+              "saved": 21,
+              "runtime": 10
+            },
+            {
+              "offset": 4,
+              "saved": 10,
+              "runtime": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "boundary": null,
+      "label": "office-l6",
+      "description": "Supervisor's Office save point before the Dragon Tank after grinding to L6 (pre-boss)",
+      "save": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d04/frozen/office-l6.sav",
+        "sha256": "6233768ec7797a3110c842c0241603b1e47c14a647a2625d77f7ae93dce48afd",
+        "slot": 1,
+        "save_count": 16,
+        "baseline_sha256": "c5fb9355ec4c4a2a464e2f7b26b2407ddc08fad58c252d8640ed5c8834b1932c",
+        "inputs": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d04/frozen/office-l6-inputs.jsonl"
+      },
+      "story_counter_events_byte_0": "0x2E",
+      "location_after_reload": {
+        "map": "0x01D",
+        "x": 13,
+        "y": 10
+      },
+      "active_party": [
+        "Crono",
+        "Lucca"
+      ],
+      "levels_recruited": {
+        "Crono": 6,
+        "Marle": 5,
+        "Lucca": 6
+      },
+      "reload": {
+        "session": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d05",
+        "case": "native-campaign-ds-pre-boss-office-l6",
+        "passed": true,
+        "non_character_status": "observed_differences",
+        "non_character_expected_differences": {
+          "locals": [
+            {
+              "offset": 22,
+              "saved": 1,
+              "runtime": 0
+            }
+          ],
+          "location_tertiary": [
+            {
+              "offset": 2,
+              "saved": 10,
+              "runtime": 13
+            },
+            {
+              "offset": 3,
+              "saved": 21,
+              "runtime": 10
+            },
+            {
+              "offset": 4,
+              "saved": 10,
+              "runtime": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "boundary": 1,
+      "label": "escape-2300",
+      "description": "Prison escape and Dragon Tank done; 2300 A.D. world outside Bangor Dome (world-menu save)",
+      "save": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d05/frozen/escape-2300.sav",
+        "sha256": "5d5b15c484ec3299ffaa3584667760a151d07869df2e651980e19991b374e3d1",
+        "slot": 1,
+        "save_count": 17,
+        "baseline_sha256": "6233768ec7797a3110c842c0241603b1e47c14a647a2625d77f7ae93dce48afd",
+        "inputs": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d05/frozen/escape-2300-inputs.jsonl"
+      },
+      "story_counter_events_byte_0": "0x33",
+      "location_after_reload": {
+        "map": "0x1F2",
+        "x": 27,
+        "y": 55
+      },
+      "active_party": [
+        "Crono",
+        "Lucca",
+        "Marle"
+      ],
+      "levels_recruited": {
+        "Crono": 6,
+        "Marle": 5,
+        "Lucca": 6
+      },
+      "reload": {
+        "session": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d06",
+        "case": "native-campaign-ds-b1-escape-2300",
+        "passed": true,
+        "non_character_status": "exact",
+        "non_character_expected_differences": {}
+      }
+    },
+    {
+      "boundary": null,
+      "label": "arris-pre-guardian",
+      "description": "Arris Dome save point before the Guardian (pre-boss)",
+      "save": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d06/frozen/arris-pre-guardian.sav",
+        "sha256": "7d72170a2b4106d91f538bbcba4e42d1fff3fa3c77c413f62b43564809035084",
+        "slot": 1,
+        "save_count": 18,
+        "baseline_sha256": "5d5b15c484ec3299ffaa3584667760a151d07869df2e651980e19991b374e3d1",
+        "inputs": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d06/frozen/arris-pre-guardian-inputs.jsonl"
+      },
+      "story_counter_events_byte_0": "0x34",
+      "location_after_reload": {
+        "map": "0x0D6",
+        "x": 38,
+        "y": 10
+      },
+      "active_party": [
+        "Crono",
+        "Lucca",
+        "Marle"
+      ],
+      "levels_recruited": {
+        "Crono": 7,
+        "Marle": 6,
+        "Lucca": 7
+      },
+      "reload": {
+        "session": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d07",
+        "case": "native-campaign-ds-pre-boss-arris-pre-guardian",
+        "passed": true,
+        "non_character_status": "observed_differences",
+        "non_character_expected_differences": {
+          "events": [
+            {
+              "offset": 463,
+              "saved": 128,
+              "runtime": 0
+            }
+          ],
+          "locals": [
+            {
+              "offset": 510,
+              "saved": 3,
+              "runtime": 0
+            }
+          ],
+          "location_tertiary": [
+            {
+              "offset": 2,
+              "saved": 50,
+              "runtime": 38
+            },
+            {
+              "offset": 3,
+              "saved": 29,
+              "runtime": 10
+            },
+            {
+              "offset": 4,
+              "saved": 4,
+              "runtime": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "boundary": null,
+      "label": "arris-pre-guardian2",
+      "description": "Arris Dome save point before the Guardian, second attempt (pre-boss)",
+      "save": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d08/frozen/arris-pre-guardian2.sav",
+        "sha256": "0b3816163a35607896e1debdb919931495bca42d0a3933d01ab5c12645484f4e",
+        "slot": 1,
+        "save_count": 19,
+        "baseline_sha256": "7d72170a2b4106d91f538bbcba4e42d1fff3fa3c77c413f62b43564809035084",
+        "inputs": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d08/frozen/arris-pre-guardian2-inputs.jsonl"
+      },
+      "story_counter_events_byte_0": "0x34",
+      "location_after_reload": {
+        "map": "0x0D6",
+        "x": 38,
+        "y": 9
+      },
+      "active_party": [
+        "Crono",
+        "Lucca",
+        "Marle"
+      ],
+      "levels_recruited": {
+        "Crono": 7,
+        "Marle": 6,
+        "Lucca": 7
+      },
+      "reload": {
+        "session": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d09",
+        "case": "native-campaign-ds-pre-boss-arris-pre-guardian2",
+        "passed": true,
+        "non_character_status": "observed_differences",
+        "non_character_expected_differences": {
+          "locals": [
+            {
+              "offset": 510,
+              "saved": 3,
+              "runtime": 0
+            }
+          ],
+          "location_tertiary": [
+            {
+              "offset": 2,
+              "saved": 50,
+              "runtime": 38
+            },
+            {
+              "offset": 3,
+              "saved": 29,
+              "runtime": 9
+            },
+            {
+              "offset": 4,
+              "saved": 4,
+              "runtime": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "boundary": 2,
+      "label": "arris-bikekey",
+      "description": "Guardian, Seed, rat password and Bike Key; 2300 A.D. world outside Arris Dome",
+      "save": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d09/frozen/arris-bikekey.sav",
+        "sha256": "0474447b0aeecb15a2ca0c248c0cbc904703d545ed2be12bae199fbdee081d7a",
+        "slot": 1,
+        "save_count": 20,
+        "baseline_sha256": "0b3816163a35607896e1debdb919931495bca42d0a3933d01ab5c12645484f4e",
+        "inputs": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d09/frozen/arris-bikekey-inputs.jsonl"
+      },
+      "story_counter_events_byte_0": "0x37",
+      "location_after_reload": {
+        "map": "0x1F2",
+        "x": 56,
+        "y": 45
+      },
+      "active_party": [
+        "Crono",
+        "Lucca",
+        "Marle"
+      ],
+      "levels_recruited": {
+        "Crono": 8,
+        "Marle": 8,
+        "Lucca": 8
+      },
+      "reload": {
+        "session": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d10",
+        "case": "native-campaign-ds-b2-arris-bikekey",
+        "passed": true,
+        "non_character_status": "exact",
+        "non_character_expected_differences": {}
+      }
+    },
+    {
+      "boundary": 3,
+      "label": "robo-joined",
+      "description": "Robo joined at Proto Dome (Lucca left behind); 2300 A.D. world outside Proto Dome",
+      "save": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d10/frozen/robo-joined.sav",
+        "sha256": "496608448ba394e7d31d076a37e3d1da0542c6c4082f171ad560b831a54afb51",
+        "slot": 1,
+        "save_count": 21,
+        "baseline_sha256": "0474447b0aeecb15a2ca0c248c0cbc904703d545ed2be12bae199fbdee081d7a",
+        "inputs": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d10/frozen/robo-joined-inputs.jsonl"
+      },
+      "story_counter_events_byte_0": "0x3C",
+      "location_after_reload": {
+        "map": "0x1F2",
+        "x": 114,
+        "y": 51
+      },
+      "active_party": [
+        "Crono",
+        "Robo",
+        "Marle"
+      ],
+      "levels_recruited": {
+        "Crono": 9,
+        "Marle": 8,
+        "Lucca": 9,
+        "Robo": 10
+      },
+      "reload": {
+        "session": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d11",
+        "case": "native-campaign-ds-b3-robo-joined",
+        "passed": true,
+        "non_character_status": "exact",
+        "non_character_expected_differences": {}
+      }
+    },
+    {
+      "boundary": null,
+      "label": "factory-b1",
+      "description": "Factory B1 save point (pre-boss)",
+      "save": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d11/frozen/factory-b1.sav",
+        "sha256": "2d33311c57e5847642ebab2528fb382aa47a49c941c91d9229cf7b91f8ccd32c",
+        "slot": 1,
+        "save_count": 22,
+        "baseline_sha256": "496608448ba394e7d31d076a37e3d1da0542c6c4082f171ad560b831a54afb51",
+        "inputs": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d11/frozen/factory-b1-inputs.jsonl"
+      },
+      "story_counter_events_byte_0": "0x3C",
+      "location_after_reload": {
+        "map": "0x0E5",
+        "x": 32,
+        "y": 22
+      },
+      "active_party": [
+        "Crono",
+        "Robo",
+        "Marle"
+      ],
+      "levels_recruited": {
+        "Crono": 9,
+        "Marle": 8,
+        "Lucca": 9,
+        "Robo": 10
+      },
+      "reload": {
+        "session": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d12",
+        "case": "native-campaign-ds-pre-boss-factory-b1",
+        "passed": true,
+        "non_character_status": "observed_differences",
+        "non_character_expected_differences": {
+          "location_tertiary": [
+            {
+              "offset": 3,
+              "saved": 17,
+              "runtime": 22
+            }
+          ]
+        }
+      }
+    },
+    {
+      "boundary": null,
+      "label": "factory-pre-core",
+      "description": "Factory B1 save point before the power core and R-Series, after grinding (pre-boss)",
+      "save": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d12/frozen/factory-pre-core.sav",
+        "sha256": "d2ff02524fa32ea3c3125d43f0a8c5d75c3c3a7b990d0b366eebe230feb74e37",
+        "slot": 1,
+        "save_count": 23,
+        "baseline_sha256": "2d33311c57e5847642ebab2528fb382aa47a49c941c91d9229cf7b91f8ccd32c",
+        "inputs": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d12/frozen/factory-pre-core-inputs.jsonl"
+      },
+      "story_counter_events_byte_0": "0x3C",
+      "location_after_reload": {
+        "map": "0x0E5",
+        "x": 32,
+        "y": 22
+      },
+      "active_party": [
+        "Crono",
+        "Robo",
+        "Marle"
+      ],
+      "levels_recruited": {
+        "Crono": 12,
+        "Marle": 12,
+        "Lucca": 11,
+        "Robo": 13
+      },
+      "reload": {
+        "session": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d13",
+        "case": "native-campaign-ds-pre-boss-factory-pre-core",
+        "passed": true,
+        "non_character_status": "observed_differences",
+        "non_character_expected_differences": {
+          "location_tertiary": [
+            {
+              "offset": 3,
+              "saved": 17,
+              "runtime": 22
+            }
+          ]
+        }
+      }
+    },
+    {
+      "boundary": 4,
+      "label": "eot-magic",
+      "description": "R-Series beaten, End of Time, Spekkio magic; End of Time save point",
+      "save": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d13/frozen/eot-magic.sav",
+        "sha256": "e0717478410f6d2d843f13df1cecf2f70149259e803cf07257ea2afd91bea6cb",
+        "slot": 1,
+        "save_count": 24,
+        "baseline_sha256": "d2ff02524fa32ea3c3125d43f0a8c5d75c3c3a7b990d0b366eebe230feb74e37",
+        "inputs": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d13/frozen/eot-magic-inputs.jsonl"
+      },
+      "story_counter_events_byte_0": "0x4D",
+      "location_after_reload": {
+        "map": "0x1D0",
+        "x": 24,
+        "y": 22
+      },
+      "active_party": [
+        "Crono",
+        "Marle",
+        "Lucca"
+      ],
+      "levels_recruited": {
+        "Crono": 12,
+        "Marle": 12,
+        "Lucca": 12,
+        "Robo": 13
+      },
+      "reload": {
+        "session": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d14",
+        "case": "native-campaign-ds-b4-eot-magic",
+        "passed": true,
+        "non_character_status": "observed_differences",
+        "non_character_expected_differences": {
+          "location_tertiary": [
+            {
+              "offset": 2,
+              "saved": 31,
+              "runtime": 24
+            },
+            {
+              "offset": 3,
+              "saved": 16,
+              "runtime": 22
+            },
+            {
+              "offset": 4,
+              "saved": 1,
+              "runtime": 2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "boundary": null,
+      "label": "heckran-pre",
+      "description": "Heckran Cave save point 0x31 before Heckran (pre-boss)",
+      "save": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d16/frozen/heckran-pre.sav",
+        "sha256": "c82e52080c2402211077debacdbc93c9a23d5852c8749d92709a4ebbae670fbd",
+        "slot": 1,
+        "save_count": 25,
+        "baseline_sha256": "e0717478410f6d2d843f13df1cecf2f70149259e803cf07257ea2afd91bea6cb",
+        "inputs": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d16/frozen/heckran-pre-inputs.jsonl"
+      },
+      "story_counter_events_byte_0": "0x4E",
+      "location_after_reload": {
+        "map": "0x031",
+        "x": 22,
+        "y": 37
+      },
+      "active_party": [
+        "Crono",
+        "Marle",
+        "Lucca"
+      ],
+      "levels_recruited": {
+        "Crono": 13,
+        "Marle": 12,
+        "Lucca": 12,
+        "Robo": 13
+      },
+      "reload": {
+        "session": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d17",
+        "case": "native-campaign-ds-pre-boss-heckran-pre",
+        "passed": true,
+        "non_character_status": "observed_differences",
+        "non_character_expected_differences": {
+          "location_tertiary": [
+            {
+              "offset": 2,
+              "saved": 5,
+              "runtime": 22
+            },
+            {
+              "offset": 3,
+              "saved": 48,
+              "runtime": 37
+            }
+          ]
+        }
+      }
+    },
+    {
+      "boundary": 5,
+      "label": "heckran-done",
+      "description": "Heckran defeated; 1000 A.D. world near Lucca's house",
+      "save": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d19/frozen/heckran-done.sav",
+        "sha256": "b52abf4df1ee37b0436f1db516d5a6886b7eeae2f5844e5b8abcba988ada704a",
+        "slot": 1,
+        "save_count": 26,
+        "baseline_sha256": "c82e52080c2402211077debacdbc93c9a23d5852c8749d92709a4ebbae670fbd",
+        "inputs": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d19/frozen/heckran-done-inputs.jsonl"
+      },
+      "story_counter_events_byte_0": "0x51",
+      "location_after_reload": {
+        "map": "0x1F0",
+        "x": 46,
+        "y": 53
+      },
+      "active_party": [
+        "Crono",
+        "Marle",
+        "Lucca"
+      ],
+      "levels_recruited": {
+        "Crono": 13,
+        "Marle": 13,
+        "Lucca": 12,
+        "Robo": 13
+      },
+      "reload": {
+        "session": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d20",
+        "case": "native-campaign-ds-b5-heckran-done",
+        "passed": true,
+        "non_character_status": "exact",
+        "non_character_expected_differences": {}
+      }
+    },
+    {
+      "boundary": null,
+      "label": "zenan-pre",
+      "description": "Jerky given, Golden Helm received; 600 A.D. world at the Zenan Bridge east end (pre-boss)",
+      "save": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d20/frozen/zenan-pre.sav",
+        "sha256": "cf04a1f847d9ece50c73d338ee2449a2ea9cc52698a09844a7d99a80bc7f4a2a",
+        "slot": 1,
+        "save_count": 27,
+        "baseline_sha256": "b52abf4df1ee37b0436f1db516d5a6886b7eeae2f5844e5b8abcba988ada704a",
+        "inputs": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d20/frozen/zenan-pre-inputs.jsonl"
+      },
+      "story_counter_events_byte_0": "0x57",
+      "location_after_reload": {
+        "map": "0x1F1",
+        "x": 33,
+        "y": 57
+      },
+      "active_party": [
+        "Crono",
+        "Marle",
+        "Lucca"
+      ],
+      "levels_recruited": {
+        "Crono": 13,
+        "Marle": 13,
+        "Lucca": 12,
+        "Robo": 13
+      },
+      "reload": {
+        "session": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d21",
+        "case": "native-campaign-ds-pre-boss-zenan-pre",
+        "passed": true,
+        "non_character_status": "exact",
+        "non_character_expected_differences": {}
+      }
+    },
+    {
+      "boundary": 6,
+      "label": "zombor-done",
+      "description": "Zenan Bridge fights and Zombor won; 600 A.D. world south of the bridge",
+      "save": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d21/frozen/zombor-done.sav",
+        "sha256": "543e28216277fbeca1d17c434f3c97738015982217a5faa9f4ebc28f5e67cec6",
+        "slot": 1,
+        "save_count": 28,
+        "baseline_sha256": "cf04a1f847d9ece50c73d338ee2449a2ea9cc52698a09844a7d99a80bc7f4a2a",
+        "inputs": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d21/frozen/zombor-done-inputs.jsonl"
+      },
+      "story_counter_events_byte_0": "0x5A",
+      "location_after_reload": {
+        "map": "0x1F1",
+        "x": 31,
+        "y": 65
+      },
+      "active_party": [
+        "Crono",
+        "Marle",
+        "Lucca"
+      ],
+      "levels_recruited": {
+        "Crono": 13,
+        "Marle": 13,
+        "Lucca": 12,
+        "Robo": 14
+      },
+      "reload": {
+        "session": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d22",
+        "case": "native-campaign-ds-b6-zombor-done",
+        "passed": true,
+        "non_character_status": "exact",
+        "non_character_expected_differences": {}
+      }
+    },
+    {
+      "boundary": 7,
+      "label": "silver-earring",
+      "description": "Silver Earring chest opened on Denadoro North Face; 600 A.D. world outside Denadoro",
+      "save": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d22/frozen/silver-earring.sav",
+        "sha256": "113674422326f741fde00cebd4af41c5f533a0dc624ab3199e8cb2054dfdd6d8",
+        "slot": 1,
+        "save_count": 29,
+        "baseline_sha256": "543e28216277fbeca1d17c434f3c97738015982217a5faa9f4ebc28f5e67cec6",
+        "inputs": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d22/frozen/silver-earring-inputs.jsonl"
+      },
+      "story_counter_events_byte_0": "0x5D",
+      "location_after_reload": {
+        "map": "0x1F1",
+        "x": 53,
+        "y": 73
+      },
+      "active_party": [
+        "Crono",
+        "Marle",
+        "Lucca"
+      ],
+      "levels_recruited": {
+        "Crono": 14,
+        "Marle": 14,
+        "Lucca": 13,
+        "Robo": 14
+      },
+      "reload": {
+        "session": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d23",
+        "case": "native-campaign-ds-b7-silver-earring",
+        "passed": true,
+        "non_character_status": "exact",
+        "non_character_expected_differences": {}
+      }
+    }
+  ],
+  "failed_attempts": [
+    {
+      "session": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d01",
+      "what": "Sentry (Blue Shield) battle on prison R2 at L5",
+      "result": "lost (wipe); nothing frozen; restarted from the start save in d02"
+    },
+    {
+      "session": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d03",
+      "what": "Dragon Tank at L5 (office reload)",
+      "result": "abandoned at head 287/600; a heal went into Tech (per-member command cursor)"
+    },
+    {
+      "session": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d07",
+      "what": "Guardian at L7/7/6",
+      "result": "lost (game over): items spent early, Bits revived and wiped the party"
+    },
+    {
+      "session": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d13",
+      "what": "Spekkio optional fight",
+      "result": "accepted by extra A presses and lost harmlessly (no game over); magic kept"
+    },
+    {
+      "session": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d14",
+      "what": "Heckran attempt 1",
+      "result": "lost (game over) at 753/2100; counter while Crono attacked physically during the stance"
+    },
+    {
+      "session": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d15",
+      "what": "Heckran attempt 2",
+      "result": "lost (game over) at 1219/2100; triggered before the save point was reached"
+    },
+    {
+      "session": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d17",
+      "what": "Heckran attempt 3 (heck.py, stance widths uncalibrated)",
+      "result": "lost (game over) at 935/2100"
+    },
+    {
+      "session": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d18",
+      "what": "Heckran attempt 4 (stance-aware heck.py)",
+      "result": "lost (game over) at 298/2100; Water II outpaced Marle's Aura"
+    }
+  ],
+  "ram_addresses": {
+    "0x745DC+0x58*n": "field actor records; +0x26/+0x28 x/y (/256 = tiles, actors stand at tile+0.5); leader is usually actor 1 but was actor 2 or 3 on other maps (Zenan Bridge, Denadoro)",
+    "0x7213A": "field party slots (actor = slot/2)",
+    "0x708D4": "pointer to the game object (minus 0x2000000); *object = events base (0x1C0000 here), object+4 = locals, object+0x18 = location tuple",
+    "events byte 0": "story counter (same values as SNES 7F0000: 0x33 2300 arrival, 0x4D magic, 0x51 Heckran, 0x57 Jerky, 0x5A Zombor, 0x5D earring)",
+    "events byte 7 mask 0x04": "Silver Earring chest, observed 0x00->0x04 (d22 captures before-earring/after-earring), same bit as SNES",
+    "event 0x197": "prison cell countdown (3 to 0, about 4,200 frames)",
+    "0x72914+0x60*c": "character records: +0x08 max HP, +0x0A HP, +0x0E MP, +0x19 level, +0x1C EXP",
+    "0x731FC": "gold (4 bytes)",
+    "0x7306C": "key items",
+    "0x119A80+0x80*i": "battle records (party 0-2, enemies 3+): +0 id (0xFF empty), +3 HP, +5 max HP, +7 MP",
+    "0x119A7A": "1 while in battle",
+    "0x11AF6B": "party index whose command menu is open (0xFF none)",
+    "0x11AF72+member": "command cursor per member (0 Attack, 1 Combo/Tech, 2 Item)",
+    "0x11AF75+member": "tech list cursor (approximate; remembered between turns, 'up' does not wrap)",
+    "0x11AF7B": "battle item cursor (row*2+column)",
+    "0x11B38F": "selected battle target slot",
+    "0x1DE283/0x1DE285": "world pixel position (harness world_xy)"
+  },
+  "tools": {
+    "battle_ds.py": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/battle_ds.py",
+    "heck.py": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/heck.py",
+    "zom.py": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/zom.py",
+    "msgw.py": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/msgw.py",
+    "dlg.py": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/dlg.py",
+    "dsx.py": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/dsx.py",
+    "goto.py": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/goto.py",
+    "chase2.py": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/chase2.py",
+    "ride.py": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/ride.py",
+    "sh.sh": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/sh.sh",
+    "nav/": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/nav/"
+  },
+  "limits": [
+    "eight opaque character triples differ on every reload; copied exactly from data/ko_growth_reload_cases.json",
+    "save-point saves (office, Arris, Factory, End of Time, Heckran) reload with location_tertiary, locals or events differences; declared as exact per-case fixture-specific observations, not normalization rules; open finding",
+    "battle Item menu renders blank and A does nothing in these saves; healing used Marle's Aura and field-menu items",
+    "goto.py locked onto an enemy actor on Denadoro Entrance when the leader was actor 2; harness nav was used there",
+    "X (field menu) is ignored during the menu-close fade; field target and Equipment cursors are remembered",
+    "rt nav/route do not model the Denadoro current; the drop is reached by nav to (52,20) and holding left"
+  ]
+}

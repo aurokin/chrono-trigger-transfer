@@ -61,6 +61,9 @@ contain the publishable map and expectations.
 - [HP accessory, phase 1](hp-accessory-validation.md): native SNES Silver
   Earring equip, healing, removal clamping and growth while equipped; conversions
   pending the DS campaign.
+- [Native DS campaign](native-campaign-ds.md): ordinary play from the prison to
+  the Denadoro Silver Earring with frozen, freshly reloaded saves at all seven
+  story boundaries.
 - [Native SNES campaign](native-campaign-snes.md): ordinary play from the prison
   to the Denadoro Silver Earring with a frozen, freshly reloaded save at each of
   seven story boundaries.

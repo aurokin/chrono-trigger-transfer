@@ -7,7 +7,7 @@
 - Patch only one selected slot in a target template; preserve unowned bytes.
 - Both directions transfer confirmed characters, guarded tech state, inventory, names, resources, and time; default party writes only reorder the same active members.
 - Default profiles preserve story/location progression and party availability.
-- Experimental profiles own only recorded Cathedral/rescue, cat/candy, Silver Points or household families, or admitted story-history bits on a sidecar-backed return; see `docs/overview/mapping-matrix.md`.
+- Experimental profiles own only recorded Cathedral/rescue, cat/candy, Silver Points or household families, or admitted story-history bits on a sidecar-backed return; the unadvertised story-crossing profiles also carry the stage-2a Bike Key boundary (counter, Arris Dome bits, Bike Key, location) inside the 2300 A.D. window; see `docs/overview/mapping-matrix.md`.
 - Keep multi-game support out of scope.
 
 ## First Read

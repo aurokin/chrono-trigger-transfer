@@ -1,0 +1,783 @@
+"""Synthetic tests for the stage-2a story crossing (docs/research/story-stage2-plan.md, 2a)."""
+
+from __future__ import annotations
+
+from dataclasses import replace
+from typing import cast
+
+import pytest
+from story_saves import (
+    FORMATS,
+    ROSTER,
+    SOURCE_SLOT,
+    TEMPLATE_SLOT,
+    Save,
+    assert_rejected,
+    other,
+    save,
+    slot_base,
+    story_baseline,
+    write_checked,
+)
+
+from saveconv.core.plans.conversion_plan import ConversionPlan, PlanLoss
+from saveconv.core.policies.capability_profiles import (
+    CHRONO_TRIGGER_DS_STORY_CROSSING_EXPERIMENTAL,
+    CHRONO_TRIGGER_DS_STORY_HISTORY_EXPERIMENTAL,
+    CHRONO_TRIGGER_SNES_STORY_CROSSING_EXPERIMENTAL,
+    CHRONO_TRIGGER_SNES_STORY_HISTORY_EXPERIMENTAL,
+    CapabilityProfile,
+)
+from saveconv.core.policies.mismatch_policy import compatible_policy
+from saveconv.core.sidecars.document import SidecarStory
+from saveconv.games.chrono_trigger.adapters import ds, snes
+from saveconv.games.chrono_trigger.directions.ds_to_snes import (
+    DsToSnesDirection,
+    get_write_target_profile,
+)
+from saveconv.games.chrono_trigger.directions.snes_to_ds import (
+    SnesToDsDirection,
+    get_target_profile,
+)
+from saveconv.games.chrono_trigger.inventory_layout import KEY_ITEMS_OFFSET
+from saveconv.games.chrono_trigger.planners.ds_to_snes import build_ds_to_snes_plan
+from saveconv.games.chrono_trigger.planners.profiled import build_profiled_plan
+from saveconv.games.chrono_trigger.planners.story_crossing import key_failure
+from saveconv.games.chrono_trigger.planners.story_history import (
+    NO_SIDECAR_WARNING,
+    apply_story_history,
+)
+from saveconv.games.chrono_trigger.story_report import StoryReportPayload
+from saveconv.games.chrono_trigger.story_state import (
+    EVENTS_OFFSET,
+    LOCATION_OFFSETS,
+    Location,
+    StoryFormat,
+    extract_story_record,
+)
+
+_CROSSING: dict[StoryFormat, CapabilityProfile] = {
+    "ds-raw": CHRONO_TRIGGER_DS_STORY_CROSSING_EXPERIMENTAL,
+    "snes-raw": CHRONO_TRIGGER_SNES_STORY_CROSSING_EXPERIMENTAL,
+}
+_HISTORY: dict[StoryFormat, CapabilityProfile] = {
+    "ds-raw": CHRONO_TRIGGER_DS_STORY_HISTORY_EXPERIMENTAL,
+    "snes-raw": CHRONO_TRIGGER_SNES_STORY_HISTORY_EXPERIMENTAL,
+}
+_CROSSING_ID = "chrono_trigger.x.story_crossing_experimental"
+_BIKE_KEY, _SEED, _KEY = 0x5006, 0x5005, 0x5007
+_SNES_KEYS = {0x5005: 0xD4, 0x5006: 0xD5, 0x5007: 0xD6, 0x5008: 0xD7}
+# Every window world save holds these DS-only bytes; the rest of 0x2129..0x2178 is 0.
+_DS_BLOCK = {0x2138: 0x06, 0x2166: 0x07}
+_ARRIVAL, _ARRIS = (27, 55), (56, 45)
+_BANGOR, _DOME = (0x0D0, 7, 13, 1), (0x0D6, 50, 30, 0)
+# A played 33 -> 37 crossing: Lab 16 chests, food locker, the rat and the right console.
+_PLAYED = {0x00E: 0xE0, 0x01B: 0x01, 0x0A4: 0x41, 0x0EC: 0x61}
+_BIKE_KEY_PLAYED = {_KEY: 1, _BIKE_KEY: 1}
+
+
+def _window(
+    fmt: StoryFormat,
+    slot: int,
+    events: dict[int, int] | None = None,
+    *,
+    counter: int = 0x33,
+    at: tuple[int, int] = _ARRIVAL,
+    last: tuple[int, int, int, int] = _BANGOR,
+    keys: dict[int, int] | None = None,
+    patch: dict[int, int] | None = None,
+    map_id: int = 0x1F2,
+    roster: bytes = ROSTER,
+) -> Save:
+    """A 2300 A.D. world save: primary at ``at`` on ``map_id``, secondary and tertiary
+    ``last``, ``keys`` (DS IDs, default one 0x5007) and DS-only bytes at the window value."""
+
+    base = save(fmt, slot, {0x000: counter, **(events or {})}, roster=roster)
+    raw = bytearray(base.raw)
+    start = slot_base(fmt, slot)
+
+    def put(offset: int, data: bytes) -> None:
+        raw[start + offset : start + offset + len(data)] = data
+
+    primary, secondary, tertiary = LOCATION_OFFSETS[fmt]
+    put(primary, map_id.to_bytes(2, "little") + bytes((*at, 0)))
+    for offset in (secondary, tertiary):
+        put(offset, last[0].to_bytes(2, "little") + bytes(last[1:]))
+    held = {_KEY: 1} if keys is None else keys
+    if fmt == "ds-raw":
+        put(0x2052, (at[0] * 8).to_bytes(2, "little") + (at[1] * 8).to_bytes(2, "little"))
+        put(0x2129, bytes(0x50))
+        put(0x43A, bytes(2))
+        for offset, value in _DS_BLOCK.items():
+            put(offset, bytes((value,)))
+        put(KEY_ITEMS_OFFSET, bytes(4 * 4))
+        for index, (key, count) in enumerate(held.items()):
+            put(KEY_ITEMS_OFFSET + 4 * index, key.to_bytes(2, "little") + bytes((count, 0)))
+    else:
+        put(0, bytes(1))
+        put(0x100, bytes(1))
+        for index, (key, count) in enumerate(held.items()):
+            put(index, bytes((_SNES_KEYS[key],)))
+            put(0x100 + index, bytes((count,)))
+    for offset, value in (patch or {}).items():
+        put(offset, bytes((value,)))
+    return Save(bytes(raw), fmt, slot)
+
+
+def _played(
+    fmt: StoryFormat,
+    events: dict[int, int] | None = None,
+    *,
+    counter: int = 0x37,
+    keys: dict[int, int] = _BIKE_KEY_PLAYED,
+    roster: bytes = ROSTER,
+) -> Save:
+    """The source of a 33 -> 37 crossing played on ``fmt``: a world save at the Arris exit."""
+
+    return _window(
+        fmt,
+        SOURCE_SLOT,
+        _PLAYED | (events or {}),
+        counter=counter,
+        at=_ARRIS,
+        last=_DOME,
+        keys=keys,
+        roster=roster,
+    )
+
+
+def _ordinary(source: Save, template: Save, profile: CapabilityProfile) -> ConversionPlan:
+    build = build_profiled_plan if template.fmt == "ds-raw" else build_ds_to_snes_plan
+    return build(
+        source=source.ir,
+        source_slot=SOURCE_SLOT,
+        target=template.ir,
+        target_slot=TEMPLATE_SLOT,
+        profile=profile,
+        policy=compatible_policy(),
+    )
+
+
+def _apply(
+    ordinary: ConversionPlan,
+    source: Save,
+    template: Save,
+    baseline: SidecarStory | None,
+    profile: CapabilityProfile,
+) -> ConversionPlan:
+    return apply_story_history(
+        ordinary,
+        source_slot=source.slot,
+        source_format=source.fmt,
+        template_slot=template.slot,
+        template_format=template.fmt,
+        target=template.ir,
+        baseline=baseline,
+        profile=profile,
+    )
+
+
+def _plan(
+    source: Save,
+    template: Save,
+    baseline: SidecarStory | None = None,
+    profile: CapabilityProfile | None = None,
+) -> ConversionPlan:
+    profile = profile or _CROSSING[template.fmt]
+    return _apply(_ordinary(source, template, profile), source, template, baseline, profile)
+
+
+def _return(
+    fmt: StoryFormat,
+    source: Save,
+    *,
+    ancestor: Save | None = None,
+    template: Save | None = None,
+    profile: CapabilityProfile | None = None,
+    profile_id: str = _CROSSING_ID,
+) -> tuple[ConversionPlan, Save]:
+    """Return into ``fmt``: the template is the origin, the ancestor its exported hop."""
+
+    origin = template or _window(fmt, TEMPLATE_SLOT)
+    ancestor = ancestor or _window(other(fmt), SOURCE_SLOT)
+    baseline = story_baseline(origin, ancestor, profile_id)
+    return _plan(source, origin, baseline, profile), origin
+
+
+def _story_writes(plan: ConversionPlan) -> list[tuple[str, int, object]]:
+    return sorted(
+        (
+            (write.field, write.offset, write.value_preview)
+            for write in plan.writes
+            if write.planner in ("story_history", "story_crossing")
+        ),
+        key=lambda item: item[1],
+    )
+
+
+def _location_writes(
+    fmt: StoryFormat, primary: tuple[int, int, int, int]
+) -> list[tuple[str, int, object]]:
+    writes: list[tuple[str, int, object]] = []
+    for number, (offset, (map_id, x, y, facing)) in enumerate(
+        zip(LOCATION_OFFSETS[fmt], (primary, _DOME, _DOME), strict=True)
+    ):
+        field = f"canonical.progress.locations[{number}]"
+        writes += [
+            (f"{field}.map_id", offset, map_id),
+            (f"{field}.x", offset + 2, x),
+            (f"{field}.y", offset + 3, y),
+            (f"{field}.facing", offset + 4, facing),
+        ]
+    return writes
+
+
+def _event_writes(fmt: StoryFormat, events: dict[int, int]) -> list[tuple[str, int, object]]:
+    base = EVENTS_OFFSET[fmt]
+    return [
+        (f"canonical.progress.story_state.events[0x{index:03X}]", base + index, value)
+        for index, value in events.items()
+    ]
+
+
+def _output_slot(output: bytes, fmt: StoryFormat) -> bytes:
+    slots = ds.extract_slots(output) if fmt == "ds-raw" else snes.extract_slots(output)
+    return slots[TEMPLATE_SLOT].data
+
+
+# Writes of an accepted return.
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+def test_crossing_writes_exactly_counter_events_bike_key_locations_and_ds_copies(
+    fmt: StoryFormat,
+) -> None:
+    """Test 3: a 33 -> 37 return that also turns the right console off again."""
+
+    console = {0x0A4: 0x40}
+    source = _played(other(fmt), {0x0A4: 0x21})
+    plan, template = _return(
+        fmt,
+        source,
+        ancestor=_window(other(fmt), SOURCE_SLOT, console),
+        template=_window(fmt, TEMPLATE_SLOT, console),
+    )
+
+    events = {0x000: 0x37, 0x00E: 0xE0, 0x01B: 0x01, 0x0A4: 0x21, 0x0EC: 0x61}
+    expected = _event_writes(fmt, events) + _location_writes(fmt, (0x1F2, *_ARRIS, 0))
+    if fmt == "ds-raw":
+        expected += [
+            ("canonical.inventory.key_item[1].ds_id", 0xBB8, _BIKE_KEY),
+            ("canonical.inventory.key_item[1].count", 0xBBA, 1),
+            ("canonical.progress.ds_world.entrance_x8", 0x2052, 448),
+            ("canonical.progress.ds_world.entrance_y8", 0x2054, 360),
+        ]
+    else:
+        # The source-inventory pair at the first empty index is replaced, not added beside.
+        expected += [
+            ("canonical.inventory.native_items[1].snes_id", 0x001, 0xD5),
+            ("canonical.inventory.native_items[1].count", 0x101, 1),
+        ]
+        assert [
+            write.planner
+            for write in plan.writes
+            if write.field.startswith("canonical.inventory.native_items[1].")
+        ] == ["story_crossing", "story_crossing"]
+    assert _story_writes(plan) == sorted(expected, key=lambda item: item[1])
+    assert {"story_history", "story_crossing"} <= set(plan.owned_field_groups)
+    assert any("story crossing, stage 2a" in warning for warning in plan.warnings)
+    output = extract_story_record(_output_slot(write_checked(plan, template), fmt), fmt)
+    expected_events = bytearray(template.slot[EVENTS_OFFSET[fmt] : EVENTS_OFFSET[fmt] + 512])
+    for index, value in events.items():
+        expected_events[index] = value
+    assert output.events == bytes(expected_events)
+    assert output.keys == ((_BIKE_KEY, 1), (_KEY, 1))
+    assert output.locations == extract_story_record(source.slot, source.fmt).locations
+    assert output.roster == extract_story_record(template.slot, fmt).roster
+    if fmt == "ds-raw":
+        assert output.ds_world is not None
+        assert (output.ds_world.entrance_x8, output.ds_world.entrance_y8) == (448, 360)
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+def test_crossing_replaces_location_and_key_preservation_notes(fmt: StoryFormat) -> None:
+    plan, _ = _return(fmt, _played(other(fmt)))
+
+    fields = {feature.field for feature in plan.preserved_target_features}
+    assert "canonical.inventory.key_item.other_keys" in fields
+    assert not fields & {
+        "canonical.inventory.key_item",
+        "canonical.progress.position",
+        "canonical.progress.world",
+    }
+    assert not any(
+        issue.field in ("canonical.progress.position", "canonical.progress.world")
+        for issue in plan.issues
+    )
+    # Without a key gain the key note stays; the location still travels.
+    plain, _ = _return(fmt, _window(other(fmt), SOURCE_SLOT, {0x00E: 0x20}, at=(30, 50)))
+    assert "canonical.inventory.key_item" in {f.field for f in plain.preserved_target_features}
+    assert ("canonical.progress.locations[0].x", LOCATION_OFFSETS[fmt][0] + 2, 30) in (
+        _story_writes(plain)
+    )
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+def test_anchor_inside_the_window_writes_no_story(fmt: StoryFormat) -> None:
+    template = _window(fmt, TEMPLATE_SLOT)
+
+    plan = _plan(_window(other(fmt), SOURCE_SLOT), template)
+
+    assert _story_writes(plan) == []
+    assert NO_SIDECAR_WARNING in plan.warnings
+    write_checked(plan, template)
+
+
+# Exact loss stripping (test 4).
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+def test_a_valid_crossing_strips_exactly_the_bike_key_loss(fmt: StoryFormat) -> None:
+    source = _played(other(fmt))
+    template = _window(fmt, TEMPLATE_SLOT)
+    ordinary = _ordinary(source, template, _CROSSING[fmt])
+    key_id = _BIKE_KEY if source.fmt == "ds-raw" else 0xD5
+
+    plan = _apply(
+        ordinary,
+        source,
+        template,
+        story_baseline(template, _window(other(fmt), SOURCE_SLOT), _CROSSING_ID),
+        _CROSSING[fmt],
+    )
+
+    assert ordinary.losses == (
+        PlanLoss(
+            field=f"canonical.inventory.key_item[0x{key_id:X}]",
+            class_="lossy",
+            reason="key items follow preserved template story state",
+            source_value=1,
+            written_value=0,
+            severity="warning",
+        ),
+    )
+    assert plan.losses == ()
+    assert not any(issue.severity == "error" for issue in plan.issues)
+
+
+_PLAYER = "Story history requires loss-free player transfer"
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+@pytest.mark.parametrize(
+    ("keys", "expected"),
+    [
+        ({_KEY: 1, _BIKE_KEY: 1, _SEED: 1}, "key change not admitted"),
+        ({_KEY: 1, _BIKE_KEY: 2}, "key change not admitted"),
+    ],
+)
+def test_other_key_gains_keep_every_loss(
+    fmt: StoryFormat, keys: dict[int, int], expected: str
+) -> None:
+    """A Bike Key with a Seed, or a Bike Key count of 2, strips nothing."""
+
+    template = _window(fmt, TEMPLATE_SLOT)
+    plan, _ = _return(fmt, _played(other(fmt), keys=keys), template=template)
+
+    assert_rejected(plan, template, _PLAYER, expected)
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+def test_an_anchor_strips_no_bike_key_loss(fmt: StoryFormat) -> None:
+    template = _window(fmt, TEMPLATE_SLOT)
+
+    plan = _plan(_played(other(fmt)), template)
+
+    assert_rejected(plan, template, _PLAYER, "not a first-hop pair: keys differ")
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+@pytest.mark.parametrize("damage", ["reason", "gold"])
+def test_a_differing_or_unrelated_loss_still_rejects(fmt: StoryFormat, damage: str) -> None:
+    source = _played(other(fmt))
+    template = _window(fmt, TEMPLATE_SLOT)
+    ordinary = _ordinary(source, template, _CROSSING[fmt])
+    (bike_key_loss,) = ordinary.losses
+    gold = PlanLoss(field="canonical.resources.gold", class_="lossy", reason="clamped")
+    losses = (
+        (replace(bike_key_loss, reason="key items differ"),)
+        if damage == "reason"
+        else (bike_key_loss, gold)
+    )
+    baseline = story_baseline(template, _window(other(fmt), SOURCE_SLOT), _CROSSING_ID)
+
+    plan = _apply(replace(ordinary, losses=losses), source, template, baseline, _CROSSING[fmt])
+
+    assert_rejected(plan, template, _PLAYER)
+
+
+# W6 keys.
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+@pytest.mark.parametrize(
+    ("change", "expected"),
+    [
+        ("template", "key change not admitted: template keys differ from the ancestor's"),
+        ("lost", "key change not admitted: source keys [] are not the ancestor's [0x5007x1]"),
+        ("other", "source keys [0x5007x1, 0x5008x1] are not the ancestor's [0x5007x1] plus"),
+    ],
+)
+def test_key_changes_other_than_one_bike_key_reject(
+    fmt: StoryFormat, change: str, expected: str
+) -> None:
+    keys = {_KEY: 1, 0x5008: 1}
+    template = _window(fmt, TEMPLATE_SLOT, keys=keys if change == "template" else None)
+    source = {
+        "template": _window(other(fmt), SOURCE_SLOT),
+        "lost": _window(other(fmt), SOURCE_SLOT, keys={}),
+        "other": _window(other(fmt), SOURCE_SLOT, keys=keys),
+    }[change]
+
+    plan, _ = _return(fmt, source, template=template)
+
+    assert_rejected(plan, template, expected)
+
+
+def test_a_bike_key_needs_a_free_snes_position() -> None:
+    """W6: the SNES Bike Key goes to an index the source-inventory plan leaves empty."""
+
+    template = extract_story_record(_window("snes-raw", TEMPLATE_SLOT).slot, "snes-raw")
+    ancestor = extract_story_record(_window("ds-raw", SOURCE_SLOT).slot, "ds-raw")
+    source = extract_story_record(_played("ds-raw").slot, "ds-raw")
+    plan = _plan(_played("ds-raw"), _window("snes-raw", TEMPLATE_SLOT))
+    no_inventory = replace(plan, writes=())
+
+    assert key_failure(plan, ancestor, source, template, b"") is None
+    assert key_failure(no_inventory, ancestor, source, template, b"") == (
+        "key change not admitted: no free key position for the Bike Key"
+    )
+
+
+# W2 window and counter regression.
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+@pytest.mark.parametrize("role", ["ancestor", "source", "template"])
+@pytest.mark.parametrize("counter", [0x35, 0x36, 0x3C])
+def test_every_save_of_a_return_must_hold_a_window_counter(
+    fmt: StoryFormat, role: str, counter: int
+) -> None:
+    def make(save_fmt: StoryFormat, slot: int, name: str) -> Save:
+        return _window(save_fmt, slot, counter=counter if role == name else 0x33)
+
+    template = make(fmt, TEMPLATE_SLOT, "template")
+    plan, _ = _return(
+        fmt,
+        make(other(fmt), SOURCE_SLOT, "source"),
+        ancestor=make(other(fmt), SOURCE_SLOT, "ancestor"),
+        template=template,
+    )
+
+    assert_rejected(
+        plan,
+        template,
+        f"outside the stage-2a window: {role} counter 0x{counter:02X} is not a window value",
+    )
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+def test_a_window_return_needs_the_2300_world_map_and_no_counter_regression(
+    fmt: StoryFormat,
+) -> None:
+    template = _window(fmt, TEMPLATE_SLOT)
+    elsewhere, _ = _return(fmt, _window(other(fmt), SOURCE_SLOT, map_id=0x1F1), template=template)
+    assert_rejected(
+        elsewhere, template, "outside the stage-2a window: source map 0x1F1 is not 0x1F2"
+    )
+
+    ahead = _window(fmt, TEMPLATE_SLOT, counter=0x37, keys=_BIKE_KEY_PLAYED)
+    fell, _ = _return(
+        fmt,
+        _window(other(fmt), SOURCE_SLOT, counter=0x34),
+        ancestor=_window(other(fmt), SOURCE_SLOT, counter=0x37, keys=_BIKE_KEY_PLAYED),
+        template=ahead,
+    )
+    assert_rejected(fell, ahead, "story counter fell from 0x37 to 0x34")
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+def test_a_crossing_anchor_outside_the_window_rejects(fmt: StoryFormat) -> None:
+    """N1: the crossing profile applies W2 to first hops too."""
+
+    template = _window(fmt, TEMPLATE_SLOT, counter=0x21, map_id=0x1F1)
+
+    plan = _plan(_window(other(fmt), SOURCE_SLOT, counter=0x21, map_id=0x1F1), template)
+
+    assert_rejected(
+        plan,
+        template,
+        "outside the stage-2a window: source counter 0x21 is not a window value",
+        "outside the stage-2a window: template map 0x1F1 is not 0x1F2",
+    )
+
+
+# W3 DS-only bytes.
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+@pytest.mark.parametrize("offset", [0x2166, 0x2140, 0x43A, 0x43B])
+def test_ds_only_bytes_must_hold_the_window_value(fmt: StoryFormat, offset: int) -> None:
+    """The DS source (DS -> SNES) or the DS template (SNES -> DS) is checked."""
+
+    value = 0x0F if offset == 0x2166 else 0x01
+    if fmt == "snes-raw":
+        template = _window(fmt, TEMPLATE_SLOT)
+        source, label = _window("ds-raw", SOURCE_SLOT, patch={offset: value}), "source"
+    else:
+        template = _window(fmt, TEMPLATE_SLOT, patch={offset: value})
+        source, label = _window("snes-raw", SOURCE_SLOT), "template"
+
+    plan, _ = _return(fmt, source, template=template)
+
+    assert_rejected(
+        plan,
+        template,
+        f"{label} DS-only script block differs from the window value at 0x{offset:X}",
+    )
+
+
+# W10 two-way rule.
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+@pytest.mark.parametrize(
+    ("counter", "keys", "expected"),
+    [
+        (0x37, {_KEY: 1}, "source lacks the Bike Key at counter 0x37"),
+        (0x34, _BIKE_KEY_PLAYED, "source holds the Bike Key at counter 0x34"),
+        (0x33, {_KEY: 1, _SEED: 1}, "source holds the Seed"),
+        (0x34, {_KEY: 1, _SEED: 1}, "source holds the Seed"),
+        (0x37, {_KEY: 1, _SEED: 1, _BIKE_KEY: 1}, "source holds the Seed"),
+        # Only the counter would move: a Bike Key count of 2 is not carried.
+        (0x37, {_KEY: 1, _BIKE_KEY: 2}, "planned output lacks the Bike Key at counter 0x37"),
+    ],
+)
+def test_partial_crossings_break_the_two_way_rule(
+    fmt: StoryFormat, counter: int, keys: dict[int, int], expected: str
+) -> None:
+    template = _window(fmt, TEMPLATE_SLOT)
+
+    plan, _ = _return(fmt, _played(other(fmt), counter=counter, keys=keys), template=template)
+
+    assert_rejected(plan, template, f"Bike Key and story counter disagree: {expected}")
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+def test_the_two_way_rule_also_binds_the_template(fmt: StoryFormat) -> None:
+    template = _window(fmt, TEMPLATE_SLOT, counter=0x37)
+
+    plan = _plan(_window(other(fmt), SOURCE_SLOT, counter=0x37), template)
+
+    assert_rejected(
+        plan, template, "Bike Key and story counter disagree: template lacks the Bike Key"
+    )
+
+
+# W5 magic access, W8 location, D3', D6 and D7.
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+def test_magic_access_must_agree_with_the_tech_plan(fmt: StoryFormat) -> None:
+    template = _window(fmt, TEMPLATE_SLOT)
+    plan, _ = _return(fmt, _played(other(fmt), {0x1E0: 0x01}), template=template)
+    assert_rejected(plan, template, "magic access 0x1E0 must agree with the tech plan")
+
+    source = _played(other(fmt))
+    ordinary = _ordinary(source, template, _CROSSING[fmt])
+    tech = replace(
+        ordinary,
+        writes=tuple(
+            replace(write, value_preview=0x02)
+            if write.field == "canonical.techs.magic_access_mask"
+            else write
+            for write in ordinary.writes
+        ),
+    )
+    baseline = story_baseline(template, _window(other(fmt), SOURCE_SLOT), _CROSSING_ID)
+    rejected = _apply(tech, source, template, baseline, _CROSSING[fmt])
+    assert_rejected(rejected, template, "magic access 0x1E0 must agree with the tech plan")
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+def test_the_template_location_must_equal_the_ancestor(fmt: StoryFormat) -> None:
+    template = _window(fmt, TEMPLATE_SLOT)
+
+    plan, _ = _return(
+        fmt,
+        _played(other(fmt)),
+        ancestor=_window(other(fmt), SOURCE_SLOT, at=(30, 50)),
+        template=template,
+    )
+
+    assert_rejected(plan, template, "template location differs from the ancestor")
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+@pytest.mark.parametrize(
+    ("change", "expected"),
+    [
+        ("roster", "outside stage 2a: roster"),
+        ("event", "outside stage 2a: story events 0x0EC"),
+    ],
+)
+def test_crossing_scope_holds_the_roster_and_unadmitted_events(
+    fmt: StoryFormat, change: str, expected: str
+) -> None:
+    template = _window(fmt, TEMPLATE_SLOT)
+    source = (
+        _played(other(fmt), roster=bytes.fromhex("00 01 02 84 81 80 80 80 80"))
+        if change == "roster"
+        else _played(other(fmt), {0x0EC: 0x71})
+    )
+
+    plan, _ = _return(fmt, source, template=template)
+
+    assert_rejected(plan, template, expected)
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+def test_a_cleared_bitfield_rejects_but_a_cleared_value_entry_travels(fmt: StoryFormat) -> None:
+    """D6 covers bitfield entries only; 0x0A4&40 is a value entry (a console toggled back)."""
+
+    rat = {0x0EC: 0x61}
+    template = _window(fmt, TEMPLATE_SLOT, rat)
+    cleared, _ = _return(
+        fmt,
+        _window(other(fmt), SOURCE_SLOT, {0x0EC: 0x21}),
+        ancestor=_window(other(fmt), SOURCE_SLOT, rat),
+        template=template,
+    )
+    assert_rejected(cleared, template, "pickup or flag cleared: 0x0EC&40")
+
+    console = {0x0A4: 0x40}
+    toggled, _ = _return(
+        fmt,
+        _window(other(fmt), SOURCE_SLOT),
+        ancestor=_window(other(fmt), SOURCE_SLOT, console),
+        template=_window(fmt, TEMPLATE_SLOT, console),
+    )
+    assert _event_writes(fmt, {0x0A4: 0x00})[0] in _story_writes(toggled)
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+def test_a_template_that_differs_from_the_ancestor_on_a_changed_bit_rejects(
+    fmt: StoryFormat,
+) -> None:
+    template = _window(fmt, TEMPLATE_SLOT, {0x0A4: 0x20})
+
+    plan, _ = _return(fmt, _window(other(fmt), SOURCE_SLOT, {0x0A4: 0x20}), template=template)
+
+    assert_rejected(plan, template, "template and ancestor disagree at 0x0A4&20")
+
+
+# Profiles (test 9).
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+def test_the_stage_1a_profile_rejects_a_crossing(fmt: StoryFormat) -> None:
+    template = _window(fmt, TEMPLATE_SLOT)
+
+    plan, _ = _return(fmt, _played(other(fmt)), template=template, profile=_HISTORY[fmt])
+
+    assert_rejected(
+        plan, template, "outside stage 1a: counter, keys, story events 0x000, 0x0A4, 0x0EC"
+    )
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+@pytest.mark.parametrize(
+    ("profile_id", "crossing"),
+    [
+        ("chrono_trigger.x.story_history_experimental", True),
+        (_CROSSING_ID, False),
+    ],
+)
+def test_either_story_profile_accepts_the_other_ones_sidecar(
+    fmt: StoryFormat, profile_id: str, crossing: bool
+) -> None:
+    """D0: a crossing return may follow a stage-1a hop and the reverse."""
+
+    profile = _CROSSING[fmt] if crossing else _HISTORY[fmt]
+    plan, template = _return(
+        fmt,
+        _window(other(fmt), SOURCE_SLOT, {0x00E: 0x20}),
+        profile=profile,
+        profile_id=profile_id,
+    )
+
+    assert _event_writes(fmt, {0x00E: 0x20})[0] in _story_writes(plan)
+    write_checked(plan, template)
+
+
+# A full synthetic chain through both directions.
+
+
+def test_direction_chain_reports_stage_2a_and_writes_the_crossing() -> None:
+    """Anchor SNES -> DS, play 33 -> 37 on the DS output, return DS -> SNES."""
+
+    snes_origin = _window("snes-raw", SOURCE_SLOT)
+    ds_template = _window("ds-raw", TEMPLATE_SLOT)
+    anchor = SnesToDsDirection().execute_conversion(
+        source_bytes=snes_origin.raw,
+        source_slot=SOURCE_SLOT,
+        target_bytes=ds_template.raw,
+        target_slot=TEMPLATE_SLOT,
+        profile=get_target_profile("chrono_trigger.ds.story_crossing_experimental"),
+        policy=compatible_policy(),
+        output_wrapper="raw",
+        input_wrapper_hint="ds-raw",
+    )
+    assert anchor.output_bytes is not None and anchor.export_story is not None
+    assert cast(StoryReportPayload, anchor.report.story)["stage"] == "2a"
+    played = bytearray(anchor.output_bytes)
+    played_slot = _played("ds-raw").slot
+    base = slot_base("ds-raw", TEMPLATE_SLOT)
+    for start, end in ((0x228, 0x428), (0x428, 0x43A), (0xBB4, 0xBC0), (0x2052, 0x2056)):
+        played[base + start : base + end] = played_slot[start:end]
+
+    back = DsToSnesDirection().execute_conversion(
+        source_bytes=Save(bytes(played), "ds-raw", TEMPLATE_SLOT).raw,
+        source_slot=TEMPLATE_SLOT,
+        target_bytes=snes_origin.raw,
+        target_slot=SOURCE_SLOT,
+        profile=get_write_target_profile("chrono_trigger.snes.story_crossing_experimental"),
+        policy=compatible_policy(),
+        sidecar_story=anchor.export_story,
+    )
+
+    story = cast(StoryReportPayload, back.report.story)
+    assert story["stage"] == "2a"
+    writes = story["writes"]
+    assert isinstance(writes, list)
+    assert {
+        "field": "canonical.inventory.native_items[1].snes_id",
+        "offset": "0x001",
+        "index": None,
+        "template": "0x00",
+        "written": "0xD5",
+    } in writes
+    assert {
+        "field": "canonical.progress.locations[0].map_id",
+        "offset": "0x5F3",
+        "index": None,
+        "template": "0x01F2",
+        "written": "0x01F2",
+    } in writes
+    assert back.output_bytes is not None
+    returned = extract_story_record(
+        snes.extract_slots(back.output_bytes)[SOURCE_SLOT].data, "snes-raw"
+    )
+    assert returned.events[0x000] == 0x37
+    assert returned.keys == ((_BIKE_KEY, 1), (_KEY, 1))
+    assert returned.locations[0] == Location(0x1F2, *_ARRIS, 0)

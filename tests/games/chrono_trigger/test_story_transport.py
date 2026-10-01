@@ -155,8 +155,17 @@ def test_world_save_test_names_each_failed_condition() -> None:
         "DS 0x2052 is 8, not 280",
         "DS 0x204A is 3, not 5",
         "DS 0x2050 is 2, not 0",
-        "DS 0x2129 is 128, not 0",
+        "DS 0x2129&80 is 128, not 0",
     )
+
+
+@pytest.mark.parametrize(("value", "passes"), [(0x00, True), (0x01, True), (0x81, False)])
+def test_ds_world_save_test_reads_only_bit_7_of_0x2129(value: int, passes: bool) -> None:
+    """Bit 7 is set at field saves; public-corpus world saves hold 0x01 (stage-2 prereqs)."""
+
+    record = extract_story_record(_ds_slot(modes=(5, 0, value)), "ds-raw")
+
+    assert world_save_problems(record) == (() if passes else ("DS 0x2129&80 is 128, not 0",))
 
 
 def _with(slot: bytes, offset: int, value: int) -> bytes:
@@ -199,31 +208,59 @@ def test_packaged_table_has_one_pickup_entry_per_chest_at_its_rule_bit() -> None
         if "chest_index" in entry
     }
 
-    assert (document["version"], _TABLE.version) == (2, 2)
+    assert (document["version"], _TABLE.version) == (3, 3)
     assert sorted(chests) == list(range(249))
     for chest, (index, mask) in chests.items():
         assert (index, mask) == (1 + (chest >> 3), 1 << (chest & 7))
         assert {entry.entry_class for entry in _TABLE.covering(index, mask)} == {"pickup"}
 
 
-def test_packaged_table_admits_exactly_the_stage_1a_bits_as_bitfields() -> None:
+def test_packaged_table_admits_exactly_the_stage_1a_and_2a_entries() -> None:
     admitted = {
-        (entry.index, entry.mask) for entry in _TABLE.entries if entry.admission == "admitted"
+        (entry.index, entry.mask, entry.merge)
+        for entry in _TABLE.entries
+        if entry.admission == "admitted"
     }
     chests = (9, 24, 28, 30, 109, 110, 111, 208, 235, 246)
-
-    assert admitted == {(1 + (chest >> 3), 1 << (chest & 7)) for chest in chests} | {
-        (0x144, 0x04),
-        (0x144, 0x08),
-        (0x144, 0x10),
-        (0x144, 0x20),
+    story_2a = {
+        (0x000, 0xFF, "value"),
+        (0x0A4, 0x01, "bitfield"),
+        (0x0A4, 0x20, "value"),
+        (0x0A4, 0x40, "value"),
+        (0x0EC, 0x01, "bitfield"),
+        (0x0EC, 0x20, "bitfield"),
+        (0x0EC, 0x40, "bitfield"),
     }
-    assert all(
-        entry.merge == "bitfield" for entry in _TABLE.entries if entry.admission == "admitted"
+
+    assert (
+        admitted
+        == {(1 + (chest >> 3), 1 << (chest & 7), "bitfield") for chest in chests}
+        | {(0x144, mask, "bitfield") for mask in (0x04, 0x08, 0x10, 0x20)}
+        | story_2a
     )
+    (counter,) = _TABLE.covering(0x000, 0xFF)
+    assert counter.observed == {0x33, 0x34, 0x37}
     assert _TABLE.admitted_bits(0x004) == 0x51
     assert _TABLE.admitted_bits(0x144) == 0x3C
     assert _TABLE.admitted_bits(0x054) == 0
+    assert _TABLE.admitted_bits(0x0A4) == 0x61
+    assert _TABLE.admitted_bits(0x0A4, "bitfield") == 0x01
+    assert _TABLE.admitted_bits(0x000, "bitfield") == 0
+    held = {(e.index, e.mask) for e in _TABLE.entries if e.admission == "held"}
+    assert {(0x0A4, 0x04), (0x0EC, 0x04)} <= held
+    nominated = {(e.index, e.mask) for e in _TABLE.entries if e.admission == "nominated"}
+    assert {
+        (0x0EC, 0x10),
+        (0x00F, 0x80),
+        (0x010, 0x02),
+        (0x010, 0x04),
+        (0x010, 0x08),
+        (0x058, 0x25),
+        (0x05C, 0x20),
+        (0x148, 0x0F),
+        (0x150, 0x0F),
+        (0x154, 0x0F),
+    } <= nominated
 
 
 def test_packaged_table_entries_never_overlap_and_hold_prison_bytes() -> None:
@@ -474,19 +511,23 @@ def test_delta_against_the_ancestor_is_empty_admissible_or_rejected() -> None:
         "within_scope": False,
     }
 
-    played = _snes_slot(events={0x000: 0x33, 0x0A4: 0x61})
+    played = _snes_slot(events={0x000: 0x33, 0x148: 0x0F})
     changed = _return_report(played, origin, baseline)
     assert changed["verdict"] == "rejected"
     assert changed["events"] == [
         {
-            "index": "0x0A4",
+            "index": "0x148",
             "ancestor": "0x00",
-            "source": "0x61",
-            "changed_bits": "0x61",
+            "source": "0x0F",
+            "changed_bits": "0x0F",
             "admission": "nominated",
-            "reason": "0x0A4&61 is nominated only; not admitted for writing",
+            "reason": "0x148&0F is nominated only; not admitted for writing",
         }
     ]
+    # Table v3 admits the Arris Dome masks; the general return rule is not stage-scoped.
+    arris = _return_report(_snes_slot(events={0x000: 0x33, 0x0A4: 0x61}), origin, baseline)
+    assert arris["verdict"] == "admissible"
+    assert [item["admission"] for item in arris["events"]] == ["admitted"]
 
 
 def test_delta_reports_fork_counter_and_world_save_failures() -> None:
@@ -499,7 +540,7 @@ def test_delta_reports_fork_counter_and_world_save_failures() -> None:
 
     assert delta["reasons"] == [
         "template differs from the recorded origin (fork)",
-        "0x000&3F value 0x32 was never observed natively",
+        "0x000&FF value 0x32 was never observed natively",
         "story counter fell from 0x33 to 0x32",
         "template fails the world-save test",
     ]
@@ -576,4 +617,12 @@ def test_stage_1a_report_lists_story_history_writes_against_the_template() -> No
     )
 
     assert report["stage"] == "1a"
-    assert report["writes"] == [{"index": "0x004", "template": "0x01", "written": "0x11"}]
+    assert report["writes"] == [
+        {
+            "field": "canonical.progress.story_state.events[0x004]",
+            "offset": "0x22C",
+            "index": "0x004",
+            "template": "0x01",
+            "written": "0x11",
+        }
+    ]

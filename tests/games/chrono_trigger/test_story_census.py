@@ -156,6 +156,16 @@ _EXTRA_FILE_SHA256 = {
     "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d09/frozen/arris-bikekey.sav": (
         "0474447b0aeecb15a2ca0c248c0cbc904703d545ed2be12bae199fbdee081d7a"
     ),
+    # Stage 2a replays (data/story_stage2_admission_evidence.json, whole_slot_simulations).
+    "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d10/frozen/robo-joined.sav": (
+        "496608448ba394e7d31d076a37e3d1da0542c6c4082f171ad560b831a54afb51"
+    ),
+    "local-data/runtime-probe/story-history-20260930/inputs/S-2300-allslots.srm": (
+        "9d41e4a92bcd9d4f1dfde2540c8e8d03b90f4895fba3cd75109977311ae5cf8f"
+    ),
+    "local-data/runtime-probe/story-history-20260930/conversions/N8/source.srm": (
+        "34a87dba84400a491013ef6a6e79af7fc214452beb0d9f16860310b5c7165762"
+    ),
 }
 
 
@@ -409,6 +419,7 @@ def _convert(
     baseline: SidecarStory | None = None,
     *,
     dry_run: bool = False,
+    profiles: dict[StoryFormat, str] = _STORY_PROFILES,
 ) -> tuple[ConversionPlan, bytes | None, SidecarStory | None]:
     """Run one story-profile conversion: the resolved plan, output file and export story."""
 
@@ -422,7 +433,7 @@ def _convert(
             source_slot=source_slot,
             target_bytes=template_raw,
             target_slot=template_slot,
-            profile=get_target_profile(_STORY_PROFILES["ds-raw"]),
+            profile=get_target_profile(profiles["ds-raw"]),
             policy=compatible_policy(),
             output_wrapper="raw",
             input_wrapper_hint="ds-raw",
@@ -435,7 +446,7 @@ def _convert(
         source_slot=source_slot,
         target_bytes=template_raw,
         target_slot=template_slot,
-        profile=get_write_target_profile(_STORY_PROFILES["snes-raw"]),
+        profile=get_write_target_profile(profiles["snes-raw"]),
         policy=compatible_policy(),
         dry_run=dry_run,
         sidecar_story=baseline,
@@ -620,7 +631,10 @@ def test_stage_1a_chest_28_return_from_a_save_descended_from_the_anchor_output(
         (
             f"{_DENADORO}/ds-agent/d09/frozen/arris-bikekey.sav",
             f"{_DENADORO}/snes-agent/s03/frozen/future-arrival.srm#1",
-            ("outside stage 1a: counter", "0x000&3F is nominated only"),
+            (
+                "Story history requires loss-free player transfer",
+                "outside stage 1a: counter, keys, story events 0x000, 0x0A4, 0x0EC",
+            ),
         ),
         (
             f"{_DENADORO}/ds-agent/d06/frozen/arris-pre-guardian.sav#1",
@@ -651,4 +665,99 @@ def test_stage_1a_rejects_story_crossings_field_saves_and_forked_templates(
 
     for reason in expected:
         assert reason in _story_error(plan)
+    assert _story_writes(plan) == []
+
+
+# Stage 2a (docs/research/story-stage2-plan.md): the Bike Key crossing, both directions.
+
+_CROSSING_PROFILES: dict[StoryFormat, str] = {
+    "ds-raw": "chrono_trigger.ds.story_crossing_experimental",
+    "snes-raw": "chrono_trigger.snes.story_crossing_experimental",
+}
+_STAGE_2 = cast(
+    dict[str, dict[str, list[dict[str, object]]]],
+    json.loads((_REPO / "data/story_stage2_admission_evidence.json").read_text(encoding="utf-8")),
+)
+_SIMULATIONS = {str(case["case"]): case for case in _STAGE_2["whole_slot_simulations"]["cases"]}
+_S2300_ALL = "local-data/runtime-probe/story-history-20260930/inputs/S-2300-allslots.srm#1"
+_S03 = f"{_DENADORO}/snes-agent/s03/frozen/future-arrival.srm#1"
+_D05 = f"{_DENADORO}/ds-agent/d05/frozen/escape-2300.sav#1"
+# Anchor (origin -> other start), played source, return template and native counterpart.
+_CROSSINGS = {
+    "2a-ds-to-snes-33-37": (
+        _S03,
+        _D05,
+        f"{_DENADORO}/ds-agent/d09/frozen/arris-bikekey.sav",
+        _S2300_ALL,
+        f"{_DENADORO}/snes-agent/s05/frozen/arris-bikekey.srm#1",
+    ),
+    "2a-snes-to-ds-33-34": (
+        _D05,
+        _S2300_ALL,
+        "local-data/runtime-probe/story-history-20260930/conversions/N8/source.srm",
+        _D05,
+        f"{_DENADORO}/ds-agent/d06/frozen/arris-pre-guardian.sav#1",
+    ),
+}
+
+
+def _crossing_writes(plan: ConversionPlan) -> set[int]:
+    return {
+        offset
+        for write in plan.writes
+        if write.planner in ("story_history", "story_crossing")
+        for offset in range(write.offset, write.offset + write.length)
+    }
+
+
+@pytest.mark.parametrize("case_id", sorted(_CROSSINGS))
+def test_stage_2a_crossing_reproduces_the_whole_slot_simulation(case_id: str) -> None:
+    """Anchor, then return the native play: writes and every slot difference from the native
+    counterpart match the plan's simulation, region by region."""
+
+    origin, other_start, played, template, native = _CROSSINGS[case_id]
+    case = _SIMULATIONS[case_id]
+    _, _, export = _convert(origin, other_start, profiles=_CROSSING_PROFILES)
+    assert export is not None
+
+    plan, output, _ = _convert(played, template, export, profiles=_CROSSING_PROFILES)
+
+    assert not _story_error(plan)  # N8 (0x34) also passes the window
+    assert not plan.losses
+    assert _crossing_writes(plan) == {
+        int(str(item["offset"]), 16) + step
+        for item in cast(list[dict[str, object]], case["crossing_writes"])
+        for step in range(cast(int, item["len"]))
+    }
+    assert output is not None
+    native_format, native_slot = _slot(native)
+    slots = snes.extract_slots(output) if native_format == "snes-raw" else ds.extract_slots(output)
+    returned = slots[0].data
+    differing = [i for i, (a, b) in enumerate(zip(returned, native_slot, strict=True)) if a != b]
+    rows = [
+        (int(str(row["first"]), 16), int(str(row["last"]), 16), cast(int, row["bytes"]))
+        for row in cast(list[dict[str, object]], case["differences_vs_native"])
+    ]
+    assert len(differing) == sum(count for _, _, count in rows)
+    for first, last, count in rows:
+        assert sum(first <= offset <= last for offset in differing) == count
+
+
+def test_stage_2a_rejects_the_robo_join_return() -> None:
+    """d05 -> d10 crosses into stage 2b: counter 0x3C and a new roster."""
+
+    _, _, export = _convert(_S03, _D05, profiles=_CROSSING_PROFILES)
+    assert export is not None
+
+    plan, _, _ = _convert(
+        f"{_DENADORO}/ds-agent/d10/frozen/robo-joined.sav",
+        _S2300_ALL,
+        export,
+        dry_run=True,
+        profiles=_CROSSING_PROFILES,
+    )
+
+    error = _story_error(plan)
+    assert "outside the stage-2a window: source counter 0x3C is not a window value" in error
+    assert "outside stage 2a: roster, joined mask" in error
     assert _story_writes(plan) == []

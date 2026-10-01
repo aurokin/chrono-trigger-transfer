@@ -276,6 +276,33 @@ CHRONO_TRIGGER_SNES_STORY_HISTORY_EXPERIMENTAL = replace(
 )
 
 
+CHRONO_TRIGGER_DS_STORY_CROSSING_EXPERIMENTAL = replace(
+    CHRONO_TRIGGER_DS_STORY_HISTORY_EXPERIMENTAL,
+    profile_id="chrono_trigger.ds.story_crossing_experimental",
+    write_enabled_field_groups=(
+        CHRONO_TRIGGER_DS_STORY_HISTORY_EXPERIMENTAL.write_enabled_field_groups
+        | {"story_crossing"}
+    ),
+    description=(
+        "Experimental story crossing, stage 2a: story history plus the Bike Key boundary of "
+        "the 2300 A.D. window. On a return with its story sidecar, carries the story counter "
+        "(0x33, 0x34, 0x37 only), the admitted Arris Dome bits, the Bike Key gain and the "
+        "world-map location. Every save must be a 2300 A.D. world save in that window; the "
+        "roster and joined mask stay target-owned. Gameplay acceptance pending."
+    ),
+)
+
+CHRONO_TRIGGER_SNES_STORY_CROSSING_EXPERIMENTAL = replace(
+    CHRONO_TRIGGER_SNES_STORY_HISTORY_EXPERIMENTAL,
+    profile_id="chrono_trigger.snes.story_crossing_experimental",
+    write_enabled_field_groups=(
+        CHRONO_TRIGGER_SNES_STORY_HISTORY_EXPERIMENTAL.write_enabled_field_groups
+        | {"story_crossing"}
+    ),
+    description=CHRONO_TRIGGER_DS_STORY_CROSSING_EXPERIMENTAL.description,
+)
+
+
 def default_profiles() -> tuple[CapabilityProfile, ...]:
     """Return the built-in capability profiles shipped by the package."""
 
@@ -290,6 +317,7 @@ def default_profiles() -> tuple[CapabilityProfile, ...]:
         CHRONO_TRIGGER_DS_SILVER_POINTS_EXPERIMENTAL,
         CHRONO_TRIGGER_DS_HOUSEHOLD_EXPERIMENTAL,
         CHRONO_TRIGGER_DS_STORY_HISTORY_EXPERIMENTAL,
+        CHRONO_TRIGGER_DS_STORY_CROSSING_EXPERIMENTAL,
         CHRONO_TRIGGER_SNES_DEFAULT,
         CHRONO_TRIGGER_SNES_SAFE_V1,
         CHRONO_TRIGGER_SNES_SOURCE_INVENTORY,
@@ -299,5 +327,6 @@ def default_profiles() -> tuple[CapabilityProfile, ...]:
         CHRONO_TRIGGER_SNES_SILVER_POINTS_EXPERIMENTAL,
         CHRONO_TRIGGER_SNES_HOUSEHOLD_EXPERIMENTAL,
         CHRONO_TRIGGER_SNES_STORY_HISTORY_EXPERIMENTAL,
+        CHRONO_TRIGGER_SNES_STORY_CROSSING_EXPERIMENTAL,
         CHRONO_TRIGGER_SNES_REPORT_V1,
     )

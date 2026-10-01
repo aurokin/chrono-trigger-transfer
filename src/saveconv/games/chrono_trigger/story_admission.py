@@ -5,7 +5,9 @@ mask, merge type, class, admission state and the values native census saves
 held under that mask. Census evidence only nominates an entry. Version 2 (stage
 1a, docs/research/story-stage1-plan.md) admits ten chest bits and the four Truce
 Inn NPC flags ``0x144&04/08/10/20``; the inferred prison bytes ``0x190``,
-``0x191`` and ``0x199`` stay held.
+``0x191`` and ``0x199`` stay held. Version 3 (stage 2a,
+docs/research/story-stage2-plan.md) also admits the story counter ``0x000`` and
+the Arris Dome masks ``0x0A4&01/20/40`` and ``0x0EC&01/20/40``.
 """
 
 from __future__ import annotations
@@ -115,12 +117,17 @@ class AdmissionTable:
                 covered |= entry.mask
         return bits & ~covered == 0
 
-    def admitted_bits(self, index: int) -> int:
-        """Return the union of admitted masks at event ``index`` (0 when none is admitted)."""
+    def admitted_bits(self, index: int, merge: Merge | None = None) -> int:
+        """Return the union of admitted masks at event ``index`` (0 when none is admitted),
+        limited to entries of one ``merge`` type when given."""
 
         bits = 0
         for entry in self.entries:
-            if entry.index == index and entry.admission == "admitted":
+            if (
+                entry.index == index
+                and entry.admission == "admitted"
+                and merge in (None, entry.merge)
+            ):
                 bits |= entry.mask
         return bits
 

@@ -92,11 +92,16 @@ Not advertised:
   party.
 - `snes.safe_v1` is a no-write scaffold.
 - `snes.report_v1` is the write-free report profile.
+- `ds.story_crossing_experimental` / `snes.story_crossing_experimental` (story
+  transport stage 2a: the Bike Key boundary in the 2300 A.D. window) are
+  implemented but unplayed; they stay unadvertised until their
+  [gameplay gate](../research/story-stage2-plan.md#gameplay-gate-2a) passes.
 
 ## Excluded boundaries
 
-- General story, key, event and location transport; whole event-buffer copies;
-  arbitrary roster, chapter or map writes.
+- General story, key, event and location transport (beyond the unadvertised
+  stage 2a crossing); whole event-buffer copies; arbitrary roster, chapter or map
+  writes.
 - Saves that merely share a chapter, map or story counter with an admitted family.
 - Later recruitment and travel; story and event transport across the prison
   escape and future eras (player state is covered only at the recorded 2300 A.D.

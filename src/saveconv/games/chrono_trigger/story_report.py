@@ -4,7 +4,9 @@ Implements the report of docs/research/story-transport-design.md. It reads the
 source and template slots and, when a bound sidecar carries one, the recorded
 story ancestor. It never adds a plan write. Default profiles report stage 0 with
 ``writes`` ``"none (stage 0)"``; story_history profiles report stage ``"1a"``
-and list the writes their planner added (docs/research/story-stage1-plan.md).
+and list the writes their planner added (docs/research/story-stage1-plan.md);
+story_crossing profiles report stage ``"2a"`` and also list the key and location
+writes (docs/research/story-stage2-plan.md).
 
 - The **join** (first hop) asks whether source and template are story-equivalent:
   equal events outside admitted history and pickup entries, equal roster, joined
@@ -21,6 +23,7 @@ from collections.abc import Sequence
 from typing import Final, Literal, TypedDict
 
 from saveconv.core.plans.conversion_plan import PatchWrite
+from saveconv.core.policies.capability_profiles import CapabilityProfile
 from saveconv.core.sidecars.document import SidecarStory, UnreadableSidecarStory
 from saveconv.games.chrono_trigger.story_admission import (
     AdmissionTable,
@@ -40,9 +43,11 @@ from saveconv.games.chrono_trigger.story_state import (
     world_save_problems,
 )
 
-type StoryStage = Literal[0, "1a"]
+type StoryStage = Literal[0, "1a", "2a"]
 
 STAGE_WRITES: Final[str] = "none (stage 0)"
+# Planners whose writes the report lists: story-history event bytes and stage-2a crossings.
+STORY_PLANNERS: Final[tuple[str, ...]] = ("story_history", "story_crossing")
 _STORY_COUNTER: Final[int] = 0x000
 
 
@@ -117,7 +122,10 @@ class DeltaPayload(TypedDict):
 
 
 class StoryWritePayload(TypedDict):
-    index: str
+    field: str
+    offset: str
+    # Event index of a story_history write; None for crossing key and location writes.
+    index: str | None
     template: str
     written: str
 
@@ -381,6 +389,14 @@ def compute_delta(
     }
 
 
+def story_stage(profile: CapabilityProfile) -> StoryStage:
+    """The story stage a profile reports: 2a for crossing, 1a for story history, else 0."""
+
+    if profile.can_write("story_crossing"):
+        return "2a"
+    return "1a" if profile.can_write("story_history") else 0
+
+
 def _written(
     writes: Sequence[PatchWrite], template_slot: bytes, template_format: StoryFormat
 ) -> list[StoryWritePayload]:
@@ -388,12 +404,17 @@ def _written(
     payload: list[StoryWritePayload] = []
     for write in writes:
         value = write.value_preview
-        assert isinstance(value, int)  # story_history writes are u8 event bytes
+        assert isinstance(value, int)  # story writes are u8 or u16le integers
+        end = write.offset + write.length
+        digits = 2 * write.length
+        current = int.from_bytes(template_slot[write.offset : end], "little")
         payload.append(
             {
-                "index": _event(write.offset - base),
-                "template": _byte(template_slot[write.offset]),
-                "written": _byte(value),
+                "field": write.field,
+                "offset": f"0x{write.offset:03X}",
+                "index": _event(write.offset - base) if write.planner == "story_history" else None,
+                "template": f"0x{current:0{digits}X}",
+                "written": f"0x{value:0{digits}X}",
             }
         )
     return payload
@@ -411,8 +432,8 @@ def build_story_report(
 ) -> StoryReportPayload:
     """Build the ``story`` section for one conversion.
 
-    ``writes`` are the plan's ``story_history`` writes; they are listed only at
-    stage ``"1a"``.
+    ``writes`` are the plan's story writes (``STORY_PLANNERS``); they are listed
+    from stage ``"1a"`` on.
     """
 
     table = load_admission_table()

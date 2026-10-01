@@ -818,7 +818,8 @@
       ],
       "qualifications": [
         "One window and one boundary (the Bike Key); Robo's join, the Factory and later eras are outside it.",
-        "The Seed world save at counter 0x35 and later counters reject.",
+        "The Seed world save at counter 0x35 and counters outside the crossing windows reject; a hop that mixes windows rejects.",
+        "The same profiles also implement the stage 2c window (Heckran to Zombor, counters 0x51/0x57/0x5A across the 1000 A.D. to 600 A.D. era change, docs/research/story-stage2c-plan.md). It is unplayed until its gameplay gate passes and is not part of this scenario; its route bans (a skipped Gold Helm, an inn rest, Guardia Kitchen chest 31) reject, with an earlier world save or a default profile as the fallback.",
         "Cannot be combined with checkpoint, cat/candy, Silver Points or household profiles."
       ],
       "evidence": {

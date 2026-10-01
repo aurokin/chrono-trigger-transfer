@@ -7,7 +7,11 @@ held under that mask. Census evidence only nominates an entry. Version 2 (stage
 Inn NPC flags ``0x144&04/08/10/20``; the inferred prison bytes ``0x190``,
 ``0x191`` and ``0x199`` stay held. Version 3 (stage 2a,
 docs/research/story-stage2-plan.md) also admits the story counter ``0x000`` and
-the Arris Dome masks ``0x0A4&01/20/40`` and ``0x0EC&01/20/40``.
+the Arris Dome masks ``0x0A4&01/20/40`` and ``0x0EC&01/20/40``. Version 4 (stage
+2c, docs/research/story-stage2c-plan.md) adds the counter values ``0x51``,
+``0x57`` and ``0x5A`` and the bitfields ``0x0A6&01``, ``0x0A9&1E``, ``0x19A&01``
+and ``0x19A&06``. The table holds admission and evidence only; which window may
+change a story entry is set by the window list in ``planners/story_crossing.py``.
 """
 
 from __future__ import annotations

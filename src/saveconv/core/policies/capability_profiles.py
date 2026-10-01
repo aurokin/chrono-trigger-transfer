@@ -284,11 +284,15 @@ CHRONO_TRIGGER_DS_STORY_CROSSING_EXPERIMENTAL = replace(
         | {"story_crossing"}
     ),
     description=(
-        "Experimental story crossing, stage 2a: story history plus the Bike Key boundary of "
-        "the 2300 A.D. window. On a return with its story sidecar, carries the story counter "
-        "(0x33, 0x34, 0x37 only), the admitted Arris Dome bits, the Bike Key gain and the "
-        "world-map location. Every save must be a 2300 A.D. world save in that window; the "
-        "roster and joined mask stay target-owned. Gameplay acceptance pending."
+        "Experimental story crossing, stages 2a and 2c: story history plus two windows. "
+        "2a is the Bike Key boundary of the 2300 A.D. window (counter 0x33, 0x34, 0x37 on "
+        "the 2300 A.D. map): a return with its story sidecar carries the counter, the "
+        "admitted Arris Dome bits, the Bike Key gain and the world-map location. 2c is "
+        "Heckran to Zombor (counter 0x51 on the 1000 A.D. map, 0x57 and 0x5A on the "
+        "600 A.D. map): a return carries the counter, the Truce Canyon pillar, Jerky chain "
+        "and Zenan Bridge bits and the location, which may change the era; no key moves. "
+        "Every save of a hop must be a world save in one window; the roster and joined mask "
+        "stay target-owned. Gameplay acceptance pending."
     ),
 )
 

@@ -5,8 +5,9 @@ source and template slots and, when a bound sidecar carries one, the recorded
 story ancestor. It never adds a plan write. Default profiles report stage 0 with
 ``writes`` ``"none (stage 0)"``; story_history profiles report stage ``"1a"``
 and list the writes their planner added (docs/research/story-stage1-plan.md);
-story_crossing profiles report stage ``"2a"`` and also list the key and location
-writes (docs/research/story-stage2-plan.md).
+story_crossing profiles report stage ``"2c"`` (the 2a and 2c windows,
+docs/research/story-stage2-plan.md and docs/research/story-stage2c-plan.md) and
+also list the key and location writes.
 
 - The **join** (first hop) asks whether source and template are story-equivalent:
   equal events outside admitted history and pickup entries, equal roster, joined
@@ -43,10 +44,10 @@ from saveconv.games.chrono_trigger.story_state import (
     world_save_problems,
 )
 
-type StoryStage = Literal[0, "1a", "2a"]
+type StoryStage = Literal[0, "1a", "2a", "2c"]
 
 STAGE_WRITES: Final[str] = "none (stage 0)"
-# Planners whose writes the report lists: story-history event bytes and stage-2a crossings.
+# Planners whose writes the report lists: story-history event bytes and crossing writes.
 STORY_PLANNERS: Final[tuple[str, ...]] = ("story_history", "story_crossing")
 _STORY_COUNTER: Final[int] = 0x000
 
@@ -393,10 +394,11 @@ def compute_delta(
 
 
 def story_stage(profile: CapabilityProfile) -> StoryStage:
-    """The story stage a profile reports: 2a for crossing, 1a for story history, else 0."""
+    """The story stage a profile reports: 2c for crossing (its windows are 2a and 2c), 1a
+    for story history, else 0."""
 
     if profile.can_write("story_crossing"):
-        return "2a"
+        return "2c"
     return "1a" if profile.can_write("story_history") else 0
 
 

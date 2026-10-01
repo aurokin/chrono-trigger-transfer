@@ -449,7 +449,7 @@ class SnesToDsDirection:
         return trip; each entry is restored only into an existing planned write.
         ``sidecar_story`` from the same sidecar feeds the ``story`` report section
         and, for story_history profiles only, the story-history delta planner
-        (with the stage-2a crossing for story_crossing profiles).
+        (with the stage-2a and 2c crossings for story_crossing profiles).
         """
 
         source_ir = _load_source_ir(self._snes_adapter, source_bytes, source_slot)

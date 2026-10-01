@@ -214,14 +214,14 @@ def test_packaged_table_has_one_pickup_entry_per_chest_at_its_rule_bit() -> None
         if "chest_index" in entry
     }
 
-    assert (document["version"], _TABLE.version) == (3, 3)
+    assert (document["version"], _TABLE.version) == (4, 4)
     assert sorted(chests) == list(range(249))
     for chest, (index, mask) in chests.items():
         assert (index, mask) == (1 + (chest >> 3), 1 << (chest & 7))
         assert {entry.entry_class for entry in _TABLE.covering(index, mask)} == {"pickup"}
 
 
-def test_packaged_table_admits_exactly_the_stage_1a_and_2a_entries() -> None:
+def test_packaged_table_admits_exactly_the_stage_1a_2a_and_2c_entries() -> None:
     admitted = {
         (entry.index, entry.mask, entry.merge)
         for entry in _TABLE.entries
@@ -237,15 +237,22 @@ def test_packaged_table_admits_exactly_the_stage_1a_and_2a_entries() -> None:
         (0x0EC, 0x20, "bitfield"),
         (0x0EC, 0x40, "bitfield"),
     }
+    story_2c = {
+        (0x0A6, 0x01, "bitfield"),
+        (0x0A9, 0x1E, "bitfield"),
+        (0x19A, 0x01, "bitfield"),
+        (0x19A, 0x06, "bitfield"),
+    }
 
     assert (
         admitted
         == {(1 + (chest >> 3), 1 << (chest & 7), "bitfield") for chest in chests}
         | {(0x144, mask, "bitfield") for mask in (0x04, 0x08, 0x10, 0x20)}
         | story_2a
+        | story_2c
     )
     (counter,) = _TABLE.covering(0x000, 0xFF)
-    assert counter.observed == {0x33, 0x34, 0x37}
+    assert counter.observed == {0x33, 0x34, 0x37, 0x51, 0x57, 0x5A}
     assert _TABLE.admitted_bits(0x004) == 0x51
     assert _TABLE.admitted_bits(0x144) == 0x3C
     assert _TABLE.admitted_bits(0x054) == 0
@@ -266,7 +273,18 @@ def test_packaged_table_admits_exactly_the_stage_1a_and_2a_entries() -> None:
         (0x148, 0x0F),
         (0x150, 0x0F),
         (0x154, 0x0F),
+        (0x004, 0x80),
+        (0x166, 0x7D),
     } <= nominated
+
+
+def test_packaged_table_admits_the_2c_story_bits_as_one_entry_per_chain() -> None:
+    """Version 4: a partial Jerky chain is a value never observed, not an admitted change."""
+
+    assert {entry.entry_class for entry in _TABLE.covering(0x0A9, 0x1E)} == {"story"}
+    assert _TABLE.change_verdict(0x0A9, 0x00, 0x1E)[0] == "admitted"
+    assert _TABLE.change_verdict(0x0A9, 0x00, 0x0E)[0] == "value_not_observed"
+    assert _TABLE.admitted_bits(0x19A, "bitfield") == 0x07
 
 
 def test_packaged_table_entries_never_overlap_and_hold_prison_bytes() -> None:

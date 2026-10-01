@@ -20,7 +20,7 @@ contains no separate active work queue.
 | Meanings of DS-only bytes lost across SNES legs, and whether to carry them | [DS-only state](ds-only-state.md) | Static and save evidence from one chain; recommends an OR merge, nothing implemented |
 | Stage-2 prerequisite: what the undecoded SNES/DS tails and DS `0x2138`/`0x2166` are, and whether story transport must carry them | [Story stage 2 prerequisites](story-stage2-prereqs.md) | Static decode plus native saves; per-region verdicts, nothing implemented |
 | Stage-2 story plan: stage 2a (Bike Key boundary) entries, guards, code and gate, and stage 2b (Robo, Factory) open items | [Story stage 2 plan](story-stage2-plan.md) | Offline plan with both-ROM traces and whole-slot simulations; nothing implemented |
-| Stage-2c story plan: Heckran → Zenan Bridge → Zombor across the 1000 → 600 A.D. era change, the window-list guards, the `0x1EC` exclusion and its gate | [Story stage 2c plan](story-stage2c-plan.md) | Offline plan with both-ROM traces and whole-slot simulations; nothing implemented; waits for the 2a gate and the separate `0x1EC` change S0 |
+| Stage-2c story plan: Heckran → Zenan Bridge → Zombor across the 1000 → 600 A.D. era change, the window-list guards, the `0x1EC` exclusion and its gate | [Story stage 2c plan](story-stage2c-plan.md) | Offline plan with both-ROM traces and whole-slot simulations; change S0 and the 2c window are implemented (unadvertised); its gameplay gate, which follows the 2a gate, has not run |
 | The origin of an old progression hypothesis | [DS/Steam gate alignment](ds-steam-gate-alignment.md) | Historical correlation; DS `0x0D41` now has joined-mask evidence |
 
 Current character interpretation lives in

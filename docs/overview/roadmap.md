@@ -21,9 +21,10 @@ It follows the completed early-party and permanent-strength blocks. Choose its
 exact behavior, native starting saves and stopping point before running it.
 Naturally acquired HP accessories are deferred: the only ordinary earring chests
 are at Denadoro Mountains (600 A.D.) and the Arris Dome sealed room (2300 A.D.).
-Both native campaigns have reached the Silver Earring. The HP-accessory block's
-SNES native control passed; the DS control, conversions and returns are in
-progress. New runtime
+Both native campaigns reached the Silver Earring, and the HP-accessory block is
+complete on native controls, both direct conversions and both actual returns
+([validation](../implementation/hp-accessory-validation.md)). The Gold Earring,
+other wearers and near-cap bases remain open. New runtime
 work uses the [runtime harness](../implementation/runtime-harness.md). The
 [character behavior matrix](../../data/character_behavior_matrix.json) retains
 all eleven families and their individual acceptance requirements; a small scenario

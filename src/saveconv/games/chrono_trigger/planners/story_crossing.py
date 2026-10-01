@@ -116,11 +116,19 @@ BIKE_KEY_AND_JOIN_BAN: Final[str] = (
     "(counter 0x37) first, then the join, or use a default profile"
 )
 SWAP_BAN: Final[str] = (
-    "a party change at counter 0x3C (a Proto Dome swap). Convert a world save made before "
-    "the swap, or use a default profile"
+    "a party change between two saves at counter 0x3C (a Proto Dome swap after a carried "
+    "join). Convert a world save made before the swap, or use a default profile"
 )
-_PROTO_DOME: Final[tuple[Pin, Pin]] = (
+# Below 0x3C Proto Dome is untouched; the race is unrun before the Bike Key and may be lost
+# (09) at 0x37.
+_BEFORE_BIKE_KEY: Final[tuple[Pin, ...]] = (
     Pin(0x148, 0x0F, (0x00,)),
+    Pin(0x150, 0x0C, (0x00,)),
+    Pin(0x154, 0x0F, (0x00,)),
+)
+_AFTER_BIKE_KEY: Final[tuple[Pin, ...]] = (
+    Pin(0x148, 0x0F, (0x00,)),
+    Pin(0x150, 0x0C, (0x00,)),
     Pin(0x154, 0x0F, (0x00, 0x09), RACE_BAN),
 )
 # The 2300 A.D. window: the Bike Key boundary (2a) through Robo's join at 0x3C (2b). Arris
@@ -139,7 +147,8 @@ WINDOW_2B: Final[Window] = Window(
     ds_bytes=_ds_bytes(0x06),
     bike_key_gain=True,
     pinned={
-        **dict.fromkeys((0x33, 0x34, 0x37), _PROTO_DOME),
+        **dict.fromkeys((0x33, 0x34), _BEFORE_BIKE_KEY),
+        0x37: _AFTER_BIKE_KEY,
         0x3C: (Pin(0x148, 0x0F, (0x0F,)), Pin(0x154, 0x0F, (0x09,), RACE_BAN)),
     },
     carried="Arris Dome, Proto Dome, Lab 32 race",
@@ -242,9 +251,10 @@ def stage_warning(event_bytes: int, window: Window) -> str:
             "0x3C) also takes the roster and joined mask (on DS also Robo's name-entry and "
             "Extras bits). Otherwise the roster and joined mask stay target-owned, as do the "
             "inn, fair and other events. Not supported in the 2b window: entering the Factory, "
-            "a Proto Dome swap after the join, meeting Johnny without racing or winning the "
-            "race, or the Bike Key and Robo's join in one conversion; convert a world "
-            "save made before them, or use a default profile."
+            "a Proto Dome swap between two 0x3C saves (a join whose source swapped to "
+            "another recorded roster before saving is supported), meeting Johnny without "
+            "racing or winning the race, or the Bike Key and Robo's join in one conversion; "
+            "convert a world save made before them, or use a default profile."
         )
     return (
         "Experimental story crossing, stage 2c (gameplay acceptance pending): "
@@ -787,7 +797,8 @@ class Layout(NamedTuple):
 _PRE_JOIN: Final[Layout] = Layout(
     frozenset((0x00, 0x01, 0x02)), frozenset((bytes.fromhex("81 82 80 80 80 80"),))
 )
-# Marle's reserve order is 82 01 after the join and 01 82 after a Proto Dome swap.
+# Marle's reserve order is 82 01 after the join and 01 82 after a Proto Dome swap; a
+# join whose source swapped before saving carries either recorded order.
 _MARLE_STAYS: Final[Layout] = Layout(
     frozenset((0x00, 0x02, 0x03)),
     frozenset((bytes.fromhex("82 01 80 80 80 80"), bytes.fromhex("01 82 80 80 80 80"))),
@@ -981,12 +992,14 @@ def join_plan(
     """
 
     fields = {write.field for write in plan.writes}
-    assert not any(write.planner == "party" for write in plan.writes)
+    if any(write.planner == "party" for write in plan.writes):
+        raise ValueError("Robo's join needs a party plan that wrote nothing")
     # R1: each newly active member's record travels with the guarded character writes.
-    assert all(
+    if not all(
         {f"canonical.characters.{name}.{field}" for field in CHARACTER_FIELDS} <= fields
         for name in set(_active_names(source)) - set(_active_names(template))
-    )
+    ):
+        raise ValueError("Robo's join needs complete character writes for every new member")
     target_format = template.format_id
     writes = [
         _write(

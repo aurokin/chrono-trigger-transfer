@@ -61,7 +61,8 @@ def _without_registry(writes: Sequence[PatchWrite]) -> tuple[PatchWrite, ...]:
     joined mask ``0x0D41`` is checked to be the 1-byte write the derivation reads."""
 
     joined = [w for w in writes if w.offset <= ds.JOINED_MASK_OFFSET < w.offset + w.length]
-    assert len(joined) <= 1 and all(write.length == 1 for write in joined), joined
+    if len(joined) > 1 or any(write.length != 1 for write in joined):
+        raise ValueError(f"the joined mask 0x0D41 takes at most one 1-byte write: {joined}")
     return tuple(write for write in writes if not write.field.startswith(_REGISTRY_FIELD))
 
 

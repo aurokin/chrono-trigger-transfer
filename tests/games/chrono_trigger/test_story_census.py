@@ -1148,19 +1148,38 @@ _PLAYER_STATE: dict[StoryFormat, tuple[range, ...]] = {
         range(0x21E8, 0x21EC),  # timer mirror
     ),
 }
-# DS-only state the plan leaves with the template (risk 2) and that differs between these
-# lineages: locals, scene bytes, the music request, the menu block (0xD6F), minimap, area
-# registry, the movie scalar 0x20AC, music history and the registry bytes of other members.
+# DS-only state the plan leaves with the template (risk 2), by documented region
+# (docs/research/ds-only-state.md): saved locals, the music request 0xD58, the name-entry
+# scratch 0xD6F, the area registry 0x209C..0x20AB, the movie scalar 0x20AC, the music
+# history 0x20B2..0x20BA and the registry bytes of other members.
 _DS_TEMPLATE_OWNED = (
     range(0x028, 0x228),
-    range(0x43C, 0x45C),
     range(0xD58, 0xD59),
-    range(0xD5C, 0xD7E),
-    range(0xD8A, 0x204A),
+    range(0xD6F, 0xD70),
     range(0x209C, 0x20AD),
     range(0x20B2, 0x20BE),
     range(0x20BF, 0x20CA),
 )
+# Known, unexplained differences, also left with the template: bytes the native play from
+# the template to its join changed. Minimap record 110 (0x12B7..0x12B9) changes across both
+# native DS joins (ds-lab32 -> DS-M, d09 -> d10); records 107-109 change with d09 -> d10's
+# Lab 32 play; 0x458/0x459 sit in the undecoded block before the character records. Which
+# maps the records bind is unverified.
+_DS_UNEXPLAINED: dict[str, frozenset[int]] = {
+    "snes-to-ds-marle": frozenset((0x459, 0x12B7, 0x12B8, 0x12B9)),
+    "snes-to-ds-lucca": frozenset(
+        (
+            0x458,
+            *range(0x1292, 0x1296),
+            *range(0x129C, 0x12A4),
+            0x12AA,
+            0x12AB,
+            0x12B7,
+            0x12B8,
+            0x12B9,
+        )
+    ),
+}
 
 
 def _simulated_join(source: str, ancestor: str, template: str) -> tuple[bytes, StoryRecord]:
@@ -1226,6 +1245,9 @@ def test_a_simulated_join_matches_the_native_join_in_every_join_byte(case_id: st
     unexplained = [
         f"0x{offset:X}"
         for offset, (a, b) in enumerate(zip(output, counterpart, strict=True))
-        if a != b and offset not in own_play and not any(offset in span for span in allowed)
+        if a != b
+        and offset not in own_play
+        and offset not in _DS_UNEXPLAINED.get(case_id, frozenset())
+        and not any(offset in span for span in allowed)
     ]
     assert unexplained == []

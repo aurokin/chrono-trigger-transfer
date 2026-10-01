@@ -29,7 +29,7 @@ from story_saves import (
     write_checked,
 )
 
-from saveconv.core.plans.conversion_plan import ConversionPlan, PlanIssue, PlanLoss
+from saveconv.core.plans.conversion_plan import ConversionPlan, PatchWrite, PlanIssue, PlanLoss
 from saveconv.core.policies.capability_profiles import (
     CHRONO_TRIGGER_DS_STORY_CROSSING_EXPERIMENTAL,
     CHRONO_TRIGGER_DS_STORY_HISTORY_EXPERIMENTAL,
@@ -67,6 +67,7 @@ from saveconv.games.chrono_trigger.planners.story_crossing import (
     SWAP_BAN,
     WINDOW_2B,
     WINDOW_2C,
+    join_plan,
     key_failure,
     report_stage,
     return_failures,
@@ -2023,6 +2024,30 @@ def test_s1_carries_chest_119_on_a_return_at_0x37(fmt: StoryFormat, crossing: bo
     write_checked(plan, template)
 
 
+@pytest.mark.parametrize("fmt", FORMATS)
+@pytest.mark.parametrize(
+    ("counter", "events", "expected"),
+    [
+        (0x34, {0x154: 0x09}, "source 0x154&0F is 0x09 at counter 0x34, not 0x00"),
+        (0x33, {0x154: 0x09}, "source 0x154&0F is 0x09 at counter 0x33, not 0x00"),
+        (0x37, {0x150: 0x04}, "source 0x150&0C is 0x04 at counter 0x37, not 0x00"),
+    ],
+)
+def test_proto_dome_and_the_race_are_pinned_below_the_join(
+    fmt: StoryFormat, counter: int, events: dict[int, int], expected: str
+) -> None:
+    """W11 below 0x3C: no race before the Bike Key, and no Proto Dome battle before the join."""
+
+    keys = _BIKE_KEY_PLAYED if counter == 0x37 else None
+    template = _window(fmt, TEMPLATE_SLOT, counter=counter, keys=keys)
+    source = _window(other(fmt), SOURCE_SLOT, events, counter=counter, keys=keys)
+    ancestor = _window(other(fmt), SOURCE_SLOT, counter=counter, keys=keys)
+
+    plan, _ = _return(fmt, source, ancestor=ancestor, template=template)
+
+    assert_rejected(plan, template, f"story bits and counter disagree: {expected}")
+
+
 # J7 and J8.
 
 _SOURCE_PRESERVES = {
@@ -2152,6 +2177,32 @@ def test_a_robo_gain_on_an_anchor_rejects(fmt: StoryFormat) -> None:
 
     assert_rejected(plan, template, _PLAYER, "not a first-hop pair: roster differs; joined differs")
     assert _membership_loss(plan).reason == MEMBERSHIP_REASON
+
+
+def test_join_plan_refuses_a_party_write_or_missing_character_writes() -> None:
+    """The join's invariants raise, even under ``python -O``: the party planner wrote nothing,
+    and every newly active member has a full set of guarded character writes (R1)."""
+
+    template = _before_join("ds-raw", TEMPLATE_SLOT)
+    source = _joined("snes-raw")
+    ordinary = _ordinary(source, template, _CROSSING["ds-raw"])
+    joined = extract_story_record(source.slot, source.fmt)
+    before = extract_story_record(template.slot, template.fmt)
+    party = PatchWrite("slot", "canonical.party.active[0]", 0xD38, 1, "u8", "party", 0)
+    no_robo = tuple(
+        w for w in ordinary.writes if not w.field.startswith("canonical.characters.Robo")
+    )
+
+    with pytest.raises(ValueError, match="party plan that wrote nothing"):
+        join_plan(
+            replace(ordinary, writes=(*ordinary.writes, party)),
+            joined,
+            before,
+            template.slot,
+            template.ir,
+        )
+    with pytest.raises(ValueError, match="complete character writes"):
+        join_plan(replace(ordinary, writes=no_robo), joined, before, template.slot, template.ir)
 
 
 def test_the_strip_needs_robo_in_for_the_member_who_stayed_behind() -> None:

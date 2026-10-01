@@ -883,8 +883,10 @@ Join rules (each refused conversion names its rule):
 
 Not supported in the 2b window (the conversion is refused):
 
-- a Proto Dome swap, or any other reserve or joined-mask change, after the join
-  (`a party change at counter 0x3C (a Proto Dome swap)`);
+- a Proto Dome swap, or any other reserve or joined-mask change, between two
+  saves at `0x3C` once a join was carried (`a party change between two saves at
+  counter 0x3C`). A join whose source swapped before saving is supported: the
+  swapped roster is a recorded layout and travels as it is;
 - meeting Johnny without racing, or winning the race
   (`Johnny's race was won or not run (0x154)`);
 - entering the Factory (`entering the Factory (0x058)`);

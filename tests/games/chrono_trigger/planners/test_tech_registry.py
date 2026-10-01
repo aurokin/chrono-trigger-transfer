@@ -149,7 +149,7 @@ def test_a_rerun_is_idempotent_and_takes_a_later_joined_write() -> None:
 def test_any_write_over_the_joined_mask_but_one_byte_raises(joined: tuple[PatchWrite, ...]) -> None:
     target, plan = _target(bytes(15), 0xE0)
 
-    with pytest.raises(AssertionError):
+    with pytest.raises(ValueError, match="at most one 1-byte write"):
         apply_tech_registry(replace(plan, writes=(*plan.writes, *joined)), target=target)
 
 

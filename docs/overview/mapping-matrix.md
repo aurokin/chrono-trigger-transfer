@@ -398,7 +398,7 @@ Robo's join: 2300 A.D. world saves (map `0x1F2`) at counter `0x33`, `0x34`,
 |---|---|---|---|
 | Story counter | event `0x000` (`0x603`) | event `0x000` (`0x228`) | Value from the source; `0x33`, `0x34`, `0x37`, `0x3C` only; never falls; `0x3C` only from an ancestor at `0x37` |
 | Arris Dome bits | `0x0A4&01/20/40`, `0x0EC&01/20/40` | same events | `&01` bits set-only; console toggles `0x0A4&20/40` are values |
-| Proto Dome and race | `0x148&0F`, `0x150&03` (who stayed: `01` Marle, `02` Lucca), `0x150&04/08` (battles), `0x154&0F` (race) | same events | Values, battles set-only; pinned per counter: `0x148` `00` below `0x3C` and `0F` at it, `0x150&03` set exactly at `0x3C`, `0x154` `00` or `09` below `0x3C` and `09` at it |
+| Proto Dome and race | `0x148&0F`, `0x150&03` (who stayed: `01` Marle, `02` Lucca), `0x150&04/08` (battles), `0x154&0F` (race) | same events | Values, battles set-only; pinned per counter: `0x148` and the battles `0x150&0C` `00` below `0x3C` (`0x148` `0F` at it), `0x150&03` set exactly at `0x3C`, `0x154` `00` at `0x33`/`0x34`, `00` or `09` at `0x37` and `09` at `0x3C` |
 | Roster | `0x580..0x588` | `0xD38..0xD40` | Join hop only (`0x37` to `0x3C`): copied from the source, which must hold a recorded layout (any active order; reserve `82 01` or `01 82` with Marle staying, `02 81` with Lucca staying); otherwise target-owned and equal to the ancestor's |
 | Joined mask | `0x5AF` | `0xD41` | Join hop only: `F8`; `E8` before `0x3C` on every save |
 | DS join bytes | none | `0xD5A`, `0x20AE` | Join hop only: template value OR `0x08` (Robo); DS tech registry re-derived with `F8` |
@@ -408,21 +408,23 @@ Robo's join: 2300 A.D. world saves (map `0x1F2`) at counter `0x33`, `0x34`,
 | DS world copies | none | `0x2052..0x2055` | Primary X×8, Y×8 |
 
 Outside Robo's join the roster and joined mask are never written and must
-equal the ancestor's; a reserve or joined change at `0x3C` (a Proto Dome swap)
-is refused, and the template's party must equal the ancestor's on every hop.
-The join's only stripped loss is the exact party-membership loss for Robo in
-and the stay-behind member out. Template-owned on a join: DS `0xD6F`, `0x20AC`
-and the item registry, and SNES `0x41..0x4E` of Robo's block (`FF` until his
-first SNES battle). Template-owned and guarded: the DS-only script block `0x2129..0x2178` and
+equal the ancestor's. A reserve or joined change between two `0x3C` saves (a
+Proto Dome swap after a carried join) is refused; a join whose source swapped
+before saving carries that recorded roster. The template's party must equal the
+ancestor's on every hop. The join's only stripped loss is the exact
+party-membership loss for Robo in and the stay-behind member out.
+Template-owned on a join: DS `0xD6F`, `0x20AC` and the item registry, and SNES
+`0x41..0x4E` of Robo's block (`FF` until his first SNES battle).
+Template-owned and guarded: the DS-only script block `0x2129..0x2178` and
 `0x43A`/`0x43B` (must hold the window value), event `0x1E0` (equal on every save
 and in the tech plan), SNES `0x803..0x815`, music, battle cursor, DS locals,
 minimap and registries. The Bike Key must be held exactly from counter `0x37`
 on, and the Seed never, on the source, template and planned output. The only
 player loss a crossing removes is the Bike Key loss its write replaces, plus
 the membership loss on a join. Route bans (entering the Factory, a Proto Dome
-swap, meeting Johnny without racing or winning the race, the Bike Key and the
-join in one conversion) are refused as `not supported in the 2b
-window` with the fallback to an earlier world save or a default profile. The
+swap between two `0x3C` saves, meeting Johnny without racing or winning the
+race, the Bike Key and the join in one conversion) are refused as `not
+supported in the 2b window` with the fallback to an earlier world save or a default profile. The
 stage 2a gameplay gate passed in both directions
 ([validation](../implementation/story-crossing-validation.md)); the 2b gate has
 not run.

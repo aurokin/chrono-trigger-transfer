@@ -484,22 +484,61 @@ def mask_token(mask: int, frames: int) -> str:
     return f"{'+'.join(names) if names else 'none'}:{frames}"
 
 
+def _gap_token(
+    row: dict[str, object], last_after: int | None, started: dict[str, object] | None
+) -> str | None:
+    """Return the token of an interrupted step that explains a frame gap, or raise.
+
+    ``step`` logs a ``step-start`` before sending; a process killed after sending
+    leaves the core advanced with no completion record. Such a gap is replayable only
+    when it equals the frames of the unmatched start at the gap's beginning.
+    """
+    before = row.get("frame_before")
+    if last_after is None or not isinstance(before, int) or before == last_after:
+        return None
+    if (
+        started is not None
+        and started.get("frame_before") == last_after
+        and started.get("frames") == before - last_after
+    ):
+        return mask_token(cast(int, started["mask"]), cast(int, started["frames"]))
+    raise ValueError(f"unlogged advance of {before - last_after} frames before frame {before}")
+
+
 def recorded_steps(path: Path) -> list[str]:
     """Return the completed frame-exact steps of a harness or earlier step log as tokens.
 
     Accepts harness ``actions.jsonl`` step records and earlier logs whose rows carry
     ``mask``/``frames`` at the top level or under ``result``. Failed steps and
-    non-step records (screenshots, captures, launches) are skipped.
+    non-step records (screenshots, captures, launches) are skipped. A frame gap
+    between consecutive harness steps is filled from the interrupted ``step-start``
+    that explains it; any other gap raises rather than replaying out of sync.
     """
     tokens: list[str] = []
+    last_after: int | None = None
+    started: dict[str, object] | None = None
     for line in path.read_text().splitlines():
         row = cast(dict[str, object], json.loads(line))
-        if row.get("event", "step") != "step" or "error" in row:
+        event = row.get("event", "step")
+        if event == "step-start":
+            # Keep the first start after a completion: a later one cannot explain the gap.
+            started = started or row
             continue
+        if event != "step":
+            continue
+        if "error" in row:
+            started = None
+            continue
+        interrupted = _gap_token(row, last_after, started)
+        if interrupted is not None:
+            tokens.append(interrupted)
         source = cast(dict[str, object], row.get("result", row))
         mask, frames = source.get("mask"), source.get("frames")
         if isinstance(mask, int) and isinstance(frames, int):
             tokens.append(mask_token(mask, frames))
+        after = row.get("frame_after")
+        last_after = after if isinstance(after, int) else None
+        started = None
     return tokens
 
 
@@ -535,6 +574,8 @@ def step(session: Session, token: str, *, timeout: float = 120.0) -> dict[str, o
         "frames": frames,
         "frame_before": before,
     }
+    # Logged before sending, so a step interrupted after the core advanced stays replayable.
+    append_record(session.actions, {**record, "event": "step-start"})
     try:
         result = client.step(mask, frames, timeout=timeout)
     except RuntimeControlError as error:

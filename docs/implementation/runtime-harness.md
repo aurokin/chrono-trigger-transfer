@@ -170,6 +170,16 @@ capture point rather than assuming a replay stayed aligned. An
 in-game save that the route attempted but the game did not perform is refused
 by `freeze`. Wall-clock-timed inputs from older logs cannot be replayed exactly.
 
+`step` writes a `step-start` record before sending each input and a `step`
+record once the core has advanced. A process killed in between used to leave
+the core ahead of the log: one October 1 route lost a 10-frame step that way, and
+its replay ended in the wrong room. `rt replay` now fills such a gap from the
+unmatched `step-start` when the gap equals its frames, and otherwise refuses with
+"unlogged advance of N frames" instead of replaying out of sync. Logs written
+before this change carry no `step-start`, so a gap in them stops the replay;
+insert the missing step by hand only after confirming it reproduces the recorded
+save.
+
 ## Evidence guarantees
 
 - **Isolation.** Every directory setting points inside the session, and bundled

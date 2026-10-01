@@ -283,7 +283,9 @@ def test_step_logs_exact_frames_and_failures(
     with pytest.raises(RuntimeControlError, match="timed out"):
         rs.step(session, "b:1")
     logged = [json.loads(line) for line in session.actions.read_text().splitlines()]
-    assert [entry.get("error") for entry in logged] == [None, None, "timed out"]
+    steps = [entry for entry in logged if entry["event"] == "step"]
+    assert [entry.get("error") for entry in steps] == [None, None, "timed out"]
+    assert [entry["event"] for entry in logged[:2]] == ["step-start", "step"]
 
 
 def test_screenshot_returns_the_new_complete_png(
@@ -398,6 +400,48 @@ def test_recorded_steps_accepts_harness_and_earlier_logs(tmp_path: Path) -> None
     assert rs.mask_token(0, 30) == "none:30"
     with pytest.raises(ValueError, match="outside the known buttons"):
         rs.mask_token(0x8000, 1)
+
+
+def _write_log(path: Path, rows: list[dict[str, object]]) -> Path:
+    path.write_text("".join(json.dumps(row) + "\n" for row in rows))
+    return path
+
+
+def test_recorded_steps_fill_a_gap_from_an_interrupted_step(tmp_path: Path) -> None:
+    def start(token: str, mask: int, frames: int, before: int) -> dict[str, object]:
+        return {
+            "event": "step-start",
+            "token": token,
+            "mask": mask,
+            "frames": frames,
+            "frame_before": before,
+        }
+
+    def done(token: str, mask: int, frames: int, before: int) -> dict[str, object]:
+        return {
+            **start(token, mask, frames, before),
+            "event": "step",
+            "frame_after": before + frames,
+        }
+
+    # The a:10 step was sent, then its process died before logging completion.
+    log = _write_log(
+        tmp_path / "interrupted.jsonl",
+        [
+            start("none:4", 0, 4, 0),
+            done("none:4", 0, 4, 0),
+            start("a:10", 256, 10, 4),
+            start("up:2", 16, 2, 14),
+            done("up:2", 16, 2, 14),
+        ],
+    )
+    assert rs.recorded_steps(log) == ["none:4", "a:10", "up:2"]
+    # A gap no interrupted step explains must not replay silently out of sync.
+    unexplained = _write_log(
+        tmp_path / "gap.jsonl", [done("none:4", 0, 4, 0), done("up:2", 16, 2, 14)]
+    )
+    with pytest.raises(ValueError, match="unlogged advance of 10 frames before frame 14"):
+        rs.recorded_steps(unexplained)
 
 
 def test_replay_steps_in_order_and_screenshots_inside_range(

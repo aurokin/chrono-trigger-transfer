@@ -267,7 +267,8 @@ def test_nav_walks_to_the_goal_with_logged_frame_exact_steps(
     result = walk.navigate(driver, (10, 1))
     assert result["result"] == "arrived" and result["tile"] == [10, 1]
     assert result["map"] == "0x10" and result["level"] == 1
-    logged = [json.loads(line)["token"] for line in session.actions.read_text().splitlines()]
+    rows = [json.loads(line) for line in session.actions.read_text().splitlines()]
+    logged = [row["token"] for row in rows if row["event"] == "step"]
     assert logged == result["inputs"]
     assert ("none:1" in logged) is ds
 

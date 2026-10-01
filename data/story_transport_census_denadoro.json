@@ -1,0 +1,6061 @@
+{
+ "version": 1,
+ "date": "2026-10-01",
+ "purpose": "Extension of data/story_transport_census.json from Arris Dome to the Denadoro Silver Earring, using the completed native SNES and DS campaigns. New findings only: pairs, chains, transitions and delta simulations that the base census does not hold, plus the DS-only script block, SNES 0x803..0x815 and the DS join bytes. Derived findings, hashes and paths only; no payloads. Not write authorization.",
+ "extends": "data/story_transport_census.json",
+ "doc": "docs/research/story-census-denadoro.md",
+ "sources": {
+  "snes_campaign": "data/native_campaign_snes_runtime_validation.json",
+  "ds_campaign": "data/native_campaign_ds_runtime_validation.json",
+  "prerequisites": "data/story_stage2_prereq_findings.json",
+  "stage2_evidence": "data/story_stage2_admission_evidence.json",
+  "snes_rom_sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9",
+  "ds_rom_sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5",
+  "map_labels": "mcred-chrono-trigger-save-editor location list (local-data/references; navigation labels only)"
+ },
+ "method": {
+  "same_as_base": "Decoders, offsets, event classes, pair/chain/transition comparison and delta simulation are those of the base census (method block there). Battle scratch 0x1EE is excluded from transitions and simulations as before.",
+  "additions": [
+   "Each save record carries its save type (primary map 0x1F0..0x1FF = world) and the world-save test, with the DS 0x2129 check narrowed to bit 7 as docs/research/story-stage2-prereqs.md recommends.",
+   "Region accounting splits out the DS-only script block 0x2129..0x2178, the DS join bytes 0xD5A..0xD5B and 0x20AE, the decoded battle cursor memory (SNES 0x816..0x833, DS 0x43C..0x459) and SNES 0x803..0x815.",
+   "New event meanings come from a both-ROM script access census with the ct021 decoders (traces.json, ignored) and the chest rule; each SEM entry names its evidence.",
+   "DS-only block derivability is tested against every distinct native DS slot in both censuses and every valid public-corpus DS slot."
+  ],
+  "builder": "local-data/runtime-probe/story-census-denadoro-20261001/build.py (ignored; needs the local saves, ROM extracts and reference checkout)."
+ },
+ "headline": {
+  "new_matched_boundaries": 9,
+  "pairs_examined": 10,
+  "event_bytes_differing_total": 95,
+  "event_bytes_differing_per_pair": {
+   "bikekey": 10,
+   "robo": 9,
+   "factory_b1": 13,
+   "eot_magic": 13,
+   "heckran_pre": 12,
+   "heckran": 11,
+   "zenan_pre": 9,
+   "zombor": 8,
+   "earring": 10
+  },
+  "class_counts": {
+   "b_history": 86,
+   "b_scene": 9
+  },
+  "distinct_differing_event_indices": 19,
+  "distinct_by_class": {
+   "b_history": [
+    "0x004",
+    "0x010",
+    "0x011",
+    "0x013",
+    "0x051",
+    "0x054",
+    "0x055",
+    "0x058",
+    "0x05C",
+    "0x0A4",
+    "0x150",
+    "0x166",
+    "0x168",
+    "0x16A",
+    "0x16C"
+   ],
+   "b_scene": [
+    "0x1CF",
+    "0x1EC",
+    "0x1ED",
+    "0x1EE"
+   ]
+  },
+  "distinct_indices_new_to_census": [
+   "0x010",
+   "0x011",
+   "0x013",
+   "0x058",
+   "0x05C",
+   "0x0A4",
+   "0x150",
+   "0x1CF",
+   "0x1EC",
+   "0x1ED"
+  ],
+  "a_platform_encoding_in_event_buffer": 0,
+  "roster_joined_keys_equal_all_pairs": false,
+  "roster_differs_in": [
+   "robo",
+   "factory_b1",
+   "factory_grind"
+  ],
+  "joined_and_keys_equal_all_pairs": true,
+  "shared_transitions": 10,
+  "shared_transitions_identical_excluding_scratch": 2,
+  "shared_transitions_identical_after_history_and_scene": 10,
+  "delta_simulation_exact_bytewise": "5 of 20",
+  "consecutive_boundary_event_changes": {
+   "snes": [
+    "arris_pre_guardian->bikekey: 6 (5 excl. 0x1EE)",
+    "bikekey->robo: 8 (7 excl. 0x1EE)",
+    "robo->factory_b1: 5 (4 excl. 0x1EE)",
+    "factory_b1->factory_grind: 0 (0 excl. 0x1EE)",
+    "factory_grind->eot_no_magic: 5 (4 excl. 0x1EE)",
+    "eot_no_magic->eot_magic: 3 (3 excl. 0x1EE)",
+    "eot_magic->heckran_pre: 8 (7 excl. 0x1EE)",
+    "heckran_pre->heckran: 4 (3 excl. 0x1EE)",
+    "heckran->zenan_pre: 9 (8 excl. 0x1EE)",
+    "zenan_pre->zombor: 3 (2 excl. 0x1EE)",
+    "zombor->earring: 5 (4 excl. 0x1EE)"
+   ],
+   "ds": [
+    "arris_pre_guardian->bikekey: 6 (5 excl. 0x1EE)",
+    "bikekey->robo: 6 (5 excl. 0x1EE)",
+    "robo->factory_b1: 3 (2 excl. 0x1EE)",
+    "factory_b1->factory_grind: 6 (5 excl. 0x1EE)",
+    "factory_grind->eot_magic: 8 (7 excl. 0x1EE)",
+    "eot_magic->heckran_pre: 8 (8 excl. 0x1EE)",
+    "heckran_pre->heckran: 4 (3 excl. 0x1EE)",
+    "heckran->zenan_pre: 6 (5 excl. 0x1EE)",
+    "zenan_pre->zombor: 3 (2 excl. 0x1EE)",
+    "zombor->earring: 4 (3 excl. 0x1EE)"
+   ]
+  },
+  "ds_script_block_changes": [
+   "arris_pre_guardian->bikekey: {'0x2129': '0x80->0x00'}",
+   "robo->factory_b1: {'0x2129': '0x00->0x80'}",
+   "factory_grind->eot_magic: {'0x2138': '0x06->0x07'}",
+   "heckran_pre->heckran: {'0x2129': '0x80->0x00'}"
+  ],
+  "snes_0x803_0x815_changes": 0,
+  "world_save_test": {
+   "snes": {
+    "world_saves": 4,
+    "pass": 4
+   },
+   "ds": {
+    "world_saves": 6,
+    "pass": 6
+   }
+  },
+  "ds_only_event_indices_observed": []
+ },
+ "saves": {
+  "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s04/frozen/arris-pre-guardian.srm#1": {
+   "platform": "snes",
+   "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s04/frozen/arris-pre-guardian.srm",
+   "slot": 1,
+   "in_base_census": true,
+   "file_sha256": "a734a570184f65ba7548ddc66798b8e7a30490c3bebc66a113e85fec868b3d8e",
+   "slot_sha256": "c4bcf438449e4db397047dcf12f292858db32e67963734e605ba361b0071bc34",
+   "checksum_valid": true,
+   "events_sha256": "d73ef791b69f5cf2b14035056bd9c1d38775591eb42408326e2e596e54724425",
+   "story_counter": "0x34",
+   "save_type": "field",
+   "world_save_test": false,
+   "location": [
+    {
+     "map": "0x0D6",
+     "map_label": "Arris Dome",
+     "x": 38,
+     "y": 9,
+     "facing": 2
+    },
+    {
+     "map": "0x1F2",
+     "map_label": "Future",
+     "x": 56,
+     "y": 46,
+     "facing": 1
+    },
+    {
+     "map": "0x0D6",
+     "map_label": "Arris Dome",
+     "x": 50,
+     "y": 29,
+     "facing": 4
+    }
+   ],
+   "roster": "00 02 01 81 82 80 80 80 80",
+   "joined_mask": "0xE8",
+   "keys_ds_ids": [
+    "0x5007",
+    "0x5008"
+   ],
+   "save_count": 18,
+   "snes_0x803_0x815": "00 00 a0 00 a0 01 00 00 00 00 00 00 00 00 00 00 00 00 00"
+  },
+  "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s05/frozen/arris-bikekey.srm#1": {
+   "platform": "snes",
+   "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s05/frozen/arris-bikekey.srm",
+   "slot": 1,
+   "in_base_census": true,
+   "file_sha256": "f17f5495ed5543380fcd8cb0588fa4d329204563800315df05bdf882b74b08b3",
+   "slot_sha256": "d342ac5a99099ff0df105c742cf493cf8b64bf80f9b1c5ae7052bed18ee96988",
+   "checksum_valid": true,
+   "events_sha256": "d61b77f2000882c7ecbf1df4e3a3bfc8744c5bf2e794f5491a0731f46358c9f0",
+   "story_counter": "0x37",
+   "save_type": "field",
+   "world_save_test": false,
+   "location": [
+    {
+     "map": "0x0D6",
+     "map_label": "Arris Dome",
+     "x": 38,
+     "y": 9,
+     "facing": 2
+    },
+    {
+     "map": "0x0D8",
+     "map_label": "Arris Dome Auxiliary Console",
+     "x": 44,
+     "y": 40,
+     "facing": 1
+    },
+    {
+     "map": "0x0D6",
+     "map_label": "Arris Dome",
+     "x": 48,
+     "y": 13,
+     "facing": 0
+    }
+   ],
+   "roster": "00 02 01 81 82 80 80 80 80",
+   "joined_mask": "0xE8",
+   "keys_ds_ids": [
+    "0x5006",
+    "0x5007",
+    "0x5008"
+   ],
+   "save_count": 19,
+   "snes_0x803_0x815": "00 00 a0 00 a0 01 00 00 00 00 00 00 00 00 00 00 00 00 00"
+  },
+  "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s06/frozen/robo-joined.srm#1": {
+   "platform": "snes",
+   "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s06/frozen/robo-joined.srm",
+   "slot": 1,
+   "in_base_census": true,
+   "file_sha256": "1d3658766ab8daab26b22441d57522cb463fc63f16fac666b2aaefd921606b87",
+   "slot_sha256": "85dd43e821a2d67dfe45b968d57a76a1f83a29090b6ef8fda90035b172b8f657",
+   "checksum_valid": true,
+   "events_sha256": "1e5547230212322afc17b6c8d83e2d3a9ab8e20a89f886982cbacd2524d744f1",
+   "story_counter": "0x3C",
+   "save_type": "world",
+   "world_save_test": true,
+   "location": [
+    {
+     "map": "0x1F2",
+     "map_label": "Future",
+     "x": 114,
+     "y": 52,
+     "facing": 1
+    },
+    {
+     "map": "0x0E2",
+     "map_label": "Proto Dome",
+     "x": 61,
+     "y": 47,
+     "facing": 0
+    },
+    {
+     "map": "0x0E2",
+     "map_label": "Proto Dome",
+     "x": 56,
+     "y": 22,
+     "facing": 1
+    }
+   ],
+   "roster": "00 03 02 82 01 80 80 80 80",
+   "joined_mask": "0xF8",
+   "keys_ds_ids": [
+    "0x5006",
+    "0x5007",
+    "0x5008"
+   ],
+   "save_count": 20,
+   "snes_0x803_0x815": "00 00 a0 00 a0 01 00 00 00 00 00 00 00 00 00 00 00 00 00"
+  },
+  "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s07/frozen/factory-b1.srm#1": {
+   "platform": "snes",
+   "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s07/frozen/factory-b1.srm",
+   "slot": 1,
+   "in_base_census": false,
+   "file_sha256": "967eb7e6b3868007d9b79db3583405ed0ac8856b8c9cfcc4020903647ba3826f",
+   "slot_sha256": "be856ab5b48f2d28f1a526aeec9ffcf33de78d4ca30befa19d30ed994f62f25f",
+   "checksum_valid": true,
+   "events_sha256": "f10289c8008488d86f2ddb529d074e5f1287f0a2a7d06150b5db317386a72834",
+   "story_counter": "0x3C",
+   "save_type": "field",
+   "world_save_test": false,
+   "location": [
+    {
+     "map": "0x0E5",
+     "map_label": "Factory Ruins Auxiliary Console",
+     "x": 32,
+     "y": 22,
+     "facing": 2
+    },
+    {
+     "map": "0x0E6",
+     "map_label": "Factory Ruins Security Center",
+     "x": 27,
+     "y": 34,
+     "facing": 1
+    },
+    {
+     "map": "0x0E5",
+     "map_label": "Factory Ruins Auxiliary Console",
+     "x": 34,
+     "y": 7,
+     "facing": 0
+    }
+   ],
+   "roster": "00 03 02 82 01 80 80 80 80",
+   "joined_mask": "0xF8",
+   "keys_ds_ids": [
+    "0x5006",
+    "0x5007",
+    "0x5008"
+   ],
+   "save_count": 21,
+   "snes_0x803_0x815": "00 00 a0 00 a0 01 00 00 00 00 00 00 00 00 00 00 00 00 00"
+  },
+  "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s09/frozen/factory-b1-l13.srm#1": {
+   "platform": "snes",
+   "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s09/frozen/factory-b1-l13.srm",
+   "slot": 1,
+   "in_base_census": false,
+   "file_sha256": "c11679940f252cd4a3e2006483f8352739fc7ae90b9ee5d6e248a33cb7c75de4",
+   "slot_sha256": "6369133e77032592880ea02513dd7744b016e139d8dc5a9c4e0a923320f58ca8",
+   "checksum_valid": true,
+   "events_sha256": "f10289c8008488d86f2ddb529d074e5f1287f0a2a7d06150b5db317386a72834",
+   "story_counter": "0x3C",
+   "save_type": "field",
+   "world_save_test": false,
+   "location": [
+    {
+     "map": "0x0E5",
+     "map_label": "Factory Ruins Auxiliary Console",
+     "x": 32,
+     "y": 22,
+     "facing": 2
+    },
+    {
+     "map": "0x0E6",
+     "map_label": "Factory Ruins Security Center",
+     "x": 27,
+     "y": 34,
+     "facing": 1
+    },
+    {
+     "map": "0x0E5",
+     "map_label": "Factory Ruins Auxiliary Console",
+     "x": 34,
+     "y": 7,
+     "facing": 0
+    }
+   ],
+   "roster": "00 03 02 82 01 80 80 80 80",
+   "joined_mask": "0xF8",
+   "keys_ds_ids": [
+    "0x5006",
+    "0x5007",
+    "0x5008"
+   ],
+   "save_count": 22,
+   "snes_0x803_0x815": "00 00 a0 00 a0 01 00 00 00 00 00 00 00 00 00 00 00 00 00"
+  },
+  "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s10/frozen/end-of-time-magic.srm#1": {
+   "platform": "snes",
+   "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s10/frozen/end-of-time-magic.srm",
+   "slot": 1,
+   "in_base_census": false,
+   "file_sha256": "a3bb439b75a31ca001901564936d927ba735d2b0071222d257f21de6afbb2689",
+   "slot_sha256": "4ac1ca58efed5984489f77f15e1a8c01e7d84c4a0ef6db6727d960eaf992e95a",
+   "checksum_valid": true,
+   "events_sha256": "fc7bdb4e09d180011c8425dad9ffc15a6010a993a64d8d0f8b10678760744572",
+   "story_counter": "0x4C",
+   "save_type": "field",
+   "world_save_test": false,
+   "location": [
+    {
+     "map": "0x1D0",
+     "map_label": "End of Time",
+     "x": 24,
+     "y": 22,
+     "facing": 1
+    },
+    {
+     "map": "0x1D1",
+     "map_label": "Spekkio",
+     "x": 5,
+     "y": 15,
+     "facing": 0
+    },
+    {
+     "map": "0x1D0",
+     "map_label": "End of Time",
+     "x": 31,
+     "y": 16,
+     "facing": 1
+    }
+   ],
+   "roster": "00 01 02 82 81 03 80 80 80",
+   "joined_mask": "0xF8",
+   "keys_ds_ids": [
+    "0x5006",
+    "0x5007",
+    "0x5008"
+   ],
+   "save_count": 23,
+   "snes_0x803_0x815": "00 00 a0 00 a0 01 00 00 00 00 00 00 00 00 00 00 00 00 00"
+  },
+  "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s12/frozen/end-of-time-spekkio.srm#1": {
+   "platform": "snes",
+   "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s12/frozen/end-of-time-spekkio.srm",
+   "slot": 1,
+   "in_base_census": false,
+   "file_sha256": "ea8a722b60f857ebc13f27a6080f88db9c11cd222a2611b934d90a158efab456",
+   "slot_sha256": "f6169f2f83bae75fb502e809789e4766381dc38ac7dc1abfd0a7c3d9bf3d84cb",
+   "checksum_valid": true,
+   "events_sha256": "9f2957e18fbeb70f677c8f820bd4476fe48c167cfb00470718fca82dd7667c55",
+   "story_counter": "0x4D",
+   "save_type": "field",
+   "world_save_test": false,
+   "location": [
+    {
+     "map": "0x1D0",
+     "map_label": "End of Time",
+     "x": 24,
+     "y": 22,
+     "facing": 1
+    },
+    {
+     "map": "0x1D1",
+     "map_label": "Spekkio",
+     "x": 5,
+     "y": 15,
+     "facing": 0
+    },
+    {
+     "map": "0x1D0",
+     "map_label": "End of Time",
+     "x": 31,
+     "y": 16,
+     "facing": 1
+    }
+   ],
+   "roster": "00 01 02 82 81 03 80 80 80",
+   "joined_mask": "0xF8",
+   "keys_ds_ids": [
+    "0x5006",
+    "0x5007",
+    "0x5008"
+   ],
+   "save_count": 24,
+   "snes_0x803_0x815": "00 00 a0 00 a0 01 00 00 00 00 00 00 00 00 00 00 00 00 00"
+  },
+  "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s13/frozen/heckran-pre.srm#1": {
+   "platform": "snes",
+   "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s13/frozen/heckran-pre.srm",
+   "slot": 1,
+   "in_base_census": false,
+   "file_sha256": "5cb77cd34c09bb78765d3ee587e6b1e831372eb4c1832661c6a7c82a7b0bf86b",
+   "slot_sha256": "132daf36b7dc58bec9e9cb0b28e6b91074771a1fad589093795627ec6c8bbf1f",
+   "checksum_valid": true,
+   "events_sha256": "241040a5aeb879262215aaf2bf78af5adb5fc098b420f274e78d552488fa35f0",
+   "story_counter": "0x4E",
+   "save_type": "field",
+   "world_save_test": false,
+   "location": [
+    {
+     "map": "0x031",
+     "map_label": "Heckran Cave Underground River",
+     "x": 22,
+     "y": 37,
+     "facing": 2
+    },
+    {
+     "map": "0x02F",
+     "map_label": "Heckran Cave Passageways",
+     "x": 16,
+     "y": 33,
+     "facing": 2
+    },
+    {
+     "map": "0x031",
+     "map_label": "Heckran Cave Underground River",
+     "x": 5,
+     "y": 48,
+     "facing": 3
+    }
+   ],
+   "roster": "00 01 02 82 81 03 80 80 80",
+   "joined_mask": "0xF8",
+   "keys_ds_ids": [
+    "0x5006",
+    "0x5007",
+    "0x5008"
+   ],
+   "save_count": 25,
+   "snes_0x803_0x815": "00 00 a0 00 a0 01 00 00 00 00 00 00 00 00 00 00 00 00 00"
+  },
+  "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s15/frozen/heckran-done.srm#1": {
+   "platform": "snes",
+   "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s15/frozen/heckran-done.srm",
+   "slot": 1,
+   "in_base_census": false,
+   "file_sha256": "ec9484568ca2c75c4f6d374fb7cd51d8d3995eecd8a3ae61d014133bda75d689",
+   "slot_sha256": "3319826a8d4f197c6dd9521aa0871ac84891d20320501621e8d804005a40ecdd",
+   "checksum_valid": true,
+   "events_sha256": "7ca08d2962f80d878e275c2a62855f501a93408dc128baf33426197d93131f7b",
+   "story_counter": "0x51",
+   "save_type": "world",
+   "world_save_test": true,
+   "location": [
+    {
+     "map": "0x1F0",
+     "map_label": "Present",
+     "x": 44,
+     "y": 50,
+     "facing": 2
+    },
+    {
+     "map": "0x02F",
+     "map_label": "Heckran Cave Passageways",
+     "x": 54,
+     "y": 14,
+     "facing": 1
+    },
+    {
+     "map": "0x02F",
+     "map_label": "Heckran Cave Passageways",
+     "x": 52,
+     "y": 33,
+     "facing": 0
+    }
+   ],
+   "roster": "00 01 02 82 81 03 80 80 80",
+   "joined_mask": "0xF8",
+   "keys_ds_ids": [
+    "0x5006",
+    "0x5007",
+    "0x5008"
+   ],
+   "save_count": 26,
+   "snes_0x803_0x815": "00 00 a0 00 a0 01 00 00 00 00 00 00 00 00 00 00 00 00 00"
+  },
+  "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s16/frozen/zenan-pre.srm#1": {
+   "platform": "snes",
+   "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s16/frozen/zenan-pre.srm",
+   "slot": 1,
+   "in_base_census": false,
+   "file_sha256": "1f8b40b2cfbe753349861212d012faa71a8e1ff532d59f8f205938aec219c9d6",
+   "slot_sha256": "9ef491b1e0c9fcb61ab5daf376b378150dfe66ccfc6cf0ed009be2edc57cc377",
+   "checksum_valid": true,
+   "events_sha256": "54354d8d6ca371e6ae22739a5e58b63c0ea70a2a58cabcaab254508a1b54e71d",
+   "story_counter": "0x57",
+   "save_type": "world",
+   "world_save_test": true,
+   "location": [
+    {
+     "map": "0x1F1",
+     "map_label": "Middle Ages",
+     "x": 31,
+     "y": 57,
+     "facing": 2
+    },
+    {
+     "map": "0x074",
+     "map_label": "Truce Inn 1F (Middle Ages)",
+     "x": 13,
+     "y": 30,
+     "facing": 0
+    },
+    {
+     "map": "0x074",
+     "map_label": "Truce Inn 1F (Middle Ages)",
+     "x": 5,
+     "y": 23,
+     "facing": 10
+    }
+   ],
+   "roster": "00 01 02 82 81 03 80 80 80",
+   "joined_mask": "0xF8",
+   "keys_ds_ids": [
+    "0x5006",
+    "0x5007",
+    "0x5008"
+   ],
+   "save_count": 27,
+   "snes_0x803_0x815": "00 00 a0 00 a0 01 00 00 00 00 00 00 00 00 00 00 00 00 00"
+  },
+  "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s17/frozen/zombor-done.srm#1": {
+   "platform": "snes",
+   "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s17/frozen/zombor-done.srm",
+   "slot": 1,
+   "in_base_census": false,
+   "file_sha256": "d1f03bbd2e4cfc7d3d43371dce90d6be32b3c0f630c9197e93585047616bae20",
+   "slot_sha256": "62b0b2a0680ffdb0e116043df9fe79134455b84ce9c5bff15dc2367561f86526",
+   "checksum_valid": true,
+   "events_sha256": "c47414482e25f19588a46a26a17e58ff6d2a4d1a0096bda721f4eeb1ce746550",
+   "story_counter": "0x5A",
+   "save_type": "world",
+   "world_save_test": true,
+   "location": [
+    {
+     "map": "0x1F1",
+     "map_label": "Middle Ages",
+     "x": 52,
+     "y": 74,
+     "facing": 3
+    },
+    {
+     "map": "0x08B",
+     "map_label": "Sandorino Market",
+     "x": 55,
+     "y": 30,
+     "facing": 0
+    },
+    {
+     "map": "0x08B",
+     "map_label": "Sandorino Market",
+     "x": 56,
+     "y": 28,
+     "facing": 4
+    }
+   ],
+   "roster": "00 01 02 82 81 03 80 80 80",
+   "joined_mask": "0xF8",
+   "keys_ds_ids": [
+    "0x5006",
+    "0x5007",
+    "0x5008"
+   ],
+   "save_count": 28,
+   "snes_0x803_0x815": "00 00 a0 00 a0 01 00 00 00 00 00 00 00 00 00 00 00 00 00"
+  },
+  "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s19/frozen/silver-earring.srm#1": {
+   "platform": "snes",
+   "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s19/frozen/silver-earring.srm",
+   "slot": 1,
+   "in_base_census": false,
+   "file_sha256": "1be3030e52cc2da7c88500c0f921fa99c8b8d38e69cae1deee5ce9ec02f36c42",
+   "slot_sha256": "ce6ce62ce8940986d33bc3b78319db88b068f76d13af215760d8f19844d2b5ad",
+   "checksum_valid": true,
+   "events_sha256": "76a61dbe865ae53445a420ac5655bf3bc78fd2356effa490f9f96310172e09a2",
+   "story_counter": "0x5D",
+   "save_type": "field",
+   "world_save_test": false,
+   "location": [
+    {
+     "map": "0x095",
+     "map_label": "Denadoro West Face",
+     "x": 59,
+     "y": 10,
+     "facing": 2
+    },
+    {
+     "map": "0x094",
+     "map_label": "Denadoro Mountain Vista",
+     "x": 6,
+     "y": 31,
+     "facing": 0
+    },
+    {
+     "map": "0x095",
+     "map_label": "Denadoro West Face",
+     "x": 60,
+     "y": 2,
+     "facing": 1
+    }
+   ],
+   "roster": "00 01 02 82 81 03 80 80 80",
+   "joined_mask": "0xF8",
+   "keys_ds_ids": [
+    "0x5006",
+    "0x5007",
+    "0x5008"
+   ],
+   "save_count": 29,
+   "snes_0x803_0x815": "00 00 a0 00 a0 01 00 00 00 00 00 00 00 00 00 00 00 00 00"
+  },
+  "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d08/frozen/arris-pre-guardian2.sav#1": {
+   "platform": "ds",
+   "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d08/frozen/arris-pre-guardian2.sav",
+   "slot": 1,
+   "in_base_census": true,
+   "file_sha256": "0b3816163a35607896e1debdb919931495bca42d0a3933d01ab5c12645484f4e",
+   "slot_sha256": "22ad0f642b4172a93d091b8f32ee9c0bc9210c5127d00034148e5ef24615163b",
+   "checksum_valid": true,
+   "events_sha256": "f884e7e4affc95efc907bdc24d538b35ebe97686334ef185b0a097a80cdad6b2",
+   "story_counter": "0x34",
+   "save_type": "field",
+   "world_save_test": false,
+   "location": [
+    {
+     "map": "0x0D6",
+     "map_label": "Arris Dome",
+     "x": 38,
+     "y": 9,
+     "facing": 1
+    },
+    {
+     "map": "0x1F2",
+     "map_label": "Future",
+     "x": 56,
+     "y": 0,
+     "facing": 1
+    },
+    {
+     "map": "0x0D6",
+     "map_label": "Arris Dome",
+     "x": 50,
+     "y": 29,
+     "facing": 4
+    }
+   ],
+   "roster": "00 02 01 81 82 80 80 80 80",
+   "joined_mask": "0xE8",
+   "keys_ds_ids": [
+    "0x5007",
+    "0x5008"
+   ],
+   "save_count": 19,
+   "ds_locals_sha256": "cba1e44e1f9fc020b3a306431c42fdf1bad7d3fff1fee993b0fff4698166497e",
+   "ds_script_block": {
+    "0x2129": "0x80",
+    "0x2138": "0x06",
+    "0x2166": "0x07",
+    "other_nonzero": {}
+   },
+   "ds_mode": {
+    "0x204A": 3,
+    "0x2050": 2,
+    "0x2052_0x2055": [
+     448,
+     352
+    ]
+   },
+   "ds_join_bytes": {
+    "joined_0xD41": "0xE8",
+    "0xD5A_0xD5B": "1703",
+    "0x20AE": "0x17",
+    "0xD6F": "0x04",
+    "0x20AC": "0x00",
+    "d5a_rule_holds": true,
+    "20ae_rule_holds": true
+   }
+  },
+  "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d09/frozen/arris-bikekey.sav#1": {
+   "platform": "ds",
+   "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d09/frozen/arris-bikekey.sav",
+   "slot": 1,
+   "in_base_census": false,
+   "file_sha256": "0474447b0aeecb15a2ca0c248c0cbc904703d545ed2be12bae199fbdee081d7a",
+   "slot_sha256": "b7e750241d12f148696b5f0fad9196b7885aefef449e3776613ef6a9ede6d6cf",
+   "checksum_valid": true,
+   "events_sha256": "52873c0f2847f8df65318fbf63f8cc8dc71f92fef580d7354b0e13c3dfd17c59",
+   "story_counter": "0x37",
+   "save_type": "world",
+   "world_save_test": true,
+   "location": [
+    {
+     "map": "0x1F2",
+     "map_label": "Future",
+     "x": 56,
+     "y": 45,
+     "facing": 1
+    },
+    {
+     "map": "0x0D6",
+     "map_label": "Arris Dome",
+     "x": 50,
+     "y": 30,
+     "facing": 0
+    },
+    {
+     "map": "0x0D6",
+     "map_label": "Arris Dome",
+     "x": 48,
+     "y": 13,
+     "facing": 0
+    }
+   ],
+   "roster": "00 02 01 81 82 80 80 80 80",
+   "joined_mask": "0xE8",
+   "keys_ds_ids": [
+    "0x5006",
+    "0x5007",
+    "0x5008"
+   ],
+   "save_count": 20,
+   "ds_locals_sha256": "2b9c7e03df7f3c13b9fc00f9d4c2e2c96a979f215d00939fd54bbf6ec13f127e",
+   "ds_script_block": {
+    "0x2129": "0x00",
+    "0x2138": "0x06",
+    "0x2166": "0x07",
+    "other_nonzero": {}
+   },
+   "ds_mode": {
+    "0x204A": 5,
+    "0x2050": 0,
+    "0x2052_0x2055": [
+     448,
+     360
+    ]
+   },
+   "ds_join_bytes": {
+    "joined_0xD41": "0xE8",
+    "0xD5A_0xD5B": "1703",
+    "0x20AE": "0x17",
+    "0xD6F": "0x04",
+    "0x20AC": "0x00",
+    "d5a_rule_holds": true,
+    "20ae_rule_holds": true
+   }
+  },
+  "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d10/frozen/robo-joined.sav#1": {
+   "platform": "ds",
+   "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d10/frozen/robo-joined.sav",
+   "slot": 1,
+   "in_base_census": false,
+   "file_sha256": "496608448ba394e7d31d076a37e3d1da0542c6c4082f171ad560b831a54afb51",
+   "slot_sha256": "d0abe9e1dbb3f2c792b35b88db00ef889cc6d59f6a08c726c2148732c44bc2aa",
+   "checksum_valid": true,
+   "events_sha256": "b1d041394e048ea34f666e9e1ce66158fcbce82936a6d98988a7d232e7465b0f",
+   "story_counter": "0x3C",
+   "save_type": "world",
+   "world_save_test": true,
+   "location": [
+    {
+     "map": "0x1F2",
+     "map_label": "Future",
+     "x": 114,
+     "y": 51,
+     "facing": 1
+    },
+    {
+     "map": "0x0E2",
+     "map_label": "Proto Dome",
+     "x": 61,
+     "y": 47,
+     "facing": 0
+    },
+    {
+     "map": "0x0E2",
+     "map_label": "Proto Dome",
+     "x": 56,
+     "y": 22,
+     "facing": 1
+    }
+   ],
+   "roster": "00 03 01 02 81 80 80 80 80",
+   "joined_mask": "0xF8",
+   "keys_ds_ids": [
+    "0x5006",
+    "0x5007",
+    "0x5008"
+   ],
+   "save_count": 21,
+   "ds_locals_sha256": "ca9ff185bb4c950937361ed8659ea5258c4b2720deaba789800b230b80cfb413",
+   "ds_script_block": {
+    "0x2129": "0x00",
+    "0x2138": "0x06",
+    "0x2166": "0x07",
+    "other_nonzero": {}
+   },
+   "ds_mode": {
+    "0x204A": 5,
+    "0x2050": 0,
+    "0x2052_0x2055": [
+     912,
+     408
+    ]
+   },
+   "ds_join_bytes": {
+    "joined_0xD41": "0xF8",
+    "0xD5A_0xD5B": "1f03",
+    "0x20AE": "0x1F",
+    "0xD6F": "0x03",
+    "0x20AC": "0x08",
+    "d5a_rule_holds": true,
+    "20ae_rule_holds": true
+   }
+  },
+  "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d11/frozen/factory-b1.sav#1": {
+   "platform": "ds",
+   "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d11/frozen/factory-b1.sav",
+   "slot": 1,
+   "in_base_census": false,
+   "file_sha256": "2d33311c57e5847642ebab2528fb382aa47a49c941c91d9229cf7b91f8ccd32c",
+   "slot_sha256": "3152742f970ff750acd842a09d53d4e931203ddaf3ce4d9a32e38e7a38858260",
+   "checksum_valid": true,
+   "events_sha256": "6166cbbb912f837eeba58c9ce47c878d7e825b4c7077ca64ef4ffd1dde8f01d8",
+   "story_counter": "0x3C",
+   "save_type": "field",
+   "world_save_test": false,
+   "location": [
+    {
+     "map": "0x0E5",
+     "map_label": "Factory Ruins Auxiliary Console",
+     "x": 32,
+     "y": 22,
+     "facing": 1
+    },
+    {
+     "map": "0x0E4",
+     "map_label": "Factory Ruins Entrance",
+     "x": 4,
+     "y": 9,
+     "facing": 0
+    },
+    {
+     "map": "0x0E5",
+     "map_label": "Factory Ruins Auxiliary Console",
+     "x": 32,
+     "y": 17,
+     "facing": 1
+    }
+   ],
+   "roster": "00 03 01 02 81 80 80 80 80",
+   "joined_mask": "0xF8",
+   "keys_ds_ids": [
+    "0x5006",
+    "0x5007",
+    "0x5008"
+   ],
+   "save_count": 22,
+   "ds_locals_sha256": "063e859b834cb3b6182b5098932a2e3cc907e06c18db7ae280364d24ee76992c",
+   "ds_script_block": {
+    "0x2129": "0x80",
+    "0x2138": "0x06",
+    "0x2166": "0x07",
+    "other_nonzero": {}
+   },
+   "ds_mode": {
+    "0x204A": 3,
+    "0x2050": 2,
+    "0x2052_0x2055": [
+     920,
+     288
+    ]
+   },
+   "ds_join_bytes": {
+    "joined_0xD41": "0xF8",
+    "0xD5A_0xD5B": "1f03",
+    "0x20AE": "0x1F",
+    "0xD6F": "0x03",
+    "0x20AC": "0x08",
+    "d5a_rule_holds": true,
+    "20ae_rule_holds": true
+   }
+  },
+  "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d12/frozen/factory-pre-core.sav#1": {
+   "platform": "ds",
+   "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d12/frozen/factory-pre-core.sav",
+   "slot": 1,
+   "in_base_census": false,
+   "file_sha256": "d2ff02524fa32ea3c3125d43f0a8c5d75c3c3a7b990d0b366eebe230feb74e37",
+   "slot_sha256": "a4f5f4fa3eb1b1116efde606306470b2071d8f7cdba9bf63d5a406319bffc866",
+   "checksum_valid": true,
+   "events_sha256": "721f264e641bc9d86fa17e09f189f20926c1416aae72f73b1cfab43c12a9e238",
+   "story_counter": "0x3C",
+   "save_type": "field",
+   "world_save_test": false,
+   "location": [
+    {
+     "map": "0x0E5",
+     "map_label": "Factory Ruins Auxiliary Console",
+     "x": 32,
+     "y": 22,
+     "facing": 1
+    },
+    {
+     "map": "0x0E4",
+     "map_label": "Factory Ruins Entrance",
+     "x": 4,
+     "y": 9,
+     "facing": 0
+    },
+    {
+     "map": "0x0E5",
+     "map_label": "Factory Ruins Auxiliary Console",
+     "x": 32,
+     "y": 17,
+     "facing": 1
+    }
+   ],
+   "roster": "00 03 01 02 81 80 80 80 80",
+   "joined_mask": "0xF8",
+   "keys_ds_ids": [
+    "0x5006",
+    "0x5007",
+    "0x5008"
+   ],
+   "save_count": 23,
+   "ds_locals_sha256": "063e859b834cb3b6182b5098932a2e3cc907e06c18db7ae280364d24ee76992c",
+   "ds_script_block": {
+    "0x2129": "0x80",
+    "0x2138": "0x06",
+    "0x2166": "0x07",
+    "other_nonzero": {}
+   },
+   "ds_mode": {
+    "0x204A": 3,
+    "0x2050": 2,
+    "0x2052_0x2055": [
+     920,
+     288
+    ]
+   },
+   "ds_join_bytes": {
+    "joined_0xD41": "0xF8",
+    "0xD5A_0xD5B": "1f03",
+    "0x20AE": "0x1F",
+    "0xD6F": "0x03",
+    "0x20AC": "0x08",
+    "d5a_rule_holds": true,
+    "20ae_rule_holds": true
+   }
+  },
+  "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d13/frozen/eot-magic.sav#1": {
+   "platform": "ds",
+   "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d13/frozen/eot-magic.sav",
+   "slot": 1,
+   "in_base_census": false,
+   "file_sha256": "e0717478410f6d2d843f13df1cecf2f70149259e803cf07257ea2afd91bea6cb",
+   "slot_sha256": "1424c8bb89ab4620068b0dc0a8e1cbec743ddb4cb41e93ce13632dda4cfe7ae0",
+   "checksum_valid": true,
+   "events_sha256": "56ee982aec317a79d759bcf809f14eb436a81cc3fb1d8fd99d90c3bdd8180360",
+   "story_counter": "0x4D",
+   "save_type": "field",
+   "world_save_test": false,
+   "location": [
+    {
+     "map": "0x1D0",
+     "map_label": "End of Time",
+     "x": 24,
+     "y": 22,
+     "facing": 2
+    },
+    {
+     "map": "0x1D1",
+     "map_label": "Spekkio",
+     "x": 5,
+     "y": 15,
+     "facing": 0
+    },
+    {
+     "map": "0x1D0",
+     "map_label": "End of Time",
+     "x": 31,
+     "y": 16,
+     "facing": 1
+    }
+   ],
+   "roster": "00 01 02 82 81 03 80 80 80",
+   "joined_mask": "0xF8",
+   "keys_ds_ids": [
+    "0x5006",
+    "0x5007",
+    "0x5008"
+   ],
+   "save_count": 24,
+   "ds_locals_sha256": "b407b2722428eb11aaef3ea010530ee1ac6ccf435eb9b00f11557e91f9d57b7b",
+   "ds_script_block": {
+    "0x2129": "0x80",
+    "0x2138": "0x07",
+    "0x2166": "0x07",
+    "other_nonzero": {}
+   },
+   "ds_mode": {
+    "0x204A": 2,
+    "0x2050": 0,
+    "0x2052_0x2055": [
+     432,
+     192
+    ]
+   },
+   "ds_join_bytes": {
+    "joined_0xD41": "0xF8",
+    "0xD5A_0xD5B": "1f03",
+    "0x20AE": "0x1F",
+    "0xD6F": "0x03",
+    "0x20AC": "0x08",
+    "d5a_rule_holds": true,
+    "20ae_rule_holds": true
+   }
+  },
+  "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d16/frozen/heckran-pre.sav#1": {
+   "platform": "ds",
+   "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d16/frozen/heckran-pre.sav",
+   "slot": 1,
+   "in_base_census": false,
+   "file_sha256": "c82e52080c2402211077debacdbc93c9a23d5852c8749d92709a4ebbae670fbd",
+   "slot_sha256": "af8315ab7e5e9e5b98471a1afd61b8d65d8f3d97d7f729d71aa020c91f00e781",
+   "checksum_valid": true,
+   "events_sha256": "77caabd3efc1006423b6bcbe7056a03dc60deb50d5b960ae34e83bf39cec35cd",
+   "story_counter": "0x4E",
+   "save_type": "field",
+   "world_save_test": false,
+   "location": [
+    {
+     "map": "0x031",
+     "map_label": "Heckran Cave Underground River",
+     "x": 22,
+     "y": 37,
+     "facing": 3
+    },
+    {
+     "map": "0x02F",
+     "map_label": "Heckran Cave Passageways",
+     "x": 16,
+     "y": 33,
+     "facing": 2
+    },
+    {
+     "map": "0x031",
+     "map_label": "Heckran Cave Underground River",
+     "x": 5,
+     "y": 48,
+     "facing": 3
+    }
+   ],
+   "roster": "00 01 02 82 81 03 80 80 80",
+   "joined_mask": "0xF8",
+   "keys_ds_ids": [
+    "0x5006",
+    "0x5007",
+    "0x5008"
+   ],
+   "save_count": 25,
+   "ds_locals_sha256": "e33748fd87a2799efc438ca78136028d92c049ed9e5a83ee30a3b7b07f06b574",
+   "ds_script_block": {
+    "0x2129": "0x80",
+    "0x2138": "0x07",
+    "0x2166": "0x07",
+    "other_nonzero": {}
+   },
+   "ds_mode": {
+    "0x204A": 3,
+    "0x2050": 2,
+    "0x2052_0x2055": [
+     680,
+     448
+    ]
+   },
+   "ds_join_bytes": {
+    "joined_0xD41": "0xF8",
+    "0xD5A_0xD5B": "1f03",
+    "0x20AE": "0x1F",
+    "0xD6F": "0x03",
+    "0x20AC": "0x08",
+    "d5a_rule_holds": true,
+    "20ae_rule_holds": true
+   }
+  },
+  "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d19/frozen/heckran-done.sav#1": {
+   "platform": "ds",
+   "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d19/frozen/heckran-done.sav",
+   "slot": 1,
+   "in_base_census": false,
+   "file_sha256": "b52abf4df1ee37b0436f1db516d5a6886b7eeae2f5844e5b8abcba988ada704a",
+   "slot_sha256": "34753bf793a4519d130f12ea68a291dc612c1109c6ec7500c24785a89fb76334",
+   "checksum_valid": true,
+   "events_sha256": "7d4be04043b19675a87dae8610a35e7f8689447b116d207ae5f30e0d75627690",
+   "story_counter": "0x51",
+   "save_type": "world",
+   "world_save_test": true,
+   "location": [
+    {
+     "map": "0x1F0",
+     "map_label": "Present",
+     "x": 46,
+     "y": 53,
+     "facing": 2
+    },
+    {
+     "map": "0x02F",
+     "map_label": "Heckran Cave Passageways",
+     "x": 54,
+     "y": 14,
+     "facing": 1
+    },
+    {
+     "map": "0x02F",
+     "map_label": "Heckran Cave Passageways",
+     "x": 52,
+     "y": 33,
+     "facing": 0
+    }
+   ],
+   "roster": "00 01 02 82 81 03 80 80 80",
+   "joined_mask": "0xF8",
+   "keys_ds_ids": [
+    "0x5006",
+    "0x5007",
+    "0x5008"
+   ],
+   "save_count": 26,
+   "ds_locals_sha256": "f7fe4d41f3f6cac3f902dcb3b511d744481b672dc2691b9c128f730387b9807e",
+   "ds_script_block": {
+    "0x2129": "0x00",
+    "0x2138": "0x07",
+    "0x2166": "0x07",
+    "other_nonzero": {}
+   },
+   "ds_mode": {
+    "0x204A": 5,
+    "0x2050": 0,
+    "0x2052_0x2055": [
+     368,
+     424
+    ]
+   },
+   "ds_join_bytes": {
+    "joined_0xD41": "0xF8",
+    "0xD5A_0xD5B": "1f03",
+    "0x20AE": "0x1F",
+    "0xD6F": "0x03",
+    "0x20AC": "0x08",
+    "d5a_rule_holds": true,
+    "20ae_rule_holds": true
+   }
+  },
+  "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d20/frozen/zenan-pre.sav#1": {
+   "platform": "ds",
+   "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d20/frozen/zenan-pre.sav",
+   "slot": 1,
+   "in_base_census": false,
+   "file_sha256": "cf04a1f847d9ece50c73d338ee2449a2ea9cc52698a09844a7d99a80bc7f4a2a",
+   "slot_sha256": "22b6a6f855dc674735c4d8002553c18519ec2439328f0632d9d7bb8e2e7e3780",
+   "checksum_valid": true,
+   "events_sha256": "b77cfd46318cd931eefe94f49b68ab920fb7f1507fc00d66b4fdd6b15487bc3a",
+   "story_counter": "0x57",
+   "save_type": "world",
+   "world_save_test": true,
+   "location": [
+    {
+     "map": "0x1F1",
+     "map_label": "Middle Ages",
+     "x": 33,
+     "y": 57,
+     "facing": 0
+    },
+    {
+     "map": "0x087",
+     "map_label": "Zenan Bridge (Middle Ages)",
+     "x": 63,
+     "y": 9,
+     "facing": 2
+    },
+    {
+     "map": "0x087",
+     "map_label": "Zenan Bridge (Middle Ages)",
+     "x": 62,
+     "y": 9,
+     "facing": 2
+    }
+   ],
+   "roster": "00 01 02 82 81 03 80 80 80",
+   "joined_mask": "0xF8",
+   "keys_ds_ids": [
+    "0x5006",
+    "0x5007",
+    "0x5008"
+   ],
+   "save_count": 27,
+   "ds_locals_sha256": "e59d4cf35a68588b9b7f1dbc86049c9c1d472a21ac614bfdc3cb777624d6a475",
+   "ds_script_block": {
+    "0x2129": "0x00",
+    "0x2138": "0x07",
+    "0x2166": "0x07",
+    "other_nonzero": {}
+   },
+   "ds_mode": {
+    "0x204A": 5,
+    "0x2050": 0,
+    "0x2052_0x2055": [
+     264,
+     456
+    ]
+   },
+   "ds_join_bytes": {
+    "joined_0xD41": "0xF8",
+    "0xD5A_0xD5B": "1f03",
+    "0x20AE": "0x1F",
+    "0xD6F": "0x03",
+    "0x20AC": "0x08",
+    "d5a_rule_holds": true,
+    "20ae_rule_holds": true
+   }
+  },
+  "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d21/frozen/zombor-done.sav#1": {
+   "platform": "ds",
+   "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d21/frozen/zombor-done.sav",
+   "slot": 1,
+   "in_base_census": false,
+   "file_sha256": "543e28216277fbeca1d17c434f3c97738015982217a5faa9f4ebc28f5e67cec6",
+   "slot_sha256": "a5c973765620a1f1c0bcf72464eb2e3e19161836cea4671f0d0e09d87dbf86ef",
+   "checksum_valid": true,
+   "events_sha256": "9602c1b75aa363f375b9f9a754379f3e8453e22cada3be36ae98d3dea3a8e9a0",
+   "story_counter": "0x5A",
+   "save_type": "world",
+   "world_save_test": true,
+   "location": [
+    {
+     "map": "0x1F1",
+     "map_label": "Middle Ages",
+     "x": 31,
+     "y": 65,
+     "facing": 1
+    },
+    {
+     "map": "0x087",
+     "map_label": "Zenan Bridge (Middle Ages)",
+     "x": 0,
+     "y": 9,
+     "facing": 3
+    },
+    {
+     "map": "0x087",
+     "map_label": "Zenan Bridge (Middle Ages)",
+     "x": 62,
+     "y": 9,
+     "facing": 2
+    }
+   ],
+   "roster": "00 01 02 82 81 03 80 80 80",
+   "joined_mask": "0xF8",
+   "keys_ds_ids": [
+    "0x5006",
+    "0x5007",
+    "0x5008"
+   ],
+   "save_count": 28,
+   "ds_locals_sha256": "ae2ab5ab5c788e0a300f101212c650bd4f83478020bb973a499ee62a7b8b9838",
+   "ds_script_block": {
+    "0x2129": "0x00",
+    "0x2138": "0x07",
+    "0x2166": "0x07",
+    "other_nonzero": {}
+   },
+   "ds_mode": {
+    "0x204A": 5,
+    "0x2050": 0,
+    "0x2052_0x2055": [
+     248,
+     520
+    ]
+   },
+   "ds_join_bytes": {
+    "joined_0xD41": "0xF8",
+    "0xD5A_0xD5B": "1f03",
+    "0x20AE": "0x1F",
+    "0xD6F": "0x03",
+    "0x20AC": "0x08",
+    "d5a_rule_holds": true,
+    "20ae_rule_holds": true
+   }
+  },
+  "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d22/frozen/silver-earring.sav#1": {
+   "platform": "ds",
+   "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d22/frozen/silver-earring.sav",
+   "slot": 1,
+   "in_base_census": false,
+   "file_sha256": "113674422326f741fde00cebd4af41c5f533a0dc624ab3199e8cb2054dfdd6d8",
+   "slot_sha256": "fe5b011e2e077f0da3ef000715aa9cf15bb461bb4ce52425f3d6ab9ee68c9842",
+   "checksum_valid": true,
+   "events_sha256": "370c4664197ccd7163ad432a8e3ae86b220a0401df9d6b36e81dfdfb0f83fb19",
+   "story_counter": "0x5D",
+   "save_type": "world",
+   "world_save_test": true,
+   "location": [
+    {
+     "map": "0x1F1",
+     "map_label": "Middle Ages",
+     "x": 53,
+     "y": 73,
+     "facing": 1
+    },
+    {
+     "map": "0x091",
+     "map_label": "Denadoro Entrance",
+     "x": 21,
+     "y": 31,
+     "facing": 0
+    },
+    {
+     "map": "0x091",
+     "map_label": "Denadoro Entrance",
+     "x": 11,
+     "y": 2,
+     "facing": 1
+    }
+   ],
+   "roster": "00 01 02 82 81 03 80 80 80",
+   "joined_mask": "0xF8",
+   "keys_ds_ids": [
+    "0x5006",
+    "0x5007",
+    "0x5008"
+   ],
+   "save_count": 29,
+   "ds_locals_sha256": "9b5796c59c4f5a0580d06065a943a8951b2b2cb3329a6cb0712f2e0c58deafbe",
+   "ds_script_block": {
+    "0x2129": "0x00",
+    "0x2138": "0x07",
+    "0x2166": "0x07",
+    "other_nonzero": {}
+   },
+   "ds_mode": {
+    "0x204A": 5,
+    "0x2050": 0,
+    "0x2052_0x2055": [
+     424,
+     584
+    ]
+   },
+   "ds_join_bytes": {
+    "joined_0xD41": "0xF8",
+    "0xD5A_0xD5B": "1f03",
+    "0x20AE": "0x1F",
+    "0xD6F": "0x03",
+    "0x20AC": "0x08",
+    "d5a_rule_holds": true,
+    "20ae_rule_holds": true
+   }
+  }
+ },
+ "pairs": [
+  {
+   "id": "bikekey",
+   "boundary": "Arris Dome after Guardian, Seed, password and Bike Key, counter 37",
+   "provenance": "campaign-denadoro native; boundary 2; SNES save point (field), DS 2300 A.D. world save",
+   "headline": true,
+   "qualification": null,
+   "snes_save": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s05/frozen/arris-bikekey.srm#1",
+   "ds_save": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d09/frozen/arris-bikekey.sav#1",
+   "save_types": {
+    "snes": "field",
+    "ds": "world"
+   },
+   "event_bytes_differing": 10,
+   "event_class_counts": {
+    "b_history": 8,
+    "b_scene": 2
+   },
+   "event_differences": [
+    {
+     "event": "0x051",
+     "snes": "0x01",
+     "ds": "0x03",
+     "xor": "0x02",
+     "class": "b_history",
+     "meaning": "Trial guilty-vote tally; affects prison dialogue and the Ether parcel",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x054",
+     "snes": "0x0D",
+     "ds": "0x0E",
+     "xor": "0x03",
+     "class": "b_history",
+     "meaning": "Fair cat/lunch interactions (0x01/0x02/0x04)",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x055",
+     "snes": "0x84",
+     "ds": "0xB4",
+     "xor": "0x30",
+     "class": "b_history",
+     "meaning": "Fair Pendant/Marle/candy choices",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x0A4",
+     "snes": "0x61",
+     "ds": "0x41",
+     "xor": "0x20",
+     "class": "b_history",
+     "meaning": "Arris Dome: &01 food locker, &20 left console toggle (route), &40 right console toggle",
+     "evidence": "data/story_stage2_admission_evidence.json#/admission_table_v3",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x166",
+     "snes": "0x00",
+     "ds": "0x75",
+     "xor": "0x75",
+     "class": "b_history",
+     "meaning": "Inn return tuple (map low byte), written by the same inn script bytes on both platforms",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x168",
+     "snes": "0x00",
+     "ds": "0x27",
+     "xor": "0x27",
+     "class": "b_history",
+     "meaning": "Inn return tuple X",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x16A",
+     "snes": "0x00",
+     "ds": "0x0C",
+     "xor": "0x0C",
+     "class": "b_history",
+     "meaning": "Inn return tuple Y",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x16C",
+     "snes": "0x00",
+     "ds": "0x01",
+     "xor": "0x01",
+     "class": "b_history",
+     "meaning": "Inn return tuple facing",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x1CF",
+     "snes": "0x80",
+     "ds": "0x00",
+     "xor": "0x80",
+     "class": "b_scene",
+     "meaning": "Bit 0x80 present in field (save-point) saves, clear in world saves; native reload clears it",
+     "evidence": "data/early_arc_native_controls.json (hq-arrival reload note)",
+     "evidence_level": "native_observed"
+    },
+    {
+     "event": "0x1ED",
+     "snes": "0x01",
+     "ds": "0x00",
+     "xor": "0x01",
+     "class": "b_scene",
+     "meaning": "Keep-current-song latch",
+     "evidence": "docs/implementation/rescue-progression-evidence.md",
+     "evidence_level": "rom_traced"
+    }
+   ],
+   "roster_equal": true,
+   "roster": {
+    "snes": "00 02 01 81 82 80 80 80 80",
+    "ds": "00 02 01 81 82 80 80 80 80"
+   },
+   "joined_equal": true,
+   "joined_mask": "0xE8",
+   "keys_equal_after_id_mapping": true,
+   "keys_ds_ids": [
+    "0x5006",
+    "0x5007",
+    "0x5008"
+   ],
+   "location_differences": [
+    {
+     "tuple": "primary",
+     "field": "map",
+     "snes": 214,
+     "ds": 498,
+     "class": "b_scene (save type differs: one field save, one world save)"
+    },
+    {
+     "tuple": "primary",
+     "field": "x",
+     "snes": 38,
+     "ds": 56,
+     "class": "b_scene (save type differs: one field save, one world save)"
+    },
+    {
+     "tuple": "primary",
+     "field": "y",
+     "snes": 9,
+     "ds": 45,
+     "class": "b_scene (save type differs: one field save, one world save)"
+    },
+    {
+     "tuple": "primary",
+     "field": "facing",
+     "snes": 2,
+     "ds": 1,
+     "class": "b_scene (save type differs: one field save, one world save)"
+    },
+    {
+     "tuple": "secondary",
+     "field": "map",
+     "snes": 216,
+     "ds": 214,
+     "class": "b_scene (save type differs: one field save, one world save)"
+    },
+    {
+     "tuple": "secondary",
+     "field": "x",
+     "snes": 44,
+     "ds": 50,
+     "class": "b_scene (save type differs: one field save, one world save)"
+    },
+    {
+     "tuple": "secondary",
+     "field": "y",
+     "snes": 40,
+     "ds": 30,
+     "class": "b_scene (save type differs: one field save, one world save)"
+    },
+    {
+     "tuple": "secondary",
+     "field": "facing",
+     "snes": 1,
+     "ds": 0,
+     "class": "b_scene (save type differs: one field save, one world save)"
+    }
+   ],
+   "outside_buffer": {
+    "snes_0x803_0x815": "00 00 a0 00 a0 01 00 00 00 00 00 00 00 00 00 00 00 00 00",
+    "ds_script_block": {
+     "0x2129": "0x00",
+     "0x2138": "0x06",
+     "0x2166": "0x07",
+     "other_nonzero": {}
+    },
+    "ds_join_bytes": {
+     "joined_0xD41": "0xE8",
+     "0xD5A_0xD5B": "1703",
+     "0x20AE": "0x17",
+     "0xD6F": "0x04",
+     "0x20AC": "0x00",
+     "d5a_rule_holds": true,
+     "20ae_rule_holds": true
+    },
+    "ds_0x43A_0x43B": [
+     0,
+     0
+    ],
+    "battle_cursor_crono_tech_code": {
+     "snes_0x819": "0x42",
+     "ds_0x43F": "0x01"
+    }
+   }
+  },
+  {
+   "id": "robo",
+   "boundary": "Robo joined, 2300 A.D. world, counter 3C",
+   "provenance": "campaign-denadoro native; boundary 3; both world saves",
+   "headline": true,
+   "qualification": null,
+   "snes_save": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s06/frozen/robo-joined.srm#1",
+   "ds_save": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d10/frozen/robo-joined.sav#1",
+   "save_types": {
+    "snes": "world",
+    "ds": "world"
+   },
+   "event_bytes_differing": 9,
+   "event_class_counts": {
+    "b_history": 9
+   },
+   "event_differences": [
+    {
+     "event": "0x051",
+     "snes": "0x01",
+     "ds": "0x03",
+     "xor": "0x02",
+     "class": "b_history",
+     "meaning": "Trial guilty-vote tally; affects prison dialogue and the Ether parcel",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x054",
+     "snes": "0x0D",
+     "ds": "0x0E",
+     "xor": "0x03",
+     "class": "b_history",
+     "meaning": "Fair cat/lunch interactions (0x01/0x02/0x04)",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x055",
+     "snes": "0x84",
+     "ds": "0xB4",
+     "xor": "0x30",
+     "class": "b_history",
+     "meaning": "Fair Pendant/Marle/candy choices",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x0A4",
+     "snes": "0x61",
+     "ds": "0x41",
+     "xor": "0x20",
+     "class": "b_history",
+     "meaning": "Arris Dome: &01 food locker, &20 left console toggle (route), &40 right console toggle",
+     "evidence": "data/story_stage2_admission_evidence.json#/admission_table_v3",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x150",
+     "snes": "0x0D",
+     "ds": "0x0E",
+     "xor": "0x03",
+     "class": "b_history",
+     "meaning": "Proto Dome \"who stays behind\": &01 Marle, &02 Lucca (script 0x15B obj8 fn5), &0C other Proto Dome flags; &03 cleared by the End of Time arrival on both platforms",
+     "evidence": "data/story_stage2_admission_evidence.json#/stage_2b_evidence; this census (0D/0E -> 0C)",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x166",
+     "snes": "0x00",
+     "ds": "0x75",
+     "xor": "0x75",
+     "class": "b_history",
+     "meaning": "Inn return tuple (map low byte), written by the same inn script bytes on both platforms",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x168",
+     "snes": "0x00",
+     "ds": "0x27",
+     "xor": "0x27",
+     "class": "b_history",
+     "meaning": "Inn return tuple X",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x16A",
+     "snes": "0x00",
+     "ds": "0x0C",
+     "xor": "0x0C",
+     "class": "b_history",
+     "meaning": "Inn return tuple Y",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x16C",
+     "snes": "0x00",
+     "ds": "0x01",
+     "xor": "0x01",
+     "class": "b_history",
+     "meaning": "Inn return tuple facing",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    }
+   ],
+   "roster_equal": false,
+   "roster": {
+    "snes": "00 03 02 82 01 80 80 80 80",
+    "ds": "00 03 01 02 81 80 80 80 80"
+   },
+   "joined_equal": true,
+   "joined_mask": "0xF8",
+   "keys_equal_after_id_mapping": true,
+   "keys_ds_ids": [
+    "0x5006",
+    "0x5007",
+    "0x5008"
+   ],
+   "location_differences": [
+    {
+     "tuple": "primary",
+     "field": "y",
+     "snes": 52,
+     "ds": 51,
+     "class": "b_history (standing tile/orientation at save)"
+    }
+   ],
+   "outside_buffer": {
+    "snes_0x803_0x815": "00 00 a0 00 a0 01 00 00 00 00 00 00 00 00 00 00 00 00 00",
+    "ds_script_block": {
+     "0x2129": "0x00",
+     "0x2138": "0x06",
+     "0x2166": "0x07",
+     "other_nonzero": {}
+    },
+    "ds_join_bytes": {
+     "joined_0xD41": "0xF8",
+     "0xD5A_0xD5B": "1f03",
+     "0x20AE": "0x1F",
+     "0xD6F": "0x03",
+     "0x20AC": "0x08",
+     "d5a_rule_holds": true,
+     "20ae_rule_holds": true
+    },
+    "ds_0x43A_0x43B": [
+     0,
+     0
+    ],
+    "battle_cursor_crono_tech_code": {
+     "snes_0x819": "0x42",
+     "ds_0x43F": "0x01"
+    }
+   }
+  },
+  {
+   "id": "factory_b1",
+   "boundary": "Factory B1 save point before the R-Series, counter 3C",
+   "provenance": "campaign-denadoro native; pre-boss; both field saves",
+   "headline": true,
+   "qualification": null,
+   "snes_save": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s07/frozen/factory-b1.srm#1",
+   "ds_save": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d11/frozen/factory-b1.sav#1",
+   "save_types": {
+    "snes": "field",
+    "ds": "field"
+   },
+   "event_bytes_differing": 13,
+   "event_class_counts": {
+    "b_history": 12,
+    "b_scene": 1
+   },
+   "event_differences": [
+    {
+     "event": "0x010",
+     "snes": "0x0E",
+     "ds": "0x00",
+     "xor": "0x0E",
+     "class": "b_history",
+     "meaning": "Chests 121-123 (0x0E): Factory Auxiliary Console and Security Center",
+     "evidence": "data/story_stage1_admission_evidence.json#/chest_rule",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x051",
+     "snes": "0x01",
+     "ds": "0x03",
+     "xor": "0x02",
+     "class": "b_history",
+     "meaning": "Trial guilty-vote tally; affects prison dialogue and the Ether parcel",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x054",
+     "snes": "0x0D",
+     "ds": "0x0E",
+     "xor": "0x03",
+     "class": "b_history",
+     "meaning": "Fair cat/lunch interactions (0x01/0x02/0x04)",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x055",
+     "snes": "0x84",
+     "ds": "0xB4",
+     "xor": "0x30",
+     "class": "b_history",
+     "meaning": "Fair Pendant/Marle/candy choices",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x058",
+     "snes": "0x05",
+     "ds": "0x04",
+     "xor": "0x01",
+     "class": "b_history",
+     "meaning": "Factory state. &01 B2 Robo console (script 0x29 obj17 fn1), &04 script 0x27 obj8 fn1, &20 Crane Room 0x0E7 console (script 0x2A obj9 fn1; DS route only), &18 map-init toggles. Pair differences are timing (&01 before the SNES B1 save, after the DS one) and the optional crane-room &20",
+     "evidence": "data/story_stage2_admission_evidence.json#/script_traces (44 identical sites); SNES and DS campaign logs",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x05C",
+     "snes": "0x20",
+     "ds": "0x00",
+     "xor": "0x20",
+     "class": "b_history",
+     "meaning": "Factory Auxiliary Console 0x0E5 flag &20 (script 0x28 obj12 fn1); set before the SNES B1 save, after the DS one",
+     "evidence": "data/story_stage2_admission_evidence.json#/stage_2b_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x0A4",
+     "snes": "0x61",
+     "ds": "0x41",
+     "xor": "0x20",
+     "class": "b_history",
+     "meaning": "Arris Dome: &01 food locker, &20 left console toggle (route), &40 right console toggle",
+     "evidence": "data/story_stage2_admission_evidence.json#/admission_table_v3",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x150",
+     "snes": "0x0D",
+     "ds": "0x0E",
+     "xor": "0x03",
+     "class": "b_history",
+     "meaning": "Proto Dome \"who stays behind\": &01 Marle, &02 Lucca (script 0x15B obj8 fn5), &0C other Proto Dome flags; &03 cleared by the End of Time arrival on both platforms",
+     "evidence": "data/story_stage2_admission_evidence.json#/stage_2b_evidence; this census (0D/0E -> 0C)",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x166",
+     "snes": "0x00",
+     "ds": "0x75",
+     "xor": "0x75",
+     "class": "b_history",
+     "meaning": "Inn return tuple (map low byte), written by the same inn script bytes on both platforms",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x168",
+     "snes": "0x00",
+     "ds": "0x27",
+     "xor": "0x27",
+     "class": "b_history",
+     "meaning": "Inn return tuple X",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x16A",
+     "snes": "0x00",
+     "ds": "0x0C",
+     "xor": "0x0C",
+     "class": "b_history",
+     "meaning": "Inn return tuple Y",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x16C",
+     "snes": "0x00",
+     "ds": "0x01",
+     "xor": "0x01",
+     "class": "b_history",
+     "meaning": "Inn return tuple facing",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x1EE",
+     "snes": "0x1F",
+     "ds": "0x40",
+     "xor": "0x5F",
+     "class": "b_scene",
+     "meaning": "Battle-result scratch (masked from checkpoint fingerprints)",
+     "evidence": "data/cathedral_checkpoint_model.json#/mask_provenance",
+     "evidence_level": "rom_traced"
+    }
+   ],
+   "roster_equal": false,
+   "roster": {
+    "snes": "00 03 02 82 01 80 80 80 80",
+    "ds": "00 03 01 02 81 80 80 80 80"
+   },
+   "joined_equal": true,
+   "joined_mask": "0xF8",
+   "keys_equal_after_id_mapping": true,
+   "keys_ds_ids": [
+    "0x5006",
+    "0x5007",
+    "0x5008"
+   ],
+   "location_differences": [
+    {
+     "tuple": "primary",
+     "field": "facing",
+     "snes": 2,
+     "ds": 1,
+     "class": "b_history (standing tile/orientation at save)"
+    },
+    {
+     "tuple": "secondary",
+     "field": "map",
+     "snes": 230,
+     "ds": 228,
+     "class": "b_history (last field-exit / field-entry cache; route)"
+    },
+    {
+     "tuple": "secondary",
+     "field": "x",
+     "snes": 27,
+     "ds": 4,
+     "class": "b_history (last field-exit / field-entry cache; route)"
+    },
+    {
+     "tuple": "secondary",
+     "field": "y",
+     "snes": 34,
+     "ds": 9,
+     "class": "b_history (last field-exit / field-entry cache; route)"
+    },
+    {
+     "tuple": "secondary",
+     "field": "facing",
+     "snes": 1,
+     "ds": 0,
+     "class": "b_history (standing tile/orientation at save)"
+    },
+    {
+     "tuple": "tertiary",
+     "field": "x",
+     "snes": 34,
+     "ds": 32,
+     "class": "b_history (last field-exit / field-entry cache; route)"
+    },
+    {
+     "tuple": "tertiary",
+     "field": "y",
+     "snes": 7,
+     "ds": 17,
+     "class": "b_history (last field-exit / field-entry cache; route)"
+    },
+    {
+     "tuple": "tertiary",
+     "field": "facing",
+     "snes": 0,
+     "ds": 1,
+     "class": "b_history (standing tile/orientation at save)"
+    }
+   ],
+   "outside_buffer": {
+    "snes_0x803_0x815": "00 00 a0 00 a0 01 00 00 00 00 00 00 00 00 00 00 00 00 00",
+    "ds_script_block": {
+     "0x2129": "0x80",
+     "0x2138": "0x06",
+     "0x2166": "0x07",
+     "other_nonzero": {}
+    },
+    "ds_join_bytes": {
+     "joined_0xD41": "0xF8",
+     "0xD5A_0xD5B": "1f03",
+     "0x20AE": "0x1F",
+     "0xD6F": "0x03",
+     "0x20AC": "0x08",
+     "d5a_rule_holds": true,
+     "20ae_rule_holds": true
+    },
+    "ds_0x43A_0x43B": [
+     0,
+     0
+    ],
+    "battle_cursor_crono_tech_code": {
+     "snes_0x819": "0x42",
+     "ds_0x43F": "0x01"
+    }
+   }
+  },
+  {
+   "id": "factory_grind",
+   "boundary": "Factory B1 save point after grinding, counter 3C",
+   "provenance": "campaign-denadoro native; pre-boss duplicate; both field saves",
+   "headline": false,
+   "qualification": "Same boundary as factory_b1 after grinding; duplicate for the headline.",
+   "snes_save": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s09/frozen/factory-b1-l13.srm#1",
+   "ds_save": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d12/frozen/factory-pre-core.sav#1",
+   "save_types": {
+    "snes": "field",
+    "ds": "field"
+   },
+   "event_bytes_differing": 13,
+   "event_class_counts": {
+    "b_history": 12,
+    "b_scene": 1
+   },
+   "event_differences": [
+    {
+     "event": "0x011",
+     "snes": "0x00",
+     "ds": "0x07",
+     "xor": "0x07",
+     "class": "b_history",
+     "meaning": "Chests 128-129 (Factory Crane Control Room 0x0E9) and 130 (Information Archive 0x0EA), opened on the DS route only",
+     "evidence": "data/story_stage1_admission_evidence.json#/chest_rule; DS campaign log (crane room, archive Thunder Blade)",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x013",
+     "snes": "0x00",
+     "ds": "0x18",
+     "xor": "0x18",
+     "class": "b_history",
+     "meaning": "Chests 147-148 (0x18): Factory Data Core 0x103, opened on the DS route only",
+     "evidence": "data/story_stage1_admission_evidence.json#/chest_rule; DS campaign log (Data Core 400G, Mid-Ether)",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x051",
+     "snes": "0x01",
+     "ds": "0x03",
+     "xor": "0x02",
+     "class": "b_history",
+     "meaning": "Trial guilty-vote tally; affects prison dialogue and the Ether parcel",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x054",
+     "snes": "0x0D",
+     "ds": "0x0E",
+     "xor": "0x03",
+     "class": "b_history",
+     "meaning": "Fair cat/lunch interactions (0x01/0x02/0x04)",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x055",
+     "snes": "0x84",
+     "ds": "0xB4",
+     "xor": "0x30",
+     "class": "b_history",
+     "meaning": "Fair Pendant/Marle/candy choices",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x058",
+     "snes": "0x05",
+     "ds": "0x25",
+     "xor": "0x20",
+     "class": "b_history",
+     "meaning": "Factory state. &01 B2 Robo console (script 0x29 obj17 fn1), &04 script 0x27 obj8 fn1, &20 Crane Room 0x0E7 console (script 0x2A obj9 fn1; DS route only), &18 map-init toggles. Pair differences are timing (&01 before the SNES B1 save, after the DS one) and the optional crane-room &20",
+     "evidence": "data/story_stage2_admission_evidence.json#/script_traces (44 identical sites); SNES and DS campaign logs",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x0A4",
+     "snes": "0x61",
+     "ds": "0x41",
+     "xor": "0x20",
+     "class": "b_history",
+     "meaning": "Arris Dome: &01 food locker, &20 left console toggle (route), &40 right console toggle",
+     "evidence": "data/story_stage2_admission_evidence.json#/admission_table_v3",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x150",
+     "snes": "0x0D",
+     "ds": "0x0E",
+     "xor": "0x03",
+     "class": "b_history",
+     "meaning": "Proto Dome \"who stays behind\": &01 Marle, &02 Lucca (script 0x15B obj8 fn5), &0C other Proto Dome flags; &03 cleared by the End of Time arrival on both platforms",
+     "evidence": "data/story_stage2_admission_evidence.json#/stage_2b_evidence; this census (0D/0E -> 0C)",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x166",
+     "snes": "0x00",
+     "ds": "0x75",
+     "xor": "0x75",
+     "class": "b_history",
+     "meaning": "Inn return tuple (map low byte), written by the same inn script bytes on both platforms",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x168",
+     "snes": "0x00",
+     "ds": "0x27",
+     "xor": "0x27",
+     "class": "b_history",
+     "meaning": "Inn return tuple X",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x16A",
+     "snes": "0x00",
+     "ds": "0x0C",
+     "xor": "0x0C",
+     "class": "b_history",
+     "meaning": "Inn return tuple Y",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x16C",
+     "snes": "0x00",
+     "ds": "0x01",
+     "xor": "0x01",
+     "class": "b_history",
+     "meaning": "Inn return tuple facing",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x1EE",
+     "snes": "0x1F",
+     "ds": "0x15",
+     "xor": "0x0A",
+     "class": "b_scene",
+     "meaning": "Battle-result scratch (masked from checkpoint fingerprints)",
+     "evidence": "data/cathedral_checkpoint_model.json#/mask_provenance",
+     "evidence_level": "rom_traced"
+    }
+   ],
+   "roster_equal": false,
+   "roster": {
+    "snes": "00 03 02 82 01 80 80 80 80",
+    "ds": "00 03 01 02 81 80 80 80 80"
+   },
+   "joined_equal": true,
+   "joined_mask": "0xF8",
+   "keys_equal_after_id_mapping": true,
+   "keys_ds_ids": [
+    "0x5006",
+    "0x5007",
+    "0x5008"
+   ],
+   "location_differences": [
+    {
+     "tuple": "primary",
+     "field": "facing",
+     "snes": 2,
+     "ds": 1,
+     "class": "b_history (standing tile/orientation at save)"
+    },
+    {
+     "tuple": "secondary",
+     "field": "map",
+     "snes": 230,
+     "ds": 228,
+     "class": "b_history (last field-exit / field-entry cache; route)"
+    },
+    {
+     "tuple": "secondary",
+     "field": "x",
+     "snes": 27,
+     "ds": 4,
+     "class": "b_history (last field-exit / field-entry cache; route)"
+    },
+    {
+     "tuple": "secondary",
+     "field": "y",
+     "snes": 34,
+     "ds": 9,
+     "class": "b_history (last field-exit / field-entry cache; route)"
+    },
+    {
+     "tuple": "secondary",
+     "field": "facing",
+     "snes": 1,
+     "ds": 0,
+     "class": "b_history (standing tile/orientation at save)"
+    },
+    {
+     "tuple": "tertiary",
+     "field": "x",
+     "snes": 34,
+     "ds": 32,
+     "class": "b_history (last field-exit / field-entry cache; route)"
+    },
+    {
+     "tuple": "tertiary",
+     "field": "y",
+     "snes": 7,
+     "ds": 17,
+     "class": "b_history (last field-exit / field-entry cache; route)"
+    },
+    {
+     "tuple": "tertiary",
+     "field": "facing",
+     "snes": 0,
+     "ds": 1,
+     "class": "b_history (standing tile/orientation at save)"
+    }
+   ],
+   "outside_buffer": {
+    "snes_0x803_0x815": "00 00 a0 00 a0 01 00 00 00 00 00 00 00 00 00 00 00 00 00",
+    "ds_script_block": {
+     "0x2129": "0x80",
+     "0x2138": "0x06",
+     "0x2166": "0x07",
+     "other_nonzero": {}
+    },
+    "ds_join_bytes": {
+     "joined_0xD41": "0xF8",
+     "0xD5A_0xD5B": "1f03",
+     "0x20AE": "0x1F",
+     "0xD6F": "0x03",
+     "0x20AC": "0x08",
+     "d5a_rule_holds": true,
+     "20ae_rule_holds": true
+    },
+    "ds_0x43A_0x43B": [
+     0,
+     0
+    ],
+    "battle_cursor_crono_tech_code": {
+     "snes_0x819": "0x01",
+     "ds_0x43F": "0x01"
+    }
+   }
+  },
+  {
+   "id": "eot_magic",
+   "boundary": "End of Time after Spekkio grants magic, counter 4D",
+   "provenance": "campaign-denadoro native; boundary 4; both End of Time save-point saves",
+   "headline": true,
+   "qualification": null,
+   "snes_save": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s12/frozen/end-of-time-spekkio.srm#1",
+   "ds_save": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d13/frozen/eot-magic.sav#1",
+   "save_types": {
+    "snes": "field",
+    "ds": "field"
+   },
+   "event_bytes_differing": 13,
+   "event_class_counts": {
+    "b_history": 11,
+    "b_scene": 2
+   },
+   "event_differences": [
+    {
+     "event": "0x011",
+     "snes": "0x00",
+     "ds": "0x07",
+     "xor": "0x07",
+     "class": "b_history",
+     "meaning": "Chests 128-129 (Factory Crane Control Room 0x0E9) and 130 (Information Archive 0x0EA), opened on the DS route only",
+     "evidence": "data/story_stage1_admission_evidence.json#/chest_rule; DS campaign log (crane room, archive Thunder Blade)",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x013",
+     "snes": "0x00",
+     "ds": "0x18",
+     "xor": "0x18",
+     "class": "b_history",
+     "meaning": "Chests 147-148 (0x18): Factory Data Core 0x103, opened on the DS route only",
+     "evidence": "data/story_stage1_admission_evidence.json#/chest_rule; DS campaign log (Data Core 400G, Mid-Ether)",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x051",
+     "snes": "0x01",
+     "ds": "0x03",
+     "xor": "0x02",
+     "class": "b_history",
+     "meaning": "Trial guilty-vote tally; affects prison dialogue and the Ether parcel",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x054",
+     "snes": "0x0D",
+     "ds": "0x0E",
+     "xor": "0x03",
+     "class": "b_history",
+     "meaning": "Fair cat/lunch interactions (0x01/0x02/0x04)",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x055",
+     "snes": "0x84",
+     "ds": "0xB4",
+     "xor": "0x30",
+     "class": "b_history",
+     "meaning": "Fair Pendant/Marle/candy choices",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x058",
+     "snes": "0x05",
+     "ds": "0x25",
+     "xor": "0x20",
+     "class": "b_history",
+     "meaning": "Factory state. &01 B2 Robo console (script 0x29 obj17 fn1), &04 script 0x27 obj8 fn1, &20 Crane Room 0x0E7 console (script 0x2A obj9 fn1; DS route only), &18 map-init toggles. Pair differences are timing (&01 before the SNES B1 save, after the DS one) and the optional crane-room &20",
+     "evidence": "data/story_stage2_admission_evidence.json#/script_traces (44 identical sites); SNES and DS campaign logs",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x0A4",
+     "snes": "0x61",
+     "ds": "0x41",
+     "xor": "0x20",
+     "class": "b_history",
+     "meaning": "Arris Dome: &01 food locker, &20 left console toggle (route), &40 right console toggle",
+     "evidence": "data/story_stage2_admission_evidence.json#/admission_table_v3",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x166",
+     "snes": "0x00",
+     "ds": "0x75",
+     "xor": "0x75",
+     "class": "b_history",
+     "meaning": "Inn return tuple (map low byte), written by the same inn script bytes on both platforms",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x168",
+     "snes": "0x00",
+     "ds": "0x27",
+     "xor": "0x27",
+     "class": "b_history",
+     "meaning": "Inn return tuple X",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x16A",
+     "snes": "0x00",
+     "ds": "0x0C",
+     "xor": "0x0C",
+     "class": "b_history",
+     "meaning": "Inn return tuple Y",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x16C",
+     "snes": "0x00",
+     "ds": "0x01",
+     "xor": "0x01",
+     "class": "b_history",
+     "meaning": "Inn return tuple facing",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x1EC",
+     "snes": "0x00",
+     "ds": "0x01",
+     "xor": "0x01",
+     "class": "b_scene",
+     "meaning": "Status of the last battle (01 = party defeated without game over, 00 = won or fled); written only by battle code, read by 9 scripts on both ROMs plus DS-only script 0x250",
+     "evidence": "SNES ROM C1813D..C18143 (A9 01 8F EC 01 7F) and C18179 (7B 8F EC 01 7F); reference label StatusLastBattleFought (unverified); DS log records a lost Spekkio fight before d13",
+     "evidence_level": "snes_rom_traced"
+    },
+    {
+     "event": "0x1EE",
+     "snes": "0xF3",
+     "ds": "0x00",
+     "xor": "0xF3",
+     "class": "b_scene",
+     "meaning": "Battle-result scratch (masked from checkpoint fingerprints)",
+     "evidence": "data/cathedral_checkpoint_model.json#/mask_provenance",
+     "evidence_level": "rom_traced"
+    }
+   ],
+   "roster_equal": true,
+   "roster": {
+    "snes": "00 01 02 82 81 03 80 80 80",
+    "ds": "00 01 02 82 81 03 80 80 80"
+   },
+   "joined_equal": true,
+   "joined_mask": "0xF8",
+   "keys_equal_after_id_mapping": true,
+   "keys_ds_ids": [
+    "0x5006",
+    "0x5007",
+    "0x5008"
+   ],
+   "location_differences": [
+    {
+     "tuple": "primary",
+     "field": "facing",
+     "snes": 1,
+     "ds": 2,
+     "class": "b_history (standing tile/orientation at save)"
+    }
+   ],
+   "outside_buffer": {
+    "snes_0x803_0x815": "00 00 a0 00 a0 01 00 00 00 00 00 00 00 00 00 00 00 00 00",
+    "ds_script_block": {
+     "0x2129": "0x80",
+     "0x2138": "0x07",
+     "0x2166": "0x07",
+     "other_nonzero": {}
+    },
+    "ds_join_bytes": {
+     "joined_0xD41": "0xF8",
+     "0xD5A_0xD5B": "1f03",
+     "0x20AE": "0x1F",
+     "0xD6F": "0x03",
+     "0x20AC": "0x08",
+     "d5a_rule_holds": true,
+     "20ae_rule_holds": true
+    },
+    "ds_0x43A_0x43B": [
+     0,
+     0
+    ],
+    "battle_cursor_crono_tech_code": {
+     "snes_0x819": "0x01",
+     "ds_0x43F": "0x01"
+    }
+   }
+  },
+  {
+   "id": "heckran_pre",
+   "boundary": "Heckran Cave save point before Heckran, counter 4E",
+   "provenance": "campaign-denadoro native; pre-boss; both field saves",
+   "headline": true,
+   "qualification": null,
+   "snes_save": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s13/frozen/heckran-pre.srm#1",
+   "ds_save": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d16/frozen/heckran-pre.sav#1",
+   "save_types": {
+    "snes": "field",
+    "ds": "field"
+   },
+   "event_bytes_differing": 12,
+   "event_class_counts": {
+    "b_history": 11,
+    "b_scene": 1
+   },
+   "event_differences": [
+    {
+     "event": "0x011",
+     "snes": "0x00",
+     "ds": "0x07",
+     "xor": "0x07",
+     "class": "b_history",
+     "meaning": "Chests 128-129 (Factory Crane Control Room 0x0E9) and 130 (Information Archive 0x0EA), opened on the DS route only",
+     "evidence": "data/story_stage1_admission_evidence.json#/chest_rule; DS campaign log (crane room, archive Thunder Blade)",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x013",
+     "snes": "0x00",
+     "ds": "0x18",
+     "xor": "0x18",
+     "class": "b_history",
+     "meaning": "Chests 147-148 (0x18): Factory Data Core 0x103, opened on the DS route only",
+     "evidence": "data/story_stage1_admission_evidence.json#/chest_rule; DS campaign log (Data Core 400G, Mid-Ether)",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x051",
+     "snes": "0x01",
+     "ds": "0x03",
+     "xor": "0x02",
+     "class": "b_history",
+     "meaning": "Trial guilty-vote tally; affects prison dialogue and the Ether parcel",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x054",
+     "snes": "0x0D",
+     "ds": "0x0E",
+     "xor": "0x03",
+     "class": "b_history",
+     "meaning": "Fair cat/lunch interactions (0x01/0x02/0x04)",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x055",
+     "snes": "0x84",
+     "ds": "0xB4",
+     "xor": "0x30",
+     "class": "b_history",
+     "meaning": "Fair Pendant/Marle/candy choices",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x058",
+     "snes": "0x05",
+     "ds": "0x25",
+     "xor": "0x20",
+     "class": "b_history",
+     "meaning": "Factory state. &01 B2 Robo console (script 0x29 obj17 fn1), &04 script 0x27 obj8 fn1, &20 Crane Room 0x0E7 console (script 0x2A obj9 fn1; DS route only), &18 map-init toggles. Pair differences are timing (&01 before the SNES B1 save, after the DS one) and the optional crane-room &20",
+     "evidence": "data/story_stage2_admission_evidence.json#/script_traces (44 identical sites); SNES and DS campaign logs",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x0A4",
+     "snes": "0x61",
+     "ds": "0x41",
+     "xor": "0x20",
+     "class": "b_history",
+     "meaning": "Arris Dome: &01 food locker, &20 left console toggle (route), &40 right console toggle",
+     "evidence": "data/story_stage2_admission_evidence.json#/admission_table_v3",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x166",
+     "snes": "0x00",
+     "ds": "0x75",
+     "xor": "0x75",
+     "class": "b_history",
+     "meaning": "Inn return tuple (map low byte), written by the same inn script bytes on both platforms",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x168",
+     "snes": "0x00",
+     "ds": "0x27",
+     "xor": "0x27",
+     "class": "b_history",
+     "meaning": "Inn return tuple X",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x16A",
+     "snes": "0x00",
+     "ds": "0x0C",
+     "xor": "0x0C",
+     "class": "b_history",
+     "meaning": "Inn return tuple Y",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x16C",
+     "snes": "0x00",
+     "ds": "0x01",
+     "xor": "0x01",
+     "class": "b_history",
+     "meaning": "Inn return tuple facing",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x1EE",
+     "snes": "0x0F",
+     "ds": "0x00",
+     "xor": "0x0F",
+     "class": "b_scene",
+     "meaning": "Battle-result scratch (masked from checkpoint fingerprints)",
+     "evidence": "data/cathedral_checkpoint_model.json#/mask_provenance",
+     "evidence_level": "rom_traced"
+    }
+   ],
+   "roster_equal": true,
+   "roster": {
+    "snes": "00 01 02 82 81 03 80 80 80",
+    "ds": "00 01 02 82 81 03 80 80 80"
+   },
+   "joined_equal": true,
+   "joined_mask": "0xF8",
+   "keys_equal_after_id_mapping": true,
+   "keys_ds_ids": [
+    "0x5006",
+    "0x5007",
+    "0x5008"
+   ],
+   "location_differences": [
+    {
+     "tuple": "primary",
+     "field": "facing",
+     "snes": 2,
+     "ds": 3,
+     "class": "b_history (standing tile/orientation at save)"
+    }
+   ],
+   "outside_buffer": {
+    "snes_0x803_0x815": "00 00 a0 00 a0 01 00 00 00 00 00 00 00 00 00 00 00 00 00",
+    "ds_script_block": {
+     "0x2129": "0x80",
+     "0x2138": "0x07",
+     "0x2166": "0x07",
+     "other_nonzero": {}
+    },
+    "ds_join_bytes": {
+     "joined_0xD41": "0xF8",
+     "0xD5A_0xD5B": "1f03",
+     "0x20AE": "0x1F",
+     "0xD6F": "0x03",
+     "0x20AC": "0x08",
+     "d5a_rule_holds": true,
+     "20ae_rule_holds": true
+    },
+    "ds_0x43A_0x43B": [
+     0,
+     0
+    ],
+    "battle_cursor_crono_tech_code": {
+     "snes_0x819": "0x03",
+     "ds_0x43F": "0x01"
+    }
+   }
+  },
+  {
+   "id": "heckran",
+   "boundary": "Heckran defeated, 1000 A.D. world, counter 51",
+   "provenance": "campaign-denadoro native; boundary 5; both world saves",
+   "headline": true,
+   "qualification": null,
+   "snes_save": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s15/frozen/heckran-done.srm#1",
+   "ds_save": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d19/frozen/heckran-done.sav#1",
+   "save_types": {
+    "snes": "world",
+    "ds": "world"
+   },
+   "event_bytes_differing": 11,
+   "event_class_counts": {
+    "b_history": 11
+   },
+   "event_differences": [
+    {
+     "event": "0x011",
+     "snes": "0x00",
+     "ds": "0x07",
+     "xor": "0x07",
+     "class": "b_history",
+     "meaning": "Chests 128-129 (Factory Crane Control Room 0x0E9) and 130 (Information Archive 0x0EA), opened on the DS route only",
+     "evidence": "data/story_stage1_admission_evidence.json#/chest_rule; DS campaign log (crane room, archive Thunder Blade)",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x013",
+     "snes": "0x00",
+     "ds": "0x18",
+     "xor": "0x18",
+     "class": "b_history",
+     "meaning": "Chests 147-148 (0x18): Factory Data Core 0x103, opened on the DS route only",
+     "evidence": "data/story_stage1_admission_evidence.json#/chest_rule; DS campaign log (Data Core 400G, Mid-Ether)",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x051",
+     "snes": "0x01",
+     "ds": "0x03",
+     "xor": "0x02",
+     "class": "b_history",
+     "meaning": "Trial guilty-vote tally; affects prison dialogue and the Ether parcel",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x054",
+     "snes": "0x0D",
+     "ds": "0x0E",
+     "xor": "0x03",
+     "class": "b_history",
+     "meaning": "Fair cat/lunch interactions (0x01/0x02/0x04)",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x055",
+     "snes": "0x84",
+     "ds": "0xB4",
+     "xor": "0x30",
+     "class": "b_history",
+     "meaning": "Fair Pendant/Marle/candy choices",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x058",
+     "snes": "0x05",
+     "ds": "0x25",
+     "xor": "0x20",
+     "class": "b_history",
+     "meaning": "Factory state. &01 B2 Robo console (script 0x29 obj17 fn1), &04 script 0x27 obj8 fn1, &20 Crane Room 0x0E7 console (script 0x2A obj9 fn1; DS route only), &18 map-init toggles. Pair differences are timing (&01 before the SNES B1 save, after the DS one) and the optional crane-room &20",
+     "evidence": "data/story_stage2_admission_evidence.json#/script_traces (44 identical sites); SNES and DS campaign logs",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x0A4",
+     "snes": "0x61",
+     "ds": "0x41",
+     "xor": "0x20",
+     "class": "b_history",
+     "meaning": "Arris Dome: &01 food locker, &20 left console toggle (route), &40 right console toggle",
+     "evidence": "data/story_stage2_admission_evidence.json#/admission_table_v3",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x166",
+     "snes": "0x00",
+     "ds": "0x75",
+     "xor": "0x75",
+     "class": "b_history",
+     "meaning": "Inn return tuple (map low byte), written by the same inn script bytes on both platforms",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x168",
+     "snes": "0x00",
+     "ds": "0x27",
+     "xor": "0x27",
+     "class": "b_history",
+     "meaning": "Inn return tuple X",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x16A",
+     "snes": "0x00",
+     "ds": "0x0C",
+     "xor": "0x0C",
+     "class": "b_history",
+     "meaning": "Inn return tuple Y",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x16C",
+     "snes": "0x00",
+     "ds": "0x01",
+     "xor": "0x01",
+     "class": "b_history",
+     "meaning": "Inn return tuple facing",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    }
+   ],
+   "roster_equal": true,
+   "roster": {
+    "snes": "00 01 02 82 81 03 80 80 80",
+    "ds": "00 01 02 82 81 03 80 80 80"
+   },
+   "joined_equal": true,
+   "joined_mask": "0xF8",
+   "keys_equal_after_id_mapping": true,
+   "keys_ds_ids": [
+    "0x5006",
+    "0x5007",
+    "0x5008"
+   ],
+   "location_differences": [
+    {
+     "tuple": "primary",
+     "field": "x",
+     "snes": 44,
+     "ds": 46,
+     "class": "b_history (standing tile/orientation at save)"
+    },
+    {
+     "tuple": "primary",
+     "field": "y",
+     "snes": 50,
+     "ds": 53,
+     "class": "b_history (standing tile/orientation at save)"
+    }
+   ],
+   "outside_buffer": {
+    "snes_0x803_0x815": "00 00 a0 00 a0 01 00 00 00 00 00 00 00 00 00 00 00 00 00",
+    "ds_script_block": {
+     "0x2129": "0x00",
+     "0x2138": "0x07",
+     "0x2166": "0x07",
+     "other_nonzero": {}
+    },
+    "ds_join_bytes": {
+     "joined_0xD41": "0xF8",
+     "0xD5A_0xD5B": "1f03",
+     "0x20AE": "0x1F",
+     "0xD6F": "0x03",
+     "0x20AC": "0x08",
+     "d5a_rule_holds": true,
+     "20ae_rule_holds": true
+    },
+    "ds_0x43A_0x43B": [
+     0,
+     0
+    ],
+    "battle_cursor_crono_tech_code": {
+     "snes_0x819": "0x03",
+     "ds_0x43F": "0x03"
+    }
+   }
+  },
+  {
+   "id": "zenan_pre",
+   "boundary": "Zenan Bridge pre-boss, 600 A.D. world, counter 57",
+   "provenance": "campaign-denadoro native; pre-boss; both world saves",
+   "headline": true,
+   "qualification": null,
+   "snes_save": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s16/frozen/zenan-pre.srm#1",
+   "ds_save": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d20/frozen/zenan-pre.sav#1",
+   "save_types": {
+    "snes": "world",
+    "ds": "world"
+   },
+   "event_bytes_differing": 9,
+   "event_class_counts": {
+    "b_history": 8,
+    "b_scene": 1
+   },
+   "event_differences": [
+    {
+     "event": "0x004",
+     "snes": "0x01",
+     "ds": "0x81",
+     "xor": "0x80",
+     "class": "b_history",
+     "meaning": "Chest bits: 0x40 Queen chamber Ether; 0x01 prison-area pickup; 0x80 chest 31, Guardia Kitchen 600 A.D. (0x07B tile (5,26)), opened on the DS route only",
+     "evidence": "data/story_stage1_admission_evidence.json#/chest_rule; DS campaign log (kitchen visit for the Jerky)",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x011",
+     "snes": "0x00",
+     "ds": "0x07",
+     "xor": "0x07",
+     "class": "b_history",
+     "meaning": "Chests 128-129 (Factory Crane Control Room 0x0E9) and 130 (Information Archive 0x0EA), opened on the DS route only",
+     "evidence": "data/story_stage1_admission_evidence.json#/chest_rule; DS campaign log (crane room, archive Thunder Blade)",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x013",
+     "snes": "0x00",
+     "ds": "0x18",
+     "xor": "0x18",
+     "class": "b_history",
+     "meaning": "Chests 147-148 (0x18): Factory Data Core 0x103, opened on the DS route only",
+     "evidence": "data/story_stage1_admission_evidence.json#/chest_rule; DS campaign log (Data Core 400G, Mid-Ether)",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x051",
+     "snes": "0x01",
+     "ds": "0x03",
+     "xor": "0x02",
+     "class": "b_history",
+     "meaning": "Trial guilty-vote tally; affects prison dialogue and the Ether parcel",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x054",
+     "snes": "0x0D",
+     "ds": "0x0E",
+     "xor": "0x03",
+     "class": "b_history",
+     "meaning": "Fair cat/lunch interactions (0x01/0x02/0x04)",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x055",
+     "snes": "0x84",
+     "ds": "0xB4",
+     "xor": "0x30",
+     "class": "b_history",
+     "meaning": "Fair Pendant/Marle/candy choices",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x058",
+     "snes": "0x05",
+     "ds": "0x25",
+     "xor": "0x20",
+     "class": "b_history",
+     "meaning": "Factory state. &01 B2 Robo console (script 0x29 obj17 fn1), &04 script 0x27 obj8 fn1, &20 Crane Room 0x0E7 console (script 0x2A obj9 fn1; DS route only), &18 map-init toggles. Pair differences are timing (&01 before the SNES B1 save, after the DS one) and the optional crane-room &20",
+     "evidence": "data/story_stage2_admission_evidence.json#/script_traces (44 identical sites); SNES and DS campaign logs",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x0A4",
+     "snes": "0x61",
+     "ds": "0x41",
+     "xor": "0x20",
+     "class": "b_history",
+     "meaning": "Arris Dome: &01 food locker, &20 left console toggle (route), &40 right console toggle",
+     "evidence": "data/story_stage2_admission_evidence.json#/admission_table_v3",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x1EE",
+     "snes": "0x44",
+     "ds": "0x00",
+     "xor": "0x44",
+     "class": "b_scene",
+     "meaning": "Battle-result scratch (masked from checkpoint fingerprints)",
+     "evidence": "data/cathedral_checkpoint_model.json#/mask_provenance",
+     "evidence_level": "rom_traced"
+    }
+   ],
+   "roster_equal": true,
+   "roster": {
+    "snes": "00 01 02 82 81 03 80 80 80",
+    "ds": "00 01 02 82 81 03 80 80 80"
+   },
+   "joined_equal": true,
+   "joined_mask": "0xF8",
+   "keys_equal_after_id_mapping": true,
+   "keys_ds_ids": [
+    "0x5006",
+    "0x5007",
+    "0x5008"
+   ],
+   "location_differences": [
+    {
+     "tuple": "primary",
+     "field": "x",
+     "snes": 31,
+     "ds": 33,
+     "class": "b_history (standing tile/orientation at save)"
+    },
+    {
+     "tuple": "primary",
+     "field": "facing",
+     "snes": 2,
+     "ds": 0,
+     "class": "b_history (standing tile/orientation at save)"
+    },
+    {
+     "tuple": "secondary",
+     "field": "map",
+     "snes": 116,
+     "ds": 135,
+     "class": "b_history (last field-exit / field-entry cache; route)"
+    },
+    {
+     "tuple": "secondary",
+     "field": "x",
+     "snes": 13,
+     "ds": 63,
+     "class": "b_history (last field-exit / field-entry cache; route)"
+    },
+    {
+     "tuple": "secondary",
+     "field": "y",
+     "snes": 30,
+     "ds": 9,
+     "class": "b_history (last field-exit / field-entry cache; route)"
+    },
+    {
+     "tuple": "secondary",
+     "field": "facing",
+     "snes": 0,
+     "ds": 2,
+     "class": "b_history (standing tile/orientation at save)"
+    },
+    {
+     "tuple": "tertiary",
+     "field": "map",
+     "snes": 116,
+     "ds": 135,
+     "class": "b_history (last field-exit / field-entry cache; route)"
+    },
+    {
+     "tuple": "tertiary",
+     "field": "x",
+     "snes": 5,
+     "ds": 62,
+     "class": "b_history (last field-exit / field-entry cache; route)"
+    },
+    {
+     "tuple": "tertiary",
+     "field": "y",
+     "snes": 23,
+     "ds": 9,
+     "class": "b_history (last field-exit / field-entry cache; route)"
+    },
+    {
+     "tuple": "tertiary",
+     "field": "facing",
+     "snes": 10,
+     "ds": 2,
+     "class": "b_history (standing tile/orientation at save)"
+    }
+   ],
+   "outside_buffer": {
+    "snes_0x803_0x815": "00 00 a0 00 a0 01 00 00 00 00 00 00 00 00 00 00 00 00 00",
+    "ds_script_block": {
+     "0x2129": "0x00",
+     "0x2138": "0x07",
+     "0x2166": "0x07",
+     "other_nonzero": {}
+    },
+    "ds_join_bytes": {
+     "joined_0xD41": "0xF8",
+     "0xD5A_0xD5B": "1f03",
+     "0x20AE": "0x1F",
+     "0xD6F": "0x03",
+     "0x20AC": "0x08",
+     "d5a_rule_holds": true,
+     "20ae_rule_holds": true
+    },
+    "ds_0x43A_0x43B": [
+     0,
+     0
+    ],
+    "battle_cursor_crono_tech_code": {
+     "snes_0x819": "0x03",
+     "ds_0x43F": "0x03"
+    }
+   }
+  },
+  {
+   "id": "zombor",
+   "boundary": "Zombor defeated, 600 A.D. world, counter 5A",
+   "provenance": "campaign-denadoro native; boundary 6; both world saves",
+   "headline": true,
+   "qualification": null,
+   "snes_save": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s17/frozen/zombor-done.srm#1",
+   "ds_save": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d21/frozen/zombor-done.sav#1",
+   "save_types": {
+    "snes": "world",
+    "ds": "world"
+   },
+   "event_bytes_differing": 8,
+   "event_class_counts": {
+    "b_history": 8
+   },
+   "event_differences": [
+    {
+     "event": "0x004",
+     "snes": "0x01",
+     "ds": "0x81",
+     "xor": "0x80",
+     "class": "b_history",
+     "meaning": "Chest bits: 0x40 Queen chamber Ether; 0x01 prison-area pickup; 0x80 chest 31, Guardia Kitchen 600 A.D. (0x07B tile (5,26)), opened on the DS route only",
+     "evidence": "data/story_stage1_admission_evidence.json#/chest_rule; DS campaign log (kitchen visit for the Jerky)",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x011",
+     "snes": "0x00",
+     "ds": "0x07",
+     "xor": "0x07",
+     "class": "b_history",
+     "meaning": "Chests 128-129 (Factory Crane Control Room 0x0E9) and 130 (Information Archive 0x0EA), opened on the DS route only",
+     "evidence": "data/story_stage1_admission_evidence.json#/chest_rule; DS campaign log (crane room, archive Thunder Blade)",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x013",
+     "snes": "0x00",
+     "ds": "0x18",
+     "xor": "0x18",
+     "class": "b_history",
+     "meaning": "Chests 147-148 (0x18): Factory Data Core 0x103, opened on the DS route only",
+     "evidence": "data/story_stage1_admission_evidence.json#/chest_rule; DS campaign log (Data Core 400G, Mid-Ether)",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x051",
+     "snes": "0x01",
+     "ds": "0x03",
+     "xor": "0x02",
+     "class": "b_history",
+     "meaning": "Trial guilty-vote tally; affects prison dialogue and the Ether parcel",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x054",
+     "snes": "0x0D",
+     "ds": "0x0E",
+     "xor": "0x03",
+     "class": "b_history",
+     "meaning": "Fair cat/lunch interactions (0x01/0x02/0x04)",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x055",
+     "snes": "0x84",
+     "ds": "0xB4",
+     "xor": "0x30",
+     "class": "b_history",
+     "meaning": "Fair Pendant/Marle/candy choices",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x058",
+     "snes": "0x05",
+     "ds": "0x25",
+     "xor": "0x20",
+     "class": "b_history",
+     "meaning": "Factory state. &01 B2 Robo console (script 0x29 obj17 fn1), &04 script 0x27 obj8 fn1, &20 Crane Room 0x0E7 console (script 0x2A obj9 fn1; DS route only), &18 map-init toggles. Pair differences are timing (&01 before the SNES B1 save, after the DS one) and the optional crane-room &20",
+     "evidence": "data/story_stage2_admission_evidence.json#/script_traces (44 identical sites); SNES and DS campaign logs",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x0A4",
+     "snes": "0x61",
+     "ds": "0x41",
+     "xor": "0x20",
+     "class": "b_history",
+     "meaning": "Arris Dome: &01 food locker, &20 left console toggle (route), &40 right console toggle",
+     "evidence": "data/story_stage2_admission_evidence.json#/admission_table_v3",
+     "evidence_level": "rom_traced"
+    }
+   ],
+   "roster_equal": true,
+   "roster": {
+    "snes": "00 01 02 82 81 03 80 80 80",
+    "ds": "00 01 02 82 81 03 80 80 80"
+   },
+   "joined_equal": true,
+   "joined_mask": "0xF8",
+   "keys_equal_after_id_mapping": true,
+   "keys_ds_ids": [
+    "0x5006",
+    "0x5007",
+    "0x5008"
+   ],
+   "location_differences": [
+    {
+     "tuple": "primary",
+     "field": "x",
+     "snes": 52,
+     "ds": 31,
+     "class": "b_history (standing tile/orientation at save)"
+    },
+    {
+     "tuple": "primary",
+     "field": "y",
+     "snes": 74,
+     "ds": 65,
+     "class": "b_history (standing tile/orientation at save)"
+    },
+    {
+     "tuple": "primary",
+     "field": "facing",
+     "snes": 3,
+     "ds": 1,
+     "class": "b_history (standing tile/orientation at save)"
+    },
+    {
+     "tuple": "secondary",
+     "field": "map",
+     "snes": 139,
+     "ds": 135,
+     "class": "b_history (last field-exit / field-entry cache; route)"
+    },
+    {
+     "tuple": "secondary",
+     "field": "x",
+     "snes": 55,
+     "ds": 0,
+     "class": "b_history (last field-exit / field-entry cache; route)"
+    },
+    {
+     "tuple": "secondary",
+     "field": "y",
+     "snes": 30,
+     "ds": 9,
+     "class": "b_history (last field-exit / field-entry cache; route)"
+    },
+    {
+     "tuple": "secondary",
+     "field": "facing",
+     "snes": 0,
+     "ds": 3,
+     "class": "b_history (standing tile/orientation at save)"
+    },
+    {
+     "tuple": "tertiary",
+     "field": "map",
+     "snes": 139,
+     "ds": 135,
+     "class": "b_history (last field-exit / field-entry cache; route)"
+    },
+    {
+     "tuple": "tertiary",
+     "field": "x",
+     "snes": 56,
+     "ds": 62,
+     "class": "b_history (last field-exit / field-entry cache; route)"
+    },
+    {
+     "tuple": "tertiary",
+     "field": "y",
+     "snes": 28,
+     "ds": 9,
+     "class": "b_history (last field-exit / field-entry cache; route)"
+    },
+    {
+     "tuple": "tertiary",
+     "field": "facing",
+     "snes": 4,
+     "ds": 2,
+     "class": "b_history (standing tile/orientation at save)"
+    }
+   ],
+   "outside_buffer": {
+    "snes_0x803_0x815": "00 00 a0 00 a0 01 00 00 00 00 00 00 00 00 00 00 00 00 00",
+    "ds_script_block": {
+     "0x2129": "0x00",
+     "0x2138": "0x07",
+     "0x2166": "0x07",
+     "other_nonzero": {}
+    },
+    "ds_join_bytes": {
+     "joined_0xD41": "0xF8",
+     "0xD5A_0xD5B": "1f03",
+     "0x20AE": "0x1F",
+     "0xD6F": "0x03",
+     "0x20AC": "0x08",
+     "d5a_rule_holds": true,
+     "20ae_rule_holds": true
+    },
+    "ds_0x43A_0x43B": [
+     0,
+     0
+    ],
+    "battle_cursor_crono_tech_code": {
+     "snes_0x819": "0x03",
+     "ds_0x43F": "0x39"
+    }
+   }
+  },
+  {
+   "id": "earring",
+   "boundary": "Silver Earring obtained, counter 5D",
+   "provenance": "campaign-denadoro native; boundary 7; SNES Denadoro West Face save point (field), DS 600 A.D. world save",
+   "headline": true,
+   "qualification": null,
+   "snes_save": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s19/frozen/silver-earring.srm#1",
+   "ds_save": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d22/frozen/silver-earring.sav#1",
+   "save_types": {
+    "snes": "field",
+    "ds": "world"
+   },
+   "event_bytes_differing": 10,
+   "event_class_counts": {
+    "b_history": 8,
+    "b_scene": 2
+   },
+   "event_differences": [
+    {
+     "event": "0x004",
+     "snes": "0x01",
+     "ds": "0x81",
+     "xor": "0x80",
+     "class": "b_history",
+     "meaning": "Chest bits: 0x40 Queen chamber Ether; 0x01 prison-area pickup; 0x80 chest 31, Guardia Kitchen 600 A.D. (0x07B tile (5,26)), opened on the DS route only",
+     "evidence": "data/story_stage1_admission_evidence.json#/chest_rule; DS campaign log (kitchen visit for the Jerky)",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x011",
+     "snes": "0x00",
+     "ds": "0x07",
+     "xor": "0x07",
+     "class": "b_history",
+     "meaning": "Chests 128-129 (Factory Crane Control Room 0x0E9) and 130 (Information Archive 0x0EA), opened on the DS route only",
+     "evidence": "data/story_stage1_admission_evidence.json#/chest_rule; DS campaign log (crane room, archive Thunder Blade)",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x013",
+     "snes": "0x00",
+     "ds": "0x18",
+     "xor": "0x18",
+     "class": "b_history",
+     "meaning": "Chests 147-148 (0x18): Factory Data Core 0x103, opened on the DS route only",
+     "evidence": "data/story_stage1_admission_evidence.json#/chest_rule; DS campaign log (Data Core 400G, Mid-Ether)",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x051",
+     "snes": "0x01",
+     "ds": "0x03",
+     "xor": "0x02",
+     "class": "b_history",
+     "meaning": "Trial guilty-vote tally; affects prison dialogue and the Ether parcel",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x054",
+     "snes": "0x0D",
+     "ds": "0x0E",
+     "xor": "0x03",
+     "class": "b_history",
+     "meaning": "Fair cat/lunch interactions (0x01/0x02/0x04)",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x055",
+     "snes": "0x84",
+     "ds": "0xB4",
+     "xor": "0x30",
+     "class": "b_history",
+     "meaning": "Fair Pendant/Marle/candy choices",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x058",
+     "snes": "0x05",
+     "ds": "0x25",
+     "xor": "0x20",
+     "class": "b_history",
+     "meaning": "Factory state. &01 B2 Robo console (script 0x29 obj17 fn1), &04 script 0x27 obj8 fn1, &20 Crane Room 0x0E7 console (script 0x2A obj9 fn1; DS route only), &18 map-init toggles. Pair differences are timing (&01 before the SNES B1 save, after the DS one) and the optional crane-room &20",
+     "evidence": "data/story_stage2_admission_evidence.json#/script_traces (44 identical sites); SNES and DS campaign logs",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x0A4",
+     "snes": "0x61",
+     "ds": "0x41",
+     "xor": "0x20",
+     "class": "b_history",
+     "meaning": "Arris Dome: &01 food locker, &20 left console toggle (route), &40 right console toggle",
+     "evidence": "data/story_stage2_admission_evidence.json#/admission_table_v3",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x1CF",
+     "snes": "0x80",
+     "ds": "0x00",
+     "xor": "0x80",
+     "class": "b_scene",
+     "meaning": "Bit 0x80 present in field (save-point) saves, clear in world saves; native reload clears it",
+     "evidence": "data/early_arc_native_controls.json (hq-arrival reload note)",
+     "evidence_level": "native_observed"
+    },
+    {
+     "event": "0x1EE",
+     "snes": "0x15",
+     "ds": "0x11",
+     "xor": "0x04",
+     "class": "b_scene",
+     "meaning": "Battle-result scratch (masked from checkpoint fingerprints)",
+     "evidence": "data/cathedral_checkpoint_model.json#/mask_provenance",
+     "evidence_level": "rom_traced"
+    }
+   ],
+   "roster_equal": true,
+   "roster": {
+    "snes": "00 01 02 82 81 03 80 80 80",
+    "ds": "00 01 02 82 81 03 80 80 80"
+   },
+   "joined_equal": true,
+   "joined_mask": "0xF8",
+   "keys_equal_after_id_mapping": true,
+   "keys_ds_ids": [
+    "0x5006",
+    "0x5007",
+    "0x5008"
+   ],
+   "location_differences": [
+    {
+     "tuple": "primary",
+     "field": "map",
+     "snes": 149,
+     "ds": 497,
+     "class": "b_scene (save type differs: one field save, one world save)"
+    },
+    {
+     "tuple": "primary",
+     "field": "x",
+     "snes": 59,
+     "ds": 53,
+     "class": "b_scene (save type differs: one field save, one world save)"
+    },
+    {
+     "tuple": "primary",
+     "field": "y",
+     "snes": 10,
+     "ds": 73,
+     "class": "b_scene (save type differs: one field save, one world save)"
+    },
+    {
+     "tuple": "primary",
+     "field": "facing",
+     "snes": 2,
+     "ds": 1,
+     "class": "b_scene (save type differs: one field save, one world save)"
+    },
+    {
+     "tuple": "secondary",
+     "field": "map",
+     "snes": 148,
+     "ds": 145,
+     "class": "b_scene (save type differs: one field save, one world save)"
+    },
+    {
+     "tuple": "secondary",
+     "field": "x",
+     "snes": 6,
+     "ds": 21,
+     "class": "b_scene (save type differs: one field save, one world save)"
+    },
+    {
+     "tuple": "tertiary",
+     "field": "map",
+     "snes": 149,
+     "ds": 145,
+     "class": "b_scene (save type differs: one field save, one world save)"
+    },
+    {
+     "tuple": "tertiary",
+     "field": "x",
+     "snes": 60,
+     "ds": 11,
+     "class": "b_scene (save type differs: one field save, one world save)"
+    }
+   ],
+   "outside_buffer": {
+    "snes_0x803_0x815": "00 00 a0 00 a0 01 00 00 00 00 00 00 00 00 00 00 00 00 00",
+    "ds_script_block": {
+     "0x2129": "0x00",
+     "0x2138": "0x07",
+     "0x2166": "0x07",
+     "other_nonzero": {}
+    },
+    "ds_join_bytes": {
+     "joined_0xD41": "0xF8",
+     "0xD5A_0xD5B": "1f03",
+     "0x20AE": "0x1F",
+     "0xD6F": "0x03",
+     "0x20AC": "0x08",
+     "d5a_rule_holds": true,
+     "20ae_rule_holds": true
+    },
+    "ds_0x43A_0x43B": [
+     0,
+     0
+    ],
+    "battle_cursor_crono_tech_code": {
+     "snes_0x819": "0x03",
+     "ds_0x43F": "0x39"
+    }
+   }
+  }
+ ],
+ "chains": {
+  "snes": {
+   "saves": [
+    "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s04/frozen/arris-pre-guardian.srm#1",
+    "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s05/frozen/arris-bikekey.srm#1",
+    "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s06/frozen/robo-joined.srm#1",
+    "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s07/frozen/factory-b1.srm#1",
+    "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s09/frozen/factory-b1-l13.srm#1",
+    "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s10/frozen/end-of-time-magic.srm#1",
+    "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s12/frozen/end-of-time-spekkio.srm#1",
+    "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s13/frozen/heckran-pre.srm#1",
+    "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s15/frozen/heckran-done.srm#1",
+    "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s16/frozen/zenan-pre.srm#1",
+    "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s17/frozen/zombor-done.srm#1",
+    "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s19/frozen/silver-earring.srm#1"
+   ],
+   "steps": [
+    {
+     "from": "arris_pre_guardian",
+     "to": "bikekey",
+     "event_bytes_changed": 6,
+     "event_bytes_changed_excluding_battle_scratch": 5,
+     "event_changes": [
+      {
+       "event": "0x000",
+       "before": "0x34",
+       "after": "0x37",
+       "class": "story"
+      },
+      {
+       "event": "0x01B",
+       "before": "0x00",
+       "after": "0x01",
+       "class": "history"
+      },
+      {
+       "event": "0x0A4",
+       "before": "0x00",
+       "after": "0x61",
+       "class": "history"
+      },
+      {
+       "event": "0x0EC",
+       "before": "0x00",
+       "after": "0x61",
+       "class": "story"
+      },
+      {
+       "event": "0x1ED",
+       "before": "0x00",
+       "after": "0x01",
+       "class": "scene"
+      },
+      {
+       "event": "0x1EE",
+       "before": "0x40",
+       "after": "0xE0",
+       "class": "scene"
+      }
+     ],
+     "other_region_bytes_changed": {
+      "battle_cursor_memory": 2,
+      "characters": 84,
+      "gold": 2,
+      "inventory": 10,
+      "location": 7,
+      "rng_and_music_0x5AD_0x5AE": 2,
+      "save_count": 1,
+      "timer": 4
+     },
+     "snes_0x803_0x815_changes": {}
+    },
+    {
+     "from": "bikekey",
+     "to": "robo",
+     "event_bytes_changed": 8,
+     "event_bytes_changed_excluding_battle_scratch": 7,
+     "event_changes": [
+      {
+       "event": "0x000",
+       "before": "0x37",
+       "after": "0x3C",
+       "class": "story"
+      },
+      {
+       "event": "0x00F",
+       "before": "0x00",
+       "after": "0x80",
+       "class": "history"
+      },
+      {
+       "event": "0x148",
+       "before": "0x00",
+       "after": "0x0F",
+       "class": "story"
+      },
+      {
+       "event": "0x150",
+       "before": "0x00",
+       "after": "0x0D",
+       "class": "history"
+      },
+      {
+       "event": "0x154",
+       "before": "0x00",
+       "after": "0x09",
+       "class": "story"
+      },
+      {
+       "event": "0x1CF",
+       "before": "0x80",
+       "after": "0x00",
+       "class": "scene"
+      },
+      {
+       "event": "0x1ED",
+       "before": "0x01",
+       "after": "0x00",
+       "class": "scene"
+      },
+      {
+       "event": "0x1EE",
+       "before": "0xE0",
+       "after": "0x55",
+       "class": "scene"
+      }
+     ],
+     "other_region_bytes_changed": {
+      "battle_cursor_memory": 1,
+      "characters": 38,
+      "gold": 2,
+      "inventory": 6,
+      "joined": 1,
+      "location": 13,
+      "rng_and_music_0x5AD_0x5AE": 2,
+      "roster": 4,
+      "save_count": 1,
+      "timer": 4
+     },
+     "snes_0x803_0x815_changes": {}
+    },
+    {
+     "from": "robo",
+     "to": "factory_b1",
+     "event_bytes_changed": 5,
+     "event_bytes_changed_excluding_battle_scratch": 4,
+     "event_changes": [
+      {
+       "event": "0x010",
+       "before": "0x00",
+       "after": "0x0E",
+       "class": "history"
+      },
+      {
+       "event": "0x058",
+       "before": "0x00",
+       "after": "0x05",
+       "class": "history"
+      },
+      {
+       "event": "0x05C",
+       "before": "0x00",
+       "after": "0x20",
+       "class": "history"
+      },
+      {
+       "event": "0x1CF",
+       "before": "0x00",
+       "after": "0x80",
+       "class": "scene"
+      },
+      {
+       "event": "0x1EE",
+       "before": "0x55",
+       "after": "0x1F",
+       "class": "scene"
+      }
+     ],
+     "other_region_bytes_changed": {
+      "characters": 113,
+      "gold": 2,
+      "inventory": 4,
+      "location": 13,
+      "rng_and_music_0x5AD_0x5AE": 2,
+      "save_count": 1,
+      "techs": 3,
+      "timer": 5
+     },
+     "snes_0x803_0x815_changes": {}
+    },
+    {
+     "from": "factory_b1",
+     "to": "factory_grind",
+     "event_bytes_changed": 0,
+     "event_bytes_changed_excluding_battle_scratch": 0,
+     "event_changes": [],
+     "other_region_bytes_changed": {
+      "battle_cursor_memory": 2,
+      "characters": 117,
+      "gold": 2,
+      "inventory": 2,
+      "rng_and_music_0x5AD_0x5AE": 1,
+      "save_count": 1,
+      "timer": 4
+     },
+     "snes_0x803_0x815_changes": {}
+    },
+    {
+     "from": "factory_grind",
+     "to": "eot_no_magic",
+     "event_bytes_changed": 5,
+     "event_bytes_changed_excluding_battle_scratch": 4,
+     "event_changes": [
+      {
+       "event": "0x000",
+       "before": "0x3C",
+       "after": "0x4C",
+       "class": "story"
+      },
+      {
+       "event": "0x0A8",
+       "before": "0x00",
+       "after": "0x40",
+       "class": "story"
+      },
+      {
+       "event": "0x150",
+       "before": "0x0D",
+       "after": "0x0C",
+       "class": "history"
+      },
+      {
+       "event": "0x1D0",
+       "before": "0x00",
+       "after": "0x03",
+       "class": "story"
+      },
+      {
+       "event": "0x1EE",
+       "before": "0x1F",
+       "after": "0xF3",
+       "class": "scene"
+      }
+     ],
+     "other_region_bytes_changed": {
+      "battle_cursor_memory": 1,
+      "characters": 38,
+      "gold": 2,
+      "inventory": 1,
+      "location": 14,
+      "rng_and_music_0x5AD_0x5AE": 2,
+      "roster": 3,
+      "save_count": 1,
+      "timer": 4
+     },
+     "snes_0x803_0x815_changes": {}
+    },
+    {
+     "from": "eot_no_magic",
+     "to": "eot_magic",
+     "event_bytes_changed": 3,
+     "event_bytes_changed_excluding_battle_scratch": 3,
+     "event_changes": [
+      {
+       "event": "0x000",
+       "before": "0x4C",
+       "after": "0x4D",
+       "class": "story"
+      },
+      {
+       "event": "0x0E1",
+       "before": "0x00",
+       "after": "0x02",
+       "class": "story"
+      },
+      {
+       "event": "0x1E0",
+       "before": "0x00",
+       "after": "0x47",
+       "class": "owned"
+      }
+     ],
+     "other_region_bytes_changed": {
+      "characters": 3,
+      "rng_and_music_0x5AD_0x5AE": 1,
+      "save_count": 1,
+      "techs": 6,
+      "timer": 3
+     },
+     "snes_0x803_0x815_changes": {}
+    },
+    {
+     "from": "eot_magic",
+     "to": "heckran_pre",
+     "event_bytes_changed": 8,
+     "event_bytes_changed_excluding_battle_scratch": 7,
+     "event_changes": [
+      {
+       "event": "0x000",
+       "before": "0x4D",
+       "after": "0x4E",
+       "class": "story"
+      },
+      {
+       "event": "0x199",
+       "before": "0x2E",
+       "after": "0xAE",
+       "class": "story"
+      },
+      {
+       "event": "0x19A",
+       "before": "0x00",
+       "after": "0x40",
+       "class": "story"
+      },
+      {
+       "event": "0x19C",
+       "before": "0x00",
+       "after": "0x20",
+       "class": "story"
+      },
+      {
+       "event": "0x1A2",
+       "before": "0x00",
+       "after": "0x01",
+       "class": "story"
+      },
+      {
+       "event": "0x1A3",
+       "before": "0x00",
+       "after": "0x02",
+       "class": "story"
+      },
+      {
+       "event": "0x1AE",
+       "before": "0x00",
+       "after": "0xB7",
+       "class": "story"
+      },
+      {
+       "event": "0x1EE",
+       "before": "0xF3",
+       "after": "0x0F",
+       "class": "scene"
+      }
+     ],
+     "other_region_bytes_changed": {
+      "battle_cursor_memory": 6,
+      "characters": 82,
+      "gold": 2,
+      "inventory": 3,
+      "location": 15,
+      "rng_and_music_0x5AD_0x5AE": 2,
+      "save_count": 1,
+      "techs": 1,
+      "timer": 4
+     },
+     "snes_0x803_0x815_changes": {}
+    },
+    {
+     "from": "heckran_pre",
+     "to": "heckran",
+     "event_bytes_changed": 4,
+     "event_bytes_changed_excluding_battle_scratch": 3,
+     "event_changes": [
+      {
+       "event": "0x000",
+       "before": "0x4E",
+       "after": "0x51",
+       "class": "story"
+      },
+      {
+       "event": "0x1CF",
+       "before": "0x80",
+       "after": "0x00",
+       "class": "scene"
+      },
+      {
+       "event": "0x1EE",
+       "before": "0x0F",
+       "after": "0x01",
+       "class": "scene"
+      },
+      {
+       "event": "0x1F0",
+       "before": "0x00",
+       "after": "0x01",
+       "class": "story"
+      }
+     ],
+     "other_region_bytes_changed": {
+      "battle_cursor_memory": 2,
+      "battle_scratch_0x589": 1,
+      "characters": 30,
+      "gold": 2,
+      "inventory": 2,
+      "location": 11,
+      "rng_and_music_0x5AD_0x5AE": 1,
+      "save_count": 1,
+      "timer": 4
+     },
+     "snes_0x803_0x815_changes": {}
+    },
+    {
+     "from": "heckran",
+     "to": "zenan_pre",
+     "event_bytes_changed": 9,
+     "event_bytes_changed_excluding_battle_scratch": 8,
+     "event_changes": [
+      {
+       "event": "0x000",
+       "before": "0x51",
+       "after": "0x57",
+       "class": "story"
+      },
+      {
+       "event": "0x0A6",
+       "before": "0x00",
+       "after": "0x01",
+       "class": "story"
+      },
+      {
+       "event": "0x0A9",
+       "before": "0x00",
+       "after": "0x1E",
+       "class": "story"
+      },
+      {
+       "event": "0x166",
+       "before": "0x00",
+       "after": "0x75",
+       "class": "history"
+      },
+      {
+       "event": "0x168",
+       "before": "0x00",
+       "after": "0x27",
+       "class": "history"
+      },
+      {
+       "event": "0x16A",
+       "before": "0x00",
+       "after": "0x0C",
+       "class": "history"
+      },
+      {
+       "event": "0x16C",
+       "before": "0x00",
+       "after": "0x01",
+       "class": "history"
+      },
+      {
+       "event": "0x19A",
+       "before": "0x40",
+       "after": "0x41",
+       "class": "story"
+      },
+      {
+       "event": "0x1EE",
+       "before": "0x01",
+       "after": "0x44",
+       "class": "scene"
+      }
+     ],
+     "other_region_bytes_changed": {
+      "battle_scratch_0x589": 1,
+      "characters": 24,
+      "gold": 2,
+      "inventory": 7,
+      "location": 11,
+      "rng_and_music_0x5AD_0x5AE": 2,
+      "save_count": 1,
+      "timer": 4
+     },
+     "snes_0x803_0x815_changes": {}
+    },
+    {
+     "from": "zenan_pre",
+     "to": "zombor",
+     "event_bytes_changed": 3,
+     "event_bytes_changed_excluding_battle_scratch": 2,
+     "event_changes": [
+      {
+       "event": "0x000",
+       "before": "0x57",
+       "after": "0x5A",
+       "class": "story"
+      },
+      {
+       "event": "0x19A",
+       "before": "0x41",
+       "after": "0x47",
+       "class": "story"
+      },
+      {
+       "event": "0x1EE",
+       "before": "0x44",
+       "after": "0x41",
+       "class": "scene"
+      }
+     ],
+     "other_region_bytes_changed": {
+      "battle_cursor_memory": 2,
+      "characters": 59,
+      "gold": 2,
+      "inventory": 36,
+      "location": 9,
+      "rng_and_music_0x5AD_0x5AE": 1,
+      "save_count": 1,
+      "timer": 4
+     },
+     "snes_0x803_0x815_changes": {}
+    },
+    {
+     "from": "zombor",
+     "to": "earring",
+     "event_bytes_changed": 5,
+     "event_bytes_changed_excluding_battle_scratch": 4,
+     "event_changes": [
+      {
+       "event": "0x000",
+       "before": "0x5A",
+       "after": "0x5D",
+       "class": "story"
+      },
+      {
+       "event": "0x007",
+       "before": "0x00",
+       "after": "0x04",
+       "class": "history"
+      },
+      {
+       "event": "0x074",
+       "before": "0x00",
+       "after": "0x03",
+       "class": "story"
+      },
+      {
+       "event": "0x1CF",
+       "before": "0x00",
+       "after": "0x80",
+       "class": "scene"
+      },
+      {
+       "event": "0x1EE",
+       "before": "0x41",
+       "after": "0x15",
+       "class": "scene"
+      }
+     ],
+     "other_region_bytes_changed": {
+      "battle_cursor_memory": 1,
+      "characters": 77,
+      "gold": 2,
+      "inventory": 5,
+      "location": 12,
+      "rng_and_music_0x5AD_0x5AE": 2,
+      "save_count": 1,
+      "timer": 4
+     },
+     "snes_0x803_0x815_changes": {}
+    }
+   ]
+  },
+  "ds": {
+   "saves": [
+    "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d08/frozen/arris-pre-guardian2.sav#1",
+    "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d09/frozen/arris-bikekey.sav#1",
+    "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d10/frozen/robo-joined.sav#1",
+    "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d11/frozen/factory-b1.sav#1",
+    "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d12/frozen/factory-pre-core.sav#1",
+    "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d13/frozen/eot-magic.sav#1",
+    "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d16/frozen/heckran-pre.sav#1",
+    "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d19/frozen/heckran-done.sav#1",
+    "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d20/frozen/zenan-pre.sav#1",
+    "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d21/frozen/zombor-done.sav#1",
+    "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d22/frozen/silver-earring.sav#1"
+   ],
+   "steps": [
+    {
+     "from": "arris_pre_guardian",
+     "to": "bikekey",
+     "event_bytes_changed": 6,
+     "event_bytes_changed_excluding_battle_scratch": 5,
+     "event_changes": [
+      {
+       "event": "0x000",
+       "before": "0x34",
+       "after": "0x37",
+       "class": "story"
+      },
+      {
+       "event": "0x01B",
+       "before": "0x00",
+       "after": "0x01",
+       "class": "history"
+      },
+      {
+       "event": "0x0A4",
+       "before": "0x00",
+       "after": "0x41",
+       "class": "history"
+      },
+      {
+       "event": "0x0EC",
+       "before": "0x00",
+       "after": "0x61",
+       "class": "story"
+      },
+      {
+       "event": "0x1CF",
+       "before": "0x80",
+       "after": "0x00",
+       "class": "scene"
+      },
+      {
+       "event": "0x1EE",
+       "before": "0x40",
+       "after": "0xE0",
+       "class": "scene"
+      }
+     ],
+     "other_region_bytes_changed": {
+      "battle_cursor_memory": 3,
+      "battle_rng_and_music": 1,
+      "characters": 82,
+      "checksum": 2,
+      "ds_extension_history": 9,
+      "ds_locals": 3,
+      "ds_minimap_discovery": 7,
+      "ds_mode_0x204A": 1,
+      "ds_script_block_0x2129": 1,
+      "ds_world_working_copies": 2,
+      "gold": 2,
+      "inventory": 11,
+      "location": 12,
+      "save_count": 1,
+      "techs": 2,
+      "timer": 2,
+      "timer_mirror": 2
+     },
+     "ds_script_block_changes": {
+      "0x2129": "0x80->0x00"
+     },
+     "ds_join_byte_changes": {}
+    },
+    {
+     "from": "bikekey",
+     "to": "robo",
+     "event_bytes_changed": 6,
+     "event_bytes_changed_excluding_battle_scratch": 5,
+     "event_changes": [
+      {
+       "event": "0x000",
+       "before": "0x37",
+       "after": "0x3C",
+       "class": "story"
+      },
+      {
+       "event": "0x00F",
+       "before": "0x00",
+       "after": "0x80",
+       "class": "history"
+      },
+      {
+       "event": "0x148",
+       "before": "0x00",
+       "after": "0x0F",
+       "class": "story"
+      },
+      {
+       "event": "0x150",
+       "before": "0x00",
+       "after": "0x0E",
+       "class": "history"
+      },
+      {
+       "event": "0x154",
+       "before": "0x00",
+       "after": "0x09",
+       "class": "story"
+      },
+      {
+       "event": "0x1EE",
+       "before": "0xE0",
+       "after": "0x55",
+       "class": "scene"
+      }
+     ],
+     "other_region_bytes_changed": {
+      "battle_cursor_memory": 1,
+      "battle_rng_and_music": 1,
+      "characters": 57,
+      "checksum": 2,
+      "ds_extension_history": 6,
+      "ds_extras_unlock_0x20AE": 1,
+      "ds_locals": 5,
+      "ds_minimap_discovery": 17,
+      "ds_misc_0xD50": 1,
+      "ds_name_entry_mask_0xD5A": 1,
+      "ds_world_working_copies": 3,
+      "gold": 2,
+      "inventory": 3,
+      "joined": 1,
+      "location": 9,
+      "roster": 3,
+      "save_count": 1,
+      "techs": 2,
+      "timer": 2,
+      "timer_mirror": 2
+     },
+     "ds_script_block_changes": {},
+     "ds_join_byte_changes": {
+      "0x0D5A": "0x17->0x1F",
+      "0x0D6F": "0x04->0x03",
+      "0x20AC": "0x00->0x08",
+      "0x20AE": "0x17->0x1F"
+     }
+    },
+    {
+     "from": "robo",
+     "to": "factory_b1",
+     "event_bytes_changed": 3,
+     "event_bytes_changed_excluding_battle_scratch": 2,
+     "event_changes": [
+      {
+       "event": "0x058",
+       "before": "0x00",
+       "after": "0x04",
+       "class": "history"
+      },
+      {
+       "event": "0x1CF",
+       "before": "0x00",
+       "after": "0x80",
+       "class": "scene"
+      },
+      {
+       "event": "0x1EE",
+       "before": "0x55",
+       "after": "0x40",
+       "class": "scene"
+      }
+     ],
+     "other_region_bytes_changed": {
+      "battle_rng_and_music": 2,
+      "characters": 16,
+      "checksum": 2,
+      "ds_extension_history": 4,
+      "ds_locals": 4,
+      "ds_minimap_discovery": 5,
+      "ds_mode_0x204A": 1,
+      "ds_script_block_0x2129": 1,
+      "ds_world_working_copies": 3,
+      "gold": 1,
+      "location": 10,
+      "save_count": 1,
+      "techs": 1,
+      "timer": 1,
+      "timer_mirror": 1
+     },
+     "ds_script_block_changes": {
+      "0x2129": "0x00->0x80"
+     },
+     "ds_join_byte_changes": {}
+    },
+    {
+     "from": "factory_b1",
+     "to": "factory_grind",
+     "event_bytes_changed": 6,
+     "event_bytes_changed_excluding_battle_scratch": 5,
+     "event_changes": [
+      {
+       "event": "0x010",
+       "before": "0x00",
+       "after": "0x0E",
+       "class": "history"
+      },
+      {
+       "event": "0x011",
+       "before": "0x00",
+       "after": "0x07",
+       "class": "history"
+      },
+      {
+       "event": "0x013",
+       "before": "0x00",
+       "after": "0x18",
+       "class": "history"
+      },
+      {
+       "event": "0x058",
+       "before": "0x04",
+       "after": "0x25",
+       "class": "history"
+      },
+      {
+       "event": "0x05C",
+       "before": "0x00",
+       "after": "0x20",
+       "class": "history"
+      },
+      {
+       "event": "0x1EE",
+       "before": "0x40",
+       "after": "0x15",
+       "class": "scene"
+      }
+     ],
+     "other_region_bytes_changed": {
+      "battle_rng_and_music": 1,
+      "characters": 123,
+      "checksum": 2,
+      "ds_extension_history": 10,
+      "ds_minimap_discovery": 38,
+      "gold": 2,
+      "inventory": 13,
+      "save_count": 1,
+      "techs": 5,
+      "timer": 2,
+      "timer_mirror": 2
+     },
+     "ds_script_block_changes": {},
+     "ds_join_byte_changes": {}
+    },
+    {
+     "from": "factory_grind",
+     "to": "eot_magic",
+     "event_bytes_changed": 8,
+     "event_bytes_changed_excluding_battle_scratch": 7,
+     "event_changes": [
+      {
+       "event": "0x000",
+       "before": "0x3C",
+       "after": "0x4D",
+       "class": "story"
+      },
+      {
+       "event": "0x0A8",
+       "before": "0x00",
+       "after": "0x40",
+       "class": "story"
+      },
+      {
+       "event": "0x0E1",
+       "before": "0x00",
+       "after": "0x02",
+       "class": "story"
+      },
+      {
+       "event": "0x150",
+       "before": "0x0E",
+       "after": "0x0C",
+       "class": "history"
+      },
+      {
+       "event": "0x1D0",
+       "before": "0x00",
+       "after": "0x03",
+       "class": "story"
+      },
+      {
+       "event": "0x1E0",
+       "before": "0x00",
+       "after": "0x47",
+       "class": "owned"
+      },
+      {
+       "event": "0x1EC",
+       "before": "0x00",
+       "after": "0x01",
+       "class": "scene"
+      },
+      {
+       "event": "0x1EE",
+       "before": "0x15",
+       "after": "0x00",
+       "class": "scene"
+      }
+     ],
+     "other_region_bytes_changed": {
+      "battle_rng_and_music": 2,
+      "characters": 51,
+      "checksum": 2,
+      "ds_extension_history": 7,
+      "ds_locals": 4,
+      "ds_minimap_discovery": 1,
+      "ds_mode_0x204A": 1,
+      "ds_script_block_0x2129": 1,
+      "ds_world_working_copies": 5,
+      "gold": 2,
+      "location": 12,
+      "roster": 4,
+      "save_count": 1,
+      "techs": 6,
+      "timer": 2,
+      "timer_mirror": 2
+     },
+     "ds_script_block_changes": {
+      "0x2138": "0x06->0x07"
+     },
+     "ds_join_byte_changes": {}
+    },
+    {
+     "from": "eot_magic",
+     "to": "heckran_pre",
+     "event_bytes_changed": 8,
+     "event_bytes_changed_excluding_battle_scratch": 8,
+     "event_changes": [
+      {
+       "event": "0x000",
+       "before": "0x4D",
+       "after": "0x4E",
+       "class": "story"
+      },
+      {
+       "event": "0x199",
+       "before": "0x2E",
+       "after": "0xAE",
+       "class": "story"
+      },
+      {
+       "event": "0x19A",
+       "before": "0x00",
+       "after": "0x40",
+       "class": "story"
+      },
+      {
+       "event": "0x19C",
+       "before": "0x00",
+       "after": "0x20",
+       "class": "story"
+      },
+      {
+       "event": "0x1A2",
+       "before": "0x00",
+       "after": "0x01",
+       "class": "story"
+      },
+      {
+       "event": "0x1A3",
+       "before": "0x00",
+       "after": "0x02",
+       "class": "story"
+      },
+      {
+       "event": "0x1AE",
+       "before": "0x00",
+       "after": "0xB7",
+       "class": "story"
+      },
+      {
+       "event": "0x1EC",
+       "before": "0x01",
+       "after": "0x00",
+       "class": "scene"
+      }
+     ],
+     "other_region_bytes_changed": {
+      "battle_cursor_memory": 4,
+      "battle_rng_and_music": 2,
+      "characters": 38,
+      "checksum": 2,
+      "ds_extension_history": 7,
+      "ds_locals": 5,
+      "ds_minimap_discovery": 25,
+      "ds_misc_0xD50": 1,
+      "ds_mode_0x204A": 1,
+      "ds_world_working_copies": 4,
+      "gold": 2,
+      "inventory": 12,
+      "location": 15,
+      "save_count": 1,
+      "techs": 1,
+      "timer": 2,
+      "timer_mirror": 2
+     },
+     "ds_script_block_changes": {},
+     "ds_join_byte_changes": {}
+    },
+    {
+     "from": "heckran_pre",
+     "to": "heckran",
+     "event_bytes_changed": 4,
+     "event_bytes_changed_excluding_battle_scratch": 3,
+     "event_changes": [
+      {
+       "event": "0x000",
+       "before": "0x4E",
+       "after": "0x51",
+       "class": "story"
+      },
+      {
+       "event": "0x1CF",
+       "before": "0x80",
+       "after": "0x00",
+       "class": "scene"
+      },
+      {
+       "event": "0x1EE",
+       "before": "0x00",
+       "after": "0x01",
+       "class": "scene"
+      },
+      {
+       "event": "0x1F0",
+       "before": "0x00",
+       "after": "0x01",
+       "class": "story"
+      }
+     ],
+     "other_region_bytes_changed": {
+      "battle_cursor_memory": 6,
+      "battle_rng_and_music": 1,
+      "battle_scratch_0xD42": 1,
+      "characters": 37,
+      "checksum": 2,
+      "ds_extension_history": 10,
+      "ds_locals": 3,
+      "ds_minimap_discovery": 1,
+      "ds_mode_0x204A": 1,
+      "ds_script_block_0x2129": 1,
+      "ds_world_working_copies": 4,
+      "gold": 2,
+      "inventory": 1,
+      "location": 12,
+      "save_count": 1,
+      "timer": 2,
+      "timer_mirror": 2
+     },
+     "ds_script_block_changes": {
+      "0x2129": "0x80->0x00"
+     },
+     "ds_join_byte_changes": {}
+    },
+    {
+     "from": "heckran",
+     "to": "zenan_pre",
+     "event_bytes_changed": 6,
+     "event_bytes_changed_excluding_battle_scratch": 5,
+     "event_changes": [
+      {
+       "event": "0x000",
+       "before": "0x51",
+       "after": "0x57",
+       "class": "story"
+      },
+      {
+       "event": "0x004",
+       "before": "0x01",
+       "after": "0x81",
+       "class": "history"
+      },
+      {
+       "event": "0x0A6",
+       "before": "0x00",
+       "after": "0x01",
+       "class": "story"
+      },
+      {
+       "event": "0x0A9",
+       "before": "0x00",
+       "after": "0x1E",
+       "class": "story"
+      },
+      {
+       "event": "0x19A",
+       "before": "0x40",
+       "after": "0x41",
+       "class": "story"
+      },
+      {
+       "event": "0x1EE",
+       "before": "0x01",
+       "after": "0x00",
+       "class": "scene"
+      }
+     ],
+     "other_region_bytes_changed": {
+      "battle_rng_and_music": 2,
+      "battle_scratch_0xD42": 1,
+      "characters": 7,
+      "checksum": 1,
+      "ds_extension_history": 6,
+      "ds_locals": 5,
+      "ds_minimap_discovery": 3,
+      "ds_world_working_copies": 2,
+      "inventory": 7,
+      "location": 12,
+      "save_count": 1,
+      "timer": 2,
+      "timer_mirror": 2
+     },
+     "ds_script_block_changes": {},
+     "ds_join_byte_changes": {}
+    },
+    {
+     "from": "zenan_pre",
+     "to": "zombor",
+     "event_bytes_changed": 3,
+     "event_bytes_changed_excluding_battle_scratch": 2,
+     "event_changes": [
+      {
+       "event": "0x000",
+       "before": "0x57",
+       "after": "0x5A",
+       "class": "story"
+      },
+      {
+       "event": "0x19A",
+       "before": "0x41",
+       "after": "0x47",
+       "class": "story"
+      },
+      {
+       "event": "0x1EE",
+       "before": "0x00",
+       "after": "0x41",
+       "class": "scene"
+      }
+     ],
+     "other_region_bytes_changed": {
+      "battle_cursor_memory": 4,
+      "battle_rng_and_music": 2,
+      "battle_scratch_0xD42": 1,
+      "characters": 44,
+      "checksum": 2,
+      "ds_extension_history": 3,
+      "ds_locals": 18,
+      "ds_world_working_copies": 4,
+      "gold": 2,
+      "inventory": 2,
+      "location": 5,
+      "save_count": 1,
+      "timer": 2,
+      "timer_mirror": 2
+     },
+     "ds_script_block_changes": {},
+     "ds_join_byte_changes": {}
+    },
+    {
+     "from": "zombor",
+     "to": "earring",
+     "event_bytes_changed": 4,
+     "event_bytes_changed_excluding_battle_scratch": 3,
+     "event_changes": [
+      {
+       "event": "0x000",
+       "before": "0x5A",
+       "after": "0x5D",
+       "class": "story"
+      },
+      {
+       "event": "0x007",
+       "before": "0x00",
+       "after": "0x04",
+       "class": "history"
+      },
+      {
+       "event": "0x074",
+       "before": "0x00",
+       "after": "0x03",
+       "class": "story"
+      },
+      {
+       "event": "0x1EE",
+       "before": "0x41",
+       "after": "0x11",
+       "class": "scene"
+      }
+     ],
+     "other_region_bytes_changed": {
+      "battle_cursor_memory": 2,
+      "battle_rng_and_music": 2,
+      "battle_scratch_0xD42": 1,
+      "characters": 85,
+      "checksum": 2,
+      "ds_extension_history": 7,
+      "ds_locals": 17,
+      "ds_minimap_discovery": 26,
+      "ds_world_working_copies": 3,
+      "gold": 2,
+      "inventory": 8,
+      "location": 10,
+      "save_count": 1,
+      "timer": 2,
+      "timer_mirror": 2
+     },
+     "ds_script_block_changes": {},
+     "ds_join_byte_changes": {}
+    }
+   ]
+  }
+ },
+ "shared_transitions": [
+  {
+   "from": "arris_pre_guardian",
+   "to": "bikekey",
+   "bits_changed": {
+    "snes": {
+     "0x000": "0x03",
+     "0x01B": "0x01",
+     "0x0A4": "0x61",
+     "0x0EC": "0x61",
+     "0x1ED": "0x01"
+    },
+    "ds": {
+     "0x000": "0x03",
+     "0x01B": "0x01",
+     "0x0A4": "0x41",
+     "0x0EC": "0x61",
+     "0x1CF": "0x80"
+    }
+   },
+   "identical_excluding_battle_scratch": false,
+   "divergences_all_history_or_scene": true,
+   "divergences": [
+    {
+     "event": "0x0A4",
+     "snes_xor_after": [
+      "0x61",
+      "0x61"
+     ],
+     "ds_xor_after": [
+      "0x41",
+      "0x41"
+     ],
+     "class": "history",
+     "meaning": "Arris Dome: &01 food locker, &20 left console toggle (route), &40 right console toggle"
+    },
+    {
+     "event": "0x1CF",
+     "snes_xor_after": null,
+     "ds_xor_after": [
+      "0x80",
+      "0x00"
+     ],
+     "class": "scene",
+     "meaning": "Bit 0x80 present in field (save-point) saves, clear in world saves; native reload clears it"
+    },
+    {
+     "event": "0x1ED",
+     "snes_xor_after": [
+      "0x01",
+      "0x01"
+     ],
+     "ds_xor_after": null,
+     "class": "scene",
+     "meaning": "Keep-current-song latch"
+    }
+   ]
+  },
+  {
+   "from": "bikekey",
+   "to": "robo",
+   "bits_changed": {
+    "snes": {
+     "0x000": "0x0B",
+     "0x00F": "0x80",
+     "0x148": "0x0F",
+     "0x150": "0x0D",
+     "0x154": "0x09",
+     "0x1CF": "0x80",
+     "0x1ED": "0x01"
+    },
+    "ds": {
+     "0x000": "0x0B",
+     "0x00F": "0x80",
+     "0x148": "0x0F",
+     "0x150": "0x0E",
+     "0x154": "0x09"
+    }
+   },
+   "identical_excluding_battle_scratch": false,
+   "divergences_all_history_or_scene": true,
+   "divergences": [
+    {
+     "event": "0x150",
+     "snes_xor_after": [
+      "0x0D",
+      "0x0D"
+     ],
+     "ds_xor_after": [
+      "0x0E",
+      "0x0E"
+     ],
+     "class": "history",
+     "meaning": "Proto Dome \"who stays behind\": &01 Marle, &02 Lucca (script 0x15B obj8 fn5), &0C other Proto Dome flags; &03 cleared by the End of Time arrival on both platforms"
+    },
+    {
+     "event": "0x1CF",
+     "snes_xor_after": [
+      "0x80",
+      "0x00"
+     ],
+     "ds_xor_after": null,
+     "class": "scene",
+     "meaning": "Bit 0x80 present in field (save-point) saves, clear in world saves; native reload clears it"
+    },
+    {
+     "event": "0x1ED",
+     "snes_xor_after": [
+      "0x01",
+      "0x00"
+     ],
+     "ds_xor_after": null,
+     "class": "scene",
+     "meaning": "Keep-current-song latch"
+    }
+   ]
+  },
+  {
+   "from": "robo",
+   "to": "factory_b1",
+   "bits_changed": {
+    "snes": {
+     "0x010": "0x0E",
+     "0x058": "0x05",
+     "0x05C": "0x20",
+     "0x1CF": "0x80"
+    },
+    "ds": {
+     "0x058": "0x04",
+     "0x1CF": "0x80"
+    }
+   },
+   "identical_excluding_battle_scratch": false,
+   "divergences_all_history_or_scene": true,
+   "divergences": [
+    {
+     "event": "0x010",
+     "snes_xor_after": [
+      "0x0E",
+      "0x0E"
+     ],
+     "ds_xor_after": null,
+     "class": "history",
+     "meaning": "Chests 121-123 (0x0E): Factory Auxiliary Console and Security Center"
+    },
+    {
+     "event": "0x058",
+     "snes_xor_after": [
+      "0x05",
+      "0x05"
+     ],
+     "ds_xor_after": [
+      "0x04",
+      "0x04"
+     ],
+     "class": "history",
+     "meaning": "Factory state. &01 B2 Robo console (script 0x29 obj17 fn1), &04 script 0x27 obj8 fn1, &20 Crane Room 0x0E7 console (script 0x2A obj9 fn1; DS route only), &18 map-init toggles. Pair differences are timing (&01 before the SNES B1 save, after the DS one) and the optional crane-room &20"
+    },
+    {
+     "event": "0x05C",
+     "snes_xor_after": [
+      "0x20",
+      "0x20"
+     ],
+     "ds_xor_after": null,
+     "class": "history",
+     "meaning": "Factory Auxiliary Console 0x0E5 flag &20 (script 0x28 obj12 fn1); set before the SNES B1 save, after the DS one"
+    }
+   ]
+  },
+  {
+   "from": "factory_b1",
+   "to": "factory_grind",
+   "bits_changed": {
+    "snes": {},
+    "ds": {
+     "0x010": "0x0E",
+     "0x011": "0x07",
+     "0x013": "0x18",
+     "0x058": "0x21",
+     "0x05C": "0x20"
+    }
+   },
+   "identical_excluding_battle_scratch": false,
+   "divergences_all_history_or_scene": true,
+   "divergences": [
+    {
+     "event": "0x010",
+     "snes_xor_after": null,
+     "ds_xor_after": [
+      "0x0E",
+      "0x0E"
+     ],
+     "class": "history",
+     "meaning": "Chests 121-123 (0x0E): Factory Auxiliary Console and Security Center"
+    },
+    {
+     "event": "0x011",
+     "snes_xor_after": null,
+     "ds_xor_after": [
+      "0x07",
+      "0x07"
+     ],
+     "class": "history",
+     "meaning": "Chests 128-129 (Factory Crane Control Room 0x0E9) and 130 (Information Archive 0x0EA), opened on the DS route only"
+    },
+    {
+     "event": "0x013",
+     "snes_xor_after": null,
+     "ds_xor_after": [
+      "0x18",
+      "0x18"
+     ],
+     "class": "history",
+     "meaning": "Chests 147-148 (0x18): Factory Data Core 0x103, opened on the DS route only"
+    },
+    {
+     "event": "0x058",
+     "snes_xor_after": null,
+     "ds_xor_after": [
+      "0x21",
+      "0x25"
+     ],
+     "class": "history",
+     "meaning": "Factory state. &01 B2 Robo console (script 0x29 obj17 fn1), &04 script 0x27 obj8 fn1, &20 Crane Room 0x0E7 console (script 0x2A obj9 fn1; DS route only), &18 map-init toggles. Pair differences are timing (&01 before the SNES B1 save, after the DS one) and the optional crane-room &20"
+    },
+    {
+     "event": "0x05C",
+     "snes_xor_after": null,
+     "ds_xor_after": [
+      "0x20",
+      "0x20"
+     ],
+     "class": "history",
+     "meaning": "Factory Auxiliary Console 0x0E5 flag &20 (script 0x28 obj12 fn1); set before the SNES B1 save, after the DS one"
+    }
+   ]
+  },
+  {
+   "from": "factory_grind",
+   "to": "eot_magic",
+   "bits_changed": {
+    "snes": {
+     "0x000": "0x71",
+     "0x0A8": "0x40",
+     "0x0E1": "0x02",
+     "0x150": "0x01",
+     "0x1D0": "0x03",
+     "0x1E0": "0x47"
+    },
+    "ds": {
+     "0x000": "0x71",
+     "0x0A8": "0x40",
+     "0x0E1": "0x02",
+     "0x150": "0x02",
+     "0x1D0": "0x03",
+     "0x1E0": "0x47",
+     "0x1EC": "0x01"
+    }
+   },
+   "identical_excluding_battle_scratch": false,
+   "divergences_all_history_or_scene": true,
+   "divergences": [
+    {
+     "event": "0x150",
+     "snes_xor_after": [
+      "0x01",
+      "0x0C"
+     ],
+     "ds_xor_after": [
+      "0x02",
+      "0x0C"
+     ],
+     "class": "history",
+     "meaning": "Proto Dome \"who stays behind\": &01 Marle, &02 Lucca (script 0x15B obj8 fn5), &0C other Proto Dome flags; &03 cleared by the End of Time arrival on both platforms"
+    },
+    {
+     "event": "0x1EC",
+     "snes_xor_after": null,
+     "ds_xor_after": [
+      "0x01",
+      "0x01"
+     ],
+     "class": "scene",
+     "meaning": "Status of the last battle (01 = party defeated without game over, 00 = won or fled); written only by battle code, read by 9 scripts on both ROMs plus DS-only script 0x250"
+    }
+   ],
+   "note": "SNES passes through eot_no_magic (s10, counter 0x4C) between these saves; the comparison uses the end points."
+  },
+  {
+   "from": "eot_magic",
+   "to": "heckran_pre",
+   "bits_changed": {
+    "snes": {
+     "0x000": "0x03",
+     "0x199": "0x80",
+     "0x19A": "0x40",
+     "0x19C": "0x20",
+     "0x1A2": "0x01",
+     "0x1A3": "0x02",
+     "0x1AE": "0xB7"
+    },
+    "ds": {
+     "0x000": "0x03",
+     "0x199": "0x80",
+     "0x19A": "0x40",
+     "0x19C": "0x20",
+     "0x1A2": "0x01",
+     "0x1A3": "0x02",
+     "0x1AE": "0xB7",
+     "0x1EC": "0x01"
+    }
+   },
+   "identical_excluding_battle_scratch": false,
+   "divergences_all_history_or_scene": true,
+   "divergences": [
+    {
+     "event": "0x1EC",
+     "snes_xor_after": null,
+     "ds_xor_after": [
+      "0x01",
+      "0x00"
+     ],
+     "class": "scene",
+     "meaning": "Status of the last battle (01 = party defeated without game over, 00 = won or fled); written only by battle code, read by 9 scripts on both ROMs plus DS-only script 0x250"
+    }
+   ]
+  },
+  {
+   "from": "heckran_pre",
+   "to": "heckran",
+   "bits_changed": {
+    "snes": {
+     "0x000": "0x1F",
+     "0x1CF": "0x80",
+     "0x1F0": "0x01"
+    },
+    "ds": {
+     "0x000": "0x1F",
+     "0x1CF": "0x80",
+     "0x1F0": "0x01"
+    }
+   },
+   "identical_excluding_battle_scratch": true,
+   "divergences_all_history_or_scene": true,
+   "divergences": []
+  },
+  {
+   "from": "heckran",
+   "to": "zenan_pre",
+   "bits_changed": {
+    "snes": {
+     "0x000": "0x06",
+     "0x0A6": "0x01",
+     "0x0A9": "0x1E",
+     "0x166": "0x75",
+     "0x168": "0x27",
+     "0x16A": "0x0C",
+     "0x16C": "0x01",
+     "0x19A": "0x01"
+    },
+    "ds": {
+     "0x000": "0x06",
+     "0x004": "0x80",
+     "0x0A6": "0x01",
+     "0x0A9": "0x1E",
+     "0x19A": "0x01"
+    }
+   },
+   "identical_excluding_battle_scratch": false,
+   "divergences_all_history_or_scene": true,
+   "divergences": [
+    {
+     "event": "0x004",
+     "snes_xor_after": null,
+     "ds_xor_after": [
+      "0x80",
+      "0x81"
+     ],
+     "class": "history",
+     "meaning": "Chest bits: 0x40 Queen chamber Ether; 0x01 prison-area pickup; 0x80 chest 31, Guardia Kitchen 600 A.D. (0x07B tile (5,26)), opened on the DS route only"
+    },
+    {
+     "event": "0x166",
+     "snes_xor_after": [
+      "0x75",
+      "0x75"
+     ],
+     "ds_xor_after": null,
+     "class": "history",
+     "meaning": "Inn return tuple (map low byte), written by the same inn script bytes on both platforms"
+    },
+    {
+     "event": "0x168",
+     "snes_xor_after": [
+      "0x27",
+      "0x27"
+     ],
+     "ds_xor_after": null,
+     "class": "history",
+     "meaning": "Inn return tuple X"
+    },
+    {
+     "event": "0x16A",
+     "snes_xor_after": [
+      "0x0C",
+      "0x0C"
+     ],
+     "ds_xor_after": null,
+     "class": "history",
+     "meaning": "Inn return tuple Y"
+    },
+    {
+     "event": "0x16C",
+     "snes_xor_after": [
+      "0x01",
+      "0x01"
+     ],
+     "ds_xor_after": null,
+     "class": "history",
+     "meaning": "Inn return tuple facing"
+    }
+   ]
+  },
+  {
+   "from": "zenan_pre",
+   "to": "zombor",
+   "bits_changed": {
+    "snes": {
+     "0x000": "0x0D",
+     "0x19A": "0x06"
+    },
+    "ds": {
+     "0x000": "0x0D",
+     "0x19A": "0x06"
+    }
+   },
+   "identical_excluding_battle_scratch": true,
+   "divergences_all_history_or_scene": true,
+   "divergences": []
+  },
+  {
+   "from": "zombor",
+   "to": "earring",
+   "bits_changed": {
+    "snes": {
+     "0x000": "0x07",
+     "0x007": "0x04",
+     "0x074": "0x03",
+     "0x1CF": "0x80"
+    },
+    "ds": {
+     "0x000": "0x07",
+     "0x007": "0x04",
+     "0x074": "0x03"
+    }
+   },
+   "identical_excluding_battle_scratch": false,
+   "divergences_all_history_or_scene": true,
+   "divergences": [
+    {
+     "event": "0x1CF",
+     "snes_xor_after": [
+      "0x80",
+      "0x80"
+     ],
+     "ds_xor_after": null,
+     "class": "scene",
+     "meaning": "Bit 0x80 present in field (save-point) saves, clear in world saves; native reload clears it"
+    }
+   ]
+  }
+ ],
+ "delta_simulation": {
+  "method": "As in the base census.",
+  "exact_rows_bytewise": 5,
+  "rows": 20,
+  "all_mismatches_history_or_scene": true,
+  "results": [
+   {
+    "from": "arris_pre_guardian",
+    "to": "bikekey",
+    "delta_platform": "ds",
+    "applied_to": "snes",
+    "changed_bytes": 5,
+    "bitwise_mismatches_vs_native": [
+     {
+      "event": "0x0A4",
+      "predicted": "0x41",
+      "native": "0x61",
+      "class": "history"
+     },
+     {
+      "event": "0x1CF",
+      "predicted": "0x00",
+      "native": "0x80",
+      "class": "scene"
+     },
+     {
+      "event": "0x1ED",
+      "predicted": "0x00",
+      "native": "0x01",
+      "class": "scene"
+     }
+    ],
+    "bytewise_mismatches_vs_native": [
+     {
+      "event": "0x0A4",
+      "predicted": "0x41",
+      "native": "0x61",
+      "class": "history"
+     },
+     {
+      "event": "0x1CF",
+      "predicted": "0x00",
+      "native": "0x80",
+      "class": "scene"
+     },
+     {
+      "event": "0x1ED",
+      "predicted": "0x00",
+      "native": "0x01",
+      "class": "scene"
+     }
+    ]
+   },
+   {
+    "from": "arris_pre_guardian",
+    "to": "bikekey",
+    "delta_platform": "snes",
+    "applied_to": "ds",
+    "changed_bytes": 5,
+    "bitwise_mismatches_vs_native": [
+     {
+      "event": "0x0A4",
+      "predicted": "0x61",
+      "native": "0x41",
+      "class": "history"
+     },
+     {
+      "event": "0x1CF",
+      "predicted": "0x80",
+      "native": "0x00",
+      "class": "scene"
+     },
+     {
+      "event": "0x1ED",
+      "predicted": "0x01",
+      "native": "0x00",
+      "class": "scene"
+     }
+    ],
+    "bytewise_mismatches_vs_native": [
+     {
+      "event": "0x0A4",
+      "predicted": "0x61",
+      "native": "0x41",
+      "class": "history"
+     },
+     {
+      "event": "0x1CF",
+      "predicted": "0x80",
+      "native": "0x00",
+      "class": "scene"
+     },
+     {
+      "event": "0x1ED",
+      "predicted": "0x01",
+      "native": "0x00",
+      "class": "scene"
+     }
+    ]
+   },
+   {
+    "from": "bikekey",
+    "to": "robo",
+    "delta_platform": "ds",
+    "applied_to": "snes",
+    "changed_bytes": 5,
+    "bitwise_mismatches_vs_native": [
+     {
+      "event": "0x150",
+      "predicted": "0x0E",
+      "native": "0x0D",
+      "class": "history"
+     },
+     {
+      "event": "0x1CF",
+      "predicted": "0x80",
+      "native": "0x00",
+      "class": "scene"
+     },
+     {
+      "event": "0x1ED",
+      "predicted": "0x01",
+      "native": "0x00",
+      "class": "scene"
+     }
+    ],
+    "bytewise_mismatches_vs_native": [
+     {
+      "event": "0x150",
+      "predicted": "0x0E",
+      "native": "0x0D",
+      "class": "history"
+     },
+     {
+      "event": "0x1CF",
+      "predicted": "0x80",
+      "native": "0x00",
+      "class": "scene"
+     },
+     {
+      "event": "0x1ED",
+      "predicted": "0x01",
+      "native": "0x00",
+      "class": "scene"
+     }
+    ]
+   },
+   {
+    "from": "bikekey",
+    "to": "robo",
+    "delta_platform": "snes",
+    "applied_to": "ds",
+    "changed_bytes": 7,
+    "bitwise_mismatches_vs_native": [
+     {
+      "event": "0x150",
+      "predicted": "0x0D",
+      "native": "0x0E",
+      "class": "history"
+     }
+    ],
+    "bytewise_mismatches_vs_native": [
+     {
+      "event": "0x150",
+      "predicted": "0x0D",
+      "native": "0x0E",
+      "class": "history"
+     }
+    ]
+   },
+   {
+    "from": "robo",
+    "to": "factory_b1",
+    "delta_platform": "ds",
+    "applied_to": "snes",
+    "changed_bytes": 2,
+    "bitwise_mismatches_vs_native": [
+     {
+      "event": "0x010",
+      "predicted": "0x00",
+      "native": "0x0E",
+      "class": "history"
+     },
+     {
+      "event": "0x058",
+      "predicted": "0x04",
+      "native": "0x05",
+      "class": "history"
+     },
+     {
+      "event": "0x05C",
+      "predicted": "0x00",
+      "native": "0x20",
+      "class": "history"
+     }
+    ],
+    "bytewise_mismatches_vs_native": [
+     {
+      "event": "0x010",
+      "predicted": "0x00",
+      "native": "0x0E",
+      "class": "history"
+     },
+     {
+      "event": "0x058",
+      "predicted": "0x04",
+      "native": "0x05",
+      "class": "history"
+     },
+     {
+      "event": "0x05C",
+      "predicted": "0x00",
+      "native": "0x20",
+      "class": "history"
+     }
+    ]
+   },
+   {
+    "from": "robo",
+    "to": "factory_b1",
+    "delta_platform": "snes",
+    "applied_to": "ds",
+    "changed_bytes": 4,
+    "bitwise_mismatches_vs_native": [
+     {
+      "event": "0x010",
+      "predicted": "0x0E",
+      "native": "0x00",
+      "class": "history"
+     },
+     {
+      "event": "0x058",
+      "predicted": "0x05",
+      "native": "0x04",
+      "class": "history"
+     },
+     {
+      "event": "0x05C",
+      "predicted": "0x20",
+      "native": "0x00",
+      "class": "history"
+     }
+    ],
+    "bytewise_mismatches_vs_native": [
+     {
+      "event": "0x010",
+      "predicted": "0x0E",
+      "native": "0x00",
+      "class": "history"
+     },
+     {
+      "event": "0x058",
+      "predicted": "0x05",
+      "native": "0x04",
+      "class": "history"
+     },
+     {
+      "event": "0x05C",
+      "predicted": "0x20",
+      "native": "0x00",
+      "class": "history"
+     }
+    ]
+   },
+   {
+    "from": "factory_b1",
+    "to": "factory_grind",
+    "delta_platform": "ds",
+    "applied_to": "snes",
+    "changed_bytes": 5,
+    "bitwise_mismatches_vs_native": [
+     {
+      "event": "0x011",
+      "predicted": "0x07",
+      "native": "0x00",
+      "class": "history"
+     },
+     {
+      "event": "0x013",
+      "predicted": "0x18",
+      "native": "0x00",
+      "class": "history"
+     },
+     {
+      "event": "0x058",
+      "predicted": "0x25",
+      "native": "0x05",
+      "class": "history"
+     }
+    ],
+    "bytewise_mismatches_vs_native": [
+     {
+      "event": "0x011",
+      "predicted": "0x07",
+      "native": "0x00",
+      "class": "history"
+     },
+     {
+      "event": "0x013",
+      "predicted": "0x18",
+      "native": "0x00",
+      "class": "history"
+     },
+     {
+      "event": "0x058",
+      "predicted": "0x25",
+      "native": "0x05",
+      "class": "history"
+     }
+    ]
+   },
+   {
+    "from": "factory_b1",
+    "to": "factory_grind",
+    "delta_platform": "snes",
+    "applied_to": "ds",
+    "changed_bytes": 0,
+    "bitwise_mismatches_vs_native": [
+     {
+      "event": "0x010",
+      "predicted": "0x00",
+      "native": "0x0E",
+      "class": "history"
+     },
+     {
+      "event": "0x011",
+      "predicted": "0x00",
+      "native": "0x07",
+      "class": "history"
+     },
+     {
+      "event": "0x013",
+      "predicted": "0x00",
+      "native": "0x18",
+      "class": "history"
+     },
+     {
+      "event": "0x058",
+      "predicted": "0x04",
+      "native": "0x25",
+      "class": "history"
+     },
+     {
+      "event": "0x05C",
+      "predicted": "0x00",
+      "native": "0x20",
+      "class": "history"
+     }
+    ],
+    "bytewise_mismatches_vs_native": [
+     {
+      "event": "0x010",
+      "predicted": "0x00",
+      "native": "0x0E",
+      "class": "history"
+     },
+     {
+      "event": "0x011",
+      "predicted": "0x00",
+      "native": "0x07",
+      "class": "history"
+     },
+     {
+      "event": "0x013",
+      "predicted": "0x00",
+      "native": "0x18",
+      "class": "history"
+     },
+     {
+      "event": "0x058",
+      "predicted": "0x04",
+      "native": "0x25",
+      "class": "history"
+     },
+     {
+      "event": "0x05C",
+      "predicted": "0x00",
+      "native": "0x20",
+      "class": "history"
+     }
+    ]
+   },
+   {
+    "from": "factory_grind",
+    "to": "eot_magic",
+    "delta_platform": "ds",
+    "applied_to": "snes",
+    "changed_bytes": 7,
+    "bitwise_mismatches_vs_native": [
+     {
+      "event": "0x150",
+      "predicted": "0x0D",
+      "native": "0x0C",
+      "class": "history"
+     },
+     {
+      "event": "0x1EC",
+      "predicted": "0x01",
+      "native": "0x00",
+      "class": "scene"
+     }
+    ],
+    "bytewise_mismatches_vs_native": [
+     {
+      "event": "0x1EC",
+      "predicted": "0x01",
+      "native": "0x00",
+      "class": "scene"
+     }
+    ]
+   },
+   {
+    "from": "factory_grind",
+    "to": "eot_magic",
+    "delta_platform": "snes",
+    "applied_to": "ds",
+    "changed_bytes": 6,
+    "bitwise_mismatches_vs_native": [
+     {
+      "event": "0x150",
+      "predicted": "0x0E",
+      "native": "0x0C",
+      "class": "history"
+     },
+     {
+      "event": "0x1EC",
+      "predicted": "0x00",
+      "native": "0x01",
+      "class": "scene"
+     }
+    ],
+    "bytewise_mismatches_vs_native": [
+     {
+      "event": "0x1EC",
+      "predicted": "0x00",
+      "native": "0x01",
+      "class": "scene"
+     }
+    ]
+   },
+   {
+    "from": "eot_magic",
+    "to": "heckran_pre",
+    "delta_platform": "ds",
+    "applied_to": "snes",
+    "changed_bytes": 8,
+    "bitwise_mismatches_vs_native": [],
+    "bytewise_mismatches_vs_native": []
+   },
+   {
+    "from": "eot_magic",
+    "to": "heckran_pre",
+    "delta_platform": "snes",
+    "applied_to": "ds",
+    "changed_bytes": 7,
+    "bitwise_mismatches_vs_native": [
+     {
+      "event": "0x1EC",
+      "predicted": "0x01",
+      "native": "0x00",
+      "class": "scene"
+     }
+    ],
+    "bytewise_mismatches_vs_native": [
+     {
+      "event": "0x1EC",
+      "predicted": "0x01",
+      "native": "0x00",
+      "class": "scene"
+     }
+    ]
+   },
+   {
+    "from": "heckran_pre",
+    "to": "heckran",
+    "delta_platform": "ds",
+    "applied_to": "snes",
+    "changed_bytes": 3,
+    "bitwise_mismatches_vs_native": [],
+    "bytewise_mismatches_vs_native": []
+   },
+   {
+    "from": "heckran_pre",
+    "to": "heckran",
+    "delta_platform": "snes",
+    "applied_to": "ds",
+    "changed_bytes": 3,
+    "bitwise_mismatches_vs_native": [],
+    "bytewise_mismatches_vs_native": []
+   },
+   {
+    "from": "heckran",
+    "to": "zenan_pre",
+    "delta_platform": "ds",
+    "applied_to": "snes",
+    "changed_bytes": 5,
+    "bitwise_mismatches_vs_native": [
+     {
+      "event": "0x004",
+      "predicted": "0x81",
+      "native": "0x01",
+      "class": "history"
+     },
+     {
+      "event": "0x166",
+      "predicted": "0x00",
+      "native": "0x75",
+      "class": "history"
+     },
+     {
+      "event": "0x168",
+      "predicted": "0x00",
+      "native": "0x27",
+      "class": "history"
+     },
+     {
+      "event": "0x16A",
+      "predicted": "0x00",
+      "native": "0x0C",
+      "class": "history"
+     },
+     {
+      "event": "0x16C",
+      "predicted": "0x00",
+      "native": "0x01",
+      "class": "history"
+     }
+    ],
+    "bytewise_mismatches_vs_native": [
+     {
+      "event": "0x004",
+      "predicted": "0x81",
+      "native": "0x01",
+      "class": "history"
+     },
+     {
+      "event": "0x166",
+      "predicted": "0x00",
+      "native": "0x75",
+      "class": "history"
+     },
+     {
+      "event": "0x168",
+      "predicted": "0x00",
+      "native": "0x27",
+      "class": "history"
+     },
+     {
+      "event": "0x16A",
+      "predicted": "0x00",
+      "native": "0x0C",
+      "class": "history"
+     },
+     {
+      "event": "0x16C",
+      "predicted": "0x00",
+      "native": "0x01",
+      "class": "history"
+     }
+    ]
+   },
+   {
+    "from": "heckran",
+    "to": "zenan_pre",
+    "delta_platform": "snes",
+    "applied_to": "ds",
+    "changed_bytes": 8,
+    "bitwise_mismatches_vs_native": [
+     {
+      "event": "0x004",
+      "predicted": "0x01",
+      "native": "0x81",
+      "class": "history"
+     }
+    ],
+    "bytewise_mismatches_vs_native": [
+     {
+      "event": "0x004",
+      "predicted": "0x01",
+      "native": "0x81",
+      "class": "history"
+     }
+    ]
+   },
+   {
+    "from": "zenan_pre",
+    "to": "zombor",
+    "delta_platform": "ds",
+    "applied_to": "snes",
+    "changed_bytes": 2,
+    "bitwise_mismatches_vs_native": [],
+    "bytewise_mismatches_vs_native": []
+   },
+   {
+    "from": "zenan_pre",
+    "to": "zombor",
+    "delta_platform": "snes",
+    "applied_to": "ds",
+    "changed_bytes": 2,
+    "bitwise_mismatches_vs_native": [],
+    "bytewise_mismatches_vs_native": []
+   },
+   {
+    "from": "zombor",
+    "to": "earring",
+    "delta_platform": "ds",
+    "applied_to": "snes",
+    "changed_bytes": 3,
+    "bitwise_mismatches_vs_native": [
+     {
+      "event": "0x1CF",
+      "predicted": "0x00",
+      "native": "0x80",
+      "class": "scene"
+     }
+    ],
+    "bytewise_mismatches_vs_native": [
+     {
+      "event": "0x1CF",
+      "predicted": "0x00",
+      "native": "0x80",
+      "class": "scene"
+     }
+    ]
+   },
+   {
+    "from": "zombor",
+    "to": "earring",
+    "delta_platform": "snes",
+    "applied_to": "ds",
+    "changed_bytes": 4,
+    "bitwise_mismatches_vs_native": [
+     {
+      "event": "0x1CF",
+      "predicted": "0x80",
+      "native": "0x00",
+      "class": "scene"
+     }
+    ],
+    "bytewise_mismatches_vs_native": [
+     {
+      "event": "0x1CF",
+      "predicted": "0x80",
+      "native": "0x00",
+      "class": "scene"
+     }
+    ]
+   }
+  ]
+ },
+ "ds_script_block": {
+  "rows": [
+   {
+    "save": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d06/frozen/arris-pre-guardian.sav#1",
+    "counter": "0x34",
+    "save_type": "field",
+    "0x2129": "0x80",
+    "0x2138": "0x06",
+    "0x2166": "0x07",
+    "other_nonzero": {}
+   },
+   {
+    "save": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d05/frozen/escape-2300.sav#1",
+    "counter": "0x33",
+    "save_type": "world",
+    "0x2129": "0x00",
+    "0x2138": "0x06",
+    "0x2166": "0x07",
+    "other_nonzero": {}
+   },
+   {
+    "save": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d08/frozen/arris-pre-guardian2.sav#1",
+    "counter": "0x34",
+    "save_type": "field",
+    "0x2129": "0x80",
+    "0x2138": "0x06",
+    "0x2166": "0x07",
+    "other_nonzero": {}
+   },
+   {
+    "save": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d09/frozen/arris-bikekey.sav#1",
+    "counter": "0x37",
+    "save_type": "world",
+    "0x2129": "0x00",
+    "0x2138": "0x06",
+    "0x2166": "0x07",
+    "other_nonzero": {}
+   },
+   {
+    "save": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d10/frozen/robo-joined.sav#1",
+    "counter": "0x3C",
+    "save_type": "world",
+    "0x2129": "0x00",
+    "0x2138": "0x06",
+    "0x2166": "0x07",
+    "other_nonzero": {}
+   },
+   {
+    "save": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d11/frozen/factory-b1.sav#1",
+    "counter": "0x3C",
+    "save_type": "field",
+    "0x2129": "0x80",
+    "0x2138": "0x06",
+    "0x2166": "0x07",
+    "other_nonzero": {}
+   },
+   {
+    "save": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d12/frozen/factory-pre-core.sav#1",
+    "counter": "0x3C",
+    "save_type": "field",
+    "0x2129": "0x80",
+    "0x2138": "0x06",
+    "0x2166": "0x07",
+    "other_nonzero": {}
+   },
+   {
+    "save": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d13/frozen/eot-magic.sav#1",
+    "counter": "0x4D",
+    "save_type": "field",
+    "0x2129": "0x80",
+    "0x2138": "0x07",
+    "0x2166": "0x07",
+    "other_nonzero": {}
+   },
+   {
+    "save": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d16/frozen/heckran-pre.sav#1",
+    "counter": "0x4E",
+    "save_type": "field",
+    "0x2129": "0x80",
+    "0x2138": "0x07",
+    "0x2166": "0x07",
+    "other_nonzero": {}
+   },
+   {
+    "save": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d19/frozen/heckran-done.sav#1",
+    "counter": "0x51",
+    "save_type": "world",
+    "0x2129": "0x00",
+    "0x2138": "0x07",
+    "0x2166": "0x07",
+    "other_nonzero": {}
+   },
+   {
+    "save": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d20/frozen/zenan-pre.sav#1",
+    "counter": "0x57",
+    "save_type": "world",
+    "0x2129": "0x00",
+    "0x2138": "0x07",
+    "0x2166": "0x07",
+    "other_nonzero": {}
+   },
+   {
+    "save": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d21/frozen/zombor-done.sav#1",
+    "counter": "0x5A",
+    "save_type": "world",
+    "0x2129": "0x00",
+    "0x2138": "0x07",
+    "0x2166": "0x07",
+    "other_nonzero": {}
+   },
+   {
+    "save": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d22/frozen/silver-earring.sav#1",
+    "counter": "0x5D",
+    "save_type": "world",
+    "0x2129": "0x00",
+    "0x2138": "0x07",
+    "0x2166": "0x07",
+    "other_nonzero": {}
+   }
+  ],
+  "eot_bit_rule_checks": {
+   "rule_0x2138_bit0_eq_event_0x0A8_bit6": true,
+   "rule_0x2138_bit0_eq_counter_ge_0x4C": true,
+   "snes_event_0x0A8_bit6_eq_counter_ge_0x4C": true,
+   "ds_slots_checked": 60,
+   "ds_corpus_slots": 27,
+   "snes_slots_checked": 55
+  },
+  "corpus_thresholds_beyond_denadoro": {
+   "0x2138_bit3": {
+    "era": "65,000,000 B.C.",
+    "max_counter_without": "0x69",
+    "min_counter_with": "0x7E",
+    "monotone_in_counter": true,
+    "native_pairs": 0
+   },
+   "0x2138_bit4": {
+    "era": "12,000 B.C.",
+    "max_counter_without": "0x8D",
+    "min_counter_with": "0x9F",
+    "monotone_in_counter": true,
+    "native_pairs": 0
+   },
+   "0x2166_bit3": {
+    "max_counter_without": "0x9F",
+    "min_counter_with": "0xA2",
+    "monotone_in_counter": true,
+    "native_pairs": 0
+   },
+   "0x2166_bit4": {
+    "max_counter_without": "0xA2",
+    "min_counter_with": "0xD2",
+    "monotone_in_counter": true,
+    "native_pairs": 0
+   },
+   "0x2166_bit5": {
+    "max_counter_without": "0xD5",
+    "min_counter_with": "0xD6",
+    "monotone_in_counter": true,
+    "native_pairs": 0
+   }
+  }
+ },
+ "unmatched_boundaries": [
+  {
+   "platform": "snes",
+   "boundary": "End of Time before Spekkio's magic, counter 0x4C (superseded boundary-4 attempt)",
+   "save": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s10/frozen/end-of-time-magic.srm#1",
+   "status": "SNES chain step only; the DS run made no save between the Factory and Spekkio"
+  }
+ ],
+ "findings": {
+  "alignment": "Index alignment holds to Denadoro. No class a and no class c difference at any of the 9 new matched boundaries. Every one of the 10 shared transitions changes the same bytes to the same values once history and scene bytes are set aside; 2 match outright (Heckran pre -> Heckran, Zenan pre -> Zombor). No event index is DS-only: the indices that changed on one platform only (route chests 31, 128-130, 147-148 and 0x1EC) are route chests (chest rule, proven on both ROMs) and 0x1EC (SNES battle-code writer; identical script readers on both ROMs; DS writer not traced), and the only DS-only script access seen is a read of 0x1EC in DS script 0x250.",
+  "new_scene_byte_0x1EC": "Event 0x1EC is the last-battle status (01 after a lost battle without game over). It is written only by battle code (SNES C1813D/C18179/C181F9/C18357) and read by 9 scripts on both ROMs plus DS-only script 0x250. The DS run lost the optional Spekkio fight before d13 (0x1EC = 01) and cleared it in the next won battle; the SNES run avoided the fight. A public-corpus DS world save (map 0x1F0, 0x204A = 5, counter 0x4E) also holds 01, so the world-save test does not pin it. Add it to the scene list with 0x1EE: exclude from the story record, never write, never reject. The shipped story_state.EXCLUDED_EVENTS holds only 0x1EE, so today a return whose played leg lost an optional battle reports 0x1EC as an unadmitted change and is rejected (fail-closed false rejection).",
+  "value_merge_0x150": "The bitwise simulation of Factory -> End of Time fails on 0x150 (0D/0E -> 0C on both platforms, so a bit merge leaves the other platform's stay-behind bit set). Bytewise reproduces the native value. 0x150 needs value merge, as stage-2b admission already proposes.",
+  "outside_buffer": {
+   "roster_joined_keys": "Joined mask (F8 from Robo on) and keys (Bike Key, 0x5007, 0x5008) are equal in all 10 pairs. The roster differs only at robo, factory_b1 and factory_grind (SNES active Crono/Robo/Lucca, DS Crono/Robo/Marle: the Proto Dome stay-behind choice) and is equal from the End of Time on, where both runs chose Crono/Marle/Lucca.",
+   "location": "World/world pairs differ only by standing tile and the last-exit caches (route). Two pairs mix a SNES field save with a DS world save (bikekey, earring). No unexplained location difference.",
+   "ds_mode": "At the End of Time field save DS 0x204A = 2 (new; 5 at world saves, 3 at other field saves) with 0x2050 = 0. The DS world-save test, with 0x2129 tested on bit 7 only, passes on all 6 DS world saves; the SNES test passes on all 4 SNES world saves.",
+   "ds_misc_0xD7C": "DS 0xD7C goes 01 -> 13 -> 04 across the DS campaign (changes at the Arris pre-Guardian save and after the End of Time). Not monotone; inferred menu cursor state next to the 0xD7F battle config byte. Not story.",
+   "battle_cursor": "SNES 0x816..0x833 / DS 0x43C..0x459 change after battles as the prerequisites decode predicts (UI state). DS 0x43A/0x43B stay 0."
+  },
+  "snes_0x803_0x815": "Probable vehicle state (unverified reference labels: Epoch and Dactyl). Constant 00 00 A0 00 A0 01 00.. in every native SNES save through the Silver Earring (counter 0x5D); no step changes it. Only the late public-corpus SNES slot (counter 0xD4) differs. It does not block any window before the Epoch.",
+  "ds_script_block": {
+   "what_changes": "From the 2300 A.D. arrival to the Silver Earring the block changes in exactly one story bit: 0x2138 06 -> 07 (bit 0, End of Time) between the Factory B1 save (d12, 0x3C) and the End of Time save (d13, 0x4D). 0x2166 stays 07, every other block byte stays 0, and 0x2129 only toggles bit 7 between field and world saves. Heckran, Zenan Bridge, Zombor and Denadoro change nothing in the block: 1000 A.D. has no era bit and 600 A.D. bit 1 was already set.",
+   "derivation_0x2138_bit0": "Derivable from the shared event buffer. The End of Time script 0x11B (map 0x1D0) sets 0x2138 bit 0 in its object-table preamble on DS and sets event 0x0A8&40 in obj28 fn1 on both ROMs (identical sites); no decoded or raw-scanned script clears 0x0A8&40 (bits 0-5 of 0x0A8 are cleared on End of Time entry). Observed 0x2138&01 == 0x0A8&40 == (counter >= 0x4C) on all 60 valid DS slots (33 in the native census and campaign files, 27 in the public corpus), and 0x0A8&40 == (counter >= 0x4C) on all 55 valid SNES slots (46 native, 9 corpus). Rule for SNES -> DS: OR 0x01 into 0x2138 when the source has 0x0A8&40. DS -> SNES writes nothing. Not runtime-tested on a converted save.",
+   "beyond_denadoro": "Not derivable from native evidence. The corpus is monotone in the counter (0x2138 bit 3 absent <= 0x69, present >= 0x7E; bit 4 absent <= 0x8D, present >= 0x9F; 0x2166 bit 3 from 0xA2, bit 4 from 0xD2, bit 5 from 0xD6) and late slots fill 0x2133..0x215A, 0x2167 and 0x216D..0x2178, but no matched native pair exists, the 0x2166 menu bits depend on menu use, and no shared event equivalent was identified. Keep rejecting there.",
+   "verdict": "Stage 2 may extend past the 2300 A.D. window as far as the Silver Earring (counter 0x5D) as far as the DS-only block is concerned: deltas inside 0x4D..0x5D leave the block template-owned and exact, and a delta that crosses the End of Time needs only the one OR-derived bit. Deltas reaching 65,000,000 B.C., 12,000 B.C., the Blackbird, West Cape or the 0x2166 menu bit 3 stay rejected."
+  },
+  "stage2b_open_items": {
+   "ds_join_bytes_rule": "Holds on all 11 DS saves of this extension, including the 6 after d12 (d13, d16, d19, d20, d21, d22): 0xD5A..0xD5B = 1F 03 and 0x20AE = 1F with joined F8; 0xD6F (03) and 0x20AC (08) stay constant after the join. No member joins after Robo before Denadoro, so the new saves confirm stability, not a second derivation; runtime confirmation (open item 4) is still open.",
+   "ds_only_counter_readers": "Answered offline (labels unverified). DS-only IfStorylineLt 0x3A in scripts 0x8 and 0x9 belong to maps 0x00B and 0x052, both labelled Ending Selector, which a normal campaign cannot enter. GetStoryline in the End of Time script 0x11B cannot observe window values: both native routes reach the End of Time only after the Factory, the first End of Time save being counter 0x4C (SNES s10) and 0x4D (DS d13).",
+   "two_way_rules_scope": "The proposed rules hold only inside 0x3C..0x4B. At the End of Time both platforms clear 0x150&03 (0D/0E -> 0C) while the joined mask stays F8, and F8 persists to 0x5D. Write them as: joined F8 <=> counter >= 0x3C; 0x150&03 in {01, 02} <=> 0x3C <= counter < 0x4C.",
+   "factory": "Partly answered. After the Factory no native save holds the map-init toggles 0x058&18 (0x058 = 05 SNES, 25 DS at every save from the End of Time to Denadoro). New history inside the Factory: 0x058&20 (Crane Room 0x0E7 console, script 0x2A obj9 fn1) and chests 128-130 and 147-148 were taken on the DS route only and persist to Denadoro; 0x058&01, 0x05C&20 and chests 121-123 differ only in timing at the B1 saves. Still open: neither campaign made a world save between the Factory and the End of Time, so the Factory is still bracketed by field saves, and the won-race 0x154 value is still unobserved.",
+   "still_open": [
+    "Exact party-loss stripping (code)",
+    "Partial-crossing synthetic controls (code)",
+    "Join played in both directions (runtime)",
+    "Runtime confirmation of the DS join bytes",
+    "A world save after the Factory"
+   ]
+  },
+  "recommended_next_window": {
+   "window": "Stage 2c: world saves from Heckran (counter 0x51, 1000 A.D. world 0x1F0) through Zenan Bridge pre-boss (0x57) to Zombor (0x5A), both on the 600 A.D. world 0x1F1.",
+   "why": [
+    "Three matched world/world native pairs (heckran, zenan_pre, zombor) whose transitions are identical apart from history (SNES inn rest, DS chest 31).",
+    "Roster, joined mask, keys, magic access 0x1E0, DS join bytes, the DS-only block and SNES 0x803..0x815 are all constant, so none of the 2b party machinery or a DS-only derivation is needed.",
+    "Changed story bytes are few and have identical both-ROM producers: counter 0x51/0x57/0x5A, 0x0A6&01 (Truce Canyon Portal), 0x0A9&1E (Jerky chain, Zenan Bridge), 0x19A&07 (Zenan Bridge)."
+   ],
+   "new_requirement": "The primary world map changes era (0x1F0 -> 0x1F1); stage 2a only wrote locations on 0x1F2. The location and DS world-copy write needs a check across world maps.",
+   "not_yet": "The End of Time crossing (Robo world 0x3C -> Heckran world 0x51) should follow 2b: it needs 2b's roster handling plus the 0x150 clear, the 0x1E0/tech coupling, the derived 0x2138 bit and many Factory/Medina/Heckran entries, and no world save exists at the End of Time. The Denadoro step (0x5A -> 0x5D) needs a SNES world save at 0x5D; the SNES earring save is a save-point save."
+  },
+  "limits": [
+   "One route per platform, both played by agents with known route differences (Proto Dome choice, Factory detours, Spekkio fight, inn rest, kitchen chest).",
+   "Producers come from the ct021 script decoders; DS table-indexed accesses and undecoded spans are raw-scanned only. 0x1EC is traced on the SNES ROM only; its DS writer is not traced.",
+   "The 0x2138 derivation is static plus observational (one native transition per platform, corpus consistency). It is not runtime-tested on a converted save.",
+   "Map labels come from the mcred location list and are navigation labels.",
+   "No emulator was run; no tracked source, profile or write ownership changed."
+  ]
+ }
+}

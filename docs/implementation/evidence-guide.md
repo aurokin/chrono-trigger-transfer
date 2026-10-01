@@ -55,6 +55,9 @@ contain the publishable map and expectations.
 - [Six-switch chain](switch-chain-validation.md): six consecutive platform
   switches of game-written saves with play on every leg; player state never
   drifts, while events and location revert to each template.
+- [DS-first six-switch chain](ds-switch-chain-validation.md): six switches
+  starting on DS; the sidecar restores full-width names on every return hop and
+  player state never drifts.
 - [Slash use after conversion](tech-use-validation.md): a learned but unused
   damage technique used in battle on every route, with declared MP cost and
   damage.

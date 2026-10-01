@@ -1,0 +1,3781 @@
+{
+  "version": 1,
+  "scope": "offline captured-byte comparisons; no emulator operation or gameplay validation",
+  "passed": true,
+  "cases": [
+    {
+      "id": "ds-switch-chain-snes-l1a",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/ds-switch-chain-20260930/conversions/leg1.srm",
+        "sha256": "e21d9fd4830c9e59e870a9ee91e7b9e7cff9c0f1c3c5c02ff2c68bbf20fc73cd",
+        "slot": 1
+      },
+      "evidence": {
+        "kind": "initial load of the converted save",
+        "leg": 1,
+        "session": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l1a",
+        "parent": null
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l1a/captures/boot-0/location.bin",
+            "sha256": "32d5a868d97cf558103c18a09a6b9014136b9e8b913745797065e7bb38532dc6"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l1a/captures/boot-0/inventory.bin",
+            "sha256": "0b771f5d773c56a03ea750bc3444017784cc8098190b8e65534182d4e5a9f5e9"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l1a/captures/boot-0/characters.bin",
+            "sha256": "01043af88d1f644c44817fd0105da85020dadecaaf488919666ef870393c753d"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l1a/captures/boot-0/roster.bin",
+            "sha256": "e6698b12b72d879378fd08e9c85b8223d7e217583e7ad8f935baa26449493afa"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l1a/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l1a/captures/boot-0/events.bin",
+            "sha256": "7127bcab129fc305933d6844106ddb452ea3b3ef44b4039978ffdba4f8f8b100"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l1a/captures/boot-0/gold.bin",
+            "sha256": "9665948673a10edfa6857a505e9c2276e920a613e6ed684709d3e2c6c795b96c"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l1a/captures/boot-0/names.bin",
+            "sha256": "c5ee6abae92a2eeda5e5dcd57152a35d1762963f2146a05bcaed47c04fb46663"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l1a/captures/boot-0/techs.bin",
+            "sha256": "89c4c55dbfc0f822fbe74f204975a01b9605305219d396191951801ad516fc64"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l1a/captures/boot-0/save_count.bin",
+            "sha256": "4a64a107f0cb32536e5bce6c98c393db21cca7f4ea187ba8c4dca8b51d4ea80a"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "ds-switch-chain-snes-l1b",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l1a/frozen/immediate.srm",
+        "sha256": "22e660ef8597981fff13d3fd36f995048c961c89183cc9242c7213e0a32f886d",
+        "slot": 1
+      },
+      "evidence": {
+        "kind": "normal save, fresh process reload (immediate)",
+        "leg": 1,
+        "session": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l1b",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/ds-switch-chain-20260930/snes-l1a",
+          "frozen": "immediate",
+          "sha256": "22e660ef8597981fff13d3fd36f995048c961c89183cc9242c7213e0a32f886d"
+        }
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l1b/captures/boot-0/location.bin",
+            "sha256": "32d5a868d97cf558103c18a09a6b9014136b9e8b913745797065e7bb38532dc6"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l1b/captures/boot-0/inventory.bin",
+            "sha256": "0b771f5d773c56a03ea750bc3444017784cc8098190b8e65534182d4e5a9f5e9"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l1b/captures/boot-0/characters.bin",
+            "sha256": "01043af88d1f644c44817fd0105da85020dadecaaf488919666ef870393c753d"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l1b/captures/boot-0/roster.bin",
+            "sha256": "e6698b12b72d879378fd08e9c85b8223d7e217583e7ad8f935baa26449493afa"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l1b/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l1b/captures/boot-0/events.bin",
+            "sha256": "7127bcab129fc305933d6844106ddb452ea3b3ef44b4039978ffdba4f8f8b100"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l1b/captures/boot-0/gold.bin",
+            "sha256": "9665948673a10edfa6857a505e9c2276e920a613e6ed684709d3e2c6c795b96c"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l1b/captures/boot-0/names.bin",
+            "sha256": "c5ee6abae92a2eeda5e5dcd57152a35d1762963f2146a05bcaed47c04fb46663"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l1b/captures/boot-0/techs.bin",
+            "sha256": "89c4c55dbfc0f822fbe74f204975a01b9605305219d396191951801ad516fc64"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l1b/captures/boot-0/save_count.bin",
+            "sha256": "f299791cddd3d6664f6670842812ef6053eb6501bd6282a476bbbf3ee91e750c"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "ds-switch-chain-snes-l1c",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l1b/frozen/final.srm",
+        "sha256": "09cd4d778938f06d5c22d768e840d2190bafbac44ef12cc60c0246bbbf93bbca",
+        "slot": 1
+      },
+      "evidence": {
+        "kind": "normal save, fresh process reload (final)",
+        "leg": 1,
+        "session": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l1c",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/ds-switch-chain-20260930/snes-l1b",
+          "frozen": "final",
+          "sha256": "09cd4d778938f06d5c22d768e840d2190bafbac44ef12cc60c0246bbbf93bbca"
+        }
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l1c/captures/boot-0/location.bin",
+            "sha256": "c51a38f80d7cc2906dbd142f505e89be61cdc421ac14aaa4ffdbe1c6f3ec0648"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l1c/captures/boot-0/inventory.bin",
+            "sha256": "018acca9bc79997419c22fc571bd35dc33cd762060cc166a516bd287b3f94c43"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l1c/captures/boot-0/characters.bin",
+            "sha256": "97940930247a1ed0b95a14d778c79c60c769c54df1a2015a89f573064cf58fe2"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l1c/captures/boot-0/roster.bin",
+            "sha256": "e6698b12b72d879378fd08e9c85b8223d7e217583e7ad8f935baa26449493afa"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l1c/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l1c/captures/boot-0/events.bin",
+            "sha256": "4d63e7e6f0c045242fd0851b934ffb52637a6ea88131c54793726cb6073d23db"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l1c/captures/boot-0/gold.bin",
+            "sha256": "0be4558eb51e73fb0bb8c084bef85fc5a8739fe0bc555e5809e3a166bcd4b773"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l1c/captures/boot-0/names.bin",
+            "sha256": "c5ee6abae92a2eeda5e5dcd57152a35d1762963f2146a05bcaed47c04fb46663"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l1c/captures/boot-0/techs.bin",
+            "sha256": "89c4c55dbfc0f822fbe74f204975a01b9605305219d396191951801ad516fc64"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l1c/captures/boot-0/save_count.bin",
+            "sha256": "ab897fbdedfa502b2d839b6a56100887dccdc507555c282e59589e06300a62e2"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "ds-switch-chain-ds-l2a",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/ds-switch-chain-20260930/conversions/leg2.sav",
+        "sha256": "bc9524ad791a10ba3d8e24a40468927a172bdbadf9ef589f5bd48cd8451bfd7c",
+        "slot": 1
+      },
+      "evidence": {
+        "kind": "initial load of the converted save",
+        "leg": 2,
+        "session": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l2a",
+        "parent": null
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l2a/captures/boot-0/events.bin",
+            "sha256": "15b1cf5f2e19730c5fca1068b4ce06789809daf6274d1deb017c357fc41ee607"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l2a/captures/boot-0/locals.bin",
+            "sha256": "269e0c23758469c561b8d54d81c5555ed2b3deca894316351d270f3d849aedc8"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l2a/captures/boot-0/location_primary.bin",
+            "sha256": "572da23a004a5025607e38147e7da194d46238e6d62383eab5d5821026867aed"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l2a/captures/boot-0/location_secondary.bin",
+            "sha256": "d2821983852d29a9cccab0ee0295e697ebe86417e8cdfe00cf6a03b4d13fb7b8"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l2a/captures/boot-0/location_tertiary.bin",
+            "sha256": "0a46c1cb3fcdaf943dd76a3506d3b236703c2060b198441a3707ae4dbd12def3"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l2a/captures/boot-0/roster_joined.bin",
+            "sha256": "c5d484ae7f2b944d5d38d3afc2192e3aec7fb2a4a16736d2a51f1506db1d0f65"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l2a/captures/boot-0/inventory.bin",
+            "sha256": "a273274bcc4647091df07e811184fff6e764a66a274ff760ef815dad74221f97"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l2a/captures/boot-0/gold.bin",
+            "sha256": "75f53c07c0f770ba51363390ee8822f9481f150824540430ed86272417b09b81"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l2a/captures/boot-0/characters.bin",
+            "sha256": "74c4d07345efd50c806a116fdd201334e4de566a15db43430240ca7303f73ec8"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ],
+          "passed": true,
+          "status": "observed_differences",
+          "actual_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l2a/captures/boot-0/names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l2a/captures/boot-0/techs.bin",
+            "sha256": "89c4c55dbfc0f822fbe74f204975a01b9605305219d396191951801ad516fc64"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "ds-switch-chain-ds-l2b",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l2a/frozen/immediate.sav",
+        "sha256": "3f1adb5e7937947bf2d6b1f0a93f6f2fab631c37a54bf83aac5928fcbef94c0e",
+        "slot": 1
+      },
+      "evidence": {
+        "kind": "normal save, fresh process reload (immediate)",
+        "leg": 2,
+        "session": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l2b",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/ds-switch-chain-20260930/ds-l2a",
+          "frozen": "immediate",
+          "sha256": "3f1adb5e7937947bf2d6b1f0a93f6f2fab631c37a54bf83aac5928fcbef94c0e"
+        }
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l2b/captures/boot-0/events.bin",
+            "sha256": "15b1cf5f2e19730c5fca1068b4ce06789809daf6274d1deb017c357fc41ee607"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l2b/captures/boot-0/locals.bin",
+            "sha256": "269e0c23758469c561b8d54d81c5555ed2b3deca894316351d270f3d849aedc8"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l2b/captures/boot-0/location_primary.bin",
+            "sha256": "572da23a004a5025607e38147e7da194d46238e6d62383eab5d5821026867aed"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l2b/captures/boot-0/location_secondary.bin",
+            "sha256": "d2821983852d29a9cccab0ee0295e697ebe86417e8cdfe00cf6a03b4d13fb7b8"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l2b/captures/boot-0/location_tertiary.bin",
+            "sha256": "0a46c1cb3fcdaf943dd76a3506d3b236703c2060b198441a3707ae4dbd12def3"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l2b/captures/boot-0/roster_joined.bin",
+            "sha256": "c5d484ae7f2b944d5d38d3afc2192e3aec7fb2a4a16736d2a51f1506db1d0f65"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l2b/captures/boot-0/inventory.bin",
+            "sha256": "a273274bcc4647091df07e811184fff6e764a66a274ff760ef815dad74221f97"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l2b/captures/boot-0/gold.bin",
+            "sha256": "75f53c07c0f770ba51363390ee8822f9481f150824540430ed86272417b09b81"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l2b/captures/boot-0/characters.bin",
+            "sha256": "74c4d07345efd50c806a116fdd201334e4de566a15db43430240ca7303f73ec8"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ],
+          "passed": true,
+          "status": "observed_differences",
+          "actual_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l2b/captures/boot-0/names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l2b/captures/boot-0/techs.bin",
+            "sha256": "89c4c55dbfc0f822fbe74f204975a01b9605305219d396191951801ad516fc64"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "ds-switch-chain-ds-l2c",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l2b/frozen/final.sav",
+        "sha256": "fee304632c50aae397f1a1bb9413d95d9d38b05a218b7bf9d48b7beab11a5137",
+        "slot": 1
+      },
+      "evidence": {
+        "kind": "normal save, fresh process reload (final)",
+        "leg": 2,
+        "session": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l2c",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/ds-switch-chain-20260930/ds-l2b",
+          "frozen": "final",
+          "sha256": "fee304632c50aae397f1a1bb9413d95d9d38b05a218b7bf9d48b7beab11a5137"
+        }
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l2c/captures/boot-0/events.bin",
+            "sha256": "f2eac23fc29841ffbc850539259e8cd113477f101a7765c6f45616b4111b5370"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l2c/captures/boot-0/locals.bin",
+            "sha256": "89d9ee33f6c5f0fb3b5213e10d23e40a7d92651284c4b0e8877be9672fd69ac6"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l2c/captures/boot-0/location_primary.bin",
+            "sha256": "99d6ad1559d055195905911381681be0ee26652becbd3be638d23f7f95277176"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l2c/captures/boot-0/location_secondary.bin",
+            "sha256": "993cc54fba43a998f2522c4dde787b8be01f66a0487439e106eddd4668371353"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l2c/captures/boot-0/location_tertiary.bin",
+            "sha256": "7e305646bba727cf590179de446b84d012baaad7d00201584572caaa86f768e1"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l2c/captures/boot-0/roster_joined.bin",
+            "sha256": "c5d484ae7f2b944d5d38d3afc2192e3aec7fb2a4a16736d2a51f1506db1d0f65"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l2c/captures/boot-0/inventory.bin",
+            "sha256": "a273274bcc4647091df07e811184fff6e764a66a274ff760ef815dad74221f97"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l2c/captures/boot-0/gold.bin",
+            "sha256": "dfd4d61d8c45b3636d8fb4fb19c63daac743133ddab716bf8efeb39b1ffff1e1"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l2c/captures/boot-0/characters.bin",
+            "sha256": "ecba4ae20bca2b992d40ee99a5112c53a1a9f6d505eef1e0050f1a214a37bbac"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ],
+          "passed": true,
+          "status": "observed_differences",
+          "actual_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l2c/captures/boot-0/names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l2c/captures/boot-0/techs.bin",
+            "sha256": "89c4c55dbfc0f822fbe74f204975a01b9605305219d396191951801ad516fc64"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "ds-switch-chain-snes-l3a",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/ds-switch-chain-20260930/conversions/leg3.srm",
+        "sha256": "8b0465c17e69c99679614057e7df39391c8928df34a3ef518c588e074c290195",
+        "slot": 1
+      },
+      "evidence": {
+        "kind": "initial load of the converted save",
+        "leg": 3,
+        "session": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l3a",
+        "parent": null
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l3a/captures/boot-0/location.bin",
+            "sha256": "32d5a868d97cf558103c18a09a6b9014136b9e8b913745797065e7bb38532dc6"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l3a/captures/boot-0/inventory.bin",
+            "sha256": "018acca9bc79997419c22fc571bd35dc33cd762060cc166a516bd287b3f94c43"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l3a/captures/boot-0/characters.bin",
+            "sha256": "62bef59726d1f8491af9ed04255ea5d5384e1174c87131b3fa8015f52bda443c"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l3a/captures/boot-0/roster.bin",
+            "sha256": "e6698b12b72d879378fd08e9c85b8223d7e217583e7ad8f935baa26449493afa"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l3a/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l3a/captures/boot-0/events.bin",
+            "sha256": "7127bcab129fc305933d6844106ddb452ea3b3ef44b4039978ffdba4f8f8b100"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l3a/captures/boot-0/gold.bin",
+            "sha256": "3e4609780cbe52d15495c4f6508959972bf620e7eabb89528bca0841d6f82066"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l3a/captures/boot-0/names.bin",
+            "sha256": "c5ee6abae92a2eeda5e5dcd57152a35d1762963f2146a05bcaed47c04fb46663"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l3a/captures/boot-0/techs.bin",
+            "sha256": "89c4c55dbfc0f822fbe74f204975a01b9605305219d396191951801ad516fc64"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l3a/captures/boot-0/save_count.bin",
+            "sha256": "2f0fd1e89b8de1d57292742ec380ea47066e307ad645f5bc3adad8a06ff58608"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "ds-switch-chain-snes-l3b",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l3a/frozen/immediate.srm",
+        "sha256": "796e8b236467285ca9f4e26ae8afb5fa7edf7b9dde6fa7d65c0d2cd77098e5fe",
+        "slot": 1
+      },
+      "evidence": {
+        "kind": "normal save, fresh process reload (immediate)",
+        "leg": 3,
+        "session": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l3b",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/ds-switch-chain-20260930/snes-l3a",
+          "frozen": "immediate",
+          "sha256": "796e8b236467285ca9f4e26ae8afb5fa7edf7b9dde6fa7d65c0d2cd77098e5fe"
+        }
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l3b/captures/boot-0/location.bin",
+            "sha256": "32d5a868d97cf558103c18a09a6b9014136b9e8b913745797065e7bb38532dc6"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l3b/captures/boot-0/inventory.bin",
+            "sha256": "018acca9bc79997419c22fc571bd35dc33cd762060cc166a516bd287b3f94c43"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l3b/captures/boot-0/characters.bin",
+            "sha256": "62bef59726d1f8491af9ed04255ea5d5384e1174c87131b3fa8015f52bda443c"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l3b/captures/boot-0/roster.bin",
+            "sha256": "e6698b12b72d879378fd08e9c85b8223d7e217583e7ad8f935baa26449493afa"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l3b/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l3b/captures/boot-0/events.bin",
+            "sha256": "7127bcab129fc305933d6844106ddb452ea3b3ef44b4039978ffdba4f8f8b100"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l3b/captures/boot-0/gold.bin",
+            "sha256": "3e4609780cbe52d15495c4f6508959972bf620e7eabb89528bca0841d6f82066"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l3b/captures/boot-0/names.bin",
+            "sha256": "c5ee6abae92a2eeda5e5dcd57152a35d1762963f2146a05bcaed47c04fb46663"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l3b/captures/boot-0/techs.bin",
+            "sha256": "89c4c55dbfc0f822fbe74f204975a01b9605305219d396191951801ad516fc64"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l3b/captures/boot-0/save_count.bin",
+            "sha256": "7cb7c4547cf2653590d7a9ace60cc623d25148adfbc88a89aeb0ef88da7839ba"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "ds-switch-chain-snes-l3c",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l3b/frozen/final.srm",
+        "sha256": "b9c1578eb2fcb712bfe571f5dae6e6af0a61644e06b5ee6949271fb7a888ff20",
+        "slot": 1
+      },
+      "evidence": {
+        "kind": "normal save, fresh process reload (final)",
+        "leg": 3,
+        "session": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l3c",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/ds-switch-chain-20260930/snes-l3b",
+          "frozen": "final",
+          "sha256": "b9c1578eb2fcb712bfe571f5dae6e6af0a61644e06b5ee6949271fb7a888ff20"
+        }
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l3c/captures/boot-0/location.bin",
+            "sha256": "a7aa86fab6e2ed77877caa4d2ef1c78d544b319ad4644f122b530db02e004fc0"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l3c/captures/boot-0/inventory.bin",
+            "sha256": "f0a19814a18ebe7139e6ce8dcac558ce502655b599c634dc99c86b6c52d3b5b5"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l3c/captures/boot-0/characters.bin",
+            "sha256": "6a341155a2440367c6b3f217a6fd1a4de560d3370253cdcba1a99b4a484fa340"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l3c/captures/boot-0/roster.bin",
+            "sha256": "e6698b12b72d879378fd08e9c85b8223d7e217583e7ad8f935baa26449493afa"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l3c/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l3c/captures/boot-0/events.bin",
+            "sha256": "4d63e7e6f0c045242fd0851b934ffb52637a6ea88131c54793726cb6073d23db"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l3c/captures/boot-0/gold.bin",
+            "sha256": "d1755b7ca5cf655f39aa11ea7047f995e2335df8cf4c0937683554d09a676c3b"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l3c/captures/boot-0/names.bin",
+            "sha256": "c5ee6abae92a2eeda5e5dcd57152a35d1762963f2146a05bcaed47c04fb46663"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l3c/captures/boot-0/techs.bin",
+            "sha256": "d03a2f14caa76a9073418e87bcf85c428f96f130e8c4c5abf6c29a6947c11dfb"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l3c/captures/boot-0/save_count.bin",
+            "sha256": "8f11b05da785e43e713d03774c6bd3405d99cd3024af334ffd68db663aa37034"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "ds-switch-chain-ds-l4a",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/ds-switch-chain-20260930/conversions/leg4.sav",
+        "sha256": "e5c6e947c2dfbdc59ab4a6a8540a3c200889ee4f4217e9973b01e2ad0122f1d7",
+        "slot": 1
+      },
+      "evidence": {
+        "kind": "initial load of the converted save",
+        "leg": 4,
+        "session": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l4a",
+        "parent": null
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l4a/captures/boot-0/events.bin",
+            "sha256": "15b1cf5f2e19730c5fca1068b4ce06789809daf6274d1deb017c357fc41ee607"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l4a/captures/boot-0/locals.bin",
+            "sha256": "269e0c23758469c561b8d54d81c5555ed2b3deca894316351d270f3d849aedc8"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l4a/captures/boot-0/location_primary.bin",
+            "sha256": "572da23a004a5025607e38147e7da194d46238e6d62383eab5d5821026867aed"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l4a/captures/boot-0/location_secondary.bin",
+            "sha256": "d2821983852d29a9cccab0ee0295e697ebe86417e8cdfe00cf6a03b4d13fb7b8"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l4a/captures/boot-0/location_tertiary.bin",
+            "sha256": "0a46c1cb3fcdaf943dd76a3506d3b236703c2060b198441a3707ae4dbd12def3"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l4a/captures/boot-0/roster_joined.bin",
+            "sha256": "c5d484ae7f2b944d5d38d3afc2192e3aec7fb2a4a16736d2a51f1506db1d0f65"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l4a/captures/boot-0/inventory.bin",
+            "sha256": "f3ae0eff224e8eebb44e76d201362bd0eb241991b76341e2e39af7b9c3355ce1"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l4a/captures/boot-0/gold.bin",
+            "sha256": "d76c993e40659f55bdc9208babc838eeb8d918135ab2796b53b65f28d285fa2a"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l4a/captures/boot-0/characters.bin",
+            "sha256": "877900ee632d09dbfa62ea39fc1c2b20a49d4cb93f12d6e5d3beed234a62905e"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ],
+          "passed": true,
+          "status": "observed_differences",
+          "actual_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l4a/captures/boot-0/names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l4a/captures/boot-0/techs.bin",
+            "sha256": "d03a2f14caa76a9073418e87bcf85c428f96f130e8c4c5abf6c29a6947c11dfb"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "ds-switch-chain-ds-l4b",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l4a/frozen/immediate.sav",
+        "sha256": "2afff00650d397da43a229721822885228f81f8d882bfb8695375fb9fd1b4e9f",
+        "slot": 1
+      },
+      "evidence": {
+        "kind": "normal save, fresh process reload (immediate)",
+        "leg": 4,
+        "session": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l4b",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/ds-switch-chain-20260930/ds-l4a",
+          "frozen": "immediate",
+          "sha256": "2afff00650d397da43a229721822885228f81f8d882bfb8695375fb9fd1b4e9f"
+        }
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l4b/captures/boot-0/events.bin",
+            "sha256": "15b1cf5f2e19730c5fca1068b4ce06789809daf6274d1deb017c357fc41ee607"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l4b/captures/boot-0/locals.bin",
+            "sha256": "269e0c23758469c561b8d54d81c5555ed2b3deca894316351d270f3d849aedc8"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l4b/captures/boot-0/location_primary.bin",
+            "sha256": "572da23a004a5025607e38147e7da194d46238e6d62383eab5d5821026867aed"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l4b/captures/boot-0/location_secondary.bin",
+            "sha256": "d2821983852d29a9cccab0ee0295e697ebe86417e8cdfe00cf6a03b4d13fb7b8"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l4b/captures/boot-0/location_tertiary.bin",
+            "sha256": "0a46c1cb3fcdaf943dd76a3506d3b236703c2060b198441a3707ae4dbd12def3"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l4b/captures/boot-0/roster_joined.bin",
+            "sha256": "c5d484ae7f2b944d5d38d3afc2192e3aec7fb2a4a16736d2a51f1506db1d0f65"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l4b/captures/boot-0/inventory.bin",
+            "sha256": "f3ae0eff224e8eebb44e76d201362bd0eb241991b76341e2e39af7b9c3355ce1"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l4b/captures/boot-0/gold.bin",
+            "sha256": "d76c993e40659f55bdc9208babc838eeb8d918135ab2796b53b65f28d285fa2a"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l4b/captures/boot-0/characters.bin",
+            "sha256": "877900ee632d09dbfa62ea39fc1c2b20a49d4cb93f12d6e5d3beed234a62905e"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ],
+          "passed": true,
+          "status": "observed_differences",
+          "actual_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l4b/captures/boot-0/names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l4b/captures/boot-0/techs.bin",
+            "sha256": "d03a2f14caa76a9073418e87bcf85c428f96f130e8c4c5abf6c29a6947c11dfb"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "ds-switch-chain-ds-l4c",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l4b/frozen/final.sav",
+        "sha256": "d9833268539a006f7b2eb4ef1fc4f40dbd05ddb48c81ac275f52c52b197a5ab6",
+        "slot": 1
+      },
+      "evidence": {
+        "kind": "normal save, fresh process reload (final)",
+        "leg": 4,
+        "session": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l4c",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/ds-switch-chain-20260930/ds-l4b",
+          "frozen": "final",
+          "sha256": "d9833268539a006f7b2eb4ef1fc4f40dbd05ddb48c81ac275f52c52b197a5ab6"
+        }
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l4c/captures/boot-0/events.bin",
+            "sha256": "f2eac23fc29841ffbc850539259e8cd113477f101a7765c6f45616b4111b5370"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l4c/captures/boot-0/locals.bin",
+            "sha256": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l4c/captures/boot-0/location_primary.bin",
+            "sha256": "9a9723867125aa0ead023d45da1fcdc323bb72cd88051be1b617d5a6fd89d7cc"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l4c/captures/boot-0/location_secondary.bin",
+            "sha256": "694d4990e3d0da91bb930e4942f694f4948d74adc27ea2c319d4d8ee9151be51"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l4c/captures/boot-0/location_tertiary.bin",
+            "sha256": "ff3e027cb6497a6002938c4d2d83acea8e5c06b47023374959b858388bf69bac"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l4c/captures/boot-0/roster_joined.bin",
+            "sha256": "c5d484ae7f2b944d5d38d3afc2192e3aec7fb2a4a16736d2a51f1506db1d0f65"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l4c/captures/boot-0/inventory.bin",
+            "sha256": "4849b78344a1bbb2f796bd4206c3fdb89a4737edafef802e8260e0a5a9b922b4"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l4c/captures/boot-0/gold.bin",
+            "sha256": "bb104b502c681387ad618e912b4cb428fd1eb68bd1f6426fea63c55ba4d384b0"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l4c/captures/boot-0/characters.bin",
+            "sha256": "5c9d60c3457a03bc43eebcaefaa53536cf9c9ef32141585e681277f5e5ea6198"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ],
+          "passed": true,
+          "status": "observed_differences",
+          "actual_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l4c/captures/boot-0/names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l4c/captures/boot-0/techs.bin",
+            "sha256": "5475632003d1fab2e8275a5e20ac3eca870e2572958e68967557915d415aa845"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "ds-switch-chain-snes-l5a",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/ds-switch-chain-20260930/conversions/leg5.srm",
+        "sha256": "3af8ac9f74a563f84dc2f1db61221b14170d134c32a03275adb50a3418667dc2",
+        "slot": 1
+      },
+      "evidence": {
+        "kind": "initial load of the converted save",
+        "leg": 5,
+        "session": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l5a",
+        "parent": null
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l5a/captures/boot-0/location.bin",
+            "sha256": "32d5a868d97cf558103c18a09a6b9014136b9e8b913745797065e7bb38532dc6"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l5a/captures/boot-0/inventory.bin",
+            "sha256": "c25b429b03c78395f2f5464d52e71a43926f6ebe5732580b150d3de721ee0c0f"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l5a/captures/boot-0/characters.bin",
+            "sha256": "e43714895d357371df7b15f6e2bee69fe086136a20dd4fc807c1ce284a766e2c"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l5a/captures/boot-0/roster.bin",
+            "sha256": "e6698b12b72d879378fd08e9c85b8223d7e217583e7ad8f935baa26449493afa"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l5a/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l5a/captures/boot-0/events.bin",
+            "sha256": "7127bcab129fc305933d6844106ddb452ea3b3ef44b4039978ffdba4f8f8b100"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l5a/captures/boot-0/gold.bin",
+            "sha256": "7852d918c3f7009df26812181ccc7e57fe969eee157927de0cc4fb48af7bacaa"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l5a/captures/boot-0/names.bin",
+            "sha256": "c5ee6abae92a2eeda5e5dcd57152a35d1762963f2146a05bcaed47c04fb46663"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l5a/captures/boot-0/techs.bin",
+            "sha256": "5475632003d1fab2e8275a5e20ac3eca870e2572958e68967557915d415aa845"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l5a/captures/boot-0/save_count.bin",
+            "sha256": "68aa2e2ee5dff96e3355e6c7ee373e3d6a4e17f75f9518d843709c0c9bc3e3d4"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "ds-switch-chain-snes-l5b",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l5a/frozen/immediate.srm",
+        "sha256": "e6be5ff8c241229441995480e6dbc212cd49804099e369bc85445561c2bf7755",
+        "slot": 1
+      },
+      "evidence": {
+        "kind": "normal save, fresh process reload (immediate)",
+        "leg": 5,
+        "session": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l5b",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/ds-switch-chain-20260930/snes-l5a",
+          "frozen": "immediate",
+          "sha256": "e6be5ff8c241229441995480e6dbc212cd49804099e369bc85445561c2bf7755"
+        }
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l5b/captures/boot-0/location.bin",
+            "sha256": "32d5a868d97cf558103c18a09a6b9014136b9e8b913745797065e7bb38532dc6"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l5b/captures/boot-0/inventory.bin",
+            "sha256": "c25b429b03c78395f2f5464d52e71a43926f6ebe5732580b150d3de721ee0c0f"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l5b/captures/boot-0/characters.bin",
+            "sha256": "e43714895d357371df7b15f6e2bee69fe086136a20dd4fc807c1ce284a766e2c"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l5b/captures/boot-0/roster.bin",
+            "sha256": "e6698b12b72d879378fd08e9c85b8223d7e217583e7ad8f935baa26449493afa"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l5b/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l5b/captures/boot-0/events.bin",
+            "sha256": "7127bcab129fc305933d6844106ddb452ea3b3ef44b4039978ffdba4f8f8b100"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l5b/captures/boot-0/gold.bin",
+            "sha256": "7852d918c3f7009df26812181ccc7e57fe969eee157927de0cc4fb48af7bacaa"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l5b/captures/boot-0/names.bin",
+            "sha256": "c5ee6abae92a2eeda5e5dcd57152a35d1762963f2146a05bcaed47c04fb46663"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l5b/captures/boot-0/techs.bin",
+            "sha256": "5475632003d1fab2e8275a5e20ac3eca870e2572958e68967557915d415aa845"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l5b/captures/boot-0/save_count.bin",
+            "sha256": "58f7b0780592032e4d8602a3e8690fb2c701b2e1dd546e703445aabd6469734d"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "ds-switch-chain-snes-l5c",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l5b/frozen/final.srm",
+        "sha256": "264b3493ac62cd8b005bab98da81b155018b872274a07548d5c8935e51d35594",
+        "slot": 1
+      },
+      "evidence": {
+        "kind": "normal save, fresh process reload (final)",
+        "leg": 5,
+        "session": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l5c",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/ds-switch-chain-20260930/snes-l5b",
+          "frozen": "final",
+          "sha256": "264b3493ac62cd8b005bab98da81b155018b872274a07548d5c8935e51d35594"
+        }
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l5c/captures/boot-0/location.bin",
+            "sha256": "a7aa86fab6e2ed77877caa4d2ef1c78d544b319ad4644f122b530db02e004fc0"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l5c/captures/boot-0/inventory.bin",
+            "sha256": "c25b429b03c78395f2f5464d52e71a43926f6ebe5732580b150d3de721ee0c0f"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l5c/captures/boot-0/characters.bin",
+            "sha256": "8818d7dc70ac724c24cce5cc94cbc5df0e3527dd8fb8c044aa3f86968cfbfc84"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l5c/captures/boot-0/roster.bin",
+            "sha256": "e6698b12b72d879378fd08e9c85b8223d7e217583e7ad8f935baa26449493afa"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l5c/captures/boot-0/joined.bin",
+            "sha256": "e6f207509afa3908da116ce61a7576954248d9fe64a3c652b493cca57ce36e2e"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l5c/captures/boot-0/events.bin",
+            "sha256": "4d63e7e6f0c045242fd0851b934ffb52637a6ea88131c54793726cb6073d23db"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l5c/captures/boot-0/gold.bin",
+            "sha256": "de789b580d473ffcc91304296caaf3af970416283632f4f3237ab6072b52da40"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l5c/captures/boot-0/names.bin",
+            "sha256": "c5ee6abae92a2eeda5e5dcd57152a35d1762963f2146a05bcaed47c04fb46663"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l5c/captures/boot-0/techs.bin",
+            "sha256": "5475632003d1fab2e8275a5e20ac3eca870e2572958e68967557915d415aa845"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l5c/captures/boot-0/save_count.bin",
+            "sha256": "77adfc95029e73b173f60e556f915b0cd8850848111358b1c370fb7c154e61fd"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "ds-switch-chain-ds-l6a",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/ds-switch-chain-20260930/conversions/leg6.sav",
+        "sha256": "4494c1337664c3ec8606c4ea39c138e02ed733cc1f6ce021dc4aaa93911636b6",
+        "slot": 1
+      },
+      "evidence": {
+        "kind": "initial load of the converted save",
+        "leg": 6,
+        "session": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l6a",
+        "parent": null
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l6a/captures/boot-0/events.bin",
+            "sha256": "15b1cf5f2e19730c5fca1068b4ce06789809daf6274d1deb017c357fc41ee607"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l6a/captures/boot-0/locals.bin",
+            "sha256": "269e0c23758469c561b8d54d81c5555ed2b3deca894316351d270f3d849aedc8"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l6a/captures/boot-0/location_primary.bin",
+            "sha256": "572da23a004a5025607e38147e7da194d46238e6d62383eab5d5821026867aed"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l6a/captures/boot-0/location_secondary.bin",
+            "sha256": "d2821983852d29a9cccab0ee0295e697ebe86417e8cdfe00cf6a03b4d13fb7b8"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l6a/captures/boot-0/location_tertiary.bin",
+            "sha256": "0a46c1cb3fcdaf943dd76a3506d3b236703c2060b198441a3707ae4dbd12def3"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l6a/captures/boot-0/roster_joined.bin",
+            "sha256": "c5d484ae7f2b944d5d38d3afc2192e3aec7fb2a4a16736d2a51f1506db1d0f65"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l6a/captures/boot-0/inventory.bin",
+            "sha256": "4849b78344a1bbb2f796bd4206c3fdb89a4737edafef802e8260e0a5a9b922b4"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l6a/captures/boot-0/gold.bin",
+            "sha256": "8422d6ada0ec1ca17356dcb20a6edb03b10f32e66c392266c92fabd09b3c6c88"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l6a/captures/boot-0/characters.bin",
+            "sha256": "197d9504cc4490c8f0dd40719df2661f84899b4c2620ed33346e50f2ac356588"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ],
+          "passed": true,
+          "status": "observed_differences",
+          "actual_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l6a/captures/boot-0/names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l6a/captures/boot-0/techs.bin",
+            "sha256": "5475632003d1fab2e8275a5e20ac3eca870e2572958e68967557915d415aa845"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "ds-switch-chain-ds-l6b",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l6a/frozen/immediate.sav",
+        "sha256": "93e6e2a18fa33234e6834dccc3d659788cd511d8d62411dcd775f26892b0116f",
+        "slot": 1
+      },
+      "evidence": {
+        "kind": "normal save, fresh process reload (immediate)",
+        "leg": 6,
+        "session": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l6b",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/ds-switch-chain-20260930/ds-l6a",
+          "frozen": "immediate",
+          "sha256": "93e6e2a18fa33234e6834dccc3d659788cd511d8d62411dcd775f26892b0116f"
+        }
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l6b/captures/boot-0/events.bin",
+            "sha256": "15b1cf5f2e19730c5fca1068b4ce06789809daf6274d1deb017c357fc41ee607"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l6b/captures/boot-0/locals.bin",
+            "sha256": "269e0c23758469c561b8d54d81c5555ed2b3deca894316351d270f3d849aedc8"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l6b/captures/boot-0/location_primary.bin",
+            "sha256": "572da23a004a5025607e38147e7da194d46238e6d62383eab5d5821026867aed"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l6b/captures/boot-0/location_secondary.bin",
+            "sha256": "d2821983852d29a9cccab0ee0295e697ebe86417e8cdfe00cf6a03b4d13fb7b8"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l6b/captures/boot-0/location_tertiary.bin",
+            "sha256": "0a46c1cb3fcdaf943dd76a3506d3b236703c2060b198441a3707ae4dbd12def3"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l6b/captures/boot-0/roster_joined.bin",
+            "sha256": "c5d484ae7f2b944d5d38d3afc2192e3aec7fb2a4a16736d2a51f1506db1d0f65"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l6b/captures/boot-0/inventory.bin",
+            "sha256": "4849b78344a1bbb2f796bd4206c3fdb89a4737edafef802e8260e0a5a9b922b4"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l6b/captures/boot-0/gold.bin",
+            "sha256": "8422d6ada0ec1ca17356dcb20a6edb03b10f32e66c392266c92fabd09b3c6c88"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l6b/captures/boot-0/characters.bin",
+            "sha256": "197d9504cc4490c8f0dd40719df2661f84899b4c2620ed33346e50f2ac356588"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ],
+          "passed": true,
+          "status": "observed_differences",
+          "actual_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l6b/captures/boot-0/names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l6b/captures/boot-0/techs.bin",
+            "sha256": "5475632003d1fab2e8275a5e20ac3eca870e2572958e68967557915d415aa845"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "ds-switch-chain-ds-l6c",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l6b/frozen/final.sav",
+        "sha256": "76a9a867d7f22ee3d76349d934305f92c617c0fe57c591a9d8d6ce56eb7d21dd",
+        "slot": 1
+      },
+      "evidence": {
+        "kind": "normal save, fresh process reload (final)",
+        "leg": 6,
+        "session": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l6c",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/ds-switch-chain-20260930/ds-l6b",
+          "frozen": "final",
+          "sha256": "76a9a867d7f22ee3d76349d934305f92c617c0fe57c591a9d8d6ce56eb7d21dd"
+        }
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l6c/captures/boot-0/events.bin",
+            "sha256": "f2eac23fc29841ffbc850539259e8cd113477f101a7765c6f45616b4111b5370"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l6c/captures/boot-0/locals.bin",
+            "sha256": "89d9ee33f6c5f0fb3b5213e10d23e40a7d92651284c4b0e8877be9672fd69ac6"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l6c/captures/boot-0/location_primary.bin",
+            "sha256": "0c855cec03dcf7f80d40198546b8296246b5b03382648b5451c397555f6da1ce"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l6c/captures/boot-0/location_secondary.bin",
+            "sha256": "993cc54fba43a998f2522c4dde787b8be01f66a0487439e106eddd4668371353"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l6c/captures/boot-0/location_tertiary.bin",
+            "sha256": "7e305646bba727cf590179de446b84d012baaad7d00201584572caaa86f768e1"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l6c/captures/boot-0/roster_joined.bin",
+            "sha256": "c5d484ae7f2b944d5d38d3afc2192e3aec7fb2a4a16736d2a51f1506db1d0f65"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l6c/captures/boot-0/inventory.bin",
+            "sha256": "4849b78344a1bbb2f796bd4206c3fdb89a4737edafef802e8260e0a5a9b922b4"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l6c/captures/boot-0/gold.bin",
+            "sha256": "b0f68dc7508bb64105a3484240e11daf6b301e1298b6e1d75a11d53360c07bcc"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l6c/captures/boot-0/characters.bin",
+            "sha256": "b16c1fda05bb684c09cca2914d1c3c374150e7239a8e6f3fbb5ddaff611161c3"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ],
+          "passed": true,
+          "status": "observed_differences",
+          "actual_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l6c/captures/boot-0/names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l6c/captures/boot-0/techs.bin",
+            "sha256": "5475632003d1fab2e8275a5e20ac3eca870e2572958e68967557915d415aa845"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    }
+  ]
+}

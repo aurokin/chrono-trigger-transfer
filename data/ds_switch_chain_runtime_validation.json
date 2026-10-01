@@ -1,0 +1,2021 @@
+{
+ "version": 1,
+ "date": "2026-09-30",
+ "task": "DS-origin repeated-switch chain: six consecutive conversions starting on DS, with the restoration sidecar exercised over several hops",
+ "scope": "Six conversions DS->SNES->DS->SNES->DS->SNES->DS from the native DS 2300 A.D. world save (full-width names); each conversion input is the previous leg's game-written, frozen world save; each leg made an immediate save and a final save after one Lab 16 encounter plus one purchase or item use, each frozen and reloaded in a fresh process. Default --sidecar auto throughout. Player state only; story, location, keys and events stay template-owned.",
+ "chain_interpretation": "'DS -> SNES -> DS -> SNES -> DS -> SNES -> DS' lists seven platforms joined by six conversions; legs 1-6 are played on SNES, DS, SNES, DS, SNES, DS. Conversions 1, 3, 5 are DS -> SNES; 2, 4, 6 are SNES -> DS.",
+ "static_contract": {
+  "path": "data/ds_switch_chain_static_evidence.json",
+  "sha256": "8f338bcadab6aaaeb9a6af485cb5e1db0078e346dfd1de16de40457cc8d3506a"
+ },
+ "declaration_log": {
+  "path": "local-data/runtime-probe/ds-switch-chain-20260930/declarations.log",
+  "entries": [
+   "2026-10-01T00:52:31Z static contract v1 data/ds_switch_chain_static_evidence.json sha256 8f338bcadab6aaaeb9a6af485cb5e1db0078e346dfd1de16de40457cc8d3506a (before any conversion or play); ledger.py 96c249019099adaa chain.py 5d7a3dabf005375f check.py 0beafa6fabd646e5 convert.sh 969f114ed71c5a52",
+   "2026-10-01T00:52:42Z convert.sh listing line fixed (zsh read $N[.-] as a subscript; conversion 1 had already run, check not yet run); convert.sh 537425e3477892c1",
+   "2026-10-01T00:53:04Z conversion 1 ran at HEAD a1b96bf (dirty: 0 src files)",
+   "2026-10-01T00:53:53Z leg 1 declaration declarations/leg1.json sha256 5508f8a69481d6e78ea032b87d975d05c967d5b9ba6f9624ced869d3ce3935a3 (before leg 1 segment play; from leg1.srm = native start)",
+   "2026-10-01T00:59:10Z conversion 2 at HEAD a1b96bf",
+   "2026-10-01T01:00:57Z leg 2 declaration declarations/leg2.json sha256 3fe2ae0acb505fe77058a329cb6ec9f969f952550a43d395c09df4842090eecd (before leg 2 segment play; from measured leg 1 final via leg2.sav)",
+   "2026-10-01T01:06:58Z conversion 3 at HEAD a1b96bf",
+   "2026-10-01T01:07:42Z leg 3 declaration declarations/leg3.json sha256 95421d1f2451d420029b150c6d79cce331906d37c007357e4295787cf47065c0 (before leg 3 segment play; from measured leg 2 final via leg3.srm)",
+   "2026-10-01T01:11:37Z conversion 4 at HEAD a1b96bf",
+   "2026-10-01T01:13:14Z leg 4 declaration declarations/leg4.json sha256 551043df150a14103702fd17aadad5ee06e50d460d75a04e1fecfebc3c27bb90 (before leg 4 segment play; from measured leg 3 final via leg4.sav)",
+   "2026-10-01T01:18:34Z conversion 5 at HEAD a1b96bf",
+   "2026-10-01T01:19:15Z leg 5 declaration declarations/leg5.json sha256 3deaf09c82abf52f805a44b233e29c25ce3484209f61ccb80ab78acc6794b75e (before leg 5 segment play; from measured leg 4 final via leg5.srm)",
+   "2026-10-01T01:22:41Z conversion 6 at HEAD a1b96bf",
+   "2026-10-01T01:24:11Z leg 6 declaration declarations/leg6.json sha256 2926bc0808bcc74437fd5a8b40b859fdba2be54586941a4812690b4002f584d9 (before leg 6 segment play; from measured leg 5 final via leg6.sav)"
+  ],
+  "order": "static contract before any conversion or play; each leg's declaration (running ledger from the measured conversion output plus the contract's segment) after its conversion and immediate checkpoint and before its segment play"
+ },
+ "method": {
+  "harness": "saveconv.games.chrono_trigger.runtime_cli; sessions record clean commits a1b96bf, bbfef4c; git diff a1b96bf..bbfef4c touches only data/story_stage1_admission_evidence.json and docs/research (no src change). Every conversion ran at a1b96bf. Shell-driven, ordinary input only, normal world-menu saves, rt freeze, fresh-process rt reload; no cheats, savestates, fast forward or save edits.",
+  "ports": {
+   "snes": 55402,
+   "ds": 55403
+  },
+  "battle_mode": "Wait on both platforms, no Config change. SNES settings bytes slot+0x590..0x592 = 80 A0 01 in the template, every SNES conversion and every SNES checkpoint. DS Config shows Battle Mode WAIT (viewed in ds-l6c, the fresh reload of the leg 6 final save; stopped without saving, save hash unchanged). Battles ran from fight.py.",
+  "helpers": {
+   "bootcheck.py": "5bf632f98ee76e01da95d16a430cc40b078df13e550b8e4422b31b51311f7955",
+   "build_cases.py": "4a9a84642901b170703dca707a1e8a9b857ef5529661fae16872b9dacd3e318d",
+   "build_contract.py": "206dd33915b4dfec716f9ab59a91009223d1e1d41e555e993725bb1ea7e33ad1",
+   "build_runtime.py": "54316207878acfc7cb75b85db55352f4a50e33861f791fa5f5a1cde5b5412cf4",
+   "capstate.py": "5ebb94dec9c01b4d8eece7519b163e8b1cd8e46c9f5cc14e48ac149f26f87c0b",
+   "chain.py": "5d7a3dabf005375f3d3e3d6d927864559ea947711f235a582d1293034c834fee",
+   "check.py": "0beafa6fabd646e568333f3819bf2b23c85b71fb07436cc9143c3ad236ada722",
+   "dsonly.py": "0d3306d88e75f5361a2ba8e549da880dc693edf697ac5ada6e97404e722f8aea",
+   "dspos.py": "b56b983e10443315321751140902fc542dbd4cbad95b5cbcbbb0a1c982da9a20",
+   "fight.py": "49cf1378e35d7d2d4a492a4c6783435ca0dde67e5e0bf97f9fead52789dce6e6",
+   "ledger.py": "96c249019099adaa97b591d5c64731db5d43b1bfdc822bdfaf0867ef2328032d",
+   "save.py": "39000ece06e3899924f6adb683a68c447b5a7ad7bd44262bedebba4b2a2a1b11",
+   "state.py": "bc313798d8f76d16bc4556c74bbefe1648e3108d7875e3b10124390ed3698ccf",
+   "ckpt.sh": "35be7215e94d80f3698b74869e83abf3accde6d27622c0392e4e901fb03b71aa",
+   "convert.sh": "537425e3477892c1361f632a28feb0e2a66748a314434432a79b82b42412dc4b",
+   "env.sh": "093379cb55fef8e6d93968676d7eca5bebe4b5d56a8e7d4dcdaa6db4a9c74596",
+   "ds-save-tokens.txt": "e66fb836141558cf8684d557a2c388aef1d2477d8143d264dba7e5c56a792f32",
+   "snes-save-tokens.txt": "4d042a9a8b5194f70f693ef241b824258e7aefbaa055a8d08d143b8c94b7263c"
+  },
+  "conversion_commands": {
+   "ds-to-snes": "uv run ct-convert ds-to-snes --ds conversions/legN-source.sav --ds-slot 1 --snes-template inputs/snes-allslots-template.srm --snes-slot 1 --target-profile chrono_trigger.snes.source_inventory --out conversions/legN.srm --json-report conversions/legN.report.json",
+   "snes-to-ds": "uv run ct-convert snes-to-ds --snes conversions/legN-source.srm --snes-slot 1 --ds-template inputs/ds-native-start.sav --ds-slot 1 --target-profile chrono_trigger.ds.source_inventory --out conversions/legN.sav --json-report conversions/legN.report.json",
+   "source_handling": "legN-source.* is a byte copy of the previous leg's frozen game-written save (leg 1: the native DS start). Default --sidecar auto. A sidecar written beside conversions/legN-1.* is copied to legN-source.*.saveconv.sidecar.json so default discovery finds it, as the operator guide expects (sidecar kept beside its save)."
+  },
+  "route": {
+   "lab16_snes": "rt replay of local-data/runtime-probe/future-arrival-20260930/snes-d2/actions.jsonl steps 5-97 (a recorded walk from the same template position) to the crater encounter; then fight.py",
+   "lab16_ds": "rt replay of local-data/runtime-probe/switch-chain-20260930/ds-l3b/actions.jsonl steps 13-92 to the crater encounter; then fight.py",
+   "shop_snes": "leg 1: rt replay of snes-d2 steps 258-373 (walk to the Trann Dome entrance merchant, Buy, Tonic, quantity 1, close), then A to end the merchant's closing line",
+   "shop_ds": "leg 4: rt route 0xD2 --tile 26 40; rt nav 18 39; down, left, A; Yes; A; Buy; Potion; quantity 1; A; B x3; A",
+   "item_use": "SNES: X, right, A (Item), down to Tonic/Ether, A (twice: the first does not register), target, A. DS: X (twice when the first shows only the field HUD), right, A (Inventory), right to Ether, A, A (Use), target, A",
+   "save": "rt route 0x1F2 to the world map, then the recorded world-menu save tokens (save.py)"
+  },
+  "screenshots": {
+   "snes_leg1_shop_after_purchase": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l1b/screenshots/0004-game-260930-185736.png",
+   "ds_leg2_battle_start": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l2b/screenshots/0000-game-260930-190133.png",
+   "ds_leg2_menu_full_width_names_level7": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l2b/screenshots/0006-game-260930-190339.png",
+   "ds_leg2_ether_on_crono": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l2b/screenshots/0010-game-260930-190411.png",
+   "snes_leg3_menu_after_battle": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l3b/screenshots/0004-game-260930-191005.png",
+   "snes_leg3_tonic_on_lucca": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l3b/screenshots/0009-game-260930-191038.png",
+   "ds_leg4_after_purchase": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l4b/screenshots/0011-game-260930-191659.png",
+   "snes_leg5_ether_on_lucca": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l5b/screenshots/0007-game-260930-192147.png",
+   "ds_leg6_ether_on_marle": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l6b/screenshots/0008-game-260930-192653.png",
+   "ds_config_wait": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l6c/screenshots/0001-game-260930-192833.png"
+  }
+ },
+ "legs": [
+  {
+   "leg": 1,
+   "conversion": "ds-to-snes",
+   "played_on": "snes",
+   "segment": "Lab 16 west Crater encounter (Marle 5 -> 6); buy one Tonic (10 G) from the Trann Dome entrance merchant",
+   "source": {
+    "path": "local-data/runtime-probe/ds-switch-chain-20260930/inputs/ds-native-start.sav",
+    "sha256": "5d5b15c484ec3299ffaa3584667760a151d07869df2e651980e19991b374e3d1"
+   },
+   "output": {
+    "path": "local-data/runtime-probe/ds-switch-chain-20260930/conversions/leg1.srm",
+    "sha256": "e21d9fd4830c9e59e870a9ee91e7b9e7cff9c0f1c3c5c02ff2c68bbf20fc73cd"
+   },
+   "report": {
+    "path": "local-data/runtime-probe/ds-switch-chain-20260930/conversions/leg1.report.json",
+    "status": "warning",
+    "losses": [],
+    "assumptions": [
+     "canonical.names.characters.Crono",
+     "canonical.names.characters.Marle",
+     "canonical.names.characters.Lucca",
+     "canonical.names.characters.Robo",
+     "canonical.names.characters.Frog",
+     "canonical.names.characters.Ayla",
+     "canonical.names.characters.Magus",
+     "canonical.names.epoch",
+     "canonical.progress.timer"
+    ]
+   },
+   "sidecar": {
+    "captures": [
+     [
+      "Crono",
+      "Ｃｒｏｎｏ",
+      "Crono"
+     ],
+     [
+      "Marle",
+      "Ｍａｒｌｅ",
+      "Marle"
+     ],
+     [
+      "Lucca",
+      "Ｌｕｃｃａ",
+      "Lucca"
+     ],
+     [
+      "Robo",
+      "Ｒｏｂｏ",
+      "Robo"
+     ],
+     [
+      "Frog",
+      "Ｆｒｏｇ",
+      "Frog"
+     ],
+     [
+      "Ayla",
+      "Ａｙｌａ",
+      "Ayla"
+     ],
+     [
+      "Magus",
+      "Ｍａｇｕｓ",
+      "Magus"
+     ],
+     [
+      "epoch",
+      "Ｅｐｏｃｈ",
+      "Epoch"
+     ]
+    ],
+    "restorations": [],
+    "input": null,
+    "output_path": "local-data/runtime-probe/ds-switch-chain-20260930/conversions/leg1.srm.saveconv.sidecar.json",
+    "written": true,
+    "losses": [],
+    "assumptions": [
+     "canonical.names.characters.Crono",
+     "canonical.names.characters.Marle",
+     "canonical.names.characters.Lucca",
+     "canonical.names.characters.Robo",
+     "canonical.names.characters.Frog",
+     "canonical.names.characters.Ayla",
+     "canonical.names.characters.Magus",
+     "canonical.names.epoch",
+     "canonical.progress.timer"
+    ],
+    "file": {
+     "path": "local-data/runtime-probe/ds-switch-chain-20260930/conversions/leg1.srm.saveconv.sidecar.json",
+     "sha256": "60a04b732748c2a58dc94bb47d16f997d96240b4bd6b16507e5e4b97c9fd6bc3",
+     "lineage": {
+      "canonical.progress.timer": 7986,
+      "canonical.resources.save_count": 17,
+      "canonical.characters.Crono.exp": 540,
+      "canonical.characters.Marle.exp": 399,
+      "canonical.characters.Lucca.exp": 521,
+      "canonical.characters.Robo.exp": 1840,
+      "canonical.characters.Frog.exp": 661,
+      "canonical.characters.Ayla.exp": 11520,
+      "canonical.characters.Magus.exp": 97780
+     }
+    }
+   },
+   "names": {
+    "output_matches_platform_expectation": true,
+    "source": {
+     "Crono": "Ｃｒｏｎｏ",
+     "Marle": "Ｍａｒｌｅ",
+     "Lucca": "Ｌｕｃｃａ",
+     "Robo": "Ｒｏｂｏ",
+     "Frog": "Ｆｒｏｇ",
+     "Ayla": "Ａｙｌａ",
+     "Magus": "Ｍａｇｕｓ"
+    },
+    "source_epoch": "Ｅｐｏｃｈ"
+   },
+   "declaration": {
+    "path": "local-data/runtime-probe/ds-switch-chain-20260930/declarations/leg1.json",
+    "sha256": "5508f8a69481d6e78ea032b87d975d05c967d5b9ba6f9624ced869d3ce3935a3",
+    "events": [
+     "Marle level 5 -> 6"
+    ]
+   },
+   "sessions": {
+    "initial_load": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l1a",
+    "immediate_reload_and_play": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l1b",
+    "final_reload": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l1c"
+   },
+   "checkpoints": {
+    "immediate": {
+     "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l1a/frozen/immediate.srm",
+     "sha256": "22e660ef8597981fff13d3fd36f995048c961c89183cc9242c7213e0a32f886d",
+     "save_count": 18
+    },
+    "final": {
+     "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l1b/frozen/final.srm",
+     "sha256": "09cd4d778938f06d5c22d768e840d2190bafbac44ef12cc60c0246bbbf93bbca",
+     "save_count": 19
+    }
+   },
+   "drift": {
+    "conversion_vs_previous_final": [],
+    "immediate_vs_conversion": [],
+    "final_vs_declared_running_ledger": []
+   },
+   "bag_order": {
+    "output": [
+     [
+      214,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      91,
+      1
+     ],
+     [
+      189,
+      4
+     ],
+     [
+      192,
+      2
+     ],
+     [
+      215,
+      1
+     ],
+     [
+      199,
+      3
+     ],
+     [
+      200,
+      1
+     ]
+    ],
+    "matches_declared": true,
+    "changed_from_source": true
+   },
+   "time": {
+    "conversion": {
+     "source": {
+      "seconds": 7986,
+      "ds_mirror_seconds": 7986
+     },
+     "output": {
+      "seconds": 7986,
+      "snes_frames": 0
+     },
+     "seconds_equal": true,
+     "rule_ok": true
+    },
+    "immediate": {
+     "converted": {
+      "seconds": 7986,
+      "snes_frames": 0
+     },
+     "saved": {
+      "seconds": 7991,
+      "snes_frames": 39
+     },
+     "advanced": 5
+    },
+    "final": {
+     "immediate": {
+      "seconds": 7991,
+      "snes_frames": 39
+     },
+     "saved": {
+      "seconds": 8121,
+      "snes_frames": 47
+     },
+     "advanced": 130
+    }
+   },
+   "template_owned": {
+    "conversion_equals_template": true,
+    "immediate_equals_conversion": true,
+    "final_event_0x1ee": "17",
+    "final_position": {
+     "x": 24,
+     "y": 69
+    }
+   }
+  },
+  {
+   "leg": 2,
+   "conversion": "snes-to-ds",
+   "played_on": "ds",
+   "segment": "Lab 16 west Crater encounter (Crono and Lucca 6 -> 7); use one Ether on Crono from the field menu",
+   "source": {
+    "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l1b/frozen/final.srm",
+    "sha256": "09cd4d778938f06d5c22d768e840d2190bafbac44ef12cc60c0246bbbf93bbca"
+   },
+   "output": {
+    "path": "local-data/runtime-probe/ds-switch-chain-20260930/conversions/leg2.sav",
+    "sha256": "bc9524ad791a10ba3d8e24a40468927a172bdbadf9ef589f5bd48cd8451bfd7c"
+   },
+   "report": {
+    "path": "local-data/runtime-probe/ds-switch-chain-20260930/conversions/leg2.report.json",
+    "status": "warning",
+    "losses": [],
+    "assumptions": [
+     "canonical.progress.timer"
+    ]
+   },
+   "sidecar": {
+    "captures": [],
+    "restorations": [
+     [
+      "Crono",
+      "restored"
+     ],
+     [
+      "Marle",
+      "restored"
+     ],
+     [
+      "Lucca",
+      "restored"
+     ],
+     [
+      "Robo",
+      "restored"
+     ],
+     [
+      "Frog",
+      "restored"
+     ],
+     [
+      "Ayla",
+      "restored"
+     ],
+     [
+      "Magus",
+      "restored"
+     ],
+     [
+      "epoch",
+      "restored"
+     ]
+    ],
+    "input": {
+     "path": "local-data/runtime-probe/ds-switch-chain-20260930/conversions/leg2-source.srm.saveconv.sidecar.json",
+     "origin": "discovered",
+     "status": "applied",
+     "reason": null
+    },
+    "output_path": null,
+    "written": false,
+    "losses": [],
+    "assumptions": [
+     "canonical.progress.timer"
+    ],
+    "file_read": {
+     "path": "local-data/runtime-probe/ds-switch-chain-20260930/conversions/leg2-source.srm.saveconv.sidecar.json",
+     "sha256": "60a04b732748c2a58dc94bb47d16f997d96240b4bd6b16507e5e4b97c9fd6bc3",
+     "copied_from": "local-data/runtime-probe/ds-switch-chain-20260930/conversions/leg1.srm.saveconv.sidecar.json",
+     "identical_to_previous_output": true
+    },
+    "reproduction": {
+     "with_sidecar_in": "bc9524ad791a10ba3d8e24a40468927a172bdbadf9ef589f5bd48cd8451bfd7c",
+     "equals_played_output": true,
+     "with_sidecar_off": "4b1b2ceded6f9f430ab044fd76113e803a84cb215d16379c6037d6d5fa30e3c0",
+     "note": "the offline transport checker reads no sidecar; --sidecar off output differs only by ASCII names/Epoch and the checksum"
+    }
+   },
+   "names": {
+    "output_matches_platform_expectation": true,
+    "source": {
+     "Crono": "Crono",
+     "Marle": "Marle",
+     "Lucca": "Lucca",
+     "Robo": "Robo",
+     "Frog": "Frog",
+     "Ayla": "Ayla",
+     "Magus": "Magus"
+    },
+    "source_epoch": "Epoch"
+   },
+   "declaration": {
+    "path": "local-data/runtime-probe/ds-switch-chain-20260930/declarations/leg2.json",
+    "sha256": "3fe2ae0acb505fe77058a329cb6ec9f969f952550a43d395c09df4842090eecd",
+    "events": [
+     "Crono level 6 -> 7",
+     "Lucca level 6 -> 7",
+     "Crono current_mp >= 14 -> 20 (cap)"
+    ]
+   },
+   "sessions": {
+    "initial_load": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l2a",
+    "immediate_reload_and_play": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l2b",
+    "final_reload": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l2c"
+   },
+   "checkpoints": {
+    "immediate": {
+     "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l2a/frozen/immediate.sav",
+     "sha256": "3f1adb5e7937947bf2d6b1f0a93f6f2fab631c37a54bf83aac5928fcbef94c0e",
+     "save_count": 20
+    },
+    "final": {
+     "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l2b/frozen/final.sav",
+     "sha256": "fee304632c50aae397f1a1bb9413d95d9d38b05a218b7bf9d48b7beab11a5137",
+     "save_count": 21
+    }
+   },
+   "drift": {
+    "conversion_vs_previous_final": [],
+    "immediate_vs_conversion": [],
+    "final_vs_declared_running_ledger": []
+   },
+   "bag_order": {
+    "output": [
+     [
+      1,
+      1
+     ],
+     [
+      91,
+      1
+     ],
+     [
+      189,
+      5
+     ],
+     [
+      192,
+      3
+     ],
+     [
+      199,
+      3
+     ],
+     [
+      200,
+      1
+     ],
+     [
+      214,
+      1
+     ],
+     [
+      215,
+      1
+     ]
+    ],
+    "matches_declared": true,
+    "changed_from_source": true
+   },
+   "time": {
+    "conversion": {
+     "source": {
+      "seconds": 8121,
+      "snes_frames": 47
+     },
+     "output": {
+      "seconds": 8121,
+      "ds_mirror_seconds": 8121
+     },
+     "seconds_equal": true,
+     "rule_ok": true
+    },
+    "immediate": {
+     "converted": {
+      "seconds": 8121,
+      "ds_mirror_seconds": 8121
+     },
+     "saved": {
+      "seconds": 8147,
+      "ds_mirror_seconds": 8147
+     },
+     "advanced": 26
+    },
+    "final": {
+     "immediate": {
+      "seconds": 8147,
+      "ds_mirror_seconds": 8147
+     },
+     "saved": {
+      "seconds": 8277,
+      "ds_mirror_seconds": 8277
+     },
+     "advanced": 130
+    }
+   },
+   "template_owned": {
+    "conversion_equals_template": true,
+    "immediate_equals_conversion": true,
+    "final_event_0x1ee": "17",
+    "final_position": {
+     "x": 33,
+     "y": 48
+    }
+   },
+   "ds_only": {
+    "conversion_names_and_epoch_bytes_equal_native_start": true,
+    "conversion_vs_template": {
+     "differing_bytes": 34,
+     "all_within_reported_changed_ranges": true
+    },
+    "played_changes_outside_ledger": [
+     {
+      "offset": "0x0036",
+      "label": "script locals 0x0-0x227 (game_object+4 buffer from slot 0x28)",
+      "conversion": 0,
+      "final": 2
+     },
+     {
+      "offset": "0x0038",
+      "label": "script locals 0x0-0x227 (game_object+4 buffer from slot 0x28)",
+      "conversion": 0,
+      "final": 62
+     },
+     {
+      "offset": "0x0416",
+      "label": "event buffer",
+      "conversion": 193,
+      "final": 23
+     },
+     {
+      "offset": "0x042A",
+      "label": "location records",
+      "conversion": 27,
+      "final": 33
+     },
+     {
+      "offset": "0x042B",
+      "label": "location records",
+      "conversion": 55,
+      "final": 48
+     },
+     {
+      "offset": "0x042E",
+      "label": "location records",
+      "conversion": 208,
+      "final": 212
+     },
+     {
+      "offset": "0x0430",
+      "label": "location records",
+      "conversion": 8,
+      "final": 3
+     },
+     {
+      "offset": "0x0431",
+      "label": "location records",
+      "conversion": 13,
+      "final": 63
+     },
+     {
+      "offset": "0x0434",
+      "label": "location records",
+      "conversion": 208,
+      "final": 212
+     },
+     {
+      "offset": "0x0436",
+      "label": "location records",
+      "conversion": 7,
+      "final": 5
+     },
+     {
+      "offset": "0x0437",
+      "label": "location records",
+      "conversion": 6,
+      "final": 62
+     },
+     {
+      "offset": "0x0438",
+      "label": "location records",
+      "conversion": 1,
+      "final": 0
+     },
+     {
+      "offset": "0x0D4C",
+      "label": "timer",
+      "conversion": 185,
+      "final": 85
+     },
+     {
+      "offset": "0x0D4D",
+      "label": "timer",
+      "conversion": 31,
+      "final": 32
+     },
+     {
+      "offset": "0x0D57",
+      "label": "battle RNG index / music request",
+      "conversion": 115,
+      "final": 223
+     },
+     {
+      "offset": "0x0D58",
+      "label": "battle RNG index / music request",
+      "conversion": 0,
+      "final": 51
+     },
+     {
+      "offset": "0x124A",
+      "label": "unlabelled",
+      "conversion": 0,
+      "final": 240
+     },
+     {
+      "offset": "0x2052",
+      "label": "overworld position copy",
+      "conversion": 216,
+      "final": 8
+     },
+     {
+      "offset": "0x2053",
+      "label": "overworld position copy",
+      "conversion": 0,
+      "final": 1
+     },
+     {
+      "offset": "0x2054",
+      "label": "overworld position copy",
+      "conversion": 184,
+      "final": 128
+     },
+     {
+      "offset": "0x20A1",
+      "label": "unlabelled",
+      "conversion": 16,
+      "final": 80
+     },
+     {
+      "offset": "0x20B5",
+      "label": "unlabelled",
+      "conversion": 0,
+      "final": 2
+     },
+     {
+      "offset": "0x20FD",
+      "label": "unlabelled",
+      "conversion": 0,
+      "final": 128
+     },
+     {
+      "offset": "0x2104",
+      "label": "unlabelled",
+      "conversion": 0,
+      "final": 8
+     },
+     {
+      "offset": "0x21E8",
+      "label": "timer mirror",
+      "conversion": 185,
+      "final": 85
+     },
+     {
+      "offset": "0x21E9",
+      "label": "timer mirror",
+      "conversion": 31,
+      "final": 32
+     }
+    ],
+    "at_conversion_4": {
+     "0x0036": "template (lost)",
+     "0x0038": "template (lost)",
+     "0x0416": "template (lost)",
+     "0x042A": "template (lost)",
+     "0x042B": "template (lost)",
+     "0x042E": "template (lost)",
+     "0x0430": "template (lost)",
+     "0x0431": "template (lost)",
+     "0x0434": "template (lost)",
+     "0x0436": "template (lost)",
+     "0x0437": "template (lost)",
+     "0x0438": "template (lost)",
+     "0x0D4C": "other 196",
+     "0x0D4D": "played value kept",
+     "0x0D57": "template (lost)",
+     "0x0D58": "template (lost)",
+     "0x124A": "template (lost)",
+     "0x2052": "template (lost)",
+     "0x2053": "template (lost)",
+     "0x2054": "template (lost)",
+     "0x20A1": "template (lost)",
+     "0x20B5": "template (lost)",
+     "0x20FD": "template (lost)",
+     "0x2104": "template (lost)",
+     "0x21E8": "other 196",
+     "0x21E9": "played value kept"
+    }
+   }
+  },
+  {
+   "leg": 3,
+   "conversion": "ds-to-snes",
+   "played_on": "snes",
+   "segment": "Lab 16 west Crater encounter (Marle learns Aura; Aura Whirl); use one Tonic on Lucca from the field menu",
+   "source": {
+    "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l2b/frozen/final.sav",
+    "sha256": "fee304632c50aae397f1a1bb9413d95d9d38b05a218b7bf9d48b7beab11a5137"
+   },
+   "output": {
+    "path": "local-data/runtime-probe/ds-switch-chain-20260930/conversions/leg3.srm",
+    "sha256": "8b0465c17e69c99679614057e7df39391c8928df34a3ef518c588e074c290195"
+   },
+   "report": {
+    "path": "local-data/runtime-probe/ds-switch-chain-20260930/conversions/leg3.report.json",
+    "status": "warning",
+    "losses": [],
+    "assumptions": [
+     "canonical.names.characters.Crono",
+     "canonical.names.characters.Marle",
+     "canonical.names.characters.Lucca",
+     "canonical.names.characters.Robo",
+     "canonical.names.characters.Frog",
+     "canonical.names.characters.Ayla",
+     "canonical.names.characters.Magus",
+     "canonical.names.epoch",
+     "canonical.progress.timer"
+    ]
+   },
+   "sidecar": {
+    "captures": [
+     [
+      "Crono",
+      "Ｃｒｏｎｏ",
+      "Crono"
+     ],
+     [
+      "Marle",
+      "Ｍａｒｌｅ",
+      "Marle"
+     ],
+     [
+      "Lucca",
+      "Ｌｕｃｃａ",
+      "Lucca"
+     ],
+     [
+      "Robo",
+      "Ｒｏｂｏ",
+      "Robo"
+     ],
+     [
+      "Frog",
+      "Ｆｒｏｇ",
+      "Frog"
+     ],
+     [
+      "Ayla",
+      "Ａｙｌａ",
+      "Ayla"
+     ],
+     [
+      "Magus",
+      "Ｍａｇｕｓ",
+      "Magus"
+     ],
+     [
+      "epoch",
+      "Ｅｐｏｃｈ",
+      "Epoch"
+     ]
+    ],
+    "restorations": [],
+    "input": null,
+    "output_path": "local-data/runtime-probe/ds-switch-chain-20260930/conversions/leg3.srm.saveconv.sidecar.json",
+    "written": true,
+    "losses": [],
+    "assumptions": [
+     "canonical.names.characters.Crono",
+     "canonical.names.characters.Marle",
+     "canonical.names.characters.Lucca",
+     "canonical.names.characters.Robo",
+     "canonical.names.characters.Frog",
+     "canonical.names.characters.Ayla",
+     "canonical.names.characters.Magus",
+     "canonical.names.epoch",
+     "canonical.progress.timer"
+    ],
+    "file": {
+     "path": "local-data/runtime-probe/ds-switch-chain-20260930/conversions/leg3.srm.saveconv.sidecar.json",
+     "sha256": "de83706bd1668f872d155645d177c1ce0ab57985b38f18947bcd1e906e37ec1c",
+     "lineage": {
+      "canonical.progress.timer": 8277,
+      "canonical.resources.save_count": 21,
+      "canonical.characters.Crono.exp": 668,
+      "canonical.characters.Marle.exp": 527,
+      "canonical.characters.Lucca.exp": 649,
+      "canonical.characters.Robo.exp": 1840,
+      "canonical.characters.Frog.exp": 757,
+      "canonical.characters.Ayla.exp": 11520,
+      "canonical.characters.Magus.exp": 97780
+     }
+    }
+   },
+   "names": {
+    "output_matches_platform_expectation": true,
+    "source": {
+     "Crono": "Ｃｒｏｎｏ",
+     "Marle": "Ｍａｒｌｅ",
+     "Lucca": "Ｌｕｃｃａ",
+     "Robo": "Ｒｏｂｏ",
+     "Frog": "Ｆｒｏｇ",
+     "Ayla": "Ａｙｌａ",
+     "Magus": "Ｍａｇｕｓ"
+    },
+    "source_epoch": "Ｅｐｏｃｈ"
+   },
+   "declaration": {
+    "path": "local-data/runtime-probe/ds-switch-chain-20260930/declarations/leg3.json",
+    "sha256": "95421d1f2451d420029b150c6d79cce331906d37c007357e4295787cf47065c0",
+    "events": [
+     "Marle learns technique 1 (single mask 80, countdown 43)",
+     "Aura Whirl learned (dual group 0 mask 80)",
+     "Lucca current_hp 88 -> 138 (cap 140)"
+    ]
+   },
+   "sessions": {
+    "initial_load": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l3a",
+    "immediate_reload_and_play": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l3b",
+    "final_reload": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l3c"
+   },
+   "checkpoints": {
+    "immediate": {
+     "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l3a/frozen/immediate.srm",
+     "sha256": "796e8b236467285ca9f4e26ae8afb5fa7edf7b9dde6fa7d65c0d2cd77098e5fe",
+     "save_count": 22
+    },
+    "final": {
+     "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l3b/frozen/final.srm",
+     "sha256": "b9c1578eb2fcb712bfe571f5dae6e6af0a61644e06b5ee6949271fb7a888ff20",
+     "save_count": 23
+    }
+   },
+   "drift": {
+    "conversion_vs_previous_final": [],
+    "immediate_vs_conversion": [],
+    "final_vs_declared_running_ledger": []
+   },
+   "bag_order": {
+    "output": [
+     [
+      214,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      91,
+      1
+     ],
+     [
+      189,
+      5
+     ],
+     [
+      192,
+      3
+     ],
+     [
+      215,
+      1
+     ],
+     [
+      199,
+      3
+     ],
+     [
+      200,
+      1
+     ]
+    ],
+    "matches_declared": true,
+    "changed_from_source": true
+   },
+   "time": {
+    "conversion": {
+     "source": {
+      "seconds": 8277,
+      "ds_mirror_seconds": 8277
+     },
+     "output": {
+      "seconds": 8277,
+      "snes_frames": 0
+     },
+     "seconds_equal": true,
+     "rule_ok": true
+    },
+    "immediate": {
+     "converted": {
+      "seconds": 8277,
+      "snes_frames": 0
+     },
+     "saved": {
+      "seconds": 8282,
+      "snes_frames": 39
+     },
+     "advanced": 5
+    },
+    "final": {
+     "immediate": {
+      "seconds": 8282,
+      "snes_frames": 39
+     },
+     "saved": {
+      "seconds": 8388,
+      "snes_frames": 25
+     },
+     "advanced": 106
+    }
+   },
+   "template_owned": {
+    "conversion_equals_template": true,
+    "immediate_equals_conversion": true,
+    "final_event_0x1ee": "17",
+    "final_position": {
+     "x": 33,
+     "y": 47
+    }
+   }
+  },
+  {
+   "leg": 4,
+   "conversion": "snes-to-ds",
+   "played_on": "ds",
+   "segment": "Lab 16 west Crater encounter (Marle 6 -> 7; Lucca learns Hypno Wave); buy one Potion (10 G) from the Trann Dome entrance merchant",
+   "source": {
+    "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l3b/frozen/final.srm",
+    "sha256": "b9c1578eb2fcb712bfe571f5dae6e6af0a61644e06b5ee6949271fb7a888ff20"
+   },
+   "output": {
+    "path": "local-data/runtime-probe/ds-switch-chain-20260930/conversions/leg4.sav",
+    "sha256": "e5c6e947c2dfbdc59ab4a6a8540a3c200889ee4f4217e9973b01e2ad0122f1d7"
+   },
+   "report": {
+    "path": "local-data/runtime-probe/ds-switch-chain-20260930/conversions/leg4.report.json",
+    "status": "warning",
+    "losses": [],
+    "assumptions": [
+     "canonical.progress.timer"
+    ]
+   },
+   "sidecar": {
+    "captures": [],
+    "restorations": [
+     [
+      "Crono",
+      "restored"
+     ],
+     [
+      "Marle",
+      "restored"
+     ],
+     [
+      "Lucca",
+      "restored"
+     ],
+     [
+      "Robo",
+      "restored"
+     ],
+     [
+      "Frog",
+      "restored"
+     ],
+     [
+      "Ayla",
+      "restored"
+     ],
+     [
+      "Magus",
+      "restored"
+     ],
+     [
+      "epoch",
+      "restored"
+     ]
+    ],
+    "input": {
+     "path": "local-data/runtime-probe/ds-switch-chain-20260930/conversions/leg4-source.srm.saveconv.sidecar.json",
+     "origin": "discovered",
+     "status": "applied",
+     "reason": null
+    },
+    "output_path": null,
+    "written": false,
+    "losses": [],
+    "assumptions": [
+     "canonical.progress.timer"
+    ],
+    "file_read": {
+     "path": "local-data/runtime-probe/ds-switch-chain-20260930/conversions/leg4-source.srm.saveconv.sidecar.json",
+     "sha256": "de83706bd1668f872d155645d177c1ce0ab57985b38f18947bcd1e906e37ec1c",
+     "copied_from": "local-data/runtime-probe/ds-switch-chain-20260930/conversions/leg3.srm.saveconv.sidecar.json",
+     "identical_to_previous_output": true
+    },
+    "reproduction": {
+     "with_sidecar_in": "e5c6e947c2dfbdc59ab4a6a8540a3c200889ee4f4217e9973b01e2ad0122f1d7",
+     "equals_played_output": true,
+     "with_sidecar_off": "6ca2a3e01f027356c8e75aed418c314cec3691c4b0f8b80bbee8f05d2938007d",
+     "note": "the offline transport checker reads no sidecar; --sidecar off output differs only by ASCII names/Epoch and the checksum"
+    }
+   },
+   "names": {
+    "output_matches_platform_expectation": true,
+    "source": {
+     "Crono": "Crono",
+     "Marle": "Marle",
+     "Lucca": "Lucca",
+     "Robo": "Robo",
+     "Frog": "Frog",
+     "Ayla": "Ayla",
+     "Magus": "Magus"
+    },
+    "source_epoch": "Epoch"
+   },
+   "declaration": {
+    "path": "local-data/runtime-probe/ds-switch-chain-20260930/declarations/leg4.json",
+    "sha256": "551043df150a14103702fd17aadad5ee06e50d460d75a04e1fecfebc3c27bb90",
+    "events": [
+     "Marle level 6 -> 7",
+     "Lucca learns technique 2 (single mask C0, countdown 0)"
+    ]
+   },
+   "sessions": {
+    "initial_load": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l4a",
+    "immediate_reload_and_play": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l4b",
+    "final_reload": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l4c"
+   },
+   "checkpoints": {
+    "immediate": {
+     "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l4a/frozen/immediate.sav",
+     "sha256": "2afff00650d397da43a229721822885228f81f8d882bfb8695375fb9fd1b4e9f",
+     "save_count": 24
+    },
+    "final": {
+     "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l4b/frozen/final.sav",
+     "sha256": "d9833268539a006f7b2eb4ef1fc4f40dbd05ddb48c81ac275f52c52b197a5ab6",
+     "save_count": 25
+    }
+   },
+   "drift": {
+    "conversion_vs_previous_final": [],
+    "immediate_vs_conversion": [],
+    "final_vs_declared_running_ledger": [
+     ".characters.Lucca.current_hp: 122 != expected 138"
+    ]
+   },
+   "bag_order": {
+    "output": [
+     [
+      1,
+      1
+     ],
+     [
+      91,
+      1
+     ],
+     [
+      189,
+      4
+     ],
+     [
+      192,
+      4
+     ],
+     [
+      199,
+      3
+     ],
+     [
+      200,
+      1
+     ],
+     [
+      214,
+      1
+     ],
+     [
+      215,
+      1
+     ]
+    ],
+    "matches_declared": true,
+    "changed_from_source": true
+   },
+   "time": {
+    "conversion": {
+     "source": {
+      "seconds": 8388,
+      "snes_frames": 25
+     },
+     "output": {
+      "seconds": 8388,
+      "ds_mirror_seconds": 8388
+     },
+     "seconds_equal": true,
+     "rule_ok": true
+    },
+    "immediate": {
+     "converted": {
+      "seconds": 8388,
+      "ds_mirror_seconds": 8388
+     },
+     "saved": {
+      "seconds": 8414,
+      "ds_mirror_seconds": 8414
+     },
+     "advanced": 26
+    },
+    "final": {
+     "immediate": {
+      "seconds": 8414,
+      "ds_mirror_seconds": 8414
+     },
+     "saved": {
+      "seconds": 8552,
+      "ds_mirror_seconds": 8552
+     },
+     "advanced": 138
+    }
+   },
+   "template_owned": {
+    "conversion_equals_template": true,
+    "immediate_equals_conversion": true,
+    "final_event_0x1ee": "17",
+    "final_position": {
+     "x": 24,
+     "y": 69
+    }
+   },
+   "ds_only": {
+    "conversion_names_and_epoch_bytes_equal_native_start": true,
+    "conversion_vs_template": {
+     "differing_bytes": 65,
+     "all_within_reported_changed_ranges": true
+    },
+    "played_changes_outside_ledger": [
+     {
+      "offset": "0x0226",
+      "label": "script locals 0x0-0x227 (game_object+4 buffer from slot 0x28)",
+      "conversion": 3,
+      "final": 0
+     },
+     {
+      "offset": "0x0416",
+      "label": "event buffer",
+      "conversion": 193,
+      "final": 23
+     },
+     {
+      "offset": "0x042A",
+      "label": "location records",
+      "conversion": 27,
+      "final": 24
+     },
+     {
+      "offset": "0x042B",
+      "label": "location records",
+      "conversion": 55,
+      "final": 69
+     },
+     {
+      "offset": "0x042E",
+      "label": "location records",
+      "conversion": 208,
+      "final": 210
+     },
+     {
+      "offset": "0x0430",
+      "label": "location records",
+      "conversion": 8,
+      "final": 25
+     },
+     {
+      "offset": "0x0431",
+      "label": "location records",
+      "conversion": 13,
+      "final": 47
+     },
+     {
+      "offset": "0x0434",
+      "label": "location records",
+      "conversion": 208,
+      "final": 210
+     },
+     {
+      "offset": "0x0436",
+      "label": "location records",
+      "conversion": 7,
+      "final": 26
+     },
+     {
+      "offset": "0x0437",
+      "label": "location records",
+      "conversion": 6,
+      "final": 45
+     },
+     {
+      "offset": "0x0438",
+      "label": "location records",
+      "conversion": 1,
+      "final": 4
+     },
+     {
+      "offset": "0x0D4C",
+      "label": "timer",
+      "conversion": 196,
+      "final": 104
+     },
+     {
+      "offset": "0x0D4D",
+      "label": "timer",
+      "conversion": 32,
+      "final": 33
+     },
+     {
+      "offset": "0x0D57",
+      "label": "battle RNG index / music request",
+      "conversion": 115,
+      "final": 223
+     },
+     {
+      "offset": "0x0D58",
+      "label": "battle RNG index / music request",
+      "conversion": 0,
+      "final": 5
+     },
+     {
+      "offset": "0x0D7C",
+      "label": "unlabelled",
+      "conversion": 1,
+      "final": 19
+     },
+     {
+      "offset": "0x124A",
+      "label": "unlabelled",
+      "conversion": 0,
+      "final": 240
+     },
+     {
+      "offset": "0x2052",
+      "label": "overworld position copy",
+      "conversion": 216,
+      "final": 192
+     },
+     {
+      "offset": "0x2054",
+      "label": "overworld position copy",
+      "conversion": 184,
+      "final": 40
+     },
+     {
+      "offset": "0x2055",
+      "label": "overworld position copy",
+      "conversion": 1,
+      "final": 2
+     },
+     {
+      "offset": "0x20A1",
+      "label": "unlabelled",
+      "conversion": 16,
+      "final": 112
+     },
+     {
+      "offset": "0x20B5",
+      "label": "unlabelled",
+      "conversion": 0,
+      "final": 2
+     },
+     {
+      "offset": "0x20BD",
+      "label": "unlabelled",
+      "conversion": 1,
+      "final": 3
+     },
+     {
+      "offset": "0x20FD",
+      "label": "unlabelled",
+      "conversion": 0,
+      "final": 128
+     },
+     {
+      "offset": "0x2104",
+      "label": "unlabelled",
+      "conversion": 0,
+      "final": 8
+     },
+     {
+      "offset": "0x21E8",
+      "label": "timer mirror",
+      "conversion": 196,
+      "final": 104
+     },
+     {
+      "offset": "0x21E9",
+      "label": "timer mirror",
+      "conversion": 32,
+      "final": 33
+     }
+    ],
+    "at_conversion_6": {
+     "0x0226": "template (lost)",
+     "0x0416": "template (lost)",
+     "0x042A": "template (lost)",
+     "0x042B": "template (lost)",
+     "0x042E": "template (lost)",
+     "0x0430": "template (lost)",
+     "0x0431": "template (lost)",
+     "0x0434": "template (lost)",
+     "0x0436": "template (lost)",
+     "0x0437": "template (lost)",
+     "0x0438": "template (lost)",
+     "0x0D4C": "other 214",
+     "0x0D4D": "played value kept",
+     "0x0D57": "template (lost)",
+     "0x0D58": "template (lost)",
+     "0x0D7C": "template (lost)",
+     "0x124A": "template (lost)",
+     "0x2052": "template (lost)",
+     "0x2054": "template (lost)",
+     "0x2055": "template (lost)",
+     "0x20A1": "template (lost)",
+     "0x20B5": "template (lost)",
+     "0x20BD": "template (lost)",
+     "0x20FD": "template (lost)",
+     "0x2104": "template (lost)",
+     "0x21E8": "other 214",
+     "0x21E9": "played value kept"
+    }
+   }
+  },
+  {
+   "leg": 5,
+   "conversion": "ds-to-snes",
+   "played_on": "snes",
+   "segment": "Lab 16 west Crater encounter; use one Ether on Lucca from the field menu",
+   "source": {
+    "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l4b/frozen/final.sav",
+    "sha256": "d9833268539a006f7b2eb4ef1fc4f40dbd05ddb48c81ac275f52c52b197a5ab6"
+   },
+   "output": {
+    "path": "local-data/runtime-probe/ds-switch-chain-20260930/conversions/leg5.srm",
+    "sha256": "3af8ac9f74a563f84dc2f1db61221b14170d134c32a03275adb50a3418667dc2"
+   },
+   "report": {
+    "path": "local-data/runtime-probe/ds-switch-chain-20260930/conversions/leg5.report.json",
+    "status": "warning",
+    "losses": [],
+    "assumptions": [
+     "canonical.names.characters.Crono",
+     "canonical.names.characters.Marle",
+     "canonical.names.characters.Lucca",
+     "canonical.names.characters.Robo",
+     "canonical.names.characters.Frog",
+     "canonical.names.characters.Ayla",
+     "canonical.names.characters.Magus",
+     "canonical.names.epoch",
+     "canonical.progress.timer"
+    ]
+   },
+   "sidecar": {
+    "captures": [
+     [
+      "Crono",
+      "Ｃｒｏｎｏ",
+      "Crono"
+     ],
+     [
+      "Marle",
+      "Ｍａｒｌｅ",
+      "Marle"
+     ],
+     [
+      "Lucca",
+      "Ｌｕｃｃａ",
+      "Lucca"
+     ],
+     [
+      "Robo",
+      "Ｒｏｂｏ",
+      "Robo"
+     ],
+     [
+      "Frog",
+      "Ｆｒｏｇ",
+      "Frog"
+     ],
+     [
+      "Ayla",
+      "Ａｙｌａ",
+      "Ayla"
+     ],
+     [
+      "Magus",
+      "Ｍａｇｕｓ",
+      "Magus"
+     ],
+     [
+      "epoch",
+      "Ｅｐｏｃｈ",
+      "Epoch"
+     ]
+    ],
+    "restorations": [],
+    "input": null,
+    "output_path": "local-data/runtime-probe/ds-switch-chain-20260930/conversions/leg5.srm.saveconv.sidecar.json",
+    "written": true,
+    "losses": [],
+    "assumptions": [
+     "canonical.names.characters.Crono",
+     "canonical.names.characters.Marle",
+     "canonical.names.characters.Lucca",
+     "canonical.names.characters.Robo",
+     "canonical.names.characters.Frog",
+     "canonical.names.characters.Ayla",
+     "canonical.names.characters.Magus",
+     "canonical.names.epoch",
+     "canonical.progress.timer"
+    ],
+    "file": {
+     "path": "local-data/runtime-probe/ds-switch-chain-20260930/conversions/leg5.srm.saveconv.sidecar.json",
+     "sha256": "0834870c74a06836df711c6195f8d232f7f7b1ce25a7e13d6b9f22f55b34e9c9",
+     "lineage": {
+      "canonical.progress.timer": 8552,
+      "canonical.resources.save_count": 25,
+      "canonical.characters.Crono.exp": 796,
+      "canonical.characters.Marle.exp": 655,
+      "canonical.characters.Lucca.exp": 777,
+      "canonical.characters.Robo.exp": 1840,
+      "canonical.characters.Frog.exp": 853,
+      "canonical.characters.Ayla.exp": 11520,
+      "canonical.characters.Magus.exp": 97780
+     }
+    }
+   },
+   "names": {
+    "output_matches_platform_expectation": true,
+    "source": {
+     "Crono": "Ｃｒｏｎｏ",
+     "Marle": "Ｍａｒｌｅ",
+     "Lucca": "Ｌｕｃｃａ",
+     "Robo": "Ｒｏｂｏ",
+     "Frog": "Ｆｒｏｇ",
+     "Ayla": "Ａｙｌａ",
+     "Magus": "Ｍａｇｕｓ"
+    },
+    "source_epoch": "Ｅｐｏｃｈ"
+   },
+   "declaration": {
+    "path": "local-data/runtime-probe/ds-switch-chain-20260930/declarations/leg5.json",
+    "sha256": "3deaf09c82abf52f805a44b233e29c25ce3484209f61ccb80ab78acc6794b75e",
+    "events": [
+     "Lucca current_mp 19 -> 24 (cap 24)"
+    ]
+   },
+   "sessions": {
+    "initial_load": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l5a",
+    "immediate_reload_and_play": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l5b",
+    "final_reload": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l5c"
+   },
+   "checkpoints": {
+    "immediate": {
+     "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l5a/frozen/immediate.srm",
+     "sha256": "e6be5ff8c241229441995480e6dbc212cd49804099e369bc85445561c2bf7755",
+     "save_count": 26
+    },
+    "final": {
+     "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l5b/frozen/final.srm",
+     "sha256": "264b3493ac62cd8b005bab98da81b155018b872274a07548d5c8935e51d35594",
+     "save_count": 27
+    }
+   },
+   "drift": {
+    "conversion_vs_previous_final": [],
+    "immediate_vs_conversion": [],
+    "final_vs_declared_running_ledger": []
+   },
+   "bag_order": {
+    "output": [
+     [
+      214,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      91,
+      1
+     ],
+     [
+      189,
+      5
+     ],
+     [
+      192,
+      5
+     ],
+     [
+      215,
+      1
+     ],
+     [
+      199,
+      3
+     ],
+     [
+      200,
+      1
+     ]
+    ],
+    "matches_declared": true,
+    "changed_from_source": true
+   },
+   "time": {
+    "conversion": {
+     "source": {
+      "seconds": 8552,
+      "ds_mirror_seconds": 8552
+     },
+     "output": {
+      "seconds": 8552,
+      "snes_frames": 0
+     },
+     "seconds_equal": true,
+     "rule_ok": true
+    },
+    "immediate": {
+     "converted": {
+      "seconds": 8552,
+      "snes_frames": 0
+     },
+     "saved": {
+      "seconds": 8557,
+      "snes_frames": 39
+     },
+     "advanced": 5
+    },
+    "final": {
+     "immediate": {
+      "seconds": 8557,
+      "snes_frames": 39
+     },
+     "saved": {
+      "seconds": 8662,
+      "snes_frames": 24
+     },
+     "advanced": 105
+    }
+   },
+   "template_owned": {
+    "conversion_equals_template": true,
+    "immediate_equals_conversion": true,
+    "final_event_0x1ee": "17",
+    "final_position": {
+     "x": 33,
+     "y": 47
+    }
+   }
+  },
+  {
+   "leg": 6,
+   "conversion": "snes-to-ds",
+   "played_on": "ds",
+   "segment": "Lab 16 west Crater encounter (Crono 7 -> 8; reserve Frog 7 -> 8); use one Ether on Marle from the field menu",
+   "source": {
+    "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l5b/frozen/final.srm",
+    "sha256": "264b3493ac62cd8b005bab98da81b155018b872274a07548d5c8935e51d35594"
+   },
+   "output": {
+    "path": "local-data/runtime-probe/ds-switch-chain-20260930/conversions/leg6.sav",
+    "sha256": "4494c1337664c3ec8606c4ea39c138e02ed733cc1f6ce021dc4aaa93911636b6"
+   },
+   "report": {
+    "path": "local-data/runtime-probe/ds-switch-chain-20260930/conversions/leg6.report.json",
+    "status": "warning",
+    "losses": [],
+    "assumptions": [
+     "canonical.progress.timer"
+    ]
+   },
+   "sidecar": {
+    "captures": [],
+    "restorations": [
+     [
+      "Crono",
+      "restored"
+     ],
+     [
+      "Marle",
+      "restored"
+     ],
+     [
+      "Lucca",
+      "restored"
+     ],
+     [
+      "Robo",
+      "restored"
+     ],
+     [
+      "Frog",
+      "restored"
+     ],
+     [
+      "Ayla",
+      "restored"
+     ],
+     [
+      "Magus",
+      "restored"
+     ],
+     [
+      "epoch",
+      "restored"
+     ]
+    ],
+    "input": {
+     "path": "local-data/runtime-probe/ds-switch-chain-20260930/conversions/leg6-source.srm.saveconv.sidecar.json",
+     "origin": "discovered",
+     "status": "applied",
+     "reason": null
+    },
+    "output_path": null,
+    "written": false,
+    "losses": [],
+    "assumptions": [
+     "canonical.progress.timer"
+    ],
+    "file_read": {
+     "path": "local-data/runtime-probe/ds-switch-chain-20260930/conversions/leg6-source.srm.saveconv.sidecar.json",
+     "sha256": "0834870c74a06836df711c6195f8d232f7f7b1ce25a7e13d6b9f22f55b34e9c9",
+     "copied_from": "local-data/runtime-probe/ds-switch-chain-20260930/conversions/leg5.srm.saveconv.sidecar.json",
+     "identical_to_previous_output": true
+    },
+    "reproduction": {
+     "with_sidecar_in": "4494c1337664c3ec8606c4ea39c138e02ed733cc1f6ce021dc4aaa93911636b6",
+     "equals_played_output": true,
+     "with_sidecar_off": "3bd2d3bc41d7c5ab72f0d5204ef95fce3f2c152e809f0da22652dbe8d51b2774",
+     "note": "the offline transport checker reads no sidecar; --sidecar off output differs only by ASCII names/Epoch and the checksum"
+    }
+   },
+   "names": {
+    "output_matches_platform_expectation": true,
+    "source": {
+     "Crono": "Crono",
+     "Marle": "Marle",
+     "Lucca": "Lucca",
+     "Robo": "Robo",
+     "Frog": "Frog",
+     "Ayla": "Ayla",
+     "Magus": "Magus"
+    },
+    "source_epoch": "Epoch"
+   },
+   "declaration": {
+    "path": "local-data/runtime-probe/ds-switch-chain-20260930/declarations/leg6.json",
+    "sha256": "2926bc0808bcc74437fd5a8b40b859fdba2be54586941a4812690b4002f584d9",
+    "events": [
+     "Crono level 7 -> 8",
+     "Frog level 7 -> 8 (reserve: countdown not reduced by overflow)",
+     "Marle current_mp 20 -> 24 (cap 24)"
+    ]
+   },
+   "sessions": {
+    "initial_load": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l6a",
+    "immediate_reload_and_play": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l6b",
+    "final_reload": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l6c"
+   },
+   "checkpoints": {
+    "immediate": {
+     "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l6a/frozen/immediate.sav",
+     "sha256": "93e6e2a18fa33234e6834dccc3d659788cd511d8d62411dcd775f26892b0116f",
+     "save_count": 28
+    },
+    "final": {
+     "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l6b/frozen/final.sav",
+     "sha256": "76a9a867d7f22ee3d76349d934305f92c617c0fe57c591a9d8d6ce56eb7d21dd",
+     "save_count": 29
+    }
+   },
+   "drift": {
+    "conversion_vs_previous_final": [],
+    "immediate_vs_conversion": [],
+    "final_vs_declared_running_ledger": [
+     ".characters.Lucca.current_hp: 106 != expected 122"
+    ]
+   },
+   "bag_order": {
+    "output": [
+     [
+      1,
+      1
+     ],
+     [
+      91,
+      1
+     ],
+     [
+      189,
+      5
+     ],
+     [
+      192,
+      5
+     ],
+     [
+      199,
+      3
+     ],
+     [
+      200,
+      1
+     ],
+     [
+      214,
+      1
+     ],
+     [
+      215,
+      1
+     ]
+    ],
+    "matches_declared": true,
+    "changed_from_source": true
+   },
+   "time": {
+    "conversion": {
+     "source": {
+      "seconds": 8662,
+      "snes_frames": 24
+     },
+     "output": {
+      "seconds": 8662,
+      "ds_mirror_seconds": 8662
+     },
+     "seconds_equal": true,
+     "rule_ok": true
+    },
+    "immediate": {
+     "converted": {
+      "seconds": 8662,
+      "ds_mirror_seconds": 8662
+     },
+     "saved": {
+      "seconds": 8688,
+      "ds_mirror_seconds": 8688
+     },
+     "advanced": 26
+    },
+    "final": {
+     "immediate": {
+      "seconds": 8688,
+      "ds_mirror_seconds": 8688
+     },
+     "saved": {
+      "seconds": 8808,
+      "ds_mirror_seconds": 8808
+     },
+     "advanced": 120
+    }
+   },
+   "template_owned": {
+    "conversion_equals_template": true,
+    "immediate_equals_conversion": true,
+    "final_event_0x1ee": "17",
+    "final_position": {
+     "x": 33,
+     "y": 47
+    }
+   },
+   "ds_only": {
+    "conversion_names_and_epoch_bytes_equal_native_start": true,
+    "conversion_vs_template": {
+     "differing_bytes": 73,
+     "all_within_reported_changed_ranges": true
+    },
+    "played_changes_outside_ledger": [
+     {
+      "offset": "0x0036",
+      "label": "script locals 0x0-0x227 (game_object+4 buffer from slot 0x28)",
+      "conversion": 0,
+      "final": 2
+     },
+     {
+      "offset": "0x0038",
+      "label": "script locals 0x0-0x227 (game_object+4 buffer from slot 0x28)",
+      "conversion": 0,
+      "final": 62
+     },
+     {
+      "offset": "0x0416",
+      "label": "event buffer",
+      "conversion": 193,
+      "final": 23
+     },
+     {
+      "offset": "0x042A",
+      "label": "location records",
+      "conversion": 27,
+      "final": 33
+     },
+     {
+      "offset": "0x042B",
+      "label": "location records",
+      "conversion": 55,
+      "final": 47
+     },
+     {
+      "offset": "0x042E",
+      "label": "location records",
+      "conversion": 208,
+      "final": 212
+     },
+     {
+      "offset": "0x0430",
+      "label": "location records",
+      "conversion": 8,
+      "final": 3
+     },
+     {
+      "offset": "0x0431",
+      "label": "location records",
+      "conversion": 13,
+      "final": 63
+     },
+     {
+      "offset": "0x0434",
+      "label": "location records",
+      "conversion": 208,
+      "final": 212
+     },
+     {
+      "offset": "0x0436",
+      "label": "location records",
+      "conversion": 7,
+      "final": 5
+     },
+     {
+      "offset": "0x0437",
+      "label": "location records",
+      "conversion": 6,
+      "final": 62
+     },
+     {
+      "offset": "0x0438",
+      "label": "location records",
+      "conversion": 1,
+      "final": 0
+     },
+     {
+      "offset": "0x0D4C",
+      "label": "timer",
+      "conversion": 214,
+      "final": 104
+     },
+     {
+      "offset": "0x0D4D",
+      "label": "timer",
+      "conversion": 33,
+      "final": 34
+     },
+     {
+      "offset": "0x0D57",
+      "label": "battle RNG index / music request",
+      "conversion": 115,
+      "final": 223
+     },
+     {
+      "offset": "0x0D58",
+      "label": "battle RNG index / music request",
+      "conversion": 0,
+      "final": 51
+     },
+     {
+      "offset": "0x124A",
+      "label": "unlabelled",
+      "conversion": 0,
+      "final": 240
+     },
+     {
+      "offset": "0x2052",
+      "label": "overworld position copy",
+      "conversion": 216,
+      "final": 8
+     },
+     {
+      "offset": "0x2053",
+      "label": "overworld position copy",
+      "conversion": 0,
+      "final": 1
+     },
+     {
+      "offset": "0x2054",
+      "label": "overworld position copy",
+      "conversion": 184,
+      "final": 120
+     },
+     {
+      "offset": "0x20A1",
+      "label": "unlabelled",
+      "conversion": 16,
+      "final": 80
+     },
+     {
+      "offset": "0x20B5",
+      "label": "unlabelled",
+      "conversion": 0,
+      "final": 2
+     },
+     {
+      "offset": "0x20FD",
+      "label": "unlabelled",
+      "conversion": 0,
+      "final": 128
+     },
+     {
+      "offset": "0x2104",
+      "label": "unlabelled",
+      "conversion": 0,
+      "final": 8
+     },
+     {
+      "offset": "0x21E8",
+      "label": "timer mirror",
+      "conversion": 214,
+      "final": 104
+     },
+     {
+      "offset": "0x21E9",
+      "label": "timer mirror",
+      "conversion": 33,
+      "final": 34
+     }
+    ],
+    "after_chain": "leg 6 is the chain's last leg; these bytes remain in the final save"
+   }
+  }
+ ],
+ "summary": {
+  "transport_drift": "none: every conversion output equals the previous leg's measured final save in every player ledger field (all seven characters incl. equipment, baselines, stats, max HP/MP; techniques; gold; save count; bag counts; keys), with names and the Epoch name exactly as declared per platform; every immediate save equals its conversion except save count +1",
+  "running_ledger": "legs 1, 2, 3 and 5 match their declarations exactly; legs 4 and 6 (DS) differ only by 16 HP of battle damage to Lucca each (138 -> 122 -> 106). Leg 2's battle also hit Lucca, but she levelled up there, so her current HP was declared <recorded> (104 before, 88/140 after).",
+  "growth_and_techniques": "Marle 5 -> 6 (leg 1, SNES), Crono and Lucca 6 -> 7 (leg 2, DS), Marle 6 -> 7 (leg 4, DS), Crono 7 -> 8 and reserve Frog 7 -> 8 (leg 6, DS), each with the declared countdown, max HP/MP, stats, attack and defense. Marle learned Aura on leg 3 (SNES) with countdown 43 = 50 - 3 - 4 and Aura Whirl (dual group 0 bit 80); Lucca learned Hypno Wave on leg 4 (DS) with countdown 0. Frog's reserve countdown was 400 (no overflow deduction), as declared from the switch-chain observation.",
+  "sidecar": "Each DS -> SNES conversion (1, 3, 5) wrote legN.srm.saveconv.sidecar.json with exactly 8 captures (seven full-width names and the Epoch name) and no losses; its lineage recorded the source's seconds, save count and EXP. Each SNES -> DS conversion (2, 4, 6) discovered the copied sidecar, bound it ('applied') and restored all 8 fields ('restored'), captured nothing and wrote no sidecar. Each hop read only the immediately preceding conversion's sidecar.",
+  "names": "SNES legs held ASCII Crono, Marle, Lucca, Robo, Frog, Ayla, Magus and Epoch; every DS conversion and all six DS checkpoints hold name and Epoch bytes (slot 0xC98-0xD11) byte-identical to the native DS start. DS boot comparisons found the names region exact.",
+  "ds_only_state": "Every SNES -> DS output differs from the DS template only inside its reported changed ranges. DS play changed, outside the player ledger, the unlabelled DS bytes 0x124A (00 -> F0), 0x20A1 (10 -> 50/70), 0x20B5 (00 -> 02), 0x20FD (00 -> 80, near the encyclopedia byte 0x20FA; meaning not verified) and 0x2104 (00 -> 08) on every DS leg, plus 0x0D7C, 0x20BD and local 0x0226 on leg 4 (Trann shop visit), and the RNG/music bytes 0xD57/0xD58. All of them returned to the template value at the next SNES -> DS conversion (legs 4 and 6), as declared; the sidecar does not carry them. Leg 6's changes remain in the final save.",
+  "time": "Whole seconds were exact at every conversion; the clock never went backward: 7986 s at the native start to 8808 s after leg 6. The 12 played increments (5, 130, 26, 130, 5, 106, 26, 138, 5, 105, 26, 120) sum to the 822 s difference. SNES frame bytes were written 0 at conversions 1, 3, 5; 47, 25 and 24 frames (about 1.6 s) were dropped at conversions 2, 4, 6. Immediate saves advanced +5 s (frame byte 39) on SNES and +26 s on DS.",
+  "save_count": "17 at the native start, +1 per game save, carried exactly by every conversion: 29 after leg 6",
+  "expected_losses_observed": [
+   "bag order: native DS [1,91,189,192,199,200,214,215] became template key slots + DS order [214,1,91,189,192,215,199,200] on every SNES leg and returned to the DS layout on every DS leg",
+   "event byte 0x1EE: each leg's Lab 16 visit set C1 -> 17 and every conversion reverted it to C1; every conversion's event buffer, location, roster and Silver Points equal its template's",
+   "location: every conversion restarted at world (27,55); played saves were at (24,69) after Trann or (33,47)/(33,48) after Lab 16"
+  ],
+  "determinism": "Conversion 1 is byte-identical to the future-arrival direct DS -> SNES output (e21d9fd4) and the leg 1 immediate save to that block's snes-d1 immediate save (22e660ef). Re-running conversions 2, 4 and 6 with --sidecar-in reproduces the played outputs byte for byte."
+ },
+ "conversion_validation": {
+  "manifest": "data/ds_switch_chain_transport_cases.json",
+  "report": {
+   "path": "local-data/runtime-probe/ds-switch-chain-20260930/transport-report.json",
+   "sha256": "a68c31c8bcd9d86a9dfebd029676f5634315af887cd691a2313843a58e95a390"
+  },
+  "passed": true,
+  "note": "DS -> SNES cases pin expected_output_sha256 of the played output. SNES -> DS cases pin no output hash because the transport checker does not read sidecars; their played bytes are reproduced with --sidecar-in (legs[].sidecar.reproduction). Ancestry links each leg to the previous one."
+ },
+ "reload_validation": {
+  "manifest": "data/ds_switch_chain_reload_cases.json",
+  "report": "data/ds_switch_chain_reload_validation.json",
+  "passed": true,
+  "cases": 18,
+  "fresh_reload_pairs": 12,
+  "initial_loads": 6,
+  "regions": 189,
+  "exact": 180,
+  "expected_differences": "9 DS character regions with the eight reviewed triples copied exactly from data/switch_chain_reload_cases.json; no other region differed"
+ },
+ "failed_attempts": [
+  "Conversion 1: convert.sh's listing line used $N[.-], which zsh reads as a subscript, so the script stopped after the CLI wrote the output and before its check. The line was fixed (logged) and the check run on the same output; the conversion itself was not repeated.",
+  "Leg 1 (SNES): the replayed shop route ended with the merchant's closing line open; two waits and a B press did not close it, an A press did.",
+  "Leg 2 (DS): fight.py's teardown stopped on 'Lucca's level increased!'; one more A finished the results.",
+  "Leg 2 (DS): the first world-menu save right after rt route did not open the menu; the save tokens' down/right moved the party from (33,47) to (33,48) and rt freeze refused (save count unchanged). Opening the menu with a separate X, then the remaining tokens, saved at (33,48). Later DS saves waited 60 frames after the route first and worked.",
+  "Leg 6 (DS): the first X after the battle showed only the field status HUD; a second X opened the main menu.",
+  "Legs 3 and 5 (SNES): the first A on Tonic/Ether in the Item list did not open the target window; a second did (counts checked: one item used)."
+ ],
+ "limits": [
+  "One save family and one segment type at the 2300 A.D. arrival; six switches in one order starting on DS.",
+  "Only name and Epoch captures were exercised; DS gold, save count and time stayed within SNES limits, so their sidecar restoration and played-value precedence after a rename were not played.",
+  "DS-only slot bytes are lost at every round trip by design (template-owned); their meanings are not established here.",
+  "Player-state profiles only; every conversion reverts events, location, keys and availability to its template.",
+  "Damage, drop probability and the reserve EXP and countdown rules are observations, not traced code."
+ ]
+}

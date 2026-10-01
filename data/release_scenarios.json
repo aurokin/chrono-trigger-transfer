@@ -489,6 +489,43 @@
       }
     },
     {
+      "id": "ds-switch-chain-2300-six-switches-sidecar",
+      "evidence_level": "bounded gameplay block complete",
+      "profiles": {
+        "snes-to-ds": "chrono_trigger.ds.source_inventory",
+        "ds-to-snes": "chrono_trigger.snes.source_inventory"
+      },
+      "admitted_saves": "Source-exact inventory rules; the recorded native DS 2300 A.D. world save (full-width names) and its game-written chain saves; SNES templates need all three slots valid.",
+      "transfers": [
+        "player state through six switches starting on DS: Aura, Aura Whirl, Hypno Wave, five level-ups, purchases and item use",
+        "full-width names and Epoch name restored by the default sidecar on every SNES -> DS hop"
+      ],
+      "template_owned": [
+        "story, location, keys, events (including 0x1EE), availability and DS-only slot bytes; bag order follows each platform's layout"
+      ],
+      "known_losses": [
+        "same as source-exact-inventory",
+        "DS-only slot bytes changed in DS play revert at the next SNES -> DS hop"
+      ],
+      "qualifications": [
+        "One save family, one segment type, one order starting on DS; only name captures exercised; SNES -> DS transport cases pin no output hash because the offline checker reads no sidecar."
+      ],
+      "evidence": {
+        "docs": [
+          "docs/implementation/ds-switch-chain-validation.md"
+        ],
+        "data": [
+          "data/ds_switch_chain_runtime_validation.json",
+          "data/ds_switch_chain_static_evidence.json",
+          "data/ds_switch_chain_reload_validation.json"
+        ],
+        "offline_manifests": [
+          "data/ds_switch_chain_transport_cases.json",
+          "data/ds_switch_chain_reload_cases.json"
+        ]
+      }
+    },
+    {
       "id": "power-glove-accessory-exchange",
       "evidence_level": "bounded gameplay block complete",
       "profiles": {

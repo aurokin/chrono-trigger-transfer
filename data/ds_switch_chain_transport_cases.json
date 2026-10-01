@@ -1,0 +1,266 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "ds-switch-chain-leg1-ds-to-snes",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/ds-switch-chain-20260930/inputs/ds-native-start.sav",
+        "sha256": "5d5b15c484ec3299ffaa3584667760a151d07869df2e651980e19991b374e3d1",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/ds-switch-chain-20260930/inputs/snes-allslots-template.srm",
+        "sha256": "9d41e4a92bcd9d4f1dfde2540c8e8d03b90f4895fba3cd75109977311ae5cf8f",
+        "slot": 1
+      },
+      "profile": "chrono_trigger.snes.source_inventory",
+      "expected_ordinary_counts": {
+        "1": 1,
+        "91": 1,
+        "189": 4,
+        "192": 2,
+        "199": 3,
+        "200": 1
+      },
+      "expected_first_two_characters": [
+        {
+          "learned_count": 1,
+          "single_mask": 128,
+          "total_tp": 65,
+          "next_tech_tp": 28
+        },
+        {
+          "learned_count": 0,
+          "single_mask": 0,
+          "total_tp": 1,
+          "next_tech_tp": 9
+        }
+      ],
+      "expected_dual_group0": 0,
+      "expected_output_sha256": "e21d9fd4830c9e59e870a9ee91e7b9e7cff9c0f1c3c5c02ff2c68bbf20fc73cd"
+    },
+    {
+      "id": "ds-switch-chain-leg2-snes-to-ds",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l1b/frozen/final.srm",
+        "sha256": "09cd4d778938f06d5c22d768e840d2190bafbac44ef12cc60c0246bbbf93bbca",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/ds-switch-chain-20260930/inputs/ds-native-start.sav",
+        "sha256": "5d5b15c484ec3299ffaa3584667760a151d07869df2e651980e19991b374e3d1",
+        "slot": 1
+      },
+      "profile": "chrono_trigger.ds.source_inventory",
+      "expected_ordinary_counts": {
+        "1": 1,
+        "91": 1,
+        "189": 5,
+        "192": 3,
+        "199": 3,
+        "200": 1
+      },
+      "expected_first_two_characters": [
+        {
+          "learned_count": 1,
+          "single_mask": 128,
+          "total_tp": 69,
+          "next_tech_tp": 24
+        },
+        {
+          "learned_count": 0,
+          "single_mask": 0,
+          "total_tp": 5,
+          "next_tech_tp": 5
+        }
+      ],
+      "expected_dual_group0": 0,
+      "ancestry": {
+        "kind": "actual-game-written-chain-leg",
+        "direct_case": "ds-switch-chain-leg1-ds-to-snes",
+        "source_kind": "leg 1 final world save (game-written, frozen)",
+        "source_reload_case": "ds-switch-chain-snes-l1c"
+      }
+    },
+    {
+      "id": "ds-switch-chain-leg3-ds-to-snes",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l2b/frozen/final.sav",
+        "sha256": "fee304632c50aae397f1a1bb9413d95d9d38b05a218b7bf9d48b7beab11a5137",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/ds-switch-chain-20260930/inputs/snes-allslots-template.srm",
+        "sha256": "9d41e4a92bcd9d4f1dfde2540c8e8d03b90f4895fba3cd75109977311ae5cf8f",
+        "slot": 1
+      },
+      "profile": "chrono_trigger.snes.source_inventory",
+      "expected_ordinary_counts": {
+        "1": 1,
+        "91": 1,
+        "189": 5,
+        "192": 3,
+        "199": 3,
+        "200": 1
+      },
+      "expected_first_two_characters": [
+        {
+          "learned_count": 1,
+          "single_mask": 128,
+          "total_tp": 73,
+          "next_tech_tp": 20
+        },
+        {
+          "learned_count": 0,
+          "single_mask": 0,
+          "total_tp": 9,
+          "next_tech_tp": 1
+        }
+      ],
+      "expected_dual_group0": 0,
+      "expected_output_sha256": "8b0465c17e69c99679614057e7df39391c8928df34a3ef518c588e074c290195",
+      "ancestry": {
+        "kind": "actual-game-written-chain-leg",
+        "direct_case": "ds-switch-chain-leg2-snes-to-ds",
+        "source_kind": "leg 2 final world save (game-written, frozen)",
+        "source_reload_case": "ds-switch-chain-ds-l2c"
+      }
+    },
+    {
+      "id": "ds-switch-chain-leg4-snes-to-ds",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l3b/frozen/final.srm",
+        "sha256": "b9c1578eb2fcb712bfe571f5dae6e6af0a61644e06b5ee6949271fb7a888ff20",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/ds-switch-chain-20260930/inputs/ds-native-start.sav",
+        "sha256": "5d5b15c484ec3299ffaa3584667760a151d07869df2e651980e19991b374e3d1",
+        "slot": 1
+      },
+      "profile": "chrono_trigger.ds.source_inventory",
+      "expected_ordinary_counts": {
+        "1": 1,
+        "91": 1,
+        "189": 4,
+        "192": 4,
+        "199": 3,
+        "200": 1
+      },
+      "expected_first_two_characters": [
+        {
+          "learned_count": 1,
+          "single_mask": 128,
+          "total_tp": 77,
+          "next_tech_tp": 16
+        },
+        {
+          "learned_count": 1,
+          "single_mask": 128,
+          "total_tp": 13,
+          "next_tech_tp": 43
+        }
+      ],
+      "expected_dual_group0": 128,
+      "ancestry": {
+        "kind": "actual-game-written-chain-leg",
+        "direct_case": "ds-switch-chain-leg3-ds-to-snes",
+        "source_kind": "leg 3 final world save (game-written, frozen)",
+        "source_reload_case": "ds-switch-chain-snes-l3c"
+      }
+    },
+    {
+      "id": "ds-switch-chain-leg5-ds-to-snes",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/ds-switch-chain-20260930/ds-l4b/frozen/final.sav",
+        "sha256": "d9833268539a006f7b2eb4ef1fc4f40dbd05ddb48c81ac275f52c52b197a5ab6",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/ds-switch-chain-20260930/inputs/snes-allslots-template.srm",
+        "sha256": "9d41e4a92bcd9d4f1dfde2540c8e8d03b90f4895fba3cd75109977311ae5cf8f",
+        "slot": 1
+      },
+      "profile": "chrono_trigger.snes.source_inventory",
+      "expected_ordinary_counts": {
+        "1": 1,
+        "91": 1,
+        "189": 5,
+        "192": 5,
+        "199": 3,
+        "200": 1
+      },
+      "expected_first_two_characters": [
+        {
+          "learned_count": 1,
+          "single_mask": 128,
+          "total_tp": 81,
+          "next_tech_tp": 12
+        },
+        {
+          "learned_count": 1,
+          "single_mask": 128,
+          "total_tp": 17,
+          "next_tech_tp": 39
+        }
+      ],
+      "expected_dual_group0": 128,
+      "expected_output_sha256": "3af8ac9f74a563f84dc2f1db61221b14170d134c32a03275adb50a3418667dc2",
+      "ancestry": {
+        "kind": "actual-game-written-chain-leg",
+        "direct_case": "ds-switch-chain-leg4-snes-to-ds",
+        "source_kind": "leg 4 final world save (game-written, frozen)",
+        "source_reload_case": "ds-switch-chain-ds-l4c"
+      }
+    },
+    {
+      "id": "ds-switch-chain-leg6-snes-to-ds",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/ds-switch-chain-20260930/snes-l5b/frozen/final.srm",
+        "sha256": "264b3493ac62cd8b005bab98da81b155018b872274a07548d5c8935e51d35594",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/ds-switch-chain-20260930/inputs/ds-native-start.sav",
+        "sha256": "5d5b15c484ec3299ffaa3584667760a151d07869df2e651980e19991b374e3d1",
+        "slot": 1
+      },
+      "profile": "chrono_trigger.ds.source_inventory",
+      "expected_ordinary_counts": {
+        "1": 1,
+        "91": 1,
+        "189": 5,
+        "192": 5,
+        "199": 3,
+        "200": 1
+      },
+      "expected_first_two_characters": [
+        {
+          "learned_count": 1,
+          "single_mask": 128,
+          "total_tp": 85,
+          "next_tech_tp": 8
+        },
+        {
+          "learned_count": 1,
+          "single_mask": 128,
+          "total_tp": 21,
+          "next_tech_tp": 35
+        }
+      ],
+      "expected_dual_group0": 128,
+      "ancestry": {
+        "kind": "actual-game-written-chain-leg",
+        "direct_case": "ds-switch-chain-leg5-ds-to-snes",
+        "source_kind": "leg 5 final world save (game-written, frozen)",
+        "source_reload_case": "ds-switch-chain-snes-l5c"
+      }
+    }
+  ]
+}

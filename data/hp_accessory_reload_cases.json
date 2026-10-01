@@ -1605,6 +1605,4294 @@
         "session": "local-data/runtime-probe/hp-accessory-20261001/snes-template",
         "parent": null
       }
+    },
+    {
+      "id": "hp-accessory-ds-n1",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/hp-accessory-20261001/inputs/ds-native-start.sav",
+        "sha256": "113674422326f741fde00cebd4af41c5f533a0dc624ab3199e8cb2054dfdd6d8",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n1/captures/boot-0/events.bin",
+            "sha256": "370c4664197ccd7163ad432a8e3ae86b220a0401df9d6b36e81dfdfb0f83fb19"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n1/captures/boot-0/locals.bin",
+            "sha256": "9b5796c59c4f5a0580d06065a943a8951b2b2cb3329a6cb0712f2e0c58deafbe"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n1/captures/boot-0/location_primary.bin",
+            "sha256": "15b69cd4f32a77ae0fe7944f3f2ca2a7fc3ad9d1c3dfae2a6468f30d8475599d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n1/captures/boot-0/location_secondary.bin",
+            "sha256": "fbb0344174b2ef2367fa0e2dab33df9b0e17e3ff3dc4da192f44b7015c2b293d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n1/captures/boot-0/location_tertiary.bin",
+            "sha256": "868e10f35603322744bb7698e6aedd02945c3e560ce8867437fee1768de7eeb2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n1/captures/boot-0/roster_joined.bin",
+            "sha256": "2ac7975eb58ffd29479b4d1a651ec32205221a7305fef95a188e6976481f88fe"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n1/captures/boot-0/inventory.bin",
+            "sha256": "9b3bf923b9e3fad67bf1f04bb1aede96a3a3823d3f906bb881b50b9ffa46ade8"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n1/captures/boot-0/gold.bin",
+            "sha256": "891123345186d493ece86e23e0bdfd9dc26ea30abe9b1f6270dbe51f425519de"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n1/captures/boot-0/characters.bin",
+            "sha256": "b0d1b8b5abf1634c1a36860669cb5094cac85962b284c36fae385159c21518e8"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n1/captures/boot-0/names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n1/captures/boot-0/techs.bin",
+            "sha256": "d3e638ed84a23d16068835b85a24c0455895ef4cc2fd071d13c8c97639c913da"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "initial load of the DS campaign silver-earring save",
+        "session": "local-data/runtime-probe/hp-accessory-20261001/ds-n1",
+        "parent": null
+      }
+    },
+    {
+      "id": "hp-accessory-ds-n2",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n1/frozen/equip.sav",
+        "sha256": "8bf8a5043cf9fe29289c7fd54ad44c35ed8fa66bf2242a4a2608bfdc9110f05e",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n2/captures/boot-0/events.bin",
+            "sha256": "370c4664197ccd7163ad432a8e3ae86b220a0401df9d6b36e81dfdfb0f83fb19"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n2/captures/boot-0/locals.bin",
+            "sha256": "9b5796c59c4f5a0580d06065a943a8951b2b2cb3329a6cb0712f2e0c58deafbe"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n2/captures/boot-0/location_primary.bin",
+            "sha256": "15b69cd4f32a77ae0fe7944f3f2ca2a7fc3ad9d1c3dfae2a6468f30d8475599d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n2/captures/boot-0/location_secondary.bin",
+            "sha256": "fbb0344174b2ef2367fa0e2dab33df9b0e17e3ff3dc4da192f44b7015c2b293d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n2/captures/boot-0/location_tertiary.bin",
+            "sha256": "868e10f35603322744bb7698e6aedd02945c3e560ce8867437fee1768de7eeb2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n2/captures/boot-0/roster_joined.bin",
+            "sha256": "2ac7975eb58ffd29479b4d1a651ec32205221a7305fef95a188e6976481f88fe"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n2/captures/boot-0/inventory.bin",
+            "sha256": "0ed0f9f95a1b42f0b6f074f58e8137f8d955094e51a17d3e7cc2be5e4fbcb95b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n2/captures/boot-0/gold.bin",
+            "sha256": "891123345186d493ece86e23e0bdfd9dc26ea30abe9b1f6270dbe51f425519de"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n2/captures/boot-0/characters.bin",
+            "sha256": "d5b0dfe3a991f73bea5cb992a797c7ab94754f39896a1862d056a1626dfdd584"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n2/captures/boot-0/names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n2/captures/boot-0/techs.bin",
+            "sha256": "d3e638ed84a23d16068835b85a24c0455895ef4cc2fd071d13c8c97639c913da"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/hp-accessory-20261001/ds-n2",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/hp-accessory-20261001/ds-n1",
+          "frozen": "equip",
+          "sha256": "8bf8a5043cf9fe29289c7fd54ad44c35ed8fa66bf2242a4a2608bfdc9110f05e"
+        }
+      }
+    },
+    {
+      "id": "hp-accessory-ds-n3",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n2/frozen/healed.sav",
+        "sha256": "ce927feec134e9cea419e602612d484a7c7267e053061866ebcd4b4d1e420da9",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n3/captures/boot-0/events.bin",
+            "sha256": "370c4664197ccd7163ad432a8e3ae86b220a0401df9d6b36e81dfdfb0f83fb19"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n3/captures/boot-0/locals.bin",
+            "sha256": "9b5796c59c4f5a0580d06065a943a8951b2b2cb3329a6cb0712f2e0c58deafbe"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n3/captures/boot-0/location_primary.bin",
+            "sha256": "15b69cd4f32a77ae0fe7944f3f2ca2a7fc3ad9d1c3dfae2a6468f30d8475599d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n3/captures/boot-0/location_secondary.bin",
+            "sha256": "fbb0344174b2ef2367fa0e2dab33df9b0e17e3ff3dc4da192f44b7015c2b293d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n3/captures/boot-0/location_tertiary.bin",
+            "sha256": "868e10f35603322744bb7698e6aedd02945c3e560ce8867437fee1768de7eeb2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n3/captures/boot-0/roster_joined.bin",
+            "sha256": "2ac7975eb58ffd29479b4d1a651ec32205221a7305fef95a188e6976481f88fe"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n3/captures/boot-0/inventory.bin",
+            "sha256": "c610b6138a310c1270594c9c7fe68590e569a23f35813a63c6ee540c78dfed86"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n3/captures/boot-0/gold.bin",
+            "sha256": "891123345186d493ece86e23e0bdfd9dc26ea30abe9b1f6270dbe51f425519de"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n3/captures/boot-0/characters.bin",
+            "sha256": "2ae3191bd14c5875290304d89a6374facc127b28114564c6745dd183b0d8d1fb"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n3/captures/boot-0/names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n3/captures/boot-0/techs.bin",
+            "sha256": "d3e638ed84a23d16068835b85a24c0455895ef4cc2fd071d13c8c97639c913da"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/hp-accessory-20261001/ds-n3",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/hp-accessory-20261001/ds-n2",
+          "frozen": "healed",
+          "sha256": "ce927feec134e9cea419e602612d484a7c7267e053061866ebcd4b4d1e420da9"
+        }
+      }
+    },
+    {
+      "id": "hp-accessory-ds-n4",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n3/frozen/removed.sav",
+        "sha256": "7961d74789617d8416896caffa4d463ee237187553f133d1cdd05cc48c853cbc",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n4/captures/boot-0/events.bin",
+            "sha256": "370c4664197ccd7163ad432a8e3ae86b220a0401df9d6b36e81dfdfb0f83fb19"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n4/captures/boot-0/locals.bin",
+            "sha256": "9b5796c59c4f5a0580d06065a943a8951b2b2cb3329a6cb0712f2e0c58deafbe"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n4/captures/boot-0/location_primary.bin",
+            "sha256": "15b69cd4f32a77ae0fe7944f3f2ca2a7fc3ad9d1c3dfae2a6468f30d8475599d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n4/captures/boot-0/location_secondary.bin",
+            "sha256": "fbb0344174b2ef2367fa0e2dab33df9b0e17e3ff3dc4da192f44b7015c2b293d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n4/captures/boot-0/location_tertiary.bin",
+            "sha256": "868e10f35603322744bb7698e6aedd02945c3e560ce8867437fee1768de7eeb2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n4/captures/boot-0/roster_joined.bin",
+            "sha256": "2ac7975eb58ffd29479b4d1a651ec32205221a7305fef95a188e6976481f88fe"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n4/captures/boot-0/inventory.bin",
+            "sha256": "621b901402e56f52f5a10e77b18a049ccd591a145aef485bc4275d70f4235ba8"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n4/captures/boot-0/gold.bin",
+            "sha256": "891123345186d493ece86e23e0bdfd9dc26ea30abe9b1f6270dbe51f425519de"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n4/captures/boot-0/characters.bin",
+            "sha256": "7b41584a6ea9b7ed7c946c8ae80ae9a72b0c3825e09c878e979a802ba9ef7887"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n4/captures/boot-0/names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n4/captures/boot-0/techs.bin",
+            "sha256": "d3e638ed84a23d16068835b85a24c0455895ef4cc2fd071d13c8c97639c913da"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/hp-accessory-20261001/ds-n4",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/hp-accessory-20261001/ds-n3",
+          "frozen": "removed",
+          "sha256": "7961d74789617d8416896caffa4d463ee237187553f133d1cdd05cc48c853cbc"
+        }
+      }
+    },
+    {
+      "id": "hp-accessory-ds-n5",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n4/frozen/reequip.sav",
+        "sha256": "2483d3c9eb8b2ae4e4dd1011357e883e031f96f54352e18d29675629b2b7ec30",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n5/captures/boot-0/events.bin",
+            "sha256": "370c4664197ccd7163ad432a8e3ae86b220a0401df9d6b36e81dfdfb0f83fb19"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n5/captures/boot-0/locals.bin",
+            "sha256": "9b5796c59c4f5a0580d06065a943a8951b2b2cb3329a6cb0712f2e0c58deafbe"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n5/captures/boot-0/location_primary.bin",
+            "sha256": "15b69cd4f32a77ae0fe7944f3f2ca2a7fc3ad9d1c3dfae2a6468f30d8475599d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n5/captures/boot-0/location_secondary.bin",
+            "sha256": "fbb0344174b2ef2367fa0e2dab33df9b0e17e3ff3dc4da192f44b7015c2b293d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n5/captures/boot-0/location_tertiary.bin",
+            "sha256": "868e10f35603322744bb7698e6aedd02945c3e560ce8867437fee1768de7eeb2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n5/captures/boot-0/roster_joined.bin",
+            "sha256": "2ac7975eb58ffd29479b4d1a651ec32205221a7305fef95a188e6976481f88fe"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n5/captures/boot-0/inventory.bin",
+            "sha256": "c610b6138a310c1270594c9c7fe68590e569a23f35813a63c6ee540c78dfed86"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n5/captures/boot-0/gold.bin",
+            "sha256": "891123345186d493ece86e23e0bdfd9dc26ea30abe9b1f6270dbe51f425519de"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n5/captures/boot-0/characters.bin",
+            "sha256": "1d40b2523d1c934ea4b9e80087aac8cd4affcb761dfc818dbf757126657b9aaa"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n5/captures/boot-0/names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n5/captures/boot-0/techs.bin",
+            "sha256": "d3e638ed84a23d16068835b85a24c0455895ef4cc2fd071d13c8c97639c913da"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/hp-accessory-20261001/ds-n5",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/hp-accessory-20261001/ds-n4",
+          "frozen": "reequip",
+          "sha256": "2483d3c9eb8b2ae4e4dd1011357e883e031f96f54352e18d29675629b2b7ec30"
+        }
+      }
+    },
+    {
+      "id": "hp-accessory-ds-n6",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n5/frozen/restored.sav",
+        "sha256": "1b33b1aea6e8074e90e4e4c60bd06b1a982e3b8bbaf31ab02e063910df694f76",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n6/captures/boot-0/events.bin",
+            "sha256": "370c4664197ccd7163ad432a8e3ae86b220a0401df9d6b36e81dfdfb0f83fb19"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n6/captures/boot-0/locals.bin",
+            "sha256": "f3d7d66d015744214b15060471a414e1a20857e0e5aa1bf79c2cfeb5e05da40e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n6/captures/boot-0/location_primary.bin",
+            "sha256": "0feabbb0c8746e0e392793f7c6b96437c6848624d72c5b22449236e8f398ea02"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n6/captures/boot-0/location_secondary.bin",
+            "sha256": "6f3b8330af62dc995bd07430d264602dcc05c0d5a7ef4679a9a853c7c80bf380"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n6/captures/boot-0/location_tertiary.bin",
+            "sha256": "9ffe0758a71a6034cc0d153d902d6c8a9662baab48e9b38cebef07cbbe2a523b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n6/captures/boot-0/roster_joined.bin",
+            "sha256": "2ac7975eb58ffd29479b4d1a651ec32205221a7305fef95a188e6976481f88fe"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n6/captures/boot-0/inventory.bin",
+            "sha256": "c610b6138a310c1270594c9c7fe68590e569a23f35813a63c6ee540c78dfed86"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n6/captures/boot-0/gold.bin",
+            "sha256": "da8c0224424c3c50c66d8a74cb07a785a6845ef5bc5e4fb240ec4e81a42d9b51"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n6/captures/boot-0/characters.bin",
+            "sha256": "1c48b6b5ec894e84f5395894261b8f88c60ee616e938528ac8aa784e840e12ac"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n6/captures/boot-0/names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n6/captures/boot-0/techs.bin",
+            "sha256": "d3e638ed84a23d16068835b85a24c0455895ef4cc2fd071d13c8c97639c913da"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/hp-accessory-20261001/ds-n6",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/hp-accessory-20261001/ds-n5",
+          "frozen": "restored",
+          "sha256": "1b33b1aea6e8074e90e4e4c60bd06b1a982e3b8bbaf31ab02e063910df694f76"
+        }
+      }
+    },
+    {
+      "id": "hp-accessory-ds-n7",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n6/frozen/levelup.sav",
+        "sha256": "92a891de5cfd5c3d01135a378a39598d96a622fd3df57acaff051c0399747de1",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n7/captures/boot-0/events.bin",
+            "sha256": "0a9ca3e06d92d152cac7eab8fb6b78a661389c491981c9c80b5d91f00bfb936c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n7/captures/boot-0/locals.bin",
+            "sha256": "46a280451d38ee7bf154bf8470dcde1a2a1580aaf9ae872b26f06208c2cbe1f3"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n7/captures/boot-0/location_primary.bin",
+            "sha256": "15b69cd4f32a77ae0fe7944f3f2ca2a7fc3ad9d1c3dfae2a6468f30d8475599d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n7/captures/boot-0/location_secondary.bin",
+            "sha256": "5ce1788f7b8fecd78744da58e1bd520b7065c9ec9cdf7fafd1e84e3241199879"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n7/captures/boot-0/location_tertiary.bin",
+            "sha256": "868e10f35603322744bb7698e6aedd02945c3e560ce8867437fee1768de7eeb2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n7/captures/boot-0/roster_joined.bin",
+            "sha256": "2ac7975eb58ffd29479b4d1a651ec32205221a7305fef95a188e6976481f88fe"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n7/captures/boot-0/inventory.bin",
+            "sha256": "54c8d167f32551dad589775543642e0f4eae2dab11981767e1608a13c4a7b51a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n7/captures/boot-0/gold.bin",
+            "sha256": "00b5d671618826ea46e18daf3b68d8b199a65d293d726cce58efb1dd3f11afd2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n7/captures/boot-0/characters.bin",
+            "sha256": "6ba9015bf3218c30646211b7faecd50b8f94e62ca6557210130c841a4e1ec816"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n7/captures/boot-0/names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n7/captures/boot-0/techs.bin",
+            "sha256": "d3e638ed84a23d16068835b85a24c0455895ef4cc2fd071d13c8c97639c913da"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/hp-accessory-20261001/ds-n7",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/hp-accessory-20261001/ds-n6",
+          "frozen": "levelup",
+          "sha256": "92a891de5cfd5c3d01135a378a39598d96a622fd3df57acaff051c0399747de1"
+        }
+      }
+    },
+    {
+      "id": "hp-accessory-ds-n8",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n7/frozen/post.sav",
+        "sha256": "5770a05c069e17de7ceb38b4c9cd222af5d173ffc89b7ce3f291486a4bf4182a",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n8/captures/boot-0/events.bin",
+            "sha256": "9d2fd120ab2bea9c8b07c4f93f52f92fe1219398d632a937f7466f1653d5e65f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n8/captures/boot-0/locals.bin",
+            "sha256": "91ac7679a2d9dd2a7e2459237c40d148fcfe4b1f046d840632b47f79736bc999"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n8/captures/boot-0/location_primary.bin",
+            "sha256": "15b69cd4f32a77ae0fe7944f3f2ca2a7fc3ad9d1c3dfae2a6468f30d8475599d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n8/captures/boot-0/location_secondary.bin",
+            "sha256": "5ce1788f7b8fecd78744da58e1bd520b7065c9ec9cdf7fafd1e84e3241199879"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n8/captures/boot-0/location_tertiary.bin",
+            "sha256": "868e10f35603322744bb7698e6aedd02945c3e560ce8867437fee1768de7eeb2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n8/captures/boot-0/roster_joined.bin",
+            "sha256": "2ac7975eb58ffd29479b4d1a651ec32205221a7305fef95a188e6976481f88fe"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n8/captures/boot-0/inventory.bin",
+            "sha256": "abc65388bc31ac4d08231251607567a6ddcd0eed3c8c7b2e5ce6b1a5673e8e40"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n8/captures/boot-0/gold.bin",
+            "sha256": "c3fd972f98ec2d6dee4817996b1c96e0c88e71fc0ac68279561aa84c885b8d27"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n8/captures/boot-0/characters.bin",
+            "sha256": "98b462362338e9597251ce9293b42e3a252ac450ed31aef284da79558288ab59"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n8/captures/boot-0/names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n8/captures/boot-0/techs.bin",
+            "sha256": "38e64b9e91da7b4c9e612e551558b196c6ca341635e4268effc25fa98e1a01c4"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/hp-accessory-20261001/ds-n8",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/hp-accessory-20261001/ds-n7",
+          "frozen": "post",
+          "sha256": "5770a05c069e17de7ceb38b4c9cd222af5d173ffc89b7ce3f291486a4bf4182a"
+        }
+      }
+    },
+    {
+      "id": "hp-accessory-ds-n9",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n8/frozen/removed-low.sav",
+        "sha256": "bd9f2174d5cd8dbad571e70893c767a6847fc22799f4b96064e22eb5187c0f3b",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n9/captures/boot-0/events.bin",
+            "sha256": "9d2fd120ab2bea9c8b07c4f93f52f92fe1219398d632a937f7466f1653d5e65f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n9/captures/boot-0/locals.bin",
+            "sha256": "91ac7679a2d9dd2a7e2459237c40d148fcfe4b1f046d840632b47f79736bc999"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n9/captures/boot-0/location_primary.bin",
+            "sha256": "15b69cd4f32a77ae0fe7944f3f2ca2a7fc3ad9d1c3dfae2a6468f30d8475599d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n9/captures/boot-0/location_secondary.bin",
+            "sha256": "5ce1788f7b8fecd78744da58e1bd520b7065c9ec9cdf7fafd1e84e3241199879"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n9/captures/boot-0/location_tertiary.bin",
+            "sha256": "868e10f35603322744bb7698e6aedd02945c3e560ce8867437fee1768de7eeb2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n9/captures/boot-0/roster_joined.bin",
+            "sha256": "2ac7975eb58ffd29479b4d1a651ec32205221a7305fef95a188e6976481f88fe"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n9/captures/boot-0/inventory.bin",
+            "sha256": "906a5617b4425cad572dc815b1e03092479e2866fce79ec743d5f969ea2b03ea"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n9/captures/boot-0/gold.bin",
+            "sha256": "c3fd972f98ec2d6dee4817996b1c96e0c88e71fc0ac68279561aa84c885b8d27"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n9/captures/boot-0/characters.bin",
+            "sha256": "7a22daf3a6676a502849ad5cccc9080a6781ea1be4d2b3856064711644b1ef2f"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n9/captures/boot-0/names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n9/captures/boot-0/techs.bin",
+            "sha256": "38e64b9e91da7b4c9e612e551558b196c6ca341635e4268effc25fa98e1a01c4"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/hp-accessory-20261001/ds-n9",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/hp-accessory-20261001/ds-n8",
+          "frozen": "removed-low",
+          "sha256": "bd9f2174d5cd8dbad571e70893c767a6847fc22799f4b96064e22eb5187c0f3b"
+        }
+      }
+    },
+    {
+      "id": "hp-accessory-ds-n10",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n9/frozen/final.sav",
+        "sha256": "a72bc4d9af4f856f43a2742ba89fa42842b795bebbd45ba86ee89cb06d743891",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n10/captures/boot-0/events.bin",
+            "sha256": "9d2fd120ab2bea9c8b07c4f93f52f92fe1219398d632a937f7466f1653d5e65f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n10/captures/boot-0/locals.bin",
+            "sha256": "f3d7d66d015744214b15060471a414e1a20857e0e5aa1bf79c2cfeb5e05da40e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n10/captures/boot-0/location_primary.bin",
+            "sha256": "0feabbb0c8746e0e392793f7c6b96437c6848624d72c5b22449236e8f398ea02"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n10/captures/boot-0/location_secondary.bin",
+            "sha256": "6f3b8330af62dc995bd07430d264602dcc05c0d5a7ef4679a9a853c7c80bf380"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n10/captures/boot-0/location_tertiary.bin",
+            "sha256": "9ffe0758a71a6034cc0d153d902d6c8a9662baab48e9b38cebef07cbbe2a523b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n10/captures/boot-0/roster_joined.bin",
+            "sha256": "2ac7975eb58ffd29479b4d1a651ec32205221a7305fef95a188e6976481f88fe"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n10/captures/boot-0/inventory.bin",
+            "sha256": "abc65388bc31ac4d08231251607567a6ddcd0eed3c8c7b2e5ce6b1a5673e8e40"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n10/captures/boot-0/gold.bin",
+            "sha256": "292384ca1fb8f5886b55dea6af14acf33024431a5278e1f429f2f2700e5bb448"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n10/captures/boot-0/characters.bin",
+            "sha256": "00afc84aaed2e44d36251bd1297ccb370fa4990905b024be30b841d644829906"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n10/captures/boot-0/names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n10/captures/boot-0/techs.bin",
+            "sha256": "38e64b9e91da7b4c9e612e551558b196c6ca341635e4268effc25fa98e1a01c4"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/hp-accessory-20261001/ds-n10",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/hp-accessory-20261001/ds-n9",
+          "frozen": "final",
+          "sha256": "a72bc4d9af4f856f43a2742ba89fa42842b795bebbd45ba86ee89cb06d743891"
+        }
+      }
+    },
+    {
+      "id": "hp-accessory-ds-d1",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/hp-accessory-20261001/conversions/direct-snes-to-ds-equip.sav",
+        "sha256": "9677bef3125b858314d64e8871fb4c6871d6cb71681b5d203c61e44d3f102ef8",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-d1/captures/boot-0/events.bin",
+            "sha256": "370c4664197ccd7163ad432a8e3ae86b220a0401df9d6b36e81dfdfb0f83fb19"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-d1/captures/boot-0/locals.bin",
+            "sha256": "9b5796c59c4f5a0580d06065a943a8951b2b2cb3329a6cb0712f2e0c58deafbe"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-d1/captures/boot-0/location_primary.bin",
+            "sha256": "15b69cd4f32a77ae0fe7944f3f2ca2a7fc3ad9d1c3dfae2a6468f30d8475599d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-d1/captures/boot-0/location_secondary.bin",
+            "sha256": "fbb0344174b2ef2367fa0e2dab33df9b0e17e3ff3dc4da192f44b7015c2b293d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-d1/captures/boot-0/location_tertiary.bin",
+            "sha256": "868e10f35603322744bb7698e6aedd02945c3e560ce8867437fee1768de7eeb2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-d1/captures/boot-0/roster_joined.bin",
+            "sha256": "2ac7975eb58ffd29479b4d1a651ec32205221a7305fef95a188e6976481f88fe"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-d1/captures/boot-0/inventory.bin",
+            "sha256": "4a493f76e371cd04fa655e0544c908e6432cb5928053c103dd8edae1fe4ef697"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-d1/captures/boot-0/gold.bin",
+            "sha256": "b1ce5d5759ecf58ae1adddeaa710ae378a627b7cc6b5024aa897946a247d58f2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-d1/captures/boot-0/characters.bin",
+            "sha256": "e34210d42ccff3d001d6cd784a1361e89326ede3067ff5c9e4c76af68650866f"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-d1/captures/boot-0/names.bin",
+            "sha256": "156144b92611aa364bfcb367107b383fe41192bfa3ebc06f1c2e1be31a0c2198"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-d1/captures/boot-0/techs.bin",
+            "sha256": "c27c031c9caa1489dd5c6d5c375d8e24db2dee3213387a7a6bf740861aee202f"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "initial load of direct SNES->DS (SNES T1 equip)",
+        "session": "local-data/runtime-probe/hp-accessory-20261001/ds-d1",
+        "parent": null
+      }
+    },
+    {
+      "id": "hp-accessory-ds-d2",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/hp-accessory-20261001/ds-d1/frozen/restored.sav",
+        "sha256": "ad63db993ee0a1841a59a43c7ddd8e32b46cd95be34819f78c089f371a4dea6d",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-d2/captures/boot-0/events.bin",
+            "sha256": "370c4664197ccd7163ad432a8e3ae86b220a0401df9d6b36e81dfdfb0f83fb19"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-d2/captures/boot-0/locals.bin",
+            "sha256": "c267c534185cf0739c9f3cce3086fc6e04ff55dbac9b5b7fcd5a334f486c5b52"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-d2/captures/boot-0/location_primary.bin",
+            "sha256": "0feabbb0c8746e0e392793f7c6b96437c6848624d72c5b22449236e8f398ea02"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-d2/captures/boot-0/location_secondary.bin",
+            "sha256": "6f3b8330af62dc995bd07430d264602dcc05c0d5a7ef4679a9a853c7c80bf380"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-d2/captures/boot-0/location_tertiary.bin",
+            "sha256": "9ffe0758a71a6034cc0d153d902d6c8a9662baab48e9b38cebef07cbbe2a523b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-d2/captures/boot-0/roster_joined.bin",
+            "sha256": "2ac7975eb58ffd29479b4d1a651ec32205221a7305fef95a188e6976481f88fe"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-d2/captures/boot-0/inventory.bin",
+            "sha256": "1fdb2f0c39c9385e42235e3c8d63397c185d1683fdba9470ac61db804f641ae7"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-d2/captures/boot-0/gold.bin",
+            "sha256": "4bf209f3d0ea8b14b8189dc8ba6aefe74246b31f6a2adeacc5fa78c701136aa0"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-d2/captures/boot-0/characters.bin",
+            "sha256": "d7e6582191f53eb367306b3cf697eb5a60b1ff3c88a6c374631bea71571803ca"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-d2/captures/boot-0/names.bin",
+            "sha256": "156144b92611aa364bfcb367107b383fe41192bfa3ebc06f1c2e1be31a0c2198"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-d2/captures/boot-0/techs.bin",
+            "sha256": "c27c031c9caa1489dd5c6d5c375d8e24db2dee3213387a7a6bf740861aee202f"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/hp-accessory-20261001/ds-d2",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/hp-accessory-20261001/ds-d1",
+          "frozen": "restored",
+          "sha256": "ad63db993ee0a1841a59a43c7ddd8e32b46cd95be34819f78c089f371a4dea6d"
+        }
+      }
+    },
+    {
+      "id": "hp-accessory-ds-d3",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/hp-accessory-20261001/ds-d2/frozen/removed.sav",
+        "sha256": "ccd9428e0d296617ac91439e9cbd3d54d5b9fdeebf5b29d3006e02f1f58f60b9",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-d3/captures/boot-0/events.bin",
+            "sha256": "370c4664197ccd7163ad432a8e3ae86b220a0401df9d6b36e81dfdfb0f83fb19"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-d3/captures/boot-0/locals.bin",
+            "sha256": "c267c534185cf0739c9f3cce3086fc6e04ff55dbac9b5b7fcd5a334f486c5b52"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-d3/captures/boot-0/location_primary.bin",
+            "sha256": "0feabbb0c8746e0e392793f7c6b96437c6848624d72c5b22449236e8f398ea02"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-d3/captures/boot-0/location_secondary.bin",
+            "sha256": "6f3b8330af62dc995bd07430d264602dcc05c0d5a7ef4679a9a853c7c80bf380"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-d3/captures/boot-0/location_tertiary.bin",
+            "sha256": "9ffe0758a71a6034cc0d153d902d6c8a9662baab48e9b38cebef07cbbe2a523b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-d3/captures/boot-0/roster_joined.bin",
+            "sha256": "2ac7975eb58ffd29479b4d1a651ec32205221a7305fef95a188e6976481f88fe"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-d3/captures/boot-0/inventory.bin",
+            "sha256": "eb296b1a8528eb677db65db35fbef87e1a4210c21cc6d27378fa797656ee0479"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-d3/captures/boot-0/gold.bin",
+            "sha256": "4bf209f3d0ea8b14b8189dc8ba6aefe74246b31f6a2adeacc5fa78c701136aa0"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-d3/captures/boot-0/characters.bin",
+            "sha256": "6786b01143cb92f3fcf13b2bc07d09f128075f82b79ed2c0616af35074f26336"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-d3/captures/boot-0/names.bin",
+            "sha256": "156144b92611aa364bfcb367107b383fe41192bfa3ebc06f1c2e1be31a0c2198"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-d3/captures/boot-0/techs.bin",
+            "sha256": "c27c031c9caa1489dd5c6d5c375d8e24db2dee3213387a7a6bf740861aee202f"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/hp-accessory-20261001/ds-d3",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/hp-accessory-20261001/ds-d2",
+          "frozen": "removed",
+          "sha256": "ccd9428e0d296617ac91439e9cbd3d54d5b9fdeebf5b29d3006e02f1f58f60b9"
+        }
+      }
+    },
+    {
+      "id": "hp-accessory-ds-d4",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/hp-accessory-20261001/conversions/direct-snes-to-ds-restored.sav",
+        "sha256": "7a321ada113de4a791244849b02fb588332d6576b3adb3a6a096a0172f7ea51e",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-d4/captures/boot-0/events.bin",
+            "sha256": "370c4664197ccd7163ad432a8e3ae86b220a0401df9d6b36e81dfdfb0f83fb19"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-d4/captures/boot-0/locals.bin",
+            "sha256": "f3d7d66d015744214b15060471a414e1a20857e0e5aa1bf79c2cfeb5e05da40e"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-d4/captures/boot-0/location_primary.bin",
+            "sha256": "0feabbb0c8746e0e392793f7c6b96437c6848624d72c5b22449236e8f398ea02"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-d4/captures/boot-0/location_secondary.bin",
+            "sha256": "6f3b8330af62dc995bd07430d264602dcc05c0d5a7ef4679a9a853c7c80bf380"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-d4/captures/boot-0/location_tertiary.bin",
+            "sha256": "9ffe0758a71a6034cc0d153d902d6c8a9662baab48e9b38cebef07cbbe2a523b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-d4/captures/boot-0/roster_joined.bin",
+            "sha256": "2ac7975eb58ffd29479b4d1a651ec32205221a7305fef95a188e6976481f88fe"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-d4/captures/boot-0/inventory.bin",
+            "sha256": "1b20f13f96891530849abacadc5fff4d55f38a7e7a1d262f58ae8de5d48a5dbc"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-d4/captures/boot-0/gold.bin",
+            "sha256": "b1ce5d5759ecf58ae1adddeaa710ae378a627b7cc6b5024aa897946a247d58f2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-d4/captures/boot-0/characters.bin",
+            "sha256": "98dd849afb649ed29c8721f3311b9db0911f323384c40b70fb161b0c388c71f1"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-d4/captures/boot-0/names.bin",
+            "sha256": "156144b92611aa364bfcb367107b383fe41192bfa3ebc06f1c2e1be31a0c2198"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-d4/captures/boot-0/techs.bin",
+            "sha256": "c27c031c9caa1489dd5c6d5c375d8e24db2dee3213387a7a6bf740861aee202f"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "initial load of direct SNES->DS (SNES T6 restored)",
+        "session": "local-data/runtime-probe/hp-accessory-20261001/ds-d4",
+        "parent": null
+      }
+    },
+    {
+      "id": "hp-accessory-ds-d5",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/hp-accessory-20261001/ds-d4/frozen/restored.sav",
+        "sha256": "799c77e85347e9ece50628a5eca83ae5bfdd273b58b64fee11cfc9ed150ca7ef",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-d5/captures/boot-0/events.bin",
+            "sha256": "370c4664197ccd7163ad432a8e3ae86b220a0401df9d6b36e81dfdfb0f83fb19"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-d5/captures/boot-0/locals.bin",
+            "sha256": "e887a21c27b8c205c21c8d87a4bcb6ad425c1f48de4cf3abdcc8e550e0243ef1"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-d5/captures/boot-0/location_primary.bin",
+            "sha256": "0feabbb0c8746e0e392793f7c6b96437c6848624d72c5b22449236e8f398ea02"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-d5/captures/boot-0/location_secondary.bin",
+            "sha256": "6f3b8330af62dc995bd07430d264602dcc05c0d5a7ef4679a9a853c7c80bf380"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-d5/captures/boot-0/location_tertiary.bin",
+            "sha256": "9ffe0758a71a6034cc0d153d902d6c8a9662baab48e9b38cebef07cbbe2a523b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-d5/captures/boot-0/roster_joined.bin",
+            "sha256": "2ac7975eb58ffd29479b4d1a651ec32205221a7305fef95a188e6976481f88fe"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-d5/captures/boot-0/inventory.bin",
+            "sha256": "b95d8db3d6b0977ef5751816e6654d7a0976df8caa83547d368f10ba2c0759e0"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-d5/captures/boot-0/gold.bin",
+            "sha256": "4bf209f3d0ea8b14b8189dc8ba6aefe74246b31f6a2adeacc5fa78c701136aa0"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-d5/captures/boot-0/characters.bin",
+            "sha256": "d7e6582191f53eb367306b3cf697eb5a60b1ff3c88a6c374631bea71571803ca"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-d5/captures/boot-0/names.bin",
+            "sha256": "156144b92611aa364bfcb367107b383fe41192bfa3ebc06f1c2e1be31a0c2198"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-d5/captures/boot-0/techs.bin",
+            "sha256": "c27c031c9caa1489dd5c6d5c375d8e24db2dee3213387a7a6bf740861aee202f"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/hp-accessory-20261001/ds-d5",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/hp-accessory-20261001/ds-d4",
+          "frozen": "restored",
+          "sha256": "799c77e85347e9ece50628a5eca83ae5bfdd273b58b64fee11cfc9ed150ca7ef"
+        }
+      }
+    },
+    {
+      "id": "hp-accessory-snes-d1",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/hp-accessory-20261001/conversions/direct-ds-to-snes-equip.srm",
+        "sha256": "79aafed7948d45159a9481ba93f256e3774608c62b15744a6df1f15e6f03829a",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-d1/captures/boot-0/location.bin",
+            "sha256": "3531f97054f7df590a7855d61cfd4d52fdfa2a74634749d862a3177e38dbcb1b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-d1/captures/boot-0/inventory.bin",
+            "sha256": "143975459646fb708da13234af875a331812b354dac71dc36fed0ad3b762d5f7"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-d1/captures/boot-0/characters.bin",
+            "sha256": "77d2506524d01ca3cd8fc48eb19735336b339af4bf605b68839385c0dca22ef7"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-d1/captures/boot-0/roster.bin",
+            "sha256": "58cc3d6594115120495d8aa186c5297aa60f7c4066533ca53564539c84302b30"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-d1/captures/boot-0/joined.bin",
+            "sha256": "e596a8e5c49dd20a79bd0c1a7dd190a674507d1129785746fcc1c5e64cd8416c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-d1/captures/boot-0/events.bin",
+            "sha256": "76a61dbe865ae53445a420ac5655bf3bc78fd2356effa490f9f96310172e09a2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-d1/captures/boot-0/gold.bin",
+            "sha256": "4af8367c723b07391267e9af71451da1f1e242ed7a550967e3d3677ed5830c04"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-d1/captures/boot-0/names.bin",
+            "sha256": "c5ee6abae92a2eeda5e5dcd57152a35d1762963f2146a05bcaed47c04fb46663"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-d1/captures/boot-0/techs.bin",
+            "sha256": "d3e638ed84a23d16068835b85a24c0455895ef4cc2fd071d13c8c97639c913da"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-d1/captures/boot-0/save_count.bin",
+            "sha256": "9652595f37edd08c51dfa26567e6cd76e6fa2709c3e578478ca398d316837a7a"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "initial load of direct DS->SNES (DS T1 equip)",
+        "session": "local-data/runtime-probe/hp-accessory-20261001/snes-d1",
+        "parent": null
+      }
+    },
+    {
+      "id": "hp-accessory-snes-d2",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/hp-accessory-20261001/snes-d1/frozen/restored.srm",
+        "sha256": "7ce6d1f77f205fcc8d8d4096578757f0a6f7f935b472d0ed13c48f5a3737f07b",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-d2/captures/boot-0/location.bin",
+            "sha256": "3531f97054f7df590a7855d61cfd4d52fdfa2a74634749d862a3177e38dbcb1b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-d2/captures/boot-0/inventory.bin",
+            "sha256": "a9b16168ff82c88931b4c5fbe56d5f66a234e0c70700ca338f2c624609d1ce94"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-d2/captures/boot-0/characters.bin",
+            "sha256": "c4a6187b7dbf3320baa5c677e19be038cb9a5ff8daf04ef657b5d56fdfd06993"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-d2/captures/boot-0/roster.bin",
+            "sha256": "58cc3d6594115120495d8aa186c5297aa60f7c4066533ca53564539c84302b30"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-d2/captures/boot-0/joined.bin",
+            "sha256": "e596a8e5c49dd20a79bd0c1a7dd190a674507d1129785746fcc1c5e64cd8416c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-d2/captures/boot-0/events.bin",
+            "sha256": "76a61dbe865ae53445a420ac5655bf3bc78fd2356effa490f9f96310172e09a2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-d2/captures/boot-0/gold.bin",
+            "sha256": "4af8367c723b07391267e9af71451da1f1e242ed7a550967e3d3677ed5830c04"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-d2/captures/boot-0/names.bin",
+            "sha256": "c5ee6abae92a2eeda5e5dcd57152a35d1762963f2146a05bcaed47c04fb46663"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-d2/captures/boot-0/techs.bin",
+            "sha256": "d3e638ed84a23d16068835b85a24c0455895ef4cc2fd071d13c8c97639c913da"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-d2/captures/boot-0/save_count.bin",
+            "sha256": "ffe679bb831c95b67dc17819c63c5090d221aac6f4c7bf530f594ab43d21fa1e"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/hp-accessory-20261001/snes-d2",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/hp-accessory-20261001/snes-d1",
+          "frozen": "restored",
+          "sha256": "7ce6d1f77f205fcc8d8d4096578757f0a6f7f935b472d0ed13c48f5a3737f07b"
+        }
+      }
+    },
+    {
+      "id": "hp-accessory-snes-d3",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/hp-accessory-20261001/snes-d2/frozen/removed.srm",
+        "sha256": "2b0b2ebbbea28b4d9025e64e9fd0cc54df5cb7b451c1d91b958e6be74585dd4d",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-d3/captures/boot-0/location.bin",
+            "sha256": "3531f97054f7df590a7855d61cfd4d52fdfa2a74634749d862a3177e38dbcb1b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-d3/captures/boot-0/inventory.bin",
+            "sha256": "cbfe3c0c5d25dee52cc2507cd6f424350bd9881512190b6769bd9028bfd82790"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-d3/captures/boot-0/characters.bin",
+            "sha256": "e8153d678f57fa97fc60389f4e0336bdd2d5be82b62543e428e3f67a21e5fb95"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-d3/captures/boot-0/roster.bin",
+            "sha256": "58cc3d6594115120495d8aa186c5297aa60f7c4066533ca53564539c84302b30"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-d3/captures/boot-0/joined.bin",
+            "sha256": "e596a8e5c49dd20a79bd0c1a7dd190a674507d1129785746fcc1c5e64cd8416c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-d3/captures/boot-0/events.bin",
+            "sha256": "76a61dbe865ae53445a420ac5655bf3bc78fd2356effa490f9f96310172e09a2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-d3/captures/boot-0/gold.bin",
+            "sha256": "4af8367c723b07391267e9af71451da1f1e242ed7a550967e3d3677ed5830c04"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-d3/captures/boot-0/names.bin",
+            "sha256": "c5ee6abae92a2eeda5e5dcd57152a35d1762963f2146a05bcaed47c04fb46663"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-d3/captures/boot-0/techs.bin",
+            "sha256": "d3e638ed84a23d16068835b85a24c0455895ef4cc2fd071d13c8c97639c913da"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-d3/captures/boot-0/save_count.bin",
+            "sha256": "36a9e7f1c95b82ffb99743e0c5c4ce95d83c9a430aac59f84ef3cbfab6145068"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/hp-accessory-20261001/snes-d3",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/hp-accessory-20261001/snes-d2",
+          "frozen": "removed",
+          "sha256": "2b0b2ebbbea28b4d9025e64e9fd0cc54df5cb7b451c1d91b958e6be74585dd4d"
+        }
+      }
+    },
+    {
+      "id": "hp-accessory-snes-d4",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/hp-accessory-20261001/conversions/direct-ds-to-snes-restored.srm",
+        "sha256": "f2054e00fe9766f060ec8670ce0d80c16609727913c2060529cb078c6313dae6",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-d4/captures/boot-0/location.bin",
+            "sha256": "3531f97054f7df590a7855d61cfd4d52fdfa2a74634749d862a3177e38dbcb1b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-d4/captures/boot-0/inventory.bin",
+            "sha256": "532874c0c96d16d4047ad8b1e0c19f97081b9d7dd1d4e88984b180507721ca09"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-d4/captures/boot-0/characters.bin",
+            "sha256": "5f303d02dae4e05b0a62a0dd59e9d03a4009616a5fcb61d38def6895b0764d8c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-d4/captures/boot-0/roster.bin",
+            "sha256": "58cc3d6594115120495d8aa186c5297aa60f7c4066533ca53564539c84302b30"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-d4/captures/boot-0/joined.bin",
+            "sha256": "e596a8e5c49dd20a79bd0c1a7dd190a674507d1129785746fcc1c5e64cd8416c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-d4/captures/boot-0/events.bin",
+            "sha256": "76a61dbe865ae53445a420ac5655bf3bc78fd2356effa490f9f96310172e09a2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-d4/captures/boot-0/gold.bin",
+            "sha256": "0328486320af11d755b35b92693c3ec9f8b96eb19f7746c4eda9135397df1495"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-d4/captures/boot-0/names.bin",
+            "sha256": "c5ee6abae92a2eeda5e5dcd57152a35d1762963f2146a05bcaed47c04fb46663"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-d4/captures/boot-0/techs.bin",
+            "sha256": "d3e638ed84a23d16068835b85a24c0455895ef4cc2fd071d13c8c97639c913da"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-d4/captures/boot-0/save_count.bin",
+            "sha256": "8a331fdde7032f33a71e1b2e257d80166e348e00fcb17914f48bdb57a1c63007"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "initial load of direct DS->SNES (DS T6 restored)",
+        "session": "local-data/runtime-probe/hp-accessory-20261001/snes-d4",
+        "parent": null
+      }
+    },
+    {
+      "id": "hp-accessory-snes-d5",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/hp-accessory-20261001/snes-d4/frozen/restored.srm",
+        "sha256": "dbe81c278d860685cb08adf206458cea4fc00fa799c7a2c3c6df5b309d027ea9",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-d5/captures/boot-0/location.bin",
+            "sha256": "3531f97054f7df590a7855d61cfd4d52fdfa2a74634749d862a3177e38dbcb1b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-d5/captures/boot-0/inventory.bin",
+            "sha256": "532874c0c96d16d4047ad8b1e0c19f97081b9d7dd1d4e88984b180507721ca09"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-d5/captures/boot-0/characters.bin",
+            "sha256": "5f303d02dae4e05b0a62a0dd59e9d03a4009616a5fcb61d38def6895b0764d8c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-d5/captures/boot-0/roster.bin",
+            "sha256": "58cc3d6594115120495d8aa186c5297aa60f7c4066533ca53564539c84302b30"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-d5/captures/boot-0/joined.bin",
+            "sha256": "e596a8e5c49dd20a79bd0c1a7dd190a674507d1129785746fcc1c5e64cd8416c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-d5/captures/boot-0/events.bin",
+            "sha256": "76a61dbe865ae53445a420ac5655bf3bc78fd2356effa490f9f96310172e09a2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-d5/captures/boot-0/gold.bin",
+            "sha256": "0328486320af11d755b35b92693c3ec9f8b96eb19f7746c4eda9135397df1495"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-d5/captures/boot-0/names.bin",
+            "sha256": "c5ee6abae92a2eeda5e5dcd57152a35d1762963f2146a05bcaed47c04fb46663"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-d5/captures/boot-0/techs.bin",
+            "sha256": "d3e638ed84a23d16068835b85a24c0455895ef4cc2fd071d13c8c97639c913da"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-d5/captures/boot-0/save_count.bin",
+            "sha256": "334359b90efed75da5f0ada1d5e6b256f4a6bd0aee7eb39c0f90182a021ffc8b"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/hp-accessory-20261001/snes-d5",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/hp-accessory-20261001/snes-d4",
+          "frozen": "restored",
+          "sha256": "dbe81c278d860685cb08adf206458cea4fc00fa799c7a2c3c6df5b309d027ea9"
+        }
+      }
+    },
+    {
+      "id": "hp-accessory-snes-r1",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/hp-accessory-20261001/conversions/return-to-snes.srm",
+        "sha256": "8becd5ca23e621268e10a31feeeae53a7580284c1124dd9097efb947cebbb9a7",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-r1/captures/boot-0/location.bin",
+            "sha256": "3531f97054f7df590a7855d61cfd4d52fdfa2a74634749d862a3177e38dbcb1b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-r1/captures/boot-0/inventory.bin",
+            "sha256": "6717db63d3bc6bd617a9a03c26fd98db125970daac04328f03411e1c892883cb"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-r1/captures/boot-0/characters.bin",
+            "sha256": "d0f2b007d1657c31647783a31994c990b58aa8b6d2b7845aa29b83e2ba04dd35"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-r1/captures/boot-0/roster.bin",
+            "sha256": "58cc3d6594115120495d8aa186c5297aa60f7c4066533ca53564539c84302b30"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-r1/captures/boot-0/joined.bin",
+            "sha256": "e596a8e5c49dd20a79bd0c1a7dd190a674507d1129785746fcc1c5e64cd8416c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-r1/captures/boot-0/events.bin",
+            "sha256": "76a61dbe865ae53445a420ac5655bf3bc78fd2356effa490f9f96310172e09a2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-r1/captures/boot-0/gold.bin",
+            "sha256": "9b1f48a7472cebaf62b44ec363ad85b8b8b5872f0c269c102204d3359cbbfa7f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-r1/captures/boot-0/names.bin",
+            "sha256": "98a5530c9355aedbf1469dcdcddc45b875c1c3b503669ed4d3c7d4d1ac1a081a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-r1/captures/boot-0/techs.bin",
+            "sha256": "c27c031c9caa1489dd5c6d5c375d8e24db2dee3213387a7a6bf740861aee202f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-r1/captures/boot-0/save_count.bin",
+            "sha256": "36a9e7f1c95b82ffb99743e0c5c4ce95d83c9a430aac59f84ef3cbfab6145068"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "initial load of the actual return to SNES",
+        "session": "local-data/runtime-probe/hp-accessory-20261001/snes-r1",
+        "parent": null
+      }
+    },
+    {
+      "id": "hp-accessory-snes-r2",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/hp-accessory-20261001/snes-r1/frozen/immediate.srm",
+        "sha256": "00912aac0b7f0d246320b9b1479fa9cf0e2ab305046ced9dca86354511396f40",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-r2/captures/boot-0/location.bin",
+            "sha256": "3531f97054f7df590a7855d61cfd4d52fdfa2a74634749d862a3177e38dbcb1b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-r2/captures/boot-0/inventory.bin",
+            "sha256": "6717db63d3bc6bd617a9a03c26fd98db125970daac04328f03411e1c892883cb"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-r2/captures/boot-0/characters.bin",
+            "sha256": "d0f2b007d1657c31647783a31994c990b58aa8b6d2b7845aa29b83e2ba04dd35"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-r2/captures/boot-0/roster.bin",
+            "sha256": "58cc3d6594115120495d8aa186c5297aa60f7c4066533ca53564539c84302b30"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-r2/captures/boot-0/joined.bin",
+            "sha256": "e596a8e5c49dd20a79bd0c1a7dd190a674507d1129785746fcc1c5e64cd8416c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-r2/captures/boot-0/events.bin",
+            "sha256": "76a61dbe865ae53445a420ac5655bf3bc78fd2356effa490f9f96310172e09a2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-r2/captures/boot-0/gold.bin",
+            "sha256": "9b1f48a7472cebaf62b44ec363ad85b8b8b5872f0c269c102204d3359cbbfa7f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-r2/captures/boot-0/names.bin",
+            "sha256": "98a5530c9355aedbf1469dcdcddc45b875c1c3b503669ed4d3c7d4d1ac1a081a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-r2/captures/boot-0/techs.bin",
+            "sha256": "c27c031c9caa1489dd5c6d5c375d8e24db2dee3213387a7a6bf740861aee202f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-r2/captures/boot-0/save_count.bin",
+            "sha256": "bb7208bc9b5d7c04f1236a82a0093a5e33f40423d5ba8d4266f7092c3ba43b62"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/hp-accessory-20261001/snes-r2",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/hp-accessory-20261001/snes-r1",
+          "frozen": "immediate",
+          "sha256": "00912aac0b7f0d246320b9b1479fa9cf0e2ab305046ced9dca86354511396f40"
+        }
+      }
+    },
+    {
+      "id": "hp-accessory-snes-r3",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/hp-accessory-20261001/snes-r2/frozen/removed.srm",
+        "sha256": "851d3f0e535b3e23f1630fd02a7c23e9766d00dea2ad4bd6b196dc0438bd7e0b",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-r3/captures/boot-0/location.bin",
+            "sha256": "3531f97054f7df590a7855d61cfd4d52fdfa2a74634749d862a3177e38dbcb1b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-r3/captures/boot-0/inventory.bin",
+            "sha256": "cdfe4d8b764b69e4ef56843279f57a7aa71d452bd5ec53ded13770cb2e44ff48"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-r3/captures/boot-0/characters.bin",
+            "sha256": "57dfb4557c38ec78a2ac858330cf4ef0085c61da19f02dd4ff31f3de7cfeb105"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-r3/captures/boot-0/roster.bin",
+            "sha256": "58cc3d6594115120495d8aa186c5297aa60f7c4066533ca53564539c84302b30"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-r3/captures/boot-0/joined.bin",
+            "sha256": "e596a8e5c49dd20a79bd0c1a7dd190a674507d1129785746fcc1c5e64cd8416c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-r3/captures/boot-0/events.bin",
+            "sha256": "76a61dbe865ae53445a420ac5655bf3bc78fd2356effa490f9f96310172e09a2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-r3/captures/boot-0/gold.bin",
+            "sha256": "9b1f48a7472cebaf62b44ec363ad85b8b8b5872f0c269c102204d3359cbbfa7f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-r3/captures/boot-0/names.bin",
+            "sha256": "98a5530c9355aedbf1469dcdcddc45b875c1c3b503669ed4d3c7d4d1ac1a081a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-r3/captures/boot-0/techs.bin",
+            "sha256": "c27c031c9caa1489dd5c6d5c375d8e24db2dee3213387a7a6bf740861aee202f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-r3/captures/boot-0/save_count.bin",
+            "sha256": "8a331fdde7032f33a71e1b2e257d80166e348e00fcb17914f48bdb57a1c63007"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/hp-accessory-20261001/snes-r3",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/hp-accessory-20261001/snes-r2",
+          "frozen": "removed",
+          "sha256": "851d3f0e535b3e23f1630fd02a7c23e9766d00dea2ad4bd6b196dc0438bd7e0b"
+        }
+      }
+    },
+    {
+      "id": "hp-accessory-ds-r1",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/hp-accessory-20261001/conversions/return-to-ds.sav",
+        "sha256": "fd5e0a891f72b89439a0089c4ed45c579fab0b4b8bf81bdd150f79cdd2fe9a77",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-r1/captures/boot-0/events.bin",
+            "sha256": "370c4664197ccd7163ad432a8e3ae86b220a0401df9d6b36e81dfdfb0f83fb19"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-r1/captures/boot-0/locals.bin",
+            "sha256": "9b5796c59c4f5a0580d06065a943a8951b2b2cb3329a6cb0712f2e0c58deafbe"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-r1/captures/boot-0/location_primary.bin",
+            "sha256": "15b69cd4f32a77ae0fe7944f3f2ca2a7fc3ad9d1c3dfae2a6468f30d8475599d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-r1/captures/boot-0/location_secondary.bin",
+            "sha256": "fbb0344174b2ef2367fa0e2dab33df9b0e17e3ff3dc4da192f44b7015c2b293d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-r1/captures/boot-0/location_tertiary.bin",
+            "sha256": "868e10f35603322744bb7698e6aedd02945c3e560ce8867437fee1768de7eeb2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-r1/captures/boot-0/roster_joined.bin",
+            "sha256": "2ac7975eb58ffd29479b4d1a651ec32205221a7305fef95a188e6976481f88fe"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-r1/captures/boot-0/inventory.bin",
+            "sha256": "868dc0eaaba0b02b0bc40f7eade20c099fe9321ec476192bb357ec9b1f051fb8"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-r1/captures/boot-0/gold.bin",
+            "sha256": "891123345186d493ece86e23e0bdfd9dc26ea30abe9b1f6270dbe51f425519de"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-r1/captures/boot-0/characters.bin",
+            "sha256": "711f2923734ec9206773ecdff9457a1760ed408dbeef766ce0bda2a6b96453d8"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-r1/captures/boot-0/names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-r1/captures/boot-0/techs.bin",
+            "sha256": "d3e638ed84a23d16068835b85a24c0455895ef4cc2fd071d13c8c97639c913da"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "initial load of the actual return to DS",
+        "session": "local-data/runtime-probe/hp-accessory-20261001/ds-r1",
+        "parent": null
+      }
+    },
+    {
+      "id": "hp-accessory-ds-r2",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/hp-accessory-20261001/ds-r1/frozen/immediate.sav",
+        "sha256": "8fdbca01e66f5c3276c423d200ac3696517fb3bb173fc19272a1a0c806ce1389",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-r2/captures/boot-0/events.bin",
+            "sha256": "370c4664197ccd7163ad432a8e3ae86b220a0401df9d6b36e81dfdfb0f83fb19"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-r2/captures/boot-0/locals.bin",
+            "sha256": "9b5796c59c4f5a0580d06065a943a8951b2b2cb3329a6cb0712f2e0c58deafbe"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-r2/captures/boot-0/location_primary.bin",
+            "sha256": "15b69cd4f32a77ae0fe7944f3f2ca2a7fc3ad9d1c3dfae2a6468f30d8475599d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-r2/captures/boot-0/location_secondary.bin",
+            "sha256": "fbb0344174b2ef2367fa0e2dab33df9b0e17e3ff3dc4da192f44b7015c2b293d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-r2/captures/boot-0/location_tertiary.bin",
+            "sha256": "868e10f35603322744bb7698e6aedd02945c3e560ce8867437fee1768de7eeb2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-r2/captures/boot-0/roster_joined.bin",
+            "sha256": "2ac7975eb58ffd29479b4d1a651ec32205221a7305fef95a188e6976481f88fe"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-r2/captures/boot-0/inventory.bin",
+            "sha256": "868dc0eaaba0b02b0bc40f7eade20c099fe9321ec476192bb357ec9b1f051fb8"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-r2/captures/boot-0/gold.bin",
+            "sha256": "891123345186d493ece86e23e0bdfd9dc26ea30abe9b1f6270dbe51f425519de"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-r2/captures/boot-0/characters.bin",
+            "sha256": "711f2923734ec9206773ecdff9457a1760ed408dbeef766ce0bda2a6b96453d8"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-r2/captures/boot-0/names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-r2/captures/boot-0/techs.bin",
+            "sha256": "d3e638ed84a23d16068835b85a24c0455895ef4cc2fd071d13c8c97639c913da"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/hp-accessory-20261001/ds-r2",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/hp-accessory-20261001/ds-r1",
+          "frozen": "immediate",
+          "sha256": "8fdbca01e66f5c3276c423d200ac3696517fb3bb173fc19272a1a0c806ce1389"
+        }
+      }
+    },
+    {
+      "id": "hp-accessory-ds-r3",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/hp-accessory-20261001/ds-r2/frozen/removed.sav",
+        "sha256": "3666e368a027ea3966c748594ed3ea7083c5190aa3e15ec95fc98d25f7fa1b00",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-r3/captures/boot-0/events.bin",
+            "sha256": "370c4664197ccd7163ad432a8e3ae86b220a0401df9d6b36e81dfdfb0f83fb19"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-r3/captures/boot-0/locals.bin",
+            "sha256": "9b5796c59c4f5a0580d06065a943a8951b2b2cb3329a6cb0712f2e0c58deafbe"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-r3/captures/boot-0/location_primary.bin",
+            "sha256": "15b69cd4f32a77ae0fe7944f3f2ca2a7fc3ad9d1c3dfae2a6468f30d8475599d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-r3/captures/boot-0/location_secondary.bin",
+            "sha256": "fbb0344174b2ef2367fa0e2dab33df9b0e17e3ff3dc4da192f44b7015c2b293d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-r3/captures/boot-0/location_tertiary.bin",
+            "sha256": "868e10f35603322744bb7698e6aedd02945c3e560ce8867437fee1768de7eeb2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-r3/captures/boot-0/roster_joined.bin",
+            "sha256": "2ac7975eb58ffd29479b4d1a651ec32205221a7305fef95a188e6976481f88fe"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-r3/captures/boot-0/inventory.bin",
+            "sha256": "c8e9aa3731db83c461751c5afa566d15977a42c3e69e11f79aae0d1e4937ba9f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-r3/captures/boot-0/gold.bin",
+            "sha256": "891123345186d493ece86e23e0bdfd9dc26ea30abe9b1f6270dbe51f425519de"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-r3/captures/boot-0/characters.bin",
+            "sha256": "3e857c6898844d0a9efcbb6bf94490b43fb27ffb18cbd497bb8902f4ee213307"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-r3/captures/boot-0/names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-r3/captures/boot-0/techs.bin",
+            "sha256": "d3e638ed84a23d16068835b85a24c0455895ef4cc2fd071d13c8c97639c913da"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "normal save, fresh process reload",
+        "session": "local-data/runtime-probe/hp-accessory-20261001/ds-r3",
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/hp-accessory-20261001/ds-r2",
+          "frozen": "removed",
+          "sha256": "3666e368a027ea3966c748594ed3ea7083c5190aa3e15ec95fc98d25f7fa1b00"
+        }
+      }
     }
   ]
 }

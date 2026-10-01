@@ -2,28 +2,37 @@
   "version": 1,
   "date": "2026-10-01",
   "task": "CT-023",
-  "status": "DRAFT, phase 1 only: native SNES control complete; DS native control, both direct conversions and both actual returns (phase 2) are not yet played. The family stays open.",
-  "scope": "Silver Earring (SNES A0) on Crono in an ordinary native SNES save obtained by the Denadoro campaign: equip, Tonic healing, removal at full and below base, re-equip, Shelter restore, one level-up while equipped, no double application, each with a normal save and a fresh reload. No DS play, conversion or Gold Earring is claimed.",
+  "status": "Phases 1 and 2 complete for one Silver Earring wearer (Crono): native SNES and DS controls, both direct conversions of the T1 and T6 saves, both actual game-written returns and T9 parity, each checkpoint normally saved and freshly reloaded. Gold Earring and near-cap bases remain open.",
+  "scope": "Silver Earring (SNES A0) on Crono in an ordinary native SNES save obtained by the Denadoro campaign: equip, Tonic healing, removal at full and below base, re-equip, Shelter restore, one level-up while equipped, no double application, each with a normal save and a fresh reload. Phase 2 adds the DS native control, both direct conversions and both actual returns. No Gold Earring or near-cap base is claimed.",
   "static_contract": "data/hp_accessory_static_evidence.json (not edited: its status says runtime acceptance is recorded separately)",
   "method": {
     "harness": "saveconv.games.chrono_trigger.runtime_cli; snes-n1 at commit 50d703d, later sessions at 11d001e (clean; the intervening commit changed no src/). Shell-driven, no computer use; ordinary input only; no cheats, savestates, fast forward, memory or save writes. Every checkpoint: in-game save at the 0x95 West Face save point (slot 1), rt freeze, fresh-process rt reload.",
     "ports": {
       "snes": 55398,
-      "ds": "55399 reserved, unused in phase 1"
+      "ds": 55399
     },
     "battle_mode": "Wait: SNES settings bytes slot+0x590..0x592 = 80 A0 01 in the start save and every checkpoint (no Config change). Battles ran from scripts (bt.py, copied from the campaign: screenshot-detected command menus, RAM-verified targets, item heals only below 60 HP; no heal fired).",
     "declarations": {
       "path": "local-data/runtime-probe/hp-accessory-20261001/declarations.jsonl",
-      "sha256": "55884005d4e236ab6ff879a7af756b14476dd85e430c7c95fd2917da52fd8e62",
+      "sha256": "6e1a9e04f2e5d3e9755443d3210fd9948588233b2a7d0b905c577f90bdcbe69d",
       "rule": "Each entry was appended before the action it predicts; D00 was written after the harness boot of snes-n1 but before any other input."
     },
     "helpers": {
+      "battle_ds.py": "4f656891dab4a8421334c7848c420abb143c4d2b41e2167bb6afe90439a558c5",
       "bt.py": "c96d7c1aa8ec73cb98ad5da0e2ade2ad67cb4935f71ad2662c9c68d1ab10ff8c",
-      "build_runtime.py": "429890586897825a1ea46caa943494f89a136cbe22f65c8cd500c8613432f574",
-      "check_predictions.py": "bbc5c176ba95b195bc402ef5008d6ccee13ff6c49115cf68f3aae9a94157a416",
+      "build_cases.py": "c610d1b88c826f54b2cc9a74be693bd0452f3d44f7bef5615909d72b713cc4f6",
+      "build_runtime.py": "5eb14b879888be2ddd3e3d6f932372058af09fa301422c19c6ed8d6d4637e151",
+      "check_predictions.py": "aecb042353d298acd8032892462d86c61ac538a1f286fed0209efb081a42a519",
       "ckpt.sh": "febe90b71d2da94f08420c0451ed22c8015a6e363aa7eb929daaba0547f4ed0b",
-      "curate_reload.py": "beff26333c8045a31dce067b667ea4a45760ed99adae74b4988c5fd4fbf384de",
+      "compare_routes.py": "01dcf0b423373243dc2f6c1e883db55aed6abe3333e3f2db6a52ac924404357b",
+      "curate_reload.py": "46ff00e1f51d1c2e29eb845ed98ea745f3bfbff4b57b817fd9fddececcb39253",
       "declare.py": "50b6b69c10a5dafffef5f5516083046ed27110ea639b09c2f0e34f0771a70476",
+      "ds-save-tokens.txt": "e66fb836141558cf8684d557a2c388aef1d2477d8143d264dba7e5c56a792f32",
+      "ds_battle.sh": "4dd3f0a53704cf50d9da1d7235a00fdbc48d45b50babbf0aa7b662763987e7ef",
+      "ds_ckpt.sh": "60f23a58a18601ca59d77a2fd4849f6132e8e162875cda0d66016950b9df9947",
+      "ds_inn.sh": "3775ba9bf44263a93f99d035512fad664770cf7b092d7636ac8da5adc164c2bc",
+      "ds_save.sh": "f848e1eb5c00799cf62f666e85241c83107381155d09c0b79c1495f25cd3c900",
+      "ds_state.py": "1f78d31fe4a9e3928ccb4148016551b9480ca3b81265d16cba9b5b022ce5453c",
       "env.sh": "5c9ac8d228653552753c36625970398a55bb8937b9d7a2fc30c4fd02bfdc25c5",
       "flush_template.py": "1bc7945b550dde6cb68d47d9fc1242cd2520052fd2f5051f067e929b59d3fc41",
       "hp.py": "7f33626a46f5c9ae4ba212c1146dfa217eb31999f13078ab4c466e5579b2f8a0",
@@ -35,8 +44,12 @@
     "recorded_inputs": {
       "save_point_save": "x:4 none:60 left:4 none:12 a:4 none:60 a:4 none:40 a:4 none:180 b:4 none:30 b:4 none:90",
       "equip_accessory": "x:4 none:60 a:4 none:40 a:4 none:40 down:4 none:12 down:4 none:12 down:4 none:20 a:4 none:40 down:4 none:30 a:4 none:40 b:4 none:30 b:4 none:30 b:4 none:60 (second list entry; list = Berserker, then Silver Earring or Bandana)",
-      "item_on_crono": "x:4 none:60 right:4 none:20 a:4 none:60 [down to the item] a:4 none:60 a:4 none:60 a:4 ... (the first A on the list did not open the party panel in either use; a second A did)"
-    }
+      "item_on_crono": "x:4 none:60 right:4 none:20 a:4 none:60 [down to the item] a:4 none:60 a:4 none:60 a:4 ... (the first A on the list did not open the party panel in either use; a second A did)",
+      "ds_world_save": "x:8 none:120 down:6 right:6 none:12 right:6 a:6 none:120 a:6 none:120 left:6 none:6 a:6 none:240",
+      "ds_equip_accessory": "x:8 none:120 a:8 none:90 down:6 none:20 down:6 none:20 down:6 none:30 a:8 none:60 a:8 none:60 b:8 none:40 b:8 none:200 (first list entry)",
+      "ds_inn": "ds_inn.sh: rt route 0x8A; rt nav 4 15; up:6 right:3 A (innkeeper), A, Yes; rt route 0x1F1"
+    },
+    "ds_battle_mode": "Wait per the DS campaign's Config record (Battle Mode WAIT, no change); battles ran from the campaign's battle_ds.py (techs only; the DS battle Item menu is blank in these saves)."
   },
   "start": {
     "path": "local-data/runtime-probe/hp-accessory-20261001/inputs/snes-native-start.srm",
@@ -501,6 +514,14 @@
       "observed": 1029,
       "detail": "Right after the levelling battle, before any menu, Crono's record +3F..+40 read 05 04 (1029), not the stale 327. The agent's own T7 declaration had expected a battle-only value from O1; the contract value is scored as failed. Menu entry then wrote 346 (= silver(277)), and every saved +3F was correct, so the saved-value predictions hold.",
       "consequence": "None for saves or the converter: the field is only transiently wrong in RAM. RAM checks of +3F must be taken after menu entry."
+    },
+    {
+      "id": "SD-2-shelter-count",
+      "declared_by": "agent declaration SD-2",
+      "declared": 2,
+      "observed": 3,
+      "detail": "On direct DS->SNES of the DS T6 save, everyone was already at maximum. The Shelter menu target screen was confirmed with A, but no Shelter was consumed and no value changed. Whether the game refuses a Shelter when nothing would be restored was not tested further.",
+      "consequence": "None for HP accessories; T9 parity holds."
     }
   ],
   "findings": [
@@ -519,12 +540,40 @@
     {
       "id": "O4-menu",
       "detail": "The equip preview shows the boosted maximum before confirming (239/327 on equip; 327/262 on removal, i.e. current is clamped only on confirm)."
+    },
+    {
+      "id": "O5-ds-current-writeback",
+      "detail": "DS: the level-up (+10, +08) is committed during reward processing, before the battle-end current HP is written to +0A; for a few hundred frames the record mixes the new maximum with the pre-battle current. After the result screens +0A equals the battle-end value. The saved values are consistent."
+    },
+    {
+      "id": "O6-ds-battle-max",
+      "detail": "DS battle records hold the boosted maximum (308, then 327 after the level-up), as on SNES. This settles the contract's open R9 question for these observations only."
+    },
+    {
+      "id": "O7-names",
+      "detail": "The SNES campaign save names Crono '' and Lucca '   ca'; conversions carried those names unchanged. The DS return used the direct DS->SNES sidecar (8 restorations, applied), so DS names came back full-width."
+    },
+    {
+      "id": "O8-ds-navigation",
+      "detail": "In Denadoro 0x91/0x8E the DS leader actor read 255,255 (actor 1 empty), so rt route/rt nav planned from the wrong place or stopped; plain d-pad walks were used. The 0x8E south exits lead to two separate 0x91 areas."
     }
   ],
   "failed_attempts": [
     {
       "attempt": "snes-n2 first T1 save",
       "what": "save.sh token file missed one A (slot select); the dialog was cancelled by B and no save was written (Save # stayed 30). Fixed tokens: x:4 none:60 left:4 none:12 a:4 none:60 a:4 none:40 a:4 none:180 b:4 none:30 b:4 none:90"
+    },
+    {
+      "attempt": "ds-n6 walk out of 0x91",
+      "what": "rt route/rt nav stopped repeatedly in 0x91 because the DS leader actor read 255,255 (actor 1 empty; leader was actor 2, as the campaign noted). Walked out with plain right/down presses."
+    },
+    {
+      "attempt": "ds-n6 field Mid Tonic",
+      "what": "X was ignored during a map/menu fade; the scripted Mid Tonic inputs ran on the field and changed nothing (HP and bag unchanged). X was pressed again after a wait."
+    },
+    {
+      "attempt": "ds-n7 T8",
+      "what": "Declared one non-levelling battle; three occurred (two on the way in, one ambush on the way out). None levelled; values unaffected."
     },
     {
       "attempt": "P1 template declaration",
@@ -544,113 +593,850 @@
     ],
     "checksums_valid": true
   },
-  "phase2_plan": {
-    "inputs_needed": "The DS campaign's ordinary earring save (300C in the bag), normally saved, frozen and freshly reloaded by that campaign, with its sha256, save count and location.",
-    "ds_native_control": "Port 55399. Same declared sequence as phase 1 (pre, T1 equip, T2 Tonics, T3, T5, T6 Shelter, T7 level-up, T8, T4, final), each with a normal save, rt freeze and fresh rt reload. DS record = main RAM 0x072914 + id*0x60: current +0A, base +10, effective +08, accessory +38 (300C). Re-derive every value from the DS save's own base with silver(b) and declare it before play. T7: read +0A/+10/+08 before and after reward processing (contract: +08 committed during reward processing).",
-    "direct_snes_to_ds": [
-      {
-        "source": "local-data/runtime-probe/hp-accessory-20261001/snes-n2/frozen/equip.srm",
-        "template": "DS native T1 equip save, slot 1",
-        "profile": "chrono_trigger.ds.source_inventory",
-        "expect_immediate": "Crono +0A 239, +10 262, +08 327, +38 300C; Bandana (3001) x1 and no earring in the bag",
-        "then": "Shelter at the DS save point -> +0A 327; save; freeze; reload; T3 removal -> 262/262; save; reload"
-      },
-      {
-        "source": "local-data/runtime-probe/hp-accessory-20261001/snes-n6/frozen/restored.srm",
-        "template": "DS native T6 restored save, slot 1",
-        "profile": "chrono_trigger.ds.source_inventory",
-        "expect_immediate": "Crono 327/262/327",
-        "then": "Shelter -> 327 (T9: effective unchanged before and after); save; reload"
-      }
-    ],
-    "direct_ds_to_snes": [
-      {
-        "source": "DS native T1 equip save",
-        "template": "local-data/runtime-probe/hp-accessory-20261001/inputs/snes-equip-allslots-template.srm (all slots valid), slot 1",
-        "profile": "chrono_trigger.snes.source_inventory",
-        "expect_immediate": "Crono +03 = DS current, +05 = DS base, +3F = silver(DS base), +2A A0",
-        "then": "menu screen check; Shelter -> +03 = silver(base); save; freeze; reload; T3 removal; save; reload"
-      },
-      {
-        "source": "DS native T6 restored save",
-        "template": "local-data/runtime-probe/hp-accessory-20261001/inputs/snes-equip-allslots-template.srm, slot 1",
-        "profile": "chrono_trigger.snes.source_inventory",
-        "expect_immediate": "current = effective = silver(DS base)",
-        "then": "Shelter; save; reload"
-      }
-    ],
-    "actual_returns": [
-      {
-        "source": "the game-written DS save of direct SNES->DS after the Shelter",
-        "template": "local-data/runtime-probe/hp-accessory-20261001/inputs/snes-equip-allslots-template.srm, slot 1",
-        "profile": "chrono_trigger.snes.source_inventory",
-        "compare": "immediate save equals SNES native restored (71447301...) in all decoded Crono/Marle/Lucca fields; then T3 removal equals SNES native removed (262/262/262)"
-      },
-      {
-        "source": "the game-written SNES save of direct DS->SNES after the Shelter",
-        "template": "DS native T1 equip save, slot 1",
-        "profile": "chrono_trigger.ds.source_inventory",
-        "compare": "immediate equals DS native restored; then T3 removal equals DS native removed"
-      }
-    ],
-    "offline": "Record data/hp_accessory_transport_cases.json with source, template and output sha256 for all four conversions and reproduce each byte for byte with the offline checker before play.",
-    "converter_note": "The converter copies the effective-max field (SNES +3F <-> DS +08) rather than recomputing it (planners/characters.py, planners/reverse_characters.py). For native saves both equal silver(base), so T9 predicts silver(base) on the destination before and after the restore; a mismatch would be a converter finding (contract D1).",
-    "reload_expectations": {
-      "snes": "exact in every region; save-point location differences recorded as findings unless a reviewed manifest declares them",
-      "ds_characters_expected_differences": [
-        {
-          "offset": 7,
-          "saved": 104,
-          "runtime": 0
-        },
-        {
-          "offset": 26,
-          "saved": 153,
-          "runtime": 0
-        },
-        {
-          "offset": 27,
-          "saved": 119,
-          "runtime": 0
-        },
-        {
-          "offset": 94,
-          "saved": 104,
-          "runtime": 0
-        },
-        {
-          "offset": 95,
-          "saved": 85,
-          "runtime": 0
-        },
-        {
-          "offset": 103,
-          "saved": 134,
-          "runtime": 0
-        },
-        {
-          "offset": 122,
-          "saved": 146,
-          "runtime": 0
-        },
-        {
-          "offset": 123,
-          "saved": 23,
-          "runtime": 0
-        }
-      ],
-      "ds_rule": "Copy exactly the eight triples above from data/ko_growth_reload_cases.json; never widen masks; any other DS difference, including location_tertiary or locals at a save point, is a finding."
-    }
-  },
   "reload_validation": {
     "cases": "data/hp_accessory_reload_cases.json",
     "report": "data/hp_accessory_reload_validation.json",
-    "summary": "12 SNES cases (10 normal-save reloads, 2 initial loads); 116 of 120 regions exact; the 4 location regions match their per-case declared triples (finding O3); the report passes."
+    "summary": "38 cases; 376 of 398 regions exact; the 4 SNES location regions match their per-case declared triples (finding O3) and the 18 DS character regions match the eight reviewed triples; the report passes."
   },
   "limits": [
-    "One wearer (Crono), one Silver Earring, bases 262 and 277; the Gold Earring and near-cap bases are not exercised.",
-    "Shelter only; no inn (event F8/F9) was used. Tonics only; no Mid Tonic, Elixir or MegaElixir.",
-    "SNES only. DS behaviour, both conversions and both returns are phase 2.",
-    "Current HP after battles is route-specific and was not predicted."
-  ]
+    "One wearer (Crono), one Silver Earring, bases 247, 262 and 277; the Gold Earring and near-cap bases are not exercised.",
+    "SNES restores used Shelters; DS restores used the Dorino Inn. Tonics and Mid Tonics only; no Elixir or MegaElixir.",
+    "Current HP after battles is route-specific and was not predicted.",
+    "Player-state profiles preserve destination progression, location, keys and events; no new ownership follows from this block."
+  ],
+  "phase2": {
+    "ds_start": {
+      "path": "local-data/runtime-probe/hp-accessory-20261001/inputs/ds-native-start.sav",
+      "sha256": "113674422326f741fde00cebd4af41c5f533a0dc624ab3199e8cb2054dfdd6d8",
+      "save_count": 29,
+      "slot": 1,
+      "origin": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d22/frozen/silver-earring.sav (read-only copy; full sha256 verified)",
+      "state": "Crono L14 116/247 Headband (Bandana 3001); Marle L14 188/214; Lucca L13 177/220; Silver Earring x1; 600 A.D. world outside Denadoro (53,72)"
+    },
+    "derived_values": {
+      "silver(247)": 308,
+      "clamp(247)": 61,
+      "L15_base": 262,
+      "silver(262)": 327
+    },
+    "amendments_declared_before_play": [
+      "A1 DS checkpoints are world-map saves; Crono started below full, so T1 equipped directly.",
+      "A2 DS T2 used one Mid Tonic (200): 116 -> 308 healed 192 (only two Tonics in the bag).",
+      "A3 DS-located full restores (native T6/final and both SNES->DS routes) used the Dorino Inn (50 G) instead of the recorded plan's Shelter at a DS save point; SNES-located restores used the Shelter at 0x95.",
+      "A4 DS battle heals used techs only.",
+      "A5 Route-specific gold, Shelter and Mid Tonic counts were declared per step."
+    ],
+    "ds_native_checkpoints": [
+      {
+        "label": "ds equip",
+        "test": "DS-T1",
+        "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n1/frozen/equip.sav",
+        "sha256": "8bf8a5043cf9fe29289c7fd54ad44c35ed8fa66bf2242a4a2608bfdc9110f05e",
+        "prediction_check": {
+          "passed": true,
+          "failures": [],
+          "Crono": {
+            "level": 14,
+            "exp": 5901,
+            "next": 689,
+            "current": 116,
+            "base": 247,
+            "effective": 308,
+            "mp": [
+              32,
+              34
+            ],
+            "accessory": "0x300c"
+          }
+        },
+        "reload": {
+          "session": "local-data/runtime-probe/hp-accessory-20261001/ds-n2",
+          "passed": true,
+          "exact_regions": 10,
+          "regions": 11,
+          "declared_fixture_specific_differences": {
+            "characters": "the eight reviewed DS character triples"
+          }
+        }
+      },
+      {
+        "label": "ds healed",
+        "test": "DS-T2",
+        "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n2/frozen/healed.sav",
+        "sha256": "ce927feec134e9cea419e602612d484a7c7267e053061866ebcd4b4d1e420da9",
+        "prediction_check": {
+          "passed": true,
+          "failures": [],
+          "Crono": {
+            "level": 14,
+            "exp": 5901,
+            "next": 689,
+            "current": 308,
+            "base": 247,
+            "effective": 308,
+            "mp": [
+              32,
+              34
+            ],
+            "accessory": "0x300c"
+          }
+        },
+        "reload": {
+          "session": "local-data/runtime-probe/hp-accessory-20261001/ds-n3",
+          "passed": true,
+          "exact_regions": 10,
+          "regions": 11,
+          "declared_fixture_specific_differences": {
+            "characters": "the eight reviewed DS character triples"
+          }
+        }
+      },
+      {
+        "label": "ds removed",
+        "test": "DS-T3",
+        "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n3/frozen/removed.sav",
+        "sha256": "7961d74789617d8416896caffa4d463ee237187553f133d1cdd05cc48c853cbc",
+        "prediction_check": {
+          "passed": true,
+          "failures": [],
+          "Crono": {
+            "level": 14,
+            "exp": 5901,
+            "next": 689,
+            "current": 247,
+            "base": 247,
+            "effective": 247,
+            "mp": [
+              32,
+              34
+            ],
+            "accessory": "0x3001"
+          }
+        },
+        "reload": {
+          "session": "local-data/runtime-probe/hp-accessory-20261001/ds-n4",
+          "passed": true,
+          "exact_regions": 10,
+          "regions": 11,
+          "declared_fixture_specific_differences": {
+            "characters": "the eight reviewed DS character triples"
+          }
+        }
+      },
+      {
+        "label": "ds reequip",
+        "test": "DS-T5",
+        "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n4/frozen/reequip.sav",
+        "sha256": "2483d3c9eb8b2ae4e4dd1011357e883e031f96f54352e18d29675629b2b7ec30",
+        "prediction_check": {
+          "passed": true,
+          "failures": [],
+          "Crono": {
+            "level": 14,
+            "exp": 5901,
+            "next": 689,
+            "current": 247,
+            "base": 247,
+            "effective": 308,
+            "mp": [
+              32,
+              34
+            ],
+            "accessory": "0x300c"
+          }
+        },
+        "reload": {
+          "session": "local-data/runtime-probe/hp-accessory-20261001/ds-n5",
+          "passed": true,
+          "exact_regions": 10,
+          "regions": 11,
+          "declared_fixture_specific_differences": {
+            "characters": "the eight reviewed DS character triples"
+          }
+        }
+      },
+      {
+        "label": "ds restored",
+        "test": "DS-T6",
+        "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n5/frozen/restored.sav",
+        "sha256": "1b33b1aea6e8074e90e4e4c60bd06b1a982e3b8bbaf31ab02e063910df694f76",
+        "prediction_check": {
+          "passed": true,
+          "failures": [],
+          "Crono": {
+            "level": 14,
+            "exp": 5901,
+            "next": 689,
+            "current": 308,
+            "base": 247,
+            "effective": 308,
+            "mp": [
+              34,
+              34
+            ],
+            "accessory": "0x300c"
+          }
+        },
+        "reload": {
+          "session": "local-data/runtime-probe/hp-accessory-20261001/ds-n6",
+          "passed": true,
+          "exact_regions": 10,
+          "regions": 11,
+          "declared_fixture_specific_differences": {
+            "characters": "the eight reviewed DS character triples"
+          }
+        }
+      },
+      {
+        "label": "ds levelup",
+        "test": "DS-T7",
+        "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n6/frozen/levelup.sav",
+        "sha256": "92a891de5cfd5c3d01135a378a39598d96a622fd3df57acaff051c0399747de1",
+        "prediction_check": {
+          "passed": true,
+          "failures": [],
+          "Crono": {
+            "level": 15,
+            "exp": 6827,
+            "next": 1213,
+            "current": 203,
+            "base": 262,
+            "effective": 327,
+            "mp": [
+              34,
+              36
+            ],
+            "accessory": "0x300c"
+          }
+        },
+        "reload": {
+          "session": "local-data/runtime-probe/hp-accessory-20261001/ds-n7",
+          "passed": true,
+          "exact_regions": 10,
+          "regions": 11,
+          "declared_fixture_specific_differences": {
+            "characters": "the eight reviewed DS character triples"
+          }
+        },
+        "note": "Saved after two more battles on the way out and one field Tonic (87 -> 137), as declared in DS-T7a."
+      },
+      {
+        "label": "ds post",
+        "test": "DS-T8",
+        "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n7/frozen/post.sav",
+        "sha256": "5770a05c069e17de7ceb38b4c9cd222af5d173ffc89b7ce3f291486a4bf4182a",
+        "prediction_check": {
+          "passed": true,
+          "failures": [],
+          "Crono": {
+            "level": 15,
+            "exp": 7073,
+            "next": 967,
+            "current": 197,
+            "base": 262,
+            "effective": 327,
+            "mp": [
+              34,
+              36
+            ],
+            "accessory": "0x300c"
+          }
+        },
+        "reload": {
+          "session": "local-data/runtime-probe/hp-accessory-20261001/ds-n8",
+          "passed": true,
+          "exact_regions": 10,
+          "regions": 11,
+          "declared_fixture_specific_differences": {
+            "characters": "the eight reviewed DS character triples"
+          }
+        },
+        "note": "Three non-levelling battles instead of the declared one (two on the way in and an ambush on the way out)."
+      },
+      {
+        "label": "ds removed-low",
+        "test": "DS-T4",
+        "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n8/frozen/removed-low.sav",
+        "sha256": "bd9f2174d5cd8dbad571e70893c767a6847fc22799f4b96064e22eb5187c0f3b",
+        "prediction_check": {
+          "passed": true,
+          "failures": [],
+          "Crono": {
+            "level": 15,
+            "exp": 7073,
+            "next": 967,
+            "current": 197,
+            "base": 262,
+            "effective": 262,
+            "mp": [
+              34,
+              36
+            ],
+            "accessory": "0x3001"
+          }
+        },
+        "reload": {
+          "session": "local-data/runtime-probe/hp-accessory-20261001/ds-n9",
+          "passed": true,
+          "exact_regions": 10,
+          "regions": 11,
+          "declared_fixture_specific_differences": {
+            "characters": "the eight reviewed DS character triples"
+          }
+        }
+      },
+      {
+        "label": "ds final",
+        "test": "DS-F1",
+        "path": "local-data/runtime-probe/hp-accessory-20261001/ds-n9/frozen/final.sav",
+        "sha256": "a72bc4d9af4f856f43a2742ba89fa42842b795bebbd45ba86ee89cb06d743891",
+        "prediction_check": {
+          "passed": true,
+          "failures": [],
+          "Crono": {
+            "level": 15,
+            "exp": 7073,
+            "next": 967,
+            "current": 327,
+            "base": 262,
+            "effective": 327,
+            "mp": [
+              36,
+              36
+            ],
+            "accessory": "0x300c"
+          }
+        },
+        "reload": {
+          "session": "local-data/runtime-probe/hp-accessory-20261001/ds-n10",
+          "passed": true,
+          "exact_regions": 10,
+          "regions": 11,
+          "declared_fixture_specific_differences": {
+            "characters": "the eight reviewed DS character triples"
+          }
+        }
+      }
+    ],
+    "ds_initial_load": {
+      "session": "local-data/runtime-probe/hp-accessory-20261001/ds-n1",
+      "passed": true,
+      "exact_regions": 10,
+      "regions": 11,
+      "declared_fixture_specific_differences": {
+        "characters": "the eight reviewed DS character triples"
+      }
+    },
+    "conversions": {
+      "direct_snes_equip_to_ds": {
+        "output": "local-data/runtime-probe/hp-accessory-20261001/conversions/direct-snes-to-ds-equip.sav",
+        "sha256": "9677bef3125b858314d64e8871fb4c6871d6cb71681b5d203c61e44d3f102ef8",
+        "report_status": "warning",
+        "warnings": [],
+        "sidecar_written": false,
+        "sidecar_input": null,
+        "restorations": 0
+      },
+      "direct_snes_restored_to_ds": {
+        "output": "local-data/runtime-probe/hp-accessory-20261001/conversions/direct-snes-to-ds-restored.sav",
+        "sha256": "7a321ada113de4a791244849b02fb588332d6576b3adb3a6a096a0172f7ea51e",
+        "report_status": "warning",
+        "warnings": [],
+        "sidecar_written": false,
+        "sidecar_input": null,
+        "restorations": 0
+      },
+      "direct_ds_equip_to_snes": {
+        "output": "local-data/runtime-probe/hp-accessory-20261001/conversions/direct-ds-to-snes-equip.srm",
+        "sha256": "79aafed7948d45159a9481ba93f256e3774608c62b15744a6df1f15e6f03829a",
+        "report_status": "warning",
+        "warnings": [],
+        "sidecar_written": true,
+        "sidecar_input": null,
+        "restorations": 0
+      },
+      "direct_ds_restored_to_snes": {
+        "output": "local-data/runtime-probe/hp-accessory-20261001/conversions/direct-ds-to-snes-restored.srm",
+        "sha256": "f2054e00fe9766f060ec8670ce0d80c16609727913c2060529cb078c6313dae6",
+        "report_status": "warning",
+        "warnings": [],
+        "sidecar_written": true,
+        "sidecar_input": null,
+        "restorations": 0
+      },
+      "return_to_snes": {
+        "output": "local-data/runtime-probe/hp-accessory-20261001/conversions/return-to-snes.srm",
+        "sha256": "8becd5ca23e621268e10a31feeeae53a7580284c1124dd9097efb947cebbb9a7",
+        "report_status": "warning",
+        "warnings": [],
+        "sidecar_written": false,
+        "sidecar_input": null,
+        "restorations": 0
+      },
+      "return_to_ds": {
+        "output": "local-data/runtime-probe/hp-accessory-20261001/conversions/return-to-ds.sav",
+        "sha256": "fd5e0a891f72b89439a0089c4ed45c579fab0b4b8bf81bdd150f79cdd2fe9a77",
+        "report_status": "warning",
+        "warnings": [],
+        "sidecar_written": false,
+        "sidecar_input": "applied",
+        "restorations": 8,
+        "sidecar_in": "local-data/runtime-probe/hp-accessory-20261001/conversions/direct-ds-to-snes-equip.srm.saveconv.sidecar.json"
+      },
+      "offline": "data/hp_accessory_transport_cases.json: all six cases pass and reproduce the played outputs byte for byte.",
+      "profiles": "chrono_trigger.ds.source_inventory / chrono_trigger.snes.source_inventory, slot 1 on both platforms."
+    },
+    "direct_routes": {
+      "snes_to_ds_from_T1": {
+        "immediate": {
+          "session": "local-data/runtime-probe/hp-accessory-20261001/ds-d1",
+          "passed": true,
+          "exact_regions": 10,
+          "regions": 11,
+          "declared_fixture_specific_differences": {
+            "characters": "the eight reviewed DS character triples"
+          }
+        },
+        "checkpoints": [
+          {
+            "label": "snes->ds equip restored (inn)",
+            "test": "DD-1",
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-d1/frozen/restored.sav",
+            "sha256": "ad63db993ee0a1841a59a43c7ddd8e32b46cd95be34819f78c089f371a4dea6d",
+            "prediction_check": {
+              "passed": true,
+              "failures": [],
+              "Crono": {
+                "level": 15,
+                "exp": 7874,
+                "next": 166,
+                "current": 327,
+                "base": 262,
+                "effective": 327,
+                "mp": [
+                  36,
+                  36
+                ],
+                "accessory": "0x300c"
+              }
+            },
+            "reload": {
+              "session": "local-data/runtime-probe/hp-accessory-20261001/ds-d2",
+              "passed": true,
+              "exact_regions": 10,
+              "regions": 11,
+              "declared_fixture_specific_differences": {
+                "characters": "the eight reviewed DS character triples"
+              }
+            }
+          },
+          {
+            "label": "snes->ds equip removed",
+            "test": "DD-1",
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-d2/frozen/removed.sav",
+            "sha256": "ccd9428e0d296617ac91439e9cbd3d54d5b9fdeebf5b29d3006e02f1f58f60b9",
+            "prediction_check": {
+              "passed": true,
+              "failures": [],
+              "Crono": {
+                "level": 15,
+                "exp": 7874,
+                "next": 166,
+                "current": 262,
+                "base": 262,
+                "effective": 262,
+                "mp": [
+                  36,
+                  36
+                ],
+                "accessory": "0x3001"
+              }
+            },
+            "reload": {
+              "session": "local-data/runtime-probe/hp-accessory-20261001/ds-d3",
+              "passed": true,
+              "exact_regions": 10,
+              "regions": 11,
+              "declared_fixture_specific_differences": {
+                "characters": "the eight reviewed DS character triples"
+              }
+            }
+          }
+        ]
+      },
+      "snes_to_ds_from_T6": {
+        "immediate": {
+          "session": "local-data/runtime-probe/hp-accessory-20261001/ds-d4",
+          "passed": true,
+          "exact_regions": 10,
+          "regions": 11,
+          "declared_fixture_specific_differences": {
+            "characters": "the eight reviewed DS character triples"
+          }
+        },
+        "checkpoints": [
+          {
+            "label": "snes->ds restored (inn)",
+            "test": "DD-2",
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-d4/frozen/restored.sav",
+            "sha256": "799c77e85347e9ece50628a5eca83ae5bfdd273b58b64fee11cfc9ed150ca7ef",
+            "prediction_check": {
+              "passed": true,
+              "failures": [],
+              "Crono": {
+                "level": 15,
+                "exp": 7874,
+                "next": 166,
+                "current": 327,
+                "base": 262,
+                "effective": 327,
+                "mp": [
+                  36,
+                  36
+                ],
+                "accessory": "0x300c"
+              }
+            },
+            "reload": {
+              "session": "local-data/runtime-probe/hp-accessory-20261001/ds-d5",
+              "passed": true,
+              "exact_regions": 10,
+              "regions": 11,
+              "declared_fixture_specific_differences": {
+                "characters": "the eight reviewed DS character triples"
+              }
+            }
+          }
+        ]
+      },
+      "ds_to_snes_from_T1": {
+        "immediate": {
+          "session": "local-data/runtime-probe/hp-accessory-20261001/snes-d1",
+          "passed": true,
+          "exact_regions": 10,
+          "regions": 10,
+          "declared_fixture_specific_differences": {}
+        },
+        "checkpoints": [
+          {
+            "label": "ds->snes equip restored (Shelter)",
+            "test": "SD-1",
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-d1/frozen/restored.srm",
+            "sha256": "7ce6d1f77f205fcc8d8d4096578757f0a6f7f935b472d0ed13c48f5a3737f07b",
+            "prediction_check": {
+              "passed": true,
+              "failures": [],
+              "Crono": {
+                "level": 14,
+                "exp": 5901,
+                "tnl": 689,
+                "current": 308,
+                "base": 247,
+                "effective": 308,
+                "accessory": "0xa0",
+                "mp": [
+                  34,
+                  34
+                ]
+              }
+            },
+            "reload": {
+              "session": "local-data/runtime-probe/hp-accessory-20261001/snes-d2",
+              "passed": true,
+              "exact_regions": 10,
+              "regions": 10,
+              "declared_fixture_specific_differences": {}
+            }
+          },
+          {
+            "label": "ds->snes equip removed",
+            "test": "SD-1",
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-d2/frozen/removed.srm",
+            "sha256": "2b0b2ebbbea28b4d9025e64e9fd0cc54df5cb7b451c1d91b958e6be74585dd4d",
+            "prediction_check": {
+              "passed": true,
+              "failures": [],
+              "Crono": {
+                "level": 14,
+                "exp": 5901,
+                "tnl": 689,
+                "current": 247,
+                "base": 247,
+                "effective": 247,
+                "accessory": "0x95",
+                "mp": [
+                  34,
+                  34
+                ]
+              }
+            },
+            "reload": {
+              "session": "local-data/runtime-probe/hp-accessory-20261001/snes-d3",
+              "passed": true,
+              "exact_regions": 10,
+              "regions": 10,
+              "declared_fixture_specific_differences": {}
+            }
+          }
+        ]
+      },
+      "ds_to_snes_from_T6": {
+        "immediate": {
+          "session": "local-data/runtime-probe/hp-accessory-20261001/snes-d4",
+          "passed": true,
+          "exact_regions": 10,
+          "regions": 10,
+          "declared_fixture_specific_differences": {}
+        },
+        "checkpoints": [
+          {
+            "label": "ds->snes restored (Shelter)",
+            "test": "SD-2",
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-d4/frozen/restored.srm",
+            "sha256": "dbe81c278d860685cb08adf206458cea4fc00fa799c7a2c3c6df5b309d027ea9",
+            "prediction_check": {
+              "passed": false,
+              "failures": [
+                "bag Shelter 3 != 2"
+              ],
+              "Crono": {
+                "level": 14,
+                "exp": 5901,
+                "tnl": 689,
+                "current": 308,
+                "base": 247,
+                "effective": 308,
+                "accessory": "0xa0",
+                "mp": [
+                  34,
+                  34
+                ]
+              }
+            },
+            "reload": {
+              "session": "local-data/runtime-probe/hp-accessory-20261001/snes-d5",
+              "passed": true,
+              "exact_regions": 10,
+              "regions": 10,
+              "declared_fixture_specific_differences": {}
+            },
+            "note": "Prediction failed: the Shelter was not consumed (3, declared 2); everyone was already at maximum."
+          }
+        ]
+      }
+    },
+    "returns": {
+      "to_snes": {
+        "source": "local-data/runtime-probe/hp-accessory-20261001/ds-d1/frozen/restored.sav",
+        "immediate": {
+          "session": "local-data/runtime-probe/hp-accessory-20261001/snes-r1",
+          "passed": true,
+          "exact_regions": 10,
+          "regions": 10,
+          "declared_fixture_specific_differences": {}
+        },
+        "checkpoints": [
+          {
+            "label": "return to snes immediate",
+            "test": "RET-1",
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-r1/frozen/immediate.srm",
+            "sha256": "00912aac0b7f0d246320b9b1479fa9cf0e2ab305046ced9dca86354511396f40",
+            "prediction_check": {
+              "passed": true,
+              "failures": [],
+              "Crono": {
+                "level": 15,
+                "exp": 7874,
+                "tnl": 166,
+                "current": 327,
+                "base": 262,
+                "effective": 327,
+                "accessory": "0xa0",
+                "mp": [
+                  36,
+                  36
+                ]
+              }
+            },
+            "reload": {
+              "session": "local-data/runtime-probe/hp-accessory-20261001/snes-r2",
+              "passed": true,
+              "exact_regions": 10,
+              "regions": 10,
+              "declared_fixture_specific_differences": {}
+            }
+          },
+          {
+            "label": "return to snes removed",
+            "test": "RET-1",
+            "path": "local-data/runtime-probe/hp-accessory-20261001/snes-r2/frozen/removed.srm",
+            "sha256": "851d3f0e535b3e23f1630fd02a7c23e9766d00dea2ad4bd6b196dc0438bd7e0b",
+            "prediction_check": {
+              "passed": true,
+              "failures": [],
+              "Crono": {
+                "level": 15,
+                "exp": 7874,
+                "tnl": 166,
+                "current": 262,
+                "base": 262,
+                "effective": 262,
+                "accessory": "0x95",
+                "mp": [
+                  36,
+                  36
+                ]
+              }
+            },
+            "reload": {
+              "session": "local-data/runtime-probe/hp-accessory-20261001/snes-r3",
+              "passed": true,
+              "exact_regions": 10,
+              "regions": 10,
+              "declared_fixture_specific_differences": {}
+            }
+          }
+        ]
+      },
+      "to_ds": {
+        "source": "local-data/runtime-probe/hp-accessory-20261001/snes-d1/frozen/restored.srm",
+        "immediate": {
+          "session": "local-data/runtime-probe/hp-accessory-20261001/ds-r1",
+          "passed": true,
+          "exact_regions": 10,
+          "regions": 11,
+          "declared_fixture_specific_differences": {
+            "characters": "the eight reviewed DS character triples"
+          }
+        },
+        "checkpoints": [
+          {
+            "label": "return to ds immediate",
+            "test": "RET-1",
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-r1/frozen/immediate.sav",
+            "sha256": "8fdbca01e66f5c3276c423d200ac3696517fb3bb173fc19272a1a0c806ce1389",
+            "prediction_check": {
+              "passed": true,
+              "failures": [],
+              "Crono": {
+                "level": 14,
+                "exp": 5901,
+                "next": 689,
+                "current": 308,
+                "base": 247,
+                "effective": 308,
+                "mp": [
+                  34,
+                  34
+                ],
+                "accessory": "0x300c"
+              }
+            },
+            "reload": {
+              "session": "local-data/runtime-probe/hp-accessory-20261001/ds-r2",
+              "passed": true,
+              "exact_regions": 10,
+              "regions": 11,
+              "declared_fixture_specific_differences": {
+                "characters": "the eight reviewed DS character triples"
+              }
+            }
+          },
+          {
+            "label": "return to ds removed",
+            "test": "RET-1",
+            "path": "local-data/runtime-probe/hp-accessory-20261001/ds-r2/frozen/removed.sav",
+            "sha256": "3666e368a027ea3966c748594ed3ea7083c5190aa3e15ec95fc98d25f7fa1b00",
+            "prediction_check": {
+              "passed": true,
+              "failures": [],
+              "Crono": {
+                "level": 14,
+                "exp": 5901,
+                "next": 689,
+                "current": 247,
+                "base": 247,
+                "effective": 247,
+                "mp": [
+                  34,
+                  34
+                ],
+                "accessory": "0x3001"
+              }
+            },
+            "reload": {
+              "session": "local-data/runtime-probe/hp-accessory-20261001/ds-r3",
+              "passed": true,
+              "exact_regions": 10,
+              "regions": 11,
+              "declared_fixture_specific_differences": {
+                "characters": "the eight reviewed DS character triples"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "route_comparisons": {
+      "path": "local-data/runtime-probe/hp-accessory-20261001/route-comparisons.json",
+      "summary": [
+        "Each return's immediate save equals the same platform's native restored save in every decoded Crono/Marle/Lucca field; only gold (SNES 4281 vs 4331; DS 7344 vs 7294) and route-specific bag counts differ, as declared.",
+        "Each return's removed save matches the native removed save in every Crono HP field; Marle/Lucca current HP/MP (and DS Crono MP) differ because the native removed saves predate the restore.",
+        "Each direct route's restored save matches the source platform's native restored save in level, EXP, current/base/effective HP, MP and accessory for all three members."
+      ]
+    },
+    "t_tests_ds": {
+      "T1": {
+        "result": "pass",
+        "observed": "116/247/308; Headband to bag; preview and menu 116 / 247 -> 308."
+      },
+      "T2": {
+        "result": "pass",
+        "observed": "One Mid Tonic: 116 -> 308 (healed 192 of 200). Later a field Mid Tonic also stopped at 308 (117 -> 308)."
+      },
+      "T3": {
+        "result": "pass",
+        "observed": "308/308 -> 247/247/247 (clamp 61)."
+      },
+      "T4": {
+        "result": "pass",
+        "observed": "L15, 197 < 262: removal gave 197/262/262."
+      },
+      "T5": {
+        "result": "pass",
+        "observed": "247/247/308."
+      },
+      "T6": {
+        "result": "pass",
+        "observed": "Dorino Inn (50 G): Crono 308, Marle 214, Lucca 220, MP full. After the level-up the inn gave 327."
+      },
+      "T7": {
+        "result": "pass",
+        "observed": {
+          "before_menu": {
+            "level": 15,
+            "current": 87,
+            "base": 262,
+            "effective": 327
+          },
+          "after_menu": {
+            "level": 15,
+            "current": 87,
+            "base": 262,
+            "effective": 327
+          },
+          "contract_plus08_committed_before_menu": true,
+          "detail": "Battle-record max was 308 during the levelling battle. About 240 frames after the win the record already held L15, +10 262, +08 327 while +0A still held the pre-battle 150; after the result screens +0A = 87, the battle-end value. Menu 87/327. Lucca L14 base 235; Marle L15 base 228."
+        }
+      },
+      "T8": {
+        "result": "pass",
+        "observed": "Base 262 and effective 327 through menu reads and three non-levelling battles (battle max 327)."
+      }
+    },
+    "t9_converted_parity": {
+      "result": "pass on all four direct routes",
+      "observed": "Immediate loads: effective = silver(base) (DS 327/262 and 327/262; SNES 308/247 and 308/247). After the restore (DS: Dorino Inn; SNES: Shelter) current = effective = silver(base); unchanged by the restore where already full. Removal on the T1 routes clamped to base (DS 262, SNES 247)."
+    }
+  }
 }

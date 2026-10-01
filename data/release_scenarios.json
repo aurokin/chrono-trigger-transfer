@@ -562,6 +562,42 @@
       }
     },
     {
+      "id": "silver-earring-hp-accessory",
+      "evidence_level": "bounded gameplay block complete",
+      "profiles": {
+        "snes-to-ds": "chrono_trigger.ds.source_inventory",
+        "ds-to-snes": "chrono_trigger.snes.source_inventory"
+      },
+      "admitted_saves": "Source-exact inventory rules; the recorded native saves of the HP-accessory block.",
+      "transfers": [
+        "Silver Earring on Crono with effective max HP = min(999, base + floor(base/4)), current HP and base HP",
+        "Bandana/Silver Earring exchanged with the bag"
+      ],
+      "template_owned": [
+        "story, location and availability"
+      ],
+      "known_losses": [
+        "same as source-exact-inventory"
+      ],
+      "qualifications": [
+        "One wearer, bases 247-277; the converter copies the effective-max field, so non-native inconsistent saves are untested; Gold Earring and near-cap bases remain open; SNES save-point location triples are fixture-specific findings."
+      ],
+      "evidence": {
+        "docs": [
+          "docs/implementation/hp-accessory-validation.md"
+        ],
+        "data": [
+          "data/hp_accessory_runtime_validation.json",
+          "data/hp_accessory_static_evidence.json",
+          "data/hp_accessory_reload_validation.json"
+        ],
+        "offline_manifests": [
+          "data/hp_accessory_transport_cases.json",
+          "data/hp_accessory_reload_cases.json"
+        ]
+      }
+    },
+    {
       "id": "cathedral-checkpoint",
       "evidence_level": "bounded experimental checkpoint",
       "profiles": {
@@ -826,16 +862,6 @@
       ],
       "docs": [
         "docs/implementation/native-campaign-snes.md"
-      ]
-    },
-    {
-      "id": "hp-accessory-snes-native",
-      "note": "Phase 1 of the HP-accessory block: native SNES Silver Earring equip, healing, removal clamping, re-equip and growth while equipped, with normal saves and fresh reloads. Conversions and the DS native control are pending the DS campaign. Save-point reloads declare their own location triples as in the campaign record.",
-      "offline_manifests": [
-        "data/hp_accessory_reload_cases.json"
-      ],
-      "docs": [
-        "docs/implementation/hp-accessory-validation.md"
       ]
     },
     {

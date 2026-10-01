@@ -58,9 +58,10 @@ contain the publishable map and expectations.
 - [DS-first six-switch chain](ds-switch-chain-validation.md): six switches
   starting on DS; the sidecar restores full-width names on every return hop and
   player state never drifts.
-- [HP accessory, phase 1](hp-accessory-validation.md): native SNES Silver
-  Earring equip, healing, removal clamping and growth while equipped; conversions
-  pending the DS campaign.
+- [Silver Earring HP accessory](hp-accessory-validation.md): native Silver
+  Earring controls on both platforms, both direct conversions and both actual
+  returns, separating base, effective and current HP through equip, healing,
+  removal clamping and growth.
 - [Native DS campaign](native-campaign-ds.md): ordinary play from the prison to
   the Denadoro Silver Earring with frozen, freshly reloaded saves at all seven
   story boundaries.

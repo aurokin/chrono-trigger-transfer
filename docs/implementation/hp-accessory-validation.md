@@ -1,143 +1,184 @@
-# Silver Earring on Crono, native SNES control — October 1, 2026 (draft, phase 1)
+# Silver Earring on Crono, native and converted — October 1, 2026
 
 [Evidence guide](evidence-guide.md) · [Current project status](../overview/project-status.md)
 
-This draft covers phase 1 of the CT-023 HP-accessory block: the native SNES
-control. Crono equipped the Silver Earring that the
-[native campaign](native-campaign-snes.md) obtained on Denadoro. He was healed,
-lost and regained the earring, gained a level while wearing it, and was fully
-restored. Every saved value matches the
-[static contract](../../data/hp_accessory_static_evidence.json) as re-derived
-for this save. One contract prediction about RAM before menu entry failed.
+This bounded CT-023 block passed for one Silver Earring wearer, Crono. On the
+native controls of both platforms he equipped the earring that the native
+campaigns obtained on Denadoro ([SNES](native-campaign-snes.md)). He was then:
 
-The DS native control, both direct conversions and both actual returns
-(phase 2) wait for the DS campaign's earring save. The family stays open. The
+- healed;
+- stripped of the earring at full HP and below base;
+- re-equipped;
+- fully restored;
+- raised one level while wearing it.
+
+The earring saves at T1 (equip) and T6 (restored) were converted in both
+directions. Both actual game-written returns were also played.
+
+Every saved value matches the
+[static contract](../../data/hp_accessory_static_evidence.json) as re-derived
+for each save. Two predictions failed:
+
+- the contract's SNES RAM prediction before menu entry;
+- one of the agent's bag counts.
+
+No converter code or write ownership changed. The
 [route record](../../data/hp_accessory_runtime_validation.json) lists every
-checkpoint, hash, failed attempt and the phase-2 plan. All work used the
-[runtime harness](runtime-harness.md) from a shell, on port 55398, without
-computer use.
+checkpoint, hash, declaration, failed attempt and comparison. All runtime work
+used the [runtime harness](runtime-harness.md) from a shell, without computer
+use. SNES ran on port 55398 and DS on 55399.
 
 ## Declared before play
 
-The contract was frozen before any earring play. Its rule R1 gives an
-effective maximum of min(999, base + floor(base/4)). Its example rows are
-nominal (Crono at level 11, base 202). In this save Crono is at level 15 with
-base 262, so every value was re-derived from R1 and written to a declarations
-log before each action:
+The contract's rule R1 gives an effective maximum of
+min(999, base + floor(base/4)). Its example rows are nominal. Every value
+for the actual saves was re-derived from R1 and written to a declarations log
+before each action:
 
-- silver(262) = 327, which is a clamp of 65;
-- level 16 gives base 277 (+15) and silver(277) = 346.
+| Platform | Start | silver(base) | After one level |
+|---|---|---|---|
+| SNES | Crono L15, 239 / 262 after three battles | 327 (clamp 65) | L16: base 277, silver 346 |
+| DS | Crono L14, 116 / 247 | 308 (clamp 61) | L15: base 262, silver 327 |
 
 The contract file was not edited. Its status says runtime acceptance is
 recorded separately.
 
-## Route
+Five amendments to the recorded phase-2 plan were declared before DS play:
 
-The start save was the campaign's frozen `silver-earring.srm` (count 29,
-slot 1), at the 0x95 West Face save point. Battle Mode was Wait: the settings
-bytes read `80 A0 01` in every checkpoint. The battles were Bellbird and
-Free Lancer encounters in 0x94 and 0x90, run with the campaign's scripted
-battle driver. No item was used in battle. Each checkpoint was a save-point
-save, followed by `rt freeze` and a fresh `rt reload`.
+- The DS start is a world-map save, so DS checkpoints are world-map saves.
+- DS T2 used one Mid Tonic, because the bag held only two Tonics.
+- DS-located restores used the Dorino Inn, because no DS save point was near.
+  SNES-located restores used the Shelter at the 0x95 save point.
+- DS battle heals used techs only. The DS battle Item menu is blank in these
+  saves.
+- Gold and bag counts that depend on the route were declared step by step.
 
-| Checkpoint | Test | Crono current / base / effective | Accessory |
+## Native controls
+
+Battle Mode was Wait on both platforms: the SNES settings bytes read
+`80 A0 01`, and the DS campaign recorded its Config. Battles ran from the
+campaigns' scripted drivers.
+
+| Test | SNES Crono (current / base / effective) | DS Crono (current / base / effective) |
+|---|---|---|
+| T1 equip | 239 / 262 / 327 | 116 / 247 / 308 |
+| T2 heal to full | 327, the second Tonic healed 38 | 308, the Mid Tonic healed 192 of 200 |
+| T3 remove at full | 262 / 262 / 262 | 247 / 247 / 247 |
+| T5 re-equip | 262 / 262 / 327 | 247 / 247 / 308 |
+| T6 full restore | 327 (Shelter) | 308 (Dorino Inn, 50 G) |
+| T7 level-up | 244 / 277 / 346 | 203 / 262 / 327 |
+| T8 no double application | 244 / 277 / 346 | 197 / 262 / 327 |
+| T4 remove below base | 244 / 277 / 277 | 197 / 262 / 262 |
+| Re-equip, then restore | 346 / 277 / 346 | 327 / 262 / 327 |
+
+In the T6 restores the other members filled to their own maxima. The menus
+showed the same current/effective pairs. Each equip preview showed the new
+maximum before the change was confirmed.
+
+T7 behaved differently in RAM on each platform:
+
+- **SNES.** Inside the battle the battle record's maximum was 327. After the
+  level-up result it was 277, and in the next battle 346.
+- **DS.** The battle record's maximum was 308 inside the levelling battle.
+  The record committed level 15, base 262 and effective 327 during reward
+  processing, as the contract predicted. Current HP was written later; after
+  the result screens it equalled the battle-end value, 87.
+
+All 29 played checkpoints match their declarations except one bag count
+(`prediction-check.json` in the block directory).
+
+## Conversions and returns
+
+All conversions used the `source_inventory` profiles, slot 1 on both
+platforms.
+
+| Route | Immediate load | After the restore | Removal |
 |---|---|---|---|
-| pre (after three battles) | — | 239 / 262 / 262 | Bandana |
-| equip | T1 | 239 / 262 / 327 | Silver Earring |
-| healed (two Tonics) | T2 | 327 / 262 / 327 | Silver Earring |
-| removed | T3 | 262 / 262 / 262 | Bandana |
-| reequip | T5 | 262 / 262 / 327 | Silver Earring |
-| restored (Shelter) | T6 | 327 / 262 / 327 | Silver Earring |
-| levelup (level 16) | T7 | 244 / 277 / 346 | Silver Earring |
-| post | T8 | 244 / 277 / 346 | Silver Earring |
-| removed-low | T4 | 244 / 277 / 277 | Bandana |
-| final (re-equip, Shelter) | R5, step 7 | 346 / 277 / 346 | Silver Earring |
+| SNES T1 → DS | 239 / 262 / 327 | 327 (inn) | 262 / 262 / 262 |
+| SNES T6 → DS | 327 / 262 / 327 | 327 (inn) | — |
+| DS T1 → SNES | 116 / 247 / 308 | 308 (Shelter) | 247 / 247 / 247 |
+| DS T6 → SNES | 308 / 247 / 308 | 308 (Shelter) | — |
+| Return to SNES (from SNES T1 → DS, after the inn) | 327 / 262 / 327 | — | 262 / 262 / 262 |
+| Return to DS (from DS T1 → SNES, after the Shelter) | 308 / 247 / 308 | — | 247 / 247 / 247 |
 
-The main menu showed the same current/effective pair at each step. The equip
-preview showed the boosted maximum before the change was confirmed.
+- **T9, converted parity.** This passed on all four direct routes. The
+  converter copies the effective-max field. In these native saves that field
+  equals silver(base), so each destination had effective = silver(base) before
+  and after the restore, and current equalled effective afterwards.
+- **Returns.** Each return's immediate save equals the same platform's native
+  restored save in every decoded Crono, Marle and Lucca field. Only gold and
+  the bag counts declared for the route differ:
+  - SNES gold is 4281 against 4331, because of the inn against the Shelter.
+  - DS gold is 7344 against 7294.
+  - Each removal equals the native removed save in all of Crono's HP fields.
+- **Sidecar.** The return to DS applied the sidecar of the direct DS→SNES
+  conversion, so the DS names came back full-width. It made eight
+  restorations.
+- **Offline checks.** The [transport cases](../../data/hp_accessory_transport_cases.json)
+  pin all six output hashes, and the checker reproduced each output byte for
+  byte.
 
-## Results against the contract
+## Failed predictions
 
-- **T1, equip.** Base was unchanged, effective went to 327, and current stayed
-  at 239. The Bandana went to the bag and the earring count fell to 0.
-- **T2, Tonics.** The first Tonic took Crono from 239 to 289. The second healed
-  only the remaining 38, stopping at 327.
-- **T3, removal at full.** Current was clamped from 327 to 262, a clamp of 65.
-- **T4, removal below base.** At 244 of base 277, current was unchanged.
-- **T5, re-equip.** Effective went back to 327. Current stayed at 262 until a
-  heal.
-- **T6, Shelter.** Crono was restored to 327. Marle went to 228 and Lucca to
-  250, each member's own maximum. After the level-up, a second Shelter
-  restored Crono to 346.
-- **T7, level-up.** Base grew by 15. The level-up left current at its
-  battle-end value of 244. After menu entry, and in the save, effective was 346.
-  - Inside the battle the battle-record maximum was 327.
-  - After the level-up result it was 277.
-  - In the next battle it was 346.
-- **T8, no double application.** Two menu cycles and one more battle left base
-  at 277 and effective at 346.
-- **T9, converted parity.** This test belongs to phase 2.
-
-All ten checkpoints match their declarations (`prediction-check.json` in the
-block directory).
-
-**Failed prediction.** The contract predicted that before the next menu entry
-the record field `+3F` would still hold the old effective value, 327. It held
-`05 04` (1029). The agent's own declaration had expected this, from earlier
-battles. Menu entry then wrote 346, and every saved `+3F` was correct.
+- **SNES `+3F` before the menu.** The contract predicted that `+3F` would
+  still hold the old effective value, 327. It held `05 04` (1029). The agent's
+  own declaration had expected a battle-time value. Menu entry wrote 346, and
+  every saved value was correct.
+- **Shelter on DS T6 → SNES.** The agent declared that one Shelter would be
+  consumed. Everyone was already at maximum, and the Shelter count stayed at 3.
+  No value changed. Whether the game refuses a Shelter that would restore
+  nothing was not tested further.
 
 ## Findings
 
-- **Battle writeback.** After every SNES battle, with or without the earring,
-  `+3F..+40` and `+3D` hold battle-time bytes until menu entry. RAM checks of
-  effective HP must be read after menu entry. Base `+05` was always restored to
-  the unboosted value.
+- **SNES battle writeback.** After every SNES battle, `+3D` and `+3F..+40` hold
+  battle-time bytes until menu entry. RAM checks of effective HP must be read
+  after menu entry.
+- **DS write order.** The DS level-up is committed before the battle-end current
+  HP is written. For a few hundred frames the record mixes the new maximum with
+  the pre-battle current.
 - **Current above base.** With the earring on, current HP may exceed base after
   battle. Only removing the earring clamps it.
-- **Save-point location.** Four of twelve loads differ only in location bytes
-  12–13 (12–14 for the start save):
-  - The saved value is the room-entry tuple (60, 2, 1). After loading, the live
-    value is the standing position (59, 10, 2).
-  - It happens only for saves made after the party re-entered 0x95. The other
-    seven saves were made without leaving the room after a load, and their
-    reloads are exact.
-  - As in the [campaign record](native-campaign-snes.md) and the early-arc
-    precedent, each of the four cases declares its own exact triples. They are
-    fixture-specific observations, not normalization rules. No masks or ranges
-    are used. The behavior remains an open finding.
+- **SNES save-point location.** Four SNES loads differ only in location bytes
+  12–13 (12–14 for the start save). Each of those saves was made after the party
+  re-entered 0x95.
+  - As in the campaign record and the early-arc precedent, each case declares
+    its own exact triples. They are fixture-specific observations, not
+    normalization rules, and they remain an open finding.
+- **Names from the SNES campaign.** The SNES campaign save names Crono `''`
+  and Lucca `'   ca'`, and the conversions carried those names unchanged.
+- **DS navigation in Denadoro.** In Denadoro 0x91 and 0x8E, the DS leader actor
+  read (255, 255), so `rt route` and `rt nav` stopped. The party walked out with
+  plain d-pad presses.
 
 ## Reloads
 
-The [reload manifest](../../data/hp_accessory_reload_cases.json) has 10
-normal-save reloads and 2 initial loads. The
-[report](../../data/hp_accessory_reload_validation.json) passes, and 116 of 120
-regions are exact. The other four are the location regions above, and each
-matches its case's declared triples.
+The [reload manifest](../../data/hp_accessory_reload_cases.json) has 38 cases.
+The [report](../../data/hp_accessory_reload_validation.json) passes, and 376 of
+398 regions are exact. The other regions match declared differences:
 
-## Phase-2 preparation
-
-An all-slot SNES writer template was built from the native equip save. An
-isolated session made ordinary saves to slots 2, 3 and 1 without moving. The
-slots hold counts 32, 33 and 34, and all three checksums are valid. The record
-holds the plan for when the DS earring save exists:
-
-- the DS native control;
-- SNES→DS and DS→SNES conversions of the T1 and T6 saves, each followed by a
-  Shelter, a save and a reload;
-- both actual game-written returns;
-- the eight DS character triples, copied from the KO-growth manifest.
+- The 18 DS character regions differ only by the eight reviewed triples,
+  copied from the KO-growth manifest.
+- The 4 SNES location regions match their per-case triples.
 
 ## Failed attempts
 
-- The first equip save used a token list missing one A. The overwrite dialog
-  was cancelled, `Save #` stayed 30, and the save was redone.
-- The first A on the item list never opened the party panel. A second A did.
+- **SNES equip save.** The first try used a token list missing one A, so no
+  save was written. The save was redone.
+- **SNES item menu.** The first A on the item list never opened the party
+  panel. A second A did.
+- **DS field menu.** X was ignored once during a fade. It was pressed again.
+- **DS T8 battles.** T8 was declared with one battle but fought three, all
+  without a level-up.
 
 ## Limits
 
-- One wearer, one Silver Earring, bases 262 and 277. The Gold Earring and
+- One wearer, one Silver Earring, bases 247 to 277. The Gold Earring and
   near-cap bases are not covered.
-- Shelter and Tonics only. No inn (F8/F9), Mid Tonic or Elixir was used.
-- SNES only. DS and converted behavior are phase 2.
+- SNES restores used Shelters and DS restores used the inn. Tonics and Mid
+  Tonics were the only healing items, with no Elixir.
+- Current HP after battles was not predicted.
+- Player-state profiles preserve destination progression, location, keys and
+  events. No new ownership follows from this block.
 - Raw saves, captures, screenshots and helpers remain ignored under
   `local-data/runtime-probe/hp-accessory-20261001/`.

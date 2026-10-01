@@ -301,6 +301,21 @@ def test_crossing_writes_exactly_counter_events_bike_key_locations_and_ds_copies
 
 
 @pytest.mark.parametrize("fmt", FORMATS)
+def test_a_crossing_whose_leg_lost_a_battle_passes_and_leaves_0x1ec_alone(
+    fmt: StoryFormat,
+) -> None:
+    """S0: the source's 0x1EC (last battle lost) neither rejects nor travels."""
+
+    plan, template = _return(fmt, _played(other(fmt), {0x1EC: 0x01}))
+
+    offset = EVENTS_OFFSET[fmt] + 0x1EC
+    assert not any(write.offset == offset for write in plan.writes)
+    assert any("story crossing, stage 2a" in warning for warning in plan.warnings)
+    output = _output_slot(write_checked(plan, template), fmt)
+    assert output[offset] == template.slot[offset] == 0
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
 def test_crossing_replaces_location_and_key_preservation_notes(fmt: StoryFormat) -> None:
     plan, _ = _return(fmt, _played(other(fmt)))
 

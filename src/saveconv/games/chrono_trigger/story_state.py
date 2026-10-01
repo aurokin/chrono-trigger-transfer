@@ -20,8 +20,9 @@ from saveconv.games.chrono_trigger.inventory_state import inspect_inventory
 type StoryFormat = Literal["snes-raw", "ds-raw"]
 
 EVENT_COUNT: Final[int] = 512
-# Battle-result scratch: never part of a story record, stored as 0.
-EXCLUDED_EVENTS: Final[frozenset[int]] = frozenset((0x1EE,))
+# Battle status and scratch, rewritten by every battle before any reader: 0x1EC (last battle
+# lost) and 0x1EE (battle-result scratch). Never part of a story record, stored as 0.
+EXCLUDED_EVENTS: Final[frozenset[int]] = frozenset((0x1EC, 0x1EE))
 # Field-save latch, song latch and prison countdown: 0 in every census world save.
 WORLD_SAVE_ZERO_EVENTS: Final[tuple[int, ...]] = (0x1CF, 0x1ED, 0x197)
 WORLD_MAP_IDS: Final[range] = range(0x1F0, 0x200)

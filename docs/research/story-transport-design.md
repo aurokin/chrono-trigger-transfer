@@ -317,7 +317,7 @@ The **story record** is:
 - on DS, the world working copies `0x2052..0x2055` and the mode bytes `0x204A`,
   `0x2050` and `0x2129`.
 
-It excludes `0x1EE`, the DS locals and the DS minimap, music and bestiary
+It excludes `0x1EE` and, since change S0 ([stage 2c plan](story-stage2c-plan.md#change-s0-exclude-0x1ec-separate-lands-before-2c)), `0x1EC` (last battle lost), the DS locals and the DS minimap, music and bestiary
 regions.
 
 **World-save test.** This is derived from 17 SNES and 16 DS world saves, with

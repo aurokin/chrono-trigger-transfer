@@ -84,12 +84,13 @@ def _ds_slot(
 
 
 def test_records_align_events_locations_roster_and_mapped_keys_across_platforms() -> None:
-    events = {0x000: 0x33, 0x054: 0x0D, 0x1EE: 0xC1}
+    events = {0x000: 0x33, 0x054: 0x0D, 0x1EC: 0x01, 0x1EE: 0xC1}
     snes_record = extract_story_record(_snes_slot(events=events), "snes-raw")
     ds_record = extract_story_record(_ds_slot(events=events), "ds-raw")
 
     assert snes_record.events == ds_record.events
-    assert snes_record.events[0x1EE] == 0  # battle scratch is excluded
+    # Battle status and scratch are excluded: last battle lost (0x1EC) and 0x1EE.
+    assert snes_record.events[0x1EC] == snes_record.events[0x1EE] == 0
     assert snes_record.locations == ds_record.locations
     assert snes_record.locations[0].map_id == 0x1F1
     assert snes_record.roster == ds_record.roster == _ROSTER
@@ -533,6 +534,29 @@ def test_delta_against_the_ancestor_is_empty_admissible_or_rejected() -> None:
     arris = _return_report(_snes_slot(events={0x000: 0x33, 0x0A4: 0x61}), origin, baseline)
     assert arris["verdict"] == "admissible"
     assert [item["admission"] for item in arris["events"]] == ["admitted"]
+
+
+def test_a_lost_battle_flag_is_neither_joined_nor_part_of_the_delta() -> None:
+    """S0: 0x1EC (last battle lost) is excluded, even from a sidecar written before the
+    exclusion whose ancestor still holds the raw byte."""
+
+    lost = {0x000: 0x33, 0x1EC: 0x01}
+    join = check_join(
+        extract_story_record(_snes_slot(events=lost), "snes-raw"),
+        extract_story_record(_ds_slot(events={0x000: 0x33}), "ds-raw"),
+        _TABLE,
+    )
+    assert (join["verdict"], join["history"]) == ("story_equivalent", [])
+
+    origin = _ds_slot()
+    baseline = _story(origin, _snes_slot(events={0x000: 0x33}))
+    raw_events = bytearray(baseline.ancestor["events"])
+    raw_events[0x1EC] = 0x01
+    old_sidecar = replace(baseline, ancestor={**baseline.ancestor, "events": bytes(raw_events)})
+    for story in (baseline, old_sidecar):
+        for source_events in (lost, {0x000: 0x33}):
+            delta = _return_report(_snes_slot(events=source_events), origin, story)
+            assert (delta["verdict"], delta["events"]) == ("no_change", [])
 
 
 def test_delta_reports_fork_counter_and_world_save_failures() -> None:

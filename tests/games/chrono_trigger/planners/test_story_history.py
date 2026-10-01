@@ -272,6 +272,53 @@ def test_delta_writes_exactly_the_admitted_bits_set_since_the_ancestor(
 
 
 @pytest.mark.parametrize("fmt", FORMATS)
+@pytest.mark.parametrize(("source_lost", "template_lost"), [(0x01, 0x00), (0x00, 0x01)])
+def test_a_lost_battle_flag_neither_blocks_nor_travels(
+    fmt: StoryFormat, source_lost: int, template_lost: int
+) -> None:
+    """S0: 0x1EC (last battle lost) is excluded from the anchor join and the return delta;
+    the template keeps its own byte."""
+
+    origin = save(fmt, TEMPLATE_SLOT, {0x1EC: template_lost})
+    ancestor = save(other(fmt), SOURCE_SLOT)
+    source = save(other(fmt), SOURCE_SLOT, {0x004: 0x10, 0x1EC: source_lost})
+
+    anchor = _plan(save(other(fmt), SOURCE_SLOT, {0x1EC: source_lost}), origin)
+    plan = _plan(source, origin, story_baseline(origin, ancestor))
+
+    assert not any(issue.severity == "error" for issue in anchor.issues)
+    assert NO_SIDECAR_WARNING in anchor.warnings
+    events = EVENTS_OFFSET[fmt]
+    assert _story_writes(plan) == [
+        ("canonical.progress.story_state.events[0x004]", events + 0x004, 0x10)
+    ]
+    output = write_checked(plan, origin)
+    offset = slot_base(fmt, TEMPLATE_SLOT) + events + 0x1EC
+    assert output[offset] == origin.raw[offset] == template_lost
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+def test_an_old_sidecar_with_a_raw_lost_battle_flag_yields_no_delta_there(
+    fmt: StoryFormat,
+) -> None:
+    """S0: sidecars written before the exclusion recorded the raw 0x1EC in the ancestor."""
+
+    origin = save(fmt, TEMPLATE_SLOT)
+    baseline = story_baseline(origin, save(other(fmt), SOURCE_SLOT))
+    raw_events = bytearray(baseline.ancestor["events"])
+    raw_events[0x1EC] = 0x01
+    old = replace(baseline, ancestor={**baseline.ancestor, "events": bytes(raw_events)})
+
+    plan = _plan(save(other(fmt), SOURCE_SLOT, {0x004: 0x10}), origin, old)
+
+    events = EVENTS_OFFSET[fmt]
+    assert _story_writes(plan) == [
+        ("canonical.progress.story_state.events[0x004]", events + 0x004, 0x10)
+    ]
+    write_checked(plan, origin)
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
 def test_delta_carries_the_chest_bit_with_the_source_bag(fmt: StoryFormat) -> None:
     """The chest item arrives in the bag and the chest arrives opened: no second award."""
 

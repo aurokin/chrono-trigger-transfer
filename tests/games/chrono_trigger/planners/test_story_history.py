@@ -9,6 +9,19 @@ from pathlib import Path
 from typing import Any
 
 import pytest
+from story_saves import (
+    FORMATS,
+    SOURCE_SLOT,
+    TEMPLATE_SLOT,
+    Save,
+    assert_rejected,
+    other,
+    save,
+    slot_base,
+    story_baseline,
+    story_error,
+    write_checked,
+)
 
 from saveconv.cli import main
 from saveconv.core.plans.conversion_plan import ConversionPlan
@@ -26,7 +39,6 @@ from saveconv.core.sidecars.document import (
     sidecar_path_for,
 )
 from saveconv.games.chrono_trigger.adapters import ds, snes
-from saveconv.games.chrono_trigger.checkpoint_state import CATHEDRAL_CHECKPOINT_LAYOUTS
 from saveconv.games.chrono_trigger.inventory_state import inspect_inventory
 from saveconv.games.chrono_trigger.planners.ds_to_snes import build_ds_to_snes_plan
 from saveconv.games.chrono_trigger.planners.profiled import build_profiled_plan
@@ -34,141 +46,17 @@ from saveconv.games.chrono_trigger.planners.story_history import (
     NO_SIDECAR_WARNING,
     apply_story_history,
 )
-from saveconv.games.chrono_trigger.story_report import build_story_export
 from saveconv.games.chrono_trigger.story_state import EVENTS_OFFSET, StoryFormat
-from saveconv.games.chrono_trigger.writers.ds_slot_writer import DsSlotWriter, DsSlotWriterError
-from saveconv.games.chrono_trigger.writers.snes_slot_writer import (
-    SnesSlotWriter,
-    SnesSlotWriterError,
-)
-
-_FORMATS: tuple[StoryFormat, ...] = ("ds-raw", "snes-raw")
-_ROSTER = bytes.fromhex("00 02 01 84 81 80 80 80 80")
-_COUNTER = {0x000: 0x21}
-_SOURCE_SLOT, _TEMPLATE_SLOT = 0, 2
-
-
-class _Save:
-    """One checksum-valid synthetic save, its decoded IR and the selected slot's bytes."""
-
-    fmt: StoryFormat
-
-    def __init__(self, raw: bytes, fmt: StoryFormat, slot: int) -> None:
-        if fmt == "ds-raw":
-            for index in range(3):
-                raw = ds.write_ds_slot_checksum(raw, index)
-            ds_adapter = ds.DsSaveAdapter()
-            self.ir = ds_adapter.extract_ir(ds_adapter.parse(raw), slot)
-            self.slot = ds.extract_slots(raw)[slot].data
-        else:
-            raw = snes.write_snes_checksums(raw)
-            snes_adapter = snes.SnesSaveAdapter()
-            self.ir = snes_adapter.extract_ir(snes_adapter.parse(raw), slot)
-            self.slot = snes.extract_slots(raw)[slot].data
-        self.raw = raw
-        self.fmt = fmt
-
-
-def _other(fmt: StoryFormat) -> StoryFormat:
-    return "snes-raw" if fmt == "ds-raw" else "ds-raw"
-
-
-def _slot_base(fmt: StoryFormat, slot: int) -> int:
-    return (ds.SLOT_BASE if fmt == "ds-raw" else 0) + slot * CATHEDRAL_CHECKPOINT_LAYOUTS[fmt].size
-
-
-def _slot_data(
-    fmt: StoryFormat,
-    *,
-    events: dict[int, int],
-    map_id: int,
-    roster: bytes,
-    joined: int,
-    key_count: int,
-    entrance_x8: int | None,
-    tonics: int,
-) -> bytearray:
-    """A world save at (35,26) that passes the complete player-state plan (cf. test_cat_candy)."""
-
-    layout = CATHEDRAL_CHECKPOINT_LAYOUTS[fmt]
-    data = bytearray([0xA5]) * layout.size
-    for start, end in layout.variable_ranges:
-        data[start:end] = bytes(end - start)
-    for index in range(7):
-        char = layout.character_base + index * layout.character_stride
-        for start, end in layout.character_ranges:
-            data[char + start : char + end] = bytes(end - start)
-        level, exp, next_exp, width = (
-            (0x19, 0x1C, 0x3A, 4) if fmt == "ds-raw" else (0x12, 0x13, 0x2B, 3)
-        )
-        data[char + level] = 5
-        data[char + exp : char + exp + width] = (240).to_bytes(width, "little")
-        data[char + next_exp : char + next_exp + 2] = (160).to_bytes(2, "little")
-    names, stride, name_width = (0xC98, 16, 10) if fmt == "ds-raw" else (0x5B0, 6, 6)
-    for index in range(8):
-        encoded = b"Hero" + bytes(6) if fmt == "ds-raw" else snes.encode_snes_name("Hero")
-        data[names + index * stride : names + index * stride + name_width] = encoded
-    bag_start, bag_end = (0x6FC, 0xC68) if fmt == "ds-raw" else (0, 0x200)
-    data[bag_start:bag_end] = bytes(bag_end - bag_start)
-    if fmt == "ds-raw":
-        data[0xBB4:0xBB8] = bytes((7, 0x50, key_count, 0))
-        if tonics:
-            data[0xB08:0xB0C] = bytes((0x01, 0x40, tonics, 0))  # DS 0x4001 = SNES 0xBD
-        data[0x2052:0x2054] = (35 * 8 if entrance_x8 is None else entrance_x8).to_bytes(2, "little")
-        data[0x2054:0x2056] = (26 * 8).to_bytes(2, "little")
-        data[0x204A], data[0x2050], data[0x2129] = 5, 0, 0
-    else:
-        data[0], data[0x100] = 0xD6, key_count
-        if tonics:
-            data[1], data[0x101] = 0xBD, tonics
-    data[layout.story : layout.story + 512] = bytes(512)
-    for index, value in (_COUNTER | events).items():
-        data[layout.story + index] = value
-    data[layout.map_id : layout.map_id + 4] = bytes((map_id & 0xFF, map_id >> 8, 35, 26))
-    data[layout.roster : layout.roster + 9] = roster
-    data[layout.joined] = joined
-    return data
-
-
-def _save(
-    fmt: StoryFormat,
-    slot: int,
-    events: dict[int, int] | None = None,
-    *,
-    map_id: int = 0x1F1,
-    roster: bytes = _ROSTER,
-    joined: int = 0xE8,
-    key_count: int = 1,
-    entrance_x8: int | None = None,
-    tonics: int = 0,
-) -> _Save:
-    raw = bytearray([0xA5]) * (ds.MIN_FILE_SIZE if fmt == "ds-raw" else snes.FILE_SIZE)
-    base = _slot_base(fmt, slot)
-    data = _slot_data(
-        fmt,
-        events=events or {},
-        map_id=map_id,
-        roster=roster,
-        joined=joined,
-        key_count=key_count,
-        entrance_x8=entrance_x8,
-        tonics=tonics,
-    )
-    raw[base : base + len(data)] = data
-    if fmt == "ds-raw":
-        raw[4 : 4 + len(ds.FILE_HEADER_MARKER_BYTES)] = ds.FILE_HEADER_MARKER_BYTES
-    return _Save(bytes(raw), fmt, slot)
-
 
 _SWAPPED = bytes.fromhex("00 01 02 84 81 80 80 80 80")
 # Story-record changes a played source may carry; each one leaves the stage 1a scope.
-_VARIANTS: dict[str, Callable[[StoryFormat, int], _Save]] = {
-    "counter": lambda fmt, slot: _save(fmt, slot, {0x000: 0x27}),
-    "roster": lambda fmt, slot: _save(fmt, slot, roster=_SWAPPED),
-    "joined": lambda fmt, slot: _save(fmt, slot, joined=0xEC),
-    "keys": lambda fmt, slot: _save(fmt, slot, key_count=2),
-    "primary_map": lambda fmt, slot: _save(fmt, slot, map_id=0x1F2),
-    "story_event": lambda fmt, slot: _save(fmt, slot, {0x0A4: 0x61}),
+_VARIANTS: dict[str, Callable[[StoryFormat, int], Save]] = {
+    "counter": lambda fmt, slot: save(fmt, slot, {0x000: 0x27}),
+    "roster": lambda fmt, slot: save(fmt, slot, roster=_SWAPPED),
+    "joined": lambda fmt, slot: save(fmt, slot, joined=0xEC),
+    "keys": lambda fmt, slot: save(fmt, slot, key_count=2),
+    "primary_map": lambda fmt, slot: save(fmt, slot, map_id=0x1F2),
+    "story_event": lambda fmt, slot: save(fmt, slot, {0x0A4: 0x61}),
 }
 
 
@@ -189,8 +77,8 @@ def _plain_profile(fmt: StoryFormat) -> CapabilityProfile:
 
 
 def _plan(
-    source: _Save,
-    template: _Save,
+    source: Save,
+    template: Save,
     baseline: SidecarStory | UnreadableSidecarStory | None = None,
     profile: CapabilityProfile | None = None,
 ) -> ConversionPlan:
@@ -199,9 +87,9 @@ def _plan(
     build = build_profiled_plan if fmt == "ds-raw" else build_ds_to_snes_plan
     ordinary = build(
         source=source.ir,
-        source_slot=_SOURCE_SLOT,
+        source_slot=SOURCE_SLOT,
         target=template.ir,
-        target_slot=_TEMPLATE_SLOT,
+        target_slot=TEMPLATE_SLOT,
         profile=profile,
         policy=compatible_policy(),
     )
@@ -217,66 +105,6 @@ def _plan(
     )
 
 
-def _baseline(
-    origin: _Save,
-    ancestor: _Save,
-    profile_id: str | None = "chrono_trigger.x.story_history_experimental",
-) -> SidecarStory:
-    """The sidecar story a story_history hop from ``origin`` to ``ancestor`` would write."""
-
-    story = build_story_export(
-        source_slot=origin.slot,
-        source_format=origin.fmt,
-        output_slot=ancestor.slot,
-        output_format=ancestor.fmt,
-        profile_id="unused",
-    )
-    return replace(story, profile_id=profile_id)
-
-
-def _reasons(plan: ConversionPlan) -> str:
-    issues = [i for i in plan.issues if i.field_group == "story_history" and i.severity == "error"]
-    assert len(issues) == 1
-    assert [b.reason for b in plan.blocked_field_groups if b.group == "story_history"] == [
-        issues[0].message
-    ]
-    return issues[0].message
-
-
-def _assert_rejected(plan: ConversionPlan, template: _Save, *expected: str) -> None:
-    message = _reasons(plan)
-    for reason in expected:
-        assert reason in message
-    assert not any(write.planner == "story_history" for write in plan.writes)
-    if template.fmt == "ds-raw":
-        with pytest.raises(DsSlotWriterError, match="error-level"):
-            DsSlotWriter().apply_plan(template.raw, plan)
-    else:
-        with pytest.raises(SnesSlotWriterError, match="error-level"):
-            SnesSlotWriter().apply_plan(template.raw, plan)
-
-
-def _write(plan: ConversionPlan, template: _Save) -> bytes:
-    """Apply the plan and check that only declared bytes and the checksum changed."""
-
-    assert not any(issue.severity == "error" for issue in plan.issues)
-    base = _slot_base(template.fmt, _TEMPLATE_SLOT)
-    if template.fmt == "ds-raw":
-        output = DsSlotWriter().apply_plan(template.raw, plan)
-        allowed = set(range(base, base + ds.CHECKSUM_SIZE))
-    else:
-        output = SnesSlotWriter().apply_plan(template.raw, plan)
-        allowed = set(range(0x1FF4, 0x1FF6))
-    for write in plan.writes:
-        allowed.update(range(base + write.offset, base + write.offset + write.length))
-    assert all(
-        a == b
-        for i, (a, b) in enumerate(zip(template.raw, output, strict=True))
-        if i not in allowed
-    )
-    return output
-
-
 def _story_writes(plan: ConversionPlan) -> list[tuple[str, int, object]]:
     return [
         (write.field, write.offset, write.value_preview)
@@ -288,7 +116,7 @@ def _story_writes(plan: ConversionPlan) -> list[tuple[str, int, object]]:
 # Anchor (first hop): no sidecar, no story writes.
 
 
-@pytest.mark.parametrize("fmt", _FORMATS)
+@pytest.mark.parametrize("fmt", FORMATS)
 @pytest.mark.parametrize(
     ("source_events", "template_events"),
     [
@@ -301,18 +129,18 @@ def _story_writes(plan: ConversionPlan) -> list[tuple[str, int, object]]:
 def test_anchor_passes_with_no_story_writes_and_the_first_hop_warning(
     fmt: StoryFormat, source_events: dict[int, int], template_events: dict[int, int]
 ) -> None:
-    template = _save(fmt, _TEMPLATE_SLOT, template_events)
-    plan = _plan(_save(_other(fmt), _SOURCE_SLOT, source_events), template)
+    template = save(fmt, TEMPLATE_SLOT, template_events)
+    plan = _plan(save(other(fmt), SOURCE_SLOT, source_events), template)
 
     assert _story_writes(plan) == []
     assert "story_history" not in plan.owned_field_groups
     assert NO_SIDECAR_WARNING in plan.warnings
-    output = _write(plan, template)
-    base = _slot_base(fmt, _TEMPLATE_SLOT) + EVENTS_OFFSET[fmt]
+    output = write_checked(plan, template)
+    base = slot_base(fmt, TEMPLATE_SLOT) + EVENTS_OFFSET[fmt]
     assert output[base : base + 512] == template.raw[base : base + 512]
 
 
-@pytest.mark.parametrize("fmt", _FORMATS)
+@pytest.mark.parametrize("fmt", FORMATS)
 @pytest.mark.parametrize(
     ("source_events", "template_events", "expected"),
     [
@@ -339,15 +167,15 @@ def test_anchor_rejects_any_pickup_or_admitted_flag_difference(
     template_events: dict[int, int],
     expected: list[str],
 ) -> None:
-    template = _save(fmt, _TEMPLATE_SLOT, template_events)
-    plan = _plan(_save(_other(fmt), _SOURCE_SLOT, source_events), template)
+    template = save(fmt, TEMPLATE_SLOT, template_events)
+    plan = _plan(save(other(fmt), SOURCE_SLOT, source_events), template)
 
-    _assert_rejected(plan, template, *expected)
-    assert "supply its story sidecar" in _reasons(plan)
+    assert_rejected(plan, template, *expected)
+    assert "supply its story sidecar" in story_error(plan)
     assert NO_SIDECAR_WARNING not in plan.warnings
 
 
-@pytest.mark.parametrize("fmt", _FORMATS)
+@pytest.mark.parametrize("fmt", FORMATS)
 @pytest.mark.parametrize(
     ("variant", "expected"),
     [
@@ -360,24 +188,22 @@ def test_anchor_rejects_any_pickup_or_admitted_flag_difference(
 def test_anchor_rejects_a_pair_that_is_not_story_equivalent(
     fmt: StoryFormat, variant: str, expected: str
 ) -> None:
-    template = _save(fmt, _TEMPLATE_SLOT)
-    source = _VARIANTS[variant](_other(fmt), _SOURCE_SLOT)
+    template = save(fmt, TEMPLATE_SLOT)
+    source = _VARIANTS[variant](other(fmt), SOURCE_SLOT)
 
-    _assert_rejected(_plan(source, template), template, f"not a first-hop pair: {expected}")
+    assert_rejected(_plan(source, template), template, f"not a first-hop pair: {expected}")
 
 
-@pytest.mark.parametrize("fmt", _FORMATS)
+@pytest.mark.parametrize("fmt", FORMATS)
 @pytest.mark.parametrize("role", ["source", "template"])
 def test_anchor_rejects_a_field_save_on_either_side(fmt: StoryFormat, role: str) -> None:
-    def make(save_fmt: StoryFormat, slot: int, field: bool) -> _Save:
-        return (
-            _save(save_fmt, slot, {0x1CF: 0x80}, map_id=0x01D) if field else _save(save_fmt, slot)
-        )
+    def make(save_fmt: StoryFormat, slot: int, field: bool) -> Save:
+        return save(save_fmt, slot, {0x1CF: 0x80}, map_id=0x01D) if field else save(save_fmt, slot)
 
-    source = make(_other(fmt), _SOURCE_SLOT, role == "source")
-    template = make(fmt, _TEMPLATE_SLOT, role == "template")
+    source = make(other(fmt), SOURCE_SLOT, role == "source")
+    template = make(fmt, TEMPLATE_SLOT, role == "template")
 
-    _assert_rejected(
+    assert_rejected(
         _plan(source, template),
         template,
         f"{role} fails the world-save test: primary map 0x01D is not a world map (0x1F0..0x1FF); "
@@ -393,18 +219,18 @@ def _return(
     played: dict[int, int],
     *,
     base_events: dict[int, int] | None = None,
-    template: _Save | None = None,
-) -> tuple[ConversionPlan, _Save]:
+    template: Save | None = None,
+) -> tuple[ConversionPlan, Save]:
     """Return into ``fmt``: origin = template, ancestor = the export, source = played export."""
 
-    origin = _save(fmt, _TEMPLATE_SLOT, base_events)
-    ancestor = _save(_other(fmt), _SOURCE_SLOT, base_events)
-    source = _save(_other(fmt), _SOURCE_SLOT, (base_events or {}) | played)
+    origin = save(fmt, TEMPLATE_SLOT, base_events)
+    ancestor = save(other(fmt), SOURCE_SLOT, base_events)
+    source = save(other(fmt), SOURCE_SLOT, (base_events or {}) | played)
     template = template or origin
-    return _plan(source, template, _baseline(origin, ancestor)), template
+    return _plan(source, template, story_baseline(origin, ancestor)), template
 
 
-@pytest.mark.parametrize("fmt", _FORMATS)
+@pytest.mark.parametrize("fmt", FORMATS)
 @pytest.mark.parametrize(
     ("base_events", "played", "expected"),
     [
@@ -438,25 +264,25 @@ def test_delta_writes_exactly_the_admitted_bits_set_since_the_ancestor(
         f.field == "canonical.progress.story_state.other_flags"
         for f in plan.preserved_target_features
     )
-    output = _write(plan, template)
-    base = _slot_base(fmt, _TEMPLATE_SLOT) + events
+    output = write_checked(plan, template)
+    base = slot_base(fmt, TEMPLATE_SLOT) + events
     written = dict(expected)
     for index in range(512):
         assert output[base + index] == written.get(index, template.raw[base + index])
 
 
-@pytest.mark.parametrize("fmt", _FORMATS)
+@pytest.mark.parametrize("fmt", FORMATS)
 def test_delta_carries_the_chest_bit_with_the_source_bag(fmt: StoryFormat) -> None:
     """The chest item arrives in the bag and the chest arrives opened: no second award."""
 
-    origin = _save(fmt, _TEMPLATE_SLOT)
-    ancestor = _save(_other(fmt), _SOURCE_SLOT)
-    source = _save(_other(fmt), _SOURCE_SLOT, {0x004: 0x10}, tonics=3)
+    origin = save(fmt, TEMPLATE_SLOT)
+    ancestor = save(other(fmt), SOURCE_SLOT)
+    source = save(other(fmt), SOURCE_SLOT, {0x004: 0x10}, tonics=3)
 
-    output = _write(_plan(source, origin, _baseline(origin, ancestor)), origin)
+    output = write_checked(_plan(source, origin, story_baseline(origin, ancestor)), origin)
 
     slots = ds.extract_slots(output) if fmt == "ds-raw" else snes.extract_slots(output)
-    slot = slots[_TEMPLATE_SLOT].data
+    slot = slots[TEMPLATE_SLOT].data
     bag = inspect_inventory(slot, fmt)
     # Ordinary IDs read as the common SNES ID (0xBD) on both platforms.
     assert [(item["item_id"], item["count"]) for item in bag["ordinary"]] == [(0xBD, 3)]
@@ -464,16 +290,16 @@ def test_delta_carries_the_chest_bit_with_the_source_bag(fmt: StoryFormat) -> No
     assert slot[EVENTS_OFFSET[fmt] + 0x004] == 0x10
 
 
-@pytest.mark.parametrize("fmt", _FORMATS)
+@pytest.mark.parametrize("fmt", FORMATS)
 def test_story_history_requires_complete_source_exact_inventory_writes(fmt: StoryFormat) -> None:
-    template = _save(fmt, _TEMPLATE_SLOT)
-    source = _save(_other(fmt), _SOURCE_SLOT)
+    template = save(fmt, TEMPLATE_SLOT)
+    source = save(other(fmt), SOURCE_SLOT)
     build = build_profiled_plan if fmt == "ds-raw" else build_ds_to_snes_plan
     ordinary = build(
         source=source.ir,
-        source_slot=_SOURCE_SLOT,
+        source_slot=SOURCE_SLOT,
         target=template.ir,
-        target_slot=_TEMPLATE_SLOT,
+        target_slot=TEMPLATE_SLOT,
         profile=_story_profile(fmt),
         policy=compatible_policy(),
     )
@@ -491,34 +317,34 @@ def test_story_history_requires_complete_source_exact_inventory_writes(fmt: Stor
         profile=_story_profile(fmt),
     )
 
-    _assert_rejected(rejected, template, "History transport requires complete ordinary inventory")
+    assert_rejected(rejected, template, "History transport requires complete ordinary inventory")
 
 
-@pytest.mark.parametrize("fmt", _FORMATS)
+@pytest.mark.parametrize("fmt", FORMATS)
 def test_delta_rejects_an_ancestor_with_unknown_keys(fmt: StoryFormat) -> None:
-    origin = _save(fmt, _TEMPLATE_SLOT)
-    ancestor = _save(_other(fmt), _SOURCE_SLOT)
-    baseline = _baseline(origin, ancestor)
+    origin = save(fmt, TEMPLATE_SLOT)
+    ancestor = save(other(fmt), SOURCE_SLOT)
+    baseline = story_baseline(origin, ancestor)
     broken = replace(baseline, ancestor={**baseline.ancestor, "inventory_errors": b"bad bag"})
 
-    plan = _plan(_save(_other(fmt), _SOURCE_SLOT), origin, broken)
+    plan = _plan(save(other(fmt), SOURCE_SLOT), origin, broken)
 
-    _assert_rejected(plan, origin, "ancestor keys are unknown: bad bag")
+    assert_rejected(plan, origin, "ancestor keys are unknown: bad bag")
 
 
-@pytest.mark.parametrize("fmt", _FORMATS)
+@pytest.mark.parametrize("fmt", FORMATS)
 def test_non_story_return_from_a_story_hop_warns_about_uncarried_pickups(
     fmt: StoryFormat,
 ) -> None:
     """Other profiles keep every write; only a warning names the chest left closed."""
 
-    origin = _save(fmt, _TEMPLATE_SLOT)
-    ancestor = _save(_other(fmt), _SOURCE_SLOT)
-    source = _save(_other(fmt), _SOURCE_SLOT, {0x004: 0x10})
+    origin = save(fmt, TEMPLATE_SLOT)
+    ancestor = save(other(fmt), SOURCE_SLOT)
+    source = save(other(fmt), SOURCE_SLOT, {0x004: 0x10})
     profile = _plain_profile(fmt)
     ordinary = _plan(source, origin, profile=profile)
 
-    def warned(baseline: SidecarStory | None, played: _Save = source) -> ConversionPlan:
+    def warned(baseline: SidecarStory | None, played: Save = source) -> ConversionPlan:
         return apply_story_history(
             ordinary,
             source_slot=played.slot,
@@ -530,35 +356,37 @@ def test_non_story_return_from_a_story_hop_warns_about_uncarried_pickups(
             profile=profile,
         )
 
-    plan = warned(_baseline(origin, ancestor))
+    plan = warned(story_baseline(origin, ancestor))
     assert plan.writes == ordinary.writes
     (issue,) = (i for i in plan.issues if i.field_group == "story_history")
     assert issue.severity == "warning"
     assert "pickup or flag bits 0x004&10 stay as in the template" in issue.message
     assert "Return with the matching story profile" in issue.message
-    assert warned(_baseline(origin, ancestor, "chrono_trigger.ds.source_inventory")) == ordinary
+    assert (
+        warned(story_baseline(origin, ancestor, "chrono_trigger.ds.source_inventory")) == ordinary
+    )
     assert warned(None) == ordinary
-    assert warned(_baseline(origin, ancestor), played=ancestor) == ordinary
+    assert warned(story_baseline(origin, ancestor), played=ancestor) == ordinary
 
 
-@pytest.mark.parametrize("fmt", _FORMATS)
+@pytest.mark.parametrize("fmt", FORMATS)
 def test_delta_keeps_template_history_and_location_outside_the_admitted_bits(
     fmt: StoryFormat,
 ) -> None:
     """The source's own inn/fair bytes and the template's other bits are never copied."""
 
-    origin = _save(fmt, _TEMPLATE_SLOT, {0x004: 0x02, 0x054: 0x0E})
-    ancestor = _save(_other(fmt), _SOURCE_SLOT, {0x004: 0x02, 0x054: 0x0D})
-    source = _save(_other(fmt), _SOURCE_SLOT, {0x004: 0x12, 0x054: 0x0D})
+    origin = save(fmt, TEMPLATE_SLOT, {0x004: 0x02, 0x054: 0x0E})
+    ancestor = save(other(fmt), SOURCE_SLOT, {0x004: 0x02, 0x054: 0x0D})
+    source = save(other(fmt), SOURCE_SLOT, {0x004: 0x12, 0x054: 0x0D})
 
-    plan = _plan(source, origin, _baseline(origin, ancestor))
+    plan = _plan(source, origin, story_baseline(origin, ancestor))
 
     assert _story_writes(plan) == [
         ("canonical.progress.story_state.events[0x004]", EVENTS_OFFSET[fmt] + 0x004, 0x12)
     ]
 
 
-@pytest.mark.parametrize("fmt", _FORMATS)
+@pytest.mark.parametrize("fmt", FORMATS)
 @pytest.mark.parametrize(
     ("profile_id", "expected"),
     [
@@ -572,37 +400,37 @@ def test_delta_keeps_template_history_and_location_outside_the_admitted_bits(
 def test_delta_requires_a_sidecar_from_a_story_history_hop(
     fmt: StoryFormat, profile_id: str | None, expected: str
 ) -> None:
-    origin = _save(fmt, _TEMPLATE_SLOT)
-    ancestor = _save(_other(fmt), _SOURCE_SLOT)
-    source = _save(_other(fmt), _SOURCE_SLOT, {0x004: 0x10})
+    origin = save(fmt, TEMPLATE_SLOT)
+    ancestor = save(other(fmt), SOURCE_SLOT)
+    source = save(other(fmt), SOURCE_SLOT, {0x004: 0x10})
 
-    plan = _plan(source, origin, _baseline(origin, ancestor, profile_id))
+    plan = _plan(source, origin, story_baseline(origin, ancestor, profile_id))
 
-    _assert_rejected(plan, origin, expected)
+    assert_rejected(plan, origin, expected)
 
 
-@pytest.mark.parametrize("fmt", _FORMATS)
+@pytest.mark.parametrize("fmt", FORMATS)
 def test_delta_rejects_an_unreadable_or_foreign_platform_ancestor(fmt: StoryFormat) -> None:
-    origin = _save(fmt, _TEMPLATE_SLOT)
-    source = _save(_other(fmt), _SOURCE_SLOT)
+    origin = save(fmt, TEMPLATE_SLOT)
+    source = save(other(fmt), SOURCE_SLOT)
 
     unreadable = _plan(source, origin, UnreadableSidecarStory("bad story"))
-    _assert_rejected(unreadable, origin, "story ancestor unreadable: bad story")
+    assert_rejected(unreadable, origin, "story ancestor unreadable: bad story")
     # D1: an ancestor recorded on the template's platform cannot describe this source.
-    wrong_platform = _plan(source, origin, _baseline(source, origin))
-    _assert_rejected(wrong_platform, origin, "story ancestor does not match the source platform")
+    wrong_platform = _plan(source, origin, story_baseline(source, origin))
+    assert_rejected(wrong_platform, origin, "story ancestor does not match the source platform")
 
 
-@pytest.mark.parametrize("fmt", _FORMATS)
+@pytest.mark.parametrize("fmt", FORMATS)
 def test_delta_rejects_a_forked_template(fmt: StoryFormat) -> None:
-    forked = _save(fmt, _TEMPLATE_SLOT, {0x0A4: 0x61})
+    forked = save(fmt, TEMPLATE_SLOT, {0x0A4: 0x61})
 
     plan, template = _return(fmt, {0x004: 0x10}, template=forked)
 
-    _assert_rejected(plan, template, "template differs from the recorded origin (fork)")
+    assert_rejected(plan, template, "template differs from the recorded origin (fork)")
 
 
-@pytest.mark.parametrize("fmt", _FORMATS)
+@pytest.mark.parametrize("fmt", FORMATS)
 @pytest.mark.parametrize(
     ("variant", "expected"),
     [
@@ -617,27 +445,27 @@ def test_delta_rejects_a_forked_template(fmt: StoryFormat) -> None:
 def test_delta_rejects_changes_outside_stage_1a(
     fmt: StoryFormat, variant: str, expected: str
 ) -> None:
-    origin = _save(fmt, _TEMPLATE_SLOT)
-    ancestor = _save(_other(fmt), _SOURCE_SLOT)
-    source = _VARIANTS[variant](_other(fmt), _SOURCE_SLOT)
+    origin = save(fmt, TEMPLATE_SLOT)
+    ancestor = save(other(fmt), SOURCE_SLOT)
+    source = _VARIANTS[variant](other(fmt), SOURCE_SLOT)
 
-    _assert_rejected(_plan(source, origin, _baseline(origin, ancestor)), origin, expected)
+    assert_rejected(_plan(source, origin, story_baseline(origin, ancestor)), origin, expected)
 
 
-@pytest.mark.parametrize("fmt", _FORMATS)
+@pytest.mark.parametrize("fmt", FORMATS)
 def test_delta_rejects_a_template_ahead_of_the_ancestor(fmt: StoryFormat) -> None:
-    origin = _save(fmt, _TEMPLATE_SLOT, {0x004: 0x10, 0x144: 0x20})
-    ancestor = _save(_other(fmt), _SOURCE_SLOT)
-    source = _save(_other(fmt), _SOURCE_SLOT, {0x01B: 0x01})
+    origin = save(fmt, TEMPLATE_SLOT, {0x004: 0x10, 0x144: 0x20})
+    ancestor = save(other(fmt), SOURCE_SLOT)
+    source = save(other(fmt), SOURCE_SLOT, {0x01B: 0x01})
 
-    plan = _plan(source, origin, _baseline(origin, ancestor))
+    plan = _plan(source, origin, story_baseline(origin, ancestor))
 
-    _assert_rejected(
+    assert_rejected(
         plan, origin, "template and ancestor disagree at pickup or flag bits 0x004&10, 0x144&20"
     )
 
 
-@pytest.mark.parametrize("fmt", _FORMATS)
+@pytest.mark.parametrize("fmt", FORMATS)
 @pytest.mark.parametrize(
     ("played", "expected"),
     [
@@ -652,69 +480,69 @@ def test_delta_rejects_unadmitted_changes(
 ) -> None:
     plan, template = _return(fmt, played | {0x004: 0x10})
 
-    _assert_rejected(plan, template, expected)
+    assert_rejected(plan, template, expected)
 
 
-@pytest.mark.parametrize("fmt", _FORMATS)
+@pytest.mark.parametrize("fmt", FORMATS)
 def test_cleared_admitted_bit_rejects_in_both_modes(fmt: StoryFormat) -> None:
     """Finding 9: the converter never clears a pickup or flag bit."""
 
-    template = _save(fmt, _TEMPLATE_SLOT, {0x004: 0x10})
-    anchor = _plan(_save(_other(fmt), _SOURCE_SLOT), template)
-    _assert_rejected(anchor, template, "template holds pickups the source lacks: 0x004&10")
+    template = save(fmt, TEMPLATE_SLOT, {0x004: 0x10})
+    anchor = _plan(save(other(fmt), SOURCE_SLOT), template)
+    assert_rejected(anchor, template, "template holds pickups the source lacks: 0x004&10")
 
     delta, origin = _return(fmt, {0x004: 0x00, 0x144: 0x00}, base_events={0x004: 0x10, 0x144: 0x08})
-    _assert_rejected(delta, origin, "pickup or flag cleared: 0x004&10, 0x144&08")
+    assert_rejected(delta, origin, "pickup or flag cleared: 0x004&10, 0x144&08")
 
 
-@pytest.mark.parametrize("fmt", _FORMATS)
+@pytest.mark.parametrize("fmt", FORMATS)
 def test_delta_rejects_a_field_save_source_and_a_ds_world_copy_mismatch(fmt: StoryFormat) -> None:
-    origin = _save(fmt, _TEMPLATE_SLOT)
-    ancestor = _save(_other(fmt), _SOURCE_SLOT)
-    field = _save(_other(fmt), _SOURCE_SLOT, {0x1CF: 0x80})
+    origin = save(fmt, TEMPLATE_SLOT)
+    ancestor = save(other(fmt), SOURCE_SLOT)
+    field = save(other(fmt), SOURCE_SLOT, {0x1CF: 0x80})
 
-    _assert_rejected(
-        _plan(field, origin, _baseline(origin, ancestor)),
+    assert_rejected(
+        _plan(field, origin, story_baseline(origin, ancestor)),
         origin,
         "source fails the world-save test: event 0x1CF is 0x80, not 0",
     )
     ds_side = "template" if fmt == "ds-raw" else "source"
-    stale = _save("ds-raw", _TEMPLATE_SLOT if fmt == "ds-raw" else _SOURCE_SLOT, entrance_x8=8)
+    stale = save("ds-raw", TEMPLATE_SLOT if fmt == "ds-raw" else SOURCE_SLOT, entrance_x8=8)
     template, source = (stale, ancestor) if fmt == "ds-raw" else (origin, stale)
-    _assert_rejected(
-        _plan(source, template, _baseline(origin, ancestor)),
+    assert_rejected(
+        _plan(source, template, story_baseline(origin, ancestor)),
         template,
         f"{ds_side} fails the world-save test: DS 0x2052 is 8, not 280",
     )
 
 
-@pytest.mark.parametrize("fmt", _FORMATS)
+@pytest.mark.parametrize("fmt", FORMATS)
 def test_unknown_keys_reject(fmt: StoryFormat) -> None:
-    template = _save(fmt, _TEMPLATE_SLOT)
-    source = _save(_other(fmt), _SOURCE_SLOT)
+    template = save(fmt, TEMPLATE_SLOT)
+    source = save(other(fmt), SOURCE_SLOT)
     broken = bytearray(source.raw)
-    base = _slot_base(source.fmt, _SOURCE_SLOT)
+    base = slot_base(source.fmt, SOURCE_SLOT)
     if source.fmt == "ds-raw":
         broken[base + 0xBB8 : base + 0xBBC] = bytes((7, 0x50, 1, 0))
     else:
         broken[base + 1], broken[base + 0x101] = 0xD6, 1
-    duplicated = _Save(bytes(broken), source.fmt, _SOURCE_SLOT)
+    duplicated = Save(bytes(broken), source.fmt, SOURCE_SLOT)
 
-    _assert_rejected(_plan(duplicated, template), template, "source keys are unknown:")
+    assert_rejected(_plan(duplicated, template), template, "source keys are unknown:")
 
 
 # Guards shared by both modes.
 
 
-@pytest.mark.parametrize("fmt", _FORMATS)
+@pytest.mark.parametrize("fmt", FORMATS)
 @pytest.mark.parametrize(
     "group", ["checkpoint", "fair_history", "silver_points", "household", "cathedral_policy"]
 )
 def test_story_history_cannot_be_combined_with_other_experimental_transfer(
     fmt: StoryFormat, group: str
 ) -> None:
-    template = _save(fmt, _TEMPLATE_SLOT)
-    source = _save(_other(fmt), _SOURCE_SLOT)
+    template = save(fmt, TEMPLATE_SLOT)
+    source = save(other(fmt), SOURCE_SLOT)
     story = _story_profile(fmt)
     composed = (
         replace(story, checkpoint_policy="cathedral")
@@ -734,7 +562,7 @@ def test_story_history_cannot_be_combined_with_other_experimental_transfer(
         profile=composed,
     )
 
-    _assert_rejected(
+    assert_rejected(
         rejected,
         template,
         "story history cannot be combined with checkpoint, cat/candy, Silver Points or "
@@ -745,24 +573,24 @@ def test_story_history_cannot_be_combined_with_other_experimental_transfer(
 def test_story_history_rejects_a_lossy_player_transfer() -> None:
     """DS play time above the SNES limit is clamped, so the history would not travel alone."""
 
-    template = _save("snes-raw", _TEMPLATE_SLOT)
-    source = _save("ds-raw", _SOURCE_SLOT)
+    template = save("snes-raw", TEMPLATE_SLOT)
+    source = save("ds-raw", SOURCE_SLOT)
     changed = bytearray(source.raw)
-    base = _slot_base("ds-raw", _SOURCE_SLOT)
+    base = slot_base("ds-raw", SOURCE_SLOT)
     for offset in (ds.TIMER_OFFSET, ds.TIMER_MIRROR_OFFSET):
         changed[base + offset : base + offset + 4] = (400_000).to_bytes(4, "little")
-    slow = _Save(bytes(changed), "ds-raw", _SOURCE_SLOT)
+    slow = Save(bytes(changed), "ds-raw", SOURCE_SLOT)
 
     plan = _plan(slow, template)
 
     assert any(loss.field == "canonical.progress.timer" for loss in plan.losses)
-    _assert_rejected(plan, template, "Story history requires loss-free player transfer")
+    assert_rejected(plan, template, "Story history requires loss-free player transfer")
 
 
-@pytest.mark.parametrize("fmt", _FORMATS)
+@pytest.mark.parametrize("fmt", FORMATS)
 def test_other_profiles_leave_the_plan_unchanged(fmt: StoryFormat) -> None:
-    template = _save(fmt, _TEMPLATE_SLOT)
-    source = _save(_other(fmt), _SOURCE_SLOT, {0x004: 0x10})
+    template = save(fmt, TEMPLATE_SLOT)
+    source = save(other(fmt), SOURCE_SLOT, {0x004: 0x10})
     ordinary = _plan(source, template, profile=_plain_profile(fmt))
 
     assert (
@@ -785,9 +613,9 @@ def test_other_profiles_leave_the_plan_unchanged(fmt: StoryFormat) -> None:
 
 def _cli_pair(tmp_path: Path) -> tuple[Path, Path]:
     snes_path = tmp_path / "origin.srm"
-    snes_path.write_bytes(_save("snes-raw", _SOURCE_SLOT).raw)
+    snes_path.write_bytes(save("snes-raw", SOURCE_SLOT).raw)
     ds_path = tmp_path / "template.sav"
-    ds_path.write_bytes(_save("ds-raw", _TEMPLATE_SLOT).raw)
+    ds_path.write_bytes(save("ds-raw", TEMPLATE_SLOT).raw)
     return snes_path, ds_path
 
 

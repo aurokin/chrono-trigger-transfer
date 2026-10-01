@@ -48,12 +48,12 @@ with the [DS adapter](../../src/saveconv/games/chrono_trigger/adapters/ds.py) an
 | Helmet inventory | same flat arrays | `0x0980`, 39 × 4B | Implemented | Crosswalk confirmed; template-aware merge implemented in the default migration profile |
 | Accessories inventory | same flat arrays | `0x0A1C`, 59 × 4B | Implemented | Crosswalk confirmed; template-aware merge implemented in the default migration profile |
 | Consumable items | IDs `0xBD..0xCF` in flat arrays | `0x0B08`, 43 × 4B; shared IDs `0x4001..0x4013` | Implemented | Default merge; opt-in exact source ordinary counts |
-| Key items | IDs `0xD0..0xE7` in flat arrays | `0x0BB4`, 45 × 4B; shared IDs `0x5001..0x5018` | Implemented preservation | Includes barter materials; Pendant `D6` maps to `5007`; target key bytes preserved |
+| Key items | IDs `0xD0..0xE7` in flat arrays | `0x0BB4`, 45 × 4B; shared IDs `0x5001..0x5018` | Implemented preservation; experimental exception | Includes barter materials; Pendant `D6` maps to `5007`; target key bytes preserved, except the Bike Key (`D5`/`5006`) gain the story-crossing profiles carry |
 | Play time | `0x5E3` (6 clock counters + overflow flag) | `0x0D4C` (u32le seconds) | Implemented | DS mirror at `0x21E8`; sub-second precision lost; SNES caps at `99:59:59` |
-| Map ID | `0x5F3` (u16le) | `0x0428` (u16le) | Read mapping; target preserved | Experimental coordinates require the recorded matching map; arbitrary map/era transport is unsupported |
+| Map ID | `0x5F3` (u16le) | `0x0428` (u16le) | Read mapping; target preserved; experimental exception | Experimental coordinates require the recorded matching map; story-crossing profiles copy all three location tuples inside the 2300 A.D. window (only the primary is validated, on map `0x1F2`; the secondary and tertiary are copied unchecked); arbitrary map/era transport is unsupported |
 | World / era | unresolved | `0x204A` is an independent u8 candidate | Blocked | Era interpretation remains unconfirmed; adjacent `0x204B` is separate |
 | X/Y position | `0x5F5` | `0x042A` packed `X | (Y << 8)` | Default preservation; experimental exception | Cathedral profiles write recorded `(25,35)`; rescue profiles write `(35,26)`; both require matching map `0x01F1` |
-| Story counter / event flags | counter `0x603`; event buffer `0x603..0x802` | counter `0x228`; event buffer `0x228..0x427` | Default preservation; experimental exceptions | Cathedral/rescue own recorded checkpoint/pickup bits; separate cat/candy and Silver Points profiles own their narrow histories/resource byte; story-history profiles set admitted chest and Truce Inn bits on a sidecar-backed return; no whole-buffer mapping |
+| Story counter / event flags | counter `0x603`; event buffer `0x603..0x802` | counter `0x228`; event buffer `0x228..0x427` | Default preservation; experimental exceptions | Cathedral/rescue own recorded checkpoint/pickup bits; separate cat/candy and Silver Points profiles own their narrow histories/resource byte; story-history profiles set admitted chest and Truce Inn bits on a sidecar-backed return; story-crossing profiles also move the counter (`0x33`/`0x34`/`0x37`) and admitted Arris Dome bits; no whole-buffer mapping |
 | Learned counts | `0x0430`, 7 bytes | `0x0C68`, 7 bytes | Implemented | Counts 0..8 must agree with single masks |
 | Single-tech masks | `0x0437`, 7 bytes | `0x0C6F`, 7 bytes | Implemented | Eight MSB-first learned bits per character |
 | Dual-tech masks | `0x043E`, 15 bytes | `0x0C76`, 15 bytes | Implemented | Own upper three bits; preserve lower five |
@@ -369,6 +369,35 @@ Location, inn, fair and every other event stay with the template. The stage 1a
 gameplay gate passed in both directions ([validation](../implementation/story-history-validation.md)):
 returned chests read as already open with no second pickup, and the Truce Inn
 NPC continues its dialogue.
+
+## Experimental story crossing
+
+`chrono_trigger.ds.story_crossing_experimental` and
+`chrono_trigger.snes.story_crossing_experimental` (story transport stage 2a;
+[plan](../research/story-stage2-plan.md),
+[evidence](../../data/story_stage2_admission_evidence.json)) are the story-history
+profiles plus a `story_crossing` group. They own the Bike Key boundary of the
+2300 A.D. window, and only on a sidecar-backed return whose ancestor, source and
+template are 2300 A.D. world saves (map `0x1F2`) at counter `0x33`, `0x34` or
+`0x37`:
+
+| Owned field | SNES | DS | Rule |
+|---|---|---|---|
+| Story counter | event `0x000` (`0x603`) | event `0x000` (`0x228`) | Value from the source; `0x33`, `0x34`, `0x37` only; never falls |
+| Arris Dome bits | `0x0A4&01/20/40`, `0x0EC&01/20/40` | same events | `&01` bits set-only; console toggles `0x0A4&20/40` are values |
+| Chests in the window | stage 1a `0x00E&E0`, `0x01B&01` | same | As stage 1a |
+| Bike Key | `D5` at the lowest bag index the ordinary plan leaves empty | `5006` in the next empty key entry from `0x0BB4`; a full or holed key list rejects | Gain of one only; other keys stay with the template and must equal the ancestor's |
+| Location tuples | `0x5F3`, `0x5F8`, `0x5FD` | `0x428`, `0x42E`, `0x434` | All three copied from the source; only the primary is validated (`0x1F2`, template equal to the ancestor); secondary and tertiary (the last field, e.g. `0x0D6`) are unchecked |
+| DS world copies | none | `0x2052..0x2055` | Primary X×8, Y×8 |
+
+The roster and joined mask are never written and must equal the ancestor's.
+Template-owned and guarded: the DS-only script block `0x2129..0x2178` and
+`0x43A`/`0x43B` (must hold the window value), event `0x1E0` (equal on every save
+and in the tech plan), SNES `0x803..0x815`, music, battle cursor, DS locals,
+minimap and registries. The Bike Key must be held exactly from counter `0x37`
+on, and the Seed never, on the source, template and planned output. The only
+player loss a crossing removes is the Bike Key loss its write replaces. The
+stage 2a gameplay gate has not run.
 
 ## DS → SNES boundary
 

@@ -15,7 +15,8 @@ Read in order for a first conversion, or jump to:
 - [Choose a catalog template](#rank-curated-ds-templates): optional forward automation.
 - [Source-exact inventory](#source-exact-ordinary-inventory-profiles),
   [experimental checkpoints](#opt-in-cathedral-checkpoint-profiles) and
-  [experimental story history](#experimental-story-history-stage-1a): narrower contracts.
+  [experimental story history](#experimental-story-history-stage-1a) and
+  [story crossing](#experimental-story-crossing-stage-2a): narrower contracts.
 - [Research and validation](#offline-inventory-fixture-validation): fixture checks and developer tools.
 
 ## Preview and write
@@ -79,8 +80,8 @@ owns the DS Extras (Dojo) tech-list registry (slot `0x20BB`, 15 bytes). It write
 the template's bits OR the bits the game derives from the tech masks it already
 owns and the output's joined mask, and never clears a bit. Every DS profile that
 owns `characters` does this: `default`, `safe_v2`, `source_inventory` and the
-Cathedral, rescue, cat/candy, Silver Points, household and story-history
-experimental profiles. `safe_v1` and plans that preserve template techs leave
+Cathedral, rescue, cat/candy, Silver Points, household, story-history and
+story-crossing experimental profiles. `safe_v1` and plans that preserve template techs leave
 the registry alone. Under the default profiles, story/location progression comes from the template;
 default forward inventory merging also retains template-only items. The opt-in
 source inventory policy below removes ordinary items absent from the source.
@@ -167,12 +168,16 @@ are computed and printed, and **nothing is written**. `writes` is
 `none (stage 0)`, the plan gains no write, and output saves are byte-identical to
 a run without the section. Story, keys, roster and location still come from the
 template. Under the [story-history profiles](#experimental-story-history-stage-1a)
-`stage` is `1a` and `writes` lists the event bytes that planner wrote (`index`,
-`template` and `written` values); the checks below are unchanged.
+`stage` is `1a` and `writes` lists the event bytes that planner wrote. Under the
+[story-crossing profiles](#experimental-story-crossing-stage-2a) `stage` is `2a`
+and `writes` also lists the key, location and DS world-copy writes. Each entry
+has `field`, slot `offset`, event `index` (`null` for non-event writes), and the
+`template` and `written` values. The checks below are unchanged.
 
 - `world_save`: the per-platform world-save test for source and template. It
   requires a primary map in `0x1F0..0x1FF` and events `0x1CF`, `0x1ED` and
-  `0x197` at 0; DS also needs `0x204A=5`, `0x2050=0`, `0x2129=0` and
+  `0x197` at 0; DS also needs `0x204A=5`, `0x2050=0`, `0x2129` equal to `0x00`
+  or `0x01` (the values observed at world saves; field saves set bit 7) and
   `0x2052..0x2055` equal to the primary X×8, Y×8. `problems` names each failed
   condition.
 - `join`: whether source and template are story-equivalent (first hop). The
@@ -194,8 +199,11 @@ template. Under the [story-history profiles](#experimental-story-history-stage-1
     admission verdict.
   - `fields_changed` names roster, keys or location fields that moved.
   - `verdict` is `no_change`, `admissible` or `rejected`, with `reasons`. As
-    `verdict_rule` states, it applies the design's general return rule and no
-    stage scope.
+    `verdict_rule` states, it applies the design's general return rule under the
+    packaged admission table and no profile or stage scope. Under table version 3
+    a stage-2a change (counter or Arris Dome bits) can read `admissible` even when
+    the active profile rejects it; the plan's `story_history` issues are
+    authoritative for what is written.
   - `stage_1_scope` flags what the narrower stage 1 would forbid: a changed
     counter, roster, joined mask, keys or primary map, and non-history events.
     `within_scope` is true when none applies.
@@ -211,10 +219,14 @@ Admission verdicts come from the
 [admission table](../../src/saveconv/data/story_admission_table.json): `admitted`,
 `nominated` (census or static evidence only), `value_not_observed`, `held` (the
 inferred prison bytes `0x190`, `0x191`, `0x199`), `scene` (never written) or
-`unlisted`. Table version 2 has one pickup entry per chest record and admits only
-the stage 1a bits: chests 9, 24, 28, 30, 109, 110, 111, 208, 235 and 246 and the
-Truce Inn flags `0x144&04/08/10/20`. Under default profiles the verdicts only
-describe what the story-history profiles would accept.
+`unlisted`. Table version 3 has one pickup entry per chest record. It admits the
+stage 1a bits (chests 9, 24, 28, 30, 109, 110, 111, 208, 235 and 246 and the
+Truce Inn flags `0x144&04/08/10/20`) and the stage 2a entries: the story counter
+`0x000` (a value entry observed at `0x33`, `0x34` and `0x37`), `0x0A4&01`,
+`0x0A4&20`, `0x0A4&40` and `0x0EC&01/20/40`. `0x0A4&04` and `0x0EC&04` are held.
+Under default profiles the verdicts only describe what the story profiles would
+accept; the `delta` verdict applies no stage scope, so an Arris Dome change now
+reads `admissible` there.
 
 Default profiles still write a sidecar only when the conversion captures
 restorable values or replaces an older sidecar. Story-history profiles always
@@ -719,6 +731,84 @@ User-facing risks:
 
 See the [mapping matrix](../overview/mapping-matrix.md#experimental-story-history)
 and the [stage 1a evidence](../../data/story_stage1_admission_evidence.json).
+
+## Experimental story crossing (stage 2a)
+
+`chrono_trigger.ds.story_crossing_experimental` and
+`chrono_trigger.snes.story_crossing_experimental` are experimental and
+unadvertised: their [gameplay gate](../research/story-stage2-plan.md#gameplay-gate-2a)
+has not run. They are the story-history profiles plus the `story_crossing` field
+group, so the [stage 1a](#experimental-story-history-stage-1a) sidecar rules,
+command availability and first-hop behavior apply unchanged. The stage 1a
+profiles keep their exact ownership.
+
+They move the first story step across platforms: the Bike Key boundary of the
+2300 A.D. window ([plan](../research/story-stage2-plan.md#2-stage-2a-implementation-plan)).
+On a return they write, from the source:
+
+- the story counter `0x000`, only as `0x33`, `0x34` or `0x37`;
+- the admitted Arris Dome bits `0x0A4&01/20/40` and rat password `0x0EC&01/20/40`,
+  plus the stage 1a chests (109–111 and 208 are the ones in this window);
+- the Bike Key gain: DS `0x5006` in the next empty key entry, or SNES `0xD5` at
+  the lowest bag index the ordinary inventory leaves empty;
+- the primary, secondary and tertiary location tuples, and on DS the world
+  copies `0x2052..0x2055` (primary X×8, Y×8). Only the primary tuple is
+  validated (map `0x1F2`; on the template, equal to the ancestor's). The
+  secondary and tertiary tuples hold the last field (`0x0D6`, Arris Dome, at
+  native window saves) and are copied unchecked.
+
+Event bytes are merged as `(template & ~c) | (source & c)`, with `c` the bits
+the source changed since the ancestor; a console toggled back therefore
+travels, while a cleared chest or rat-password bit still rejects. The roster
+and joined mask are never written.
+
+Every guard of stage 1a applies, with the stage 1a scope replaced. The whole
+conversion is also rejected when:
+
+- **window:** the ancestor, source or template counter is not `0x33`, `0x34` or
+  `0x37`, a primary map is not `0x1F2` (2300 A.D. world map), or the counter
+  fell. First hops are checked too, so the profiles refuse saves outside the
+  window;
+- **DS-only bytes:** on the DS save of the hop, `0x2129..0x2178` is not the
+  window value (`0x2138 = 06`, `0x2166 = 07`, all else 0) or `0x43A`/`0x43B`
+  is not 0;
+- **scope:** the roster or joined mask moved, or a changed event bit is not
+  admitted (`outside stage 2a: …`);
+- **template:** the template differs from the ancestor on a changed event bit,
+  in its keys, or in its primary location;
+- **magic access:** event `0x1E0` differs between ancestor, source and
+  template, or the tech plan would write another value there;
+- **keys:** the source keys are not the ancestor's plus at most one Bike Key
+  (count 1), or the template has no free position for it. A DS key list that is
+  full or has an empty entry before a used one is refused, because the game's
+  handling of such a hole is unverified;
+- **two-way rule:** on the source, the template, the ancestor or the planned
+  output, the Bike Key is held without counter `0x37` or the reverse, or the
+  Seed is held.
+
+Loss stripping is exact. The ordinary player guard still rejects every loss
+except the one the Bike Key write replaces: `key_item[0x5006]` (DS source) or
+`key_item[0xD5]` (SNES source), count 1 lost, on a return whose key gain passed.
+A first hop strips nothing, so an anchor whose saves differ in the Bike Key
+rejects.
+
+User-facing risks, beyond those of stage 1a:
+
+- **Location with stale DS locals.** The party is moved, but DS saved locals,
+  minimap and music stay with the template. No converted play has done this
+  yet; it is the assumption most likely to be wrong.
+- **SNES key position.** The Bike Key lands after the packed ordinary items, not
+  in the hole the native game used; the game looks keys up by ID.
+- **Narrow window.** A closed-again console, a `0x0EC&10` memo state, the Seed
+  counters `0x35`/`0x36`, Robo's join (`0x3C`) and any save outside 2300 A.D.
+  are rejected.
+- **Music.** The template song byte stays and may play the wrong track until
+  the next map change (unverified).
+- **Static evidence.** Producers come from a decoder with undecoded spans that
+  were raw-scanned only.
+
+See the [mapping matrix](../overview/mapping-matrix.md#experimental-story-crossing)
+and the [stage 2 evidence](../../data/story_stage2_admission_evidence.json).
 
 ## Offline inventory fixture validation
 

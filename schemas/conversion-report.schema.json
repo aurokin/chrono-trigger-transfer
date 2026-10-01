@@ -685,7 +685,7 @@
       "additionalProperties": false
     },
     "story": {
-      "description": "Story-transport checks (docs/research/story-transport-design.md). Present on snes-to-ds, auto-snes-to-ds and ds-to-snes runs, dry runs included. Nothing here adds a plan write: default profiles report stage 0, and story_history_experimental profiles report stage 1a with the writes their planner added (docs/research/story-stage1-plan.md).",
+      "description": "Story-transport checks (docs/research/story-transport-design.md). Present on snes-to-ds, auto-snes-to-ds and ds-to-snes runs, dry runs included. Nothing here adds a plan write: default profiles report stage 0, story_history_experimental profiles report stage 1a (docs/research/story-stage1-plan.md) and story_crossing_experimental profiles report stage 2a (docs/research/story-stage2-plan.md), each with the writes their planners added.",
       "type": [
         "object",
         "null"
@@ -703,7 +703,8 @@
         "stage": {
           "enum": [
             0,
-            "1a"
+            "1a",
+            "2a"
           ]
         },
         "writes": {
@@ -713,26 +714,39 @@
             },
             {
               "type": "array",
-              "description": "Stage 1a: the story_history plan writes, one per event byte.",
+              "description": "Stages 1a and 2a: the story_history writes (one per event byte) and, at stage 2a, the story_crossing key, location and DS world-copy writes.",
               "items": {
                 "type": "object",
                 "required": [
+                  "field",
+                  "offset",
                   "index",
                   "template",
                   "written"
                 ],
                 "properties": {
-                  "index": {
+                  "field": {
+                    "type": "string"
+                  },
+                  "offset": {
                     "type": "string",
-                    "pattern": "^0x[0-9A-F]{3}$"
+                    "pattern": "^0x[0-9A-F]{3,4}$"
+                  },
+                  "index": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "pattern": "^0x[0-9A-F]{3}$",
+                    "description": "Event index of a story_history write; null for story_crossing writes."
                   },
                   "template": {
                     "type": "string",
-                    "pattern": "^0x[0-9A-F]{2}$"
+                    "pattern": "^0x([0-9A-F]{2}){1,2}$"
                   },
                   "written": {
                     "type": "string",
-                    "pattern": "^0x[0-9A-F]{2}$"
+                    "pattern": "^0x([0-9A-F]{2}){1,2}$"
                   }
                 },
                 "additionalProperties": false
@@ -1075,7 +1089,7 @@
             },
             "verdict_rule": {
               "type": "string",
-              "description": "States that verdict applies the design's general return rule, not a stage scope."
+              "description": "States that verdict applies the design's general return rule under the packaged admission table, not the active profile's or a stage's scope; admissible does not mean the active profile writes the change."
             },
             "verdict": {
               "type": [

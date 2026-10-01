@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import cast
+from typing import Final, cast
 
 from saveconv.core.plans.conversion_plan import (
     BlockedFieldGroup,
@@ -19,6 +19,9 @@ from saveconv.games.chrono_trigger.inventory_layout import INVENTORY_LAYOUT
 from saveconv.games.chrono_trigger.inventory_state import InventoryState
 from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
 from saveconv.games.chrono_trigger.planners.common import planner_meta
+
+# Reason of every key-item loss; the story-crossing planner matches it exactly.
+KEY_LOSS_REASON: Final[str] = "key items follow preserved template story state"
 
 
 class SourceInventoryPlanner:
@@ -176,7 +179,7 @@ def _key_losses(
                 PlanLoss(
                     field=f"canonical.inventory.key_item[0x{item['item_id']:X}]",
                     class_="lossy",
-                    reason="key items follow preserved template story state",
+                    reason=KEY_LOSS_REASON,
                     source_value=item["count"],
                     written_value=count,
                     severity="warning",

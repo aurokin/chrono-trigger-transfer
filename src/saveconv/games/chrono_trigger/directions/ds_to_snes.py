@@ -35,7 +35,12 @@ from saveconv.games.chrono_trigger.planners.ds_to_snes import (
 from saveconv.games.chrono_trigger.planners.sidecar_restore import apply_sidecar_restoration
 from saveconv.games.chrono_trigger.planners.story_history import apply_story_history
 from saveconv.games.chrono_trigger.sidecar_lineage import lineage_markers
-from saveconv.games.chrono_trigger.story_report import build_story_export, build_story_report
+from saveconv.games.chrono_trigger.story_report import (
+    STORY_PLANNERS,
+    build_story_export,
+    build_story_report,
+    story_stage,
+)
 from saveconv.games.chrono_trigger.writers.snes_slot_writer import SnesSlotWriter
 
 
@@ -272,7 +277,8 @@ class DsToSnesDirection:
         ``sidecar_entries`` must come from a sidecar already bound to this
         return trip; each entry is restored only into an existing planned write.
         ``sidecar_story`` from the same sidecar feeds the ``story`` report section
-        and, for story_history profiles only, the story-history delta planner.
+        and, for story_history profiles only, the story-history delta planner
+        (with the stage-2a crossing for story_crossing profiles).
         """
 
         validate_snes_slot_index(target_slot)
@@ -315,8 +321,8 @@ class DsToSnesDirection:
             template_slot=target_file.slots[target_slot].data,
             template_format="snes-raw",
             baseline=sidecar_story,
-            stage="1a" if profile.can_write("story_history") else 0,
-            writes=tuple(write for write in resolved.writes if write.planner == "story_history"),
+            stage=story_stage(profile),
+            writes=tuple(write for write in resolved.writes if write.planner in STORY_PLANNERS),
         )
         if dry_run:
             return DsToSnesExecution(

@@ -831,6 +831,14 @@
     {
       "profile": "chrono_trigger.snes.report_v1",
       "note": "Write-free template-free ds-to-snes-report profile; does not preview ds-to-snes writes."
+    },
+    {
+      "profile": "chrono_trigger.ds.story_crossing_experimental",
+      "note": "Story transport stage 2a (docs/research/story-stage2-plan.md): the Bike Key boundary in the 2300 A.D. window. Implemented with synthetic and offline whole-slot tests only; unadvertised until its gameplay gate (legs A and B, controls N1-N13) passes."
+    },
+    {
+      "profile": "chrono_trigger.snes.story_crossing_experimental",
+      "note": "Story transport stage 2a (docs/research/story-stage2-plan.md): the Bike Key boundary in the 2300 A.D. window. Implemented with synthetic and offline whole-slot tests only; unadvertised until its gameplay gate (legs A and B, controls N1-N13) passes."
     }
   ],
   "excluded_boundaries": [

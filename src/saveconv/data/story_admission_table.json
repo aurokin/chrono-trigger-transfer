@@ -1,15 +1,15 @@
 {
-  "version": 2,
-  "stage": "1a",
+  "version": 3,
+  "stage": "2a",
   "design_doc": "docs/research/story-transport-design.md",
   "stage_1_plan": "docs/research/story-stage1-plan.md",
   "census": "data/story_transport_census.json",
   "stage_1_evidence": "data/story_stage1_admission_evidence.json",
   "purpose": "Story-transport admission table (design section 5, item 4). Each entry names an event index, the bits it covers, its merge type and class, and the values native saves held under that mask.",
-  "method": "Stage 0 masks are the union of bits that changed at the index across the census matched pairs and consecutive chain steps, with observed values (byte & mask) across all 48 distinct native census saves. Version 2 replaces the census pickup guesses with one pickup entry per chest record (chest index i sets event 1 + (i >> 3), mask 1 << (i & 7), proven on both ROMs; observed 0x00 and the mask) and splits 0x144 into the four Truce Inn NPC flags. 0x1EE is excluded from the story record and therefore has no entry.",
-  "admission_rule": "Native census evidence only nominates. An entry is admitted for writing only after a producer traced on both ROMs, or a matched native transition plus a converted gameplay acceptance that exercises it. Stage 1a admits chests 9, 24, 28, 30, 109, 110, 111, 208, 235 and 246 and 0x144&04/08/10/20, set-only, on a story_history return only.",
+  "method": "Stage 0 masks are the union of bits that changed at the index across the census matched pairs and consecutive chain steps, with observed values (byte & mask) across all 48 distinct native census saves. Version 2 replaces the census pickup guesses with one pickup entry per chest record (chest index i sets event 1 + (i >> 3), mask 1 << (i & 7), proven on both ROMs; observed 0x00 and the mask) and splits 0x144 into the four Truce Inn NPC flags. 0x1EE is excluded from the story record and therefore has no entry. Version 3 (stage 2a) admits the story counter 0x000 as a value entry observed at 0x33, 0x34 and 0x37 (census_observed keeps the census values), splits 0x0A4 and 0x0EC into their traced masks and nominates the stage-2b candidates.",
+  "admission_rule": "Native census evidence only nominates. An entry is admitted for writing only after a producer traced on both ROMs, or a matched native transition plus a converted gameplay acceptance that exercises it. Stage 1a admits chests 9, 24, 28, 30, 109, 110, 111, 208, 235 and 246 and 0x144&04/08/10/20, set-only, on a story_history return only. Stage 2a additionally admits the counter 0x000 (value), 0x0A4&01 (bitfield), 0x0A4&20 and 0x0A4&40 (value) and 0x0EC&01/20/40 (bitfield) on a story_crossing return only; 0x0A4&04 and 0x0EC&04 are held.",
   "admission_values": {
-    "admitted": "may be written (set-only) by a story_history return trip",
+    "admitted": "may be written by a story_history return trip (bitfield entries set-only; value entries only on a story_crossing return)",
     "nominated": "census or static evidence only; not admitted for writing",
     "held": "kept unadmitted by the design (inferred from convergence only)",
     "never": "scene byte; never written, pinned to 0 by the world-save test"
@@ -18,11 +18,18 @@
   "entries": [
     {
       "index": "0x000",
-      "mask": "0x3F",
+      "mask": "0xFF",
       "merge": "value",
       "class": "story",
-      "admission": "nominated",
+      "admission": "admitted",
       "observed": [
+        "0x33",
+        "0x34",
+        "0x37"
+      ],
+      "meaning": "Story counter",
+      "evidence": "SetStoryline 0x34/0x35/0x37 in script 0x4 and 0x36 in script 0x7, identical on both ROMs; matched native steps 0x33->0x34->0x37 (data/story_stage2_admission_evidence.json#/window). Observed lists only the stage-2a window values; the stage-2a guard W2 limits writes to them",
+      "census_observed": [
         "0x03",
         "0x08",
         "0x12",
@@ -36,9 +43,7 @@
         "0x34",
         "0x37",
         "0x3C"
-      ],
-      "meaning": "Story counter",
-      "evidence": "ds step future_arrival->arris_pre_guardian; ds step office_grind->future_arrival; ds step post_lucca->post_organ; ds step post_marle->return_1000; ds step post_rescue->post_marle; ds step pre_yakra->post_rescue; ds step prison_after_parcel->office; ds step return_1000->prison_before_parcel; snes step arris_bikekey->robo_joined; snes step arris_pre_guardian->arris_bikekey; snes step cathedral_prepared->post_organ; snes step future_arrival->arris_pre_guardian; snes step hq_arrival->post_rescue; snes step office_grind->future_arrival; snes step post_marle->return_1000; snes step post_rescue->post_marle; snes step prison_after_parcel->office; snes step return_1000->prison_before_parcel"
+      ]
     },
     {
       "index": "0x001",
@@ -3603,6 +3608,21 @@
       "evidence": "pair post_organ_older; pair post_rescue_older; pair pre_frog_templates"
     },
     {
+      "index": "0x058",
+      "mask": "0x25",
+      "merge": "value",
+      "class": "story",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x04",
+        "0x05",
+        "0x25"
+      ],
+      "meaning": "Factory progress (bits 0x18 are scene toggles)",
+      "evidence": "stage 2b candidate, nominated until the 2b open items close (data/story_stage2_admission_evidence.json#/stage_2b_evidence)"
+    },
+    {
       "index": "0x059",
       "mask": "0x10",
       "merge": "value",
@@ -3627,6 +3647,19 @@
       ],
       "meaning": "Undecoded; changes identically on both platforms where both were observed",
       "evidence": "ds step office_grind->future_arrival; ds step post_marle->return_1000; snes step office_grind->future_arrival; snes step post_marle->return_1000"
+    },
+    {
+      "index": "0x05C",
+      "mask": "0x20",
+      "merge": "bitfield",
+      "class": "story",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x20"
+      ],
+      "meaning": "Factory switch",
+      "evidence": "stage 2b candidate, nominated until the 2b open items close (data/story_stage2_admission_evidence.json#/stage_2b_evidence)"
     },
     {
       "index": "0x05F",
@@ -3670,16 +3703,54 @@
     },
     {
       "index": "0x0A4",
-      "mask": "0x61",
-      "merge": "value",
+      "mask": "0x01",
+      "merge": "bitfield",
       "class": "story",
-      "admission": "nominated",
+      "admission": "admitted",
       "observed": [
         "0x00",
-        "0x61"
+        "0x01"
       ],
-      "meaning": "Undecoded; changes identically on both platforms where both were observed",
-      "evidence": "snes step arris_pre_guardian->arris_bikekey"
+      "meaning": "Arris Dome food locker (map init)",
+      "evidence": "script 0xB0 (map 0x158) map init on both ROMs; matched 00->01 (data/story_stage2_admission_evidence.json#/script_traces)"
+    },
+    {
+      "index": "0x0A4",
+      "mask": "0x04",
+      "merge": "value",
+      "class": "story",
+      "admission": "held",
+      "observed": [
+        "0x00"
+      ],
+      "meaning": "Arris Dome, Seed room",
+      "evidence": "unmatched writer: DS-only SetEventBit in script 0x7 (data/story_stage2_admission_evidence.json#/script_traces)"
+    },
+    {
+      "index": "0x0A4",
+      "mask": "0x20",
+      "merge": "value",
+      "class": "story",
+      "admission": "admitted",
+      "observed": [
+        "0x00",
+        "0x20"
+      ],
+      "meaning": "Arris Dome left console toggle",
+      "evidence": "script 0x6 obj8 fn1 toggle on both ROMs (trace route; SNES-only observation) (data/story_stage2_admission_evidence.json#/script_traces)"
+    },
+    {
+      "index": "0x0A4",
+      "mask": "0x40",
+      "merge": "value",
+      "class": "story",
+      "admission": "admitted",
+      "observed": [
+        "0x00",
+        "0x40"
+      ],
+      "meaning": "Arris Dome right console toggle",
+      "evidence": "script 0x6 obj9 fn1 toggle on both ROMs; matched (data/story_stage2_admission_evidence.json#/script_traces)"
     },
     {
       "index": "0x0A5",
@@ -3696,16 +3767,66 @@
     },
     {
       "index": "0x0EC",
-      "mask": "0x61",
+      "mask": "0x01",
+      "merge": "bitfield",
+      "class": "story",
+      "admission": "admitted",
+      "observed": [
+        "0x00",
+        "0x01"
+      ],
+      "meaning": "Arris Dome rat password",
+      "evidence": "scripts 0x9A (map 0x0DB) and 0x9C (map 0x0DD) on both ROMs; matched 00->61 (data/story_stage2_admission_evidence.json#/script_traces)"
+    },
+    {
+      "index": "0x0EC",
+      "mask": "0x04",
+      "merge": "value",
+      "class": "story",
+      "admission": "held",
+      "observed": [
+        "0x00"
+      ],
+      "meaning": "Undecoded",
+      "evidence": "unmatched writer: DS ClearEventBit in script 0xA3; the SNES bytes sit in an undecoded span, likely a decoder artifact (data/story_stage2_admission_evidence.json#/script_traces)"
+    },
+    {
+      "index": "0x0EC",
+      "mask": "0x10",
       "merge": "value",
       "class": "story",
       "admission": "nominated",
       "observed": [
-        "0x00",
-        "0x61"
+        "0x00"
       ],
-      "meaning": "Undecoded; changes identically on both platforms where both were observed",
-      "evidence": "snes step arris_pre_guardian->arris_bikekey"
+      "meaning": "Arris Dome memo read",
+      "evidence": "the memo sets it and catching the rat clears it; never set at a save (data/story_stage2_admission_evidence.json#/admission_table_v3)"
+    },
+    {
+      "index": "0x0EC",
+      "mask": "0x20",
+      "merge": "bitfield",
+      "class": "story",
+      "admission": "admitted",
+      "observed": [
+        "0x00",
+        "0x20"
+      ],
+      "meaning": "Arris Dome rat password",
+      "evidence": "scripts 0x9A (map 0x0DB) and 0x9C (map 0x0DD) on both ROMs; matched 00->61 (data/story_stage2_admission_evidence.json#/script_traces)"
+    },
+    {
+      "index": "0x0EC",
+      "mask": "0x40",
+      "merge": "bitfield",
+      "class": "story",
+      "admission": "admitted",
+      "observed": [
+        "0x00",
+        "0x40"
+      ],
+      "meaning": "Arris Dome rat password",
+      "evidence": "scripts 0x9A (map 0x0DB) and 0x9C (map 0x0DD) on both ROMs; matched 00->61 (data/story_stage2_admission_evidence.json#/script_traces)"
     },
     {
       "index": "0x0F3",
@@ -3809,25 +3930,26 @@
         "0x00",
         "0x0F"
       ],
-      "meaning": "Undecoded; new at the SNES-only Bike Key -> Robo joined step (no DS pair)",
-      "evidence": "snes step arris_bikekey->robo_joined"
+      "meaning": "Proto Dome scene state",
+      "evidence": "stage 2b candidate, nominated until the 2b open items close (data/story_stage2_admission_evidence.json#/stage_2b_evidence)"
     },
     {
       "index": "0x150",
-      "mask": "0x0D",
+      "mask": "0x0F",
       "merge": "value",
       "class": "story",
       "admission": "nominated",
       "observed": [
         "0x00",
-        "0x0D"
+        "0x0D",
+        "0x0E"
       ],
-      "meaning": "Undecoded; new at the SNES-only Bike Key -> Robo joined step (no DS pair)",
-      "evidence": "snes step arris_bikekey->robo_joined"
+      "meaning": "Proto Dome 'who stays behind' choice",
+      "evidence": "stage 2b candidate, nominated until the 2b open items close (data/story_stage2_admission_evidence.json#/stage_2b_evidence)"
     },
     {
       "index": "0x154",
-      "mask": "0x09",
+      "mask": "0x0F",
       "merge": "value",
       "class": "story",
       "admission": "nominated",
@@ -3835,8 +3957,8 @@
         "0x00",
         "0x09"
       ],
-      "meaning": "Undecoded; new at the SNES-only Bike Key -> Robo joined step (no DS pair)",
-      "evidence": "snes step arris_bikekey->robo_joined"
+      "meaning": "Lab 32 race result",
+      "evidence": "stage 2b candidate, nominated until the 2b open items close (data/story_stage2_admission_evidence.json#/stage_2b_evidence)"
     },
     {
       "index": "0x166",
@@ -4034,5 +4156,7 @@
       "meaning": "Song latch",
       "evidence": "ds step office_grind->future_arrival; ds step prison_after_parcel->office; snes step arris_bikekey->robo_joined; snes step arris_pre_guardian->arris_bikekey; snes step office_grind->future_arrival; snes step prison_after_parcel->office"
     }
-  ]
+  ],
+  "stage_2_plan": "docs/research/story-stage2-plan.md",
+  "stage_2_evidence": "data/story_stage2_admission_evidence.json"
 }

@@ -248,7 +248,7 @@ rejects even a same-member reorder in the 2a window
 | W12 | delta | Join hops start at `0x37` | `not supported in the 2b window: the Bike Key and Robo's join in one conversion…` |
 | J1 | both | In the window, joined `F8` ⇔ counter `0x3C`, otherwise `E8` | `joined mask and story counter disagree: …` |
 | J2 | both | `0x150&03` ∈ {`01`, `02`} ⇔ counter `0x3C`; never `03` | `party choice and story counter disagree: …` |
-| J3 | both | **Pinned layout.** Positions 0–2 are a permutation of the layout's active set; positions 3–8 equal the layout's reserve. Layouts: `pre-join` (below `0x3C`, every platform); (`0x3C`, platform, choice), only where natively observed | `roster is not a recorded layout for <platform> <choice>: …` |
+| J3 | both | **Pinned layout.** Positions 0–2 are a permutation of the layout's active set; positions 3–8 equal the layout's reserve. Layouts: `pre-join` (below `0x3C`, every platform); (`0x3C`, choice), only where natively observed; per the step-0 results the layouts are platform-independent and include the swap variants | `roster is not a recorded layout for <platform> <choice>: …` |
 | J5 | delta | Template roster and joined mask equal the ancestor's | `template party differs from the ancestor` |
 | J6 | delta | Reserve positions 3–8 and the joined mask change only on a join hop | `not supported in the 2b window: a party change at counter 0x3C (a Proto Dome swap)…` |
 | J7 | delta | On a join hop, a `canonical.party.active` preserve feature with any reason other than the membership reason rejects | `party plan preserved the target: <reason>` |
@@ -571,3 +571,26 @@ Each must exit with status 2, write nothing, and name its reason.
   Marle join onto DS and a DS Lucca join onto SNES (including P0).
 - **The Factory, multi-boundary joins, a won race, `0x154 = 01`, and the End
   of Time crossing.**
+
+
+## Gate step 0 results (October 1)
+
+Recorded natively in `local-data/runtime-probe/story-stage2b-step0-20261001/`
+(findings: [`data/story_stage2b_native_rosters.json`](../../data/story_stage2b_native_rosters.json)).
+
+- **Same-choice rosters are byte-identical across platforms.** Marle staying:
+  `00 03 02 82 01 80 80 80 80` on DS (`DS-M`), equal to SNES `s06` and N2.
+  Lucca staying: `00 03 01 02 81 80 80 80 80` on SNES (`SNES-L`), equal to DS
+  `d10`. The joined mask is `F8` everywhere, and Robo's record does not change
+  during the join on either platform.
+- **Join bytes.** `SNES-L` differs from the N2 source only in the roster and
+  `0x150` (`05 → 06`); there are no SNES join bytes. On DS, `0xD5A` and `0x20AE`
+  went `17 → 1F`, as predicted.
+- **Swaps are path-dependent.** From `02 81` a swap gives `01 82` on both
+  platforms, but the Marle-staying reserve is `82 01` after the join and `01 82`
+  after a swap. J3's recorded layouts must therefore include the swap variants:
+  for each choice, every reserve order observed natively (join or swap) is
+  admitted, and nothing else.
+- **Consequence for the design.** Because same-choice layouts are identical, the
+  output can take the source's roster for a recorded layout instead of the
+  target platform's own recording; J8 still rejects layouts not yet recorded.

@@ -1,0 +1,387 @@
+{
+ "version": 1,
+ "date": "2026-10-01",
+ "purpose": "Story stage 2b gate step 0: the two missing native Robo-join roster layouts (DS with Marle staying, SNES with Lucca staying), byte-compared with the other platform's native join for the same choice, plus game-made swap and swap-back references. Native play only; nothing converted.",
+ "plan": "docs/research/story-stage2b-plan.md",
+ "block_dir": "local-data/runtime-probe/story-stage2b-step0-20261001",
+ "declarations_log": "local-data/runtime-probe/story-stage2b-step0-20261001/declarations.log",
+ "rules": "Ordinary input through the runtime harness only; no cheats, savestates, fast forward, or memory/save writes; each kept save = world-menu save + rt freeze + fresh rt reload; Battle Mode Wait (input lineages). Ports 55398 (SNES), 55399 (DS).",
+ "answer": "Both same-choice layouts match byte for byte across platforms (roster, reserve, joined). Game-made swaps from the same starting layout also give the same layout on both platforms.",
+ "saves": {
+  "SNES-L": {
+   "path": "local-data/runtime-probe/story-stage2b-step0-20261001/snes-03/frozen/SNES-L.srm",
+   "sha256": "3ac7ca63ef9daf8eb926651f61275839d3968965af10ecb90831e7a476b0e56f",
+   "platform": "snes",
+   "slot": 1,
+   "counter": "3C",
+   "roster": "00 03 01 02 81 80 80 80 80",
+   "active": "00 03 01",
+   "reserve": "02 81 80 80 80 80",
+   "joined": "F8",
+   "event_0x148": "0F",
+   "event_0x150": "06",
+   "event_0x154": "09"
+  },
+  "SNES-L-swap": {
+   "path": "local-data/runtime-probe/story-stage2b-step0-20261001/snes-04/frozen/SNES-L-swap.srm",
+   "sha256": "acc272b29dd91ceee9406b5fb60f85b28e9c8be3fd367774e6ec61233baeb28d",
+   "platform": "snes",
+   "slot": 1,
+   "counter": "3C",
+   "roster": "00 03 02 01 82 80 80 80 80",
+   "active": "00 03 02",
+   "reserve": "01 82 80 80 80 80",
+   "joined": "F8",
+   "event_0x148": "0F",
+   "event_0x150": "05",
+   "event_0x154": "09"
+  },
+  "SNES-L-back": {
+   "path": "local-data/runtime-probe/story-stage2b-step0-20261001/snes-05/frozen/SNES-L-back.srm",
+   "sha256": "d8b4fa80ea864ac96cb4a28841d635be6e69a2da5b1bea204cbda6d43a7263a4",
+   "platform": "snes",
+   "slot": 1,
+   "counter": "3C",
+   "roster": "00 03 01 02 81 80 80 80 80",
+   "active": "00 03 01",
+   "reserve": "02 81 80 80 80 80",
+   "joined": "F8",
+   "event_0x148": "0F",
+   "event_0x150": "06",
+   "event_0x154": "09"
+  },
+  "DS-M": {
+   "path": "local-data/runtime-probe/story-stage2b-step0-20261001/ds-03/frozen/DS-M.sav",
+   "sha256": "f97135950a178db8183334f627a1571ba11d7c8d1546b1d6cd7ede2a48d5672e",
+   "platform": "ds",
+   "slot": 1,
+   "counter": "3C",
+   "roster": "00 03 02 82 01 80 80 80 80",
+   "active": "00 03 02",
+   "reserve": "82 01 80 80 80 80",
+   "joined": "F8",
+   "event_0x148": "0F",
+   "event_0x150": "0D",
+   "event_0x154": "09"
+  },
+  "DS-M-swap": {
+   "path": "local-data/runtime-probe/story-stage2b-step0-20261001/ds-04/frozen/DS-M-swap.sav",
+   "sha256": "93a00967defe173f9d8642d1656c584121e1df268b5feb4c14755bfadd6146df",
+   "platform": "ds",
+   "slot": 1,
+   "counter": "3C",
+   "roster": "00 03 01 02 81 80 80 80 80",
+   "active": "00 03 01",
+   "reserve": "02 81 80 80 80 80",
+   "joined": "F8",
+   "event_0x148": "0F",
+   "event_0x150": "0E",
+   "event_0x154": "09"
+  },
+  "DS-M-back": {
+   "path": "local-data/runtime-probe/story-stage2b-step0-20261001/ds-05/frozen/DS-M-back.sav",
+   "sha256": "5950ce1c593ca5fcce6b734897d2e756f5c5aa3b2a0da36f5bf02a0ee16e8a26",
+   "platform": "ds",
+   "slot": 1,
+   "counter": "3C",
+   "roster": "00 03 02 01 82 80 80 80 80",
+   "active": "00 03 02",
+   "reserve": "01 82 80 80 80 80",
+   "joined": "F8",
+   "event_0x148": "0F",
+   "event_0x150": "0D",
+   "event_0x154": "09"
+  },
+  "SNES-N2-pre (replayed)": {
+   "path": "local-data/runtime-probe/story-stage2b-step0-20261001/snes-02/frozen/N2-pre.srm",
+   "sha256": "34c25b5db734e56714ea0c6112ed7551b9e04cfb8b51a8b78f320b2dd54817ea",
+   "platform": "snes",
+   "slot": 1,
+   "counter": "37",
+   "roster": "00 02 01 81 82 80 80 80 80",
+   "active": "00 02 01",
+   "reserve": "81 82 80 80 80 80",
+   "joined": "E8",
+   "event_0x148": "00",
+   "event_0x150": "00",
+   "event_0x154": "00"
+  },
+  "DS-lab32 (pre-join)": {
+   "path": "local-data/runtime-probe/story-stage2b-step0-20261001/ds-02/frozen/ds-lab32.sav",
+   "sha256": "4bf376638d579204612dac47ba2b329bfd5edfa483a115f3573e6ccfd3813100",
+   "platform": "ds",
+   "slot": 1,
+   "counter": "37",
+   "roster": "00 02 01 81 82 80 80 80 80",
+   "active": "00 02 01",
+   "reserve": "81 82 80 80 80 80",
+   "joined": "E8",
+   "event_0x148": "00",
+   "event_0x150": "00",
+   "event_0x154": "09"
+  },
+  "DS-arris (checkpoint)": {
+   "path": "local-data/runtime-probe/story-stage2b-step0-20261001/ds-01/frozen/ds-arris.sav",
+   "sha256": "6e2d897b91c199a512acc0092b0b15d410f8218441f30dbcbd04de31f171d148",
+   "platform": "ds",
+   "slot": 1,
+   "counter": "37",
+   "roster": "00 02 01 81 82 80 80 80 80",
+   "active": "00 02 01",
+   "reserve": "81 82 80 80 80 80",
+   "joined": "E8",
+   "event_0x148": "00",
+   "event_0x150": "00",
+   "event_0x154": "00"
+  },
+  "S37 (input)": {
+   "path": "local-data/runtime-probe/story-stage2b-step0-20261001/inputs/S37.srm",
+   "sha256": "1a65567ab0d868872d37853d4e657046cd91a2673020d806ee73005851a43a91",
+   "platform": "snes",
+   "slot": 1,
+   "counter": "37",
+   "roster": "00 02 01 81 82 80 80 80 80",
+   "active": "00 02 01",
+   "reserve": "81 82 80 80 80 80",
+   "joined": "E8",
+   "event_0x148": "00",
+   "event_0x150": "00",
+   "event_0x154": "00"
+  },
+  "D37 (input)": {
+   "path": "local-data/runtime-probe/story-stage2b-step0-20261001/inputs/D37.sav",
+   "sha256": "7c877728509441468c2cb9a6bf03eb90e3b745a2b4650d6e4a7ba88504dd0a6f",
+   "platform": "ds",
+   "slot": 1,
+   "counter": "37",
+   "roster": "00 02 01 81 82 80 80 80 80",
+   "active": "00 02 01",
+   "reserve": "81 82 80 80 80 80",
+   "joined": "E8",
+   "event_0x148": "00",
+   "event_0x150": "00",
+   "event_0x154": "00"
+  },
+  "s06 (native SNES, Marle stayed)": {
+   "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s06/frozen/robo-joined.srm",
+   "sha256": "1d3658766ab8daab26b22441d57522cb463fc63f16fac666b2aaefd921606b87",
+   "platform": "snes",
+   "slot": 1,
+   "counter": "3C",
+   "roster": "00 03 02 82 01 80 80 80 80",
+   "active": "00 03 02",
+   "reserve": "82 01 80 80 80 80",
+   "joined": "F8",
+   "event_0x148": "0F",
+   "event_0x150": "0D",
+   "event_0x154": "09"
+  },
+  "d10 (native DS, Lucca stayed)": {
+   "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d10/frozen/robo-joined.sav",
+   "sha256": "496608448ba394e7d31d076a37e3d1da0542c6c4082f171ad560b831a54afb51",
+   "platform": "ds",
+   "slot": 1,
+   "counter": "3C",
+   "roster": "00 03 01 02 81 80 80 80 80",
+   "active": "00 03 01",
+   "reserve": "02 81 80 80 80 80",
+   "joined": "F8",
+   "event_0x148": "0F",
+   "event_0x150": "0E",
+   "event_0x154": "09"
+  },
+  "N2-source (SNES, Marle stayed)": {
+   "path": "local-data/runtime-probe/story-crossing-20260930/snes-N2a/frozen/N2-source.srm",
+   "sha256": "ecbe2ea4774d334065f0f4c52ec24c0d0fa282063355e8ce0fd162f62277bc15",
+   "platform": "snes",
+   "slot": 1,
+   "counter": "3C",
+   "roster": "00 03 02 82 01 80 80 80 80",
+   "active": "00 03 02",
+   "reserve": "82 01 80 80 80 80",
+   "joined": "F8",
+   "event_0x148": "0F",
+   "event_0x150": "05",
+   "event_0x154": "09"
+  }
+ },
+ "roster_comparisons": [
+  {
+   "check": "DS Marle stayed (DS-M) vs SNES s06",
+   "equal": {
+    "roster": true,
+    "reserve": true,
+    "joined": true
+   }
+  },
+  {
+   "check": "DS Marle stayed (DS-M) vs SNES N2-source",
+   "equal": {
+    "roster": true,
+    "reserve": true,
+    "joined": true
+   }
+  },
+  {
+   "check": "SNES Lucca stayed (SNES-L) vs DS d10",
+   "equal": {
+    "roster": true,
+    "reserve": true,
+    "joined": true
+   }
+  }
+ ],
+ "layouts": {
+  "pre-join (both platforms)": "00 02 01 | 81 82 80 80 80 80, joined E8",
+  "join, Marle stayed (SNES s06/N2, DS DS-M)": "00 03 02 | 82 01 80 80 80 80, joined F8",
+  "join, Lucca stayed (DS d10, SNES SNES-L)": "00 03 01 | 02 81 80 80 80 80, joined F8",
+  "swap result, Marle stays (SNES SNES-L-swap, DS DS-M-back)": "00 03 02 | 01 82 80 80 80 80, joined F8"
+ },
+ "swap_references": [
+  {
+   "platform": "snes",
+   "from": "SNES-L",
+   "action": "talk to Lucca in 0xE2 ('Looks like you need my genius after all!'), Yes",
+   "to": "SNES-L-swap",
+   "roster_before": "00 03 01 02 81 80 80 80 80",
+   "roster_after": "00 03 02 01 82 80 80 80 80",
+   "event_0x150": "06->05"
+  },
+  {
+   "platform": "snes",
+   "from": "SNES-L-swap",
+   "action": "talk to Marle ('May I take Lucca's place?'), Yes",
+   "to": "SNES-L-back",
+   "roster_before": "00 03 02 01 82 80 80 80 80",
+   "roster_after": "00 03 01 02 81 80 80 80 80",
+   "event_0x150": "05->06"
+  },
+  {
+   "platform": "ds",
+   "from": "DS-M",
+   "action": "talk to Marle ('Can I take Lucca's place?'), Yes",
+   "to": "DS-M-swap",
+   "roster_before": "00 03 02 82 01 80 80 80 80",
+   "roster_after": "00 03 01 02 81 80 80 80 80",
+   "event_0x150": "0D->0E"
+  },
+  {
+   "platform": "ds",
+   "from": "DS-M-swap",
+   "action": "talk to Lucca ('Guess you need my genius after all, huh?'), Yes",
+   "to": "DS-M-back",
+   "roster_before": "00 03 01 02 81 80 80 80 80",
+   "roster_after": "00 03 02 01 82 80 80 80 80",
+   "event_0x150": "0E->0D"
+  }
+ ],
+ "swap_findings": [
+  "From 00 03 01 | 02 81, a swap gives 00 03 02 | 01 82 on both platforms (SNES-L -> SNES-L-swap; DS-M-swap -> DS-M-back).",
+  "Swapping the Marle-stays join layout 82 01 (DS-M) gives the Lucca-stays join layout 02 81 (DS-M-swap); swapping 01 82 (SNES-L-swap) also gives 02 81 (SNES-L-back).",
+  "The Marle-stays reserve therefore depends on the path: 82 01 after the join, 01 82 after a swap. A pinned per-choice layout (J3) would not cover a post-swap roster; J6 bans swaps at 0x3C anyway. 0x150 bit 0/1 flips with each swap; bits 2/3 (battles) are kept."
+ ],
+ "whole_slot_diffs": {
+  "SNES N2-pre (0x37 world, (56,45)) -> SNES-L": [
+   "inventory: 1 -> 0x10c:12>09",
+   "characters: 43 -> char0: 18 bytes; char1: 6 bytes; char2: 17 bytes; char4: 2 bytes",
+   "roster: 3 -> 0x581:02>03 0x583:81>02 0x584:82>81",
+   "save count: 1 -> 0x59c:1E>1F",
+   "RNG: 1 -> 0x5ad:ED>FA",
+   "joined: 1 -> 0x5af:E8>F8",
+   "names: 1 -> 0x5c6:00>FF",
+   "gold: 2 -> 0x5e0:33>AA 0x5e1:01>02",
+   "time: 5 -> 0x5e3:09>20 0x5e4:02>15 0x5e5:07>02 0x5e6:05>01 0x5e7:02>03",
+   "location: 9 -> 0x5f5:38>72 0x5f6:2D>33 0x5f8:D6>E2 0x5fa:31>3D 0x5fb:1F>2F 0x5fd:D6>E2 0x5ff:32>38 0x600:1D>16 0x601:04>01",
+   "events: 5 -> e000:37>3C e148:00>0F e150:00>06 e154:00>09 e1EE:40>15"
+  ],
+  "SNES N2-source (Marle) -> SNES-L (Lucca); same N2-pre and the same replayed inputs up to the choice": [
+   "roster: 3 -> 0x582:02>01 0x583:82>02 0x584:01>81",
+   "events: 1 -> e150:05>06"
+  ],
+  "DS ds-lab32 (0x37 world (81,31), after the race) -> DS-M": [
+   "other: 25 -> 0x0:63>EC 0x1:8C>8F 0x459:00>04 0xd48:1E>1F 0xd4c:F2>CA 0xd4d:30>32 0xd57:F7>83 0xd58:27>2D 0xd5a:17>1F 0xd6f:04>03 0x12b7:00>72 0x12b8:00>56 0x12b9:00>DE 0x2052:88>90 0x2053:02>03 0x2054:F8>98 0x2055:00>01 0x20a2:19>59 0x20ac:00>08 0x20ae:17>1F 0x20b5:7E>FE 0x20b8:80>82 0x20be:00>03 0x21e8:F2>CA 0x21e9:30>32",
+   "locals: 3 -> 0x34:02>00 0x44:00>3C 0x4a:00>01",
+   "events: 4 -> e000:37>3C e148:00>0F e150:00>0D e1EE:00>55",
+   "location: 9 -> 0x42a:51>72 0x42b:1F>33 0x42e:E1>E2 0x430:36>3D 0x431:0D>2F 0x434:E1>E2 0x436:31>38 0x437:07>16 0x438:03>01",
+   "characters: 22 -> char0: 5 bytes; char1: 7 bytes; char2: 6 bytes; char4: 4 bytes",
+   "names: 8 -> 0xcc8:52>82 0xcc9:6F>71 0xcca:62>82 0xccb:6F>8F 0xccc:00>82 0xccd:00>82 0xcce:00>82 0xccf:00>8F",
+   "roster: 4 -> 0xd39:02>03 0xd3a:01>02 0xd3b:81>82 0xd3c:82>01",
+   "joined: 1 -> 0xd41:E8>F8",
+   "gold: 2 -> 0xd44:61>9C 0xd45:00>01"
+  ],
+  "SNES SNES-L -> SNES-L-swap": [
+   "roster: 3 -> 0x582:01>02 0x583:02>01 0x584:81>82",
+   "save count: 1 -> 0x59c:1F>20",
+   "RNG: 1 -> 0x5ad:FA>16",
+   "time: 2 -> 0x5e3:20>33 0x5e4:15>36",
+   "events: 1 -> e150:06>05"
+  ],
+  "SNES SNES-L-swap -> SNES-L-back": [
+   "roster: 3 -> 0x582:02>01 0x583:01>02 0x584:82>81",
+   "save count: 1 -> 0x59c:20>21",
+   "time: 3 -> 0x5e3:33>17 0x5e4:36>23 0x5e5:02>03",
+   "events: 1 -> e150:05>06"
+  ],
+  "DS DS-M -> DS-M-swap": [
+   "other: 7 -> 0x0:EC>76 0x1:8F>90 0xd48:1F>20 0xd4c:CA>FC 0x12b7:72>76 0x12b8:56>76 0x21e8:CA>FC",
+   "locals: 1 -> 0x4a:01>02",
+   "events: 1 -> e150:0D>0E",
+   "roster: 3 -> 0xd3a:02>01 0xd3b:82>02 0xd3c:01>81"
+  ],
+  "DS DS-M-swap -> DS-M-back": [
+   "other: 7 -> 0x0:76>D8 0x1:90>8E 0xd48:20>21 0xd4c:FC>2C 0xd4d:32>33 0x21e8:FC>2C 0x21e9:32>33",
+   "locals: 1 -> 0x4a:02>01",
+   "events: 1 -> e150:0E>0D",
+   "roster: 3 -> 0xd3a:01>02 0xd3b:02>01 0xd3c:81>82"
+  ]
+ },
+ "whole_slot_diff_notes": [
+  "Region names follow cmp.py: SNES uses the plan's snes_join_diff map; DS maps locals, events, location, characters, inventory, techs, names, roster, joined, gold; everything else is \"other\".",
+  "SNES-L differs from N2-source only in the roster (3 bytes) and 0x150 (05 -> 06): the choice is the whole difference.",
+  "DS join \"other\" bytes include 0xD5A 17->1F and 0x20AE 17->1F (Robo bit 0x08, as the plan traced), 0x20AC 00->08, 0xD6F 04->03 and the 0x2052..0x2055 world copies.",
+  "DS names: the D37 lineage (converted) holds ASCII names (\"     \", \"   ca\", \"Robo\"); the native name entry rewrote Robo's name at 0xCC8 as full-width Shift-JIS 82 71 82 8F 82 82 82 8F, as on native d09/d10. Crono and Lucca keep the converted ASCII bytes. This predates step 0 (converter lineage), not a join effect."
+ ],
+ "character_records": {
+  "robo_block_unchanged_by_join": {
+   "snes": true,
+   "ds": true
+  },
+  "robo_block_equal_to_other_native_join_same_platform": {
+   "SNES-L vs s06": true,
+   "DS-M vs d10": true
+  },
+  "note": "Character blocks differ in size across platforms (SNES 0x50, DS 0x60), so there is no byte-level cross-platform comparison. Over the join interval the only changed blocks are Crono, Marle, Lucca (battles) and block 4 (2 bytes SNES, 4 bytes DS, also seen in N2 and d09->d10); Robo's block (3) is unchanged on both platforms."
+ },
+ "failed_attempts": [
+  "snes-01: frame-exact replay of snes-C2e from S37 desynced (ended in 0xD4 instead of the (56,45) world save) because the C2e log has an unlogged 10-frame advance between step indexes 1409 and 1410 (actions.jsonl lines 2139-2141, frame 18646 -> 18656). Stopped, nothing saved. snes-02 replayed with none:10 inserted and reproduced N2-pre 34c25b5d byte for byte.",
+  "ds-01: Lab 16 East Shadows (id 102) could not be finished with physical attacks; the driver fled nine times while rt route re-entered the same encounter; a manual detour and later flee passed it. No game over, nothing lost.",
+  "ds-01: the Arris Enertron was unreachable behind static NPCs; healed with Marle's field Aura instead.",
+  "ds-01/ds-02: rt route chose unreachable world exits (Lab 16 -> Arris, Lab 32 -> 0xE0 via the world); the 0xDF -> 0xE0 transition is an event at the east edge of row 7, not in the exit table.",
+  "ds-03: the first Proto Dome battle driver call stopped with \"ether-failed\" (Ether menu selection); backed out with B and re-ran without Ether use; the battle was won."
+ ],
+ "route_notes": {
+  "snes": "S37 -> replay snes-C2e (with none:10 at the gap) -> N2-pre (56,45) -> replay snes-N2a steps 5..4079 (race lost, 0xE0 battles, Proto Dome, repair, naming Robo) -> down + A at \"Who will stay behind?\" (Lucca) -> rt route out -> (114,51).",
+  "ds": "D37 (33,47) -> Lab 16 West/East -> Arris (field Aura heals) -> world save (56,45) -> Lab 32 0xDF: bike from below, Johnny Yes, mount, race lost with no input (0x154 01 -> 0F -> 09) -> east edge event -> 0xE0 (Mutants fled) -> 0xE1 -> (81,31) world save -> Proto Dome: both battles won (0x150 04, 0C) -> Robo from below -> DS anime cutscene -> name entry default \"Robo\", START -> \"Who will stay behind?\" Marle -> (114,51)."
+ },
+ "reloads": "Every kept save was reloaded in a fresh session: SNES boots passed; DS reload comparisons differ only in the eight known character bytes (7, 26, 27, 94, 95, 103, 122, 123).",
+ "frozen_saves_in_order": {
+  "snes": [
+   "snes-02/frozen/N2-pre.srm",
+   "snes-03/frozen/SNES-L.srm",
+   "snes-04/frozen/SNES-L-swap.srm",
+   "snes-05/frozen/SNES-L-back.srm"
+  ],
+  "ds": [
+   "ds-01/frozen/ds-arris.sav",
+   "ds-02/frozen/ds-lab32.sav",
+   "ds-03/frozen/DS-M.sav",
+   "ds-04/frozen/DS-M-swap.sav",
+   "ds-05/frozen/DS-M-back.sav"
+  ]
+ },
+ "limits": [
+  "One native join per platform and choice; layouts are assumed deterministic per (start layout, choice).",
+  "The SNES-L lineage replays N2 exactly up to the choice; the DS-M lineage starts from D37, a converted (crossing) lineage, as the plan specifies.",
+  "A SNES swap from the Marle join layout (82 01) was not played; the DS one was."
+ ]
+}

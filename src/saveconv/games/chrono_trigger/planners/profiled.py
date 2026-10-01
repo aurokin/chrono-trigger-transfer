@@ -18,6 +18,7 @@ from saveconv.games.chrono_trigger.planners.progress import ProgressPlanner
 from saveconv.games.chrono_trigger.planners.resources import ResourcesPlanner
 from saveconv.games.chrono_trigger.planners.silver_points import apply_silver_points
 from saveconv.games.chrono_trigger.planners.source_inventory import SourceInventoryPlanner
+from saveconv.games.chrono_trigger.planners.tech_registry import apply_tech_registry
 
 DEFAULT_PLANNERS = (
     NamesPlanner(),
@@ -63,4 +64,5 @@ def build_profiled_plan(
 
     plan = apply_cat_candy_history(plan, source=source, target=target, profile=profile)
     plan = apply_silver_points(plan, source=source, target=target, profile=profile)
-    return apply_household(plan, source=source, target=target, profile=profile)
+    plan = apply_household(plan, source=source, target=target, profile=profile)
+    return apply_tech_registry(plan, target=target)

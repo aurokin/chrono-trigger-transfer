@@ -31,6 +31,22 @@ are in a file-global block: bytes `0x7828/0x7829` (its checksum),
 `0x7998` and `0x799C`. Their meaning is unknown, and they are outside slot
 transport.
 
+**Update, September 30, 2026: tech list confirmed and fixed.** The registry is
+the title-screen Extras **Dojo** list, which loads one save file. Booting
+conversion 6 showed Aura (009), Hypnowave (018) and Aura Whirl (dual 057) as
+`???` and "Techs learned: 5%", while the in-game Techs menu listed all three. A
+native save with those bits (`ko-growth-20260930/inputs/ds-native-start.sav`)
+named them and showed 9%. The gap survived opening the Techs menu, a world-map
+save and a fresh reload; leg 6's own battles and save had not restored it
+either. Statically, the setter's other callers are the learn and join paths (a
+newly learned tech re-registers that character's singles or that dual group)
+and five overlay 9 calls for bits 111–115, gated on item-registry entries
+(probably the Rock triples; inferred). SNES → DS conversion now ORs the
+derived bits into the template's registry whenever it transports tech state
+(`planners/tech_registry.py`). Across the 23 native DS census saves the
+derived set equals the stored registry. Evidence is under ignored
+`local-data/runtime-probe/ds-techlist-20260930/`.
+
 **Recommendation.** Extend the sidecar for the history bitsets with a monotone
 OR, and derive the tech-list registry from the transported tech masks. Do not
 carry the shop ID or the file-global block. The guard and its limits are

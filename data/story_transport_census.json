@@ -1,0 +1,6910 @@
+{
+ "version": 1,
+ "date": "2026-09-30",
+ "purpose": "Offline census of story-bearing save bytes at matched native SNES/DS story boundaries, for the story-transport design. Derived findings, hashes and paths only; no payloads. Not write authorization.",
+ "design_doc": "docs/research/story-transport-design.md",
+ "method": {
+  "decoders": "saveconv.games.chrono_trigger.adapters.snes.extract_slots / ds.extract_slots with per-slot checksum validation; offsets from docs/overview/mapping-matrix.md and data/location_static_evidence.json",
+  "event_buffer": {
+   "snes_slot_offset": "0x603",
+   "ds_slot_offset": "0x228",
+   "length": 512,
+   "index_mapping": "SNES 0x603+i <-> DS 0x228+i"
+  },
+  "location": {
+   "snes": "primary 0x5F3, secondary 0x5F8, tertiary 0x5FD (map u16, x, y, facing)",
+   "ds": "primary 0x428, secondary 0x42E, tertiary 0x434 (same field order)"
+  },
+  "roster_joined": {
+   "snes": "0x580..0x588 / 0x5AF",
+   "ds": "0xD38..0xD40 / 0xD41"
+  },
+  "keys": "SNES bag IDs 0xD0..0xE7 mapped to DS 0x5001..0x5018; DS key array 0xBB4, 45 x 4 bytes; compared as ID->count maps",
+  "classes": {
+   "a_platform_encoding": "Same meaning, different platform encoding with a known mapping",
+   "b_history": "Route/history difference with a traced or recorded producer (choices, pickups, dialogue, inn visits)",
+   "b_history_inferred": "Route/history difference explained only by convergence at a later matched boundary",
+   "b_scene": "Scene or map-entry transient (battle scratch, save-point latches, song latch, countdowns)",
+   "c_unexplained": "No trace and no convergence evidence",
+   "boundary_mismatch": "Pair is not at the same story state by construction"
+  },
+  "builder": "One-off read-only script run outside the repository; reproduce by decoding the listed slots with the offsets above."
+ },
+ "headline": {
+  "matched_boundaries": 13,
+  "pairs_examined": 22,
+  "event_bytes_differing_total": 76,
+  "event_bytes_differing_per_pair": {
+   "fair_pre": 0,
+   "fair_check_first": 0,
+   "fair_silver_cap": 6,
+   "post_lucca": 2,
+   "post_organ": 6,
+   "post_rescue": 6,
+   "post_marle": 6,
+   "return_1000": 7,
+   "prison_before_parcel": 8,
+   "prison_after_parcel": 9,
+   "office_l5_l6": 12,
+   "future_arrival": 7,
+   "arris_pre_guardian": 7
+  },
+  "class_counts": {
+   "b_history": 69,
+   "b_scene": 4,
+   "b_history_inferred": 3
+  },
+  "distinct_differing_event_indices": 14,
+  "distinct_by_class": {
+   "b_history": [
+    "0x002",
+    "0x004",
+    "0x051",
+    "0x054",
+    "0x055",
+    "0x166",
+    "0x168",
+    "0x16A",
+    "0x16C"
+   ],
+   "b_history_inferred": [
+    "0x190",
+    "0x191",
+    "0x199"
+   ],
+   "b_scene": [
+    "0x197",
+    "0x1EE"
+   ]
+  },
+  "a_platform_encoding_in_event_buffer": 0,
+  "roster_joined_keys_equal_all_pairs": true,
+  "shared_transitions": 10,
+  "shared_transitions_identical_excluding_scratch": 5,
+  "shared_transitions_identical_after_history_and_scene": 10,
+  "consecutive_boundary_event_changes": {
+   "snes": [
+    "post_lucca->cathedral_prepared: 1 (0 excl. 0x1EE)",
+    "cathedral_prepared->post_organ: 3 (2 excl. 0x1EE)",
+    "post_organ->hq_arrival: 2 (1 excl. 0x1EE)",
+    "hq_arrival->post_rescue: 6 (5 excl. 0x1EE)",
+    "post_rescue->post_marle: 1 (1 excl. 0x1EE)",
+    "post_marle->return_1000: 3 (2 excl. 0x1EE)",
+    "return_1000->prison_before_parcel: 8 (7 excl. 0x1EE)",
+    "prison_before_parcel->prison_after_parcel: 2 (2 excl. 0x1EE)",
+    "prison_after_parcel->office: 9 (8 excl. 0x1EE)",
+    "office->office_grind: 6 (5 excl. 0x1EE)",
+    "office_grind->future_arrival: 10 (9 excl. 0x1EE)",
+    "future_arrival->arris_pre_guardian: 4 (3 excl. 0x1EE)",
+    "arris_pre_guardian->arris_bikekey: 6 (5 excl. 0x1EE)",
+    "arris_bikekey->robo_joined: 8 (7 excl. 0x1EE)"
+   ],
+   "ds": [
+    "post_lucca->post_organ: 7 (6 excl. 0x1EE)",
+    "post_organ->pre_yakra: 3 (3 excl. 0x1EE)",
+    "pre_yakra->post_rescue: 4 (3 excl. 0x1EE)",
+    "post_rescue->post_marle: 1 (1 excl. 0x1EE)",
+    "post_marle->return_1000: 3 (2 excl. 0x1EE)",
+    "return_1000->prison_before_parcel: 7 (7 excl. 0x1EE)",
+    "prison_before_parcel->prison_after_parcel: 1 (1 excl. 0x1EE)",
+    "prison_after_parcel->office: 11 (10 excl. 0x1EE)",
+    "office->office_grind: 4 (3 excl. 0x1EE)",
+    "office_grind->future_arrival: 10 (9 excl. 0x1EE)",
+    "future_arrival->arris_pre_guardian: 4 (3 excl. 0x1EE)",
+    "arris_pre_guardian->arris_pre_guardian2: 0 (0 excl. 0x1EE)"
+   ]
+  },
+  "non_event_tail_candidate_mismatches": [
+   "office_l5_l6",
+   "future_arrival",
+   "arris_pre_guardian"
+  ],
+  "unexplained_location_differences": [
+   {
+    "pair": "arris_pre_guardian",
+    "tuple": "secondary",
+    "field": "y",
+    "snes": 46,
+    "ds": 0,
+    "class": "c_unexplained"
+   }
+  ]
+ },
+ "alignment_verdict": {
+  "verdict": "index_aligned",
+  "statement": "The 512-byte event buffers are index-aligned: SNES slot 0x603+i and DS slot 0x228+i hold the same event i. Every matched-pair difference is explained history or scene state, no byte uses a different platform encoding, and the 10 transitions between shared boundaries change the same bits to the same values: 5 identically outright (battle scratch aside) and the other 5 once route-dependent history and scene bytes (inn visit, guilty tally value, chest timing, prison exploration bits, cell countdown) are set aside.",
+  "supporting_static_evidence": [
+   "Identical inn-script byte sequences writing events 0x166..0x16C on both ROMs (data/early_arc_native_controls.json#/inn_return_tuple_evidence)",
+   "Event 0x1D3&08 producer/consumer on both ROMs (data/retained_event_evidence.json)",
+   "Magic access at event 0x1E0 on both platforms (SNES 0x7E3, DS 0x408)",
+   "Silver Points 0x52 / Cat Food 0x5F (SNES 0x655/0x662, DS 0x27A/0x287)"
+  ],
+  "ds_only_event_bytes": "None observed in the event buffer through Arris Dome. DS-only state observed outside it: saved scene locals 0x28..0x227, minimap discovery 0xD8A..0x2049, mode/world working copies 0x204A/0x2050..0x2055/0x2129, history bitsets 0x2082..0x2166 (music 0x20B6, bestiary 0x20FA). Whether DS-exclusive content uses event indices is untested; the public corpus has one late SNES save against about twenty late DS saves, so its DS-only bit list is a coverage artifact, not evidence.",
+  "note_on_event_53": "The earlier \"event 53 at SNES 0x656 / DS 0x27B\" is event index 0x53 (hex): 0x656-0x603 = 0x27B-0x228 = 0x53."
+ },
+ "location_and_scene_bytes": {
+  "location_tuples": "Outside the buffer; same field order on both platforms. Secondary X differs by one tile on several world exits (route); DS secondary Y is 0 where SNES has 46 at the Arris Dome field save (unexplained; DS keeps world X*8/Y*8 working copies at 0x2052..0x2055).",
+  "scene_bytes_in_event_buffer": [
+   "0x0F3&08 hall latch",
+   "0x197 cell countdown",
+   "0x1CF&80 field-save transient",
+   "0x1ED song latch",
+   "0x1EE battle scratch"
+  ],
+  "location_valued_history": "0x166..0x16C inn return tuple: class history (value merge), although its content is a location",
+  "world_save_values": "All 17 distinct SNES and 16 distinct DS world-map saves examined have 0x1CF, 0x1ED and 0x197 equal to 0; every field (save-point) save has 0x1CF&80 set on both platforms. On all 16 DS world saves 0x2052..0x2055 equals primary X*8, Y*8 and 0x204A=5, 0x2050=0, 0x2129=0.",
+  "ds_mode_bytes": "DS 0x204A is 5 at world saves and 3 at field saves; 0x2050 is 0/2 and 0x2129 is 0 at world saves (0x80 at most field saves; one prison field save has 0). At field saves 0x2052..0x2055 hold the world entrance (X*8, Y*8).",
+  "undecoded_non_event_tails": "SNES 0x816..0x833 (RAM 7E2C7C) and DS 0x43A..0x45B change at the same boundaries (rescue, return to 1000 A.D., office) on both platforms; SNES 0x818..0x819 equals DS 0x43E..0x43F at every matched boundary through the prison, then diverges from the office on (SNES 00 42, DS 00 01: DS 0x43F changes at the office, SNES does not). The rest does not align. Meaning unknown; this is the only cross-platform difference outside the buffer with no explanation besides the Arris secondary Y."
+ },
+ "review_followups": {
+  "ds_locals_at_world_saves": {
+   "saves": [
+    {
+     "save": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-lucca-game-saved.sav#1",
+     "nonzero_bytes": 6,
+     "locals_sha256": "d9288b802e9bc1a0243e8e775053357047a1b5d72e72376fdcc8d009ea01acf7"
+    },
+    {
+     "save": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-organ-game-saved.sav#1",
+     "nonzero_bytes": 10,
+     "locals_sha256": "e41640876e451434ad818fd8971d92eaede7ff0737918d1114c122e40e7aa240"
+    },
+    {
+     "save": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-rescue-aligned-game-saved.sav#1",
+     "nonzero_bytes": 8,
+     "locals_sha256": "b5e7cefd0978439c0ef6692b63d335f5a43847be3cbf692a6e012090bf62e732"
+    },
+    {
+     "save": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-marle-game-saved.sav#1",
+     "nonzero_bytes": 6,
+     "locals_sha256": "25056d5c88a903cc3f67fb4d2f03e440418139681d1b3f9b5ff71af8ec974fc9"
+    },
+    {
+     "save": "local-data/runtime-probe/early-arc-20260928/ds-runtime/return-1000ad-game-saved.sav#1",
+     "nonzero_bytes": 14,
+     "locals_sha256": "081913c45d34406e2394a00576d088d234770263f012beae4e9afc81b5705793"
+    },
+    {
+     "save": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d05/frozen/escape-2300.sav#1",
+     "nonzero_bytes": 1,
+     "locals_sha256": "269e0c23758469c561b8d54d81c5555ed2b3deca894316351d270f3d849aedc8"
+    },
+    {
+     "save": "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav#1",
+     "nonzero_bytes": 3,
+     "locals_sha256": "922b840c1adf16443abe32adf8b8dcef847bfd5a15f0cbb7139219e13b164706"
+    },
+    {
+     "save": "local-data/runtime-probe/fair-history-20260927/ds-runtime/check-first-game-saved.sav#1",
+     "nonzero_bytes": 13,
+     "locals_sha256": "e869d94fe880d8f57e11444d747c7d028f1afc8268f4bf10e67341aabf28c3cd"
+    },
+    {
+     "save": "local-data/runtime-probe/fair-resources-20260928/ds/silver-cap-game-saved.sav#1",
+     "nonzero_bytes": 11,
+     "locals_sha256": "46c339556a06e4af0c76b7bddd5d2e7b22d859239f937c8ba4a40fd56ee927cc"
+    },
+    {
+     "save": "local-data/runtime-probe/fair-resources-20260928/ds/silver-spent-game-saved.sav#1",
+     "nonzero_bytes": 11,
+     "locals_sha256": "aa28d69bafc2bd4250af869bcc9047027d64abe5770a07823f096c332c291171"
+    },
+    {
+     "save": "local-data/runtime-probe/ct021-native-pairing-20260930/ds-01/frozen/ds-entry1-saved.sav#1",
+     "nonzero_bytes": 13,
+     "locals_sha256": "4b8272fb4f4d92ab490075e14fd61dc18b77d1364364db9f4edeeca4ad768e3f"
+    },
+    {
+     "save": "local-data/runtime-probe/character-fidelity-20260921/before.sav#1",
+     "nonzero_bytes": 5,
+     "locals_sha256": "0efd188bb070f70e67ea08b87bb77e94540e0f7b0f82e12ea54bd01d3336f460"
+    },
+    {
+     "save": "local-data/runtime-probe/lucca-growth-armor-20260929/inputs/ds-native-l4.sav#1",
+     "nonzero_bytes": 4,
+     "locals_sha256": "fde4e8ace1055b4382e005d1a37d42099ab5654b061bf3425e50c07ab3a9233b"
+    },
+    {
+     "save": "local-data/runtime-probe/rescue-transport-20260925/native-post-organ-reload/church-game-saved.sav#1",
+     "nonzero_bytes": 0,
+     "locals_sha256": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560"
+    },
+    {
+     "save": "local-data/runtime-probe/rescue-transport-20260925/ds-control/post-rescue.sav#1",
+     "nonzero_bytes": 8,
+     "locals_sha256": "b5e7cefd0978439c0ef6692b63d335f5a43847be3cbf692a6e012090bf62e732"
+    },
+    {
+     "save": "local-data/runtime-probe/ko-growth-20260930/inputs/ds-native-start.sav#1",
+     "nonzero_bytes": 4,
+     "locals_sha256": "0aba33ffefa4a38d3e530f1dc6848ef404071cf0ca726c065f2cde7701ea5c12"
+    }
+   ],
+   "finding": "Only one of 16 distinct DS world saves has all-zero saved locals; the others keep 1 to 14 nonzero bytes of the last scene (all hashes distinct; the two fair Silver Points saves differ in the balance cache). World saves do not reset DS locals, so a DS output keeps the template lineage residue."
+  },
+  "secondary_x": {
+   "rows": [
+    {
+     "pair": "fair_pre",
+     "secondary_map": "0x001",
+     "snes_x": 10,
+     "ds_x": 11
+    },
+    {
+     "pair": "fair_check_first",
+     "secondary_map": "0x005",
+     "snes_x": 24,
+     "ds_x": 25
+    },
+    {
+     "pair": "fair_silver_cap",
+     "secondary_map": "0x005",
+     "snes_x": 24,
+     "ds_x": 24
+    },
+    {
+     "pair": "fair_silver_spent",
+     "secondary_map": "0x005",
+     "snes_x": 24,
+     "ds_x": 24
+    },
+    {
+     "pair": "fair_household_entry",
+     "secondary_map": "0x005",
+     "snes_x": 24,
+     "ds_x": 24
+    },
+    {
+     "pair": "post_lucca",
+     "secondary_map": "0x078",
+     "snes_x": 31,
+     "ds_x": 31
+    },
+    {
+     "pair": "lucca_l4",
+     "secondary_map": "0x077",
+     "snes_x": 20,
+     "ds_x": 20
+    },
+    {
+     "pair": "post_organ",
+     "secondary_map": "0x081",
+     "snes_x": 8,
+     "ds_x": 8
+    },
+    {
+     "pair": "post_rescue",
+     "secondary_map": "0x078",
+     "snes_x": 31,
+     "ds_x": 31
+    },
+    {
+     "pair": "post_marle",
+     "secondary_map": "0x078",
+     "snes_x": 31,
+     "ds_x": 31
+    },
+    {
+     "pair": "ko_growth_start",
+     "secondary_map": "0x077",
+     "snes_x": 18,
+     "ds_x": 18
+    },
+    {
+     "pair": "return_1000",
+     "secondary_map": "0x005",
+     "snes_x": 24,
+     "ds_x": 25
+    },
+    {
+     "pair": "prison_before_parcel",
+     "secondary_map": "0x01D",
+     "snes_x": 9,
+     "ds_x": 9
+    },
+    {
+     "pair": "prison_after_parcel",
+     "secondary_map": "0x01D",
+     "snes_x": 9,
+     "ds_x": 9
+    },
+    {
+     "pair": "office_l5_l6",
+     "secondary_map": "0x048",
+     "snes_x": 55,
+     "ds_x": 55
+    },
+    {
+     "pair": "office_l7_l6",
+     "secondary_map": "0x048",
+     "snes_x": 55,
+     "ds_x": 55
+    },
+    {
+     "pair": "future_arrival",
+     "secondary_map": "0x0D0",
+     "snes_x": 7,
+     "ds_x": 8
+    },
+    {
+     "pair": "arris_pre_guardian",
+     "secondary_map": "0x1F2",
+     "snes_x": 56,
+     "ds_x": 56
+    },
+    {
+     "pair": "arris_pre_guardian_ds2",
+     "secondary_map": "0x1F2",
+     "snes_x": 56,
+     "ds_x": 56
+    }
+   ],
+   "summary": {
+    "ds_plus_1": 4,
+    "equal": 15
+   },
+   "finding": "DS is SNES+1 in every differing row, but most rows are equal, so it is not a fixed platform offset. Both platforms compute it from the world scroll position plus 0x10 (data/location_static_evidence.json); the source of the one-tile difference is not traced."
+  },
+  "world_save_test": {
+   "snes": "primary map 0x1F0..0x1FF and events 0x1CF, 0x1ED, 0x197 equal 0 (17 of 17 SNES world saves; every field save has 0x1CF&80)",
+   "ds": "primary map 0x1F0..0x1FF, events 0x1CF, 0x1ED, 0x197 equal 0, 0x204A=5, 0x2050=0, 0x2129=0, and 0x2052..0x2055 = primary X*8, Y*8 (16 of 16 DS world saves)"
+  },
+  "converter_written_chains": {
+   "method": "Ancestor = actual converter output; played = its game-written descendants; template = the origin save. Delta excludes 0x1EE.",
+   "results": [
+    {
+     "id": "future_arrival_snes_origin",
+     "origin": "local-data/runtime-probe/future-arrival-20260930/inputs/snes-native-start.srm",
+     "ancestor_converter_output": "local-data/runtime-probe/future-arrival-20260930/conversions/direct-snes-to-ds.sav",
+     "played": [
+      "local-data/runtime-probe/future-arrival-20260930/ds-d1/frozen/immediate.sav",
+      "local-data/runtime-probe/future-arrival-20260930/ds-d2/frozen/continued.sav"
+     ],
+     "actual_return": "local-data/runtime-probe/future-arrival-20260930/conversions/return-to-snes.srm",
+     "join_would_write": [
+      "0x051",
+      "0x054",
+      "0x055",
+      "0x166",
+      "0x168",
+      "0x16A",
+      "0x16C"
+     ],
+     "delta_excl_1EE": [],
+     "scratch_0x1EE": [
+      "0xC1",
+      "0x17"
+     ],
+     "intermediate_saves_delta": [
+      [],
+      []
+     ],
+     "actual_return_events_equal_origin": true,
+     "predicted_vs_actual_return": [],
+     "predicted_vs_native_origin_continuation_excl_1EE": [],
+     "roster_joined_keys_primary_changed": {
+      "roster": false,
+      "joined": false,
+      "keys": false,
+      "primary_tuple": true
+     },
+     "ancestor_world_save": true
+    },
+    {
+     "id": "future_arrival_ds_origin",
+     "origin": "local-data/runtime-probe/future-arrival-20260930/inputs/ds-native-start.sav",
+     "ancestor_converter_output": "local-data/runtime-probe/future-arrival-20260930/conversions/direct-ds-to-snes.srm",
+     "played": [
+      "local-data/runtime-probe/future-arrival-20260930/snes-d1/frozen/immediate.srm",
+      "local-data/runtime-probe/future-arrival-20260930/snes-d2/frozen/continued.srm"
+     ],
+     "actual_return": "local-data/runtime-probe/future-arrival-20260930/conversions/return-to-ds.sav",
+     "join_would_write": [
+      "0x051",
+      "0x054",
+      "0x055",
+      "0x166",
+      "0x168",
+      "0x16A",
+      "0x16C"
+     ],
+     "delta_excl_1EE": [],
+     "scratch_0x1EE": [
+      "0xC1",
+      "0x17"
+     ],
+     "intermediate_saves_delta": [
+      [],
+      []
+     ],
+     "actual_return_events_equal_origin": true,
+     "predicted_vs_actual_return": [],
+     "predicted_vs_native_origin_continuation_excl_1EE": [],
+     "roster_joined_keys_primary_changed": {
+      "roster": false,
+      "joined": false,
+      "keys": false,
+      "primary_tuple": true
+     },
+     "ancestor_world_save": true
+    },
+    {
+     "id": "switch_chain_leg1",
+     "origin": "local-data/runtime-probe/switch-chain-20260930/conversions/leg1-source.srm",
+     "ancestor_converter_output": "local-data/runtime-probe/switch-chain-20260930/conversions/leg1.sav",
+     "played": [
+      "local-data/runtime-probe/switch-chain-20260930/ds-l1a/frozen/immediate.sav",
+      "local-data/runtime-probe/switch-chain-20260930/ds-l1b/frozen/final.sav"
+     ],
+     "actual_return": "local-data/runtime-probe/switch-chain-20260930/conversions/leg2.srm",
+     "join_would_write": [
+      "0x051",
+      "0x054",
+      "0x055",
+      "0x166",
+      "0x168",
+      "0x16A",
+      "0x16C"
+     ],
+     "delta_excl_1EE": [],
+     "scratch_0x1EE": [
+      "0xC1",
+      "0x17"
+     ],
+     "intermediate_saves_delta": [
+      [],
+      []
+     ],
+     "actual_return_events_equal_origin": true,
+     "predicted_vs_actual_return": [],
+     "roster_joined_keys_primary_changed": {
+      "roster": false,
+      "joined": false,
+      "keys": false,
+      "primary_tuple": true
+     },
+     "ancestor_world_save": true
+    }
+   ],
+   "finding": "All three converter-written hops (both future-arrival directions and switch-chain leg 1) have an empty delta apart from battle scratch 0x1EE (C1->17); the predicted return equals the actual template-owned return and, where available, the native continuation on the origin platform. On every hop the join would have written exactly 0x051, 0x054, 0x055 and 0x166..0x16C. No converter-written hop crosses a story boundary yet."
+  },
+  "sibling_template": {
+   "case": "switch-chain snes-allslots-template.srm slot 1 versus the origin snes-native-start.srm slot 1",
+   "differences": [
+    "0x59C save count 17->20",
+    "0x5AD RNG",
+    "0x5E3..0x5E4 timer"
+   ],
+   "finding": "A whole-slot fork hash would reject this re-save-only sibling; a hash that masks save count, timer and 0x5AD accepts it while still catching grinding, shopping or any story change."
+  }
+ },
+ "saves": {
+  "local-data/runtime-probe/fair-history-20260927/snes-runtime/baseline.srm#1": {
+   "platform": "snes",
+   "path": "local-data/runtime-probe/fair-history-20260927/snes-runtime/baseline.srm",
+   "slot": 1,
+   "file_sha256": "51031c4553551c0536d20b2bdbbf63cd2ff1fe1405f99f54a007db6ffa11355f",
+   "slot_sha256": "a796bdfd59ec4bee8258948b6a690159fafcf6e0b2c975cda66e1a914ff681ee",
+   "checksum_valid": true,
+   "events_sha256": "02c8084f06520a55349ab934f85c49c4f7e3ff5e336c2e733c758314e1603de9",
+   "story_counter": "0x03",
+   "location": [
+    {
+     "map": "0x1F0",
+     "x": 55,
+     "y": 35,
+     "facing": 1
+    },
+    {
+     "map": "0x001",
+     "x": 10,
+     "y": 13,
+     "facing": 0
+    },
+    {
+     "map": "0x001",
+     "x": 12,
+     "y": 6,
+     "facing": 11
+    }
+   ],
+   "roster": "00 80 80 80 80 80 80 80 80",
+   "joined_mask": "0x80",
+   "keys_ds_ids": [],
+   "save_count": 1
+  },
+  "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav#1": {
+   "platform": "ds",
+   "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+   "slot": 1,
+   "file_sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+   "slot_sha256": "648a23617a217a552a1b82d1780d8c2be909329f7fe4a323dee9cf253b548830",
+   "checksum_valid": true,
+   "events_sha256": "02c8084f06520a55349ab934f85c49c4f7e3ff5e336c2e733c758314e1603de9",
+   "story_counter": "0x03",
+   "location": [
+    {
+     "map": "0x1F0",
+     "x": 55,
+     "y": 35,
+     "facing": 1
+    },
+    {
+     "map": "0x001",
+     "x": 11,
+     "y": 13,
+     "facing": 0
+    },
+    {
+     "map": "0x001",
+     "x": 12,
+     "y": 6,
+     "facing": 11
+    }
+   ],
+   "roster": "00 80 80 80 80 80 80 80 80",
+   "joined_mask": "0x80",
+   "keys_ds_ids": [],
+   "save_count": 1,
+   "ds_locals_sha256": "922b840c1adf16443abe32adf8b8dcef847bfd5a15f0cbb7139219e13b164706"
+  },
+  "local-data/runtime-probe/fair-history-next-20260927/snes-runtime/check-first.srm#1": {
+   "platform": "snes",
+   "path": "local-data/runtime-probe/fair-history-next-20260927/snes-runtime/check-first.srm",
+   "slot": 1,
+   "file_sha256": "dae89b636c30591c3795270e53eaf4c0ab6c7fbfc0139b9ac1cfe1d1d1fa5ad1",
+   "slot_sha256": "a73debd78fc0ee3740995160bec4c5e87a4944a70daa252b6d68eb446f8d5215",
+   "checksum_valid": true,
+   "events_sha256": "e1378fe411ed5d6c3fb1a94954e21e63a1d2c99d0bc5e13520caceb8fcb2cc15",
+   "story_counter": "0x08",
+   "location": [
+    {
+     "map": "0x1F0",
+     "x": 53,
+     "y": 29,
+     "facing": 1
+    },
+    {
+     "map": "0x005",
+     "x": 24,
+     "y": 47,
+     "facing": 0
+    },
+    {
+     "map": "0x005",
+     "x": 24,
+     "y": 22,
+     "facing": 1
+    }
+   ],
+   "roster": "00 01 80 80 80 80 80 80 80",
+   "joined_mask": "0xC0",
+   "keys_ds_ids": [
+    "0x5007"
+   ],
+   "save_count": 2
+  },
+  "local-data/runtime-probe/fair-history-20260927/ds-runtime/check-first-game-saved.sav#1": {
+   "platform": "ds",
+   "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/check-first-game-saved.sav",
+   "slot": 1,
+   "file_sha256": "d0f957f802d80ad1f82cac5a6bc34ef9e711dded0a0c30934de4cbe784dc86c4",
+   "slot_sha256": "879813b9c46c09cc6ae4aab1e1fc6f2d9ec9086b2547f7c8940ae8ae832ddced",
+   "checksum_valid": true,
+   "events_sha256": "e1378fe411ed5d6c3fb1a94954e21e63a1d2c99d0bc5e13520caceb8fcb2cc15",
+   "story_counter": "0x08",
+   "location": [
+    {
+     "map": "0x1F0",
+     "x": 53,
+     "y": 29,
+     "facing": 1
+    },
+    {
+     "map": "0x005",
+     "x": 25,
+     "y": 47,
+     "facing": 0
+    },
+    {
+     "map": "0x005",
+     "x": 24,
+     "y": 22,
+     "facing": 1
+    }
+   ],
+   "roster": "00 01 80 80 80 80 80 80 80",
+   "joined_mask": "0xC0",
+   "keys_ds_ids": [
+    "0x5007"
+   ],
+   "save_count": 2,
+   "ds_locals_sha256": "e869d94fe880d8f57e11444d747c7d028f1afc8268f4bf10e67341aabf28c3cd"
+  },
+  "local-data/runtime-probe/fair-resources-20260928/snes/silver-cap-game-saved.srm#1": {
+   "platform": "snes",
+   "path": "local-data/runtime-probe/fair-resources-20260928/snes/silver-cap-game-saved.srm",
+   "slot": 1,
+   "file_sha256": "4b183dea45a5d184c0a621d61d45dc80de3d896ee336aa192a1d279d1fe712eb",
+   "slot_sha256": "0632432c87a3b9386bd1f252febf8dc3c9fc6dcfffb094a2b377603235224247",
+   "checksum_valid": true,
+   "events_sha256": "c4fbbe556c20513e870f0a83f679979efd94fe04df8dbad0017ab7a76bfa2311",
+   "story_counter": "0x08",
+   "location": [
+    {
+     "map": "0x1F0",
+     "x": 53,
+     "y": 29,
+     "facing": 1
+    },
+    {
+     "map": "0x005",
+     "x": 24,
+     "y": 47,
+     "facing": 0
+    },
+    {
+     "map": "0x005",
+     "x": 24,
+     "y": 22,
+     "facing": 1
+    }
+   ],
+   "roster": "00 01 80 80 80 80 80 80 80",
+   "joined_mask": "0xC0",
+   "keys_ds_ids": [
+    "0x5007"
+   ],
+   "save_count": 6
+  },
+  "local-data/runtime-probe/fair-resources-20260928/ds/silver-cap-game-saved.sav#1": {
+   "platform": "ds",
+   "path": "local-data/runtime-probe/fair-resources-20260928/ds/silver-cap-game-saved.sav",
+   "slot": 1,
+   "file_sha256": "250197956b149d9909a6b14f6ebb19f52ed9f932af882841efbb0f79829a2ce9",
+   "slot_sha256": "6f32a530cc25b349ae95c29b5a04fe24f2abace5a197058416c7431f3ddc61c6",
+   "checksum_valid": true,
+   "events_sha256": "178b602919696bf939a1d72b7f55f59e0a02f587e06df88e710ef060a9f6e1d7",
+   "story_counter": "0x08",
+   "location": [
+    {
+     "map": "0x1F0",
+     "x": 53,
+     "y": 29,
+     "facing": 1
+    },
+    {
+     "map": "0x005",
+     "x": 24,
+     "y": 47,
+     "facing": 0
+    },
+    {
+     "map": "0x005",
+     "x": 24,
+     "y": 22,
+     "facing": 1
+    }
+   ],
+   "roster": "00 01 80 80 80 80 80 80 80",
+   "joined_mask": "0xC0",
+   "keys_ds_ids": [
+    "0x5007"
+   ],
+   "save_count": 5,
+   "ds_locals_sha256": "46c339556a06e4af0c76b7bddd5d2e7b22d859239f937c8ba4a40fd56ee927cc"
+  },
+  "local-data/runtime-probe/fair-resources-20260928/snes/silver-spent-confirmed.srm#1": {
+   "platform": "snes",
+   "path": "local-data/runtime-probe/fair-resources-20260928/snes/silver-spent-confirmed.srm",
+   "slot": 1,
+   "file_sha256": "b53b138a48bae78437a4542f0f5ebac919ba7ee2040577d5a3082abebd2042ee",
+   "slot_sha256": "7a6a207e4c9266f161129ba7d3d468efbeb71772d48d0fac0bdb3de30a278ca0",
+   "checksum_valid": true,
+   "events_sha256": "28b4ca168bfd200de6252bde070591f9f486a2372af75dc97929f9d91be8d285",
+   "story_counter": "0x08",
+   "location": [
+    {
+     "map": "0x1F0",
+     "x": 53,
+     "y": 29,
+     "facing": 1
+    },
+    {
+     "map": "0x005",
+     "x": 24,
+     "y": 47,
+     "facing": 0
+    },
+    {
+     "map": "0x005",
+     "x": 24,
+     "y": 22,
+     "facing": 1
+    }
+   ],
+   "roster": "00 01 80 80 80 80 80 80 80",
+   "joined_mask": "0xC0",
+   "keys_ds_ids": [
+    "0x5007"
+   ],
+   "save_count": 7
+  },
+  "local-data/runtime-probe/fair-resources-20260928/ds/silver-spent-game-saved.sav#1": {
+   "platform": "ds",
+   "path": "local-data/runtime-probe/fair-resources-20260928/ds/silver-spent-game-saved.sav",
+   "slot": 1,
+   "file_sha256": "159e6060515dbccd5820b4955d019de8ff48d3add22ef83ac4e115196d41f64c",
+   "slot_sha256": "341112b20ce7da7ed4cd1ae212a2fb83c0567ec1f08955bce582f7633ce0c62a",
+   "checksum_valid": true,
+   "events_sha256": "e26cdea08817a70c89e3bb993905504c513d983b95d438c1e50dc7486fbd8382",
+   "story_counter": "0x08",
+   "location": [
+    {
+     "map": "0x1F0",
+     "x": 53,
+     "y": 29,
+     "facing": 1
+    },
+    {
+     "map": "0x005",
+     "x": 24,
+     "y": 47,
+     "facing": 0
+    },
+    {
+     "map": "0x005",
+     "x": 24,
+     "y": 22,
+     "facing": 1
+    }
+   ],
+   "roster": "00 01 80 80 80 80 80 80 80",
+   "joined_mask": "0xC0",
+   "keys_ds_ids": [
+    "0x5007"
+   ],
+   "save_count": 6,
+   "ds_locals_sha256": "aa28d69bafc2bd4250af869bcc9047027d64abe5770a07823f096c332c291171"
+  },
+  "local-data/runtime-probe/ct021-native-pairing-20260930/snes-03/frozen/snes-entry2-saved.srm#1": {
+   "platform": "snes",
+   "path": "local-data/runtime-probe/ct021-native-pairing-20260930/snes-03/frozen/snes-entry2-saved.srm",
+   "slot": 1,
+   "file_sha256": "c8ce697d245981bee13e1c1fbb9be79d78468ebbce5091e12438d9454c3f0506",
+   "slot_sha256": "37fa08f075806244bad1ebc1c6adbc67dd87608490278862d9780a66a6745449",
+   "checksum_valid": true,
+   "events_sha256": "3ee05adc0878b1732c92c18993f759722edd508a70a1e472e64e46515a3f06fc",
+   "story_counter": "0x08",
+   "location": [
+    {
+     "map": "0x1F0",
+     "x": 53,
+     "y": 29,
+     "facing": 1
+    },
+    {
+     "map": "0x005",
+     "x": 24,
+     "y": 47,
+     "facing": 0
+    },
+    {
+     "map": "0x005",
+     "x": 24,
+     "y": 45,
+     "facing": 0
+    }
+   ],
+   "roster": "00 01 80 80 80 80 80 80 80",
+   "joined_mask": "0xC0",
+   "keys_ds_ids": [
+    "0x5007"
+   ],
+   "save_count": 26
+  },
+  "local-data/runtime-probe/ct021-native-pairing-20260930/ds-01/frozen/ds-entry1-saved.sav#1": {
+   "platform": "ds",
+   "path": "local-data/runtime-probe/ct021-native-pairing-20260930/ds-01/frozen/ds-entry1-saved.sav",
+   "slot": 1,
+   "file_sha256": "b75399d0c826f855090c63018c1e19aaf8eb472b786224b5c8d52728a933a38a",
+   "slot_sha256": "b353ed8c3d1a1fda7702e83788d684f34a103135f41514ca933fb0a87d291899",
+   "checksum_valid": true,
+   "events_sha256": "584542a592355a9c00cd2d3a7cc340932a5596a906278fd78304c70974f55efe",
+   "story_counter": "0x08",
+   "location": [
+    {
+     "map": "0x1F0",
+     "x": 53,
+     "y": 29,
+     "facing": 1
+    },
+    {
+     "map": "0x005",
+     "x": 24,
+     "y": 47,
+     "facing": 0
+    },
+    {
+     "map": "0x005",
+     "x": 24,
+     "y": 45,
+     "facing": 0
+    }
+   ],
+   "roster": "00 01 80 80 80 80 80 80 80",
+   "joined_mask": "0xC0",
+   "keys_ds_ids": [
+    "0x5007"
+   ],
+   "save_count": 13,
+   "ds_locals_sha256": "4b8272fb4f4d92ab490075e14fd61dc18b77d1364364db9f4edeeca4ad768e3f"
+  },
+  "local-data/runtime-probe/character-fidelity-20260921/story-snes-before.srm#2": {
+   "platform": "snes",
+   "path": "local-data/runtime-probe/character-fidelity-20260921/story-snes-before.srm",
+   "slot": 2,
+   "file_sha256": "d1c79c29342ad3328e25123356bf19385219a1865ae3ef5705ab22d2fdd03f1e",
+   "slot_sha256": "abdbe9c6cf35843917f7a1f118f8b3a9177e795bdb4298ceaeea525ab8578acd",
+   "checksum_valid": true,
+   "events_sha256": "965a794c74060c1afebf1fa755bccafbfcbcaf62a061884da524533ccd3cdf66",
+   "story_counter": "0x12",
+   "location": [
+    {
+     "map": "0x1F1",
+     "x": 25,
+     "y": 34,
+     "facing": 2
+    },
+    {
+     "map": "0x074",
+     "x": 14,
+     "y": 30,
+     "facing": 0
+    },
+    {
+     "map": "0x074",
+     "x": 5,
+     "y": 23,
+     "facing": 10
+    }
+   ],
+   "roster": "00 02 80 01 80 80 80 80 80",
+   "joined_mask": "0xE0",
+   "keys_ds_ids": [
+    "0x5007"
+   ],
+   "save_count": 3
+  },
+  "local-data/runtime-probe/character-fidelity-20260921/before.sav#1": {
+   "platform": "ds",
+   "path": "local-data/runtime-probe/character-fidelity-20260921/before.sav",
+   "slot": 1,
+   "file_sha256": "68d5349d1fa925a752c7dec0b481ea3c749dbb05bd3e137479f3a8e00fc1e66a",
+   "slot_sha256": "3d1fe0fd59de1ac8b68641c4990c843113859bee462ef4a039d93a5e9404e9e3",
+   "checksum_valid": true,
+   "events_sha256": "a4d942af63bca27e1fe8d399137ea1992dbfd094f29c041f03bbc64dee687ac3",
+   "story_counter": "0x12",
+   "location": [
+    {
+     "map": "0x1F1",
+     "x": 35,
+     "y": 26,
+     "facing": 1
+    },
+    {
+     "map": "0x078",
+     "x": 32,
+     "y": 55,
+     "facing": 0
+    },
+    {
+     "map": "0x078",
+     "x": 13,
+     "y": 37,
+     "facing": 11
+    }
+   ],
+   "roster": "00 02 80 01 80 80 80 80 80",
+   "joined_mask": "0xE0",
+   "keys_ds_ids": [
+    "0x5007"
+   ],
+   "save_count": 1,
+   "ds_locals_sha256": "0efd188bb070f70e67ea08b87bb77e94540e0f7b0f82e12ea54bd01d3336f460"
+  },
+  "local-data/runtime-probe/early-arc-20260928/snes-runtime/lucca-world.srm#1": {
+   "platform": "snes",
+   "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/lucca-world.srm",
+   "slot": 1,
+   "file_sha256": "39b69a2f8c77b141e1a28c27ffe3ce1bffa83e3ca74ba6b76965c7e72abfb5f9",
+   "slot_sha256": "21049eb3fb757b3c7e7352e9d74c38a9c1269f3ef226f501612a03fc0ea8bb3f",
+   "checksum_valid": true,
+   "events_sha256": "3141a9e9140c073868974b904dc006a9421c6da475bde0712fe7690ebb404622",
+   "story_counter": "0x12",
+   "location": [
+    {
+     "map": "0x1F1",
+     "x": 35,
+     "y": 26,
+     "facing": 1
+    },
+    {
+     "map": "0x078",
+     "x": 31,
+     "y": 55,
+     "facing": 0
+    },
+    {
+     "map": "0x078",
+     "x": 37,
+     "y": 10,
+     "facing": 1
+    }
+   ],
+   "roster": "00 02 80 01 80 80 80 80 80",
+   "joined_mask": "0xE0",
+   "keys_ds_ids": [
+    "0x5007"
+   ],
+   "save_count": 6
+  },
+  "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-lucca-game-saved.sav#1": {
+   "platform": "ds",
+   "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-lucca-game-saved.sav",
+   "slot": 1,
+   "file_sha256": "ff8b029a6730a7b7f26e90fdf741d5389cb5fb3fbb805aa992002fd46cd2a7ea",
+   "slot_sha256": "5049f80869b93e0e3f715c31c64d247f94c609cbcd8d4d31952b2897815d9f7b",
+   "checksum_valid": true,
+   "events_sha256": "744d2da57dae43d3496986249de0202bd8312eb973ba8e662b978876734cf361",
+   "story_counter": "0x12",
+   "location": [
+    {
+     "map": "0x1F1",
+     "x": 35,
+     "y": 26,
+     "facing": 1
+    },
+    {
+     "map": "0x078",
+     "x": 31,
+     "y": 55,
+     "facing": 0
+    },
+    {
+     "map": "0x078",
+     "x": 37,
+     "y": 10,
+     "facing": 1
+    }
+   ],
+   "roster": "00 02 80 01 80 80 80 80 80",
+   "joined_mask": "0xE0",
+   "keys_ds_ids": [
+    "0x5007"
+   ],
+   "save_count": 5,
+   "ds_locals_sha256": "d9288b802e9bc1a0243e8e775053357047a1b5d72e72376fdcc8d009ea01acf7"
+  },
+  "local-data/runtime-probe/lucca-growth-armor-20260929/inputs/snes-native-l4.srm#1": {
+   "platform": "snes",
+   "path": "local-data/runtime-probe/lucca-growth-armor-20260929/inputs/snes-native-l4.srm",
+   "slot": 1,
+   "file_sha256": "97d9f0070eb91c005a48d7f567f6767c4070f95e0c7336c38a2e0389b7a11faf",
+   "slot_sha256": "999a80ec7d8681c5a59120d7c8bb96bf30947a66e150542d234b89b6598c33c5",
+   "checksum_valid": true,
+   "events_sha256": "c6c2a688c3514c6d45d0665491d10c3ea4ccc2de4cad1df239c60c61ee53a41f",
+   "story_counter": "0x12",
+   "location": [
+    {
+     "map": "0x1F1",
+     "x": 35,
+     "y": 35,
+     "facing": 1
+    },
+    {
+     "map": "0x077",
+     "x": 20,
+     "y": 47,
+     "facing": 0
+    },
+    {
+     "map": "0x077",
+     "x": 19,
+     "y": 45,
+     "facing": 0
+    }
+   ],
+   "roster": "00 02 80 01 80 80 80 80 80",
+   "joined_mask": "0xE0",
+   "keys_ds_ids": [
+    "0x5007"
+   ],
+   "save_count": 12
+  },
+  "local-data/runtime-probe/lucca-growth-armor-20260929/inputs/ds-native-l4.sav#1": {
+   "platform": "ds",
+   "path": "local-data/runtime-probe/lucca-growth-armor-20260929/inputs/ds-native-l4.sav",
+   "slot": 1,
+   "file_sha256": "20886c478cb768c1a33f3c6006ec6be0ea9bfd6e1aec629755108ac2d2a62183",
+   "slot_sha256": "4f046dd86a0a06166b2ecf3079e698c509c7934eff37493a40a0faca8f2047b6",
+   "checksum_valid": true,
+   "events_sha256": "c1ef01c53f25e0cf88d3d3c88ce267e3c93d95d06519e26dda5cf73623e5db91",
+   "story_counter": "0x12",
+   "location": [
+    {
+     "map": "0x1F1",
+     "x": 35,
+     "y": 35,
+     "facing": 1
+    },
+    {
+     "map": "0x077",
+     "x": 20,
+     "y": 47,
+     "facing": 0
+    },
+    {
+     "map": "0x077",
+     "x": 19,
+     "y": 45,
+     "facing": 0
+    }
+   ],
+   "roster": "00 02 80 01 80 80 80 80 80",
+   "joined_mask": "0xE0",
+   "keys_ds_ids": [
+    "0x5007"
+   ],
+   "save_count": 11,
+   "ds_locals_sha256": "fde4e8ace1055b4382e005d1a37d42099ab5654b061bf3425e50c07ab3a9233b"
+  },
+  "local-data/runtime-probe/early-arc-20260928/snes-runtime/post-organ.srm#1": {
+   "platform": "snes",
+   "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/post-organ.srm",
+   "slot": 1,
+   "file_sha256": "c78a664287a3bc64958dc5628f44307325f326b5c9058533f415354e6e093250",
+   "slot_sha256": "3cb5b9f491e226fc54b77de5f0c38bc722d5331f13dc3e28fb7704fe3caccb14",
+   "checksum_valid": true,
+   "events_sha256": "02b8d0587bbb48a4e44e88ce145260eceead0b117ba0ea7bf4f2184d926fb1cc",
+   "story_counter": "0x15",
+   "location": [
+    {
+     "map": "0x1F1",
+     "x": 25,
+     "y": 35,
+     "facing": 1
+    },
+    {
+     "map": "0x081",
+     "x": 8,
+     "y": 30,
+     "facing": 0
+    },
+    {
+     "map": "0x081",
+     "x": 8,
+     "y": 28,
+     "facing": 4
+    }
+   ],
+   "roster": "00 02 04 01 80 80 80 80 80",
+   "joined_mask": "0xE8",
+   "keys_ds_ids": [
+    "0x5007"
+   ],
+   "save_count": 8
+  },
+  "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-organ-game-saved.sav#1": {
+   "platform": "ds",
+   "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-organ-game-saved.sav",
+   "slot": 1,
+   "file_sha256": "723e04e62d862559b8591d9aa6d0338bc9364f62ad9a55a071912a45a9be6650",
+   "slot_sha256": "f27ed0198246487908a289ffedb6b9a2734614d229921ac29d1c5efea197e9c6",
+   "checksum_valid": true,
+   "events_sha256": "df05f2f3d3833e4a0879b10378fab3720272f1a09424319faccf96a127546a7f",
+   "story_counter": "0x15",
+   "location": [
+    {
+     "map": "0x1F1",
+     "x": 25,
+     "y": 35,
+     "facing": 1
+    },
+    {
+     "map": "0x081",
+     "x": 8,
+     "y": 30,
+     "facing": 0
+    },
+    {
+     "map": "0x081",
+     "x": 8,
+     "y": 28,
+     "facing": 4
+    }
+   ],
+   "roster": "00 02 04 01 80 80 80 80 80",
+   "joined_mask": "0xE8",
+   "keys_ds_ids": [
+    "0x5007"
+   ],
+   "save_count": 6,
+   "ds_locals_sha256": "e41640876e451434ad818fd8971d92eaede7ff0737918d1114c122e40e7aa240"
+  },
+  "local-data/runtime-probe/character-fidelity-20260921/story-snes-after.srm#2": {
+   "platform": "snes",
+   "path": "local-data/runtime-probe/character-fidelity-20260921/story-snes-after.srm",
+   "slot": 2,
+   "file_sha256": "3228411f36abea0dcfc71905e4a0eb442927b2e21fed36bc14d5989330c809fa",
+   "slot_sha256": "3092599e2731903b7f3f62f896153d1808367b13de80a26a8f4e583140205950",
+   "checksum_valid": true,
+   "events_sha256": "8f9e7ee2b586eb18af399ccf33ee554d7f1ccede104861823b2ad63d80fee1b1",
+   "story_counter": "0x15",
+   "location": [
+    {
+     "map": "0x1F1",
+     "x": 25,
+     "y": 35,
+     "facing": 1
+    },
+    {
+     "map": "0x081",
+     "x": 8,
+     "y": 30,
+     "facing": 0
+    },
+    {
+     "map": "0x081",
+     "x": 8,
+     "y": 28,
+     "facing": 4
+    }
+   ],
+   "roster": "00 02 04 01 80 80 80 80 80",
+   "joined_mask": "0xE8",
+   "keys_ds_ids": [
+    "0x5007"
+   ],
+   "save_count": 4
+  },
+  "local-data/runtime-probe/rescue-transport-20260925/native-post-organ-reload/church-game-saved.sav#1": {
+   "platform": "ds",
+   "path": "local-data/runtime-probe/rescue-transport-20260925/native-post-organ-reload/church-game-saved.sav",
+   "slot": 1,
+   "file_sha256": "c9500fbebeb30158c5ef9d1f8b32c9a08e85cdfe8aa651964b72f0733b30ce95",
+   "slot_sha256": "a8e88b76e88fa1d1aeb78674b7107ffca0ce9d25539f70c1aa712762d6d285df",
+   "checksum_valid": true,
+   "events_sha256": "18603a577690ca6462d3ec42cb2137f49871d33c8abe2eb2f1a76ebe72fd347a",
+   "story_counter": "0x15",
+   "location": [
+    {
+     "map": "0x1F1",
+     "x": 25,
+     "y": 35,
+     "facing": 3
+    },
+    {
+     "map": "0x076",
+     "x": 56,
+     "y": 13,
+     "facing": 0
+    },
+    {
+     "map": "0x076",
+     "x": 56,
+     "y": 11,
+     "facing": 4
+    }
+   ],
+   "roster": "00 02 04 01 80 80 80 80 80",
+   "joined_mask": "0xE8",
+   "keys_ds_ids": [
+    "0x5007"
+   ],
+   "save_count": 5,
+   "ds_locals_sha256": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560"
+  },
+  "local-data/runtime-probe/early-arc-20260928/snes-runtime/rescue-world.srm#1": {
+   "platform": "snes",
+   "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/rescue-world.srm",
+   "slot": 1,
+   "file_sha256": "6819eb7f22e9bfb87858fb3ad544aacbcb76e75ef918772240f00af8f675f73d",
+   "slot_sha256": "4221ed7ae300c3b360f7ab10a90d108595d1f63d3d1b1f12f3b111ce0496ca8a",
+   "checksum_valid": true,
+   "events_sha256": "a1156bba1fee0c7e753038fa3b97c304a67449b781d4380df924d55d080b5995",
+   "story_counter": "0x1C",
+   "location": [
+    {
+     "map": "0x1F1",
+     "x": 35,
+     "y": 26,
+     "facing": 1
+    },
+    {
+     "map": "0x078",
+     "x": 31,
+     "y": 55,
+     "facing": 0
+    },
+    {
+     "map": "0x078",
+     "x": 31,
+     "y": 30,
+     "facing": 0
+    }
+   ],
+   "roster": "00 02 84 84 01 80 80 80 80",
+   "joined_mask": "0xE8",
+   "keys_ds_ids": [
+    "0x5007"
+   ],
+   "save_count": 10
+  },
+  "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-rescue-aligned-game-saved.sav#1": {
+   "platform": "ds",
+   "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-rescue-aligned-game-saved.sav",
+   "slot": 1,
+   "file_sha256": "ae252b9d53d82d252eb08187469db6f60c00d8c9e085599806128b75cd472d71",
+   "slot_sha256": "074dddb81475c628cd0c7bd335ff2c4cf54171afbe2d20bcf09b73b0e566a21f",
+   "checksum_valid": true,
+   "events_sha256": "c48cfbbf6e77d396338e467a3440170244d19549a3caff8056d43038d5ffe47f",
+   "story_counter": "0x1C",
+   "location": [
+    {
+     "map": "0x1F1",
+     "x": 35,
+     "y": 26,
+     "facing": 1
+    },
+    {
+     "map": "0x078",
+     "x": 31,
+     "y": 55,
+     "facing": 0
+    },
+    {
+     "map": "0x078",
+     "x": 31,
+     "y": 30,
+     "facing": 0
+    }
+   ],
+   "roster": "00 02 84 84 01 80 80 80 80",
+   "joined_mask": "0xE8",
+   "keys_ds_ids": [
+    "0x5007"
+   ],
+   "save_count": 10,
+   "ds_locals_sha256": "b5e7cefd0978439c0ef6692b63d335f5a43847be3cbf692a6e012090bf62e732"
+  },
+  "local-data/runtime-probe/rescue-transport-20260925/snes-post-rescue.srm#2": {
+   "platform": "snes",
+   "path": "local-data/runtime-probe/rescue-transport-20260925/snes-post-rescue.srm",
+   "slot": 2,
+   "file_sha256": "28d0121636232da9aab0b02d58be8ed3c9decd0cf381409ce5574ed3551bdb08",
+   "slot_sha256": "2d1e5678c9567a3268b6fe5c868985653f47f5a7c506c7aadb49985449820cd7",
+   "checksum_valid": true,
+   "events_sha256": "caf976a22d0fece1c4b73967ddb84bd7fa79b22b05711a2d965ae1c760a5bd42",
+   "story_counter": "0x1C",
+   "location": [
+    {
+     "map": "0x1F1",
+     "x": 35,
+     "y": 26,
+     "facing": 1
+    },
+    {
+     "map": "0x078",
+     "x": 31,
+     "y": 55,
+     "facing": 0
+    },
+    {
+     "map": "0x078",
+     "x": 31,
+     "y": 30,
+     "facing": 0
+    }
+   ],
+   "roster": "00 02 84 84 01 80 80 80 80",
+   "joined_mask": "0xE8",
+   "keys_ds_ids": [
+    "0x5007"
+   ],
+   "save_count": 14
+  },
+  "local-data/runtime-probe/rescue-transport-20260925/ds-control/post-rescue.sav#1": {
+   "platform": "ds",
+   "path": "local-data/runtime-probe/rescue-transport-20260925/ds-control/post-rescue.sav",
+   "slot": 1,
+   "file_sha256": "4d802120bfc870577c434661abcee0907c7b38bfc7b4803cf3b54cbac5f79ece",
+   "slot_sha256": "8471fcf2c22d2caa32b510ef6f81e7bf7e1bc7636c2d2a154b27ecbe0ea33c2d",
+   "checksum_valid": true,
+   "events_sha256": "e11aacde80835f63d04f0d72c112dad720315bd2c11726d84434f0d477adf2c5",
+   "story_counter": "0x1C",
+   "location": [
+    {
+     "map": "0x1F1",
+     "x": 35,
+     "y": 26,
+     "facing": 1
+    },
+    {
+     "map": "0x078",
+     "x": 31,
+     "y": 55,
+     "facing": 0
+    },
+    {
+     "map": "0x078",
+     "x": 31,
+     "y": 30,
+     "facing": 0
+    }
+   ],
+   "roster": "00 02 84 84 01 80 80 80 80",
+   "joined_mask": "0xE8",
+   "keys_ds_ids": [
+    "0x5007"
+   ],
+   "save_count": 7,
+   "ds_locals_sha256": "b5e7cefd0978439c0ef6692b63d335f5a43847be3cbf692a6e012090bf62e732"
+  },
+  "local-data/runtime-probe/early-arc-20260928/snes-runtime/marle-world.srm#1": {
+   "platform": "snes",
+   "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/marle-world.srm",
+   "slot": 1,
+   "file_sha256": "677a2b39471ebf35b2b3bbd162c4504baa8ad1f9ce82e13393be7b838e78448f",
+   "slot_sha256": "4cd50a858de92566a4eab4db437a3244d8e5ba25912210adfb33a20bf75c6c95",
+   "checksum_valid": true,
+   "events_sha256": "f5d1085dcf944851c547c48f5fbb92543a8b61afdb2ac739d64e166bf8d41ab4",
+   "story_counter": "0x21",
+   "location": [
+    {
+     "map": "0x1F1",
+     "x": 35,
+     "y": 26,
+     "facing": 1
+    },
+    {
+     "map": "0x078",
+     "x": 31,
+     "y": 55,
+     "facing": 0
+    },
+    {
+     "map": "0x078",
+     "x": 37,
+     "y": 9,
+     "facing": 10
+    }
+   ],
+   "roster": "00 02 01 84 81 80 80 80 80",
+   "joined_mask": "0xE8",
+   "keys_ds_ids": [
+    "0x5007"
+   ],
+   "save_count": 11
+  },
+  "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-marle-game-saved.sav#1": {
+   "platform": "ds",
+   "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-marle-game-saved.sav",
+   "slot": 1,
+   "file_sha256": "09f564d51c75ba6ef4fc0612955a5dc0d21951516e45a49b90711edda78e6eca",
+   "slot_sha256": "5065172015315cb2d806f68faeca6f87c7ca564fd0b649483ad00513e8cac0fb",
+   "checksum_valid": true,
+   "events_sha256": "222503686c631b432bb9e1843a5e5af876dc24938ad7fbcabbd7c5f235065bf6",
+   "story_counter": "0x21",
+   "location": [
+    {
+     "map": "0x1F1",
+     "x": 35,
+     "y": 26,
+     "facing": 1
+    },
+    {
+     "map": "0x078",
+     "x": 31,
+     "y": 55,
+     "facing": 0
+    },
+    {
+     "map": "0x078",
+     "x": 37,
+     "y": 9,
+     "facing": 10
+    }
+   ],
+   "roster": "00 02 01 84 81 80 80 80 80",
+   "joined_mask": "0xE8",
+   "keys_ds_ids": [
+    "0x5007"
+   ],
+   "save_count": 11,
+   "ds_locals_sha256": "25056d5c88a903cc3f67fb4d2f03e440418139681d1b3f9b5ff71af8ec974fc9"
+  },
+  "local-data/runtime-probe/ko-growth-20260930/inputs/snes-native-start.srm#1": {
+   "platform": "snes",
+   "path": "local-data/runtime-probe/ko-growth-20260930/inputs/snes-native-start.srm",
+   "slot": 1,
+   "file_sha256": "cf4faee0b372a0e01f29fd5349bc0b9227d7807b2231666c1eb48e643ba4f489",
+   "slot_sha256": "ae4d141eca79363f7dfdcce18ba5a45d87ec86cca023b58153e863de8fca5cb1",
+   "checksum_valid": true,
+   "events_sha256": "9f17a706844dd3468642fde6c842ffd80f417cb2b83a99b0eb4fb37063fef424",
+   "story_counter": "0x21",
+   "location": [
+    {
+     "map": "0x1F1",
+     "x": 35,
+     "y": 30,
+     "facing": 0
+    },
+    {
+     "map": "0x077",
+     "x": 18,
+     "y": 1,
+     "facing": 1
+    },
+    {
+     "map": "0x077",
+     "x": 18,
+     "y": 3,
+     "facing": 1
+    }
+   ],
+   "roster": "00 02 01 84 81 80 80 80 80",
+   "joined_mask": "0xE8",
+   "keys_ds_ids": [
+    "0x5007"
+   ],
+   "save_count": 15
+  },
+  "local-data/runtime-probe/ko-growth-20260930/inputs/ds-native-start.sav#1": {
+   "platform": "ds",
+   "path": "local-data/runtime-probe/ko-growth-20260930/inputs/ds-native-start.sav",
+   "slot": 1,
+   "file_sha256": "ce69db4af7f1d1e717f24da7dace609f9f7c1194bd3a7800297badf8a82bbd9b",
+   "slot_sha256": "5ddd621ac3f5a19e878dd6dcb8476a2e957a5f9e5946b370f5172980075d823c",
+   "checksum_valid": true,
+   "events_sha256": "d4cde2f1b3633ed4931ea37654bdbebefb099f6915da458b233aaa02d0645566",
+   "story_counter": "0x21",
+   "location": [
+    {
+     "map": "0x1F1",
+     "x": 35,
+     "y": 30,
+     "facing": 0
+    },
+    {
+     "map": "0x077",
+     "x": 18,
+     "y": 1,
+     "facing": 1
+    },
+    {
+     "map": "0x077",
+     "x": 18,
+     "y": 3,
+     "facing": 1
+    }
+   ],
+   "roster": "00 02 01 84 81 80 80 80 80",
+   "joined_mask": "0xE8",
+   "keys_ds_ids": [
+    "0x5007"
+   ],
+   "save_count": 16,
+   "ds_locals_sha256": "0aba33ffefa4a38d3e530f1dc6848ef404071cf0ca726c065f2cde7701ea5c12"
+  },
+  "local-data/runtime-probe/early-arc-20260928/snes-runtime/return-1000-world.srm#1": {
+   "platform": "snes",
+   "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/return-1000-world.srm",
+   "slot": 1,
+   "file_sha256": "99d8913c1902159bf35a45bcd4cebade86da4dd18dbf9a1379de4cc245019e57",
+   "slot_sha256": "57b36a1ecbadcc04e202484dabd1be96bd35a09569ce7fdc5a85c000c91a564a",
+   "checksum_valid": true,
+   "events_sha256": "07f5173f704802a43476cb1c08fda7c5a4efbea725af08d89578293b683a6ff9",
+   "story_counter": "0x27",
+   "location": [
+    {
+     "map": "0x1F0",
+     "x": 53,
+     "y": 29,
+     "facing": 1
+    },
+    {
+     "map": "0x005",
+     "x": 24,
+     "y": 47,
+     "facing": 0
+    },
+    {
+     "map": "0x005",
+     "x": 24,
+     "y": 22,
+     "facing": 1
+    }
+   ],
+   "roster": "00 01 81 02 81 80 80 80 80",
+   "joined_mask": "0xE8",
+   "keys_ds_ids": [
+    "0x5007",
+    "0x5008"
+   ],
+   "save_count": 12
+  },
+  "local-data/runtime-probe/early-arc-20260928/ds-runtime/return-1000ad-game-saved.sav#1": {
+   "platform": "ds",
+   "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/return-1000ad-game-saved.sav",
+   "slot": 1,
+   "file_sha256": "7087c9b98cfd0aa058291669f49a1e53aa4b855a375d581a8ba3beaf4fdaf8db",
+   "slot_sha256": "6bc03088253263f9fc21ace81ee76234b8be502b4da48148f3f7e600997ca54c",
+   "checksum_valid": true,
+   "events_sha256": "a6fbdff7587a2f8dfb48eb2331bf4203cc4fef0ee21b4657c36a6d5b16a3da9c",
+   "story_counter": "0x27",
+   "location": [
+    {
+     "map": "0x1F0",
+     "x": 53,
+     "y": 29,
+     "facing": 1
+    },
+    {
+     "map": "0x005",
+     "x": 25,
+     "y": 47,
+     "facing": 0
+    },
+    {
+     "map": "0x005",
+     "x": 24,
+     "y": 22,
+     "facing": 1
+    }
+   ],
+   "roster": "00 01 81 02 81 80 80 80 80",
+   "joined_mask": "0xE8",
+   "keys_ds_ids": [
+    "0x5007",
+    "0x5008"
+   ],
+   "save_count": 12,
+   "ds_locals_sha256": "081913c45d34406e2394a00576d088d234770263f012beae4e9afc81b5705793"
+  },
+  "local-data/runtime-probe/early-arc-20260928/snes-runtime/prison-before-parcel.srm#1": {
+   "platform": "snes",
+   "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/prison-before-parcel.srm",
+   "slot": 1,
+   "file_sha256": "c158177a8a17141cc4511a5bf9c3fe92f90e92a15151711bc0e332e23bc04dfc",
+   "slot_sha256": "06ed46f6feb57aa476d51a38cecc54eb9f46fefcfd118d739ad6836faeca0720",
+   "checksum_valid": true,
+   "events_sha256": "468683c846ae7e05345d695f706d9e3649a9a29517653a1514485d26a9d3b8b9",
+   "story_counter": "0x2D",
+   "location": [
+    {
+     "map": "0x047",
+     "x": 17,
+     "y": 32,
+     "facing": 2
+    },
+    {
+     "map": "0x01D",
+     "x": 9,
+     "y": 8,
+     "facing": 3
+    },
+    {
+     "map": "0x047",
+     "x": 20,
+     "y": 31,
+     "facing": 1
+    }
+   ],
+   "roster": "00 81 81 01 02 80 80 80 80",
+   "joined_mask": "0xE8",
+   "keys_ds_ids": [
+    "0x5007",
+    "0x5008"
+   ],
+   "save_count": 13
+  },
+  "local-data/runtime-probe/early-arc-20260928/ds-runtime/prison-before-parcel-game-saved.sav#1": {
+   "platform": "ds",
+   "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/prison-before-parcel-game-saved.sav",
+   "slot": 1,
+   "file_sha256": "c5b376879917d33513be53a73bb409ca7a521a9c5097252fcb94f11a55d95f3c",
+   "slot_sha256": "239e37be341dac1f3d28d0f449d1e21f9cacd0b8653cde4870beb55f3bd6fb79",
+   "checksum_valid": true,
+   "events_sha256": "f0af54a9b8b492b157958664213415e67e8673154994b8974a617d0f0e1f638c",
+   "story_counter": "0x2D",
+   "location": [
+    {
+     "map": "0x047",
+     "x": 17,
+     "y": 32,
+     "facing": 0
+    },
+    {
+     "map": "0x01D",
+     "x": 9,
+     "y": 8,
+     "facing": 3
+    },
+    {
+     "map": "0x047",
+     "x": 20,
+     "y": 31,
+     "facing": 1
+    }
+   ],
+   "roster": "00 81 81 01 02 80 80 80 80",
+   "joined_mask": "0xE8",
+   "keys_ds_ids": [
+    "0x5007",
+    "0x5008"
+   ],
+   "save_count": 13,
+   "ds_locals_sha256": "f2bf6fe1b53eb37d2a7ffc26a768acf295a260fdaa1c944063d0351f1c5d58b2"
+  },
+  "local-data/runtime-probe/early-arc-20260928/snes-runtime/prison-after-parcel.srm#1": {
+   "platform": "snes",
+   "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/prison-after-parcel.srm",
+   "slot": 1,
+   "file_sha256": "451c3d0473896655707dd0ec97d6bbfa97e566ea3d1cacff6a10812ea95356c2",
+   "slot_sha256": "a046268726a0f041a6bc69078fd6dde193ce3de14be37a6ba0d3a0f89f12fc46",
+   "checksum_valid": true,
+   "events_sha256": "4bb1107d8415b92bbc6ec2b613fbb109d882088edd0ef470b11d95e5bf2b4fbd",
+   "story_counter": "0x2D",
+   "location": [
+    {
+     "map": "0x047",
+     "x": 17,
+     "y": 32,
+     "facing": 2
+    },
+    {
+     "map": "0x01D",
+     "x": 9,
+     "y": 8,
+     "facing": 3
+    },
+    {
+     "map": "0x047",
+     "x": 17,
+     "y": 32,
+     "facing": 2
+    }
+   ],
+   "roster": "00 81 81 01 02 80 80 80 80",
+   "joined_mask": "0xE8",
+   "keys_ds_ids": [
+    "0x5007",
+    "0x5008"
+   ],
+   "save_count": 14
+  },
+  "local-data/runtime-probe/early-arc-20260928/ds-runtime/prison-after-parcel-game-saved.sav#1": {
+   "platform": "ds",
+   "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/prison-after-parcel-game-saved.sav",
+   "slot": 1,
+   "file_sha256": "8cc40ddbd9daccc51371ad15cd72bbcd9f74f4dcc7e806948d82183424820af7",
+   "slot_sha256": "4d2ac64975be1af5ff3bcb5b85067ae6449af97c0ef75a390a1d7052cba64c19",
+   "checksum_valid": true,
+   "events_sha256": "eb78f1f31a13e9da3d284f1015073c83c2434045fcf2231781f347516451f859",
+   "story_counter": "0x2D",
+   "location": [
+    {
+     "map": "0x047",
+     "x": 17,
+     "y": 32,
+     "facing": 0
+    },
+    {
+     "map": "0x01D",
+     "x": 9,
+     "y": 8,
+     "facing": 3
+    },
+    {
+     "map": "0x047",
+     "x": 17,
+     "y": 32,
+     "facing": 0
+    }
+   ],
+   "roster": "00 81 81 01 02 80 80 80 80",
+   "joined_mask": "0xE8",
+   "keys_ds_ids": [
+    "0x5007",
+    "0x5008"
+   ],
+   "save_count": 14,
+   "ds_locals_sha256": "4b64a49455d376946b6578b4565325194915d85f83a4a4b89dc0cc4c9196a7fb"
+  },
+  "local-data/runtime-probe/campaign-denadoro-20260930/snes-01/frozen/office.srm#1": {
+   "platform": "snes",
+   "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-01/frozen/office.srm",
+   "slot": 1,
+   "file_sha256": "335d30f053fa63f4ab9502932a3a19aa100133e48310c42dc3246098079443fc",
+   "slot_sha256": "ade18cf7cc2245626fb7ebe2e30dca4bafe851dcf7739054a5f0a8bf16e4b883",
+   "checksum_valid": true,
+   "events_sha256": "7ec3e2e156ccbb94353267001350d6a60cd884be6dd984632dee605ac6647979",
+   "story_counter": "0x2E",
+   "location": [
+    {
+     "map": "0x01D",
+     "x": 13,
+     "y": 10,
+     "facing": 0
+    },
+    {
+     "map": "0x048",
+     "x": 55,
+     "y": 5,
+     "facing": 3
+    },
+    {
+     "map": "0x01D",
+     "x": 10,
+     "y": 21,
+     "facing": 10
+    }
+   ],
+   "roster": "00 02 81 01 82 80 80 80 80",
+   "joined_mask": "0xE8",
+   "keys_ds_ids": [
+    "0x5007",
+    "0x5008"
+   ],
+   "save_count": 15
+  },
+  "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d02/frozen/office.sav#1": {
+   "platform": "ds",
+   "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d02/frozen/office.sav",
+   "slot": 1,
+   "file_sha256": "c5fb9355ec4c4a2a464e2f7b26b2407ddc08fad58c252d8640ed5c8834b1932c",
+   "slot_sha256": "563380560d626850f88af03f2c17584af7e34df71853947dce04de92f4f8965e",
+   "checksum_valid": true,
+   "events_sha256": "7c3f404c76932cfeb01005589f6b4f4a7d8034402bc028d67a61b3cca570f582",
+   "story_counter": "0x2E",
+   "location": [
+    {
+     "map": "0x01D",
+     "x": 13,
+     "y": 10,
+     "facing": 0
+    },
+    {
+     "map": "0x048",
+     "x": 55,
+     "y": 5,
+     "facing": 3
+    },
+    {
+     "map": "0x01D",
+     "x": 10,
+     "y": 21,
+     "facing": 10
+    }
+   ],
+   "roster": "00 02 81 01 82 80 80 80 80",
+   "joined_mask": "0xE8",
+   "keys_ds_ids": [
+    "0x5007",
+    "0x5008"
+   ],
+   "save_count": 15,
+   "ds_locals_sha256": "eca98a73a9479854a68f86bd7e0ba5320d15f7124b6f244f4fea0a0853eb025e"
+  },
+  "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s02/frozen/office-l7.srm#1": {
+   "platform": "snes",
+   "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s02/frozen/office-l7.srm",
+   "slot": 1,
+   "file_sha256": "5e1bd9a26c32d25862c59a4e7e10e2e2c22c4eb7e1d4406637c185aa9ffb4bab",
+   "slot_sha256": "5c0e6a17d9f4cd3b4162e9e737ef1651cd809101f550dc62493ac44f382e2cc5",
+   "checksum_valid": true,
+   "events_sha256": "4bce79225634d2dcc30bf5375bc6f29e72fb0f7b0a2b9687eeb64e55c19e7370",
+   "story_counter": "0x2E",
+   "location": [
+    {
+     "map": "0x01D",
+     "x": 13,
+     "y": 10,
+     "facing": 3
+    },
+    {
+     "map": "0x048",
+     "x": 55,
+     "y": 6,
+     "facing": 3
+    },
+    {
+     "map": "0x01D",
+     "x": 10,
+     "y": 21,
+     "facing": 10
+    }
+   ],
+   "roster": "00 02 81 01 82 80 80 80 80",
+   "joined_mask": "0xE8",
+   "keys_ds_ids": [
+    "0x5007",
+    "0x5008"
+   ],
+   "save_count": 16
+  },
+  "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d04/frozen/office-l6.sav#1": {
+   "platform": "ds",
+   "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d04/frozen/office-l6.sav",
+   "slot": 1,
+   "file_sha256": "6233768ec7797a3110c842c0241603b1e47c14a647a2625d77f7ae93dce48afd",
+   "slot_sha256": "5d0d32525990272f4ade83404043298382e9792f026fed72af47ccbded369feb",
+   "checksum_valid": true,
+   "events_sha256": "1bd61d6b3fba76e1e08cb0b541cd8aa367549ee5a2e9683c8b603757383a5906",
+   "story_counter": "0x2E",
+   "location": [
+    {
+     "map": "0x01D",
+     "x": 13,
+     "y": 10,
+     "facing": 3
+    },
+    {
+     "map": "0x048",
+     "x": 55,
+     "y": 6,
+     "facing": 3
+    },
+    {
+     "map": "0x01D",
+     "x": 10,
+     "y": 21,
+     "facing": 10
+    }
+   ],
+   "roster": "00 02 81 01 82 80 80 80 80",
+   "joined_mask": "0xE8",
+   "keys_ds_ids": [
+    "0x5007",
+    "0x5008"
+   ],
+   "save_count": 16,
+   "ds_locals_sha256": "eca98a73a9479854a68f86bd7e0ba5320d15f7124b6f244f4fea0a0853eb025e"
+  },
+  "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s03/frozen/future-arrival.srm#1": {
+   "platform": "snes",
+   "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s03/frozen/future-arrival.srm",
+   "slot": 1,
+   "file_sha256": "c553e5592618c52f60cf6878bf34ce8203f892dc1226acc6bd02180ccfd8263d",
+   "slot_sha256": "1b63f2c9e4cfa9cda82e66003db7841f1cdabe8d008f35917031311daae0a5b7",
+   "checksum_valid": true,
+   "events_sha256": "7127bcab129fc305933d6844106ddb452ea3b3ef44b4039978ffdba4f8f8b100",
+   "story_counter": "0x33",
+   "location": [
+    {
+     "map": "0x1F2",
+     "x": 27,
+     "y": 55,
+     "facing": 1
+    },
+    {
+     "map": "0x0D0",
+     "x": 7,
+     "y": 13,
+     "facing": 0
+    },
+    {
+     "map": "0x0D0",
+     "x": 7,
+     "y": 6,
+     "facing": 1
+    }
+   ],
+   "roster": "00 02 01 81 82 80 80 80 80",
+   "joined_mask": "0xE8",
+   "keys_ds_ids": [
+    "0x5007",
+    "0x5008"
+   ],
+   "save_count": 17
+  },
+  "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d05/frozen/escape-2300.sav#1": {
+   "platform": "ds",
+   "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d05/frozen/escape-2300.sav",
+   "slot": 1,
+   "file_sha256": "5d5b15c484ec3299ffaa3584667760a151d07869df2e651980e19991b374e3d1",
+   "slot_sha256": "3f43090576a01b72bcaec3bf616d2a599ad240935f122ffadbd5814ec9e1ffeb",
+   "checksum_valid": true,
+   "events_sha256": "15b1cf5f2e19730c5fca1068b4ce06789809daf6274d1deb017c357fc41ee607",
+   "story_counter": "0x33",
+   "location": [
+    {
+     "map": "0x1F2",
+     "x": 27,
+     "y": 55,
+     "facing": 1
+    },
+    {
+     "map": "0x0D0",
+     "x": 8,
+     "y": 13,
+     "facing": 0
+    },
+    {
+     "map": "0x0D0",
+     "x": 7,
+     "y": 6,
+     "facing": 1
+    }
+   ],
+   "roster": "00 02 01 81 82 80 80 80 80",
+   "joined_mask": "0xE8",
+   "keys_ds_ids": [
+    "0x5007",
+    "0x5008"
+   ],
+   "save_count": 17,
+   "ds_locals_sha256": "269e0c23758469c561b8d54d81c5555ed2b3deca894316351d270f3d849aedc8"
+  },
+  "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s04/frozen/arris-pre-guardian.srm#1": {
+   "platform": "snes",
+   "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s04/frozen/arris-pre-guardian.srm",
+   "slot": 1,
+   "file_sha256": "a734a570184f65ba7548ddc66798b8e7a30490c3bebc66a113e85fec868b3d8e",
+   "slot_sha256": "c4bcf438449e4db397047dcf12f292858db32e67963734e605ba361b0071bc34",
+   "checksum_valid": true,
+   "events_sha256": "d73ef791b69f5cf2b14035056bd9c1d38775591eb42408326e2e596e54724425",
+   "story_counter": "0x34",
+   "location": [
+    {
+     "map": "0x0D6",
+     "x": 38,
+     "y": 9,
+     "facing": 2
+    },
+    {
+     "map": "0x1F2",
+     "x": 56,
+     "y": 46,
+     "facing": 1
+    },
+    {
+     "map": "0x0D6",
+     "x": 50,
+     "y": 29,
+     "facing": 4
+    }
+   ],
+   "roster": "00 02 01 81 82 80 80 80 80",
+   "joined_mask": "0xE8",
+   "keys_ds_ids": [
+    "0x5007",
+    "0x5008"
+   ],
+   "save_count": 18
+  },
+  "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d06/frozen/arris-pre-guardian.sav#1": {
+   "platform": "ds",
+   "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d06/frozen/arris-pre-guardian.sav",
+   "slot": 1,
+   "file_sha256": "7d72170a2b4106d91f538bbcba4e42d1fff3fa3c77c413f62b43564809035084",
+   "slot_sha256": "e53a6c70cfb049e350c1d09b6cc097994e75c97a49287cbb055992a62590910a",
+   "checksum_valid": true,
+   "events_sha256": "f884e7e4affc95efc907bdc24d538b35ebe97686334ef185b0a097a80cdad6b2",
+   "story_counter": "0x34",
+   "location": [
+    {
+     "map": "0x0D6",
+     "x": 38,
+     "y": 10,
+     "facing": 1
+    },
+    {
+     "map": "0x1F2",
+     "x": 56,
+     "y": 0,
+     "facing": 1
+    },
+    {
+     "map": "0x0D6",
+     "x": 50,
+     "y": 29,
+     "facing": 4
+    }
+   ],
+   "roster": "00 02 01 81 82 80 80 80 80",
+   "joined_mask": "0xE8",
+   "keys_ds_ids": [
+    "0x5007",
+    "0x5008"
+   ],
+   "save_count": 18,
+   "ds_locals_sha256": "dcdb07cdca520d0955b8bbfa3d1c72b3531d24de2979690a581763be2fa2c0b9"
+  },
+  "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d08/frozen/arris-pre-guardian2.sav#1": {
+   "platform": "ds",
+   "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d08/frozen/arris-pre-guardian2.sav",
+   "slot": 1,
+   "file_sha256": "0b3816163a35607896e1debdb919931495bca42d0a3933d01ab5c12645484f4e",
+   "slot_sha256": "22ad0f642b4172a93d091b8f32ee9c0bc9210c5127d00034148e5ef24615163b",
+   "checksum_valid": true,
+   "events_sha256": "f884e7e4affc95efc907bdc24d538b35ebe97686334ef185b0a097a80cdad6b2",
+   "story_counter": "0x34",
+   "location": [
+    {
+     "map": "0x0D6",
+     "x": 38,
+     "y": 9,
+     "facing": 1
+    },
+    {
+     "map": "0x1F2",
+     "x": 56,
+     "y": 0,
+     "facing": 1
+    },
+    {
+     "map": "0x0D6",
+     "x": 50,
+     "y": 29,
+     "facing": 4
+    }
+   ],
+   "roster": "00 02 01 81 82 80 80 80 80",
+   "joined_mask": "0xE8",
+   "keys_ds_ids": [
+    "0x5007",
+    "0x5008"
+   ],
+   "save_count": 19,
+   "ds_locals_sha256": "cba1e44e1f9fc020b3a306431c42fdf1bad7d3fff1fee993b0fff4698166497e"
+  },
+  "local-data/runtime-probe/early-arc-20260928/snes-runtime/cathedral-prepared.srm#1": {
+   "platform": "snes",
+   "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/cathedral-prepared.srm",
+   "slot": 1,
+   "file_sha256": "884f63b99b1d0dbc59824184408419a26f4f84eebae4a07663114457ef4e7c35",
+   "slot_sha256": "a28887b9f005a297474506bf3b4bb28122f09af17df5fa6b633b25e482a55fda",
+   "checksum_valid": true,
+   "events_sha256": "56340fb6249fa28c1a59f6ed88844ad57abba88e45bee6bdc453d5d19110d118",
+   "story_counter": "0x12",
+   "location": [
+    {
+     "map": "0x1F1",
+     "x": 46,
+     "y": 37,
+     "facing": 3
+    },
+    {
+     "map": "0x076",
+     "x": 56,
+     "y": 13,
+     "facing": 0
+    },
+    {
+     "map": "0x076",
+     "x": 56,
+     "y": 11,
+     "facing": 4
+    }
+   ],
+   "roster": "00 02 80 01 80 80 80 80 80",
+   "joined_mask": "0xE0",
+   "keys_ds_ids": [
+    "0x5007"
+   ],
+   "save_count": 7
+  },
+  "local-data/runtime-probe/early-arc-20260928/snes-runtime/hq-arrival.srm#1": {
+   "platform": "snes",
+   "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/hq-arrival.srm",
+   "slot": 1,
+   "file_sha256": "8412e69fce7150458b2920ea404715c55e3130dcb58977f4ce1867c879fb5e7e",
+   "slot_sha256": "edbeecea3dfa7e39813f87351ac9d577c991429d69e5673d3f3a1963495bc2a9",
+   "checksum_valid": true,
+   "events_sha256": "268231c23f81c895d5b08232283f9b458ea52f3d96687fb4c62a59d758205d0e",
+   "story_counter": "0x15",
+   "location": [
+    {
+     "map": "0x083",
+     "x": 17,
+     "y": 40,
+     "facing": 0
+    },
+    {
+     "map": "0x082",
+     "x": 40,
+     "y": 3,
+     "facing": 1
+    },
+    {
+     "map": "0x083",
+     "x": 22,
+     "y": 44,
+     "facing": 4
+    }
+   ],
+   "roster": "00 02 04 01 80 80 80 80 80",
+   "joined_mask": "0xE8",
+   "keys_ds_ids": [
+    "0x5007"
+   ],
+   "save_count": 9
+  },
+  "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s05/frozen/arris-bikekey.srm#1": {
+   "platform": "snes",
+   "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s05/frozen/arris-bikekey.srm",
+   "slot": 1,
+   "file_sha256": "f17f5495ed5543380fcd8cb0588fa4d329204563800315df05bdf882b74b08b3",
+   "slot_sha256": "d342ac5a99099ff0df105c742cf493cf8b64bf80f9b1c5ae7052bed18ee96988",
+   "checksum_valid": true,
+   "events_sha256": "d61b77f2000882c7ecbf1df4e3a3bfc8744c5bf2e794f5491a0731f46358c9f0",
+   "story_counter": "0x37",
+   "location": [
+    {
+     "map": "0x0D6",
+     "x": 38,
+     "y": 9,
+     "facing": 2
+    },
+    {
+     "map": "0x0D8",
+     "x": 44,
+     "y": 40,
+     "facing": 1
+    },
+    {
+     "map": "0x0D6",
+     "x": 48,
+     "y": 13,
+     "facing": 0
+    }
+   ],
+   "roster": "00 02 01 81 82 80 80 80 80",
+   "joined_mask": "0xE8",
+   "keys_ds_ids": [
+    "0x5006",
+    "0x5007",
+    "0x5008"
+   ],
+   "save_count": 19
+  },
+  "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s06/frozen/robo-joined.srm#1": {
+   "platform": "snes",
+   "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s06/frozen/robo-joined.srm",
+   "slot": 1,
+   "file_sha256": "1d3658766ab8daab26b22441d57522cb463fc63f16fac666b2aaefd921606b87",
+   "slot_sha256": "85dd43e821a2d67dfe45b968d57a76a1f83a29090b6ef8fda90035b172b8f657",
+   "checksum_valid": true,
+   "events_sha256": "1e5547230212322afc17b6c8d83e2d3a9ab8e20a89f886982cbacd2524d744f1",
+   "story_counter": "0x3C",
+   "location": [
+    {
+     "map": "0x1F2",
+     "x": 114,
+     "y": 52,
+     "facing": 1
+    },
+    {
+     "map": "0x0E2",
+     "x": 61,
+     "y": 47,
+     "facing": 0
+    },
+    {
+     "map": "0x0E2",
+     "x": 56,
+     "y": 22,
+     "facing": 1
+    }
+   ],
+   "roster": "00 03 02 82 01 80 80 80 80",
+   "joined_mask": "0xF8",
+   "keys_ds_ids": [
+    "0x5006",
+    "0x5007",
+    "0x5008"
+   ],
+   "save_count": 20
+  },
+  "local-data/runtime-probe/early-arc-20260928/ds-runtime/pre-yakra-game-saved.sav#1": {
+   "platform": "ds",
+   "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/pre-yakra-game-saved.sav",
+   "slot": 1,
+   "file_sha256": "6c44eeb3e692f70f3dcf4318aa5b6dd4a85f441d03d7147d2b0cbe859980aaa1",
+   "slot_sha256": "c6762b533cd3b5e657b509ba3879d8aaffd77b6c2f7dbfc5f1b6e562e3683cb8",
+   "checksum_valid": true,
+   "events_sha256": "afd51b69a5b859b673934f2ce3e496474cf82c413d6ef5a30618de7abe613bd3",
+   "story_counter": "0x15",
+   "location": [
+    {
+     "map": "0x084",
+     "x": 3,
+     "y": 39,
+     "facing": 0
+    },
+    {
+     "map": "0x083",
+     "x": 22,
+     "y": 5,
+     "facing": 1
+    },
+    {
+     "map": "0x084",
+     "x": 8,
+     "y": 61,
+     "facing": 4
+    }
+   ],
+   "roster": "00 02 04 01 80 80 80 80 80",
+   "joined_mask": "0xE8",
+   "keys_ds_ids": [
+    "0x5007"
+   ],
+   "save_count": 8,
+   "ds_locals_sha256": "5ac6d5b02bd33d33f544dacfca9b016244f734008dab3f5b67e53c5ce11a66ea"
+  }
+ },
+ "pairs": [
+  {
+   "id": "fair_pre",
+   "boundary": "Pre-fair 1000 A.D. world, counter 03",
+   "provenance": "fair-history native baselines",
+   "headline": true,
+   "qualification": null,
+   "snes_save": "local-data/runtime-probe/fair-history-20260927/snes-runtime/baseline.srm#1",
+   "ds_save": "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav#1",
+   "event_bytes_differing": 0,
+   "event_class_counts": {},
+   "event_differences": [],
+   "roster_equal": true,
+   "joined_equal": true,
+   "keys_equal_after_id_mapping": true,
+   "location_differences": [
+    {
+     "tuple": "secondary",
+     "field": "x",
+     "snes": 10,
+     "ds": 11,
+     "class": "b_history (world tile at field entry)"
+    }
+   ],
+   "non_event_tail": {
+    "snes_0x816_0x833_nonzero": {},
+    "ds_0x43A_0x45B_nonzero": {
+     "0x45A": "0x88",
+     "0x45B": "0x98"
+    },
+    "snes_0x818_0x819": "0000",
+    "ds_0x43E_0x43F": "0000",
+    "candidate_pair_equal": true
+   }
+  },
+  {
+   "id": "fair_check_first",
+   "boundary": "Fair world save after check-first order, counter 08",
+   "provenance": "fair-history native controls",
+   "headline": true,
+   "qualification": null,
+   "snes_save": "local-data/runtime-probe/fair-history-next-20260927/snes-runtime/check-first.srm#1",
+   "ds_save": "local-data/runtime-probe/fair-history-20260927/ds-runtime/check-first-game-saved.sav#1",
+   "event_bytes_differing": 0,
+   "event_class_counts": {},
+   "event_differences": [],
+   "roster_equal": true,
+   "joined_equal": true,
+   "keys_equal_after_id_mapping": true,
+   "location_differences": [
+    {
+     "tuple": "secondary",
+     "field": "x",
+     "snes": 24,
+     "ds": 25,
+     "class": "b_history (world tile at field entry)"
+    }
+   ],
+   "non_event_tail": {
+    "snes_0x816_0x833_nonzero": {},
+    "ds_0x43A_0x45B_nonzero": {
+     "0x45A": "0x88",
+     "0x45B": "0x98"
+    },
+    "snes_0x818_0x819": "0000",
+    "ds_0x43E_0x43F": "0000",
+    "candidate_pair_equal": true
+   }
+  },
+  {
+   "id": "fair_silver_cap",
+   "boundary": "Fair world save, Silver Points cap, counter 08",
+   "provenance": "fair-resources native controls",
+   "headline": true,
+   "qualification": null,
+   "snes_save": "local-data/runtime-probe/fair-resources-20260928/snes/silver-cap-game-saved.srm#1",
+   "ds_save": "local-data/runtime-probe/fair-resources-20260928/ds/silver-cap-game-saved.sav#1",
+   "event_bytes_differing": 6,
+   "event_class_counts": {
+    "b_history": 6
+   },
+   "event_differences": [
+    {
+     "event": "0x054",
+     "snes": "0x05",
+     "ds": "0x01",
+     "xor": "0x04",
+     "class": "b_history",
+     "meaning": "Fair cat/lunch interactions (0x01/0x02/0x04)",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x055",
+     "snes": "0x84",
+     "ds": "0xDD",
+     "xor": "0x59",
+     "class": "b_history",
+     "meaning": "Fair Pendant/Marle/candy choices",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x166",
+     "snes": "0x00",
+     "ds": "0x0C",
+     "xor": "0x0C",
+     "class": "b_history",
+     "meaning": "Inn return tuple (map low byte), written by the same inn script bytes on both platforms",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x168",
+     "snes": "0x00",
+     "ds": "0x38",
+     "xor": "0x38",
+     "class": "b_history",
+     "meaning": "Inn return tuple X",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x16A",
+     "snes": "0x00",
+     "ds": "0x08",
+     "xor": "0x08",
+     "class": "b_history",
+     "meaning": "Inn return tuple Y",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x16C",
+     "snes": "0x00",
+     "ds": "0x01",
+     "xor": "0x01",
+     "class": "b_history",
+     "meaning": "Inn return tuple facing",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    }
+   ],
+   "roster_equal": true,
+   "joined_equal": true,
+   "keys_equal_after_id_mapping": true,
+   "location_differences": [],
+   "non_event_tail": {
+    "snes_0x816_0x833_nonzero": {},
+    "ds_0x43A_0x45B_nonzero": {
+     "0x45A": "0x88",
+     "0x45B": "0x98"
+    },
+    "snes_0x818_0x819": "0000",
+    "ds_0x43E_0x43F": "0000",
+    "candidate_pair_equal": true
+   }
+  },
+  {
+   "id": "fair_silver_spent",
+   "boundary": "Fair world save after spend, counter 08",
+   "provenance": "fair-resources native controls",
+   "headline": false,
+   "qualification": "Same boundary as fair_silver_cap after one exchange; duplicate for the headline.",
+   "snes_save": "local-data/runtime-probe/fair-resources-20260928/snes/silver-spent-confirmed.srm#1",
+   "ds_save": "local-data/runtime-probe/fair-resources-20260928/ds/silver-spent-game-saved.sav#1",
+   "event_bytes_differing": 6,
+   "event_class_counts": {
+    "b_history": 6
+   },
+   "event_differences": [
+    {
+     "event": "0x054",
+     "snes": "0x05",
+     "ds": "0x01",
+     "xor": "0x04",
+     "class": "b_history",
+     "meaning": "Fair cat/lunch interactions (0x01/0x02/0x04)",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x055",
+     "snes": "0x84",
+     "ds": "0xDD",
+     "xor": "0x59",
+     "class": "b_history",
+     "meaning": "Fair Pendant/Marle/candy choices",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x166",
+     "snes": "0x00",
+     "ds": "0x0C",
+     "xor": "0x0C",
+     "class": "b_history",
+     "meaning": "Inn return tuple (map low byte), written by the same inn script bytes on both platforms",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x168",
+     "snes": "0x00",
+     "ds": "0x38",
+     "xor": "0x38",
+     "class": "b_history",
+     "meaning": "Inn return tuple X",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x16A",
+     "snes": "0x00",
+     "ds": "0x08",
+     "xor": "0x08",
+     "class": "b_history",
+     "meaning": "Inn return tuple Y",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x16C",
+     "snes": "0x00",
+     "ds": "0x01",
+     "xor": "0x01",
+     "class": "b_history",
+     "meaning": "Inn return tuple facing",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    }
+   ],
+   "roster_equal": true,
+   "joined_equal": true,
+   "keys_equal_after_id_mapping": true,
+   "location_differences": [],
+   "non_event_tail": {
+    "snes_0x816_0x833_nonzero": {},
+    "ds_0x43A_0x45B_nonzero": {
+     "0x45A": "0x88",
+     "0x45B": "0x98"
+    },
+    "snes_0x818_0x819": "0000",
+    "ds_0x43E_0x43F": "0000",
+    "candidate_pair_equal": true
+   }
+  },
+  {
+   "id": "fair_household_entry",
+   "boundary": "Fair world save after household entry, counter 08",
+   "provenance": "household native pairing (entry 2 vs entry 1)",
+   "headline": false,
+   "qualification": "Different household histories (entry 2 vs entry 1); duplicate boundary for the headline.",
+   "snes_save": "local-data/runtime-probe/ct021-native-pairing-20260930/snes-03/frozen/snes-entry2-saved.srm#1",
+   "ds_save": "local-data/runtime-probe/ct021-native-pairing-20260930/ds-01/frozen/ds-entry1-saved.sav#1",
+   "event_bytes_differing": 6,
+   "event_class_counts": {
+    "b_history": 6
+   },
+   "event_differences": [
+    {
+     "event": "0x055",
+     "snes": "0x95",
+     "ds": "0xDD",
+     "xor": "0x48",
+     "class": "b_history",
+     "meaning": "Fair Pendant/Marle/candy choices",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x05F",
+     "snes": "0x31",
+     "ds": "0x60",
+     "xor": "0x51",
+     "class": "b_history",
+     "meaning": "Cat Food",
+     "evidence": "data/household_consumer_static_evidence.json",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x166",
+     "snes": "0x00",
+     "ds": "0x0C",
+     "xor": "0x0C",
+     "class": "b_history",
+     "meaning": "Inn return tuple (map low byte), written by the same inn script bytes on both platforms",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x168",
+     "snes": "0x00",
+     "ds": "0x38",
+     "xor": "0x38",
+     "class": "b_history",
+     "meaning": "Inn return tuple X",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x16A",
+     "snes": "0x00",
+     "ds": "0x08",
+     "xor": "0x08",
+     "class": "b_history",
+     "meaning": "Inn return tuple Y",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x16C",
+     "snes": "0x00",
+     "ds": "0x01",
+     "xor": "0x01",
+     "class": "b_history",
+     "meaning": "Inn return tuple facing",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    }
+   ],
+   "roster_equal": true,
+   "joined_equal": true,
+   "keys_equal_after_id_mapping": true,
+   "location_differences": [],
+   "non_event_tail": {
+    "snes_0x816_0x833_nonzero": {
+     "0x819": "0x01",
+     "0x81C": "0x02",
+     "0x81D": "0x39"
+    },
+    "ds_0x43A_0x45B_nonzero": {
+     "0x45A": "0x88",
+     "0x45B": "0x98"
+    },
+    "snes_0x818_0x819": "0001",
+    "ds_0x43E_0x43F": "0000",
+    "candidate_pair_equal": false
+   }
+  },
+  {
+   "id": "pre_frog_templates",
+   "boundary": "Pre-Frog 600 A.D. world, counter 12",
+   "provenance": "original Cathedral pre-Frog templates; independent histories",
+   "headline": false,
+   "qualification": "Same counter and roster but different world position and independent histories; counter-matched, not location-matched.",
+   "snes_save": "local-data/runtime-probe/character-fidelity-20260921/story-snes-before.srm#2",
+   "ds_save": "local-data/runtime-probe/character-fidelity-20260921/before.sav#1",
+   "event_bytes_differing": 7,
+   "event_class_counts": {
+    "b_history": 7
+   },
+   "event_differences": [
+    {
+     "event": "0x004",
+     "snes": "0x58",
+     "ds": "0x18",
+     "xor": "0x40",
+     "class": "b_history",
+     "meaning": "Chest bits: 0x40 Queen chamber Ether (ROM-traced); 0x01 prison-area pickup with the same timing as 0x002&02 (identity not traced)",
+     "evidence": "data/rescue_treasure_evidence.json; campaign progress logs",
+     "evidence_level": "rom_traced_and_native_observed_timing"
+    },
+    {
+     "event": "0x01E",
+     "snes": "0x08",
+     "ds": "0x00",
+     "xor": "0x08",
+     "class": "b_history",
+     "meaning": "Queen tower Potion/Tonic chest (0x08)",
+     "evidence": "data/rescue_treasure_evidence.json",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x052",
+     "snes": "0x00",
+     "ds": "0x0F",
+     "xor": "0x0F",
+     "class": "b_history",
+     "meaning": "Silver Points (silver_points_experimental owns it)",
+     "evidence": "data/fair_resources_contract.json",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x055",
+     "snes": "0x95",
+     "ds": "0xB3",
+     "xor": "0x26",
+     "class": "b_history",
+     "meaning": "Fair Pendant/Marle/candy choices",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x056",
+     "snes": "0x00",
+     "ds": "0x02",
+     "xor": "0x02",
+     "class": "b_history",
+     "meaning": "Telepod exhibit interaction branch",
+     "evidence": "data/retained_event_evidence.json",
+     "evidence_level": "ds_scene_traced"
+    },
+    {
+     "event": "0x144",
+     "snes": "0x00",
+     "ds": "0x28",
+     "xor": "0x28",
+     "class": "b_history",
+     "meaning": "Truce Inn (600 A.D.) NPC dialogue branches",
+     "evidence": "data/retained_event_evidence.json",
+     "evidence_level": "ds_scene_traced"
+    },
+    {
+     "event": "0x1D3",
+     "snes": "0x08",
+     "ds": "0x00",
+     "xor": "0x08",
+     "class": "b_history",
+     "meaning": "Guardia Forest Power Tab pickup 0x08",
+     "evidence": "data/retained_event_evidence.json",
+     "evidence_level": "rom_traced"
+    }
+   ],
+   "roster_equal": true,
+   "joined_equal": true,
+   "keys_equal_after_id_mapping": true,
+   "location_differences": [
+    {
+     "tuple": "primary",
+     "field": "x",
+     "snes": 25,
+     "ds": 35,
+     "class": "not_location_matched"
+    },
+    {
+     "tuple": "primary",
+     "field": "y",
+     "snes": 34,
+     "ds": 26,
+     "class": "not_location_matched"
+    },
+    {
+     "tuple": "primary",
+     "field": "facing",
+     "snes": 2,
+     "ds": 1,
+     "class": "not_location_matched"
+    },
+    {
+     "tuple": "secondary",
+     "field": "map",
+     "snes": 116,
+     "ds": 120,
+     "class": "not_location_matched"
+    },
+    {
+     "tuple": "secondary",
+     "field": "x",
+     "snes": 14,
+     "ds": 32,
+     "class": "not_location_matched"
+    },
+    {
+     "tuple": "secondary",
+     "field": "y",
+     "snes": 30,
+     "ds": 55,
+     "class": "not_location_matched"
+    },
+    {
+     "tuple": "tertiary",
+     "field": "map",
+     "snes": 116,
+     "ds": 120,
+     "class": "not_location_matched"
+    },
+    {
+     "tuple": "tertiary",
+     "field": "x",
+     "snes": 5,
+     "ds": 13,
+     "class": "not_location_matched"
+    },
+    {
+     "tuple": "tertiary",
+     "field": "y",
+     "snes": 23,
+     "ds": 37,
+     "class": "not_location_matched"
+    },
+    {
+     "tuple": "tertiary",
+     "field": "facing",
+     "snes": 10,
+     "ds": 11,
+     "class": "not_location_matched"
+    }
+   ],
+   "non_event_tail": {
+    "snes_0x816_0x833_nonzero": {},
+    "ds_0x43A_0x45B_nonzero": {
+     "0x45A": "0x88",
+     "0x45B": "0x98"
+    },
+    "snes_0x818_0x819": "0000",
+    "ds_0x43E_0x43F": "0000",
+    "candidate_pair_equal": true
+   }
+  },
+  {
+   "id": "post_lucca",
+   "boundary": "Lucca recruited, 600 A.D. world, counter 12",
+   "provenance": "early-arc native campaign",
+   "headline": true,
+   "qualification": null,
+   "snes_save": "local-data/runtime-probe/early-arc-20260928/snes-runtime/lucca-world.srm#1",
+   "ds_save": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-lucca-game-saved.sav#1",
+   "event_bytes_differing": 2,
+   "event_class_counts": {
+    "b_history": 2
+   },
+   "event_differences": [
+    {
+     "event": "0x054",
+     "snes": "0x0D",
+     "ds": "0x0E",
+     "xor": "0x03",
+     "class": "b_history",
+     "meaning": "Fair cat/lunch interactions (0x01/0x02/0x04)",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x055",
+     "snes": "0x84",
+     "ds": "0xB4",
+     "xor": "0x30",
+     "class": "b_history",
+     "meaning": "Fair Pendant/Marle/candy choices",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    }
+   ],
+   "roster_equal": true,
+   "joined_equal": true,
+   "keys_equal_after_id_mapping": true,
+   "location_differences": [],
+   "non_event_tail": {
+    "snes_0x816_0x833_nonzero": {
+     "0x819": "0x01"
+    },
+    "ds_0x43A_0x45B_nonzero": {
+     "0x43F": "0x01",
+     "0x45A": "0x88",
+     "0x45B": "0x98"
+    },
+    "snes_0x818_0x819": "0001",
+    "ds_0x43E_0x43F": "0001",
+    "candidate_pair_equal": true
+   }
+  },
+  {
+   "id": "lucca_l4",
+   "boundary": "Lucca level 4 world (35,35), counter 12",
+   "provenance": "lucca-growth-armor native inputs",
+   "headline": false,
+   "qualification": "Behavior-block input at the post-Lucca boundary; duplicates post_lucca for the headline.",
+   "snes_save": "local-data/runtime-probe/lucca-growth-armor-20260929/inputs/snes-native-l4.srm#1",
+   "ds_save": "local-data/runtime-probe/lucca-growth-armor-20260929/inputs/ds-native-l4.sav#1",
+   "event_bytes_differing": 6,
+   "event_class_counts": {
+    "b_history": 6
+   },
+   "event_differences": [
+    {
+     "event": "0x054",
+     "snes": "0x0D",
+     "ds": "0x0E",
+     "xor": "0x03",
+     "class": "b_history",
+     "meaning": "Fair cat/lunch interactions (0x01/0x02/0x04)",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x055",
+     "snes": "0x84",
+     "ds": "0xB4",
+     "xor": "0x30",
+     "class": "b_history",
+     "meaning": "Fair Pendant/Marle/candy choices",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x166",
+     "snes": "0x00",
+     "ds": "0x75",
+     "xor": "0x75",
+     "class": "b_history",
+     "meaning": "Inn return tuple (map low byte), written by the same inn script bytes on both platforms",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x168",
+     "snes": "0x00",
+     "ds": "0x27",
+     "xor": "0x27",
+     "class": "b_history",
+     "meaning": "Inn return tuple X",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x16A",
+     "snes": "0x00",
+     "ds": "0x0C",
+     "xor": "0x0C",
+     "class": "b_history",
+     "meaning": "Inn return tuple Y",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x16C",
+     "snes": "0x00",
+     "ds": "0x01",
+     "xor": "0x01",
+     "class": "b_history",
+     "meaning": "Inn return tuple facing",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    }
+   ],
+   "roster_equal": true,
+   "joined_equal": true,
+   "keys_equal_after_id_mapping": true,
+   "location_differences": [],
+   "non_event_tail": {
+    "snes_0x816_0x833_nonzero": {
+     "0x819": "0x01"
+    },
+    "ds_0x43A_0x45B_nonzero": {
+     "0x43F": "0x01",
+     "0x45A": "0x88",
+     "0x45B": "0x98"
+    },
+    "snes_0x818_0x819": "0001",
+    "ds_0x43E_0x43F": "0001",
+    "candidate_pair_equal": true
+   }
+  },
+  {
+   "id": "post_organ",
+   "boundary": "Frog recruited and organ opened, 600 A.D. world, counter 15",
+   "provenance": "early-arc native campaign",
+   "headline": true,
+   "qualification": null,
+   "snes_save": "local-data/runtime-probe/early-arc-20260928/snes-runtime/post-organ.srm#1",
+   "ds_save": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-organ-game-saved.sav#1",
+   "event_bytes_differing": 6,
+   "event_class_counts": {
+    "b_history": 6
+   },
+   "event_differences": [
+    {
+     "event": "0x054",
+     "snes": "0x0D",
+     "ds": "0x0E",
+     "xor": "0x03",
+     "class": "b_history",
+     "meaning": "Fair cat/lunch interactions (0x01/0x02/0x04)",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x055",
+     "snes": "0x84",
+     "ds": "0xB4",
+     "xor": "0x30",
+     "class": "b_history",
+     "meaning": "Fair Pendant/Marle/candy choices",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x166",
+     "snes": "0x00",
+     "ds": "0x75",
+     "xor": "0x75",
+     "class": "b_history",
+     "meaning": "Inn return tuple (map low byte), written by the same inn script bytes on both platforms",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x168",
+     "snes": "0x00",
+     "ds": "0x27",
+     "xor": "0x27",
+     "class": "b_history",
+     "meaning": "Inn return tuple X",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x16A",
+     "snes": "0x00",
+     "ds": "0x0C",
+     "xor": "0x0C",
+     "class": "b_history",
+     "meaning": "Inn return tuple Y",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x16C",
+     "snes": "0x00",
+     "ds": "0x01",
+     "xor": "0x01",
+     "class": "b_history",
+     "meaning": "Inn return tuple facing",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    }
+   ],
+   "roster_equal": true,
+   "joined_equal": true,
+   "keys_equal_after_id_mapping": true,
+   "location_differences": [],
+   "non_event_tail": {
+    "snes_0x816_0x833_nonzero": {
+     "0x819": "0x01"
+    },
+    "ds_0x43A_0x45B_nonzero": {
+     "0x43F": "0x01",
+     "0x45A": "0x88",
+     "0x45B": "0x98"
+    },
+    "snes_0x818_0x819": "0001",
+    "ds_0x43E_0x43F": "0001",
+    "candidate_pair_equal": true
+   }
+  },
+  {
+   "id": "post_organ_older",
+   "boundary": "Frog recruited (older), counter 15",
+   "provenance": "SNES post-Frog before organ vs DS native post-organ; not the same organ state",
+   "headline": false,
+   "qualification": "Organ state differs by construction (SNES reference is pre-organ); kept as a guard sanity check, excluded from headline counts.",
+   "snes_save": "local-data/runtime-probe/character-fidelity-20260921/story-snes-after.srm#2",
+   "ds_save": "local-data/runtime-probe/rescue-transport-20260925/native-post-organ-reload/church-game-saved.sav#1",
+   "event_bytes_differing": 9,
+   "event_class_counts": {
+    "b_history": 7,
+    "boundary_mismatch": 1,
+    "b_scene": 1
+   },
+   "event_differences": [
+    {
+     "event": "0x004",
+     "snes": "0x58",
+     "ds": "0x18",
+     "xor": "0x40",
+     "class": "b_history",
+     "meaning": "Chest bits: 0x40 Queen chamber Ether (ROM-traced); 0x01 prison-area pickup with the same timing as 0x002&02 (identity not traced)",
+     "evidence": "data/rescue_treasure_evidence.json; campaign progress logs",
+     "evidence_level": "rom_traced_and_native_observed_timing"
+    },
+    {
+     "event": "0x01E",
+     "snes": "0x08",
+     "ds": "0x00",
+     "xor": "0x08",
+     "class": "b_history",
+     "meaning": "Queen tower Potion/Tonic chest (0x08)",
+     "evidence": "data/rescue_treasure_evidence.json",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x052",
+     "snes": "0x00",
+     "ds": "0x0F",
+     "xor": "0x0F",
+     "class": "b_history",
+     "meaning": "Silver Points (silver_points_experimental owns it)",
+     "evidence": "data/fair_resources_contract.json",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x055",
+     "snes": "0x95",
+     "ds": "0xB3",
+     "xor": "0x26",
+     "class": "b_history",
+     "meaning": "Fair Pendant/Marle/candy choices",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x056",
+     "snes": "0x00",
+     "ds": "0x02",
+     "xor": "0x02",
+     "class": "b_history",
+     "meaning": "Telepod exhibit interaction branch",
+     "evidence": "data/retained_event_evidence.json",
+     "evidence_level": "ds_scene_traced"
+    },
+    {
+     "event": "0x0FF",
+     "snes": "0x00",
+     "ds": "0x10",
+     "xor": "0x10",
+     "class": "boundary_mismatch",
+     "meaning": "Cathedral organ 0x10 and Headquarters puzzle 0x02/0x04",
+     "evidence": "docs/implementation/rescue-progression-evidence.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x144",
+     "snes": "0x00",
+     "ds": "0x28",
+     "xor": "0x28",
+     "class": "b_history",
+     "meaning": "Truce Inn (600 A.D.) NPC dialogue branches",
+     "evidence": "data/retained_event_evidence.json",
+     "evidence_level": "ds_scene_traced"
+    },
+    {
+     "event": "0x1D3",
+     "snes": "0x08",
+     "ds": "0x00",
+     "xor": "0x08",
+     "class": "b_history",
+     "meaning": "Guardia Forest Power Tab pickup 0x08",
+     "evidence": "data/retained_event_evidence.json",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x1EE",
+     "snes": "0x0F",
+     "ds": "0x82",
+     "xor": "0x8D",
+     "class": "b_scene",
+     "meaning": "Battle-result scratch (masked from checkpoint fingerprints)",
+     "evidence": "data/cathedral_checkpoint_model.json#/mask_provenance",
+     "evidence_level": "rom_traced"
+    }
+   ],
+   "roster_equal": true,
+   "joined_equal": true,
+   "keys_equal_after_id_mapping": true,
+   "location_differences": [
+    {
+     "tuple": "primary",
+     "field": "facing",
+     "snes": 1,
+     "ds": 3,
+     "class": "not_location_matched"
+    },
+    {
+     "tuple": "secondary",
+     "field": "map",
+     "snes": 129,
+     "ds": 118,
+     "class": "not_location_matched"
+    },
+    {
+     "tuple": "secondary",
+     "field": "x",
+     "snes": 8,
+     "ds": 56,
+     "class": "not_location_matched"
+    },
+    {
+     "tuple": "secondary",
+     "field": "y",
+     "snes": 30,
+     "ds": 13,
+     "class": "not_location_matched"
+    },
+    {
+     "tuple": "tertiary",
+     "field": "map",
+     "snes": 129,
+     "ds": 118,
+     "class": "not_location_matched"
+    },
+    {
+     "tuple": "tertiary",
+     "field": "x",
+     "snes": 8,
+     "ds": 56,
+     "class": "not_location_matched"
+    },
+    {
+     "tuple": "tertiary",
+     "field": "y",
+     "snes": 28,
+     "ds": 11,
+     "class": "not_location_matched"
+    }
+   ],
+   "non_event_tail": {
+    "snes_0x816_0x833_nonzero": {},
+    "ds_0x43A_0x45B_nonzero": {
+     "0x43F": "0x01",
+     "0x447": "0x11",
+     "0x45A": "0x88",
+     "0x45B": "0x98"
+    },
+    "snes_0x818_0x819": "0000",
+    "ds_0x43E_0x43F": "0001",
+    "candidate_pair_equal": false
+   }
+  },
+  {
+   "id": "post_rescue",
+   "boundary": "Yakra, Queen, Frog farewell; 600 A.D. world, counter 1C",
+   "provenance": "early-arc native campaign",
+   "headline": true,
+   "qualification": null,
+   "snes_save": "local-data/runtime-probe/early-arc-20260928/snes-runtime/rescue-world.srm#1",
+   "ds_save": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-rescue-aligned-game-saved.sav#1",
+   "event_bytes_differing": 6,
+   "event_class_counts": {
+    "b_history": 6
+   },
+   "event_differences": [
+    {
+     "event": "0x054",
+     "snes": "0x0D",
+     "ds": "0x0E",
+     "xor": "0x03",
+     "class": "b_history",
+     "meaning": "Fair cat/lunch interactions (0x01/0x02/0x04)",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x055",
+     "snes": "0x84",
+     "ds": "0xB4",
+     "xor": "0x30",
+     "class": "b_history",
+     "meaning": "Fair Pendant/Marle/candy choices",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x166",
+     "snes": "0x00",
+     "ds": "0x75",
+     "xor": "0x75",
+     "class": "b_history",
+     "meaning": "Inn return tuple (map low byte), written by the same inn script bytes on both platforms",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x168",
+     "snes": "0x00",
+     "ds": "0x27",
+     "xor": "0x27",
+     "class": "b_history",
+     "meaning": "Inn return tuple X",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x16A",
+     "snes": "0x00",
+     "ds": "0x0C",
+     "xor": "0x0C",
+     "class": "b_history",
+     "meaning": "Inn return tuple Y",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x16C",
+     "snes": "0x00",
+     "ds": "0x01",
+     "xor": "0x01",
+     "class": "b_history",
+     "meaning": "Inn return tuple facing",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    }
+   ],
+   "roster_equal": true,
+   "joined_equal": true,
+   "keys_equal_after_id_mapping": true,
+   "location_differences": [],
+   "non_event_tail": {
+    "snes_0x816_0x833_nonzero": {
+     "0x817": "0x01",
+     "0x818": "0x02",
+     "0x819": "0x42",
+     "0x827": "0x01",
+     "0x829": "0x22"
+    },
+    "ds_0x43A_0x45B_nonzero": {
+     "0x43E": "0x02",
+     "0x43F": "0x42",
+     "0x447": "0x11",
+     "0x44E": "0x02",
+     "0x44F": "0x42",
+     "0x45A": "0x88",
+     "0x45B": "0x98"
+    },
+    "snes_0x818_0x819": "0242",
+    "ds_0x43E_0x43F": "0242",
+    "candidate_pair_equal": true
+   }
+  },
+  {
+   "id": "post_rescue_older",
+   "boundary": "Post-farewell world, counter 1C (older pair)",
+   "provenance": "SNES side descends from a converted save; DS native",
+   "headline": false,
+   "qualification": "SNES side descends from a converted save; excluded from native headline counts.",
+   "snes_save": "local-data/runtime-probe/rescue-transport-20260925/snes-post-rescue.srm#2",
+   "ds_save": "local-data/runtime-probe/rescue-transport-20260925/ds-control/post-rescue.sav#1",
+   "event_bytes_differing": 8,
+   "event_class_counts": {
+    "b_history": 7,
+    "b_scene": 1
+   },
+   "event_differences": [
+    {
+     "event": "0x004",
+     "snes": "0x58",
+     "ds": "0x18",
+     "xor": "0x40",
+     "class": "b_history",
+     "meaning": "Chest bits: 0x40 Queen chamber Ether (ROM-traced); 0x01 prison-area pickup with the same timing as 0x002&02 (identity not traced)",
+     "evidence": "data/rescue_treasure_evidence.json; campaign progress logs",
+     "evidence_level": "rom_traced_and_native_observed_timing"
+    },
+    {
+     "event": "0x01E",
+     "snes": "0x08",
+     "ds": "0x00",
+     "xor": "0x08",
+     "class": "b_history",
+     "meaning": "Queen tower Potion/Tonic chest (0x08)",
+     "evidence": "data/rescue_treasure_evidence.json",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x052",
+     "snes": "0x00",
+     "ds": "0x0F",
+     "xor": "0x0F",
+     "class": "b_history",
+     "meaning": "Silver Points (silver_points_experimental owns it)",
+     "evidence": "data/fair_resources_contract.json",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x055",
+     "snes": "0x95",
+     "ds": "0xB3",
+     "xor": "0x26",
+     "class": "b_history",
+     "meaning": "Fair Pendant/Marle/candy choices",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x056",
+     "snes": "0x00",
+     "ds": "0x02",
+     "xor": "0x02",
+     "class": "b_history",
+     "meaning": "Telepod exhibit interaction branch",
+     "evidence": "data/retained_event_evidence.json",
+     "evidence_level": "ds_scene_traced"
+    },
+    {
+     "event": "0x0F3",
+     "snes": "0x08",
+     "ds": "0x00",
+     "xor": "0x08",
+     "class": "b_scene",
+     "meaning": "Royal Guard Hall encounter latch 0x08, set by the save-point menu path and cleared by Headquarters init",
+     "evidence": "docs/implementation/rescue-progression-evidence.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x144",
+     "snes": "0x00",
+     "ds": "0x28",
+     "xor": "0x28",
+     "class": "b_history",
+     "meaning": "Truce Inn (600 A.D.) NPC dialogue branches",
+     "evidence": "data/retained_event_evidence.json",
+     "evidence_level": "ds_scene_traced"
+    },
+    {
+     "event": "0x1D3",
+     "snes": "0x08",
+     "ds": "0x00",
+     "xor": "0x08",
+     "class": "b_history",
+     "meaning": "Guardia Forest Power Tab pickup 0x08",
+     "evidence": "data/retained_event_evidence.json",
+     "evidence_level": "rom_traced"
+    }
+   ],
+   "roster_equal": true,
+   "joined_equal": true,
+   "keys_equal_after_id_mapping": true,
+   "location_differences": [],
+   "non_event_tail": {
+    "snes_0x816_0x833_nonzero": {
+     "0x817": "0x01",
+     "0x818": "0x02",
+     "0x819": "0x3C",
+     "0x821": "0x11",
+     "0x829": "0x21"
+    },
+    "ds_0x43A_0x45B_nonzero": {
+     "0x43E": "0x02",
+     "0x43F": "0x42",
+     "0x447": "0x11",
+     "0x44F": "0x21",
+     "0x459": "0x01",
+     "0x45A": "0x88",
+     "0x45B": "0x98"
+    },
+    "snes_0x818_0x819": "023c",
+    "ds_0x43E_0x43F": "0242",
+    "candidate_pair_equal": false
+   }
+  },
+  {
+   "id": "post_marle",
+   "boundary": "Marle recovered, 600 A.D. world, counter 21",
+   "provenance": "early-arc native campaign",
+   "headline": true,
+   "qualification": null,
+   "snes_save": "local-data/runtime-probe/early-arc-20260928/snes-runtime/marle-world.srm#1",
+   "ds_save": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-marle-game-saved.sav#1",
+   "event_bytes_differing": 6,
+   "event_class_counts": {
+    "b_history": 6
+   },
+   "event_differences": [
+    {
+     "event": "0x054",
+     "snes": "0x0D",
+     "ds": "0x0E",
+     "xor": "0x03",
+     "class": "b_history",
+     "meaning": "Fair cat/lunch interactions (0x01/0x02/0x04)",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x055",
+     "snes": "0x84",
+     "ds": "0xB4",
+     "xor": "0x30",
+     "class": "b_history",
+     "meaning": "Fair Pendant/Marle/candy choices",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x166",
+     "snes": "0x00",
+     "ds": "0x75",
+     "xor": "0x75",
+     "class": "b_history",
+     "meaning": "Inn return tuple (map low byte), written by the same inn script bytes on both platforms",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x168",
+     "snes": "0x00",
+     "ds": "0x27",
+     "xor": "0x27",
+     "class": "b_history",
+     "meaning": "Inn return tuple X",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x16A",
+     "snes": "0x00",
+     "ds": "0x0C",
+     "xor": "0x0C",
+     "class": "b_history",
+     "meaning": "Inn return tuple Y",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x16C",
+     "snes": "0x00",
+     "ds": "0x01",
+     "xor": "0x01",
+     "class": "b_history",
+     "meaning": "Inn return tuple facing",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    }
+   ],
+   "roster_equal": true,
+   "joined_equal": true,
+   "keys_equal_after_id_mapping": true,
+   "location_differences": [],
+   "non_event_tail": {
+    "snes_0x816_0x833_nonzero": {
+     "0x817": "0x01",
+     "0x818": "0x02",
+     "0x819": "0x42",
+     "0x827": "0x01",
+     "0x829": "0x22"
+    },
+    "ds_0x43A_0x45B_nonzero": {
+     "0x43E": "0x02",
+     "0x43F": "0x42",
+     "0x447": "0x11",
+     "0x44E": "0x02",
+     "0x44F": "0x42",
+     "0x45A": "0x88",
+     "0x45B": "0x98"
+    },
+    "snes_0x818_0x819": "0242",
+    "ds_0x43E_0x43F": "0242",
+    "candidate_pair_equal": true
+   }
+  },
+  {
+   "id": "ko_growth_start",
+   "boundary": "Post-Marle world (35,30), counter 21",
+   "provenance": "ko-growth native inputs",
+   "headline": false,
+   "qualification": "Behavior-block input at the post-Marle boundary; duplicates post_marle for the headline.",
+   "snes_save": "local-data/runtime-probe/ko-growth-20260930/inputs/snes-native-start.srm#1",
+   "ds_save": "local-data/runtime-probe/ko-growth-20260930/inputs/ds-native-start.sav#1",
+   "event_bytes_differing": 6,
+   "event_class_counts": {
+    "b_history": 6
+   },
+   "event_differences": [
+    {
+     "event": "0x054",
+     "snes": "0x0D",
+     "ds": "0x0E",
+     "xor": "0x03",
+     "class": "b_history",
+     "meaning": "Fair cat/lunch interactions (0x01/0x02/0x04)",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x055",
+     "snes": "0x84",
+     "ds": "0xB4",
+     "xor": "0x30",
+     "class": "b_history",
+     "meaning": "Fair Pendant/Marle/candy choices",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x166",
+     "snes": "0x00",
+     "ds": "0x75",
+     "xor": "0x75",
+     "class": "b_history",
+     "meaning": "Inn return tuple (map low byte), written by the same inn script bytes on both platforms",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x168",
+     "snes": "0x00",
+     "ds": "0x27",
+     "xor": "0x27",
+     "class": "b_history",
+     "meaning": "Inn return tuple X",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x16A",
+     "snes": "0x00",
+     "ds": "0x0C",
+     "xor": "0x0C",
+     "class": "b_history",
+     "meaning": "Inn return tuple Y",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x16C",
+     "snes": "0x00",
+     "ds": "0x01",
+     "xor": "0x01",
+     "class": "b_history",
+     "meaning": "Inn return tuple facing",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    }
+   ],
+   "roster_equal": true,
+   "joined_equal": true,
+   "keys_equal_after_id_mapping": true,
+   "location_differences": [],
+   "non_event_tail": {
+    "snes_0x816_0x833_nonzero": {
+     "0x819": "0x42",
+     "0x827": "0x01",
+     "0x829": "0x22"
+    },
+    "ds_0x43A_0x45B_nonzero": {
+     "0x43F": "0x42",
+     "0x447": "0x11",
+     "0x44E": "0x02",
+     "0x44F": "0x42",
+     "0x45A": "0x88",
+     "0x45B": "0x98"
+    },
+    "snes_0x818_0x819": "0042",
+    "ds_0x43E_0x43F": "0042",
+    "candidate_pair_equal": true
+   }
+  },
+  {
+   "id": "return_1000",
+   "boundary": "Returned to 1000 A.D. world, counter 27",
+   "provenance": "early-arc native campaign",
+   "headline": true,
+   "qualification": null,
+   "snes_save": "local-data/runtime-probe/early-arc-20260928/snes-runtime/return-1000-world.srm#1",
+   "ds_save": "local-data/runtime-probe/early-arc-20260928/ds-runtime/return-1000ad-game-saved.sav#1",
+   "event_bytes_differing": 7,
+   "event_class_counts": {
+    "b_history": 6,
+    "b_scene": 1
+   },
+   "event_differences": [
+    {
+     "event": "0x054",
+     "snes": "0x0D",
+     "ds": "0x0E",
+     "xor": "0x03",
+     "class": "b_history",
+     "meaning": "Fair cat/lunch interactions (0x01/0x02/0x04)",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x055",
+     "snes": "0x84",
+     "ds": "0xB4",
+     "xor": "0x30",
+     "class": "b_history",
+     "meaning": "Fair Pendant/Marle/candy choices",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x166",
+     "snes": "0x00",
+     "ds": "0x75",
+     "xor": "0x75",
+     "class": "b_history",
+     "meaning": "Inn return tuple (map low byte), written by the same inn script bytes on both platforms",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x168",
+     "snes": "0x00",
+     "ds": "0x27",
+     "xor": "0x27",
+     "class": "b_history",
+     "meaning": "Inn return tuple X",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x16A",
+     "snes": "0x00",
+     "ds": "0x0C",
+     "xor": "0x0C",
+     "class": "b_history",
+     "meaning": "Inn return tuple Y",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x16C",
+     "snes": "0x00",
+     "ds": "0x01",
+     "xor": "0x01",
+     "class": "b_history",
+     "meaning": "Inn return tuple facing",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x1EE",
+     "snes": "0x21",
+     "ds": "0x00",
+     "xor": "0x21",
+     "class": "b_scene",
+     "meaning": "Battle-result scratch (masked from checkpoint fingerprints)",
+     "evidence": "data/cathedral_checkpoint_model.json#/mask_provenance",
+     "evidence_level": "rom_traced"
+    }
+   ],
+   "roster_equal": true,
+   "joined_equal": true,
+   "keys_equal_after_id_mapping": true,
+   "location_differences": [
+    {
+     "tuple": "secondary",
+     "field": "x",
+     "snes": 24,
+     "ds": 25,
+     "class": "b_history (world tile at field entry)"
+    }
+   ],
+   "non_event_tail": {
+    "snes_0x816_0x833_nonzero": {
+     "0x819": "0x42",
+     "0x827": "0x01",
+     "0x829": "0x22"
+    },
+    "ds_0x43A_0x45B_nonzero": {
+     "0x43F": "0x42",
+     "0x447": "0x11",
+     "0x44E": "0x02",
+     "0x44F": "0x42",
+     "0x45A": "0x88",
+     "0x45B": "0x98"
+    },
+    "snes_0x818_0x819": "0042",
+    "ds_0x43E_0x43F": "0042",
+    "candidate_pair_equal": true
+   }
+  },
+  {
+   "id": "prison_before_parcel",
+   "boundary": "Prison cell before parcel, counter 2D",
+   "provenance": "early-arc native campaign",
+   "headline": true,
+   "qualification": null,
+   "snes_save": "local-data/runtime-probe/early-arc-20260928/snes-runtime/prison-before-parcel.srm#1",
+   "ds_save": "local-data/runtime-probe/early-arc-20260928/ds-runtime/prison-before-parcel-game-saved.sav#1",
+   "event_bytes_differing": 8,
+   "event_class_counts": {
+    "b_history": 7,
+    "b_scene": 1
+   },
+   "event_differences": [
+    {
+     "event": "0x051",
+     "snes": "0x01",
+     "ds": "0x03",
+     "xor": "0x02",
+     "class": "b_history",
+     "meaning": "Trial guilty-vote tally; affects prison dialogue and the Ether parcel",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x054",
+     "snes": "0x0D",
+     "ds": "0x0E",
+     "xor": "0x03",
+     "class": "b_history",
+     "meaning": "Fair cat/lunch interactions (0x01/0x02/0x04)",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x055",
+     "snes": "0x84",
+     "ds": "0xB4",
+     "xor": "0x30",
+     "class": "b_history",
+     "meaning": "Fair Pendant/Marle/candy choices",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x166",
+     "snes": "0x00",
+     "ds": "0x75",
+     "xor": "0x75",
+     "class": "b_history",
+     "meaning": "Inn return tuple (map low byte), written by the same inn script bytes on both platforms",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x168",
+     "snes": "0x00",
+     "ds": "0x27",
+     "xor": "0x27",
+     "class": "b_history",
+     "meaning": "Inn return tuple X",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x16A",
+     "snes": "0x00",
+     "ds": "0x0C",
+     "xor": "0x0C",
+     "class": "b_history",
+     "meaning": "Inn return tuple Y",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x16C",
+     "snes": "0x00",
+     "ds": "0x01",
+     "xor": "0x01",
+     "class": "b_history",
+     "meaning": "Inn return tuple facing",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x1EE",
+     "snes": "0x26",
+     "ds": "0x00",
+     "xor": "0x26",
+     "class": "b_scene",
+     "meaning": "Battle-result scratch (masked from checkpoint fingerprints)",
+     "evidence": "data/cathedral_checkpoint_model.json#/mask_provenance",
+     "evidence_level": "rom_traced"
+    }
+   ],
+   "roster_equal": true,
+   "joined_equal": true,
+   "keys_equal_after_id_mapping": true,
+   "location_differences": [
+    {
+     "tuple": "primary",
+     "field": "facing",
+     "snes": 2,
+     "ds": 0,
+     "class": "b_history (standing tile/orientation at save)"
+    }
+   ],
+   "non_event_tail": {
+    "snes_0x816_0x833_nonzero": {
+     "0x819": "0x42",
+     "0x827": "0x01",
+     "0x829": "0x22"
+    },
+    "ds_0x43A_0x45B_nonzero": {
+     "0x43F": "0x42",
+     "0x447": "0x11",
+     "0x44E": "0x02",
+     "0x44F": "0x42",
+     "0x45A": "0x88",
+     "0x45B": "0x98"
+    },
+    "snes_0x818_0x819": "0042",
+    "ds_0x43E_0x43F": "0042",
+    "candidate_pair_equal": true
+   }
+  },
+  {
+   "id": "prison_after_parcel",
+   "boundary": "Prison cell after parcel, counter 2D",
+   "provenance": "early-arc native campaign; campaign start inputs",
+   "headline": true,
+   "qualification": null,
+   "snes_save": "local-data/runtime-probe/early-arc-20260928/snes-runtime/prison-after-parcel.srm#1",
+   "ds_save": "local-data/runtime-probe/early-arc-20260928/ds-runtime/prison-after-parcel-game-saved.sav#1",
+   "event_bytes_differing": 9,
+   "event_class_counts": {
+    "b_history": 7,
+    "b_scene": 2
+   },
+   "event_differences": [
+    {
+     "event": "0x051",
+     "snes": "0x01",
+     "ds": "0x03",
+     "xor": "0x02",
+     "class": "b_history",
+     "meaning": "Trial guilty-vote tally; affects prison dialogue and the Ether parcel",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x054",
+     "snes": "0x0D",
+     "ds": "0x0E",
+     "xor": "0x03",
+     "class": "b_history",
+     "meaning": "Fair cat/lunch interactions (0x01/0x02/0x04)",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x055",
+     "snes": "0x84",
+     "ds": "0xB4",
+     "xor": "0x30",
+     "class": "b_history",
+     "meaning": "Fair Pendant/Marle/candy choices",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x166",
+     "snes": "0x00",
+     "ds": "0x75",
+     "xor": "0x75",
+     "class": "b_history",
+     "meaning": "Inn return tuple (map low byte), written by the same inn script bytes on both platforms",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x168",
+     "snes": "0x00",
+     "ds": "0x27",
+     "xor": "0x27",
+     "class": "b_history",
+     "meaning": "Inn return tuple X",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x16A",
+     "snes": "0x00",
+     "ds": "0x0C",
+     "xor": "0x0C",
+     "class": "b_history",
+     "meaning": "Inn return tuple Y",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x16C",
+     "snes": "0x00",
+     "ds": "0x01",
+     "xor": "0x01",
+     "class": "b_history",
+     "meaning": "Inn return tuple facing",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x197",
+     "snes": "0x02",
+     "ds": "0x03",
+     "xor": "0x01",
+     "class": "b_scene",
+     "meaning": "Prison cell wait countdown (3 -> 0 after boot on DS)",
+     "evidence": "local-data campaign DS progress log",
+     "evidence_level": "native_observed"
+    },
+    {
+     "event": "0x1EE",
+     "snes": "0x26",
+     "ds": "0x00",
+     "xor": "0x26",
+     "class": "b_scene",
+     "meaning": "Battle-result scratch (masked from checkpoint fingerprints)",
+     "evidence": "data/cathedral_checkpoint_model.json#/mask_provenance",
+     "evidence_level": "rom_traced"
+    }
+   ],
+   "roster_equal": true,
+   "joined_equal": true,
+   "keys_equal_after_id_mapping": true,
+   "location_differences": [
+    {
+     "tuple": "primary",
+     "field": "facing",
+     "snes": 2,
+     "ds": 0,
+     "class": "b_history (standing tile/orientation at save)"
+    },
+    {
+     "tuple": "tertiary",
+     "field": "facing",
+     "snes": 2,
+     "ds": 0,
+     "class": "b_history (standing tile/orientation at save)"
+    }
+   ],
+   "non_event_tail": {
+    "snes_0x816_0x833_nonzero": {
+     "0x819": "0x42",
+     "0x827": "0x01",
+     "0x829": "0x22"
+    },
+    "ds_0x43A_0x45B_nonzero": {
+     "0x43F": "0x42",
+     "0x447": "0x11",
+     "0x44E": "0x02",
+     "0x44F": "0x42",
+     "0x45A": "0x88",
+     "0x45B": "0x98"
+    },
+    "snes_0x818_0x819": "0042",
+    "ds_0x43E_0x43F": "0042",
+    "candidate_pair_equal": true
+   }
+  },
+  {
+   "id": "office_l5_l6",
+   "boundary": "Prison office before Dragon Tank, counter 2E",
+   "provenance": "campaign-denadoro native",
+   "headline": true,
+   "qualification": null,
+   "snes_save": "local-data/runtime-probe/campaign-denadoro-20260930/snes-01/frozen/office.srm#1",
+   "ds_save": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d02/frozen/office.sav#1",
+   "event_bytes_differing": 12,
+   "event_class_counts": {
+    "b_history": 9,
+    "b_history_inferred": 3
+   },
+   "event_differences": [
+    {
+     "event": "0x002",
+     "snes": "0x00",
+     "ds": "0x02",
+     "xor": "0x02",
+     "class": "b_history",
+     "meaning": "Prison-area pickup bit 0x02; set before the office save on DS and between the two office saves on SNES",
+     "evidence": "campaign progress logs record prison chest pickups on both platforms; bit-to-chest identity not traced",
+     "evidence_level": "native_observed_timing"
+    },
+    {
+     "event": "0x004",
+     "snes": "0x00",
+     "ds": "0x01",
+     "xor": "0x01",
+     "class": "b_history",
+     "meaning": "Chest bits: 0x40 Queen chamber Ether (ROM-traced); 0x01 prison-area pickup with the same timing as 0x002&02 (identity not traced)",
+     "evidence": "data/rescue_treasure_evidence.json; campaign progress logs",
+     "evidence_level": "rom_traced_and_native_observed_timing"
+    },
+    {
+     "event": "0x051",
+     "snes": "0x01",
+     "ds": "0x03",
+     "xor": "0x02",
+     "class": "b_history",
+     "meaning": "Trial guilty-vote tally; affects prison dialogue and the Ether parcel",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x054",
+     "snes": "0x0D",
+     "ds": "0x0E",
+     "xor": "0x03",
+     "class": "b_history",
+     "meaning": "Fair cat/lunch interactions (0x01/0x02/0x04)",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x055",
+     "snes": "0x84",
+     "ds": "0xB4",
+     "xor": "0x30",
+     "class": "b_history",
+     "meaning": "Fair Pendant/Marle/candy choices",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x166",
+     "snes": "0x00",
+     "ds": "0x75",
+     "xor": "0x75",
+     "class": "b_history",
+     "meaning": "Inn return tuple (map low byte), written by the same inn script bytes on both platforms",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x168",
+     "snes": "0x00",
+     "ds": "0x27",
+     "xor": "0x27",
+     "class": "b_history",
+     "meaning": "Inn return tuple X",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x16A",
+     "snes": "0x00",
+     "ds": "0x0C",
+     "xor": "0x0C",
+     "class": "b_history",
+     "meaning": "Inn return tuple Y",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x16C",
+     "snes": "0x00",
+     "ds": "0x01",
+     "xor": "0x01",
+     "class": "b_history",
+     "meaning": "Inn return tuple facing",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x190",
+     "snes": "0x37",
+     "ds": "0x27",
+     "xor": "0x10",
+     "class": "b_history_inferred",
+     "meaning": "Prison-arc state bits; values differ mid-escape and converge after both runs explored the prison",
+     "evidence": "this census",
+     "evidence_level": "inferred"
+    },
+    {
+     "event": "0x191",
+     "snes": "0xC5",
+     "ds": "0xC6",
+     "xor": "0x03",
+     "class": "b_history_inferred",
+     "meaning": "Prison-arc state bits; same convergence as 0x190",
+     "evidence": "this census",
+     "evidence_level": "inferred"
+    },
+    {
+     "event": "0x199",
+     "snes": "0x22",
+     "ds": "0x20",
+     "xor": "0x02",
+     "class": "b_history_inferred",
+     "meaning": "Prison-arc state bits; same convergence as 0x190",
+     "evidence": "this census",
+     "evidence_level": "inferred"
+    }
+   ],
+   "roster_equal": true,
+   "joined_equal": true,
+   "keys_equal_after_id_mapping": true,
+   "location_differences": [],
+   "non_event_tail": {
+    "snes_0x816_0x833_nonzero": {
+     "0x819": "0x42",
+     "0x827": "0x01",
+     "0x829": "0x22"
+    },
+    "ds_0x43A_0x45B_nonzero": {
+     "0x43F": "0x01",
+     "0x447": "0x11",
+     "0x44E": "0x02",
+     "0x44F": "0x42",
+     "0x459": "0x03",
+     "0x45A": "0x88",
+     "0x45B": "0x98"
+    },
+    "snes_0x818_0x819": "0042",
+    "ds_0x43E_0x43F": "0001",
+    "candidate_pair_equal": false
+   }
+  },
+  {
+   "id": "office_l7_l6",
+   "boundary": "Prison office before Dragon Tank (after grinding), counter 2E",
+   "provenance": "campaign-denadoro native",
+   "headline": false,
+   "qualification": "Same boundary as office_l5_l6 after grinding; duplicate for the headline.",
+   "snes_save": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s02/frozen/office-l7.srm#1",
+   "ds_save": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d04/frozen/office-l6.sav#1",
+   "event_bytes_differing": 7,
+   "event_class_counts": {
+    "b_history": 7
+   },
+   "event_differences": [
+    {
+     "event": "0x051",
+     "snes": "0x01",
+     "ds": "0x03",
+     "xor": "0x02",
+     "class": "b_history",
+     "meaning": "Trial guilty-vote tally; affects prison dialogue and the Ether parcel",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x054",
+     "snes": "0x0D",
+     "ds": "0x0E",
+     "xor": "0x03",
+     "class": "b_history",
+     "meaning": "Fair cat/lunch interactions (0x01/0x02/0x04)",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x055",
+     "snes": "0x84",
+     "ds": "0xB4",
+     "xor": "0x30",
+     "class": "b_history",
+     "meaning": "Fair Pendant/Marle/candy choices",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x166",
+     "snes": "0x00",
+     "ds": "0x75",
+     "xor": "0x75",
+     "class": "b_history",
+     "meaning": "Inn return tuple (map low byte), written by the same inn script bytes on both platforms",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x168",
+     "snes": "0x00",
+     "ds": "0x27",
+     "xor": "0x27",
+     "class": "b_history",
+     "meaning": "Inn return tuple X",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x16A",
+     "snes": "0x00",
+     "ds": "0x0C",
+     "xor": "0x0C",
+     "class": "b_history",
+     "meaning": "Inn return tuple Y",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x16C",
+     "snes": "0x00",
+     "ds": "0x01",
+     "xor": "0x01",
+     "class": "b_history",
+     "meaning": "Inn return tuple facing",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    }
+   ],
+   "roster_equal": true,
+   "joined_equal": true,
+   "keys_equal_after_id_mapping": true,
+   "location_differences": [],
+   "non_event_tail": {
+    "snes_0x816_0x833_nonzero": {
+     "0x819": "0x42",
+     "0x827": "0x01",
+     "0x829": "0x22",
+     "0x833": "0x02"
+    },
+    "ds_0x43A_0x45B_nonzero": {
+     "0x43F": "0x01",
+     "0x447": "0x11",
+     "0x44E": "0x02",
+     "0x44F": "0x42",
+     "0x459": "0x02",
+     "0x45A": "0x88",
+     "0x45B": "0x98"
+    },
+    "snes_0x818_0x819": "0042",
+    "ds_0x43E_0x43F": "0001",
+    "candidate_pair_equal": false
+   }
+  },
+  {
+   "id": "future_arrival",
+   "boundary": "2300 A.D. world outside Bangor Dome, counter 33",
+   "provenance": "campaign-denadoro native",
+   "headline": true,
+   "qualification": null,
+   "snes_save": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s03/frozen/future-arrival.srm#1",
+   "ds_save": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d05/frozen/escape-2300.sav#1",
+   "event_bytes_differing": 7,
+   "event_class_counts": {
+    "b_history": 7
+   },
+   "event_differences": [
+    {
+     "event": "0x051",
+     "snes": "0x01",
+     "ds": "0x03",
+     "xor": "0x02",
+     "class": "b_history",
+     "meaning": "Trial guilty-vote tally; affects prison dialogue and the Ether parcel",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x054",
+     "snes": "0x0D",
+     "ds": "0x0E",
+     "xor": "0x03",
+     "class": "b_history",
+     "meaning": "Fair cat/lunch interactions (0x01/0x02/0x04)",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x055",
+     "snes": "0x84",
+     "ds": "0xB4",
+     "xor": "0x30",
+     "class": "b_history",
+     "meaning": "Fair Pendant/Marle/candy choices",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x166",
+     "snes": "0x00",
+     "ds": "0x75",
+     "xor": "0x75",
+     "class": "b_history",
+     "meaning": "Inn return tuple (map low byte), written by the same inn script bytes on both platforms",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x168",
+     "snes": "0x00",
+     "ds": "0x27",
+     "xor": "0x27",
+     "class": "b_history",
+     "meaning": "Inn return tuple X",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x16A",
+     "snes": "0x00",
+     "ds": "0x0C",
+     "xor": "0x0C",
+     "class": "b_history",
+     "meaning": "Inn return tuple Y",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x16C",
+     "snes": "0x00",
+     "ds": "0x01",
+     "xor": "0x01",
+     "class": "b_history",
+     "meaning": "Inn return tuple facing",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    }
+   ],
+   "roster_equal": true,
+   "joined_equal": true,
+   "keys_equal_after_id_mapping": true,
+   "location_differences": [
+    {
+     "tuple": "secondary",
+     "field": "x",
+     "snes": 7,
+     "ds": 8,
+     "class": "b_history (world tile at field entry)"
+    }
+   ],
+   "non_event_tail": {
+    "snes_0x816_0x833_nonzero": {
+     "0x819": "0x42",
+     "0x827": "0x01",
+     "0x829": "0x22"
+    },
+    "ds_0x43A_0x45B_nonzero": {
+     "0x43F": "0x01",
+     "0x447": "0x11",
+     "0x44E": "0x02",
+     "0x44F": "0x42",
+     "0x45A": "0x88",
+     "0x45B": "0x98"
+    },
+    "snes_0x818_0x819": "0042",
+    "ds_0x43E_0x43F": "0001",
+    "candidate_pair_equal": false
+   }
+  },
+  {
+   "id": "arris_pre_guardian",
+   "boundary": "Arris Dome save point before Guardian, counter 34",
+   "provenance": "campaign-denadoro native",
+   "headline": true,
+   "qualification": null,
+   "snes_save": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s04/frozen/arris-pre-guardian.srm#1",
+   "ds_save": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d06/frozen/arris-pre-guardian.sav#1",
+   "event_bytes_differing": 7,
+   "event_class_counts": {
+    "b_history": 7
+   },
+   "event_differences": [
+    {
+     "event": "0x051",
+     "snes": "0x01",
+     "ds": "0x03",
+     "xor": "0x02",
+     "class": "b_history",
+     "meaning": "Trial guilty-vote tally; affects prison dialogue and the Ether parcel",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x054",
+     "snes": "0x0D",
+     "ds": "0x0E",
+     "xor": "0x03",
+     "class": "b_history",
+     "meaning": "Fair cat/lunch interactions (0x01/0x02/0x04)",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x055",
+     "snes": "0x84",
+     "ds": "0xB4",
+     "xor": "0x30",
+     "class": "b_history",
+     "meaning": "Fair Pendant/Marle/candy choices",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x166",
+     "snes": "0x00",
+     "ds": "0x75",
+     "xor": "0x75",
+     "class": "b_history",
+     "meaning": "Inn return tuple (map low byte), written by the same inn script bytes on both platforms",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x168",
+     "snes": "0x00",
+     "ds": "0x27",
+     "xor": "0x27",
+     "class": "b_history",
+     "meaning": "Inn return tuple X",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x16A",
+     "snes": "0x00",
+     "ds": "0x0C",
+     "xor": "0x0C",
+     "class": "b_history",
+     "meaning": "Inn return tuple Y",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x16C",
+     "snes": "0x00",
+     "ds": "0x01",
+     "xor": "0x01",
+     "class": "b_history",
+     "meaning": "Inn return tuple facing",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    }
+   ],
+   "roster_equal": true,
+   "joined_equal": true,
+   "keys_equal_after_id_mapping": true,
+   "location_differences": [
+    {
+     "tuple": "primary",
+     "field": "y",
+     "snes": 9,
+     "ds": 10,
+     "class": "b_history (standing tile/orientation at save)"
+    },
+    {
+     "tuple": "primary",
+     "field": "facing",
+     "snes": 2,
+     "ds": 1,
+     "class": "b_history (standing tile/orientation at save)"
+    },
+    {
+     "tuple": "secondary",
+     "field": "y",
+     "snes": 46,
+     "ds": 0,
+     "class": "c_unexplained"
+    }
+   ],
+   "non_event_tail": {
+    "snes_0x816_0x833_nonzero": {
+     "0x819": "0x42",
+     "0x827": "0x01",
+     "0x829": "0x22"
+    },
+    "ds_0x43A_0x45B_nonzero": {
+     "0x43F": "0x01",
+     "0x447": "0x11",
+     "0x44E": "0x02",
+     "0x44F": "0x42",
+     "0x459": "0x02",
+     "0x45A": "0x88",
+     "0x45B": "0x98"
+    },
+    "snes_0x818_0x819": "0042",
+    "ds_0x43E_0x43F": "0001",
+    "candidate_pair_equal": false
+   }
+  },
+  {
+   "id": "arris_pre_guardian_ds2",
+   "boundary": "Arris Dome save point before Guardian (DS second save), counter 34",
+   "provenance": "campaign-denadoro native; DS save after a lost Guardian attempt and reload",
+   "headline": false,
+   "qualification": "Second DS save at the same boundary; duplicates arris_pre_guardian for the headline.",
+   "snes_save": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s04/frozen/arris-pre-guardian.srm#1",
+   "ds_save": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d08/frozen/arris-pre-guardian2.sav#1",
+   "event_bytes_differing": 7,
+   "event_class_counts": {
+    "b_history": 7
+   },
+   "event_differences": [
+    {
+     "event": "0x051",
+     "snes": "0x01",
+     "ds": "0x03",
+     "xor": "0x02",
+     "class": "b_history",
+     "meaning": "Trial guilty-vote tally; affects prison dialogue and the Ether parcel",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x054",
+     "snes": "0x0D",
+     "ds": "0x0E",
+     "xor": "0x03",
+     "class": "b_history",
+     "meaning": "Fair cat/lunch interactions (0x01/0x02/0x04)",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x055",
+     "snes": "0x84",
+     "ds": "0xB4",
+     "xor": "0x30",
+     "class": "b_history",
+     "meaning": "Fair Pendant/Marle/candy choices",
+     "evidence": "docs/implementation/fair-history-validation.md",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x166",
+     "snes": "0x00",
+     "ds": "0x75",
+     "xor": "0x75",
+     "class": "b_history",
+     "meaning": "Inn return tuple (map low byte), written by the same inn script bytes on both platforms",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x168",
+     "snes": "0x00",
+     "ds": "0x27",
+     "xor": "0x27",
+     "class": "b_history",
+     "meaning": "Inn return tuple X",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x16A",
+     "snes": "0x00",
+     "ds": "0x0C",
+     "xor": "0x0C",
+     "class": "b_history",
+     "meaning": "Inn return tuple Y",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    },
+    {
+     "event": "0x16C",
+     "snes": "0x00",
+     "ds": "0x01",
+     "xor": "0x01",
+     "class": "b_history",
+     "meaning": "Inn return tuple facing",
+     "evidence": "data/early_arc_native_controls.json#/inn_return_tuple_evidence",
+     "evidence_level": "rom_traced"
+    }
+   ],
+   "roster_equal": true,
+   "joined_equal": true,
+   "keys_equal_after_id_mapping": true,
+   "location_differences": [
+    {
+     "tuple": "primary",
+     "field": "facing",
+     "snes": 2,
+     "ds": 1,
+     "class": "b_history (standing tile/orientation at save)"
+    },
+    {
+     "tuple": "secondary",
+     "field": "y",
+     "snes": 46,
+     "ds": 0,
+     "class": "c_unexplained"
+    }
+   ],
+   "non_event_tail": {
+    "snes_0x816_0x833_nonzero": {
+     "0x819": "0x42",
+     "0x827": "0x01",
+     "0x829": "0x22"
+    },
+    "ds_0x43A_0x45B_nonzero": {
+     "0x43F": "0x01",
+     "0x447": "0x11",
+     "0x44E": "0x02",
+     "0x44F": "0x42",
+     "0x459": "0x02",
+     "0x45A": "0x88",
+     "0x45B": "0x98"
+    },
+    "snes_0x818_0x819": "0042",
+    "ds_0x43E_0x43F": "0001",
+    "candidate_pair_equal": false
+   }
+  }
+ ],
+ "chains": {
+  "snes": {
+   "saves": [
+    "local-data/runtime-probe/early-arc-20260928/snes-runtime/lucca-world.srm#1",
+    "local-data/runtime-probe/early-arc-20260928/snes-runtime/cathedral-prepared.srm#1",
+    "local-data/runtime-probe/early-arc-20260928/snes-runtime/post-organ.srm#1",
+    "local-data/runtime-probe/early-arc-20260928/snes-runtime/hq-arrival.srm#1",
+    "local-data/runtime-probe/early-arc-20260928/snes-runtime/rescue-world.srm#1",
+    "local-data/runtime-probe/early-arc-20260928/snes-runtime/marle-world.srm#1",
+    "local-data/runtime-probe/early-arc-20260928/snes-runtime/return-1000-world.srm#1",
+    "local-data/runtime-probe/early-arc-20260928/snes-runtime/prison-before-parcel.srm#1",
+    "local-data/runtime-probe/early-arc-20260928/snes-runtime/prison-after-parcel.srm#1",
+    "local-data/runtime-probe/campaign-denadoro-20260930/snes-01/frozen/office.srm#1",
+    "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s02/frozen/office-l7.srm#1",
+    "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s03/frozen/future-arrival.srm#1",
+    "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s04/frozen/arris-pre-guardian.srm#1",
+    "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s05/frozen/arris-bikekey.srm#1",
+    "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s06/frozen/robo-joined.srm#1"
+   ],
+   "steps": [
+    {
+     "from": "post_lucca",
+     "to": "cathedral_prepared",
+     "event_bytes_changed": 1,
+     "event_bytes_changed_excluding_battle_scratch": 0,
+     "event_changes": [
+      {
+       "event": "0x1EE",
+       "before": "0x00",
+       "after": "0x51",
+       "class": "scene"
+      }
+     ],
+     "other_region_bytes_changed": {
+      "inventory": 1,
+      "characters": 26,
+      "save_count": 1,
+      "rng_and_music_0x5AD_0x5AE": 2,
+      "gold": 1,
+      "timer": 3,
+      "location": 10
+     }
+    },
+    {
+     "from": "cathedral_prepared",
+     "to": "post_organ",
+     "event_bytes_changed": 3,
+     "event_bytes_changed_excluding_battle_scratch": 2,
+     "event_changes": [
+      {
+       "event": "0x000",
+       "before": "0x12",
+       "after": "0x15",
+       "class": "story"
+      },
+      {
+       "event": "0x0FF",
+       "before": "0x00",
+       "after": "0x10",
+       "class": "story"
+      },
+      {
+       "event": "0x1EE",
+       "before": "0x51",
+       "after": "0x0F",
+       "class": "scene"
+      }
+     ],
+     "other_region_bytes_changed": {
+      "inventory": 1,
+      "characters": 36,
+      "roster": 1,
+      "battle_scratch_0x589": 1,
+      "battle_rng_0x590": 1,
+      "save_count": 1,
+      "rng_and_music_0x5AD_0x5AE": 2,
+      "joined": 1,
+      "gold": 2,
+      "timer": 4,
+      "location": 9
+     }
+    },
+    {
+     "from": "post_organ",
+     "to": "hq_arrival",
+     "event_bytes_changed": 2,
+     "event_bytes_changed_excluding_battle_scratch": 1,
+     "event_changes": [
+      {
+       "event": "0x1CF",
+       "before": "0x00",
+       "after": "0x80",
+       "class": "scene"
+      },
+      {
+       "event": "0x1EE",
+       "before": "0x0F",
+       "after": "0x0C",
+       "class": "scene"
+      }
+     ],
+     "other_region_bytes_changed": {
+      "inventory": 5,
+      "characters": 76,
+      "techs": 3,
+      "battle_scratch_0x589": 1,
+      "battle_rng_0x590": 1,
+      "save_count": 1,
+      "rng_and_music_0x5AD_0x5AE": 2,
+      "gold": 2,
+      "timer": 4,
+      "location": 12
+     }
+    },
+    {
+     "from": "hq_arrival",
+     "to": "post_rescue",
+     "event_bytes_changed": 6,
+     "event_bytes_changed_excluding_battle_scratch": 5,
+     "event_changes": [
+      {
+       "event": "0x000",
+       "before": "0x15",
+       "after": "0x1C",
+       "class": "story"
+      },
+      {
+       "event": "0x0A1",
+       "before": "0x03",
+       "after": "0x23",
+       "class": "story"
+      },
+      {
+       "event": "0x0FE",
+       "before": "0x00",
+       "after": "0x08",
+       "class": "story"
+      },
+      {
+       "event": "0x0FF",
+       "before": "0x10",
+       "after": "0x16",
+       "class": "story"
+      },
+      {
+       "event": "0x1CF",
+       "before": "0x80",
+       "after": "0x00",
+       "class": "scene"
+      },
+      {
+       "event": "0x1EE",
+       "before": "0x0C",
+       "after": "0x01",
+       "class": "scene"
+      }
+     ],
+     "other_region_bytes_changed": {
+      "inventory": 1,
+      "characters": 84,
+      "techs": 3,
+      "roster": 3,
+      "save_count": 1,
+      "rng_and_music_0x5AD_0x5AE": 1,
+      "gold": 2,
+      "timer": 5,
+      "location": 13,
+      "undecoded_tail_7E2C7C": 5
+     }
+    },
+    {
+     "from": "post_rescue",
+     "to": "post_marle",
+     "event_bytes_changed": 1,
+     "event_bytes_changed_excluding_battle_scratch": 1,
+     "event_changes": [
+      {
+       "event": "0x000",
+       "before": "0x1C",
+       "after": "0x21",
+       "class": "story"
+      }
+     ],
+     "other_region_bytes_changed": {
+      "roster": 2,
+      "save_count": 1,
+      "rng_and_music_0x5AD_0x5AE": 1,
+      "timer": 3,
+      "location": 3
+     }
+    },
+    {
+     "from": "post_marle",
+     "to": "return_1000",
+     "event_bytes_changed": 3,
+     "event_bytes_changed_excluding_battle_scratch": 2,
+     "event_changes": [
+      {
+       "event": "0x000",
+       "before": "0x21",
+       "after": "0x27",
+       "class": "story"
+      },
+      {
+       "event": "0x05A",
+       "before": "0x00",
+       "after": "0x01",
+       "class": "story"
+      },
+      {
+       "event": "0x1EE",
+       "before": "0x01",
+       "after": "0x21",
+       "class": "scene"
+      }
+     ],
+     "other_region_bytes_changed": {
+      "inventory": 4,
+      "characters": 35,
+      "techs": 3,
+      "roster": 3,
+      "save_count": 1,
+      "rng_and_music_0x5AD_0x5AE": 2,
+      "gold": 2,
+      "timer": 4,
+      "location": 10,
+      "undecoded_tail_7E2C7C": 2
+     }
+    },
+    {
+     "from": "return_1000",
+     "to": "prison_before_parcel",
+     "event_bytes_changed": 8,
+     "event_bytes_changed_excluding_battle_scratch": 7,
+     "event_changes": [
+      {
+       "event": "0x000",
+       "before": "0x27",
+       "after": "0x2D",
+       "class": "story"
+      },
+      {
+       "event": "0x051",
+       "before": "0x00",
+       "after": "0x01",
+       "class": "history"
+      },
+      {
+       "event": "0x059",
+       "before": "0x00",
+       "after": "0x10",
+       "class": "story"
+      },
+      {
+       "event": "0x190",
+       "before": "0x00",
+       "after": "0x03",
+       "class": "history"
+      },
+      {
+       "event": "0x192",
+       "before": "0x00",
+       "after": "0x10",
+       "class": "story"
+      },
+      {
+       "event": "0x197",
+       "before": "0x00",
+       "after": "0x03",
+       "class": "scene"
+      },
+      {
+       "event": "0x1CF",
+       "before": "0x00",
+       "after": "0x80",
+       "class": "scene"
+      },
+      {
+       "event": "0x1EE",
+       "before": "0x21",
+       "after": "0x26",
+       "class": "scene"
+      }
+     ],
+     "other_region_bytes_changed": {
+      "characters": 12,
+      "roster": 3,
+      "save_count": 1,
+      "rng_and_music_0x5AD_0x5AE": 2,
+      "gold": 1,
+      "timer": 4,
+      "location": 12
+     }
+    },
+    {
+     "from": "prison_before_parcel",
+     "to": "prison_after_parcel",
+     "event_bytes_changed": 2,
+     "event_bytes_changed_excluding_battle_scratch": 2,
+     "event_changes": [
+      {
+       "event": "0x197",
+       "before": "0x03",
+       "after": "0x02",
+       "class": "scene"
+      },
+      {
+       "event": "0x19B",
+       "before": "0x00",
+       "after": "0x80",
+       "class": "story"
+      }
+     ],
+     "other_region_bytes_changed": {
+      "inventory": 1,
+      "save_count": 1,
+      "rng_and_music_0x5AD_0x5AE": 1,
+      "timer": 2,
+      "location": 3
+     }
+    },
+    {
+     "from": "prison_after_parcel",
+     "to": "office",
+     "event_bytes_changed": 9,
+     "event_bytes_changed_excluding_battle_scratch": 8,
+     "event_changes": [
+      {
+       "event": "0x000",
+       "before": "0x2D",
+       "after": "0x2E",
+       "class": "story"
+      },
+      {
+       "event": "0x190",
+       "before": "0x03",
+       "after": "0x37",
+       "class": "history"
+      },
+      {
+       "event": "0x191",
+       "before": "0x00",
+       "after": "0xC5",
+       "class": "history"
+      },
+      {
+       "event": "0x192",
+       "before": "0x10",
+       "after": "0x18",
+       "class": "story"
+      },
+      {
+       "event": "0x197",
+       "before": "0x02",
+       "after": "0x00",
+       "class": "scene"
+      },
+      {
+       "event": "0x198",
+       "before": "0x00",
+       "after": "0x13",
+       "class": "story"
+      },
+      {
+       "event": "0x199",
+       "before": "0x00",
+       "after": "0x22",
+       "class": "history"
+      },
+      {
+       "event": "0x1ED",
+       "before": "0x00",
+       "after": "0x01",
+       "class": "scene"
+      },
+      {
+       "event": "0x1EE",
+       "before": "0x26",
+       "after": "0x0C",
+       "class": "scene"
+      }
+     ],
+     "other_region_bytes_changed": {
+      "inventory": 3,
+      "characters": 28,
+      "techs": 2,
+      "roster": 2,
+      "save_count": 1,
+      "rng_and_music_0x5AD_0x5AE": 2,
+      "gold": 2,
+      "timer": 3,
+      "location": 11
+     }
+    },
+    {
+     "from": "office",
+     "to": "office_grind",
+     "event_bytes_changed": 6,
+     "event_bytes_changed_excluding_battle_scratch": 5,
+     "event_changes": [
+      {
+       "event": "0x002",
+       "before": "0x00",
+       "after": "0x02",
+       "class": "history"
+      },
+      {
+       "event": "0x004",
+       "before": "0x00",
+       "after": "0x01",
+       "class": "history"
+      },
+      {
+       "event": "0x190",
+       "before": "0x37",
+       "after": "0x77",
+       "class": "history"
+      },
+      {
+       "event": "0x191",
+       "before": "0xC5",
+       "after": "0xCD",
+       "class": "history"
+      },
+      {
+       "event": "0x199",
+       "before": "0x22",
+       "after": "0x2A",
+       "class": "history"
+      },
+      {
+       "event": "0x1EE",
+       "before": "0x0C",
+       "after": "0x04",
+       "class": "scene"
+      }
+     ],
+     "other_region_bytes_changed": {
+      "inventory": 5,
+      "characters": 39,
+      "save_count": 1,
+      "rng_and_music_0x5AD_0x5AE": 1,
+      "gold": 2,
+      "timer": 4,
+      "location": 2,
+      "undecoded_tail_7E2C7C": 1
+     }
+    },
+    {
+     "from": "office_grind",
+     "to": "future_arrival",
+     "event_bytes_changed": 10,
+     "event_bytes_changed_excluding_battle_scratch": 9,
+     "event_changes": [
+      {
+       "event": "0x000",
+       "before": "0x2E",
+       "after": "0x33",
+       "class": "story"
+      },
+      {
+       "event": "0x01F",
+       "before": "0x00",
+       "after": "0x40",
+       "class": "history"
+      },
+      {
+       "event": "0x05A",
+       "before": "0x01",
+       "after": "0x00",
+       "class": "story"
+      },
+      {
+       "event": "0x0A2",
+       "before": "0x00",
+       "after": "0x18",
+       "class": "story"
+      },
+      {
+       "event": "0x0A5",
+       "before": "0x00",
+       "after": "0x01",
+       "class": "story"
+      },
+      {
+       "event": "0x198",
+       "before": "0x13",
+       "after": "0x1F",
+       "class": "story"
+      },
+      {
+       "event": "0x199",
+       "before": "0x2A",
+       "after": "0x2E",
+       "class": "history"
+      },
+      {
+       "event": "0x1CF",
+       "before": "0x80",
+       "after": "0x00",
+       "class": "scene"
+      },
+      {
+       "event": "0x1ED",
+       "before": "0x01",
+       "after": "0x00",
+       "class": "scene"
+      },
+      {
+       "event": "0x1EE",
+       "before": "0x04",
+       "after": "0xC1",
+       "class": "scene"
+      }
+     ],
+     "other_region_bytes_changed": {
+      "inventory": 3,
+      "characters": 17,
+      "roster": 2,
+      "save_count": 1,
+      "rng_and_music_0x5AD_0x5AE": 2,
+      "gold": 2,
+      "timer": 4,
+      "location": 13,
+      "undecoded_tail_7E2C7C": 1
+     }
+    },
+    {
+     "from": "future_arrival",
+     "to": "arris_pre_guardian",
+     "event_bytes_changed": 4,
+     "event_bytes_changed_excluding_battle_scratch": 3,
+     "event_changes": [
+      {
+       "event": "0x000",
+       "before": "0x33",
+       "after": "0x34",
+       "class": "story"
+      },
+      {
+       "event": "0x00E",
+       "before": "0x00",
+       "after": "0xE0",
+       "class": "history"
+      },
+      {
+       "event": "0x1CF",
+       "before": "0x00",
+       "after": "0x80",
+       "class": "scene"
+      },
+      {
+       "event": "0x1EE",
+       "before": "0xC1",
+       "after": "0x40",
+       "class": "scene"
+      }
+     ],
+     "other_region_bytes_changed": {
+      "inventory": 17,
+      "characters": 52,
+      "techs": 2,
+      "save_count": 1,
+      "rng_and_music_0x5AD_0x5AE": 2,
+      "gold": 1,
+      "timer": 5,
+      "location": 14
+     }
+    },
+    {
+     "from": "arris_pre_guardian",
+     "to": "arris_bikekey",
+     "event_bytes_changed": 6,
+     "event_bytes_changed_excluding_battle_scratch": 5,
+     "event_changes": [
+      {
+       "event": "0x000",
+       "before": "0x34",
+       "after": "0x37",
+       "class": "story"
+      },
+      {
+       "event": "0x01B",
+       "before": "0x00",
+       "after": "0x01",
+       "class": "history"
+      },
+      {
+       "event": "0x0A4",
+       "before": "0x00",
+       "after": "0x61",
+       "class": "story"
+      },
+      {
+       "event": "0x0EC",
+       "before": "0x00",
+       "after": "0x61",
+       "class": "story"
+      },
+      {
+       "event": "0x1ED",
+       "before": "0x00",
+       "after": "0x01",
+       "class": "scene"
+      },
+      {
+       "event": "0x1EE",
+       "before": "0x40",
+       "after": "0xE0",
+       "class": "scene"
+      }
+     ],
+     "other_region_bytes_changed": {
+      "inventory": 10,
+      "characters": 84,
+      "save_count": 1,
+      "rng_and_music_0x5AD_0x5AE": 2,
+      "gold": 2,
+      "timer": 4,
+      "location": 7,
+      "undecoded_tail_7E2C7C": 2
+     }
+    },
+    {
+     "from": "arris_bikekey",
+     "to": "robo_joined",
+     "event_bytes_changed": 8,
+     "event_bytes_changed_excluding_battle_scratch": 7,
+     "event_changes": [
+      {
+       "event": "0x000",
+       "before": "0x37",
+       "after": "0x3C",
+       "class": "story"
+      },
+      {
+       "event": "0x00F",
+       "before": "0x00",
+       "after": "0x80",
+       "class": "undecoded"
+      },
+      {
+       "event": "0x148",
+       "before": "0x00",
+       "after": "0x0F",
+       "class": "undecoded"
+      },
+      {
+       "event": "0x150",
+       "before": "0x00",
+       "after": "0x0D",
+       "class": "undecoded"
+      },
+      {
+       "event": "0x154",
+       "before": "0x00",
+       "after": "0x09",
+       "class": "undecoded"
+      },
+      {
+       "event": "0x1CF",
+       "before": "0x80",
+       "after": "0x00",
+       "class": "scene"
+      },
+      {
+       "event": "0x1ED",
+       "before": "0x01",
+       "after": "0x00",
+       "class": "scene"
+      },
+      {
+       "event": "0x1EE",
+       "before": "0xE0",
+       "after": "0x55",
+       "class": "scene"
+      }
+     ],
+     "other_region_bytes_changed": {
+      "inventory": 6,
+      "characters": 38,
+      "roster": 4,
+      "save_count": 1,
+      "rng_and_music_0x5AD_0x5AE": 2,
+      "joined": 1,
+      "gold": 2,
+      "timer": 4,
+      "location": 13,
+      "undecoded_tail_7E2C7C": 1
+     }
+    }
+   ]
+  },
+  "ds": {
+   "saves": [
+    "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-lucca-game-saved.sav#1",
+    "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-organ-game-saved.sav#1",
+    "local-data/runtime-probe/early-arc-20260928/ds-runtime/pre-yakra-game-saved.sav#1",
+    "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-rescue-aligned-game-saved.sav#1",
+    "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-marle-game-saved.sav#1",
+    "local-data/runtime-probe/early-arc-20260928/ds-runtime/return-1000ad-game-saved.sav#1",
+    "local-data/runtime-probe/early-arc-20260928/ds-runtime/prison-before-parcel-game-saved.sav#1",
+    "local-data/runtime-probe/early-arc-20260928/ds-runtime/prison-after-parcel-game-saved.sav#1",
+    "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d02/frozen/office.sav#1",
+    "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d04/frozen/office-l6.sav#1",
+    "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d05/frozen/escape-2300.sav#1",
+    "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d06/frozen/arris-pre-guardian.sav#1",
+    "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d08/frozen/arris-pre-guardian2.sav#1"
+   ],
+   "steps": [
+    {
+     "from": "post_lucca",
+     "to": "post_organ",
+     "event_bytes_changed": 7,
+     "event_bytes_changed_excluding_battle_scratch": 6,
+     "event_changes": [
+      {
+       "event": "0x000",
+       "before": "0x12",
+       "after": "0x15",
+       "class": "story"
+      },
+      {
+       "event": "0x0FF",
+       "before": "0x00",
+       "after": "0x10",
+       "class": "story"
+      },
+      {
+       "event": "0x166",
+       "before": "0x00",
+       "after": "0x75",
+       "class": "history"
+      },
+      {
+       "event": "0x168",
+       "before": "0x00",
+       "after": "0x27",
+       "class": "history"
+      },
+      {
+       "event": "0x16A",
+       "before": "0x00",
+       "after": "0x0C",
+       "class": "history"
+      },
+      {
+       "event": "0x16C",
+       "before": "0x00",
+       "after": "0x01",
+       "class": "history"
+      },
+      {
+       "event": "0x1EE",
+       "before": "0x00",
+       "after": "0x0F",
+       "class": "scene"
+      }
+     ],
+     "other_region_bytes_changed": {
+      "checksum": 2,
+      "ds_locals": 10,
+      "location": 9,
+      "characters": 28,
+      "inventory": 2,
+      "roster": 1,
+      "joined": 1,
+      "battle_scratch_0xD42": 1,
+      "gold": 1,
+      "save_count": 1,
+      "timer": 2,
+      "battle_rng_and_music": 2,
+      "ds_misc_0xD50": 4,
+      "ds_minimap_discovery": 3,
+      "ds_world_working_copies": 4,
+      "ds_extension_history": 10,
+      "timer_mirror": 2
+     }
+    },
+    {
+     "from": "post_organ",
+     "to": "pre_yakra",
+     "event_bytes_changed": 3,
+     "event_bytes_changed_excluding_battle_scratch": 3,
+     "event_changes": [
+      {
+       "event": "0x0FE",
+       "before": "0x00",
+       "after": "0x08",
+       "class": "story"
+      },
+      {
+       "event": "0x0FF",
+       "before": "0x10",
+       "after": "0x16",
+       "class": "story"
+      },
+      {
+       "event": "0x1CF",
+       "before": "0x00",
+       "after": "0x80",
+       "class": "scene"
+      }
+     ],
+     "other_region_bytes_changed": {
+      "checksum": 2,
+      "ds_locals": 9,
+      "location": 11,
+      "undecoded_tail_0x43A": 3,
+      "characters": 84,
+      "inventory": 4,
+      "techs": 6,
+      "battle_scratch_0xD42": 1,
+      "gold": 2,
+      "save_count": 1,
+      "timer": 2,
+      "battle_rng_and_music": 2,
+      "ds_minimap_discovery": 10,
+      "ds_mode_0x204A": 1,
+      "ds_world_working_copies": 2,
+      "ds_extension_history": 14,
+      "timer_mirror": 2
+     }
+    },
+    {
+     "from": "pre_yakra",
+     "to": "post_rescue",
+     "event_bytes_changed": 4,
+     "event_bytes_changed_excluding_battle_scratch": 3,
+     "event_changes": [
+      {
+       "event": "0x000",
+       "before": "0x15",
+       "after": "0x1C",
+       "class": "story"
+      },
+      {
+       "event": "0x0A1",
+       "before": "0x03",
+       "after": "0x23",
+       "class": "story"
+      },
+      {
+       "event": "0x1CF",
+       "before": "0x80",
+       "after": "0x00",
+       "class": "scene"
+      },
+      {
+       "event": "0x1EE",
+       "before": "0x0F",
+       "after": "0x01",
+       "class": "scene"
+      }
+     ],
+     "other_region_bytes_changed": {
+      "checksum": 2,
+      "ds_locals": 8,
+      "location": 13,
+      "undecoded_tail_0x43A": 4,
+      "characters": 33,
+      "inventory": 1,
+      "roster": 3,
+      "battle_scratch_0xD42": 1,
+      "gold": 2,
+      "save_count": 1,
+      "timer": 2,
+      "battle_rng_and_music": 2,
+      "ds_minimap_discovery": 1,
+      "ds_mode_0x204A": 1,
+      "ds_world_working_copies": 5,
+      "ds_extension_history": 3,
+      "timer_mirror": 2
+     }
+    },
+    {
+     "from": "post_rescue",
+     "to": "post_marle",
+     "event_bytes_changed": 1,
+     "event_bytes_changed_excluding_battle_scratch": 1,
+     "event_changes": [
+      {
+       "event": "0x000",
+       "before": "0x1C",
+       "after": "0x21",
+       "class": "story"
+      }
+     ],
+     "other_region_bytes_changed": {
+      "checksum": 2,
+      "ds_locals": 3,
+      "location": 3,
+      "roster": 2,
+      "save_count": 1,
+      "timer": 2,
+      "ds_extension_history": 1,
+      "timer_mirror": 2
+     }
+    },
+    {
+     "from": "post_marle",
+     "to": "return_1000",
+     "event_bytes_changed": 3,
+     "event_bytes_changed_excluding_battle_scratch": 2,
+     "event_changes": [
+      {
+       "event": "0x000",
+       "before": "0x21",
+       "after": "0x27",
+       "class": "story"
+      },
+      {
+       "event": "0x05A",
+       "before": "0x00",
+       "after": "0x01",
+       "class": "story"
+      },
+      {
+       "event": "0x1EE",
+       "before": "0x01",
+       "after": "0x00",
+       "class": "scene"
+      }
+     ],
+     "other_region_bytes_changed": {
+      "checksum": 2,
+      "ds_locals": 14,
+      "location": 10,
+      "undecoded_tail_0x43A": 1,
+      "characters": 2,
+      "inventory": 3,
+      "roster": 3,
+      "save_count": 1,
+      "timer": 2,
+      "battle_rng_and_music": 2,
+      "ds_minimap_discovery": 4,
+      "ds_world_working_copies": 2,
+      "ds_extension_history": 3,
+      "timer_mirror": 2
+     }
+    },
+    {
+     "from": "return_1000",
+     "to": "prison_before_parcel",
+     "event_bytes_changed": 7,
+     "event_bytes_changed_excluding_battle_scratch": 7,
+     "event_changes": [
+      {
+       "event": "0x000",
+       "before": "0x27",
+       "after": "0x2D",
+       "class": "story"
+      },
+      {
+       "event": "0x051",
+       "before": "0x00",
+       "after": "0x03",
+       "class": "history"
+      },
+      {
+       "event": "0x059",
+       "before": "0x00",
+       "after": "0x10",
+       "class": "story"
+      },
+      {
+       "event": "0x190",
+       "before": "0x00",
+       "after": "0x03",
+       "class": "history"
+      },
+      {
+       "event": "0x192",
+       "before": "0x00",
+       "after": "0x10",
+       "class": "story"
+      },
+      {
+       "event": "0x197",
+       "before": "0x00",
+       "after": "0x03",
+       "class": "scene"
+      },
+      {
+       "event": "0x1CF",
+       "before": "0x00",
+       "after": "0x80",
+       "class": "scene"
+      }
+     ],
+     "other_region_bytes_changed": {
+      "checksum": 2,
+      "ds_locals": 18,
+      "location": 12,
+      "characters": 1,
+      "roster": 3,
+      "save_count": 1,
+      "timer": 2,
+      "battle_rng_and_music": 2,
+      "ds_minimap_discovery": 6,
+      "ds_mode_0x204A": 1,
+      "ds_world_working_copies": 3,
+      "ds_extension_history": 6,
+      "timer_mirror": 2
+     }
+    },
+    {
+     "from": "prison_before_parcel",
+     "to": "prison_after_parcel",
+     "event_bytes_changed": 1,
+     "event_bytes_changed_excluding_battle_scratch": 1,
+     "event_changes": [
+      {
+       "event": "0x19B",
+       "before": "0x00",
+       "after": "0x80",
+       "class": "story"
+      }
+     ],
+     "other_region_bytes_changed": {
+      "checksum": 2,
+      "ds_locals": 2,
+      "location": 3,
+      "inventory": 3,
+      "save_count": 1,
+      "timer": 1,
+      "ds_extension_history": 2,
+      "timer_mirror": 1
+     }
+    },
+    {
+     "from": "prison_after_parcel",
+     "to": "office",
+     "event_bytes_changed": 11,
+     "event_bytes_changed_excluding_battle_scratch": 10,
+     "event_changes": [
+      {
+       "event": "0x000",
+       "before": "0x2D",
+       "after": "0x2E",
+       "class": "story"
+      },
+      {
+       "event": "0x002",
+       "before": "0x00",
+       "after": "0x02",
+       "class": "history"
+      },
+      {
+       "event": "0x004",
+       "before": "0x00",
+       "after": "0x01",
+       "class": "history"
+      },
+      {
+       "event": "0x190",
+       "before": "0x03",
+       "after": "0x27",
+       "class": "history"
+      },
+      {
+       "event": "0x191",
+       "before": "0x00",
+       "after": "0xC6",
+       "class": "history"
+      },
+      {
+       "event": "0x192",
+       "before": "0x10",
+       "after": "0x18",
+       "class": "story"
+      },
+      {
+       "event": "0x197",
+       "before": "0x03",
+       "after": "0x00",
+       "class": "scene"
+      },
+      {
+       "event": "0x198",
+       "before": "0x00",
+       "after": "0x13",
+       "class": "story"
+      },
+      {
+       "event": "0x199",
+       "before": "0x00",
+       "after": "0x20",
+       "class": "history"
+      },
+      {
+       "event": "0x1ED",
+       "before": "0x00",
+       "after": "0x01",
+       "class": "scene"
+      },
+      {
+       "event": "0x1EE",
+       "before": "0x00",
+       "after": "0x0C",
+       "class": "scene"
+      }
+     ],
+     "other_region_bytes_changed": {
+      "checksum": 2,
+      "ds_locals": 3,
+      "location": 10,
+      "undecoded_tail_0x43A": 2,
+      "characters": 22,
+      "inventory": 7,
+      "roster": 2,
+      "gold": 1,
+      "save_count": 1,
+      "timer": 2,
+      "battle_rng_and_music": 2,
+      "ds_minimap_discovery": 30,
+      "ds_extension_history": 2,
+      "timer_mirror": 2
+     }
+    },
+    {
+     "from": "office",
+     "to": "office_grind",
+     "event_bytes_changed": 4,
+     "event_bytes_changed_excluding_battle_scratch": 3,
+     "event_changes": [
+      {
+       "event": "0x190",
+       "before": "0x27",
+       "after": "0x77",
+       "class": "history"
+      },
+      {
+       "event": "0x191",
+       "before": "0xC6",
+       "after": "0xCD",
+       "class": "history"
+      },
+      {
+       "event": "0x199",
+       "before": "0x20",
+       "after": "0x2A",
+       "class": "history"
+      },
+      {
+       "event": "0x1EE",
+       "before": "0x0C",
+       "after": "0x04",
+       "class": "scene"
+      }
+     ],
+     "other_region_bytes_changed": {
+      "checksum": 2,
+      "location": 2,
+      "undecoded_tail_0x43A": 1,
+      "characters": 57,
+      "inventory": 2,
+      "gold": 2,
+      "save_count": 1,
+      "timer": 2,
+      "battle_rng_and_music": 1,
+      "ds_minimap_discovery": 46,
+      "ds_extension_history": 2,
+      "timer_mirror": 2
+     }
+    },
+    {
+     "from": "office_grind",
+     "to": "future_arrival",
+     "event_bytes_changed": 10,
+     "event_bytes_changed_excluding_battle_scratch": 9,
+     "event_changes": [
+      {
+       "event": "0x000",
+       "before": "0x2E",
+       "after": "0x33",
+       "class": "story"
+      },
+      {
+       "event": "0x01F",
+       "before": "0x00",
+       "after": "0x40",
+       "class": "history"
+      },
+      {
+       "event": "0x05A",
+       "before": "0x01",
+       "after": "0x00",
+       "class": "story"
+      },
+      {
+       "event": "0x0A2",
+       "before": "0x00",
+       "after": "0x18",
+       "class": "story"
+      },
+      {
+       "event": "0x0A5",
+       "before": "0x00",
+       "after": "0x01",
+       "class": "story"
+      },
+      {
+       "event": "0x198",
+       "before": "0x13",
+       "after": "0x1F",
+       "class": "story"
+      },
+      {
+       "event": "0x199",
+       "before": "0x2A",
+       "after": "0x2E",
+       "class": "history"
+      },
+      {
+       "event": "0x1CF",
+       "before": "0x80",
+       "after": "0x00",
+       "class": "scene"
+      },
+      {
+       "event": "0x1ED",
+       "before": "0x01",
+       "after": "0x00",
+       "class": "scene"
+      },
+      {
+       "event": "0x1EE",
+       "before": "0x04",
+       "after": "0xC1",
+       "class": "scene"
+      }
+     ],
+     "other_region_bytes_changed": {
+      "checksum": 2,
+      "ds_locals": 4,
+      "location": 13,
+      "undecoded_tail_0x43A": 1,
+      "characters": 15,
+      "inventory": 3,
+      "roster": 2,
+      "gold": 2,
+      "save_count": 1,
+      "timer": 2,
+      "battle_rng_and_music": 2,
+      "ds_minimap_discovery": 16,
+      "ds_mode_0x204A": 1,
+      "ds_world_working_copies": 5,
+      "ds_extension_history": 7,
+      "timer_mirror": 2
+     }
+    },
+    {
+     "from": "future_arrival",
+     "to": "arris_pre_guardian",
+     "event_bytes_changed": 4,
+     "event_bytes_changed_excluding_battle_scratch": 3,
+     "event_changes": [
+      {
+       "event": "0x000",
+       "before": "0x33",
+       "after": "0x34",
+       "class": "story"
+      },
+      {
+       "event": "0x00E",
+       "before": "0x00",
+       "after": "0xE0",
+       "class": "history"
+      },
+      {
+       "event": "0x1CF",
+       "before": "0x00",
+       "after": "0x80",
+       "class": "scene"
+      },
+      {
+       "event": "0x1EE",
+       "before": "0xC1",
+       "after": "0x40",
+       "class": "scene"
+      }
+     ],
+     "other_region_bytes_changed": {
+      "checksum": 2,
+      "ds_locals": 3,
+      "location": 13,
+      "undecoded_tail_0x43A": 1,
+      "characters": 65,
+      "inventory": 21,
+      "techs": 3,
+      "gold": 2,
+      "save_count": 1,
+      "timer": 2,
+      "battle_rng_and_music": 2,
+      "ds_misc_0xD50": 1,
+      "ds_minimap_discovery": 11,
+      "ds_mode_0x204A": 1,
+      "ds_world_working_copies": 4,
+      "ds_extension_history": 15,
+      "timer_mirror": 2
+     }
+    },
+    {
+     "from": "arris_pre_guardian",
+     "to": "arris_pre_guardian2",
+     "event_bytes_changed": 0,
+     "event_bytes_changed_excluding_battle_scratch": 0,
+     "event_changes": [],
+     "other_region_bytes_changed": {
+      "checksum": 1,
+      "ds_locals": 1,
+      "location": 1,
+      "characters": 14,
+      "gold": 1,
+      "save_count": 1,
+      "timer": 2,
+      "battle_rng_and_music": 1,
+      "ds_minimap_discovery": 1,
+      "timer_mirror": 2
+     }
+    }
+   ]
+  }
+ },
+ "shared_transitions": [
+  {
+   "from": "post_lucca",
+   "to": "post_organ",
+   "bits_changed": {
+    "snes": {
+     "0x000": "0x07",
+     "0x0FF": "0x10"
+    },
+    "ds": {
+     "0x000": "0x07",
+     "0x0FF": "0x10",
+     "0x166": "0x75",
+     "0x168": "0x27",
+     "0x16A": "0x0C",
+     "0x16C": "0x01"
+    }
+   },
+   "identical_excluding_battle_scratch": false,
+   "divergences_all_history_or_scene": true,
+   "divergences": [
+    {
+     "event": "0x166",
+     "snes_xor_after": null,
+     "ds_xor_after": [
+      "0x75",
+      "0x75"
+     ],
+     "class": "history",
+     "meaning": "Inn return tuple (map low byte), written by the same inn script bytes on both platforms"
+    },
+    {
+     "event": "0x168",
+     "snes_xor_after": null,
+     "ds_xor_after": [
+      "0x27",
+      "0x27"
+     ],
+     "class": "history",
+     "meaning": "Inn return tuple X"
+    },
+    {
+     "event": "0x16A",
+     "snes_xor_after": null,
+     "ds_xor_after": [
+      "0x0C",
+      "0x0C"
+     ],
+     "class": "history",
+     "meaning": "Inn return tuple Y"
+    },
+    {
+     "event": "0x16C",
+     "snes_xor_after": null,
+     "ds_xor_after": [
+      "0x01",
+      "0x01"
+     ],
+     "class": "history",
+     "meaning": "Inn return tuple facing"
+    }
+   ]
+  },
+  {
+   "from": "post_organ",
+   "to": "post_rescue",
+   "bits_changed": {
+    "snes": {
+     "0x000": "0x09",
+     "0x0A1": "0x20",
+     "0x0FE": "0x08",
+     "0x0FF": "0x06"
+    },
+    "ds": {
+     "0x000": "0x09",
+     "0x0A1": "0x20",
+     "0x0FE": "0x08",
+     "0x0FF": "0x06"
+    }
+   },
+   "identical_excluding_battle_scratch": true,
+   "divergences_all_history_or_scene": true,
+   "divergences": []
+  },
+  {
+   "from": "post_rescue",
+   "to": "post_marle",
+   "bits_changed": {
+    "snes": {
+     "0x000": "0x3D"
+    },
+    "ds": {
+     "0x000": "0x3D"
+    }
+   },
+   "identical_excluding_battle_scratch": true,
+   "divergences_all_history_or_scene": true,
+   "divergences": []
+  },
+  {
+   "from": "post_marle",
+   "to": "return_1000",
+   "bits_changed": {
+    "snes": {
+     "0x000": "0x06",
+     "0x05A": "0x01"
+    },
+    "ds": {
+     "0x000": "0x06",
+     "0x05A": "0x01"
+    }
+   },
+   "identical_excluding_battle_scratch": true,
+   "divergences_all_history_or_scene": true,
+   "divergences": []
+  },
+  {
+   "from": "return_1000",
+   "to": "prison_before_parcel",
+   "bits_changed": {
+    "snes": {
+     "0x000": "0x0A",
+     "0x051": "0x01",
+     "0x059": "0x10",
+     "0x190": "0x03",
+     "0x192": "0x10",
+     "0x197": "0x03",
+     "0x1CF": "0x80"
+    },
+    "ds": {
+     "0x000": "0x0A",
+     "0x051": "0x03",
+     "0x059": "0x10",
+     "0x190": "0x03",
+     "0x192": "0x10",
+     "0x197": "0x03",
+     "0x1CF": "0x80"
+    }
+   },
+   "identical_excluding_battle_scratch": false,
+   "divergences_all_history_or_scene": true,
+   "divergences": [
+    {
+     "event": "0x051",
+     "snes_xor_after": [
+      "0x01",
+      "0x01"
+     ],
+     "ds_xor_after": [
+      "0x03",
+      "0x03"
+     ],
+     "class": "history",
+     "meaning": "Trial guilty-vote tally; affects prison dialogue and the Ether parcel"
+    }
+   ]
+  },
+  {
+   "from": "prison_before_parcel",
+   "to": "prison_after_parcel",
+   "bits_changed": {
+    "snes": {
+     "0x197": "0x01",
+     "0x19B": "0x80"
+    },
+    "ds": {
+     "0x19B": "0x80"
+    }
+   },
+   "identical_excluding_battle_scratch": false,
+   "divergences_all_history_or_scene": true,
+   "divergences": [
+    {
+     "event": "0x197",
+     "snes_xor_after": [
+      "0x01",
+      "0x02"
+     ],
+     "ds_xor_after": null,
+     "class": "scene",
+     "meaning": "Prison cell wait countdown (3 -> 0 after boot on DS)"
+    }
+   ]
+  },
+  {
+   "from": "prison_after_parcel",
+   "to": "office",
+   "bits_changed": {
+    "snes": {
+     "0x000": "0x03",
+     "0x190": "0x34",
+     "0x191": "0xC5",
+     "0x192": "0x08",
+     "0x197": "0x02",
+     "0x198": "0x13",
+     "0x199": "0x22",
+     "0x1ED": "0x01"
+    },
+    "ds": {
+     "0x000": "0x03",
+     "0x002": "0x02",
+     "0x004": "0x01",
+     "0x190": "0x24",
+     "0x191": "0xC6",
+     "0x192": "0x08",
+     "0x197": "0x03",
+     "0x198": "0x13",
+     "0x199": "0x20",
+     "0x1ED": "0x01"
+    }
+   },
+   "identical_excluding_battle_scratch": false,
+   "divergences_all_history_or_scene": true,
+   "divergences": [
+    {
+     "event": "0x002",
+     "snes_xor_after": null,
+     "ds_xor_after": [
+      "0x02",
+      "0x02"
+     ],
+     "class": "history",
+     "meaning": "Prison-area pickup bit 0x02; set before the office save on DS and between the two office saves on SNES"
+    },
+    {
+     "event": "0x004",
+     "snes_xor_after": null,
+     "ds_xor_after": [
+      "0x01",
+      "0x01"
+     ],
+     "class": "history",
+     "meaning": "Chest bits: 0x40 Queen chamber Ether (ROM-traced); 0x01 prison-area pickup with the same timing as 0x002&02 (identity not traced)"
+    },
+    {
+     "event": "0x190",
+     "snes_xor_after": [
+      "0x34",
+      "0x37"
+     ],
+     "ds_xor_after": [
+      "0x24",
+      "0x27"
+     ],
+     "class": "history",
+     "meaning": "Prison-arc state bits; values differ mid-escape and converge after both runs explored the prison"
+    },
+    {
+     "event": "0x191",
+     "snes_xor_after": [
+      "0xC5",
+      "0xC5"
+     ],
+     "ds_xor_after": [
+      "0xC6",
+      "0xC6"
+     ],
+     "class": "history",
+     "meaning": "Prison-arc state bits; same convergence as 0x190"
+    },
+    {
+     "event": "0x197",
+     "snes_xor_after": [
+      "0x02",
+      "0x00"
+     ],
+     "ds_xor_after": [
+      "0x03",
+      "0x00"
+     ],
+     "class": "scene",
+     "meaning": "Prison cell wait countdown (3 -> 0 after boot on DS)"
+    },
+    {
+     "event": "0x199",
+     "snes_xor_after": [
+      "0x22",
+      "0x22"
+     ],
+     "ds_xor_after": [
+      "0x20",
+      "0x20"
+     ],
+     "class": "history",
+     "meaning": "Prison-arc state bits; same convergence as 0x190"
+    }
+   ]
+  },
+  {
+   "from": "office",
+   "to": "office_grind",
+   "bits_changed": {
+    "snes": {
+     "0x002": "0x02",
+     "0x004": "0x01",
+     "0x190": "0x40",
+     "0x191": "0x08",
+     "0x199": "0x08"
+    },
+    "ds": {
+     "0x190": "0x50",
+     "0x191": "0x0B",
+     "0x199": "0x0A"
+    }
+   },
+   "identical_excluding_battle_scratch": false,
+   "divergences_all_history_or_scene": true,
+   "divergences": [
+    {
+     "event": "0x002",
+     "snes_xor_after": [
+      "0x02",
+      "0x02"
+     ],
+     "ds_xor_after": null,
+     "class": "history",
+     "meaning": "Prison-area pickup bit 0x02; set before the office save on DS and between the two office saves on SNES"
+    },
+    {
+     "event": "0x004",
+     "snes_xor_after": [
+      "0x01",
+      "0x01"
+     ],
+     "ds_xor_after": null,
+     "class": "history",
+     "meaning": "Chest bits: 0x40 Queen chamber Ether (ROM-traced); 0x01 prison-area pickup with the same timing as 0x002&02 (identity not traced)"
+    },
+    {
+     "event": "0x190",
+     "snes_xor_after": [
+      "0x40",
+      "0x77"
+     ],
+     "ds_xor_after": [
+      "0x50",
+      "0x77"
+     ],
+     "class": "history",
+     "meaning": "Prison-arc state bits; values differ mid-escape and converge after both runs explored the prison"
+    },
+    {
+     "event": "0x191",
+     "snes_xor_after": [
+      "0x08",
+      "0xCD"
+     ],
+     "ds_xor_after": [
+      "0x0B",
+      "0xCD"
+     ],
+     "class": "history",
+     "meaning": "Prison-arc state bits; same convergence as 0x190"
+    },
+    {
+     "event": "0x199",
+     "snes_xor_after": [
+      "0x08",
+      "0x2A"
+     ],
+     "ds_xor_after": [
+      "0x0A",
+      "0x2A"
+     ],
+     "class": "history",
+     "meaning": "Prison-arc state bits; same convergence as 0x190"
+    }
+   ]
+  },
+  {
+   "from": "office_grind",
+   "to": "future_arrival",
+   "bits_changed": {
+    "snes": {
+     "0x000": "0x1D",
+     "0x01F": "0x40",
+     "0x05A": "0x01",
+     "0x0A2": "0x18",
+     "0x0A5": "0x01",
+     "0x198": "0x0C",
+     "0x199": "0x04",
+     "0x1CF": "0x80",
+     "0x1ED": "0x01"
+    },
+    "ds": {
+     "0x000": "0x1D",
+     "0x01F": "0x40",
+     "0x05A": "0x01",
+     "0x0A2": "0x18",
+     "0x0A5": "0x01",
+     "0x198": "0x0C",
+     "0x199": "0x04",
+     "0x1CF": "0x80",
+     "0x1ED": "0x01"
+    }
+   },
+   "identical_excluding_battle_scratch": true,
+   "divergences_all_history_or_scene": true,
+   "divergences": []
+  },
+  {
+   "from": "future_arrival",
+   "to": "arris_pre_guardian",
+   "bits_changed": {
+    "snes": {
+     "0x000": "0x07",
+     "0x00E": "0xE0",
+     "0x1CF": "0x80"
+    },
+    "ds": {
+     "0x000": "0x07",
+     "0x00E": "0xE0",
+     "0x1CF": "0x80"
+    }
+   },
+   "identical_excluding_battle_scratch": true,
+   "divergences_all_history_or_scene": true,
+   "divergences": []
+  }
+ ],
+ "delta_simulation": {
+  "method": "Apply native ancestor->played event changes from one platform onto the other platform native save at the starting boundary; compare with the other platform native save at the ending boundary. Excludes 0x1EE. bytewise takes the played byte; bitwise merges only changed bits.",
+  "exact_rows_bytewise": 11,
+  "rows": 20,
+  "all_mismatches_history_or_scene": true,
+  "results": [
+   {
+    "from": "post_lucca",
+    "to": "post_organ",
+    "delta_platform": "ds",
+    "applied_to": "snes",
+    "changed_bytes": 6,
+    "bitwise_mismatches_vs_native": [
+     {
+      "event": "0x166",
+      "predicted": "0x75",
+      "native": "0x00",
+      "class": "history"
+     },
+     {
+      "event": "0x168",
+      "predicted": "0x27",
+      "native": "0x00",
+      "class": "history"
+     },
+     {
+      "event": "0x16A",
+      "predicted": "0x0C",
+      "native": "0x00",
+      "class": "history"
+     },
+     {
+      "event": "0x16C",
+      "predicted": "0x01",
+      "native": "0x00",
+      "class": "history"
+     }
+    ],
+    "bytewise_mismatches_vs_native": [
+     {
+      "event": "0x166",
+      "predicted": "0x75",
+      "native": "0x00",
+      "class": "history"
+     },
+     {
+      "event": "0x168",
+      "predicted": "0x27",
+      "native": "0x00",
+      "class": "history"
+     },
+     {
+      "event": "0x16A",
+      "predicted": "0x0C",
+      "native": "0x00",
+      "class": "history"
+     },
+     {
+      "event": "0x16C",
+      "predicted": "0x01",
+      "native": "0x00",
+      "class": "history"
+     }
+    ]
+   },
+   {
+    "from": "post_lucca",
+    "to": "post_organ",
+    "delta_platform": "snes",
+    "applied_to": "ds",
+    "changed_bytes": 2,
+    "bitwise_mismatches_vs_native": [
+     {
+      "event": "0x166",
+      "predicted": "0x00",
+      "native": "0x75",
+      "class": "history"
+     },
+     {
+      "event": "0x168",
+      "predicted": "0x00",
+      "native": "0x27",
+      "class": "history"
+     },
+     {
+      "event": "0x16A",
+      "predicted": "0x00",
+      "native": "0x0C",
+      "class": "history"
+     },
+     {
+      "event": "0x16C",
+      "predicted": "0x00",
+      "native": "0x01",
+      "class": "history"
+     }
+    ],
+    "bytewise_mismatches_vs_native": [
+     {
+      "event": "0x166",
+      "predicted": "0x00",
+      "native": "0x75",
+      "class": "history"
+     },
+     {
+      "event": "0x168",
+      "predicted": "0x00",
+      "native": "0x27",
+      "class": "history"
+     },
+     {
+      "event": "0x16A",
+      "predicted": "0x00",
+      "native": "0x0C",
+      "class": "history"
+     },
+     {
+      "event": "0x16C",
+      "predicted": "0x00",
+      "native": "0x01",
+      "class": "history"
+     }
+    ]
+   },
+   {
+    "from": "post_organ",
+    "to": "post_rescue",
+    "delta_platform": "ds",
+    "applied_to": "snes",
+    "changed_bytes": 4,
+    "bitwise_mismatches_vs_native": [],
+    "bytewise_mismatches_vs_native": []
+   },
+   {
+    "from": "post_organ",
+    "to": "post_rescue",
+    "delta_platform": "snes",
+    "applied_to": "ds",
+    "changed_bytes": 4,
+    "bitwise_mismatches_vs_native": [],
+    "bytewise_mismatches_vs_native": []
+   },
+   {
+    "from": "post_rescue",
+    "to": "post_marle",
+    "delta_platform": "ds",
+    "applied_to": "snes",
+    "changed_bytes": 1,
+    "bitwise_mismatches_vs_native": [],
+    "bytewise_mismatches_vs_native": []
+   },
+   {
+    "from": "post_rescue",
+    "to": "post_marle",
+    "delta_platform": "snes",
+    "applied_to": "ds",
+    "changed_bytes": 1,
+    "bitwise_mismatches_vs_native": [],
+    "bytewise_mismatches_vs_native": []
+   },
+   {
+    "from": "post_marle",
+    "to": "return_1000",
+    "delta_platform": "ds",
+    "applied_to": "snes",
+    "changed_bytes": 2,
+    "bitwise_mismatches_vs_native": [],
+    "bytewise_mismatches_vs_native": []
+   },
+   {
+    "from": "post_marle",
+    "to": "return_1000",
+    "delta_platform": "snes",
+    "applied_to": "ds",
+    "changed_bytes": 2,
+    "bitwise_mismatches_vs_native": [],
+    "bytewise_mismatches_vs_native": []
+   },
+   {
+    "from": "return_1000",
+    "to": "prison_before_parcel",
+    "delta_platform": "ds",
+    "applied_to": "snes",
+    "changed_bytes": 7,
+    "bitwise_mismatches_vs_native": [
+     {
+      "event": "0x051",
+      "predicted": "0x03",
+      "native": "0x01",
+      "class": "history"
+     }
+    ],
+    "bytewise_mismatches_vs_native": [
+     {
+      "event": "0x051",
+      "predicted": "0x03",
+      "native": "0x01",
+      "class": "history"
+     }
+    ]
+   },
+   {
+    "from": "return_1000",
+    "to": "prison_before_parcel",
+    "delta_platform": "snes",
+    "applied_to": "ds",
+    "changed_bytes": 7,
+    "bitwise_mismatches_vs_native": [
+     {
+      "event": "0x051",
+      "predicted": "0x01",
+      "native": "0x03",
+      "class": "history"
+     }
+    ],
+    "bytewise_mismatches_vs_native": [
+     {
+      "event": "0x051",
+      "predicted": "0x01",
+      "native": "0x03",
+      "class": "history"
+     }
+    ]
+   },
+   {
+    "from": "prison_before_parcel",
+    "to": "prison_after_parcel",
+    "delta_platform": "ds",
+    "applied_to": "snes",
+    "changed_bytes": 1,
+    "bitwise_mismatches_vs_native": [
+     {
+      "event": "0x197",
+      "predicted": "0x03",
+      "native": "0x02",
+      "class": "scene"
+     }
+    ],
+    "bytewise_mismatches_vs_native": [
+     {
+      "event": "0x197",
+      "predicted": "0x03",
+      "native": "0x02",
+      "class": "scene"
+     }
+    ]
+   },
+   {
+    "from": "prison_before_parcel",
+    "to": "prison_after_parcel",
+    "delta_platform": "snes",
+    "applied_to": "ds",
+    "changed_bytes": 2,
+    "bitwise_mismatches_vs_native": [
+     {
+      "event": "0x197",
+      "predicted": "0x02",
+      "native": "0x03",
+      "class": "scene"
+     }
+    ],
+    "bytewise_mismatches_vs_native": [
+     {
+      "event": "0x197",
+      "predicted": "0x02",
+      "native": "0x03",
+      "class": "scene"
+     }
+    ]
+   },
+   {
+    "from": "prison_after_parcel",
+    "to": "office",
+    "delta_platform": "ds",
+    "applied_to": "snes",
+    "changed_bytes": 10,
+    "bitwise_mismatches_vs_native": [
+     {
+      "event": "0x002",
+      "predicted": "0x02",
+      "native": "0x00",
+      "class": "history"
+     },
+     {
+      "event": "0x004",
+      "predicted": "0x01",
+      "native": "0x00",
+      "class": "history"
+     },
+     {
+      "event": "0x190",
+      "predicted": "0x27",
+      "native": "0x37",
+      "class": "history"
+     },
+     {
+      "event": "0x191",
+      "predicted": "0xC6",
+      "native": "0xC5",
+      "class": "history"
+     },
+     {
+      "event": "0x199",
+      "predicted": "0x20",
+      "native": "0x22",
+      "class": "history"
+     }
+    ],
+    "bytewise_mismatches_vs_native": [
+     {
+      "event": "0x002",
+      "predicted": "0x02",
+      "native": "0x00",
+      "class": "history"
+     },
+     {
+      "event": "0x004",
+      "predicted": "0x01",
+      "native": "0x00",
+      "class": "history"
+     },
+     {
+      "event": "0x190",
+      "predicted": "0x27",
+      "native": "0x37",
+      "class": "history"
+     },
+     {
+      "event": "0x191",
+      "predicted": "0xC6",
+      "native": "0xC5",
+      "class": "history"
+     },
+     {
+      "event": "0x199",
+      "predicted": "0x20",
+      "native": "0x22",
+      "class": "history"
+     }
+    ]
+   },
+   {
+    "from": "prison_after_parcel",
+    "to": "office",
+    "delta_platform": "snes",
+    "applied_to": "ds",
+    "changed_bytes": 8,
+    "bitwise_mismatches_vs_native": [
+     {
+      "event": "0x002",
+      "predicted": "0x00",
+      "native": "0x02",
+      "class": "history"
+     },
+     {
+      "event": "0x004",
+      "predicted": "0x00",
+      "native": "0x01",
+      "class": "history"
+     },
+     {
+      "event": "0x190",
+      "predicted": "0x37",
+      "native": "0x27",
+      "class": "history"
+     },
+     {
+      "event": "0x191",
+      "predicted": "0xC5",
+      "native": "0xC6",
+      "class": "history"
+     },
+     {
+      "event": "0x197",
+      "predicted": "0x01",
+      "native": "0x00",
+      "class": "scene"
+     },
+     {
+      "event": "0x199",
+      "predicted": "0x22",
+      "native": "0x20",
+      "class": "history"
+     }
+    ],
+    "bytewise_mismatches_vs_native": [
+     {
+      "event": "0x002",
+      "predicted": "0x00",
+      "native": "0x02",
+      "class": "history"
+     },
+     {
+      "event": "0x004",
+      "predicted": "0x00",
+      "native": "0x01",
+      "class": "history"
+     },
+     {
+      "event": "0x190",
+      "predicted": "0x37",
+      "native": "0x27",
+      "class": "history"
+     },
+     {
+      "event": "0x191",
+      "predicted": "0xC5",
+      "native": "0xC6",
+      "class": "history"
+     },
+     {
+      "event": "0x199",
+      "predicted": "0x22",
+      "native": "0x20",
+      "class": "history"
+     }
+    ]
+   },
+   {
+    "from": "office",
+    "to": "office_grind",
+    "delta_platform": "ds",
+    "applied_to": "snes",
+    "changed_bytes": 3,
+    "bitwise_mismatches_vs_native": [
+     {
+      "event": "0x002",
+      "predicted": "0x00",
+      "native": "0x02",
+      "class": "history"
+     },
+     {
+      "event": "0x004",
+      "predicted": "0x00",
+      "native": "0x01",
+      "class": "history"
+     }
+    ],
+    "bytewise_mismatches_vs_native": [
+     {
+      "event": "0x002",
+      "predicted": "0x00",
+      "native": "0x02",
+      "class": "history"
+     },
+     {
+      "event": "0x004",
+      "predicted": "0x00",
+      "native": "0x01",
+      "class": "history"
+     }
+    ]
+   },
+   {
+    "from": "office",
+    "to": "office_grind",
+    "delta_platform": "snes",
+    "applied_to": "ds",
+    "changed_bytes": 5,
+    "bitwise_mismatches_vs_native": [
+     {
+      "event": "0x190",
+      "predicted": "0x67",
+      "native": "0x77",
+      "class": "history"
+     },
+     {
+      "event": "0x191",
+      "predicted": "0xCE",
+      "native": "0xCD",
+      "class": "history"
+     },
+     {
+      "event": "0x199",
+      "predicted": "0x28",
+      "native": "0x2A",
+      "class": "history"
+     }
+    ],
+    "bytewise_mismatches_vs_native": []
+   },
+   {
+    "from": "office_grind",
+    "to": "future_arrival",
+    "delta_platform": "ds",
+    "applied_to": "snes",
+    "changed_bytes": 9,
+    "bitwise_mismatches_vs_native": [],
+    "bytewise_mismatches_vs_native": []
+   },
+   {
+    "from": "office_grind",
+    "to": "future_arrival",
+    "delta_platform": "snes",
+    "applied_to": "ds",
+    "changed_bytes": 9,
+    "bitwise_mismatches_vs_native": [],
+    "bytewise_mismatches_vs_native": []
+   },
+   {
+    "from": "future_arrival",
+    "to": "arris_pre_guardian",
+    "delta_platform": "ds",
+    "applied_to": "snes",
+    "changed_bytes": 3,
+    "bitwise_mismatches_vs_native": [],
+    "bytewise_mismatches_vs_native": []
+   },
+   {
+    "from": "future_arrival",
+    "to": "arris_pre_guardian",
+    "delta_platform": "snes",
+    "applied_to": "ds",
+    "changed_bytes": 3,
+    "bitwise_mismatches_vs_native": [],
+    "bytewise_mismatches_vs_native": []
+   }
+  ]
+ },
+ "unmatched_boundaries": [
+  {
+   "platform": "snes",
+   "boundary": "Arris Dome after Guardian, Seed, password and Bike Key (save point), counter 0x37",
+   "save": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s05/frozen/arris-bikekey.srm#1",
+   "status": "No DS counterpart frozen at census time"
+  },
+  {
+   "platform": "snes",
+   "boundary": "Robo joined (Proto Dome)",
+   "save": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s06/frozen/robo-joined.srm#1",
+   "status": "Appeared at the end of the census; SNES chain step only, no DS counterpart"
+  }
+ ],
+ "corpus_scan": {
+  "scope": "Public SNES/DS corpus slots under local-data/saves (9 SNES, 27 DS valid slots)",
+  "result": "Inconclusive for DS-only indices: late-game coverage is asymmetric (one SNES slot at counter 0xD4 versus many DS late slots)."
+ }
+}

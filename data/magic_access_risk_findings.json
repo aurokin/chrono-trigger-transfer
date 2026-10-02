@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-02",
+  "scope": "Whether the tech plan's write of magic access 0x1E0 in the default (and every characters-owning) profile can grant magic before Spekkio or remove it after, given that no guard compares it with the template's story. Code at commit 252a6816ea2800c3c9cdfe292075d33dc4e5b32f; offline scan of recorded transport and reload cases; four harness sessions. Offsets, values and hashes only; no payloads. Grants no write ownership; the fix is a proposal.",
+  "design_doc": "docs/research/magic-access-default-risk.md",
+  "address_convention": "Event indexes are slot-relative to event 0 (SNES slot 0x603, DS slot 0x228); 0x1E0 is SNES slot 0x07E3, DS slot 0x0408. Counter is event 0x000.",
+  "code_facts": {
+    "write": "planners/techs.py:89-90 writes (source & 0x7F) | (template & 0x80) to 0x1E0 in the same unit as counts, single masks, dual E0, triple 80, total TP and next-tech TP (techs.py:79-108)",
+    "guard": "techs.py:183-205 _preservation_reason: unsafe loadouts, unconfirmed source techs, missing/mismatched target IR, unconfirmed target techs, invalid techs. No story or 0x1E0 comparison.",
+    "validity": "techs.py:208-227 _valid_techs: ranges and count/mask agreement only",
+    "loss_reporting": "techs.py:111-162 reports 0x1E0 differences only when the unit is preserved; a written change is silent (confirmed in the three probe reports: listed under mapped_fields, no loss or issue)",
+    "callers": ["planners/characters.py:122", "planners/reverse_characters.py:137", "planners/profiled.py:23-31 DEFAULT_PLANNERS"],
+    "profiles_writing_0x1E0": [
+      "chrono_trigger.ds.default", "chrono_trigger.ds.safe_v2", "chrono_trigger.ds.source_inventory",
+      "chrono_trigger.snes.default", "chrono_trigger.snes.source_inventory",
+      "every *_experimental profile (cathedral, rescue, cat_candy, silver_points, household, story_history, story_crossing)"
+    ],
+    "profiles_not_writing": ["chrono_trigger.ds.safe_v1", "chrono_trigger.snes.safe_v1", "chrono_trigger.snes.report_v1"],
+    "cli_defaults": "manual snes-to-ds defaults to ds.safe_v1 (directions/snes_to_ds.py:76): no 0x1E0 write; ds-to-snes defaults to snes.default (directions/ds_to_snes.py:108): writes 0x1E0; auto-snes-to-ds defaults to ds.default behind template-selection gates (whether it would pick a template across 0x4D was not checked)",
+    "story_counter_guard": "none in the tech plan; the IR has no event bytes. Only W5 (planners/story_crossing.py:650-660) compares 0x1E0, on sidecar returns in the crossing profiles."
+  },
+  "offline_reach": {
+    "method": "/tmp scripts ran transport_validation._convert on every case and compared counter, 0x0E1 and 0x1E0 in source, template and output; and checked every distinct save in data/*reload_cases.json for counter/0x1E0 agreement (below 0x4D: 0x1E0&7F = 0; at or above: 0x1E0&41 = 41)",
+    "transport_manifests": 22,
+    "transport_cases": 136,
+    "errors": 0,
+    "cases_writing_0x1E0": 136,
+    "cases_preserving_techs": 0,
+    "cases_where_output_0x1E0_differs_from_template": 0,
+    "cases_with_source_and_template_across_0x4D": 0,
+    "template_groups": {"below_0x4D_with_00_both_sides": 118, "0x51_0x57_0x5A_0x5D_with_47_both_sides": 18},
+    "reload_case_saves_checked": 611,
+    "reload_case_saves_inconsistent": 0
+  },
+  "probe": {
+    "directory": "local-data/runtime-probe/magic-access-probe-20261002",
+    "inputs": {
+      "s12": {"path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s12/frozen/end-of-time-spekkio.srm", "sha256": "ea8a722b60f857ebc13f27a6080f88db9c11cd222a2611b934d90a158efab456", "counter": "0x4D", "0x1E0": "47"},
+      "s10": {"path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s10/frozen/end-of-time-magic.srm", "sha256": "a3bb439b75a31ca001901564936d927ba735d2b0071222d257f21de6afbb2689", "counter": "0x4C", "0x1E0": "00"},
+      "d12": {"path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d12/frozen/factory-pre-core.sav", "sha256": "d2ff02524fa32ea3c3125d43f0a8c5d75c3c3a7b990d0b366eebe230feb74e37", "counter": "0x3C", "0x1E0": "00"},
+      "d13": {"path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d13/frozen/eot-magic.sav", "sha256": "e0717478410f6d2d843f13df1cecf2f70149259e803cf07257ea2afd91bea6cb", "counter": "0x4D", "0x1E0": "47"},
+      "B7p2": {"path": "local-data/runtime-probe/story-crossing-2b-20261002/snes-B7p2/frozen/eot-exchange.srm", "sha256": "fdf891dc850bfbfb3df5ae5acabbc5134bb2aa6c0a7ab2131596e0f1b9fa7e47", "counter": "0x4C (slot 1)", "0x1E0": "00", "note": "2b gate Leg B play-on; all three slots checksum-valid"}
+    },
+    "conversions": [
+      {"id": "P1", "command": "ct-convert ds-to-snes (no profile flag: chrono_trigger.snes.default)", "source": "d13 slot 1", "template": "B7p2 slot 1", "output": "conversions/P1-d13-onto-B7p2.srm", "sha256": "c5c67719e3b3f9300fb96787b1929ba732c793208d7a3dd19293b366d63771fa", "output_state": {"counter": "0x4C", "0x0E1": "00", "0x1E0": "47", "counts_CML": [3, 3, 3]}},
+      {"id": "P2", "command": "ct-convert snes-to-ds --target-profile chrono_trigger.ds.default", "source": "s12 slot 1", "template": "d12 slot 1", "output": "conversions/P2-s12-onto-d12.sav", "sha256": "2aecdb0876644374da41685c59f29b077c91a5ac78ec2db6ba56d16f2df46943", "output_state": {"counter": "0x3C", "0x0E1": "00", "0x1E0": "47", "counts_CML": [3, 3, 3]}},
+      {"id": "P3", "command": "ct-convert snes-to-ds --target-profile chrono_trigger.ds.default", "source": "s10 slot 1", "template": "d13 slot 1", "output": "conversions/P3-s10-onto-d13.sav", "sha256": "1af7073ca5b8eaf269db4ad7ba251a0e9ff692a302f5577afff62f775962e65e", "output_state": {"counter": "0x4D", "0x0E1": "02", "0x1E0": "00", "counts_CML": [2, 1, 2]}}
+    ],
+    "sessions": [
+      {"session": "snes-P1", "port": 55398, "result": "abandoned: boot step timed out on GET_STATUS at frame 170; kept with ABANDONED.txt"},
+      {"session": "snes-P1b", "port": 55398, "input": "P1", "boot_identity": "passed (location differs as usual)",
+       "observations": [
+         "Tech menu at 0x4C: Crono *Lightning with Spincut greyed (0002), Marle *Ice (0003), Lucca *Fire (0004)",
+         "Status element badge 'Lightning' shown (0001) as in the native control, so it does not read 0x1E0",
+         "Spekkio after 3 laps: 'Very good!' (0013), 'Ipso facto, meeny moe... MAGICO!' (0014), 'So! Fortified with magic! Wanna try it out?' (0016); no per-character element lines",
+         "Fight accepted (by a harness retry double-press); Lightning cast on Spekkio (0025-0027)",
+         "After the fight (captures/after-spekkio): counter 0x4D, 0x0E1 02, 0x1E0 47, counts unchanged"
+       ]},
+      {"session": "snes-C1-template", "port": 55398, "input": "B7p2 native", "boot_identity": "boot read timed out; manual capture boot-manual compared exact except location",
+       "observations": ["Tech menu: Crono Cyclone, Slash only (0002)", "Status badge 'Lightning' (0001)"]},
+      {"session": "ds-P2", "port": 55399, "input": "P2", "boot_identity": "passed (known DS differences)",
+       "observations": ["Tech menu at 0x3C in Factory B1: Crono *Lightning (0001), Marle *Ice (0003)", "No battle reached; doors near the B1 save point did not open"]},
+      {"session": "ds-P3", "port": 55399, "input": "P3", "boot_identity": "passed (known DS differences)",
+       "observations": [
+         "Tech menu at 0x4D: Crono singles Cyclone, Wind Slash; no Lightning (0008)",
+         "Spekkio talk (no laps): water/Marle (0014), fire/Lucca (0015), 'MAGIC-O!' (0016), 'Marle learned to use magic!' (0021), 'ca learned to use magic!' (0023), fight prompt (0025), declined",
+         "captures/before-talk: 0x1E0 00, techs 02 01 02; captures/after-grant: 0x1E0 47, techs 03 03 03",
+         "Crono *Lightning afterwards (0029); Crono's bit restored without a Crono line"
+       ]}
+    ]
+  },
+  "findings": {
+    "magic_before_spekkio": "confirmed in menus on both platforms (SNES 0x4C, DS 0x3C); the ceremony still sets 0x4D and 0x0E1&02 and offers the fight (SNES); casting confirmed only after the ceremony",
+    "magic_removed_after_spekkio": "confirmed on DS: output at 0x4D with 0x1E0 00 and two techs, no reported loss; a Spekkio revisit restored 0x1E0 47 and counts 3/3/3, including Crono, contradicting the stage-2d inference that no later script grants Crono's bit (SNES revisit not played)",
+    "soft_lock": "none observed",
+    "verdict": "real but mild defect: default profiles write story-coupled progression unchecked against the template story; forward is a sequence break, reverse is a silent loss repaired by revisiting Spekkio (DS)"
+  },
+  "recommendation": {
+    "fix": "In techs._preservation_reason, add a branch: if source 0x1E0 & 0x7F != template 0x1E0 & 0x7F, preserve the whole tech unit (counts, masks, 0x1E0, TP) and report losses through the existing path",
+    "rationale": "covers both directions with IR fields the planner already has, and keeps the unit consistent (no count 3 without the bit or the reverse)",
+    "conservative_cost": "post-Spekkio pairs differing only in a later-visit bit (Frog 0x10, Robo 0x08) also keep the template's techs",
+    "alternative": "compare the two saves' counters across 0x4D; needs event access in the tech planner",
+    "recorded_manifest_outputs_that_change": [],
+    "probe_outputs_that_change": ["P1", "P2", "P3"],
+    "crossing_and_history_profiles": "would reject such pairs through player_state_guard's existing preservation check, consistent with W5",
+    "tests": "one focused planner test per direction asserting preservation and the 0x1E0 loss"
+  },
+  "limits": [
+    "Harness GET_STATUS/SET_PAUSE timeouts were frequent; failed tokens were retried, so action logs are not frame-exact replays, and one retry accepted Spekkio's fight in P1b",
+    "A battle before Spekkio with transferred magic was not reached",
+    "The SNES Spekkio revisit after removed magic was not played",
+    "Spekkio with Crono inactive was not tested",
+    "No in-game saves were made; nothing was frozen"
+  ]
+}
